@@ -275,9 +275,7 @@
      "ACC-FEC",
      "CO-APPROVAL-SASU",
      "CO-CONFIDENTIALITY",
-     "CO-LEGAL-RESERVE",
-     "PAY-FNAL",
-     "PAY-CPF-CDD"
+     "CO-LEGAL-RESERVE"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -334,7 +332,9 @@
      "PAY-TRAINING-APPRENTICESHIP",
      "PAY-HEADCOUNT",
      "PAY-MOBILITY",
+     "PAY-FNAL",
      "PAY-TA-BALANCE",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "VAT-CA3",
@@ -680,9 +680,7 @@
      "CO-APPROVAL-SASU",
      "CO-APPROVAL-SAS",
      "CO-CONFIDENTIALITY",
-     "CO-LEGAL-RESERVE",
-     "PAY-FNAL",
-     "PAY-CPF-CDD"
+     "CO-LEGAL-RESERVE"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -739,7 +737,9 @@
      "PAY-TRAINING-APPRENTICESHIP",
      "PAY-HEADCOUNT",
      "PAY-MOBILITY",
+     "PAY-FNAL",
      "PAY-TA-BALANCE",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "VAT-CA3",
@@ -1087,9 +1087,7 @@
      "ACC-FEC",
      "CO-APPROVAL-SARL",
      "CO-CONFIDENTIALITY",
-     "CO-LEGAL-RESERVE",
-     "PAY-FNAL",
-     "PAY-CPF-CDD"
+     "CO-LEGAL-RESERVE"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -1147,7 +1145,9 @@
      "PAY-TNS-DIRECTOR",
      "PAY-TNS-DIVIDENDS",
      "PAY-MOBILITY",
+     "PAY-FNAL",
      "PAY-TA-BALANCE",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "VAT-CA3",
@@ -1497,9 +1497,7 @@
      "ACC-FEC",
      "CO-APPROVAL-EURL",
      "CO-CONFIDENTIALITY",
-     "CO-LEGAL-RESERVE",
-     "PAY-FNAL",
-     "PAY-CPF-CDD"
+     "CO-LEGAL-RESERVE"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -1557,7 +1555,9 @@
      "PAY-TNS-DIRECTOR",
      "PAY-TNS-DIVIDENDS",
      "PAY-MOBILITY",
+     "PAY-FNAL",
      "PAY-TA-BALANCE",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "VAT-CA3",
@@ -1898,9 +1898,7 @@
      "ACC-FEC",
      "CO-APPROVAL-EURL",
      "CO-CONFIDENTIALITY",
-     "CO-LEGAL-RESERVE",
-     "PAY-FNAL",
-     "PAY-CPF-CDD"
+     "CO-LEGAL-RESERVE"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -1947,7 +1945,9 @@
      "PAY-TRAINING-APPRENTICESHIP",
      "PAY-HEADCOUNT",
      "PAY-MOBILITY",
+     "PAY-FNAL",
      "PAY-TA-BALANCE",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "VAT-CA3",
@@ -2298,9 +2298,7 @@
      "ACC-FEC",
      "CO-APPROVAL-SA",
      "CO-CONFIDENTIALITY",
-     "CO-LEGAL-RESERVE",
-     "PAY-FNAL",
-     "PAY-CPF-CDD"
+     "CO-LEGAL-RESERVE"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -2358,7 +2356,9 @@
      "PAY-TRAINING-APPRENTICESHIP",
      "PAY-HEADCOUNT",
      "PAY-MOBILITY",
+     "PAY-FNAL",
      "PAY-TA-BALANCE",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "VAT-CA3",
@@ -2707,9 +2707,7 @@
      "ACC-FEC",
      "CO-APPROVAL-SARL",
      "CO-CONFIDENTIALITY",
-     "CO-LEGAL-RESERVE",
-     "PAY-FNAL",
-     "PAY-CPF-CDD"
+     "CO-LEGAL-RESERVE"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -2767,7 +2765,9 @@
      "PAY-TNS-DIRECTOR",
      "PAY-TNS-DIVIDENDS",
      "PAY-MOBILITY",
+     "PAY-FNAL",
      "PAY-TA-BALANCE",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "VAT-CA3",
@@ -3117,9 +3117,7 @@
      "CO-APPROVAL-SASU",
      "CO-APPROVAL-SAS",
      "CO-CONFIDENTIALITY",
-     "CO-LEGAL-RESERVE",
-     "PAY-FNAL",
-     "PAY-CPF-CDD"
+     "CO-LEGAL-RESERVE"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -3176,7 +3174,9 @@
      "PAY-TRAINING-APPRENTICESHIP",
      "PAY-HEADCOUNT",
      "PAY-MOBILITY",
+     "PAY-FNAL",
      "PAY-TA-BALANCE",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "VAT-CA3",
@@ -3510,9 +3510,7 @@
     "supported": [
      "ACC-BOOKS",
      "ACC-FEC",
-     "CO-APPROVAL-SCI",
-     "PAY-FNAL",
-     "PAY-CPF-CDD"
+     "CO-APPROVAL-SCI"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -3549,7 +3547,9 @@
      "PAY-TRAINING-APPRENTICESHIP",
      "PAY-HEADCOUNT",
      "PAY-MOBILITY",
+     "PAY-FNAL",
      "PAY-TA-BALANCE",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "VAT-CA3",
@@ -3889,9 +3889,7 @@
     "supported": [
      "ACC-BOOKS",
      "ACC-FEC",
-     "CO-APPROVAL-SCI",
-     "PAY-FNAL",
-     "PAY-CPF-CDD"
+     "CO-APPROVAL-SCI"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -3940,7 +3938,9 @@
      "PAY-TRAINING-APPRENTICESHIP",
      "PAY-HEADCOUNT",
      "PAY-MOBILITY",
+     "PAY-FNAL",
      "PAY-TA-BALANCE",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "VAT-CA3",
@@ -4271,9 +4271,7 @@
    "obligations": {
     "supported": [
      "ACC-BOOKS",
-     "ACC-FEC",
-     "PAY-FNAL",
-     "PAY-CPF-CDD"
+     "ACC-FEC"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -4313,7 +4311,9 @@
      "PAY-TRAINING-APPRENTICESHIP",
      "PAY-HEADCOUNT",
      "PAY-MOBILITY",
+     "PAY-FNAL",
      "PAY-TA-BALANCE",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "VAT-CA3",
@@ -4646,9 +4646,7 @@
    "obligations": {
     "supported": [
      "ACC-BOOKS",
-     "ACC-FEC",
-     "PAY-FNAL",
-     "PAY-CPF-CDD"
+     "ACC-FEC"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -4688,7 +4686,9 @@
      "PAY-TRAINING-APPRENTICESHIP",
      "PAY-HEADCOUNT",
      "PAY-MOBILITY",
+     "PAY-FNAL",
      "PAY-TA-BALANCE",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "VAT-CA3",
@@ -5036,9 +5036,7 @@
      "ACC-BOOKS",
      "ACC-FEC",
      "CO-CONFIDENTIALITY",
-     "CO-LEGAL-RESERVE",
-     "PAY-FNAL",
-     "PAY-CPF-CDD"
+     "CO-LEGAL-RESERVE"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -5095,7 +5093,9 @@
      "PAY-TRAINING-APPRENTICESHIP",
      "PAY-HEADCOUNT",
      "PAY-MOBILITY",
+     "PAY-FNAL",
      "PAY-TA-BALANCE",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "VAT-CA3",
@@ -5433,9 +5433,7 @@
    "obligations": {
     "supported": [
      "ACC-BOOKS",
-     "ACC-FEC",
-     "PAY-FNAL",
-     "PAY-CPF-CDD"
+     "ACC-FEC"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -5474,7 +5472,9 @@
      "PAY-TRAINING-APPRENTICESHIP",
      "PAY-HEADCOUNT",
      "PAY-MOBILITY",
+     "PAY-FNAL",
      "PAY-TA-BALANCE",
+     "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
      "VAT-CA3",

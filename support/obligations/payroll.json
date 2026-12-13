@@ -26,7 +26,7 @@
           "lib/payroll/compute-payslip.ts",
           "docs/paie.md"
         ],
-        "note": "writeDsn writes the monthly file (norm P26V01, S10 to S90) from payslips computed with oldAgeContributions, healthContribution, familyContribution, solidarityAutonomyContribution, fnalContribution, csgContribution, crdsContribution, unemploymentInsurance, complementaryPension, generalReduction, socialSecurityCeiling and managerTreatedAsEmployee, with the payment blocks to the URSSAF, AGIRC-ARRCO and DGFiP and the président block (nature 80) (tests dsn.test.ts, payroll.db.test.ts). Missing: the net social amount (S21.G00.58 type 03, a warning only), mutuelle and prévoyance (S21.G00.15 and 70), sick leave and event DSNs, the versement mobilité (blocks the export), annule-et-remplace, and the 5th or 15th deadline in the calendar."
+        "note": "writeDsn writes the monthly file (norm P26V01, S10 to S90) from payslips computed with oldAgeContributions, healthContribution, familyContribution, solidarityAutonomyContribution, fnalContribution, csgContribution, crdsContribution, unemploymentInsurance, complementaryPension, generalReduction, socialSecurityCeiling and managerTreatedAsEmployee, with the payment blocks to the URSSAF, AGIRC-ARRCO and DGFiP and the président block (nature 80) (tests dsn.test.ts, payroll.db.test.ts). Missing: the net social amount (S21.G00.58 type 03, a warning only), mutuelle and prévoyance (S21.G00.15 and 70), sick leave and event DSNs, the versement mobilité (blocks the export), annule-et-remplace, and the 5th or 15th deadline in the calendar. Beta: the payroll module ships as a beta outside the compliance commitments; payroll obligations stay partial until the user lifts the beta (decided 2026-12-14)."
       },
       "law": [
         "oldAgeContributions",
@@ -67,7 +67,7 @@
           "lib/payroll/payroll-entry.ts",
           "components/features/payroll/payroll-employees.tsx"
         ],
-        "note": "Withholding at the rate typed on the contract or at the neutral grid of defaultWithholding, declared in S21.G00.50 (006, 007, 009), paid through a DGFiP payment block when an IBAN is set and booked to 4421 (tests compute-payslip.test.ts, dsn.test.ts). Missing: the rate and its identifier are not read from the DGFiP return (CRM) and S21.G00.50.008 is written '0' with a warning to fix the file; the short-contract and overseas grids of defaultWithholding are not used; no monthly payment deadline in the calendar; no test of the DGFiP payment block."
+        "note": "Withholding at the rate typed on the contract or at the neutral grid of defaultWithholding, declared in S21.G00.50 (006, 007, 009), paid through a DGFiP payment block when an IBAN is set and booked to 4421 (tests compute-payslip.test.ts, dsn.test.ts). Missing: the rate and its identifier are not read from the DGFiP return (CRM) and S21.G00.50.008 is written '0' with a warning to fix the file; the short-contract and overseas grids of defaultWithholding are not used; no monthly payment deadline in the calendar; no test of the DGFiP payment block. Beta: the payroll module ships as a beta outside the compliance commitments; payroll obligations stay partial until the user lifts the beta (decided 2026-12-14)."
       },
       "law": [
         "defaultWithholding"
@@ -94,7 +94,7 @@
           "lib/payroll/export-payslip.service.tsx",
           "lib/pdf/templates/payslip-pdf.tsx"
         ],
-        "note": "computePayslip computes the lines with the law package (minimumWage, overtimePremium, generalReduction and the contributions) and exportPayslip renders a PDF for employees and the président (tests compute-payslip.test.ts, payroll.db.test.ts; the PDF test only checks it is a PDF). Missing mentions of C. trav. R3243-1: the net social amount, the payment date, the classification, the title of the collective agreement, and the layout by risk of the simplified payslip (contributions are grouped by organism). Not covered (docs/paie.md): sick leave, paid leave (paidLeaveAccrual not called), mutuelle and prévoyance, expense allowances and meal vouchers, apprentices, the minimum-wage top-up (minimumWageTopUp not called); monthlyPay and generalReductionMonthly are not called."
+        "note": "computePayslip computes the lines with the law package (minimumWage, overtimePremium, generalReduction and the contributions) and exportPayslip renders a PDF for employees and the président (tests compute-payslip.test.ts, payroll.db.test.ts; the PDF test only checks it is a PDF). Missing mentions of C. trav. R3243-1: the net social amount, the payment date, the classification, the title of the collective agreement, and the layout by risk of the simplified payslip (contributions are grouped by organism). Not covered (docs/paie.md): sick leave, paid leave (paidLeaveAccrual not called), mutuelle and prévoyance, expense allowances and meal vouchers, apprentices, the minimum-wage top-up (minimumWageTopUp not called); monthlyPay and generalReductionMonthly are not called. Beta: the payroll module ships as a beta outside the compliance commitments; payroll obligations stay partial until the user lifts the beta (decided 2026-12-14)."
       },
       "law": [
         "monthlyPay",
@@ -202,7 +202,7 @@
           "components/features/payroll-tax/payroll-tax-page.tsx",
           "lib/deadlines/engine.ts"
         ],
-        "note": "payrollTax2502, payrollTaxRelief, payrollTaxAssociationAbatement and payrollTaxLiability give the lines of the 2502, payrollTaxAnnualReturnDueDate the deadline, and an entry 6311/447 is drafted (tests rules.test.ts, save-payroll-tax.test.ts). Missing: the annual base of each employee is still typed (schemas.ts), not read from the payslips Kledg now computes in lib/payroll; the relevés already paid are not deducted; overseas rates, the exemptions of CGI 231 bis and distinct sectors are not covered; no PDF or export of the 2502."
+        "note": "payrollTax2502, payrollTaxRelief, payrollTaxAssociationAbatement and payrollTaxLiability give the lines of the 2502, payrollTaxAnnualReturnDueDate the deadline, and an entry 6311/447 is drafted (tests rules.test.ts, save-payroll-tax.test.ts). Missing: the annual base of each employee is still typed (schemas.ts), not read from the payslips Kledg now computes in lib/payroll; the relevés already paid are not deducted; overseas rates, the exemptions of CGI 231 bis and distinct sectors are not covered; no PDF or export of the 2502. Beta: the payroll module ships as a beta outside the compliance commitments; payroll obligations stay partial until the user lifts the beta (decided 2026-12-14)."
       },
       "law": [
         "payrollTax2502",
@@ -238,7 +238,7 @@
           "lib/payroll-tax/load-payroll-tax.service.ts",
           "lib/deadlines/engine.ts"
         ],
-        "note": "The frequency (payrollTaxPaymentFrequency) and the dates of the relevés (payrollTaxPaymentDueDate) come from the law package (tests rules.test.ts), once a payroll-tax year is entered. Missing: the amount of each relevé (the page says the month-by-month computation is not covered) and the relevé itself; the payslips of lib/payroll are not read."
+        "note": "The frequency (payrollTaxPaymentFrequency) and the dates of the relevés (payrollTaxPaymentDueDate) come from the law package (tests rules.test.ts), once a payroll-tax year is entered. Missing: the amount of each relevé (the page says the month-by-month computation is not covered) and the relevé itself; the payslips of lib/payroll are not read. Beta: the payroll module ships as a beta outside the compliance commitments; payroll obligations stay partial until the user lifts the beta (decided 2026-12-14)."
       },
       "law": [
         "payrollTaxPaymentFrequency",
@@ -269,7 +269,7 @@
           "lib/payroll/dsn/codes.ts",
           "lib/payroll/dsn/write-dsn.ts"
         ],
-        "note": "trainingContribution, employerThresholds, apprenticeshipTax and fixedTermTrainingContribution are called in compute-payslip.ts and declared in the DSN (CTP 959/971, 992, 987) (tests compute-payslip.test.ts, dsn.test.ts). Missing: each month declares the whole 0,68 % of the apprenticeship tax, while apprenticeshipTax splits it into the monthly 0,59 % and the yearly 0,09 % balance, which is not handled; apprenticeshipSurcharge (CSA) and apprenticeshipTaxMonthlyExemption are not called; the headcount is typed."
+        "note": "trainingContribution, employerThresholds, apprenticeshipTax and fixedTermTrainingContribution are called in compute-payslip.ts and declared in the DSN (CTP 959/971, 992, 987) (tests compute-payslip.test.ts, dsn.test.ts). Missing: each month declares the whole 0,68 % of the apprenticeship tax, while apprenticeshipTax splits it into the monthly 0,59 % and the yearly 0,09 % balance, which is not handled; apprenticeshipSurcharge (CSA) and apprenticeshipTaxMonthlyExemption are not called; the headcount is typed. Beta: the payroll module ships as a beta outside the compliance commitments; payroll obligations stay partial until the user lifts the beta (decided 2026-12-14)."
       },
       "law": [
         "apprenticeshipTax",
@@ -300,7 +300,7 @@
           "lib/payroll/payroll-settings.service.ts",
           "lib/approval/size.ts"
         ],
-        "note": "The payroll settings ask the annual headcount and that of the five previous years, which compute-payslip.ts passes to employerThresholds, fnalContribution and trainingContribution; the approval asks the average headcount for the size category. Missing: Kledg never computes the headcount from the employees and contracts it holds (annualHeadcount, monthlyHeadcountShare, headcountThreshold and headcountThresholds are not called), nor shows the thresholds crossed; no test."
+        "note": "The payroll settings ask the annual headcount and that of the five previous years, which compute-payslip.ts passes to employerThresholds, fnalContribution and trainingContribution; the approval asks the average headcount for the size category. Missing: Kledg never computes the headcount from the employees and contracts it holds (annualHeadcount, monthlyHeadcountShare, headcountThreshold and headcountThresholds are not called), nor shows the thresholds crossed; no test. Beta: the payroll module ships as a beta outside the compliance commitments; payroll obligations stay partial until the user lifts the beta (decided 2026-12-14)."
       },
       "law": [
         "annualHeadcount",
@@ -647,7 +647,7 @@
           "lib/payroll/dsn/codes.ts",
           "docs/paie.md"
         ],
-        "note": "Kledg computes it on the payslip with mobilityPaymentLiability and mobilityPayment from the rate and population the user enters each month; the DSN export does not write it (no code in lib/payroll/dsn/codes.ts) and docs/paie.md says the versement mobilité blocks the export."
+        "note": "Kledg computes it on the payslip with mobilityPaymentLiability and mobilityPayment from the rate and population the user enters each month; the DSN export does not write it (no code in lib/payroll/dsn/codes.ts) and docs/paie.md says the versement mobilité blocks the export. Beta: the payroll module ships as a beta outside the compliance commitments; payroll obligations stay partial until the user lifts the beta (decided 2026-12-14)."
       },
       "law": [
         "mobilityPaymentLiability",
@@ -670,12 +670,12 @@
       "when": null,
       "frequency": "each month, with the DSN",
       "kledg": {
-        "status": "supported",
+        "status": "partial",
         "where": [
           "lib/payroll/compute-payslip.ts",
           "lib/payroll/dsn/codes.ts"
         ],
-        "note": "Computed on each payslip with fnalContribution from the employer's headcount, and written in the DSN (CTP 332 or 236)."
+        "note": "Computed on each payslip with fnalContribution from the employer's headcount, and written in the DSN (CTP 332 or 236). Beta: the payroll module ships as a beta outside the compliance commitments; payroll obligations stay partial until the user lifts the beta (decided 2026-12-14)."
       },
       "law": [
         "fnalContribution"
@@ -725,7 +725,7 @@
           "lib/payroll/compute-payslip.ts",
           "lib/payroll/dsn/codes.ts"
         ],
-        "note": "Kledg calls apprenticeshipTax each month and books its whole rate (taxCents) under CTP 992; the law splits it between the part principale (monthly) and the solde (balanceCents, declaredBalanceCents), which Kledg does not use: no annual solde in the DSN of April."
+        "note": "Kledg calls apprenticeshipTax each month and books its whole rate (taxCents) under CTP 992; the law splits it between the part principale (monthly) and the solde (balanceCents, declaredBalanceCents), which Kledg does not use: no annual solde in the DSN of April. Beta: the payroll module ships as a beta outside the compliance commitments; payroll obligations stay partial until the user lifts the beta (decided 2026-12-14)."
       },
       "law": [
         "apprenticeshipTax"
@@ -769,12 +769,12 @@
       "when": "if it employs staff under fixed-term contracts (CDD), save the exceptions of the article",
       "frequency": "each month, with the DSN",
       "kledg": {
-        "status": "supported",
+        "status": "partial",
         "where": [
           "lib/payroll/compute-payslip.ts",
           "lib/payroll/dsn/codes.ts"
         ],
-        "note": "Computed on the payslip of a fixed-term contract with fixedTermTrainingContribution and written in the DSN (CTP 987)."
+        "note": "Computed on the payslip of a fixed-term contract with fixedTermTrainingContribution and written in the DSN (CTP 987). Beta: the payroll module ships as a beta outside the compliance commitments; payroll obligations stay partial until the user lifts the beta (decided 2026-12-14)."
       },
       "law": [
         "fixedTermTrainingContribution"
@@ -800,7 +800,7 @@
           "lib/payroll/compute-payslip.ts",
           "docs/paie.md"
         ],
-        "note": "Computed on the payslip with executiveDeathCover (with the forfait social); the DSN export does not write the prévoyance blocks 15 and 70 (docs/paie.md), and no insurer contract is recorded."
+        "note": "Computed on the payslip with executiveDeathCover (with the forfait social); the DSN export does not write the prévoyance blocks 15 and 70 (docs/paie.md), and no insurer contract is recorded. Beta: the payroll module ships as a beta outside the compliance commitments; payroll obligations stay partial until the user lifts the beta (decided 2026-12-14)."
       },
       "law": [
         "executiveDeathCover"
@@ -826,7 +826,7 @@
           "lib/payroll/export-payslip.service.tsx",
           "docs/paie.md"
         ],
-        "note": "Kledg keeps the payslips it computes (table payslips) and renders their PDF on demand; a payslip imported from a DSN has no PDF (docs/paie.md), and no retention period is enforced or shown."
+        "note": "Kledg keeps the payslips it computes (table payslips) and renders their PDF on demand; a payslip imported from a DSN has no PDF (docs/paie.md), and no retention period is enforced or shown. Beta: the payroll module ships as a beta outside the compliance commitments; payroll obligations stay partial until the user lifts the beta (decided 2026-12-14)."
       },
       "law": []
     },
