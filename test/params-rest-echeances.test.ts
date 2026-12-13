@@ -9,6 +9,7 @@ import {
   cfeInstalmentPaymentDeadline,
   cfeRollPaymentDeadline,
   corporateTaxReturnDueRules,
+  delayExpiry,
   equityBelowHalfCapitalRules,
   thirdPartyReturnPaperFineRules,
   undeclaredSumsFineRate,
@@ -147,5 +148,15 @@ describe('sireneNumberLengths (C. com. R123-221)', () => {
     expect(applied(sireneNumberLengths({ asOf: '2023-01-01' }))).toMatchObject({ sirenDigits: 9, siretDigitsMin: 14, siretDigitsMax: 14 })
     expect(applied(sireneNumberLengths({ asOf: '2022-12-31' }))).toMatchObject({ siretDigitsMin: 11, siretDigitsMax: 14 })
     expect(sireneNumberLengths({ asOf: '2007-03-26' }).applicable).toBe(false)
+  })
+})
+
+describe('delayExpiry (Code de procédure civile, art. 641)', () => {
+  it('counts months to the same day, else the last day of the month, then days', () => {
+    expect(applied(delayExpiry({ from: '2026-01-31', months: 1 })).expiresOn).toBe('2026-02-28')
+    expect(applied(delayExpiry({ from: '2026-06-30', months: 6 })).expiresOn).toBe('2026-12-30')
+    expect(applied(delayExpiry({ from: '2026-03-01', days: 15 })).expiresOn).toBe('2026-03-16')
+    expect(applied(delayExpiry({ from: '2024-02-29', years: 1 })).expiresOn).toBe('2025-02-28')
+    expect(delayExpiry({ from: '1975-12-31', months: 1 }).applicable).toBe(false)
   })
 })
