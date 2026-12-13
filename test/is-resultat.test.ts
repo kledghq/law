@@ -18,6 +18,8 @@ import {
   partnerInterestLimit,
   partnersTaxation,
   patronageReduction,
+  provisionDeductibility,
+  provisionReversal,
   socialContributionInstalments,
   vehicleDepreciationCap,
 } from '../src/api/is-resultat.js'
@@ -84,8 +86,16 @@ describe('netProfit', () => {
 })
 
 describe('vehicleDepreciationCap', () => {
-  it('has no rule before 2019-01-01', () => {
-    expect(vehicleDepreciationCap({ asOf: '2018-12-31', acquiredOn: '2018-01-01', co2GramsPerKm: 100, wltp: false, acquisitionPriceCents: eur(30_000), depreciationCents: eur(6_000) }).applicable).toBe(false)
+  it('has no rule before 2014-01-01', () => {
+    expect(vehicleDepreciationCap({ asOf: '2013-12-31', acquiredOn: '2013-01-01', co2GramsPerKm: 100, wltp: false, acquisitionPriceCents: eur(30_000), depreciationCents: eur(6_000) }).applicable).toBe(false)
+  })
+  it('caps at 18 300 €, or 9 900 € above 200 g, until 2016', () => {
+    const car = { acquiredOn: '2015-03-01', wltp: false, acquisitionPriceCents: eur(40_000), depreciationCents: eur(8_000) }
+    const r = applied(vehicleDepreciationCap({ asOf: '2016-12-31', ...car, co2GramsPerKm: 10 }))
+    expect(r).toMatchObject({ capCents: eur(18_300), version: 'Cgi39_2016_08_10' })
+    expect(r.sources[0].url).toContain('LEGIARTI000033021566')
+    expect(applied(vehicleDepreciationCap({ asOf: '2014-01-01', ...car, co2GramsPerKm: 201 })).capCents).toBe(eur(9_900))
+    expect(applied(vehicleDepreciationCap({ asOf: '2017-01-01', ...car, co2GramsPerKm: 10, acquiredOn: '2017-01-01' })).capCents).toBe(eur(30_000))
   })
   it('caps at 9 900 € above 140 g for a car bought in 2019', () => {
     const r = applied(vehicleDepreciationCap({ asOf: '2019-12-31', acquiredOn: '2019-03-01', co2GramsPerKm: 145, wltp: true, acquisitionPriceCents: eur(40_000), depreciationCents: eur(8_000) }))
@@ -148,7 +158,54 @@ describe('highestPaidHeadcount', () => {
   it('is 5 up to 200 employees and 10 above', () => {
     expect(applied(highestPaidHeadcount({ asOf: '2026-12-31', employees: 200 })).persons).toBe(5)
     expect(applied(highestPaidHeadcount({ asOf: '2026-12-31', employees: 201 })).persons).toBe(10)
-    expect(highestPaidHeadcount({ asOf: '2018-12-31', employees: 201 }).applicable).toBe(false)
+    expect(applied(highestPaidHeadcount({ asOf: '2014-01-01', employees: 201 })).persons).toBe(10)
+    expect(highestPaidHeadcount({ asOf: '2013-12-31', employees: 201 }).applicable).toBe(false)
+  })
+})
+
+describe('provisionDeductibility', () => {
+  const base = { asOf: '2026-12-31', allowanceCents: eur(10_000) }
+  it('has no rule before 2014-01-01', () => {
+    expect(provisionDeductibility({ ...base, asOf: '2013-12-31', nature: 'probableLossOrCharge' }).applicable).toBe(false)
+  })
+  it('deducts a provision for a probable loss booked in the accounts', () => {
+    const r = applied(provisionDeductibility({ ...base, nature: 'probableLossOrCharge' }))
+    expect(r).toMatchObject({ deductibleCents: eur(10_000), nonDeductibleCents: 0, version: 'Cgi39_2026_02_21' })
+    expect(r.sources[0]).toMatchObject({ label: 'CGI, art. 39, 1, 5°' })
+    expect(r.sources[0].url).toContain('LEGIARTI000053542680')
+    expect(applied(provisionDeductibility({ ...base, asOf: '2014-01-01', nature: 'probableLossOrCharge' })).version).toBe('Cgi39_2014_01_01')
+    expect(applied(provisionDeductibility({ ...base, nature: 'probableLossOrCharge', preciseAndProbable: false })).nonDeductibleCents).toBe(eur(10_000))
+    expect(applied(provisionDeductibility({ ...base, nature: 'probableLossOrCharge', booked: false })).nonDeductibleCents).toBe(eur(10_000))
+  })
+  it('adds back retirement allowances and fines, above 2^31 cents', () => {
+    for (const nature of ['retirement', 'finesAndPenalties', 'economicRedundancy', 'exchangeRiskOnOptedLoans', 'lentPledgedOrRepoSecurities', 'unsoldStockMarketing'] as const) {
+      expect(applied(provisionDeductibility({ asOf: '2027-01-01', nature, allowanceCents: 2 ** 33 }))).toMatchObject({ deductibleCents: 0, nonDeductibleCents: 2 ** 33 })
+    }
+    expect(applied(provisionDeductibility({ ...base, nature: 'finesAndPenalties' })).sources[0].label).toBe('CGI, art. 39, 2')
+  })
+  it('limits a loss on a contract in progress to the excess of its cost over its price', () => {
+    expect(applied(provisionDeductibility({ ...base, nature: 'lossOnContractInProgress', allowanceCents: eur(50_000), workCostCents: eur(130_000), workPriceCents: eur(100_000) }))).toMatchObject({ deductibleCents: eur(30_000), nonDeductibleCents: eur(20_000) })
+  })
+  it('asks for an expert above 7 600 € for a work of art', () => {
+    expect(applied(provisionDeductibility({ ...base, nature: 'artwork', artworkCostCents: eur(7_600) })).deductibleCents).toBe(eur(10_000))
+    expect(applied(provisionDeductibility({ ...base, nature: 'artwork', artworkCostCents: eur(7_600) + 1 })).deductibleCents).toBe(0)
+    expect(applied(provisionDeductibility({ ...base, nature: 'artwork', artworkCostCents: eur(7_600) + 1, expertFinding: true })).deductibleCents).toBe(eur(10_000))
+  })
+  it('adds back investment property impairment up to the latent gains', () => {
+    const set = { realValueCents: eur(30_000_000), correctedCostCents: eur(20_000_000), earlierNonDeductibleCents: eur(4_000_000) }
+    expect(applied(provisionDeductibility({ ...base, nature: 'investmentPropertyImpairment', allowanceCents: eur(25_000_000), ...set }))).toMatchObject({ deductibleCents: eur(19_000_000), nonDeductibleCents: eur(6_000_000) })
+    expect(applied(provisionDeductibility({ ...base, nature: 'realEstateCompanyShares', allowanceCents: eur(5_000_000), ...set })).nonDeductibleCents).toBe(eur(5_000_000))
+  })
+  it('refuses a negative allowance', () => {
+    expect(() => provisionDeductibility({ ...base, nature: 'retirement', allowanceCents: -1 })).toThrow(RangeError)
+  })
+})
+
+describe('provisionReversal', () => {
+  it('does not tax the part already added back, above 2^31 cents', () => {
+    expect(applied(provisionReversal({ asOf: '2026-12-31', reversalCents: 2 ** 33, nonDeductibleCents: 2 ** 32 }))).toMatchObject({ taxableCents: 2 ** 32, nonTaxableCents: 2 ** 32 })
+    expect(applied(provisionReversal({ asOf: '2014-01-01', reversalCents: eur(1_000), nonDeductibleCents: eur(5_000) }))).toMatchObject({ taxableCents: 0, nonTaxableCents: eur(1_000) })
+    expect(provisionReversal({ asOf: '2013-12-31', reversalCents: eur(1_000), nonDeductibleCents: 0 }).applicable).toBe(false)
   })
 })
 

@@ -150,6 +150,16 @@ export function netProfit(input: NetProfitInput): Dated<NetProfit> {
 // Charges plafonnées (CGI art. 39)
 
 const A39_IDS: Record<Version<A39.Texte>, string> = {
+  Cgi39_2014_01_01: '000028434520',
+  Cgi39_2014_12_30: '000030063277',
+  Cgi39_2016_01_01: '000030042913',
+  Cgi39_2016_06_13: '000032702112',
+  Cgi39_2016_08_10: '000033021566',
+  Cgi39_2017_01_01: '000033812873',
+  Cgi39_2017_09_22: '000033843504',
+  Cgi39_2017_12_31: '000036362731',
+  Cgi39_2018_01_01: '000036428195',
+  Cgi39_2018_06_14: '000037062911',
   Cgi39_2019_01_01: '000037988125',
   Cgi39_2019_06_08: '000038687934',
   Cgi39_2019_10_23: '000039261739',
@@ -287,6 +297,122 @@ export function highestPaidHeadcount(input: { asOf: string; employees: number })
   return rule(input.asOf, A39.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, versions('CGI, art. 39, 5', A39_IDS), () => ({
     persons: Number(A39.personnesLesMieuxRemunerees({ dateAppreciationIn: asOf, effectifIn: whole(input.employees, 'employees') }).nombreDePersonnes),
   }))
+}
+
+// Provisions (CGI art. 39, 1, 5° et 2)
+
+/**
+ * What a provision covers, as CGI art. 39, 1, 5° and 2 sort them:
+ * - `probableLossOrCharge`: losses or charges nettement précisées that events in progress make probable (the general case);
+ * - `retirement`: allowances on the retirement or early retirement of staff or corporate officers (never deductible);
+ * - `lossOnContractInProgress`: loss on operations in progress at the closing (deductible up to the excess of their cost over their price);
+ * - `unsoldStockMarketing`: costs not yet incurred to sell products in stock (never deductible);
+ * - `artwork`: impairment of a work of art (above 7 600 € of cost, only when an approved expert finds it);
+ * - `lentPledgedOrRepoSecurities`: impairment of securities lent, under repurchase agreement or pledged, or of the receivable representing them (never deductible);
+ * - `realEstateCompanyShares`: impairment of participations in sociétés à prépondérance immobilière (not deductible up to the latent gains);
+ * - `economicRedundancy`: redundancy payments for economic reasons (never deductible);
+ * - `exchangeRiskOnOptedLoans`: exchange risk on loans under the option of art. 38, 4 (never deductible);
+ * - `investmentPropertyImpairment`: impairment of investment property (not deductible up to the latent gains);
+ * - `finesAndPenalties`: a fine or penalty (art. 39, 2: the charge is not deductible, nor its provision).
+ */
+export type ProvisionNature =
+  | 'probableLossOrCharge'
+  | 'retirement'
+  | 'lossOnContractInProgress'
+  | 'unsoldStockMarketing'
+  | 'artwork'
+  | 'lentPledgedOrRepoSecurities'
+  | 'realEstateCompanyShares'
+  | 'economicRedundancy'
+  | 'exchangeRiskOnOptedLoans'
+  | 'investmentPropertyImpairment'
+  | 'finesAndPenalties'
+
+const PROVISION_NATURES: Record<ProvisionNature, () => A39.NatureProvision> = {
+  probableLossOrCharge: () => A39.NatureProvision.PertesOuChargesProbables(null),
+  retirement: () => A39.NatureProvision.DepartALaRetraite(null),
+  lossOnContractInProgress: () => A39.NatureProvision.PertesSurOperationsEnCours(null),
+  unsoldStockMarketing: () => A39.NatureProvision.CommercialisationDeProduitsEnStock(null),
+  artwork: () => A39.NatureProvision.DepreciationOeuvreDArt(null),
+  lentPledgedOrRepoSecurities: () => A39.NatureProvision.DepreciationTitresPretesEnPensionOuEnGarantie(null),
+  realEstateCompanyShares: () => A39.NatureProvision.DepreciationTitresDeSocietesAPreponderanceImmobiliere(null),
+  economicRedundancy: () => A39.NatureProvision.LicenciementPourMotifEconomique(null),
+  exchangeRiskOnOptedLoans: () => A39.NatureProvision.RisqueDeChangeDesPretsSurOption(null),
+  investmentPropertyImpairment: () => A39.NatureProvision.DepreciationImmeublesDePlacement(null),
+  finesAndPenalties: () => A39.NatureProvision.SanctionsEtPenalites(null),
+}
+
+export interface ProvisionDeductibilityInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  nature: ProvisionNature
+  /** Allowance (dotation) of the exercice. */
+  allowanceCents: number
+  /** The loss or charge is nettement précisée and made probable by events in progress; default true. */
+  preciseAndProbable?: boolean
+  /** The provision is booked in the accounts of the exercice; default true. */
+  booked?: boolean
+  /** `lossOnContractInProgress`: cost of the work done at the closing, and its selling price with the certain contractual revisions. */
+  workCostCents?: number
+  workPriceCents?: number
+  /** `artwork`: acquisition cost, and the impairment found by an expert approved by the courts. */
+  artworkCostCents?: number
+  expertFinding?: boolean
+  /**
+   * `investmentPropertyImpairment`, `realEstateCompanyShares`: the whole set at the closing, its real value, its cost
+   * corrected for deferred gains and losses, and the allowances not admitted in earlier exercices and not yet taken back.
+   */
+  realValueCents?: number
+  correctedCostCents?: number
+  earlierNonDeductibleCents?: number
+}
+
+export interface ProvisionDeductibility {
+  deductibleCents: number
+  /** To add back to the taxable result. */
+  nonDeductibleCents: number
+}
+
+/** Deductible and non-deductible parts of the allowance to a provision (art. 39, 1, 5° and 2). */
+export function provisionDeductibility(input: ProvisionDeductibilityInput): Dated<ProvisionDeductibility> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A39.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, versions(input.nature === 'finesAndPenalties' ? 'CGI, art. 39, 2' : 'CGI, art. 39, 1, 5°', A39_IDS), () => {
+    const r = A39.provisionDeductible({
+      dateAppreciationIn: asOf,
+      natureIn: PROVISION_NATURES[input.nature](),
+      dotationIn: positive(input.allowanceCents, 'allowanceCents'),
+      nettementPreciseeEtProbableIn: input.preciseAndProbable ?? true,
+      constateeDansLesEcrituresIn: input.booked ?? true,
+      coutDeRevientDesTravauxIn: positive(input.workCostCents ?? 0, 'workCostCents'),
+      prixDeVenteDesTravauxIn: positive(input.workPriceCents ?? 0, 'workPriceCents'),
+      coutAcquisitionOeuvreIn: positive(input.artworkCostCents ?? 0, 'artworkCostCents'),
+      constateeParUnExpertIn: input.expertFinding ?? false,
+      valeurReelleEnsembleIn: positive(input.realValueCents ?? 0, 'realValueCents'),
+      prixDeRevientEnsembleIn: positive(input.correctedCostCents ?? 0, 'correctedCostCents'),
+      provisionsNonAdmisesAnterieuresIn: positive(input.earlierNonDeductibleCents ?? 0, 'earlierNonDeductibleCents'),
+    })
+    return { deductibleCents: cents(r.dotationDeductible), nonDeductibleCents: cents(r.dotationNonDeductible) }
+  })
+}
+
+export interface ProvisionReversal {
+  /** Part of the reversal taken into the taxable result. */
+  taxableCents: number
+  /** Part already taxed when the allowance was added back: deducted from the taxable result. */
+  nonTaxableCents: number
+}
+
+/** A reversal (reprise) of a provision: not taxed for the part that was not deductible when allowed (art. 39, 1, 5°). */
+export function provisionReversal(input: { asOf: string; reversalCents: number; nonDeductibleCents: number }): Dated<ProvisionReversal> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A39.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, versions('CGI, art. 39, 1, 5°', A39_IDS), () => {
+    const r = A39.repriseDeProvision({
+      dateAppreciationIn: asOf,
+      repriseIn: positive(input.reversalCents, 'reversalCents'),
+      partNonAdmiseIn: positive(input.nonDeductibleCents, 'nonDeductibleCents'),
+    })
+    return { taxableCents: cents(r.repriseImposable), nonTaxableCents: cents(r.repriseNonImposable) }
+  })
 }
 
 // Amortissement dégressif (CGI art. 39 A, 1)
