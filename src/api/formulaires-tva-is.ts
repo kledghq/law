@@ -6,7 +6,7 @@
  */
 
 import * as R from '@kledg/catala-runtime'
-import { cents, money, type LawSource } from './common.js'
+import { art, cents, day, money, type LawSource } from './common.js'
 import type { ForMillesime } from './formulaires.js'
 import * as Arrondis from '../generated/Ca3_2026_arrondis.js'
 import * as Ca3A from '../generated/Ca3_2026_cadre_a.js'
@@ -22,10 +22,12 @@ import * as Solde2572 from '../generated/Solde2572_2026_releve.js'
 import * as Acompte2571 from '../generated/Acompte2571_2026_releve.js'
 import * as Cvae1330 from '../generated/Cvae1330_2026_declaration.js'
 import * as Cvae1329ac from '../generated/Cvae1329ac_2026_releve.js'
+import * as Cvae1329ac2025 from '../generated/Cvae1329ac_2025_releve.js'
 import * as Cvae1329def from '../generated/Cvae1329def_2025_declaration.js'
 import * as Cfe1447c from '../generated/Cfe1447c_2026_declaration.js'
 import * as Cfe1447m from '../generated/Cfe1447m_2026_declaration.js'
 import * as Ts2502 from '../generated/Ts2502_2026_declaration.js'
+import * as Rad2039 from '../generated/Rad2039_2027_declaration.js'
 
 const PDF = 'https://www.impots.gouv.fr/sites/default/files/formulaires/'
 const src = (label: string, path: string): LawSource => ({ label, url: `${PDF}${path}` })
@@ -70,6 +72,11 @@ const SOURCES = {
     ],
   },
   cvae1329ac: {
+    2025: [
+      src('Formulaire 1329-AC-SD (cerfa n° 14044*16), CVAE 2025', '1329-ac-sd/2025/1329-ac-sd_5113.pdf'),
+      src('Notice 1329-AC-NOT (n° 51533#15)', '1329-ac-sd/2025/1329-ac-sd_5114.pdf'),
+      art('Loi n° 2025-127 du 14 février 2025 de finances pour 2025, art. 62, V (contribution complémentaire)', 'LEGIARTI000051173263'),
+    ],
     2026: [
       src('Formulaire 1329-AC-SD (cerfa n° 14044*17)', '1329-ac-sd/2026/1329-ac-sd_5491.pdf'),
       src('Notice 1329-AC-NOT-SD (n° 51533#16)', '1329-ac-sd/2026/1329-ac-sd_5492.pdf'),
@@ -91,6 +98,14 @@ const SOURCES = {
     2026: [
       src('Formulaire 1447-M-SD (cerfa n° 14031*16)', '1447-m-sd/2026/1447-m-sd_5427.pdf'),
       src('Notice 1447-M-NOT-SD (n° 51410#16)', '1447-m-sd/2026/1447-m-sd_5439.pdf'),
+    ],
+  },
+  rad2039: {
+    2027: [
+      src('Formulaire 2039-SD (cerfa n° 14471*16), millésime 2027', '2039-sd/2027/2039-sd_5623.pdf'),
+      src('Notice 2039-NOT-SD (n° 51546#16)', '2039-sd/2027/2039-sd_5624.pdf'),
+      art('CGI, art. 220 quinquies', 'LEGIARTI000053560738'),
+      art('CGI, ann. III, art. 46 quater-0 W', 'LEGIARTI000055125024'),
     ],
   },
   ts2502: {
@@ -801,6 +816,8 @@ export interface CvaeInstalment1329AcInput extends CvaeBaseInput {
   /** J and K: adjustment of the first instalment. */
   increaseCents?: number
   decreaseCents?: number
+  /** Period of the instalment (box « PÉRIODE DE L'ACOMPTE »); only the 2025 form uses it: box O is due in September. */
+  period?: 'june' | 'september'
 }
 
 export interface CvaeInstalment1329Ac {
@@ -813,17 +830,23 @@ export interface CvaeInstalment1329Ac {
   boxI: number
   boxL: number
   boxM: number
+  /** 2025 only: one-off instalment of the complementary contribution, L x 2 x 47,4 %, in September; 0 otherwise. */
+  boxO: number
   boxP: number
-  /** The instalment does not exceed 750 €: no payment. */
+  /** The total to pay (box P) does not exceed 750 €: no payment (printed on the 2025 and 2026 forms). */
   exempt: boolean
   line19: number
 }
 
-/** Relevé d'acompte 1329-AC-SD: rate of the 2026 scale, capped added value, instalment, additional tax (9,23 %), total. */
+/**
+ * Relevé d'acompte 1329-AC-SD. 2026: 2026 scale (up to 0,28 %), 188 € relief, additional tax 9,23 %.
+ * 2025: 2025 scale (up to 0,19 %), 125 € relief, additional tax 13,84 %, and in September the one-off
+ * instalment of the complementary contribution (box O, L x 2 x 47,4 %; loi n° 2025-127, art. 62, V).
+ */
 export function cvaeInstalment1329Ac(input: CvaeInstalment1329AcInput): ForMillesime<CvaeInstalment1329Ac> {
   const sources = sourcesOf('cvae1329ac', input.millesime)
   if (!sources) return { available: false, millesime: input.millesime }
-  const r = Cvae1329ac.releveDAcompte({
+  const common = {
     chiffreDAffairesA1In: money(input.turnoverCents, 'turnoverCents'),
     periodeDifferenteDeDouzeMoisIn: input.actualTurnoverCents !== undefined,
     chiffreDAffairesReelA2In: m0(input.actualTurnoverCents, 'actualTurnoverCents'),
@@ -836,7 +859,11 @@ export function cvaeInstalment1329Ac(input: CvaeInstalment1329AcInput): ForMille
     augmentationIn: m0(input.increaseCents, 'increaseCents'),
     diminutionIn: m0(input.decreaseCents, 'decreaseCents'),
     caseM0In: input.exemptFromAdditionalTax ?? false,
-  })
+  }
+  const r =
+    input.millesime === 2025
+      ? Cvae1329ac2025.releveDAcompte({ ...common, acompteDeSeptembreIn: input.period === 'september' })
+      : { ...Cvae1329ac.releveDAcompte(common), cadreO: 0n }
   return {
     available: true,
     millesime: input.millesime,
@@ -849,6 +876,7 @@ export function cvaeInstalment1329Ac(input: CvaeInstalment1329AcInput): ForMille
     boxI: euros(r.cadreI),
     boxL: euros(r.cadreL),
     boxM: euros(r.cadreM),
+    boxO: euros(r.cadreO),
     boxP: euros(r.cadreP),
     exempt: r.dispenseDePaiement,
     line19: euros(r.ligne19),
@@ -933,6 +961,128 @@ export function cvaeLiquidation1329Def(input: CvaeLiquidation1329DefInput): ForM
     boxO: euros(r.cadreO),
     line27: euros(r.ligne27),
     line28: euros(r.ligne28),
+  }
+}
+
+// --- IS: 2039-SD, report en arrière des déficits ----------------------------
+
+/** Lines 2 to 5 and 8 of one column (rate) of the 2039-SD, in cents. */
+export interface Form2039ColumnInput {
+  /** Line 2: profit of N-1 taxed at the rate of the column. */
+  profitCents?: number
+  /** Line 3: distributions made out of that profit. */
+  distributionsCents?: number
+  /** Line 4: IS paid with tax credits on investment income, share of the column. */
+  investmentIncomeCreditsCents?: number
+  /** Line 5: IS paid with other credits or reductions, share of the column. */
+  otherCreditsCents?: number
+  /** Line 8: RES credit (CGI art. 220 quater, 220 quater A), share of the column. */
+  resCreditCents?: number
+}
+
+export interface Form2039Input {
+  millesime: number
+  /** Closing day of the exercice of the deficit (yyyy-mm-dd): the date CGI art. 220 quinquies is read at. */
+  closingDate: string
+  /** Column 25 % (normal rate) and column 15 % (reduced rate of art. 219, I, b). */
+  normal: Form2039ColumnInput
+  reduced?: Form2039ColumnInput
+  /** Line 16: deficit of the exercice, as a positive amount. */
+  deficitCents: number
+  /** Amount the option is exercised on; defaults to the whole deficit. */
+  optionCents?: number
+  /** Exercice of a sale or total cessation, merger or similar operation, or liquidation judgment (art. 220 quinquies, II). */
+  optionExcluded?: boolean
+  /** Line 20: RES credit obtained for exercice N. */
+  resCreditYearNCents?: number
+}
+
+/** Lines 6 to 13 and 14 of one column, in euros. */
+export interface Form2039Column {
+  line6: number
+  line7: number
+  line9: number
+  line10: number
+  /** Excluded profit: lines 3 + 7 + 10. */
+  line11: number
+  /** Profit the deficit may be set against: line 2 - line 11. */
+  line12: number
+  /** Part of the deficit carried back to this column (25 % first). */
+  line13: number
+  /** Claim: line 13 x the rate of the column. */
+  line14: number
+}
+
+export interface Form2039 {
+  normal: Form2039Column
+  reduced: Form2039Column
+  /** Deficit carried back (CGI art. 220 quinquies, module Cgi_220_quinquies). */
+  line15: number
+  line16: number
+  line17: number
+  /** Deficit carried forward: line 16 - line 17. */
+  line18: number
+  /** Claim on the State: total of lines 14. */
+  line19: number
+  line20: number
+}
+
+/**
+ * Déclaration 2039-SD (millésime 2027): profit of N-1 the deficit may be set against, per rate (25 % and 15 %),
+ * the deficit carried back as CGI art. 220 quinquies limits it, the claim and the deficit carried forward.
+ * The deficit is set against the 25 % profit first. Amounts in whole euros.
+ */
+export function form2039(input: Form2039Input): ForMillesime<Form2039> {
+  const sources = sourcesOf('rad2039', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const col = (c: Form2039ColumnInput | undefined, name: string) => ({
+    benefice: m0(c?.profitCents, `${name}.profitCents`),
+    distributions: m0(c?.distributionsCents, `${name}.distributionsCents`),
+    revenus: m0(c?.investmentIncomeCreditsCents, `${name}.investmentIncomeCreditsCents`),
+    autres: m0(c?.otherCreditsCents, `${name}.otherCreditsCents`),
+    res: m0(c?.resCreditCents, `${name}.resCreditCents`),
+  })
+  const n = col(input.normal, 'normal')
+  const red = col(input.reduced, 'reduced')
+  const r = Rad2039.declaration({
+    dateClotureIn: day(input.closingDate),
+    beneficeNormalIn: n.benefice,
+    distributionsNormalIn: n.distributions,
+    creditsRevenusMobiliersNormalIn: n.revenus,
+    autresCreditsNormalIn: n.autres,
+    creditResNormalIn: n.res,
+    beneficeReduitIn: red.benefice,
+    distributionsReduitIn: red.distributions,
+    creditsRevenusMobiliersReduitIn: red.revenus,
+    autresCreditsReduitIn: red.autres,
+    creditResReduitIn: red.res,
+    deficitIn: money(input.deficitCents, 'deficitCents'),
+    montantOptionIn: money(input.optionCents ?? input.deficitCents, 'optionCents'),
+    optionExclueIn: input.optionExcluded ?? false,
+    creditResExerciceNIn: m0(input.resCreditYearNCents, 'resCreditYearNCents'),
+  })
+  const column = (c: Rad2039.Colonne, l13: R.Money, l14: R.Money): Form2039Column => ({
+    line6: euros(c.ligne6),
+    line7: euros(c.ligne7),
+    line9: euros(c.ligne9),
+    line10: euros(c.ligne10),
+    line11: euros(c.ligne11),
+    line12: euros(c.ligne12),
+    line13: euros(l13),
+    line14: euros(l14),
+  })
+  return {
+    available: true,
+    millesime: input.millesime,
+    sources,
+    normal: column(r.normal, r.ligne13Normal, r.ligne14Normal),
+    reduced: column(r.reduit, r.ligne13Reduit, r.ligne14Reduit),
+    line15: euros(r.ligne15),
+    line16: euros(r.ligne16),
+    line17: euros(r.ligne17),
+    line18: euros(r.ligne18),
+    line19: euros(r.ligne19),
+    line20: euros(r.ligne20),
   }
 }
 

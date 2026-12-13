@@ -9,6 +9,7 @@ import {
   cvaeInstalment1329Ac,
   cvaeLiquidation1329Def,
   cvaeReference1330,
+  form2039,
   isBalance2572,
   isInstalment2571,
   payrollTax2502,
@@ -196,7 +197,25 @@ describe('CVAE forms', () => {
       cvaeInstalment1329Ac({ millesime: 2026, turnoverCents: 1_000_000 * E, actualTurnoverCents: 750_000 * E, groupTurnoverCents: 8_000_000 * E, addedValueCents: 500_000 * E, exemptionsCents: 31 * E, increaseCents: 1_000 * E, exemptFromAdditionalTax: true }),
     )
     expect(group).toMatchObject({ boxB: 0.21, boxD: 600_000, boxE: 1_050, boxF: 431, boxI: 400, boxL: 1_400, boxM: 0, line19: 1_400 })
-    expect(cvaeInstalment1329Ac({ millesime: 2025, turnoverCents: 0, addedValueCents: 0 }).available).toBe(false)
+    expect(group.boxO).toBe(0)
+    expect(cvaeInstalment1329Ac({ millesime: 2024, turnoverCents: 0, addedValueCents: 0 }).available).toBe(false)
+  })
+
+  it('computes the 2025 instalments, with the complementary contribution in September', () => {
+    const base = { millesime: 2025, turnoverCents: 20_000_000_000 * E, addedValueCents: 16_000_000_000 * E }
+    const september = held(cvaeInstalment1329Ac({ ...base, period: 'september' }))
+    expect(september).toMatchObject({ boxB: 0.19, boxD: 17_000_000_000, boxE: 30_400_000, boxF: 15_200_000, boxL: 15_200_000, boxM: 2_103_680, boxO: 14_409_600, boxP: 31_713_280, line19: 31_713_280 })
+    expect(september.sources.map((s) => s.url).join(' ')).toContain('1329-ac-sd_5113.pdf')
+    // June: no complementary contribution (also the default period).
+    expect(held(cvaeInstalment1329Ac({ ...base, period: 'june' }))).toMatchObject({ boxO: 0, boxP: 17_303_680 })
+    expect(held(cvaeInstalment1329Ac(base)).boxO).toBe(0)
+    // 125 € relief: F = (608 - 125) x 50 % = 241,50, rounded to 242; O = 229; P = 504 <= 750 €, no payment.
+    const small = held(cvaeInstalment1329Ac({ millesime: 2025, period: 'september', turnoverCents: 1_900_000 * E, addedValueCents: 1_700_000 * E }))
+    expect(small).toMatchObject({ boxB: 0.04, boxE: 608, boxF: 242, boxM: 33, boxO: 229, boxP: 504, exempt: true, line19: 0 })
+    // 750 € dispense at the edge.
+    const edge = { millesime: 2025, turnoverCents: 5_000_000 * E, exemptFromAdditionalTax: true }
+    expect(held(cvaeInstalment1329Ac({ ...edge, addedValueCents: 1_500_000 * E }))).toMatchObject({ boxP: 750, exempt: true, line19: 0 })
+    expect(held(cvaeInstalment1329Ac({ ...edge, addedValueCents: 1_502_000 * E }))).toMatchObject({ boxP: 751, exempt: false, line19: 751 })
   })
 
   it('liquidates the 2025 CVAE', () => {
@@ -209,6 +228,48 @@ describe('CVAE forms', () => {
     expect(held(cvaeLiquidation1329Def({ millesime: 2025, turnoverCents: 1_500_000 * E, addedValueCents: 626_000 * E, cvaeInstalmentsCents: 40 * E }))).toMatchObject({ boxF: 63, boxI1: 0, line27: 0, line28: 40 })
     expect(held(cvaeLiquidation1329Def({ millesime: 2025, turnoverCents: 1_500_000 * E, addedValueCents: 630_000 * E }))).toMatchObject({ boxI1: 64, boxJ1: 9, boxL1: 30, line27: 103 })
     expect(cvaeLiquidation1329Def({ millesime: 2026, turnoverCents: 0, addedValueCents: 0 }).available).toBe(false)
+  })
+})
+
+describe('form2039', () => {
+  it('holds the 2027 millésime only', () => {
+    expect(form2039({ millesime: 2026, closingDate: '2026-12-31', normal: {}, deficitCents: 0 })).toEqual({ available: false, millesime: 2026 })
+    const r = held(form2039({ millesime: 2027, closingDate: '2026-12-31', normal: { profitCents: 600_000 * E, distributionsCents: 100_000 * E }, reduced: { profitCents: 42_500 * E }, deficitCents: 300_000 * E }))
+    expect(r.sources[0].url).toContain('2039-sd_5623.pdf')
+    expect(r.normal).toMatchObject({ line11: 100_000, line12: 500_000, line13: 300_000, line14: 75_000 })
+    expect(r).toMatchObject({ line15: 300_000, line17: 300_000, line18: 0, line19: 75_000 })
+  })
+
+  it('sets the deficit against the 25 % profit first, then the 15 % profit', () => {
+    const r = held(form2039({ millesime: 2027, closingDate: '2026-12-31', normal: { profitCents: 900_000 * E }, reduced: { profitCents: 42_500 * E }, deficitCents: 2_500_000 * E }))
+    expect(r.normal).toMatchObject({ line13: 900_000, line14: 225_000 })
+    expect(r.reduced).toMatchObject({ line12: 42_500, line13: 42_500, line14: 6_375 })
+    expect(r).toMatchObject({ line15: 942_500, line18: 1_557_500, line19: 231_375 })
+  })
+
+  it('excludes the profit taxed with credits (lines 6 to 11)', () => {
+    const r = held(
+      form2039({
+        millesime: 2027,
+        closingDate: '2026-12-31',
+        normal: { profitCents: 400_000 * E, distributionsCents: 100_000 * E, investmentIncomeCreditsCents: 2_500 * E, otherCreditsCents: 2_500 * E, resCreditCents: 1_000 * E },
+        deficitCents: 500_000 * E,
+        resCreditYearNCents: 4_000 * E,
+      }),
+    )
+    expect(r.normal).toMatchObject({ line6: 20_000, line7: 15_000, line9: 4_000, line10: 2_850, line11: 117_850, line12: 282_150, line14: 70_538 })
+    expect(r).toMatchObject({ line15: 282_150, line18: 217_850, line19: 70_538, line20: 4_000 })
+  })
+
+  it('caps at 1 000 000 €, above 2^31 cents, and follows the option and its exclusion', () => {
+    const big = { millesime: 2027, closingDate: '2026-12-31', normal: { profitCents: 30_000_000 * E }, deficitCents: 50_000_000 * E }
+    expect(50_000_000 * E).toBeGreaterThan(TWO_POW_31)
+    expect(held(form2039(big))).toMatchObject({ line15: 1_000_000, line18: 49_000_000, line19: 250_000 })
+    expect(held(form2039({ ...big, optionCents: 400_000 * E }))).toMatchObject({ line15: 400_000, line18: 49_600_000, line19: 100_000 })
+    expect(held(form2039({ ...big, optionExcluded: true }))).toMatchObject({ line15: 0, line18: 50_000_000, line19: 0 })
+    // CGI art. 220 quinquies is held from 2023: a deficit closed before carries nothing back.
+    expect(held(form2039({ ...big, closingDate: '2022-12-31' }))).toMatchObject({ line15: 0, line19: 0 })
+    expect(held(form2039({ ...big, closingDate: '2023-01-01' })).line15).toBe(1_000_000)
   })
 })
 
