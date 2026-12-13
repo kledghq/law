@@ -75,7 +75,19 @@ déclaration champ d'application DéclarationAnnuelle:
   entrée événement contenu Événement
   interne quinze_janvier contenu date
   interne délai contenu date
+  interne paramètres contenu ParamètresDéclarationAnnuelle
   résultat date_limite contenu date
+
+# Délais du 3 et du 4 (0 sans règle) ; DéclarationAnnuelle les lit ici.
+déclaration champ d'application ParamètresDéclarationAnnuelle:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # 3 : jour de janvier de l'année suivante.
+  résultat jour_janvier contenu entier
+  # 4, b : jours après la cession ou la cessation.
+  résultat jours_cession contenu entier
+  # 4, c : mois après le décès.
+  résultat mois_décès contenu entier
 
 # Doctrine : BOI-TPS-TS-40, § 50 (remarque) et § 280.
 déclaration champ d'application ToléranceDéclarationAnnuelle:
@@ -226,19 +238,37 @@ champ d'application DateLimiteVersement:
 champ d'application DéclarationAnnuelle:
   # 3 : au plus tard le 15 janvier de l'année qui suit celle au titre de
   # laquelle la taxe est due.
+  définition paramètres égal à
+    résultat de ParamètresDéclarationAnnuelle avec
+      { -- date_appréciation: date_appréciation }
   définition quinze_janvier égal à
-    Date.depuis_année_mois_jour de (année_taxe + 1), 1, 15
+    Date.depuis_année_mois_jour de (année_taxe + 1), 1, paramètres.jour_janvier
   définition délai égal à
     selon événement sous forme
     -- Aucun: quinze_janvier
     # 4, b : dans les soixante jours.
-    -- CessionOuCessation contenu jour_événement: jour_événement + 60 jour
+    -- CessionOuCessation contenu jour_événement:
+      jour_événement + (1 jour * paramètres.jours_cession)
     # 4, c : dans les six mois du décès.
     -- Décès contenu jour_décès:
-      Date.ajout_arrondi_inférieur de jour_décès, 6 mois
+      Date.ajout_arrondi_inférieur de jour_décès,
+        (1 mois * paramètres.mois_décès)
   # 4, b et c : « et au plus tard le 15 janvier de l'année suivante ».
   définition date_limite égal à
     si délai < quinze_janvier alors délai sinon quinze_janvier
+
+champ d'application ParamètresDéclarationAnnuelle:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « au plus tard le 15 janvier », « dans les soixante jours », « dans les
+  # six mois du décès ».
+  définition jour_janvier égal à
+    si texte sous forme AucunTexte alors 0 sinon 15
+  définition jours_cession égal à
+    si texte sous forme AucunTexte alors 0 sinon 60
+  définition mois_décès égal à
+    si texte sous forme AucunTexte alors 0 sinon 6
 
 champ d'application RelevéDeVersement:
   définition texte égal à
@@ -554,4 +584,21 @@ champ d'application TestRelevés:
     -- fin_période: |2012-11-30| -- événement: Aucun }
   assertion non avant.applicable
   assertion non avant.relevé_selon_le_texte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètresDéclaration:
+  résultat r contenu ParamètresDéclarationAnnuelle
+  résultat avant contenu ParamètresDéclarationAnnuelle
+
+champ d'application TestParamètresDéclaration:
+  définition r égal à résultat de ParamètresDéclarationAnnuelle avec
+    { -- date_appréciation: |2013-01-01| }
+  définition avant égal à résultat de ParamètresDéclarationAnnuelle avec
+    { -- date_appréciation: |2012-12-31| }
+  assertion r.jour_janvier = 15
+  assertion r.jours_cession = 60
+  assertion r.mois_décès = 6
+  assertion avant.jours_cession = 0
 ```
