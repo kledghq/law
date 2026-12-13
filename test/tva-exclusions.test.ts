@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { vatDeductionExclusion, type Applicable, type Dated } from '../src/index.js'
+import { vatDeductionExclusion, vatExemption, type Applicable, type Dated } from '../src/index.js'
 
 function applied<T>(r: Dated<T>): Applicable & T {
   if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
@@ -30,5 +30,37 @@ describe('vatDeductionExclusion', () => {
 
   it('has no rule before 2023', () => {
     expect(vatDeductionExclusion({ asOf: '2022-12-31', expense: { kind: 'passenger_transport' } }).applicable).toBe(false)
+  })
+})
+
+describe('vatExemption', () => {
+  it('exempts bank fees, not debt collection, under the CGI then the CIBS', () => {
+    expect(applied(vatExemption({ asOf: '2026-06-30', operation: { kind: 'money_transfer' } }))).toMatchObject({ exempt: true, provision: 'article 261 C, 1°, c du CGI', invoiceMention: 'Exonération de TVA, article 261 C, 1°, c du CGI' })
+    expect(applied(vatExemption({ asOf: '2026-06-30', operation: { kind: 'money_transfer', debtCollection: true } })).exempt).toBe(false)
+    expect(applied(vatExemption({ asOf: '2027-01-01', operation: { kind: 'money_transfer' } }))).toMatchObject({ exempt: true, provision: 'article L. 213-140 du CIBS' })
+  })
+
+  it('exempts insurance and credit', () => {
+    expect(applied(vatExemption({ asOf: '2026-12-31', operation: { kind: 'insurance' } })).provision).toBe('article 261 C, 2° du CGI')
+    expect(applied(vatExemption({ asOf: '2027-06-30', operation: { kind: 'insurance_intermediation' } })).provision).toBe('article L. 213-129, 2° du CIBS')
+    expect(applied(vatExemption({ asOf: '2027-06-30', operation: { kind: 'credit_management', byLender: false } })).exempt).toBe(false)
+  })
+
+  it('exempts training by a certified body and the universal postal service', () => {
+    expect(applied(vatExemption({ asOf: '2026-06-30', operation: { kind: 'vocational_training', certifiedPrivateBody: true } }))).toMatchObject({ exempt: true, invoiceMention: 'Exonération de TVA, article 261, 4, 4° a du CGI' })
+    expect(applied(vatExemption({ asOf: '2026-06-30', operation: { kind: 'vocational_training' } })).exempt).toBe(false)
+    expect(applied(vatExemption({ asOf: '2027-01-01', operation: { kind: 'vocational_training', certifiedPrivateBody: true } })).provision).toBe('article L. 213-93 du CIBS')
+    expect(applied(vatExemption({ asOf: '2026-06-30', operation: { kind: 'universal_postal_service', byUniversalProvider: true } })).provision).toBe('article 261, 4, 11° du CGI')
+    expect(applied(vatExemption({ asOf: '2027-06-30', operation: { kind: 'universal_postal_service', byUniversalProvider: false } })).exempt).toBe(false)
+  })
+
+  it('exempts bare rentals, parking excepted, with the option for premises', () => {
+    expect(applied(vatExemption({ asOf: '2026-06-30', operation: { kind: 'bare_rental' } }))).toMatchObject({ exempt: true, optionPossible: true, provision: 'article 261 D, 2° du CGI' })
+    expect(applied(vatExemption({ asOf: '2026-06-30', operation: { kind: 'bare_rental', parking: true } })).exempt).toBe(false)
+    expect(applied(vatExemption({ asOf: '2027-06-30', operation: { kind: 'bare_rental', land: true } }))).toMatchObject({ exempt: true, optionPossible: false })
+  })
+
+  it('has no rule before the texts held', () => {
+    expect(vatExemption({ asOf: '2019-12-31', operation: { kind: 'insurance' } }).applicable).toBe(false)
   })
 })

@@ -14,8 +14,14 @@ locaux, fourniture de linge de maison, réception de la clientèle (b). Depuis
 le 31 décembre 2023, elle est taxée dans le secteur hôtelier ou assimilé
 quand elle est offerte pour trente nuitées au plus avec au moins trois de ces
 prestations (b), et, dans les autres secteurs, pour un logement à usage
-résidentiel assorti d'au moins trois de ces prestations (b bis). Ne sont pas
-écrits : les autres exonérations (1° à 3°), les hôtels et résidences de
+résidentiel assorti d'au moins trois de ces prestations (b bis). Le champ LocationNue dit si la location d'un terrain non aménagé ou
+d'un local nu est exonérée (2°) : pas pour les emplacements de stationnement
+des véhicules, ni quand la location est pour le bailleur un moyen de
+poursuivre l'exploitation d'un actif commercial ou d'accroître ses
+débouchés, ou quand il participe aux résultats du locataire ; le 2° est le
+même dans les trois rédactions. L'option de l'article 260, 2° (non écrit
+ici) permet au bailleur de soumettre la location à la taxe. Ne sont pas
+écrits : les autres exonérations (1°, 1° bis, 3°), les hôtels et résidences de
 tourisme classés du a (abrogé fin 2023), les locations à l'exploitant (c) et
 les villages résidentiels de tourisme (d, jusqu'en 2017). À compter du
 1er janvier 2027, la règle est aux articles L231-21 à L231-24 du code des
@@ -32,6 +38,18 @@ déclaration énumération Texte:
 déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
+
+déclaration champ d'application LocationNue:
+  entrée date_appréciation contenu date
+  # Emplacement pour le stationnement des véhicules.
+  entrée stationnement contenu booléen
+  # Moyen pour le bailleur de poursuivre l'exploitation d'un actif
+  # commercial ou d'accroître ses débouchés.
+  entrée poursuite_d_exploitation contenu booléen
+  entrée bailleur_participe_aux_résultats contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exonérée contenu booléen
 
 déclaration champ d'application LocationMeublée:
   entrée date_appréciation contenu date
@@ -279,6 +297,23 @@ champ d'application LocationMeublée:
   conséquence égal à vrai
 ```
 
+### Locations nues (2°)
+
+Commun aux trois rédactions tenues.
+
+```catala
+champ d'application LocationNue:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « à l'exception des emplacements pour le stationnement des véhicules ;
+  # toutefois, ces dispositions ne sont pas applicables lorsque [...] »
+  définition exonérée égal à
+    applicable et non stationnement et non poursuite_d_exploitation
+    et non bailleur_participe_aux_résultats
+```
+
 ### Tests
 
 ```catala
@@ -372,4 +407,29 @@ champ d'application TestLocations:
   assertion hôtel_long_2024.exonérée
   assertion résidence_2026.soumise_à_la_taxe
   assertion deux_prestations.exonérée
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLocationNue:
+  résultat bureaux contenu LocationNue
+  résultat parking contenu LocationNue
+  résultat en_2027 contenu LocationNue
+
+champ d'application TestLocationNue:
+  définition bureaux égal à résultat de LocationNue avec {
+    -- date_appréciation: |2026-12-31|
+    -- stationnement: faux -- poursuite_d_exploitation: faux
+    -- bailleur_participe_aux_résultats: faux }
+  définition parking égal à résultat de LocationNue avec {
+    -- date_appréciation: |2026-12-31|
+    -- stationnement: vrai -- poursuite_d_exploitation: faux
+    -- bailleur_participe_aux_résultats: faux }
+  définition en_2027 égal à résultat de LocationNue avec {
+    -- date_appréciation: |2027-01-01|
+    -- stationnement: faux -- poursuite_d_exploitation: faux
+    -- bailleur_participe_aux_résultats: faux }
+  assertion bureaux.exonérée
+  assertion non parking.exonérée
+  assertion non en_2027.applicable
 ```

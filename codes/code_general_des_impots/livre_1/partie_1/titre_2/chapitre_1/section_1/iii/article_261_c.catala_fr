@@ -1,0 +1,203 @@
+> Module Cgi_261_c
+
+## Code général des impôts, article 261 C
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section I : Champ d'application ; III : Opérations exonérées_
+
+**Opérations bancaires, financières et d'assurance exonérées (1° et 2°).**
+Le champ Exonération dit si une opération est exonérée et à quel titre
+(1°, a à g ; 2° ; 3°), selon sa nature (énumération OpérationExonérable) et
+les exclusions du texte : recouvrement de créances (c), monnaies et billets
+de collection (d), garde et gestion de titres, titres représentatifs de
+marchandises ou donnant la jouissance d'un immeuble (e), or à usage
+industriel ou opérateur dont ce n'est pas l'activité (g). Le 1°, f (gestion
+d'OPC) et les conditions de qualité des opérateurs du g sont des entrées. La
+rédaction tenue court du 1er janvier 2020 au 31 décembre 2026 ; à compter du
+1er janvier 2027, les articles L. 213-129 à L. 213-145 du code des
+impositions sur les biens et services (modules Cibs_l213_129, Cibs_l213_137,
+Cibs_l213_140) prennent le relais.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi261c_2020_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération OpérationExonérable:
+  -- AutreOpération
+  # 1°, a : octroi et négociation de crédits, gestion par le prêteur.
+  -- Crédit
+  # 1°, b : engagements, cautionnements, sûretés et garanties.
+  -- Garantie
+  # 1°, c : dépôts, comptes courants, paiements, virements, créances,
+  # chèques ; vrai pour le recouvrement de créances.
+  -- DépôtsEtPaiements contenu booléen
+  # 1°, d : devises, billets et monnaies ; vrai pour ceux de collection.
+  -- Devises contenu booléen
+  # 1°, e : titres ; vrai pour la garde et la gestion ou les titres exclus.
+  -- Titres contenu booléen
+  # 1°, f : gestion d'un organisme de placement collectif de la liste.
+  -- GestionOPC
+  # 1°, g : or ; vrai pour l'or à usage industriel ou un opérateur non visé.
+  -- Or contenu booléen
+  # 2° : assurance, réassurance, prestations des courtiers et intermédiaires.
+  -- Assurance
+  # 3° : timbres fiscaux et timbres-poste à leur valeur officielle.
+  -- Timbres
+
+déclaration champ d'application Exonération:
+  # Date de l'opération (fait générateur).
+  entrée date_appréciation contenu date
+  entrée opération contenu OpérationExonérable
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exonérée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Cgi261c_2020_01_01
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2020-01-01 au 2027-01-01 | LEGIARTI000041467574
+
+Sont exonérées de la taxe sur la valeur ajoutée :
+
+1° Les opérations bancaires et financières suivantes :
+
+a.L'octroi et la négociation de crédits, la gestion de crédits effectuée par
+celui qui les a octroyés, les prêts de titres effectués dans les conditions
+prévues aux articles L. 211-22 à L. 211-26 du code monétaire et financier et
+les pensions réalisées dans les conditions prévues par les articles L. 211-27
+à L. 211-34 du même code ;
+
+b. La négociation et la prise en charge d'engagements, de cautionnements et
+d'autres sûretés et garanties ainsi que la gestion de garanties de crédits
+effectuée par celui qui a octroyé les crédits ;
+
+c. Les opérations, y compris la négociation, concernant les dépôts de fonds,
+comptes courants, paiements, virements, créances, chèques et autres effets de
+commerce, à l'exception du recouvrement de créances ;
+
+d. Les opérations, y compris la négociation, portant sur les devises, les
+billets de banque et les monnaies qui sont des moyens de paiement légaux à
+l'exception des monnaies et billets de collection ;
+
+e. Les opérations, autres que celles de garde et de gestion portant sur les
+actions, les parts de sociétés ou d'associations, les obligations et les
+autres titres, à l'exclusion des titres représentatifs de marchandises et des
+parts d'intérêt dont la possession assure en droit ou en fait l'attribution en
+propriété ou en jouissance d'un bien immeuble ou d'une fraction d'un bien
+immeuble ;
+
+f. La gestion des organismes de placement collectif en valeurs mobilières
+mentionnés au paragraphe 2 de l'article 1er de la directive 2009/65/ CE du
+Parlement européen et du Conseil du 13 juillet 2009 portant coordination des
+dispositions législatives, réglementaires et administratives concernant
+certains organismes de placement collectif en valeurs mobilières (OPCVM) ainsi
+que des autres organismes de placement collectif présentant des
+caractéristiques similaires. La liste de ces organismes est fixée par décret.
+Elle comprend notamment les organismes relevant des paragraphes 1, 2 et 6 de
+la sous-section 2, du sous-paragraphe 1 du paragraphe 1 ou du paragraphe 2 de
+la sous-section 3 ou de la sous-section 4 de la section 2 du chapitre IV du
+titre Ier du livre II du code monétaire et financier ;
+
+g. Les opérations relatives à l'or, autre que l'or à usage industriel,
+lorsqu'elles sont réalisées par les établissements de crédit, prestataires de
+services d'investissement, changeurs, escompteurs et remisiers, ou par toute
+autre personne qui en fait son activité principale ;
+
+2° Les opérations d'assurance et de réassurance ainsi que les prestations de
+services afférentes à ces opérations effectuées par les courtiers et
+intermédiaires d'assurances ;
+
+3° Les livraisons à leur valeur officielle de timbres fiscaux et de
+timbres-poste ayant cours ou valeur d'affranchissement en France.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition exonérée égal à
+    texte sous forme Cgi261c_2020_01_01 et
+    (selon opération sous forme
+     -- AutreOpération: faux
+     -- Crédit: vrai
+     -- Garantie: vrai
+     # « à l'exception du recouvrement de créances »
+     -- DépôtsEtPaiements contenu recouvrement: non recouvrement
+     # « à l'exception des monnaies et billets de collection »
+     -- Devises contenu collection: non collection
+     # « autres que celles de garde et de gestion », « à l'exclusion des
+     # titres représentatifs de marchandises et des parts d'intérêt »
+     -- Titres contenu exclu: non exclu
+     -- GestionOPC: vrai
+     # « autre que l'or à usage industriel », opérateurs nommés par le g
+     -- Or contenu exclu: non exclu
+     -- Assurance: vrai
+     -- Timbres: vrai)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat frais_bancaires contenu booléen
+  résultat recouvrement contenu booléen
+  résultat assurance contenu booléen
+  résultat garde_de_titres contenu booléen
+  résultat en_2027 contenu booléen
+
+champ d'application TestExonération:
+  définition frais_bancaires égal à (résultat de Exonération avec {
+    -- date_appréciation: |2026-06-30|
+    -- opération: DépôtsEtPaiements contenu faux }).exonérée
+  définition recouvrement égal à (résultat de Exonération avec {
+    -- date_appréciation: |2026-06-30|
+    -- opération: DépôtsEtPaiements contenu vrai }).exonérée
+  définition assurance égal à (résultat de Exonération avec {
+    -- date_appréciation: |2026-12-31|
+    -- opération: Assurance }).exonérée
+  définition garde_de_titres égal à (résultat de Exonération avec {
+    -- date_appréciation: |2026-06-30|
+    -- opération: Titres contenu vrai }).exonérée
+  définition en_2027 égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01|
+    -- opération: Assurance }).applicable
+  assertion frais_bancaires
+  assertion non recouvrement
+  assertion assurance
+  assertion non garde_de_titres
+  assertion non en_2027
+```

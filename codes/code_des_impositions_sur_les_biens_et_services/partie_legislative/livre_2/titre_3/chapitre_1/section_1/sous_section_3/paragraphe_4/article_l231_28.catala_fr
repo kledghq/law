@@ -1,0 +1,128 @@
+> Module Cibs_l231_28
+
+## Code des impositions sur les biens et services, article L231-28
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre III : RÉGIMES PARTICULIERS TRANSVERSAUX ; Chapitre Ier : BIENS IMMEUBLES ET TRAVAUX IMMOBILIERS ; Section 1 : Dispositions générales ; Sous-section 3 : Montant de la taxe sur la valeur ajoutée ; Paragraphe 4 : Locations de biens immeubles autres que des logements_
+
+**Location d'un terrain non aménagé ou d'un local non meublé.** Le champ
+Exonération dit si la location relève de l'exonération dérogatoire (premier
+alinéa), sauf bien utilisé pour une activité étroitement associée à celle
+du fournisseur (article L. 231-29) ou à usage agricole (deuxième alinéa), et
+si l'option de l'article L. 231-27 peut l'écarter : pas pour un terrain non
+aménagé (troisième alinéa). L'accord du preneur non assujetti à l'option
+(quatrième alinéa) est laissé à l'appelant. Avant le 1er janvier 2027, la
+règle est à l'article 261 D, 2° du code général des impôts (module
+Cgi_261_d).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl23128_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exonération:
+  # Date de l'opération (fait générateur).
+  entrée date_appréciation contenu date
+  # Terrain non aménagé (sinon local non meublé).
+  entrée terrain_non_aménagé contenu booléen
+  # Bien utilisé pour une activité étroitement associée à celle du
+  # fournisseur (article L. 231-29).
+  entrée activité_étroitement_associée contenu booléen
+  entrée usage_agricole contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exonérée contenu booléen
+  résultat option_possible contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl23128_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054524894
+
+Relève d'une exonération dérogatoire la location d'un terrain non aménagé ou
+d'un local non meublé.
+
+Le premier alinéa n'est pas applicable lorsque le bien immeuble est utilisé
+pour exercer une activité étroitement associée à celle du fournisseur au sens
+de l'article L. 231-29 ou lorsqu'il est à usage agricole.
+
+L'exonération mentionnée au premier alinéa ne peut être écartée sur option en
+application de l'article L. 231-27 lorsque la location porte sur un terrain
+non aménagé.
+
+Lorsque le destinataire n'est pas un assujetti, l'exercice de cette option est
+subordonné à l'accord de ce dernier, révélé par une stipulation expresse dans
+le contrat.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition exonérée égal à
+    texte sous forme Cibsl23128_2027_01_01
+    et non activité_étroitement_associée et non usage_agricole
+  # « ne peut être écartée sur option [...] lorsque la location porte sur un
+  # terrain non aménagé »
+  définition option_possible égal à exonérée et non terrain_non_aménagé
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat bureaux contenu Exonération
+  résultat terrain contenu Exonération
+  résultat associée contenu Exonération
+  résultat avant contenu Exonération
+
+champ d'application TestExonération:
+  définition bureaux égal à résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01|
+    -- terrain_non_aménagé: faux -- activité_étroitement_associée: faux
+    -- usage_agricole: faux }
+  définition terrain égal à résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01|
+    -- terrain_non_aménagé: vrai -- activité_étroitement_associée: faux
+    -- usage_agricole: faux }
+  définition associée égal à résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01|
+    -- terrain_non_aménagé: faux -- activité_étroitement_associée: vrai
+    -- usage_agricole: faux }
+  définition avant égal à résultat de Exonération avec {
+    -- date_appréciation: |2026-12-31|
+    -- terrain_non_aménagé: faux -- activité_étroitement_associée: faux
+    -- usage_agricole: faux }
+  assertion bureaux.exonérée et bureaux.option_possible
+  assertion terrain.exonérée et non terrain.option_possible
+  assertion non associée.exonérée
+  assertion non avant.applicable et non avant.exonérée
+```
