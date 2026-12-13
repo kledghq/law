@@ -1153,6 +1153,10 @@
      "PAY-OCCUPATIONAL-HEALTH",
      "PAY-WORK-ACCIDENT",
      "PAY-EQUALITY-INDEX",
+     "TNS-DECLARATION",
+     "TNS-CONTRIBUTIONS",
+     "TNS-CFP",
+     "TNS-CNAVPL",
      "VAT-DES"
     ],
     "out-of-scope": [
@@ -1536,6 +1540,10 @@
      "PAY-OCCUPATIONAL-HEALTH",
      "PAY-WORK-ACCIDENT",
      "PAY-EQUALITY-INDEX",
+     "TNS-DECLARATION",
+     "TNS-CONTRIBUTIONS",
+     "TNS-CFP",
+     "TNS-CNAVPL",
      "VAT-DES"
     ],
     "out-of-scope": [
@@ -1848,6 +1856,10 @@
      "CO-DIVIDENDS",
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
+     "IR-BNC-BOOKS",
+     "IR-FEC-BNC",
+     "IR-MICRO-BOOKS",
+     "IR-MICRO-CEILING",
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
@@ -1863,6 +1875,15 @@
     "missing": [
      "CO-BENEFICIAL-OWNERS",
      "CO-CHANGES",
+     "IR-2031",
+     "IR-2033",
+     "IR-2050",
+     "IR-2033D-RBS",
+     "IR-2035",
+     "IR-PARTNERS",
+     "IR-2042-C-PRO",
+     "IR-MICRO-DECLARATION",
+     "IR-PAS-ACOMPTE",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -1889,6 +1910,10 @@
      "PAY-OCCUPATIONAL-HEALTH",
      "PAY-WORK-ACCIDENT",
      "PAY-EQUALITY-INDEX",
+     "TNS-DECLARATION",
+     "TNS-CONTRIBUTIONS",
+     "TNS-CFP",
+     "TNS-CNAVPL",
      "VAT-DES"
     ],
     "out-of-scope": [
@@ -2659,6 +2684,10 @@
      "PAY-OCCUPATIONAL-HEALTH",
      "PAY-WORK-ACCIDENT",
      "PAY-EQUALITY-INDEX",
+     "TNS-DECLARATION",
+     "TNS-CONTRIBUTIONS",
+     "TNS-CFP",
+     "TNS-CNAVPL",
      "VAT-DES"
     ],
     "out-of-scope": [
@@ -3058,7 +3087,8 @@
    "status": "later",
    "facts": {
     "form": "SCI",
-    "profitTax": "IR"
+    "profitTax": "IR",
+    "profitCategory": "foncier"
    },
    "domains": {
     "accounting": {
@@ -3343,6 +3373,7 @@
      "ACC-RETENTION",
      "ACC-ANTI-FRAUD",
      "CO-REGISTER",
+     "IR-CFE-SCI",
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
@@ -3358,6 +3389,12 @@
     "missing": [
      "CO-BENEFICIAL-OWNERS",
      "CO-CHANGES",
+     "IR-PARTNERS",
+     "IR-2072",
+     "IR-SCI-46B",
+     "IR-2044-SCI",
+     "IR-2036",
+     "IR-PAS-ACOMPTE",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -3384,6 +3421,9 @@
      "PAY-OCCUPATIONAL-HEALTH",
      "PAY-WORK-ACCIDENT",
      "PAY-EQUALITY-INDEX",
+     "TNS-DECLARATION",
+     "TNS-CONTRIBUTIONS",
+     "TNS-CFP",
      "VAT-DES"
     ],
     "out-of-scope": [
@@ -3754,6 +3794,10 @@
      "PAY-OCCUPATIONAL-HEALTH",
      "PAY-WORK-ACCIDENT",
      "PAY-EQUALITY-INDEX",
+     "TNS-DECLARATION",
+     "TNS-CONTRIBUTIONS",
+     "TNS-CFP",
+     "TNS-CNAVPL",
      "VAT-DES"
     ],
     "out-of-scope": [
@@ -4054,6 +4098,8 @@
      "ACC-ANTI-FRAUD",
      "CO-REGISTER",
      "CO-PAYMENT-DELAYS",
+     "IR-BNC-BOOKS",
+     "IR-FEC-BNC",
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
@@ -4069,6 +4115,14 @@
     "missing": [
      "CO-BENEFICIAL-OWNERS",
      "CO-CHANGES",
+     "IR-2031",
+     "IR-2033",
+     "IR-2050",
+     "IR-2033D-RBS",
+     "IR-2035",
+     "IR-PARTNERS",
+     "IR-2042-C-PRO",
+     "IR-PAS-ACOMPTE",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -4095,6 +4149,10 @@
      "PAY-OCCUPATIONAL-HEALTH",
      "PAY-WORK-ACCIDENT",
      "PAY-EQUALITY-INDEX",
+     "TNS-DECLARATION",
+     "TNS-CONTRIBUTIONS",
+     "TNS-CFP",
+     "TNS-CNAVPL",
      "VAT-DES"
     ],
     "out-of-scope": [
@@ -4395,6 +4453,8 @@
      "ACC-ANTI-FRAUD",
      "CO-REGISTER",
      "CO-PAYMENT-DELAYS",
+     "IR-BNC-BOOKS",
+     "IR-FEC-BNC",
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
@@ -4410,6 +4470,14 @@
     "missing": [
      "CO-BENEFICIAL-OWNERS",
      "CO-CHANGES",
+     "IR-2031",
+     "IR-2033",
+     "IR-2050",
+     "IR-2033D-RBS",
+     "IR-2035",
+     "IR-PARTNERS",
+     "IR-2042-C-PRO",
+     "IR-PAS-ACOMPTE",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -4436,6 +4504,10 @@
      "PAY-OCCUPATIONAL-HEALTH",
      "PAY-WORK-ACCIDENT",
      "PAY-EQUALITY-INDEX",
+     "TNS-DECLARATION",
+     "TNS-CONTRIBUTIONS",
+     "TNS-CFP",
+     "TNS-CNAVPL",
      "VAT-DES"
     ],
     "out-of-scope": [
@@ -4819,6 +4891,10 @@
      "PAY-OCCUPATIONAL-HEALTH",
      "PAY-WORK-ACCIDENT",
      "PAY-EQUALITY-INDEX",
+     "TNS-DECLARATION",
+     "TNS-CONTRIBUTIONS",
+     "TNS-CFP",
+     "TNS-CNAVPL",
      "VAT-DES"
     ],
     "out-of-scope": [
@@ -5115,6 +5191,11 @@
      "ACC-PROCEDURES",
      "ACC-RETENTION",
      "ACC-ANTI-FRAUD",
+     "IR-BNC-BOOKS",
+     "IR-FEC-BNC",
+     "IR-MICRO-BOOKS",
+     "IR-MICRO-CEILING",
+     "IR-EI-DENOMINATION",
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
@@ -5128,6 +5209,15 @@
      "VAT-INVOICES"
     ],
     "missing": [
+     "IR-2031",
+     "IR-2033",
+     "IR-2050",
+     "IR-2033D-RBS",
+     "IR-2035",
+     "IR-2042-C-PRO",
+     "IR-MICRO-DECLARATION",
+     "IR-VERSEMENT-LIBERATOIRE",
+     "IR-PAS-ACOMPTE",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -5154,6 +5244,12 @@
      "PAY-OCCUPATIONAL-HEALTH",
      "PAY-WORK-ACCIDENT",
      "PAY-EQUALITY-INDEX",
+     "TNS-DECLARATION",
+     "TNS-CONTRIBUTIONS",
+     "TNS-CFP",
+     "TNS-MICRO-DECLARATION",
+     "TNS-MICRO-BANK-ACCOUNT",
+     "TNS-CNAVPL",
      "VAT-DES"
     ],
     "out-of-scope": [

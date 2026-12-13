@@ -23,7 +23,7 @@
     {"id": "sa-is", "label": "SA at IS", "status": "later", "facts": {"form": "SA", "profitTax": "IS"}},
     {"id": "selarl-is", "label": "SELARL at IS", "status": "later", "facts": {"form": "SELARL", "profitTax": "IS"}},
     {"id": "selas-is", "label": "SELAS at IS", "status": "later", "facts": {"form": "SELAS", "profitTax": "IS"}},
-    {"id": "sci-ir", "label": "SCI at IR", "status": "later", "facts": {"form": "SCI", "profitTax": "IR"}},
+    {"id": "sci-ir", "label": "SCI at IR", "status": "later", "facts": {"form": "SCI", "profitTax": "IR", "profitCategory": "foncier"}},
     {"id": "sci-is", "label": "SCI at IS (option)", "status": "later", "facts": {"form": "SCI", "profitTax": "IS"}},
     {"id": "snc-ir", "label": "SNC at IR", "status": "later", "facts": {"form": "SNC", "profitTax": "IR"}},
     {"id": "scs-ir", "label": "SCS at IR", "status": "later", "facts": {"form": "SCS", "profitTax": "IR"}},
