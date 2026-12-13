@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { civilCompanyAccountsDocuments, conveningDelay, saMeetingTellers, sarlMeetingDocuments } from '../src/index.js'
+import { civilCompanyAccountsDocuments, civilCompanyManagementReport, conveningDelay, saMeetingTellers, sarlMeetingDocuments } from '../src/index.js'
 
 describe('conveningDelay', () => {
   it('SARL: 15 days, 8 on the death of the sole gérant (R223-20)', () => {
@@ -33,5 +33,12 @@ describe('meeting documents', () => {
 describe('saMeetingTellers (R225-101)', () => {
   it('takes the two accepting members with the most votes', () => {
     expect(saMeetingTellers({ asOf: '2026-06-30', members: [{ votes: 5000, accepts: false }, { votes: 1200, accepts: true }, { votes: 3000, accepts: true }, { votes: 1200, accepts: true }] })).toMatchObject({ tellers: [1, 2] })
+  })
+})
+
+describe('civilCompanyManagementReport (C. civ. 1856)', () => {
+  it('requires a written report at least once a year', () => {
+    expect(civilCompanyManagementReport({ asOf: '2026-06-30', lastAccount: '2025-06-30' })).toMatchObject({ writtenReportRequired: true, nextAtTheLatest: '2026-06-30', due: true })
+    expect(civilCompanyManagementReport({ asOf: '2026-06-29', lastAccount: '2025-06-30' })).toMatchObject({ due: false })
   })
 })

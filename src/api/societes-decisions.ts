@@ -26,6 +26,7 @@ import * as SaCall from '../generated/Ccom_r225_69.js'
 import * as SaTellers from '../generated/Ccom_r225_101.js'
 import * as CivilCall from '../generated/Decret_78_704_40.js'
 import * as CivilAccounts from '../generated/Decret_78_704_41.js'
+import * as CivilReport from '../generated/Civil_1856.js'
 import * as CivilUnanimity from '../generated/Civil_1852.js'
 import * as CivilForm from '../generated/Civil_1853.js'
 
@@ -634,4 +635,15 @@ export function saMeetingTellers(input: { asOf: string; members: { votes: number
   const r = SaTellers.scrutateurs({ dateAppreciationIn: day(input.asOf), membresIn: input.members.map((m, i) => ({ rang: BigInt(i), voix: whole(m.votes, `members[${i}].votes`), accepte: m.accepts })) })
   if (!r.applicable) return { applicable: false, asOf: input.asOf }
   return { applicable: true, asOf: input.asOf, version: 'Ccomr225101_2007_03_27', sources: [art('C. com., art. R225-101', 'LEGIARTI000006261146')], tellers: r.scrutateurs.map(Number) }
+}
+
+/**
+ * Société civile: the gérants account for their management at least once a
+ * year, with a written overall report (C. civ. 1856). Reading: within twelve
+ * months of the previous account.
+ */
+export function civilCompanyManagementReport(input: { asOf: string; lastAccount: string }): Dated<{ writtenReportRequired: boolean; nextAtTheLatest: string; due: boolean }> {
+  const r = CivilReport.redditionDeCompte({ dateAppreciationIn: day(input.asOf), derniereRedditionIn: day(input.lastAccount) })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: 'Civil1856_1978_07_01', sources: [art('C. civ., art. 1856', 'LEGIARTI000006444320')], writtenReportRequired: r.rapportEcritRequis, nextAtTheLatest: iso(r.prochaineAuPlusTard), due: r.redditionDue }
 }
