@@ -480,12 +480,21 @@ export function instalmentExemption(input: InstalmentExemptionInput): Dated<{ ex
 // Return of the IS: due date (CGI art. 223, 1)
 
 const CGI223_SOURCES: Record<Exclude<Decl.Texte['tag'], 'AucunTexte'>, LawSource> = {
+  Cgi223_1983_12_30: art('CGI, art. 223, 1 (version 1983-1999)', 'LEGIARTI000006308741'),
+  Cgi223_1999_03_31: art('CGI, art. 223, 1 (version 1999-2008)', 'LEGIARTI000006308742'),
   Cgi223_2009_01_01: art('CGI, art. 223, 1 (version 2009-2015)', 'LEGIARTI000020052274'),
   Cgi223_2015_06_20: art('CGI, art. 223, 1 (version 2015-2017)', 'LEGIARTI000030752113'),
   Cgi223_2017_04_08: art('CGI, art. 223, 1', 'LEGIARTI000034387974'),
 }
 
-/** Day the declaration of results of an exercice is due, before the online extension (CGI art. 223, 1): the second working day after 1 May for an exercice closed on 31 December, three months after the closing otherwise. */
+/**
+ * Day the declaration of results of an exercice is due, before the online
+ * extension (CGI art. 223, 1), by the wording in force on the closing day:
+ * from 2009, the second working day after 1 May for an exercice closed on 31
+ * December, three months after the closing otherwise; from 30 December 1983
+ * to 2008, three months after the closing whatever the closing day (31 March
+ * for 31 December). Not applicable to a closing before 30 December 1983.
+ */
 export function corporateTaxReturnDue(closing: string): Dated<{ dueDate: string }> {
   const asOf = day(closing)
   const { texte } = Decl.texteApplicable({ dateAppreciationIn: asOf })
@@ -495,7 +504,7 @@ export function corporateTaxReturnDue(closing: string): Dated<{ dueDate: string 
     applicable: true,
     asOf: closing,
     version: texte.tag,
-    sources: [CGI223_SOURCES[texte.tag], art('C. trav., art. L3133-1', 'LEGIARTI000033020901')],
+    sources: texte.tag === 'Cgi223_1983_12_30' || texte.tag === 'Cgi223_1999_03_31' ? [CGI223_SOURCES[texte.tag]] : [CGI223_SOURCES[texte.tag], art('C. trav., art. L3133-1', 'LEGIARTI000033020901')],
     dueDate: iso(r.dateLimite),
   }
 }
