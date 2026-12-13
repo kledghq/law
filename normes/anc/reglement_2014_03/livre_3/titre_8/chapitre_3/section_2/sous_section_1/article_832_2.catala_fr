@@ -1,0 +1,266 @@
+> Module Pcg_832_2
+
+## PCG (règlement ANC n° 2014-03), article 832-2
+
+_Livre III : modèles de documents de synthèse ; Titre VIII : Comptes annuels et intermédiaires ; Chapitre III : Contenu de l’annexe des comptes annuels ; Section 2 : Informations relatives aux postes du bilan et du compte de résultat ; Sous-section 1 : Informations relatives à l’actif_
+
+**État de l'actif immobilisé : le détail des augmentations et des
+diminutions.** PCG, article 832-2, dans la consolidation de l'ANC au 1er
+janvier 2026, la seule version que ce dépôt tient. Les tableaux du texte
+développent les colonnes « Augmentations » et « Diminutions » des tableaux
+de l'article 832-1 ; quatre champs en font la somme :
+
+- AugmentationsDesImmobilisations : virements de poste à poste et provenant
+  de l'actif circulant, entrées par acquisitions, apports et créations ;
+- DiminutionsDesImmobilisations : virements de poste à poste et à
+  destination de l'actif circulant, sorties par cessions, scissions et mises
+  hors service ;
+- DotationsAuxAmortissements : compléments liés à une réévaluation, dotations
+  sur éléments amortis selon le mode linéaire et selon un autre mode,
+  dotations exceptionnelles ;
+- DiminutionsDesAmortissements : éléments transférés à l'actif circulant,
+  cédés et mis hors service.
+
+Lecture : la colonne développée est la somme de sa ventilation (le texte
+place les colonnes de ventilation sous l'en-tête « Augmentations de
+l'exercice », « Dotations de l'exercice »...). Laissés à l'entité : les
+informations des points 1 à 9 qui sont des textes (poste du compte de
+résultat de la dotation, valeur actuelle retenue, événements...), et le
+caractère significatif qui déclenche l'information.
+
+```catala-metadata
+déclaration champ d'application AugmentationsDesImmobilisations:
+  entrée virements_de_poste_à_poste contenu argent
+  entrée virements_provenant_de_l_actif_circulant contenu argent
+  entrée acquisitions contenu argent
+  entrée apports contenu argent
+  entrée créations contenu argent
+  résultat augmentations_de_l_exercice contenu argent
+
+déclaration champ d'application DiminutionsDesImmobilisations:
+  entrée virements_de_poste_à_poste contenu argent
+  entrée virements_à_destination_de_l_actif_circulant contenu argent
+  entrée cessions contenu argent
+  entrée scissions contenu argent
+  entrée mises_hors_service contenu argent
+  résultat diminutions_de_l_exercice contenu argent
+
+déclaration champ d'application DotationsAuxAmortissements:
+  entrée compléments_liés_à_une_réévaluation contenu argent
+  entrée sur_éléments_amortis_selon_le_mode_linéaire contenu argent
+  entrée sur_éléments_amortis_selon_un_autre_mode contenu argent
+  entrée dotations_exceptionnelles contenu argent
+  résultat dotations_de_l_exercice contenu argent
+
+déclaration champ d'application DiminutionsDesAmortissements:
+  entrée éléments_transférés_à_l_actif_circulant contenu argent
+  entrée éléments_cédés contenu argent
+  entrée éléments_mis_hors_service contenu argent
+  résultat diminutions_de_l_exercice contenu argent
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 107
+
+État de l’actif immobilisé
+
+L’annexe comporte pour chaque catégorie d’immobilisations, les informations
+suivantes dès qu’elles sont significatives :
+
+1. le rapprochement entre la valeur comptable à l’ouverture et à la clôture de
+l’exercice, faisant apparaître :
+
+- les entrées ;
+
+- les sorties ou mises au rebut ;
+
+2. les augmentations ou les diminutions résultant des réévaluations effectuées
+durant l’exercice ;
+
+3. la valeur en l’état des éléments d’actif à l’ouverture de l’exercice pour
+des cas exceptionnels et lors de l’établissement des premiers comptes
+normalisés.
+
+Amortissements
+
+Pour chaque catégorie d’immobilisations, une information est fournie sur :
+
+4. le(s) poste(s) du compte de résultat dans le(s)quel(s) est incluse la
+dotation aux amortissements ;
+
+5. le détail et la justification des amortissements exceptionnels liés à la
+législation fiscale.
+
+En cas de comptabilisation séparée des différents éléments d’un actif du fait
+d’utilisations différentes, indication de la valeur brute, de l’utilisation ou
+du taux d’amortissement et du mode d’amortissement utilisé pour chacun des
+éléments.
+
+Dépréciations de l’actif immobilisé
+
+Pour les dépréciations comptabilisées ou reprises au cours de l'exercice pour
+des montants individuellement significatifs, une information est fournie sur :
+
+6. la valeur actuelle retenue : valeur vénale ou valeur d'usage ; si la valeur
+vénale est retenue, la base utilisée peut déterminer cette valeur (par
+référence à un marché actif ou de toute autre façon) ; si la valeur d'usage
+est retenue, les modalités de détermination de celle-ci ;
+
+7. le(s) poste(s) du compte de résultat dans le(s)quel(s) est incluse la
+dotation ;
+
+8. les évènements et circonstances qui ont conduit à comptabiliser ou à
+reprendre la dépréciation ;
+
+9. le détail et la justification des dépréciations exceptionnelles liées à la
+législation fiscale.
+
+Pour renseigner les informations exigées aux points 1 à 5 du présent article,
+l’entité utilise les tableaux suivants.
+
+Tableau des immobilisations - Aménagement du cadre général
+
+1 - Développement de la colonne
+
+« Augmentations » du tableau présenté à l’article 832-1
+
+Augmentations de l'exercice
+
+Ventilation des augmentations
+
+Virements
+
+Entrées De poste à poste
+
+Provenant de l'actif circulant
+
+Acquisitions
+
+Apports Créations
+
+2 - Développement de la colonne
+
+« Diminutions » du tableau présenté à l’article 832-1
+
+Ventilation des diminutions Diminutions de l'exercice
+
+Virements
+
+Sorties
+
+De poste à poste
+
+À destination de l'actif circulant
+
+Cessions Scissions Mises hors service
+
+Tableau des amortissements - Aménagement du cadre général
+
+1 - Développement de la colonne
+
+« Augmentations » du tableau présenté à l’article 832-1
+
+Ventilation des dotations
+
+Dotations de l'exercice
+
+Compléments liés à une réévaluation
+
+Sur éléments amortis selon mode linéaire
+
+Sur éléments amortis selon un autre mode Dotations exception nelles
+
+2 - Développement de la colonne
+
+« Diminutions » du tableau présenté à l’article 832-1
+
+Ventilation des diminutions
+
+Diminutions de l'exercice
+
+Éléments transférés à l'actif circulant
+
+Éléments cédés Éléments mis hors service
+
+```catala
+champ d'application AugmentationsDesImmobilisations:
+  # « Augmentations de l'exercice », ventilées en virements et entrées.
+  définition augmentations_de_l_exercice égal à
+    virements_de_poste_à_poste + virements_provenant_de_l_actif_circulant
+    + acquisitions + apports + créations
+
+champ d'application DiminutionsDesImmobilisations:
+  # « Diminutions de l'exercice », ventilées en virements et sorties.
+  définition diminutions_de_l_exercice égal à
+    virements_de_poste_à_poste + virements_à_destination_de_l_actif_circulant
+    + cessions + scissions + mises_hors_service
+
+champ d'application DotationsAuxAmortissements:
+  # « Dotations de l'exercice », par leur « Ventilation des dotations ».
+  définition dotations_de_l_exercice égal à
+    compléments_liés_à_une_réévaluation
+    + sur_éléments_amortis_selon_le_mode_linéaire
+    + sur_éléments_amortis_selon_un_autre_mode + dotations_exceptionnelles
+
+champ d'application DiminutionsDesAmortissements:
+  définition diminutions_de_l_exercice égal à
+    éléments_transférés_à_l_actif_circulant + éléments_cédés
+    + éléments_mis_hors_service
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAugmentations:
+  résultat r contenu AugmentationsDesImmobilisations
+
+champ d'application TestAugmentations:
+  # Une acquisition au-delà de 2^31 centimes.
+  définition r égal à résultat de AugmentationsDesImmobilisations avec {
+    -- virements_de_poste_à_poste: 120 000 €
+    -- virements_provenant_de_l_actif_circulant: 0 €
+    -- acquisitions: 25 000 000,01 €
+    -- apports: 0 €
+    -- créations: 3 000 €
+  }
+  assertion r.augmentations_de_l_exercice = 25 123 000,01 €
+
+#[test]
+déclaration champ d'application TestDiminutions:
+  résultat r contenu DiminutionsDesImmobilisations
+
+champ d'application TestDiminutions:
+  définition r égal à résultat de DiminutionsDesImmobilisations avec {
+    -- virements_de_poste_à_poste: 120 000 €
+    -- virements_à_destination_de_l_actif_circulant: 0 €
+    -- cessions: 40 000 €
+    -- scissions: 0 €
+    -- mises_hors_service: 1 500,50 €
+  }
+  assertion r.diminutions_de_l_exercice = 161 500,50 €
+
+#[test]
+déclaration champ d'application TestDotations:
+  résultat r contenu DotationsAuxAmortissements
+
+champ d'application TestDotations:
+  définition r égal à résultat de DotationsAuxAmortissements avec {
+    -- compléments_liés_à_une_réévaluation: 0 €
+    -- sur_éléments_amortis_selon_le_mode_linéaire: 22 000 000 €
+    -- sur_éléments_amortis_selon_un_autre_mode: 4 500 €
+    -- dotations_exceptionnelles: 0 €
+  }
+  assertion r.dotations_de_l_exercice = 22 004 500 €
+
+#[test]
+déclaration champ d'application TestDiminutionsDesAmortissements:
+  résultat r contenu DiminutionsDesAmortissements
+
+champ d'application TestDiminutionsDesAmortissements:
+  définition r égal à résultat de DiminutionsDesAmortissements avec {
+    -- éléments_transférés_à_l_actif_circulant: 0 €
+    -- éléments_cédés: 38 000 €
+    -- éléments_mis_hors_service: 1 500,50 €
+  }
+  assertion r.diminutions_de_l_exercice = 39 500,50 €
+```

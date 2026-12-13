@@ -49,6 +49,14 @@ déclaration champ d'application RéserveSpécialeFluctuationDesCours:
   # Colonne 5.
   résultat clôture contenu argent
   résultat prélèvement_excessif contenu booléen
+
+# Les sous-comptes de la réserve, en colonnes du cadre I : « Taxées à 10 % |
+# Taxées à 15 % | Taxées à 18 % | Taxées à 19 % | Taxées à 25 % ». Le
+# formulaire est le texte qui les fixe pour la déclaration ; ce sont les taux
+# réduits de l'impôt sur les sociétés auxquels les plus-values à long terme
+# portées à la réserve ont été taxées (CGI, art. 219 I a, versions anciennes).
+déclaration champ d'application SousComptesDeLaRéserve:
+  résultat taux contenu liste de décimal
 ```
 
 ```catala
@@ -83,6 +91,14 @@ champ d'application RéserveSpécialeFluctuationDesCours:
     - arrondi_de de prélevés_avec_complément
     - arrondi_de de prélevés_sans_complément
   définition prélèvement_excessif égal à clôture < 0 €
+```
+
+
+```catala
+champ d'application SousComptesDeLaRéserve:
+  # « Taxées à 10 % | Taxées à 15 % | Taxées à 18 % | Taxées à 19 % | Taxées
+  # à 25 % » : l'ordre des listes du champ RéserveSpécialeDesPlusValues.
+  définition taux égal à [0,10; 0,15; 0,18; 0,19; 0,25]
 ```
 
 ### Formulaire
@@ -244,4 +260,13 @@ champ d'application TestPrélèvementExcessif:
   }
   assertion r.clôture = -100 €
   assertion r.prélèvement_excessif
+
+#[test]
+déclaration champ d'application TestSousComptesDeLaRéserve:
+  résultat r contenu SousComptesDeLaRéserve
+
+champ d'application TestSousComptesDeLaRéserve:
+  définition r égal à résultat de SousComptesDeLaRéserve
+  assertion r.taux = [0,10; 0,15; 0,18; 0,19; 0,25]
+  assertion nombre de r.taux = 5
 ```

@@ -1,0 +1,291 @@
+> Module Pcg_832_1
+
+## PCG (règlement ANC n° 2014-03), article 832-1
+
+_Livre III : modèles de documents de synthèse ; Titre VIII : Comptes annuels et intermédiaires ; Chapitre III : Contenu de l’annexe des comptes annuels ; Section 2 : Informations relatives aux postes du bilan et du compte de résultat ; Sous-section 1 : Informations relatives à l’actif_
+
+**Tableaux des immobilisations, des amortissements et des dépréciations de
+l'annexe.** PCG, article 832-1, dans la consolidation de l'ANC au 1er janvier
+2026, la seule version que ce dépôt tient. Trois champs, un par tableau, pour
+les rubriques que le texte nomme :
+
+- TableauDesImmobilisations : immobilisations incorporelles, corporelles et
+  financières ;
+- TableauDesAmortissements : les mêmes rubriques ;
+- TableauDesDépréciations : les mêmes, plus les stocks et en-cours et les
+  créances.
+
+Pour chaque rubrique, le montant à l'ouverture, les augmentations et les
+diminutions de l'exercice sont des entrées ; le champ donne le montant à la
+clôture, « la somme algébrique des colonnes précédentes » (renvois (c) et
+(f)), et la ligne « Total ». Le détail des augmentations et des diminutions
+est à l'article 832-2. Laissés à l'entité : le développement des rubriques «
+selon la nomenclature des postes du bilan » (renvoi (a)), la durée
+d'utilisation ou le taux et le mode d'amortissement (1. et 2.), qui sont des
+textes. Les frais d'établissement, rubrique (II) du bilan (article 821-1),
+ne sont dans aucune des trois rubriques du tableau : l'entité les ajoute en
+développant le tableau.
+
+```catala-metadata
+# Les colonnes d'une rubrique que l'entité remplit.
+déclaration structure Mouvements:
+  donnée ouverture contenu argent
+  donnée augmentations contenu argent
+  donnée diminutions contenu argent
+
+# Une ligne du tableau, avec la colonne de clôture.
+déclaration structure Ligne:
+  donnée ouverture contenu argent
+  donnée augmentations contenu argent
+  donnée diminutions contenu argent
+  donnée clôture contenu argent
+
+déclaration ligne_du_tableau contenu Ligne
+  dépend de mouvements contenu Mouvements
+  égal à
+    Ligne {
+      -- ouverture: mouvements.ouverture
+      -- augmentations: mouvements.augmentations
+      -- diminutions: mouvements.diminutions
+      # Renvois (c) et (f) : « la somme algébrique des colonnes précédentes ».
+      -- clôture: mouvements.ouverture + mouvements.augmentations - mouvements.diminutions
+    }
+
+déclaration total_des_lignes contenu Ligne
+  dépend de lignes contenu liste de Ligne
+  égal à
+    Ligne {
+      -- ouverture: Argent.somme de (transforme chaque l parmi lignes en l.ouverture)
+      -- augmentations: Argent.somme de (transforme chaque l parmi lignes en l.augmentations)
+      -- diminutions: Argent.somme de (transforme chaque l parmi lignes en l.diminutions)
+      -- clôture: Argent.somme de (transforme chaque l parmi lignes en l.clôture)
+    }
+
+déclaration champ d'application TableauDesImmobilisations:
+  entrée immobilisations_incorporelles contenu Mouvements
+  entrée immobilisations_corporelles contenu Mouvements
+  entrée immobilisations_financières contenu Mouvements
+  résultat incorporelles contenu Ligne
+  résultat corporelles contenu Ligne
+  résultat financières contenu Ligne
+  résultat total contenu Ligne
+
+déclaration champ d'application TableauDesAmortissements:
+  entrée immobilisations_incorporelles contenu Mouvements
+  entrée immobilisations_corporelles contenu Mouvements
+  entrée immobilisations_financières contenu Mouvements
+  résultat incorporelles contenu Ligne
+  résultat corporelles contenu Ligne
+  résultat financières contenu Ligne
+  résultat total contenu Ligne
+
+déclaration champ d'application TableauDesDépréciations:
+  entrée immobilisations_incorporelles contenu Mouvements
+  entrée immobilisations_corporelles contenu Mouvements
+  entrée immobilisations_financières contenu Mouvements
+  entrée stocks_et_en_cours contenu Mouvements
+  # Pour le tableau des dépréciations, augmentations : « dotations de
+  # l'exercice » ; diminutions : « reprises de l'exercice ».
+  entrée créances contenu Mouvements
+  résultat incorporelles contenu Ligne
+  résultat corporelles contenu Ligne
+  résultat financières contenu Ligne
+  résultat stocks contenu Ligne
+  résultat créances_ligne contenu Ligne
+  résultat total contenu Ligne
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 106
+
+L’annexe détaille les mouvements des postes des comptes relatifs aux
+immobilisations, aux amortissements et aux dépréciations.
+
+Une information est fournie sur :
+
+1. l’utilisation ou les taux d’amortissement utilisés ;
+
+2. les modes d’amortissement utilisés.
+
+Pour l’application du présent article, l’entité utilise les tableaux suivants.
+
+Tableau des immobilisations - Cadre général
+
+Situations et mouvements (b)
+
+Rubriques (a)
+
+Montant brut à l'ouverture de l'exercice
+
+Augmentations
+
+Diminutions
+
+Montant brut à la clôture de l'exercice (c)
+
+Immobilisations incorporelles
+
+Immobilisations corporelles
+
+Immobilisations financières
+
+Total
+
+(a) A développer si nécessaire selon la nomenclature des postes du bilan.
+
+(b) L’entité subdivise les colonnes en tant que de besoin. Pour les colonnes «
+Augmentations » et « Diminutions », les tableaux de l’article 832-2 sont
+utilisés.
+
+(c) Le montant brut à la clôture de l'exercice est la somme algébrique des
+colonnes précédentes.
+
+Tableau des amortissements - Cadre général
+
+Situation s et mouvem ents (b)
+
+Rubriques (a)
+
+Durée d’utilisation ou taux d’amor-tissement
+
+Indiquer, le cas échéant, la fourchette retenue
+
+Mode d’amor-tissement
+
+Amortisse ments cumulés à l’ouverture de l'exercice
+
+Augmentations :
+
+Dotations de l'exercice
+
+Diminutions Amortissements cumulés à la clôture de l'exercice (c)
+
+Immobilisations incorporelles
+
+Immobilisations corporelles
+
+Immobilisations financières
+
+Total
+
+(a) A développer si nécessaire selon la même nomenclature que celle du tableau
+des immobilisations.
+
+(b) L’entité subdivise les colonnes en tant que de besoin. Pour les colonnes «
+Augmentations » et « Diminutions », les tableaux de l’article 832-2 sont
+utilisés.
+
+(c) Le montant des amortissements à la clôture de l'exercice est la somme
+algébrique des colonnes précédentes.
+
+Tableau des dépréciations
+
+Dépréciations à l’ouverture de l'exercice
+
+Augmentations : dotations de l'exercice
+
+Diminutions : reprises de l'exercice
+
+Dépréciations à la clôture de l'exercice (c) Situations et mouvements( b)
+
+Rubriques (a)
+
+Immobilisations incorporelles
+
+Immobilisations corporelles
+
+Immobilisations financières
+
+Stocks et en-cours
+
+Créances
+
+Total
+
+(d) A développer si nécessaire selon la même nomenclature que celle du tableau
+des immobilisations.
+
+(e) L’entité subdivise les colonnes en tant que de besoin.
+
+(f) Le montant des dépréciations à la clôture de l'exercice est la somme
+algébrique des colonnes précédentes.
+
+```catala
+champ d'application TableauDesImmobilisations:
+  définition incorporelles égal à ligne_du_tableau de immobilisations_incorporelles
+  définition corporelles égal à ligne_du_tableau de immobilisations_corporelles
+  définition financières égal à ligne_du_tableau de immobilisations_financières
+  # « Total ».
+  définition total égal à total_des_lignes de [incorporelles; corporelles; financières]
+
+champ d'application TableauDesAmortissements:
+  définition incorporelles égal à ligne_du_tableau de immobilisations_incorporelles
+  définition corporelles égal à ligne_du_tableau de immobilisations_corporelles
+  définition financières égal à ligne_du_tableau de immobilisations_financières
+  définition total égal à total_des_lignes de [incorporelles; corporelles; financières]
+
+champ d'application TableauDesDépréciations:
+  définition incorporelles égal à ligne_du_tableau de immobilisations_incorporelles
+  définition corporelles égal à ligne_du_tableau de immobilisations_corporelles
+  définition financières égal à ligne_du_tableau de immobilisations_financières
+  définition stocks égal à ligne_du_tableau de stocks_et_en_cours
+  définition créances_ligne égal à ligne_du_tableau de créances
+  définition total égal à
+    total_des_lignes de [incorporelles; corporelles; financières; stocks; créances_ligne]
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestImmobilisations:
+  résultat r contenu TableauDesImmobilisations
+
+champ d'application TestImmobilisations:
+  # Des corporelles au-delà de 2^31 centimes (21 474 836,48 €).
+  définition r égal à résultat de TableauDesImmobilisations avec {
+    -- immobilisations_incorporelles: Mouvements { -- ouverture: 10 000 € -- augmentations: 2 500,50 € -- diminutions: 0 € }
+    -- immobilisations_corporelles: Mouvements { -- ouverture: 30 000 000 € -- augmentations: 1 000 000,25 € -- diminutions: 400 000 € }
+    -- immobilisations_financières: Mouvements { -- ouverture: 5 000 € -- augmentations: 0 € -- diminutions: 5 000 € }
+  }
+  assertion r.incorporelles.clôture = 12 500,50 €
+  assertion r.corporelles.clôture = 30 600 000,25 €
+  assertion r.financières.clôture = 0 €
+  assertion r.total = Ligne {
+    -- ouverture: 30 015 000 €
+    -- augmentations: 1 002 500,75 €
+    -- diminutions: 405 000 €
+    -- clôture: 30 612 500,75 €
+  }
+
+#[test]
+déclaration champ d'application TestAmortissements:
+  résultat r contenu TableauDesAmortissements
+
+champ d'application TestAmortissements:
+  définition r égal à résultat de TableauDesAmortissements avec {
+    -- immobilisations_incorporelles: Mouvements { -- ouverture: 4 000 € -- augmentations: 1 000 € -- diminutions: 0 € }
+    -- immobilisations_corporelles: Mouvements { -- ouverture: 22 000 000 € -- augmentations: 3 000 000 € -- diminutions: 150 000 € }
+    -- immobilisations_financières: Mouvements { -- ouverture: 0 € -- augmentations: 0 € -- diminutions: 0 € }
+  }
+  assertion r.corporelles.clôture = 24 850 000 €
+  assertion r.total.clôture = 24 855 000 €
+
+#[test]
+déclaration champ d'application TestDépréciations:
+  résultat r contenu TableauDesDépréciations
+
+champ d'application TestDépréciations:
+  # Une reprise supérieure à l'ouverture et aux dotations donne une clôture
+  # négative : le texte ne l'interdit pas, le champ la rend telle quelle.
+  définition r égal à résultat de TableauDesDépréciations avec {
+    -- immobilisations_incorporelles: Mouvements { -- ouverture: 0 € -- augmentations: 0 € -- diminutions: 0 € }
+    -- immobilisations_corporelles: Mouvements { -- ouverture: 0 € -- augmentations: 0 € -- diminutions: 0 € }
+    -- immobilisations_financières: Mouvements { -- ouverture: 1 000 € -- augmentations: 0 € -- diminutions: 1 500 € }
+    -- stocks_et_en_cours: Mouvements { -- ouverture: 2 000 € -- augmentations: 500 € -- diminutions: 2 000 € }
+    -- créances: Mouvements { -- ouverture: 30 000 000 € -- augmentations: 0,01 € -- diminutions: 0 € }
+  }
+  assertion r.financières.clôture = -500 €
+  assertion r.stocks.clôture = 500 €
+  assertion r.créances_ligne.clôture = 30 000 000,01 €
+  assertion r.total.clôture = 30 000 000,01 €
+```
