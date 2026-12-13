@@ -437,6 +437,9 @@ export interface DecliningBalance {
 }
 
 const A39A_IDS: Record<Version<A39A.Texte>, string> = {
+  Cgi39a2000_12_31: '000006302888',
+  Cgi39a2001_03_31: '000006302889',
+  Cgi39a2003_12_31: '000006302890',
   Cgi39a2006_12_31: '000006302891',
   Cgi39a2008_12_04: '000020051614',
   Cgi39a2009_12_31: '000039094794',
@@ -447,7 +450,9 @@ const LOI_2008_1443_29 = art('Loi n° 2008-1443 du 30 décembre 2008, art. 29, I
 /**
  * Coefficient (1,25, 1,75 or 2,25; 1,75, 2,25 or 2,75 for an asset acquired from 2008-12-04 to 2009-12-31) and
  * rate of declining-balance depreciation for a normal duration of use in years. `asOf`: the day the asset was
- * acquired or made, whose text gives the coefficient for the whole plan (versions held from 2006-12-31).
+ * acquired or made, whose text gives the coefficient for the whole plan (versions held from 2000-12-31; the
+ * coefficients apply to the assets acquired from 2001-01-01, loi n° 2000-1352, art. 9, V, 2: on 2000-12-31,
+ * `coefficientExists` is false).
  * `readOn`: the day the rule is read (a closing day), by default `asOf`; loi n° 2008-1443, art. 29, in force
  * from 2009-01-01, raises the coefficients of the assets acquired up to 2009-12-31 included.
  */
