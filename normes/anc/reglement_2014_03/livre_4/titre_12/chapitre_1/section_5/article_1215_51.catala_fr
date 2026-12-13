@@ -1,0 +1,89 @@
+> Module Pcg_1215_51
+
+## PCG (règlement ANC n° 2014-03), article 1215-51
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre I : Comptes de bilan ; Section 5 : Comptes financiers (Classe 5)_
+
+**Banques.** PCG, article 1215-51, dans la consolidation de l'ANC au 1er
+janvier 2026, la seule version que ce dépôt tient. Chaque compte bancaire de
+l'entité a sa subdivision du compte 512, et aucune compensation n'est
+possible entre les comptes à solde créditeur et ceux à solde débiteur.
+`SoldesBancaires` prend le solde de chaque subdivision de 512 (positif quand
+il est débiteur) et donne le total des soldes débiteurs et celui des soldes
+créditeurs, sans les compenser. Les valeurs à l'encaissement vont à 511, les
+crédits de mobilisation de créances et leurs intérêts courus à des
+subdivisions de 519.
+
+```catala-metadata
+déclaration champ d'application SoldesBancaires:
+  # Solde de chaque subdivision de 512 : débiteur positif, créditeur négatif.
+  entrée soldes contenu liste de argent
+  résultat compte contenu entier
+  résultat soldes_débiteurs contenu argent
+  résultat soldes_créditeurs contenu argent
+  résultat compte_des_valeurs_à_l_encaissement contenu entier
+  résultat compte_des_concours_bancaires contenu entier
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 173
+
+51 : Banques, établissements financiers et assimilés
+
+Le compte 511 « Valeurs à l'encaissement » est débité du montant des coupons
+échus à encaisser, des chèques et des effets remis à l'encaissement ainsi que
+des effets remis à l'escompte, par le crédit des comptes intéressés.
+
+Pour chaque compte bancaire dont elle est titulaire, l'entité utilise une
+subdivision distincte du compte
+
+512 « Banques ». Aucune compensation ne peut être opérée entre les comptes à
+solde créditeur et les
+
+comptes à solde débiteur.
+
+Les effets financiers créés en représentation des crédits consentis à
+l'entité, dans le cadre d'opérations de mobilisation de créances commerciales
+ou de mobilisation de créances nées à l'étranger, sont comptabilisés à des
+subdivisions du compte 519 « Concours bancaires courants ». Les intérêts
+courus liés à ces moyens de financement sont inscrits dans une subdivision du
+compte 519.
+
+```catala
+champ d'application SoldesBancaires:
+  définition compte égal à 512
+  # « Aucune compensation ne peut être opérée entre les comptes à solde
+  # créditeur et les comptes à solde débiteur. »
+  définition soldes_débiteurs égal à
+    Argent.somme de (liste de s parmi soldes tel que s > 0€)
+  définition soldes_créditeurs égal à
+    0€ - Argent.somme de (liste de s parmi soldes tel que s < 0€)
+  définition compte_des_valeurs_à_l_encaissement égal à 511
+  définition compte_des_concours_bancaires égal à 519
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestSansCompensation:
+  résultat r contenu SoldesBancaires
+
+champ d'application TestSansCompensation:
+  définition r égal à résultat de SoldesBancaires avec {
+    -- soldes: [30 000 000,00€; -1 500,00€; 0€; 250,00€]
+  }
+  assertion r.compte = 512
+  assertion r.soldes_débiteurs = 30 000 250,00€
+  assertion r.soldes_créditeurs = 1 500,00€
+
+#[test]
+déclaration champ d'application TestAucunCompte:
+  résultat r contenu SoldesBancaires
+
+champ d'application TestAucunCompte:
+  définition r égal à résultat de SoldesBancaires avec {
+    -- soldes: []
+  }
+  assertion r.soldes_débiteurs = 0€
+  assertion r.soldes_créditeurs = 0€
+```
