@@ -1438,7 +1438,11 @@
      "IR-PARTNERS",
      "IR-2042-C-PRO",
      "IR-MICRO-DECLARATION",
-     "IR-PAS-ACOMPTE"
+     "IR-PAS-ACOMPTE",
+     "TNS-DECLARATION",
+     "TNS-CONTRIBUTIONS",
+     "TNS-CFP",
+     "TNS-CNAVPL"
     ],
     "out-of-scope": []
    }
@@ -3141,7 +3145,10 @@
      "IR-2035",
      "IR-PARTNERS",
      "IR-2042-C-PRO",
-     "IR-PAS-ACOMPTE"
+     "IR-PAS-ACOMPTE",
+     "TNS-DECLARATION",
+     "TNS-CONTRIBUTIONS",
+     "TNS-CFP"
     ],
     "out-of-scope": []
    }
@@ -3422,7 +3429,10 @@
      "IR-2035",
      "IR-PARTNERS",
      "IR-2042-C-PRO",
-     "IR-PAS-ACOMPTE"
+     "IR-PAS-ACOMPTE",
+     "TNS-DECLARATION",
+     "TNS-CONTRIBUTIONS",
+     "TNS-CFP"
     ],
     "out-of-scope": []
    }
@@ -3991,7 +4001,13 @@
      "IR-2042-C-PRO",
      "IR-MICRO-DECLARATION",
      "IR-VERSEMENT-LIBERATOIRE",
-     "IR-PAS-ACOMPTE"
+     "IR-PAS-ACOMPTE",
+     "TNS-DECLARATION",
+     "TNS-CONTRIBUTIONS",
+     "TNS-CFP",
+     "TNS-MICRO-DECLARATION",
+     "TNS-MICRO-BANK-ACCOUNT",
+     "TNS-CNAVPL"
     ],
     "out-of-scope": []
    }
