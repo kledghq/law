@@ -3,6 +3,7 @@
 import { art, cents, count, day, money, type Dated, type LawSource } from './common.js'
 import * as Cgi302 from '../generated/Cgi_302_septies_a.js'
 import * as L1621 from '../generated/Cibs_l162_1.js'
+import * as Bic302 from '../generated/Cgi_302_septies_a_bis.js'
 import * as L1624 from '../generated/Cibs_l162_4.js'
 import * as L1625 from '../generated/Cibs_l162_5.js'
 import * as L1626 from '../generated/Cibs_l162_6.js'
@@ -257,22 +258,30 @@ export function simplifiedRegimeTurnoverBase(input: { asOf: string; operationsCe
 
 /**
  * A threshold of the régime simplifié in a year the activity started or ceased: in proportion of the days of
- * activity in the calendar year, first and last day included, rounded to the nearest cent (CIBS art. L162-6,
- * second alinéa; 2022 to 2026). Leave `start` or `end` out when the activity neither started nor ceased in the year.
+ * activity in the calendar year, first and last day included, rounded to the nearest cent. From 2022 to 2026,
+ * CIBS art. L162-6, second alinéa (thresholds of L162-4 and L162-5); from 2027, CGI art. 302 septies A bis,
+ * III, c, second alinéa (« ajustés s'il y a lieu au prorata du temps d'exploitation au cours de l'année de
+ * référence », counted in days as L162-6 did). Leave `start` or `end` out when the activity neither started nor
+ * ceased in the year. The turnover itself is not brought to twelve months: the texts adjust the threshold.
  */
 export function simplifiedRegimeProratedThreshold(input: { asOf: string; year: number; start?: string; end?: string; thresholdCents: number }): Dated<{ thresholdCents: number }> {
   const d = day(input.asOf)
-  const { texte } = L1626.texteApplicable({ dateAppreciationIn: d })
-  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
   const y = String(count(input.year, 'year')).padStart(4, '0')
-  const r = L1626.seuilCorrige({
+  const facts = {
     dateAppreciationIn: d,
     anneeIn: count(input.year, 'year'),
     debutExploitationIn: day(input.start ?? `${y}-01-01`),
     finExploitationIn: day(input.end ?? `${y}-12-31`),
     seuilIn: money(input.thresholdCents, 'thresholdCents'),
-  })
-  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: L162_6, thresholdCents: cents(r.seuilCorrige) }
+  }
+  const { texte } = L1626.texteApplicable({ dateAppreciationIn: d })
+  if (texte.tag !== 'AucunTexte') {
+    const r = L1626.seuilCorrige(facts)
+    return { applicable: true, asOf: input.asOf, version: texte.tag, sources: L162_6, thresholdCents: cents(r.seuilCorrige) }
+  }
+  const a = Bic302.seuilAjuste(facts)
+  if (!a.applicable) return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: 'Cgi302septiesabis_2027_01_01', sources: [art('CGI, art. 302 septies A bis, III, c', 'LEGIARTI000051221167')], thresholdCents: cents(a.seuilAjuste) }
 }
 
 // Refund of a VAT credit (CGI ann. II art. 242-0 C, 242-0 E, 242-0 I)
