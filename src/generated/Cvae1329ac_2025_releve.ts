@@ -30,95 +30,98 @@ const $P8 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 
 const $P9 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 81, 12, 81, 19, ["Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
 const $P10 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 82, 12, 82, 19, ["Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
 const $P11 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 83, 12, 83, 32, ["Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P12 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 84, 12, 84, 20, ["Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P13 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1387, 40, 1387, 80, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P14 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1393, 5, 1395, 45, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P15 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1400, 5, 1408, 39, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P16 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1401, 11, 1401, 39, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P17 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1402, 18, 1402, 46, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P18 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1403, 18, 1403, 76, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P19 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1403, 20, 1403, 48, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P20 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1404, 18, 1404, 46, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P21 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1405, 18, 1405, 78, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P22 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1405, 20, 1405, 48, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P23 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1406, 18, 1406, 46, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P24 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1407, 18, 1407, 80, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P25 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1407, 20, 1407, 48, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P26 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1410, 29, 1410, 56, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P27 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1416, 5, 1417, 45, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P28 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1419, 5, 1422, 68, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P29 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1420, 15, 1420, 44, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P30 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1421, 30, 1421, 59, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P31 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1422, 30, 1422, 59, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P32 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1427, 5, 1428, 51, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P33 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1427, 66, 1427, 83, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P34 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1428, 33, 1428, 50, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P35 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1433, 5, 1435, 38, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P36 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1439, 5, 1439, 93, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P37 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1442, 5, 1442, 79, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P38 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1445, 5, 1445, 62, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P39 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1449, 5, 1449, 82, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P40 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1451, 29, 1451, 56, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P41 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1455, 42, 1455, 58, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P42 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1457, 30, 1457, 77, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P43 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1465, 12, 1465, 21, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P44 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1466, 12, 1466, 16, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P45 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1471, 31, 1485, 4, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P46 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1486, 3, 1486, 37, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P47 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1487, 3, 1487, 49, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P48 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1488, 3, 1488, 45, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P49 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1489, 3, 1489, 45, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P50 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1490, 3, 1490, 45, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P51 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1491, 3, 1491, 44, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P52 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1492, 3, 1492, 45, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P53 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1493, 3, 1493, 45, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P54 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1494, 3, 1494, 46, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P55 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1496, 26, 1510, 4, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P56 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1511, 3, 1511, 31, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P57 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1512, 3, 1512, 40, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P58 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1516, 12, 1516, 18, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P59 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1517, 12, 1517, 17, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P60 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1518, 12, 1518, 25, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P61 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1523, 28, 1537, 4, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P62 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1538, 3, 1538, 34, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P63 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1539, 3, 1539, 35, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P64 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1540, 3, 1540, 33, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P65 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1541, 3, 1541, 33, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P66 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1545, 27, 1559, 4, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P67 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1560, 3, 1560, 40, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P68 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1561, 3, 1561, 34, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P69 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1562, 3, 1562, 34, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P70 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1563, 3, 1563, 33, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P71 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1564, 3, 1564, 34, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P72 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1565, 3, 1565, 34, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P73 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1566, 3, 1566, 39, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P74 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1567, 3, 1567, 33, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P75 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1569, 35, 1583, 4, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P76 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1584, 3, 1584, 41, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P77 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1585, 3, 1585, 42, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P78 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1586, 3, 1586, 42, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P79 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1590, 12, 1590, 31, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P80 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1591, 12, 1591, 37, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P81 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1596, 41, 1610, 4, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P82 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1611, 3, 1611, 47, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P83 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1612, 3, 1612, 48, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P84 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1613, 3, 1613, 53, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P85 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1614, 3, 1614, 47, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P86 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1616, 47, 1630, 4, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P87 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1631, 3, 1631, 54, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P88 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1632, 3, 1632, 63, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P89 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1633, 3, 1633, 55, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P90 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1637, 12, 1637, 13, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P91 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1645, 23, 1659, 4, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P92 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1660, 3, 1660, 29, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P93 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1661, 3, 1661, 34, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P94 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1662, 3, 1662, 30, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P95 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1663, 3, 1663, 30, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P96 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1664, 3, 1664, 30, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P97 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1665, 3, 1665, 32, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P98 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1666, 3, 1666, 28, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P99 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1667, 3, 1667, 32, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
-const $P100 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1668, 3, 1668, 33, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P12 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 85, 12, 85, 29, ["Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P13 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 86, 12, 86, 20, ["Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P14 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1389, 40, 1389, 80, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P15 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1395, 5, 1397, 45, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P16 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1402, 5, 1410, 39, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P17 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1403, 11, 1403, 39, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P18 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1404, 18, 1404, 46, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P19 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1405, 18, 1405, 76, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P20 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1405, 20, 1405, 48, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P21 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1406, 18, 1406, 46, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P22 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1407, 18, 1407, 78, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P23 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1407, 20, 1407, 48, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P24 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1408, 18, 1408, 46, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P25 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1409, 18, 1409, 80, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P26 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1409, 20, 1409, 48, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P27 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1412, 29, 1412, 56, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P28 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1418, 5, 1419, 45, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P29 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1421, 5, 1424, 68, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P30 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1422, 15, 1422, 44, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P31 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1423, 30, 1423, 59, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P32 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1424, 30, 1424, 59, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P33 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1429, 5, 1430, 51, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P34 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1429, 66, 1429, 83, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P35 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1430, 33, 1430, 50, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P36 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1435, 5, 1437, 38, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P37 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1441, 5, 1441, 93, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P38 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1444, 5, 1444, 79, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P39 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1447, 5, 1447, 62, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P40 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1451, 5, 1451, 82, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P41 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1453, 29, 1453, 56, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P42 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1457, 39, 1457, 44, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P43 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1458, 42, 1458, 70, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P44 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1460, 30, 1460, 77, ["Notice", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P45 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1468, 12, 1468, 21, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P46 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1469, 12, 1469, 16, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P47 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1474, 31, 1488, 4, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P48 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1489, 3, 1489, 37, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P49 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1490, 3, 1490, 49, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P50 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1491, 3, 1491, 45, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P51 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1492, 3, 1492, 45, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P52 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1493, 3, 1493, 45, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P53 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1494, 3, 1494, 44, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P54 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1495, 3, 1495, 45, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P55 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1496, 3, 1496, 45, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P56 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1497, 3, 1497, 46, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P57 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1499, 26, 1513, 4, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P58 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1514, 3, 1514, 31, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P59 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1515, 3, 1515, 40, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P60 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1519, 12, 1519, 18, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P61 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1520, 12, 1520, 17, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P62 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1521, 12, 1521, 25, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P63 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1526, 28, 1540, 4, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P64 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1541, 3, 1541, 34, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P65 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1542, 3, 1542, 35, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P66 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1543, 3, 1543, 33, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P67 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1544, 3, 1544, 33, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P68 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1548, 27, 1562, 4, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P69 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1563, 3, 1563, 40, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P70 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1564, 3, 1564, 34, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P71 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1565, 3, 1565, 34, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P72 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1566, 3, 1566, 33, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P73 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1567, 3, 1567, 34, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P74 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1568, 3, 1568, 34, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P75 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1569, 3, 1569, 39, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P76 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1570, 3, 1570, 33, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P77 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1572, 35, 1586, 4, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P78 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1587, 3, 1587, 41, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P79 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1588, 3, 1588, 42, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P80 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1589, 3, 1589, 42, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P81 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1593, 12, 1593, 31, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P82 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1594, 12, 1594, 37, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P83 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1599, 41, 1613, 4, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P84 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1614, 3, 1614, 47, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P85 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1615, 3, 1615, 48, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P86 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1616, 3, 1616, 53, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P87 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1617, 3, 1617, 58, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P88 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1618, 3, 1618, 47, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P89 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1620, 47, 1634, 4, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P90 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1635, 3, 1635, 54, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P91 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1636, 3, 1636, 63, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P92 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1637, 3, 1637, 55, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P93 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1641, 12, 1641, 13, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P94 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1649, 23, 1663, 4, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P95 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1664, 3, 1664, 29, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P96 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1665, 3, 1665, 34, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P97 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1666, 3, 1666, 30, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P98 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1667, 3, 1667, 30, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P99 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1668, 3, 1668, 30, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P100 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1669, 3, 1669, 32, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P101 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1670, 3, 1670, 28, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P102 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1671, 3, 1671, 32, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
+const $P103 = R.pos("formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr", 1672, 3, 1672, 33, ["Tests", "Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte"])
 
 export interface ReleveDAcompte {
   readonly cadreB: R.Decimal;
@@ -132,6 +135,7 @@ export interface ReleveDAcompte {
   readonly cadreO: R.Money;
   readonly cadreP: R.Money;
   readonly dispenseDePaiement: boolean;
+  readonly seuilDeDispense: R.Money;
   readonly ligne19: R.Money;
 }
 
@@ -183,7 +187,7 @@ export interface TestDispenseIn {
 export interface TestGroupeEtAjustementIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103];
 
 export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcompte {
   let acompteDeSeptembre!: boolean;
@@ -238,6 +242,8 @@ export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcomp
   let cadreO__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let cadreP!: R.Money;
   let cadreP__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let seuilDeDispense!: R.Money;
+  let seuilDeDispense__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let dispenseDePaiement!: boolean;
   let dispenseDePaiement__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   let ligne19!: R.Money;
@@ -265,7 +271,7 @@ export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcomp
               } else {
                  positif__1 = BigInt(0);
               }
-              positif__2 = R.present([positif__1, loc[13]] as const);
+              positif__2 = R.present([positif__1, loc[14]] as const);
               if (positif__2.tag === "Absent") {
                 R.error("NoValue", loc[0]);
               }
@@ -279,15 +285,15 @@ export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcomp
   } else {
      chiffreDAffairesDuBareme__1 = R.roundMoney(chiffreDAffairesA1);
   }
-  chiffreDAffairesDuBareme = R.present([chiffreDAffairesDuBareme__1, loc[14]] as const);
+  chiffreDAffairesDuBareme = R.present([chiffreDAffairesDuBareme__1, loc[15]] as const);
   if (periodeDifferenteDeDouzeMois) {
     chiffreDAffairesDuPlafond__1 = R.roundMoney(chiffreDAffairesReelA2);
   } else {
      chiffreDAffairesDuPlafond__1 = R.roundMoney(chiffreDAffairesA1);
   }
-  chiffreDAffairesDuPlafond = R.present([chiffreDAffairesDuPlafond__1, loc[27]] as const);
+  chiffreDAffairesDuPlafond = R.present([chiffreDAffairesDuPlafond__1, loc[28]] as const);
   if (chiffreDAffairesDuBareme.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[17]);
   }
   else if (chiffreDAffairesDuBareme.tag === "Present") {
     arg = chiffreDAffairesDuBareme.value;
@@ -297,7 +303,7 @@ export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcomp
     cadreB__1 = R.Decimal.of("0");
   } else {
      if (chiffreDAffairesDuBareme.tag === "Absent") {
-       R.error("NoValue", loc[17]);
+       R.error("NoValue", loc[18]);
      }
      else if (chiffreDAffairesDuBareme.tag === "Present") {
        arg = chiffreDAffairesDuBareme.value;
@@ -305,16 +311,16 @@ export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcomp
      }
      if ((cadreB1__1 <= BigInt(300000000))) {
        if (chiffreDAffairesDuBareme.tag === "Absent") {
-         R.error("NoValue", loc[19]);
+         R.error("NoValue", loc[20]);
        }
        else if (chiffreDAffairesDuBareme.tag === "Present") {
          arg = chiffreDAffairesDuBareme.value;
          cadreB1__2 = arg[0];
        }
-       cadreB__1 = R.mulRat(R.Decimal.of("63/1000"), R.divMonMon(loc[18], (cadreB1__2 - BigInt(50000000)), BigInt(250000000)));
+       cadreB__1 = R.mulRat(R.Decimal.of("63/1000"), R.divMonMon(loc[19], (cadreB1__2 - BigInt(50000000)), BigInt(250000000)));
      } else {
         if (chiffreDAffairesDuBareme.tag === "Absent") {
-          R.error("NoValue", loc[20]);
+          R.error("NoValue", loc[21]);
         }
         else if (chiffreDAffairesDuBareme.tag === "Present") {
           arg = chiffreDAffairesDuBareme.value;
@@ -322,16 +328,16 @@ export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcomp
         }
         if ((cadreB1__2 <= BigInt(1000000000))) {
           if (chiffreDAffairesDuBareme.tag === "Absent") {
-            R.error("NoValue", loc[22]);
+            R.error("NoValue", loc[23]);
           }
           else if (chiffreDAffairesDuBareme.tag === "Present") {
             arg = chiffreDAffairesDuBareme.value;
             cadreB1__3 = arg[0];
           }
-          cadreB__1 = R.addRat(R.mulRat(R.Decimal.of("113/1000"), R.divMonMon(loc[21], (cadreB1__3 - BigInt(300000000)), BigInt(700000000))), R.Decimal.of("63/1000"));
+          cadreB__1 = R.addRat(R.mulRat(R.Decimal.of("113/1000"), R.divMonMon(loc[22], (cadreB1__3 - BigInt(300000000)), BigInt(700000000))), R.Decimal.of("63/1000"));
         } else {
            if (chiffreDAffairesDuBareme.tag === "Absent") {
-             R.error("NoValue", loc[23]);
+             R.error("NoValue", loc[24]);
            }
            else if (chiffreDAffairesDuBareme.tag === "Present") {
              arg = chiffreDAffairesDuBareme.value;
@@ -339,20 +345,20 @@ export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcomp
            }
            if ((cadreB1__3 <= BigInt(5000000000))) {
              if (chiffreDAffairesDuBareme.tag === "Absent") {
-               R.error("NoValue", loc[25]);
+               R.error("NoValue", loc[26]);
              }
              else if (chiffreDAffairesDuBareme.tag === "Present") {
                arg = chiffreDAffairesDuBareme.value;
                cadreB1__4 = arg[0];
              }
-             cadreB__1 = R.addRat(R.mulRat(R.Decimal.of("13/1000"), R.divMonMon(loc[24], (cadreB1__4 - BigInt(1000000000)), BigInt(4000000000))), R.Decimal.of("7/40"));
+             cadreB__1 = R.addRat(R.mulRat(R.Decimal.of("13/1000"), R.divMonMon(loc[25], (cadreB1__4 - BigInt(1000000000)), BigInt(4000000000))), R.Decimal.of("7/40"));
            } else {
               cadreB__1 = R.Decimal.of("19/100");
            }
         }
      }
   }
-  cadreB__2 = R.present([R.divRatRat(loc[15], R.roundDecimal(R.mulRat(cadreB__1, R.Decimal.of("100"))), R.Decimal.of("100")), loc[15]] as const);
+  cadreB__2 = R.present([R.divRatRat(loc[16], R.roundDecimal(R.mulRat(cadreB__1, R.Decimal.of("100"))), R.Decimal.of("100")), loc[16]] as const);
   if (cadreB__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -360,7 +366,7 @@ export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcomp
     arg = cadreB__2.value;
     cadreB = arg[0];
   }
-  cadreC__1 = R.present([R.roundMoney(valeurAjoutee), loc[26]] as const);
+  cadreC__1 = R.present([R.roundMoney(valeurAjoutee), loc[27]] as const);
   if (cadreC__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -372,7 +378,7 @@ export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcomp
     cadreD__1 = BigInt(0);
   } else {
      if (chiffreDAffairesDuPlafond.tag === "Absent") {
-       R.error("NoValue", loc[29]);
+       R.error("NoValue", loc[30]);
      }
      else if (chiffreDAffairesDuPlafond.tag === "Present") {
        arg = chiffreDAffairesDuPlafond.value;
@@ -380,7 +386,7 @@ export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcomp
      }
      if ((cadreD1 <= BigInt(760000000))) {
        if (chiffreDAffairesDuPlafond.tag === "Absent") {
-         R.error("NoValue", loc[30]);
+         R.error("NoValue", loc[31]);
        }
        else if (chiffreDAffairesDuPlafond.tag === "Present") {
          arg = chiffreDAffairesDuPlafond.value;
@@ -389,7 +395,7 @@ export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcomp
        cadreD__1 = R.roundMoney(R.multMonRat(cadreD1__1, R.Decimal.of("4/5")));
      } else {
         if (chiffreDAffairesDuPlafond.tag === "Absent") {
-          R.error("NoValue", loc[31]);
+          R.error("NoValue", loc[32]);
         }
         else if (chiffreDAffairesDuPlafond.tag === "Present") {
           arg = chiffreDAffairesDuPlafond.value;
@@ -398,7 +404,7 @@ export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcomp
         cadreD__1 = R.roundMoney(R.multMonRat(cadreD1__1, R.Decimal.of("17/20")));
      }
   }
-  cadreD__2 = R.present([cadreD__1, loc[28]] as const);
+  cadreD__2 = R.present([cadreD__1, loc[29]] as const);
   if (cadreD__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -407,11 +413,11 @@ export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcomp
     cadreD = arg[0];
   }
   if ((caseD0 || (cadreC <= cadreD))) {
-    cadreE__1 = R.roundMoney(R.multMonRat(cadreC, R.divRatRat(loc[33], cadreB, R.Decimal.of("100"))));
+    cadreE__1 = R.roundMoney(R.multMonRat(cadreC, R.divRatRat(loc[34], cadreB, R.Decimal.of("100"))));
   } else {
-     cadreE__1 = R.roundMoney(R.multMonRat(cadreD, R.divRatRat(loc[34], cadreB, R.Decimal.of("100"))));
+     cadreE__1 = R.roundMoney(R.multMonRat(cadreD, R.divRatRat(loc[35], cadreB, R.Decimal.of("100"))));
   }
-  cadreE__2 = R.present([cadreE__1, loc[32]] as const);
+  cadreE__2 = R.present([cadreE__1, loc[33]] as const);
   if (cadreE__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -428,7 +434,7 @@ export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcomp
   } else {
      cadreF__1 = R.roundMoney(R.multMonRat(cadreE, R.Decimal.of("1/2")));
   }
-  cadreF__2 = R.present([cadreF__1, loc[35]] as const);
+  cadreF__2 = R.present([cadreF__1, loc[36]] as const);
   if (cadreF__2.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -436,7 +442,7 @@ export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcomp
     arg = cadreF__2.value;
     cadreF = arg[0];
   }
-  cadreI__1 = R.present([positif(((cadreF - R.roundMoney(exonerations)) - R.roundMoney(reductionSupplementaire))), loc[36]] as const);
+  cadreI__1 = R.present([positif(((cadreF - R.roundMoney(exonerations)) - R.roundMoney(reductionSupplementaire))), loc[37]] as const);
   if (cadreI__1.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -444,7 +450,7 @@ export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcomp
     arg = cadreI__1.value;
     cadreI = arg[0];
   }
-  cadreL__1 = R.present([positif(((cadreI + R.roundMoney(augmentation)) - R.roundMoney(diminution))), loc[37]] as const);
+  cadreL__1 = R.present([positif(((cadreI + R.roundMoney(augmentation)) - R.roundMoney(diminution))), loc[38]] as const);
   if (cadreL__1.tag === "Absent") {
     R.error("NoValue", loc[7]);
   }
@@ -457,7 +463,7 @@ export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcomp
   } else {
      cadreM__1 = R.roundMoney(R.multMonRat(cadreL, R.Decimal.of("173/1250")));
   }
-  cadreM__2 = R.present([cadreM__1, loc[38]] as const);
+  cadreM__2 = R.present([cadreM__1, loc[39]] as const);
   if (cadreM__2.tag === "Absent") {
     R.error("NoValue", loc[8]);
   }
@@ -470,7 +476,7 @@ export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcomp
   } else {
      cadreO__1 = BigInt(0);
   }
-  cadreO__2 = R.present([cadreO__1, loc[39]] as const);
+  cadreO__2 = R.present([cadreO__1, loc[40]] as const);
   if (cadreO__2.tag === "Absent") {
     R.error("NoValue", loc[9]);
   }
@@ -478,7 +484,7 @@ export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcomp
     arg = cadreO__2.value;
     cadreO = arg[0];
   }
-  cadreP__1 = R.present([((cadreL + cadreM) + cadreO), loc[40]] as const);
+  cadreP__1 = R.present([((cadreL + cadreM) + cadreO), loc[41]] as const);
   if (cadreP__1.tag === "Absent") {
     R.error("NoValue", loc[10]);
   }
@@ -486,7 +492,15 @@ export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcomp
     arg = cadreP__1.value;
     cadreP = arg[0];
   }
-  dispenseDePaiement__1 = R.present([(cadreP <= BigInt(75000)), loc[41]] as const);
+  seuilDeDispense__1 = R.present([BigInt(75000), loc[42]] as const);
+  if (seuilDeDispense__1.tag === "Absent") {
+    R.error("NoValue", loc[12]);
+  }
+  else if (seuilDeDispense__1.tag === "Present") {
+    arg = seuilDeDispense__1.value;
+    seuilDeDispense = arg[0];
+  }
+  dispenseDePaiement__1 = R.present([(cadreP <= seuilDeDispense), loc[43]] as const);
   if (dispenseDePaiement__1.tag === "Absent") {
     R.error("NoValue", loc[11]);
   }
@@ -499,15 +513,15 @@ export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcomp
   } else {
      ligne19__1 = cadreP;
   }
-  ligne19__2 = R.present([ligne19__1, loc[42]] as const);
+  ligne19__2 = R.present([ligne19__1, loc[44]] as const);
   if (ligne19__2.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[13]);
   }
   else if (ligne19__2.tag === "Present") {
     arg = ligne19__2.value;
     ligne19 = arg[0];
   }
-  return { cadreB: cadreB, cadreC: cadreC, cadreD: cadreD, cadreE: cadreE, cadreF: cadreF, cadreI: cadreI, cadreL: cadreL, cadreM: cadreM, cadreO: cadreO, cadreP: cadreP, dispenseDePaiement: dispenseDePaiement, ligne19: ligne19 };
+  return { cadreB: cadreB, cadreC: cadreC, cadreD: cadreD, cadreE: cadreE, cadreF: cadreF, cadreI: cadreI, cadreL: cadreL, cadreM: cadreM, cadreO: cadreO, cadreP: cadreP, dispenseDePaiement: dispenseDePaiement, seuilDeDispense: seuilDeDispense, ligne19: ligne19 };
 }
 
 export function testGrandeEntreprise(testGrandeEntrepriseIn: TestGrandeEntrepriseIn): TestGrandeEntreprise {
@@ -521,20 +535,20 @@ export function testGrandeEntreprise(testGrandeEntrepriseIn: TestGrandeEntrepris
   let result1__1!: ReleveDAcompte;
   let juin__1!: R.Option<readonly [ReleveDAcompte, R.SourcePosition]>;
   result = releveDAcompte({ acompteDeSeptembreIn: true, chiffreDAffairesA1In: BigInt(2000000000000), periodeDifferenteDeDouzeMoisIn: false, chiffreDAffairesReelA2In: BigInt(0), membreDUnGroupeIn: false, chiffreDAffairesGroupeA3In: BigInt(0), valeurAjouteeIn: BigInt(1600000000000), caseD0In: false, exonerationsIn: BigInt(0), reductionSupplementaireIn: BigInt(0), augmentationIn: BigInt(0), diminutionIn: BigInt(0), caseM0In: false });
-  result1 = { cadreB: result.cadreB, cadreC: result.cadreC, cadreD: result.cadreD, cadreE: result.cadreE, cadreF: result.cadreF, cadreI: result.cadreI, cadreL: result.cadreL, cadreM: result.cadreM, cadreO: result.cadreO, cadreP: result.cadreP, dispenseDePaiement: result.dispenseDePaiement, ligne19: result.ligne19 };
-  septembre__1 = R.present([result1, loc[45]] as const);
+  result1 = { cadreB: result.cadreB, cadreC: result.cadreC, cadreD: result.cadreD, cadreE: result.cadreE, cadreF: result.cadreF, cadreI: result.cadreI, cadreL: result.cadreL, cadreM: result.cadreM, cadreO: result.cadreO, cadreP: result.cadreP, dispenseDePaiement: result.dispenseDePaiement, seuilDeDispense: result.seuilDeDispense, ligne19: result.ligne19 };
+  septembre__1 = R.present([result1, loc[47]] as const);
   if (septembre__1.tag === "Absent") {
-    R.error("NoValue", loc[43]);
+    R.error("NoValue", loc[45]);
   }
   else if (septembre__1.tag === "Present") {
     arg = septembre__1.value;
     septembre = arg[0];
   }
   result__1 = releveDAcompte({ acompteDeSeptembreIn: false, chiffreDAffairesA1In: BigInt(2000000000000), periodeDifferenteDeDouzeMoisIn: false, chiffreDAffairesReelA2In: BigInt(0), membreDUnGroupeIn: false, chiffreDAffairesGroupeA3In: BigInt(0), valeurAjouteeIn: BigInt(1600000000000), caseD0In: false, exonerationsIn: BigInt(0), reductionSupplementaireIn: BigInt(0), augmentationIn: BigInt(0), diminutionIn: BigInt(0), caseM0In: false });
-  result1__1 = { cadreB: result__1.cadreB, cadreC: result__1.cadreC, cadreD: result__1.cadreD, cadreE: result__1.cadreE, cadreF: result__1.cadreF, cadreI: result__1.cadreI, cadreL: result__1.cadreL, cadreM: result__1.cadreM, cadreO: result__1.cadreO, cadreP: result__1.cadreP, dispenseDePaiement: result__1.dispenseDePaiement, ligne19: result__1.ligne19 };
-  juin__1 = R.present([result1__1, loc[55]] as const);
+  result1__1 = { cadreB: result__1.cadreB, cadreC: result__1.cadreC, cadreD: result__1.cadreD, cadreE: result__1.cadreE, cadreF: result__1.cadreF, cadreI: result__1.cadreI, cadreL: result__1.cadreL, cadreM: result__1.cadreM, cadreO: result__1.cadreO, cadreP: result__1.cadreP, dispenseDePaiement: result__1.dispenseDePaiement, seuilDeDispense: result__1.seuilDeDispense, ligne19: result__1.ligne19 };
+  juin__1 = R.present([result1__1, loc[57]] as const);
   if (juin__1.tag === "Absent") {
-    R.error("NoValue", loc[44]);
+    R.error("NoValue", loc[46]);
   }
   else if (juin__1.tag === "Present") {
     arg = juin__1.value;
@@ -542,47 +556,47 @@ export function testGrandeEntreprise(testGrandeEntrepriseIn: TestGrandeEntrepris
   }
   if ((!(R.compareRat(septembre.cadreB, R.Decimal.of("19/100")) === 0))) {
     septembre;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[48]);
   }
   if ((!(septembre.cadreD === BigInt(1700000000000)))) {
     septembre;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[49]);
   }
   if ((!(septembre.cadreE === BigInt(3040000000)))) {
     septembre;
-    R.error("AssertionFailed", loc[48]);
+    R.error("AssertionFailed", loc[50]);
   }
   if ((!(septembre.cadreF === BigInt(1520000000)))) {
     septembre;
-    R.error("AssertionFailed", loc[49]);
+    R.error("AssertionFailed", loc[51]);
   }
   if ((!(septembre.cadreL === BigInt(1520000000)))) {
     septembre;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[52]);
   }
   if ((!(septembre.cadreM === BigInt(210368000)))) {
     septembre;
-    R.error("AssertionFailed", loc[51]);
+    R.error("AssertionFailed", loc[53]);
   }
   if ((!(septembre.cadreO === BigInt(1440960000)))) {
     septembre;
-    R.error("AssertionFailed", loc[52]);
+    R.error("AssertionFailed", loc[54]);
   }
   if ((!(septembre.cadreP === BigInt(3171328000)))) {
     septembre;
-    R.error("AssertionFailed", loc[53]);
+    R.error("AssertionFailed", loc[55]);
   }
   if ((!(septembre.ligne19 === BigInt(3171328000)))) {
     septembre;
-    R.error("AssertionFailed", loc[54]);
+    R.error("AssertionFailed", loc[56]);
   }
   if ((!(juin.cadreO === BigInt(0)))) {
     juin;
-    R.error("AssertionFailed", loc[56]);
+    R.error("AssertionFailed", loc[58]);
   }
   if ((!(juin.cadreP === BigInt(1730368000)))) {
     juin;
-    R.error("AssertionFailed", loc[57]);
+    R.error("AssertionFailed", loc[59]);
   }
   return { septembre: septembre, juin: juin };
 }
@@ -602,30 +616,30 @@ export function testDegrevement(testDegrevementIn: TestDegrevementIn): TestDegre
   let result1__2!: ReleveDAcompte;
   let deuxMillions__1!: R.Option<readonly [ReleveDAcompte, R.SourcePosition]>;
   result = releveDAcompte({ acompteDeSeptembreIn: true, chiffreDAffairesA1In: BigInt(199000000), periodeDifferenteDeDouzeMoisIn: false, chiffreDAffairesReelA2In: BigInt(0), membreDUnGroupeIn: false, chiffreDAffairesGroupeA3In: BigInt(0), valeurAjouteeIn: BigInt(31250000), caseD0In: false, exonerationsIn: BigInt(0), reductionSupplementaireIn: BigInt(0), augmentationIn: BigInt(0), diminutionIn: BigInt(0), caseM0In: false });
-  result1 = { cadreB: result.cadreB, cadreC: result.cadreC, cadreD: result.cadreD, cadreE: result.cadreE, cadreF: result.cadreF, cadreI: result.cadreI, cadreL: result.cadreL, cadreM: result.cadreM, cadreO: result.cadreO, cadreP: result.cadreP, dispenseDePaiement: result.dispenseDePaiement, ligne19: result.ligne19 };
-  limite__1 = R.present([result1, loc[61]] as const);
+  result1 = { cadreB: result.cadreB, cadreC: result.cadreC, cadreD: result.cadreD, cadreE: result.cadreE, cadreF: result.cadreF, cadreI: result.cadreI, cadreL: result.cadreL, cadreM: result.cadreM, cadreO: result.cadreO, cadreP: result.cadreP, dispenseDePaiement: result.dispenseDePaiement, seuilDeDispense: result.seuilDeDispense, ligne19: result.ligne19 };
+  limite__1 = R.present([result1, loc[63]] as const);
   if (limite__1.tag === "Absent") {
-    R.error("NoValue", loc[58]);
+    R.error("NoValue", loc[60]);
   }
   else if (limite__1.tag === "Present") {
     arg = limite__1.value;
     limite = arg[0];
   }
   result__1 = releveDAcompte({ acompteDeSeptembreIn: true, chiffreDAffairesA1In: BigInt(190000000), periodeDifferenteDeDouzeMoisIn: false, chiffreDAffairesReelA2In: BigInt(0), membreDUnGroupeIn: false, chiffreDAffairesGroupeA3In: BigInt(0), valeurAjouteeIn: BigInt(170000000), caseD0In: false, exonerationsIn: BigInt(0), reductionSupplementaireIn: BigInt(0), augmentationIn: BigInt(0), diminutionIn: BigInt(0), caseM0In: false });
-  result1__1 = { cadreB: result__1.cadreB, cadreC: result__1.cadreC, cadreD: result__1.cadreD, cadreE: result__1.cadreE, cadreF: result__1.cadreF, cadreI: result__1.cadreI, cadreL: result__1.cadreL, cadreM: result__1.cadreM, cadreO: result__1.cadreO, cadreP: result__1.cadreP, dispenseDePaiement: result__1.dispenseDePaiement, ligne19: result__1.ligne19 };
-  moyen__1 = R.present([result1__1, loc[66]] as const);
+  result1__1 = { cadreB: result__1.cadreB, cadreC: result__1.cadreC, cadreD: result__1.cadreD, cadreE: result__1.cadreE, cadreF: result__1.cadreF, cadreI: result__1.cadreI, cadreL: result__1.cadreL, cadreM: result__1.cadreM, cadreO: result__1.cadreO, cadreP: result__1.cadreP, dispenseDePaiement: result__1.dispenseDePaiement, seuilDeDispense: result__1.seuilDeDispense, ligne19: result__1.ligne19 };
+  moyen__1 = R.present([result1__1, loc[68]] as const);
   if (moyen__1.tag === "Absent") {
-    R.error("NoValue", loc[59]);
+    R.error("NoValue", loc[61]);
   }
   else if (moyen__1.tag === "Present") {
     arg = moyen__1.value;
     moyen = arg[0];
   }
   result__2 = releveDAcompte({ acompteDeSeptembreIn: false, chiffreDAffairesA1In: BigInt(200000000), periodeDifferenteDeDouzeMoisIn: false, chiffreDAffairesReelA2In: BigInt(0), membreDUnGroupeIn: false, chiffreDAffairesGroupeA3In: BigInt(0), valeurAjouteeIn: BigInt(100000000), caseD0In: false, exonerationsIn: BigInt(0), reductionSupplementaireIn: BigInt(0), augmentationIn: BigInt(0), diminutionIn: BigInt(0), caseM0In: false });
-  result1__2 = { cadreB: result__2.cadreB, cadreC: result__2.cadreC, cadreD: result__2.cadreD, cadreE: result__2.cadreE, cadreF: result__2.cadreF, cadreI: result__2.cadreI, cadreL: result__2.cadreL, cadreM: result__2.cadreM, cadreO: result__2.cadreO, cadreP: result__2.cadreP, dispenseDePaiement: result__2.dispenseDePaiement, ligne19: result__2.ligne19 };
-  deuxMillions__1 = R.present([result1__2, loc[75]] as const);
+  result1__2 = { cadreB: result__2.cadreB, cadreC: result__2.cadreC, cadreD: result__2.cadreD, cadreE: result__2.cadreE, cadreF: result__2.cadreF, cadreI: result__2.cadreI, cadreL: result__2.cadreL, cadreM: result__2.cadreM, cadreO: result__2.cadreO, cadreP: result__2.cadreP, dispenseDePaiement: result__2.dispenseDePaiement, seuilDeDispense: result__2.seuilDeDispense, ligne19: result__2.ligne19 };
+  deuxMillions__1 = R.present([result1__2, loc[77]] as const);
   if (deuxMillions__1.tag === "Absent") {
-    R.error("NoValue", loc[60]);
+    R.error("NoValue", loc[62]);
   }
   else if (deuxMillions__1.tag === "Present") {
     arg = deuxMillions__1.value;
@@ -633,63 +647,63 @@ export function testDegrevement(testDegrevementIn: TestDegrevementIn): TestDegre
   }
   if ((!(R.compareRat(limite.cadreB, R.Decimal.of("1/25")) === 0))) {
     limite;
-    R.error("AssertionFailed", loc[62]);
+    R.error("AssertionFailed", loc[64]);
   }
   if ((!(limite.cadreE === BigInt(12500)))) {
     limite;
-    R.error("AssertionFailed", loc[63]);
+    R.error("AssertionFailed", loc[65]);
   }
   if ((!(limite.cadreF === BigInt(0)))) {
     limite;
-    R.error("AssertionFailed", loc[64]);
+    R.error("AssertionFailed", loc[66]);
   }
   if ((!(limite.cadreP === BigInt(0)))) {
     limite;
-    R.error("AssertionFailed", loc[65]);
+    R.error("AssertionFailed", loc[67]);
   }
   if ((!(moyen.cadreD === BigInt(152000000)))) {
     moyen;
-    R.error("AssertionFailed", loc[67]);
+    R.error("AssertionFailed", loc[69]);
   }
   if ((!(moyen.cadreE === BigInt(60800)))) {
     moyen;
-    R.error("AssertionFailed", loc[68]);
+    R.error("AssertionFailed", loc[70]);
   }
   if ((!(moyen.cadreF === BigInt(24200)))) {
     moyen;
-    R.error("AssertionFailed", loc[69]);
+    R.error("AssertionFailed", loc[71]);
   }
   if ((!(moyen.cadreM === BigInt(3300)))) {
     moyen;
-    R.error("AssertionFailed", loc[70]);
+    R.error("AssertionFailed", loc[72]);
   }
   if ((!(moyen.cadreO === BigInt(22900)))) {
     moyen;
-    R.error("AssertionFailed", loc[71]);
+    R.error("AssertionFailed", loc[73]);
   }
   if ((!(moyen.cadreP === BigInt(50400)))) {
     moyen;
-    R.error("AssertionFailed", loc[72]);
+    R.error("AssertionFailed", loc[74]);
   }
   if ((!moyen.dispenseDePaiement)) {
     moyen;
-    R.error("AssertionFailed", loc[73]);
+    R.error("AssertionFailed", loc[75]);
   }
   if ((!(moyen.ligne19 === BigInt(0)))) {
     moyen;
-    R.error("AssertionFailed", loc[74]);
+    R.error("AssertionFailed", loc[76]);
   }
   if ((!(R.compareRat(deuxMillions.cadreB, R.Decimal.of("1/25")) === 0))) {
     deuxMillions;
-    R.error("AssertionFailed", loc[76]);
+    R.error("AssertionFailed", loc[78]);
   }
   if ((!(deuxMillions.cadreE === BigInt(40000)))) {
     deuxMillions;
-    R.error("AssertionFailed", loc[77]);
+    R.error("AssertionFailed", loc[79]);
   }
   if ((!(deuxMillions.cadreF === BigInt(20000)))) {
     deuxMillions;
-    R.error("AssertionFailed", loc[78]);
+    R.error("AssertionFailed", loc[80]);
   }
   return { limite: limite, moyen: moyen, deuxMillions: deuxMillions };
 }
@@ -705,20 +719,20 @@ export function testDispense(testDispenseIn: TestDispenseIn): TestDispense {
   let result1__1!: ReleveDAcompte;
   let septCentCinquanteEtUn__1!: R.Option<readonly [ReleveDAcompte, R.SourcePosition]>;
   result = releveDAcompte({ acompteDeSeptembreIn: false, chiffreDAffairesA1In: BigInt(500000000), periodeDifferenteDeDouzeMoisIn: false, chiffreDAffairesReelA2In: BigInt(0), membreDUnGroupeIn: false, chiffreDAffairesGroupeA3In: BigInt(0), valeurAjouteeIn: BigInt(150000000), caseD0In: false, exonerationsIn: BigInt(0), reductionSupplementaireIn: BigInt(0), augmentationIn: BigInt(0), diminutionIn: BigInt(0), caseM0In: true });
-  result1 = { cadreB: result.cadreB, cadreC: result.cadreC, cadreD: result.cadreD, cadreE: result.cadreE, cadreF: result.cadreF, cadreI: result.cadreI, cadreL: result.cadreL, cadreM: result.cadreM, cadreO: result.cadreO, cadreP: result.cadreP, dispenseDePaiement: result.dispenseDePaiement, ligne19: result.ligne19 };
-  septCentCinquante__1 = R.present([result1, loc[81]] as const);
+  result1 = { cadreB: result.cadreB, cadreC: result.cadreC, cadreD: result.cadreD, cadreE: result.cadreE, cadreF: result.cadreF, cadreI: result.cadreI, cadreL: result.cadreL, cadreM: result.cadreM, cadreO: result.cadreO, cadreP: result.cadreP, dispenseDePaiement: result.dispenseDePaiement, seuilDeDispense: result.seuilDeDispense, ligne19: result.ligne19 };
+  septCentCinquante__1 = R.present([result1, loc[83]] as const);
   if (septCentCinquante__1.tag === "Absent") {
-    R.error("NoValue", loc[79]);
+    R.error("NoValue", loc[81]);
   }
   else if (septCentCinquante__1.tag === "Present") {
     arg = septCentCinquante__1.value;
     septCentCinquante = arg[0];
   }
   result__1 = releveDAcompte({ acompteDeSeptembreIn: false, chiffreDAffairesA1In: BigInt(500000000), periodeDifferenteDeDouzeMoisIn: false, chiffreDAffairesReelA2In: BigInt(0), membreDUnGroupeIn: false, chiffreDAffairesGroupeA3In: BigInt(0), valeurAjouteeIn: BigInt(150200000), caseD0In: false, exonerationsIn: BigInt(0), reductionSupplementaireIn: BigInt(0), augmentationIn: BigInt(0), diminutionIn: BigInt(0), caseM0In: true });
-  result1__1 = { cadreB: result__1.cadreB, cadreC: result__1.cadreC, cadreD: result__1.cadreD, cadreE: result__1.cadreE, cadreF: result__1.cadreF, cadreI: result__1.cadreI, cadreL: result__1.cadreL, cadreM: result__1.cadreM, cadreO: result__1.cadreO, cadreP: result__1.cadreP, dispenseDePaiement: result__1.dispenseDePaiement, ligne19: result__1.ligne19 };
-  septCentCinquanteEtUn__1 = R.present([result1__1, loc[86]] as const);
+  result1__1 = { cadreB: result__1.cadreB, cadreC: result__1.cadreC, cadreD: result__1.cadreD, cadreE: result__1.cadreE, cadreF: result__1.cadreF, cadreI: result__1.cadreI, cadreL: result__1.cadreL, cadreM: result__1.cadreM, cadreO: result__1.cadreO, cadreP: result__1.cadreP, dispenseDePaiement: result__1.dispenseDePaiement, seuilDeDispense: result__1.seuilDeDispense, ligne19: result__1.ligne19 };
+  septCentCinquanteEtUn__1 = R.present([result1__1, loc[89]] as const);
   if (septCentCinquanteEtUn__1.tag === "Absent") {
-    R.error("NoValue", loc[80]);
+    R.error("NoValue", loc[82]);
   }
   else if (septCentCinquanteEtUn__1.tag === "Present") {
     arg = septCentCinquanteEtUn__1.value;
@@ -726,31 +740,35 @@ export function testDispense(testDispenseIn: TestDispenseIn): TestDispense {
   }
   if ((!(R.compareRat(septCentCinquante.cadreB, R.Decimal.of("1/10")) === 0))) {
     septCentCinquante;
-    R.error("AssertionFailed", loc[82]);
+    R.error("AssertionFailed", loc[84]);
   }
   if ((!(septCentCinquante.cadreP === BigInt(75000)))) {
     septCentCinquante;
-    R.error("AssertionFailed", loc[83]);
+    R.error("AssertionFailed", loc[85]);
   }
   if ((!septCentCinquante.dispenseDePaiement)) {
     septCentCinquante;
-    R.error("AssertionFailed", loc[84]);
+    R.error("AssertionFailed", loc[86]);
+  }
+  if ((!(septCentCinquante.seuilDeDispense === BigInt(75000)))) {
+    septCentCinquante;
+    R.error("AssertionFailed", loc[87]);
   }
   if ((!(septCentCinquante.ligne19 === BigInt(0)))) {
     septCentCinquante;
-    R.error("AssertionFailed", loc[85]);
+    R.error("AssertionFailed", loc[88]);
   }
   if ((!(septCentCinquanteEtUn.cadreP === BigInt(75100)))) {
     septCentCinquanteEtUn;
-    R.error("AssertionFailed", loc[87]);
+    R.error("AssertionFailed", loc[90]);
   }
   if ((!(!septCentCinquanteEtUn.dispenseDePaiement))) {
     septCentCinquanteEtUn;
-    R.error("AssertionFailed", loc[88]);
+    R.error("AssertionFailed", loc[91]);
   }
   if ((!(septCentCinquanteEtUn.ligne19 === BigInt(75100)))) {
     septCentCinquanteEtUn;
-    R.error("AssertionFailed", loc[89]);
+    R.error("AssertionFailed", loc[92]);
   }
   return { septCentCinquante: septCentCinquante, septCentCinquanteEtUn: septCentCinquanteEtUn };
 }
@@ -762,10 +780,10 @@ export function testGroupeEtAjustement(testGroupeEtAjustementIn: TestGroupeEtAju
   let r__1!: R.Option<readonly [ReleveDAcompte, R.SourcePosition]>;
   let arg!: readonly [ReleveDAcompte, R.SourcePosition];
   result = releveDAcompte({ acompteDeSeptembreIn: true, chiffreDAffairesA1In: BigInt(100000000), periodeDifferenteDeDouzeMoisIn: true, chiffreDAffairesReelA2In: BigInt(75000000), membreDUnGroupeIn: true, chiffreDAffairesGroupeA3In: BigInt(800000000), valeurAjouteeIn: BigInt(50000000), caseD0In: false, exonerationsIn: BigInt(3100), reductionSupplementaireIn: BigInt(0), augmentationIn: BigInt(100000), diminutionIn: BigInt(0), caseM0In: true });
-  result1 = { cadreB: result.cadreB, cadreC: result.cadreC, cadreD: result.cadreD, cadreE: result.cadreE, cadreF: result.cadreF, cadreI: result.cadreI, cadreL: result.cadreL, cadreM: result.cadreM, cadreO: result.cadreO, cadreP: result.cadreP, dispenseDePaiement: result.dispenseDePaiement, ligne19: result.ligne19 };
-  r__1 = R.present([result1, loc[91]] as const);
+  result1 = { cadreB: result.cadreB, cadreC: result.cadreC, cadreD: result.cadreD, cadreE: result.cadreE, cadreF: result.cadreF, cadreI: result.cadreI, cadreL: result.cadreL, cadreM: result.cadreM, cadreO: result.cadreO, cadreP: result.cadreP, dispenseDePaiement: result.dispenseDePaiement, seuilDeDispense: result.seuilDeDispense, ligne19: result.ligne19 };
+  r__1 = R.present([result1, loc[94]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[90]);
+    R.error("NoValue", loc[93]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -773,39 +791,39 @@ export function testGroupeEtAjustement(testGroupeEtAjustementIn: TestGroupeEtAju
   }
   if ((!(R.compareRat(r.cadreB, R.Decimal.of("7/50")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[92]);
+    R.error("AssertionFailed", loc[95]);
   }
   if ((!(r.cadreD === BigInt(60000000)))) {
     r;
-    R.error("AssertionFailed", loc[93]);
+    R.error("AssertionFailed", loc[96]);
   }
   if ((!(r.cadreE === BigInt(70000)))) {
     r;
-    R.error("AssertionFailed", loc[94]);
+    R.error("AssertionFailed", loc[97]);
   }
   if ((!(r.cadreF === BigInt(28800)))) {
     r;
-    R.error("AssertionFailed", loc[95]);
+    R.error("AssertionFailed", loc[98]);
   }
   if ((!(r.cadreI === BigInt(25700)))) {
     r;
-    R.error("AssertionFailed", loc[96]);
+    R.error("AssertionFailed", loc[99]);
   }
   if ((!(r.cadreL === BigInt(125700)))) {
     r;
-    R.error("AssertionFailed", loc[97]);
+    R.error("AssertionFailed", loc[100]);
   }
   if ((!(r.cadreM === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[98]);
+    R.error("AssertionFailed", loc[101]);
   }
   if ((!(r.cadreO === BigInt(119200)))) {
     r;
-    R.error("AssertionFailed", loc[99]);
+    R.error("AssertionFailed", loc[102]);
   }
   if ((!(r.ligne19 === BigInt(244900)))) {
     r;
-    R.error("AssertionFailed", loc[100]);
+    R.error("AssertionFailed", loc[103]);
   }
   return { r: r };
 }
@@ -860,9 +878,13 @@ export const __tests: Record<string, () => unknown> = {
       testGrandeEntreprise1;
       R.error("AssertionFailed", loc[11], "Automatic test for dispensé_de_paiement: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testGrandeEntreprise1.septembre.seuilDeDispense === BigInt(75000)))) {
+      testGrandeEntreprise1;
+      R.error("AssertionFailed", loc[12], "Automatic test for seuil_de_dispense: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testGrandeEntreprise1.septembre.ligne19 === BigInt(3171328000)))) {
       testGrandeEntreprise1;
-      R.error("AssertionFailed", loc[12], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testGrandeEntreprise1.juin.cadreB, R.Decimal.of("19/100")) === 0))) {
       testGrandeEntreprise1;
@@ -908,9 +930,13 @@ export const __tests: Record<string, () => unknown> = {
       testGrandeEntreprise1;
       R.error("AssertionFailed", loc[11], "Automatic test for dispensé_de_paiement: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testGrandeEntreprise1.juin.seuilDeDispense === BigInt(75000)))) {
+      testGrandeEntreprise1;
+      R.error("AssertionFailed", loc[12], "Automatic test for seuil_de_dispense: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testGrandeEntreprise1.juin.ligne19 === BigInt(1730368000)))) {
       testGrandeEntreprise1;
-      R.error("AssertionFailed", loc[12], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
     }
     testGrandeEntrepriseTest = testGrandeEntreprise1;
     return testGrandeEntrepriseTest;
@@ -963,9 +989,13 @@ export const __tests: Record<string, () => unknown> = {
       testDegrevement1;
       R.error("AssertionFailed", loc[11], "Automatic test for dispensé_de_paiement: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testDegrevement1.limite.seuilDeDispense === BigInt(75000)))) {
+      testDegrevement1;
+      R.error("AssertionFailed", loc[12], "Automatic test for seuil_de_dispense: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testDegrevement1.limite.ligne19 === BigInt(0)))) {
       testDegrevement1;
-      R.error("AssertionFailed", loc[12], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testDegrevement1.moyen.cadreB, R.Decimal.of("1/25")) === 0))) {
       testDegrevement1;
@@ -1011,9 +1041,13 @@ export const __tests: Record<string, () => unknown> = {
       testDegrevement1;
       R.error("AssertionFailed", loc[11], "Automatic test for dispensé_de_paiement: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testDegrevement1.moyen.seuilDeDispense === BigInt(75000)))) {
+      testDegrevement1;
+      R.error("AssertionFailed", loc[12], "Automatic test for seuil_de_dispense: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testDegrevement1.moyen.ligne19 === BigInt(0)))) {
       testDegrevement1;
-      R.error("AssertionFailed", loc[12], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testDegrevement1.deuxMillions.cadreB, R.Decimal.of("1/25")) === 0))) {
       testDegrevement1;
@@ -1059,9 +1093,13 @@ export const __tests: Record<string, () => unknown> = {
       testDegrevement1;
       R.error("AssertionFailed", loc[11], "Automatic test for dispensé_de_paiement: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testDegrevement1.deuxMillions.seuilDeDispense === BigInt(75000)))) {
+      testDegrevement1;
+      R.error("AssertionFailed", loc[12], "Automatic test for seuil_de_dispense: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testDegrevement1.deuxMillions.ligne19 === BigInt(0)))) {
       testDegrevement1;
-      R.error("AssertionFailed", loc[12], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
     }
     testDegrevementTest = testDegrevement1;
     return testDegrevementTest;
@@ -1114,9 +1152,13 @@ export const __tests: Record<string, () => unknown> = {
       testDispense1;
       R.error("AssertionFailed", loc[11], "Automatic test for dispensé_de_paiement: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testDispense1.septCentCinquante.seuilDeDispense === BigInt(75000)))) {
+      testDispense1;
+      R.error("AssertionFailed", loc[12], "Automatic test for seuil_de_dispense: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testDispense1.septCentCinquante.ligne19 === BigInt(0)))) {
       testDispense1;
-      R.error("AssertionFailed", loc[12], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testDispense1.septCentCinquanteEtUn.cadreB, R.Decimal.of("1/10")) === 0))) {
       testDispense1;
@@ -1162,9 +1204,13 @@ export const __tests: Record<string, () => unknown> = {
       testDispense1;
       R.error("AssertionFailed", loc[11], "Automatic test for dispensé_de_paiement: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testDispense1.septCentCinquanteEtUn.seuilDeDispense === BigInt(75000)))) {
+      testDispense1;
+      R.error("AssertionFailed", loc[12], "Automatic test for seuil_de_dispense: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testDispense1.septCentCinquanteEtUn.ligne19 === BigInt(75100)))) {
       testDispense1;
-      R.error("AssertionFailed", loc[12], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
     }
     testDispenseTest = testDispense1;
     return testDispenseTest;
@@ -1217,9 +1263,13 @@ export const __tests: Record<string, () => unknown> = {
       testGroupeEtAjustement1;
       R.error("AssertionFailed", loc[11], "Automatic test for dispensé_de_paiement: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testGroupeEtAjustement1.r.seuilDeDispense === BigInt(75000)))) {
+      testGroupeEtAjustement1;
+      R.error("AssertionFailed", loc[12], "Automatic test for seuil_de_dispense: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testGroupeEtAjustement1.r.ligne19 === BigInt(244900)))) {
       testGroupeEtAjustement1;
-      R.error("AssertionFailed", loc[12], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
     }
     testGroupeEtAjustementTest = testGroupeEtAjustement1;
     return testGroupeEtAjustementTest;

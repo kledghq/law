@@ -62,6 +62,8 @@ déclaration champ d'application RelevéDAcompte:
   résultat cadre_m contenu argent
   résultat cadre_p contenu argent
   résultat dispensé_de_paiement contenu booléen
+  # Le montant de l'acompte jusqu'auquel le paiement est dispensé.
+  résultat seuil_de_dispense contenu argent
   résultat ligne_19 contenu argent
 ```
 
@@ -1456,7 +1458,8 @@ champ d'application RelevéDAcompte:
 
   # « Vous êtes dispensé du paiement de l'acompte si celui-ci est inférieur
   # ou égal à 750 €. »
-  définition dispensé_de_paiement égal à cadre_p <= 750 €
+  définition seuil_de_dispense égal à 750 €
+  définition dispensé_de_paiement égal à cadre_p <= seuil_de_dispense
   # « MONTANT TOTAL À PAYER : Report de la ligne 18 »
   définition ligne_19 égal à si dispensé_de_paiement alors 0 € sinon cadre_p
 ```
@@ -1521,6 +1524,7 @@ champ d'application TestDégrèvement:
   assertion petit.cadre_e = 160 €
   assertion petit.cadre_f = 0 €
   assertion petit.dispensé_de_paiement
+  assertion petit.seuil_de_dispense = 750 €
   # 1 900 000 € : 0,05264, arrondi à 0,05 % ; E = 1 520 000 € x 0,05 % =
   # 760 € ; F = (760 − 188) x 50 % = 286 €.
   définition moyen égal à résultat de RelevéDAcompte avec {
