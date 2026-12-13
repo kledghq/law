@@ -1,6 +1,7 @@
 {
  "taggedDomains": [
   "company-law",
+  "corporate-tax",
   "vat"
  ],
  "profiles": [
@@ -71,14 +72,14 @@
     },
     "corporate-tax": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 132,
+     "tagged": true,
+     "rules": 128,
      "counts": {
-      "calls": 97,
+      "calls": 96,
       "partial": 8,
       "api-unused": 5,
       "missing": 4,
-      "not-suited": 15,
+      "not-suited": 12,
       "no-rule": 3
      },
      "open": {
@@ -352,14 +353,14 @@
     },
     "corporate-tax": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 132,
+     "tagged": true,
+     "rules": 128,
      "counts": {
-      "calls": 97,
+      "calls": 96,
       "partial": 8,
       "api-unused": 5,
       "missing": 4,
-      "not-suited": 15,
+      "not-suited": 12,
       "no-rule": 3
      },
      "open": {
@@ -636,14 +637,14 @@
     },
     "corporate-tax": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 132,
+     "tagged": true,
+     "rules": 128,
      "counts": {
-      "calls": 97,
+      "calls": 96,
       "partial": 8,
       "api-unused": 5,
       "missing": 4,
-      "not-suited": 15,
+      "not-suited": 12,
       "no-rule": 3
      },
      "open": {
@@ -917,14 +918,14 @@
     },
     "corporate-tax": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 132,
+     "tagged": true,
+     "rules": 128,
      "counts": {
-      "calls": 97,
+      "calls": 96,
       "partial": 8,
       "api-unused": 5,
       "missing": 4,
-      "not-suited": 15,
+      "not-suited": 12,
       "no-rule": 3
      },
      "open": {
@@ -1198,38 +1199,28 @@
     },
     "corporate-tax": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 132,
+     "tagged": true,
+     "rules": 51,
      "counts": {
-      "calls": 97,
-      "partial": 8,
-      "api-unused": 5,
-      "missing": 4,
-      "not-suited": 15,
-      "no-rule": 3
+      "calls": 31,
+      "partial": 2,
+      "api-unused": 3,
+      "missing": 2,
+      "not-suited": 11,
+      "no-rule": 2
      },
      "open": {
       "partial": [
-       "IS-008",
-       "IS-028",
-       "IS-036",
-       "IS-066",
-       "IS-081",
        "IS-099",
-       "IS-105",
        "IS-116"
       ],
       "api-unused": [
-       "IS-047",
-       "IS-050",
        "IS-074",
        "IS-089",
        "IS-103"
       ],
       "missing": [
        "IS-001",
-       "IS-040",
-       "IS-057",
        "IS-123"
       ]
      }
@@ -1479,14 +1470,14 @@
     },
     "corporate-tax": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 132,
+     "tagged": true,
+     "rules": 128,
      "counts": {
-      "calls": 97,
+      "calls": 96,
       "partial": 8,
       "api-unused": 5,
       "missing": 4,
-      "not-suited": 15,
+      "not-suited": 12,
       "no-rule": 3
      },
      "open": {
@@ -1763,14 +1754,14 @@
     },
     "corporate-tax": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 132,
+     "tagged": true,
+     "rules": 128,
      "counts": {
-      "calls": 97,
+      "calls": 96,
       "partial": 8,
       "api-unused": 5,
       "missing": 4,
-      "not-suited": 15,
+      "not-suited": 12,
       "no-rule": 3
      },
      "open": {
@@ -2044,14 +2035,14 @@
     },
     "corporate-tax": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 132,
+     "tagged": true,
+     "rules": 128,
      "counts": {
-      "calls": 97,
+      "calls": 96,
       "partial": 8,
       "api-unused": 5,
       "missing": 4,
-      "not-suited": 15,
+      "not-suited": 12,
       "no-rule": 3
      },
      "open": {
@@ -2323,38 +2314,28 @@
     },
     "corporate-tax": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 132,
+     "tagged": true,
+     "rules": 51,
      "counts": {
-      "calls": 97,
-      "partial": 8,
-      "api-unused": 5,
-      "missing": 4,
-      "not-suited": 15,
-      "no-rule": 3
+      "calls": 31,
+      "partial": 2,
+      "api-unused": 3,
+      "missing": 2,
+      "not-suited": 11,
+      "no-rule": 2
      },
      "open": {
       "partial": [
-       "IS-008",
-       "IS-028",
-       "IS-036",
-       "IS-066",
-       "IS-081",
        "IS-099",
-       "IS-105",
        "IS-116"
       ],
       "api-unused": [
-       "IS-047",
-       "IS-050",
        "IS-074",
        "IS-089",
        "IS-103"
       ],
       "missing": [
        "IS-001",
-       "IS-040",
-       "IS-057",
        "IS-123"
       ]
      }
@@ -2602,14 +2583,14 @@
     },
     "corporate-tax": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 132,
+     "tagged": true,
+     "rules": 128,
      "counts": {
-      "calls": 97,
+      "calls": 96,
       "partial": 8,
       "api-unused": 5,
       "missing": 4,
-      "not-suited": 15,
+      "not-suited": 12,
       "no-rule": 3
      },
      "open": {
@@ -2879,38 +2860,28 @@
     },
     "corporate-tax": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 132,
+     "tagged": true,
+     "rules": 51,
      "counts": {
-      "calls": 97,
-      "partial": 8,
-      "api-unused": 5,
-      "missing": 4,
-      "not-suited": 15,
-      "no-rule": 3
+      "calls": 31,
+      "partial": 2,
+      "api-unused": 3,
+      "missing": 2,
+      "not-suited": 11,
+      "no-rule": 2
      },
      "open": {
       "partial": [
-       "IS-008",
-       "IS-028",
-       "IS-036",
-       "IS-066",
-       "IS-081",
        "IS-099",
-       "IS-105",
        "IS-116"
       ],
       "api-unused": [
-       "IS-047",
-       "IS-050",
        "IS-074",
        "IS-089",
        "IS-103"
       ],
       "missing": [
        "IS-001",
-       "IS-040",
-       "IS-057",
        "IS-123"
       ]
      }
@@ -3156,38 +3127,28 @@
     },
     "corporate-tax": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 132,
+     "tagged": true,
+     "rules": 51,
      "counts": {
-      "calls": 97,
-      "partial": 8,
-      "api-unused": 5,
-      "missing": 4,
-      "not-suited": 15,
-      "no-rule": 3
+      "calls": 31,
+      "partial": 2,
+      "api-unused": 3,
+      "missing": 2,
+      "not-suited": 11,
+      "no-rule": 2
      },
      "open": {
       "partial": [
-       "IS-008",
-       "IS-028",
-       "IS-036",
-       "IS-066",
-       "IS-081",
        "IS-099",
-       "IS-105",
        "IS-116"
       ],
       "api-unused": [
-       "IS-047",
-       "IS-050",
        "IS-074",
        "IS-089",
        "IS-103"
       ],
       "missing": [
        "IS-001",
-       "IS-040",
-       "IS-057",
        "IS-123"
       ]
      }
@@ -3437,14 +3398,14 @@
     },
     "corporate-tax": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 132,
+     "tagged": true,
+     "rules": 128,
      "counts": {
-      "calls": 97,
+      "calls": 96,
       "partial": 8,
       "api-unused": 5,
       "missing": 4,
-      "not-suited": 15,
+      "not-suited": 12,
       "no-rule": 3
      },
      "open": {
@@ -3711,38 +3672,28 @@
     },
     "corporate-tax": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 132,
+     "tagged": true,
+     "rules": 51,
      "counts": {
-      "calls": 97,
-      "partial": 8,
-      "api-unused": 5,
-      "missing": 4,
-      "not-suited": 15,
-      "no-rule": 3
+      "calls": 31,
+      "partial": 2,
+      "api-unused": 3,
+      "missing": 2,
+      "not-suited": 11,
+      "no-rule": 2
      },
      "open": {
       "partial": [
-       "IS-008",
-       "IS-028",
-       "IS-036",
-       "IS-066",
-       "IS-081",
        "IS-099",
-       "IS-105",
        "IS-116"
       ],
       "api-unused": [
-       "IS-047",
-       "IS-050",
        "IS-074",
        "IS-089",
        "IS-103"
       ],
       "missing": [
        "IS-001",
-       "IS-040",
-       "IS-057",
        "IS-123"
       ]
      }

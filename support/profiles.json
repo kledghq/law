@@ -4,7 +4,8 @@
     "about": "Domains whose rules have all been read for `applies`: an untagged rule of these applies to every profile by decision, not by default. In the other domains the counts take every rule, so they overstate what a profile needs.",
     "domains": [
       "company-law",
-      "vat"
+      "vat",
+      "corporate-tax"
     ]
   },
   "profiles": [
