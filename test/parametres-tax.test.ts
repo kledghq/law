@@ -7,7 +7,7 @@
 
 import { describe, expect, it } from 'vitest'
 import type { Applicable, Dated } from '../src/api/common.js'
-import { corporateTaxInstalmentThresholds, corporateTaxRates } from '../src/api/impot-societes.js'
+import { corporateTaxInstalmentThresholds, corporateTaxRates, deficitCarryForwardLimits } from '../src/api/impot-societes.js'
 import { nonProfessionalAssetsTaxRules, patronageReductionRules, vehicleDepreciationCaps } from '../src/api/is-resultat.js'
 
 const TODAY = '2026-12-13'
@@ -22,6 +22,13 @@ describe('corporate tax figures', () => {
   it('corporateTaxInstalmentThresholds: 250 M€ and 95 %, 1 Md€ and 98 %, 84 000 €', () => {
     expect(corporateTaxInstalmentThresholds({ asOf: '2019-12-31' }).applicable).toBe(false)
     for (const asOf of ['2020-01-01', TODAY]) expect(on(corporateTaxInstalmentThresholds({ asOf }))).toMatchObject({ lastInstalmentFromTurnoverCents: 250_000_000 * E, lastInstalmentSharePercent: 95, lastInstalmentHigherShareAboveTurnoverCents: 1_000_000_000 * E, lastInstalmentHigherSharePercent: 98, nonProfitExemptBelowTurnoverCents: 84_000 * E })
+  })
+
+  it('deficitCarryForwardLimits: the waivers of art. 39, 1, 9° raise the limit up to 2023-12-30', () => {
+    expect(on(deficitCarryForwardLimits({ asOf: '2020-12-31' }))).toMatchObject({ procedureWaiversCount: true, article39WaiversCount: true })
+    expect(on(deficitCarryForwardLimits({ asOf: '2023-12-30' }))).toMatchObject({ procedureWaiversCount: true, article39WaiversCount: true })
+    expect(on(deficitCarryForwardLimits({ asOf: '2023-12-31' }))).toMatchObject({ procedureWaiversCount: true, article39WaiversCount: false })
+    expect(on(deficitCarryForwardLimits({ asOf: TODAY })).article39WaiversCount).toBe(false)
   })
 
   it('corporateTaxRates: 75 % held by natural persons for the reduced rate', () => {

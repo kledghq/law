@@ -811,6 +811,10 @@ export interface DeficitCarryForwardLimits {
   fixedLimitCents: number
   /** Share of the profit above the limit that deficits may absorb (50). */
   shareAbovePercent: number
+  /** Whether the debt waivers of an agreement or a collective procedure raise the fixed part (I, fourth paragraph). */
+  procedureWaiversCount: boolean
+  /** Whether the debt waivers of art. 39, 1, 9° raise the fixed part (I, fifth paragraph: version of 2020-12-31 only, closings up to 2023-12-30). */
+  article39WaiversCount: boolean
 }
 
 /** The limit of the deficits carried forward (CGI art. 209, I, third paragraph) for an exercice closed on `asOf`. */
@@ -826,6 +830,8 @@ export function deficitCarryForwardLimits(input: { asOf: string }): Dated<Defici
     sources: DEFICIT_SOURCES[texte.tag],
     fixedLimitCents: cents(r.montantFixe),
     shareAbovePercent: percentOf(r.fractionExcedent),
+    procedureWaiversCount: r.majorationAbandonsProcedure,
+    article39WaiversCount: r.majorationAbandonsArticle39,
   }
 }
 

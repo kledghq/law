@@ -46,6 +46,12 @@ déclaration champ d'application ParamètresImputationDéficits:
   interne texte contenu Texte
   résultat montant_fixe contenu argent
   résultat fraction_excédent contenu décimal
+  # Abandons de créances qui majorent la limite de 1 000 000 € : ceux d'un
+  # accord ou d'une procédure collective (quatrième alinéa du I) et ceux du
+  # 9° du 1 de l'article 39 (cinquième alinéa, version du 31 décembre 2020
+  # seulement).
+  résultat majoration_abandons_procédure contenu booléen
+  résultat majoration_abandons_article_39 contenu booléen
 déclaration champ d'application PremièrePériode:
   # Clôture du premier exercice.
   entrée date_appréciation contenu date
@@ -160,6 +166,12 @@ champ d'application ParamètresImputationDéficits:
   conséquence égal à 1 000 000 €
   définition fraction_excédent sous condition texte sous forme Cgi209_2020_12_31
   conséquence égal à 50 %
+  définition majoration_abandons_procédure sous condition
+    texte sous forme Cgi209_2020_12_31
+  conséquence égal à vrai
+  définition majoration_abandons_article_39 sous condition
+    texte sous forme Cgi209_2020_12_31
+  conséquence égal à vrai
 
 champ d'application ImputationDéficits:
   étiquette cgi_2020
@@ -397,6 +409,14 @@ champ d'application ParamètresImputationDéficits:
   conséquence égal à 1 000 000 €
   définition fraction_excédent sous condition texte sous forme Cgi209_2023_12_31
   conséquence égal à 50 %
+  définition majoration_abandons_procédure sous condition
+    texte sous forme Cgi209_2023_12_31
+  conséquence égal à vrai
+  # Le cinquième alinéa (abandons du 9° du 1 de l'article 39) n'est plus
+  # dans cette rédaction.
+  définition majoration_abandons_article_39 sous condition
+    texte sous forme Cgi209_2023_12_31
+  conséquence égal à faux
 
 champ d'application ImputationDéficits:
   étiquette cgi_2024
@@ -780,6 +800,10 @@ champ d'application TestParamètres:
   assertion premier_jour_2020.fraction_excédent = 50 %
   assertion premier_jour_2023.montant_fixe = 1 000 000 €
   assertion premier_jour_2023.fraction_excédent = 50 %
+  assertion premier_jour_2020.majoration_abandons_procédure
+  assertion premier_jour_2020.majoration_abandons_article_39
+  assertion premier_jour_2023.majoration_abandons_procédure
+  assertion non premier_jour_2023.majoration_abandons_article_39
 
 #[test]
 déclaration champ d'application TestPremièrePériode:
