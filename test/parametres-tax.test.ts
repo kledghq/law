@@ -10,7 +10,7 @@ import type { Applicable, Dated } from '../src/api/common.js'
 import { corporateTaxInstalmentThresholds, corporateTaxRates, deficitCarryForwardLimits } from '../src/api/impot-societes.js'
 import { cfeFirstYearReduction, cfeInstalmentRules, cvaeInstalmentRules, cvaeLiabilityRules, cvaeRateScale } from '../src/api/impots-locaux.js'
 import { incomeTaxChargeAccounts, payAccount } from '../src/api/pcg-comptes.js'
-import { cfePaymentDeadlines, paymentDeadline } from '../src/api/impots-locaux.js'
+import { cfePaymentDeadlines, companyBorneVehicleMinorationAmount, paymentDeadline, vehicleShortRental } from '../src/api/impots-locaux.js'
 import { payrollTaxPaymentRules } from '../src/api/derniers.js'
 import { payrollTaxAssociationAbatementAmount, payrollTaxVatGroupShare } from '../src/api/paie-autres.js'
 import { selfEmployedContributionRules } from '../src/api/paie-dirigeants.js'
@@ -215,5 +215,19 @@ describe('self-employed figures', () => {
     })
     expect(on(selfEmployedContributionRules({ asOf: '2018-01-01' })).training).toBeNull()
     expect(selfEmployedContributionRules({ asOf: '2017-12-31' }).applicable).toBe(false)
+  })
+})
+
+describe('vehicle figures', () => {
+  it('vehicleShortRental: one calendar month or thirty consecutive days', () => {
+    expect(on(vehicleShortRental({ from: '2026-01-01', to: '2026-01-31' }))).toMatchObject({ shortRental: true, withinCalendarMonth: true, days: 31, maxConsecutiveDays: 30 })
+    expect(on(vehicleShortRental({ from: '2026-03-15', to: '2026-04-13' }))).toMatchObject({ shortRental: true, withinCalendarMonth: false, days: 30 })
+    expect(on(vehicleShortRental({ from: '2026-03-15', to: '2026-04-14' })).shortRental).toBe(false)
+    expect(vehicleShortRental({ from: '2021-12-01', to: '2021-12-02' }).applicable).toBe(false)
+  })
+
+  it('companyBorneVehicleMinorationAmount: 15 000 € from 2022', () => {
+    expect(on(companyBorneVehicleMinorationAmount({ asOf: TODAY })).minorationCents).toBe(15_000 * E)
+    expect(companyBorneVehicleMinorationAmount({ asOf: '2021-12-31' }).applicable).toBe(false)
   })
 })

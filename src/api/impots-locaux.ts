@@ -942,6 +942,29 @@ export function vehicleTaxExemption(input: { asOf: string; tax: VehicleTax; grou
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art(`CIBS, art. ${call.num}`, idOf(call.ids, texte.tag))], exempt: call.exempt(asOf) }
 }
 
+/**
+ * Whether a rental is short enough for the exemption of the CO2 tax (CIBS
+ * L421-129) and of the pollutant tax (L421-141), from 2022: the rental lies
+ * within one calendar month, or lasts at most thirty consecutive days
+ * (`from` and `to` both included).
+ */
+export function vehicleShortRental(input: { from: string; to: string }): Dated<{ shortRental: boolean; withinCalendarMonth: boolean; days: number; maxConsecutiveDays: number }> {
+  const co2 = Ex129.locationCourte({ premierJourIn: day(input.from), dernierJourIn: day(input.to) })
+  const pol = Ex141.locationCourte({ premierJourIn: day(input.from), dernierJourIn: day(input.to) })
+  if (!co2.applicable) return { applicable: false, asOf: input.from }
+  if (co2.locationCourte !== pol.locationCourte) throw new Error('L421-129 and L421-141 disagree')
+  return {
+    applicable: true,
+    asOf: input.from,
+    version: 'Cibsl421129_2022_01_01',
+    sources: [art('CIBS, art. L421-129', 'LEGIARTI000044602957'), art('CIBS, art. L421-141', 'LEGIARTI000044602919')],
+    shortRental: co2.locationCourte,
+    withinCalendarMonth: co2.dansUnMoisCivil,
+    days: number(co2.dureeEnJours),
+    maxConsecutiveDays: Number(co2.joursConsecutifs),
+  }
+}
+
 // Vehicles whose costs a company bears (CIBS L421-95, 2°; L421-109 to L421-111)
 
 const IDS_L421_110: Record<string, string> = { Cibsl421110_2022_01_01: 'LEGIARTI000044603009', Cibsl421110_2022_08_18: 'LEGIARTI000046196651' }
@@ -971,6 +994,13 @@ export function companyBorneVehicleMinoration(input: { asOf: string; cumulatedTa
   const r = Minoration.minoration({ dateAppreciationIn: asOf, montantCumuleIn: money(input.cumulatedTaxesCents, 'cumulatedTaxesCents') })
   if (!r.applicable) return { applicable: false, asOf: input.asOf }
   return { applicable: true, asOf: input.asOf, version: 'Cibsl421111_2022_01_01', sources: [art('CIBS, art. L421-111', 'LEGIARTI000044603007')], minorationCents: cents(r.minoration), dueCents: cents(r.montantDu) }
+}
+
+/** The minoration of the cumulated taxes on the vehicles whose costs the company bears (CIBS L421-111: 15 000 €), on `asOf`; its de minimis condition is the caller's. */
+export function companyBorneVehicleMinorationAmount(input: { asOf: string }): Dated<{ minorationCents: number }> {
+  const r = companyBorneVehicleMinoration({ asOf: input.asOf, cumulatedTaxesCents: 0 })
+  if (!r.applicable) return r
+  return { applicable: true, asOf: r.asOf, version: r.version, sources: r.sources, minorationCents: r.minorationCents }
 }
 
 // Figures of the rules above, read from the Catala that applies them
