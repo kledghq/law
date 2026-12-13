@@ -2,10 +2,10 @@
 
 [Code général des impôts, annexe II](../README.md)
 
-640 articles, 9 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+640 articles, 11 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Première partie : Impôts d'Etat](partie_1/README.md): 475 articles, 9 in Catala
+- [Première partie : Impôts d'Etat](partie_1/README.md): 475 articles, 11 in Catala
 - [Deuxième partie : Impositions perçues au profit des collectivités locales et de divers organismes](partie_2/README.md): 71 articles
 - [Troisième partie : Dispositions communes aux première et deuxième parties](partie_3/README.md): 94 articles

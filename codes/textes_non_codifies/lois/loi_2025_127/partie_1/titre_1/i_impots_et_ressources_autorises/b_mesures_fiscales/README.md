@@ -2,7 +2,7 @@
 
 [LOI n° 2025-127 du 14 février 2025 de finances pour 2025](../../../../README.md) › [PREMIÈRE PARTIE : CONDITIONS GÉNÉRALES DE L'ÉQUILIBRE FINANCIER](../../../README.md) › [Titre IER : DISPOSITIONS RELATIVES AUX RESSOURCES](../../README.md) › [I. - IMPÔTS ET RESSOURCES AUTORISÉS](../README.md)
 
-105 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+105 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -42,7 +42,7 @@
 - [Article 35](article_35.md)
 - [Article 36](article_36.md)
 - [Article 37](article_37.md)
-- [Article 38](article_38.md)
+- [Article 38](article_38.catala_fr): in Catala, module Loi_2025_127_38
 - [Article 39](article_39.md)
 - [Article 40](article_40.md)
 - [Article 41](article_41.md)
