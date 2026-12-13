@@ -11,14 +11,14 @@ calls `@kledg/law` too, with named imports (one rule adds about 15 KB gzipped).
 The goal is no local module. A module that imports `@kledg/law` may still hold local
 constants: they are listed under it, and counted below.
 
-**86 of 102 rule modules covered (84 %).** 22 constants named like legal values remain in modules that call `@kledg/law`.
+**89 of 104 rule modules covered (85 %).** 18 constants named like legal values remain in modules that call `@kledg/law`.
 
 | Status | Modules |
 |---|---|
-| Calls @kledg/law | 39 |
-| Not suited | 9 |
+| Calls @kledg/law | 43 |
+| Not suited | 8 |
 | No rule | 38 |
-| Local, parity-tested (should call @kledg/law) | 12 |
+| Local, parity-tested (should call @kledg/law) | 11 |
 | Local | 4 |
 
 ## Local
@@ -32,7 +32,6 @@ constants: they are listed under it, and counted below.
 
 - `lib/annexe/fixed-asset-report.ts`
 - `lib/approval/stakes.ts`
-- `lib/invoices/vat-citations.ts`
 - `lib/liasse/answers.ts`: `RESERVE_RATES`
 - `lib/liasse/cells.ts`
 - `lib/payroll-tax/sources.ts`
@@ -47,10 +46,10 @@ constants: they are listed under it, and counted below.
 
 - `lib/annexe/build-annexe.ts`
 - `lib/approval/documents/build.ts`
-- `lib/approval/equity.ts`: `SA_MINIMUM_CAPITAL_CENTS`
+- `lib/approval/equity.ts`
 - `lib/approval/pack.ts`
 - `lib/approval/size.ts`: `FIRST_THRESHOLDS_DAY`
-- `lib/approval/votes.ts`: `EXTRAORDINARY_QUORUM_PERCENT`
+- `lib/approval/votes.ts`
 - `lib/banking/bank-vat.ts`
 - `lib/companies/regime-turnover.ts`
 - `lib/corporate-tax/acomptes.ts`: `SOCIAL_INSTALMENT_EXEMPTION_CENTS`
@@ -61,34 +60,37 @@ constants: they are listed under it, and counted below.
 - `lib/corporate-tax/partner-interest.ts`
 - `lib/corporate-tax/rules.ts`: `TWELVE_MONTHS`, `RATE_PROBE_CENTS`
 - `lib/corporate-tax/vehicle-depreciation.ts`
-- `lib/deadlines/engine.ts`: `SIMPLIFIED_MONTHLY_VAT_CENTS`, `QUARTER_MONTHS`
+- `lib/deadlines/engine.ts`: `INSTALMENT_SCHEDULE_PROBE_CENTS`, `QUARTER_MONTHS`
 - `lib/expense-reports/amounts.ts`
-- `lib/expense-reports/vat-recovery.ts`: `SIMPLIFIED_RECEIPT_MAX_EXCL_TAX_CENTS`, `VAT_TOLERANCE_CENTS`
+- `lib/expense-reports/vat-recovery.ts`: `VAT_TOLERANCE_CENTS`
 - `lib/fixed-assets/depreciation-plan.ts`: `DECLINING_FIRST_KNOWN_DAY`, `DECLINING_ALLOWED_FIRST_KNOWN_DAY`
 - `lib/fixed-assets/disposal.ts`
+- `lib/import/fec/plan.ts`
 - `lib/investment-grants/schedule.ts`
 - `lib/invoices/posting-plan.ts`
 - `lib/invoices/reverse-charge.ts`
-- `lib/invoices/vat-rates.ts`: `VAT_RATES_HELD_FROM`, `BEFORE_2027_BP`, `CORSICA_PARTICULAR_BP`
+- `lib/invoices/vat-citations.ts`: `LAST_CGI_DAY`
+- `lib/invoices/vat-rates.ts`: `VAT_RATES_HELD_FROM`, `BEFORE_2027_BP`
 - `lib/liasse/value-added.ts`: `VALUE_ADDED_TURNOVER_THRESHOLD_CENTS`
 - `lib/local-taxes/cvae.ts`: `CVAE_INSTALMENT_DISPENSE_CENTS`
 - `lib/payroll-tax/rules.ts`
 - `lib/pcg/assets/depreciation.ts`
 - `lib/provisions/rules.ts`
+- `lib/provisions/tax.ts`: `ARTWORK_THRESHOLD_CENTS`
 - `lib/reconciliation/validation.ts`
 - `lib/reports/capital-composition/compute.ts`
 - `lib/reports/third-parties/payment-terms.ts`: `MAX_TERMS_DAYS`, `SAMPLE_DAYS`
 - `lib/rules-library/template.ts`
 - `lib/vat-deduction/fixed-asset-regularisation.ts`
 - `lib/vat-deduction/share.ts`
-- `lib/vat-returns/compute.ts`: `JULY_ACOMPTE_PERCENT`, `DECEMBER_ACOMPTE_PERCENT`
+- `lib/vat-returns/compute.ts`
 - `lib/vat-returns/franchise.ts`
+- `lib/vat-returns/oss-return.ts`
 - `lib/year-end/foreign-currency.ts`: `CLOSING_RATE_PATTERN`
 
 ## Not suited
 
-- `lib/accounting/fiscal-year-duration.ts`: `FISCAL_YEAR_MAX_MONTHS` (24 months is the registries' practice; no text held here sets it)
-- `lib/companies/company-wizard.ts`: `FIRST_FISCAL_YEAR_MAX_MONTHS`, `MAX_SHAREHOLDERS` (same 24-month practice for the first fiscal year; shareholder count is a product limit)
+- `lib/companies/company-wizard.ts`: `MAX_SHAREHOLDERS` (same 24-month practice for the first fiscal year; shareholder count is a product limit)
 - `lib/invoices/oss.ts`: `MAX_EU_VAT_RATE_BP` (highest standard rate of the member states (27 %); the other states' laws are not held here)
 - `lib/lettering/rules.ts` (which accounts are lettered is bookkeeping practice: PCG 1214-40 and 1214-46 describe the accounts, not lettering)
 - `lib/management-fees/rules.ts`: `USUAL_MARKUP_RANGE_BP` (usual markup of 5 to 10 % is administrative practice on intra-group services, not a text)
