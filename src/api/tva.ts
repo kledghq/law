@@ -493,7 +493,7 @@ export function franchiseTurnover293D(input: { asOf: string; operations: Franchi
     operationsIn: {
       taxables: money(o.taxableCents ?? 0, 'operations.taxableCents'),
       exonereesAvecDeduction: money(o.exemptWithDeductionCents ?? 0, 'operations.exemptWithDeductionCents'),
-      exonerees262263: money(o.exempt262And263Cents ?? 0, 'operations.exempt262And263Cents'),
+      exonerees262_263: money(o.exempt262And263Cents ?? 0, 'operations.exempt262And263Cents'),
       exonerees262Ter: money(o.exempt262TerCents ?? 0, 'operations.exempt262TerCents'),
       immobilieresFinancieres: money(o.realEstateAndFinancialCents ?? 0, 'operations.realEstateAndFinancialCents'),
       cessionsBiensInvestissement: money(o.capitalGoodsDisposalsCents ?? 0, 'operations.capitalGoodsDisposalsCents'),
