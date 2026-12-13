@@ -415,9 +415,9 @@
       "when": "if it takes part in a cross-border arrangement bearing a hallmark of CGI 1649 AH and no intermediary declares it (none, outside the EU, or bound by professional secrecy)",
       "frequency": "event-driven, within thirty days",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "candidate for out-of-scope: a legal assessment of arrangements, not drawn from the books."
+        "note": "a legal assessment of arrangements, not drawn from the books. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
       },
       "law": []
     },
@@ -469,9 +469,9 @@
       "when": "if it supplies taxable digital services (targeted advertising, intermediation platforms) and, with its group, exceeds 750 million euros worldwide and 25 million euros in France",
       "frequency": "balance in April of the following year, instalments in April and October",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "candidate for out-of-scope: applies only to very large groups."
+        "note": "applies only to very large groups. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
       },
       "law": []
     },
@@ -521,9 +521,9 @@
       "when": "if it introduces or dispatches goods within the EU and the customs selected it in the sample (notified by letter), a nil month included",
       "frequency": "each month, by the tenth working day of the following month",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "candidate for out-of-scope: statistical survey of the customs, not a tax or accounting return (the fiscal part is VAT-RECAP-GOODS)."
+        "note": "statistical survey of the customs, not a tax or accounting return (the fiscal part is VAT-RECAP-GOODS). Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
       },
       "law": []
     },
@@ -539,9 +539,9 @@
       "when": "if it imports goods from or exports goods to outside the EU",
       "frequency": "each operation",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "candidate for out-of-scope: customs formalities, usually done by a broker; the VAT side is VAT-IMPORT."
+        "note": "customs formalities, usually done by a broker; the VAT side is VAT-IMPORT. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
       },
       "law": []
     },
@@ -556,9 +556,9 @@
       "when": "if it sells goods or services to consumers",
       "frequency": "permanent",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "candidate for out-of-scope: commercial compliance, not drawn from the books."
+        "note": "commercial compliance, not drawn from the books. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
       },
       "law": []
     },
@@ -573,9 +573,9 @@
       "when": "if it publishes a website or sells online",
       "frequency": "permanent",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "candidate for out-of-scope: website content, outside the books."
+        "note": "website content, outside the books. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
       },
       "law": []
     },
@@ -591,9 +591,9 @@
       "when": "from 28 June 2025, if it supplies covered services or products to consumers (micro-enterprises supplying services exempt); art. 47 for companies with a turnover above 250 million euros",
       "frequency": "permanent",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "candidate for out-of-scope: product and website design, outside the books."
+        "note": "product and website design, outside the books. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
       },
       "law": []
     }

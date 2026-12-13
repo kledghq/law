@@ -589,7 +589,14 @@
       "frequency": "event-driven, within thirty days",
       "kledg": {
         "status": "partial",
-        "where": ["lib/registers/beneficial-owners.ts", "lib/registers/save-beneficial-owners.service.ts", "lib/registers/documents.ts", "lib/registers/law-missing.ts", "lib/deadlines/engine.ts", "lib/deadlines/load-deadlines.service.ts"],
+        "where": [
+          "lib/registers/beneficial-owners.ts",
+          "lib/registers/save-beneficial-owners.service.ts",
+          "lib/registers/documents.ts",
+          "lib/registers/law-missing.ts",
+          "lib/deadlines/engine.ts",
+          "lib/deadlines/load-deadlines.service.ts"
+        ],
         "note": "Kledg derives the beneficial owners from the share register (holdings above 25 %, the persons entered behind a legal holder, votes and control by other means, the président as fallback), keeps their history, puts the 30-day update in the calendar until the filing is recorded, and exports the list as PDF (tests beneficial-owners.test.ts, registers-rules.test.ts, registers.db.test.ts). Missing: the threshold, the 30-day delay, the fallback owners and the contents of the declaration (CMF R561-1, R561-55, R561-56) are provisional in lib/registers/law-missing.ts, and control from @kledg/law is not called; the document is a list, not the declaration laid out as the guichet unique asks it."
       },
       "law": [
@@ -657,8 +664,15 @@
       "id": "CO-MENTIONS",
       "domain": "company-law",
       "label": "Mandatory mentions on invoices, order forms, letters, price lists, advertising and the website: name, form and capital, seat, SIREN with « RCS » and the city of the registry",
-      "source": ["C. com. art. R123-237", "C. com. art. R123-238"],
-      "applies": {"form": ["@company"]},
+      "source": [
+        "C. com. art. R123-237",
+        "C. com. art. R123-238"
+      ],
+      "applies": {
+        "form": [
+          "@company"
+        ]
+      },
       "when": null,
       "frequency": "permanent, on every document addressed to third parties",
       "kledg": {
@@ -672,8 +686,16 @@
       "id": "CO-CAPITAL-PAYUP",
       "domain": "company-law",
       "label": "Paying up the subscribed cash capital: the share required at the subscription, the rest on call within five years",
-      "source": ["C. com. art. L227-1", "C. com. art. L225-144", "C. com. art. L223-7"],
-      "applies": {"form": ["@capital"]},
+      "source": [
+        "C. com. art. L227-1",
+        "C. com. art. L225-144",
+        "C. com. art. L223-7"
+      ],
+      "applies": {
+        "form": [
+          "@capital"
+        ]
+      },
       "when": "if part of the cash capital was not paid up at the incorporation or the capital increase",
       "frequency": "calls decided by the president (gérant); the balance within five years of the registration or of the increase",
       "kledg": {
@@ -687,8 +709,20 @@
       "id": "CO-DISSOLUTION",
       "domain": "company-law",
       "label": "Dissolution and liquidation: decision and its publication, liquidator, yearly and final accounts of liquidation filed at the registry, deregistration (or universal transfer of assets to a sole associé that is a legal person)",
-      "source": ["C. com. art. L237-2", "C. com. art. L237-3", "C. com. art. L237-25", "C. com. art. R237-7", "C. com. art. R237-9", "C. com. art. R123-75", "C. civ. art. 1844-5"],
-      "applies": {"form": ["@commercial"]},
+      "source": [
+        "C. com. art. L237-2",
+        "C. com. art. L237-3",
+        "C. com. art. L237-25",
+        "C. com. art. R237-7",
+        "C. com. art. R237-9",
+        "C. com. art. R123-75",
+        "C. civ. art. 1844-5"
+      ],
+      "applies": {
+        "form": [
+          "@commercial"
+        ]
+      },
       "when": "on a dissolution (decision of the associé, term, court decision)",
       "frequency": "event-driven: publication of the liquidator within one month; accounts within three months of each closing of the liquidation; final accounts filed, then deregistration",
       "kledg": {
@@ -702,16 +736,25 @@
       "id": "CO-SUSTAINABILITY",
       "domain": "company-law",
       "label": "Sustainability information (CSRD) in the management report, certified, and filed at the registry",
-      "source": ["C. com. art. L232-6-3", "C. com. art. L230-1"],
-      "applies": {"form": ["@commercial"]},
+      "source": [
+        "C. com. art. L232-6-3",
+        "C. com. art. L230-1"
+      ],
+      "applies": {
+        "form": [
+          "@commercial"
+        ]
+      },
       "when": "a large undertaking in the sense of L230-1 (or a listed one), from the exercices the article sets",
       "frequency": "each exercice, in the management report",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "sustainabilityInformation exists in @kledg/law and Kledg does not call it; lib/approval/pack.ts only names the filing of the report by such companies. candidate for out-of-scope: non-financial reporting, outside the accounts."
+        "note": "sustainabilityInformation exists in @kledg/law and Kledg does not call it; lib/approval/pack.ts only names the filing of the report by such companies.non-financial reporting, outside the accounts. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
       },
-      "law": ["sustainabilityInformation"]
+      "law": [
+        "sustainabilityInformation"
+      ]
     }
   ]
 }

@@ -480,7 +480,7 @@
       "kledg": {
         "status": "out-of-scope",
         "where": [],
-        "note": "An assessment of the workplace risks, not accounting data: no software can write it for the employer."
+        "note": "An assessment of the workplace risks, not accounting data: no software can write it for the employer. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
       },
       "law": []
     },
@@ -501,7 +501,7 @@
       "kledg": {
         "status": "out-of-scope",
         "where": [],
-        "note": "Organising staff elections is not something an accounting app can do; Kledg could at most warn when the headcount crosses 11 (see PAY-HEADCOUNT)."
+        "note": "Organising staff elections is not something an accounting app can do; Kledg could at most warn when the headcount crosses 11 (see PAY-HEADCOUNT). Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
       },
       "law": [
         "headcountThresholds"
@@ -524,7 +524,7 @@
       "kledg": {
         "status": "out-of-scope",
         "where": [],
-        "note": "A document on discipline, health and safety written by the employer; nothing an accounting app can produce."
+        "note": "A document on discipline, health and safety written by the employer; nothing an accounting app can produce. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
       },
       "law": []
     },
@@ -545,7 +545,7 @@
       "kledg": {
         "status": "out-of-scope",
         "where": [],
-        "note": "An HR interview, not an accounting matter."
+        "note": "An HR interview, not an accounting matter. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
       },
       "law": []
     },
