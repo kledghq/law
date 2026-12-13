@@ -2,6 +2,8 @@
 
 > Usage de Ca3_2026_arrondis
 
+> Usage de Cgian2_242_0_c
+
 ## Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer
 
 _Cerfa n° 10963*31, notice n° 50449#29, impots.gouv.fr, retrieved 2026-12-12: 3310-ca3-sd_5377.pdf, pages 2 à 3; 3310-ca3-sd_5426.pdf, pages 7 à 13._
@@ -47,6 +49,20 @@ Les autres champs disent où le formulaire et la notice placent un montant :
   régularisation sur de la TVA collectée » pour la taxe acquittée sur des
   opérations impayées, résiliées, annulées ou réduites, et le cadre de la
   ligne 22A pour le coefficient de taxation forfaitaire.
+
+- OùSeDéclarent : la ligne du remboursement (26), demandé sur le formulaire
+  n° 3519, la ligne du crédit (25) et celle du crédit reporté (27), reporté
+  ligne 22 de la prochaine déclaration, l'unité des montants (l'euro : la
+  notice arrondit chaque montant à l'euro le plus proche, module
+  Ca3_2026_arrondis), les lignes de total de l'accise sur les énergies
+  que le déclarant reporte (X4, reportée ligne X5 ; Y4 ; Z4, reportée ligne
+  Z5) et la ligne des taxes assimilées (29), calculées sur l'annexe
+  n° 3310 A ;
+- DemandeDeRemboursement : la demande de l'article 242-0 C de l'annexe II
+  au CGI que fait la ligne 26 (module Cgian2_242_0_c) : la demande annuelle
+  (I, 1) « au titre de décembre ou du 4ème trimestre », une demande du
+  régime normal (II) au titre des autres mois et trimestres (notice, ligne
+  26).
 
 La taxe des acquisitions intracommunautaires de la ligne B2 se reporte
 « impérativement » ligne 17, celle des importations déductible ligne 24 :
@@ -201,6 +217,43 @@ déclaration champ d'application LigneDeRégularisation:
   résultat ligne contenu optionnel de LigneDuCadreB
   résultat cadre_22a contenu booléen
   résultat dont_tva_collectée contenu booléen
+
+déclaration énumération Formulaire:
+  -- Formulaire3519
+
+déclaration énumération Unité:
+  -- Euro
+
+déclaration énumération LigneDeTotalDAccise:
+  -- LigneX4
+  -- LigneY4
+  -- LigneZ4
+
+déclaration énumération Annexe:
+  -- Annexe3310A
+
+déclaration champ d'application OùSeDéclarent:
+  # Ligne 26, « Remboursement de crédit de TVA demandé sur formulaire
+  # n°3519 ».
+  résultat ligne_du_remboursement contenu LigneDuCadreB
+  résultat formulaire_de_la_demande contenu Formulaire
+  résultat ligne_du_crédit contenu LigneDuCadreB
+  résultat ligne_du_crédit_reporté contenu LigneDuCadreB
+  # La ligne de la prochaine déclaration où le crédit reporté s'inscrit.
+  résultat ligne_du_report_suivant contenu LigneDuCadreB
+  résultat unité contenu Unité
+  résultat total_du_crédit_d_accise contenu LigneDeTotalDAccise
+  résultat ligne_du_crédit_d_accise_imputé contenu LigneDuCadreB
+  résultat total_du_reliquat_d_accise contenu LigneDeTotalDAccise
+  résultat total_de_l_accise_due contenu LigneDeTotalDAccise
+  résultat ligne_de_l_accise_due contenu LigneDuCadreB
+  résultat ligne_des_taxes_assimilées contenu LigneDuCadreB
+  résultat annexe_des_taxes_assimilées contenu Annexe
+
+déclaration champ d'application DemandeDeRemboursement:
+  # Déclaration de décembre ou du quatrième trimestre.
+  entrée fin_d_année contenu booléen
+  résultat demande contenu Cgian2_242_0_c.Demande
 ```
 
 ### Formulaire
@@ -473,6 +526,31 @@ champ d'application DécompteTva:
   définition ligne_ab égal à
     si membre_d_un_groupe alors ligne_28 + ligne_29 + ligne_z5 sinon 0 €
   définition ligne_32 égal à ligne_28 + ligne_29 + ligne_z5 - ligne_ab
+
+champ d'application OùSeDéclarent:
+  # « 26 Remboursement de crédit de TVA demandé sur formulaire n°3519 » ;
+  # « 25 Crédit de TVA (ligne 23 – ligne 16) » ; « 27 Crédit de TVA à
+  # reporter (ligne 25 – ligne 26) (Cette somme est à reporter ligne 22 de la
+  # prochaine déclaration) ».
+  définition ligne_du_remboursement égal à Ligne26
+  définition formulaire_de_la_demande égal à Formulaire3519
+  définition ligne_du_crédit égal à Ligne25
+  définition ligne_du_crédit_reporté égal à Ligne27
+  définition ligne_du_report_suivant égal à Ligne22
+  # Arrondis fiscaux : « La base imposable et le montant de l'impôt sont
+  # arrondis à l'euro le plus proche » ; la ligne 26 s'arrondit comme les
+  # autres (DécompteTva).
+  définition unité égal à Euro
+  # « X4 [...] à reporter ligne X5 » ; « Y4 [...] à reporter ligne Y5 ou
+  # Y6 » ; « Z4 [...] à reporter ligne Z5 ».
+  définition total_du_crédit_d_accise égal à LigneX4
+  définition ligne_du_crédit_d_accise_imputé égal à LigneX5
+  définition total_du_reliquat_d_accise égal à LigneY4
+  définition total_de_l_accise_due égal à LigneZ4
+  définition ligne_de_l_accise_due égal à LigneZ5
+  # « 29 Taxes assimilées calculées sur l'annexe n° 3310 A ».
+  définition ligne_des_taxes_assimilées égal à Ligne29
+  définition annexe_des_taxes_assimilées égal à Annexe3310A
 ```
 
 ### Notice
@@ -1147,6 +1225,15 @@ champ d'application DécompteTva:
   # trimestres, 150 € au titre de décembre ou du quatrième trimestre.
   définition seuil_remboursement_atteint égal à
     ligne_25 >= (si fin_d_année alors 150 € sinon 760 €)
+
+champ d'application DemandeDeRemboursement:
+  # « 150 euros : remboursement annuel formulé au titre de décembre ou du
+  # 4ème trimestre » : la demande annuelle du I, 1 de l'article 242-0 C ;
+  # « 760 euros : remboursement mensuel ou trimestriel formulé au titre de
+  # janvier à novembre ou des trois premiers trimestres » : celle du II.
+  définition demande égal à
+    si fin_d_année alors Cgian2_242_0_c.Demande.Annuelle
+    sinon Cgian2_242_0_c.Demande.RégimeNormal
 ```
 
 ```catala
@@ -1475,4 +1562,32 @@ champ d'application TestRégularisations:
   assertion impayé.dont_tva_collectée
   assertion coefficient.ligne = Absent
   assertion coefficient.cadre_22a
+
+#[test]
+déclaration champ d'application TestOùSeDéclarent:
+  résultat r contenu OùSeDéclarent
+
+champ d'application TestOùSeDéclarent:
+  définition r égal à résultat de OùSeDéclarent avec { }
+  assertion r.ligne_du_remboursement = Ligne26
+  assertion r.formulaire_de_la_demande = Formulaire3519
+  assertion r.ligne_du_crédit = Ligne25
+  assertion r.ligne_du_crédit_reporté = Ligne27
+  assertion r.ligne_du_report_suivant = Ligne22
+  assertion r.unité = Euro
+  assertion r.total_du_crédit_d_accise = LigneX4
+  assertion r.total_de_l_accise_due = LigneZ4
+  assertion r.ligne_des_taxes_assimilées = Ligne29
+  assertion r.annexe_des_taxes_assimilées = Annexe3310A
+
+#[test]
+déclaration champ d'application TestDemandeDeRemboursement:
+  résultat décembre contenu DemandeDeRemboursement
+  résultat novembre contenu DemandeDeRemboursement
+
+champ d'application TestDemandeDeRemboursement:
+  définition décembre égal à résultat de DemandeDeRemboursement avec { -- fin_d_année: vrai }
+  assertion décembre.demande = Cgian2_242_0_c.Demande.Annuelle
+  définition novembre égal à résultat de DemandeDeRemboursement avec { -- fin_d_année: faux }
+  assertion novembre.demande = Cgian2_242_0_c.Demande.RégimeNormal
 ```

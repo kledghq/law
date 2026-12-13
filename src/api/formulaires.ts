@@ -79,6 +79,13 @@ export interface Ca3Totals {
   line26: number
   /** The credit reaches the refund threshold of line 26 (760 €, 150 € at year end). */
   refundThresholdReached: boolean
+  /**
+   * The request of CGI ann. II art. 242-0 C line 26 makes (notice, line 26):
+   * annual (I, 1) on the return of December or of the fourth quarter
+   * (`yearEnd`), periodic (II) otherwise; the `request` of
+   * `vatCreditRefundMinimum`.
+   */
+  refundRequest: 'annual' | 'periodic'
   lineAA: number
   line27: number
   lineX5: number
@@ -100,7 +107,9 @@ const euros = (m: bigint) => cents(m) / 100
 export function ca3Totals(input: Ca3TotalsInput): ForMillesime<Ca3Totals> {
   const sources = CA3_SOURCES[input.millesime]
   if (!sources) return { available: false, millesime: input.millesime }
-  const r = (input.millesime === 2025 ? Ca3CadreB_2025 : Ca3CadreB).decompteTva({
+  const m = input.millesime === 2025 ? Ca3CadreB_2025 : Ca3CadreB
+  const request = m.demandeDeRemboursement({ finDAnneeIn: input.yearEnd ?? false }).demande.tag
+  const r = m.decompteTva({
     tvaBruteIn: input.grossVatCents.map((c, i) => money(c, `grossVatCents[${i}]`)),
     tvaDeductibleIn: input.deductibleVatCents.map((c, i) => money(c, `deductibleVatCents[${i}]`)),
     remboursementDemandeIn: money(input.refundRequestedCents ?? 0, 'refundRequestedCents'),
@@ -121,6 +130,7 @@ export function ca3Totals(input: Ca3TotalsInput): ForMillesime<Ca3Totals> {
     lineTD: euros(r.ligneTd),
     line26: euros(r.ligne26),
     refundThresholdReached: r.seuilRemboursementAtteint,
+    refundRequest: request === 'Annuelle' ? 'annual' : 'periodic',
     lineAA: euros(r.ligneAa),
     line27: euros(r.ligne27),
     lineX5: euros(r.ligneX5),
