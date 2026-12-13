@@ -201,3 +201,6 @@ repository.
 | 184 | The FEC validator reports a balanced file above 2^53 cents as "non équilibré". | `lib/fec/validator.ts:356` | LPF A47 A-1 | low | fixed in Kledg |
 | 185 | The solidarity levy of 7,5 % is cited as CSS L235-1; the text is CGI 235 ter. | `lib/remuneration/breakdown.ts:72`, `lib/remuneration/rules.ts:287`, `lib/mcp/remuneration-tools.ts:105` | CGI 235 ter | low | fixed (law/swap-013-a) |
 | 186 | The vehicle taxes of a calendar-year period are due in January N+1 under the monthly and quarterly VAT regimes; since 2025 they are due in April N+1. | `lib/corporate-tax/vehicle-taxes.ts:236` | CIBS A161-28, D421-48 | medium | fixed (law/swap-013-a) |
+| 187 | The local taxes PDF prints the CVAE complementary due day as the fixed "15 septembre 2025" whatever the year. | `lib/pdf/templates/local-taxes-pdf.tsx` | CGI 1679 septies; `cvaeComplementaryContribution.complementaryDueOn` | low | open |
+| 188 | The remuneration PDF calls `taxationLabels(year)` without the simulated dividends, so its PFU and abatement labels can differ from the page. | `lib/pdf/templates/remuneration-pdf.tsx` | CGI 200 A, 158 | low | open |
+| 189 | The group member reader asks `isCashAccount(code)` without a date, so it reads today's list of accounts instead of the one in force at the fiscal year start. | `lib/group/read-member.ts` | PCG 1215-51 | low | open |

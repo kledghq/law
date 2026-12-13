@@ -11,11 +11,11 @@ calls `@kledg/law` too, with named imports (one rule adds about 15 KB gzipped).
 The goal is no local module. A module that imports `@kledg/law` may still hold local
 constants: they are listed under it, and counted below.
 
-**119 of 121 rule modules covered (98 %).** 38 constants named like legal values remain in modules that call `@kledg/law`.
+**122 of 124 rule modules covered (98 %).** 41 constants named like legal values remain in modules that call `@kledg/law`.
 
 | Status | Modules |
 |---|---|
-| Calls @kledg/law | 75 |
+| Calls @kledg/law | 78 |
 | Not suited | 8 |
 | No rule | 36 |
 | Local | 2 |
@@ -30,6 +30,7 @@ constants: they are listed under it, and counted below.
 - `lib/accounting/pcg-labels.ts`: `PARIS_DAY`
 - `lib/annexe/build-annexe.ts`
 - `lib/annexe/fixed-asset-report.ts`
+- `lib/approval/documents/build.ts`
 - `lib/approval/equity.ts`
 - `lib/approval/get-approval.service.ts`
 - `lib/approval/legal-regime.ts`
@@ -52,9 +53,10 @@ constants: they are listed under it, and counted below.
 - `lib/corporate-tax/vehicle-register.service.ts`
 - `lib/dashboard/ledger-summary.ts`: `PCG_LIST_DAY`
 - `lib/deadlines/engine.ts`: `INSTALMENT_SCHEDULE_PROBE_CENTS`
-- `lib/deadlines/rules.ts`: `CVAE_DECLARATION_CENTS`, `CVAE_INSTALMENT_CENTS`, `CFE_INSTALMENT_CENTS`, `CA3_VAT_THRESHOLD_CENTS`, `CA3_TURNOVER_THRESHOLDS`, `IS_DAYS_DECEMBER`, `IS_DAYS_MARCH`
+- `lib/deadlines/rules.ts`: `CVAE_DECLARATION_CENTS`, `CVAE_INSTALMENT_CENTS`, `CFE_INSTALMENT_CENTS`, `CA3_VAT_THRESHOLD_CENTS`, `CA3_TURNOVER_THRESHOLDS`, `IS_INSTALMENT_EXEMPT_CENTS`, `SA_MINIMUM_CAPITAL_CENTS`, `IS_DAYS_DECEMBER`, `IS_DAYS_MARCH`
 - `lib/expense-reports/amounts.ts`
 - `lib/expense-reports/categories.ts`: `PCG_LIST_DAY`
+- `lib/expense-reports/exploitant-meals.ts`
 - `lib/expense-reports/vat-recovery.ts`: `VAT_TOLERANCE_CENTS`
 - `lib/fixed-assets/depreciation-plan.ts`: `DECLINING_ALLOWED_FIRST_KNOWN_DAY`, `DECLINING_ANNUITY_FIRST_KNOWN_DAY`
 - `lib/fixed-assets/disposal.ts`
@@ -62,6 +64,7 @@ constants: they are listed under it, and counted below.
 - `lib/group/export-space.ts`
 - `lib/group/periods.ts`: `WHOLE_BP`
 - `lib/group/tax-integration.ts`
+- `lib/import/fec/parser.ts`: `TOLERATED_SENSE`
 - `lib/import/fec/plan.ts`
 - `lib/investment-grants/schedule.ts`
 - `lib/invoices/amounts.ts`
