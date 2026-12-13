@@ -13,6 +13,7 @@ import * as A206 from '../generated/Cgi_206.js'
 import * as A216 from '../generated/Cgi_216.js'
 import * as A217Octies from '../generated/Cgi_217_octies.js'
 import * as A223A from '../generated/Cgi_223_a.js'
+import * as A46ZF from '../generated/Cgian3_46_quater_0_zf.js'
 import * as A235TerC from '../generated/Cgi_235_ter_c.js'
 import * as A238Bis from '../generated/Cgi_238_bis.js'
 import * as A239BisAA from '../generated/Cgi_239_bis_aa.js'
@@ -836,6 +837,65 @@ export function groupHolding(input: GroupHoldingInput): Dated<GroupHolding> {
       thresholdMet: r.seuilAtteint,
       optionExercices: Number(r.dureeOptionEnExercices),
     }
+  })
+}
+
+export interface GroupIndirectHoldingInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  /** Share held directly, 0 to 1. */
+  directShare?: number
+  /** Each chain of participation, from the holder down to the company: the successive holding rates, 0 to 1. */
+  chains: number[][]
+  /** The holding assessed is that of the capital of the parent of a group (art. 223 A, I, first, fourth or fifth paragraph) or of a non-resident parent entity: no full counting at 95 % (since 2015-10-29). */
+  parentCapital?: boolean
+}
+
+const A46ZF_SOURCES = versions<Version<A46ZF.Texte>>('CGI, ann. III, art. 46 quater-0 ZF', {
+  Cgian346quater0zf2012_11_16: '000026637678',
+  Cgian346quater0zf2015_10_29: '000031391602',
+})
+
+/** Holding rate through chains of participation (CGI ann. III art. 46 quater-0 ZF): each chain is the product of its rates, an intermediate company held at 95 % at least counting as held in full; chains and the direct share add up. Compared with the 95 % of art. 223 A. */
+export function groupIndirectHolding(input: GroupIndirectHoldingInput): Dated<{ holdingRate: number; thresholdMet: boolean }> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A46ZF.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A46ZF_SOURCES, () => {
+    const r = A46ZF.detentionIndirecte({
+      dateAppreciationIn: asOf,
+      detentionDirecteIn: share(input.directShare ?? 0, 'directShare'),
+      chainesIn: input.chains.map((c, i) => ({ taux: c.map((t, j) => share(t, `chains[${i}][${j}]`)) })),
+      capitalDeLaSocieteMereIn: input.parentCapital ?? false,
+    })
+    return { holdingRate: num(r.tauxDeDetention), thresholdMet: r.seuilAtteint }
+  })
+}
+
+export interface GroupMemberExerciceInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  subjectToCorporateTax: boolean
+  opening: string
+  closing: string
+  parentOpening: string
+  parentClosing: string
+  /** The exception for an exercice of other than twelve months has already served in the period of the same option. */
+  exceptionAlreadyUsed?: boolean
+}
+
+/** Whether the exercice of a company fits a tax group (CGI art. 223 A, I and III): subject to the IS, same opening and closing as the parent, twelve months, or another length once per option period. */
+export function groupMemberExercice(input: GroupMemberExerciceInput): Dated<{ sameDates: boolean; twelveMonths: boolean; compliant: boolean }> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A223A.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A223A_SOURCES, () => {
+    const r = A223A.exercicesDuGroupe({
+      dateAppreciationIn: asOf,
+      soumiseALImpotSurLesSocietesIn: input.subjectToCorporateTax,
+      ouvertureIn: day(input.opening),
+      clotureIn: day(input.closing),
+      ouvertureSocieteMereIn: day(input.parentOpening),
+      clotureSocieteMereIn: day(input.parentClosing),
+      exceptionDejaUtiliseeIn: input.exceptionAlreadyUsed ?? false,
+    })
+    return { sameDates: r.memesDates, twelveMonths: r.douzeMois, compliant: r.exerciceConforme }
   })
 }
 
