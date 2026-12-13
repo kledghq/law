@@ -18,7 +18,7 @@ Articles: files of the text held here. The other columns count the articles Kled
 |---|---:|---:|---:|---:|---:|
 | [Code général des impôts](codes/code_general_des_impots/README.md) | 2416 | 90 | 88 | 0 | 0 |
 | [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 45 | 0 | 0 |
-| [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 61 | 0 | 0 |
+| [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 65 | 0 | 0 |
 | [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 69 | 0 | 0 |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 11 | 0 | 0 |
 | [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7480 | 7 | 46 | 0 | 0 |
@@ -108,8 +108,8 @@ does not cite.
 
 | Status | Articles |
 |---|---:|
-| In Catala | 163 |
-| Not suited | 57 |
+| In Catala | 165 |
+| Not suited | 55 |
 
 ## Articles
 
@@ -317,8 +317,8 @@ does not cite.
 | PCG | [831-1](normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_3/section_1/article_831_1.md) | Not suited |  | `components/features/annexe/accounting-methods-page.tsx`, `components/features/annexe/annexe-page.tsx`, `lib/annexe/build-annexe.ts` and 2 more | List of information or table model of the annex; who must give it is in 811-7 to 811-9 |
 | PCG | [831-2](normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_3/section_1/article_831_2.md) | Not suited |  | `components/features/annexe/accounting-methods-page.tsx`, `lib/annexe/build-annexe.ts`, `lib/mcp/drafts/annexe.ts` | List of information or table model of the annex; who must give it is in 811-7 to 811-9 |
 | PCG | [831-4](normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_3/section_1/article_831_4.md) | Not suited |  | `components/features/annexe/annexe-page.tsx`, `lib/annexe/build-annexe.ts`, `lib/annexe/schemas.ts` | List of information or table model of the annex; who must give it is in 811-7 to 811-9 |
-| PCG | [832-1](normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_3/section_2/sous_section_1/article_832_1.md) | Not suited |  | `lib/annexe/build-annexe.ts`, `lib/annexe/fixed-asset-report.ts`, `lib/annexe/get-annexe.service.ts` and 1 more | List of information or table model of the annex; who must give it is in 811-7 to 811-9 |
-| PCG | [832-2](normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_3/section_2/sous_section_1/article_832_2.md) | Not suited |  | `lib/annexe/movements.ts` | List of information or table model of the annex; who must give it is in 811-7 to 811-9 |
+| PCG | [832-1](normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_3/section_2/sous_section_1/article_832_1.catala_fr) | In Catala |  | `lib/annexe/build-annexe.ts`, `lib/annexe/fixed-asset-report.ts`, `lib/annexe/get-annexe.service.ts` and 1 more | List of information or table model of the annex; who must give it is in 811-7 to 811-9 |
+| PCG | [832-2](normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_3/section_2/sous_section_1/article_832_2.catala_fr) | In Catala |  | `lib/annexe/movements.ts` | List of information or table model of the annex; who must give it is in 811-7 to 811-9 |
 | PCG | [832-3](normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_3/section_2/sous_section_1/article_832_3.md) | Not suited |  | `lib/annexe/build-annexe.ts` | List of information or table model of the annex; who must give it is in 811-7 to 811-9 |
 | PCG | [832-5](normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_3/section_2/sous_section_1/article_832_5.md) | Not suited |  | `components/features/annexe/annexe-page.tsx`, `lib/annexe/build-annexe.ts`, `lib/annexe/schemas.ts` | List of information or table model of the annex; who must give it is in 811-7 to 811-9 |
 | PCG | [832-9](normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_3/section_2/sous_section_1/article_832_9.catala_fr) | In Catala |  | `components/features/annexe/annexe-page.tsx`, `lib/annexe/build-annexe.ts`, `lib/annexe/schemas.ts` and 1 more | Annex item: the figures come from the books, the text is written |
