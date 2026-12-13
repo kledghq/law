@@ -6,17 +6,21 @@ out). A rule module is a file that holds a constant named like a legal value
 a text and computes on amounts or dates. Its status: it imports `@kledg/law`;
 a test compares it with `@kledg/law` (allowed for modules a client component
 imports); it is set by hand in `kledg-rules.json` (not suited, no rule); or it
-is local. The goal is no local module. A module that imports `@kledg/law` may
-still hold local constants: they are listed under it.
+is local. A parity test counts only for a module that reaches the browser (a
+"use client" file imports it, directly or not), where `@kledg/law` must not
+go; elsewhere the module should call `@kledg/law` and counts as local. The goal
+is no local module. A module that imports `@kledg/law` may still hold local
+constants: they are listed under it, and counted below.
 
-**80 of 100 rule modules covered (80 %).**
+**63 of 100 rule modules covered (63 %).** 23 constants named like legal values remain in modules that call `@kledg/law`.
 
 | Status | Modules |
 |---|---|
 | Calls @kledg/law | 12 |
-| Parity-tested | 37 |
+| Parity-tested (reaches the browser) | 20 |
 | Not suited | 8 |
 | No rule | 23 |
+| Local, parity-tested (server code: should call @kledg/law) | 17 |
 | Local | 20 |
 
 ## Local
@@ -42,6 +46,26 @@ still hold local constants: they are listed under it.
 - `lib/vat-deduction/share.ts`
 - `lib/vat-returns/periods.ts`
 
+## Local, parity-tested (server code: should call @kledg/law)
+
+- `lib/annexe/fixed-asset-report.ts`
+- `lib/approval/documents/build.ts`
+- `lib/approval/pack.ts`
+- `lib/approval/votes.ts`
+- `lib/corporate-tax/acomptes.ts`: `A01_RATE_BP`, `A02_RATE_BP`, `SOCIAL_INSTALMENT_RATE_PER_100_000`, `SOCIAL_INSTALMENT_EXEMPTION_CENTS`, `RENTAL_CONTRIBUTION_RATE_BP`, `RENTAL_CONTRIBUTION_MIN_CENTS`, `NON_PROFIT_ACOMPTE_TURNOVER_CENTS`
+- `lib/corporate-tax/checks.ts`
+- `lib/corporate-tax/compute.ts`: `CARRY_BACK_MAX_CENTS`
+- `lib/invoices/posting-plan.ts`
+- `lib/invoices/vat-rates.ts`: `VAT_RATES_HELD_FROM`
+- `lib/liasse/cells.ts`
+- `lib/liasse/value-added.ts`: `VALUE_ADDED_TURNOVER_THRESHOLD_CENTS`
+- `lib/payroll-tax/sources.ts`
+- `lib/pcg/assets/depreciation.ts`
+- `lib/remuneration/schemas.ts`: `MAX_CENTS`
+- `lib/rules-library/template.ts`
+- `lib/vat-returns/classify.ts`: `DECLARED_RATES_BP`
+- `lib/vat-returns/franchise.ts`
+
 ## Calls @kledg/law
 
 - `lib/annexe/build-annexe.ts`
@@ -57,45 +81,28 @@ still hold local constants: they are listed under it.
 - `lib/vat-returns/compute.ts`: `ACOMPTE_THRESHOLD_EUROS`, `FORM_RATE_ORDER`
 - `lib/year-end/foreign-currency.ts`: `CLOSING_RATE_PATTERN`
 
-## Parity-tested
+## Parity-tested (reaches the browser)
 
 - `lib/accounting/result-allocation/compute.ts`
-- `lib/annexe/fixed-asset-report.ts`
 - `lib/annexe/schemas.ts`
-- `lib/approval/documents/build.ts`
-- `lib/approval/pack.ts`
 - `lib/approval/schemas.ts`
 - `lib/approval/size.ts`: `SIZE_THRESHOLDS_2024_FROM`
-- `lib/approval/votes.ts`
-- `lib/corporate-tax/acomptes.ts`: `A01_RATE_BP`, `A02_RATE_BP`, `SOCIAL_INSTALMENT_RATE_PER_100_000`, `SOCIAL_INSTALMENT_EXEMPTION_CENTS`, `RENTAL_CONTRIBUTION_RATE_BP`, `RENTAL_CONTRIBUTION_MIN_CENTS`, `NON_PROFIT_ACOMPTE_TURNOVER_CENTS`
-- `lib/corporate-tax/checks.ts`
-- `lib/corporate-tax/compute.ts`: `CARRY_BACK_MAX_CENTS`
 - `lib/corporate-tax/rules.ts`: `NORMAL_RATE_BP`, `REDUCED_RATE_BP`, `REDUCED_RATE_PROFIT_CEILING_CENTS`, `REDUCED_RATE_TURNOVER_CEILING_CENTS`, `SOCIAL_CONTRIBUTION_RATE_BP`, `SOCIAL_CONTRIBUTION_ALLOWANCE_CENTS`, `SOCIAL_CONTRIBUTION_TURNOVER_CENTS`, `DEFICIT_CAP_BASE_CENTS`, `DEFICIT_CAP_EXCESS_SHARE_BP`, `ACOMPTE_EXEMPTION_CENTS`, `LAST_ACOMPTE_TURNOVER_CENTS`, `LAST_ACOMPTE_HIGH_TURNOVER_CENTS` and 2 more
 - `lib/expense-reports/vat-recovery.ts`: `SIMPLIFIED_RECEIPT_MAX_EXCL_TAX_CENTS`, `GIFT_MAX_INCL_TAX_CENTS`, `FUEL_RECOVERY_PERCENT`, `GAS_FUEL_RECOVERY_PERCENT`, `VAT_TOLERANCE_CENTS`
 - `lib/fixed-assets/depreciation-plan.ts`
 - `lib/fixed-assets/disposal.ts`: `PARTICIPATION_LONG_TERM_RATE_BP`, `PARTICIPATION_COST_SHARE_BP`
 - `lib/investment-grants/schedule.ts`
 - `lib/invoices/amounts.ts`: `FRENCH_VAT_RATES_BP`, `COMMON_VAT_RATES_BP`
-- `lib/invoices/posting-plan.ts`
 - `lib/invoices/reverse-charge.ts`: `REVERSE_CHARGE_DEFAULT_RATE_BP`
 - `lib/invoices/vat-citations.ts`
-- `lib/invoices/vat-rates.ts`: `VAT_RATES_HELD_FROM`
-- `lib/liasse/cells.ts`
-- `lib/liasse/value-added.ts`: `VALUE_ADDED_TURNOVER_THRESHOLD_CENTS`
-- `lib/payroll-tax/sources.ts`
-- `lib/pcg/assets/depreciation.ts`
 - `lib/provisions/rules.ts`
 - `lib/remuneration/income-tax.ts`
 - `lib/remuneration/rules.ts`: `PASS_BY_YEAR`, `HOURLY_SMIC_ON_1_JANUARY`, `DEFAULT_ACCIDENT_RATE_BP`
-- `lib/remuneration/schemas.ts`: `MAX_CENTS`
 - `lib/remuneration/simulate.ts`: `MIN_STEP_CENTS`
 - `lib/remuneration/social-contributions.ts`: `FORFAIT_SOCIAL_PREVOYANCE_BP`, `TRAINING_FROM_ELEVEN_BP`, `FNAL_FROM_FIFTY_BP`
 - `lib/reports/third-parties/payment-terms.ts`: `MAX_PAYMENT_DAYS`, `MAX_END_OF_MONTH_DAYS`, `MAX_TERMS_DAYS`, `SAMPLE_DAYS`
-- `lib/rules-library/template.ts`
 - `lib/simple/categories.ts`: `ASSET_THRESHOLD_EXCL_TAX_CENTS`
 - `lib/simple/posting.ts`: `SELF_ASSESSED_RATE_BP`
-- `lib/vat-returns/classify.ts`: `DECLARED_RATES_BP`
-- `lib/vat-returns/franchise.ts`
 
 ## Not suited
 

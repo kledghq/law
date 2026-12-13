@@ -317,7 +317,15 @@ CONST = re.compile(r"^(?:export\s+)?const\s+([A-Z][A-Z0-9_]{2,})\b[^=\n]*=\s*(.*
 # Arithmetic on amounts or dates in a file that cites a text: a computed rule.
 COMPUTES = re.compile(r"(Cents\s*[*/]|[*/]\s*\w*(?:Bp|Rate|Percent)\b|Math\.(?:round|floor|ceil)\(|addDays|addMonths|addYears|roundEuros|roundToEuro|prorat)")
 NUMERIC = re.compile(r"(?<![\w.])\d[\d_]*(?:\.\d+)?(?![\w])")
-RULE_STATUSES = {"law": "Calls @kledg/law", "parity": "Parity-tested", "not-suited": "Not suited", "no-rule": "No rule", "local": "Local"}
+RULE_STATUSES = {
+    "law": "Calls @kledg/law",
+    "parity": "Parity-tested (reaches the browser)",
+    "not-suited": "Not suited",
+    "no-rule": "No rule",
+    "parity-server": "Local, parity-tested (server code: should call @kledg/law)",
+    "local": "Local",
+}
+NOT_COVERED = ("local", "parity-server")
 
 
 def test_imports():
@@ -346,9 +354,51 @@ def test_imports():
     return checked
 
 
+def resolve_import(target, here):
+    """The Kledg file an import points to, without extension, or None for a package."""
+    if target.startswith("@/"):
+        base = target[2:]
+    elif target.startswith("."):
+        base = os.path.relpath(os.path.normpath(os.path.join(os.path.dirname(here), target)), KLEDG)
+    else:
+        return None
+    for ext in (".ts", ".tsx", "/index.ts", "/index.tsx"):
+        if os.path.exists(os.path.join(KLEDG, base + ext)):
+            return base + ext
+    return None
+
+
+def client_modules():
+    """Kledg files that end up in the browser: "use client" files and everything they import, transitively."""
+    imports, roots = {}, []
+    for p in kledg_files():
+        rel = os.path.relpath(p, KLEDG)
+        with open(p, encoding="utf-8") as h:
+            src = h.read()
+        imports[rel] = [r for t in re.findall(r"(?:from|import)\s+'([^']+)'", src) if not re.search(r"^import\s+type\b", t) for r in [resolve_import(t, p)] if r]
+        if re.match(r"\s*['\"]use client['\"]", src):
+            roots.append(rel)
+    # Type-only imports do not reach the bundle.
+    for p in kledg_files():
+        rel = os.path.relpath(p, KLEDG)
+        with open(p, encoding="utf-8") as h:
+            src = h.read()
+        typed = {resolve_import(t, p) for t in re.findall(r"import\s+type\s+[^;]*?from\s+'([^']+)'", src)}
+        imports[rel] = [r for r in imports[rel] if r not in typed]
+    seen, todo = set(), list(roots)
+    while todo:
+        f = todo.pop()
+        if f in seen:
+            continue
+        seen.add(f)
+        todo.extend(imports.get(f, []))
+    return seen
+
+
 def rule_modules():
     by_num, by_id = index()
     checked = test_imports()
+    client = client_modules()
     with open(RULES_FILE, encoding="utf-8") as h:
         manual = json.load(h)
     rows = []
@@ -369,7 +419,8 @@ def rule_modules():
         elif calls:
             status = "law"
         elif re.sub(r"\.tsx?$", "", rel) in checked:
-            status = "parity"
+            # A parity test stands in for a call only where the call cannot be made: in code that reaches the browser.
+            status = "parity" if rel in client else "parity-server"
         else:
             status = "local"
         rows.append((rel, status, consts, manual.get(rel, {}).get("note", "")))
@@ -382,7 +433,8 @@ def coverage():
     for _, status, _, _ in rows:
         counts[status] += 1
     total = len(rows)
-    done = total - counts["local"]
+    done = total - sum(counts[k] for k in NOT_COVERED)
+    leftover = sum(len(c) for _, st, c, _ in rows if st == "law")
     out = ["# Coverage of Kledg's rules by @kledg/law", ""]
     out += [
         "Written by `python3 -I scripts/kledg.py rules` from Kledg's `lib/` (tests left",
@@ -391,16 +443,20 @@ def coverage():
         "a text and computes on amounts or dates. Its status: it imports `@kledg/law`;",
         "a test compares it with `@kledg/law` (allowed for modules a client component",
         "imports); it is set by hand in `kledg-rules.json` (not suited, no rule); or it",
-        "is local. The goal is no local module. A module that imports `@kledg/law` may",
-        "still hold local constants: they are listed under it.",
+        "is local. A parity test counts only for a module that reaches the browser (a",
+        "\"use client\" file imports it, directly or not), where `@kledg/law` must not",
+        "go; elsewhere the module should call `@kledg/law` and counts as local. The goal",
+        "is no local module. A module that imports `@kledg/law` may still hold local",
+        "constants: they are listed under it, and counted below.",
         "",
-        f"**{done} of {total} rule modules covered ({(100 * done // total) if total else 100} %).**",
+        f"**{done} of {total} rule modules covered ({(100 * done // total) if total else 100} %).** "
+        f"{leftover} constants named like legal values remain in modules that call `@kledg/law`.",
         "",
         "| Status | Modules |",
         "|---|---|",
     ]
     out += [f"| {RULE_STATUSES[k]} | {counts[k]} |" for k in RULE_STATUSES if counts[k]]
-    for key in ("local", "law", "parity", "not-suited", "no-rule"):
+    for key in ("local", "parity-server", "law", "parity", "not-suited", "no-rule"):
         part = [r for r in rows if r[1] == key]
         if not part:
             continue
