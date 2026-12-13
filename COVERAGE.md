@@ -11,48 +11,38 @@ calls `@kledg/law` too, with named imports (one rule adds about 15 KB gzipped).
 The goal is no local module. A module that imports `@kledg/law` may still hold local
 constants: they are listed under it, and counted below.
 
-**89 of 104 rule modules covered (85 %).** 18 constants named like legal values remain in modules that call `@kledg/law`.
+**107 of 111 rule modules covered (96 %).** 27 constants named like legal values remain in modules that call `@kledg/law`.
 
 | Status | Modules |
 |---|---|
-| Calls @kledg/law | 43 |
+| Calls @kledg/law | 62 |
 | Not suited | 8 |
-| No rule | 38 |
-| Local, parity-tested (should call @kledg/law) | 11 |
-| Local | 4 |
+| No rule | 37 |
+| Local, parity-tested (should call @kledg/law) | 1 |
+| Local | 3 |
 
 ## Local
 
 - `lib/annexe/schemas.ts`
-- `lib/corporate-tax/vehicle-register.service.ts`
-- `lib/group/periods.ts`
-- `lib/group/tax-integration.ts`: `GROUP_QUOTE_PART_BP`, `NON_PARENT_DEDUCTION_BP`, `INTEGRATION_MIN_BP`
+- `lib/invoices/create-in-qonto.service.ts`
+- `lib/mcp/group-tools.ts`
 
 ## Local, parity-tested (should call @kledg/law)
 
-- `lib/annexe/fixed-asset-report.ts`
-- `lib/approval/stakes.ts`
-- `lib/liasse/answers.ts`: `RESERVE_RATES`
-- `lib/liasse/cells.ts`
-- `lib/payroll-tax/sources.ts`
-- `lib/remuneration/income-tax.ts`
-- `lib/remuneration/rules.ts`: `PASS_BY_YEAR`, `HOURLY_SMIC_ON_1_JANUARY`, `DEFAULT_ACCIDENT_RATE_BP`
-- `lib/remuneration/schemas.ts`: `MAX_CENTS`
 - `lib/remuneration/simulate.ts`: `MIN_STEP_CENTS`
-- `lib/remuneration/social-contributions.ts`: `FORFAIT_SOCIAL_PREVOYANCE_BP`, `TRAINING_FROM_ELEVEN_BP`, `FNAL_FROM_FIFTY_BP`
-- `lib/simple/categories.ts`: `ASSET_THRESHOLD_EXCL_TAX_CENTS`
 
 ## Calls @kledg/law
 
 - `lib/annexe/build-annexe.ts`
-- `lib/approval/documents/build.ts`
+- `lib/annexe/fixed-asset-report.ts`
 - `lib/approval/equity.ts`
 - `lib/approval/pack.ts`
 - `lib/approval/size.ts`: `FIRST_THRESHOLDS_DAY`
+- `lib/approval/stakes.ts`
 - `lib/approval/votes.ts`
 - `lib/banking/bank-vat.ts`
 - `lib/companies/regime-turnover.ts`
-- `lib/corporate-tax/acomptes.ts`: `SOCIAL_INSTALMENT_EXEMPTION_CENTS`
+- `lib/corporate-tax/acomptes.ts`
 - `lib/corporate-tax/adjustments.ts`
 - `lib/corporate-tax/compute.ts`
 - `lib/corporate-tax/forms.ts`
@@ -60,27 +50,45 @@ constants: they are listed under it, and counted below.
 - `lib/corporate-tax/partner-interest.ts`
 - `lib/corporate-tax/rules.ts`: `TWELVE_MONTHS`, `RATE_PROBE_CENTS`
 - `lib/corporate-tax/vehicle-depreciation.ts`
+- `lib/corporate-tax/vehicle-register.service.ts`
 - `lib/deadlines/engine.ts`: `INSTALMENT_SCHEDULE_PROBE_CENTS`, `QUARTER_MONTHS`
+- `lib/deadlines/rules.ts`: `CVAE_DECLARATION_CENTS`, `CVAE_INSTALMENT_CENTS`, `CFE_INSTALMENT_CENTS`
 - `lib/expense-reports/amounts.ts`
+- `lib/expense-reports/categories.ts`: `PCG_LIST_DAY`
 - `lib/expense-reports/vat-recovery.ts`: `VAT_TOLERANCE_CENTS`
-- `lib/fixed-assets/depreciation-plan.ts`: `DECLINING_FIRST_KNOWN_DAY`, `DECLINING_ALLOWED_FIRST_KNOWN_DAY`
+- `lib/fixed-assets/depreciation-plan.ts`: `DECLINING_ALLOWED_FIRST_KNOWN_DAY`
 - `lib/fixed-assets/disposal.ts`
+- `lib/group/periods.ts`: `WHOLE_BP`
+- `lib/group/tax-integration.ts`
 - `lib/import/fec/plan.ts`
 - `lib/investment-grants/schedule.ts`
 - `lib/invoices/posting-plan.ts`
 - `lib/invoices/reverse-charge.ts`
 - `lib/invoices/vat-citations.ts`: `LAST_CGI_DAY`
-- `lib/invoices/vat-rates.ts`: `VAT_RATES_HELD_FROM`, `BEFORE_2027_BP`
-- `lib/liasse/value-added.ts`: `VALUE_ADDED_TURNOVER_THRESHOLD_CENTS`
+- `lib/invoices/vat-rates.ts`: `VAT_RATES_HELD_FROM`, `NO_VAT_BP`
 - `lib/local-taxes/cvae.ts`: `CVAE_INSTALMENT_DISPENSE_CENTS`
+- `lib/mcp/drafts/expense-reports.ts`: `TICKET_CEILING`, `GIFT_CEILING`, `FUEL_SHARE`
+- `lib/mcp/drafts/simple-mode.ts`: `FUEL_SHARE`, `GIFT_CEILING`
+- `lib/mcp/expense-report-tools.ts`: `TICKET_CEILING`
+- `lib/mcp/full-control/settings.ts`
+- `lib/mcp/local-tax-tools.ts`
+- `lib/mcp/tools.ts`
+- `lib/mcp/training-tools.ts`
+- `lib/mcp/year-end-tools.ts`
 - `lib/payroll-tax/rules.ts`
+- `lib/payroll-tax/sources.ts`
 - `lib/pcg/assets/depreciation.ts`
 - `lib/provisions/rules.ts`
-- `lib/provisions/tax.ts`: `ARTWORK_THRESHOLD_CENTS`
+- `lib/provisions/tax.ts`
 - `lib/reconciliation/validation.ts`
+- `lib/remuneration/income-tax.ts`
+- `lib/remuneration/rules.ts`: `ASSIETTE_UNIQUE_FIRST_DAY`
+- `lib/remuneration/schemas.ts`: `MAX_CENTS`
+- `lib/remuneration/social-contributions.ts`
 - `lib/reports/capital-composition/compute.ts`
 - `lib/reports/third-parties/payment-terms.ts`: `MAX_TERMS_DAYS`, `SAMPLE_DAYS`
 - `lib/rules-library/template.ts`
+- `lib/simple/categories.ts`
 - `lib/vat-deduction/fixed-asset-regularisation.ts`
 - `lib/vat-deduction/share.ts`
 - `lib/vat-returns/compute.ts`
@@ -107,7 +115,7 @@ constants: they are listed under it, and counted below.
 - `lib/approval/schemas.ts`: `MAX_SHARE_CATEGORIES` (input schema; MAX_SHARE_CATEGORIES is a form limit, the legal quorums are votes.ts's (@kledg/law))
 - `lib/budgets/report.ts` (budget variance, a management figure)
 - `lib/cash-forecast/flows.ts`: `CADENCE_MONTHS` (cadence of recurring flows)
-- `lib/corporate-tax/checks.ts` (messages on figures computed elsewhere, by @kledg/law)
+- `lib/corporate-tax/checks.ts`: `SEARCH_MAX_CENTS` (messages on figures computed elsewhere, by @kledg/law)
 - `lib/corporate-tax/deadline-links.ts`: `CORPORATE_TAX_DEADLINE_PATTERN` (links deadlines to the page; a pattern, no value)
 - `lib/corporate-tax/load-corporate-tax.service.ts`: `MAX_SHAREHOLDERS` (loads the worksheet; MAX_SHAREHOLDERS is a query bound, the deadlines come from the calendar)
 - `lib/corporate-tax/record-corporate-tax.service.ts` (stores the user's answers within input bounds)
@@ -116,7 +124,6 @@ constants: they are listed under it, and counted below.
 - `lib/fixed-assets/depreciation-entries.ts` (books the allowances depreciation-plan.ts computes)
 - `lib/invoices/manage-invoices.service.ts` (invoice workflow; the rules are in vat-rates.ts, status.ts, reverse-charge.ts and vat-regime-on.ts)
 - `lib/invoices/stripe-mapping.ts` (converts Stripe's tax percentages to basis points)
-- `lib/invoices/write-off.ts` (the VAT taken back is lostReceivableVat (provisions/rules.ts, @kledg/law); the rest is the entry's arithmetic)
 - `lib/liasse/get-liasse.service.ts` (loads the liasse; converts a share percentage)
 - `lib/local-taxes/load-local-taxes.service.ts` (loads the page; the rules are in cfe.ts and cvae.ts)
 - `lib/management-fees/compute.ts` (invoice line rounding of a contractual fee)

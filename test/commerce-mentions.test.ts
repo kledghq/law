@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { exportPurchasePaymentTerm, latePaymentMentions, sirenSiretFormat } from '../src/index.js'
+import { exportPurchasePaymentTerm, latePaymentMentions, sireneNumberForm } from '../src/index.js'
 
 describe('latePaymentMentions (C. com. L441-9, I; D441-5)', () => {
   it('requires the payment mentions and a 40 € indemnity on professional sales', () => {
@@ -12,16 +12,16 @@ describe('latePaymentMentions (C. com. L441-9, I; D441-5)', () => {
   })
 })
 
-describe('sirenSiretFormat (C. com. R123-221)', () => {
+describe('sireneNumberForm (C. com. R123-221)', () => {
   it('checks nine digits and the five-digit establishment number', () => {
-    expect(sirenSiretFormat({ asOf: '2026-06-30', siren: '732829320', siret: '73282932000074' })).toMatchObject({ sirenValid: true, siretValid: true })
-    expect(sirenSiretFormat({ asOf: '2026-06-30', siren: '73282932', siret: '7328293200007' })).toMatchObject({ sirenValid: false, siretValid: false })
-    expect(sirenSiretFormat({ asOf: '2026-06-30', siren: '732829320', siret: '55208131700012' })).toMatchObject({ siretValid: false })
-    expect(sirenSiretFormat({ asOf: '2026-06-30', siren: '732 829 320' })).toMatchObject({ sirenValid: false, siretValid: null })
+    expect(sireneNumberForm({ asOf: '2026-06-30', siren: '732829320', siret: '73282932000074' })).toMatchObject({ sirenConforming: true, siretConforming: true })
+    expect(sireneNumberForm({ asOf: '2026-06-30', siren: '73282932', siret: '7328293200007' })).toMatchObject({ sirenConforming: false, siretConforming: false })
+    expect(sireneNumberForm({ asOf: '2026-06-30', siren: '732829320', siret: '55208131700012' })).toMatchObject({ siretConforming: false })
+    expect(sireneNumberForm({ asOf: '2026-06-30', siren: '732 829 320' })).toMatchObject({ sirenConforming: false, siretConforming: null })
   })
   it('admitted two to five digits before 2023', () => {
-    expect(sirenSiretFormat({ asOf: '2022-12-31', siren: '732829320', siret: '732829320001' })).toMatchObject({ siretValid: true })
-    expect(sirenSiretFormat({ asOf: '2023-01-01', siren: '732829320', siret: '732829320001' })).toMatchObject({ siretValid: false })
+    expect(sireneNumberForm({ asOf: '2022-12-31', siren: '732829320', siret: '732829320001' })).toMatchObject({ siretConforming: true })
+    expect(sireneNumberForm({ asOf: '2023-01-01', siren: '732829320', siret: '732829320001' })).toMatchObject({ siretConforming: false })
   })
 })
 

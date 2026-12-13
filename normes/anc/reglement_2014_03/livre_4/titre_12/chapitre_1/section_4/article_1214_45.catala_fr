@@ -9,9 +9,11 @@ la consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
 tient. `DividendesÀPayer` donne le compte crédité des dividendes dont la
 distribution a été décidée (457) et le compte débité selon leur origine : le
 résultat de l'exercice (12), le report à nouveau (11) ou les réserves (106),
-pour les seules réserves dont la distribution n'est pas interdite. Les
-comptes courants d'associés (455), les opérations sur le capital (4561 à
-4567) et les opérations faites en commun (458) ne sont pas écrits ici.
+pour les seules réserves dont la distribution n'est pas interdite. `ComptesCourants` donne le
+compte crédité des fonds que les associés mettent ou laissent à la
+disposition de l'entité (455), et celui des fonds mis à disposition par les
+sociétés du groupe (451, au crédit). Les opérations sur le capital (4561 à
+4567) et les opérations faites en commun (458) ne sont pas écrites ici.
 
 ```catala-metadata
 déclaration énumération Origine:
@@ -26,6 +28,14 @@ déclaration champ d'application DividendesÀPayer:
   résultat admis contenu booléen
   résultat compte_crédité contenu entier
   résultat compte_débité contenu entier
+
+déclaration champ d'application ComptesCourants:
+  # Fonds mis ou laissés temporairement à la disposition de l'entité par les
+  # associés : crédit de 455.
+  résultat compte_des_associés contenu entier
+  # Fonds mis à disposition de l'entité par les sociétés du groupe : crédit
+  # de 451 (débit pour ceux que l'entité leur avance).
+  résultat compte_du_groupe contenu entier
 ```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 168
@@ -162,6 +172,18 @@ champ d'application DividendesÀPayer:
     -- Réserves: 106
 ```
 
+```catala
+champ d'application ComptesCourants:
+  # « Le compte 455 « Associés - Comptes courants » enregistre à son crédit
+  # le montant des fonds mis ou laissés temporairement à la disposition de
+  # l'entité par les associés. »
+  définition compte_des_associés égal à 455
+  # « Le compte 451 « Groupe » enregistre [...] à son crédit le montant des
+  # fonds mis directement ou indirectement à disposition de l'entité par les
+  # sociétés du groupe. »
+  définition compte_du_groupe égal à 451
+```
+
 ### Tests
 
 ```catala
@@ -211,4 +233,13 @@ champ d'application TestRéservesInterdites:
     -- distribution_interdite: vrai
   }
   assertion non r.admis
+
+#[test]
+déclaration champ d'application TestComptesCourants:
+  résultat r contenu ComptesCourants
+
+champ d'application TestComptesCourants:
+  définition r égal à résultat de ComptesCourants avec { }
+  assertion r.compte_des_associés = 455
+  assertion r.compte_du_groupe = 451
 ```

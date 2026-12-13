@@ -18,6 +18,11 @@ total est celui des lignes 47 à 133, reporté ligne 29 de la CA3.
 Les autres taxes (leur base, leur taux ou leur barème, leurs acomptes)
 restent des montants que le déclarant reporte.
 
+Le champ LigneDeTaxeSurLesVéhicules donne la ligne et le code de case des
+deux taxes annuelles sur les véhicules de tourisme (CIBS, art. L421-94, 1°) :
+la taxe sur les émissions de dioxyde de carbone ligne 117 (case 4323), la
+taxe sur les émissions de polluants atmosphériques ligne 118 (case 4313).
+
 ```catala-metadata
 déclaration champ d'application TaxesAssimilées:
   # Montant de la taxe de chaque ligne servie, lignes 47 à 133, avant arrondi.
@@ -33,6 +38,21 @@ déclaration champ d'application TaxeProduitsPhytopharmaceutiques:
   entrée base_a contenu argent
   entrée base_b contenu argent
   résultat ligne_90a contenu argent
+
+déclaration énumération TaxeSurLesVéhiculesDeTourisme:
+  # CIBS, a du 1° de l'art. L421-94.
+  -- ÉmissionsDeDioxydeDeCarbone
+  # CIBS, b du 1° de l'art. L421-94.
+  -- ÉmissionsDePolluantsAtmosphériques
+
+déclaration énumération LigneDuVéhicule:
+  -- Ligne117
+  -- Ligne118
+
+déclaration champ d'application LigneDeTaxeSurLesVéhicules:
+  entrée taxe contenu TaxeSurLesVéhiculesDeTourisme
+  résultat ligne contenu LigneDuVéhicule
+  résultat code contenu entier
 ```
 
 ### Formulaire
@@ -1313,6 +1333,22 @@ champ d'application TaxeProduitsPhytopharmaceutiques:
     arrondi de ((arrondi de base_a) * 0,009 + (arrondi de base_b) * 0,001)
 ```
 
+```catala
+champ d'application LigneDeTaxeSurLesVéhicules:
+  # « 117 Taxe annuelle sur les émissions de dioxyde de carbone des véhicules
+  # de tourisme (CIBS, a du 1° de l'art. L421-94) [...] | 4323 » ; « 118 Taxe
+  # annuelle sur les émissions de polluants atmosphériques des véhicules de
+  # tourisme (CIBS, b du 1° de l'art. L421-94) [...] | 4313 ».
+  définition ligne égal à
+    selon taxe sous forme
+    -- ÉmissionsDeDioxydeDeCarbone: Ligne117
+    -- ÉmissionsDePolluantsAtmosphériques: Ligne118
+  définition code égal à
+    selon taxe sous forme
+    -- ÉmissionsDeDioxydeDeCarbone: 4323
+    -- ÉmissionsDePolluantsAtmosphériques: 4313
+```
+
 ### Tests
 
 ```catala
@@ -1340,4 +1376,19 @@ champ d'application TestLignes:
   }
   # 900 € + 50,50 € = 950,50 €, arrondi à 951 €.
   assertion phyto.ligne_90a = 951 €
+
+#[test]
+déclaration champ d'application TestTaxesSurLesVéhicules:
+  résultat co2 contenu LigneDeTaxeSurLesVéhicules
+  résultat polluants contenu LigneDeTaxeSurLesVéhicules
+
+champ d'application TestTaxesSurLesVéhicules:
+  définition co2 égal à résultat de LigneDeTaxeSurLesVéhicules avec {
+    -- taxe: ÉmissionsDeDioxydeDeCarbone }
+  définition polluants égal à résultat de LigneDeTaxeSurLesVéhicules avec {
+    -- taxe: ÉmissionsDePolluantsAtmosphériques }
+  assertion co2.ligne sous forme Ligne117
+  assertion co2.code = 4323
+  assertion polluants.ligne sous forme Ligne118
+  assertion polluants.code = 4313
 ```

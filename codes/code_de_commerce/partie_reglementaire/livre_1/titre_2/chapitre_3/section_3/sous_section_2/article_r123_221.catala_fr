@@ -4,15 +4,17 @@
 
 _Partie réglementaire ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants ; Section 3 : Dispositions diverses ; Sous-section 2 : Du système national d'identification et du répertoire des entreprises et de leurs établissements._
 
-**Numéros SIREN et SIRET.** Le champ NumérosDIdentification dit si un numéro d'unité légale
-(SIREN) a la forme du texte, neuf chiffres, et si un numéro d'établissement
-(SIRET) est composé des neuf chiffres du SIREN suivis d'un numéro
-complémentaire de cinq chiffres (depuis le 1er janvier 2023 ; de deux à
-cinq chiffres avant). Le texte n'a pas de chaînes de caractères à lire : les
-nombres de chiffres et l'égalité des neuf premiers chiffres au SIREN sont
-des entrées. La clé de contrôle (algorithme de Luhn) et l'exception de La
-Poste relèvent de la pratique de l'INSEE, pas de ce texte : elles ne sont
-pas écrites.
+**La forme des numéros SIREN et SIRET.** Deux rédactions : du 27 mars 2007
+au 31 décembre 2022 (« numéro d'identité » de la « personne inscrite », un
+numéro complémentaire d'établissement de deux à cinq chiffres), puis depuis
+le 1er janvier 2023 (« numéro d'identification » de l'« unité légale », un
+numéro complémentaire de cinq chiffres). Le champ FormeDuNuméro dit si un
+numéro a la forme que l'article lui donne : neuf chiffres pour l'unité
+légale (SIREN) ; ces neuf chiffres suivis du numéro complémentaire pour
+l'établissement (SIRET). Catala n'ayant pas de chaînes de caractères,
+l'appelant passe le nombre de chiffres et si le numéro n'a que des
+chiffres ; la clé de contrôle (algorithme de Luhn) n'est pas dans le texte.
+Avant le 27 mars 2007, aucune rédaction n'est tenue.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -24,18 +26,19 @@ déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
 
-déclaration champ d'application NumérosDIdentification:
+déclaration champ d'application FormeDuNuméro:
   entrée date_appréciation contenu date
-  # Nombre de chiffres du SIREN (la chaîne ne contient que des chiffres).
-  entrée chiffres_siren contenu entier
-  # SIRET : nombre de chiffres qui suivent les neuf premiers.
-  entrée chiffres_complémentaires contenu entier
-  # Les neuf premiers chiffres du SIRET sont le SIREN de l'unité légale.
-  entrée siret_commence_par_le_siren contenu booléen
+  # Le numéro de l'unité légale (SIREN) : que des chiffres, et combien.
+  entrée seulement_des_chiffres contenu booléen
+  entrée nombre_de_chiffres contenu entier
+  # Le numéro complémentaire de l'établissement (les chiffres qui suivent
+  # le SIREN dans le SIRET) : que des chiffres, et combien ; 0 sans
+  # établissement.
+  entrée complément_seulement_des_chiffres contenu booléen
+  entrée chiffres_du_complément contenu entier
   interne texte contenu Texte
-  résultat applicable contenu booléen
-  résultat siren_valide contenu booléen
-  résultat siret_valide contenu booléen
+  résultat siren_conforme contenu booléen
+  résultat siret_conforme contenu booléen
 ```
 
 ### Texte applicable
@@ -66,14 +69,22 @@ chiffres du numéro de la personne inscrite qui y exerce son activité, suivis
 d'un numéro complémentaire de deux à cinq chiffres propre à cet établissement.
 
 ```catala
-champ d'application NumérosDIdentification:
-  # « suivis d'un numéro complémentaire de deux à cinq chiffres »
-  exception sans_texte
-  définition siret_valide
-  sous condition texte sous forme Ccomr123221_2007_03_27
+champ d'application FormeDuNuméro:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « un numéro d'ordre composé de neuf chiffres ».
+  définition siren_conforme sous condition
+    texte sous forme Ccomr123221_2007_03_27
+  conséquence égal à seulement_des_chiffres et nombre_de_chiffres = 9
+
+  # « suivis d'un numéro complémentaire de deux à cinq chiffres ».
+  définition siret_conforme sous condition
+    texte sous forme Ccomr123221_2007_03_27
   conséquence égal à
-    siren_valide et siret_commence_par_le_siren
-    et chiffres_complémentaires >= 2 et chiffres_complémentaires <= 5
+    siren_conforme et complément_seulement_des_chiffres
+    et chiffres_du_complément >= 2 et chiffres_du_complément <= 5
 ```
 
 ### Version à compter du 2023-01-01 | LEGIARTI000046073469
@@ -87,25 +98,19 @@ exerce son activité, suivis d'un numéro d'identification complémentaire de
 cinq chiffres propre à cet établissement.
 
 ```catala
-champ d'application NumérosDIdentification:
-  définition texte égal à
-    (résultat de TexteApplicable avec
-      { -- date_appréciation: date_appréciation }).texte
-  définition applicable égal à non (texte sous forme AucunTexte)
-  # « un numéro d'ordre composé de neuf chiffres » (toutes rédactions)
-  définition siren_valide égal à applicable et chiffres_siren = 9
-  étiquette sans_texte définition siret_valide égal à faux
-```
+champ d'application FormeDuNuméro:
+  # « un numéro d'ordre composé de neuf chiffres ».
+  définition siren_conforme sous condition
+    texte sous forme Ccomr123221_2023_01_01
+  conséquence égal à seulement_des_chiffres et nombre_de_chiffres = 9
 
-```catala
-champ d'application NumérosDIdentification:
-  # « suivis d'un numéro d'identification complémentaire de cinq chiffres »
-  exception sans_texte
-  définition siret_valide
-  sous condition texte sous forme Ccomr123221_2023_01_01
+  # « suivis d'un numéro d'identification complémentaire de cinq
+  # chiffres ».
+  définition siret_conforme sous condition
+    texte sous forme Ccomr123221_2023_01_01
   conséquence égal à
-    siren_valide et siret_commence_par_le_siren
-    et chiffres_complémentaires = 5
+    siren_conforme et complément_seulement_des_chiffres
+    et chiffres_du_complément = 5
 ```
 
 ### Tests
@@ -120,31 +125,46 @@ champ d'application TestAvant:
     (résultat de TexteApplicable avec
       { -- date_appréciation: |2007-03-26| }).texte
   assertion texte sous forme AucunTexte
-```
 
-```catala
 #[test]
-déclaration champ d'application TestFormat:
-  résultat siret_2026 contenu NumérosDIdentification
-  résultat siret_court_2026 contenu NumérosDIdentification
-  résultat siret_court_2022 contenu NumérosDIdentification
-  résultat siret_autre_siren contenu NumérosDIdentification
+déclaration champ d'application TestAvant2023:
+  résultat siret_court contenu FormeDuNuméro
+  résultat siren_court contenu FormeDuNuméro
 
-champ d'application TestFormat:
-  définition siret_2026 égal à résultat de NumérosDIdentification avec {
-    -- date_appréciation: |2026-06-30| -- chiffres_siren: 9
-    -- chiffres_complémentaires: 5 -- siret_commence_par_le_siren: vrai }
-  définition siret_court_2026 égal à résultat de NumérosDIdentification avec {
-    -- date_appréciation: |2026-06-30| -- chiffres_siren: 9
-    -- chiffres_complémentaires: 3 -- siret_commence_par_le_siren: vrai }
-  définition siret_court_2022 égal à résultat de NumérosDIdentification avec {
-    -- date_appréciation: |2022-12-31| -- chiffres_siren: 9
-    -- chiffres_complémentaires: 3 -- siret_commence_par_le_siren: vrai }
-  définition siret_autre_siren égal à résultat de NumérosDIdentification avec {
-    -- date_appréciation: |2026-06-30| -- chiffres_siren: 9
-    -- chiffres_complémentaires: 5 -- siret_commence_par_le_siren: faux }
-  assertion siret_2026.siren_valide et siret_2026.siret_valide
-  assertion non siret_court_2026.siret_valide
-  assertion siret_court_2022.siret_valide
-  assertion non siret_autre_siren.siret_valide
+champ d'application TestAvant2023:
+  définition siret_court égal à résultat de FormeDuNuméro avec {
+    -- date_appréciation: |2022-12-31|
+    -- seulement_des_chiffres: vrai -- nombre_de_chiffres: 9
+    -- complément_seulement_des_chiffres: vrai -- chiffres_du_complément: 3 }
+  définition siren_court égal à résultat de FormeDuNuméro avec {
+    -- date_appréciation: |2007-03-27|
+    -- seulement_des_chiffres: vrai -- nombre_de_chiffres: 8
+    -- complément_seulement_des_chiffres: vrai -- chiffres_du_complément: 0 }
+  assertion siret_court.siren_conforme
+  assertion siret_court.siret_conforme
+  assertion non siren_court.siren_conforme
+
+#[test]
+déclaration champ d'application TestDepuis2023:
+  résultat siret_court contenu FormeDuNuméro
+  résultat siret contenu FormeDuNuméro
+  résultat lettres contenu FormeDuNuméro
+
+champ d'application TestDepuis2023:
+  définition siret_court égal à résultat de FormeDuNuméro avec {
+    -- date_appréciation: |2023-01-01|
+    -- seulement_des_chiffres: vrai -- nombre_de_chiffres: 9
+    -- complément_seulement_des_chiffres: vrai -- chiffres_du_complément: 3 }
+  définition siret égal à résultat de FormeDuNuméro avec {
+    -- date_appréciation: |2026-12-31|
+    -- seulement_des_chiffres: vrai -- nombre_de_chiffres: 9
+    -- complément_seulement_des_chiffres: vrai -- chiffres_du_complément: 5 }
+  définition lettres égal à résultat de FormeDuNuméro avec {
+    -- date_appréciation: |2026-12-31|
+    -- seulement_des_chiffres: faux -- nombre_de_chiffres: 9
+    -- complément_seulement_des_chiffres: vrai -- chiffres_du_complément: 0 }
+  assertion siret_court.siren_conforme
+  assertion non siret_court.siret_conforme
+  assertion siret.siret_conforme
+  assertion non lettres.siren_conforme
 ```

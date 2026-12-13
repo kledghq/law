@@ -51,9 +51,13 @@ qui suivent l'année de la clôture de l'exercice de l'option : la créance paie
 l'impôt des exercices clos du 1er janvier de la première au 31 décembre de
 la cinquième, et elle est remboursée « au terme » de ces années, soit à
 compter du lendemain du 31 décembre de la cinquième. L'intérêt du
-remboursement anticipé (sixième alinéa) n'est pas calculé : le texte ne dit
-pas comment compter la durée, et le taux de l'intérêt légal est publié chaque
-semestre. Restent à l'appréciation : l'option elle-même et ses délais, la
+remboursement anticipé (sixième alinéa, champ IntérêtDuRemboursementAnticipé)
+court « à compter du premier jour du mois suivant [la] demande jusqu'au terme
+des cinq années », soit du premier jour d'un mois au 31 décembre : il est
+compté en mois entiers, au douzième du taux annuel par mois ; le taux de
+l'intérêt légal « applicable le mois suivant la demande » est une entrée (il
+est fixé chaque semestre par arrêté), et l'intérêt est arrondi au centime le
+plus proche. Une demande faite après le terme ne porte pas d'intérêt. Restent à l'appréciation : l'option elle-même et ses délais, la
 cession de la créance et son transfert en cas de fusion (II).
 
 ```catala-metadata
@@ -145,6 +149,22 @@ déclaration champ d'application RemboursementDeLaCréance:
   # Montant remboursable à la date de la demande (avant l'intérêt du
   # remboursement anticipé).
   résultat montant_remboursable contenu argent
+
+déclaration champ d'application IntérêtDuRemboursementAnticipé:
+  # Date de clôture de l'exercice au titre duquel l'option a été exercée.
+  entrée date_appréciation contenu date
+  # Créance restant à imputer, remboursée par anticipation.
+  entrée créance_restant_à_imputer contenu argent
+  # Jour de la demande de remboursement.
+  entrée date_demande contenu date
+  # Taux annuel de l'intérêt légal applicable le mois suivant la demande.
+  entrée taux_de_l_intérêt_légal contenu décimal
+  interne texte contenu Texte
+  résultat début contenu date
+  résultat date_terme contenu date
+  résultat nombre_de_mois contenu entier
+  résultat intérêt contenu argent
+  résultat remboursement contenu argent
 ```
 
 ### Texte applicable
@@ -1137,6 +1157,32 @@ champ d'application RemboursementDeLaCréance:
     si remboursable_au_terme ou remboursement_anticipé_possible
     alors créance_non_utilisée
     sinon 0 €
+
+champ d'application IntérêtDuRemboursementAnticipé:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « à compter du premier jour du mois suivant cette demande »
+  définition début égal à
+    (Date.premier_jour_du_mois de date_demande) + 1 mois
+  # « jusqu'au terme des cinq années suivant celle de la clôture »
+  définition date_terme égal à
+    Date.dernier_jour_de_l_année de
+      ((Date.premier_jour_de_l_année de date_appréciation) + 5 an)
+  définition nombre_de_mois égal à
+    soit m égal à
+      (Date.accès_année de date_terme - Date.accès_année de début) * 12
+      + (Date.accès_mois de date_terme - Date.accès_mois de début) + 1 dans
+    si début > date_terme alors 0 sinon m
+  # « Ce remboursement est effectué sous déduction d'un intérêt appliqué à
+  # la créance restant à imputer » au taux de l'intérêt légal.
+  définition intérêt sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    créance_restant_à_imputer *
+      (taux_de_l_intérêt_légal * (décimal de nombre_de_mois) / 12,0)
+  définition remboursement sous condition non (texte sous forme AucunTexte)
+  conséquence égal à créance_restant_à_imputer - intérêt
 ```
 
 ### Tests
@@ -1504,6 +1550,74 @@ champ d'application TestUtilisationAuDelàDe2Puissance31:
 ```
 
 ```catala
+#[test]
+déclaration champ d'application TestIntérêtAnticipé:
+  résultat r contenu IntérêtDuRemboursementAnticipé
+
+champ d'application TestIntérêtAnticipé:
+  # Option au titre de 2022, terme le 31 décembre 2027 ; demande le 31 mars
+  # 2025 : intérêt du 1er avril 2025 au 31 décembre 2027, 33 mois. 100 000 €
+  # au taux de 4 % : 100 000 × 0,04 × 33 / 12 = 11 000 €.
+  définition r égal à résultat de IntérêtDuRemboursementAnticipé avec {
+    -- date_appréciation: |2022-12-31|
+    -- créance_restant_à_imputer: 100 000 €
+    -- date_demande: |2025-03-31|
+    -- taux_de_l_intérêt_légal: 0,04
+  }
+  assertion r.début = |2025-04-01|
+  assertion r.date_terme = |2027-12-31|
+  assertion r.nombre_de_mois = 33
+  assertion r.intérêt = 11 000 €
+  assertion r.remboursement = 89 000 €
+
+#[test]
+déclaration champ d'application TestIntérêtDécembre:
+  résultat r contenu IntérêtDuRemboursementAnticipé
+
+champ d'application TestIntérêtDécembre:
+  # Demande le 30 novembre de la cinquième année : décembre seul, un mois.
+  # 30 000 000 € (plus de 2^31 centimes) à 3,71 % : 92 750 €.
+  définition r égal à résultat de IntérêtDuRemboursementAnticipé avec {
+    -- date_appréciation: |2019-12-31|
+    -- créance_restant_à_imputer: 30 000 000 €
+    -- date_demande: |2024-11-30|
+    -- taux_de_l_intérêt_légal: 0,0371
+  }
+  assertion r.nombre_de_mois = 1
+  assertion r.intérêt = 92 750 €
+  assertion r.remboursement = 29 907 250 €
+
+#[test]
+déclaration champ d'application TestIntérêtAprèsLeTerme:
+  résultat r contenu IntérêtDuRemboursementAnticipé
+
+champ d'application TestIntérêtAprèsLeTerme:
+  # Demande le 1er décembre de la cinquième année : rien à compter du 1er
+  # janvier suivant.
+  définition r égal à résultat de IntérêtDuRemboursementAnticipé avec {
+    -- date_appréciation: |2019-12-31|
+    -- créance_restant_à_imputer: 1 000 €
+    -- date_demande: |2024-12-01|
+    -- taux_de_l_intérêt_légal: 0,05
+  }
+  assertion r.nombre_de_mois = 0
+  assertion r.intérêt = 0 €
+
+#[test]
+déclaration champ d'application TestIntérêtArrondi:
+  résultat r contenu IntérêtDuRemboursementAnticipé
+
+champ d'application TestIntérêtArrondi:
+  # 1 234,57 € × 0,0412 × 7 / 12 = 29,6713... : 29,67 €.
+  définition r égal à résultat de IntérêtDuRemboursementAnticipé avec {
+    -- date_appréciation: |2023-12-31|
+    -- créance_restant_à_imputer: 1 234,57 €
+    -- date_demande: |2028-05-10|
+    -- taux_de_l_intérêt_légal: 0,0412
+  }
+  assertion r.nombre_de_mois = 7
+  assertion r.intérêt = 29,67 €
+
 #[test]
 déclaration champ d'application TestRemboursementAuTerme:
   résultat r contenu RemboursementDeLaCréance

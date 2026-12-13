@@ -18,174 +18,193 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 56, 12, 56, 17, ["Code général des impôts, annexe IV, article 6 B"])
-const $P1 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 98, 12, 98, 17, ["Code général des impôts, annexe IV, article 6 B"])
-const $P2 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 99, 12, 99, 25, ["Code général des impôts, annexe IV, article 6 B"])
-const $P3 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 100, 12, 100, 24, ["Code général des impôts, annexe IV, article 6 B"])
-const $P4 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 102, 12, 102, 19, ["Code général des impôts, annexe IV, article 6 B"])
-const $P5 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 103, 12, 103, 26, ["Code général des impôts, annexe IV, article 6 B"])
-const $P6 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 104, 12, 104, 22, ["Code général des impôts, annexe IV, article 6 B"])
-const $P7 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 105, 12, 105, 19, ["Code général des impôts, annexe IV, article 6 B"])
-const $P8 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 113, 27, 113, 37, ["Texte applicable", "Code général des impôts, annexe IV, article 6 B"])
-const $P9 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 118, 22, 118, 41, ["Texte applicable", "Code général des impôts, annexe IV, article 6 B"])
-const $P10 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 123, 22, 123, 41, ["Texte applicable", "Code général des impôts, annexe IV, article 6 B"])
-const $P11 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 128, 22, 128, 41, ["Texte applicable", "Code général des impôts, annexe IV, article 6 B"])
-const $P12 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 133, 22, 133, 41, ["Texte applicable", "Code général des impôts, annexe IV, article 6 B"])
-const $P13 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 138, 22, 138, 41, ["Texte applicable", "Code général des impôts, annexe IV, article 6 B"])
-const $P14 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 143, 22, 143, 41, ["Texte applicable", "Code général des impôts, annexe IV, article 6 B"])
-const $P15 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 148, 22, 148, 41, ["Texte applicable", "Code général des impôts, annexe IV, article 6 B"])
-const $P16 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 153, 22, 153, 41, ["Texte applicable", "Code général des impôts, annexe IV, article 6 B"])
-const $P17 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 359, 5, 360, 57, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P18 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 362, 36, 362, 41, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P19 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 363, 22, 376, 4, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P20 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 366, 27, 366, 34, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P21 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 366, 45, 366, 51, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P22 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 366, 60, 366, 64, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P23 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 366, 77, 366, 86, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P24 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 378, 36, 378, 41, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P25 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 379, 22, 392, 4, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P26 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 394, 36, 394, 41, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P27 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 395, 22, 408, 4, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P28 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 410, 36, 410, 41, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P29 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 411, 22, 424, 4, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P30 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 420, 26, 420, 33, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P31 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 420, 44, 420, 50, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P32 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 420, 61, 420, 65, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P33 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 420, 76, 420, 85, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P34 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 426, 36, 426, 41, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P35 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 427, 22, 440, 4, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P36 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 429, 27, 429, 34, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P37 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 429, 45, 429, 51, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P38 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 429, 62, 429, 66, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P39 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 429, 79, 429, 88, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P40 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 442, 36, 442, 41, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P41 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 443, 22, 456, 4, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P42 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 445, 27, 445, 34, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P43 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 445, 45, 445, 51, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P44 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 445, 62, 445, 66, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P45 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 445, 79, 445, 88, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P46 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 458, 36, 458, 41, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P47 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 459, 22, 472, 4, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P48 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 461, 27, 461, 34, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P49 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 461, 45, 461, 51, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P50 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 461, 62, 461, 66, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P51 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 461, 79, 461, 88, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P52 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 474, 36, 474, 41, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P53 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 475, 22, 488, 4, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P54 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 476, 27, 476, 34, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P55 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 476, 45, 476, 51, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P56 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 476, 62, 476, 66, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P57 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 476, 79, 476, 88, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P58 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 477, 27, 477, 34, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P59 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 477, 45, 477, 51, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P60 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 477, 62, 477, 66, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P61 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 477, 79, 477, 88, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P62 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 478, 27, 478, 34, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P63 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 478, 45, 478, 51, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P64 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 478, 62, 478, 66, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P65 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 478, 79, 478, 88, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P66 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 480, 27, 480, 34, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P67 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 480, 45, 480, 51, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P68 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 480, 62, 480, 66, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P69 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 480, 79, 480, 88, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P70 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 481, 27, 481, 34, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P71 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 481, 45, 481, 51, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P72 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 481, 62, 481, 66, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P73 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 481, 77, 481, 86, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P74 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 482, 27, 482, 34, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P75 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 482, 45, 482, 51, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P76 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 482, 62, 482, 66, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P77 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 482, 79, 482, 88, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P78 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 483, 30, 483, 37, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P79 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 483, 48, 483, 54, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P80 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 483, 65, 483, 69, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P81 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 483, 82, 483, 91, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P82 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 484, 26, 484, 33, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P83 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 484, 44, 484, 50, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P84 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 484, 61, 484, 65, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P85 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 484, 76, 484, 85, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P86 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 491, 5, 502, 33, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P87 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 493, 31, 493, 37, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P88 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 494, 36, 494, 42, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P89 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 495, 36, 495, 42, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P90 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 496, 36, 496, 42, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P91 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 497, 13, 497, 19, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P92 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 499, 31, 499, 37, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P93 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 500, 37, 500, 43, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P94 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 501, 13, 501, 19, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P95 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 502, 21, 502, 27, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P96 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 505, 5, 508, 41, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P97 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 508, 21, 508, 27, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P98 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 510, 5, 513, 41, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P99 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 513, 21, 513, 27, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P100 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 516, 5, 518, 12, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P101 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 521, 5, 523, 45, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P102 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 527, 5, 529, 14, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P103 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 527, 22, 527, 28, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P104 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 531, 29, 531, 56, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
-const $P105 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 539, 12, 539, 17, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P106 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 543, 5, 544, 52, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P107 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 545, 3, 545, 40, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P108 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 551, 12, 551, 19, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P109 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 552, 12, 552, 18, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P110 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 553, 12, 553, 26, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P111 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 554, 12, 554, 23, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P112 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 555, 12, 555, 19, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P113 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 556, 12, 556, 22, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P114 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 557, 12, 557, 18, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P115 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 558, 12, 558, 18, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P116 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 559, 12, 559, 18, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P117 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 560, 12, 560, 17, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P118 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 561, 12, 561, 17, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P119 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 565, 29, 567, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P120 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 568, 3, 568, 61, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P121 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 569, 28, 571, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P122 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 572, 3, 572, 59, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P123 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 574, 36, 576, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P124 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 577, 3, 577, 39, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P125 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 578, 3, 578, 48, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P126 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 579, 33, 581, 63, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P127 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 582, 3, 582, 69, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P128 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 583, 29, 585, 63, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P129 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 586, 3, 586, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P130 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 588, 32, 590, 63, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P131 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 591, 3, 591, 48, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P132 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 592, 3, 592, 42, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P133 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 593, 3, 593, 41, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P134 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 594, 28, 596, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P135 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 597, 3, 597, 35, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P136 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 598, 28, 600, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P137 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 601, 3, 601, 37, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P138 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 602, 28, 604, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P139 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 605, 3, 605, 37, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P140 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 607, 27, 609, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P141 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 610, 3, 610, 58, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P142 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 612, 27, 614, 66, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P143 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 615, 3, 615, 48, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P144 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 616, 3, 616, 41, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P145 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 622, 12, 622, 23, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P146 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 623, 12, 623, 21, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P147 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 624, 12, 624, 27, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P148 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 625, 12, 625, 27, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P149 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 626, 12, 626, 22, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P150 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 627, 12, 627, 19, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P151 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 628, 12, 628, 17, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P152 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 633, 33, 635, 63, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P153 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 636, 3, 636, 42, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P154 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 638, 31, 640, 63, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P155 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 641, 3, 641, 40, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P156 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 644, 37, 646, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P157 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 647, 3, 647, 50, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P158 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 648, 3, 648, 49, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P159 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 650, 37, 652, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P160 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 653, 3, 653, 45, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P161 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 654, 3, 654, 46, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P162 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 657, 32, 659, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P163 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 660, 3, 660, 68, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P164 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 662, 29, 664, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P165 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 665, 3, 665, 38, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P166 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 667, 5, 668, 52, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
-const $P167 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 669, 3, 669, 40, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P0 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 58, 12, 58, 17, ["Code général des impôts, annexe IV, article 6 B"])
+const $P1 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 113, 12, 113, 17, ["Code général des impôts, annexe IV, article 6 B"])
+const $P2 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 115, 12, 115, 33, ["Code général des impôts, annexe IV, article 6 B"])
+const $P3 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 116, 12, 116, 25, ["Code général des impôts, annexe IV, article 6 B"])
+const $P4 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 117, 12, 117, 24, ["Code général des impôts, annexe IV, article 6 B"])
+const $P5 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 119, 12, 119, 19, ["Code général des impôts, annexe IV, article 6 B"])
+const $P6 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 120, 12, 120, 26, ["Code général des impôts, annexe IV, article 6 B"])
+const $P7 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 121, 12, 121, 22, ["Code général des impôts, annexe IV, article 6 B"])
+const $P8 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 122, 12, 122, 19, ["Code général des impôts, annexe IV, article 6 B"])
+const $P9 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 130, 27, 130, 37, ["Texte applicable", "Code général des impôts, annexe IV, article 6 B"])
+const $P10 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 135, 22, 135, 41, ["Texte applicable", "Code général des impôts, annexe IV, article 6 B"])
+const $P11 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 140, 22, 140, 41, ["Texte applicable", "Code général des impôts, annexe IV, article 6 B"])
+const $P12 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 145, 22, 145, 41, ["Texte applicable", "Code général des impôts, annexe IV, article 6 B"])
+const $P13 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 150, 22, 150, 41, ["Texte applicable", "Code général des impôts, annexe IV, article 6 B"])
+const $P14 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 155, 22, 155, 41, ["Texte applicable", "Code général des impôts, annexe IV, article 6 B"])
+const $P15 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 160, 22, 160, 41, ["Texte applicable", "Code général des impôts, annexe IV, article 6 B"])
+const $P16 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 165, 22, 165, 41, ["Texte applicable", "Code général des impôts, annexe IV, article 6 B"])
+const $P17 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 170, 22, 170, 41, ["Texte applicable", "Code général des impôts, annexe IV, article 6 B"])
+const $P18 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 376, 5, 377, 57, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P19 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 379, 36, 379, 41, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P20 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 380, 22, 393, 4, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P21 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 383, 27, 383, 34, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P22 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 383, 45, 383, 51, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P23 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 383, 60, 383, 64, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P24 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 383, 77, 383, 86, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P25 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 395, 36, 395, 41, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P26 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 396, 22, 409, 4, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P27 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 411, 36, 411, 41, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P28 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 412, 22, 425, 4, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P29 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 427, 36, 427, 41, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P30 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 428, 22, 441, 4, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P31 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 437, 26, 437, 33, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P32 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 437, 44, 437, 50, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P33 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 437, 61, 437, 65, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P34 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 437, 76, 437, 85, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P35 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 443, 36, 443, 41, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P36 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 444, 22, 457, 4, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P37 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 446, 27, 446, 34, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P38 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 446, 45, 446, 51, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P39 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 446, 62, 446, 66, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P40 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 446, 79, 446, 88, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P41 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 459, 36, 459, 41, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P42 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 460, 22, 473, 4, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P43 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 462, 27, 462, 34, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P44 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 462, 45, 462, 51, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P45 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 462, 62, 462, 66, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P46 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 462, 79, 462, 88, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P47 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 475, 36, 475, 41, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P48 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 476, 22, 489, 4, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P49 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 478, 27, 478, 34, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P50 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 478, 45, 478, 51, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P51 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 478, 62, 478, 66, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P52 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 478, 79, 478, 88, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P53 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 491, 36, 491, 41, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P54 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 492, 22, 505, 4, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P55 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 493, 27, 493, 34, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P56 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 493, 45, 493, 51, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P57 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 493, 62, 493, 66, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P58 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 493, 79, 493, 88, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P59 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 494, 27, 494, 34, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P60 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 494, 45, 494, 51, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P61 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 494, 62, 494, 66, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P62 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 494, 79, 494, 88, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P63 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 495, 27, 495, 34, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P64 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 495, 45, 495, 51, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P65 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 495, 62, 495, 66, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P66 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 495, 79, 495, 88, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P67 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 496, 27, 496, 34, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P68 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 496, 45, 496, 51, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P69 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 496, 62, 496, 66, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P70 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 496, 79, 496, 88, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P71 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 497, 27, 497, 34, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P72 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 497, 45, 497, 51, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P73 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 497, 62, 497, 66, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P74 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 497, 79, 497, 88, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P75 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 498, 27, 498, 34, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P76 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 498, 45, 498, 51, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P77 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 498, 62, 498, 66, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P78 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 498, 77, 498, 86, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P79 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 499, 27, 499, 34, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P80 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 499, 45, 499, 51, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P81 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 499, 62, 499, 66, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P82 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 499, 79, 499, 88, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P83 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 500, 30, 500, 37, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P84 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 500, 48, 500, 54, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P85 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 500, 65, 500, 69, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P86 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 500, 82, 500, 91, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P87 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 501, 26, 501, 33, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P88 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 501, 44, 501, 50, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P89 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 501, 61, 501, 65, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P90 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 501, 76, 501, 85, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P91 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 508, 5, 519, 33, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P92 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 510, 31, 510, 37, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P93 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 511, 36, 511, 42, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P94 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 512, 36, 512, 42, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P95 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 513, 36, 513, 42, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P96 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 514, 13, 514, 19, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P97 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 516, 31, 516, 37, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P98 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 517, 37, 517, 43, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P99 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 518, 13, 518, 19, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P100 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 519, 21, 519, 27, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P101 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 523, 5, 534, 37, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P102 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 537, 5, 540, 41, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P103 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 540, 21, 540, 27, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P104 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 542, 5, 545, 41, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P105 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 545, 21, 545, 27, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P106 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 548, 5, 550, 12, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P107 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 553, 5, 555, 45, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P108 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 559, 5, 561, 14, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P109 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 559, 22, 559, 28, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P110 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 563, 29, 563, 56, ["Règles calculées", "Code général des impôts, annexe IV, article 6 B"])
+const $P111 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 571, 12, 571, 17, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P112 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 575, 5, 576, 52, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P113 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 577, 3, 577, 40, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P114 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 583, 12, 583, 19, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P115 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 584, 12, 584, 18, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P116 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 585, 12, 585, 26, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P117 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 586, 12, 586, 23, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P118 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 587, 12, 587, 19, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P119 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 588, 12, 588, 22, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P120 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 589, 12, 589, 18, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P121 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 590, 12, 590, 18, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P122 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 591, 12, 591, 18, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P123 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 592, 12, 592, 17, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P124 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 593, 12, 593, 17, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P125 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 597, 29, 599, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P126 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 600, 3, 600, 61, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P127 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 601, 3, 601, 60, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P128 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 602, 28, 604, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P129 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 605, 3, 605, 59, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P130 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 607, 36, 609, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P131 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 610, 3, 610, 39, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P132 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 611, 3, 611, 48, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P133 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 612, 33, 614, 63, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P134 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 615, 3, 615, 69, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P135 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 616, 3, 616, 70, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P136 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 617, 29, 619, 63, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P137 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 620, 3, 620, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P138 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 622, 32, 624, 63, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P139 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 625, 3, 625, 48, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P140 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 626, 3, 626, 42, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P141 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 627, 3, 627, 41, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P142 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 628, 3, 628, 71, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P143 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 629, 28, 631, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P144 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 632, 3, 632, 35, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P145 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 633, 3, 633, 63, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P146 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 634, 28, 636, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P147 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 637, 3, 637, 37, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P148 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 638, 3, 638, 72, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P149 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 639, 28, 641, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P150 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 642, 3, 642, 37, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P151 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 643, 3, 643, 65, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P152 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 645, 27, 647, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P153 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 648, 3, 648, 58, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P154 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 649, 3, 649, 68, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P155 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 651, 27, 653, 66, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P156 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 654, 3, 654, 48, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P157 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 655, 3, 655, 41, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P158 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 661, 12, 661, 23, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P159 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 662, 12, 662, 21, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P160 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 663, 12, 663, 27, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P161 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 664, 12, 664, 27, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P162 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 665, 12, 665, 22, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P163 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 666, 12, 666, 19, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P164 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 667, 12, 667, 17, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P165 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 672, 33, 674, 63, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P166 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 675, 3, 675, 42, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P167 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 677, 31, 679, 63, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P168 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 680, 3, 680, 40, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P169 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 681, 3, 681, 64, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P170 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 684, 37, 686, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P171 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 687, 3, 687, 50, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P172 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 688, 3, 688, 49, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P173 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 690, 37, 692, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P174 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 693, 3, 693, 45, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P175 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 694, 3, 694, 46, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P176 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 697, 32, 699, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P177 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 700, 3, 700, 68, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P178 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 702, 29, 704, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P179 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 705, 3, 705, 38, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P180 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 706, 3, 706, 60, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P181 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 708, 5, 709, 52, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P182 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 710, 3, 710, 40, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P183 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 716, 12, 716, 13, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P184 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 720, 23, 722, 62, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P185 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 723, 3, 723, 53, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
+const $P186 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_2/frais_de_deplacement/article_6_b.catala_fr", 724, 3, 724, 30, ["Tests", "Code général des impôts, annexe IV, article 6 B"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -219,6 +238,28 @@ export const Categorie = {
   Cyclomoteur: (v: R.Unit): Categorie => R.inj("Cyclomoteur", v, 2),
 } as const
 
+export type Puissance =
+  | R.Enum<"TroisCVEtMoins", R.Unit>
+  | R.Enum<"QuatreCV", R.Unit>
+  | R.Enum<"CinqCV", R.Unit>
+  | R.Enum<"SixCV", R.Unit>
+  | R.Enum<"SeptCVEtPlus", R.Unit>
+  | R.Enum<"UnOuDeuxCV", R.Unit>
+  | R.Enum<"TroisQuatreOuCinqCV", R.Unit>
+  | R.Enum<"PlusDeCinqCV", R.Unit>
+  | R.Enum<"ToutesPuissances", R.Unit>;
+export const Puissance = {
+  TroisCVEtMoins: (v: R.Unit): Puissance => R.inj("TroisCVEtMoins", v, 0),
+  QuatreCV: (v: R.Unit): Puissance => R.inj("QuatreCV", v, 1),
+  CinqCV: (v: R.Unit): Puissance => R.inj("CinqCV", v, 2),
+  SixCV: (v: R.Unit): Puissance => R.inj("SixCV", v, 3),
+  SeptCVEtPlus: (v: R.Unit): Puissance => R.inj("SeptCVEtPlus", v, 4),
+  UnOuDeuxCV: (v: R.Unit): Puissance => R.inj("UnOuDeuxCV", v, 5),
+  TroisQuatreOuCinqCV: (v: R.Unit): Puissance => R.inj("TroisQuatreOuCinqCV", v, 6),
+  PlusDeCinqCV: (v: R.Unit): Puissance => R.inj("PlusDeCinqCV", v, 7),
+  ToutesPuissances: (v: R.Unit): Puissance => R.inj("ToutesPuissances", v, 8),
+} as const
+
 export interface TexteApplicable {
   readonly texte: Texte;
 }
@@ -247,6 +288,7 @@ export interface Bareme {
 
 export interface FraisKilometriques {
   readonly ligne: Ligne;
+  readonly puissanceDeLaLigne: Puissance;
   readonly premierSeuil: R.Decimal;
   readonly secondSeuil: R.Decimal;
   readonly tranche: R.Integer;
@@ -283,6 +325,10 @@ export interface TestVersions {
   readonly avant: Texte;
 }
 
+export interface TestLigneSixCV {
+  readonly r: FraisKilometriques;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -304,7 +350,10 @@ export interface TestBareme2023In {
 export interface TestVersionsIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167];
+export interface TestLigneSixCVIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -322,13 +371,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2023, 4, 8)) >= 0)) {
-    texte1111__1 = R.present([R.inj("Cgian46b2023_04_08", R.UNIT, 8), loc[16]] as const);
+    texte1111__1 = R.present([R.inj("Cgian46b2023_04_08", R.UNIT, 8), loc[17]] as const);
   } else {
      texte1111__1 = R.absent;
   }
   if (texte1111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2022, 2, 14)) >= 0)) {
-      texte1111 = R.present([R.inj("Cgian46b2022_02_14", R.UNIT, 7), loc[15]] as const);
+      texte1111 = R.present([R.inj("Cgian46b2022_02_14", R.UNIT, 7), loc[16]] as const);
     } else {
        texte1111 = R.absent;
     }
@@ -339,7 +388,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2021, 2, 20)) >= 0)) {
-      texte111__1 = R.present([R.inj("Cgian46b2021_02_20", R.UNIT, 6), loc[14]] as const);
+      texte111__1 = R.present([R.inj("Cgian46b2021_02_20", R.UNIT, 6), loc[15]] as const);
     } else {
        texte111__1 = R.absent;
     }
@@ -350,7 +399,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2020, 3, 1)) >= 0)) {
-      texte111 = R.present([R.inj("Cgian46b2020_03_01", R.UNIT, 5), loc[13]] as const);
+      texte111 = R.present([R.inj("Cgian46b2020_03_01", R.UNIT, 5), loc[14]] as const);
     } else {
        texte111 = R.absent;
     }
@@ -361,7 +410,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2019, 3, 17)) >= 0)) {
-      texte11__1 = R.present([R.inj("Cgian46b2019_03_17", R.UNIT, 4), loc[12]] as const);
+      texte11__1 = R.present([R.inj("Cgian46b2019_03_17", R.UNIT, 4), loc[13]] as const);
     } else {
        texte11__1 = R.absent;
     }
@@ -372,7 +421,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2015, 3, 1)) >= 0)) {
-      texte11 = R.present([R.inj("Cgian46b2015_03_01", R.UNIT, 3), loc[11]] as const);
+      texte11 = R.present([R.inj("Cgian46b2015_03_01", R.UNIT, 3), loc[12]] as const);
     } else {
        texte11 = R.absent;
     }
@@ -383,7 +432,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2014, 5, 22)) >= 0)) {
-      texte1__1 = R.present([R.inj("Cgian46b2014_05_22", R.UNIT, 2), loc[10]] as const);
+      texte1__1 = R.present([R.inj("Cgian46b2014_05_22", R.UNIT, 2), loc[11]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -394,7 +443,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2013, 4, 10)) >= 0)) {
-      texte1 = R.present([R.inj("Cgian46b2013_04_10", R.UNIT, 1), loc[9]] as const);
+      texte1 = R.present([R.inj("Cgian46b2013_04_10", R.UNIT, 1), loc[10]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -404,7 +453,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[8]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[9]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -459,6 +508,9 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
   let ligne__1!: Ligne;
   let ligne1!: Bareme;
   let ligne__2!: R.Option<readonly [Ligne, R.SourcePosition]>;
+  let puissanceDeLaLigne!: Puissance;
+  let puissanceDeLaLigne__1!: Puissance;
+  let puissanceDeLaLigne__2!: R.Option<readonly [Puissance, R.SourcePosition]>;
   let premierSeuil!: R.Decimal;
   let premierSeuil__1!: R.Decimal;
   let premierSeuil1!: Bareme;
@@ -486,9 +538,9 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
   electrique = fraisKilometriquesIn.electriqueIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[17]] as const);
+  texte = R.present([result1.texte, loc[18]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[19]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -522,12 +574,12 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
     bareme1 = false;
   }
   if (bareme1) {
-    bareme__1 = R.present([{ auto3: { premier: R.Decimal.of("81/200"), second: R.Decimal.of("121/500"), fixe: BigInt(81800), troisieme: R.Decimal.of("283/1000") }, auto4: { premier: R.Decimal.of("487/1000"), second: R.Decimal.of("137/500"), fixe: BigInt(106300), troisieme: R.Decimal.of("327/1000") }, auto5: { premier: R.Decimal.of("67/125"), second: R.Decimal.of("3/10"), fixe: BigInt(118000), troisieme: R.Decimal.of("359/1000") }, auto6: { premier: R.Decimal.of("561/1000"), second: R.Decimal.of("79/250"), fixe: BigInt(122300), troisieme: R.Decimal.of("377/1000") }, auto7: { premier: R.Decimal.of("587/1000"), second: R.Decimal.of("83/250"), fixe: BigInt(127800), troisieme: R.Decimal.of("99/250") }, moto2: { premier: R.Decimal.of("333/1000"), second: R.Decimal.of("83/1000"), fixe: BigInt(75000), troisieme: R.Decimal.of("26/125") }, moto5: { premier: R.Decimal.of("79/200"), second: R.Decimal.of("69/1000"), fixe: BigInt(97800), troisieme: R.Decimal.of("29/125") }, motoPlus: { premier: R.Decimal.of("511/1000"), second: R.Decimal.of("67/1000"), fixe: BigInt(133200), troisieme: R.Decimal.of("289/1000") }, cyclo: { premier: R.Decimal.of("133/500"), second: R.Decimal.of("63/1000"), fixe: BigInt(40600), troisieme: R.Decimal.of("18/125") }, seuilCyclo1: R.Decimal.of("2000"), seuilCyclo2: R.Decimal.of("5000"), majorationElectrique: false }, loc[19]] as const);
+    bareme__1 = R.present([{ auto3: { premier: R.Decimal.of("81/200"), second: R.Decimal.of("121/500"), fixe: BigInt(81800), troisieme: R.Decimal.of("283/1000") }, auto4: { premier: R.Decimal.of("487/1000"), second: R.Decimal.of("137/500"), fixe: BigInt(106300), troisieme: R.Decimal.of("327/1000") }, auto5: { premier: R.Decimal.of("67/125"), second: R.Decimal.of("3/10"), fixe: BigInt(118000), troisieme: R.Decimal.of("359/1000") }, auto6: { premier: R.Decimal.of("561/1000"), second: R.Decimal.of("79/250"), fixe: BigInt(122300), troisieme: R.Decimal.of("377/1000") }, auto7: { premier: R.Decimal.of("587/1000"), second: R.Decimal.of("83/250"), fixe: BigInt(127800), troisieme: R.Decimal.of("99/250") }, moto2: { premier: R.Decimal.of("333/1000"), second: R.Decimal.of("83/1000"), fixe: BigInt(75000), troisieme: R.Decimal.of("26/125") }, moto5: { premier: R.Decimal.of("79/200"), second: R.Decimal.of("69/1000"), fixe: BigInt(97800), troisieme: R.Decimal.of("29/125") }, motoPlus: { premier: R.Decimal.of("511/1000"), second: R.Decimal.of("67/1000"), fixe: BigInt(133200), troisieme: R.Decimal.of("289/1000") }, cyclo: { premier: R.Decimal.of("133/500"), second: R.Decimal.of("63/1000"), fixe: BigInt(40600), troisieme: R.Decimal.of("18/125") }, seuilCyclo1: R.Decimal.of("2000"), seuilCyclo2: R.Decimal.of("5000"), majorationElectrique: false }, loc[20]] as const);
   } else {
      bareme__1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[25]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -561,12 +613,12 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
     bareme2 = false;
   }
   if (bareme2) {
-    bareme__2 = R.present([{ auto3: { premier: R.Decimal.of("51/125"), second: R.Decimal.of("61/250"), fixe: BigInt(82000), troisieme: R.Decimal.of("57/200") }, auto4: { premier: R.Decimal.of("491/1000"), second: R.Decimal.of("69/250"), fixe: BigInt(107700), troisieme: R.Decimal.of("33/100") }, auto5: { premier: R.Decimal.of("27/50"), second: R.Decimal.of("303/1000"), fixe: BigInt(118200), troisieme: R.Decimal.of("181/500") }, auto6: { premier: R.Decimal.of("113/200"), second: R.Decimal.of("159/500"), fixe: BigInt(123800), troisieme: R.Decimal.of("19/50") }, auto7: { premier: R.Decimal.of("74/125"), second: R.Decimal.of("67/200"), fixe: BigInt(128200), troisieme: R.Decimal.of("399/1000") }, moto2: { premier: R.Decimal.of("42/125"), second: R.Decimal.of("21/250"), fixe: BigInt(75600), troisieme: R.Decimal.of("21/100") }, moto5: { premier: R.Decimal.of("199/500"), second: R.Decimal.of("7/100"), fixe: BigInt(98400), troisieme: R.Decimal.of("117/500") }, motoPlus: { premier: R.Decimal.of("103/200"), second: R.Decimal.of("67/1000"), fixe: BigInt(134400), troisieme: R.Decimal.of("291/1000") }, cyclo: { premier: R.Decimal.of("67/250"), second: R.Decimal.of("63/1000"), fixe: BigInt(41000), troisieme: R.Decimal.of("29/200") }, seuilCyclo1: R.Decimal.of("2000"), seuilCyclo2: R.Decimal.of("5000"), majorationElectrique: false }, loc[25]] as const);
+    bareme__2 = R.present([{ auto3: { premier: R.Decimal.of("51/125"), second: R.Decimal.of("61/250"), fixe: BigInt(82000), troisieme: R.Decimal.of("57/200") }, auto4: { premier: R.Decimal.of("491/1000"), second: R.Decimal.of("69/250"), fixe: BigInt(107700), troisieme: R.Decimal.of("33/100") }, auto5: { premier: R.Decimal.of("27/50"), second: R.Decimal.of("303/1000"), fixe: BigInt(118200), troisieme: R.Decimal.of("181/500") }, auto6: { premier: R.Decimal.of("113/200"), second: R.Decimal.of("159/500"), fixe: BigInt(123800), troisieme: R.Decimal.of("19/50") }, auto7: { premier: R.Decimal.of("74/125"), second: R.Decimal.of("67/200"), fixe: BigInt(128200), troisieme: R.Decimal.of("399/1000") }, moto2: { premier: R.Decimal.of("42/125"), second: R.Decimal.of("21/250"), fixe: BigInt(75600), troisieme: R.Decimal.of("21/100") }, moto5: { premier: R.Decimal.of("199/500"), second: R.Decimal.of("7/100"), fixe: BigInt(98400), troisieme: R.Decimal.of("117/500") }, motoPlus: { premier: R.Decimal.of("103/200"), second: R.Decimal.of("67/1000"), fixe: BigInt(134400), troisieme: R.Decimal.of("291/1000") }, cyclo: { premier: R.Decimal.of("67/250"), second: R.Decimal.of("63/1000"), fixe: BigInt(41000), troisieme: R.Decimal.of("29/200") }, seuilCyclo1: R.Decimal.of("2000"), seuilCyclo2: R.Decimal.of("5000"), majorationElectrique: false }, loc[26]] as const);
   } else {
      bareme__2 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[26]);
+    R.error("NoValue", loc[27]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -600,12 +652,12 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
     bareme3 = false;
   }
   if (bareme3) {
-    bareme__3 = R.present([{ auto3: { premier: R.Decimal.of("41/100"), second: R.Decimal.of("49/200"), fixe: BigInt(82400), troisieme: R.Decimal.of("143/500") }, auto4: { premier: R.Decimal.of("493/1000"), second: R.Decimal.of("277/1000"), fixe: BigInt(108200), troisieme: R.Decimal.of("83/250") }, auto5: { premier: R.Decimal.of("543/1000"), second: R.Decimal.of("61/200"), fixe: BigInt(118800), troisieme: R.Decimal.of("91/250") }, auto6: { premier: R.Decimal.of("71/125"), second: R.Decimal.of("8/25"), fixe: BigInt(124400), troisieme: R.Decimal.of("191/500") }, auto7: { premier: R.Decimal.of("119/200"), second: R.Decimal.of("337/1000"), fixe: BigInt(128800), troisieme: R.Decimal.of("401/1000") }, moto2: { premier: R.Decimal.of("169/500"), second: R.Decimal.of("21/250"), fixe: BigInt(76000), troisieme: R.Decimal.of("211/1000") }, moto5: { premier: R.Decimal.of("2/5"), second: R.Decimal.of("7/100"), fixe: BigInt(98900), troisieme: R.Decimal.of("47/200") }, motoPlus: { premier: R.Decimal.of("259/500"), second: R.Decimal.of("67/1000"), fixe: BigInt(135100), troisieme: R.Decimal.of("73/250") }, cyclo: { premier: R.Decimal.of("269/1000"), second: R.Decimal.of("63/1000"), fixe: BigInt(41200), troisieme: R.Decimal.of("73/500") }, seuilCyclo1: R.Decimal.of("2000"), seuilCyclo2: R.Decimal.of("5000"), majorationElectrique: false }, loc[27]] as const);
+    bareme__3 = R.present([{ auto3: { premier: R.Decimal.of("41/100"), second: R.Decimal.of("49/200"), fixe: BigInt(82400), troisieme: R.Decimal.of("143/500") }, auto4: { premier: R.Decimal.of("493/1000"), second: R.Decimal.of("277/1000"), fixe: BigInt(108200), troisieme: R.Decimal.of("83/250") }, auto5: { premier: R.Decimal.of("543/1000"), second: R.Decimal.of("61/200"), fixe: BigInt(118800), troisieme: R.Decimal.of("91/250") }, auto6: { premier: R.Decimal.of("71/125"), second: R.Decimal.of("8/25"), fixe: BigInt(124400), troisieme: R.Decimal.of("191/500") }, auto7: { premier: R.Decimal.of("119/200"), second: R.Decimal.of("337/1000"), fixe: BigInt(128800), troisieme: R.Decimal.of("401/1000") }, moto2: { premier: R.Decimal.of("169/500"), second: R.Decimal.of("21/250"), fixe: BigInt(76000), troisieme: R.Decimal.of("211/1000") }, moto5: { premier: R.Decimal.of("2/5"), second: R.Decimal.of("7/100"), fixe: BigInt(98900), troisieme: R.Decimal.of("47/200") }, motoPlus: { premier: R.Decimal.of("259/500"), second: R.Decimal.of("67/1000"), fixe: BigInt(135100), troisieme: R.Decimal.of("73/250") }, cyclo: { premier: R.Decimal.of("269/1000"), second: R.Decimal.of("63/1000"), fixe: BigInt(41200), troisieme: R.Decimal.of("73/500") }, seuilCyclo1: R.Decimal.of("2000"), seuilCyclo2: R.Decimal.of("5000"), majorationElectrique: false }, loc[28]] as const);
   } else {
      bareme__3 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[29]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -639,12 +691,12 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
     bareme4 = false;
   }
   if (bareme4) {
-    bareme__4 = R.present([{ auto3: { premier: R.Decimal.of("451/1000"), second: R.Decimal.of("27/100"), fixe: BigInt(90600), troisieme: R.Decimal.of("63/200") }, auto4: { premier: R.Decimal.of("259/500"), second: R.Decimal.of("291/1000"), fixe: BigInt(113600), troisieme: R.Decimal.of("349/1000") }, auto5: { premier: R.Decimal.of("543/1000"), second: R.Decimal.of("61/200"), fixe: BigInt(118800), troisieme: R.Decimal.of("91/250") }, auto6: { premier: R.Decimal.of("71/125"), second: R.Decimal.of("8/25"), fixe: BigInt(124400), troisieme: R.Decimal.of("191/500") }, auto7: { premier: R.Decimal.of("119/200"), second: R.Decimal.of("337/1000"), fixe: BigInt(128800), troisieme: R.Decimal.of("401/1000") }, moto2: { premier: R.Decimal.of("169/500"), second: R.Decimal.of("21/250"), fixe: BigInt(76000), troisieme: R.Decimal.of("211/1000") }, moto5: { premier: R.Decimal.of("2/5"), second: R.Decimal.of("7/100"), fixe: BigInt(98900), troisieme: R.Decimal.of("47/200") }, motoPlus: { premier: R.Decimal.of("259/500"), second: R.Decimal.of("67/1000"), fixe: BigInt(135100), troisieme: R.Decimal.of("73/250") }, cyclo: { premier: R.Decimal.of("269/1000"), second: R.Decimal.of("63/1000"), fixe: BigInt(41200), troisieme: R.Decimal.of("73/500") }, seuilCyclo1: R.Decimal.of("2000"), seuilCyclo2: R.Decimal.of("5000"), majorationElectrique: false }, loc[29]] as const);
+    bareme__4 = R.present([{ auto3: { premier: R.Decimal.of("451/1000"), second: R.Decimal.of("27/100"), fixe: BigInt(90600), troisieme: R.Decimal.of("63/200") }, auto4: { premier: R.Decimal.of("259/500"), second: R.Decimal.of("291/1000"), fixe: BigInt(113600), troisieme: R.Decimal.of("349/1000") }, auto5: { premier: R.Decimal.of("543/1000"), second: R.Decimal.of("61/200"), fixe: BigInt(118800), troisieme: R.Decimal.of("91/250") }, auto6: { premier: R.Decimal.of("71/125"), second: R.Decimal.of("8/25"), fixe: BigInt(124400), troisieme: R.Decimal.of("191/500") }, auto7: { premier: R.Decimal.of("119/200"), second: R.Decimal.of("337/1000"), fixe: BigInt(128800), troisieme: R.Decimal.of("401/1000") }, moto2: { premier: R.Decimal.of("169/500"), second: R.Decimal.of("21/250"), fixe: BigInt(76000), troisieme: R.Decimal.of("211/1000") }, moto5: { premier: R.Decimal.of("2/5"), second: R.Decimal.of("7/100"), fixe: BigInt(98900), troisieme: R.Decimal.of("47/200") }, motoPlus: { premier: R.Decimal.of("259/500"), second: R.Decimal.of("67/1000"), fixe: BigInt(135100), troisieme: R.Decimal.of("73/250") }, cyclo: { premier: R.Decimal.of("269/1000"), second: R.Decimal.of("63/1000"), fixe: BigInt(41200), troisieme: R.Decimal.of("73/500") }, seuilCyclo1: R.Decimal.of("2000"), seuilCyclo2: R.Decimal.of("5000"), majorationElectrique: false }, loc[30]] as const);
   } else {
      bareme__4 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[34]);
+    R.error("NoValue", loc[35]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -678,12 +730,12 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
     bareme5 = false;
   }
   if (bareme5) {
-    bareme__5 = R.present([{ auto3: { premier: R.Decimal.of("57/125"), second: R.Decimal.of("273/1000"), fixe: BigInt(91500), troisieme: R.Decimal.of("159/500") }, auto4: { premier: R.Decimal.of("523/1000"), second: R.Decimal.of("147/500"), fixe: BigInt(114700), troisieme: R.Decimal.of("44/125") }, auto5: { premier: R.Decimal.of("137/250"), second: R.Decimal.of("77/250"), fixe: BigInt(120000), troisieme: R.Decimal.of("46/125") }, auto6: { premier: R.Decimal.of("287/500"), second: R.Decimal.of("323/1000"), fixe: BigInt(125600), troisieme: R.Decimal.of("193/500") }, auto7: { premier: R.Decimal.of("601/1000"), second: R.Decimal.of("17/50"), fixe: BigInt(130100), troisieme: R.Decimal.of("81/200") }, moto2: { premier: R.Decimal.of("341/1000"), second: R.Decimal.of("17/200"), fixe: BigInt(76800), troisieme: R.Decimal.of("213/1000") }, moto5: { premier: R.Decimal.of("101/250"), second: R.Decimal.of("71/1000"), fixe: BigInt(99900), troisieme: R.Decimal.of("237/1000") }, motoPlus: { premier: R.Decimal.of("523/1000"), second: R.Decimal.of("17/250"), fixe: BigInt(136500), troisieme: R.Decimal.of("59/200") }, cyclo: { premier: R.Decimal.of("34/125"), second: R.Decimal.of("8/125"), fixe: BigInt(41600), troisieme: R.Decimal.of("147/1000") }, seuilCyclo1: R.Decimal.of("3000"), seuilCyclo2: R.Decimal.of("6000"), majorationElectrique: false }, loc[35]] as const);
+    bareme__5 = R.present([{ auto3: { premier: R.Decimal.of("57/125"), second: R.Decimal.of("273/1000"), fixe: BigInt(91500), troisieme: R.Decimal.of("159/500") }, auto4: { premier: R.Decimal.of("523/1000"), second: R.Decimal.of("147/500"), fixe: BigInt(114700), troisieme: R.Decimal.of("44/125") }, auto5: { premier: R.Decimal.of("137/250"), second: R.Decimal.of("77/250"), fixe: BigInt(120000), troisieme: R.Decimal.of("46/125") }, auto6: { premier: R.Decimal.of("287/500"), second: R.Decimal.of("323/1000"), fixe: BigInt(125600), troisieme: R.Decimal.of("193/500") }, auto7: { premier: R.Decimal.of("601/1000"), second: R.Decimal.of("17/50"), fixe: BigInt(130100), troisieme: R.Decimal.of("81/200") }, moto2: { premier: R.Decimal.of("341/1000"), second: R.Decimal.of("17/200"), fixe: BigInt(76800), troisieme: R.Decimal.of("213/1000") }, moto5: { premier: R.Decimal.of("101/250"), second: R.Decimal.of("71/1000"), fixe: BigInt(99900), troisieme: R.Decimal.of("237/1000") }, motoPlus: { premier: R.Decimal.of("523/1000"), second: R.Decimal.of("17/250"), fixe: BigInt(136500), troisieme: R.Decimal.of("59/200") }, cyclo: { premier: R.Decimal.of("34/125"), second: R.Decimal.of("8/125"), fixe: BigInt(41600), troisieme: R.Decimal.of("147/1000") }, seuilCyclo1: R.Decimal.of("3000"), seuilCyclo2: R.Decimal.of("6000"), majorationElectrique: false }, loc[36]] as const);
   } else {
      bareme__5 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[40]);
+    R.error("NoValue", loc[41]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -717,12 +769,12 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
     bareme6 = false;
   }
   if (bareme6) {
-    bareme__6 = R.present([{ auto3: { premier: R.Decimal.of("57/125"), second: R.Decimal.of("273/1000"), fixe: BigInt(91500), troisieme: R.Decimal.of("159/500") }, auto4: { premier: R.Decimal.of("523/1000"), second: R.Decimal.of("147/500"), fixe: BigInt(114700), troisieme: R.Decimal.of("44/125") }, auto5: { premier: R.Decimal.of("137/250"), second: R.Decimal.of("77/250"), fixe: BigInt(120000), troisieme: R.Decimal.of("46/125") }, auto6: { premier: R.Decimal.of("287/500"), second: R.Decimal.of("323/1000"), fixe: BigInt(125600), troisieme: R.Decimal.of("193/500") }, auto7: { premier: R.Decimal.of("601/1000"), second: R.Decimal.of("17/50"), fixe: BigInt(130100), troisieme: R.Decimal.of("81/200") }, moto2: { premier: R.Decimal.of("341/1000"), second: R.Decimal.of("17/200"), fixe: BigInt(76800), troisieme: R.Decimal.of("213/1000") }, moto5: { premier: R.Decimal.of("101/250"), second: R.Decimal.of("71/1000"), fixe: BigInt(99900), troisieme: R.Decimal.of("237/1000") }, motoPlus: { premier: R.Decimal.of("523/1000"), second: R.Decimal.of("17/250"), fixe: BigInt(136500), troisieme: R.Decimal.of("59/200") }, cyclo: { premier: R.Decimal.of("34/125"), second: R.Decimal.of("8/125"), fixe: BigInt(41600), troisieme: R.Decimal.of("147/1000") }, seuilCyclo1: R.Decimal.of("3000"), seuilCyclo2: R.Decimal.of("6000"), majorationElectrique: true }, loc[41]] as const);
+    bareme__6 = R.present([{ auto3: { premier: R.Decimal.of("57/125"), second: R.Decimal.of("273/1000"), fixe: BigInt(91500), troisieme: R.Decimal.of("159/500") }, auto4: { premier: R.Decimal.of("523/1000"), second: R.Decimal.of("147/500"), fixe: BigInt(114700), troisieme: R.Decimal.of("44/125") }, auto5: { premier: R.Decimal.of("137/250"), second: R.Decimal.of("77/250"), fixe: BigInt(120000), troisieme: R.Decimal.of("46/125") }, auto6: { premier: R.Decimal.of("287/500"), second: R.Decimal.of("323/1000"), fixe: BigInt(125600), troisieme: R.Decimal.of("193/500") }, auto7: { premier: R.Decimal.of("601/1000"), second: R.Decimal.of("17/50"), fixe: BigInt(130100), troisieme: R.Decimal.of("81/200") }, moto2: { premier: R.Decimal.of("341/1000"), second: R.Decimal.of("17/200"), fixe: BigInt(76800), troisieme: R.Decimal.of("213/1000") }, moto5: { premier: R.Decimal.of("101/250"), second: R.Decimal.of("71/1000"), fixe: BigInt(99900), troisieme: R.Decimal.of("237/1000") }, motoPlus: { premier: R.Decimal.of("523/1000"), second: R.Decimal.of("17/250"), fixe: BigInt(136500), troisieme: R.Decimal.of("59/200") }, cyclo: { premier: R.Decimal.of("34/125"), second: R.Decimal.of("8/125"), fixe: BigInt(41600), troisieme: R.Decimal.of("147/1000") }, seuilCyclo1: R.Decimal.of("3000"), seuilCyclo2: R.Decimal.of("6000"), majorationElectrique: true }, loc[42]] as const);
   } else {
      bareme__6 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[46]);
+    R.error("NoValue", loc[47]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -756,12 +808,12 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
     bareme7 = false;
   }
   if (bareme7) {
-    bareme__7 = R.present([{ auto3: { premier: R.Decimal.of("251/500"), second: R.Decimal.of("3/10"), fixe: BigInt(100700), troisieme: R.Decimal.of("7/20") }, auto4: { premier: R.Decimal.of("23/40"), second: R.Decimal.of("323/1000"), fixe: BigInt(126200), troisieme: R.Decimal.of("387/1000") }, auto5: { premier: R.Decimal.of("603/1000"), second: R.Decimal.of("339/1000"), fixe: BigInt(132000), troisieme: R.Decimal.of("81/200") }, auto6: { premier: R.Decimal.of("631/1000"), second: R.Decimal.of("71/200"), fixe: BigInt(138200), troisieme: R.Decimal.of("17/40") }, auto7: { premier: R.Decimal.of("661/1000"), second: R.Decimal.of("187/500"), fixe: BigInt(143500), troisieme: R.Decimal.of("223/500") }, moto2: { premier: R.Decimal.of("3/8"), second: R.Decimal.of("47/500"), fixe: BigInt(84500), troisieme: R.Decimal.of("117/500") }, moto5: { premier: R.Decimal.of("111/250"), second: R.Decimal.of("39/500"), fixe: BigInt(109900), troisieme: R.Decimal.of("261/1000") }, motoPlus: { premier: R.Decimal.of("23/40"), second: R.Decimal.of("3/40"), fixe: BigInt(150200), troisieme: R.Decimal.of("13/40") }, cyclo: { premier: R.Decimal.of("299/1000"), second: R.Decimal.of("7/100"), fixe: BigInt(45800), troisieme: R.Decimal.of("81/500") }, seuilCyclo1: R.Decimal.of("3000"), seuilCyclo2: R.Decimal.of("6000"), majorationElectrique: true }, loc[47]] as const);
+    bareme__7 = R.present([{ auto3: { premier: R.Decimal.of("251/500"), second: R.Decimal.of("3/10"), fixe: BigInt(100700), troisieme: R.Decimal.of("7/20") }, auto4: { premier: R.Decimal.of("23/40"), second: R.Decimal.of("323/1000"), fixe: BigInt(126200), troisieme: R.Decimal.of("387/1000") }, auto5: { premier: R.Decimal.of("603/1000"), second: R.Decimal.of("339/1000"), fixe: BigInt(132000), troisieme: R.Decimal.of("81/200") }, auto6: { premier: R.Decimal.of("631/1000"), second: R.Decimal.of("71/200"), fixe: BigInt(138200), troisieme: R.Decimal.of("17/40") }, auto7: { premier: R.Decimal.of("661/1000"), second: R.Decimal.of("187/500"), fixe: BigInt(143500), troisieme: R.Decimal.of("223/500") }, moto2: { premier: R.Decimal.of("3/8"), second: R.Decimal.of("47/500"), fixe: BigInt(84500), troisieme: R.Decimal.of("117/500") }, moto5: { premier: R.Decimal.of("111/250"), second: R.Decimal.of("39/500"), fixe: BigInt(109900), troisieme: R.Decimal.of("261/1000") }, motoPlus: { premier: R.Decimal.of("23/40"), second: R.Decimal.of("3/40"), fixe: BigInt(150200), troisieme: R.Decimal.of("13/40") }, cyclo: { premier: R.Decimal.of("299/1000"), second: R.Decimal.of("7/100"), fixe: BigInt(45800), troisieme: R.Decimal.of("81/500") }, seuilCyclo1: R.Decimal.of("3000"), seuilCyclo2: R.Decimal.of("6000"), majorationElectrique: true }, loc[48]] as const);
   } else {
      bareme__7 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[52]);
+    R.error("NoValue", loc[53]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -795,7 +847,7 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
     bareme8 = true;
   }
   if (bareme8) {
-    bareme__8 = R.present([{ auto3: { premier: R.Decimal.of("529/1000"), second: R.Decimal.of("79/250"), fixe: BigInt(106500), troisieme: R.Decimal.of("37/100") }, auto4: { premier: R.Decimal.of("303/500"), second: R.Decimal.of("17/50"), fixe: BigInt(133000), troisieme: R.Decimal.of("407/1000") }, auto5: { premier: R.Decimal.of("159/250"), second: R.Decimal.of("357/1000"), fixe: BigInt(139500), troisieme: R.Decimal.of("427/1000") }, auto6: { premier: R.Decimal.of("133/200"), second: R.Decimal.of("187/500"), fixe: BigInt(145700), troisieme: R.Decimal.of("447/1000") }, auto7: { premier: R.Decimal.of("697/1000"), second: R.Decimal.of("197/500"), fixe: BigInt(151500), troisieme: R.Decimal.of("47/100") }, moto2: { premier: R.Decimal.of("79/200"), second: R.Decimal.of("99/1000"), fixe: BigInt(89100), troisieme: R.Decimal.of("31/125") }, moto5: { premier: R.Decimal.of("117/250"), second: R.Decimal.of("41/500"), fixe: BigInt(115800), troisieme: R.Decimal.of("11/40") }, motoPlus: { premier: R.Decimal.of("303/500"), second: R.Decimal.of("79/1000"), fixe: BigInt(158300), troisieme: R.Decimal.of("343/1000") }, cyclo: { premier: R.Decimal.of("63/200"), second: R.Decimal.of("79/1000"), fixe: BigInt(71100), troisieme: R.Decimal.of("99/500") }, seuilCyclo1: R.Decimal.of("3000"), seuilCyclo2: R.Decimal.of("6000"), majorationElectrique: true }, loc[53]] as const);
+    bareme__8 = R.present([{ auto3: { premier: R.Decimal.of("529/1000"), second: R.Decimal.of("79/250"), fixe: BigInt(106500), troisieme: R.Decimal.of("37/100") }, auto4: { premier: R.Decimal.of("303/500"), second: R.Decimal.of("17/50"), fixe: BigInt(133000), troisieme: R.Decimal.of("407/1000") }, auto5: { premier: R.Decimal.of("159/250"), second: R.Decimal.of("357/1000"), fixe: BigInt(139500), troisieme: R.Decimal.of("427/1000") }, auto6: { premier: R.Decimal.of("133/200"), second: R.Decimal.of("187/500"), fixe: BigInt(145700), troisieme: R.Decimal.of("447/1000") }, auto7: { premier: R.Decimal.of("697/1000"), second: R.Decimal.of("197/500"), fixe: BigInt(151500), troisieme: R.Decimal.of("47/100") }, moto2: { premier: R.Decimal.of("79/200"), second: R.Decimal.of("99/1000"), fixe: BigInt(89100), troisieme: R.Decimal.of("31/125") }, moto5: { premier: R.Decimal.of("117/250"), second: R.Decimal.of("41/500"), fixe: BigInt(115800), troisieme: R.Decimal.of("11/40") }, motoPlus: { premier: R.Decimal.of("303/500"), second: R.Decimal.of("79/1000"), fixe: BigInt(158300), troisieme: R.Decimal.of("343/1000") }, cyclo: { premier: R.Decimal.of("63/200"), second: R.Decimal.of("79/1000"), fixe: BigInt(71100), troisieme: R.Decimal.of("99/500") }, seuilCyclo1: R.Decimal.of("3000"), seuilCyclo2: R.Decimal.of("6000"), majorationElectrique: true }, loc[54]] as const);
   } else {
      bareme__8 = R.absent;
   }
@@ -803,7 +855,7 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
   if (categorie.tag === "Automobile") {
     if ((puissance <= BigInt(3))) {
       if (bareme.tag === "Absent") {
-        R.error("NoValue", loc[87]);
+        R.error("NoValue", loc[92]);
       }
       else if (bareme.tag === "Present") {
         arg = bareme.value;
@@ -813,7 +865,7 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
     } else {
        if ((puissance === BigInt(4))) {
          if (bareme.tag === "Absent") {
-           R.error("NoValue", loc[88]);
+           R.error("NoValue", loc[93]);
          }
          else if (bareme.tag === "Present") {
            arg = bareme.value;
@@ -823,7 +875,7 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
        } else {
           if ((puissance === BigInt(5))) {
             if (bareme.tag === "Absent") {
-              R.error("NoValue", loc[89]);
+              R.error("NoValue", loc[94]);
             }
             else if (bareme.tag === "Present") {
               arg = bareme.value;
@@ -833,7 +885,7 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
           } else {
              if ((puissance === BigInt(6))) {
                if (bareme.tag === "Absent") {
-                 R.error("NoValue", loc[90]);
+                 R.error("NoValue", loc[95]);
                }
                else if (bareme.tag === "Present") {
                  arg = bareme.value;
@@ -842,7 +894,7 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
                ligne__1 = ligne1.auto6;
              } else {
                 if (bareme.tag === "Absent") {
-                  R.error("NoValue", loc[91]);
+                  R.error("NoValue", loc[96]);
                 }
                 else if (bareme.tag === "Present") {
                   arg = bareme.value;
@@ -857,7 +909,7 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
   else if (categorie.tag === "Motocyclette") {
     if ((puissance <= BigInt(2))) {
       if (bareme.tag === "Absent") {
-        R.error("NoValue", loc[92]);
+        R.error("NoValue", loc[97]);
       }
       else if (bareme.tag === "Present") {
         arg = bareme.value;
@@ -867,7 +919,7 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
     } else {
        if ((puissance <= BigInt(5))) {
          if (bareme.tag === "Absent") {
-           R.error("NoValue", loc[93]);
+           R.error("NoValue", loc[98]);
          }
          else if (bareme.tag === "Present") {
            arg = bareme.value;
@@ -876,7 +928,7 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
          ligne__1 = ligne1.moto5;
        } else {
           if (bareme.tag === "Absent") {
-            R.error("NoValue", loc[94]);
+            R.error("NoValue", loc[99]);
           }
           else if (bareme.tag === "Present") {
             arg = bareme.value;
@@ -888,7 +940,7 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
   }
   else if (categorie.tag === "Cyclomoteur") {
     if (bareme.tag === "Absent") {
-      R.error("NoValue", loc[95]);
+      R.error("NoValue", loc[100]);
     }
     else if (bareme.tag === "Present") {
       arg = bareme.value;
@@ -896,13 +948,54 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
     }
     ligne__1 = ligne1.cyclo;
   }
-  ligne__2 = R.present([ligne__1, loc[86]] as const);
+  ligne__2 = R.present([ligne__1, loc[91]] as const);
   if (ligne__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
   else if (ligne__2.tag === "Present") {
     arg = ligne__2.value;
     ligne = arg[0];
+  }
+  if (categorie.tag === "Automobile") {
+    if ((puissance <= BigInt(3))) {
+      puissanceDeLaLigne__1 = R.inj("TroisCVEtMoins", R.UNIT, 0);
+    } else {
+       if ((puissance === BigInt(4))) {
+         puissanceDeLaLigne__1 = R.inj("QuatreCV", R.UNIT, 1);
+       } else {
+          if ((puissance === BigInt(5))) {
+            puissanceDeLaLigne__1 = R.inj("CinqCV", R.UNIT, 2);
+          } else {
+             if ((puissance === BigInt(6))) {
+               puissanceDeLaLigne__1 = R.inj("SixCV", R.UNIT, 3);
+             } else {
+                puissanceDeLaLigne__1 = R.inj("SeptCVEtPlus", R.UNIT, 4);
+             }
+          }
+       }
+    }
+  }
+  else if (categorie.tag === "Motocyclette") {
+    if ((puissance <= BigInt(2))) {
+      puissanceDeLaLigne__1 = R.inj("UnOuDeuxCV", R.UNIT, 5);
+    } else {
+       if ((puissance <= BigInt(5))) {
+         puissanceDeLaLigne__1 = R.inj("TroisQuatreOuCinqCV", R.UNIT, 6);
+       } else {
+          puissanceDeLaLigne__1 = R.inj("PlusDeCinqCV", R.UNIT, 7);
+       }
+    }
+  }
+  else if (categorie.tag === "Cyclomoteur") {
+    puissanceDeLaLigne__1 = R.inj("ToutesPuissances", R.UNIT, 8);
+  }
+  puissanceDeLaLigne__2 = R.present([puissanceDeLaLigne__1, loc[101]] as const);
+  if (puissanceDeLaLigne__2.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (puissanceDeLaLigne__2.tag === "Present") {
+    arg = puissanceDeLaLigne__2.value;
+    puissanceDeLaLigne = arg[0];
   }
   if (categorie.tag === "Automobile") {
     premierSeuil__1 = R.Decimal.of("5000");
@@ -912,7 +1005,7 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
   }
   else if (categorie.tag === "Cyclomoteur") {
     if (bareme.tag === "Absent") {
-      R.error("NoValue", loc[97]);
+      R.error("NoValue", loc[103]);
     }
     else if (bareme.tag === "Present") {
       arg = bareme.value;
@@ -920,9 +1013,9 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
     }
     premierSeuil__1 = premierSeuil1.seuilCyclo1;
   }
-  premierSeuil__2 = R.present([premierSeuil__1, loc[96]] as const);
+  premierSeuil__2 = R.present([premierSeuil__1, loc[102]] as const);
   if (premierSeuil__2.tag === "Absent") {
-    R.error("NoValue", loc[2]);
+    R.error("NoValue", loc[3]);
   }
   else if (premierSeuil__2.tag === "Present") {
     arg = premierSeuil__2.value;
@@ -936,7 +1029,7 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
   }
   else if (categorie.tag === "Cyclomoteur") {
     if (bareme.tag === "Absent") {
-      R.error("NoValue", loc[99]);
+      R.error("NoValue", loc[105]);
     }
     else if (bareme.tag === "Present") {
       arg = bareme.value;
@@ -944,9 +1037,9 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
     }
     secondSeuil__1 = secondSeuil1.seuilCyclo2;
   }
-  secondSeuil__2 = R.present([secondSeuil__1, loc[98]] as const);
+  secondSeuil__2 = R.present([secondSeuil__1, loc[104]] as const);
   if (secondSeuil__2.tag === "Absent") {
-    R.error("NoValue", loc[3]);
+    R.error("NoValue", loc[4]);
   }
   else if (secondSeuil__2.tag === "Present") {
     arg = secondSeuil__2.value;
@@ -961,9 +1054,9 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
         tranche__1 = BigInt(3);
      }
   }
-  tranche__2 = R.present([tranche__1, loc[100]] as const);
+  tranche__2 = R.present([tranche__1, loc[106]] as const);
   if (tranche__2.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[5]);
   }
   else if (tranche__2.tag === "Present") {
     arg = tranche__2.value;
@@ -978,16 +1071,16 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
         montantBareme__1 = R.multMonRat(BigInt(100), R.mulRat(distance, ligne.troisieme));
      }
   }
-  montantBareme__2 = R.present([montantBareme__1, loc[101]] as const);
+  montantBareme__2 = R.present([montantBareme__1, loc[107]] as const);
   if (montantBareme__2.tag === "Absent") {
-    R.error("NoValue", loc[5]);
+    R.error("NoValue", loc[6]);
   }
   else if (montantBareme__2.tag === "Present") {
     arg = montantBareme__2.value;
     montantBareme = arg[0];
   }
   if (bareme.tag === "Absent") {
-    R.error("NoValue", loc[103]);
+    R.error("NoValue", loc[109]);
   }
   else if (bareme.tag === "Present") {
     arg = bareme.value;
@@ -998,23 +1091,23 @@ export function fraisKilometriques(fraisKilometriquesIn: FraisKilometriquesIn): 
   } else {
      majoration__1 = BigInt(0);
   }
-  majoration__2 = R.present([majoration__1, loc[102]] as const);
+  majoration__2 = R.present([majoration__1, loc[108]] as const);
   if (majoration__2.tag === "Absent") {
-    R.error("NoValue", loc[6]);
+    R.error("NoValue", loc[7]);
   }
   else if (majoration__2.tag === "Present") {
     arg = majoration__2.value;
     majoration = arg[0];
   }
-  montant__1 = R.present([(montantBareme + majoration), loc[104]] as const);
+  montant__1 = R.present([(montantBareme + majoration), loc[110]] as const);
   if (montant__1.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[8]);
   }
   else if (montant__1.tag === "Present") {
     arg = montant__1.value;
     montant = arg[0];
   }
-  return { ligne: ligne, premierSeuil: premierSeuil, secondSeuil: secondSeuil, tranche: tranche, montantBareme: montantBareme, majoration: majoration, montant: montant };
+  return { ligne: ligne, puissanceDeLaLigne: puissanceDeLaLigne, premierSeuil: premierSeuil, secondSeuil: secondSeuil, tranche: tranche, montantBareme: montantBareme, majoration: majoration, montant: montant };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -1026,9 +1119,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2013, 4, 9) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[106]] as const);
+  texte__1 = R.present([result1.texte, loc[112]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[105]);
+    R.error("NoValue", loc[111]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -1063,7 +1156,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[107]);
+    R.error("AssertionFailed", loc[113]);
   }
   return { texte: texte };
 }
@@ -1114,111 +1207,125 @@ export function testBareme2023(testBareme2023In: TestBareme2023In): TestBareme20
   let result__10!: FraisKilometriques;
   let result1__10!: FraisKilometriques;
   let grand__1!: R.Option<readonly [FraisKilometriques, R.SourcePosition]>;
+  let testBareme2023__1!: boolean;
+  let testBareme20231!: Puissance;
+  let testBareme2023__2!: boolean;
+  let testBareme20232!: Puissance;
+  let testBareme2023__3!: boolean;
+  let testBareme20233!: Puissance;
+  let testBareme2023__4!: boolean;
+  let testBareme20234!: Puissance;
+  let testBareme2023__5!: boolean;
+  let testBareme20235!: Puissance;
+  let testBareme2023__6!: boolean;
+  let testBareme20236!: Puissance;
+  let testBareme2023__7!: boolean;
+  let testBareme20237!: Puissance;
   result = fraisKilometriques({ dateAppreciationIn: R.date(2027, 12, 31), categorieIn: R.inj("Automobile", R.UNIT, 0), puissanceIn: BigInt(5), distanceIn: R.Decimal.of("4000"), electriqueIn: false });
-  result1 = { ligne: result.ligne, premierSeuil: result.premierSeuil, secondSeuil: result.secondSeuil, tranche: result.tranche, montantBareme: result.montantBareme, majoration: result.majoration, montant: result.montant };
-  cinqCv__1 = R.present([result1, loc[119]] as const);
+  result1 = { ligne: result.ligne, puissanceDeLaLigne: result.puissanceDeLaLigne, premierSeuil: result.premierSeuil, secondSeuil: result.secondSeuil, tranche: result.tranche, montantBareme: result.montantBareme, majoration: result.majoration, montant: result.montant };
+  cinqCv__1 = R.present([result1, loc[125]] as const);
   if (cinqCv__1.tag === "Absent") {
-    R.error("NoValue", loc[108]);
+    R.error("NoValue", loc[114]);
   }
   else if (cinqCv__1.tag === "Present") {
     arg = cinqCv__1.value;
     cinqCv = arg[0];
   }
   result__1 = fraisKilometriques({ dateAppreciationIn: R.date(2024, 12, 31), categorieIn: R.inj("Automobile", R.UNIT, 0), puissanceIn: BigInt(5), distanceIn: R.Decimal.of("5000"), electriqueIn: false });
-  result1__1 = { ligne: result__1.ligne, premierSeuil: result__1.premierSeuil, secondSeuil: result__1.secondSeuil, tranche: result__1.tranche, montantBareme: result__1.montantBareme, majoration: result__1.majoration, montant: result__1.montant };
-  limite__1 = R.present([result1__1, loc[121]] as const);
+  result1__1 = { ligne: result__1.ligne, puissanceDeLaLigne: result__1.puissanceDeLaLigne, premierSeuil: result__1.premierSeuil, secondSeuil: result__1.secondSeuil, tranche: result__1.tranche, montantBareme: result__1.montantBareme, majoration: result__1.majoration, montant: result__1.montant };
+  limite__1 = R.present([result1__1, loc[128]] as const);
   if (limite__1.tag === "Absent") {
-    R.error("NoValue", loc[109]);
+    R.error("NoValue", loc[115]);
   }
   else if (limite__1.tag === "Present") {
     arg = limite__1.value;
     limite = arg[0];
   }
   result__2 = fraisKilometriques({ dateAppreciationIn: R.date(2024, 12, 31), categorieIn: R.inj("Automobile", R.UNIT, 0), puissanceIn: BigInt(5), distanceIn: R.Decimal.of("5001"), electriqueIn: false });
-  result1__2 = { ligne: result__2.ligne, premierSeuil: result__2.premierSeuil, secondSeuil: result__2.secondSeuil, tranche: result__2.tranche, montantBareme: result__2.montantBareme, majoration: result__2.majoration, montant: result__2.montant };
-  auDelaLimite__1 = R.present([result1__2, loc[123]] as const);
+  result1__2 = { ligne: result__2.ligne, puissanceDeLaLigne: result__2.puissanceDeLaLigne, premierSeuil: result__2.premierSeuil, secondSeuil: result__2.secondSeuil, tranche: result__2.tranche, montantBareme: result__2.montantBareme, majoration: result__2.majoration, montant: result__2.montant };
+  auDelaLimite__1 = R.present([result1__2, loc[130]] as const);
   if (auDelaLimite__1.tag === "Absent") {
-    R.error("NoValue", loc[110]);
+    R.error("NoValue", loc[116]);
   }
   else if (auDelaLimite__1.tag === "Present") {
     arg = auDelaLimite__1.value;
     auDelaLimite = arg[0];
   }
   result__3 = fraisKilometriques({ dateAppreciationIn: R.date(2026, 12, 31), categorieIn: R.inj("Automobile", R.UNIT, 0), puissanceIn: BigInt(9), distanceIn: R.Decimal.of("20000"), electriqueIn: false });
-  result1__3 = { ligne: result__3.ligne, premierSeuil: result__3.premierSeuil, secondSeuil: result__3.secondSeuil, tranche: result__3.tranche, montantBareme: result__3.montantBareme, majoration: result__3.majoration, montant: result__3.montant };
-  vingtMille__1 = R.present([result1__3, loc[126]] as const);
+  result1__3 = { ligne: result__3.ligne, puissanceDeLaLigne: result__3.puissanceDeLaLigne, premierSeuil: result__3.premierSeuil, secondSeuil: result__3.secondSeuil, tranche: result__3.tranche, montantBareme: result__3.montantBareme, majoration: result__3.majoration, montant: result__3.montant };
+  vingtMille__1 = R.present([result1__3, loc[133]] as const);
   if (vingtMille__1.tag === "Absent") {
-    R.error("NoValue", loc[111]);
+    R.error("NoValue", loc[117]);
   }
   else if (vingtMille__1.tag === "Present") {
     arg = vingtMille__1.value;
     vingtMille = arg[0];
   }
   result__4 = fraisKilometriques({ dateAppreciationIn: R.date(2026, 12, 31), categorieIn: R.inj("Automobile", R.UNIT, 0), puissanceIn: BigInt(7), distanceIn: R.Decimal.of("25000"), electriqueIn: false });
-  result1__4 = { ligne: result__4.ligne, premierSeuil: result__4.premierSeuil, secondSeuil: result__4.secondSeuil, tranche: result__4.tranche, montantBareme: result__4.montantBareme, majoration: result__4.majoration, montant: result__4.montant };
-  septCv__1 = R.present([result1__4, loc[128]] as const);
+  result1__4 = { ligne: result__4.ligne, puissanceDeLaLigne: result__4.puissanceDeLaLigne, premierSeuil: result__4.premierSeuil, secondSeuil: result__4.secondSeuil, tranche: result__4.tranche, montantBareme: result__4.montantBareme, majoration: result__4.majoration, montant: result__4.montant };
+  septCv__1 = R.present([result1__4, loc[136]] as const);
   if (septCv__1.tag === "Absent") {
-    R.error("NoValue", loc[112]);
+    R.error("NoValue", loc[118]);
   }
   else if (septCv__1.tag === "Present") {
     arg = septCv__1.value;
     septCv = arg[0];
   }
   result__5 = fraisKilometriques({ dateAppreciationIn: R.date(2027, 12, 31), categorieIn: R.inj("Automobile", R.UNIT, 0), puissanceIn: BigInt(2), distanceIn: R.Decimal.of("10000"), electriqueIn: true });
-  result1__5 = { ligne: result__5.ligne, premierSeuil: result__5.premierSeuil, secondSeuil: result__5.secondSeuil, tranche: result__5.tranche, montantBareme: result__5.montantBareme, majoration: result__5.majoration, montant: result__5.montant };
-  electrique__1 = R.present([result1__5, loc[130]] as const);
+  result1__5 = { ligne: result__5.ligne, puissanceDeLaLigne: result__5.puissanceDeLaLigne, premierSeuil: result__5.premierSeuil, secondSeuil: result__5.secondSeuil, tranche: result__5.tranche, montantBareme: result__5.montantBareme, majoration: result__5.majoration, montant: result__5.montant };
+  electrique__1 = R.present([result1__5, loc[138]] as const);
   if (electrique__1.tag === "Absent") {
-    R.error("NoValue", loc[113]);
+    R.error("NoValue", loc[119]);
   }
   else if (electrique__1.tag === "Present") {
     arg = electrique__1.value;
     electrique = arg[0];
   }
   result__6 = fraisKilometriques({ dateAppreciationIn: R.date(2027, 12, 31), categorieIn: R.inj("Motocyclette", R.UNIT, 1), puissanceIn: BigInt(1), distanceIn: R.Decimal.of("2000"), electriqueIn: false });
-  result1__6 = { ligne: result__6.ligne, premierSeuil: result__6.premierSeuil, secondSeuil: result__6.secondSeuil, tranche: result__6.tranche, montantBareme: result__6.montantBareme, majoration: result__6.majoration, montant: result__6.montant };
-  moto1__1 = R.present([result1__6, loc[134]] as const);
+  result1__6 = { ligne: result__6.ligne, puissanceDeLaLigne: result__6.puissanceDeLaLigne, premierSeuil: result__6.premierSeuil, secondSeuil: result__6.secondSeuil, tranche: result__6.tranche, montantBareme: result__6.montantBareme, majoration: result__6.majoration, montant: result__6.montant };
+  moto1__1 = R.present([result1__6, loc[143]] as const);
   if (moto1__1.tag === "Absent") {
-    R.error("NoValue", loc[114]);
+    R.error("NoValue", loc[120]);
   }
   else if (moto1__1.tag === "Present") {
     arg = moto1__1.value;
     moto1 = arg[0];
   }
   result__7 = fraisKilometriques({ dateAppreciationIn: R.date(2027, 12, 31), categorieIn: R.inj("Motocyclette", R.UNIT, 1), puissanceIn: BigInt(4), distanceIn: R.Decimal.of("4000"), electriqueIn: false });
-  result1__7 = { ligne: result__7.ligne, premierSeuil: result__7.premierSeuil, secondSeuil: result__7.secondSeuil, tranche: result__7.tranche, montantBareme: result__7.montantBareme, majoration: result__7.majoration, montant: result__7.montant };
-  moto4__1 = R.present([result1__7, loc[136]] as const);
+  result1__7 = { ligne: result__7.ligne, puissanceDeLaLigne: result__7.puissanceDeLaLigne, premierSeuil: result__7.premierSeuil, secondSeuil: result__7.secondSeuil, tranche: result__7.tranche, montantBareme: result__7.montantBareme, majoration: result__7.majoration, montant: result__7.montant };
+  moto4__1 = R.present([result1__7, loc[146]] as const);
   if (moto4__1.tag === "Absent") {
-    R.error("NoValue", loc[115]);
+    R.error("NoValue", loc[121]);
   }
   else if (moto4__1.tag === "Present") {
     arg = moto4__1.value;
     moto4 = arg[0];
   }
   result__8 = fraisKilometriques({ dateAppreciationIn: R.date(2027, 12, 31), categorieIn: R.inj("Motocyclette", R.UNIT, 1), puissanceIn: BigInt(6), distanceIn: R.Decimal.of("7000"), electriqueIn: false });
-  result1__8 = { ligne: result__8.ligne, premierSeuil: result__8.premierSeuil, secondSeuil: result__8.secondSeuil, tranche: result__8.tranche, montantBareme: result__8.montantBareme, majoration: result__8.majoration, montant: result__8.montant };
-  moto6__1 = R.present([result1__8, loc[138]] as const);
+  result1__8 = { ligne: result__8.ligne, puissanceDeLaLigne: result__8.puissanceDeLaLigne, premierSeuil: result__8.premierSeuil, secondSeuil: result__8.secondSeuil, tranche: result__8.tranche, montantBareme: result__8.montantBareme, majoration: result__8.majoration, montant: result__8.montant };
+  moto6__1 = R.present([result1__8, loc[149]] as const);
   if (moto6__1.tag === "Absent") {
-    R.error("NoValue", loc[116]);
+    R.error("NoValue", loc[122]);
   }
   else if (moto6__1.tag === "Present") {
     arg = moto6__1.value;
     moto6 = arg[0];
   }
   result__9 = fraisKilometriques({ dateAppreciationIn: R.date(2027, 12, 31), categorieIn: R.inj("Cyclomoteur", R.UNIT, 2), puissanceIn: BigInt(0), distanceIn: R.Decimal.of("2500"), electriqueIn: false });
-  result1__9 = { ligne: result__9.ligne, premierSeuil: result__9.premierSeuil, secondSeuil: result__9.secondSeuil, tranche: result__9.tranche, montantBareme: result__9.montantBareme, majoration: result__9.majoration, montant: result__9.montant };
-  cyclo__1 = R.present([result1__9, loc[140]] as const);
+  result1__9 = { ligne: result__9.ligne, puissanceDeLaLigne: result__9.puissanceDeLaLigne, premierSeuil: result__9.premierSeuil, secondSeuil: result__9.secondSeuil, tranche: result__9.tranche, montantBareme: result__9.montantBareme, majoration: result__9.majoration, montant: result__9.montant };
+  cyclo__1 = R.present([result1__9, loc[152]] as const);
   if (cyclo__1.tag === "Absent") {
-    R.error("NoValue", loc[117]);
+    R.error("NoValue", loc[123]);
   }
   else if (cyclo__1.tag === "Present") {
     arg = cyclo__1.value;
     cyclo = arg[0];
   }
   result__10 = fraisKilometriques({ dateAppreciationIn: R.date(2027, 12, 31), categorieIn: R.inj("Automobile", R.UNIT, 0), puissanceIn: BigInt(8), distanceIn: R.Decimal.of("50000000"), electriqueIn: true });
-  result1__10 = { ligne: result__10.ligne, premierSeuil: result__10.premierSeuil, secondSeuil: result__10.secondSeuil, tranche: result__10.tranche, montantBareme: result__10.montantBareme, majoration: result__10.majoration, montant: result__10.montant };
-  grand__1 = R.present([result1__10, loc[142]] as const);
+  result1__10 = { ligne: result__10.ligne, puissanceDeLaLigne: result__10.puissanceDeLaLigne, premierSeuil: result__10.premierSeuil, secondSeuil: result__10.secondSeuil, tranche: result__10.tranche, montantBareme: result__10.montantBareme, majoration: result__10.majoration, montant: result__10.montant };
+  grand__1 = R.present([result1__10, loc[155]] as const);
   if (grand__1.tag === "Absent") {
-    R.error("NoValue", loc[118]);
+    R.error("NoValue", loc[124]);
   }
   else if (grand__1.tag === "Present") {
     arg = grand__1.value;
@@ -1226,63 +1333,287 @@ export function testBareme2023(testBareme2023In: TestBareme2023In): TestBareme20
   }
   if ((!((cinqCv.tranche === BigInt(1)) && (cinqCv.montant === BigInt(254400))))) {
     cinqCv;
-    R.error("AssertionFailed", loc[120]);
+    R.error("AssertionFailed", loc[126]);
+  }
+  testBareme20231 = cinqCv.puissanceDeLaLigne;
+  if (testBareme20231.tag === "TroisCVEtMoins") {
+    testBareme2023__1 = false;
+  }
+  else if (testBareme20231.tag === "QuatreCV") {
+    testBareme2023__1 = false;
+  }
+  else if (testBareme20231.tag === "CinqCV") {
+    testBareme2023__1 = true;
+  }
+  else if (testBareme20231.tag === "SixCV") {
+    testBareme2023__1 = false;
+  }
+  else if (testBareme20231.tag === "SeptCVEtPlus") {
+    testBareme2023__1 = false;
+  }
+  else if (testBareme20231.tag === "UnOuDeuxCV") {
+    testBareme2023__1 = false;
+  }
+  else if (testBareme20231.tag === "TroisQuatreOuCinqCV") {
+    testBareme2023__1 = false;
+  }
+  else if (testBareme20231.tag === "PlusDeCinqCV") {
+    testBareme2023__1 = false;
+  }
+  else if (testBareme20231.tag === "ToutesPuissances") {
+    testBareme2023__1 = false;
+  }
+  if ((!testBareme2023__1)) {
+    cinqCv;
+    R.error("AssertionFailed", loc[127]);
   }
   if ((!((limite.tranche === BigInt(1)) && (limite.montant === BigInt(318000))))) {
     limite;
-    R.error("AssertionFailed", loc[122]);
+    R.error("AssertionFailed", loc[129]);
   }
   if ((!(auDelaLimite.tranche === BigInt(2)))) {
     auDelaLimite;
-    R.error("AssertionFailed", loc[124]);
+    R.error("AssertionFailed", loc[131]);
   }
   if ((!(auDelaLimite.montant === BigInt(318036)))) {
     auDelaLimite;
-    R.error("AssertionFailed", loc[125]);
+    R.error("AssertionFailed", loc[132]);
   }
   if ((!((vingtMille.tranche === BigInt(2)) && (vingtMille.montant === BigInt(939500))))) {
     vingtMille;
-    R.error("AssertionFailed", loc[127]);
+    R.error("AssertionFailed", loc[134]);
+  }
+  testBareme20232 = vingtMille.puissanceDeLaLigne;
+  if (testBareme20232.tag === "TroisCVEtMoins") {
+    testBareme2023__2 = false;
+  }
+  else if (testBareme20232.tag === "QuatreCV") {
+    testBareme2023__2 = false;
+  }
+  else if (testBareme20232.tag === "CinqCV") {
+    testBareme2023__2 = false;
+  }
+  else if (testBareme20232.tag === "SixCV") {
+    testBareme2023__2 = false;
+  }
+  else if (testBareme20232.tag === "SeptCVEtPlus") {
+    testBareme2023__2 = true;
+  }
+  else if (testBareme20232.tag === "UnOuDeuxCV") {
+    testBareme2023__2 = false;
+  }
+  else if (testBareme20232.tag === "TroisQuatreOuCinqCV") {
+    testBareme2023__2 = false;
+  }
+  else if (testBareme20232.tag === "PlusDeCinqCV") {
+    testBareme2023__2 = false;
+  }
+  else if (testBareme20232.tag === "ToutesPuissances") {
+    testBareme2023__2 = false;
+  }
+  if ((!testBareme2023__2)) {
+    vingtMille;
+    R.error("AssertionFailed", loc[135]);
   }
   if ((!((septCv.tranche === BigInt(3)) && (septCv.montant === BigInt(1175000))))) {
     septCv;
-    R.error("AssertionFailed", loc[129]);
+    R.error("AssertionFailed", loc[137]);
   }
   if ((!(electrique.montantBareme === BigInt(422500)))) {
     electrique;
-    R.error("AssertionFailed", loc[131]);
+    R.error("AssertionFailed", loc[139]);
   }
   if ((!(electrique.majoration === BigInt(84500)))) {
     electrique;
-    R.error("AssertionFailed", loc[132]);
+    R.error("AssertionFailed", loc[140]);
   }
   if ((!(electrique.montant === BigInt(507000)))) {
     electrique;
-    R.error("AssertionFailed", loc[133]);
+    R.error("AssertionFailed", loc[141]);
+  }
+  testBareme20233 = electrique.puissanceDeLaLigne;
+  if (testBareme20233.tag === "TroisCVEtMoins") {
+    testBareme2023__3 = true;
+  }
+  else if (testBareme20233.tag === "QuatreCV") {
+    testBareme2023__3 = false;
+  }
+  else if (testBareme20233.tag === "CinqCV") {
+    testBareme2023__3 = false;
+  }
+  else if (testBareme20233.tag === "SixCV") {
+    testBareme2023__3 = false;
+  }
+  else if (testBareme20233.tag === "SeptCVEtPlus") {
+    testBareme2023__3 = false;
+  }
+  else if (testBareme20233.tag === "UnOuDeuxCV") {
+    testBareme2023__3 = false;
+  }
+  else if (testBareme20233.tag === "TroisQuatreOuCinqCV") {
+    testBareme2023__3 = false;
+  }
+  else if (testBareme20233.tag === "PlusDeCinqCV") {
+    testBareme2023__3 = false;
+  }
+  else if (testBareme20233.tag === "ToutesPuissances") {
+    testBareme2023__3 = false;
+  }
+  if ((!testBareme2023__3)) {
+    electrique;
+    R.error("AssertionFailed", loc[142]);
   }
   if ((!(moto1.montant === BigInt(79000)))) {
     moto1;
-    R.error("AssertionFailed", loc[135]);
+    R.error("AssertionFailed", loc[144]);
+  }
+  testBareme20234 = moto1.puissanceDeLaLigne;
+  if (testBareme20234.tag === "TroisCVEtMoins") {
+    testBareme2023__4 = false;
+  }
+  else if (testBareme20234.tag === "QuatreCV") {
+    testBareme2023__4 = false;
+  }
+  else if (testBareme20234.tag === "CinqCV") {
+    testBareme2023__4 = false;
+  }
+  else if (testBareme20234.tag === "SixCV") {
+    testBareme2023__4 = false;
+  }
+  else if (testBareme20234.tag === "SeptCVEtPlus") {
+    testBareme2023__4 = false;
+  }
+  else if (testBareme20234.tag === "UnOuDeuxCV") {
+    testBareme2023__4 = true;
+  }
+  else if (testBareme20234.tag === "TroisQuatreOuCinqCV") {
+    testBareme2023__4 = false;
+  }
+  else if (testBareme20234.tag === "PlusDeCinqCV") {
+    testBareme2023__4 = false;
+  }
+  else if (testBareme20234.tag === "ToutesPuissances") {
+    testBareme2023__4 = false;
+  }
+  if ((!testBareme2023__4)) {
+    moto1;
+    R.error("AssertionFailed", loc[145]);
   }
   if ((!(moto4.montant === BigInt(148600)))) {
     moto4;
-    R.error("AssertionFailed", loc[137]);
+    R.error("AssertionFailed", loc[147]);
+  }
+  testBareme20235 = moto4.puissanceDeLaLigne;
+  if (testBareme20235.tag === "TroisCVEtMoins") {
+    testBareme2023__5 = false;
+  }
+  else if (testBareme20235.tag === "QuatreCV") {
+    testBareme2023__5 = false;
+  }
+  else if (testBareme20235.tag === "CinqCV") {
+    testBareme2023__5 = false;
+  }
+  else if (testBareme20235.tag === "SixCV") {
+    testBareme2023__5 = false;
+  }
+  else if (testBareme20235.tag === "SeptCVEtPlus") {
+    testBareme2023__5 = false;
+  }
+  else if (testBareme20235.tag === "UnOuDeuxCV") {
+    testBareme2023__5 = false;
+  }
+  else if (testBareme20235.tag === "TroisQuatreOuCinqCV") {
+    testBareme2023__5 = true;
+  }
+  else if (testBareme20235.tag === "PlusDeCinqCV") {
+    testBareme2023__5 = false;
+  }
+  else if (testBareme20235.tag === "ToutesPuissances") {
+    testBareme2023__5 = false;
+  }
+  if ((!testBareme2023__5)) {
+    moto4;
+    R.error("AssertionFailed", loc[148]);
   }
   if ((!(moto6.montant === BigInt(240100)))) {
     moto6;
-    R.error("AssertionFailed", loc[139]);
+    R.error("AssertionFailed", loc[150]);
+  }
+  testBareme20236 = moto6.puissanceDeLaLigne;
+  if (testBareme20236.tag === "TroisCVEtMoins") {
+    testBareme2023__6 = false;
+  }
+  else if (testBareme20236.tag === "QuatreCV") {
+    testBareme2023__6 = false;
+  }
+  else if (testBareme20236.tag === "CinqCV") {
+    testBareme2023__6 = false;
+  }
+  else if (testBareme20236.tag === "SixCV") {
+    testBareme2023__6 = false;
+  }
+  else if (testBareme20236.tag === "SeptCVEtPlus") {
+    testBareme2023__6 = false;
+  }
+  else if (testBareme20236.tag === "UnOuDeuxCV") {
+    testBareme2023__6 = false;
+  }
+  else if (testBareme20236.tag === "TroisQuatreOuCinqCV") {
+    testBareme2023__6 = false;
+  }
+  else if (testBareme20236.tag === "PlusDeCinqCV") {
+    testBareme2023__6 = true;
+  }
+  else if (testBareme20236.tag === "ToutesPuissances") {
+    testBareme2023__6 = false;
+  }
+  if ((!testBareme2023__6)) {
+    moto6;
+    R.error("AssertionFailed", loc[151]);
   }
   if ((!((cyclo.tranche === BigInt(1)) && (cyclo.montant === BigInt(78750))))) {
     cyclo;
-    R.error("AssertionFailed", loc[141]);
+    R.error("AssertionFailed", loc[153]);
+  }
+  testBareme20237 = cyclo.puissanceDeLaLigne;
+  if (testBareme20237.tag === "TroisCVEtMoins") {
+    testBareme2023__7 = false;
+  }
+  else if (testBareme20237.tag === "QuatreCV") {
+    testBareme2023__7 = false;
+  }
+  else if (testBareme20237.tag === "CinqCV") {
+    testBareme2023__7 = false;
+  }
+  else if (testBareme20237.tag === "SixCV") {
+    testBareme2023__7 = false;
+  }
+  else if (testBareme20237.tag === "SeptCVEtPlus") {
+    testBareme2023__7 = false;
+  }
+  else if (testBareme20237.tag === "UnOuDeuxCV") {
+    testBareme2023__7 = false;
+  }
+  else if (testBareme20237.tag === "TroisQuatreOuCinqCV") {
+    testBareme2023__7 = false;
+  }
+  else if (testBareme20237.tag === "PlusDeCinqCV") {
+    testBareme2023__7 = false;
+  }
+  else if (testBareme20237.tag === "ToutesPuissances") {
+    testBareme2023__7 = true;
+  }
+  if ((!testBareme2023__7)) {
+    cyclo;
+    R.error("AssertionFailed", loc[154]);
   }
   if ((!(grand.montantBareme === BigInt(2350000000)))) {
     grand;
-    R.error("AssertionFailed", loc[143]);
+    R.error("AssertionFailed", loc[156]);
   }
   if ((!(grand.montant === BigInt(2820000000)))) {
     grand;
-    R.error("AssertionFailed", loc[144]);
+    R.error("AssertionFailed", loc[157]);
   }
   return { cinqCv: cinqCv, limite: limite, auDelaLimite: auDelaLimite, vingtMille: vingtMille, septCv: septCv, electrique: electrique, moto1: moto1, moto4: moto4, moto6: moto6, cyclo: cyclo, grand: grand };
 }
@@ -1318,61 +1649,65 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   let result1__6!: TexteApplicable;
   let avant__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let testVersions__1!: boolean;
+  let testVersions1!: Puissance;
+  let testVersions__2!: boolean;
+  let testVersions2!: Puissance;
+  let testVersions__3!: boolean;
   result = fraisKilometriques({ dateAppreciationIn: R.date(2023, 4, 7), categorieIn: R.inj("Automobile", R.UNIT, 0), puissanceIn: BigInt(4), distanceIn: R.Decimal.of("10000"), electriqueIn: false });
-  result1 = { ligne: result.ligne, premierSeuil: result.premierSeuil, secondSeuil: result.secondSeuil, tranche: result.tranche, montantBareme: result.montantBareme, majoration: result.majoration, montant: result.montant };
-  veille2023__1 = R.present([result1, loc[152]] as const);
+  result1 = { ligne: result.ligne, puissanceDeLaLigne: result.puissanceDeLaLigne, premierSeuil: result.premierSeuil, secondSeuil: result.secondSeuil, tranche: result.tranche, montantBareme: result.montantBareme, majoration: result.majoration, montant: result.montant };
+  veille2023__1 = R.present([result1, loc[165]] as const);
   if (veille2023__1.tag === "Absent") {
-    R.error("NoValue", loc[145]);
+    R.error("NoValue", loc[158]);
   }
   else if (veille2023__1.tag === "Present") {
     arg = veille2023__1.value;
     veille2023 = arg[0];
   }
   result__1 = fraisKilometriques({ dateAppreciationIn: R.date(2023, 4, 8), categorieIn: R.inj("Automobile", R.UNIT, 0), puissanceIn: BigInt(4), distanceIn: R.Decimal.of("10000"), electriqueIn: false });
-  result1__1 = { ligne: result__1.ligne, premierSeuil: result__1.premierSeuil, secondSeuil: result__1.secondSeuil, tranche: result__1.tranche, montantBareme: result__1.montantBareme, majoration: result__1.majoration, montant: result__1.montant };
-  jour2023__1 = R.present([result1__1, loc[154]] as const);
+  result1__1 = { ligne: result__1.ligne, puissanceDeLaLigne: result__1.puissanceDeLaLigne, premierSeuil: result__1.premierSeuil, secondSeuil: result__1.secondSeuil, tranche: result__1.tranche, montantBareme: result__1.montantBareme, majoration: result__1.majoration, montant: result__1.montant };
+  jour2023__1 = R.present([result1__1, loc[167]] as const);
   if (jour2023__1.tag === "Absent") {
-    R.error("NoValue", loc[146]);
+    R.error("NoValue", loc[159]);
   }
   else if (jour2023__1.tag === "Present") {
     arg = jour2023__1.value;
     jour2023 = arg[0];
   }
   result__2 = fraisKilometriques({ dateAppreciationIn: R.date(2021, 12, 31), categorieIn: R.inj("Automobile", R.UNIT, 0), puissanceIn: BigInt(4), distanceIn: R.Decimal.of("3000"), electriqueIn: true });
-  result1__2 = { ligne: result__2.ligne, premierSeuil: result__2.premierSeuil, secondSeuil: result__2.secondSeuil, tranche: result__2.tranche, montantBareme: result__2.montantBareme, majoration: result__2.majoration, montant: result__2.montant };
-  electrique2020__1 = R.present([result1__2, loc[156]] as const);
+  result1__2 = { ligne: result__2.ligne, puissanceDeLaLigne: result__2.puissanceDeLaLigne, premierSeuil: result__2.premierSeuil, secondSeuil: result__2.secondSeuil, tranche: result__2.tranche, montantBareme: result__2.montantBareme, majoration: result__2.majoration, montant: result__2.montant };
+  electrique2020__1 = R.present([result1__2, loc[170]] as const);
   if (electrique2020__1.tag === "Absent") {
-    R.error("NoValue", loc[147]);
+    R.error("NoValue", loc[160]);
   }
   else if (electrique2020__1.tag === "Present") {
     arg = electrique2020__1.value;
     electrique2020 = arg[0];
   }
   result__3 = fraisKilometriques({ dateAppreciationIn: R.date(2020, 12, 31), categorieIn: R.inj("Automobile", R.UNIT, 0), puissanceIn: BigInt(4), distanceIn: R.Decimal.of("3000"), electriqueIn: true });
-  result1__3 = { ligne: result__3.ligne, premierSeuil: result__3.premierSeuil, secondSeuil: result__3.secondSeuil, tranche: result__3.tranche, montantBareme: result__3.montantBareme, majoration: result__3.majoration, montant: result__3.montant };
-  electrique2019__1 = R.present([result1__3, loc[159]] as const);
+  result1__3 = { ligne: result__3.ligne, puissanceDeLaLigne: result__3.puissanceDeLaLigne, premierSeuil: result__3.premierSeuil, secondSeuil: result__3.secondSeuil, tranche: result__3.tranche, montantBareme: result__3.montantBareme, majoration: result__3.majoration, montant: result__3.montant };
+  electrique2019__1 = R.present([result1__3, loc[173]] as const);
   if (electrique2019__1.tag === "Absent") {
-    R.error("NoValue", loc[148]);
+    R.error("NoValue", loc[161]);
   }
   else if (electrique2019__1.tag === "Present") {
     arg = electrique2019__1.value;
     electrique2019 = arg[0];
   }
   result__4 = fraisKilometriques({ dateAppreciationIn: R.date(2019, 12, 31), categorieIn: R.inj("Cyclomoteur", R.UNIT, 2), puissanceIn: BigInt(0), distanceIn: R.Decimal.of("2500"), electriqueIn: false });
-  result1__4 = { ligne: result__4.ligne, premierSeuil: result__4.premierSeuil, secondSeuil: result__4.secondSeuil, tranche: result__4.tranche, montantBareme: result__4.montantBareme, majoration: result__4.majoration, montant: result__4.montant };
-  cyclo2018__1 = R.present([result1__4, loc[162]] as const);
+  result1__4 = { ligne: result__4.ligne, puissanceDeLaLigne: result__4.puissanceDeLaLigne, premierSeuil: result__4.premierSeuil, secondSeuil: result__4.secondSeuil, tranche: result__4.tranche, montantBareme: result__4.montantBareme, majoration: result__4.majoration, montant: result__4.montant };
+  cyclo2018__1 = R.present([result1__4, loc[176]] as const);
   if (cyclo2018__1.tag === "Absent") {
-    R.error("NoValue", loc[149]);
+    R.error("NoValue", loc[162]);
   }
   else if (cyclo2018__1.tag === "Present") {
     arg = cyclo2018__1.value;
     cyclo2018 = arg[0];
   }
   result__5 = fraisKilometriques({ dateAppreciationIn: R.date(2013, 12, 31), categorieIn: R.inj("Automobile", R.UNIT, 0), puissanceIn: BigInt(5), distanceIn: R.Decimal.of("4000"), electriqueIn: false });
-  result1__5 = { ligne: result__5.ligne, premierSeuil: result__5.premierSeuil, secondSeuil: result__5.secondSeuil, tranche: result__5.tranche, montantBareme: result__5.montantBareme, majoration: result__5.majoration, montant: result__5.montant };
-  an2012__1 = R.present([result1__5, loc[164]] as const);
+  result1__5 = { ligne: result__5.ligne, puissanceDeLaLigne: result__5.puissanceDeLaLigne, premierSeuil: result__5.premierSeuil, secondSeuil: result__5.secondSeuil, tranche: result__5.tranche, montantBareme: result__5.montantBareme, majoration: result__5.majoration, montant: result__5.montant };
+  an2012__1 = R.present([result1__5, loc[178]] as const);
   if (an2012__1.tag === "Absent") {
-    R.error("NoValue", loc[150]);
+    R.error("NoValue", loc[163]);
   }
   else if (an2012__1.tag === "Present") {
     arg = an2012__1.value;
@@ -1380,9 +1715,9 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   }
   result__6 = texteApplicable({ dateAppreciationIn: R.date(2013, 4, 9) });
   result1__6 = { texte: result__6.texte };
-  avant__1 = R.present([result1__6.texte, loc[166]] as const);
+  avant__1 = R.present([result1__6.texte, loc[181]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[151]);
+    R.error("NoValue", loc[164]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -1390,68 +1725,189 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   }
   if ((!(veille2023.montant === BigInt(449200)))) {
     veille2023;
-    R.error("AssertionFailed", loc[153]);
+    R.error("AssertionFailed", loc[166]);
   }
   if ((!(jour2023.montant === BigInt(473000)))) {
     jour2023;
-    R.error("AssertionFailed", loc[155]);
+    R.error("AssertionFailed", loc[168]);
   }
-  if ((!(electrique2020.majoration === BigInt(31380)))) {
-    electrique2020;
-    R.error("AssertionFailed", loc[157]);
+  testVersions1 = jour2023.puissanceDeLaLigne;
+  if (testVersions1.tag === "TroisCVEtMoins") {
+    testVersions__1 = false;
   }
-  if ((!(electrique2020.montant === BigInt(188280)))) {
-    electrique2020;
-    R.error("AssertionFailed", loc[158]);
-  }
-  if ((!(electrique2019.majoration === BigInt(0)))) {
-    electrique2019;
-    R.error("AssertionFailed", loc[160]);
-  }
-  if ((!(electrique2019.montant === BigInt(156900)))) {
-    electrique2019;
-    R.error("AssertionFailed", loc[161]);
-  }
-  if ((!((cyclo2018.tranche === BigInt(2)) && (cyclo2018.montant === BigInt(56950))))) {
-    cyclo2018;
-    R.error("AssertionFailed", loc[163]);
-  }
-  if ((!(an2012.montant === BigInt(214400)))) {
-    an2012;
-    R.error("AssertionFailed", loc[165]);
-  }
-  if (avant.tag === "AucunTexte") {
+  else if (testVersions1.tag === "QuatreCV") {
     testVersions__1 = true;
   }
-  else if (avant.tag === "Cgian46b2013_04_10") {
+  else if (testVersions1.tag === "CinqCV") {
     testVersions__1 = false;
   }
-  else if (avant.tag === "Cgian46b2014_05_22") {
+  else if (testVersions1.tag === "SixCV") {
     testVersions__1 = false;
   }
-  else if (avant.tag === "Cgian46b2015_03_01") {
+  else if (testVersions1.tag === "SeptCVEtPlus") {
     testVersions__1 = false;
   }
-  else if (avant.tag === "Cgian46b2019_03_17") {
+  else if (testVersions1.tag === "UnOuDeuxCV") {
     testVersions__1 = false;
   }
-  else if (avant.tag === "Cgian46b2020_03_01") {
+  else if (testVersions1.tag === "TroisQuatreOuCinqCV") {
     testVersions__1 = false;
   }
-  else if (avant.tag === "Cgian46b2021_02_20") {
+  else if (testVersions1.tag === "PlusDeCinqCV") {
     testVersions__1 = false;
   }
-  else if (avant.tag === "Cgian46b2022_02_14") {
-    testVersions__1 = false;
-  }
-  else if (avant.tag === "Cgian46b2023_04_08") {
+  else if (testVersions1.tag === "ToutesPuissances") {
     testVersions__1 = false;
   }
   if ((!testVersions__1)) {
+    jour2023;
+    R.error("AssertionFailed", loc[169]);
+  }
+  if ((!(electrique2020.majoration === BigInt(31380)))) {
+    electrique2020;
+    R.error("AssertionFailed", loc[171]);
+  }
+  if ((!(electrique2020.montant === BigInt(188280)))) {
+    electrique2020;
+    R.error("AssertionFailed", loc[172]);
+  }
+  if ((!(electrique2019.majoration === BigInt(0)))) {
+    electrique2019;
+    R.error("AssertionFailed", loc[174]);
+  }
+  if ((!(electrique2019.montant === BigInt(156900)))) {
+    electrique2019;
+    R.error("AssertionFailed", loc[175]);
+  }
+  if ((!((cyclo2018.tranche === BigInt(2)) && (cyclo2018.montant === BigInt(56950))))) {
+    cyclo2018;
+    R.error("AssertionFailed", loc[177]);
+  }
+  if ((!(an2012.montant === BigInt(214400)))) {
+    an2012;
+    R.error("AssertionFailed", loc[179]);
+  }
+  testVersions2 = an2012.puissanceDeLaLigne;
+  if (testVersions2.tag === "TroisCVEtMoins") {
+    testVersions__2 = false;
+  }
+  else if (testVersions2.tag === "QuatreCV") {
+    testVersions__2 = false;
+  }
+  else if (testVersions2.tag === "CinqCV") {
+    testVersions__2 = true;
+  }
+  else if (testVersions2.tag === "SixCV") {
+    testVersions__2 = false;
+  }
+  else if (testVersions2.tag === "SeptCVEtPlus") {
+    testVersions__2 = false;
+  }
+  else if (testVersions2.tag === "UnOuDeuxCV") {
+    testVersions__2 = false;
+  }
+  else if (testVersions2.tag === "TroisQuatreOuCinqCV") {
+    testVersions__2 = false;
+  }
+  else if (testVersions2.tag === "PlusDeCinqCV") {
+    testVersions__2 = false;
+  }
+  else if (testVersions2.tag === "ToutesPuissances") {
+    testVersions__2 = false;
+  }
+  if ((!testVersions__2)) {
+    an2012;
+    R.error("AssertionFailed", loc[180]);
+  }
+  if (avant.tag === "AucunTexte") {
+    testVersions__3 = true;
+  }
+  else if (avant.tag === "Cgian46b2013_04_10") {
+    testVersions__3 = false;
+  }
+  else if (avant.tag === "Cgian46b2014_05_22") {
+    testVersions__3 = false;
+  }
+  else if (avant.tag === "Cgian46b2015_03_01") {
+    testVersions__3 = false;
+  }
+  else if (avant.tag === "Cgian46b2019_03_17") {
+    testVersions__3 = false;
+  }
+  else if (avant.tag === "Cgian46b2020_03_01") {
+    testVersions__3 = false;
+  }
+  else if (avant.tag === "Cgian46b2021_02_20") {
+    testVersions__3 = false;
+  }
+  else if (avant.tag === "Cgian46b2022_02_14") {
+    testVersions__3 = false;
+  }
+  else if (avant.tag === "Cgian46b2023_04_08") {
+    testVersions__3 = false;
+  }
+  if ((!testVersions__3)) {
     avant;
-    R.error("AssertionFailed", loc[167]);
+    R.error("AssertionFailed", loc[182]);
   }
   return { veille2023: veille2023, jour2023: jour2023, electrique2020: electrique2020, electrique2019: electrique2019, cyclo2018: cyclo2018, an2012: an2012, avant: avant };
+}
+
+export function testLigneSixCV(testLigneSixCVIn: TestLigneSixCVIn): TestLigneSixCV {
+  let r!: FraisKilometriques;
+  let result!: FraisKilometriques;
+  let result1!: FraisKilometriques;
+  let r__1!: R.Option<readonly [FraisKilometriques, R.SourcePosition]>;
+  let arg!: readonly [FraisKilometriques, R.SourcePosition];
+  let testLigneSixCV__1!: boolean;
+  let testLigneSixCV1!: Puissance;
+  result = fraisKilometriques({ dateAppreciationIn: R.date(2024, 12, 31), categorieIn: R.inj("Automobile", R.UNIT, 0), puissanceIn: BigInt(6), distanceIn: R.Decimal.of("1000"), electriqueIn: false });
+  result1 = { ligne: result.ligne, puissanceDeLaLigne: result.puissanceDeLaLigne, premierSeuil: result.premierSeuil, secondSeuil: result.secondSeuil, tranche: result.tranche, montantBareme: result.montantBareme, majoration: result.majoration, montant: result.montant };
+  r__1 = R.present([result1, loc[184]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[183]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  testLigneSixCV1 = r.puissanceDeLaLigne;
+  if (testLigneSixCV1.tag === "TroisCVEtMoins") {
+    testLigneSixCV__1 = false;
+  }
+  else if (testLigneSixCV1.tag === "QuatreCV") {
+    testLigneSixCV__1 = false;
+  }
+  else if (testLigneSixCV1.tag === "CinqCV") {
+    testLigneSixCV__1 = false;
+  }
+  else if (testLigneSixCV1.tag === "SixCV") {
+    testLigneSixCV__1 = true;
+  }
+  else if (testLigneSixCV1.tag === "SeptCVEtPlus") {
+    testLigneSixCV__1 = false;
+  }
+  else if (testLigneSixCV1.tag === "UnOuDeuxCV") {
+    testLigneSixCV__1 = false;
+  }
+  else if (testLigneSixCV1.tag === "TroisQuatreOuCinqCV") {
+    testLigneSixCV__1 = false;
+  }
+  else if (testLigneSixCV1.tag === "PlusDeCinqCV") {
+    testLigneSixCV__1 = false;
+  }
+  else if (testLigneSixCV1.tag === "ToutesPuissances") {
+    testLigneSixCV__1 = false;
+  }
+  if ((!testLigneSixCV__1)) {
+    r;
+    R.error("AssertionFailed", loc[185]);
+  }
+  if ((!(r.montant === BigInt(66500)))) {
+    r;
+    R.error("AssertionFailed", loc[186]);
+  }
+  return { r: r };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -1460,9 +1916,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[105], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[111], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[105], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[111], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -1473,443 +1929,487 @@ export const __tests: Record<string, () => unknown> = {
     testBareme20231 = testBareme2023({  });
     if ((!(R.compareRat(testBareme20231.cinqCv.ligne.premier, R.Decimal.of("159/250")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[62], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[63], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.cinqCv.ligne.second, R.Decimal.of("357/1000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[63], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[64], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.cinqCv.ligne.fixe === BigInt(139500)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[64], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[65], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.cinqCv.ligne.troisieme, R.Decimal.of("427/1000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[65], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[66], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testBareme20231.cinqCv.puissanceDeLaLigne, R.inj("CinqCV", R.UNIT, 2)))) {
+      testBareme20231;
+      R.error("AssertionFailed", loc[2], "Automatic test for puissance_de_la_ligne: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.cinqCv.premierSeuil, R.Decimal.of("5000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[2], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.cinqCv.secondSeuil, R.Decimal.of("20000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[3], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.cinqCv.tranche === BigInt(1)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[4], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.cinqCv.montantBareme === BigInt(254400)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[5], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.cinqCv.majoration === BigInt(0)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[6], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.cinqCv.montant === BigInt(254400)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[7], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.limite.ligne.premier, R.Decimal.of("159/250")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[62], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[63], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.limite.ligne.second, R.Decimal.of("357/1000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[63], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[64], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.limite.ligne.fixe === BigInt(139500)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[64], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[65], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.limite.ligne.troisieme, R.Decimal.of("427/1000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[65], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[66], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testBareme20231.limite.puissanceDeLaLigne, R.inj("CinqCV", R.UNIT, 2)))) {
+      testBareme20231;
+      R.error("AssertionFailed", loc[2], "Automatic test for puissance_de_la_ligne: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.limite.premierSeuil, R.Decimal.of("5000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[2], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.limite.secondSeuil, R.Decimal.of("20000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[3], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.limite.tranche === BigInt(1)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[4], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.limite.montantBareme === BigInt(318000)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[5], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.limite.majoration === BigInt(0)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[6], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.limite.montant === BigInt(318000)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[7], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.auDelaLimite.ligne.premier, R.Decimal.of("159/250")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[62], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[63], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.auDelaLimite.ligne.second, R.Decimal.of("357/1000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[63], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[64], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.auDelaLimite.ligne.fixe === BigInt(139500)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[64], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[65], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.auDelaLimite.ligne.troisieme, R.Decimal.of("427/1000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[65], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[66], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testBareme20231.auDelaLimite.puissanceDeLaLigne, R.inj("CinqCV", R.UNIT, 2)))) {
+      testBareme20231;
+      R.error("AssertionFailed", loc[2], "Automatic test for puissance_de_la_ligne: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.auDelaLimite.premierSeuil, R.Decimal.of("5000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[2], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.auDelaLimite.secondSeuil, R.Decimal.of("20000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[3], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.auDelaLimite.tranche === BigInt(2)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[4], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.auDelaLimite.montantBareme === BigInt(318036)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[5], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.auDelaLimite.majoration === BigInt(0)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[6], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.auDelaLimite.montant === BigInt(318036)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[7], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.vingtMille.ligne.premier, R.Decimal.of("697/1000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[66], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[71], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.vingtMille.ligne.second, R.Decimal.of("197/500")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[67], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[72], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.vingtMille.ligne.fixe === BigInt(151500)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[68], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[73], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.vingtMille.ligne.troisieme, R.Decimal.of("47/100")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[69], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[74], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testBareme20231.vingtMille.puissanceDeLaLigne, R.inj("SeptCVEtPlus", R.UNIT, 4)))) {
+      testBareme20231;
+      R.error("AssertionFailed", loc[2], "Automatic test for puissance_de_la_ligne: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.vingtMille.premierSeuil, R.Decimal.of("5000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[2], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.vingtMille.secondSeuil, R.Decimal.of("20000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[3], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.vingtMille.tranche === BigInt(2)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[4], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.vingtMille.montantBareme === BigInt(939500)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[5], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.vingtMille.majoration === BigInt(0)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[6], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.vingtMille.montant === BigInt(939500)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[7], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.septCv.ligne.premier, R.Decimal.of("697/1000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[66], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[71], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.septCv.ligne.second, R.Decimal.of("197/500")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[67], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[72], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.septCv.ligne.fixe === BigInt(151500)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[68], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[73], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.septCv.ligne.troisieme, R.Decimal.of("47/100")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[69], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[74], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testBareme20231.septCv.puissanceDeLaLigne, R.inj("SeptCVEtPlus", R.UNIT, 4)))) {
+      testBareme20231;
+      R.error("AssertionFailed", loc[2], "Automatic test for puissance_de_la_ligne: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.septCv.premierSeuil, R.Decimal.of("5000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[2], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.septCv.secondSeuil, R.Decimal.of("20000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[3], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.septCv.tranche === BigInt(3)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[4], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.septCv.montantBareme === BigInt(1175000)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[5], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.septCv.majoration === BigInt(0)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[6], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.septCv.montant === BigInt(1175000)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[7], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.electrique.ligne.premier, R.Decimal.of("529/1000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[54], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[55], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.electrique.ligne.second, R.Decimal.of("79/250")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[55], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[56], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.electrique.ligne.fixe === BigInt(106500)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[56], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[57], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.electrique.ligne.troisieme, R.Decimal.of("37/100")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[57], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[58], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testBareme20231.electrique.puissanceDeLaLigne, R.inj("TroisCVEtMoins", R.UNIT, 0)))) {
+      testBareme20231;
+      R.error("AssertionFailed", loc[2], "Automatic test for puissance_de_la_ligne: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.electrique.premierSeuil, R.Decimal.of("5000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[2], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.electrique.secondSeuil, R.Decimal.of("20000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[3], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.electrique.tranche === BigInt(2)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[4], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.electrique.montantBareme === BigInt(422500)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[5], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.electrique.majoration === BigInt(84500)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[6], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.electrique.montant === BigInt(507000)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[7], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.moto1.ligne.premier, R.Decimal.of("79/200")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[70], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[75], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.moto1.ligne.second, R.Decimal.of("99/1000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[71], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[76], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.moto1.ligne.fixe === BigInt(89100)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[72], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[77], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.moto1.ligne.troisieme, R.Decimal.of("31/125")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[73], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[78], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testBareme20231.moto1.puissanceDeLaLigne, R.inj("UnOuDeuxCV", R.UNIT, 5)))) {
+      testBareme20231;
+      R.error("AssertionFailed", loc[2], "Automatic test for puissance_de_la_ligne: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.moto1.premierSeuil, R.Decimal.of("3000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[2], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.moto1.secondSeuil, R.Decimal.of("6000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[3], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.moto1.tranche === BigInt(1)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[4], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.moto1.montantBareme === BigInt(79000)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[5], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.moto1.majoration === BigInt(0)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[6], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.moto1.montant === BigInt(79000)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[7], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.moto4.ligne.premier, R.Decimal.of("117/250")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[74], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[79], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.moto4.ligne.second, R.Decimal.of("41/500")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[75], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[80], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.moto4.ligne.fixe === BigInt(115800)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[76], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[81], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.moto4.ligne.troisieme, R.Decimal.of("11/40")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[77], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[82], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testBareme20231.moto4.puissanceDeLaLigne, R.inj("TroisQuatreOuCinqCV", R.UNIT, 6)))) {
+      testBareme20231;
+      R.error("AssertionFailed", loc[2], "Automatic test for puissance_de_la_ligne: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.moto4.premierSeuil, R.Decimal.of("3000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[2], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.moto4.secondSeuil, R.Decimal.of("6000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[3], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.moto4.tranche === BigInt(2)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[4], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.moto4.montantBareme === BigInt(148600)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[5], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.moto4.majoration === BigInt(0)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[6], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.moto4.montant === BigInt(148600)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[7], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.moto6.ligne.premier, R.Decimal.of("303/500")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[78], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[83], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.moto6.ligne.second, R.Decimal.of("79/1000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[79], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[84], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.moto6.ligne.fixe === BigInt(158300)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[80], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[85], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.moto6.ligne.troisieme, R.Decimal.of("343/1000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[81], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[86], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testBareme20231.moto6.puissanceDeLaLigne, R.inj("PlusDeCinqCV", R.UNIT, 7)))) {
+      testBareme20231;
+      R.error("AssertionFailed", loc[2], "Automatic test for puissance_de_la_ligne: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.moto6.premierSeuil, R.Decimal.of("3000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[2], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.moto6.secondSeuil, R.Decimal.of("6000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[3], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.moto6.tranche === BigInt(3)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[4], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.moto6.montantBareme === BigInt(240100)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[5], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.moto6.majoration === BigInt(0)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[6], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.moto6.montant === BigInt(240100)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[7], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.cyclo.ligne.premier, R.Decimal.of("63/200")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[82], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[87], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.cyclo.ligne.second, R.Decimal.of("79/1000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[83], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[88], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.cyclo.ligne.fixe === BigInt(71100)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[84], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[89], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.cyclo.ligne.troisieme, R.Decimal.of("99/500")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[85], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[90], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testBareme20231.cyclo.puissanceDeLaLigne, R.inj("ToutesPuissances", R.UNIT, 8)))) {
+      testBareme20231;
+      R.error("AssertionFailed", loc[2], "Automatic test for puissance_de_la_ligne: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.cyclo.premierSeuil, R.Decimal.of("3000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[2], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.cyclo.secondSeuil, R.Decimal.of("6000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[3], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.cyclo.tranche === BigInt(1)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[4], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.cyclo.montantBareme === BigInt(78750)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[5], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.cyclo.majoration === BigInt(0)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[6], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.cyclo.montant === BigInt(78750)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[7], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.grand.ligne.premier, R.Decimal.of("697/1000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[66], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[71], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.grand.ligne.second, R.Decimal.of("197/500")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[67], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[72], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.grand.ligne.fixe === BigInt(151500)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[68], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[73], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.grand.ligne.troisieme, R.Decimal.of("47/100")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[69], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[74], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testBareme20231.grand.puissanceDeLaLigne, R.inj("SeptCVEtPlus", R.UNIT, 4)))) {
+      testBareme20231;
+      R.error("AssertionFailed", loc[2], "Automatic test for puissance_de_la_ligne: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.grand.premierSeuil, R.Decimal.of("5000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[2], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testBareme20231.grand.secondSeuil, R.Decimal.of("20000")) === 0))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[3], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.grand.tranche === BigInt(3)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[4], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.grand.montantBareme === BigInt(2350000000)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[5], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.grand.majoration === BigInt(470000000)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[6], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testBareme20231.grand.montant === BigInt(2820000000)))) {
       testBareme20231;
-      R.error("AssertionFailed", loc[7], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
     testBareme2023Test = testBareme20231;
     return testBareme2023Test;
@@ -1920,250 +2420,325 @@ export const __tests: Record<string, () => unknown> = {
     testVersions1 = testVersions({  });
     if ((!(R.compareRat(testVersions1.veille2023.ligne.premier, R.Decimal.of("23/40")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[48], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[49], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.veille2023.ligne.second, R.Decimal.of("323/1000")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[49], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[50], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.veille2023.ligne.fixe === BigInt(126200)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[50], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[51], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.veille2023.ligne.troisieme, R.Decimal.of("387/1000")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[51], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[52], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testVersions1.veille2023.puissanceDeLaLigne, R.inj("QuatreCV", R.UNIT, 1)))) {
+      testVersions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for puissance_de_la_ligne: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.veille2023.premierSeuil, R.Decimal.of("5000")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.veille2023.secondSeuil, R.Decimal.of("20000")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.veille2023.tranche === BigInt(2)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.veille2023.montantBareme === BigInt(449200)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.veille2023.majoration === BigInt(0)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.veille2023.montant === BigInt(449200)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[7], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.jour2023.ligne.premier, R.Decimal.of("303/500")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[58], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[59], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.jour2023.ligne.second, R.Decimal.of("17/50")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[59], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[60], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.jour2023.ligne.fixe === BigInt(133000)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[60], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[61], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.jour2023.ligne.troisieme, R.Decimal.of("407/1000")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[61], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[62], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testVersions1.jour2023.puissanceDeLaLigne, R.inj("QuatreCV", R.UNIT, 1)))) {
+      testVersions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for puissance_de_la_ligne: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.jour2023.premierSeuil, R.Decimal.of("5000")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.jour2023.secondSeuil, R.Decimal.of("20000")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.jour2023.tranche === BigInt(2)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.jour2023.montantBareme === BigInt(473000)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.jour2023.majoration === BigInt(0)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.jour2023.montant === BigInt(473000)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[7], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.electrique2020.ligne.premier, R.Decimal.of("523/1000")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[42], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[43], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.electrique2020.ligne.second, R.Decimal.of("147/500")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[43], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[44], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.electrique2020.ligne.fixe === BigInt(114700)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[44], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[45], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.electrique2020.ligne.troisieme, R.Decimal.of("44/125")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[45], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[46], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testVersions1.electrique2020.puissanceDeLaLigne, R.inj("QuatreCV", R.UNIT, 1)))) {
+      testVersions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for puissance_de_la_ligne: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.electrique2020.premierSeuil, R.Decimal.of("5000")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.electrique2020.secondSeuil, R.Decimal.of("20000")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.electrique2020.tranche === BigInt(1)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.electrique2020.montantBareme === BigInt(156900)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.electrique2020.majoration === BigInt(31380)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.electrique2020.montant === BigInt(188280)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[7], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.electrique2019.ligne.premier, R.Decimal.of("523/1000")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[36], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[37], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.electrique2019.ligne.second, R.Decimal.of("147/500")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[37], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[38], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.electrique2019.ligne.fixe === BigInt(114700)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[38], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[39], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.electrique2019.ligne.troisieme, R.Decimal.of("44/125")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[39], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[40], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testVersions1.electrique2019.puissanceDeLaLigne, R.inj("QuatreCV", R.UNIT, 1)))) {
+      testVersions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for puissance_de_la_ligne: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.electrique2019.premierSeuil, R.Decimal.of("5000")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.electrique2019.secondSeuil, R.Decimal.of("20000")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.electrique2019.tranche === BigInt(1)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.electrique2019.montantBareme === BigInt(156900)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.electrique2019.majoration === BigInt(0)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.electrique2019.montant === BigInt(156900)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[7], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.cyclo2018.ligne.premier, R.Decimal.of("269/1000")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[30], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[31], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.cyclo2018.ligne.second, R.Decimal.of("63/1000")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[31], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[32], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.cyclo2018.ligne.fixe === BigInt(41200)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[32], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[33], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.cyclo2018.ligne.troisieme, R.Decimal.of("73/500")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[33], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[34], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testVersions1.cyclo2018.puissanceDeLaLigne, R.inj("ToutesPuissances", R.UNIT, 8)))) {
+      testVersions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for puissance_de_la_ligne: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.cyclo2018.premierSeuil, R.Decimal.of("2000")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.cyclo2018.secondSeuil, R.Decimal.of("5000")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.cyclo2018.tranche === BigInt(2)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.cyclo2018.montantBareme === BigInt(56950)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.cyclo2018.majoration === BigInt(0)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.cyclo2018.montant === BigInt(56950)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[7], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.an2012.ligne.premier, R.Decimal.of("67/125")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[20], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for premier: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.an2012.ligne.second, R.Decimal.of("3/10")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[21], "Automatic test for second: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[22], "Automatic test for second: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.an2012.ligne.fixe === BigInt(118000)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[22], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[23], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.an2012.ligne.troisieme, R.Decimal.of("359/1000")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[23], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[24], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testVersions1.an2012.puissanceDeLaLigne, R.inj("CinqCV", R.UNIT, 2)))) {
+      testVersions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for puissance_de_la_ligne: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.an2012.premierSeuil, R.Decimal.of("5000")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersions1.an2012.secondSeuil, R.Decimal.of("20000")) === 0))) {
       testVersions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.an2012.tranche === BigInt(1)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.an2012.montantBareme === BigInt(214400)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.an2012.majoration === BigInt(0)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersions1.an2012.montant === BigInt(214400)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[7], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[151], testVersions1.avant, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[164], testVersions1.avant, R.inj("AucunTexte", R.UNIT, 0)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[151], "Automatic test for avant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[164], "Automatic test for avant: inconsistency between interpreter and runtime detected");
     }
     testVersionsTest = testVersions1;
     return testVersionsTest;
+  },
+  "TestLigneSixCV": () => {
+    let testLigneSixCV1!: TestLigneSixCV;
+    let testLigneSixCVTest!: TestLigneSixCV;
+    testLigneSixCV1 = testLigneSixCV({  });
+    if ((!(R.compareRat(testLigneSixCV1.r.ligne.premier, R.Decimal.of("133/200")) === 0))) {
+      testLigneSixCV1;
+      R.error("AssertionFailed", loc[67], "Automatic test for premier: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testLigneSixCV1.r.ligne.second, R.Decimal.of("187/500")) === 0))) {
+      testLigneSixCV1;
+      R.error("AssertionFailed", loc[68], "Automatic test for second: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLigneSixCV1.r.ligne.fixe === BigInt(145700)))) {
+      testLigneSixCV1;
+      R.error("AssertionFailed", loc[69], "Automatic test for fixe: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testLigneSixCV1.r.ligne.troisieme, R.Decimal.of("447/1000")) === 0))) {
+      testLigneSixCV1;
+      R.error("AssertionFailed", loc[70], "Automatic test for troisième: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testLigneSixCV1.r.puissanceDeLaLigne, R.inj("SixCV", R.UNIT, 3)))) {
+      testLigneSixCV1;
+      R.error("AssertionFailed", loc[2], "Automatic test for puissance_de_la_ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testLigneSixCV1.r.premierSeuil, R.Decimal.of("5000")) === 0))) {
+      testLigneSixCV1;
+      R.error("AssertionFailed", loc[3], "Automatic test for premier_seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testLigneSixCV1.r.secondSeuil, R.Decimal.of("20000")) === 0))) {
+      testLigneSixCV1;
+      R.error("AssertionFailed", loc[4], "Automatic test for second_seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLigneSixCV1.r.tranche === BigInt(1)))) {
+      testLigneSixCV1;
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLigneSixCV1.r.montantBareme === BigInt(66500)))) {
+      testLigneSixCV1;
+      R.error("AssertionFailed", loc[6], "Automatic test for montant_barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLigneSixCV1.r.majoration === BigInt(0)))) {
+      testLigneSixCV1;
+      R.error("AssertionFailed", loc[7], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLigneSixCV1.r.montant === BigInt(66500)))) {
+      testLigneSixCV1;
+      R.error("AssertionFailed", loc[8], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+    }
+    testLigneSixCVTest = testLigneSixCV1;
+    return testLigneSixCVTest;
   },
 }
 

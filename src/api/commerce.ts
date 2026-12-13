@@ -1,11 +1,11 @@
-/** Commercial law: payment terms between professionals. */
+/** Commercial law: payment terms between professionals, the form of the SIREN and SIRET numbers. */
 
 import { art, cents, day, iso, type Dated, type LawSource } from './common.js'
 import * as Payment from '../generated/Ccom_l441_10.js'
 import * as Invoicing from '../generated/Ccom_l441_9.js'
 import * as Indemnity from '../generated/Ccom_d441_5.js'
-import * as Ids from '../generated/Ccom_r123_221.js'
 import * as Export from '../generated/Ccom_l441_12.js'
+import * as Sirene from '../generated/Ccom_r123_221.js'
 
 // Payment terms between professionals (Code de commerce art. L441-10, I)
 
@@ -150,28 +150,6 @@ export function latePaymentMentions(input: { asOf: string; professionalPurchase:
   }
 }
 
-// SIREN and SIRET numbers (C. com. R123-221)
-
-/**
- * Whether a SIREN has the form of C. com. R123-221 (nine digits) and a
- * SIRET the nine digits of the SIREN followed by five digits (two to five
- * before 2023). Only digit strings are numbers; spaces are not removed. The
- * Luhn check key is INSEE practice, not in the text: not checked here.
- */
-export function sirenSiretFormat(input: { asOf: string; siren: string; siret?: string }): Dated<{ sirenValid: boolean; siretValid: boolean | null }> {
-  const digits = (x: string) => (/^[0-9]+$/.test(x) ? x.length : -1)
-  const siret = input.siret
-  const r = Ids.numerosDIdentification({
-    dateAppreciationIn: day(input.asOf),
-    chiffresSirenIn: BigInt(digits(input.siren)),
-    chiffresComplementairesIn: BigInt(siret === undefined || digits(siret) < 9 ? -1 : siret.length - 9),
-    siretCommenceParLeSirenIn: siret !== undefined && siret.startsWith(input.siren),
-  })
-  if (!r.applicable) return { applicable: false, asOf: input.asOf }
-  const t = Ids.texteApplicable({ dateAppreciationIn: day(input.asOf) }).texte.tag
-  return { applicable: true, asOf: input.asOf, version: t, sources: [art('C. com., art. R123-221', t === 'Ccomr123221_2023_01_01' ? 'LEGIARTI000046073469' : 'LEGIARTI000006258753')], sirenValid: r.sirenValide, siretValid: siret === undefined ? null : r.siretValide }
-}
-
 // Payment term of purchases in franchise for export (C. com. L441-12)
 
 /**
@@ -187,4 +165,39 @@ export function exportPurchasePaymentTerm(input: { asOf: string; franchiseExport
   const t = Export.texteApplicable({ dateAppreciationIn: d }).texte.tag
   const id = { Ccoml44112_2019_04_26: 'LEGIARTI000038411644', Ccoml44112_2021_11_01: 'LEGIARTI000043750784', Ccoml44112_2027_01_01: 'LEGIARTI000053151434', AucunTexte: '' }[t]
   return { applicable: true, asOf: input.asOf, version: t, sources: [art('C. com., art. L441-12', id)], derogation: r.derogation, maxDueDate: iso(r.echeanceMaximale), penaltiesDue: r.penalitesExigibles }
+}
+
+// SIREN and SIRET (Code de commerce art. R123-221)
+
+const SIRENE_SOURCES: Record<Exclude<Sirene.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Ccomr123221_2007_03_27: [art('Code de commerce, art. R123-221 (version 2007-2022)', 'LEGIARTI000006258753')],
+  Ccomr123221_2023_01_01: [art('Code de commerce, art. R123-221', 'LEGIARTI000046073469')],
+}
+
+/**
+ * Whether a SIREN (nine digits) and a SIRET (the SIREN followed by the
+ * establishment number: two to five digits until 2022, five from 2023) have
+ * the form of R123-221 on `asOf`. Pass the SIRET to check both; the Luhn key
+ * the INSEE uses is not in the article and is not checked.
+ */
+export function sireneNumberForm(input: { asOf: string; siren: string; siret?: string }): Dated<{ sirenConforming: boolean; siretConforming: boolean | null }> {
+  const asOf = day(input.asOf)
+  const { texte } = Sirene.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const complement = input.siret === undefined ? '' : input.siret.startsWith(input.siren) ? input.siret.slice(input.siren.length) : null
+  const r = Sirene.formeDuNumero({
+    dateAppreciationIn: asOf,
+    seulementDesChiffresIn: /^\d+$/.test(input.siren),
+    nombreDeChiffresIn: BigInt(input.siren.length),
+    complementSeulementDesChiffresIn: complement !== null && /^\d*$/.test(complement),
+    chiffresDuComplementIn: BigInt(complement?.length ?? 0),
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: SIRENE_SOURCES[texte.tag],
+    sirenConforming: r.sirenConforme,
+    siretConforming: input.siret === undefined ? null : complement !== null && r.siretConforme,
+  }
 }

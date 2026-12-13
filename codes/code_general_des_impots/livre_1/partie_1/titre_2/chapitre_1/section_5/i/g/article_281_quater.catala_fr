@@ -1,0 +1,125 @@
+> Module Cgi_281_quater
+
+## Code général des impôts, article 281 quater
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section V : Calcul de la taxe ; I : Taux ; G : Taux particuliers_
+
+**Taux particulier de 2,10 % des premières représentations.** Le champ Taux
+donne le taux de la taxe sur la valeur ajoutée des recettes aux entrées des
+premières représentations théâtrales et des spectacles de cirque que
+l'article désigne, de la rédaction du 31 décembre 2012 à son abrogation par
+l'ordonnance n° 2025-1247 au 1er janvier 2027 (le taux très réduit de 2,1 %
+est ensuite à l'article L. 213-151 du code des impositions sur les biens et
+services). Reste à l'appréciation : si une recette entre dans le champ
+(nature des œuvres et nombre de représentations fixés par décret, exclusions
+des a et c). Avant le 31 décembre 2012, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi281quater_2012_12_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Taux:
+  # Jour de l'opération.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat taux contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2012-12-31|
+  conséquence égal à Cgi281quater_2012_12_31
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2012-12-31 au 2027-01-01 | LEGIARTI000028416981
+
+La taxe sur la valeur ajoutée est perçue au taux de 2,10 % en ce qui concerne
+les recettes réalisées aux entrées des premières représentations théâtrales
+d'oeuvres dramatiques, lyriques, musicales ou chorégraphiques nouvellement
+créées ou d'oeuvres classiques faisant l'objet d'une nouvelle mise en scène,
+ainsi que des spectacles de cirque comportant exclusivement des créations
+originales conçues et produites par l'entreprise et faisant appel aux services
+réguliers d'un groupe de musiciens.
+
+Un décret définit la nature des œuvres et fixe le nombre de représentations
+auxquelles ces dispositions sont applicables.
+
+Ces dispositions ne s'appliquent pas aux recettes provenant :
+
+a. Des représentations théâtrales à caractère pornographique ;
+
+b. (Disposition devenue sans objet).
+
+c. De la vente de billets imposée au taux réduit de 5,5 % dans les conditions
+prévues au 2° du F de l'article 278-0 bis.
+
+```catala
+champ d'application Taux:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « perçue au taux de 2,10 % »
+  définition taux sous condition texte sous forme Cgi281quater_2012_12_31
+  conséquence égal à 2,10%
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2012-12-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaux:
+  résultat r contenu Taux
+
+champ d'application TestTaux:
+  définition r égal à résultat de Taux avec
+    { -- date_appréciation: |2012-12-31| }
+  assertion r.taux = 0,021
+
+#[test]
+déclaration champ d'application TestDernierJour:
+  résultat r contenu Taux
+
+champ d'application TestDernierJour:
+  définition r égal à résultat de Taux avec
+    { -- date_appréciation: |2026-12-31| }
+  assertion r.taux = 0,021
+
+#[test]
+déclaration champ d'application Test2027:
+  résultat texte contenu Texte
+
+champ d'application Test2027:
+  # Recodification au code des impositions sur les biens et services.
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2027-01-01| }).texte
+  assertion texte sous forme AucunTexte
+```

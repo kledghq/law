@@ -15,6 +15,9 @@
     kledg.py inventory    write INVENTORY.md from inventory.json: every rule
                       Kledg applies from a text, cited or not, and whether
                       it calls @kledg/law for it
+    kledg.py inventory-promote  move api-unused, partial and missing rows
+                      whose file now imports every function they name to
+                      calls (some of them: partial)
     kledg.py inventory-check  fail when INVENTORY.md is not up to date, when
                       a row names a function @kledg/law does not export,
                       or when the file of a `calls` row no longer imports
@@ -627,6 +630,34 @@ def inventory_check():
     print(f"inventory.json: {len(rows)} rows, {sum(r['status'] == 'calls' for r in rows)} calls rows import their functions")
 
 
+def inventory_promote():
+    """Move api-unused, partial and missing rows whose file now imports every function
+    the row names to calls, and those importing some of them to partial. A row that
+    names no function is left alone: a person must say what it calls."""
+    with open(INVENTORY_JSON, encoding="utf-8") as h:
+        data = json.load(h)
+    moved = {"calls": 0, "partial": 0}
+    for r in data["rows"]:
+        names = r.get("law", [])
+        if r["status"] not in ("api-unused", "partial", "missing") or not names:
+            continue
+        path = os.path.join(KLEDG, r["file"])
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as h:
+            imported = law_imports(h.read())
+        have = [n for n in names if n in imported]
+        status = "calls" if len(have) == len(names) else "partial" if have else r["status"]
+        if status != r["status"] and not (status == "partial" and r["status"] == "partial"):
+            r["status"] = status
+            moved[status] += 1
+    head = [f' "{k}": {json.dumps(v, ensure_ascii=False)},' for k, v in data.items() if k != "rows"]
+    body = ",\n".join("  " + json.dumps(r, ensure_ascii=False) for r in data["rows"])
+    with open(INVENTORY_JSON, "w", encoding="utf-8") as h:
+        h.write("{\n" + "\n".join(head) + '\n "rows": [\n' + body + "\n ]\n}\n")
+    print(f"inventory.json: {moved['calls']} rows moved to calls, {moved['partial']} to partial")
+
+
 def short(text):
     return {CGI: "CGI", PCG: "PCG", "Livre des procédures fiscales": "LPF", "Code des impositions sur les biens et services": "CIBS"}.get(text, text.replace("Code général des impôts, annexe", "CGI ann."))
 
@@ -663,6 +694,8 @@ def main():
         print("INVENTORY.md written from inventory.json")
     elif cmd == "inventory-check":
         inventory_check()
+    elif cmd == "inventory-promote":
+        inventory_promote()
     else:
         sys.exit(__doc__)
 

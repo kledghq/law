@@ -10,10 +10,12 @@ import { art, cents, day, money, type LawSource } from './common.js'
 import type { ForMillesime } from './formulaires.js'
 import * as Arrondis from '../generated/Ca3_2026_arrondis.js'
 import * as Ca3A from '../generated/Ca3_2026_cadre_a.js'
+import * as Ca3B from '../generated/Ca3_2026_cadre_b.js'
 import * as A3310 from '../generated/A3310_2026_taxes.js'
 import * as Ca12I from '../generated/Ca12_2026_cadre_i.js'
 import * as Ca12II from '../generated/Ca12_2026_cadre_ii.js'
 import * as Ca12III from '../generated/Ca12_2026_cadre_iii.js'
+import * as Ca12IV from '../generated/Ca12_2026_cadre_iv.js'
 import * as Ca12VI from '../generated/Ca12_2026_cadre_vi.js'
 import * as Ca12VII from '../generated/Ca12_2026_cadre_vii.js'
 import * as Avis3514 from '../generated/Avis3514_2015_avis.js'
@@ -30,10 +32,12 @@ import * as Ts2502 from '../generated/Ts2502_2026_declaration.js'
 import * as Rad2039 from '../generated/Rad2039_2027_declaration.js'
 // The millésimes before: same scopes, their own rates and boxes.
 import * as Ca3A_2025 from '../generated/Ca3_2025_cadre_a.js'
+import * as Ca3B_2025 from '../generated/Ca3_2025_cadre_b.js'
 import * as A3310_2025 from '../generated/A3310_2025_taxes.js'
 import * as Ca12I_2025 from '../generated/Ca12_2025_cadre_i.js'
 import * as Ca12II_2025 from '../generated/Ca12_2025_cadre_ii.js'
 import * as Ca12III_2025 from '../generated/Ca12_2025_cadre_iii.js'
+import * as Ca12IV_2025 from '../generated/Ca12_2025_cadre_iv.js'
 import * as Ca12VI_2025 from '../generated/Ca12_2025_cadre_vi.js'
 import * as Ca12VII_2025 from '../generated/Ca12_2025_cadre_vii.js'
 import * as Solde2572_2025 from '../generated/Solde2572_2025_releve.js'
@@ -1320,4 +1324,197 @@ export function payrollTax2502(input: PayrollTax2502Input): ForMillesime<Payroll
     lineQ: euros(r.ligneQ),
     nextYearPeriodicity: PERIODICITY[r.periodiciteDeLAnneeSuivante.tag],
   }
+}
+
+// --- Box codes and lines of the VAT returns ---------------------------------
+
+/** Every constructor of a line enumeration, with the code the form prints next to it (without leading zeros: 0979 is 979), keyed by the line as printed ('A1', '08', '9B'). */
+function codesOf<E extends { tag: string }>(lines: Record<string, (v: null) => E>, codeOf: (line: E) => bigint): Record<string, number> {
+  return Object.fromEntries(Object.values(lines).map((ctor) => {
+    const line = ctor(null)
+    return [line.tag.replace(/^Ligne/, ''), Number(codeOf(line))]
+  }))
+}
+
+const lineName = (tag: string) => tag.replace(/^Ligne/, '')
+
+/** A rate in percent (20, 5.5, 2.1) as the decimal the forms print. */
+const percent = (x: number, name: string): R.Decimal => decimal(x, name)
+
+/**
+ * The box codes of the CA3 (3310-CA3-SD), cadres A and B, by line: the
+ * code of each line the form numbers (A1 0979 ... F9 0061; 08 0207 ... 32
+ * 9992), as the EDI-TVA and EFI channels take them. Codes without leading
+ * zeros.
+ */
+export function ca3BoxCodes(millesime: number): ForMillesime<{ codes: Record<string, number> }> {
+  const sources = sourcesOf('ca3', millesime)
+  if (!sources) return { available: false, millesime }
+  const a = millesime === 2025 ? Ca3A_2025 : Ca3A
+  const b = millesime === 2025 ? Ca3B_2025 : Ca3B
+  return {
+    available: true,
+    millesime,
+    sources,
+    codes: {
+      ...codesOf(a.LigneDuCadreA, (l) => a.codeDeCase({ ligneIn: l }).code),
+      ...codesOf(b.LigneDuCadreB, (l) => b.codeDeCase({ ligneIn: l }).code),
+    },
+  }
+}
+
+export type Ca3Place = 'mainland' | 'corsica' | 'overseas' | 'import' | 'petroleum'
+
+const CA3_PLACES = (m: typeof Ca3B | typeof Ca3B_2025): Record<Ca3Place, Ca3B.Lieu> => ({
+  mainland: m.Lieu.FranceContinentale(null),
+  corsica: m.Lieu.Corse(null),
+  overseas: m.Lieu.Dom(null),
+  import: m.Lieu.Importation(null),
+  petroleum: m.Lieu.ProduitsPetroliers(null),
+})
+
+/**
+ * The gross VAT line of cadre B of the CA3 for a rate and a place: 08 (20 %),
+ * 09 (5,5 %), 9B (10 %), T6 (2,1 %) in mainland France; TC, T3, T4, T5 in
+ * Corsica; 10, 11, T1, T2 overseas; I1 to I6 for imports; P1, P2 for
+ * petroleum products. null when no line names the rate (line 13, « Anciens
+ * taux », is left to the declarant).
+ */
+export function ca3RateLine(input: { millesime: number; place: Ca3Place; ratePercent: number }): ForMillesime<{ line: string | null }> {
+  const sources = sourcesOf('ca3', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const m = input.millesime === 2025 ? Ca3B_2025 : Ca3B
+  const r = m.ligneDuTaux({ lieuIn: CA3_PLACES(m)[input.place], tauxIn: percent(input.ratePercent, 'ratePercent') })
+  return { available: true, millesime: input.millesime, sources, line: r.ligne.tag === 'Present' ? lineName(r.ligne.value.tag) : null }
+}
+
+/** A VAT regularisation, as the notices of the CA3 and the CA12 sort them. */
+export type VatRegularisation = 'deductedVatToRepay' | 'additionalDeduction' | 'collectedVatToRecover' | 'flatRateCoefficient'
+
+/**
+ * Where a regularisation goes on the CA3: 15 (VAT deducted before, to repay),
+ * 21 (additional deduction; VAT collected wrongly or on unpaid sales, shown
+ * under « dont régularisation sur de la TVA collectée »), or the frame of line
+ * 22A for the flat-rate coefficient, which has no amount box.
+ */
+export function ca3RegularisationLine(input: { millesime: number; regularisation: VatRegularisation }): ForMillesime<{ line: string | null; frame22A: boolean; collectedVat: boolean }> {
+  const sources = sourcesOf('ca3', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const m = input.millesime === 2025 ? Ca3B_2025 : Ca3B
+  const kinds: Record<VatRegularisation, Ca3B.Regularisation> = {
+    deductedVatToRepay: m.Regularisation.ReversementDeTaxeDeduite(null),
+    additionalDeduction: m.Regularisation.ComplementDeDeduction(null),
+    collectedVatToRecover: m.Regularisation.TaxeCollecteeARecuperer(null),
+    flatRateCoefficient: m.Regularisation.CoefficientDeTaxationForfaitaire(null),
+  }
+  const r = m.ligneDeRegularisation({ regularisationIn: kinds[input.regularisation] })
+  return {
+    available: true,
+    millesime: input.millesime,
+    sources,
+    line: r.ligne.tag === 'Present' ? lineName(r.ligne.value.tag) : null,
+    frame22A: r.cadre22a,
+    collectedVat: r.dontTvaCollectee,
+  }
+}
+
+/**
+ * The box codes of the CA12 / CA12E (3517-S-SD), cadres I, II, III and VI,
+ * by line, without leading zeros. The extraction of the millésime 2025 form
+ * holds no code for cadre III: those are left out for 2025.
+ */
+export function ca12BoxCodes(millesime: number): ForMillesime<{ codes: Record<string, number> }> {
+  const sources = sourcesOf('ca12', millesime)
+  if (!sources) return { available: false, millesime }
+  const i = millesime === 2025 ? Ca12I_2025 : Ca12I
+  const ii = millesime === 2025 ? Ca12II_2025 : Ca12II
+  const vi = millesime === 2025 ? Ca12VI_2025 : Ca12VI
+  return {
+    available: true,
+    millesime,
+    sources,
+    codes: {
+      ...codesOf(i.LigneDuCadreI, (l) => i.codeDeCase({ ligneIn: l }).code),
+      ...codesOf(ii.LigneDuCadreII, (l) => ii.codeDeCase({ ligneIn: l }).code),
+      ...(millesime === 2025 ? {} : codesOf(Ca12III.LigneDuCadreIII, (l) => Ca12III.codeDeCase({ ligneIn: l }).code)),
+      ...codesOf(vi.LigneDuCadreVI, (l) => vi.codeDeCase({ ligneIn: l }).code),
+    },
+  }
+}
+
+export type Ca12Place = 'metropolitan' | 'overseas' | 'petroleum'
+
+/** The gross VAT line of cadre I of the CA12 for a rate (5A to 13, per the notice of line 09); null when no line names it. */
+export function ca12RateLine(input: { millesime: number; place: Ca12Place; corsica?: boolean; ratePercent: number }): ForMillesime<{ line: string | null }> {
+  const sources = sourcesOf('ca12', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const m = input.millesime === 2025 ? Ca12I_2025 : Ca12I
+  const places: Record<Ca12Place, Ca12I.Lieu> = {
+    metropolitan: m.Lieu.FranceMetropolitaine(null),
+    overseas: m.Lieu.Dom(null),
+    petroleum: m.Lieu.ProduitsPetroliers(null),
+  }
+  const r = m.ligneDuTaux({ lieuIn: places[input.place], corseIn: input.corsica ?? false, tauxIn: percent(input.ratePercent, 'ratePercent') })
+  return { available: true, millesime: input.millesime, sources, line: r.ligne.tag === 'Present' ? lineName(r.ligne.value.tag) : null }
+}
+
+/** Where a regularisation goes on the CA12: line 18 of cadre I, line 25 of cadre II, or the frame of line 25A (flat-rate coefficient). */
+export function ca12RegularisationLine(input: { millesime: number; regularisation: VatRegularisation }): ForMillesime<{ line: '18' | '25' | '25A' }> {
+  const sources = sourcesOf('ca12', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const m = input.millesime === 2025 ? Ca12II_2025 : Ca12II
+  const kinds: Record<VatRegularisation, Ca12II.Regularisation> = {
+    deductedVatToRepay: m.Regularisation.ReversementDeTaxeDeduite(null),
+    additionalDeduction: m.Regularisation.ComplementDeDeduction(null),
+    collectedVatToRecover: m.Regularisation.TaxeCollecteeARecuperer(null),
+    flatRateCoefficient: m.Regularisation.CoefficientDeTaxationForfaitaire(null),
+  }
+  const r = m.ligneDeLaRegularisation({ regularisationIn: kinds[input.regularisation] })
+  const lines = { Ligne18DuCadreI: '18', Ligne25DuCadreII: '25', CadreDeLaLigne25A: '25A' } as const
+  return { available: true, millesime: input.millesime, sources, line: lines[r.ligne.tag] }
+}
+
+export type TouristVehicleTax = 'co2' | 'pollutants'
+
+/**
+ * The line and code of the taxes on the use of tourist vehicles for economic
+ * purposes (CIBS): on the annex 3310-A, 117 (CO2, code 4323) and 118 (air
+ * pollutants, 4313); on the CA12, 70B and 70C, same codes.
+ */
+export function touristVehicleTaxLine(input: { form: '3310-A' | '3517-S'; millesime: number; tax: TouristVehicleTax }): ForMillesime<{ line: string; code: number }> {
+  const sources = sourcesOf(input.form === '3310-A' ? 'a3310' : 'ca12', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const m = input.form === '3310-A' ? (input.millesime === 2025 ? A3310_2025 : A3310) : input.millesime === 2025 ? Ca12IV_2025 : Ca12IV
+  const taxe = input.tax === 'co2' ? m.TaxeSurLesVehiculesDeTourisme.EmissionsDeDioxydeDeCarbone(null) : m.TaxeSurLesVehiculesDeTourisme.EmissionsDePolluantsAtmospheriques(null)
+  const r = m.ligneDeTaxeSurLesVehicules({ taxeIn: taxe })
+  return { available: true, millesime: input.millesime, sources, line: lineName(r.ligne.tag), code: Number(r.code) }
+}
+
+export type InstalmentCredit =
+  | 'cice' | 'carryBack' | 'corsicaInvestment' | 'research' | 'patronage' | 'overseas'
+  | 'collaborativeResearch' | 'intermediateHousing' | 'zeroRateMobilityLoan' | 'previousYearSurplus'
+
+/**
+ * The line (A07 to A16) and code of the relevé d'acompte 2571-SD on which a
+ * credit or a surplus is imputed, and whether the notice allows it on the
+ * first instalment only.
+ */
+export function isInstalmentCreditLine(input: { millesime: number; credit: InstalmentCredit }): ForMillesime<{ line: string; code: number; firstInstalmentOnly: boolean }> {
+  const sources = sourcesOf('acompte2571', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const m = input.millesime === 2025 ? Acompte2571_2025 : Acompte2571
+  const kinds: Record<InstalmentCredit, Acompte2571.Imputation> = {
+    cice: m.Imputation.CreditDImpotCompetitiviteEmploi(null),
+    carryBack: m.Imputation.ReportEnArriereDeDeficit(null),
+    corsicaInvestment: m.Imputation.CreditDImpotInvestissementCorse(null),
+    research: m.Imputation.CreditDImpotRecherche(null),
+    patronage: m.Imputation.ReductionDImpotMecenat(null),
+    overseas: m.Imputation.ReductionDImpotOutreMer(null),
+    collaborativeResearch: m.Imputation.CreditDImpotRechercheCollaborative(null),
+    intermediateHousing: m.Imputation.CreanceLogementLocatifIntermediaire(null),
+    zeroRateMobilityLoan: m.Imputation.ReductionDImpotPretATauxZeroMobilite(null),
+    previousYearSurplus: m.Imputation.ExcedentDuPrecedentExercice(null),
+  }
+  const r = m.ligneDImputation({ imputationIn: kinds[input.credit] })
+  return { available: true, millesime: input.millesime, sources, line: lineName(r.ligne.tag), code: Number(r.code), firstInstalmentOnly: r.premierAcompteSeulement }
 }

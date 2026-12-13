@@ -14,6 +14,11 @@ créditeurs, sans les compenser. Les valeurs à l'encaissement vont à 511, les
 crédits de mobilisation de créances et leurs intérêts courus à des
 subdivisions de 519.
 
+`CompteBancaire` dit si un compte est l'une des subdivisions de 512 que
+l'article veut pour chaque compte bancaire dont l'entité est titulaire :
+l'appelant passe les débuts du numéro (pour 51201 : 5120, 512, 51), Catala
+n'ayant pas de chaînes de caractères.
+
 ```catala-metadata
 déclaration champ d'application SoldesBancaires:
   # Solde de chaque subdivision de 512 : débiteur positif, créditeur négatif.
@@ -23,6 +28,12 @@ déclaration champ d'application SoldesBancaires:
   résultat soldes_créditeurs contenu argent
   résultat compte_des_valeurs_à_l_encaissement contenu entier
   résultat compte_des_concours_bancaires contenu entier
+
+déclaration champ d'application CompteBancaire:
+  # Les débuts du numéro du compte, du plus long au plus court, sans le
+  # numéro entier.
+  entrée débuts_du_numéro contenu liste de entier
+  résultat subdivision_de_512 contenu booléen
 ```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 173
@@ -61,6 +72,14 @@ champ d'application SoldesBancaires:
   définition compte_des_concours_bancaires égal à 519
 ```
 
+```catala
+champ d'application CompteBancaire:
+  # « Pour chaque compte bancaire dont elle est titulaire, l'entité utilise
+  # une subdivision distincte du compte 512 « Banques » ».
+  définition subdivision_de_512 égal à
+    existe d parmi débuts_du_numéro tel que d = 512
+```
+
 ### Tests
 
 ```catala
@@ -86,4 +105,17 @@ champ d'application TestAucunCompte:
   }
   assertion r.soldes_débiteurs = 0€
   assertion r.soldes_créditeurs = 0€
+
+#[test]
+déclaration champ d'application TestCompteBancaire:
+  résultat banque contenu CompteBancaire
+  résultat autre contenu CompteBancaire
+
+champ d'application TestCompteBancaire:
+  définition banque égal à résultat de CompteBancaire avec {
+    -- débuts_du_numéro: [5120; 512; 51] }
+  définition autre égal à résultat de CompteBancaire avec {
+    -- débuts_du_numéro: [517; 51] }
+  assertion banque.subdivision_de_512
+  assertion non autre.subdivision_de_512
 ```

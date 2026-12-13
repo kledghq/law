@@ -13,4 +13,4 @@
 - [Article 1214-46](article_1214_46.catala_fr): in Catala, module Pcg_1214_46
 - [Article 1214-47](article_1214_47.md)
 - [Article 1214-48](article_1214_48.md)
-- [Article 1214-49](article_1214_49.md)
+- [Article 1214-49](article_1214_49.catala_fr): in Catala, module Pcg_1214_49

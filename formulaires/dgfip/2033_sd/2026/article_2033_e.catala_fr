@@ -41,6 +41,53 @@ déclaration champ d'application ValeurAjoutée:
   résultat ligne_137 contenu argent
   résultat report_cadre_c contenu argent
   résultat dépôt_1330_cvae contenu booléen
+
+# Les cases du tableau auxquelles la notice rattache des comptes.
+déclaration énumération CaseDeLaValeurAjoutée:
+  -- Case108
+  -- Case118
+  -- Case119
+  -- Case115
+  -- Case143
+  -- Case113
+  -- Case111
+  -- Case153
+  -- Case121
+  -- Case145
+  -- Case125
+  -- Case310
+  -- Case133
+  -- Case148
+  -- Case135
+  -- Case150
+
+déclaration énumération SoldeRetenu:
+  -- TousSoldes
+  -- SoldeDébiteur
+  -- SoldeCréditeur
+
+# Un rattachement de la notice : la case, les comptes qu'elle cite, le sens
+# du solde, et si la notice y met une condition que le numéro du compte ne
+# dit pas (activité normale et courante, location de plus de six mois...).
+déclaration structure Rattachement:
+  donnée case_du_tableau contenu CaseDeLaValeurAjoutée
+  donnée comptes contenu liste de entier
+  donnée solde contenu SoldeRetenu
+  donnée sous_condition contenu booléen
+
+déclaration structure CaseDuCompte:
+  donnée case_du_tableau contenu CaseDeLaValeurAjoutée
+  donnée sous_condition contenu booléen
+
+déclaration champ d'application CasesDuCompte:
+  # Les nombres formés par les premiers chiffres du numéro, du premier
+  # chiffre au numéro entier (706 : [7; 70; 706]).
+  entrée débuts_du_numéro contenu liste de entier
+  # Le solde est débiteur (faux : créditeur) ; pour les comptes 603 et 713,
+  # le solde des deux comptes ensemble, comme le dit la notice.
+  entrée solde_débiteur contenu booléen
+  interne rattachements contenu liste de Rattachement
+  résultat cases contenu liste de CaseDuCompte
 ```
 
 ```catala
@@ -67,6 +114,63 @@ champ d'application ValeurAjoutée:
   # 152.500 € [...] sont assujetties à la CVAE et soumises à l'obligation de
   # dépôt du formulaire n° 1330-CVAE-SD. »
   définition dépôt_1330_cvae égal à ligne_106 > 152 500 €
+```
+
+
+```catala
+champ d'application CasesDuCompte:
+  # Les comptes que la notice cite pour chaque case. Une case que la notice
+  # ne rattache à aucun compte n'y figure pas.
+  définition rattachements égal à [
+    # « comptes 701 à 709 du plan comptable général ».
+    Rattachement { -- case_du_tableau: Case108 -- comptes: [701; 702; 703; 704; 705; 706; 707; 708; 709] -- solde: TousSoldes -- sous_condition: faux };
+    # « Le compte 751 [...] déjà été comptabilisé dans le calcul du chiffre d'affaires à la ligne 118 ».
+    Rattachement { -- case_du_tableau: Case118 -- comptes: [751] -- solde: TousSoldes -- sous_condition: faux };
+    # « la différence positive entre le montant du compte 775 [...] et celui du compte 675 », et le reclassement « dans les comptes 657 et 757 [...] lorsque l'opération est courante ».
+    Rattachement { -- case_du_tableau: Case119 -- comptes: [775; 757] -- solde: TousSoldes -- sous_condition: vrai };
+    # « comptes 752 à 758 du PCG, à l'exception du compte 755 ».
+    Rattachement { -- case_du_tableau: Case115 -- comptes: [752; 753; 754; 756; 758] -- solde: TousSoldes -- sous_condition: faux };
+    # « au compte 757 les plus-values de cession [...] qui ne se rapportent pas à une activité normale et courante ».
+    Rattachement { -- case_du_tableau: Case115 -- comptes: [757] -- solde: TousSoldes -- sous_condition: vrai };
+    # « comptes 721 [...] et 722 », à hauteur des seules charges déductibles.
+    Rattachement { -- case_du_tableau: Case143 -- comptes: [721; 722] -- solde: TousSoldes -- sous_condition: vrai };
+    # « au compte 74 du PCG ».
+    Rattachement { -- case_du_tableau: Case113 -- comptes: [74] -- solde: TousSoldes -- sous_condition: faux };
+    # « par exemple, le compte 7715 Subventions d'équilibre » « dès lors qu'elles permettent [...] de compenser ».
+    Rattachement { -- case_du_tableau: Case113 -- comptes: [7715] -- solde: TousSoldes -- sous_condition: vrai };
+    # « solde créditeur [...] des comptes 603 et 713 ».
+    Rattachement { -- case_du_tableau: Case111 -- comptes: [603; 713] -- solde: SoldeCréditeur -- sous_condition: faux };
+    # « même si elles sont comptabilisées en produit exceptionnel au compte 7714 ».
+    Rattachement { -- case_du_tableau: Case153 -- comptes: [7714] -- solde: TousSoldes -- sous_condition: vrai };
+    # « comptes 601 à 609 du PCG, à l'exception du compte 603 ».
+    Rattachement { -- case_du_tableau: Case121 -- comptes: [601; 602; 604; 605; 606; 607; 608; 609] -- solde: TousSoldes -- sous_condition: faux };
+    # « solde débiteur [...] des comptes 603 713 ».
+    Rattachement { -- case_du_tableau: Case145 -- comptes: [603; 713] -- solde: SoldeDébiteur -- sous_condition: faux };
+    # « comptes 611 et 613 à 629 du PCG ».
+    Rattachement { -- case_du_tableau: Case125 -- comptes: [611; 614; 615; 616; 617; 618; 619; 621; 622; 623; 624; 625; 626; 627; 628; 629] -- solde: TousSoldes -- sous_condition: faux };
+    # « 613 Locations », sauf les loyers que la ligne des loyers et redevances exclut.
+    Rattachement { -- case_du_tableau: Case125 -- comptes: [613] -- solde: TousSoldes -- sous_condition: vrai };
+    # « comptes 612 et 613 » (la notice numérote la ligne 146, le formulaire 310), sauf les biens pris en location pour plus de six mois, en crédit-bail ou en location-gérance.
+    Rattachement { -- case_du_tableau: Case310 -- comptes: [612; 613] -- solde: TousSoldes -- sous_condition: vrai };
+    # « comptes 631 à 638 » « en principe, pas déductibles ».
+    Rattachement { -- case_du_tableau: Case133 -- comptes: [631; 632; 633; 634; 635; 636; 637; 638] -- solde: TousSoldes -- sous_condition: vrai };
+    # « comptes 651 à 658 du PCG », « à l'exception [...] du compte 655 ».
+    Rattachement { -- case_du_tableau: Case148 -- comptes: [651; 652; 653; 654; 656; 657; 658] -- solde: TousSoldes -- sous_condition: faux };
+    # « au compte 681 », pour les seuls biens donnés en location de plus de six mois, en crédit-bail ou en location-gérance.
+    Rattachement { -- case_du_tableau: Case135 -- comptes: [681] -- solde: TousSoldes -- sous_condition: vrai };
+    # « la différence positive entre le montant du compte 675 et celui du compte 775 », cession par cession.
+    Rattachement { -- case_du_tableau: Case150 -- comptes: [675] -- solde: TousSoldes -- sous_condition: vrai }
+  ]
+
+  définition cases égal à
+    transforme chaque r parmi
+      (liste de r parmi rattachements tel que
+        (existe n parmi r.comptes tel que débuts_du_numéro contient n)
+        et (selon r.solde sous forme
+            -- TousSoldes: vrai
+            -- SoldeDébiteur: solde_débiteur
+            -- SoldeCréditeur: non solde_débiteur))
+    en CaseDuCompte { -- case_du_tableau: r.case_du_tableau -- sous_condition: r.sous_condition }
 ```
 
 ### Formulaire
@@ -800,4 +904,81 @@ champ d'application TestValeurAjoutéeNégativeGrandsMontants:
   assertion r.ligne_137 = -5 000 000 €
   assertion r.report_cadre_c = 0 €
   assertion r.dépôt_1330_cvae
+
+#[test]
+déclaration champ d'application CasesDuCompteTestVentes:
+  résultat r contenu CasesDuCompte
+
+champ d'application CasesDuCompteTestVentes:
+  définition r égal à résultat de CasesDuCompte avec {
+    -- débuts_du_numéro: [7; 70; 707]
+    -- solde_débiteur: vrai
+  }
+  assertion r.cases = [
+    CaseDuCompte { -- case_du_tableau: Case108 -- sous_condition: faux }
+  ]
+
+#[test]
+déclaration champ d'application CasesDuCompteTestPlusValueDeCession:
+  résultat r contenu CasesDuCompte
+
+champ d'application CasesDuCompteTestPlusValueDeCession:
+  définition r égal à résultat de CasesDuCompte avec {
+    -- débuts_du_numéro: [7; 75; 757]
+    -- solde_débiteur: faux
+  }
+  assertion r.cases = [
+    CaseDuCompte { -- case_du_tableau: Case119 -- sous_condition: vrai };
+    CaseDuCompte { -- case_du_tableau: Case115 -- sous_condition: vrai }
+  ]
+
+#[test]
+déclaration champ d'application CasesDuCompteTestCréditBail:
+  résultat r contenu CasesDuCompte
+
+champ d'application CasesDuCompteTestCréditBail:
+  définition r égal à résultat de CasesDuCompte avec {
+    -- débuts_du_numéro: [6; 61; 612; 6122]
+    -- solde_débiteur: vrai
+  }
+  assertion r.cases = [
+    CaseDuCompte { -- case_du_tableau: Case310 -- sous_condition: vrai }
+  ]
+
+#[test]
+déclaration champ d'application CasesDuCompteTestAchats:
+  résultat r contenu CasesDuCompte
+
+champ d'application CasesDuCompteTestAchats:
+  définition r égal à résultat de CasesDuCompte avec {
+    -- débuts_du_numéro: [6; 60; 607]
+    -- solde_débiteur: vrai
+  }
+  assertion r.cases = [
+    CaseDuCompte { -- case_du_tableau: Case121 -- sous_condition: faux }
+  ]
+
+#[test]
+déclaration champ d'application CasesDuCompteTestImpôts:
+  résultat r contenu CasesDuCompte
+
+champ d'application CasesDuCompteTestImpôts:
+  définition r égal à résultat de CasesDuCompte avec {
+    -- débuts_du_numéro: [6; 63; 635]
+    -- solde_débiteur: vrai
+  }
+  assertion r.cases = [
+    CaseDuCompte { -- case_du_tableau: Case133 -- sous_condition: vrai }
+  ]
+
+#[test]
+déclaration champ d'application CasesDuCompteTestQuotePart:
+  résultat r contenu CasesDuCompte
+
+champ d'application CasesDuCompteTestQuotePart:
+  définition r égal à résultat de CasesDuCompte avec {
+    -- débuts_du_numéro: [6; 65; 655]
+    -- solde_débiteur: vrai
+  }
+  assertion r.cases = []
 ```

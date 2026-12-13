@@ -22,15 +22,20 @@ non ouvré ne sont pas dans cet article. Le cas d'une année sans exercice clos
 n'est pas écrit.
 
 La date d'appréciation est la date de clôture de l'exercice. Rédactions
-tenues : du 1er janvier 2009, du 20 juin 2015 et du 8 avril 2017, qui
-fixent les mêmes jours. Celle de 2009 dit « jusqu'à une date fixée par décret
+tenues : du 30 décembre 1983 et du 31 mars 1999, qui ne connaissent que les
+trois mois de la clôture, y compris pour un exercice clos le 31 décembre (la
+date du 30 avril, puis du 1er avril, ne vise que l'année sans exercice clos) ;
+du 1er janvier 2009, du 20 juin 2015 et du 8 avril 2017, qui fixent les
+mêmes jours entre elles. Celle de 2009 dit « jusqu'à une date fixée par décret
 et au plus tard le deuxième jour ouvré suivant le 1er mai » : la date limite
 donnée est ce jour au plus tard, la date du décret (antérieure) n'étant pas
-dans l'article. Avant le 1er janvier 2009, pas de règle.
+dans l'article. Avant le 30 décembre 1983, pas de règle.
 
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Cgi223_1983_12_30
+  -- Cgi223_1999_03_31
   -- Cgi223_2009_01_01
   -- Cgi223_2015_06_20
   -- Cgi223_2017_04_08
@@ -54,8 +59,18 @@ champ d'application TexteApplicable:
   étiquette avant_kledg
   définition texte égal à AucunTexte
 
-  étiquette version_1
+  étiquette version_1983
   exception avant_kledg
+  définition texte sous condition date_appréciation >= |1983-12-30|
+  conséquence égal à Cgi223_1983_12_30
+
+  étiquette version_1999
+  exception version_1983
+  définition texte sous condition date_appréciation >= |1999-03-31|
+  conséquence égal à Cgi223_1999_03_31
+
+  étiquette version_1
+  exception version_1999
   définition texte sous condition date_appréciation >= |2009-01-01|
   conséquence égal à Cgi223_2009_01_01
 
@@ -69,6 +84,51 @@ champ d'application TexteApplicable:
   définition texte sous condition date_appréciation >= |2017-04-08|
   conséquence égal à Cgi223_2017_04_08
 ```
+
+### Version du 1983-12-30 au 1999-03-31 | LEGIARTI000006308741
+
+1. Les personnes morales et associations passibles de l'impôt sur les sociétés
+sont tenues de souscrire les déclarations prévues pour l'assiette de l'impôt
+sur le revenu en ce qui concerne les bénéfices industriels et commerciaux
+(régime de l'imposition d'après le bénéfice réel ou d'après le régime
+simplifié (1).
+
+Toutefois, la déclaration du bénéfice ou du déficit est faite dans les trois
+mois de la clôture de l'exercice ou, si aucun exercice n'est clos au cours
+d'une année, avant le 1er avril de l'année suivante.
+
+(Le code est sous la rédaction de 1999 : la date limite d'un exercice clos
+est la même.)
+
+[...]
+
+### Version du 1999-03-31 au 2009-01-01 | LEGIARTI000006308742
+
+1. Les personnes morales et associations passibles de l'impôt sur les sociétés
+sont tenues de souscrire les déclarations prévues pour l'assiette de l'impôt
+sur le revenu en ce qui concerne les bénéfices industriels et commerciaux
+(régime de l'imposition d'après le bénéfice réel ou d'après le régime
+simplifié (1)).
+
+Toutefois, la déclaration du bénéfice ou du déficit est faite dans les trois
+mois de la clôture de l'exercice ou, si aucun exercice n'est clos au cours
+d'une année, au plus tard le 30 avril de l'année suivante.
+
+```catala
+champ d'application DélaiDéclaration:
+  # Rédactions de 1983 et de 1999 : « dans les trois mois de la clôture de
+  # l'exercice », sans autre jour pour un exercice clos le 31 décembre.
+  exception
+  définition date_limite sous condition
+    texte sous forme Cgi223_1983_12_30 ou texte sous forme Cgi223_1999_03_31
+  conséquence égal à
+    soit trois_mois égal à Date.ajout_arrondi_inférieur de date_appréciation, 3 mois dans
+    si date_appréciation = Date.dernier_jour_du_mois de date_appréciation
+    alors Date.dernier_jour_du_mois de trois_mois
+    sinon trois_mois
+```
+
+[...]
 
 ### Version du 2009-01-01 au 2015-06-20 | LEGIARTI000020052274
 
@@ -146,6 +206,8 @@ champ d'application DélaiDéclaration:
   exception
   définition date_limite sous condition
     non (texte sous forme AucunTexte) et
+    non (texte sous forme Cgi223_1983_12_30) et
+    non (texte sous forme Cgi223_1999_03_31) et
     Date.accès_mois de date_appréciation = 12 et
     Date.accès_jour de date_appréciation = 31
   conséquence égal à
@@ -199,8 +261,56 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2008-12-31| }).texte
+      { -- date_appréciation: |1983-12-29| }).texte
   assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestAnnéeCivile2008:
+  résultat d contenu date
+  résultat t contenu Texte
+
+champ d'application TestAnnéeCivile2008:
+  # Rédaction de 1999 : trois mois, même pour un exercice clos le 31
+  # décembre.
+  définition d égal à (résultat de DélaiDéclaration avec
+    { -- date_appréciation: |2008-12-31| }).date_limite
+  définition t égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2008-12-31| }).texte
+  assertion d = |2009-03-31|
+  assertion t sous forme Cgi223_1999_03_31
+
+#[test]
+déclaration champ d'application TestBornes1999:
+  résultat avant contenu Texte
+  résultat après contenu Texte
+  résultat d contenu date
+
+champ d'application TestBornes1999:
+  définition avant égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |1999-03-30| }).texte
+  définition après égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |1999-03-31| }).texte
+  assertion avant sous forme Cgi223_1983_12_30
+  assertion après sous forme Cgi223_1999_03_31
+  # Clos le 30 novembre 1998 : 28 février 1999.
+  définition d égal à (résultat de DélaiDéclaration avec
+    { -- date_appréciation: |1998-11-30| }).date_limite
+  assertion d = |1999-02-28|
+
+#[test]
+déclaration champ d'application TestBornes2009:
+  résultat avant contenu date
+  résultat après contenu date
+
+champ d'application TestBornes2009:
+  # Clos le 31 décembre 2008 (rédaction de 1999) : 31 mars ; clos le 1er
+  # janvier 2009, trois mois : 1er avril 2009.
+  définition avant égal à (résultat de DélaiDéclaration avec
+    { -- date_appréciation: |2008-12-31| }).date_limite
+  définition après égal à (résultat de DélaiDéclaration avec
+    { -- date_appréciation: |2009-01-01| }).date_limite
+  assertion avant = |2009-03-31|
+  assertion après = |2009-04-01|
 
 #[test]
 déclaration champ d'application TestAnnéeCivile2014:

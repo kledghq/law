@@ -52,6 +52,17 @@ la déduction de l'article 39 decies F (990) vaut pour les biens acquis
 jusqu'au 31 décembre 2022 (2026 ajoute la période du 1er janvier 2024 au 31
 décembre 2026).
 
+Le champ LigneDuRetraitement dit où le tableau et sa notice placent un
+retraitement extra-comptable courant : l'impôt sur les sociétés et la taxe
+sur les véhicules des sociétés ligne 324 (notice : « Notamment: taxe sur les
+véhicules de tourisme soumise à l'impôt sur les sociétés, impôt sur les
+sociétés »), les amortissements excédentaires (art. 39-4) ligne 318, les
+avantages personnels non déductibles ligne 316, les intérêts excédentaires
+des comptes courants d'associés ligne 330 dont 247, la créance de report en
+arrière ligne 350 dont 346. Les amendes et pénalités n'ont pas de ligne au
+tableau ni dans la notice : lecture retenue, ligne 330 « Divers à
+réintégrer ».
+
 ```catala-metadata
 déclaration champ d'application RésultatComptable:
   # Cases 210, 214, 218, 222, 224, 226 et 230.
@@ -98,6 +109,42 @@ déclaration champ d'application RésultatFiscal:
   résultat ligne_360 contenu argent
   résultat ligne_370 contenu argent
   résultat ligne_372 contenu argent
+
+déclaration énumération Retraitement:
+  # Impôt sur les sociétés comptabilisé en charge.
+  -- ImpôtSurLesSociétés
+  # Taxe sur les véhicules des sociétés (entreprises à l'IS).
+  -- TaxeSurLesVéhiculesDesSociétés
+  # Amortissements excédentaires (art. 39-4 du CGI) et autres amortissements
+  # non déductibles.
+  -- AmortissementsExcédentaires
+  # Rémunérations et avantages personnels non déductibles.
+  -- AvantagesPersonnelsNonDéductibles
+  -- AmendesEtPénalités
+  # Intérêts excédentaires des comptes courants d'associés (art. 39-1-3° et
+  # 212 bis du CGI).
+  -- IntérêtsExcédentairesDesComptesCourants
+  # Créance de report en arrière du déficit (art. 220 quinquies), à déduire.
+  -- CréanceDeReportEnArrière
+
+déclaration énumération LigneDuTableau:
+  -- Ligne316
+  -- Ligne318
+  -- Ligne324
+  -- Ligne330
+  -- Ligne350
+
+déclaration énumération LigneDont:
+  -- Ligne247
+  -- Ligne346
+
+déclaration champ d'application LigneDuRetraitement:
+  entrée retraitement contenu Retraitement
+  résultat ligne contenu LigneDuTableau
+  # La case « dont » où le montant se reporte aussi.
+  résultat dont contenu optionnel de LigneDont
+  # Une réintégration (faux : une déduction).
+  résultat réintégration contenu booléen
 ```
 
 ```catala
@@ -1008,6 +1055,32 @@ montant de déficit porté en 360 correspond à celui déterminé après une
 éventuelle application des mesures de plafonnement d'imputation exposées
 supra.
 
+```catala
+champ d'application LigneDuRetraitement:
+  # « Rémunérations et avantages personnels non déductibles | 316 » ;
+  # « Amortissements excédentaires (art. 39-4 du CGI) et autres amortissements
+  # non déductibles | 318 » ; « Impôts et taxes non déductibles | 324 » ;
+  # « Divers* dont intérêts excédentaires des cptes-cts d'associés | 247 |
+  # 330 » ; « Créance due au titre du report en arrière du déficit | 346 |
+  # 350 ».
+  définition ligne égal à
+    selon retraitement sous forme
+    -- ImpôtSurLesSociétés: Ligne324
+    -- TaxeSurLesVéhiculesDesSociétés: Ligne324
+    -- AmortissementsExcédentaires: Ligne318
+    -- AvantagesPersonnelsNonDéductibles: Ligne316
+    -- AmendesEtPénalités: Ligne330
+    -- IntérêtsExcédentairesDesComptesCourants: Ligne330
+    -- CréanceDeReportEnArrière: Ligne350
+  définition dont égal à
+    selon retraitement sous forme
+    -- IntérêtsExcédentairesDesComptesCourants: Présent contenu Ligne247
+    -- CréanceDeReportEnArrière: Présent contenu Ligne346
+    -- n'importe quel: Absent
+  définition réintégration égal à
+    non (retraitement sous forme CréanceDeReportEnArrière)
+```
+
 ### Tests
 
 ```catala
@@ -1129,4 +1202,26 @@ champ d'application TestReportEnArrièreUnMillion:
   }
   assertion r.ligne_356 = 1 000 000 €
   assertion r.ligne_372 = 2 000 000 €
+
+#[test]
+déclaration champ d'application TestLignesDesRetraitements:
+  résultat is contenu LigneDuRetraitement
+  résultat interets contenu LigneDuRetraitement
+  résultat creance contenu LigneDuRetraitement
+
+champ d'application TestLignesDesRetraitements:
+  définition is égal à résultat de LigneDuRetraitement avec {
+    -- retraitement: ImpôtSurLesSociétés }
+  définition interets égal à résultat de LigneDuRetraitement avec {
+    -- retraitement: IntérêtsExcédentairesDesComptesCourants }
+  définition creance égal à résultat de LigneDuRetraitement avec {
+    -- retraitement: CréanceDeReportEnArrière }
+  assertion is.ligne sous forme Ligne324
+  assertion is.dont = Absent
+  assertion is.réintégration
+  assertion interets.ligne sous forme Ligne330
+  assertion interets.dont = Présent contenu Ligne247
+  assertion creance.ligne sous forme Ligne350
+  assertion creance.dont = Présent contenu Ligne346
+  assertion non creance.réintégration
 ```

@@ -7,7 +7,7 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 **Résultat de l'exercice et son affectation.** PCG, article 1211-12, dans la
 consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
-tient. Trois champs :
+tient. Quatre champs :
 
 - Résultat : le solde des comptes de charges et de produits porté au compte
   12, bénéfice (solde créditeur) ou perte (solde débiteur), et la
@@ -26,6 +26,13 @@ tient. Trois champs :
 
 Lectures retenues : un résultat nul n'est ni bénéfice ni perte et ne va ni
 au 120 ni au 129 ; un reliquat nul est un report bénéficiaire.
+
+- RésultatEnInstance : la part du solde du compte 12 qui n'est pas le résultat
+  de l'exercice (produits moins charges) est un résultat antérieur que la
+  décision d'affectation n'a pas encore soldé (lecture : le compte 12
+  « enregistre pour solde les comptes de charges et les comptes de produits
+  de l'exercice » et « est soldé après décision d'affectation du
+  résultat »). Soldes en crédit positifs.
 
 ```catala-metadata
 déclaration énumération FormeDeLEntité:
@@ -66,6 +73,15 @@ déclaration champ d'application SoldeDuRésultat:
   résultat compte_des_acomptes_sur_dividendes contenu entier
   résultat contrepartie_des_acomptes contenu entier
   résultat compte_du_résultat_en_instance contenu entier
+
+déclaration champ d'application RésultatEnInstance:
+  # Solde du compte 12 (et de ses subdivisions), créditeur positif.
+  entrée solde_du_compte_12 contenu argent
+  entrée total_des_produits contenu argent
+  entrée total_des_charges contenu argent
+  résultat résultat_de_l_exercice contenu argent
+  # Résultat antérieur en attente d'affectation, bénéfice positif.
+  résultat résultat_antérieur_en_instance contenu argent
 ```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 154
@@ -154,6 +170,17 @@ champ d'application SoldeDuRésultat:
   définition compte_des_acomptes_sur_dividendes égal à 1209
   définition contrepartie_des_acomptes égal à 457
   définition compte_du_résultat_en_instance égal à 88
+```
+
+```catala
+champ d'application RésultatEnInstance:
+  # « enregistre pour solde les comptes de charges et les comptes de
+  # produits de l'exercice ».
+  définition résultat_de_l_exercice égal à total_des_produits - total_des_charges
+  # « Le compte 12 est soldé après décision d'affectation du résultat » :
+  # tant qu'il ne l'est pas, le résultat antérieur y demeure.
+  définition résultat_antérieur_en_instance égal à
+    solde_du_compte_12 - résultat_de_l_exercice
 ```
 
 ### Tests
@@ -301,4 +328,19 @@ champ d'application TestReportNul:
     -- comptes_110_et_119_ouverts: vrai
   }
   assertion r.compte = 110
+
+#[test]
+déclaration champ d'application TestRésultatEnInstance:
+  résultat r contenu RésultatEnInstance
+
+champ d'application TestRésultatEnInstance:
+  # Montants au-delà de 2^31 centimes : bénéfice antérieur de 30 M€ non
+  # affecté, perte de l'exercice de 5 M€.
+  définition r égal à résultat de RésultatEnInstance avec {
+    -- solde_du_compte_12: 25 000 000 €
+    -- total_des_produits: 40 000 000 €
+    -- total_des_charges: 45 000 000 €
+  }
+  assertion r.résultat_de_l_exercice = -5 000 000 €
+  assertion r.résultat_antérieur_en_instance = 30 000 000 €
 ```
