@@ -49,6 +49,9 @@ déclaration champ d'application Acompte:
   résultat bénéfice_douze_mois contenu argent
   résultat impôt_référence contenu argent
   résultat dispensé contenu booléen
+  # 3 : le montant que l'impôt de référence ne doit pas excéder (0 sans
+  # texte).
+  résultat seuil_de_dispense contenu argent
   résultat acompte contenu argent
 
 déclaration champ d'application ExerciceDeRéférence:
@@ -172,8 +175,10 @@ montant de l'impôt de référence mentionné aux alinéas précédents n'excèd
 
 ```catala
 champ d'application Acompte:
+  définition seuil_de_dispense égal à
+    si texte sous forme Cgian3359_2007_01_01 alors 3 000 € sinon 0 €
   définition dispensé sous condition texte sous forme Cgian3359_2007_01_01
-  conséquence égal à impôt_référence <= 3 000 €
+  conséquence égal à impôt_référence <= seuil_de_dispense
 ```
 
 ### Tests
@@ -220,6 +225,7 @@ champ d'application TestDispense:
     -- taux_réduit: vrai
   }
   assertion r.impôt_référence = 3 000 €
+  assertion r.seuil_de_dispense = 3 000 €
   assertion r.dispensé = vrai
   assertion r.acompte = 0 €
 
