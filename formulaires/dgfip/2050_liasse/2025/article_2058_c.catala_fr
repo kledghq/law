@@ -32,6 +32,12 @@ positif), ni la notice qui en donne la formule. Le montant brut des salaires
 écrit « DSN de 2019 » (2026 : « de 2026 »). Aucune de ces cases n'entre dans
 les totaux calculés ici.
 
+Le champ MontantsDeTva arrondit à l'euro la TVA collectée (YY) et la TVA
+déductible comptabilisée au cours de l'exercice au titre des biens et
+services ne constituant pas des immobilisations (YZ) ; quels comptes
+(4457, 44566 de l'article 1214-44 du PCG) les donnent est laissé à
+l'appelant.
+
 ```catala-metadata
 déclaration champ d'application AffectationDuRésultat:
   # Origines : cases ØC, ØD et ØE.
@@ -51,6 +57,13 @@ déclaration champ d'application DétailDesPostes:
   interne arrondi_de contenu argent dépend de montant contenu argent
   résultat ligne_zj contenu argent
   résultat ligne_yx contenu argent
+
+déclaration champ d'application MontantsDeTva:
+  entrée tva_collectée contenu argent
+  entrée tva_déductible_biens_et_services contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_yy contenu argent
+  résultat ligne_yz contenu argent
 ```
 
 ```catala
@@ -279,6 +292,17 @@ avances, créances non réclamées, etc...
 Le taux d'intérêt comprend, le cas échéant, le taux d'indexation et le taux de
 rémunération proprement dit.
 
+```catala
+champ d'application MontantsDeTva:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+  # « Montant de la TVA collectée | YY » ; « Montant de la TVA déductible
+  # comptabilisée au cours de l'exercice au titre des biens et services ne
+  # constituant pas des immobilisations | YZ ».
+  définition ligne_yy égal à arrondi_de de tva_collectée
+  définition ligne_yz égal à arrondi_de de tva_déductible_biens_et_services
+```
+
 ### Tests
 
 ```catala
@@ -322,4 +346,16 @@ champ d'application TestDétail:
   }
   assertion r.ligne_zj = 24 001 €
   assertion r.ligne_yx = 2 000 €
+
+#[test]
+déclaration champ d'application TestMontantsDeTva:
+  résultat r contenu MontantsDeTva
+
+champ d'application TestMontantsDeTva:
+  définition r égal à résultat de MontantsDeTva avec {
+    -- tva_collectée: 25 000 000,50 €
+    -- tva_déductible_biens_et_services: 1 234,49 €
+  }
+  assertion r.ligne_yy = 25 000 001 €
+  assertion r.ligne_yz = 1 234 €
 ```
