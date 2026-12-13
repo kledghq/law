@@ -73,6 +73,9 @@ déclaration champ d'application AssietteContribution:
   entrée plafond_abattement contenu argent
   interne texte contenu Texte
   résultat abattement_applicable contenu booléen
+  # Taux de l'abattement (III, « 26 % »), donné en résultat pour que l'API
+  # l'expose.
+  résultat taux_abattement contenu décimal
   résultat abattement contenu argent
   résultat assiette contenu argent
 ```
@@ -289,6 +292,8 @@ champ d'application AssietteContribution:
      ou texte sous forme Securitesocialel1363_2025_02_28)
     et date_appréciation >= |2025-01-01|
 
+  définition taux_abattement égal à
+    si abattement_applicable alors 26 % sinon 0,0
   définition abattement égal à 0 €
 
   # III : 26 %, ni inférieur au plancher ni supérieur au plafond.
@@ -296,9 +301,10 @@ champ d'application AssietteContribution:
   définition abattement sous condition
     abattement_applicable et montant > 0 €
   conséquence égal à
-    si montant * 0,26 < plancher alors plancher
-    sinon si montant * 0,26 > plafond_abattement alors plafond_abattement
-    sinon montant * 0,26
+    si montant * taux_abattement < plancher alors plancher
+    sinon si montant * taux_abattement > plafond_abattement
+    alors plafond_abattement
+    sinon montant * taux_abattement
 
   définition assiette égal à
     si abattement_applicable et montant - abattement < 0 € alors 0 €
@@ -467,4 +473,21 @@ champ d'application TestParamètres:
     -- comptes_courants: 0 €
   }
   assertion r.fraction_seuil = 10 %
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTauxAbattement:
+  résultat r2025 contenu AssietteContribution
+  résultat r2024 contenu AssietteContribution
+
+champ d'application TestTauxAbattement:
+  définition r2025 égal à résultat de AssietteContribution avec {
+    -- date_appréciation: |2025-01-01| -- montant: 0 € -- plancher: 0 €
+    -- plafond_abattement: 0 € }
+  définition r2024 égal à résultat de AssietteContribution avec {
+    -- date_appréciation: |2024-12-31| -- montant: 0 € -- plancher: 0 €
+    -- plafond_abattement: 0 € }
+  assertion r2025.taux_abattement = 26 %
+  assertion r2024.taux_abattement = 0,0
 ```

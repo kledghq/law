@@ -53,6 +53,12 @@ déclaration champ d'application CotisationMaladie:
   interne réforme_applicable contenu booléen
   résultat taux_base contenu décimal
   résultat taux_au_delà contenu décimal
+  # Nombre de plafonds au-delà duquel le taux de 6,5 % s'applique (II :
+  # cinq ; rédaction de 2024 : trois) et part du plafond de l'assiette
+  # minimale (40 %, 0 dans la rédaction de 2024), donnés en résultat pour
+  # que l'API les expose.
+  résultat nombre_de_plafonds contenu décimal
+  résultat fraction_assiette_minimale contenu décimal
   résultat seuil contenu argent
   résultat assiette_minimale contenu argent
   résultat assiette_retenue contenu argent
@@ -171,19 +177,22 @@ champ d'application CotisationMaladie:
     si texte sous forme AucunTexte alors 0,0 sinon 0,065
 
   # II des rédactions de 2018 à 2022 : cinq fois le plafond.
-  définition seuil égal à plafond * 5,0
+  définition nombre_de_plafonds égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 5,0
   # Rédaction de 2024 : trois fois le plafond.
   exception
-  définition seuil sous condition réforme_applicable
-  conséquence égal à plafond * 3,0
+  définition nombre_de_plafonds sous condition réforme_applicable
+  conséquence égal à 3,0
+  définition seuil égal à plafond * nombre_de_plafonds
 
   # I des rédactions de 2018 à 2022 : assiette d'au moins 40 % du plafond.
-  définition assiette_minimale égal à
-    si texte sous forme AucunTexte alors 0 € sinon plafond * 0,4
+  définition fraction_assiette_minimale égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 0,4
   # Rédaction de 2024 : pas d'assiette minimale.
   exception
-  définition assiette_minimale sous condition réforme_applicable
-  conséquence égal à 0 €
+  définition fraction_assiette_minimale sous condition réforme_applicable
+  conséquence égal à 0,0
+  définition assiette_minimale égal à plafond * fraction_assiette_minimale
 
   définition assiette_retenue égal à
     si assiette < assiette_minimale alors assiette_minimale sinon assiette
@@ -283,4 +292,29 @@ champ d'application TestAuDelàDe2Puissance31:
     -- taux_sous_le_seuil: 0,085
   }
   assertion r.cotisation = 1 952 883,60 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r2026 contenu CotisationMaladie
+  résultat r2024 contenu CotisationMaladie
+  résultat avant contenu CotisationMaladie
+
+champ d'application TestParamètres:
+  définition r2026 égal à résultat de CotisationMaladie avec {
+    -- date_appréciation: |2025-01-01| -- assiette: 0 € -- plafond: 0 €
+    -- taux_sous_le_seuil: 0,0 }
+  définition r2024 égal à résultat de CotisationMaladie avec {
+    -- date_appréciation: |2024-12-31| -- assiette: 0 € -- plafond: 0 €
+    -- taux_sous_le_seuil: 0,0 }
+  définition avant égal à résultat de CotisationMaladie avec {
+    -- date_appréciation: |2017-12-31| -- assiette: 0 € -- plafond: 0 €
+    -- taux_sous_le_seuil: 0,0 }
+  assertion r2026.taux_base = 0,085 et r2026.taux_au_delà = 0,065
+  assertion r2026.nombre_de_plafonds = 3,0
+  assertion r2026.fraction_assiette_minimale = 0,0
+  assertion r2024.taux_base = 0,072 et r2024.nombre_de_plafonds = 5,0
+  assertion r2024.fraction_assiette_minimale = 0,4
+  assertion avant.nombre_de_plafonds = 0,0 et avant.taux_base = 0,0
 ```

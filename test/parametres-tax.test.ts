@@ -13,6 +13,7 @@ import { incomeTaxChargeAccounts, payAccount } from '../src/api/pcg-comptes.js'
 import { cfePaymentDeadlines, paymentDeadline } from '../src/api/impots-locaux.js'
 import { payrollTaxPaymentRules } from '../src/api/derniers.js'
 import { payrollTaxAssociationAbatementAmount, payrollTaxVatGroupShare } from '../src/api/paie-autres.js'
+import { selfEmployedContributionRules } from '../src/api/paie-dirigeants.js'
 import { csgReductionRules } from '../src/api/paie-cotisations.js'
 import { dividendFlatTaxRate } from '../src/api/paie-dirigeants.js'
 import { dividendCostShareRates, groupDividendDeductionRate, groupRules, nonProfessionalAssetsTaxRules, patronageReductionRules, vehicleDepreciationCaps } from '../src/api/is-resultat.js'
@@ -198,5 +199,21 @@ describe('payment deadlines', () => {
     expect(on(cfePaymentDeadlines({ year: 2024, rollIssuedOn: '2024-10-31' })).balanceDueOn).toBe('2024-12-16')
     expect(on(cfePaymentDeadlines({ year: 2026, rollIssuedOn: '2026-07-01' })).balanceDueOn).toBe('2026-09-14')
     expect(cfePaymentDeadlines({ year: 2010, rollIssuedOn: '2010-10-31' }).applicable).toBe(false)
+  })
+})
+
+describe('self-employed figures', () => {
+  it('selfEmployedContributionRules: 2025 reform of the health rate and the single base', () => {
+    expect(on(selfEmployedContributionRules({ asOf: '2025-01-01' }))).toMatchObject({
+      health: { baseRatePercent: 8.5, rateAboveThresholdPercent: 6.5, thresholdCeilings: 3, minimumBaseCeilingPercent: 0 },
+      csgAbatement: { ratePercent: 26, floorCeilingPercent: 1.76, capCeilingPercent: 130 },
+      training: { otherPercent: 0.25, collaboratingSpousePercent: 0.34, craftPercent: 0.29 },
+    })
+    expect(on(selfEmployedContributionRules({ asOf: '2024-12-31' }))).toMatchObject({
+      health: { baseRatePercent: 7.2, thresholdCeilings: 5, minimumBaseCeilingPercent: 40 },
+      csgAbatement: null,
+    })
+    expect(on(selfEmployedContributionRules({ asOf: '2018-01-01' })).training).toBeNull()
+    expect(selfEmployedContributionRules({ asOf: '2017-12-31' }).applicable).toBe(false)
   })
 })
