@@ -96,6 +96,13 @@ describe('corporateTaxReturnDue and publicHolidays', () => {
     expect(applied(corporateTaxReturnDue('2025-12-31')).dueDate).toBe('2026-05-05')
     expect(applied(corporateTaxReturnDue('2027-12-31')).dueDate).toBe('2028-05-03')
   })
+  it('answers for the versions of 223 in force from 2009', () => {
+    expect(applied(corporateTaxReturnDue('2014-12-31'))).toMatchObject({ dueDate: '2015-05-05', version: 'Cgi223_2009_01_01' })
+    expect(applied(corporateTaxReturnDue('2016-12-31'))).toMatchObject({ dueDate: '2017-05-03', version: 'Cgi223_2015_06_20' })
+    expect(applied(corporateTaxReturnDue('2016-12-31')).sources[0].url).toContain('LEGIARTI000030752113')
+    expect(applied(corporateTaxReturnDue('2017-01-31'))).toMatchObject({ dueDate: '2017-04-30', version: 'Cgi223_2015_06_20' })
+    expect(corporateTaxReturnDue('2008-12-31').applicable).toBe(false)
+  })
   it('gives three months after the closing otherwise, month ends kept', () => {
     expect(applied(corporateTaxReturnDue('2026-09-30')).dueDate).toBe('2026-12-31')
     expect(applied(corporateTaxReturnDue('2026-02-15')).dueDate).toBe('2026-05-15')

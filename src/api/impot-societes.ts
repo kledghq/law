@@ -363,6 +363,12 @@ export function instalmentExemption(input: InstalmentExemptionInput): Dated<{ ex
 
 // Return of the IS: due date (CGI art. 223, 1)
 
+const CGI223_SOURCES: Record<Exclude<Decl.Texte['tag'], 'AucunTexte'>, LawSource> = {
+  Cgi223_2009_01_01: art('CGI, art. 223, 1 (version 2009-2015)', 'LEGIARTI000020052274'),
+  Cgi223_2015_06_20: art('CGI, art. 223, 1 (version 2015-2017)', 'LEGIARTI000030752113'),
+  Cgi223_2017_04_08: art('CGI, art. 223, 1', 'LEGIARTI000034387974'),
+}
+
 /** Day the declaration of results of an exercice is due, before the online extension (CGI art. 223, 1): the second working day after 1 May for an exercice closed on 31 December, three months after the closing otherwise. */
 export function corporateTaxReturnDue(closing: string): Dated<{ dueDate: string }> {
   const asOf = day(closing)
@@ -373,7 +379,7 @@ export function corporateTaxReturnDue(closing: string): Dated<{ dueDate: string 
     applicable: true,
     asOf: closing,
     version: texte.tag,
-    sources: [art('CGI, art. 223, 1', 'LEGIARTI000034387974'), art('C. trav., art. L3133-1', 'LEGIARTI000033020901')],
+    sources: [CGI223_SOURCES[texte.tag], art('C. trav., art. L3133-1', 'LEGIARTI000033020901')],
     dueDate: iso(r.dateLimite),
   }
 }
