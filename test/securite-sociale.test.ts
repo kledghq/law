@@ -15,6 +15,12 @@ describe('socialSecurityCeiling', () => {
   it('names the arrêté of the year', () => {
     expect(applied(socialSecurityCeiling({ asOf: '2026-01-01' })).sources[0].label).toContain('22 décembre 2025')
   })
+  it('says when a year has no arrêté yet and carries the last value', () => {
+    const later = applied(socialSecurityCeiling({ asOf: '2027-03-01' }))
+    expect(later).toMatchObject({ yearlyCents: 4_806_000, provisional: true })
+    expect(later.version).toContain("celui de 2027 n'étant pas publié")
+    expect(applied(socialSecurityCeiling({ asOf: '2026-12-31' })).provisional).toBe(false)
+  })
   it('has no value before the first one held', () => {
     expect(socialSecurityCeiling({ asOf: '1990-01-01' }).applicable).toBe(false)
   })

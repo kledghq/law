@@ -226,6 +226,14 @@ def scale_param(name, scope, data):
     table = ["| Du | Au | Seuil" + (" (en PSS)" if pss else "") + " | Taux |", "|---|---|---|---|"]
     for s, e, bs in pieces:
         terms = []
+        for t, r in bs:
+            table.append(f"| {s} | {e or ''} | {lit_dec(t) if pss else lit_money(t)} | {lit_dec(r)} |")
+        # Adjacent brackets with the same rate are one bracket: OpenFisca splits
+        # some at a ceiling that changes nothing (APEC: 0,036 % from 0 to 1 and
+        # from 1 to 4 ceilings), and rounding each part to the cent would lose a
+        # cent that the single contribution line does not.
+        merged = [b for k, b in enumerate(bs) if k == 0 or bs[k - 1][1] != b[1]]
+        bs = merged
         for k, (t, r) in enumerate(bs):
             lo = seuil(t)
             if k + 1 < len(bs):
@@ -235,7 +243,6 @@ def scale_param(name, scope, data):
             else:
                 part = f"(si assiette <= {lo} alors 0 € sinon assiette - ({lo}))"
             terms.append(f"{part} * {lit_dec(r)}")
-            table.append(f"| {s} | {e or ''} | {lit_dec(t) if pss else lit_money(t)} | {lit_dec(r)} |")
         code += [f"  définition montant sous condition {condition(s, e)}", "  conséquence égal à",
                  "    " + "\n    + ".join(terms)]
     return decl, code, table

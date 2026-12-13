@@ -264,11 +264,8 @@ champ d'application AgircTauxContractuelsEntreprisesApres01011981Agirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,16
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,16
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2014-01-01|
   conséquence égal à
@@ -276,11 +273,8 @@ champ d'application AgircTauxContractuelsEntreprisesApres01011981Agirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,1624
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,1624
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
   conséquence égal à
@@ -288,11 +282,8 @@ champ d'application AgircTauxContractuelsEntreprisesApres01011981Agirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,1634
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,1634
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
   conséquence égal à
@@ -300,18 +291,12 @@ champ d'application AgircTauxContractuelsEntreprisesApres01011981Agirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,1644
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,1644
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2019-01-01|
   conséquence égal à
-    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 0,0)
-       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
-    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
 ```
 
 ### Taux contractuels (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_contractuels.entreprises_avant_01_01_1981.agirc
@@ -367,11 +352,8 @@ champ d'application AgircTauxContractuelsEntreprisesAvant01011981Agirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,16
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,16
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2014-01-01|
   conséquence égal à
@@ -379,11 +361,8 @@ champ d'application AgircTauxContractuelsEntreprisesAvant01011981Agirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,1624
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,1624
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
   conséquence égal à
@@ -391,11 +370,8 @@ champ d'application AgircTauxContractuelsEntreprisesAvant01011981Agirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,1634
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,1634
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
   conséquence égal à
@@ -403,18 +379,12 @@ champ d'application AgircTauxContractuelsEntreprisesAvant01011981Agirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,1644
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,1644
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2019-01-01|
   conséquence égal à
-    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 0,0)
-       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
-    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
 ```
 
 ### Taux effectifs (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_effectifs.entreprises_apres_01_01_1981.agirc
@@ -470,11 +440,8 @@ champ d'application AgircTauxEffectifsEntreprisesApres01011981Agirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,2
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,2
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2014-01-01|
   conséquence égal à
@@ -482,11 +449,8 @@ champ d'application AgircTauxEffectifsEntreprisesApres01011981Agirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,20299999999999999
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,20299999999999999
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
   conséquence égal à
@@ -494,11 +458,8 @@ champ d'application AgircTauxEffectifsEntreprisesApres01011981Agirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,20425
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,20425
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
   conséquence égal à
@@ -506,18 +467,12 @@ champ d'application AgircTauxEffectifsEntreprisesApres01011981Agirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,2055
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,2055
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2019-01-01|
   conséquence égal à
-    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 0,0)
-       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
-    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
 ```
 
 ### Taux effectifs (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_effectifs.entreprises_avant_01_01_1981.agirc
@@ -573,11 +528,8 @@ champ d'application AgircTauxEffectifsEntreprisesAvant01011981Agirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,2
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,2
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2014-01-01|
   conséquence égal à
@@ -585,11 +537,8 @@ champ d'application AgircTauxEffectifsEntreprisesAvant01011981Agirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,20299999999999999
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,20299999999999999
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
   conséquence égal à
@@ -597,11 +546,8 @@ champ d'application AgircTauxEffectifsEntreprisesAvant01011981Agirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,20425
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,20425
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
   conséquence égal à
@@ -609,18 +555,12 @@ champ d'application AgircTauxEffectifsEntreprisesAvant01011981Agirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,2055
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,2055
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2019-01-01|
   conséquence égal à
-    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 0,0)
-       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
-    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
 ```
 
 ### Taux effectifs - barème employeur (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_effectifs_salaries_employeurs.avant81.employeur.agirc
@@ -676,11 +616,8 @@ champ d'application AgircTauxEffectifsSalariesEmployeursAvant81EmployeurAgirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,125
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,125
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2014-01-01|
   conséquence égal à
@@ -688,11 +625,8 @@ champ d'application AgircTauxEffectifsSalariesEmployeursAvant81EmployeurAgirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,126
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,126
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
   conséquence égal à
@@ -700,11 +634,8 @@ champ d'application AgircTauxEffectifsSalariesEmployeursAvant81EmployeurAgirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,1268
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,1268
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
   conséquence égal à
@@ -712,18 +643,12 @@ champ d'application AgircTauxEffectifsSalariesEmployeursAvant81EmployeurAgirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,1275
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,1275
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2019-01-01|
   conséquence égal à
-    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 0,0)
-       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
-    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
 ```
 
 ### Taux effectifs - barème salarié (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_effectifs_salaries_employeurs.avant81.salarie.agirc
@@ -777,11 +702,8 @@ champ d'application AgircTauxEffectifsSalariesEmployeursAvant81SalarieAgirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,075
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,075
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2014-01-01|
   conséquence égal à
@@ -789,11 +711,8 @@ champ d'application AgircTauxEffectifsSalariesEmployeursAvant81SalarieAgirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,077
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,077
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
   conséquence égal à
@@ -801,11 +720,8 @@ champ d'application AgircTauxEffectifsSalariesEmployeursAvant81SalarieAgirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0775
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0775
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
   conséquence égal à
@@ -813,11 +729,8 @@ champ d'application AgircTauxEffectifsSalariesEmployeursAvant81SalarieAgirc:
        sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
        sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,078
-    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
-       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,078
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
 ```
 
@@ -902,10 +815,7 @@ champ d'application AgircTauxEffectifsSalariesEmployeursDepuis81EmployeurAgirc:
     + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
   définition montant sous condition date_appréciation >= |2019-01-01|
   conséquence égal à
-    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 0,0)
-       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
-    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
 ```
 
 ### Barème salarié depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_effectifs_salaries_employeurs.depuis81.salarie.agirc
@@ -1204,11 +1114,8 @@ champ d'application ApecEmployeurApec:
   définition montant sous condition date_appréciation >= |2011-01-01|
   conséquence égal à
     (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,00036
-    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
-       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,00036
     + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0
 ```
 
@@ -1310,11 +1217,8 @@ champ d'application ApecSalarieApec:
   définition montant sous condition date_appréciation >= |2011-01-01|
   conséquence égal à
     (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,00024
-    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
-       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,00024
     + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0
 ```
 

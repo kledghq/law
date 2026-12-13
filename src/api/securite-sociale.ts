@@ -14,7 +14,16 @@ const PASS_ORDERS: Record<string, LawSource> = {
 const noValue = (e: unknown) => e instanceof R.CatalaError && e.kind === 'NoValue'
 
 /** Plafond de la sécurité sociale in force on `asOf`: yearly, monthly and hourly, in cents (OpenFisca parameters, checked against the arrêtés). */
-export function socialSecurityCeiling(input: { asOf: string }): Dated<{ yearlyCents: number; monthlyCents: number; hourlyCents: number }> {
+/** Last year whose arrêté is held: a later year carries that value until its own arrêté is published. */
+const LAST_ORDER_YEAR = Math.max(...Object.keys(PASS_ORDERS).map(Number))
+
+export function socialSecurityCeiling(input: { asOf: string }): Dated<{
+  yearlyCents: number
+  monthlyCents: number
+  hourlyCents: number
+  /** True for a year after the last arrêté held: the value is the last one known, not the year's own (set each December by arrêté). */
+  provisional: boolean
+}> {
   const asOf = day(input.asOf)
   try {
     const yearly = Pss.plafondSecuriteSocialeAnnuel({ dateAppreciationIn: asOf }).valeur
@@ -23,7 +32,9 @@ export function socialSecurityCeiling(input: { asOf: string }): Dated<{ yearlyCe
     const year = input.asOf.slice(0, 4)
     const sources: LawSource[] = [{ label: 'OpenFisca, prelevements_sociaux.pss', url: 'https://legislation.fr.openfisca.org/prelevements_sociaux.pss.plafond_securite_sociale_annuel' }]
     if (PASS_ORDERS[year]) sources.unshift(PASS_ORDERS[year])
-    return { applicable: true, asOf: input.asOf, version: `PASS ${year}`, sources, yearlyCents: cents(yearly), monthlyCents: cents(monthly), hourlyCents: cents(hourly) }
+    const provisional = Number(year) > LAST_ORDER_YEAR
+    const version = provisional ? `PASS ${LAST_ORDER_YEAR}, celui de ${year} n'étant pas publié` : `PASS ${year}`
+    return { applicable: true, asOf: input.asOf, version, sources, yearlyCents: cents(yearly), monthlyCents: cents(monthly), hourlyCents: cents(hourly), provisional }
   } catch (e) {
     if (noValue(e)) return { applicable: false, asOf: input.asOf }
     throw e

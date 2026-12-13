@@ -31,241 +31,241 @@ const $P9 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secte
 const $P10 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 205, 12, 205, 18, ["Taux d'appel des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
 const $P11 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 211, 22, 211, 26, ["Taux d'appel des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
 const $P12 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 256, 12, 256, 19, ["Taux contractuels (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P13 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 263, 5, 272, 120, ["Taux contractuels (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P14 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 275, 5, 284, 120, ["Taux contractuels (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P15 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 287, 5, 296, 120, ["Taux contractuels (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P16 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 299, 5, 308, 120, ["Taux contractuels (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P17 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 311, 5, 314, 120, ["Taux contractuels (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P18 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 359, 12, 359, 19, ["Taux contractuels (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P19 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 366, 5, 375, 120, ["Taux contractuels (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P20 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 378, 5, 387, 120, ["Taux contractuels (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P21 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 390, 5, 399, 120, ["Taux contractuels (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P22 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 402, 5, 411, 120, ["Taux contractuels (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P23 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 414, 5, 417, 120, ["Taux contractuels (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P24 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 462, 12, 462, 19, ["Taux effectifs (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P25 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 469, 5, 478, 120, ["Taux effectifs (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P26 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 481, 5, 490, 120, ["Taux effectifs (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P27 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 493, 5, 502, 120, ["Taux effectifs (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P28 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 505, 5, 514, 120, ["Taux effectifs (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P29 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 517, 5, 520, 120, ["Taux effectifs (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P30 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 565, 12, 565, 19, ["Taux effectifs (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P31 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 572, 5, 581, 120, ["Taux effectifs (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P32 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 584, 5, 593, 120, ["Taux effectifs (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P33 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 596, 5, 605, 120, ["Taux effectifs (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P34 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 608, 5, 617, 120, ["Taux effectifs (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P35 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 620, 5, 623, 120, ["Taux effectifs (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P36 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 668, 12, 668, 19, ["Taux effectifs - barème employeur (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P37 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 675, 5, 684, 120, ["Taux effectifs - barème employeur (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P38 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 687, 5, 696, 120, ["Taux effectifs - barème employeur (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P39 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 699, 5, 708, 120, ["Taux effectifs - barème employeur (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P40 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 711, 5, 720, 120, ["Taux effectifs - barème employeur (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P41 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 723, 5, 726, 120, ["Taux effectifs - barème employeur (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P42 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 769, 12, 769, 19, ["Taux effectifs - barème salarié (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P43 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 776, 5, 785, 120, ["Taux effectifs - barème salarié (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P44 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 788, 5, 797, 120, ["Taux effectifs - barème salarié (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P45 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 800, 5, 809, 120, ["Taux effectifs - barème salarié (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P46 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 812, 5, 821, 120, ["Taux effectifs - barème salarié (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P47 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 862, 12, 862, 19, ["Barème employeur depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC) (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P48 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 869, 5, 875, 120, ["Barème employeur depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC) (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P49 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 878, 5, 884, 120, ["Barème employeur depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC) (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P50 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 887, 5, 893, 120, ["Barème employeur depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC) (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P51 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 896, 5, 902, 120, ["Barème employeur depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC) (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P52 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 905, 5, 908, 120, ["Barème employeur depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC) (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P53 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 947, 12, 947, 19, ["Barème salarié depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P54 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 954, 5, 960, 120, ["Barème salarié depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P55 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 963, 5, 969, 120, ["Barème salarié depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P56 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 972, 5, 978, 120, ["Barème salarié depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P57 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 981, 5, 987, 120, ["Barème salarié depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P58 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1011, 12, 1011, 19, ["Cotisations employeur aux régimes complémentaires de retraite après fusion de l'AGIRC et de l'ARRCO (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P59 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1018, 5, 1024, 120, ["Cotisations employeur aux régimes complémentaires de retraite après fusion de l'AGIRC et de l'ARRCO (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P60 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1049, 12, 1049, 19, ["Cotisations salarié aux régimes complémentaires de retraite après fusion de l'AGIRC et de l'ARRCO (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P61 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1056, 5, 1062, 120, ["Cotisations salarié aux régimes complémentaires de retraite après fusion de l'AGIRC et de l'ARRCO (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P62 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1083, 12, 1083, 18, ["Taux d'appel des cotisations aux régimes complémentaires de retraite du secteur privé après fusion de l'AGIRC et de l'ARRCO", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P63 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1089, 22, 1089, 26, ["Taux d'appel des cotisations aux régimes complémentaires de retraite du secteur privé après fusion de l'AGIRC et de l'ARRCO", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P64 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1113, 12, 1113, 19, ["Taux de calcul de points des cotisations aux régimes complémentaires de retraite après fusion de l'AGIRC et de l'ARRCO (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P65 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1120, 5, 1126, 120, ["Taux de calcul de points des cotisations aux régimes complémentaires de retraite après fusion de l'AGIRC et de l'ARRCO (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P66 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1150, 12, 1150, 19, ["Cotisations totales aux régimes complémentaires de retraite après fusion de l'AGIRC et de l'ARRCO (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P67 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1157, 5, 1163, 120, ["Cotisations totales aux régimes complémentaires de retraite après fusion de l'AGIRC et de l'ARRCO (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P68 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1190, 12, 1190, 19, ["Barème employeur des cotisations pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P69 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1197, 5, 1203, 120, ["Barème employeur des cotisations pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P70 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1206, 5, 1212, 120, ["Barème employeur des cotisations pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P71 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1247, 12, 1247, 18, ["Forfait annuel des cotisations employeur pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P72 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1253, 22, 1253, 29, ["Forfait annuel des cotisations employeur pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P73 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1255, 22, 1255, 29, ["Forfait annuel des cotisations employeur pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P74 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1257, 22, 1257, 29, ["Forfait annuel des cotisations employeur pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P75 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1259, 22, 1259, 29, ["Forfait annuel des cotisations employeur pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P76 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1261, 22, 1261, 29, ["Forfait annuel des cotisations employeur pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P77 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1263, 22, 1263, 29, ["Forfait annuel des cotisations employeur pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P78 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1265, 22, 1265, 29, ["Forfait annuel des cotisations employeur pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P79 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1267, 22, 1267, 29, ["Forfait annuel des cotisations employeur pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P80 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1269, 22, 1269, 29, ["Forfait annuel des cotisations employeur pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P81 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1296, 12, 1296, 19, ["Barème salarié des cotisations pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P82 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1303, 5, 1309, 120, ["Barème salarié des cotisations pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P83 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1312, 5, 1318, 120, ["Barème salarié des cotisations pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P84 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1353, 12, 1353, 18, ["Forfait annuel des cotisations salarié pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P85 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1359, 22, 1359, 28, ["Forfait annuel des cotisations salarié pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P86 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1361, 22, 1361, 25, ["Forfait annuel des cotisations salarié pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P87 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1363, 22, 1363, 28, ["Forfait annuel des cotisations salarié pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P88 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1365, 22, 1365, 28, ["Forfait annuel des cotisations salarié pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P89 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1367, 22, 1367, 28, ["Forfait annuel des cotisations salarié pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P90 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1369, 22, 1369, 28, ["Forfait annuel des cotisations salarié pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P91 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1371, 22, 1371, 28, ["Forfait annuel des cotisations salarié pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P92 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1373, 22, 1373, 28, ["Forfait annuel des cotisations salarié pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P93 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1375, 22, 1375, 28, ["Forfait annuel des cotisations salarié pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P94 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1396, 12, 1396, 18, ["Taux d'appel des cotisations au régimes complémentaire de retraite des non-cadres (ARRCO)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P95 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1402, 22, 1402, 26, ["Taux d'appel des cotisations au régimes complémentaire de retraite des non-cadres (ARRCO)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P96 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1437, 12, 1437, 19, ["Taux contractuels (entreprises après 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P97 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1444, 5, 1450, 120, ["Taux contractuels (entreprises après 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P98 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1453, 5, 1459, 120, ["Taux contractuels (entreprises après 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P99 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1462, 5, 1468, 120, ["Taux contractuels (entreprises après 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P100 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1509, 12, 1509, 19, ["Taux contractuels (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P101 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1516, 5, 1522, 120, ["Taux contractuels (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P102 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1525, 5, 1531, 120, ["Taux contractuels (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P103 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1534, 5, 1540, 120, ["Taux contractuels (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P104 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1543, 5, 1549, 120, ["Taux contractuels (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P105 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1552, 5, 1558, 120, ["Taux contractuels (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P106 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1593, 12, 1593, 19, ["Taux effectifs (entreprises après 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P107 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1600, 5, 1606, 120, ["Taux effectifs (entreprises après 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P108 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1609, 5, 1615, 120, ["Taux effectifs (entreprises après 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P109 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1618, 5, 1624, 120, ["Taux effectifs (entreprises après 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P110 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1665, 12, 1665, 19, ["Taux effectifs (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P111 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1672, 5, 1678, 120, ["Taux effectifs (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P112 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1681, 5, 1687, 120, ["Taux effectifs (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P113 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1690, 5, 1696, 120, ["Taux effectifs (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P114 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1699, 5, 1705, 120, ["Taux effectifs (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P115 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1708, 5, 1714, 120, ["Taux effectifs (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P116 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1746, 12, 1746, 19, ["Barème employeur pour les salariés cadres, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P117 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1753, 5, 1756, 120, ["Barème employeur pour les salariés cadres, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P118 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1759, 5, 1762, 120, ["Barème employeur pour les salariés cadres, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P119 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1765, 5, 1768, 120, ["Barème employeur pour les salariés cadres, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P120 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1809, 12, 1809, 19, ["Barème employeur pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P121 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1816, 5, 1822, 120, ["Barème employeur pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P122 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1825, 5, 1831, 120, ["Barème employeur pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P123 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1834, 5, 1840, 120, ["Barème employeur pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P124 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1843, 5, 1849, 120, ["Barème employeur pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P125 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1852, 5, 1858, 120, ["Barème employeur pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P126 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1890, 12, 1890, 19, ["Tranche 2 (après 1997) du barème employeur pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P127 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1897, 5, 1900, 120, ["Tranche 2 (après 1997) du barème employeur pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P128 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1903, 5, 1906, 120, ["Tranche 2 (après 1997) du barème employeur pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P129 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1909, 5, 1912, 120, ["Tranche 2 (après 1997) du barème employeur pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P130 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1944, 12, 1944, 19, ["Barème salarié cadre des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P131 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1951, 5, 1954, 120, ["Barème salarié cadre des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P132 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1957, 5, 1960, 120, ["Barème salarié cadre des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P133 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1963, 5, 1966, 120, ["Barème salarié cadre des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P134 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2007, 12, 2007, 19, ["Barème salarié non-cadre des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P135 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2014, 5, 2020, 120, ["Barème salarié non-cadre des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P136 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2023, 5, 2029, 120, ["Barème salarié non-cadre des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P137 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2032, 5, 2038, 120, ["Barème salarié non-cadre des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P138 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2041, 5, 2047, 120, ["Barème salarié non-cadre des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P139 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2050, 5, 2056, 120, ["Barème salarié non-cadre des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P140 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2088, 12, 2088, 19, ["Tranche 2 (après 1997) du barème salarié pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P141 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2095, 5, 2098, 120, ["Tranche 2 (après 1997) du barème salarié pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P142 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2101, 5, 2104, 120, ["Tranche 2 (après 1997) du barème salarié pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P143 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2107, 5, 2110, 120, ["Tranche 2 (après 1997) du barème salarié pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P144 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2134, 12, 2134, 19, ["Barème employeur de la contribution d'équilibre général (CEG) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P145 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2141, 5, 2147, 120, ["Barème employeur de la contribution d'équilibre général (CEG) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P146 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2171, 12, 2171, 19, ["Barème salarié de la contribution d'équilibre général (CEG) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P147 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2178, 5, 2184, 120, ["Barème salarié de la contribution d'équilibre général (CEG) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P148 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2208, 12, 2208, 19, ["Barème employeur des cotisations retraites exceptionnelle et temporaire (CET) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P149 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2215, 5, 2218, 120, ["Barème employeur des cotisations retraites exceptionnelle et temporaire (CET) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P150 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2242, 12, 2242, 19, ["Barème salarié (sous 8 PSS) des cotisations retraites exceptionnelle et temporaire (CET) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P151 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2249, 5, 2252, 120, ["Barème salarié (sous 8 PSS) des cotisations retraites exceptionnelle et temporaire (CET) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P152 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2275, 12, 2275, 19, ["Barème employeur de la contribution d'équilibre technique (CET) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P153 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2282, 5, 2285, 120, ["Barème employeur de la contribution d'équilibre technique (CET) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P154 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2308, 12, 2308, 19, ["Barème salarié de la contribution d'équilibre technique (CET) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P155 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2315, 5, 2318, 120, ["Barème salarié de la contribution d'équilibre technique (CET) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P156 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2337, 12, 2337, 18, ["Taux global de l contribution d'équilibre technique (CET) des régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P157 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2343, 22, 2343, 28, ["Taux global de l contribution d'équilibre technique (CET) des régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P158 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2373, 12, 2373, 18, ["Taux de cotisation à la retraite complémentaire pour demandeur d'emploi ou repreneur d'activité", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P159 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2379, 22, 2379, 26, ["Taux de cotisation à la retraite complémentaire pour demandeur d'emploi ou repreneur d'activité", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P160 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2428, 12, 2428, 18, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P161 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2434, 22, 2434, 30, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P162 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2436, 22, 2436, 27, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P163 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2438, 22, 2438, 27, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P164 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2440, 22, 2440, 30, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P165 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2442, 22, 2442, 27, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P166 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2444, 22, 2444, 27, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P167 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2446, 22, 2446, 27, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P168 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2448, 22, 2448, 27, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P169 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2450, 22, 2450, 30, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P170 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2452, 22, 2452, 30, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P171 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2454, 22, 2454, 30, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P172 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2456, 22, 2456, 30, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P173 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2458, 22, 2458, 30, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P174 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2460, 22, 2460, 30, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P175 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2462, 22, 2462, 30, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P176 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2464, 22, 2464, 30, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P177 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2513, 12, 2513, 18, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P178 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2519, 22, 2519, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P179 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2521, 22, 2521, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P180 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2523, 22, 2523, 26, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P181 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2525, 22, 2525, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P182 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2527, 22, 2527, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P183 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2529, 22, 2529, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P184 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2531, 22, 2531, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P185 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2533, 22, 2533, 26, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P186 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2535, 22, 2535, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P187 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2537, 22, 2537, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P188 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2539, 22, 2539, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P189 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2541, 22, 2541, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P190 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2543, 22, 2543, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P191 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2545, 22, 2545, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P192 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2547, 22, 2547, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P193 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2549, 22, 2549, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P194 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2598, 12, 2598, 18, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P195 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2604, 22, 2604, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P196 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2606, 22, 2606, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P197 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2608, 22, 2608, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P198 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2610, 22, 2610, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P199 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2612, 22, 2612, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P200 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2614, 22, 2614, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P201 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2616, 22, 2616, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P202 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2618, 22, 2618, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P203 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2620, 22, 2620, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P204 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2622, 22, 2622, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P205 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2624, 22, 2624, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P206 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2626, 22, 2626, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P207 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2628, 22, 2628, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P208 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2630, 22, 2630, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P209 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2632, 22, 2632, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P210 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2634, 22, 2634, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P211 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2683, 12, 2683, 18, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P212 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2689, 22, 2689, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P213 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2691, 22, 2691, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P214 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2693, 22, 2693, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P215 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2695, 22, 2695, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P216 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2697, 22, 2697, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P217 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2699, 22, 2699, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P218 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2701, 22, 2701, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P219 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2703, 22, 2703, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P220 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2705, 22, 2705, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P221 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2707, 22, 2707, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P222 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2709, 22, 2709, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P223 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2711, 22, 2711, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P224 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2713, 22, 2713, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P225 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2715, 22, 2715, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P226 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2717, 22, 2717, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P227 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2719, 22, 2719, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P228 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2770, 12, 2770, 18, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P229 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2776, 22, 2776, 30, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P230 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2778, 22, 2778, 30, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P231 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2780, 22, 2780, 30, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P232 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2782, 22, 2782, 30, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P233 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2784, 22, 2784, 30, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P234 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2786, 22, 2786, 30, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P235 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2788, 22, 2788, 30, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P236 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2790, 22, 2790, 30, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P237 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2792, 22, 2792, 33, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P238 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2794, 22, 2794, 33, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P239 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2796, 22, 2796, 33, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P240 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2798, 22, 2798, 33, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P241 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2800, 22, 2800, 33, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P242 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2802, 22, 2802, 33, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P243 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2804, 22, 2804, 33, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P244 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2806, 22, 2806, 33, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P245 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2808, 22, 2808, 33, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P246 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2827, 12, 2827, 18, ["Taux employeur sous plafond des cotisations décès cadres aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
-const $P247 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2833, 22, 2833, 27, ["Taux employeur sous plafond des cotisations décès cadres aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P13 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 263, 5, 269, 120, ["Taux contractuels (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P14 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 272, 5, 278, 120, ["Taux contractuels (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P15 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 281, 5, 287, 120, ["Taux contractuels (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P16 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 290, 5, 296, 120, ["Taux contractuels (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P17 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 299, 5, 299, 118, ["Taux contractuels (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P18 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 344, 12, 344, 19, ["Taux contractuels (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P19 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 351, 5, 357, 120, ["Taux contractuels (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P20 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 360, 5, 366, 120, ["Taux contractuels (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P21 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 369, 5, 375, 120, ["Taux contractuels (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P22 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 378, 5, 384, 120, ["Taux contractuels (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P23 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 387, 5, 387, 118, ["Taux contractuels (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P24 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 432, 12, 432, 19, ["Taux effectifs (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P25 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 439, 5, 445, 120, ["Taux effectifs (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P26 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 448, 5, 454, 120, ["Taux effectifs (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P27 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 457, 5, 463, 120, ["Taux effectifs (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P28 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 466, 5, 472, 120, ["Taux effectifs (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P29 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 475, 5, 475, 118, ["Taux effectifs (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P30 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 520, 12, 520, 19, ["Taux effectifs (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P31 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 527, 5, 533, 120, ["Taux effectifs (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P32 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 536, 5, 542, 120, ["Taux effectifs (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P33 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 545, 5, 551, 120, ["Taux effectifs (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P34 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 554, 5, 560, 120, ["Taux effectifs (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P35 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 563, 5, 563, 118, ["Taux effectifs (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P36 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 608, 12, 608, 19, ["Taux effectifs - barème employeur (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P37 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 615, 5, 621, 120, ["Taux effectifs - barème employeur (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P38 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 624, 5, 630, 120, ["Taux effectifs - barème employeur (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P39 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 633, 5, 639, 120, ["Taux effectifs - barème employeur (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P40 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 642, 5, 648, 120, ["Taux effectifs - barème employeur (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P41 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 651, 5, 651, 118, ["Taux effectifs - barème employeur (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P42 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 694, 12, 694, 19, ["Taux effectifs - barème salarié (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P43 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 701, 5, 707, 120, ["Taux effectifs - barème salarié (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P44 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 710, 5, 716, 120, ["Taux effectifs - barème salarié (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P45 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 719, 5, 725, 120, ["Taux effectifs - barème salarié (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P46 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 728, 5, 734, 120, ["Taux effectifs - barème salarié (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P47 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 775, 12, 775, 19, ["Barème employeur depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC) (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P48 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 782, 5, 788, 120, ["Barème employeur depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC) (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P49 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 791, 5, 797, 120, ["Barème employeur depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC) (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P50 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 800, 5, 806, 120, ["Barème employeur depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC) (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P51 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 809, 5, 815, 120, ["Barème employeur depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC) (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P52 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 818, 5, 818, 118, ["Barème employeur depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC) (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P53 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 857, 12, 857, 19, ["Barème salarié depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P54 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 864, 5, 870, 120, ["Barème salarié depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P55 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 873, 5, 879, 120, ["Barème salarié depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P56 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 882, 5, 888, 120, ["Barème salarié depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P57 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 891, 5, 897, 120, ["Barème salarié depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P58 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 921, 12, 921, 19, ["Cotisations employeur aux régimes complémentaires de retraite après fusion de l'AGIRC et de l'ARRCO (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P59 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 928, 5, 934, 120, ["Cotisations employeur aux régimes complémentaires de retraite après fusion de l'AGIRC et de l'ARRCO (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P60 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 959, 12, 959, 19, ["Cotisations salarié aux régimes complémentaires de retraite après fusion de l'AGIRC et de l'ARRCO (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P61 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 966, 5, 972, 120, ["Cotisations salarié aux régimes complémentaires de retraite après fusion de l'AGIRC et de l'ARRCO (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P62 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 993, 12, 993, 18, ["Taux d'appel des cotisations aux régimes complémentaires de retraite du secteur privé après fusion de l'AGIRC et de l'ARRCO", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P63 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 999, 22, 999, 26, ["Taux d'appel des cotisations aux régimes complémentaires de retraite du secteur privé après fusion de l'AGIRC et de l'ARRCO", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P64 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1023, 12, 1023, 19, ["Taux de calcul de points des cotisations aux régimes complémentaires de retraite après fusion de l'AGIRC et de l'ARRCO (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P65 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1030, 5, 1036, 120, ["Taux de calcul de points des cotisations aux régimes complémentaires de retraite après fusion de l'AGIRC et de l'ARRCO (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P66 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1060, 12, 1060, 19, ["Cotisations totales aux régimes complémentaires de retraite après fusion de l'AGIRC et de l'ARRCO (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P67 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1067, 5, 1073, 120, ["Cotisations totales aux régimes complémentaires de retraite après fusion de l'AGIRC et de l'ARRCO (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P68 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1100, 12, 1100, 19, ["Barème employeur des cotisations pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P69 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1107, 5, 1113, 120, ["Barème employeur des cotisations pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P70 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1116, 5, 1119, 120, ["Barème employeur des cotisations pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P71 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1154, 12, 1154, 18, ["Forfait annuel des cotisations employeur pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P72 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1160, 22, 1160, 29, ["Forfait annuel des cotisations employeur pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P73 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1162, 22, 1162, 29, ["Forfait annuel des cotisations employeur pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P74 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1164, 22, 1164, 29, ["Forfait annuel des cotisations employeur pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P75 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1166, 22, 1166, 29, ["Forfait annuel des cotisations employeur pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P76 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1168, 22, 1168, 29, ["Forfait annuel des cotisations employeur pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P77 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1170, 22, 1170, 29, ["Forfait annuel des cotisations employeur pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P78 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1172, 22, 1172, 29, ["Forfait annuel des cotisations employeur pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P79 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1174, 22, 1174, 29, ["Forfait annuel des cotisations employeur pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P80 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1176, 22, 1176, 29, ["Forfait annuel des cotisations employeur pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P81 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1203, 12, 1203, 19, ["Barème salarié des cotisations pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P82 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1210, 5, 1216, 120, ["Barème salarié des cotisations pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P83 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1219, 5, 1222, 120, ["Barème salarié des cotisations pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P84 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1257, 12, 1257, 18, ["Forfait annuel des cotisations salarié pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P85 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1263, 22, 1263, 28, ["Forfait annuel des cotisations salarié pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P86 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1265, 22, 1265, 25, ["Forfait annuel des cotisations salarié pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P87 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1267, 22, 1267, 28, ["Forfait annuel des cotisations salarié pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P88 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1269, 22, 1269, 28, ["Forfait annuel des cotisations salarié pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P89 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1271, 22, 1271, 28, ["Forfait annuel des cotisations salarié pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P90 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1273, 22, 1273, 28, ["Forfait annuel des cotisations salarié pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P91 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1275, 22, 1275, 28, ["Forfait annuel des cotisations salarié pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P92 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1277, 22, 1277, 28, ["Forfait annuel des cotisations salarié pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P93 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1279, 22, 1279, 28, ["Forfait annuel des cotisations salarié pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P94 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1300, 12, 1300, 18, ["Taux d'appel des cotisations au régimes complémentaire de retraite des non-cadres (ARRCO)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P95 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1306, 22, 1306, 26, ["Taux d'appel des cotisations au régimes complémentaire de retraite des non-cadres (ARRCO)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P96 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1341, 12, 1341, 19, ["Taux contractuels (entreprises après 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P97 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1348, 5, 1354, 120, ["Taux contractuels (entreprises après 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P98 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1357, 5, 1363, 120, ["Taux contractuels (entreprises après 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P99 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1366, 5, 1372, 120, ["Taux contractuels (entreprises après 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P100 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1413, 12, 1413, 19, ["Taux contractuels (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P101 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1420, 5, 1426, 120, ["Taux contractuels (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P102 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1429, 5, 1435, 120, ["Taux contractuels (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P103 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1438, 5, 1444, 120, ["Taux contractuels (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P104 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1447, 5, 1453, 120, ["Taux contractuels (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P105 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1456, 5, 1462, 120, ["Taux contractuels (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P106 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1497, 12, 1497, 19, ["Taux effectifs (entreprises après 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P107 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1504, 5, 1510, 120, ["Taux effectifs (entreprises après 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P108 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1513, 5, 1519, 120, ["Taux effectifs (entreprises après 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P109 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1522, 5, 1528, 120, ["Taux effectifs (entreprises après 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P110 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1569, 12, 1569, 19, ["Taux effectifs (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P111 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1576, 5, 1582, 120, ["Taux effectifs (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P112 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1585, 5, 1591, 120, ["Taux effectifs (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P113 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1594, 5, 1600, 120, ["Taux effectifs (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P114 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1603, 5, 1609, 120, ["Taux effectifs (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P115 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1612, 5, 1618, 120, ["Taux effectifs (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P116 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1650, 12, 1650, 19, ["Barème employeur pour les salariés cadres, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P117 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1657, 5, 1660, 120, ["Barème employeur pour les salariés cadres, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P118 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1663, 5, 1666, 120, ["Barème employeur pour les salariés cadres, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P119 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1669, 5, 1672, 120, ["Barème employeur pour les salariés cadres, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P120 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1713, 12, 1713, 19, ["Barème employeur pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P121 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1720, 5, 1726, 120, ["Barème employeur pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P122 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1729, 5, 1735, 120, ["Barème employeur pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P123 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1738, 5, 1744, 120, ["Barème employeur pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P124 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1747, 5, 1753, 120, ["Barème employeur pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P125 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1756, 5, 1762, 120, ["Barème employeur pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P126 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1794, 12, 1794, 19, ["Tranche 2 (après 1997) du barème employeur pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P127 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1801, 5, 1804, 120, ["Tranche 2 (après 1997) du barème employeur pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P128 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1807, 5, 1810, 120, ["Tranche 2 (après 1997) du barème employeur pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P129 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1813, 5, 1816, 120, ["Tranche 2 (après 1997) du barème employeur pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P130 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1848, 12, 1848, 19, ["Barème salarié cadre des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P131 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1855, 5, 1858, 120, ["Barème salarié cadre des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P132 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1861, 5, 1864, 120, ["Barème salarié cadre des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P133 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1867, 5, 1870, 120, ["Barème salarié cadre des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P134 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1911, 12, 1911, 19, ["Barème salarié non-cadre des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P135 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1918, 5, 1924, 120, ["Barème salarié non-cadre des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P136 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1927, 5, 1933, 120, ["Barème salarié non-cadre des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P137 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1936, 5, 1942, 120, ["Barème salarié non-cadre des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P138 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1945, 5, 1951, 120, ["Barème salarié non-cadre des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P139 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1954, 5, 1960, 120, ["Barème salarié non-cadre des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P140 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1992, 12, 1992, 19, ["Tranche 2 (après 1997) du barème salarié pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P141 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 1999, 5, 2002, 120, ["Tranche 2 (après 1997) du barème salarié pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P142 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2005, 5, 2008, 120, ["Tranche 2 (après 1997) du barème salarié pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P143 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2011, 5, 2014, 120, ["Tranche 2 (après 1997) du barème salarié pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P144 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2038, 12, 2038, 19, ["Barème employeur de la contribution d'équilibre général (CEG) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P145 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2045, 5, 2051, 120, ["Barème employeur de la contribution d'équilibre général (CEG) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P146 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2075, 12, 2075, 19, ["Barème salarié de la contribution d'équilibre général (CEG) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P147 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2082, 5, 2088, 120, ["Barème salarié de la contribution d'équilibre général (CEG) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P148 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2112, 12, 2112, 19, ["Barème employeur des cotisations retraites exceptionnelle et temporaire (CET) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P149 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2119, 5, 2122, 120, ["Barème employeur des cotisations retraites exceptionnelle et temporaire (CET) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P150 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2146, 12, 2146, 19, ["Barème salarié (sous 8 PSS) des cotisations retraites exceptionnelle et temporaire (CET) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P151 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2153, 5, 2156, 120, ["Barème salarié (sous 8 PSS) des cotisations retraites exceptionnelle et temporaire (CET) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P152 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2179, 12, 2179, 19, ["Barème employeur de la contribution d'équilibre technique (CET) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P153 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2186, 5, 2189, 120, ["Barème employeur de la contribution d'équilibre technique (CET) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P154 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2212, 12, 2212, 19, ["Barème salarié de la contribution d'équilibre technique (CET) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P155 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2219, 5, 2222, 120, ["Barème salarié de la contribution d'équilibre technique (CET) aux régimes complémentaires de retraite (secteur privé)", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P156 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2241, 12, 2241, 18, ["Taux global de l contribution d'équilibre technique (CET) des régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P157 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2247, 22, 2247, 28, ["Taux global de l contribution d'équilibre technique (CET) des régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P158 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2277, 12, 2277, 18, ["Taux de cotisation à la retraite complémentaire pour demandeur d'emploi ou repreneur d'activité", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P159 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2283, 22, 2283, 26, ["Taux de cotisation à la retraite complémentaire pour demandeur d'emploi ou repreneur d'activité", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P160 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2332, 12, 2332, 18, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P161 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2338, 22, 2338, 30, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P162 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2340, 22, 2340, 27, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P163 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2342, 22, 2342, 27, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P164 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2344, 22, 2344, 30, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P165 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2346, 22, 2346, 27, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P166 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2348, 22, 2348, 27, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P167 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2350, 22, 2350, 27, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P168 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2352, 22, 2352, 27, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P169 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2354, 22, 2354, 30, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P170 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2356, 22, 2356, 30, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P171 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2358, 22, 2358, 30, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P172 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2360, 22, 2360, 30, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P173 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2362, 22, 2362, 30, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P174 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2364, 22, 2364, 30, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P175 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2366, 22, 2366, 30, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P176 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2368, 22, 2368, 30, ["Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P177 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2417, 12, 2417, 18, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P178 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2423, 22, 2423, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P179 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2425, 22, 2425, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P180 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2427, 22, 2427, 26, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P181 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2429, 22, 2429, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P182 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2431, 22, 2431, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P183 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2433, 22, 2433, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P184 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2435, 22, 2435, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P185 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2437, 22, 2437, 26, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P186 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2439, 22, 2439, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P187 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2441, 22, 2441, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P188 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2443, 22, 2443, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P189 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2445, 22, 2445, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P190 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2447, 22, 2447, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P191 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2449, 22, 2449, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P192 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2451, 22, 2451, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P193 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2453, 22, 2453, 29, ["Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P194 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2502, 12, 2502, 18, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P195 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2508, 22, 2508, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P196 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2510, 22, 2510, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P197 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2512, 22, 2512, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P198 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2514, 22, 2514, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P199 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2516, 22, 2516, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P200 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2518, 22, 2518, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P201 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2520, 22, 2520, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P202 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2522, 22, 2522, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P203 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2524, 22, 2524, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P204 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2526, 22, 2526, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P205 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2528, 22, 2528, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P206 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2530, 22, 2530, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P207 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2532, 22, 2532, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P208 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2534, 22, 2534, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P209 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2536, 22, 2536, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P210 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2538, 22, 2538, 29, ["Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P211 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2587, 12, 2587, 18, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P212 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2593, 22, 2593, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P213 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2595, 22, 2595, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P214 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2597, 22, 2597, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P215 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2599, 22, 2599, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P216 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2601, 22, 2601, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P217 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2603, 22, 2603, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P218 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2605, 22, 2605, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P219 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2607, 22, 2607, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P220 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2609, 22, 2609, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P221 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2611, 22, 2611, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P222 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2613, 22, 2613, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P223 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2615, 22, 2615, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P224 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2617, 22, 2617, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P225 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2619, 22, 2619, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P226 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2621, 22, 2621, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P227 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2623, 22, 2623, 29, ["Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P228 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2674, 12, 2674, 18, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P229 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2680, 22, 2680, 30, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P230 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2682, 22, 2682, 30, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P231 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2684, 22, 2684, 30, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P232 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2686, 22, 2686, 30, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P233 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2688, 22, 2688, 30, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P234 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2690, 22, 2690, 30, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P235 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2692, 22, 2692, 30, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P236 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2694, 22, 2694, 30, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P237 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2696, 22, 2696, 33, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P238 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2698, 22, 2698, 33, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P239 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2700, 22, 2700, 33, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P240 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2702, 22, 2702, 33, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P241 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2704, 22, 2704, 33, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P242 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2706, 22, 2706, 33, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P243 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2708, 22, 2708, 33, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P244 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2710, 22, 2710, 33, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P245 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2712, 22, 2712, 33, ["Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P246 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2731, 12, 2731, 18, ["Taux employeur sous plafond des cotisations décès cadres aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
+const $P247 = R.pos("openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr", 2737, 22, 2737, 27, ["Taux employeur sous plafond des cotisations décès cadres aux régimes complémentaires de retraite du secteur privé", "OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive"])
 
 export interface AgffEmployeurCadreAgffc {
   readonly montant: R.Money;
@@ -1015,25 +1015,20 @@ export function agircTauxContractuelsEntreprisesApres01011981Agirc(agircTauxCont
   let montant1!: R.Money;
   let montant1__1!: R.Money;
   let montant1__2!: R.Money;
-  let montant1__3!: R.Money;
   let montant__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant2!: R.Money;
   let montant2__1!: R.Money;
   let montant2__2!: R.Money;
-  let montant2__3!: R.Money;
   let montant__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant3!: R.Money;
   let montant3__1!: R.Money;
   let montant3__2!: R.Money;
-  let montant3__3!: R.Money;
   let montant__4!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant4!: R.Money;
   let montant4__1!: R.Money;
   let montant4__2!: R.Money;
-  let montant4__3!: R.Money;
   let montant__5!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant5!: R.Money;
-  let montant5__1!: R.Money;
   let montant__6!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let arg!: readonly [R.Money, R.SourcePosition];
   dateAppreciation = agircTauxContractuelsEntreprisesApres01011981AgircIn.dateAppreciationIn;
@@ -1052,27 +1047,18 @@ export function agircTauxContractuelsEntreprisesApres01011981Agirc(agircTauxCont
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant1__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant1__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant1__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant1__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant1__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant1__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant1__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant1__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant1__3 = BigInt(0);
-    } else {
-       montant1__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__1 = R.present([(((R.multMonRat(montant1, R.Decimal.of("0")) + R.multMonRat(montant1__1, R.Decimal.of("4/25"))) + R.multMonRat(montant1__2, R.Decimal.of("4/25"))) + R.multMonRat(montant1__3, R.Decimal.of("0"))), loc[13]] as const);
+    montant__1 = R.present([((R.multMonRat(montant1, R.Decimal.of("0")) + R.multMonRat(montant1__1, R.Decimal.of("4/25"))) + R.multMonRat(montant1__2, R.Decimal.of("0"))), loc[13]] as const);
   } else {
      montant__1 = R.absent;
   }
@@ -1089,27 +1075,18 @@ export function agircTauxContractuelsEntreprisesApres01011981Agirc(agircTauxCont
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant2__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant2__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant2__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant2__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant2__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant2__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant2__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant2__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant2__3 = BigInt(0);
-    } else {
-       montant2__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__2 = R.present([(((R.multMonRat(montant2, R.Decimal.of("0")) + R.multMonRat(montant2__1, R.Decimal.of("203/1250"))) + R.multMonRat(montant2__2, R.Decimal.of("203/1250"))) + R.multMonRat(montant2__3, R.Decimal.of("0"))), loc[14]] as const);
+    montant__2 = R.present([((R.multMonRat(montant2, R.Decimal.of("0")) + R.multMonRat(montant2__1, R.Decimal.of("203/1250"))) + R.multMonRat(montant2__2, R.Decimal.of("0"))), loc[14]] as const);
   } else {
      montant__2 = R.absent;
   }
@@ -1126,27 +1103,18 @@ export function agircTauxContractuelsEntreprisesApres01011981Agirc(agircTauxCont
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant3__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant3__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant3__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant3__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant3__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant3__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant3__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant3__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant3__3 = BigInt(0);
-    } else {
-       montant3__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__3 = R.present([(((R.multMonRat(montant3, R.Decimal.of("0")) + R.multMonRat(montant3__1, R.Decimal.of("817/5000"))) + R.multMonRat(montant3__2, R.Decimal.of("817/5000"))) + R.multMonRat(montant3__3, R.Decimal.of("0"))), loc[15]] as const);
+    montant__3 = R.present([((R.multMonRat(montant3, R.Decimal.of("0")) + R.multMonRat(montant3__1, R.Decimal.of("817/5000"))) + R.multMonRat(montant3__2, R.Decimal.of("0"))), loc[15]] as const);
   } else {
      montant__3 = R.absent;
   }
@@ -1163,27 +1131,18 @@ export function agircTauxContractuelsEntreprisesApres01011981Agirc(agircTauxCont
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant4__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant4__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant4__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant4__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant4__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant4__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant4__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant4__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant4__3 = BigInt(0);
-    } else {
-       montant4__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__4 = R.present([(((R.multMonRat(montant4, R.Decimal.of("0")) + R.multMonRat(montant4__1, R.Decimal.of("411/2500"))) + R.multMonRat(montant4__2, R.Decimal.of("411/2500"))) + R.multMonRat(montant4__3, R.Decimal.of("0"))), loc[16]] as const);
+    montant__4 = R.present([((R.multMonRat(montant4, R.Decimal.of("0")) + R.multMonRat(montant4__1, R.Decimal.of("411/2500"))) + R.multMonRat(montant4__2, R.Decimal.of("0"))), loc[16]] as const);
   } else {
      montant__4 = R.absent;
   }
@@ -1191,18 +1150,9 @@ export function agircTauxContractuelsEntreprisesApres01011981Agirc(agircTauxCont
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")))) {
       montant5 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant5 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
-       } else {
-          montant5 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
-       }
+       montant5 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant5__1 = BigInt(0);
-    } else {
-       montant5__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__5 = R.present([(R.multMonRat(montant5, R.Decimal.of("0")) + R.multMonRat(montant5__1, R.Decimal.of("0"))), loc[17]] as const);
+    montant__5 = R.present([R.multMonRat(montant5, R.Decimal.of("0")), loc[17]] as const);
   } else {
      montant__5 = R.absent;
   }
@@ -1226,25 +1176,20 @@ export function agircTauxContractuelsEntreprisesAvant01011981Agirc(agircTauxCont
   let montant1!: R.Money;
   let montant1__1!: R.Money;
   let montant1__2!: R.Money;
-  let montant1__3!: R.Money;
   let montant__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant2!: R.Money;
   let montant2__1!: R.Money;
   let montant2__2!: R.Money;
-  let montant2__3!: R.Money;
   let montant__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant3!: R.Money;
   let montant3__1!: R.Money;
   let montant3__2!: R.Money;
-  let montant3__3!: R.Money;
   let montant__4!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant4!: R.Money;
   let montant4__1!: R.Money;
   let montant4__2!: R.Money;
-  let montant4__3!: R.Money;
   let montant__5!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant5!: R.Money;
-  let montant5__1!: R.Money;
   let montant__6!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let arg!: readonly [R.Money, R.SourcePosition];
   dateAppreciation = agircTauxContractuelsEntreprisesAvant01011981AgircIn.dateAppreciationIn;
@@ -1263,27 +1208,18 @@ export function agircTauxContractuelsEntreprisesAvant01011981Agirc(agircTauxCont
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant1__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant1__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant1__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant1__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant1__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant1__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant1__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant1__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant1__3 = BigInt(0);
-    } else {
-       montant1__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__1 = R.present([(((R.multMonRat(montant1, R.Decimal.of("0")) + R.multMonRat(montant1__1, R.Decimal.of("4/25"))) + R.multMonRat(montant1__2, R.Decimal.of("4/25"))) + R.multMonRat(montant1__3, R.Decimal.of("0"))), loc[19]] as const);
+    montant__1 = R.present([((R.multMonRat(montant1, R.Decimal.of("0")) + R.multMonRat(montant1__1, R.Decimal.of("4/25"))) + R.multMonRat(montant1__2, R.Decimal.of("0"))), loc[19]] as const);
   } else {
      montant__1 = R.absent;
   }
@@ -1300,27 +1236,18 @@ export function agircTauxContractuelsEntreprisesAvant01011981Agirc(agircTauxCont
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant2__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant2__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant2__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant2__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant2__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant2__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant2__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant2__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant2__3 = BigInt(0);
-    } else {
-       montant2__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__2 = R.present([(((R.multMonRat(montant2, R.Decimal.of("0")) + R.multMonRat(montant2__1, R.Decimal.of("203/1250"))) + R.multMonRat(montant2__2, R.Decimal.of("203/1250"))) + R.multMonRat(montant2__3, R.Decimal.of("0"))), loc[20]] as const);
+    montant__2 = R.present([((R.multMonRat(montant2, R.Decimal.of("0")) + R.multMonRat(montant2__1, R.Decimal.of("203/1250"))) + R.multMonRat(montant2__2, R.Decimal.of("0"))), loc[20]] as const);
   } else {
      montant__2 = R.absent;
   }
@@ -1337,27 +1264,18 @@ export function agircTauxContractuelsEntreprisesAvant01011981Agirc(agircTauxCont
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant3__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant3__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant3__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant3__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant3__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant3__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant3__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant3__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant3__3 = BigInt(0);
-    } else {
-       montant3__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__3 = R.present([(((R.multMonRat(montant3, R.Decimal.of("0")) + R.multMonRat(montant3__1, R.Decimal.of("817/5000"))) + R.multMonRat(montant3__2, R.Decimal.of("817/5000"))) + R.multMonRat(montant3__3, R.Decimal.of("0"))), loc[21]] as const);
+    montant__3 = R.present([((R.multMonRat(montant3, R.Decimal.of("0")) + R.multMonRat(montant3__1, R.Decimal.of("817/5000"))) + R.multMonRat(montant3__2, R.Decimal.of("0"))), loc[21]] as const);
   } else {
      montant__3 = R.absent;
   }
@@ -1374,27 +1292,18 @@ export function agircTauxContractuelsEntreprisesAvant01011981Agirc(agircTauxCont
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant4__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant4__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant4__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant4__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant4__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant4__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant4__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant4__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant4__3 = BigInt(0);
-    } else {
-       montant4__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__4 = R.present([(((R.multMonRat(montant4, R.Decimal.of("0")) + R.multMonRat(montant4__1, R.Decimal.of("411/2500"))) + R.multMonRat(montant4__2, R.Decimal.of("411/2500"))) + R.multMonRat(montant4__3, R.Decimal.of("0"))), loc[22]] as const);
+    montant__4 = R.present([((R.multMonRat(montant4, R.Decimal.of("0")) + R.multMonRat(montant4__1, R.Decimal.of("411/2500"))) + R.multMonRat(montant4__2, R.Decimal.of("0"))), loc[22]] as const);
   } else {
      montant__4 = R.absent;
   }
@@ -1402,18 +1311,9 @@ export function agircTauxContractuelsEntreprisesAvant01011981Agirc(agircTauxCont
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")))) {
       montant5 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant5 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
-       } else {
-          montant5 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
-       }
+       montant5 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant5__1 = BigInt(0);
-    } else {
-       montant5__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__5 = R.present([(R.multMonRat(montant5, R.Decimal.of("0")) + R.multMonRat(montant5__1, R.Decimal.of("0"))), loc[23]] as const);
+    montant__5 = R.present([R.multMonRat(montant5, R.Decimal.of("0")), loc[23]] as const);
   } else {
      montant__5 = R.absent;
   }
@@ -1437,25 +1337,20 @@ export function agircTauxEffectifsEntreprisesApres01011981Agirc(agircTauxEffecti
   let montant1!: R.Money;
   let montant1__1!: R.Money;
   let montant1__2!: R.Money;
-  let montant1__3!: R.Money;
   let montant__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant2!: R.Money;
   let montant2__1!: R.Money;
   let montant2__2!: R.Money;
-  let montant2__3!: R.Money;
   let montant__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant3!: R.Money;
   let montant3__1!: R.Money;
   let montant3__2!: R.Money;
-  let montant3__3!: R.Money;
   let montant__4!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant4!: R.Money;
   let montant4__1!: R.Money;
   let montant4__2!: R.Money;
-  let montant4__3!: R.Money;
   let montant__5!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant5!: R.Money;
-  let montant5__1!: R.Money;
   let montant__6!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let arg!: readonly [R.Money, R.SourcePosition];
   dateAppreciation = agircTauxEffectifsEntreprisesApres01011981AgircIn.dateAppreciationIn;
@@ -1474,27 +1369,18 @@ export function agircTauxEffectifsEntreprisesApres01011981Agirc(agircTauxEffecti
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant1__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant1__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant1__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant1__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant1__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant1__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant1__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant1__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant1__3 = BigInt(0);
-    } else {
-       montant1__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__1 = R.present([(((R.multMonRat(montant1, R.Decimal.of("0")) + R.multMonRat(montant1__1, R.Decimal.of("1/5"))) + R.multMonRat(montant1__2, R.Decimal.of("1/5"))) + R.multMonRat(montant1__3, R.Decimal.of("0"))), loc[25]] as const);
+    montant__1 = R.present([((R.multMonRat(montant1, R.Decimal.of("0")) + R.multMonRat(montant1__1, R.Decimal.of("1/5"))) + R.multMonRat(montant1__2, R.Decimal.of("0"))), loc[25]] as const);
   } else {
      montant__1 = R.absent;
   }
@@ -1511,27 +1397,18 @@ export function agircTauxEffectifsEntreprisesApres01011981Agirc(agircTauxEffecti
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant2__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant2__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant2__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant2__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant2__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant2__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant2__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant2__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant2__3 = BigInt(0);
-    } else {
-       montant2__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__2 = R.present([(((R.multMonRat(montant2, R.Decimal.of("0")) + R.multMonRat(montant2__1, R.Decimal.of("20299999999999999/100000000000000000"))) + R.multMonRat(montant2__2, R.Decimal.of("20299999999999999/100000000000000000"))) + R.multMonRat(montant2__3, R.Decimal.of("0"))), loc[26]] as const);
+    montant__2 = R.present([((R.multMonRat(montant2, R.Decimal.of("0")) + R.multMonRat(montant2__1, R.Decimal.of("20299999999999999/100000000000000000"))) + R.multMonRat(montant2__2, R.Decimal.of("0"))), loc[26]] as const);
   } else {
      montant__2 = R.absent;
   }
@@ -1548,27 +1425,18 @@ export function agircTauxEffectifsEntreprisesApres01011981Agirc(agircTauxEffecti
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant3__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant3__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant3__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant3__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant3__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant3__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant3__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant3__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant3__3 = BigInt(0);
-    } else {
-       montant3__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__3 = R.present([(((R.multMonRat(montant3, R.Decimal.of("0")) + R.multMonRat(montant3__1, R.Decimal.of("817/4000"))) + R.multMonRat(montant3__2, R.Decimal.of("817/4000"))) + R.multMonRat(montant3__3, R.Decimal.of("0"))), loc[27]] as const);
+    montant__3 = R.present([((R.multMonRat(montant3, R.Decimal.of("0")) + R.multMonRat(montant3__1, R.Decimal.of("817/4000"))) + R.multMonRat(montant3__2, R.Decimal.of("0"))), loc[27]] as const);
   } else {
      montant__3 = R.absent;
   }
@@ -1585,27 +1453,18 @@ export function agircTauxEffectifsEntreprisesApres01011981Agirc(agircTauxEffecti
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant4__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant4__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant4__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant4__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant4__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant4__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant4__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant4__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant4__3 = BigInt(0);
-    } else {
-       montant4__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__4 = R.present([(((R.multMonRat(montant4, R.Decimal.of("0")) + R.multMonRat(montant4__1, R.Decimal.of("411/2000"))) + R.multMonRat(montant4__2, R.Decimal.of("411/2000"))) + R.multMonRat(montant4__3, R.Decimal.of("0"))), loc[28]] as const);
+    montant__4 = R.present([((R.multMonRat(montant4, R.Decimal.of("0")) + R.multMonRat(montant4__1, R.Decimal.of("411/2000"))) + R.multMonRat(montant4__2, R.Decimal.of("0"))), loc[28]] as const);
   } else {
      montant__4 = R.absent;
   }
@@ -1613,18 +1472,9 @@ export function agircTauxEffectifsEntreprisesApres01011981Agirc(agircTauxEffecti
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")))) {
       montant5 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant5 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
-       } else {
-          montant5 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
-       }
+       montant5 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant5__1 = BigInt(0);
-    } else {
-       montant5__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__5 = R.present([(R.multMonRat(montant5, R.Decimal.of("0")) + R.multMonRat(montant5__1, R.Decimal.of("0"))), loc[29]] as const);
+    montant__5 = R.present([R.multMonRat(montant5, R.Decimal.of("0")), loc[29]] as const);
   } else {
      montant__5 = R.absent;
   }
@@ -1648,25 +1498,20 @@ export function agircTauxEffectifsEntreprisesAvant01011981Agirc(agircTauxEffecti
   let montant1!: R.Money;
   let montant1__1!: R.Money;
   let montant1__2!: R.Money;
-  let montant1__3!: R.Money;
   let montant__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant2!: R.Money;
   let montant2__1!: R.Money;
   let montant2__2!: R.Money;
-  let montant2__3!: R.Money;
   let montant__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant3!: R.Money;
   let montant3__1!: R.Money;
   let montant3__2!: R.Money;
-  let montant3__3!: R.Money;
   let montant__4!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant4!: R.Money;
   let montant4__1!: R.Money;
   let montant4__2!: R.Money;
-  let montant4__3!: R.Money;
   let montant__5!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant5!: R.Money;
-  let montant5__1!: R.Money;
   let montant__6!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let arg!: readonly [R.Money, R.SourcePosition];
   dateAppreciation = agircTauxEffectifsEntreprisesAvant01011981AgircIn.dateAppreciationIn;
@@ -1685,27 +1530,18 @@ export function agircTauxEffectifsEntreprisesAvant01011981Agirc(agircTauxEffecti
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant1__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant1__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant1__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant1__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant1__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant1__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant1__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant1__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant1__3 = BigInt(0);
-    } else {
-       montant1__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__1 = R.present([(((R.multMonRat(montant1, R.Decimal.of("0")) + R.multMonRat(montant1__1, R.Decimal.of("1/5"))) + R.multMonRat(montant1__2, R.Decimal.of("1/5"))) + R.multMonRat(montant1__3, R.Decimal.of("0"))), loc[31]] as const);
+    montant__1 = R.present([((R.multMonRat(montant1, R.Decimal.of("0")) + R.multMonRat(montant1__1, R.Decimal.of("1/5"))) + R.multMonRat(montant1__2, R.Decimal.of("0"))), loc[31]] as const);
   } else {
      montant__1 = R.absent;
   }
@@ -1722,27 +1558,18 @@ export function agircTauxEffectifsEntreprisesAvant01011981Agirc(agircTauxEffecti
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant2__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant2__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant2__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant2__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant2__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant2__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant2__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant2__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant2__3 = BigInt(0);
-    } else {
-       montant2__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__2 = R.present([(((R.multMonRat(montant2, R.Decimal.of("0")) + R.multMonRat(montant2__1, R.Decimal.of("20299999999999999/100000000000000000"))) + R.multMonRat(montant2__2, R.Decimal.of("20299999999999999/100000000000000000"))) + R.multMonRat(montant2__3, R.Decimal.of("0"))), loc[32]] as const);
+    montant__2 = R.present([((R.multMonRat(montant2, R.Decimal.of("0")) + R.multMonRat(montant2__1, R.Decimal.of("20299999999999999/100000000000000000"))) + R.multMonRat(montant2__2, R.Decimal.of("0"))), loc[32]] as const);
   } else {
      montant__2 = R.absent;
   }
@@ -1759,27 +1586,18 @@ export function agircTauxEffectifsEntreprisesAvant01011981Agirc(agircTauxEffecti
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant3__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant3__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant3__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant3__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant3__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant3__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant3__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant3__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant3__3 = BigInt(0);
-    } else {
-       montant3__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__3 = R.present([(((R.multMonRat(montant3, R.Decimal.of("0")) + R.multMonRat(montant3__1, R.Decimal.of("817/4000"))) + R.multMonRat(montant3__2, R.Decimal.of("817/4000"))) + R.multMonRat(montant3__3, R.Decimal.of("0"))), loc[33]] as const);
+    montant__3 = R.present([((R.multMonRat(montant3, R.Decimal.of("0")) + R.multMonRat(montant3__1, R.Decimal.of("817/4000"))) + R.multMonRat(montant3__2, R.Decimal.of("0"))), loc[33]] as const);
   } else {
      montant__3 = R.absent;
   }
@@ -1796,27 +1614,18 @@ export function agircTauxEffectifsEntreprisesAvant01011981Agirc(agircTauxEffecti
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant4__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant4__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant4__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant4__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant4__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant4__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant4__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant4__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant4__3 = BigInt(0);
-    } else {
-       montant4__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__4 = R.present([(((R.multMonRat(montant4, R.Decimal.of("0")) + R.multMonRat(montant4__1, R.Decimal.of("411/2000"))) + R.multMonRat(montant4__2, R.Decimal.of("411/2000"))) + R.multMonRat(montant4__3, R.Decimal.of("0"))), loc[34]] as const);
+    montant__4 = R.present([((R.multMonRat(montant4, R.Decimal.of("0")) + R.multMonRat(montant4__1, R.Decimal.of("411/2000"))) + R.multMonRat(montant4__2, R.Decimal.of("0"))), loc[34]] as const);
   } else {
      montant__4 = R.absent;
   }
@@ -1824,18 +1633,9 @@ export function agircTauxEffectifsEntreprisesAvant01011981Agirc(agircTauxEffecti
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")))) {
       montant5 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant5 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
-       } else {
-          montant5 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
-       }
+       montant5 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant5__1 = BigInt(0);
-    } else {
-       montant5__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__5 = R.present([(R.multMonRat(montant5, R.Decimal.of("0")) + R.multMonRat(montant5__1, R.Decimal.of("0"))), loc[35]] as const);
+    montant__5 = R.present([R.multMonRat(montant5, R.Decimal.of("0")), loc[35]] as const);
   } else {
      montant__5 = R.absent;
   }
@@ -1859,25 +1659,20 @@ export function agircTauxEffectifsSalariesEmployeursAvant81EmployeurAgirc(agircT
   let montant1!: R.Money;
   let montant1__1!: R.Money;
   let montant1__2!: R.Money;
-  let montant1__3!: R.Money;
   let montant__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant2!: R.Money;
   let montant2__1!: R.Money;
   let montant2__2!: R.Money;
-  let montant2__3!: R.Money;
   let montant__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant3!: R.Money;
   let montant3__1!: R.Money;
   let montant3__2!: R.Money;
-  let montant3__3!: R.Money;
   let montant__4!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant4!: R.Money;
   let montant4__1!: R.Money;
   let montant4__2!: R.Money;
-  let montant4__3!: R.Money;
   let montant__5!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant5!: R.Money;
-  let montant5__1!: R.Money;
   let montant__6!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let arg!: readonly [R.Money, R.SourcePosition];
   dateAppreciation = agircTauxEffectifsSalariesEmployeursAvant81EmployeurAgircIn.dateAppreciationIn;
@@ -1896,27 +1691,18 @@ export function agircTauxEffectifsSalariesEmployeursAvant81EmployeurAgirc(agircT
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant1__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant1__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant1__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant1__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant1__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant1__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant1__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant1__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant1__3 = BigInt(0);
-    } else {
-       montant1__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__1 = R.present([(((R.multMonRat(montant1, R.Decimal.of("0")) + R.multMonRat(montant1__1, R.Decimal.of("1/8"))) + R.multMonRat(montant1__2, R.Decimal.of("1/8"))) + R.multMonRat(montant1__3, R.Decimal.of("0"))), loc[37]] as const);
+    montant__1 = R.present([((R.multMonRat(montant1, R.Decimal.of("0")) + R.multMonRat(montant1__1, R.Decimal.of("1/8"))) + R.multMonRat(montant1__2, R.Decimal.of("0"))), loc[37]] as const);
   } else {
      montant__1 = R.absent;
   }
@@ -1933,27 +1719,18 @@ export function agircTauxEffectifsSalariesEmployeursAvant81EmployeurAgirc(agircT
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant2__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant2__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant2__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant2__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant2__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant2__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant2__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant2__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant2__3 = BigInt(0);
-    } else {
-       montant2__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__2 = R.present([(((R.multMonRat(montant2, R.Decimal.of("0")) + R.multMonRat(montant2__1, R.Decimal.of("63/500"))) + R.multMonRat(montant2__2, R.Decimal.of("63/500"))) + R.multMonRat(montant2__3, R.Decimal.of("0"))), loc[38]] as const);
+    montant__2 = R.present([((R.multMonRat(montant2, R.Decimal.of("0")) + R.multMonRat(montant2__1, R.Decimal.of("63/500"))) + R.multMonRat(montant2__2, R.Decimal.of("0"))), loc[38]] as const);
   } else {
      montant__2 = R.absent;
   }
@@ -1970,27 +1747,18 @@ export function agircTauxEffectifsSalariesEmployeursAvant81EmployeurAgirc(agircT
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant3__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant3__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant3__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant3__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant3__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant3__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant3__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant3__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant3__3 = BigInt(0);
-    } else {
-       montant3__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__3 = R.present([(((R.multMonRat(montant3, R.Decimal.of("0")) + R.multMonRat(montant3__1, R.Decimal.of("317/2500"))) + R.multMonRat(montant3__2, R.Decimal.of("317/2500"))) + R.multMonRat(montant3__3, R.Decimal.of("0"))), loc[39]] as const);
+    montant__3 = R.present([((R.multMonRat(montant3, R.Decimal.of("0")) + R.multMonRat(montant3__1, R.Decimal.of("317/2500"))) + R.multMonRat(montant3__2, R.Decimal.of("0"))), loc[39]] as const);
   } else {
      montant__3 = R.absent;
   }
@@ -2007,27 +1775,18 @@ export function agircTauxEffectifsSalariesEmployeursAvant81EmployeurAgirc(agircT
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant4__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant4__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant4__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant4__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant4__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant4__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant4__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant4__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant4__3 = BigInt(0);
-    } else {
-       montant4__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__4 = R.present([(((R.multMonRat(montant4, R.Decimal.of("0")) + R.multMonRat(montant4__1, R.Decimal.of("51/400"))) + R.multMonRat(montant4__2, R.Decimal.of("51/400"))) + R.multMonRat(montant4__3, R.Decimal.of("0"))), loc[40]] as const);
+    montant__4 = R.present([((R.multMonRat(montant4, R.Decimal.of("0")) + R.multMonRat(montant4__1, R.Decimal.of("51/400"))) + R.multMonRat(montant4__2, R.Decimal.of("0"))), loc[40]] as const);
   } else {
      montant__4 = R.absent;
   }
@@ -2035,18 +1794,9 @@ export function agircTauxEffectifsSalariesEmployeursAvant81EmployeurAgirc(agircT
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")))) {
       montant5 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant5 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
-       } else {
-          montant5 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
-       }
+       montant5 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant5__1 = BigInt(0);
-    } else {
-       montant5__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__5 = R.present([(R.multMonRat(montant5, R.Decimal.of("0")) + R.multMonRat(montant5__1, R.Decimal.of("0"))), loc[41]] as const);
+    montant__5 = R.present([R.multMonRat(montant5, R.Decimal.of("0")), loc[41]] as const);
   } else {
      montant__5 = R.absent;
   }
@@ -2070,22 +1820,18 @@ export function agircTauxEffectifsSalariesEmployeursAvant81SalarieAgirc(agircTau
   let montant1!: R.Money;
   let montant1__1!: R.Money;
   let montant1__2!: R.Money;
-  let montant1__3!: R.Money;
   let montant__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant2!: R.Money;
   let montant2__1!: R.Money;
   let montant2__2!: R.Money;
-  let montant2__3!: R.Money;
   let montant__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant3!: R.Money;
   let montant3__1!: R.Money;
   let montant3__2!: R.Money;
-  let montant3__3!: R.Money;
   let montant__4!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant4!: R.Money;
   let montant4__1!: R.Money;
   let montant4__2!: R.Money;
-  let montant4__3!: R.Money;
   let montant__5!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let arg!: readonly [R.Money, R.SourcePosition];
   dateAppreciation = agircTauxEffectifsSalariesEmployeursAvant81SalarieAgircIn.dateAppreciationIn;
@@ -2104,27 +1850,18 @@ export function agircTauxEffectifsSalariesEmployeursAvant81SalarieAgirc(agircTau
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant1__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant1__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant1__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant1__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant1__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant1__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant1__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant1__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant1__3 = BigInt(0);
-    } else {
-       montant1__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__1 = R.present([(((R.multMonRat(montant1, R.Decimal.of("0")) + R.multMonRat(montant1__1, R.Decimal.of("3/40"))) + R.multMonRat(montant1__2, R.Decimal.of("3/40"))) + R.multMonRat(montant1__3, R.Decimal.of("0"))), loc[43]] as const);
+    montant__1 = R.present([((R.multMonRat(montant1, R.Decimal.of("0")) + R.multMonRat(montant1__1, R.Decimal.of("3/40"))) + R.multMonRat(montant1__2, R.Decimal.of("0"))), loc[43]] as const);
   } else {
      montant__1 = R.absent;
   }
@@ -2141,27 +1878,18 @@ export function agircTauxEffectifsSalariesEmployeursAvant81SalarieAgirc(agircTau
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant2__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant2__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant2__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant2__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant2__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant2__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant2__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant2__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant2__3 = BigInt(0);
-    } else {
-       montant2__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__2 = R.present([(((R.multMonRat(montant2, R.Decimal.of("0")) + R.multMonRat(montant2__1, R.Decimal.of("77/1000"))) + R.multMonRat(montant2__2, R.Decimal.of("77/1000"))) + R.multMonRat(montant2__3, R.Decimal.of("0"))), loc[44]] as const);
+    montant__2 = R.present([((R.multMonRat(montant2, R.Decimal.of("0")) + R.multMonRat(montant2__1, R.Decimal.of("77/1000"))) + R.multMonRat(montant2__2, R.Decimal.of("0"))), loc[44]] as const);
   } else {
      montant__2 = R.absent;
   }
@@ -2178,27 +1906,18 @@ export function agircTauxEffectifsSalariesEmployeursAvant81SalarieAgirc(agircTau
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant3__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant3__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant3__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant3__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant3__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant3__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant3__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant3__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant3__3 = BigInt(0);
-    } else {
-       montant3__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__3 = R.present([(((R.multMonRat(montant3, R.Decimal.of("0")) + R.multMonRat(montant3__1, R.Decimal.of("31/400"))) + R.multMonRat(montant3__2, R.Decimal.of("31/400"))) + R.multMonRat(montant3__3, R.Decimal.of("0"))), loc[45]] as const);
+    montant__3 = R.present([((R.multMonRat(montant3, R.Decimal.of("0")) + R.multMonRat(montant3__1, R.Decimal.of("31/400"))) + R.multMonRat(montant3__2, R.Decimal.of("0"))), loc[45]] as const);
   } else {
      montant__3 = R.absent;
   }
@@ -2215,27 +1934,18 @@ export function agircTauxEffectifsSalariesEmployeursAvant81SalarieAgirc(agircTau
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
       montant4__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant4__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
+         montant4__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        } else {
           montant4__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
       montant4__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant4__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       } else {
-          montant4__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-       }
+       montant4__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant4__3 = BigInt(0);
-    } else {
-       montant4__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__4 = R.present([(((R.multMonRat(montant4, R.Decimal.of("0")) + R.multMonRat(montant4__1, R.Decimal.of("39/500"))) + R.multMonRat(montant4__2, R.Decimal.of("39/500"))) + R.multMonRat(montant4__3, R.Decimal.of("0"))), loc[46]] as const);
+    montant__4 = R.present([((R.multMonRat(montant4, R.Decimal.of("0")) + R.multMonRat(montant4__1, R.Decimal.of("39/500"))) + R.multMonRat(montant4__2, R.Decimal.of("0"))), loc[46]] as const);
   } else {
      montant__4 = R.absent;
   }
@@ -2273,7 +1983,6 @@ export function agircTauxEffectifsSalariesEmployeursDepuis81EmployeurAgirc(agirc
   let montant4__2!: R.Money;
   let montant__5!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant5!: R.Money;
-  let montant5__1!: R.Money;
   let montant__6!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let arg!: readonly [R.Money, R.SourcePosition];
   dateAppreciation = agircTauxEffectifsSalariesEmployeursDepuis81EmployeurAgircIn.dateAppreciationIn;
@@ -2395,18 +2104,9 @@ export function agircTauxEffectifsSalariesEmployeursDepuis81EmployeurAgirc(agirc
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")))) {
       montant5 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-         montant5 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
-       } else {
-          montant5 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
-       }
+       montant5 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")))) {
-      montant5__1 = BigInt(0);
-    } else {
-       montant5__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("8")));
-    }
-    montant__5 = R.present([(R.multMonRat(montant5, R.Decimal.of("0")) + R.multMonRat(montant5__1, R.Decimal.of("0"))), loc[52]] as const);
+    montant__5 = R.present([R.multMonRat(montant5, R.Decimal.of("0")), loc[52]] as const);
   } else {
      montant__5 = R.absent;
   }
@@ -2807,7 +2507,6 @@ export function apecEmployeurApec(apecEmployeurApecIn: ApecEmployeurApecIn): Ape
   let montant__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant2!: R.Money;
   let montant2__1!: R.Money;
-  let montant2__2!: R.Money;
   let montant__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let arg!: readonly [R.Money, R.SourcePosition];
   dateAppreciation = apecEmployeurApecIn.dateAppreciationIn;
@@ -2845,27 +2544,18 @@ export function apecEmployeurApec(apecEmployeurApecIn: ApecEmployeurApecIn): Ape
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")))) {
       montant2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
-         montant2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+         montant2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        } else {
           montant2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
       montant2__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant2__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       } else {
-          montant2__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       }
+       montant2__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-      montant2__2 = BigInt(0);
-    } else {
-       montant2__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-    }
-    montant__2 = R.present([((R.multMonRat(montant2, R.Decimal.of("9/25000")) + R.multMonRat(montant2__1, R.Decimal.of("9/25000"))) + R.multMonRat(montant2__2, R.Decimal.of("0"))), loc[70]] as const);
+    montant__2 = R.present([(R.multMonRat(montant2, R.Decimal.of("9/25000")) + R.multMonRat(montant2__1, R.Decimal.of("0"))), loc[70]] as const);
   } else {
      montant__2 = R.absent;
   }
@@ -2963,7 +2653,6 @@ export function apecSalarieApec(apecSalarieApecIn: ApecSalarieApecIn): ApecSalar
   let montant__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant2!: R.Money;
   let montant2__1!: R.Money;
-  let montant2__2!: R.Money;
   let montant__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let arg!: readonly [R.Money, R.SourcePosition];
   dateAppreciation = apecSalarieApecIn.dateAppreciationIn;
@@ -3001,27 +2690,18 @@ export function apecSalarieApec(apecSalarieApecIn: ApecSalarieApecIn): ApecSalar
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")))) {
       montant2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
-         montant2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+         montant2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        } else {
           montant2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
       montant2__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant2__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       } else {
-          montant2__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       }
+       montant2__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-      montant2__2 = BigInt(0);
-    } else {
-       montant2__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-    }
-    montant__2 = R.present([((R.multMonRat(montant2, R.Decimal.of("3/12500")) + R.multMonRat(montant2__1, R.Decimal.of("3/12500"))) + R.multMonRat(montant2__2, R.Decimal.of("0"))), loc[83]] as const);
+    montant__2 = R.present([(R.multMonRat(montant2, R.Decimal.of("3/12500")) + R.multMonRat(montant2__1, R.Decimal.of("0"))), loc[83]] as const);
   } else {
      montant__2 = R.absent;
   }

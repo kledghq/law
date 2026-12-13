@@ -862,10 +862,7 @@ déclaration champ d'application FnalContributionPlusDe20Salaries:
 champ d'application FnalContributionPlusDe20Salaries:
   définition montant sous condition date_appréciation >= |2007-01-01| et date_appréciation < |2011-01-01|
   conséquence égal à
-    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
-       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,004
-    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,004
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,004
   définition montant sous condition date_appréciation >= |2011-01-01| et date_appréciation < |2015-01-01|
   conséquence égal à
     (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
@@ -874,10 +871,7 @@ champ d'application FnalContributionPlusDe20Salaries:
     + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,005
   définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2020-01-01|
   conséquence égal à
-    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
-       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,005
-    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,005
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,005
 ```
 
 ### Contribution pour le fonds national d'aide au logement (FNAL), entreprises de 50 salariés et plus | prelevements_sociaux.autres_taxes_participations_assises_salaires.fnal.contribution_plus_de_50_salaries

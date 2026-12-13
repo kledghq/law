@@ -229,65 +229,44 @@ champ d'application ChomageEmployeurChomage:
   définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2002-07-01|
   conséquence égal à
     (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,036
-    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
-       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,036
     + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0
   définition montant sous condition date_appréciation >= |2002-07-01| et date_appréciation < |2003-01-01|
   conséquence égal à
     (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,037
-    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
-       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,037
     + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0
   définition montant sous condition date_appréciation >= |2003-01-01| et date_appréciation < |2006-01-01|
   conséquence égal à
     (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,04
-    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
-       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,04
     + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0
   définition montant sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2007-01-01|
   conséquence égal à
     (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0404
-    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
-       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0404
     + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0
   définition montant sous condition date_appréciation >= |2007-01-01| et date_appréciation < |2017-10-01|
   conséquence égal à
     (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,04
-    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
-       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,04
     + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0
   définition montant sous condition date_appréciation >= |2017-10-01| et date_appréciation < |2025-05-01|
   conséquence égal à
     (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0405
-    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
-       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0405
     + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0
   définition montant sous condition date_appréciation >= |2025-05-01|
   conséquence égal à
     (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,04
-    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
-       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,04
     + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0
 ```
 
@@ -341,56 +320,38 @@ champ d'application ChomageSalarieChomage:
   définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2002-07-01|
   conséquence égal à
     (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,02
-    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
-       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,02
     + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0
   définition montant sous condition date_appréciation >= |2002-07-01| et date_appréciation < |2003-01-01|
   conséquence égal à
     (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,021
-    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
-       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,021
     + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0
   définition montant sous condition date_appréciation >= |2003-01-01| et date_appréciation < |2006-01-01|
   conséquence égal à
     (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,024
-    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
-       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,024
     + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0
   définition montant sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2007-01-01|
   conséquence égal à
     (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0244
-    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
-       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0244
     + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0
   définition montant sous condition date_appréciation >= |2007-01-01| et date_appréciation < |2018-01-01|
   conséquence égal à
     (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,024
-    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
-       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,024
     + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0
   définition montant sous condition date_appréciation >= |2018-01-01| et date_appréciation < |2018-10-01|
   conséquence égal à
     (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
        sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0095
-    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
-       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
-       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0095
     + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0
 ```
 

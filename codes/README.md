@@ -1,6 +1,6 @@
 # Codes
 
-Articles in force on 2026-12-12 or later. Written by `python3 -I scripts/law.py sync`: do not edit.
+Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py sync`: do not edit.
 
 - [Arrêté du 19 décembre 2023 portant fixation du plafond de la sécurité sociale pour 2024](textes_non_codifies/arretes/arrete_2023_12_19_708693/README.md): 2 articles
 - [Arrêté du 19 décembre 2024 portant fixation du plafond de la sécurité sociale pour 2025](textes_non_codifies/arretes/arrete_2024_12_19_854392/README.md): 2 articles

@@ -36,20 +36,20 @@ const $P14 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.
 const $P15 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 165, 5, 168, 120, ["Cotisations employeur de contribution au régime de garantie des salaires (AGS)", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
 const $P16 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 171, 5, 174, 120, ["Cotisations employeur de contribution au régime de garantie des salaires (AGS)", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
 const $P17 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 224, 12, 224, 19, ["Cotisation employeur au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
-const $P18 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 231, 5, 237, 120, ["Cotisation employeur au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
-const $P19 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 240, 5, 246, 120, ["Cotisation employeur au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
-const $P20 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 249, 5, 255, 120, ["Cotisation employeur au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
-const $P21 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 258, 5, 264, 120, ["Cotisation employeur au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
-const $P22 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 267, 5, 273, 120, ["Cotisation employeur au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
-const $P23 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 276, 5, 282, 120, ["Cotisation employeur au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
-const $P24 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 285, 5, 291, 120, ["Cotisation employeur au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
-const $P25 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 336, 12, 336, 19, ["Cotisations salariales au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
-const $P26 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 343, 5, 349, 120, ["Cotisations salariales au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
-const $P27 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 352, 5, 358, 120, ["Cotisations salariales au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
-const $P28 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 361, 5, 367, 120, ["Cotisations salariales au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
-const $P29 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 370, 5, 376, 120, ["Cotisations salariales au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
-const $P30 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 379, 5, 385, 120, ["Cotisations salariales au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
-const $P31 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 388, 5, 394, 120, ["Cotisations salariales au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
+const $P18 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 231, 5, 234, 120, ["Cotisation employeur au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
+const $P19 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 237, 5, 240, 120, ["Cotisation employeur au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
+const $P20 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 243, 5, 246, 120, ["Cotisation employeur au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
+const $P21 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 249, 5, 252, 120, ["Cotisation employeur au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
+const $P22 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 255, 5, 258, 120, ["Cotisation employeur au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
+const $P23 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 261, 5, 264, 120, ["Cotisation employeur au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
+const $P24 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 267, 5, 270, 120, ["Cotisation employeur au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
+const $P25 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 315, 12, 315, 19, ["Cotisations salariales au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
+const $P26 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 322, 5, 325, 120, ["Cotisations salariales au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
+const $P27 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 328, 5, 331, 120, ["Cotisations salariales au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
+const $P28 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 334, 5, 337, 120, ["Cotisations salariales au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
+const $P29 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 340, 5, 343, 120, ["Cotisations salariales au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
+const $P30 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 346, 5, 349, 120, ["Cotisations salariales au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
+const $P31 = R.pos("openfisca/openfisca_ps_cotisations_regime_assurance_chomage.catala_fr", 352, 5, 355, 120, ["Cotisations salariales au régime de l'assurance chômage", "OpenFisca : Prélèvements sociaux : cotisations regime assurance chomage"])
 
 export interface AgsEmployeurAgs {
   readonly montant: R.Money;
@@ -501,28 +501,22 @@ export function chomageEmployeurChomage(chomageEmployeurChomageIn: ChomageEmploy
   let montant__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant1!: R.Money;
   let montant1__1!: R.Money;
-  let montant1__2!: R.Money;
   let montant__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant2!: R.Money;
   let montant2__1!: R.Money;
-  let montant2__2!: R.Money;
   let montant__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant3!: R.Money;
   let montant3__1!: R.Money;
-  let montant3__2!: R.Money;
   let montant__4!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant4!: R.Money;
   let montant4__1!: R.Money;
-  let montant4__2!: R.Money;
   let montant__5!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant5!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant5__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant51!: R.Money;
   let montant51__1!: R.Money;
-  let montant51__2!: R.Money;
   let montant5__2!: R.Money;
   let montant5__3!: R.Money;
-  let montant5__4!: R.Money;
   let x!: readonly [R.Money, R.SourcePosition];
   let montant__6!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let arg!: readonly [R.Money, R.SourcePosition];
@@ -533,27 +527,18 @@ export function chomageEmployeurChomage(chomageEmployeurChomageIn: ChomageEmploy
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")))) {
       montant1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
-         montant1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+         montant1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        } else {
           montant1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
       montant1__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant1__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       } else {
-          montant1__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       }
+       montant1__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-      montant1__2 = BigInt(0);
-    } else {
-       montant1__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-    }
-    montant__1 = R.present([((R.multMonRat(montant1, R.Decimal.of("9/250")) + R.multMonRat(montant1__1, R.Decimal.of("9/250"))) + R.multMonRat(montant1__2, R.Decimal.of("0"))), loc[18]] as const);
+    montant__1 = R.present([(R.multMonRat(montant1, R.Decimal.of("9/250")) + R.multMonRat(montant1__1, R.Decimal.of("0"))), loc[18]] as const);
   } else {
      montant__1 = R.absent;
   }
@@ -561,27 +546,18 @@ export function chomageEmployeurChomage(chomageEmployeurChomageIn: ChomageEmploy
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")))) {
       montant2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
-         montant2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+         montant2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        } else {
           montant2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
       montant2__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant2__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       } else {
-          montant2__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       }
+       montant2__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-      montant2__2 = BigInt(0);
-    } else {
-       montant2__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-    }
-    montant__2 = R.present([((R.multMonRat(montant2, R.Decimal.of("37/1000")) + R.multMonRat(montant2__1, R.Decimal.of("37/1000"))) + R.multMonRat(montant2__2, R.Decimal.of("0"))), loc[19]] as const);
+    montant__2 = R.present([(R.multMonRat(montant2, R.Decimal.of("37/1000")) + R.multMonRat(montant2__1, R.Decimal.of("0"))), loc[19]] as const);
   } else {
      montant__2 = R.absent;
   }
@@ -589,27 +565,18 @@ export function chomageEmployeurChomage(chomageEmployeurChomageIn: ChomageEmploy
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")))) {
       montant3 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
-         montant3 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+         montant3 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        } else {
           montant3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
       montant3__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant3__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       } else {
-          montant3__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       }
+       montant3__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-      montant3__2 = BigInt(0);
-    } else {
-       montant3__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-    }
-    montant__3 = R.present([((R.multMonRat(montant3, R.Decimal.of("101/2500")) + R.multMonRat(montant3__1, R.Decimal.of("101/2500"))) + R.multMonRat(montant3__2, R.Decimal.of("0"))), loc[21]] as const);
+    montant__3 = R.present([(R.multMonRat(montant3, R.Decimal.of("101/2500")) + R.multMonRat(montant3__1, R.Decimal.of("0"))), loc[21]] as const);
   } else {
      montant__3 = R.absent;
   }
@@ -617,27 +584,18 @@ export function chomageEmployeurChomage(chomageEmployeurChomageIn: ChomageEmploy
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")))) {
       montant4 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
-         montant4 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+         montant4 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        } else {
           montant4 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
       montant4__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant4__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       } else {
-          montant4__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       }
+       montant4__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-      montant4__2 = BigInt(0);
-    } else {
-       montant4__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-    }
-    montant__4 = R.present([((R.multMonRat(montant4, R.Decimal.of("81/2000")) + R.multMonRat(montant4__1, R.Decimal.of("81/2000"))) + R.multMonRat(montant4__2, R.Decimal.of("0"))), loc[23]] as const);
+    montant__4 = R.present([(R.multMonRat(montant4, R.Decimal.of("81/2000")) + R.multMonRat(montant4__1, R.Decimal.of("0"))), loc[23]] as const);
   } else {
      montant__4 = R.absent;
   }
@@ -645,27 +603,18 @@ export function chomageEmployeurChomage(chomageEmployeurChomageIn: ChomageEmploy
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")))) {
       montant51 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
-         montant51 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+         montant51 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        } else {
           montant51 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
       montant51__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant51__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       } else {
-          montant51__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       }
+       montant51__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-      montant51__2 = BigInt(0);
-    } else {
-       montant51__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-    }
-    montant5__1 = R.present([((R.multMonRat(montant51, R.Decimal.of("1/25")) + R.multMonRat(montant51__1, R.Decimal.of("1/25"))) + R.multMonRat(montant51__2, R.Decimal.of("0"))), loc[24]] as const);
+    montant5__1 = R.present([(R.multMonRat(montant51, R.Decimal.of("1/25")) + R.multMonRat(montant51__1, R.Decimal.of("0"))), loc[24]] as const);
   } else {
      montant5__1 = R.absent;
   }
@@ -674,27 +623,18 @@ export function chomageEmployeurChomage(chomageEmployeurChomageIn: ChomageEmploy
       if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")))) {
         montant5__2 = BigInt(0);
       } else {
-         if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
-           montant5__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
+         if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+           montant5__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
          } else {
             montant5__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
          }
       }
-      if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
+      if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
         montant5__3 = BigInt(0);
       } else {
-         if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-           montant5__3 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-         } else {
-            montant5__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-         }
+         montant5__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
       }
-      if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-        montant5__4 = BigInt(0);
-      } else {
-         montant5__4 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-      }
-      montant5 = R.present([((R.multMonRat(montant5__2, R.Decimal.of("1/25")) + R.multMonRat(montant5__3, R.Decimal.of("1/25"))) + R.multMonRat(montant5__4, R.Decimal.of("0"))), loc[22]] as const);
+      montant5 = R.present([(R.multMonRat(montant5__2, R.Decimal.of("1/25")) + R.multMonRat(montant5__3, R.Decimal.of("0"))), loc[22]] as const);
     } else {
        montant5 = R.absent;
     }
@@ -708,27 +648,18 @@ export function chomageEmployeurChomage(chomageEmployeurChomageIn: ChomageEmploy
       if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")))) {
         montant5__2 = BigInt(0);
       } else {
-         if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
-           montant5__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
+         if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+           montant5__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
          } else {
             montant5__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
          }
       }
-      if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
+      if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
         montant5__3 = BigInt(0);
       } else {
-         if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-           montant5__3 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-         } else {
-            montant5__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-         }
+         montant5__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
       }
-      if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-        montant5__4 = BigInt(0);
-      } else {
-         montant5__4 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-      }
-      montant__5 = R.present([((R.multMonRat(montant5__2, R.Decimal.of("1/25")) + R.multMonRat(montant5__3, R.Decimal.of("1/25"))) + R.multMonRat(montant5__4, R.Decimal.of("0"))), loc[20]] as const);
+      montant__5 = R.present([(R.multMonRat(montant5__2, R.Decimal.of("1/25")) + R.multMonRat(montant5__3, R.Decimal.of("0"))), loc[20]] as const);
     } else {
        montant__5 = R.absent;
     }
@@ -756,25 +687,20 @@ export function chomageSalarieChomage(chomageSalarieChomageIn: ChomageSalarieCho
   let montant__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant1!: R.Money;
   let montant1__1!: R.Money;
-  let montant1__2!: R.Money;
   let montant__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant2!: R.Money;
   let montant2__1!: R.Money;
-  let montant2__2!: R.Money;
   let montant__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant3!: R.Money;
   let montant3__1!: R.Money;
-  let montant3__2!: R.Money;
   let montant__4!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant4!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant4__1!: R.Money;
   let montant4__2!: R.Money;
-  let montant4__3!: R.Money;
   let x!: readonly [R.Money, R.SourcePosition];
   let montant__5!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montant5!: R.Money;
   let montant5__1!: R.Money;
-  let montant5__2!: R.Money;
   let montant__6!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let arg!: readonly [R.Money, R.SourcePosition];
   dateAppreciation = chomageSalarieChomageIn.dateAppreciationIn;
@@ -784,27 +710,18 @@ export function chomageSalarieChomage(chomageSalarieChomageIn: ChomageSalarieCho
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")))) {
       montant1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
-         montant1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+         montant1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        } else {
           montant1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
       montant1__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant1__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       } else {
-          montant1__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       }
+       montant1__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-      montant1__2 = BigInt(0);
-    } else {
-       montant1__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-    }
-    montant__1 = R.present([((R.multMonRat(montant1, R.Decimal.of("1/50")) + R.multMonRat(montant1__1, R.Decimal.of("1/50"))) + R.multMonRat(montant1__2, R.Decimal.of("0"))), loc[26]] as const);
+    montant__1 = R.present([(R.multMonRat(montant1, R.Decimal.of("1/50")) + R.multMonRat(montant1__1, R.Decimal.of("0"))), loc[26]] as const);
   } else {
      montant__1 = R.absent;
   }
@@ -812,27 +729,18 @@ export function chomageSalarieChomage(chomageSalarieChomageIn: ChomageSalarieCho
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")))) {
       montant2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
-         montant2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+         montant2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        } else {
           montant2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
       montant2__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant2__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       } else {
-          montant2__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       }
+       montant2__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-      montant2__2 = BigInt(0);
-    } else {
-       montant2__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-    }
-    montant__2 = R.present([((R.multMonRat(montant2, R.Decimal.of("21/1000")) + R.multMonRat(montant2__1, R.Decimal.of("21/1000"))) + R.multMonRat(montant2__2, R.Decimal.of("0"))), loc[27]] as const);
+    montant__2 = R.present([(R.multMonRat(montant2, R.Decimal.of("21/1000")) + R.multMonRat(montant2__1, R.Decimal.of("0"))), loc[27]] as const);
   } else {
      montant__2 = R.absent;
   }
@@ -840,27 +748,18 @@ export function chomageSalarieChomage(chomageSalarieChomageIn: ChomageSalarieCho
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")))) {
       montant3 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
-         montant3 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+         montant3 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        } else {
           montant3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
       montant3__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant3__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       } else {
-          montant3__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       }
+       montant3__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-      montant3__2 = BigInt(0);
-    } else {
-       montant3__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-    }
-    montant__3 = R.present([((R.multMonRat(montant3, R.Decimal.of("61/2500")) + R.multMonRat(montant3__1, R.Decimal.of("61/2500"))) + R.multMonRat(montant3__2, R.Decimal.of("0"))), loc[29]] as const);
+    montant__3 = R.present([(R.multMonRat(montant3, R.Decimal.of("61/2500")) + R.multMonRat(montant3__1, R.Decimal.of("0"))), loc[29]] as const);
   } else {
      montant__3 = R.absent;
   }
@@ -868,27 +767,18 @@ export function chomageSalarieChomage(chomageSalarieChomageIn: ChomageSalarieCho
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")))) {
       montant4__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
-         montant4__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+         montant4__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        } else {
           montant4__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
       montant4__2 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant4__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       } else {
-          montant4__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       }
+       montant4__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-      montant4__3 = BigInt(0);
-    } else {
-       montant4__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-    }
-    montant4 = R.present([((R.multMonRat(montant4__1, R.Decimal.of("3/125")) + R.multMonRat(montant4__2, R.Decimal.of("3/125"))) + R.multMonRat(montant4__3, R.Decimal.of("0"))), loc[30]] as const);
+    montant4 = R.present([(R.multMonRat(montant4__1, R.Decimal.of("3/125")) + R.multMonRat(montant4__2, R.Decimal.of("0"))), loc[30]] as const);
   } else {
      montant4 = R.absent;
   }
@@ -897,27 +787,18 @@ export function chomageSalarieChomage(chomageSalarieChomageIn: ChomageSalarieCho
       if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")))) {
         montant4__1 = BigInt(0);
       } else {
-         if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
-           montant4__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
+         if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+           montant4__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
          } else {
             montant4__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
          }
       }
-      if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
+      if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
         montant4__2 = BigInt(0);
       } else {
-         if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-           montant4__2 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-         } else {
-            montant4__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-         }
+         montant4__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
       }
-      if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-        montant4__3 = BigInt(0);
-      } else {
-         montant4__3 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-      }
-      montant__4 = R.present([((R.multMonRat(montant4__1, R.Decimal.of("3/125")) + R.multMonRat(montant4__2, R.Decimal.of("3/125"))) + R.multMonRat(montant4__3, R.Decimal.of("0"))), loc[28]] as const);
+      montant__4 = R.present([(R.multMonRat(montant4__1, R.Decimal.of("3/125")) + R.multMonRat(montant4__2, R.Decimal.of("0"))), loc[28]] as const);
     } else {
        montant__4 = R.absent;
     }
@@ -930,27 +811,18 @@ export function chomageSalarieChomage(chomageSalarieChomageIn: ChomageSalarieCho
     if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")))) {
       montant5 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
-         montant5 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
+       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
+         montant5 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        } else {
           montant5 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("0")));
        }
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")))) {
+    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
       montant5__1 = BigInt(0);
     } else {
-       if ((assiette >= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-         montant5__1 = (R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")) - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       } else {
-          montant5__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("1")));
-       }
+       montant5__1 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
     }
-    if ((assiette <= R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")))) {
-      montant5__2 = BigInt(0);
-    } else {
-       montant5__2 = (assiette - R.multMonRat(plafondSecuriteSociale, R.Decimal.of("4")));
-    }
-    montant__5 = R.present([((R.multMonRat(montant5, R.Decimal.of("19/2000")) + R.multMonRat(montant5__1, R.Decimal.of("19/2000"))) + R.multMonRat(montant5__2, R.Decimal.of("0"))), loc[31]] as const);
+    montant__5 = R.present([(R.multMonRat(montant5, R.Decimal.of("19/2000")) + R.multMonRat(montant5__1, R.Decimal.of("0"))), loc[31]] as const);
   } else {
      montant__5 = R.absent;
   }
