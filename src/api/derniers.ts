@@ -14,6 +14,7 @@ import * as Declining from '../generated/Cgian2_22.js'
 import * as PayrollTax from '../generated/Cgian3_369.js'
 import * as Csg from '../generated/Securite_sociale_l136_1_2.js'
 import * as Is from '../generated/Cgi_219.js'
+import * as Ltl from '../generated/Cgi_39_quindecies.js'
 
 type Versions<T extends { tag: string }> = Record<Exclude<T['tag'], 'AucunTexte'>, string>
 
@@ -307,6 +308,32 @@ export function highCostSharesThreshold(input: { asOf: string }): Dated<{ costPr
   if (!v) return { applicable: false, asOf: input.asOf }
   const r = Is.tauxPlusValueLongTerme({ dateAppreciationIn: day(input.asOf), natureIn: Is.NatureGain.TitresPrixDeRevientEleve(null) })
   return { applicable: true, asOf: input.asOf, ...v, costPriceCents: cents(r.prixDeRevientTitres) }
+}
+
+const LTL_IDS: Versions<Ltl.Texte> = {
+  Cgi39quindecies1979_07_01: 'LEGIARTI000006307707',
+  Cgi39quindecies1980_12_31: 'LEGIARTI000006307708',
+  Cgi39quindecies1985_01_01: 'LEGIARTI000006307709',
+  Cgi39quindecies1986_07_12: 'LEGIARTI000006307710',
+  Cgi39quindecies1987_06_18: 'LEGIARTI000006307711',
+  Cgi39quindecies1989_07_14: 'LEGIARTI000006307712',
+  Cgi39quindecies1991_06_24: 'LEGIARTI000006307713',
+  Cgi39quindecies1991_12_31: 'LEGIARTI000006307714',
+  Cgi39quindecies2000_03_31: 'LEGIARTI000006307715',
+  Cgi39quindecies2018_01_01: 'LEGIARTI000036428314',
+}
+
+/**
+ * The number of exercices after the one where it arose on whose long-term
+ * gains an excess of long-term losses can be set off (CGI art. 39
+ * quindecies, I, 2: ten, in every version since 1979-07-01). `asOf` is the
+ * closing of the exercice.
+ */
+export function longTermLossCarryForward(input: { asOf: string }): Dated<{ exercices: number }> {
+  const { texte } = Ltl.texteApplicable({ dateAppreciationIn: day(input.asOf) })
+  const r = Ltl.reportDesMoinsValues({ dateAppreciationIn: day(input.asOf) })
+  if (!r.applicable || texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 39 quindecies, I, 2', LTL_IDS[texte.tag])], exercices: Number(r.exercicesDeReport) }
 }
 
 export interface LongTermGainTax extends LongTermGainRate {

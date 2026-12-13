@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fixedAssetCorrectionAccounts, highCostSharesThreshold, form2033GListingThreshold, form2059GListingThreshold, form2052SalesLine, formBoxes, liasseLinesOfAccount, liasseTableLines, listedAccountFor } from '../src/index.js'
+import { fixedAssetCorrectionAccounts, longTermLossCarryForward, highCostSharesThreshold, form2033GListingThreshold, form2059GListingThreshold, form2052SalesLine, formBoxes, liasseLinesOfAccount, liasseTableLines, listedAccountFor } from '../src/index.js'
 
 describe('boxes of the statements (2050-SD to 2053-SD, 2033-A-SD, 2033-B-SD)', () => {
   it('gives the box of the result of the year', () => {
@@ -223,5 +223,15 @@ describe('CGI 219, I, a sexies-0: cost price of the shares leaving the long-term
     expect(highCostSharesThreshold({ asOf: '2023-01-01' })).toMatchObject({ applicable: true, costPriceCents: 2_280_000_000 })
     expect(highCostSharesThreshold({ asOf: '2026-12-31' })).toMatchObject({ applicable: true, version: 'Cgi219_2026', costPriceCents: 2_280_000_000 })
     expect(highCostSharesThreshold({ asOf: '2022-12-31' }).applicable).toBe(false)
+  })
+})
+
+describe('CGI 39 quindecies, I, 2: carry-forward of long-term losses', () => {
+  it('is ten exercices from 1979-07-01', () => {
+    expect(longTermLossCarryForward({ asOf: '1979-06-30' }).applicable).toBe(false)
+    expect(longTermLossCarryForward({ asOf: '1979-07-01' })).toMatchObject({ applicable: true, exercices: 10 })
+    const now = longTermLossCarryForward({ asOf: '2026-12-31' })
+    expect(now).toMatchObject({ applicable: true, version: 'Cgi39quindecies2018_01_01', exercices: 10 })
+    if (now.applicable) expect(now.sources[0].url).toContain('LEGIARTI000036428314')
   })
 })
