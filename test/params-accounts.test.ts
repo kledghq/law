@@ -189,4 +189,21 @@ describe('lines, boxes and accounts of 2033-D-SD, 2056-SD and 2057-SD', () => {
     expect(linesOf('2057').filter((l) => l.role === 'total').map((l) => l.boxes)).toEqual([['VT', 'VU', 'VV'], ['VY', 'VZ']])
     expect(liasseTableLines({ millesime: 2024, table: '2057' }).available).toBe(false)
   })
+  it('gives the accounts of cadre C of the 2055-SD and of the details of the 2058-C-SD', () => {
+    for (const millesime of [2025, 2026]) {
+      expect(of('2055', '481', 'debit', millesime)).toEqual([['FraisDEmissionDEmprunt', 'Z9']])
+      expect(of('2055', '169', 'debit', millesime)).toEqual([['PrimesDeRemboursement', 'SP']])
+      expect(linesOf('2055', millesime).map((l) => l.boxes)).toEqual([['Z9', 'Z8'], ['SP', 'SR']])
+    }
+    expect(of('2058-C', '6110', 'debit')).toEqual([['SousTraitance', 'YT']])
+    expect(of('2058-C', '6132', 'debit')).toEqual([['Locations', 'XQ']])
+    expect(of('2058-C', '6226', 'debit')).toEqual([['Honoraires', 'SS']])
+    expect(of('2058-C', '6224', 'debit')).toEqual([['Honoraires', 'SS']])
+    expect(of('2058-C', '6251', 'debit')).toEqual([['AutresComptes', 'ST']])
+    expect(of('2058-C', '63511', 'debit')).toEqual([['CfeEtCvae', 'YW']])
+    expect(of('2058-C', '6333', 'debit')).toEqual([['AutresImpots', '9Z']])
+    expect(of('2058-C', '80161', 'debit')).toEqual([['CreditBailMobilier', 'YQ']])
+    expect(of('2058-C', '641', 'debit')).toEqual([])
+    expect(linesOf('2058-C').find((l) => l.line === 'Retrocessions')).toMatchObject({ boxes: ['YV'], accounts: [] })
+  })
 })

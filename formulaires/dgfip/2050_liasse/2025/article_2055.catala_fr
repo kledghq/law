@@ -568,6 +568,94 @@ celui des primes de remboursement des obligations (tableau n° 2055-SD, ligne
 SP) sont imputés directement aux comptes d'actif correspondants (col.1 + col.2
 - col.3 = col.4).
 
+### Lignes du tableau et comptes
+
+Le champ d'application LignesDuTableau donne les lignes du tableau (cadre C, charges réparties sur plusieurs exercices : dotations de l'exercice et montant net à la fin, les seules colonnes qui ont une case),
+les cases de chacune dans l'ordre des colonnes, et les comptes du plan de
+comptes du PCG (art. 1121-1, consolidation au 1er janvier 2026) dont le solde
+y va. Ni le formulaire ni la notice ne nomment ces comptes : une ligne reçoit
+le compte de la liste qui porte son intitulé, ou les comptes que le tableau
+de passage du PCG (art. 821-1, commentaire IR4) met au poste du même nom ;
+une ligne sans tel compte n'en a pas. LignesDuCompte donne les lignes d'un
+compte.
+
+```catala-metadata
+déclaration énumération CaseDuFormulaire:
+  -- Z9
+  -- Z8
+  -- SP
+  -- SR
+
+déclaration énumération LigneDuTableau:
+  # « Frais d'émission d'emprunt à étaler »
+  -- FraisDÉmissionDEmprunt
+  # « Primes de remboursement des obligations »
+  -- PrimesDeRemboursement
+
+déclaration énumération RôleDeLaLigne:
+  -- Montant
+  -- Total
+  # Une part du montant d'une autre ligne.
+  -- Dont contenu LigneDuTableau
+
+déclaration énumération CadreDuTableau:
+  -- CadreC
+
+déclaration énumération SoldeRetenu:
+  -- TousSoldes
+  -- SoldeDébiteur
+  -- SoldeCréditeur
+
+déclaration structure Ligne:
+  donnée ligne contenu LigneDuTableau
+  donnée cadre contenu CadreDuTableau
+  # Les cases de la ligne, dans l'ordre des colonnes.
+  donnée cases contenu liste de CaseDuFormulaire
+  donnée rôle contenu RôleDeLaLigne
+  # Les comptes du plan de comptes (PCG, art. 1121-1) dont le solde va à la
+  # ligne, ceux qui en sont exclus, et le sens du solde retenu.
+  donnée comptes contenu liste de entier
+  donnée sauf contenu liste de entier
+  donnée solde contenu SoldeRetenu
+  # Le classement dépend d'un fait que le numéro du compte ne dit pas.
+  donnée sous_condition contenu booléen
+
+déclaration champ d'application LignesDuTableau:
+  résultat lignes contenu liste de Ligne
+
+déclaration champ d'application LignesDuCompte:
+  # Les nombres formés par les premiers chiffres du numéro (4456 : [4; 44; 445; 4456]).
+  entrée débuts_du_numéro contenu liste de entier
+  # Le solde du compte est débiteur (faux : créditeur).
+  entrée solde_débiteur contenu booléen
+  interne tableau contenu LignesDuTableau
+  résultat lignes contenu liste de Ligne
+```
+
+```catala
+champ d'application LignesDuTableau:
+  définition lignes égal à [
+    # poste « Frais d'émission des emprunts » : 481.
+    Ligne { -- ligne: FraisDÉmissionDEmprunt -- cadre: CadreC -- cases: [Z9; Z8] -- rôle: Montant -- comptes: [481] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    # poste « Primes de remboursement des emprunts » : 169.
+    Ligne { -- ligne: PrimesDeRemboursement -- cadre: CadreC -- cases: [SP; SR] -- rôle: Montant -- comptes: [169] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux }
+  ]
+
+champ d'application LignesDuCompte:
+  définition tableau égal à résultat de LignesDuTableau
+  # Une ligne retient le compte s'il commence par l'un des comptes qu'elle
+  # cite, par aucun de ceux qu'elle exclut, et si son solde est du sens
+  # qu'elle demande.
+  définition lignes égal à
+    liste de l parmi tableau.lignes tel que
+      (existe n parmi l.comptes tel que débuts_du_numéro contient n)
+      et non (existe n parmi l.sauf tel que débuts_du_numéro contient n)
+      et (selon l.solde sous forme
+          -- TousSoldes: vrai
+          -- SoldeDébiteur: solde_débiteur
+          -- SoldeCréditeur: non solde_débiteur)
+```
+
 ### Tests
 
 ```catala
@@ -701,4 +789,17 @@ champ d'application TestChargesRéparties:
   }
   assertion r.ligne_z8 = 45 000 000 €
   assertion r.ligne_sr = 6 001 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLignesDuTableau:
+  résultat r contenu LignesDuTableau
+  résultat c contenu LignesDuCompte
+
+champ d'application TestLignesDuTableau:
+  définition r égal à résultat de LignesDuTableau
+  assertion nombre de r.lignes = 2
+  définition c égal à résultat de LignesDuCompte avec { -- débuts_du_numéro: [4; 48; 481] -- solde_débiteur: vrai }
+  assertion existe l parmi c.lignes tel que l.ligne = FraisDÉmissionDEmprunt
 ```

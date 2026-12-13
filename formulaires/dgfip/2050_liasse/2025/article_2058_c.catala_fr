@@ -303,6 +303,161 @@ champ d'application MontantsDeTva:
   définition ligne_yz égal à arrondi_de de tva_déductible_biens_et_services
 ```
 
+### Lignes du tableau et comptes
+
+Le champ d'application LignesDuTableau donne les lignes du tableau (cadre « Renseignements divers » : engagements, détail des postes des charges externes (ligne FW du tableau n° 2052-SD) et des impôts et taxes (ligne FX)),
+les cases de chacune dans l'ordre des colonnes, et les comptes du plan de
+comptes du PCG (art. 1121-1, consolidation au 1er janvier 2026) dont le solde
+y va. Ni le formulaire ni la notice ne nomment ces comptes : une ligne reçoit
+le compte de la liste qui porte son intitulé, ou les comptes que le tableau
+de passage du PCG (art. 821-1, commentaire IR4) met au poste du même nom ;
+une ligne sans tel compte n'en a pas. LignesDuCompte donne les lignes d'un
+compte.
+
+```catala-metadata
+déclaration énumération CaseDuFormulaire:
+  -- YQ
+  -- J7
+  -- YR
+  -- YS
+  -- YT
+  -- XQ
+  -- J8
+  -- YU
+  -- SS
+  -- YV
+  -- ST
+  -- ES
+  -- ZJ
+  -- YW
+  -- Case9Z
+  -- ZS
+  -- YX
+
+déclaration énumération LigneDuTableau:
+  # « Engagements de crédit-bail mobilier »
+  -- CréditBailMobilier
+  # « Précisez le prix de revient des biens pris en crédit-bail »
+  -- PrixDeRevientDesBiensEnCréditBail
+  # « Engagements de crédit-bail immobilier »
+  -- CréditBailImmobilier
+  # « Effets portés à l'escompte et non échus »
+  -- EffetsEscomptésNonÉchus
+  # « Sous-traitance »
+  -- SousTraitance
+  # « Locations, charges locatives et de copropriété »
+  -- Locations
+  # « dont montant des loyers des biens pris en location pour une durée > 6 mois »
+  -- LoyersDePlusDeSixMois
+  # « Personnel extérieur à l'entreprise »
+  -- PersonnelExtérieur
+  # « Rémunérations d'intermédiaires et honoraires (hors rétrocessions) »
+  -- Honoraires
+  # « Rétrocessions d'honoraires, commissions et courtage »
+  -- Rétrocessions
+  # « Autres comptes »
+  -- AutresComptes
+  # « dont cotisations versées aux organisations syndicales et professionnelles »
+  -- CotisationsSyndicales
+  # « Total du poste correspondant à la ligne FW du tableau n° 2052-SD »
+  -- TotalDesChargesExternes
+  # « CFE et CVAE »
+  -- CfeEtCvae
+  # « Autres impôts, taxes et versements assimilés »
+  -- AutresImpôts
+  # « dont taxe intérieure de consommation sur les produits énergétiques »
+  -- TaxeIntérieureDeConsommation
+  # « Total du poste correspondant à la ligne FX du tableau n° 2052-SD »
+  -- TotalDesImpôts
+
+déclaration énumération RôleDeLaLigne:
+  -- Montant
+  -- Total
+  # Une part du montant d'une autre ligne.
+  -- Dont contenu LigneDuTableau
+
+déclaration énumération CadreDuTableau:
+  -- CadreC
+
+déclaration énumération SoldeRetenu:
+  -- TousSoldes
+  -- SoldeDébiteur
+  -- SoldeCréditeur
+
+déclaration structure Ligne:
+  donnée ligne contenu LigneDuTableau
+  donnée cadre contenu CadreDuTableau
+  # Les cases de la ligne, dans l'ordre des colonnes.
+  donnée cases contenu liste de CaseDuFormulaire
+  donnée rôle contenu RôleDeLaLigne
+  # Les comptes du plan de comptes (PCG, art. 1121-1) dont le solde va à la
+  # ligne, ceux qui en sont exclus, et le sens du solde retenu.
+  donnée comptes contenu liste de entier
+  donnée sauf contenu liste de entier
+  donnée solde contenu SoldeRetenu
+  # Le classement dépend d'un fait que le numéro du compte ne dit pas.
+  donnée sous_condition contenu booléen
+
+déclaration champ d'application LignesDuTableau:
+  résultat lignes contenu liste de Ligne
+
+déclaration champ d'application LignesDuCompte:
+  # Les nombres formés par les premiers chiffres du numéro (4456 : [4; 44; 445; 4456]).
+  entrée débuts_du_numéro contenu liste de entier
+  # Le solde du compte est débiteur (faux : créditeur).
+  entrée solde_débiteur contenu booléen
+  interne tableau contenu LignesDuTableau
+  résultat lignes contenu liste de Ligne
+```
+
+```catala
+champ d'application LignesDuTableau:
+  définition lignes égal à [
+    # 80161 « Crédit-bail mobilier » (PCG, art. 1231-80).
+    Ligne { -- ligne: CréditBailMobilier -- cadre: CadreC -- cases: [YQ] -- rôle: Montant -- comptes: [80161] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    Ligne { -- ligne: PrixDeRevientDesBiensEnCréditBail -- cadre: CadreC -- cases: [J7] -- rôle: Dont contenu CréditBailMobilier -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    # 80165 « Crédit-bail immobilier » (PCG, art. 1231-80).
+    Ligne { -- ligne: CréditBailImmobilier -- cadre: CadreC -- cases: [YR] -- rôle: Montant -- comptes: [80165] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    # 8024 « Créances escomptées non échues » (PCG, art. 1231-80).
+    Ligne { -- ligne: EffetsEscomptésNonÉchus -- cadre: CadreC -- cases: [YS] -- rôle: Montant -- comptes: [8024] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    # 611 « Sous-traitance générale ».
+    Ligne { -- ligne: SousTraitance -- cadre: CadreC -- cases: [YT] -- rôle: Montant -- comptes: [611] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    # 613 « Locations », 614 « Charges locatives et de copropriété ».
+    Ligne { -- ligne: Locations -- cadre: CadreC -- cases: [XQ] -- rôle: Montant -- comptes: [613; 614] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    Ligne { -- ligne: LoyersDePlusDeSixMois -- cadre: CadreC -- cases: [J8] -- rôle: Dont contenu Locations -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    # 621 « Personnel extérieur à l'entité ».
+    Ligne { -- ligne: PersonnelExtérieur -- cadre: CadreC -- cases: [YU] -- rôle: Montant -- comptes: [621] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    # 622 « Rémunérations d'intermédiaires et honoraires ».
+    Ligne { -- ligne: Honoraires -- cadre: CadreC -- cases: [SS] -- rôle: Montant -- comptes: [622] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    # aucun compte de la liste (6224 y est « Rémunérations des transitaires »).
+    Ligne { -- ligne: Rétrocessions -- cadre: CadreC -- cases: [YV] -- rôle: Montant -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    # les autres comptes du poste « Autres achats et charges externes » (604 à 606, 608, 609, 61, 62).
+    Ligne { -- ligne: AutresComptes -- cadre: CadreC -- cases: [ST] -- rôle: Montant -- comptes: [604; 605; 606; 608; 609; 61; 62] -- sauf: [611; 613; 614; 621; 622] -- solde: TousSoldes -- sous_condition: faux };
+    Ligne { -- ligne: CotisationsSyndicales -- cadre: CadreC -- cases: [ES] -- rôle: Dont contenu AutresComptes -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    Ligne { -- ligne: TotalDesChargesExternes -- cadre: CadreC -- cases: [ZJ] -- rôle: Total -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    # 63511 « Contribution économique territoriale ».
+    Ligne { -- ligne: CfeEtCvae -- cadre: CadreC -- cases: [YW] -- rôle: Montant -- comptes: [63511] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    # les autres comptes de 63.
+    Ligne { -- ligne: AutresImpôts -- cadre: CadreC -- cases: [Case9Z] -- rôle: Montant -- comptes: [63] -- sauf: [63511] -- solde: TousSoldes -- sous_condition: faux };
+    Ligne { -- ligne: TaxeIntérieureDeConsommation -- cadre: CadreC -- cases: [ZS] -- rôle: Dont contenu AutresImpôts -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    Ligne { -- ligne: TotalDesImpôts -- cadre: CadreC -- cases: [YX] -- rôle: Total -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux }
+  ]
+
+champ d'application LignesDuCompte:
+  définition tableau égal à résultat de LignesDuTableau
+  # Une ligne retient le compte s'il commence par l'un des comptes qu'elle
+  # cite, par aucun de ceux qu'elle exclut, et si son solde est du sens
+  # qu'elle demande.
+  définition lignes égal à
+    liste de l parmi tableau.lignes tel que
+      (existe n parmi l.comptes tel que débuts_du_numéro contient n)
+      et non (existe n parmi l.sauf tel que débuts_du_numéro contient n)
+      et (selon l.solde sous forme
+          -- TousSoldes: vrai
+          -- SoldeDébiteur: solde_débiteur
+          -- SoldeCréditeur: non solde_débiteur)
+```
+
 ### Tests
 
 ```catala
@@ -358,4 +513,17 @@ champ d'application TestMontantsDeTva:
   }
   assertion r.ligne_yy = 25 000 001 €
   assertion r.ligne_yz = 1 234 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLignesDuTableau:
+  résultat r contenu LignesDuTableau
+  résultat c contenu LignesDuCompte
+
+champ d'application TestLignesDuTableau:
+  définition r égal à résultat de LignesDuTableau
+  assertion nombre de r.lignes = 17
+  définition c égal à résultat de LignesDuCompte avec { -- débuts_du_numéro: [8; 80; 801; 8016; 80161] -- solde_débiteur: vrai }
+  assertion existe l parmi c.lignes tel que l.ligne = CréditBailMobilier
 ```

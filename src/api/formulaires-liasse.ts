@@ -1936,7 +1936,7 @@ export function form2052SalesLine(input: { millesime: number; account: string })
 // ---------------------------------------------------------------- Lines and accounts: 2033-D-SD (cadre I), 2056-SD, 2057-SD
 
 /** A table whose lines `liasseTableLines` gives with their accounts. */
-export type LinesTable = '2033-D' | '2056' | '2057'
+export type LinesTable = '2033-D' | '2055' | '2056' | '2057' | '2058-C'
 
 const LINE_LABELS: Record<LinesTable, Record<string, string>> = {
   "2033-D": {
@@ -1949,6 +1949,10 @@ const LINE_LABELS: Record<LinesTable, Record<string, string>> = {
     "DepreciationSurComptesClients": "Provisions pour dépréciation sur comptes clients",
     "AutresProvisionsPourDepreciation": "Autres provisions pour dépréciation",
     "TotalDuReleve": "TOTAL"
+  },
+  "2055": {
+    "FraisDEmissionDEmprunt": "Frais d'émission d'emprunt à étaler",
+    "PrimesDeRemboursement": "Primes de remboursement des obligations"
   },
   "2056": {
     "ReconstitutionDesGisements": "Provisions pour reconstitution des gisements miniers et pétroliers",
@@ -2018,6 +2022,25 @@ const LINE_LABELS: Record<LinesTable, Record<string, string>> = {
     "DetteRepresentativeDeTitresEmpruntes": "Dette représentative de titres empruntés ou remis en garantie",
     "ProduitsConstatesDAvance": "Produits constatés d'avance",
     "TotalDesDettes": "TOTAUX"
+  },
+  "2058-C": {
+    "CreditBailMobilier": "Engagements de crédit-bail mobilier",
+    "PrixDeRevientDesBiensEnCreditBail": "Précisez le prix de revient des biens pris en crédit-bail",
+    "CreditBailImmobilier": "Engagements de crédit-bail immobilier",
+    "EffetsEscomptesNonEchus": "Effets portés à l'escompte et non échus",
+    "SousTraitance": "Sous-traitance",
+    "Locations": "Locations, charges locatives et de copropriété",
+    "LoyersDePlusDeSixMois": "dont montant des loyers des biens pris en location pour une durée > 6 mois",
+    "PersonnelExterieur": "Personnel extérieur à l'entreprise",
+    "Honoraires": "Rémunérations d'intermédiaires et honoraires (hors rétrocessions)",
+    "Retrocessions": "Rétrocessions d'honoraires, commissions et courtage",
+    "AutresComptes": "Autres comptes",
+    "CotisationsSyndicales": "dont cotisations versées aux organisations syndicales et professionnelles",
+    "TotalDesChargesExternes": "Total du poste correspondant à la ligne FW du tableau n° 2052-SD",
+    "CfeEtCvae": "CFE et CVAE",
+    "AutresImpots": "Autres impôts, taxes et versements assimilés",
+    "TaxeInterieureDeConsommation": "dont taxe intérieure de consommation sur les produits énergétiques",
+    "TotalDesImpots": "Total du poste correspondant à la ligne FX du tableau n° 2052-SD"
   }
 }
 
@@ -2026,9 +2049,9 @@ export interface LiasseLine {
   line: string
   /** Its label on the form. */
   label: string
-  /** Cadre A or B (2057-SD: A the receivables, B the debts; the other tables: A). */
-  section: 'A' | 'B'
-  /** The boxes of the line in the order of the columns (2033-D, 2056: opening, allowances, reversals, closing; 2057: gross, within one year, over one year). */
+  /** Cadre A or B (2057-SD: A the receivables, B the debts), C (2055-SD cadre C, 2058-C-SD renseignements divers), else A. */
+  section: 'A' | 'B' | 'C'
+  /** The boxes of the line in the order of the columns (2033-D, 2056: opening, allowances, reversals, closing; 2057: gross, within one year, over one year; 2055 cadre C: allowances, closing). */
   boxes: string[]
   /** An amount, a total, or a "dont" part of the amount of another line (`of`). */
   role: 'amount' | 'total' | 'of'
@@ -2059,7 +2082,7 @@ function liasseLine(table: LinesTable, l: LinesScope): LiasseLine {
   return {
     line: l.ligne.tag,
     label: LINE_LABELS[table][l.ligne.tag] ?? '',
-    section: l.cadre.tag === 'CadreB' ? 'B' : 'A',
+    section: l.cadre.tag === 'CadreB' ? 'B' : l.cadre.tag === 'CadreC' ? 'C' : 'A',
     boxes: l.cases.map(boxCode),
     role: l.role.tag === 'Total' ? 'total' : l.role.tag === 'Dont' ? 'of' : 'amount',
     of: l.role.tag === 'Dont' ? (l.role.value as { tag: string }).tag : null,
@@ -2072,8 +2095,10 @@ function liasseLine(table: LinesTable, l: LinesScope): LiasseLine {
 
 const LINES_MODULES = {
   '2033-D': [SOURCES_2033, D33_25, D33],
+  '2055': [SOURCES_2050, T2055_25, T2055],
   '2056': [SOURCES_2050, T2056_25, T2056],
   '2057': [SOURCES_2050, T2057_25, T2057],
+  '2058-C': [SOURCES_2050, C58_25, C58],
 } as const
 
 function linesModule(table: LinesTable) {
@@ -2087,7 +2112,11 @@ function linesModule(table: LinesTable) {
  * boxes and the accounts whose balance goes to each: 2033-D-SD cadre I (the
  * provisions and derogatory depreciation, boxes 600 to 686), 2056-SD (the
  * provisions, 3T to UD; 4J to 4M in 2025 only) and 2057-SD (the receivables
- * and debts by term, UL to VZ). Neither the forms nor their notices name
+ * and debts by term, UL to VZ), 2055-SD cadre C (charges spread over several
+ * exercices: Z9, Z8 on 481; SP, SR on 169) and the renseignements divers of
+ * the 2058-C-SD (commitments YQ, YR, YS on the class 8 accounts of PCG art.
+ * 1231-80; detail of the external charges YT to ST and of the taxes YW, 9Z).
+ * Neither the forms nor their notices name
  * the accounts: a line gets the account of the list of PCG art. 1121-1
  * that bears its label (2056 "Provisions pour litiges": 1511; 2057
  * "Personnel et comptes rattachés": 42), or the accounts the IR4 table of
