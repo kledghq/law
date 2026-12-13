@@ -21,6 +21,9 @@ Les acomptes à porter colonne 2 (un acompte attendu de moins de 550 € en
 juillet ou de 400 € en décembre ne s'y porte pas, ni un acompte impayé) sont
 laissés au déclarant.
 
+CodeDeCase donne le code de chaque ligne du cadre (28 : 8900, 29 : 0705,
+30 : 0018, 35 : 0020).
+
 ```catala-metadata
 déclaration champ d'application TvaNette:
   # Totaux des cadres I et II, en euros entiers.
@@ -35,6 +38,17 @@ déclaration champ d'application TvaNette:
   résultat ligne_33 contenu argent
   résultat ligne_34 contenu argent
   résultat ligne_35 contenu argent
+
+déclaration énumération LigneDuCadreIII:
+  -- Ligne28
+  -- Ligne29
+  -- Ligne30
+  -- Ligne35
+
+déclaration champ d'application CodeDeCase:
+  entrée ligne contenu LigneDuCadreIII
+  # Le code imprimé à côté de la ligne, sans ses zéros de tête (0979 : 979).
+  résultat code contenu entier
 ```
 
 ### Formulaire
@@ -131,6 +145,17 @@ champ d'application TvaNette:
   définition ligne_35 égal à ligne_29 + ligne_34
 ```
 
+```catala
+champ d'application CodeDeCase:
+  # Les codes que le formulaire imprime à côté de chaque ligne.
+  définition code égal à
+    selon ligne sous forme
+    -- Ligne28: 8900
+    -- Ligne29: 705
+    -- Ligne30: 18
+    -- Ligne35: 20
+```
+
 ### Tests
 
 ```catala
@@ -202,4 +227,15 @@ champ d'application TestNéant:
   assertion r.ligne_33 = 0 €
   assertion r.ligne_34 = 0 €
   assertion r.ligne_35 = 0 €
+
+#[test]
+déclaration champ d'application TestCodesDuCadreIII:
+  résultat l28 contenu CodeDeCase
+  résultat l35 contenu CodeDeCase
+
+champ d'application TestCodesDuCadreIII:
+  définition l28 égal à résultat de CodeDeCase avec { -- ligne: Ligne28 }
+  définition l35 égal à résultat de CodeDeCase avec { -- ligne: Ligne35 }
+  assertion l28.code = 8900
+  assertion l35.code = 20
 ```

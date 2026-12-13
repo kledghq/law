@@ -32,6 +32,9 @@ sur l'avis d'acompte n° 3514.
 mêmes lignes, mêmes codes, même plafond d'imputation du crédit d'accise
 (ligne 33) et mêmes acomptes (55 % et 40 % de la ligne 57).
 
+CodeDeCase donne le code de chaque ligne du cadre (50 : 8002, 51 : 8003,
+54 : 8901, 56 : 9992...).
+
 ```catala-metadata
 déclaration champ d'application Récapitulation:
   # Lignes des cadres I à III, en euros entiers.
@@ -64,6 +67,21 @@ déclaration champ d'application Récapitulation:
   résultat ligne_57 contenu argent
   résultat acompte_de_juillet contenu argent
   résultat acompte_de_décembre contenu argent
+
+déclaration énumération LigneDuCadreVI:
+  -- LigneX5
+  -- Ligne50
+  -- Ligne54
+  -- Ligne51
+  -- Ligne52
+  -- LigneZ5
+  -- LigneY5
+  -- Ligne56
+
+déclaration champ d'application CodeDeCase:
+  entrée ligne contenu LigneDuCadreVI
+  # Le code imprimé à côté de la ligne, sans ses zéros de tête (0979 : 979).
+  résultat code contenu entier
 ```
 
 ### Formulaire
@@ -178,6 +196,21 @@ champ d'application Récapitulation:
   définition acompte_de_décembre égal à arrondi de (ligne_57 * 40 %)
 ```
 
+```catala
+champ d'application CodeDeCase:
+  # Les codes que le formulaire imprime à côté de chaque ligne.
+  définition code égal à
+    selon ligne sous forme
+    -- LigneX5: 8103
+    -- Ligne50: 8002
+    -- Ligne54: 8901
+    -- Ligne51: 8003
+    -- Ligne52: 8004
+    -- LigneZ5: 8123
+    -- LigneY5: 8113
+    -- Ligne56: 9992
+```
+
 ### Tests
 
 ```catala
@@ -260,4 +293,15 @@ champ d'application TestRemboursementPlafonné:
   assertion r.ligne_50 = 800 €
   assertion r.ligne_52 = 0 €
   assertion r.ligne_51 = 0 €
+
+#[test]
+déclaration champ d'application TestCodesDuCadreVI:
+  résultat l51 contenu CodeDeCase
+  résultat l56 contenu CodeDeCase
+
+champ d'application TestCodesDuCadreVI:
+  définition l51 égal à résultat de CodeDeCase avec { -- ligne: Ligne51 }
+  définition l56 égal à résultat de CodeDeCase avec { -- ligne: Ligne56 }
+  assertion l51.code = 8003
+  assertion l56.code = 9992
 ```
