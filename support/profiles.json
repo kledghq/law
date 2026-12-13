@@ -1,5 +1,5 @@
 {
-  "about": "Company profiles whose support SUPPORT.md reports. `facts` gives the value of each dimension; a dimension left out means the profile covers every value of it. `status` is the product decision (target: the profile to support fully first, SASU at IS, the simplest company form after the individual entrepreneur; next: the ones after it; later: offered, not yet a goal).",
+  "about": "Company profiles whose support SUPPORT.md reports. `facts` gives the value of each dimension; a dimension left out means the profile covers every value of it. `status` is the product decision (target: the profile to support fully first, a simple SASU at IS; next: the ones after it, starting with every SASU at IS; later: offered, not yet a goal). A profile may also list `cases` (support/dimensions.json): it then gets only the obligations whose `cases` are all among its own.",
   "taggedDomains": {
     "about": "Domains whose rules have all been read for `applies`: an untagged rule of these applies to every profile by decision, not by default. In the other domains the counts take every rule, so they overstate what a profile needs.",
     "domains": [
@@ -15,7 +15,9 @@
     ]
   },
   "profiles": [
-    {"id": "sasu-is", "label": "SASU at IS", "status": "target", "facts": {"form": "SASU", "profitTax": "IS"}},
+    {"id": "sasu-is-simple", "label": "SASU at IS, simple", "status": "target", "facts": {"form": "SASU", "profitTax": "IS"}, "cases": ["president-paid", "dividends", "loans", "freelancers", "vehicles", "office-or-domiciliation", "common-events"],
+     "about": "One associé who is also the président (paid or not), no employees, a micro or small company without an auditor, VAT at the normal regime (or the simplified one until its 2026 CA12), French customers and suppliers only, no real estate owned, an office or a domiciliation, closing its accounts every year. Everything else is a GitHub issue (support/issues/)."},
+    {"id": "sasu-is", "label": "SASU at IS", "status": "next", "facts": {"form": "SASU", "profitTax": "IS"}},
     {"id": "sas-is", "label": "SAS at IS", "status": "next", "facts": {"form": "SAS", "profitTax": "IS"}},
     {"id": "sarl-is", "label": "SARL at IS", "status": "next", "facts": {"form": "SARL", "profitTax": "IS"}},
     {"id": "eurl-is", "label": "EURL at IS (option, or a legal-person associé)", "status": "next", "facts": {"form": "EURL", "profitTax": "IS"}},

@@ -317,6 +317,22 @@ SUPPORT.md and `support.json` (the same matrix, for Kledg to read);
 Domains are tagged one at a time; `support/profiles.json` lists the
 domains done, and SUPPORT.md marks the others with *.
 
+The first target is the simplest case, "SASU at IS, simple"
+(`sasu-is-simple`): one associé who is the président (paid or not), no
+employees, a micro or small company, French customers and suppliers, no
+real estate owned. Every obligation of `support/obligations/` that applies
+to SASU at IS names in `cases` the situations it needs beyond that base
+(`employees`, `real-estate-owned`, `eu-trade`, `large-company`...), from
+the small vocabulary `cases` of `support/dimensions.json`; `[]` means every
+such company has it. A profile that lists `cases` gets only the obligations
+whose cases are all among its own: the simple SASU has `president-paid`,
+`dividends`, `loans`, `freelancers`, `vehicles`, `office-or-domiciliation`
+and `common-events`. The obligations it leaves out, when Kledg does not
+support them yet, carry `issue`: the draft in `support/issues/<slug>.md`
+(title, labels, text in French), to replace with the GitHub issue number
+once posted. `support.py check` fails when an obligation of SASU at IS has
+no `cases`, names an unknown case or a missing draft.
+
 ## The npm package
 
 The typed API and the generated code are published as

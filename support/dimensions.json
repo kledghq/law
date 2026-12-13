@@ -44,5 +44,35 @@
       "label": "Declared training provider (organisme de formation, C. trav. L6351-1), which sends the bilan pédagogique et financier",
       "values": ["yes", "no"]
     }
+    },
+  "cases": {
+    "about": "Situations a company may or may not be in, beyond its dimensions. An obligation of support/obligations/ that applies to SASU at IS names in `cases` the situations it needs (empty: every such company). A profile with `cases` (the simple SASU) gets the obligations whose cases are all among its own.",
+    "values": {
+      "president-paid": "The président is paid: an assimilé salarié with a payslip and a DSN",
+      "dividends": "Pays dividends to its associé",
+      "loans": "Has a bank loan or an associé current account (interest, loan contracts)",
+      "freelancers": "Buys services from freelancers or subcontractors (fees, DAS2, vigilance)",
+      "vehicles": "Uses passenger cars for the business (vehicle taxes)",
+      "office-or-domiciliation": "Rents or uses an office or a domiciliation, so the CFE applies",
+      "common-events": "Changes its seat, président or capital in cash once in a while",
+      "employees": "Employs staff under an employment contract",
+      "headcount-11": "11 employees or more",
+      "headcount-20": "20 employees or more",
+      "headcount-50": "50 employees or more",
+      "headcount-250": "250 employees or more",
+      "real-estate-owned": "Owns real estate (or has residential premises at its disposal), or lets premises",
+      "premises-rented-declaration": "Rents professional premises as a tenant, which the DECLOYER return lists",
+      "eu-trade": "Sells or buys goods or services in other member states of the EU",
+      "imports": "Imports goods from, or exports goods to, outside the EU",
+      "consumer-sales": "Sells to consumers (shop, cash register, e-commerce)",
+      "vat-franchise": "Under the VAT franchise en base: charges no VAT",
+      "vat-exempt-activity": "Has activities exempt from VAT or outside its scope (health, teaching, finance, holding)",
+      "tax-credits": "Claims tax credits (research, innovation...) or carries a deficit back",
+      "large-company": "Above the size of the simple case: turnover of 500 000 € or more (CVAE), 763 000 € (social contribution, printed advertising), medium or large company under C. com. L123-16, auditor, or large-group thresholds",
+      "group": "Belongs to a group, holds subsidiaries or foreign entities, or is a holding company",
+      "regulated-activity": "Carries on a regulated or specially taxed activity (construction, waste, insurance, energy networks, training provider)",
+      "non-resident-payments": "Pays non-residents or takes part in cross-border arrangements (withholding taxes, DAC 6, foreign insurer)",
+      "events-rare": "Rare corporate events: dissolution, transformation, merger, contribution in kind, transfer of shares, free shares"
+    }
   }
 }

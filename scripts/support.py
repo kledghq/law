@@ -11,6 +11,15 @@ the rules that apply are counted by status: a cell is `supported` when every
 one calls @kledg/law or is settled (not-suited, no-rule), `gaps` when some are
 missing from the law, `partial` otherwise. support.json is the same matrix for
 Kledg to read (the onboarding can say which profiles it supports).
+
+Obligations (support/obligations/) apply to a profile in the same way. An
+obligation that applies to SASU at IS also names in `cases` the situations it
+needs beyond the base (employees, real-estate-owned, eu-trade..., from the
+vocabulary `cases` of support/dimensions.json; empty when every such company
+has it). A profile that lists `cases` (the simple SASU) gets only the
+obligations whose cases are all among its own. `issue` names the draft of
+support/issues/ (or the GitHub issue number) that covers an obligation left
+out of the simple case.
 """
 import json
 import os
@@ -23,6 +32,8 @@ INVENTORY = os.path.join(ROOT, "inventory.json")
 SUPPORT_MD = os.path.join(ROOT, "SUPPORT.md")
 SUPPORT_JSON = os.path.join(ROOT, "support.json")
 OBLIGATIONS = os.path.join(ROOT, "support", "obligations")
+ISSUES = os.path.join(ROOT, "support", "issues")
+SASU_IS = {"form": "SASU", "profitTax": "IS"}
 KLEDG_STATES = ("supported", "partial", "missing", "out-of-scope")
 
 SETTLED = {"calls", "not-suited", "no-rule"}
@@ -42,7 +53,7 @@ def expand(dimension, values, dims):
     return set(out)
 
 
-def validate(rows, dims, profiles):
+def validate(rows, dims, profiles, vocabulary):
     errors = []
     for r in rows:
         for dim, values in r.get("applies", {}).items():
@@ -62,14 +73,33 @@ def validate(rows, dims, profiles):
         for dim, v in p["facts"].items():
             if dim not in dims or v not in dims[dim]["values"]:
                 errors.append(f"profile {p['id']}: {dim}={v!r} unknown")
+        for c in p.get("cases", []):
+            if c not in vocabulary:
+                errors.append(f"profile {p['id']}: case {c!r} unknown")
     return errors
 
 
-def applies(row, facts, dims):
+def validate_cases(obls, dims, vocabulary):
+    errors = []
+    for o in obls:
+        if "cases" not in o:
+            if applies(o, SASU_IS, dims):
+                errors.append(f"obligation {o['id']}: applies to SASU at IS, so it needs `cases` (possibly empty)")
+            continue
+        for c in o["cases"]:
+            if c not in vocabulary:
+                errors.append(f"obligation {o['id']}: case {c!r} unknown")
+        issue = o.get("issue")
+        if issue is not None and not isinstance(issue, int) and not os.path.isfile(os.path.join(ISSUES, f"{issue}.md")):
+            errors.append(f"obligation {o['id']}: no support/issues/{issue}.md")
+    return errors
+
+
+def applies(row, facts, dims, cases=None):
     for dim, values in row.get("applies", {}).items():
         if dim in facts and facts[dim] not in expand(dim, values, dims):
             return False
-    return True
+    return cases is None or set(row.get("cases", [])) <= set(cases)
 
 
 def obligations():
@@ -82,11 +112,13 @@ def obligations():
 
 
 def matrix():
-    dims = load(DIMENSIONS)["dimensions"]
+    dimfile = load(DIMENSIONS)
+    dims = dimfile["dimensions"]
+    vocabulary = dimfile["cases"]["values"]
     prof = load(PROFILES)
     rows = load(INVENTORY)["rows"]
     obls = obligations()
-    errors = validate(rows + obls, dims, prof)
+    errors = validate(rows + obls, dims, prof, vocabulary) + validate_cases(obls, dims, vocabulary)
     seen = set()
     for o in obls:
         if o["id"] in seen:
@@ -107,13 +139,16 @@ def matrix():
             open_ids = {s: [r["id"] for r in mine if r["status"] == s] for s in OPEN}
             state = "supported" if all(r["status"] in SETTLED for r in mine) else "gaps" if counts["missing"] else "partial"
             cells[d] = {"state": state, "tagged": d in tagged, "rules": len(mine), "counts": counts, "open": open_ids}
-        mine = [o for o in obls if applies(o, p["facts"], dims)]
+        mine = [o for o in obls if applies(o, p["facts"], dims, p.get("cases"))]
         obl = {st: [o["id"] for o in mine if o["kledg"]["status"] == st] for st in KLEDG_STATES}
-        out.append({"id": p["id"], "label": p["label"], "status": p["status"], "facts": p["facts"], "domains": cells, "obligations": obl})
-    return domains, tagged, out, {o["id"]: o for o in obls}
+        entry = {"id": p["id"], "label": p["label"], "status": p["status"], "facts": p["facts"]}
+        if "cases" in p:
+            entry["cases"] = p["cases"]
+        out.append({**entry, "domains": cells, "obligations": obl})
+    return domains, tagged, out, {o["id"]: o for o in obls}, vocabulary
 
 
-def render(domains, tagged, out, obls):
+def render(domains, tagged, out, obls, vocabulary):
     mark = {"supported": "✅", "partial": "🟡", "gaps": "🔴"}
     lines = [
         "# Support by company profile",
@@ -143,18 +178,34 @@ def render(domains, tagged, out, obls):
         lines += ["", "## Obligations by profile", "",
                   "What the law requires of each profile (support/obligations/) and whether Kledg handles it.",
                   "Counts: supported / partial / missing / out of scope.", "",
+                  "A profile with cases gets only the obligations whose `cases` are all among its own;",
+                  "the obligations of SASU at IS left out of it name the situation they need and their",
+                  "draft issue (support/issues/).", "",
                   "| Profile | Status | Supported | Partial | Missing | Out of scope |", "|---|---|---|---|---|---|"]
         for p in out:
             o = p["obligations"]
             lines.append(f"| {p['label']} | {p['status']} | {len(o['supported'])} | {len(o['partial'])} | {len(o['missing'])} | {len(o['out-of-scope'])} |")
+        lines += ["", "### Cases", ""]
+        for c, label in vocabulary.items():
+            users = [p["label"] for p in out if c in p.get("cases", [])]
+            lines.append(f"- `{c}`: {label}" + (f" (in: {', '.join(users)})" if users else ""))
         for p in out:
             lines += ["", f"### {p['label']}: obligations", ""]
+            if p.get("cases"):
+                lines += [f"Cases: {', '.join(p['cases'])}.", ""]
             for st in ("missing", "partial", "supported", "out-of-scope"):
                 for i in p["obligations"][st]:
                     ob = obls[i]
                     when = f" ({ob['when']})" if ob.get("when") else ""
                     note = f": {ob['kledg']['note']}" if ob["kledg"].get("note") else ""
-                    lines.append(f"- {st}: {ob['label']}{when} [{', '.join(ob['source'])}]{note}")
+                    tags = []
+                    if ob.get("cases"):
+                        tags.append("cases: " + ", ".join(ob["cases"]))
+                    if ob.get("issue") is not None:
+                        issue = ob["issue"]
+                        tags.append(f"issue #{issue}" if isinstance(issue, int) else f"issue: {issue}")
+                    tag = f" {{{'; '.join(tags)}}}" if tags else ""
+                    lines.append(f"- {st}: {ob['label']}{when} [{', '.join(ob['source'])}]{tag}{note}")
     lines += ["", "## Open rules by profile", ""]
     for p in out:
         lines.append(f"### {p['label']}")
@@ -173,9 +224,9 @@ def render(domains, tagged, out, obls):
 
 
 def build():
-    domains, tagged, out, obls = matrix()
+    domains, tagged, out, obls, vocabulary = matrix()
     with open(SUPPORT_MD, "w", encoding="utf-8") as h:
-        h.write(render(domains, tagged, out, obls))
+        h.write(render(domains, tagged, out, obls, vocabulary))
     with open(SUPPORT_JSON, "w", encoding="utf-8") as h:
         json.dump({"taggedDomains": sorted(tagged), "profiles": out}, h, ensure_ascii=False, indent=1)
         h.write("\n")
@@ -183,10 +234,10 @@ def build():
 
 
 def check():
-    domains, tagged, out, obls = matrix()
+    domains, tagged, out, obls, vocabulary = matrix()
     errors = []
     with open(SUPPORT_MD, encoding="utf-8") as h:
-        if h.read() != render(domains, tagged, out, obls):
+        if h.read() != render(domains, tagged, out, obls, vocabulary):
             errors.append("SUPPORT.md is not up to date: python3 -I scripts/support.py build")
     with open(SUPPORT_JSON, encoding="utf-8") as h:
         if json.load(h) != json.loads(json.dumps({"taggedDomains": sorted(tagged), "profiles": out}, ensure_ascii=False)):

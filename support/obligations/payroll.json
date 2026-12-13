@@ -15,6 +15,7 @@
         ]
       },
       "when": "pays employees, or a director affiliated to the general scheme (president of an SAS or SASU, managing directors of an SA, minority gérant of a SARL: CSS art. L311-3, 11°, 12° and 23°)",
+      "cases": ["president-paid"],
       "frequency": "each month, by the 5th (50 employees or more paid in the month worked) or the 15th of the following month",
       "kledg": {
         "status": "partial",
@@ -26,7 +27,7 @@
           "lib/payroll/compute-payslip.ts",
           "docs/paie.md"
         ],
-        "note": "writeDsn writes the monthly file (norm P26V01, S10 to S90) from payslips computed with oldAgeContributions, healthContribution, familyContribution, solidarityAutonomyContribution, fnalContribution, csgContribution, crdsContribution, unemploymentInsurance, complementaryPension, generalReduction, socialSecurityCeiling and managerTreatedAsEmployee, with the payment blocks to the URSSAF, AGIRC-ARRCO and DGFiP and the président block (nature 80) (tests dsn.test.ts, payroll.db.test.ts). Missing: the net social amount (S21.G00.58 type 03, a warning only), mutuelle and prévoyance (S21.G00.15 and 70), sick leave and event DSNs, the versement mobilité (blocks the export), annule-et-remplace, and the 5th or 15th deadline in the calendar. Beta: the payroll module ships as a beta outside the compliance commitments; payroll obligations stay partial until the user lifts the beta (decided 2026-12-14)."
+        "note": "writeDsn writes the monthly file (norm P26V01, S10 to S90) from payslips computed with oldAgeContributions, healthContribution, familyContribution, solidarityAutonomyContribution, fnalContribution, csgContribution, crdsContribution, unemploymentInsurance, complementaryPension, generalReduction, socialSecurityCeiling and managerTreatedAsEmployee, with the payment blocks to the URSSAF, AGIRC-ARRCO and DGFiP and the président block (nature 80) (tests dsn.test.ts, payroll.db.test.ts). Missing: the net social amount (S21.G00.58 type 03, a warning only), mutuelle and prévoyance (S21.G00.15 and 70), sick leave and event DSNs, the versement mobilité (blocks the export), annule-et-remplace, and the 5th or 15th deadline in the calendar. Beta: the payroll module ships as a beta outside the compliance commitments; payroll obligations stay partial until the user lifts the beta (decided 2026-12-14). Simple case: the président alone, an assimilé salarié (no unemployment insurance, no employee events such as sick leave or end of contract), in the months he is paid."
       },
       "law": [
         "oldAgeContributions",
@@ -58,6 +59,7 @@
         ]
       },
       "when": null,
+      "cases": ["president-paid"],
       "frequency": "each month, with the DSN",
       "kledg": {
         "status": "partial",
@@ -86,6 +88,7 @@
         ]
       },
       "when": null,
+      "cases": ["president-paid"],
       "frequency": "each pay",
       "kledg": {
         "status": "partial",
@@ -94,7 +97,7 @@
           "lib/payroll/export-payslip.service.tsx",
           "lib/pdf/templates/payslip-pdf.tsx"
         ],
-        "note": "computePayslip computes the lines with the law package (minimumWage, overtimePremium, generalReduction and the contributions) and exportPayslip renders a PDF for employees and the président (tests compute-payslip.test.ts, payroll.db.test.ts; the PDF test only checks it is a PDF). Missing mentions of C. trav. R3243-1: the net social amount, the payment date, the classification, the title of the collective agreement, and the layout by risk of the simplified payslip (contributions are grouped by organism). Not covered (docs/paie.md): sick leave, paid leave (paidLeaveAccrual not called), mutuelle and prévoyance, expense allowances and meal vouchers, apprentices, the minimum-wage top-up (minimumWageTopUp not called); monthlyPay and generalReductionMonthly are not called. Beta: the payroll module ships as a beta outside the compliance commitments; payroll obligations stay partial until the user lifts the beta (decided 2026-12-14)."
+        "note": "computePayslip computes the lines with the law package (minimumWage, overtimePremium, generalReduction and the contributions) and exportPayslip renders a PDF for employees and the président (tests compute-payslip.test.ts, payroll.db.test.ts; the PDF test only checks it is a PDF). Missing mentions of C. trav. R3243-1: the net social amount, the payment date, the classification, the title of the collective agreement, and the layout by risk of the simplified payslip (contributions are grouped by organism). Not covered (docs/paie.md): sick leave, paid leave (paidLeaveAccrual not called), mutuelle and prévoyance, expense allowances and meal vouchers, apprentices, the minimum-wage top-up (minimumWageTopUp not called); monthlyPay and generalReductionMonthly are not called. Beta: the payroll module ships as a beta outside the compliance commitments; payroll obligations stay partial until the user lifts the beta (decided 2026-12-14). Simple case: the président's payslip; not the employee items (classification and collective agreement, paid leave, overtime, meal vouchers)."
       },
       "law": [
         "monthlyPay",
@@ -118,6 +121,8 @@
         ]
       },
       "when": "before each hiring, including the first employee; has employees under an employment contract (not for a mandat social alone)",
+      "cases": ["employees"],
+      "issue": "salaries",
       "frequency": "event-driven",
       "kledg": {
         "status": "missing",
@@ -139,6 +144,8 @@
         ]
       },
       "when": "in each establishment that employs salaried staff; has employees under an employment contract (not for a mandat social alone)",
+      "cases": ["employees"],
+      "issue": "salaries",
       "frequency": "kept up to date at each hiring and departure",
       "kledg": {
         "status": "missing",
@@ -162,6 +169,8 @@
         ]
       },
       "when": "at the end of each employment contract",
+      "cases": ["employees"],
+      "issue": "salaries",
       "frequency": "event-driven",
       "kledg": {
         "status": "missing",
@@ -191,6 +200,8 @@
         ]
       },
       "when": "employer not liable to VAT, or liable on less than 90 % of its turnover (holding, SCI, exempt activities), above the franchise",
+      "cases": ["vat-exempt-activity"],
+      "issue": "vat-franchise-and-exempt",
       "frequency": "each year, by 15 January of the following year (sixty days after a cessation)",
       "kledg": {
         "status": "partial",
@@ -230,6 +241,8 @@
         ]
       },
       "when": "when the taxe sur les salaires of the previous year exceeded 4 000 € (quarterly) or 10 000 € (monthly)",
+      "cases": ["vat-exempt-activity"],
+      "issue": "vat-franchise-and-exempt",
       "frequency": "within the first fifteen days of the following month or quarter (none for December or the fourth quarter)",
       "kledg": {
         "status": "partial",
@@ -261,6 +274,7 @@
         ]
       },
       "when": null,
+      "cases": ["president-paid"],
       "frequency": "with the DSN",
       "kledg": {
         "status": "partial",
@@ -292,6 +306,8 @@
         ]
       },
       "when": null,
+      "cases": ["employees"],
+      "issue": "salaries",
       "frequency": "each calendar year",
       "kledg": {
         "status": "partial",
@@ -324,6 +340,8 @@
         ]
       },
       "when": "20 employees or more",
+      "cases": ["headcount-20"],
+      "issue": "headcount-thresholds",
       "frequency": "each year, in the DSN",
       "kledg": {
         "status": "missing",
@@ -345,6 +363,8 @@
         ]
       },
       "when": "50 employees or more",
+      "cases": ["headcount-50"],
+      "issue": "headcount-thresholds",
       "frequency": "each exercice",
       "kledg": {
         "status": "missing",
@@ -366,6 +386,8 @@
         ]
       },
       "when": "if the employer pays sums subject to it (participation, intéressement, abondement, supplementary pension contributions)",
+      "cases": ["employees"],
+      "issue": "salaries",
       "frequency": "with the DSN of the payment",
       "kledg": {
         "status": "missing",
@@ -390,6 +412,8 @@
         ]
       },
       "when": null,
+      "cases": ["employees"],
+      "issue": "salaries",
       "frequency": "continuous",
       "kledg": {
         "status": "missing",
@@ -411,6 +435,8 @@
         ]
       },
       "when": "from the first employee",
+      "cases": ["employees"],
+      "issue": "salaries",
       "frequency": "continuous, yearly fee",
       "kledg": {
         "status": "missing",
@@ -432,6 +458,8 @@
         ]
       },
       "when": "on each work accident the employer learns of",
+      "cases": ["employees"],
+      "issue": "salaries",
       "frequency": "event-driven, within the delay set by regulation",
       "kledg": {
         "status": "missing",
@@ -455,6 +483,8 @@
         ]
       },
       "when": "50 employees or more",
+      "cases": ["headcount-50"],
+      "issue": "headcount-thresholds",
       "frequency": "each year",
       "kledg": {
         "status": "missing",
@@ -476,6 +506,7 @@
         ]
       },
       "when": "from the first employee",
+      "cases": ["employees"],
       "frequency": "kept up to date",
       "kledg": {
         "status": "out-of-scope",
@@ -497,6 +528,7 @@
         ]
       },
       "when": "11 employees or more for twelve consecutive months",
+      "cases": ["headcount-11"],
       "frequency": "event-driven, then every four years",
       "kledg": {
         "status": "out-of-scope",
@@ -520,6 +552,7 @@
         ]
       },
       "when": "50 employees or more",
+      "cases": ["headcount-50"],
       "frequency": "event-driven",
       "kledg": {
         "status": "out-of-scope",
@@ -541,6 +574,7 @@
         ]
       },
       "when": null,
+      "cases": ["employees"],
       "frequency": "periodic, as the article sets",
       "kledg": {
         "status": "out-of-scope",
@@ -639,6 +673,8 @@
         ]
       },
       "when": "11 employees or more in the area of a mobility authority that levies it (Île-de-France: L2531-2); progressive for the first years after the threshold is crossed",
+      "cases": ["headcount-11"],
+      "issue": "headcount-thresholds",
       "frequency": "each month, with the DSN",
       "kledg": {
         "status": "partial",
@@ -668,6 +704,7 @@
         ]
       },
       "when": null,
+      "cases": ["president-paid"],
       "frequency": "each month, with the DSN",
       "kledg": {
         "status": "partial",
@@ -695,6 +732,8 @@
         ]
       },
       "when": "50 employees or more (headcount of CSS L130-1, after the five-year threshold delay)",
+      "cases": ["headcount-50"],
+      "issue": "headcount-thresholds",
       "frequency": "each year: investment by 31 December; failing that, bordereau 2485-SD filed and paid by the May deadline of the returns",
       "kledg": {
         "status": "missing",
@@ -718,6 +757,7 @@
         ]
       },
       "when": null,
+      "cases": ["president-paid"],
       "frequency": "each year, in the DSN of April (paid in May), on the pay of the previous year",
       "kledg": {
         "status": "partial",
@@ -744,6 +784,8 @@
         ]
       },
       "when": "250 employees or more and fewer than 5 % of apprentices, professionalisation contracts and similar",
+      "cases": ["headcount-250"],
+      "issue": "headcount-thresholds",
       "frequency": "each year, in the DSN of February (paid in March), on the pay of the previous year",
       "kledg": {
         "status": "missing",
@@ -767,6 +809,8 @@
         ]
       },
       "when": "if it employs staff under fixed-term contracts (CDD), save the exceptions of the article",
+      "cases": ["employees"],
+      "issue": "salaries",
       "frequency": "each month, with the DSN",
       "kledg": {
         "status": "partial",
@@ -793,6 +837,7 @@
         ]
       },
       "when": "if it employs cadres or assimilated (including an SAS president paid as a cadre)",
+      "cases": ["president-paid"],
       "frequency": "each month or quarter, to the insurer, declared in the DSN (blocks 15 and 70)",
       "kledg": {
         "status": "partial",
@@ -819,6 +864,7 @@
         ]
       },
       "when": null,
+      "cases": ["president-paid"],
       "frequency": "continuous, five years from each payslip",
       "kledg": {
         "status": "partial",
@@ -843,6 +889,8 @@
         ]
       },
       "when": "if it hires a foreign worker for the first time in France or receives a work authorisation for one (save the exemptions of the article)",
+      "cases": ["employees"],
+      "issue": "salaries",
       "frequency": "each year, on the 3310-A (line 61) for the hirings of the previous year",
       "kledg": {
         "status": "missing",
@@ -865,6 +913,8 @@
         ]
       },
       "when": "if employees are exposed beyond the thresholds to night work, alternating shifts, repetitive work, hyperbaric environment, extreme temperatures or noise",
+      "cases": ["employees"],
+      "issue": "salaries",
       "frequency": "each year, in the DSN of December (or at the end of the contract)",
       "kledg": {
         "status": "missing",
@@ -886,6 +936,8 @@
         ]
       },
       "when": "if its activity falls under the national collective agreements of building and public works (or another sector with a caisse)",
+      "cases": ["regulated-activity"],
+      "issue": "regulated-activities",
       "frequency": "membership from the first employee, then monthly or quarterly declarations and contributions to the caisse",
       "kledg": {
         "status": "missing",
@@ -908,6 +960,8 @@
         ]
       },
       "when": "if it grants free shares (attribution gratuite d'actions) or stock options",
+      "cases": ["events-rare"],
+      "issue": "rare-events",
       "frequency": "contribution with the DSN of the month of acquisition (free shares) or of the grant (options); report each year at the approval of the accounts",
       "kledg": {
         "status": "missing",

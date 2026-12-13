@@ -6,11 +6,12 @@
       "label": "Cotisation foncière des entreprises (CFE): payment of the avis, balance by 15 December",
       "source": ["CGI art. 1447", "CGI art. 1478, II", "CGI art. 1679 quinquies"],
       "when": "carries on a professional activity on 1 January; not due the year of creation, base halved the year after",
+      "cases": ["office-or-domiciliation"],
       "frequency": "each year",
       "kledg": {
         "status": "partial",
         "where": ["lib/local-taxes/cfe.ts", "lib/local-taxes/load-local-taxes.service.ts", "lib/local-taxes/prepare-cfe-entry.service.ts", "lib/local-taxes/export-local-taxes.service.tsx", "lib/deadlines/engine.ts", "components/features/local-taxes/local-taxes-page.tsx"],
-        "note": "Kledg computes nothing of the tax: the user types the total of the avis, and the page shows 'Avis à saisir' until then. It calls cfeYearSituation (year of creation, half base), cfeMinimumBase (band of the minimum base from the turnover of N-2) and cfeInstalment, derives the balance as the avis less the instalment and drafts the entries 63511/512 or 447 (tests local-taxes.test.ts, local-taxes.db.test.ts). Missing: the base (rental value of the premises, minimum base chosen by the commune) and the rates, so the amount can be checked or provisioned before the avis; the monthly payment option; the 15 December date is a LAW-MISSING constant, not from the law package."
+        "note": "Kledg computes nothing of the tax: the user types the total of the avis, and the page shows 'Avis à saisir' until then. It calls cfeYearSituation (year of creation, half base), cfeMinimumBase (band of the minimum base from the turnover of N-2) and cfeInstalment, derives the balance as the avis less the instalment and drafts the entries 63511/512 or 447 (tests local-taxes.test.ts, local-taxes.db.test.ts). Missing: the base (rental value of the premises, minimum base chosen by the commune) and the rates, so the amount can be checked or provisioned before the avis; the monthly payment option; the 15 December date is a LAW-MISSING constant, not from the law package. Simple case: one establishment (an office or a domiciliation), often taxed on the minimum base; not several establishments or industrial premises."
       },
       "law": ["cfeYearSituation", "cfeMinimumBase", "cfeMinimumBaseTable", "cfeBase", "cfeInstalment", "cfeInstalmentRules"]
     },
@@ -20,6 +21,7 @@
       "label": "CFE instalment of 50 % of the previous year's CFE, by 15 June",
       "source": ["CGI art. 1679 quinquies"],
       "when": "when the CFE of the previous year reached 3 000 €",
+      "cases": ["office-or-domiciliation"],
       "frequency": "each year, by 15 June",
       "kledg": {
         "status": "partial",
@@ -34,6 +36,7 @@
       "label": "Initial CFE declaration 1447-C-SD for a new establishment",
       "source": ["CGI art. 1477, II"],
       "when": "the year an establishment is created or taken over, or the activity changes",
+      "cases": ["office-or-domiciliation"],
       "frequency": "event-driven, before 1 January of the following year",
       "kledg": {
         "status": "partial",
@@ -48,6 +51,7 @@
       "label": "Amending CFE declaration 1447-M-SD (change of surface, activity, exemption claimed)",
       "source": ["CGI art. 1477, I"],
       "when": "if an element of the CFE base changed during the year",
+      "cases": ["office-or-domiciliation"],
       "frequency": "event-driven, by the second working day after 1 May of the following year",
       "kledg": {
         "status": "partial",
@@ -62,11 +66,12 @@
       "label": "Declaration of value added and of employees by establishment 1330-CVAE-SD",
       "source": ["CGI art. 1586 octies, II"],
       "when": "turnover above 152 500 €, even when no CVAE is due; until the CVAE of 2029; also within sixty days of a cessation or transfer",
+      "cases": [],
       "frequency": "each year, by the second working day after 1 May of the following year",
       "kledg": {
         "status": "partial",
         "where": ["lib/local-taxes/cvae.ts", "lib/local-taxes/value-added.ts", "lib/local-taxes/period.ts", "lib/local-taxes/load-local-taxes.service.ts", "lib/deadlines/engine.ts", "lib/liasse/value-added.ts"],
-        "note": "Kledg computes the value added (cvaeValueAdded), the full-year turnover (cvaeFullYearTurnover) and who must file (cvaeLiability: the 1330 above 152 500 €, the CVAE above 500 000 €) (tests local-taxes.test.ts). Missing: the deadline (cvaeDeclarationDue) shows only when the cvae setting is on; the 1330 is not laid out (cvaeReference1330 is never imported); employees by establishment are not held; cvaeEventDeclarationDue is not called; the CVAE boxes of the 2033-E and 2059-E that replace the 1330 for a single establishment are manual."
+        "note": "Kledg computes the value added (cvaeValueAdded), the full-year turnover (cvaeFullYearTurnover) and who must file (cvaeLiability: the 1330 above 152 500 €, the CVAE above 500 000 €) (tests local-taxes.test.ts). Missing: the deadline (cvaeDeclarationDue) shows only when the cvae setting is on; the 1330 is not laid out (cvaeReference1330 is never imported); employees by establishment are not held; cvaeEventDeclarationDue is not called; the CVAE boxes of the 2033-E and 2059-E that replace the 1330 for a single establishment are manual. Simple case: a single establishment, so the CVAE cadre of the 2033-E replaces the 1330, and no CVAE is due under 500 000 € of turnover."
       },
       "law": ["cvaeLiability", "cvaeValueAdded", "cvaeValueAddedCap", "cvaeFullYearTurnover", "cvaeDeclarationDue", "cvaeEventDeclarationDue", "cvaeReference1330"]
     },
@@ -76,6 +81,8 @@
       "label": "CVAE instalments with the relevé 1329-AC-SD (15 June and 15 September)",
       "source": ["CGI art. 1679 septies", "CGI art. 1600, III"],
       "when": "when the CVAE of the previous year exceeds 1 500 €; until 2029",
+      "cases": ["large-company"],
+      "issue": "large-companies",
       "frequency": "two instalments a year",
       "kledg": {
         "status": "partial",
@@ -90,6 +97,8 @@
       "label": "Liquidation of the CVAE with the 1329-DEF-SD",
       "source": ["CGI art. 1679 septies", "CGI art. 1586 quater", "CGI art. 1586 sexies"],
       "when": "when CVAE is due (turnover above 500 000 €); until the CVAE of 2029",
+      "cases": ["large-company"],
+      "issue": "large-companies",
       "frequency": "each year, by the second working day after 1 May of the following year",
       "kledg": {
         "status": "partial",
@@ -104,6 +113,8 @@
       "label": "Taxe foncière on the buildings the company owns",
       "source": ["CGI art. 1380", "CGI art. 1400"],
       "when": "if the company owns buildings or land on 1 January",
+      "cases": ["real-estate-owned"],
+      "issue": "premises",
       "frequency": "each year, on the avis",
       "kledg": {
         "status": "missing",
@@ -118,6 +129,8 @@
       "label": "Declaration of the occupation of residential premises owned (Gérer mes biens immobiliers)",
       "source": ["CGI art. 1418"],
       "when": "if the company owns residential premises and their occupation changed since the last declaration",
+      "cases": ["real-estate-owned"],
+      "issue": "premises",
       "frequency": "event-driven, before 1 July of each year",
       "kledg": {
         "status": "missing",
@@ -132,6 +145,8 @@
       "label": "Taxe annuelle sur les locaux à usage de bureaux, commerciaux, de stockage et de stationnement in Île-de-France",
       "source": ["CGI art. 231 ter"],
       "when": "if the company owns or holds a real right on such premises in the zone of the article on 1 January, above its surface thresholds",
+      "cases": ["real-estate-owned"],
+      "issue": "premises",
       "frequency": "each year",
       "kledg": {
         "status": "missing",
@@ -146,6 +161,8 @@
       "label": "Taxe sur les surfaces commerciales (TASCOM): declaration 3350-SD and payment, and its additional tax above 2 500 m²",
       "source": ["Loi n° 72-657 du 13 juillet 1972, art. 3", "CGI art. 302 bis ZA"],
       "when": "if on 1 January it operates retail premises of more than 400 m² opened from 1960 with a retail turnover of at least 460 000 €, or premises controlled by a network whose total retail surface exceeds 4 000 m²",
+      "cases": ["consumer-sales"],
+      "issue": "consumer-sales",
       "frequency": "each year, declaration and payment by 15 June",
       "kledg": {
         "status": "missing",
@@ -160,6 +177,8 @@
       "label": "Declaration of the rents of the professional premises the company rents (DECLOYER), with the return of results",
       "source": ["CGI art. 1498 bis"],
       "when": "if on 1 January it rents professional premises (commercial, office, workshop or storage premises)",
+      "cases": ["premises-rented-declaration"],
+      "issue": "premises",
       "frequency": "each year, with the return of results of the exercice (2065 for a company at IS), for the premises rented on 1 January of the year of filing",
       "kledg": {
         "status": "missing",
@@ -174,6 +193,8 @@
       "label": "Imposition forfaitaire sur les entreprises de réseaux (IFER), declared on the 1447-M and paid with the CFE",
       "source": ["CGI art. 1635-0 quinquies", "CGI art. 1519 D", "CGI art. 1519 F"],
       "when": "if on 1 January it operates an installation subject to it: photovoltaic or hydraulic power plant of 100 kW or more, wind turbines, transformers, radio stations, gas or rail equipment",
+      "cases": ["regulated-activity"],
+      "issue": "regulated-activities",
       "frequency": "each year, on the 1447-M by the second working day after 1 May; paid with the CFE (instalment by 15 June, balance by 15 December)",
       "kledg": {
         "status": "missing",
@@ -188,6 +209,8 @@
       "label": "Taxe d'habitation on furnished residential premises the company has at its disposal (résidence secondaire, flat for its director or its guests)",
       "source": ["CGI art. 1407", "CGI art. 1408"],
       "when": "if on 1 January it has the use of furnished residential premises not occupied as a main residence by an occupant taxed in its name",
+      "cases": ["real-estate-owned"],
+      "issue": "premises",
       "frequency": "each year, on the avis (15 December)",
       "kledg": {
         "status": "missing",
@@ -202,6 +225,8 @@
       "label": "Tax on vacant dwellings owned by the company (taxe sur les logements vacants, then taxe sur la vacance des locaux d'habitation)",
       "source": ["CGI art. 232 (until 2026)", "CGI art. 1406 bis"],
       "when": "if it owns dwellings vacant on 1 January for at least one year in a zone where the tax applies (two years for the municipal tax elsewhere)",
+      "cases": ["real-estate-owned"],
+      "issue": "premises",
       "frequency": "each year, on the avis",
       "kledg": {
         "status": "missing",

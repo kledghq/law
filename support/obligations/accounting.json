@@ -6,6 +6,7 @@
       "label": "Bookkeeping: livre-journal and grand-livre, entries recorded one by one with their supporting piece, chronologically",
       "source": ["C. com. art. L123-12", "C. com. art. R123-173", "C. com. art. R123-174"],
       "when": null,
+      "cases": [],
       "frequency": "continuous",
       "kledg": {
         "status": "supported",
@@ -20,6 +21,7 @@
       "label": "Closing of the accounting periods, at the latest before the end of the following period",
       "source": ["PCG art. 1031-4"],
       "when": null,
+      "cases": [],
       "frequency": "each period (month or quarter)",
       "kledg": {
         "status": "partial",
@@ -34,11 +36,12 @@
       "label": "Annual accounts at the closing: balance sheet, income statement and notes (annexe), giving a true and fair view",
       "source": ["C. com. art. L123-12", "C. com. art. L123-13", "C. com. art. L123-14", "C. com. art. L123-16-1"],
       "when": "a micro company may omit the notes (L123-16-1)",
+      "cases": [],
       "frequency": "each exercice",
       "kledg": {
         "status": "partial",
         "where": ["lib/reports/statements/law-placement.ts", "lib/reports/statements/income-statement.ts", "lib/reports/export-reports.service.tsx", "lib/annexe/build-annexe.ts", "lib/annexe/export-annexe.service.ts", "lib/approval/size.ts", "docs/annexe-et-2054.md"],
-        "note": "The balance sheet and income statement are placed with balanceSheetPlacement, abridgedBalanceSheetPlacement and incomeStatementPlacement on the 2050-2053 and 2033-A/B layouts and exported as PDF; the notes follow annexRequirements by size category and export as PDF (tests year-end-accounts.test.ts, official-models.test.ts, statement-exports.db.test.ts, build-annexe.test.ts, annexe-routes.db.test.ts). Missing: notes the books could give are typed: receivables over one year (PCG 832-9), debts over one and five years (832-15), tax credits (833-2), average headcount (837-1); the notes are not produced until those answers are given."
+        "note": "The balance sheet and income statement are placed with balanceSheetPlacement, abridgedBalanceSheetPlacement and incomeStatementPlacement on the 2050-2053 and 2033-A/B layouts and exported as PDF; the notes follow annexRequirements by size category and export as PDF (tests year-end-accounts.test.ts, official-models.test.ts, statement-exports.db.test.ts, build-annexe.test.ts, annexe-routes.db.test.ts). Missing: notes the books could give are typed: receivables over one year (PCG 832-9), debts over one and five years (832-15), tax credits (833-2), average headcount (837-1); the notes are not produced until those answers are given. Simple case: a micro or small company: the abridged balance sheet and income statement (2033-A/B), notes omitted by a micro company or reduced for a small one."
       },
       "law": ["balanceSheetPlacement", "incomeStatementPlacement", "abridgedBalanceSheetPlacement", "abridgedIncomeStatementPlacement", "annexRequirements", "companySize", "accountsPresentation", "resultOfTheYear"]
     },
@@ -48,6 +51,7 @@
       "label": "Year-end inventory: existence and value of every asset and liability at the closing (stocks, provisions, impairments, accruals)",
       "source": ["C. com. art. L123-12", "C. com. art. R123-177"],
       "when": null,
+      "cases": [],
       "frequency": "each closing",
       "kledg": {
         "status": "partial",
@@ -62,6 +66,7 @@
       "label": "Document describing the accounting procedures and organisation",
       "source": ["C. com. art. R123-172"],
       "when": "when needed to understand the processing system and to audit it",
+      "cases": [],
       "frequency": "kept up to date",
       "kledg": {
         "status": "partial",
@@ -76,6 +81,7 @@
       "label": "Fichier des écritures comptables (FEC), given on request at a tax audit",
       "source": ["LPF art. L47 A", "LPF art. A47 A-1"],
       "when": "at a tax audit (the file must be producible for each exercice)",
+      "cases": [],
       "frequency": "each exercice, on request",
       "kledg": {
         "status": "supported",
@@ -90,6 +96,7 @@
       "label": "Retention of the books and supporting documents for ten years, in euros and in French (tax right of communication: six years, ten years from 2027)",
       "source": ["C. com. art. L123-22", "LPF art. L102 B", "LPF art. L102 B (version from 1 January 2027)"],
       "when": null,
+      "cases": [],
       "frequency": "continuous",
       "kledg": {
         "status": "partial",
@@ -104,6 +111,8 @@
       "label": "Accounting or cash software meeting the conditions of inalterability, security, retention and archiving, with a certificate or attestation",
       "source": ["CGI art. 286, I, 3° bis"],
       "when": "if the company records in software sales or services to customers not invoiced (consumers)",
+      "cases": ["consumer-sales"],
+      "issue": "consumer-sales",
       "frequency": "continuous",
       "kledg": {
         "status": "partial",
