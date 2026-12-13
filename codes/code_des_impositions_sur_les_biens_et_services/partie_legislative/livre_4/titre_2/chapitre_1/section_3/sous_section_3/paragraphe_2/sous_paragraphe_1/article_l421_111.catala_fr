@@ -1,0 +1,108 @@
+> Module Cibs_l421_111
+
+## Code des impositions sur les biens et services, article L421-111
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre II : MOBILITÉS ; Chapitre Ier : DÉPLACEMENTS ROUTIERS ; Section 3 : Taxes sur l'affectation des véhicules à des fins économiques ; Sous-section 3 : Montant des taxes ; Paragraphe 2 : Règles particulières de calcul ; Sous-Paragraphe 1 : Véhicules dont les frais sont pris en charge par des entreprises_
+
+**Minoration de 15 000 €.** Pour les véhicules dont les frais sont pris en
+charge par l'entreprise (2° de l'article L421-95, sous-paragraphe où
+l'article se trouve), le champ Minoration retranche 15 000 € du montant
+cumulé des taxes de l'entreprise, sans le rendre négatif. Le respect des
+règlements de minimis, dont la minoration dépend, est laissé à l'appelant.
+Avant le 2022-01-01 : AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl421111_2022_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Minoration:
+  # Un jour de l'année civile.
+  entrée date_appréciation contenu date
+  # Montant cumulé des taxes des véhicules de l'entreprise.
+  entrée montant_cumulé contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat minoration contenu argent
+  résultat montant_dû contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cibsl421111_2022_01_01
+```
+
+### Version à compter du 2022-01-01 | LEGIARTI000044603007
+
+Le montant cumulé des taxes pour l'ensemble des véhicules de tourisme affectés
+à des fins économiques sur le territoire de taxation par une même entreprise
+fait l'objet d'une minoration de 15 000 €.
+
+```catala
+champ d'application Minoration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  étiquette sans_minoration
+  définition minoration égal à 0 €
+  exception sans_minoration
+  définition minoration sous condition texte sous forme Cibsl421111_2022_01_01
+  conséquence égal à 15 000 €
+  définition montant_dû égal à
+    si montant_cumulé > minoration alors montant_cumulé - minoration sinon 0 €
+```
+
+Le bénéfice de cette minoration est subordonné, au titre du droit européen des
+aides d'Etat, au respect des conditions prévues, selon le cas, par le
+règlement général de minimis, le règlement de minimis dans le secteur agricole
+ou le règlement de minimis dans le secteur de la pêche et de l'aquaculture.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMinoration:
+  résultat premier_jour contenu Minoration
+  résultat veille contenu Minoration
+  résultat aujourd_hui contenu Minoration
+  résultat grand contenu Minoration
+
+champ d'application TestMinoration:
+  définition premier_jour égal à résultat de Minoration avec {
+    -- date_appréciation: |2022-01-01| -- montant_cumulé: 18 000 € }
+  définition veille égal à résultat de Minoration avec {
+    -- date_appréciation: |2021-12-31| -- montant_cumulé: 18 000 € }
+  définition aujourd_hui égal à résultat de Minoration avec {
+    -- date_appréciation: |2026-12-13| -- montant_cumulé: 12 000 € }
+  définition grand égal à résultat de Minoration avec {
+    -- date_appréciation: |2026-12-13| -- montant_cumulé: 30 000 000 € }
+  assertion premier_jour.montant_dû = 3 000 €
+  assertion non veille.applicable et veille.montant_dû = 18 000 €
+  assertion aujourd_hui.montant_dû = 0 €
+  assertion grand.montant_dû = 29 985 000 €
+```
