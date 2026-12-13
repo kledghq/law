@@ -37,6 +37,9 @@ déclaration champ d'application DépôtDesComptes:
   entrée dépôt_électronique contenu booléen
   interne texte contenu Texte
   résultat date_limite contenu date
+  # Le délai en mois après l'approbation : 1, ou 2 par voie électronique
+  # (0 sans texte).
+  résultat mois_après_l_approbation contenu entier
 ```
 
 ### Texte applicable
@@ -121,9 +124,11 @@ champ d'application DépôtDesComptes:
   # effectué par voie électronique ».
   définition date_limite sous condition non (texte sous forme AucunTexte)
   conséquence égal à
-    si dépôt_électronique
-    alors Date.ajout_arrondi_inférieur de date_appréciation, 2 mois
-    sinon Date.ajout_arrondi_inférieur de date_appréciation, 1 mois
+    Date.ajout_arrondi_inférieur de date_appréciation,
+      (mois_après_l_approbation * 1 mois)
+  définition mois_après_l_approbation égal à
+    si texte sous forme AucunTexte alors 0
+    sinon si dépôt_électronique alors 2 sinon 1
 ```
 
 ### Tests
@@ -151,6 +156,7 @@ champ d'application TestPapier:
     -- dépôt_électronique: faux
   }
   assertion r.date_limite = |2024-07-15|
+  assertion r.mois_après_l_approbation = 1
 
 #[test]
 déclaration champ d'application TestÉlectronique:

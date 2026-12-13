@@ -55,6 +55,10 @@ déclaration champ d'application CapitauxPropres:
   résultat article_applicable contenu booléen
   résultat date_limite_décision contenu date
   résultat date_limite_régularisation contenu date
+  # Les délais en valeurs : mois après l'approbation (alinéa 1) et exercices
+  # après celui de la constatation (alinéa 2) ; 0 sans texte.
+  résultat mois_pour_décider contenu entier
+  résultat exercices_pour_régulariser contenu entier
 
 déclaration champ d'application RéductionDuCapital:
   # Date d'approbation des comptes ayant fait apparaître la perte.
@@ -192,7 +196,11 @@ champ d'application CapitauxPropres:
   définition date_limite_décision sous condition
     non (texte sous forme AucunTexte)
   conséquence égal à
-    Date.ajout_arrondi_inférieur de date_appréciation, 4 mois
+    Date.ajout_arrondi_inférieur de date_appréciation, (mois_pour_décider * 1 mois)
+  définition mois_pour_décider égal à
+    si texte sous forme AucunTexte alors 0 sinon 4
+  définition exercices_pour_régulariser égal à
+    si texte sous forme AucunTexte alors 0 sinon 2
 
   # Alinéa 2 : « au plus tard à la clôture du deuxième exercice suivant celui
   # au cours duquel la constatation des pertes est intervenue ».
@@ -200,7 +208,7 @@ champ d'application CapitauxPropres:
     non (texte sous forme AucunTexte)
   conséquence égal à
     soit deux_ans égal à
-      Date.ajout_arrondi_inférieur de clôture_exercice_constatation, 2 an dans
+      Date.ajout_arrondi_inférieur de clôture_exercice_constatation, (exercices_pour_régulariser * 1 an) dans
     si clôture_exercice_constatation =
       Date.dernier_jour_du_mois de clôture_exercice_constatation
     alors Date.dernier_jour_du_mois de deux_ans
@@ -284,6 +292,8 @@ champ d'application TestUnCentimeSousLaMoitié:
   assertion r.inférieurs_à_la_moitié
   assertion r.article_applicable
   assertion r.date_limite_décision = |2022-10-30|
+  assertion r.mois_pour_décider = 4
+  assertion r.exercices_pour_régulariser = 2
   assertion r.date_limite_régularisation = |2024-12-31|
 
 #[test]

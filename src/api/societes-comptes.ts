@@ -240,6 +240,9 @@ export interface EquityBelowHalfCapital {
   decisionDeadline: string
   /** Close of the second fiscal year after the one the losses were noted in, twelve-month years assumed. */
   restoreBy: string
+  /** The delays as values: months after the approval to decide (4), fiscal years after the one of the losses to restore the equity (2). */
+  monthsToDecide: number
+  fiscalYearsToRestore: number
   /**
    * Al. 4 of the 2023 version, when the equity is still not restored at
    * `restoreBy`: the capital threshold (1 % of the balance sheet total, or
@@ -285,6 +288,8 @@ export function equityBelowHalfCapital(input: EquityBelowHalfCapitalInput): Date
     applies: r.articleApplicable,
     decisionDeadline: iso(r.dateLimiteDecision),
     restoreBy: iso(r.dateLimiteRegularisation),
+    monthsToDecide: Number(r.moisPourDecider),
+    fiscalYearsToRestore: Number(r.exercicesPourRegulariser),
     capitalReduction: reduction,
   })
   if (input.form === 'SARL') {
@@ -650,6 +655,8 @@ export interface AccountsFiling {
   required: boolean
   /** Last day to file: one month after the approval, two months online. */
   deadline: string
+  /** The delay of `deadline` in months after the approval: 1, or 2 online. */
+  monthsAfterApproval: number
   /** The management report is filed with the accounts (sociétés par actions that are listed or, since 2025, subject to sustainability reporting). */
   managementReportFiled: boolean
 }
@@ -680,13 +687,14 @@ const FILING_SOURCES_SA: Versions<L23223.Texte> = {
  */
 export function accountsFiling(input: AccountsFilingInput): Dated<AccountsFiling> {
   const asOf = day(input.asOf)
-  const applied = (version: string, sources: LawSource[], required: boolean, deadline: R.CDate, managementReportFiled: boolean): Dated<AccountsFiling> => ({
+  const applied = (version: string, sources: LawSource[], required: boolean, r: { dateLimite: R.CDate; moisApresLApprobation: bigint }, managementReportFiled: boolean): Dated<AccountsFiling> => ({
     applicable: true,
     asOf: input.asOf,
     version,
     sources,
     required,
-    deadline: iso(deadline),
+    deadline: iso(r.dateLimite),
+    monthsAfterApproval: Number(r.moisApresLApprobation),
     managementReportFiled,
   })
   if (input.form === 'SNC') {
@@ -697,13 +705,13 @@ export function accountsFiling(input: AccountsFilingInput): Dated<AccountsFiling
       associesTousAResponsabiliteLimiteeIn: input.partnersAllLimitedCompanies ?? false,
       depotElectroniqueIn: input.online,
     })
-    return applied(texte.tag, FILING_SOURCES_SNC[texte.tag], r.depotObligatoire, r.dateLimite, false)
+    return applied(texte.tag, FILING_SOURCES_SNC[texte.tag], r.depotObligatoire, r, false)
   }
   if (input.form === 'SARL') {
     const { texte } = L23222.texteApplicable({ dateAppreciationIn: asOf })
     if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
     const r = L23222.depotDesComptes({ dateAppreciationIn: asOf, depotElectroniqueIn: input.online })
-    return applied(texte.tag, FILING_SOURCES_SARL[texte.tag], true, r.dateLimite, false)
+    return applied(texte.tag, FILING_SOURCES_SARL[texte.tag], true, r, false)
   }
   const { texte } = L23223.texteApplicable({ dateAppreciationIn: asOf })
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
@@ -713,7 +721,7 @@ export function accountsFiling(input: AccountsFilingInput): Dated<AccountsFiling
     titresAdmisAuxNegociationsIn: input.listed ?? false,
     soumiseAuxInformationsDeDurabiliteIn: input.subjectToSustainabilityReporting ?? false,
   })
-  return applied(texte.tag, FILING_SOURCES_SA[texte.tag], true, r.dateLimite, r.rapportDeGestionDepose)
+  return applied(texte.tag, FILING_SOURCES_SA[texte.tag], true, r, r.rapportDeGestionDepose)
 }
 
 // Confidentiality of the filed accounts (Code de commerce art. L232-25)
