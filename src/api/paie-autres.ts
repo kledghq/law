@@ -13,7 +13,8 @@
 
 import * as R from '@kledg/catala-runtime'
 import { art, cents, day, money, type Dated, type LawSource } from './common.js'
-import * as Pss from '../generated/Openfisca_ps_pss.js'
+import { monthlyCeilingOn } from './securite-sociale.js'
+import { employerThresholds, type HeadcountMeasure } from './seuils-effectif.js'
 import * as OfChomage from '../generated/Openfisca_ps_cotisations_regime_assurance_chomage.js'
 import * as OfRetraite from '../generated/Openfisca_ps_regimes_complementaires_retraite_secteur_prive.js'
 import * as Chomage from '../generated/Travail_l5422_9.js'
@@ -105,21 +106,25 @@ function year(n: number): bigint {
   return BigInt(n)
 }
 
-/** The monthly plafond de la sécurité sociale on `asOf`, unless the caller gives the ceiling of the pay period. */
+/** The monthly plafond de la sécurité sociale on `asOf` (the yearly arrêté, socialSecurityCeiling), unless the caller gives the ceiling of the pay period. */
 function ceilingOf(asOf: R.CDate, ceilingCents: number | undefined): bigint | null {
   if (ceilingCents !== undefined) {
     if (ceilingCents <= 0) throw new RangeError('ceilingCents must be positive')
     return money(ceilingCents, 'ceilingCents')
   }
-  try {
-    return Pss.plafondSecuriteSocialeMensuel({ dateAppreciationIn: asOf }).valeur
-  } catch (e) {
-    if (noValue(e)) return null
-    throw e
-  }
+  return monthlyCeilingOn(asOf)
 }
 
 const min = (a: bigint, b: bigint) => (a < b ? a : b)
+
+/** Whether the threshold of a measure applies, from the headcount the caller gives (employerThresholds); null when no threshold is in force. */
+function thresholdApplies(input: { asOf: string; headcount?: number; previousFiveYears?: readonly number[] }, measure: HeadcountMeasure): boolean | null {
+  if (input.headcount === undefined) throw new RangeError(`give the headcount (or the flag of the threshold) for ${measure}`)
+  const r = employerThresholds({ asOf: input.asOf, headcount: input.headcount, previousFiveYears: input.previousFiveYears })
+  if (!r.applicable) return null
+  const t = r.thresholds.find((x) => x.measure === measure)
+  return t ? t.applies : null
+}
 
 // Unemployment insurance and AGS (Code du travail art. L5422-9, L3253-18; Unédic agreement)
 
@@ -245,6 +250,77 @@ export function complementaryPension(input: { asOf: string; grossCents: number; 
   }
 }
 
+export interface ComplementaryPensionRateShare {
+  /** Pension contribution on tranche 1 (up to the ceiling) and tranche 2 (from 1 to 8 ceilings), percent. */
+  tranche1Percent: number
+  tranche2Percent: number
+  /** Contribution d'équilibre général on each tranche, percent. */
+  cegTranche1Percent: number
+  cegTranche2Percent: number
+  /** Contribution d'équilibre technique, on tranches 1 and 2 when the pay exceeds the ceiling, percent. */
+  cetPercent: number
+  /** APEC (cadres), up to four ceilings, percent. */
+  apecPercent: number
+}
+
+export interface ComplementaryPensionRates {
+  employer: ComplementaryPensionRateShare
+  employee: ComplementaryPensionRateShare
+  /**
+   * Employer rates on tranche 1 within the réduction générale (CSS art.
+   * D241-7, I: the contributions of the régimes de retraite complémentaire of
+   * art. L921-4 it covers): pension and CEG of tranche 1, percent (6,01 from
+   * 2019).
+   */
+  generalReductionPercent: number
+}
+
+/** One OpenFisca scale read at the ceiling: the rate of each tranche, percent, exact to the millionth. */
+const RATE_CEILING = 100_000_000n
+function tranchePercent(f: (i: { dateAppreciationIn: R.CDate; assietteIn: bigint; plafondSecuriteSocialeIn: bigint }) => { montant: R.Money }, asOf: R.CDate, from: bigint, to: bigint): number | null {
+  const at = (n: bigint) => scale(() => f({ dateAppreciationIn: asOf, assietteIn: RATE_CEILING * n, plafondSecuriteSocialeIn: RATE_CEILING }))
+  const a = at(from)
+  const b = at(to)
+  if (a === null || b === null) return null
+  return Number(((b - a) * 100_000_000n) / (RATE_CEILING * (to - from))) / 1_000_000
+}
+
+/**
+ * AGIRC-ARRCO rates in force on `asOf`, employer and employee shares (the
+ * standard split of the agreement of 17 November 2017, 60 % and 40 %), read
+ * from OpenFisca, as `complementaryPension` applies them; and the employer
+ * rate in the scope of the réduction générale, for its split between the
+ * URSSAF and the supplementary pension (generalReductionSplit). No rule
+ * before 2019.
+ */
+export function complementaryPensionRates(input: { asOf: string }): Dated<ComplementaryPensionRates> {
+  const asOf = day(input.asOf)
+  const share = (pension: typeof OfRetraite.agircArrcoEmployeurAgircArrco, ceg: typeof OfRetraite.cegEmployeurCeg, cet: typeof OfRetraite.cet2019EmployeurCet2019, apec: typeof OfRetraite.apecEmployeurApec): ComplementaryPensionRateShare | null => {
+    const r = [tranchePercent(pension, asOf, 0n, 1n), tranchePercent(pension, asOf, 1n, 8n), tranchePercent(ceg, asOf, 0n, 1n), tranchePercent(ceg, asOf, 1n, 8n), tranchePercent(cet, asOf, 0n, 8n), tranchePercent(apec, asOf, 0n, 4n)]
+    if (r.some((x) => x === null)) return null
+    const [tranche1Percent, tranche2Percent, cegTranche1Percent, cegTranche2Percent, cetPercent, apecPercent] = r as number[]
+    return { tranche1Percent, tranche2Percent, cegTranche1Percent, cegTranche2Percent, cetPercent, apecPercent }
+  }
+  const employer = share(OfRetraite.agircArrcoEmployeurAgircArrco, OfRetraite.cegEmployeurCeg, OfRetraite.cet2019EmployeurCet2019, OfRetraite.apecEmployeurApec)
+  const employee = share(OfRetraite.agircArrcoSalarieAgircArrco, OfRetraite.cegSalarieCeg, OfRetraite.cet2019SalarieCet2019, OfRetraite.apecSalarieApec)
+  if (employer === null || employee === null) return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: 'AGIRC-ARRCO 2019',
+    sources: [
+      ANI_2017,
+      openfisca('prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc_arrco'),
+      openfisca('prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.ceg'),
+      openfisca('prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.cet2019'),
+      openfisca('prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.apec'),
+    ],
+    employer,
+    employee,
+    generalReductionPercent: Math.round((employer.tranche1Percent + employer.cegTranche1Percent) * 1_000_000) / 1_000_000,
+  }
+}
+
 /**
  * Mandatory death cover of cadres: the employer pays 1,50 % of tranche 1 (pay
  * up to the plafond de la sécurité sociale) to a provident scheme (agreement
@@ -292,13 +368,17 @@ export interface Contribution {
  * (art. L6331-3); until 2021 the pay exempt from taxe sur les salaires under
  * CGI art. 231 bis L was left out too. `elevenOrMore` is the threshold as
  * headcountThreshold gives it. Rounded to the nearest cent; the articles give
- * no rounding.
+ * no rounding. Instead of `elevenOrMore`, the caller may give the annual
+ * `headcount` (and `previousFiveYears`): the threshold and its crossing are
+ * then those of employerThresholds.
  */
-export function trainingContribution(input: { asOf: string; payCents: number; apprenticePayCents?: number; article231BisLPayCents?: number; elevenOrMore: boolean }): Dated<Contribution> {
+export function trainingContribution(input: { asOf: string; payCents: number; apprenticePayCents?: number; article231BisLPayCents?: number; elevenOrMore?: boolean; headcount?: number; previousFiveYears?: readonly number[] }): Dated<Contribution> {
   const asOf = day(input.asOf)
   const pay = money(input.payCents, 'payCents')
   const exempt = money(input.article231BisLPayCents ?? 0, 'article231BisLPayCents')
-  if (input.elevenOrMore) {
+  const elevenOrMore = input.elevenOrMore ?? thresholdApplies(input, 'training_contribution')
+  if (elevenOrMore === null) return { applicable: false, asOf: input.asOf }
+  if (elevenOrMore) {
     const { texte } = Form11.texteApplicable({ dateAppreciationIn: asOf })
     if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
     const r = Form11.contribution({ dateAppreciationIn: asOf, revenuActiviteIn: pay, remunerations231BisLIn: exempt })
@@ -348,16 +428,19 @@ export interface ApprenticeshipTax {
  * Taxe d'apprentissage of an establishment from 2022: 0,68 % of the pay
  * (0,44 % in Bas-Rhin, Haut-Rhin and Moselle), apprentices' pay left out for
  * an employer of fewer than eleven employees (Code du travail art.
- * L6241-1-1), split between the part principale paid with each period's
+ * L6241-1-1; instead of `underEleven`, the caller may give the annual
+ * `headcount`, compared with the threshold of the article), split between the part principale paid with each period's
  * contributions and the solde paid once a year (art. L6241-2). No rule here
  * before 2022 (CGI art. 1599 ter A and following).
  */
-export function apprenticeshipTax(input: { asOf: string; payCents: number; apprenticePayCents?: number; underEleven: boolean; mutual?: boolean; alsaceMoselle?: boolean }): Dated<ApprenticeshipTax> {
+export function apprenticeshipTax(input: { asOf: string; payCents: number; apprenticePayCents?: number; underEleven?: boolean; headcount?: number; mutual?: boolean; alsaceMoselle?: boolean }): Dated<ApprenticeshipTax> {
   const asOf = day(input.asOf)
   const { texte } = Ta.texteApplicable({ dateAppreciationIn: asOf })
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
   const alsaceMoselle = input.alsaceMoselle ?? false
-  const r = Ta.taxe({ dateAppreciationIn: asOf, revenuActiviteIn: money(input.payCents, 'payCents'), remunerationsApprentisIn: money(input.apprenticePayCents ?? 0, 'apprenticePayCents'), moinsDeOnzeSalariesIn: input.underEleven, mutuelleIn: input.mutual ?? false, alsaceMoselleIn: alsaceMoselle })
+  const elevenOrMore = input.underEleven === undefined ? thresholdApplies(input, 'apprenticeship_tax_apprentices') : !input.underEleven
+  if (elevenOrMore === null) return { applicable: false, asOf: input.asOf }
+  const r = Ta.taxe({ dateAppreciationIn: asOf, revenuActiviteIn: money(input.payCents, 'payCents'), remunerationsApprentisIn: money(input.apprenticePayCents ?? 0, 'apprenticePayCents'), moinsDeOnzeSalariesIn: !elevenOrMore, mutuelleIn: input.mutual ?? false, alsaceMoselleIn: alsaceMoselle })
   const sources = [versionSource('travail_l6241_1_1', 'Code du travail, art. L6241-1-1', texte.tag), art('Code de la sécurité sociale, art. L133-10', 'LEGIARTI000029956107')]
   const parts = alsaceMoselle ? null : TaParts.parts({ dateAppreciationIn: asOf, assietteIn: r.assiette, taxeIn: r.montant })
   if (parts) sources.push(versionSource('travail_l6241_2', 'Code du travail, art. L6241-2', parts.texte.tag))

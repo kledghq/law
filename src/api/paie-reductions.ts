@@ -28,6 +28,7 @@ import * as D2415 from '../generated/Securite_sociale_d241_5.js'
 import * as Cgi81Quater from '../generated/Cgi_81_quater.js'
 import * as D62435 from '../generated/Travail_d6243_5.js'
 import * as L62432 from '../generated/Travail_l6243_2.js'
+import { complementaryPensionRates } from './paie-autres.js'
 
 // Versions of the law (Texte enumeration of each module) and their LEGIARTI
 
@@ -355,6 +356,36 @@ export function generalReductionAllocation(input: { asOf: string; reductionCents
   if (!sources) return { applicable: false, asOf: input.asOf }
   const r = D2417.imputation({ dateAppreciationIn: asOf, reductionIn: money(input.reductionCents, 'reductionCents'), tauxRecouvrementIn: rate(input.urssafRatesSum, 'urssafRatesSum'), valeurMaximaleIn: rate(input.maximum, 'maximum') })
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources, urssafCents: cents(r.partRecouvrement), supplementaryPensionCents: cents(r.partRetraiteComplementaire) }
+}
+
+/**
+ * Split of the reduction between the URSSAF and the AGIRC-ARRCO (D241-7):
+ * generalReductionAllocation with the rates of the day, so the caller does
+ * not pass them. The supplementary pension part of the maximum is the
+ * employer rate of the AGIRC-ARRCO pension and CEG on tranche 1
+ * (complementaryPensionRates, from OpenFisca: the agreement is not held), the
+ * URSSAF part the rest of the maximum of the coefficient
+ * (generalReductionMaximum, with the same `fnal` and `effectiveRatesSum`).
+ */
+export function generalReductionSplit(input: { asOf: string; reductionCents: number; fnal: FnalRate; effectiveRatesSum?: number }): Dated<{ maximum: number; supplementaryPensionRate: number; urssafRatesSum: number; urssafCents: number; supplementaryPensionCents: number }> {
+  const max = generalReductionMaximum({ asOf: input.asOf, fnal: input.fnal, effectiveRatesSum: input.effectiveRatesSum })
+  const rates = complementaryPensionRates({ asOf: input.asOf })
+  if (!max.applicable || !rates.applicable) return { applicable: false, asOf: input.asOf }
+  const pension = rates.generalReductionPercent / 100
+  const urssaf = Math.max(Math.round((max.maximum - pension) * 1_000_000) / 1_000_000, 0)
+  const split = generalReductionAllocation({ asOf: input.asOf, reductionCents: input.reductionCents, urssafRatesSum: urssaf, maximum: max.maximum })
+  if (!split.applicable) return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: split.version,
+    sources: [...split.sources, ...rates.sources],
+    maximum: max.maximum,
+    supplementaryPensionRate: pension,
+    urssafRatesSum: urssaf,
+    urssafCents: split.urssafCents,
+    supplementaryPensionCents: split.supplementaryPensionCents,
+  }
 }
 
 // Overtime: employee reduction, employer flat deduction, income tax

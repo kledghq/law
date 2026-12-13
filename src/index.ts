@@ -36,7 +36,12 @@
  * - vatRates: the general VAT rates on a day, mainland, Corsica or overseas;
  * - vatFilingDay: the day (15 to 24) the CA3 is due, by place, legal form and SIREN;
  * - socialSecurityCeiling: plafond de la sécurité sociale (PASS), yearly,
- *   monthly and hourly;
+ *   monthly, daily and hourly, from the yearly arrêtés since 2014;
+ * - minimumWage: the SMIC by date, hourly and monthly, from the décrets and
+ *   arrêtés of revaluation since 2014;
+ * - headcountThresholds, employerThresholds: the headcount thresholds of the
+ *   employer's contributions (11, 50, 250) and whether an employer reaches
+ *   them (CSS L130-1);
  * - publicHolidays: public holidays of a year (C. trav. L3133-1);
  * - maxPaymentDueDate, paymentTerm: latest due date of the general rule
  *   and default term of 30 days of Code de commerce art. L441-10, I
@@ -95,3 +100,5 @@ export * from './api/pcg-plan-de-comptes.js'
 export * from './api/derniers.js'
 export * from './api/tenue-comptable.js'
 export * from './api/fec.js'
+export * from './api/salaire-minimum.js'
+export * from './api/seuils-effectif.js'

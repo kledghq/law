@@ -5,6 +5,7 @@ import {
   apprenticeshipTax,
   apprenticeshipTaxMonthlyExemption,
   complementaryPension,
+  complementaryPensionRates,
   defaultWithholding,
   executiveDeathCover,
   fixedTermTrainingContribution,
@@ -295,5 +296,39 @@ describe('defaultWithholding', () => {
     expect(applied(defaultWithholding({ asOf: '2026-06-30', baseCents: eur(7_500), periodMonths: 3 }))).toMatchObject({ ratePercent: 5.3, withholdingCents: eur(397.5) })
     expect(applied(defaultWithholding({ asOf: '2026-06-30', baseCents: eur(2_500), shortContract: true, halfMonthlyMinimumWageCents: eur(700) }))).toMatchObject({ abatedBaseCents: eur(1_800), ratePercent: 1.3, withholdingCents: eur(23.4) })
     expect(() => defaultWithholding({ asOf: '2026-06-30', baseCents: eur(2_500), shortContract: true })).toThrow(RangeError)
+  })
+})
+
+describe('trainingContribution and apprenticeshipTax by headcount', () => {
+  it('reads the threshold of eleven employees and its crossing over five years', () => {
+    const settled = applied(trainingContribution({ asOf: '2026-06-30', payCents: eur(10_000), headcount: 12, previousFiveYears: [12, 12, 12, 12, 12] }))
+    expect(settled).toMatchObject({ ratePercent: 1, contributionCents: eur(100) })
+    const crossing = applied(trainingContribution({ asOf: '2026-06-30', payCents: eur(10_000), headcount: 12, previousFiveYears: [8, 9, 9, 10, 10] }))
+    expect(crossing).toMatchObject({ ratePercent: 0.55, contributionCents: eur(55) })
+    expect(applied(trainingContribution({ asOf: '2026-06-30', payCents: 2 ** 33, headcount: 3 })).contributionCents).toBe(Math.round((2 ** 33 * 55) / 10_000))
+  })
+  it('compares the headcount of the year for the apprentices of the taxe d’apprentissage', () => {
+    expect(applied(apprenticeshipTax({ asOf: '2026-06-30', payCents: eur(10_000), apprenticePayCents: eur(1_000), headcount: 10.5 })).baseCents).toBe(eur(9_000))
+    expect(applied(apprenticeshipTax({ asOf: '2026-06-30', payCents: eur(10_000), apprenticePayCents: eur(1_000), headcount: 11 })).baseCents).toBe(eur(10_000))
+  })
+  it('asks for the headcount when no flag is given', () => {
+    expect(() => trainingContribution({ asOf: '2026-06-30', payCents: eur(10_000) })).toThrow(RangeError)
+  })
+})
+
+describe('complementaryPensionRates', () => {
+  it('gives the AGIRC-ARRCO rates of 2019 onwards', () => {
+    const r = applied(complementaryPensionRates({ asOf: '2026-06-30' }))
+    expect(r.employer).toEqual({ tranche1Percent: 4.72, tranche2Percent: 12.95, cegTranche1Percent: 1.29, cegTranche2Percent: 1.62, cetPercent: 0.21, apecPercent: 0.036 })
+    expect(r.employee).toEqual({ tranche1Percent: 3.15, tranche2Percent: 8.64, cegTranche1Percent: 0.86, cegTranche2Percent: 1.08, cetPercent: 0.14, apecPercent: 0.024 })
+    expect(r.generalReductionPercent).toBe(6.01)
+  })
+  it('agrees with the amounts of complementaryPension', () => {
+    const rates = applied(complementaryPensionRates({ asOf: '2026-06-30' }))
+    const amounts = applied(complementaryPension({ asOf: '2026-06-30', grossCents: eur(4_005), executive: false }))
+    expect(amounts.employer.tranche1Cents).toBe(Math.round((eur(4_005) * rates.employer.tranche1Percent) / 100))
+  })
+  it('has no rule before 2019', () => {
+    expect(complementaryPensionRates({ asOf: '2018-12-31' }).applicable).toBe(false)
   })
 })
