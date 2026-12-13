@@ -1707,3 +1707,85 @@ export function form2065BisLongTermLosses(input: {
     return { carriedForward: euros(r.restantAReporter), excessImputation: r.imputationExcessive }
   })
 }
+
+// ---------------------------------------------------------------- 2054-SD, 2055-SD, 2033-C-SD: the boxes of each line
+
+/** A table of fixed assets or depreciation whose boxes `fixedAssetFormBoxes` gives by line. */
+export type FixedAssetForm = '2054' | '2055' | '2033C-assets' | '2033C-depreciation'
+
+/**
+ * A line of the table: `line` names the poste (establishment, otherIntangible,
+ * goodwill, land, buildingsOwn, buildingsOther, buildings, buildingFixtures,
+ * equipment, generalFixtures, transport, office, otherTangible, inProgress,
+ * advances, equityMethod, otherParticipations, otherSecurities, loans,
+ * financial, and the totals intangibleTotal, tangibleTotal, financialTotal,
+ * grandTotal); `boxes` the box printed on that line for each column, as on the
+ * form (« Ø » written 0).
+ */
+export interface FixedAssetFormLine {
+  line: string
+  boxes: Record<string, string>
+}
+
+const POSTE_IDS: Record<string, string> = {
+  FraisDEtablissement: 'establishment', AutresIncorporelles: 'otherIntangible', FondsCommercial: 'goodwill', Terrains: 'land',
+  ConstructionsSurSolPropre: 'buildingsOwn', ConstructionsSurSolDAutrui: 'buildingsOther', Constructions: 'buildings',
+  AmenagementsDesConstructions: 'buildingFixtures', InstallationsTechniques: 'equipment', AmenagementsDivers: 'generalFixtures',
+  MaterielDeTransport: 'transport', MaterielDeBureau: 'office', AutresCorporelles: 'otherTangible', CorporellesEnCours: 'inProgress',
+  AvancesEtAcomptes: 'advances', TotalCorporelles: 'tangibleTotal', TotalIncorporelles: 'intangibleTotal', MiseEnEquivalence: 'equityMethod',
+  AutresParticipations: 'otherParticipations', AutresTitres: 'otherSecurities', PretsEtAutres: 'loans', TotalFinancieres: 'financialTotal',
+  TotalGeneral: 'grandTotal', Financieres: 'financial',
+}
+const COLUMN_IDS: Record<string, string> = {
+  Debut: 'opening', Reevaluations: 'revaluation', Augmentations: 'increase', Virements: 'transferOut', Cessions: 'disposal',
+  Fin: 'closing', ValeurDOrigine: 'origin', Dotations: 'allowance', Diminutions: 'decrease',
+}
+
+function tableLines<P extends { tag: string }, C extends { tag: string }>(
+  postes: Record<string, (v: null) => P>,
+  colonnes: Record<string, (v: null) => C>,
+  boxOf: (p: P, c: C) => string,
+  renameIncrease?: string,
+): FixedAssetFormLine[] {
+  return Object.values(postes).map((p) => {
+    const poste = p(null)
+    const boxes: Record<string, string> = {}
+    for (const c of Object.values(colonnes)) {
+      const col = c(null)
+      const id = COLUMN_IDS[col.tag]!
+      boxes[id === 'increase' && renameIncrease ? renameIncrease : id] = boxOf(poste, col)
+    }
+    return { line: POSTE_IDS[poste.tag]!, boxes }
+  })
+}
+
+/**
+ * The box of each line and column of a table of fixed assets (2054-SD,
+ * columns opening, revaluation, increase, transferOut, disposal, closing,
+ * origin), of depreciation (2055-SD cadre A; 2033-C-SD cadre II: opening,
+ * allowance, decrease, closing) or of the simplified fixed assets (2033-C-SD
+ * cadre I: opening, increase, decrease, closing), in the order of the form.
+ * Which account goes on which line is the declarant's: neither the tables
+ * nor the notices give accounts.
+ */
+export function fixedAssetFormBoxes(input: { millesime: number; table: FixedAssetForm }): ForMillesime<{ lines: FixedAssetFormLine[] }> {
+  const caseOf = (tag: string) => tag.replace(/^Case/, '')
+  const pad = (n: bigint) => String(n).padStart(3, '0')
+  if (input.table === '2054') {
+    return held(input.millesime, SOURCES_2050, () => {
+      const m = pick(input.millesime, T2054_25, T2054)
+      return { lines: tableLines(m.PosteDuTableau, m.ColonneDuTableau, (p, c) => caseOf(m.caseDuPoste({ posteIn: p, colonneIn: c }).case__1.tag)) }
+    })
+  }
+  if (input.table === '2055') {
+    return held(input.millesime, SOURCES_2050, () => {
+      const m = pick(input.millesime, T2055_25, T2055)
+      return { lines: tableLines(m.PosteDuCadreA, m.ColonneDuCadreA, (p, c) => caseOf(m.caseDuPoste({ posteIn: p, colonneIn: c }).case__1.tag)) }
+    })
+  }
+  return held(input.millesime, SOURCES_2033, () => {
+    const m = pick(input.millesime, C33_25, C33)
+    if (input.table === '2033C-assets') return { lines: tableLines(m.PosteDesImmobilisations, m.ColonneDuCadre, (p, c) => pad(m.caseDesImmobilisations({ posteIn: p, colonneIn: c }).code)) }
+    return { lines: tableLines(m.PosteDesAmortissements, m.ColonneDuCadre, (p, c) => pad(m.caseDesAmortissements({ posteIn: p, colonneIn: c }).code), 'allowance') }
+  })
+}
