@@ -11,7 +11,7 @@ calls `@kledg/law` too, with named imports (one rule adds about 15 KB gzipped).
 The goal is no local module. A module that imports `@kledg/law` may still hold local
 constants: they are listed under it, and counted below.
 
-**119 of 121 rule modules covered (98 %).** 42 constants named like legal values remain in modules that call `@kledg/law`.
+**119 of 121 rule modules covered (98 %).** 38 constants named like legal values remain in modules that call `@kledg/law`.
 
 | Status | Modules |
 |---|---|
@@ -40,14 +40,14 @@ constants: they are listed under it, and counted below.
 - `lib/banking/bank-vat.ts`
 - `lib/companies/regime-turnover.ts`
 - `lib/companies/siren-lookup.ts`: `ISO_DAY`
-- `lib/corporate-tax/acomptes.ts`: `RATE_PROBE_CENTS`
+- `lib/corporate-tax/acomptes.ts`
 - `lib/corporate-tax/adjustments.ts`
 - `lib/corporate-tax/compute.ts`
-- `lib/corporate-tax/form-2572.ts`: `RATE_PROBE_CENTS`
-- `lib/corporate-tax/forms.ts`: `RENT_PROBE_CENTS`
+- `lib/corporate-tax/form-2572.ts`
+- `lib/corporate-tax/forms.ts`
 - `lib/corporate-tax/non-professional-assets.ts`
 - `lib/corporate-tax/partner-interest.ts`
-- `lib/corporate-tax/rules.ts`: `TWELVE_MONTHS`, `RATE_PROBE_CENTS`
+- `lib/corporate-tax/rules.ts`: `TWELVE_MONTHS`
 - `lib/corporate-tax/vehicle-depreciation.ts`
 - `lib/corporate-tax/vehicle-register.service.ts`
 - `lib/dashboard/ledger-summary.ts`: `PCG_LIST_DAY`
@@ -56,9 +56,10 @@ constants: they are listed under it, and counted below.
 - `lib/expense-reports/amounts.ts`
 - `lib/expense-reports/categories.ts`: `PCG_LIST_DAY`
 - `lib/expense-reports/vat-recovery.ts`: `VAT_TOLERANCE_CENTS`
-- `lib/fixed-assets/depreciation-plan.ts`: `DECLINING_ALLOWED_FIRST_KNOWN_DAY`
+- `lib/fixed-assets/depreciation-plan.ts`: `DECLINING_ALLOWED_FIRST_KNOWN_DAY`, `DECLINING_ANNUITY_FIRST_KNOWN_DAY`
 - `lib/fixed-assets/disposal.ts`
 - `lib/fixed-assets/manage-depreciation-records.service.ts`: `ALLOWANCE_DEBITS_FR`
+- `lib/group/export-space.ts`
 - `lib/group/periods.ts`: `WHOLE_BP`
 - `lib/group/tax-integration.ts`
 - `lib/import/fec/plan.ts`
@@ -75,7 +76,6 @@ constants: they are listed under it, and counted below.
 - `lib/mcp/drafts/simple-mode.ts`: `FUEL_SHARE`, `GIFT_CEILING`
 - `lib/mcp/expense-report-tools.ts`: `TICKET_CEILING`
 - `lib/mcp/full-control/settings.ts`
-- `lib/mcp/local-tax-tools.ts`
 - `lib/mcp/simple-mode-tools.ts`: `LOW_VALUE_CEILING`
 - `lib/mcp/tools.ts`
 - `lib/payroll-tax/rules.ts`
@@ -91,7 +91,7 @@ constants: they are listed under it, and counted below.
 - `lib/remuneration/schemas.ts`: `MAX_CENTS`
 - `lib/remuneration/simulate.ts`: `MIN_STEP_CENTS`
 - `lib/remuneration/social-contributions.ts`
-- `lib/remuneration/sources.ts`: `PASS_2026`
+- `lib/remuneration/sources.ts`
 - `lib/reports/capital-composition/compute.ts`
 - `lib/reports/third-parties/payment-terms.ts`: `MAX_TERMS_DAYS`, `SAMPLE_DAYS`
 - `lib/rules-library/template.ts`: `PCG_LIST_DAY`
