@@ -18,20 +18,20 @@ fails when a `calls` row's file no longer imports the function named.
 - **not-suited**: doctrine that cannot be quoted, or a judgment call.
 - **no-rule**: a product choice or a UI limit that looks like a legal value.
 
-**906 rules: 349 call `@kledg/law`.**
+**906 rules: 352 call `@kledg/law`.**
 
 | Domain | Calls @kledg/law | Partly calls | @kledg/law has it, unused | Missing in @kledg/law | Not suited | No rule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [Accounting (PCG)](#accounting-pcg) | 63 | 27 | 58 | 10 | 22 | 16 | 196 |
+| [Accounting (PCG)](#accounting-pcg) | 64 | 27 | 57 | 10 | 22 | 16 | 196 |
 | [Bookkeeping and FEC](#bookkeeping-and-fec) | 32 | 6 | 14 | 0 | 6 | 5 | 63 |
 | [VAT](#vat) | 91 | 23 | 13 | 32 | 7 | 11 | 177 |
-| [Corporate tax](#corporate-tax) | 51 | 10 | 36 | 24 | 8 | 3 | 132 |
-| [Local taxes](#local-taxes) | 19 | 3 | 15 | 4 | 1 | 1 | 43 |
+| [Corporate tax](#corporate-tax) | 52 | 11 | 34 | 24 | 8 | 3 | 132 |
+| [Local taxes](#local-taxes) | 20 | 3 | 14 | 4 | 1 | 1 | 43 |
 | [Forms](#forms) | 31 | 11 | 40 | 7 | 3 | 4 | 96 |
-| [Company law](#company-law) | 37 | 4 | 33 | 16 | 2 | 3 | 95 |
+| [Company law](#company-law) | 37 | 5 | 32 | 16 | 2 | 3 | 95 |
 | [Remuneration and payroll](#remuneration-and-payroll) | 20 | 9 | 42 | 5 | 3 | 3 | 82 |
 | [Other](#other) | 5 | 2 | 1 | 6 | 4 | 4 | 22 |
-| **Total** | **349** | **95** | **252** | **104** | **56** | **50** | **906** |
+| **Total** | **352** | **97** | **247** | **104** | **56** | **50** | **906** |
 
 ## Differences from the text
 
@@ -242,7 +242,7 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | ACC-179 | `lib/rules-library/catalog/stripe.ts:84` `stripe-virements-sortants / -recus` | Stripe payouts booked on 58 'Virements internes' | PCG art. 1121-1 (58) | api-unused | `pcgAccount` |  |
 | ACC-180 | `lib/simple/asset-lifetimes.ts:51` `ASSET_LIFETIMES` | Usual useful lives: computers 3 y, furniture 10 y, tools 5 y | BOI-BIC-AMT-20-20-20 (usages) | not-suited | `depreciationAllowanceAccounts` | 6811 via law; lives are doctrine usages |
 | ACC-181 | `lib/simple/categories.ts:9` `category catalogue` | ~70 categories mapped to PCG accounts with labels in source strings | PCG art. 1121-1 | calls | `pcgAccount` | labels hard-coded in pcg() source strings |
-| ACC-182 | `lib/simple/categories.ts:154` `ASSET_THRESHOLD_EXCL_TAX_CENTS` | Equipment of 500 € HT at most expensed | BOI-BIC-CHG-20-30-10 | api-unused | `lowValueAsset` | LAW-MISSING comment at line 152 is stale: lowValueAsset exists |
+| ACC-182 | `lib/simple/categories.ts:154` `ASSET_THRESHOLD_EXCL_TAX_CENTS` | Equipment of 500 € HT at most expensed | BOI-BIC-CHG-20-30-10 | calls | `lowValueAsset` | LAW-MISSING comment at line 152 is stale: lowValueAsset exists |
 | ACC-183 | `lib/subscriptions/detect.ts:107` `LEDGER_CHARGE_PREFIXES` | Accounts 16, 42, 43, 44, 455, 63, 64, 645-647, 661 are not subscriptions (loans, staff, social, state, associates) | PCG art. 1121-1 | api-unused | `pcgAccount`, `accountNumber` | classification uses PCG meanings; product heuristic |
 | ACC-184 | `lib/tiers/rules.ts:19` `DEFAULT_COLLECTIVE / accountCodeError` | Customer collective account starts with 41 (default 411), supplier with 40 (default 401) | PCG art. 1121-1, 1214-40, 1214-41 | partial | `salesInvoiceAccounts`, `purchaseInvoiceAccounts`, `pcgAccount` |  |
 | ACC-185 | `lib/tiers/rules.ts:41` `accountCodeError` | Customer line account must be class 7; supplier line account class 6 or 2 | PCG art. 1111-1 | calls | `accountNumber` |  |
@@ -564,8 +564,8 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | IS-050 | `lib/corporate-tax/checks.ts:148` | Copy: rates 25 % / 15 %, 5 % mère-fille, 698 tax group, 2033-B 370 | CGI art. 219, 145 (not cited) | api-unused | `corporateTax`, `parentSubsidiaryRegime` | hard-coded in copy (lines 148, 157, 165, 197) |
 | IS-051 | `lib/corporate-tax/checks.ts:216` | Copy: TANP 20 %, 5 M EUR, 31/12/2026, 50 % | LF 2026 art. 7 (not cited) | api-unused | `nonProfessionalAssetsTax` | hard-coded in copy |
 | IS-052 | `lib/corporate-tax/checks.ts:224` | Copy: goodwill window 2022-2029, carry-back 1 M EUR five years | CGI art. 39 1 2°, 220 quinquies (not cited) | api-unused | `goodwillAmortisation`, `carryBack`, `carryBackClaimRefund` | hard-coded in copy (lines 224, 233, 268, 274) |
-| IS-053 | `lib/corporate-tax/checks.ts:283` | Copy: mécénat 60/40 %, 2 M EUR, 20 000 EUR, 5 per mille, 10 000 EUR | CGI art. 238 bis (not cited) | api-unused | `patronageReduction` | hard-coded in copy |
-| IS-054 | `lib/corporate-tax/checks.ts:315` | Copy: vehicle depreciation caps 9 900 to 30 000 EUR; 250 M EUR | CGI art. 39 4; 1668 (not cited) | api-unused | `vehicleDepreciationCap`, `lastInstalmentMinimum` | hard-coded in copy (lines 315, 349) |
+| IS-053 | `lib/corporate-tax/checks.ts:283` | Copy: mécénat 60/40 %, 2 M EUR, 20 000 EUR, 5 per mille, 10 000 EUR | CGI art. 238 bis (not cited) | calls | `patronageReduction` | hard-coded in copy |
+| IS-054 | `lib/corporate-tax/checks.ts:315` | Copy: vehicle depreciation caps 9 900 to 30 000 EUR; 250 M EUR | CGI art. 39 4; 1668 (not cited) | partial | `vehicleDepreciationCap`, `lastInstalmentMinimum` | hard-coded in copy (lines 315, 349) |
 | IS-055 | `lib/corporate-tax/compute.ts:265` | Carry-back limit applied to the deficit | CGI art. 220 quinquies | calls | `carryBack` |  |
 | IS-056 | `lib/corporate-tax/compute.ts:269` | Carry-back créance = carried-back deficit at the rate of the absorbing year | CGI art. 220 quinquies I al. 4 | partial | `carryBack`, `carryBackClaimUse` | Créance computed locally via taxAtRates |
 | IS-057 | `lib/corporate-tax/compute.ts:307` | Non-refundable credits (mécénat) only within the IS | CGI art. 238 bis; 220 C | partial | `patronageReduction` | Imputation order on the IS decided locally |
@@ -675,7 +675,7 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | LOC-024 | `lib/local-taxes/cvae.ts:30` | CVAE liability, rate, value-added cap, due, chamber tax, instalments, 1329-AC/DEF | CGI art. 1586 ter to 1586 octies, 1679 septies, 1600 | calls | `cvaeLiability`, `cvaeRate`, `cvaeValueAddedCap`, `cvaeDue`, `cvaeChamberTax`, `cvaeInstalments`, `cvaeInstalment1329Ac`, `cvaeLiquidation1329Def`, `cetCap` |  |
 | LOC-025 | `lib/local-taxes/cvae.ts:65` `CVAE_INSTALMENT_DISPENSE_CENTS` | No CVAE acompte below 750 EUR | Formulaire 1329-AC 2025/2026 | missing |  | Only on the form, no article |
 | LOC-026 | `lib/local-taxes/cvae.ts:80` `COMPLEMENTARY_YEAR` | 2025 complementary contribution 47,4 % | LF 2025 | calls | `cvaeDue` |  |
-| LOC-027 | `lib/local-taxes/cvae.ts:120` `roundToEuro` | CVAE rounded to the euro | CGI art. 1724 (not cited) | api-unused | `taxRoundedToEuro` |  |
+| LOC-027 | `lib/local-taxes/cvae.ts:120` `roundToEuro` | CVAE rounded to the euro | CGI art. 1724 (not cited) | calls | `taxRoundedToEuro` |  |
 | LOC-028 | `lib/local-taxes/cvae.ts:200` `baseOf` | Base composed from boxes B to E for years without a form | Notice 1330-CVAE | partial | `cvae`, `cvaeReference1330` |  |
 | LOC-029 | `lib/local-taxes/cvae.ts:300` `whollyExempt` | Minimum contribution for wholly exempt companies | Notice 1329-DEF (not cited) | not-suited |  |  |
 | LOC-030 | `lib/local-taxes/cvae.ts:461` | CET cap doc lists rates | CGI art. 1647 B sexies (not cited) | calls | `cetCap` | plafonnementRate calls cetCap; the doc comment above copies the rates (stale when the law changes). |
@@ -869,7 +869,7 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | CO-069 | `lib/deadlines/engine.ts:1192` `approvalDeadlineOf` | Accounts approved within six months of closing | C. com. L223-26, L225-100, L227-9 | calls | `accountsApprovalDeadline` | Shared with lib/approval |
 | CO-070 | `lib/deadlines/engine.ts:1202` `filingDeadlineOf` | Filing one month after approval, two months online, day to day | C. com. L232-21 to L232-23 | calls | `accountsFiling` |  |
 | CO-071 | `lib/deadlines/engine.ts:1257` | Equity below half capital: decision within four months; restore by close of second following exercice (fallback +36 months); capital reduction | C. com. L223-42, L225-248 | api-unused | `equityBelowHalfCapital` | Fallback addMonthsEom(end, 36) assumes twelve-month exercices |
-| CO-072 | `lib/group/periods.ts:63` `participationKindOf` | Filiale above 50 %, participation 10 to 50 % | C. com. L233-1, L233-2 | api-unused | `isSubsidiary`, `participationKind` | Used by structure.ts and get-participations.service.ts |
+| CO-072 | `lib/group/periods.ts:63` `participationKindOf` | Filiale above 50 %, participation 10 to 50 % | C. com. L233-1, L233-2 | partial | `isSubsidiary`, `participationKind` | Used by structure.ts and get-participations.service.ts |
 | CO-073 | `lib/invoices/create-in-qonto.service.ts:244` `payloadOf (late-payment mentions)` | Sales invoices carry no late-payment penalty rate nor the 40 € fixed recovery indemnity mention. | C. com. art. L441-9, I and L441-10, II; D441-5 (40 €) (not cited) | missing |  | Neither Kledg nor @kledg/law (only L441-10/L441-11 Catala) has these mentions; write L441-9 and D441-5. Kledg relies on Qonto/Stripe to print them. |
 | CO-074 | `lib/invoices/sector-due-date.ts:22` `sectorDueDateWarning` | Due date beyond the shorter cap of a sector (transport, perishable food...). | C. com. art. L441-11, II | calls | `sectorPaymentDueDate` |  |
 | CO-075 | `lib/invoices/status.ts:76` `maxDueDate` | Latest due date of the general rule: 60 days after the invoice, or 45 days end of month. | C. com. art. L441-10, I | calls | `maxPaymentDueDate` |  |

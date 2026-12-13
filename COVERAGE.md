@@ -11,21 +11,19 @@ calls `@kledg/law` too, with named imports (one rule adds about 15 KB gzipped).
 The goal is no local module. A module that imports `@kledg/law` may still hold local
 constants: they are listed under it, and counted below.
 
-**105 of 113 rule modules covered (92 %).** 28 constants named like legal values remain in modules that call `@kledg/law`.
+**107 of 113 rule modules covered (94 %).** 28 constants named like legal values remain in modules that call `@kledg/law`.
 
 | Status | Modules |
 |---|---|
-| Calls @kledg/law | 60 |
+| Calls @kledg/law | 62 |
 | Not suited | 8 |
 | No rule | 37 |
 | Local, parity-tested (should call @kledg/law) | 3 |
-| Local | 5 |
+| Local | 3 |
 
 ## Local
 
 - `lib/annexe/schemas.ts`
-- `lib/corporate-tax/vehicle-register.service.ts`
-- `lib/group/periods.ts`
 - `lib/invoices/create-in-qonto.service.ts`
 - `lib/mcp/group-tools.ts`
 
@@ -53,6 +51,7 @@ constants: they are listed under it, and counted below.
 - `lib/corporate-tax/partner-interest.ts`
 - `lib/corporate-tax/rules.ts`: `TWELVE_MONTHS`, `RATE_PROBE_CENTS`
 - `lib/corporate-tax/vehicle-depreciation.ts`
+- `lib/corporate-tax/vehicle-register.service.ts`
 - `lib/deadlines/engine.ts`: `INSTALMENT_SCHEDULE_PROBE_CENTS`, `QUARTER_MONTHS`
 - `lib/deadlines/rules.ts`: `CVAE_DECLARATION_CENTS`, `CVAE_INSTALMENT_CENTS`, `CFE_INSTALMENT_CENTS`
 - `lib/expense-reports/amounts.ts`
@@ -60,13 +59,14 @@ constants: they are listed under it, and counted below.
 - `lib/expense-reports/vat-recovery.ts`: `VAT_TOLERANCE_CENTS`
 - `lib/fixed-assets/depreciation-plan.ts`: `DECLINING_ALLOWED_FIRST_KNOWN_DAY`
 - `lib/fixed-assets/disposal.ts`
+- `lib/group/periods.ts`: `WHOLE_BP`
 - `lib/group/tax-integration.ts`
 - `lib/import/fec/plan.ts`
 - `lib/investment-grants/schedule.ts`
 - `lib/invoices/posting-plan.ts`
 - `lib/invoices/reverse-charge.ts`
 - `lib/invoices/vat-citations.ts`: `LAST_CGI_DAY`
-- `lib/invoices/vat-rates.ts`: `VAT_RATES_HELD_FROM`, `BEFORE_2027_BP`
+- `lib/invoices/vat-rates.ts`: `VAT_RATES_HELD_FROM`, `NO_VAT_BP`
 - `lib/liasse/value-added.ts`: `VALUE_ADDED_TURNOVER_THRESHOLD_CENTS`
 - `lib/local-taxes/cvae.ts`: `CVAE_INSTALMENT_DISPENSE_CENTS`
 - `lib/mcp/drafts/expense-reports.ts`: `TICKET_CEILING`, `GIFT_CEILING`, `FUEL_SHARE`
@@ -90,7 +90,7 @@ constants: they are listed under it, and counted below.
 - `lib/reports/capital-composition/compute.ts`
 - `lib/reports/third-parties/payment-terms.ts`: `MAX_TERMS_DAYS`, `SAMPLE_DAYS`
 - `lib/rules-library/template.ts`
-- `lib/simple/categories.ts`: `ASSET_THRESHOLD_EXCL_TAX_CENTS`
+- `lib/simple/categories.ts`
 - `lib/vat-deduction/fixed-asset-regularisation.ts`
 - `lib/vat-deduction/share.ts`
 - `lib/vat-returns/compute.ts`
@@ -117,7 +117,7 @@ constants: they are listed under it, and counted below.
 - `lib/approval/schemas.ts`: `MAX_SHARE_CATEGORIES` (input schema; MAX_SHARE_CATEGORIES is a form limit, the legal quorums are votes.ts's (@kledg/law))
 - `lib/budgets/report.ts` (budget variance, a management figure)
 - `lib/cash-forecast/flows.ts`: `CADENCE_MONTHS` (cadence of recurring flows)
-- `lib/corporate-tax/checks.ts` (messages on figures computed elsewhere, by @kledg/law)
+- `lib/corporate-tax/checks.ts`: `SEARCH_MAX_CENTS` (messages on figures computed elsewhere, by @kledg/law)
 - `lib/corporate-tax/deadline-links.ts`: `CORPORATE_TAX_DEADLINE_PATTERN` (links deadlines to the page; a pattern, no value)
 - `lib/corporate-tax/load-corporate-tax.service.ts`: `MAX_SHAREHOLDERS` (loads the worksheet; MAX_SHAREHOLDERS is a query bound, the deadlines come from the calendar)
 - `lib/corporate-tax/record-corporate-tax.service.ts` (stores the user's answers within input bounds)
