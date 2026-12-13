@@ -1,0 +1,139 @@
+> Module Pcg_1221_69
+
+## PCG (règlement ANC n° 2014-03), article 1221-69
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre II : Comptes de gestion ; Section 1 : Comptes de charges (Classe 6)_
+
+**Participation des salariés et impôts sur les bénéfices.** PCG, article
+1221-69, dans la consolidation de l'ANC au 1er janvier 2026, la seule
+version que ce dépôt tient. `ImpôtsSurLesBénéfices` donne les comptes que
+l'article fait fonctionner : 695 « Impôts sur les bénéfices », débité de
+l'impôt dû sur les bénéfices imposables en France et à l'étranger (des
+subdivisions peuvent isoler les rappels et dégrèvements des exercices
+antérieurs) ; 696 pour le supplément d'impôt sur les sociétés dû en raison
+des distributions ; 6981 et 6989 pour les charges et produits de
+l'intégration fiscale ; 699 pour le produit du report en arrière des
+déficits. `Participation` donne ceux de la participation des salariés : 691
+débité par le crédit de 4284 à la clôture, puis une subdivision de 424 une
+fois le montant approuvé.
+
+Lectures retenues : l'impôt dû à l'étranger sur des bénéfices va au compte
+695 comme l'impôt français (« en France et à l'étranger ») ; l'article ne
+crée pas de compte propre pour lui. Les subdivisions sont au choix de
+l'entité : elles ne sont pas nommées ici.
+
+```catala-metadata
+déclaration champ d'application ImpôtsSurLesBénéfices:
+  # Impôt dû sur les bénéfices imposables en France et à l'étranger.
+  résultat compte_impôt contenu entier
+  résultat subdivisions_exercices_antérieurs contenu booléen
+  résultat compte_supplément_distributions contenu entier
+  résultat compte_intégration_fiscale contenu entier
+  résultat compte_intégration_fiscale_charges contenu entier
+  résultat compte_intégration_fiscale_produits contenu entier
+  résultat compte_report_en_arrière contenu entier
+
+déclaration champ d'application Participation:
+  résultat compte_charge contenu entier
+  résultat compte_dette_provisionnée contenu entier
+  résultat compte_réserve_spéciale contenu entier
+```
+
+```catala
+champ d'application Participation:
+  # « inscrite au crédit du compte 4284 [...] par le débit du compte 691 »
+  définition compte_charge égal à 691
+  définition compte_dette_provisionnée égal à 4284
+  # « au crédit d'une subdivision du compte 424 »
+  définition compte_réserve_spéciale égal à 424
+
+champ d'application ImpôtsSurLesBénéfices:
+  # « Le compte 695 [...] enregistre à son débit le montant dû au titre des
+  # bénéfices imposables en France et à l'étranger. Des subdivisions
+  # permettent, le cas échéant, d'identifier les rappels et dégrèvements »
+  définition compte_impôt égal à 695
+  définition subdivisions_exercices_antérieurs égal à vrai
+  # « Le compte 696 [...] enregistre le supplément d'impôt sur les sociétés
+  # dû en raison des distributions. »
+  définition compte_supplément_distributions égal à 696
+  # « Les charges sont comptabilisées au compte 6981 [...] et les produits
+  # au compte 6989 »
+  définition compte_intégration_fiscale égal à 698
+  définition compte_intégration_fiscale_charges égal à 6981
+  définition compte_intégration_fiscale_produits égal à 6989
+  # « Le crédit du compte 699 [...] enregistre le produit résultant du
+  # report en arrière des déficits. »
+  définition compte_report_en_arrière égal à 699
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 178
+
+69 : Participation des salariés - impôts sur les bénéfices et assimilés
+
+Le compte 691 « Participation des salariés aux résultats » fonctionne de la
+façon suivante.
+
+À la clôture de l'exercice au titre duquel les droits des salariés sont nés,
+la participation est inscrite au crédit du compte 4284 « Dettes provisionnées
+pour participation des salariés aux résultats », par le débit du compte 691 «
+Participation des salariés aux résultats ».
+
+Lorsque le montant de la participation a été approuvé par l'assemblée générale
+des actionnaires, ou à la date de validité du contrat si elle est postérieure
+à celle de l'assemblée générale, la dette envers les salariés est constatée en
+tant que réserve spéciale au crédit d’une subdivision du compte 424 «
+Participation des salariés aux résultats » :
+
+• soit par le débit du compte 4284 « Dettes provisionnées pour participation
+des salariés aux résultats ». Les ajustements nécessaires sont effectués par
+le débit ou le crédit d'une subdivision particulière du compte 691 ;
+
+• soit par le débit du compte 691 pour le montant total de la participation,
+lorsqu'on a procédé à la contre-passation de la dette provisionnée au titre de
+l'exercice précédent.
+
+Le compte 695 « Impôts sur les bénéfices » enregistre à son débit le montant
+dû au titre des bénéfices imposables en France et à l'étranger. Des
+subdivisions permettent, le cas échéant, d'identifier les rappels et
+dégrèvements d'impôts concernant les bénéfices taxables des exercices
+antérieurs.
+
+Le compte 696 « Suppléments d'impôt sur les sociétés liés aux distributions »
+enregistre le supplément d'impôt sur les sociétés dû en raison des
+distributions.
+
+Le compte 698 « Intégration fiscale » enregistre les charges ou produits
+afférents à l'application du régime d'intégration fiscale. Les charges sont
+comptabilisées au compte 6981 « Intégration fiscale – Charges » et les
+produits au compte 6989 « Intégration fiscale – Produits ».
+
+Le crédit du compte 699 « Produits - Reports en arrière des déficits »
+enregistre le produit résultant du report en arrière des déficits.
+
+### Tests
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestImpôts:
+  résultat r contenu ImpôtsSurLesBénéfices
+
+champ d'application TestImpôts:
+  définition r égal à résultat de ImpôtsSurLesBénéfices
+  assertion r.compte_impôt = 695 et r.subdivisions_exercices_antérieurs
+  assertion r.compte_supplément_distributions = 696
+  assertion r.compte_intégration_fiscale = 698
+  assertion r.compte_intégration_fiscale_charges = 6981
+  assertion r.compte_intégration_fiscale_produits = 6989
+  assertion r.compte_report_en_arrière = 699
+
+#[test]
+déclaration champ d'application TestParticipation:
+  résultat r contenu Participation
+
+champ d'application TestParticipation:
+  définition r égal à résultat de Participation
+  assertion r.compte_charge = 691 et r.compte_dette_provisionnée = 4284
+  assertion r.compte_réserve_spéciale = 424
+```

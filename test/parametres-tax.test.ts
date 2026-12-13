@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest'
 import type { Applicable, Dated } from '../src/api/common.js'
 import { corporateTaxInstalmentThresholds, corporateTaxRates, deficitCarryForwardLimits } from '../src/api/impot-societes.js'
 import { cfeFirstYearReduction, cfeInstalmentRules, cvaeInstalmentRules, cvaeLiabilityRules, cvaeRateScale } from '../src/api/impots-locaux.js'
+import { incomeTaxChargeAccounts, payAccount } from '../src/api/pcg-comptes.js'
 import { payrollTaxPaymentRules } from '../src/api/derniers.js'
 import { payrollTaxAssociationAbatementAmount, payrollTaxVatGroupShare } from '../src/api/paie-autres.js'
 import { csgReductionRules } from '../src/api/paie-cotisations.js'
@@ -164,5 +165,21 @@ describe('payroll tax figures', () => {
   it('payrollTaxPaymentRules: 4 000 € and 10 000 €, fifteen days, 15 January, sixty days, six months', () => {
     expect(payrollTaxPaymentRules({ asOf: '2012-12-31' }).applicable).toBe(false)
     for (const asOf of ['2013-01-01', TODAY]) expect(on(payrollTaxPaymentRules({ asOf }))).toMatchObject({ quarterlyFromCents: 4_000 * E, monthlyAboveCents: 10_000 * E, paymentWithinDays: 15, annualReturnDay: 15, annualReturnMonth: 1, transferOrEndDays: 60, deathMonths: 6 })
+  })
+})
+
+describe('PCG accounts', () => {
+  it('incomeTaxChargeAccounts: 695 France and abroad, 696, 6981 and 6989, 699', () => {
+    const r = incomeTaxChargeAccounts()
+    expect([r.tax.number, r.distributionSupplement.number, r.taxGroup.number, r.taxGroupCharges.number, r.taxGroupIncome.number, r.carryBack.number]).toEqual(['695', '696', '698', '6981', '6989', '699'])
+    expect(r.distributionSupplement.label).toBe("Suppléments d'impôt sur les sociétés liés aux distributions")
+    expect(r.priorYearSubdivisions).toBe(true)
+  })
+
+  it('payAccount: 641 for a company, 644 by choice for a sole trader', () => {
+    expect(payAccount({ soleTrader: false, exploitantWork: true, useAccount644: true }).account.number).toBe('641')
+    expect(payAccount({ soleTrader: true, exploitantWork: true, useAccount644: true })).toMatchObject({ account: { number: '644' }, disclose: true })
+    expect(payAccount({ soleTrader: true, exploitantWork: true }).account.number).toBe('641')
+    expect(payAccount({ soleTrader: false, exploitantWork: false }).reimbursements.number).toBe('649')
   })
 })
