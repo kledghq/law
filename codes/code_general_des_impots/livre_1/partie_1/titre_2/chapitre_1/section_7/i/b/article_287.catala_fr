@@ -173,6 +173,26 @@ déclaration champ d'application AcomptesRégimeSimplifié:
   résultat dispense contenu booléen
   # Vide en cas de dispense ou en 2027.
   résultat acomptes contenu liste de Acompte
+
+# 1 : la déclaration est due par le redevable de la taxe identifié (articles
+# 286 ter et 286 ter A). Rédactions de 2025 et de 2027.
+déclaration champ d'application DéclarationDue:
+  entrée date_appréciation contenu date
+  # L'assujetti est redevable de la taxe pour une opération de la période
+  # (ni franchise, ni exonération ne l'en dispensent pour cette opération).
+  entrée redevable contenu booléen
+  # Identifié selon les articles 286 ter et 286 ter A.
+  entrée identifié contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat déclaration_due contenu booléen
+
+# 3 bis, rédaction de 2027 : durée minimale de l'option pour le dépôt
+# mensuel, en trimestres civils ; Absent avant.
+déclaration champ d'application OptionMensuelle:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat durée_minimale_trimestres contenu optionnel de entier
 ```
 
 ### Texte applicable
@@ -611,6 +631,23 @@ champ d'application DéclarationRégimeSimplifié:
 
 ### Version du 2025-01-01 au 2027-01-01 | LEGIARTI000048826856
 
+1. Tout redevable de la taxe sur la valeur ajoutée identifié conformément aux
+dispositions combinées des articles 286 ter et 286 ter A est tenu de remettre
+au service des impôts dont il dépend et dans le délai fixé par arrêté une
+déclaration conforme au modèle prescrit par l'administration.
+
+```catala
+champ d'application DéclarationDue:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à
+    texte sous forme Cgi287_2026 ou texte sous forme Cgi287_2027
+  # « Tout redevable de la taxe sur la valeur ajoutée identifié [...] est
+  # tenu de remettre [...] une déclaration », dans les deux rédactions.
+  définition déclaration_due égal à applicable et redevable et identifié
+```
+
 2. Les redevables soumis au régime réel normal d'imposition déposent
 mensuellement la déclaration visée au 1 indiquant, d'une part, le montant
 total des opérations réalisées, d'autre part, le détail des opérations
@@ -665,6 +702,11 @@ sont admis à déposer leurs déclarations par trimestre civil.
 
 ### Version à compter du 2027-01-01 | LEGIARTI000051190827
 
+1. Tout redevable de la taxe sur la valeur ajoutée identifié conformément aux
+dispositions combinées des articles 286 ter et 286 ter A est tenu de remettre
+au service des impôts dont il dépend et dans le délai fixé par arrêté une
+déclaration conforme au modèle prescrit par l'administration.
+
 2. La déclaration prévue au 1 comprend, d'une part, le montant total des
 opérations réalisées, d'autre part, le détail des opérations taxables. Elle
 est déposée chaque mois ou, lorsque les conditions prévues au 3 sont
@@ -709,6 +751,18 @@ du trimestre civil suivant celui au cours duquel elle a été exprimée ou le
 premier jour d'un trimestre civil ultérieur précisé par le déclarant.
 
 ```catala
+champ d'application OptionMensuelle:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition durée_minimale_trimestres égal à Absent
+  # « L'option s'applique pour une période au moins égale à quatre
+  # trimestres civils. »
+  exception
+  définition durée_minimale_trimestres
+  sous condition texte sous forme Cgi287_2027
+  conséquence égal à Présent contenu 4
+
 champ d'application PériodicitéCA3:
   exception cgi_287_2026_taxe
   définition seuil_taxe_annuelle
@@ -1129,4 +1183,37 @@ champ d'application TestDépôt2027:
   }
   assertion civil.dépôt = RégimeSupprimé
   assertion décalé.dépôt = DépôtMensuel
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclarationDue:
+  résultat redevable contenu DéclarationDue
+  résultat franchisé contenu DéclarationDue
+  résultat en_2027 contenu DéclarationDue
+  résultat avant contenu DéclarationDue
+  résultat option_2026 contenu OptionMensuelle
+  résultat option_2027 contenu OptionMensuelle
+
+champ d'application TestDéclarationDue:
+  définition redevable égal à résultat de DéclarationDue avec {
+    -- date_appréciation: |2025-01-01| -- redevable: vrai -- identifié: vrai }
+  # En franchise, sans autre opération dont il serait redevable.
+  définition franchisé égal à résultat de DéclarationDue avec {
+    -- date_appréciation: |2026-12-31| -- redevable: faux -- identifié: vrai }
+  définition en_2027 égal à résultat de DéclarationDue avec {
+    -- date_appréciation: |2027-01-01| -- redevable: vrai -- identifié: vrai }
+  définition avant égal à résultat de DéclarationDue avec {
+    -- date_appréciation: |2024-12-31| -- redevable: vrai -- identifié: vrai }
+  définition option_2026 égal à résultat de OptionMensuelle avec {
+    -- date_appréciation: |2026-12-31| }
+  définition option_2027 égal à résultat de OptionMensuelle avec {
+    -- date_appréciation: |2027-01-01| }
+  assertion redevable.déclaration_due
+  assertion non franchisé.déclaration_due
+  assertion en_2027.déclaration_due
+  assertion non avant.applicable
+  assertion non avant.déclaration_due
+  assertion option_2026.durée_minimale_trimestres = Absent
+  assertion option_2027.durée_minimale_trimestres = Présent contenu 4
 ```
