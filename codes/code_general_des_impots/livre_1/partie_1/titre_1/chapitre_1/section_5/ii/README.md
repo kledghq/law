@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../README.md) › [Première Partie : Impôts d'État](../../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../../README.md) › [Chapitre premier : Impôt sur le revenu](../../README.md) › [Section V : Calcul de l'impôt](../README.md)
 
-72 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+72 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -38,7 +38,7 @@
 - [Article 193](article_193.md)
 - [Article 193 bis](article_193_bis.md)
 - [Article 193 ter](article_193_ter.md)
-- [Article 194](article_194.md)
+- [Article 194](article_194.catala_fr): in Catala, module Cgi_194
 - [Article 195](article_195.md)
 - [Article 196](article_196.md)
 - [Article 196 A bis](article_196_a_bis.md)
