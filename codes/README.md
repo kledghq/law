@@ -15,6 +15,7 @@ Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py 
 - [Arrêté du 22 décembre 2020 portant fixation du plafond de la sécurité sociale pour 2021](textes_non_codifies/arretes/arrete_2020_12_22_748904/README.md): 2 articles, 1 in Catala
 - [Arrêté du 22 décembre 2025 portant fixation du plafond de la sécurité sociale pour 2026](textes_non_codifies/arretes/arrete_2025_12_22_143451/README.md): 2 articles, 1 in Catala
 - [Arrêté du 22 mai 2026 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2026_05_22_126589/README.md): 3 articles, 1 in Catala
+- [Arrêté du 25 février 2016 fixant les libellés, l'ordre et le regroupement des informations figurant sur le bulletin de paie mentionnées à l'article R. 3243-2 du code du travail](textes_non_codifies/arretes/arrete_2016_02_25_106923/README.md): 5 articles
 - [Arrêté du 26 avril 2023 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2023_04_26_495817/README.md): 4 articles, 1 in Catala
 - [Arrêté du 26 décembre 2023 portant homologation des règlements n° 2022-06 du 4 novembre 2022, n° 2023-01 du 12 mai 2023, n° 2023-02 du 7 juillet 2023, n° 2023-03 du 7 juillet 2023, n° 2023-04 du 8 novembre 2023, n° 2023-05 du 10 novembre 2023, n° 2023-06 du 10 novembre 2023, n° 2023-07 du 10 novembre 2023, n° 2023-08 du 22 novembre 2023 de l'Autorité des normes comptables](textes_non_codifies/arretes/arrete_2023_12_26_727999/README.md): 2 articles
 - [Arrêté du 26 novembre 2014 portant fixation du plafond de la sécurité sociale pour 2015](textes_non_codifies/arretes/arrete_2014_11_26_862934/README.md): 2 articles, 1 in Catala
@@ -91,7 +92,7 @@ Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py 
 - [Code général de la fonction publique](code_general_de_la_fonction_publique/README.md): 4248 articles
 - [Code général de la propriété des personnes publiques](code_general_de_la_propriete_des_personnes_publiques/README.md): 1131 articles
 - [Code général des collectivités territoriales](code_general_des_collectivites_territoriales/README.md): 6654 articles, 2 in Catala
-- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 99 in Catala
+- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 100 in Catala
 - [Code général des impôts, annexe I](code_general_des_impots_annexe_1/README.md): 71 articles
 - [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles, 12 in Catala
 - [Code général des impôts, annexe III](code_general_des_impots_annexe_3/README.md): 1108 articles, 6 in Catala
