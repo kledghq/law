@@ -19,6 +19,7 @@
 import { day, money, cents, type Dated, type LawSource } from './common.js'
 import { PCG_ACCOUNT_LIST, PCG_CLASSES } from './pcg-plan-de-comptes.js'
 import * as Pcg11211 from '../generated/Pcg_1121_1.js'
+import * as Pcg122167 from '../generated/Pcg_1221_67.js'
 import * as Pcg11311 from '../generated/Pcg_1131_1.js'
 import * as Pcg121110 from '../generated/Pcg_1211_10.js'
 import * as Pcg121112 from '../generated/Pcg_1211_12.js'
@@ -350,9 +351,26 @@ export function disposedAssetBookValue(input: { grossCents: number; depreciation
  * business, in 6541 for a receivable of the fiscal year, 6544 for an
  * earlier one (list of accounts); null when not habitual.
  */
-export function badDebtAccount(input: { habitual: boolean; currentYear: boolean }): { account: AccountRef | null; sources: LawSource[] } {
+export function badDebtAccount(input: { habitual: boolean; currentYear: boolean; exceptional?: boolean }): { account: AccountRef | null; sources: LawSource[] } {
   const r = Pcg122165.perteSurCreance({ caractereHabituelIn: input.habitual, creanceDeLExerciceIn: input.currentYear })
-  return { account: optionalRef(r.subdivision), sources: [pcg('1221-65', 177), LIST] }
+  if (r.auCompte654 || input.exceptional === undefined) return { account: optionalRef(r.subdivision), sources: [pcg('1221-65', 177), LIST] }
+  // Not habitual: an exceptional charge goes to 678 (art. 1221-67); otherwise the PCG names no account.
+  const e = exceptionalChargeAccount({ exceptional: input.exceptional, distinguishedWhenBooked: true })
+  return { account: e.account, sources: [pcg('1221-65', 177), pcg('1221-67', 178), LIST] }
+}
+
+/**
+ * The account of an exceptional charge (PCG art. 1221-67): a subdivision of
+ * 678; when the entity could not tell it was exceptional when booking it,
+ * the same subdivision is debited at the end of the fiscal year by the
+ * credit of the charge account first used (`reclassifyAtYearEnd`). What is
+ * exceptional (art. 513-5) is the entity's judgment. Charges of earlier
+ * years may go to 672 during the period, to be reallocated at year end.
+ */
+export function exceptionalChargeAccount(input: { exceptional: boolean; distinguishedWhenBooked: boolean }): { account: AccountRef | null; reclassifyAtYearEnd: boolean; priorYearsInterimAccount: AccountRef; sources: LawSource[] } {
+  const r = Pcg122167.chargeExceptionnelle({ exceptionnelleIn: input.exceptional, distingueeALEcritureIn: input.distinguishedWhenBooked })
+  const p = Pcg122167.chargeSurExerciceAnterieur({})
+  return { account: optionalRef(r.compte), reclassifyAtYearEnd: r.reclassementEnFinDExercice, priorYearsInterimAccount: ref(p.compteEnCoursDePeriode), sources: [pcg('1221-67', 178), LIST] }
 }
 
 export type OtherOperatingIncome = 'disposalPrice' | 'insuranceTotalLossOrTheft' | 'insuranceOtherClaim' | 'royalties' | 'cooperativeRebates' | 'jointOperationsShare' | 'commercialExchangeGains'
