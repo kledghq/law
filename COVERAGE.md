@@ -11,13 +11,13 @@ calls `@kledg/law` too, with named imports (one rule adds about 15 KB gzipped).
 The goal is no local module. A module that imports `@kledg/law` may still hold local
 constants: they are listed under it, and counted below.
 
-**119 of 121 rule modules covered (98 %).** 39 constants named like legal values remain in modules that call `@kledg/law`.
+**118 of 120 rule modules covered (98 %).** 40 constants named like legal values remain in modules that call `@kledg/law`.
 
 | Status | Modules |
 |---|---|
 | Calls @kledg/law | 74 |
 | Not suited | 8 |
-| No rule | 37 |
+| No rule | 36 |
 | Local | 2 |
 
 ## Local
@@ -30,6 +30,7 @@ constants: they are listed under it, and counted below.
 - `lib/annexe/build-annexe.ts`
 - `lib/annexe/fixed-asset-report.ts`
 - `lib/approval/equity.ts`
+- `lib/approval/get-approval.service.ts`
 - `lib/approval/legal-regime.ts`
 - `lib/approval/pack.ts`
 - `lib/approval/size.ts`: `FIRST_THRESHOLDS_DAY`
@@ -50,13 +51,13 @@ constants: they are listed under it, and counted below.
 - `lib/corporate-tax/vehicle-register.service.ts`
 - `lib/dashboard/ledger-summary.ts`: `PCG_LIST_DAY`
 - `lib/deadlines/engine.ts`: `INSTALMENT_SCHEDULE_PROBE_CENTS`
-- `lib/deadlines/rules.ts`: `CVAE_DECLARATION_CENTS`, `CVAE_INSTALMENT_CENTS`, `CFE_INSTALMENT_CENTS`, `IS_DAYS_DECEMBER`, `IS_DAYS_MARCH`
+- `lib/deadlines/rules.ts`: `CVAE_DECLARATION_CENTS`, `CVAE_INSTALMENT_CENTS`, `CFE_INSTALMENT_CENTS`, `CA3_VAT_THRESHOLD_CENTS`, `CA3_TURNOVER_THRESHOLDS`, `IS_DAYS_DECEMBER`, `IS_DAYS_MARCH`
 - `lib/expense-reports/amounts.ts`
 - `lib/expense-reports/categories.ts`: `PCG_LIST_DAY`
 - `lib/expense-reports/vat-recovery.ts`: `VAT_TOLERANCE_CENTS`
 - `lib/fixed-assets/depreciation-plan.ts`: `DECLINING_ALLOWED_FIRST_KNOWN_DAY`
 - `lib/fixed-assets/disposal.ts`
-- `lib/fixed-assets/manage-depreciation-records.service.ts`: `ALLOWANCE_CREDIT`, `ALLOWANCE_DEBITS_FR`
+- `lib/fixed-assets/manage-depreciation-records.service.ts`: `ALLOWANCE_DEBITS_FR`
 - `lib/fixed-assets/record-disposal.service.ts`
 - `lib/group/periods.ts`: `WHOLE_BP`
 - `lib/group/tax-integration.ts`
@@ -68,6 +69,7 @@ constants: they are listed under it, and counted below.
 - `lib/invoices/reverse-charge.ts`
 - `lib/invoices/vat-citations.ts`: `LAST_CGI_DAY`
 - `lib/invoices/vat-rates.ts`: `VAT_RATES_HELD_FROM`, `NO_VAT_BP`
+- `lib/liasse/form-2065.ts`
 - `lib/local-taxes/cvae.ts`: `CVAE_INSTALMENT_DISPENSE_CENTS`
 - `lib/mcp/drafts/expense-reports.ts`: `TICKET_CEILING`, `GIFT_CEILING`, `FUEL_SHARE`
 - `lib/mcp/drafts/simple-mode.ts`: `FUEL_SHARE`, `GIFT_CEILING`
@@ -76,8 +78,6 @@ constants: they are listed under it, and counted below.
 - `lib/mcp/local-tax-tools.ts`
 - `lib/mcp/simple-mode-tools.ts`: `LOW_VALUE_CEILING`
 - `lib/mcp/tools.ts`
-- `lib/mcp/training-tools.ts`
-- `lib/mcp/year-end-tools.ts`
 - `lib/payroll-tax/rules.ts`
 - `lib/payroll-tax/sources.ts`
 - `lib/pcg/assets/depreciation.ts`
@@ -144,7 +144,6 @@ constants: they are listed under it, and counted below.
 - `lib/remuneration/load-remuneration.service.ts`: `MAX_SHAREHOLDERS` (loads the simulator inputs)
 - `lib/reports/get-monthly-pnl.service.ts`: `MAX_PNL_MONTHS`, `DEFAULT_PNL_MONTHS` (report window in months)
 - `lib/rules-library/catalog/sources.ts` (labels and links of sources)
-- `lib/utils/money.ts`: `MAX_CENTS` (generic money arithmetic)
 - `lib/vat-deduction/coefficient.ts` (loads the coefficients; the rules are in rules.ts)
 - `lib/vat-deduction/load-vat-deduction.service.ts` (loads the coefficients; the rules are in rules.ts and fixed-asset-regularisation.ts)
 - `lib/vat-deduction/prepare-fixed-asset-regularisation.service.ts` (drafts the entries fixed-asset-regularisation.ts computes)
