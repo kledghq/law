@@ -2,13 +2,13 @@
 
 [Code général des impôts, annexe III](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Première partie : Impôts d'État](../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../README.md) › [Chapitre I bis : Impôt sur les sociétés](../README.md)
 
-10 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+10 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
 - [Article 46 quater-0 ZD](article_46_quater_0_zd.md)
 - [Article 46 quater-0 ZE](article_46_quater_0_ze.md)
-- [Article 46 quater-0 ZF](article_46_quater_0_zf.md)
+- [Article 46 quater-0 ZF](article_46_quater_0_zf.catala_fr): in Catala, module Cgian3_46_quater_0_zf
 - [Article 46 quater-0 ZG](article_46_quater_0_zg.md)
 - [Article 46 quater-0 ZH](article_46_quater_0_zh.md)
 - [Article 46 quater-0 ZJ](article_46_quater_0_zj.md)

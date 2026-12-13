@@ -2,13 +2,13 @@
 
 [Code des impositions sur les biens et services](../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../README.md) › [Livre II : TAXE SUR LA VALEUR AJOUTÉE](../../../README.md) › [Titre Ier : RÉGIME GÉNÉRAL / Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE](../../README.md) › [Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE](../README.md)
 
-72 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+72 articles, 5 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [Sous-section 1 : Limitation des rémanences](sous_section_1/README.md): 2 articles
-- [Sous-section 2 : Activités économiques d'intérêt général](sous_section_2/README.md): 48 articles
-- [Sous-section 3 : Autres activités économiques](sous_section_3/README.md): 21 articles
+- [Sous-section 2 : Activités économiques d'intérêt général](sous_section_2/README.md): 48 articles, 2 in Catala
+- [Sous-section 3 : Autres activités économiques](sous_section_3/README.md): 21 articles, 3 in Catala
 
 ## Articles
 

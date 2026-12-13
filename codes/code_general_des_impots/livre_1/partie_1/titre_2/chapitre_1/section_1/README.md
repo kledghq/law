@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Première Partie : Impôts d'État](../../../README.md) › [Titre II : Taxes sur le chiffre d'affaires et taxes assimilées](../../README.md) › [Chapitre premier : Taxe sur la valeur ajoutée](../README.md)
 
-38 articles, 5 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+38 articles, 6 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -10,4 +10,4 @@
 - [I bis : Territorialité](i_bis/README.md): 11 articles, 3 in Catala
 - [II : Opérations imposables sur option](ii/README.md): 5 articles
 - [II bis : Location de locaux destinés au logement en meublé](ii_bis/README.md): 1 article
-- [III : Opérations exonérées](iii/README.md): 12 articles, 2 in Catala
+- [III : Opérations exonérées](iii/README.md): 12 articles, 3 in Catala
