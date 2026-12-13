@@ -1,0 +1,344 @@
+> Module Pcg_1214_44
+
+## PCG (règlement ANC n° 2014-03), article 1214-44
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre I : Comptes de bilan ; Section 4 : Comptes de tiers (Classe 4)_
+
+**Comptes de taxes sur le chiffre d'affaires.** PCG, article 1214-44, dans la
+consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. Le champ d'application `CompteDeTaxe` donne, pour une taxe sur le
+chiffre d'affaires, le compte que l'article nomme, le côté où elle s'inscrit
+et la subdivision qu'il nomme ; la subdivision que seule la liste des comptes
+(article 1121-1) donne est marquée comme telle (TVA collectée 44571, crédit
+de TVA à reporter 44567, comptes de 4458 « à régulariser ou en attente »).
+L'article ne nomme aucun compte de TVA « en attente » d'encaissement ou de
+paiement : la liste n'a que 4458 et ses subdivisions 44581 à 44587, dont
+aucune n'est la TVA sur encaissements ; l'entité en ouvre une (article
+1131-1). `Liquidation` donne l'écriture de la TVA à verser au titre du mois
+ou du trimestre. En cas d'autoliquidation, l'article veut deux TVA de même
+montant, à payer dans un sous-compte de 4457, à récupérer dans un sous-compte
+de 4456 ; 4452 est la TVA due intracommunautaire.
+
+```catala-metadata
+déclaration énumération Sens:
+  -- Débit
+  -- Crédit
+  -- NonPrécisé
+
+déclaration énumération Taxe:
+  -- Collectée
+  -- DéductibleSurImmobilisations
+  -- DéductibleSurAutresBiensEtServices
+  -- AssimiléeDéductible
+  -- AssimiléeCollectée
+  -- DueIntracommunautaire
+  -- AutoliquidéeÀPayer
+  -- AutoliquidéeÀRécupérer
+  -- ÀDécaisser
+  -- CréditÀReporter
+  -- ÀRégulariserOuEnAttente
+  -- AcomptesRégimeSimplifié
+  -- RemboursementDemandé
+
+déclaration champ d'application CompteDeTaxe:
+  entrée taxe contenu Taxe
+  # Le compte que l'article nomme pour cette taxe.
+  résultat compte contenu entier
+  résultat sens contenu Sens
+  # La subdivision que l'article ou la liste des comptes nomme.
+  résultat subdivision contenu optionnel de entier
+  # La subdivision vient de la liste des comptes (article 1121-1), non du
+  # présent article.
+  résultat subdivision_de_la_liste contenu booléen
+  # L'article demande un sous-compte, sans le numéroter.
+  résultat sous_compte_à_ouvrir contenu booléen
+
+déclaration champ d'application Liquidation:
+  résultat compte_débité contenu entier
+  résultat compte_crédité contenu entier
+  résultat compte_de_la_taxe_à_verser contenu entier
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 167
+
+44 : État et autres collectivités publiques
+
+Les opérations à inscrire au compte 44 « État et autres collectivités
+publiques » sont celles qui sont faites avec l'État, les collectivités
+publiques et les organismes internationaux à caractère officiel, considérés en
+tant que puissance publique, à l'exception par conséquent des ventes et des
+achats qui s'inscrivent au compte 40 « Fournisseurs et comptes rattachés » et
+41 « Clients et comptes rattachés » au même titre que les opérations faites
+avec les autres fournisseurs et les autres clients.
+
+En fin d'exercice, lorsque des subventions et aides accordées à l'entité n'ont
+pas encore été perçues, le compte 441 « État - Subventions et aides à recevoir
+» est débité :
+
+• du montant des subventions d'investissement à recevoir par le crédit du
+compte 13 « Subventions d'investissement » ;
+
+• du montant des subventions d'exploitation à recevoir par le crédit du compte
+741 « Subventions d'exploitation » ;
+
+• du montant des subventions d'équilibre à recevoir par le crédit du compte
+742 « Subventions d'équilibre ».
+
+Le compte 441 est crédité par le débit d'un compte de trésorerie lors de la
+réception des subventions susvisées.
+
+Le compte 442 « Contributions, impôts et taxes recouvrés pour le compte de
+l’État » est crédité des retenues effectuées par l’entité pour le compte de
+l’État sur des sommes dues à des tiers par le débit de leurs comptes. Le
+compte 4421 « Prélèvements à la source (Impôt sur le revenu) » est crédité des
+sommes à régler par l’entité à l’État au titre du montant retenu de
+prélèvement à la source par le débit du compte 421 « Personnel – Rémunérations
+dues ». Si l’entité est amenée à collecter des retenues au titre du
+prélèvement à la source sur des revenus perçus par des tiers autres que son
+personnel, il est alors créé des subdivisions au compte 4421 « Prélèvements à
+la source (Impôt sur le revenu) ». Ces subdivisions sont alors créditées des
+retenues sur les sommes dues à ces tiers par le débit de leurs comptes.
+
+Le compte 444 « État - Impôts sur les bénéfices » est crédité du montant des
+impôts sur les bénéfices dus à l'État par le débit du compte 695 « Impôts sur
+les bénéfices ». Il est débité du montant des acomptes et du solde des
+règlements effectués par le crédit d'un compte de trésorerie.
+
+Le compte 444 est également débité du montant de la créance résultant du
+report en arrière du déficit par le crédit du compte 699 « Produits - Reports
+en arrière des déficits ».
+
+Le compte 445 « État - Taxes sur le chiffre d'affaires » reçoit d'une part le
+montant des taxes collectées pour le compte de l'État, et, d'autre part, le
+montant des taxes à récupérer.
+
+Un compte spécifique 4452 « TVA due intracommunautaire » enregistre la TVA
+intracommunautaire.
+
+La TVA collectée par l'entité constitue une dette envers le Trésor public.
+Elle est enregistrée au crédit du compte 4457 « Taxes sur le chiffre
+d'affaires collectées ».
+
+La TVA déductible sur achats de biens et services constitue une créance sur le
+Trésor public enregistrée au débit du compte 4456 « Taxes sur le chiffre
+d'affaires déductibles ». Les subdivisions suivantes peuvent être ouvertes
+pour tenir compte des modalités particulières de récupération :
+
+• 44562 « TVA sur immobilisations »,
+
+• 44566 « TVA sur autres biens et services »,
+
+• 44568 « Taxes assimilées à la TVA ».
+
+La TVA à verser au Trésor public au titre du mois ou du trimestre est
+constatée au crédit du compte
+
+4455 « Taxes sur le chiffre d'affaires à décaisser », en débitant le compte
+4457 et en créditant le compte
+
+4456.
+
+Lorsqu'elle doit autoliquider la TVA, l'entité enregistre deux TVA distinctes
+de même montant :
+
+• une TVA à payer dans un sous-compte du compte 4457 ;
+
+• et une TVA à récupérer dans un sous-compte du compte 4456.
+
+Le compte 446 « Obligations cautionnées » est crédité du montant des
+obligations cautionnées souscrites en règlement des taxes par le débit :
+
+• des comptes 445 « État - Taxes sur le chiffre d'affaires » et 447 « Autres
+impôts, taxes et versements assimilés » ;
+
+• d'une subdivision du compte 661 intitulée « Intérêts des obligations
+cautionnées », pour la quote-part des intérêts rattachables à l'exercice.
+
+Le compte 447 « Autres impôts, taxes et versements assimilés » est crédité du
+montant de tous les autres impôts et taxes dus par l'entité par le débit des
+comptes de charges intéressés.
+
+```catala
+champ d'application CompteDeTaxe:
+  # « La TVA collectée [...] est enregistrée au crédit du compte 4457 ».
+  # La liste ajoute 44571 « TVA collectée » et 44578 « Taxes assimilées ».
+  # « La TVA déductible [...] enregistrée au débit du compte 4456 », avec les
+  # subdivisions 44562, 44566 et 44568.
+  # « Un compte spécifique 4452 [...] enregistre la TVA intracommunautaire. »
+  # « constatée au crédit du compte 4455 ».
+  # Autoliquidation : « une TVA à payer dans un sous-compte du compte 4457 ;
+  # et une TVA à récupérer dans un sous-compte du compte 4456 ».
+  # Liste des comptes seule : 44567, 4458, 44581, 44583.
+  définition compte égal à
+    selon taxe sous forme
+    -- Collectée: 4457
+    -- AssimiléeCollectée: 4457
+    -- AutoliquidéeÀPayer: 4457
+    -- DéductibleSurImmobilisations: 4456
+    -- DéductibleSurAutresBiensEtServices: 4456
+    -- AssimiléeDéductible: 4456
+    -- AutoliquidéeÀRécupérer: 4456
+    -- CréditÀReporter: 4456
+    -- DueIntracommunautaire: 4452
+    -- ÀDécaisser: 4455
+    -- ÀRégulariserOuEnAttente: 4458
+    -- AcomptesRégimeSimplifié: 4458
+    -- RemboursementDemandé: 4458
+
+  définition sens égal à
+    selon taxe sous forme
+    -- Collectée: Crédit
+    -- AssimiléeCollectée: Crédit
+    -- AutoliquidéeÀPayer: Crédit
+    -- DueIntracommunautaire: Crédit
+    -- ÀDécaisser: Crédit
+    -- DéductibleSurImmobilisations: Débit
+    -- DéductibleSurAutresBiensEtServices: Débit
+    -- AssimiléeDéductible: Débit
+    -- AutoliquidéeÀRécupérer: Débit
+    -- CréditÀReporter: NonPrécisé
+    -- ÀRégulariserOuEnAttente: NonPrécisé
+    -- AcomptesRégimeSimplifié: NonPrécisé
+    -- RemboursementDemandé: NonPrécisé
+
+  définition subdivision égal à
+    selon taxe sous forme
+    -- Collectée: Présent contenu 44571
+    -- AssimiléeCollectée: Présent contenu 44578
+    -- DéductibleSurImmobilisations: Présent contenu 44562
+    -- DéductibleSurAutresBiensEtServices: Présent contenu 44566
+    -- AssimiléeDéductible: Présent contenu 44568
+    -- ÀDécaisser: Présent contenu 44551
+    -- CréditÀReporter: Présent contenu 44567
+    -- AcomptesRégimeSimplifié: Présent contenu 44581
+    -- RemboursementDemandé: Présent contenu 44583
+    -- n'importe quel: Absent
+
+  définition subdivision_de_la_liste égal à
+    selon taxe sous forme
+    -- Collectée: vrai
+    -- AssimiléeCollectée: vrai
+    -- ÀDécaisser: vrai
+    -- CréditÀReporter: vrai
+    -- AcomptesRégimeSimplifié: vrai
+    -- RemboursementDemandé: vrai
+    -- n'importe quel: faux
+
+  définition sous_compte_à_ouvrir égal à
+    taxe sous forme AutoliquidéeÀPayer ou taxe sous forme AutoliquidéeÀRécupérer
+
+champ d'application Liquidation:
+  # « en débitant le compte 4457 et en créditant le compte 4456 ».
+  définition compte_débité égal à 4457
+  définition compte_crédité égal à 4456
+  définition compte_de_la_taxe_à_verser égal à 4455
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestCollectée:
+  résultat r contenu CompteDeTaxe
+
+champ d'application TestCollectée:
+  définition r égal à résultat de CompteDeTaxe avec {
+    -- taxe: Collectée
+  }
+  assertion r.compte = 4457
+  assertion r.sens sous forme Crédit
+  assertion r.subdivision = Présent contenu 44571
+  assertion r.subdivision_de_la_liste
+
+#[test]
+déclaration champ d'application TestImmobilisations:
+  résultat r contenu CompteDeTaxe
+
+champ d'application TestImmobilisations:
+  définition r égal à résultat de CompteDeTaxe avec {
+    -- taxe: DéductibleSurImmobilisations
+  }
+  assertion r.compte = 4456
+  assertion r.sens sous forme Débit
+  assertion r.subdivision = Présent contenu 44562
+  assertion non r.subdivision_de_la_liste
+
+#[test]
+déclaration champ d'application TestAutresBiensEtServices:
+  résultat r contenu CompteDeTaxe
+
+champ d'application TestAutresBiensEtServices:
+  définition r égal à résultat de CompteDeTaxe avec {
+    -- taxe: DéductibleSurAutresBiensEtServices
+  }
+  assertion r.subdivision = Présent contenu 44566
+
+#[test]
+déclaration champ d'application TestIntracommunautaire:
+  résultat r contenu CompteDeTaxe
+
+champ d'application TestIntracommunautaire:
+  définition r égal à résultat de CompteDeTaxe avec {
+    -- taxe: DueIntracommunautaire
+  }
+  assertion r.compte = 4452
+  assertion r.sens sous forme Crédit
+  assertion r.subdivision = Absent
+
+#[test]
+déclaration champ d'application TestAutoliquidation:
+  résultat r contenu CompteDeTaxe
+
+champ d'application TestAutoliquidation:
+  définition r égal à résultat de CompteDeTaxe avec {
+    -- taxe: AutoliquidéeÀPayer
+  }
+  assertion r.compte = 4457
+  assertion r.sous_compte_à_ouvrir
+  assertion r.subdivision = Absent
+
+#[test]
+déclaration champ d'application TestAutoliquidationDéduite:
+  résultat r contenu CompteDeTaxe
+
+champ d'application TestAutoliquidationDéduite:
+  définition r égal à résultat de CompteDeTaxe avec {
+    -- taxe: AutoliquidéeÀRécupérer
+  }
+  assertion r.compte = 4456
+  assertion r.sens sous forme Débit
+  assertion r.sous_compte_à_ouvrir
+
+#[test]
+déclaration champ d'application TestEnAttente:
+  résultat r contenu CompteDeTaxe
+
+champ d'application TestEnAttente:
+  définition r égal à résultat de CompteDeTaxe avec {
+    -- taxe: ÀRégulariserOuEnAttente
+  }
+  assertion r.compte = 4458
+  assertion r.subdivision = Absent
+  assertion r.sens sous forme NonPrécisé
+
+#[test]
+déclaration champ d'application TestCréditÀReporter:
+  résultat r contenu CompteDeTaxe
+
+champ d'application TestCréditÀReporter:
+  définition r égal à résultat de CompteDeTaxe avec {
+    -- taxe: CréditÀReporter
+  }
+  assertion r.subdivision = Présent contenu 44567
+  assertion r.subdivision_de_la_liste
+
+#[test]
+déclaration champ d'application TestLiquidation:
+  résultat r contenu Liquidation
+
+champ d'application TestLiquidation:
+  définition r égal à résultat de Liquidation avec { }
+  assertion r.compte_débité = 4457
+  assertion r.compte_crédité = 4456
+  assertion r.compte_de_la_taxe_à_verser = 4455
+```
