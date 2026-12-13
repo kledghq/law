@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fixedAssetCorrectionAccounts, pcgSpecialAccounts, longTermLossCarryForward, highCostSharesThreshold, form2033GListingThreshold, form2059GListingThreshold, form2052SalesLine, formBoxes, liasseLinesOfAccount, liasseTableLines, listedAccountFor } from '../src/index.js'
+import { fixedAssetCorrectionAccounts, franchiseDeduction, pcgSpecialAccounts, longTermLossCarryForward, highCostSharesThreshold, form2033GListingThreshold, form2059GListingThreshold, form2052SalesLine, formBoxes, liasseLinesOfAccount, liasseTableLines, listedAccountFor } from '../src/index.js'
 
 describe('boxes of the statements (2050-SD to 2053-SD, 2033-A-SD, 2033-B-SD)', () => {
   it('gives the box of the result of the year', () => {
@@ -240,5 +240,14 @@ describe('PCG class 8 and account 89', () => {
   it('names the class and 89', () => {
     expect(pcgSpecialAccounts('2026-01-01')).toMatchObject({ applicable: true, specialClass: { number: '8', label: 'Comptes spéciaux' }, balance: { number: '89', label: 'Bilan' } })
     expect(pcgSpecialAccounts('2024-12-31').applicable).toBe(false)
+  })
+})
+
+describe('CGI 293 E: no deduction under the franchise', () => {
+  it('holds from 1991-06-24', () => {
+    expect(franchiseDeduction({ asOf: '1991-06-23' }).applicable).toBe(false)
+    expect(franchiseDeduction({ asOf: '1991-06-24' })).toMatchObject({ applicable: true, noDeduction: true })
+    expect(franchiseDeduction({ asOf: '2024-12-31' })).toMatchObject({ version: 'Cgi293e1999_03_31', noDeduction: true })
+    expect(franchiseDeduction({ asOf: '2026-12-31' })).toMatchObject({ version: 'Cgi293e2025_01_01', noDeduction: true })
   })
 })

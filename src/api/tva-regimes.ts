@@ -11,6 +11,7 @@ import * as Carry from '../generated/Cgian2_242_0_e.js'
 import * as Leasing from '../generated/Cgian2_242_0_i.js'
 import * as Reference from '../generated/Cibs_l233_14.js'
 import * as Exemption from '../generated/Cibs_l233_21.js'
+import * as Franchise293E from '../generated/Cgi_293_e.js'
 
 // Régime simplifié of VAT: turnover thresholds (CGI art. 302 septies A until 2021; CIBS art. L162-4, L162-5 and A162-7 from 2022 to 2026)
 
@@ -324,4 +325,25 @@ export function franchiseOperationExemption(input: { asOf: string; underFrenchFr
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
   const r = Exemption.operationFranchisee({ dateAppreciationIn: d, soumiseALaFranchiseFrancaiseIn: input.underFrenchFranchise })
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CIBS, art. L233-21', 'LEGIARTI000054524534')], derogatoryExemption: r.exonerationDerogatoire }
+}
+
+const FRANCHISE_293E_IDS: Record<Exclude<Franchise293E.Texte['tag'], 'AucunTexte'>, string> = {
+  Cgi293e1991_06_24: 'LEGIARTI000006304488',
+  Cgi293e1992_07_04: 'LEGIARTI000006304489',
+  Cgi293e1999_03_31: 'LEGIARTI000006304490',
+  Cgi293e2025_01_01: 'LEGIARTI000048826675',
+}
+
+/**
+ * Whether a taxable person under the franchise en base of CGI art. 293 B may
+ * deduct no VAT (CGI art. 293 E, I, and before 2025 its first paragraph or
+ * II: « ne peuvent opérer aucune déduction de la taxe sur la valeur
+ * ajoutée »). From 2027 see `franchiseOperationExemption`.
+ */
+export function franchiseDeduction(input: { asOf: string }): Dated<{ noDeduction: boolean }> {
+  const d = day(input.asOf)
+  const { texte } = Franchise293E.texteApplicable({ dateAppreciationIn: d })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Franchise293E.deductionSousFranchise({ dateAppreciationIn: d })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 293 E', FRANCHISE_293E_IDS[texte.tag])], noDeduction: r.aucuneDeduction }
 }
