@@ -6,6 +6,7 @@ import {
   electronicFilingSurcharge,
   feesReturnDue,
   highIncomeContribution,
+  highIncomeDifferentialContribution,
   managerPay,
   microCeilings,
   microExclusion,
@@ -341,3 +342,28 @@ describe('vatPaymentDay', () => {
     expect(vatPaymentDay({ asOf: '2010-03-10', filedOn: '2010-03-10' }).applicable).toBe(false)
   })
 })
+
+describe('highIncomeDifferentialContribution', () => {
+  // BOI-IR-CDHR-10, § 380: married couple, one dependant, CDHR 31 074 €
+  const example = { incomeYear: 2026, referenceIncomeCents: eur(800_000), excludedCents: eur(60_000), jointTaxation: true, dependants: 1, incomeTaxCents: eur(98_621), addedBackCents: eur(1_980), takenOffCents: eur(6_000), withholdingCents: 0 }
+
+  it('gives the example of the BOFiP', () => {
+    const r = applied(highIncomeDifferentialContribution(example))
+    expect(r).toMatchObject({ asOf: '2026-12-31', incomeCents: eur(740_000), liable: true, twentyPercentCents: eur(148_000), decoteCents: 0, highIncomeContributionCents: eur(8_325), incomeTaxKeptCents: eur(94_601), taxesCents: eur(116_926), contributionCents: eur(31_074) })
+    expect(r.sources[0].url).toContain('LEGIARTI000053561826')
+  })
+
+  it('does not take the excluded share off the art. 223 sexies contribution for the income of 2025', () => {
+    const r = applied(highIncomeDifferentialContribution({ ...example, incomeYear: 2025 }))
+    expect(r).toMatchObject({ highIncomeContributionCents: eur(9_000), contributionCents: eur(30_399) })
+    expect(r.sources[0].url).toContain('LEGIARTI000051200465')
+  })
+
+  it('applies the threshold and the décote, and has no rule before the income of 2025', () => {
+    const single = { ...example, jointTaxation: false, dependants: 0, excludedCents: 0, incomeTaxCents: 0, addedBackCents: 0, takenOffCents: 0 }
+    expect(applied(highIncomeDifferentialContribution({ ...single, referenceIncomeCents: eur(250_000) }))).toMatchObject({ liable: false, contributionCents: 0 })
+    expect(applied(highIncomeDifferentialContribution({ ...single, referenceIncomeCents: eur(300_000) }))).toMatchObject({ decoteCents: eur(18_750), contributionCents: eur(39_750) })
+    expect(highIncomeDifferentialContribution({ ...example, incomeYear: 2024 }).applicable).toBe(false)
+  })
+})
+
