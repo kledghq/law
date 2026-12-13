@@ -23,12 +23,26 @@ l'article L. 3133-1 du code du travail (module Travail_l3133_1). Les mois des
 acomptes (juillet, octobre, décembre et avril jusqu'en 2014, juillet et
 décembre ensuite) sont ceux du 3 de l'article 287 du code général des impôts
 (module Cgi_287). Le report d'une échéance qui tombe un jour non ouvré et le
-délai supplémentaire du dépôt en ligne ne sont pas dans cet article. Avant le
-23 mars 2009, pas de règle.
+délai supplémentaire du dépôt en ligne ne sont pas dans cet article.
+
+Rédactions antérieures : du 1er juillet 1979 (« avant le 1er avril »), du 31
+mars 1999 et du 31 mars 2000 (« au plus tard le 30 avril ») de l'année du
+dépôt. LEGI ne tient aucune rédaction du 1er juillet 1999 au 30 mars 2000 :
+l'année 1999 n'a pas de règle ici. Pour les années déclarées sous une
+rédaction antérieure à celle de 2009, le jour du dépôt dépend de la rédaction
+en vigueur au 1er avril de l'année du dépôt (`texte_du_dépôt`), le premier
+jour qu'un délai de l'une d'elles peut atteindre : la déclaration de 1998
+relève de celle du 31 mars 1999 (30 avril 1999), celle de 2008 de celle du
+23 mars 2009 (deuxième jour ouvré suivant le 1er mai 2009). Pour les années
+suivantes, `texte_du_dépôt` est la rédaction de la date d'appréciation. Avant
+le 1er juillet 1979, pas de règle.
 
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Cgian2242sexies_1979_07_01
+  -- Cgian2242sexies_1999_03_31
+  -- Cgian2242sexies_2000_03_31
   -- Cgian2242sexies_2009_03_23
   -- Cgian2242sexies_2015_01_01
   -- Cgian2242sexies_2025_01_01
@@ -43,6 +57,8 @@ déclaration champ d'application DéclarationAnnuelle:
   interne texte contenu Texte
   interne ouvré contenu booléen dépend de jour_examiné contenu date
   interne deuxième_jour_ouvré_après_1er_mai contenu date
+  # Rédaction dont le délai s'applique (voir plus haut).
+  résultat texte_du_dépôt contenu Texte
   # Absent : l'article renvoie au code des impositions sur les biens et
   # services (rédaction de 2025).
   résultat date_limite contenu optionnel de date
@@ -55,8 +71,29 @@ champ d'application TexteApplicable:
   étiquette avant_kledg
   définition texte égal à AucunTexte
 
-  étiquette version_1
+  étiquette version_1979
   exception avant_kledg
+  définition texte sous condition date_appréciation >= |1979-07-01|
+  conséquence égal à Cgian2242sexies_1979_07_01
+
+  étiquette version_1999
+  exception version_1979
+  définition texte sous condition date_appréciation >= |1999-03-31|
+  conséquence égal à Cgian2242sexies_1999_03_31
+
+  # Aucune rédaction dans LEGI du 1er juillet 1999 au 30 mars 2000.
+  étiquette lacune
+  exception version_1999
+  définition texte sous condition date_appréciation >= |1999-07-01|
+  conséquence égal à AucunTexte
+
+  étiquette version_2000
+  exception lacune
+  définition texte sous condition date_appréciation >= |2000-03-31|
+  conséquence égal à Cgian2242sexies_2000_03_31
+
+  étiquette version_1
+  exception version_2000
   définition texte sous condition date_appréciation >= |2009-03-23|
   conséquence égal à Cgian2242sexies_2009_03_23
 
@@ -70,6 +107,57 @@ champ d'application TexteApplicable:
   définition texte sous condition date_appréciation >= |2025-01-01|
   conséquence égal à Cgian2242sexies_2025_01_01
 ```
+
+### Version du 1979-07-01 au 1999-03-31 | LEGIARTI000006294475
+
+Les entreprises placées sous le régime simplifié souscrivent avant le 1er
+avril de chaque année une déclaration, conforme au modèle prescrit par
+l'administration, faisant ressortir les taxes sur le chiffre d'affaires dues
+au titre de l'année précédente.
+
+```catala
+champ d'application DéclarationAnnuelle:
+  # « avant le 1er avril » de l'année du dépôt : au plus tard le 31 mars.
+  définition date_limite sous condition
+    texte_du_dépôt sous forme Cgian2242sexies_1979_07_01
+  conséquence égal à
+    Présent contenu
+      (Date.depuis_année_mois_jour de (Date.accès_année de date_appréciation + 1), 3, 31)
+```
+
+### Version du 1999-03-31 au 1999-07-01 | LEGIARTI000006294476
+
+Les entreprises placées sous le régime simplifié souscrivent ((au plus tard le
+30 avril)) (M) de chaque année une déclaration, conforme au modèle prescrit
+par l'administration, faisant ressortir les taxes sur le chiffre d'affaires
+dues au titre de l'année précédente.
+
+(M) Modification.
+
+```catala
+champ d'application DéclarationAnnuelle:
+  # « au plus tard le 30 avril » de l'année du dépôt.
+  définition date_limite sous condition
+    texte_du_dépôt sous forme Cgian2242sexies_1999_03_31
+    ou texte_du_dépôt sous forme Cgian2242sexies_2000_03_31
+  conséquence égal à
+    Présent contenu
+      (Date.depuis_année_mois_jour de (Date.accès_année de date_appréciation + 1), 4, 30)
+```
+
+### Version du 2000-03-31 au 2009-03-23 | LEGIARTI000006294477
+
+Les entreprises placées sous le régime simplifié souscrivent au plus tard le
+30 avril de chaque année la déclaration mentionnée au 3 de l'article 287 du
+code général des impôts suivant le modèle prescrit par l'administration.
+
+Cette déclaration détermine les acomptes exigibles en juillet, octobre,
+décembre et avril suivants. Les dates de versement des acomptes sont fixées
+par arrêté.
+
+(Voir l'article 39 de l'annexe IV).
+
+(Le code de cette rédaction est sous celle du 31 mars 1999 : même jour.)
 
 ### Version du 2009-03-23 au 2015-01-01 | LEGIARTI000020425478
 
@@ -89,6 +177,18 @@ champ d'application DéclarationAnnuelle:
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
+
+  # Rédactions antérieures à 2009 : celle en vigueur au 1er avril de l'année
+  # du dépôt ; ensuite, celle de la date d'appréciation.
+  définition texte_du_dépôt égal à
+    si texte sous forme Cgian2242sexies_1979_07_01
+      ou texte sous forme Cgian2242sexies_1999_03_31
+      ou texte sous forme Cgian2242sexies_2000_03_31
+    alors
+      (résultat de TexteApplicable avec
+        { -- date_appréciation:
+            Date.depuis_année_mois_jour de (Date.accès_année de date_appréciation + 1), 4, 1 }).texte
+    sinon texte
 
   définition ouvré de jour_examiné égal à
     soit fériés égal à
@@ -114,8 +214,8 @@ champ d'application DéclarationAnnuelle:
     -- Absent: impossible
 
   définition date_limite sous condition
-    texte sous forme Cgian2242sexies_2009_03_23
-    ou texte sous forme Cgian2242sexies_2015_01_01
+    texte_du_dépôt sous forme Cgian2242sexies_2009_03_23
+    ou texte_du_dépôt sous forme Cgian2242sexies_2015_01_01
   conséquence égal à Présent contenu (deuxième_jour_ouvré_après_1er_mai + 0 jour)
 ```
 
@@ -164,7 +264,7 @@ l'article 242-0 C.
 champ d'application DéclarationAnnuelle:
   # Renvoi aux échéances du code des impositions sur les biens et services.
   définition date_limite sous condition
-    texte sous forme Cgian2242sexies_2025_01_01
+    texte_du_dépôt sous forme Cgian2242sexies_2025_01_01
   conséquence égal à Absent
 ```
 
@@ -178,8 +278,72 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2009-03-22| }).texte
+      { -- date_appréciation: |1979-06-30| }).texte
   assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAnnée1997:
+  résultat r contenu DéclarationAnnuelle
+
+champ d'application TestAnnée1997:
+  # Rédaction de 1979, en vigueur au 1er avril 1998 : avant le 1er avril.
+  définition r égal à résultat de DéclarationAnnuelle avec
+    { -- date_appréciation: |1997-12-31| }
+  assertion r.date_limite = Présent contenu |1998-03-31|
+  assertion r.texte_du_dépôt sous forme Cgian2242sexies_1979_07_01
+
+#[test]
+déclaration champ d'application TestAnnée1998:
+  résultat r contenu DéclarationAnnuelle
+
+champ d'application TestAnnée1998:
+  # Déposée en 1999 : rédaction du 31 mars 1999, 30 avril.
+  définition r égal à résultat de DéclarationAnnuelle avec
+    { -- date_appréciation: |1998-12-31| }
+  assertion r.date_limite = Présent contenu |1999-04-30|
+  assertion r.texte_du_dépôt sous forme Cgian2242sexies_1999_03_31
+
+#[test]
+déclaration champ d'application TestLacune:
+  résultat t contenu Texte
+
+champ d'application TestLacune:
+  définition t égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |1999-12-31| }).texte
+  assertion t sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestAnnée2000:
+  résultat r contenu DéclarationAnnuelle
+
+champ d'application TestAnnée2000:
+  définition r égal à résultat de DéclarationAnnuelle avec
+    { -- date_appréciation: |2000-12-31| }
+  assertion r.date_limite = Présent contenu |2001-04-30|
+  assertion r.texte_du_dépôt sous forme Cgian2242sexies_2000_03_31
+
+#[test]
+déclaration champ d'application TestAnnée2007:
+  résultat r contenu DéclarationAnnuelle
+
+champ d'application TestAnnée2007:
+  définition r égal à résultat de DéclarationAnnuelle avec
+    { -- date_appréciation: |2007-12-31| }
+  assertion r.date_limite = Présent contenu |2008-04-30|
+
+#[test]
+déclaration champ d'application TestAnnée2008:
+  résultat r contenu DéclarationAnnuelle
+
+champ d'application TestAnnée2008:
+  # Déposée en 2009 sous la rédaction du 23 mars 2009 : 1er mai 2009 un
+  # vendredi, lundi 4, mardi 5.
+  définition r égal à résultat de DéclarationAnnuelle avec
+    { -- date_appréciation: |2008-12-31| }
+  assertion r.date_limite = Présent contenu |2009-05-05|
+  assertion r.texte_du_dépôt sous forme Cgian2242sexies_2009_03_23
 ```
 
 ```catala
