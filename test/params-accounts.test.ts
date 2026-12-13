@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fixedAssetCorrectionAccounts, form2033GListingThreshold, form2059GListingThreshold, form2052SalesLine, formBoxes, liasseLinesOfAccount, liasseTableLines, listedAccountFor } from '../src/index.js'
+import { fixedAssetCorrectionAccounts, highCostSharesThreshold, form2033GListingThreshold, form2059GListingThreshold, form2052SalesLine, formBoxes, liasseLinesOfAccount, liasseTableLines, listedAccountFor } from '../src/index.js'
 
 describe('boxes of the statements (2050-SD to 2053-SD, 2033-A-SD, 2033-B-SD)', () => {
   it('gives the box of the result of the year', () => {
@@ -215,5 +215,13 @@ describe('2033-G-SD and 2059-G-SD listing threshold', () => {
       expect(form2059GListingThreshold({ millesime })).toMatchObject({ available: true, thresholdPercent: 10 })
     }
     expect(form2033GListingThreshold({ millesime: 2024 }).available).toBe(false)
+  })
+})
+
+describe('CGI 219, I, a sexies-0: cost price of the shares leaving the long-term regime', () => {
+  it('is 22 800 000 € from 2023, not before the first version', () => {
+    expect(highCostSharesThreshold({ asOf: '2023-01-01' })).toMatchObject({ applicable: true, costPriceCents: 2_280_000_000 })
+    expect(highCostSharesThreshold({ asOf: '2026-12-31' })).toMatchObject({ applicable: true, version: 'Cgi219_2026', costPriceCents: 2_280_000_000 })
+    expect(highCostSharesThreshold({ asOf: '2022-12-31' }).applicable).toBe(false)
   })
 })

@@ -295,6 +295,20 @@ export function longTermGainRate(input: { asOf: string; kind: LongTermGainKind }
   return { applicable: true, asOf: input.asOf, ...v, longTermRegime: r.regimeLongTerme, rateBp: basisPoints(r.taux), costShareBp: basisPoints(r.tauxQuotePart) }
 }
 
+/**
+ * The cost price from which shares that meet the conditions of the
+ * parent-company regime other than the holding of 5 % of the capital leave
+ * the long-term regime (CGI art. 219, I, a sexies-0: 22 800 000 €; such
+ * shares are the kind high_cost_shares of `longTermGainRate`). `asOf` is the
+ * closing of the exercice.
+ */
+export function highCostSharesThreshold(input: { asOf: string }): Dated<{ costPriceCents: number }> {
+  const v = isVersion(input.asOf)
+  if (!v) return { applicable: false, asOf: input.asOf }
+  const r = Is.tauxPlusValueLongTerme({ dateAppreciationIn: day(input.asOf), natureIn: Is.NatureGain.TitresPrixDeRevientEleve(null) })
+  return { applicable: true, asOf: input.asOf, ...v, costPriceCents: cents(r.prixDeRevientTitres) }
+}
+
 export interface LongTermGainTax extends LongTermGainRate {
   /** Separate tax on the net gain, to the cent; 0 for a net loss or outside the regime. The rounding of the tax (CGI art. 1657) is the caller's. */
   separateTaxCents: number
