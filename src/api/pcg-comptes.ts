@@ -21,6 +21,9 @@ import { PCG_ACCOUNT_LIST, PCG_CLASSES } from './pcg-plan-de-comptes.js'
 import * as Pcg11211 from '../generated/Pcg_1121_1.js'
 import * as Pcg121113 from '../generated/Pcg_1211_13.js'
 import * as Pcg122167 from '../generated/Pcg_1221_67.js'
+import * as Pcg123180 from '../generated/Pcg_1231_80.js'
+import * as Pcg123188 from '../generated/Pcg_1231_88.js'
+import * as Pcg123189 from '../generated/Pcg_1231_89.js'
 import * as Pcg11311 from '../generated/Pcg_1131_1.js'
 import * as Pcg121110 from '../generated/Pcg_1211_10.js'
 import * as Pcg121112 from '../generated/Pcg_1211_12.js'
@@ -124,6 +127,85 @@ export function pcgAccount(number: string, asOf: string): Dated<PcgAccount> {
 /** The numbers of the list of art. 1121-1 that apply on the first day of a fiscal year, in the order of the text; empty before 2025. */
 export function pcgAccountNumbers(asOf: string): string[] {
   return Pcg11211.planDeComptes({ dateAppreciationIn: day(asOf) }).comptes.map(String)
+}
+
+// Special accounts, class 8 (PCG art. 1231-80, 1231-88, 1231-89)
+
+/** Labels of the class 8 accounts, as art. 1231-80 to 1231-89 name them (the list of art. 1121-1 has no class 8). */
+const CLASS_8_LABELS: ReadonlyMap<string, string> = new Map([
+  ['80', 'Engagements'],
+  ['801', "Engagements donnés par l'entité"],
+  ['8011', 'Avals, cautions, garanties'],
+  ['8014', "Effets circulant sous l'endos de l'entité"],
+  ['8016', 'Redevances crédit-bail restant à courir'],
+  ['80161', 'Crédit-bail mobilier'],
+  ['80165', 'Crédit-bail immobilier'],
+  ['8018', 'Autres engagements donnés'],
+  ['802', "Engagements reçus par l'entité"],
+  ['8021', 'Avals, cautions, garanties'],
+  ['8024', 'Créances escomptées non échues'],
+  ['8026', 'Engagements reçus pour utilisation en crédit-bail'],
+  ['80261', 'Crédit-bail mobilier'],
+  ['80265', 'Crédit-bail immobilier'],
+  ['8028', 'Autres engagements reçus'],
+  ['809', 'Contrepartie des engagements'],
+  ['8091', 'Contrepartie 801'],
+  ['8092', 'Contrepartie 802'],
+  ['88', "Résultat en instance d'affectation"],
+  ['890', "Bilan d'ouverture"],
+  ['891', 'Bilan de clôture'],
+])
+
+function ref8(n: bigint | number | string): AccountRef {
+  const number = String(n)
+  const label = CLASS_8_LABELS.get(number)
+  if (label === undefined) throw new Error(`account ${number} is not named by PCG art. 1231-80 to 1231-89`)
+  return { number, label }
+}
+
+const optionalRef8 = (o: { tag: 'Present'; value: bigint } | { tag: 'Absent'; value?: unknown }): AccountRef | null => (o.tag === 'Present' ? ref8(o.value) : null)
+
+export interface SpecialAccounts {
+  /** Account 80 and its subdivisions (801 given, 802 received, 809 counterpart), in the order of art. 1231-80. */
+  commitments: AccountRef[]
+  /** 88, which the entity may use for the allocation of the result of the previous year. */
+  resultPendingAllocation: AccountRef | null
+  /** 890 and 891, which the entity may use to reopen and close the accounts. */
+  openingBalance: AccountRef | null
+  closingBalance: AccountRef | null
+}
+
+/** The class 8 accounts on the first day of a fiscal year; not applicable before fiscal years opened on 1 January 2025 (old art. 948-80 to 948-89 not held). */
+export function pcgSpecialAccounts(asOf: string): Dated<SpecialAccounts> {
+  const date = day(asOf)
+  const c = Pcg123180.comptesDEngagements({ dateAppreciationIn: date })
+  if (!c.applicable) return { applicable: false, asOf }
+  const r = Pcg123188.compte({ dateAppreciationIn: date })
+  const b = Pcg123189.comptes({ dateAppreciationIn: date })
+  return {
+    applicable: true,
+    asOf,
+    version: 'Consolidation2026',
+    sources: [pcg('1231-80', 182), pcg('1231-88', 183), pcg('1231-89', 183)],
+    commitments: c.comptes.map(ref8),
+    resultPendingAllocation: optionalRef8(r.compte),
+    openingBalance: optionalRef8(b.bilanDOuverture),
+    closingBalance: optionalRef8(b.bilanDeCloture),
+  }
+}
+
+/** The account of a commitment given (801) or received (802) and its counterpart (8091, 8092), PCG art. 1231-80. */
+export function commitmentAccounts(input: { asOf: string; commitment: 'given' | 'received' }): Dated<{ account: AccountRef; counterpart: AccountRef }> {
+  const r = Pcg123180.contrepartie({ dateAppreciationIn: day(input.asOf), engagementIn: input.commitment === 'given' ? Pcg123180.Engagement.Donne(null) : Pcg123180.Engagement.Recu(null) })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: 'Consolidation2026', sources: [pcg('1231-80', 182)], account: ref8(r.compteDeLEngagement), counterpart: ref8(r.compteDeContrepartie) }
+}
+
+/** At the discount of a bill: debit 8024 (receivables discounted not due), credit 8014 (bills endorsed by the entity), PCG art. 1231-80. */
+export function discountedBillCommitments(asOf: string): Dated<{ debit: AccountRef; credit: AccountRef }> {
+  const r = Pcg123180.escompteDEffets({ dateAppreciationIn: day(asOf) })
+  if (!r.applicable) return { applicable: false, asOf }
+  return { applicable: true, asOf, version: 'Consolidation2026', sources: [pcg('1231-80', 182)], debit: ref8(r.compteDebite), credit: ref8(r.compteCredite) }
 }
 
 // VAT accounts (PCG art. 1214-44)
