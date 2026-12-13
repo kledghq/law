@@ -647,6 +647,31 @@ export function payrollTaxLiability(input: { asOf: string; totalReceiptsCents: n
 }
 
 /**
+ * The rapport d'assujettissement as the administration admits it
+ * (BOI-TPS-TS-20-30, doctrine, from its publication of 5 February 2025):
+ * truncated to the whole percent (§ 80, a faculty of the employer), then,
+ * between 10 % and 20 %, the share of the total pay taken as the base is
+ * twice the excess over 10 % (§ 220 table); nothing at 10 % or below, the
+ * rapport itself from 20 %. Not applicable before 5 February 2025.
+ * The exact rapport is computed from the receipts, as payrollTaxLiability does.
+ */
+export function payrollTaxAdmittedRatio(input: { asOf: string; totalReceiptsCents: number; nonDeductibleReceiptsCents: number }): Dated<{ truncatedPercent: number; scaleApplies: boolean; payShareKeptPercent: number }> {
+  const asOf = day(input.asOf)
+  const exact = Ts.assujettissement({ dateAppreciationIn: asOf, recettesTotalesIn: money(input.totalReceiptsCents, 'totalReceiptsCents'), recettesSansDroitADeductionIn: money(input.nonDeductibleReceiptsCents, 'nonDeductibleReceiptsCents'), dansLimitesFranchiseIn: false })
+  const r = Ts.rapportAdmis({ dateAppreciationIn: asOf, rapportIn: exact.rapport })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: 'BOI-TPS-TS-20-30-20250205',
+    sources: [{ label: 'BOI-TPS-TS-20-30, § 80 et § 220 (doctrine)', url: 'https://bofip.impots.gouv.fr/bofip/6693-PGP.html/identifiant=BOI-TPS-TS-20-30-20250205' }],
+    truncatedPercent: percent(r.rapportTronque),
+    scaleApplies: r.echelonnement,
+    payShareKeptPercent: percent(r.partDesRemunerations),
+  }
+}
+
+/**
  * Franchise and décote of the taxe sur les salaires (CGI art. 1679): nothing
  * due up to 1 200 € a year; up to 2 040 €, a décote of three quarters of the
  * difference between 2 040 € and the tax. Cents, the décote rounded to the

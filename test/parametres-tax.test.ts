@@ -12,7 +12,7 @@ import { cfeFirstYearReduction, cfeInstalmentRules, cvaeInstalmentRules, cvaeLia
 import { incomeTaxChargeAccounts, payAccount } from '../src/api/pcg-comptes.js'
 import { cfePaymentDeadlines, companyBorneVehicleMinorationAmount, paymentDeadline, vehicleShortRental } from '../src/api/impots-locaux.js'
 import { payrollTaxPaymentRules } from '../src/api/derniers.js'
-import { payrollTaxAssociationAbatementAmount, payrollTaxVatGroupShare } from '../src/api/paie-autres.js'
+import { payrollTaxAdmittedRatio, payrollTaxAssociationAbatementAmount, payrollTaxVatGroupShare } from '../src/api/paie-autres.js'
 import { liasseAdjustmentLine } from '../src/api/formulaires-liasse.js'
 import { salesAccountHeading } from '../src/api/formulaires.js'
 import { simplifiedRegimeAdjustedCeiling } from '../src/api/ir-regimes.js'
@@ -285,5 +285,14 @@ describe('sales headings', () => {
     expect(h('709')).toBeNull()
     expect(h('758')).toBeNull()
     expect(salesAccountHeading({ millesime: 2025, account: '706' }).available).toBe(false)
+  })
+})
+
+describe('payroll tax rapport (doctrine)', () => {
+  it('payrollTaxAdmittedRatio: truncated, then the scale between 10 % and 20 %', () => {
+    expect(on(payrollTaxAdmittedRatio({ asOf: TODAY, totalReceiptsCents: 1_000 * E, nonDeductibleReceiptsCents: 827 * E }))).toMatchObject({ truncatedPercent: 82, scaleApplies: false, payShareKeptPercent: 82 })
+    expect(on(payrollTaxAdmittedRatio({ asOf: TODAY, totalReceiptsCents: 1_000 * E, nonDeductibleReceiptsCents: 137 * E }))).toMatchObject({ truncatedPercent: 13, scaleApplies: true, payShareKeptPercent: 6 })
+    expect(on(payrollTaxAdmittedRatio({ asOf: TODAY, totalReceiptsCents: 30_000_000_000 * E, nonDeductibleReceiptsCents: 3_150_000_000 * E })).payShareKeptPercent).toBe(0)
+    expect(payrollTaxAdmittedRatio({ asOf: '2025-02-04', totalReceiptsCents: 1_000 * E, nonDeductibleReceiptsCents: 137 * E }).applicable).toBe(false)
   })
 })
