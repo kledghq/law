@@ -1,7 +1,7 @@
 /** VAT rules: franchise en base, CA3 periodicity, deduction coefficient. */
 
 import * as R from '@kledg/catala-runtime'
-import { art, cents, count, day, money, optionalCents, type CeilingPair, type Dated, type LawSource } from './common.js'
+import { art, cents, count, day, iso, money, optionalCents, type CeilingPair, type Dated, type LawSource } from './common.js'
 import * as Cgi293B from '../generated/Cgi_293_b.js'
 import * as CibsL2333 from '../generated/Cibs_l233_3.js'
 import * as Ca3 from '../generated/Cgi_287.js'
@@ -21,6 +21,7 @@ import * as FilingDayCgi from '../generated/Cgian4_39.js'
 import * as RateCibs from '../generated/Cibs_l213_151.js'
 import * as PartDom from '../generated/Cgi_296_bis.js'
 import * as PartCorse from '../generated/Cgi_297.js'
+import * as Ord202512474 from '../generated/Ordonnance_2025_1247_49.js'
 import * as PartAgri from '../generated/Cibs_l213_167.js'
 import * as PartEnergy from '../generated/Cibs_l213_190.js'
 import * as PartPress from '../generated/Cibs_l213_212.js'
@@ -416,6 +417,35 @@ export function vatRates(input: { asOf: string; territory: VatTerritory }): Date
   }
   return { applicable: true, asOf: input.asOf, version: t278.tag, sources,
     normalBp: bp(normal), intermediateBp: bp(intermediate), reducedBp: bp(reduced), ...(particularBp ? { particularBp } : {}) }
+}
+
+// Entry into force of the recodification of VAT in the CIBS (ordonnance n° 2025-1247, art. 49)
+
+const ORD_2025_1247_49: Record<Exclude<Ord202512474.Texte['tag'], 'AucunTexte'>, string> = {
+  Ordonnance2025124749_2025_12_21: 'LEGIARTI000053100911',
+  Ordonnance2025124749_2026_07_29: 'LEGIARTI000054587047',
+}
+
+/**
+ * The day ordonnance n° 2025-1247 (VAT moved from the CGI to the CIBS)
+ * enters into force, by the wording of its article 49 in force on `asOf`
+ * (any day): 1 September 2026 in the original wording, 1 January 2027 from
+ * the wording of 29 July 2026; and whether it is in force on `asOf`. The
+ * provisions article 49 excepts, which have their own dates, are left out.
+ * Not applicable before 21 December 2025.
+ */
+export function cibsVatEntryIntoForce(asOf: string): Dated<{ entryIntoForce: string; inForce: boolean }> {
+  const t = Ord202512474.texteApplicable({ dateAppreciationIn: day(asOf) }).texte
+  if (t.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = Ord202512474.entreeEnVigueur({ dateAppreciationIn: day(asOf) })
+  return {
+    applicable: true,
+    asOf,
+    version: t.tag,
+    sources: [art('Ordonnance n° 2025-1247 du 17 décembre 2025, art. 49', ORD_2025_1247_49[t.tag])],
+    entryIntoForce: iso(r.dateDEntreeEnVigueur),
+    inForce: r.enVigueur,
+  }
 }
 
 // Day of the monthly or quarterly return (CIBS art. A161-29 and A161-30; CGI ann. IV art. 39 until 2024)
