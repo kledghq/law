@@ -1,0 +1,124 @@
+> Module Cibs_l223_35
+
+## Code des impositions sur les biens et services, article L223-35
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre III : MONTANT DE LA TAXE DÉDUCTIBLE ; Section 3 : Dispositions spécifiques aux biens d'investissement ; Sous-section 2 : Modifications de l'utilisation et réaffectations ; Paragraphe 3 : Réaffectations_
+
+**Réaffectation d'un bien d'investissement, à compter de 2027.**
+L'énumération Évènement nomme les cinq réaffectations de l'article (1° à
+5°), et AutreÉvènement ; le champ Réaffectation dit si un évènement en est
+une. Le transfert entre secteurs autonomes (2°) est défini par l'article
+L223-36 (module Cibs_l223_36). Les articles L223-37 à L223-42 en tirent les
+conséquences.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl22335_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Évènement:
+  # 1° Le bien ne répond plus à la qualification de bien
+  # d'investissement.
+  -- PerteQualification
+  # 2° Transfert entre secteurs autonomes (article L223-36).
+  -- TransfertEntreSecteurs
+  # 3° Opération assimilée grevant le bien de taxe.
+  -- OpérationAssimilée
+  # 4° Livraison ou prestation à titre onéreux, autre qu'une opération
+  # assimilée, qui transmet à une autre entité le droit de disposer du
+  # bien comme un propriétaire.
+  -- TransmissionOnéreuse
+  # 5° Rupture du lien direct et immédiat avec les opérations d'aval.
+  -- RuptureDuLien
+  -- AutreÉvènement
+
+déclaration champ d'application Réaffectation:
+  entrée date_appréciation contenu date
+  entrée évènement contenu Évènement
+  interne texte contenu Texte
+  résultat réaffectation contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl22335_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525081
+
+La réaffectation d'un bien d'investissement s'entend de l'évènement suivant :
+
+1° Tout évènement qui conduit le bien d'investissement à ne plus répondre à
+cette qualification ;
+
+2° Le transfert du bien entre secteurs autonomes au sens de l'article L.
+223-36 ;
+
+3° Une opération assimilée grevant le bien de taxe ;
+
+4° La livraison de biens ou la prestation de services effectuée à titre
+onéreux, autre qu'une opération assimilée, par laquelle le droit de disposer
+du bien comme un propriétaire est transmis par l'assujetti à une autre entité
+;
+
+5° La rupture du lien direct et immédiat avec les opérations d'aval relevant
+d'activités économiques de l'assujetti.
+
+```catala
+champ d'application Réaffectation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition réaffectation égal à
+    (texte sous forme Cibsl22335_2027_01_01)
+    et non (évènement sous forme AutreÉvènement)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRéaffectation:
+  résultat vente contenu Réaffectation
+  résultat rupture contenu Réaffectation
+  résultat autre contenu Réaffectation
+  résultat avant contenu Réaffectation
+
+champ d'application TestRéaffectation:
+  définition vente égal à résultat de Réaffectation avec {
+    -- date_appréciation: |2027-01-01| -- évènement: TransmissionOnéreuse }
+  définition rupture égal à résultat de Réaffectation avec {
+    -- date_appréciation: |2027-01-01| -- évènement: RuptureDuLien }
+  définition autre égal à résultat de Réaffectation avec {
+    -- date_appréciation: |2027-01-01| -- évènement: AutreÉvènement }
+  définition avant égal à résultat de Réaffectation avec {
+    -- date_appréciation: |2026-12-31| -- évènement: TransmissionOnéreuse }
+  assertion vente.réaffectation et rupture.réaffectation
+  assertion non autre.réaffectation
+  assertion non avant.réaffectation
+```
