@@ -26,8 +26,33 @@ const year = (assets: number, revenue: number, employees: number | null, months?
 })
 
 describe('companySize', () => {
-  it('has no rule for fiscal years opened before 2020-02-09', () => {
-    expect(companySize({ asOf: '2020-01-01', year: year(1, 1, 1), previousYear: null })).toEqual({ applicable: false, asOf: '2020-01-01' })
+  it('has no rule for fiscal years opened before 2014-02-20', () => {
+    expect(companySize({ asOf: '2014-02-19', year: year(1, 1, 1), previousYear: null })).toEqual({ applicable: false, asOf: '2014-02-19' })
+  })
+
+  it('reads the 2014 thresholds, without medium companies, until 2019-05-30', () => {
+    const r = applied(companySize({ asOf: '2016-01-01', year: year(5_000_000, 10_000_000, 30), previousYear: year(5_000_000, 10_000_000, 30) }))
+    expect(r.version).toBe('Ccom2014')
+    expect(r.thresholds.small).toEqual({ totalAssetsCents: eur(4_000_000), revenueCents: eur(8_000_000), employees: 50 })
+    expect(r.thresholds.medium).toBeNull()
+    expect(r.category).toBe('large')
+    expect(r.sources.map((s) => s.url.slice(-20))).toEqual(['LEGIARTI000028556283', 'LEGIARTI000028556285', 'LEGIARTI000028620622'])
+    expect(applied(companySize({ asOf: '2019-05-30', year: year(1, 1, 1), previousYear: null })).version).toBe('Ccom2014')
+  })
+
+  it('reads the 2019 thresholds for fiscal years opened from 2019-05-31 to 2020-02-08', () => {
+    const r = applied(companySize({ asOf: '2019-06-01', year: year(5_000_000, 10_000_000, 30), previousYear: year(5_000_000, 10_000_000, 30) }))
+    expect(r.version).toBe('Ccom2019')
+    expect(r.thresholds.small.totalAssetsCents).toBe(eur(6_000_000))
+    expect(r.thresholds.medium).toEqual({ totalAssetsCents: eur(20_000_000), revenueCents: eur(40_000_000), employees: 250 })
+    expect(r.category).toBe('small')
+    expect(applied(companySize({ asOf: '2020-02-08', year: year(1, 1, 1), previousYear: null })).version).toBe('Ccom2019')
+    expect(applied(companySize({ asOf: '2020-02-09', year: year(1, 1, 1), previousYear: null })).version).toBe('Ccom2020')
+  })
+
+  it('compares amounts above 2^31 cents with the 2014 thresholds', () => {
+    expect(applied(companySize({ asOf: '2015-01-01', year: year(3_999_999, 30_000_000, 60), previousYear: null })).categoryOfYear).toBe('large')
+    expect(applied(companySize({ asOf: '2015-01-01', year: year(3_999_999, 7_999_999, 60), previousYear: null })).categoryOfYear).toBe('small')
   })
 
   it('reads the thresholds of D123-200 at the opening day of the fiscal year', () => {
