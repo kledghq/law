@@ -18,27 +18,35 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 26, 12, 26, 17, ["PCG (règlement ANC n° 2014-03), article 1214-45"])
-const $P1 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 27, 12, 27, 26, ["PCG (règlement ANC n° 2014-03), article 1214-45"])
-const $P2 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 28, 12, 28, 25, ["PCG (règlement ANC n° 2014-03), article 1214-45"])
-const $P3 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 154, 5, 156, 28, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1214-45"])
-const $P4 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 157, 36, 157, 39, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1214-45"])
-const $P5 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 159, 5, 162, 21, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1214-45"])
-const $P6 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 170, 12, 170, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
-const $P7 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 173, 23, 176, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
-const $P8 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 177, 3, 177, 20, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
-const $P9 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 178, 3, 178, 35, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
-const $P10 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 179, 3, 179, 33, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
-const $P11 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 183, 12, 183, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
-const $P12 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 186, 23, 189, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
-const $P13 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 190, 3, 190, 33, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
-const $P14 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 194, 12, 194, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
-const $P15 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 197, 23, 200, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
-const $P16 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 201, 3, 201, 20, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
-const $P17 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 202, 3, 202, 34, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
-const $P18 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 206, 12, 206, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
-const $P19 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 209, 23, 212, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
-const $P20 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 213, 3, 213, 24, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P0 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 28, 12, 28, 17, ["PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P1 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 29, 12, 29, 26, ["PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P2 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 30, 12, 30, 25, ["PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P3 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 35, 12, 35, 31, ["PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P4 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 38, 12, 38, 28, ["PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P5 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 164, 5, 166, 28, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P6 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 167, 36, 167, 39, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P7 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 169, 5, 172, 21, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P8 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 180, 41, 180, 44, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P9 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 184, 38, 184, 41, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P10 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 192, 12, 192, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P11 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 195, 23, 198, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P12 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 199, 3, 199, 20, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P13 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 200, 3, 200, 35, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P14 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 201, 3, 201, 33, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P15 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 205, 12, 205, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P16 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 208, 23, 211, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P17 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 212, 3, 212, 33, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P18 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 216, 12, 216, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P19 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 219, 23, 222, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P20 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 223, 3, 223, 20, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P21 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 224, 3, 224, 34, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P22 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 228, 12, 228, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P23 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 231, 23, 234, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P24 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 235, 3, 235, 24, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P25 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 239, 12, 239, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P26 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 242, 23, 242, 59, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P27 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 243, 3, 243, 40, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
+const $P28 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_1/section_4/article_1214_45.catala_fr", 244, 3, 244, 37, ["Tests", "PCG (règlement ANC n° 2014-03), article 1214-45"])
 
 export type Origine =
   | R.Enum<"ResultatDeLExercice", R.Unit>
@@ -54,6 +62,11 @@ export interface DividendesAPayer {
   readonly admis: boolean;
   readonly compteCredite: R.Integer;
   readonly compteDebite: R.Integer;
+}
+
+export interface ComptesCourants {
+  readonly compteDesAssocies: R.Integer;
+  readonly compteDuGroupe: R.Integer;
 }
 
 export interface TestDuResultat {
@@ -72,9 +85,16 @@ export interface TestReservesInterdites {
   readonly r: DividendesAPayer;
 }
 
+export interface TestComptesCourants {
+  readonly r: ComptesCourants;
+}
+
 export interface DividendesAPayerIn {
   readonly origineIn: Origine;
   readonly distributionInterditeIn: boolean;
+}
+
+export interface ComptesCourantsIn {
 }
 
 export interface TestDuResultatIn {
@@ -89,7 +109,10 @@ export interface TestReservesLibresIn {
 export interface TestReservesInterditesIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20];
+export interface TestComptesCourantsIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28];
 
 export function dividendesAPayer(dividendesAPayerIn: DividendesAPayerIn): DividendesAPayer {
   let origine!: Origine;
@@ -114,7 +137,7 @@ export function dividendesAPayer(dividendesAPayerIn: DividendesAPayerIn): Divide
   else if (origine.tag === "Reserves") {
     admis__1 = (!distributionInterdite);
   }
-  admis__2 = R.present([admis__1, loc[3]] as const);
+  admis__2 = R.present([admis__1, loc[5]] as const);
   if (admis__2.tag === "Absent") {
     R.error("NoValue", loc[0]);
   }
@@ -122,7 +145,7 @@ export function dividendesAPayer(dividendesAPayerIn: DividendesAPayerIn): Divide
     arg = admis__2.value;
     admis = arg[0];
   }
-  compteCredite__1 = R.present([BigInt(457), loc[4]] as const);
+  compteCredite__1 = R.present([BigInt(457), loc[6]] as const);
   if (compteCredite__1.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -139,7 +162,7 @@ export function dividendesAPayer(dividendesAPayerIn: DividendesAPayerIn): Divide
   else if (origine.tag === "Reserves") {
     compteDebite__1 = BigInt(106);
   }
-  compteDebite__2 = R.present([compteDebite__1, loc[5]] as const);
+  compteDebite__2 = R.present([compteDebite__1, loc[7]] as const);
   if (compteDebite__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -150,6 +173,31 @@ export function dividendesAPayer(dividendesAPayerIn: DividendesAPayerIn): Divide
   return { admis: admis, compteCredite: compteCredite, compteDebite: compteDebite };
 }
 
+export function comptesCourants(comptesCourantsIn: ComptesCourantsIn): ComptesCourants {
+  let compteDesAssocies!: R.Integer;
+  let compteDesAssocies__1!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let arg!: readonly [R.Integer, R.SourcePosition];
+  let compteDuGroupe!: R.Integer;
+  let compteDuGroupe__1!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  compteDesAssocies__1 = R.present([BigInt(455), loc[8]] as const);
+  if (compteDesAssocies__1.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (compteDesAssocies__1.tag === "Present") {
+    arg = compteDesAssocies__1.value;
+    compteDesAssocies = arg[0];
+  }
+  compteDuGroupe__1 = R.present([BigInt(451), loc[9]] as const);
+  if (compteDuGroupe__1.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (compteDuGroupe__1.tag === "Present") {
+    arg = compteDuGroupe__1.value;
+    compteDuGroupe = arg[0];
+  }
+  return { compteDesAssocies: compteDesAssocies, compteDuGroupe: compteDuGroupe };
+}
+
 export function testDuResultat(testDuResultatIn: TestDuResultatIn): TestDuResultat {
   let r!: DividendesAPayer;
   let result!: DividendesAPayer;
@@ -158,9 +206,9 @@ export function testDuResultat(testDuResultatIn: TestDuResultatIn): TestDuResult
   let arg!: readonly [DividendesAPayer, R.SourcePosition];
   result = dividendesAPayer({ origineIn: R.inj("ResultatDeLExercice", R.UNIT, 0), distributionInterditeIn: false });
   result1 = { admis: result.admis, compteCredite: result.compteCredite, compteDebite: result.compteDebite };
-  r__1 = R.present([result1, loc[7]] as const);
+  r__1 = R.present([result1, loc[11]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[6]);
+    R.error("NoValue", loc[10]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -168,15 +216,15 @@ export function testDuResultat(testDuResultatIn: TestDuResultatIn): TestDuResult
   }
   if ((!r.admis)) {
     r;
-    R.error("AssertionFailed", loc[8]);
+    R.error("AssertionFailed", loc[12]);
   }
   if ((!(r.compteCredite === BigInt(457)))) {
     r;
-    R.error("AssertionFailed", loc[9]);
+    R.error("AssertionFailed", loc[13]);
   }
   if ((!(r.compteDebite === BigInt(12)))) {
     r;
-    R.error("AssertionFailed", loc[10]);
+    R.error("AssertionFailed", loc[14]);
   }
   return { r: r };
 }
@@ -189,9 +237,9 @@ export function testDuReport(testDuReportIn: TestDuReportIn): TestDuReport {
   let arg!: readonly [DividendesAPayer, R.SourcePosition];
   result = dividendesAPayer({ origineIn: R.inj("ReportANouveau", R.UNIT, 1), distributionInterditeIn: false });
   result1 = { admis: result.admis, compteCredite: result.compteCredite, compteDebite: result.compteDebite };
-  r__1 = R.present([result1, loc[12]] as const);
+  r__1 = R.present([result1, loc[16]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[15]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -199,7 +247,7 @@ export function testDuReport(testDuReportIn: TestDuReportIn): TestDuReport {
   }
   if ((!(r.compteDebite === BigInt(11)))) {
     r;
-    R.error("AssertionFailed", loc[13]);
+    R.error("AssertionFailed", loc[17]);
   }
   return { r: r };
 }
@@ -212,9 +260,9 @@ export function testReservesLibres(testReservesLibresIn: TestReservesLibresIn): 
   let arg!: readonly [DividendesAPayer, R.SourcePosition];
   result = dividendesAPayer({ origineIn: R.inj("Reserves", R.UNIT, 2), distributionInterditeIn: false });
   result1 = { admis: result.admis, compteCredite: result.compteCredite, compteDebite: result.compteDebite };
-  r__1 = R.present([result1, loc[15]] as const);
+  r__1 = R.present([result1, loc[19]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[18]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -222,11 +270,11 @@ export function testReservesLibres(testReservesLibresIn: TestReservesLibresIn): 
   }
   if ((!r.admis)) {
     r;
-    R.error("AssertionFailed", loc[16]);
+    R.error("AssertionFailed", loc[20]);
   }
   if ((!(r.compteDebite === BigInt(106)))) {
     r;
-    R.error("AssertionFailed", loc[17]);
+    R.error("AssertionFailed", loc[21]);
   }
   return { r: r };
 }
@@ -239,9 +287,9 @@ export function testReservesInterdites(testReservesInterditesIn: TestReservesInt
   let arg!: readonly [DividendesAPayer, R.SourcePosition];
   result = dividendesAPayer({ origineIn: R.inj("Reserves", R.UNIT, 2), distributionInterditeIn: true });
   result1 = { admis: result.admis, compteCredite: result.compteCredite, compteDebite: result.compteDebite };
-  r__1 = R.present([result1, loc[19]] as const);
+  r__1 = R.present([result1, loc[23]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[22]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -249,7 +297,34 @@ export function testReservesInterdites(testReservesInterditesIn: TestReservesInt
   }
   if ((!(!r.admis))) {
     r;
-    R.error("AssertionFailed", loc[20]);
+    R.error("AssertionFailed", loc[24]);
+  }
+  return { r: r };
+}
+
+export function testComptesCourants(testComptesCourantsIn: TestComptesCourantsIn): TestComptesCourants {
+  let r!: ComptesCourants;
+  let result!: ComptesCourants;
+  let result1!: ComptesCourants;
+  let r__1!: R.Option<readonly [ComptesCourants, R.SourcePosition]>;
+  let arg!: readonly [ComptesCourants, R.SourcePosition];
+  result = comptesCourants({  });
+  result1 = { compteDesAssocies: result.compteDesAssocies, compteDuGroupe: result.compteDuGroupe };
+  r__1 = R.present([result1, loc[26]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[25]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(r.compteDesAssocies === BigInt(455)))) {
+    r;
+    R.error("AssertionFailed", loc[27]);
+  }
+  if ((!(r.compteDuGroupe === BigInt(451)))) {
+    r;
+    R.error("AssertionFailed", loc[28]);
   }
   return { r: r };
 }
@@ -331,6 +406,21 @@ export const __tests: Record<string, () => unknown> = {
     }
     testReservesInterditesTest = testReservesInterdites1;
     return testReservesInterditesTest;
+  },
+  "TestComptesCourants": () => {
+    let testComptesCourants1!: TestComptesCourants;
+    let testComptesCourantsTest!: TestComptesCourants;
+    testComptesCourants1 = testComptesCourants({  });
+    if ((!(testComptesCourants1.r.compteDesAssocies === BigInt(455)))) {
+      testComptesCourants1;
+      R.error("AssertionFailed", loc[3], "Automatic test for compte_des_associés: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testComptesCourants1.r.compteDuGroupe === BigInt(451)))) {
+      testComptesCourants1;
+      R.error("AssertionFailed", loc[4], "Automatic test for compte_du_groupe: inconsistency between interpreter and runtime detected");
+    }
+    testComptesCourantsTest = testComptesCourants1;
+    return testComptesCourantsTest;
   },
 }
 
