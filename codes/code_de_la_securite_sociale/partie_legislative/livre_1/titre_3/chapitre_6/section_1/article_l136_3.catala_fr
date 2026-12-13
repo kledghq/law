@@ -56,6 +56,10 @@ déclaration champ d'application PartDividendesAssujettie:
   # Sommes inscrites dans leurs comptes courants d'associés.
   entrée comptes_courants contenu argent
   interne texte contenu Texte
+  # Part du montant de référence au-delà de laquelle les dividendes sont
+  # assujettis (II, 2°, « 10 % »), donnée en résultat pour que l'API
+  # l'expose.
+  résultat fraction_seuil contenu décimal
   résultat seuil contenu argent
   résultat part_assujettie contenu argent
   résultat part_revenus_de_capitaux contenu argent
@@ -266,7 +270,8 @@ champ d'application PartDividendesAssujettie:
   # II, 2° : 10 % du montant de référence (rédactions de 2023 et 2025) ; les
   # rédactions antérieures renvoient à l'article L. 131-6, qui pose le même
   # seuil.
-  définition seuil égal à (capital_et_primes + comptes_courants) * 0,1
+  définition fraction_seuil égal à 10 %
+  définition seuil égal à (capital_et_primes + comptes_courants) * fraction_seuil
   définition part_assujettie égal à
     si texte sous forme AucunTexte alors 0 €
     sinon si dividendes > seuil alors dividendes - seuil
@@ -447,4 +452,19 @@ champ d'application TestPremierJanvier2025:
     -- plafond_abattement: 61 230 €
   }
   assertion r.abattement = 2 600 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r contenu PartDividendesAssujettie
+
+champ d'application TestParamètres:
+  définition r égal à résultat de PartDividendesAssujettie avec {
+    -- date_appréciation: |2025-02-28|
+    -- dividendes: 0 €
+    -- capital_et_primes: 0 €
+    -- comptes_courants: 0 €
+  }
+  assertion r.fraction_seuil = 10 %
 ```

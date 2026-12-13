@@ -58,12 +58,18 @@ déclaration champ d'application TauxCvae:
   entrée chiffre_affaires contenu argent
   interne texte contenu Texte
   # Taux en points de pourcentage : 0,5 vaut 0,5 %.
-  interne taux_b contenu décimal
-  interne taux_c contenu décimal
-  interne base_d contenu décimal
-  interne taux_d contenu décimal
-  interne taux_e contenu décimal
-  interne dégrèvement_petite_entreprise contenu argent
+  # Le barème du I (taux en pourcentage, bornes des tranches) et le
+  # dégrèvement du II, donnés en résultat pour que l'API les expose.
+  résultat taux_b contenu décimal
+  résultat taux_c contenu décimal
+  résultat base_d contenu décimal
+  résultat taux_d contenu décimal
+  résultat taux_e contenu décimal
+  résultat seuil_b contenu argent
+  résultat seuil_c contenu argent
+  résultat seuil_d contenu argent
+  résultat seuil_dégrèvement contenu argent
+  résultat dégrèvement_petite_entreprise contenu argent
   # I, a : chiffre d'affaires en dessous duquel le taux est nul (500 000 €
   # dans toutes les rédactions tenues).
   résultat seuil_taux_nul contenu argent
@@ -1266,25 +1272,36 @@ champ d'application TauxCvae:
   # I, a : « inférieur à 500 000 €, le taux est nul », dans chaque rédaction.
   définition seuil_taux_nul sous condition non (texte sous forme AucunTexte)
   conséquence égal à 500 000 €
+  # I, b à d : bornes hautes des tranches, et II : seuil du dégrèvement, dans
+  # chaque rédaction.
+  définition seuil_b sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 3 000 000 €
+  définition seuil_c sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 10 000 000 €
+  définition seuil_d sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 50 000 000 €
+  définition seuil_dégrèvement sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 2 000 000 €
 
   définition taux sous condition non (texte sous forme AucunTexte)
   conséquence égal à
     # I, a : inférieur à 500 000 €, taux nul.
     si chiffre_affaires < seuil_taux_nul alors 0,0
     # I, b : entre 500 000 € et 3 000 000 €, arrondi au centième.
-    sinon si chiffre_affaires <= 3 000 000 € alors
+    sinon si chiffre_affaires <= seuil_b alors
       Décimal.arrondi_à_la_décimale de
-        (taux_b * ((chiffre_affaires - 500 000 €) / 2 500 000 €)), 2
+        (taux_b * ((chiffre_affaires - seuil_taux_nul)
+          / (seuil_b - seuil_taux_nul))), 2
     # I, c : entre 3 000 000 € et 10 000 000 €.
-    sinon si chiffre_affaires <= 10 000 000 € alors
+    sinon si chiffre_affaires <= seuil_c alors
       Décimal.arrondi_à_la_décimale de
-        (taux_b + taux_c * ((chiffre_affaires - 3 000 000 €) / 7 000 000 €)),
+        (taux_b + taux_c * ((chiffre_affaires - seuil_b) / (seuil_c - seuil_b))),
         2
     # I, d : entre 10 000 000 € et 50 000 000 €.
-    sinon si chiffre_affaires <= 50 000 000 € alors
+    sinon si chiffre_affaires <= seuil_d alors
       Décimal.arrondi_à_la_décimale de
         (base_d
-         + taux_d * ((chiffre_affaires - 10 000 000 €) / 40 000 000 €)),
+         + taux_d * ((chiffre_affaires - seuil_c) / (seuil_d - seuil_c))),
         2
     # I, e : supérieur à 50 000 000 €.
     sinon taux_e
@@ -1292,7 +1309,7 @@ champ d'application TauxCvae:
   # II : chiffre d'affaires inférieur à 2 000 000 €.
   définition dégrèvement sous condition non (texte sous forme AucunTexte)
   conséquence égal à
-    si chiffre_affaires < 2 000 000 € alors dégrèvement_petite_entreprise
+    si chiffre_affaires < seuil_dégrèvement alors dégrèvement_petite_entreprise
     sinon 0 €
 
 champ d'application CotisationCvae:
@@ -1468,4 +1485,36 @@ champ d'application TestCotisation:
     -- valeur_ajoutée: 800 000 €
   }
   assertion ancienne.cotisation = 600 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestBarème:
+  résultat premier_jour_2025 contenu TauxCvae
+  résultat premier_jour_2026 contenu TauxCvae
+
+champ d'application TestBarème:
+  # Le barème au premier jour des rédactions de 2025 et de 2026.
+  définition premier_jour_2025 égal à résultat de TauxCvae avec {
+    -- date_appréciation: |2025-01-01|
+    -- chiffre_affaires: 0 €
+  }
+  définition premier_jour_2026 égal à résultat de TauxCvae avec {
+    -- date_appréciation: |2026-01-01|
+    -- chiffre_affaires: 0 €
+  }
+  assertion premier_jour_2025.seuil_taux_nul = 500 000 €
+  assertion premier_jour_2025.seuil_b = 3 000 000 €
+  assertion premier_jour_2025.seuil_c = 10 000 000 €
+  assertion premier_jour_2025.seuil_d = 50 000 000 €
+  assertion premier_jour_2025.taux_b = 0,063
+  assertion premier_jour_2025.taux_e = 0,19
+  assertion premier_jour_2025.seuil_dégrèvement = 2 000 000 €
+  assertion premier_jour_2025.dégrèvement_petite_entreprise = 125 €
+  assertion premier_jour_2026.taux_b = 0,094
+  assertion premier_jour_2026.taux_c = 0,169
+  assertion premier_jour_2026.base_d = 0,263
+  assertion premier_jour_2026.taux_d = 0,019
+  assertion premier_jour_2026.taux_e = 0,28
+  assertion premier_jour_2026.dégrèvement_petite_entreprise = 188 €
 ```

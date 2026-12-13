@@ -47,6 +47,16 @@ déclaration champ d'application AmortissementDégressif:
   # Faux quand la durée est inférieure à trois ans : le 1 ne fixe pas de
   # coefficient.
   résultat coefficient_prévu contenu booléen
+  # Le barème du 1, deuxième alinéa, donné en résultat pour que l'API
+  # l'expose : la durée en deçà de laquelle aucun coefficient n'est fixé, les
+  # bornes des trois tranches de durée (« trois ou quatre ans », « cinq ou six
+  # ans », « supérieure à six ans ») et leurs coefficients.
+  résultat durée_minimale contenu décimal
+  résultat durée_tranche_moyenne contenu décimal
+  résultat durée_tranche_longue contenu décimal
+  résultat coefficient_court contenu décimal
+  résultat coefficient_moyen contenu décimal
+  résultat coefficient_long contenu décimal
   résultat coefficient contenu décimal
   résultat taux_linéaire contenu décimal
   résultat taux_dégressif contenu décimal
@@ -174,13 +184,15 @@ congrès et aux équipements affectés à ces mêmes immeubles.
 champ d'application AmortissementDégressif:
   # 1, deuxième alinéa, a à c, dans la rédaction issue de l'article 29 de la
   # loi n° 2008-1443 du 30 décembre 2008 : 1,75, 2,25 et 2,75.
-  exception coefficients
-  définition coefficient sous condition
-    texte sous forme Cgi39a_2008_12_04 et coefficient_prévu
-  conséquence égal à
-    si durée_normale > 6,0 alors 2,75
-    sinon si durée_normale >= 5,0 alors 2,25
-    sinon 1,75
+  exception coefficient_court
+  définition coefficient_court sous condition texte sous forme Cgi39a_2008_12_04
+  conséquence égal à 1,75
+  exception coefficient_moyen
+  définition coefficient_moyen sous condition texte sous forme Cgi39a_2008_12_04
+  conséquence égal à 2,25
+  exception coefficient_long
+  définition coefficient_long sous condition texte sous forme Cgi39a_2008_12_04
+  conséquence égal à 2,75
 ```
 
 ### Version du 2009-12-31 au 2018-12-31 | LEGIARTI000039094794
@@ -277,17 +289,25 @@ champ d'application AmortissementDégressif:
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
 
+  définition durée_minimale égal à 3,0
+  définition durée_tranche_moyenne égal à 5,0
+  définition durée_tranche_longue égal à 6,0
   définition coefficient_prévu égal à
-    non (texte sous forme AucunTexte) et durée_normale >= 3,0
+    non (texte sous forme AucunTexte) et durée_normale >= durée_minimale
 
   # 1, deuxième alinéa, a à c, dans les rédactions du 31 décembre 2006, du 31
   # décembre 2009 et du 31 décembre 2018.
-  étiquette coefficients
+  étiquette coefficient_court
+  définition coefficient_court égal à 1,25
+  étiquette coefficient_moyen
+  définition coefficient_moyen égal à 1,75
+  étiquette coefficient_long
+  définition coefficient_long égal à 2,25
   définition coefficient égal à
     si non coefficient_prévu alors 1,0
-    sinon si durée_normale > 6,0 alors 2,25
-    sinon si durée_normale >= 5,0 alors 1,75
-    sinon 1,25
+    sinon si durée_normale > durée_tranche_longue alors coefficient_long
+    sinon si durée_normale >= durée_tranche_moyenne alors coefficient_moyen
+    sinon coefficient_court
 
   définition taux_linéaire égal à 1,0 / durée_normale
   # 1, deuxième alinéa : taux linéaire multiplié par le coefficient.
@@ -470,4 +490,37 @@ champ d'application TestVeille2018:
     -- durée_normale: 4,0
   }
   assertion r.coefficient = 1,25
+```
+
+```catala
+#[test]
+déclaration champ d'application TestBarème:
+  résultat veille_2008 contenu AmortissementDégressif
+  résultat premier_jour_2008 contenu AmortissementDégressif
+  résultat premier_jour_2009 contenu AmortissementDégressif
+
+champ d'application TestBarème:
+  # Le barème la veille et le premier jour de la rédaction du 4 décembre
+  # 2008, et au premier jour de celle du 31 décembre 2009.
+  définition veille_2008 égal à résultat de AmortissementDégressif avec {
+    -- date_appréciation: |2008-12-03|
+    -- durée_normale: 1,0
+  }
+  définition premier_jour_2008 égal à résultat de AmortissementDégressif avec {
+    -- date_appréciation: |2008-12-04|
+    -- durée_normale: 1,0
+  }
+  définition premier_jour_2009 égal à résultat de AmortissementDégressif avec {
+    -- date_appréciation: |2009-12-31|
+    -- durée_normale: 1,0
+  }
+  assertion veille_2008.durée_minimale = 3,0
+  assertion veille_2008.durée_tranche_moyenne = 5,0
+  assertion veille_2008.durée_tranche_longue = 6,0
+  assertion veille_2008.coefficient_court = 1,25
+  assertion veille_2008.coefficient_long = 2,25
+  assertion premier_jour_2008.coefficient_court = 1,75
+  assertion premier_jour_2008.coefficient_moyen = 2,25
+  assertion premier_jour_2008.coefficient_long = 2,75
+  assertion premier_jour_2009.coefficient_moyen = 1,75
 ```

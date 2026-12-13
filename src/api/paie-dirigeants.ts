@@ -21,6 +21,7 @@
 
 import * as R from '@kledg/catala-runtime'
 import { art, cents, day, money, type Applicable, type Dated, type LawSource } from './common.js'
+import { percentOf } from './decimals.js'
 import * as L1316 from '../generated/Securite_sociale_l131_6.js'
 import * as L1363 from '../generated/Securite_sociale_l136_3.js'
 import * as D1365 from '../generated/Securite_sociale_d136_5.js'
@@ -354,6 +355,21 @@ export function selfEmployedDividendShare(input: DividendShareInput): Dated<Divi
     subjectCents: cents(r.partAssujettie),
     capitalIncomeCents: input.dividendsCents - cents(r.partAssujettie),
   }
+}
+
+/**
+ * Share of the capital, premiums and current accounts above which the dividends of a self-employed manager are
+ * activity income (CSS L136-3, II, 2°: 10 %), from 2023-12-28. Before, the rule was in L131-6, whose figure is not
+ * exposed here: not applicable.
+ */
+export function selfEmployedDividendThreshold(input: { asOf: string }): Dated<{ thresholdPercent: number }> {
+  const asOf = day(input.asOf)
+  if (input.asOf < '2023-12-28') return { applicable: false, asOf: input.asOf }
+  const texte = L1363.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const src = source('l136_3', texte)
+  if (src === null) return { applicable: false, asOf: input.asOf }
+  const r = L1363.partDividendesAssujettie({ dateAppreciationIn: asOf, dividendesIn: 0n, capitalEtPrimesIn: 0n, comptesCourantsIn: 0n })
+  return { ...applicable(input.asOf, texte.tag, [src]), thresholdPercent: percentOf(r.fractionSeuil) }
 }
 
 // CSG base of the self-employed (CSS L136-3, III and D136-5)
@@ -821,6 +837,26 @@ export function dividendAbatementEligibility(input: DividendAbatementEligibility
     casExcluIn: input.excludedCase ?? false,
   })
   return { ...applicable(input.asOf, texte.tag, [src]), eligible: r.eligible }
+}
+
+/** Rate of the deduction for professional expenses (CGI 83, 3°: 10 %) with its cap and floor, in the version in force on `asOf`. */
+export function flatRateExpenseDeductionRules(input: { asOf: string }): Dated<{ ratePercent: number; capCents: number; minimumCents: number }> {
+  const asOf = day(input.asOf)
+  const texte = Cgi83.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const src = source('83', texte)
+  if (src === null) return { applicable: false, asOf: input.asOf }
+  const r = Cgi83.deductionForfaitaire({ dateAppreciationIn: asOf, revenuBrutIn: 0n })
+  return { ...applicable(input.asOf, texte.tag, [src]), ratePercent: percentOf(r.taux), capCents: cents(r.plafond), minimumCents: cents(r.plancher) }
+}
+
+/** Rate of the abatement on dividends taxed at the progressive scale (CGI 158, 3, 2°: 40 %). */
+export function dividendAbatementRate(input: { asOf: string }): Dated<{ ratePercent: number }> {
+  const asOf = day(input.asOf)
+  const texte = Cgi158.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const src = source('158', texte)
+  if (src === null) return { applicable: false, asOf: input.asOf }
+  const r = Cgi158.abattementDividendes({ dateAppreciationIn: asOf, dividendesIn: 0n })
+  return { ...applicable(input.asOf, texte.tag, [src]), ratePercent: percentOf(r.tauxAbattement) }
 }
 
 export interface DividendFlatTax {

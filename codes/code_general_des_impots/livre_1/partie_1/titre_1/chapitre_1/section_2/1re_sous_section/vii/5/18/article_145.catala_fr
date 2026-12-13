@@ -33,6 +33,18 @@ déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
 
+# Paramètres du 1, les mêmes dans les rédactions tenues : part du capital
+# de droit commun (b, 5 %), seuils dérogatoires (b, 2,5 % du capital et 5 %
+# des droits de vote) et délais de conservation (c, deux ans, ou cinq ans au
+# seuil dérogatoire). RégimeSociétésMères les lit ici.
+déclaration champ d'application ParamètresRégimeSociétésMères:
+  entrée date_appréciation contenu date
+  résultat seuil_capital contenu décimal
+  résultat seuil_capital_dérogatoire contenu décimal
+  résultat seuil_droits_de_vote_dérogatoire contenu décimal
+  résultat délai_de_conservation_en_années contenu entier
+  résultat délai_dérogatoire_en_années contenu entier
+
 déclaration champ d'application RégimeSociétésMères:
   # Date de mise en paiement des produits de la participation.
   entrée date_appréciation contenu date
@@ -46,6 +58,7 @@ déclaration champ d'application RégimeSociétésMères:
   entrée pleine_ou_nue_propriété contenu booléen
   entrée date_acquisition contenu date
   interne texte contenu Texte
+  interne paramètres contenu ParamètresRégimeSociétésMères
   résultat seuil_de_droit_commun contenu booléen
   résultat seuil_dérogatoire contenu booléen
   résultat éligible contenu booléen
@@ -652,15 +665,19 @@ champ d'application RégimeSociétésMères:
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
 
+  définition paramètres égal à
+    résultat de ParamètresRégimeSociétésMères avec
+      { -- date_appréciation: date_appréciation }
   # 1, b : au moins 5 % du capital.
-  définition seuil_de_droit_commun égal à part_du_capital >= 5 %
+  définition seuil_de_droit_commun égal à
+    part_du_capital >= paramètres.seuil_capital
   # 1, b : à défaut, au moins 2,5 % du capital et 5 % des droits de vote, si
   # la société participante est contrôlée par des organismes sans but
   # lucratif.
   définition seuil_dérogatoire égal à
     non seuil_de_droit_commun
-    et part_du_capital >= 2,5 %
-    et part_des_droits_de_vote >= 5 %
+    et part_du_capital >= paramètres.seuil_capital_dérogatoire
+    et part_des_droits_de_vote >= paramètres.seuil_droits_de_vote_dérogatoire
     et contrôlée_par_organismes_sans_but_lucratif
 
   # 1, a et b.
@@ -672,13 +689,23 @@ champ d'application RégimeSociétésMères:
 
   # 1, c, premier alinéa : deux ans, ou cinq ans.
   définition délai_de_conservation_en_années égal à
-    si seuil_dérogatoire alors 5 sinon 2
+    si seuil_dérogatoire alors paramètres.délai_dérogatoire_en_années
+    sinon paramètres.délai_de_conservation_en_années
   définition fin_du_délai_de_conservation égal à
-    si seuil_dérogatoire
-    alors Date.ajout_arrondi_inférieur de date_acquisition, 5 an
-    sinon Date.ajout_arrondi_inférieur de date_acquisition, 2 an
+    Date.ajout_arrondi_inférieur de date_acquisition,
+      (1 an * délai_de_conservation_en_années)
   définition délai_accompli égal à
     date_appréciation >= fin_du_délai_de_conservation
+
+champ d'application ParamètresRégimeSociétésMères:
+  # 1, b : « au moins 5 % du capital » ; « 2,5 % du capital » et « 5 % des
+  # droits de vote » pour le seuil dérogatoire.
+  définition seuil_capital égal à 5 %
+  définition seuil_capital_dérogatoire égal à 2,5 %
+  définition seuil_droits_de_vote_dérogatoire égal à 5 %
+  # 1, c, premier alinéa : « deux ans », « cinq ans ».
+  définition délai_de_conservation_en_années égal à 2
+  définition délai_dérogatoire_en_années égal à 5
 ```
 
 ### Tests
@@ -788,4 +815,19 @@ champ d'application TestUsufruit:
   }
   assertion non r.éligible
   assertion r.fin_du_délai_de_conservation = |2022-02-28|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r contenu ParamètresRégimeSociétésMères
+
+champ d'application TestParamètres:
+  définition r égal à résultat de ParamètresRégimeSociétésMères
+    avec { -- date_appréciation: |2019-01-01| }
+  assertion r.seuil_capital = 5 %
+  assertion r.seuil_capital_dérogatoire = 2,5 %
+  assertion r.seuil_droits_de_vote_dérogatoire = 5 %
+  assertion r.délai_de_conservation_en_années = 2
+  assertion r.délai_dérogatoire_en_années = 5
 ```

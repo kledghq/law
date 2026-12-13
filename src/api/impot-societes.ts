@@ -2,18 +2,19 @@
 
 import * as R from '@kledg/catala-runtime'
 import { art, cents, count, day, iso, money, type Dated, type LawSource } from './common.js'
+import { percentOf } from './decimals.js'
 import * as Is from '../generated/Cgi_219.js'
 import * as Def from '../generated/Cgi_209.js'
 import * as Csb from '../generated/Cgi_235_ter_zc.js'
 import * as Cb from '../generated/Cgi_220_quinquies.js'
 import * as Ac from '../generated/Cgian3_359.js'
 import * as Ac1668 from '../generated/Cgi_1668.js'
-import * as Decl from '../generated/Cgi_223.js'
 import * as Cal from '../generated/Cgian3_360_bis.js'
 import * as Crl from '../generated/Cgi_234_nonies.js'
 import * as CrlInstalment from '../generated/Cgi_234_duodecies.js'
 import * as CrlRate from '../generated/Cgi_234_quindecies.js'
 import * as Sumptuary from '../generated/Cgi_223_quater.js'
+import * as Decl from '../generated/Cgi_223.js'
 
 // Impôt sur les sociétés (CGI art. 219, I)
 
@@ -527,7 +528,8 @@ export function lastInstalmentMinimum(input: LastInstalmentInput): Dated<{ perce
     acomptesVersesIn: money(input.paidCents, 'paidCents'),
   })
   const minimumCents = cents(r.montantMinimal)
-  const percent = input.turnoverTwelveMonthsCents > 100_000_000_000 ? 98 : input.turnoverTwelveMonthsCents >= 25_000_000_000 ? 95 : 0
+  // The share of the estimated IS of art. 1668, 1, a and b, as the rule gives it (0 below 250 M€).
+  const percent = Math.round(percentOf(r.fraction)) as 0 | 95 | 98
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1668, 1', 'LEGIARTI000033836779')], percent, minimumCents }
 }
 
@@ -589,6 +591,125 @@ export function corporateTaxReturnDue(closing: string): Dated<{ dueDate: string 
     version: texte.tag,
     sources: texte.tag === 'Cgi223_1983_12_30' || texte.tag === 'Cgi223_1999_03_31' ? [CGI223_SOURCES[texte.tag]] : [CGI223_SOURCES[texte.tag], art('C. trav., art. L3133-1', 'LEGIARTI000033020901')],
     dueDate: iso(r.dateLimite),
+  }
+}
+
+// Figures of the rules above, read from the Catala that applies them
+
+export interface CorporateTaxRates {
+  /** Normal rate of art. 219, I (25). */
+  normalRatePercent: number
+  /** Reduced rate of art. 219, I, b (15). */
+  reducedRatePercent: number
+  /** Profit taxed at the reduced rate per twelve months (42 500 €). */
+  reducedRateCeilingCents: number
+  /** Chiffre d'affaires per twelve months up to which the reduced rate applies (10 000 000 €). */
+  reducedRateTurnoverCeilingCents: number
+}
+
+/** Rates of the IS and ceilings of the reduced rate (CGI art. 219, I and I, b) for an exercice closed on `asOf`. */
+export function corporateTaxRates(input: { asOf: string }): Dated<CorporateTaxRates> {
+  const asOf = day(input.asOf)
+  const { texte } = Is.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Is.impotSurLesSocietes({
+    dateAppreciationIn: asOf,
+    beneficeImposableIn: 0n,
+    chiffreAffairesIn: 0n,
+    dureeExerciceIn: Is.DureeExercice.MoisEntiers(12n),
+    capitalEntierementLibereIn: true,
+    detentionPersonnesPhysiquesIn: true,
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: IS_SOURCES[texte.tag].slice(0, 1),
+    normalRatePercent: percentOf(r.tauxNormal),
+    reducedRatePercent: percentOf(r.tauxReduit),
+    reducedRateCeilingCents: cents(r.plafondBeneficeDouzeMois),
+    reducedRateTurnoverCeilingCents: cents(r.plafondChiffreAffaires),
+  }
+}
+
+export interface SocialContributionRates {
+  /** Share of the IS (3,3). */
+  ratePercent: number
+  /** Allowance per twelve months (763 000 €). */
+  allowanceCents: number
+  /** Chiffre d'affaires per twelve months below which an eligible SME is exempt (7 630 000 €). */
+  exemptionTurnoverCents: number
+}
+
+/** Rate, allowance and exemption threshold of the contribution sociale (CGI art. 235 ter ZC, I) for an exercice closed on `asOf`. */
+export function socialContributionRates(input: { asOf: string }): Dated<SocialContributionRates> {
+  const asOf = day(input.asOf)
+  const { texte } = Csb.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Csb.parametresContributionSociale({ dateAppreciationIn: asOf })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: CSB_SOURCES[texte.tag].slice(0, 1),
+    ratePercent: percentOf(r.taux),
+    allowanceCents: cents(r.abattementDouzeMois),
+    exemptionTurnoverCents: cents(r.seuilExoneration),
+  }
+}
+
+export interface DeficitCarryForwardLimits {
+  /** Fixed part of the limit (1 000 000 €), before the debt waivers that raise it. */
+  fixedLimitCents: number
+  /** Share of the profit above the limit that deficits may absorb (50). */
+  shareAbovePercent: number
+}
+
+/** The limit of the deficits carried forward (CGI art. 209, I, third paragraph) for an exercice closed on `asOf`. */
+export function deficitCarryForwardLimits(input: { asOf: string }): Dated<DeficitCarryForwardLimits> {
+  const asOf = day(input.asOf)
+  const { texte } = Def.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Def.parametresImputationDeficits({ dateAppreciationIn: asOf })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: DEFICIT_SOURCES[texte.tag],
+    fixedLimitCents: cents(r.montantFixe),
+    shareAbovePercent: percentOf(r.fractionExcedent),
+  }
+}
+
+/** The fixed cap of the carry-back (CGI art. 220 quinquies, I: 1 000 000 €) for a deficit of an exercice closed on `asOf`. */
+export function carryBackCap(input: { asOf: string }): Dated<{ capCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Cb.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Cb.parametresReportEnArriere({ dateAppreciationIn: asOf })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: CARRY_BACK_SOURCES[texte.tag], capCents: cents(r.montantMaximal) }
+}
+
+export interface CorporateTaxInstalmentRates {
+  /** Share of the reference IS per acompte (25: a quarter). */
+  sharePercent: number
+  /** Reference IS up to which no acompte is due (3 000 €). */
+  exemptUpToCents: number
+}
+
+/** Share of each acompte of the IS and the reference IS up to which none is due (CGI ann. III art. 359, 1 and 3), on `asOf`. */
+export function corporateTaxInstalmentRates(input: { asOf: string }): Dated<CorporateTaxInstalmentRates> {
+  const asOf = day(input.asOf)
+  const { texte } = Ac.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Ac.parametresAcompte({ dateAppreciationIn: asOf })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: INSTALMENT_SOURCES.slice(0, 1),
+    sharePercent: percentOf(r.fractionDeLImpot),
+    exemptUpToCents: cents(r.seuilDispense),
   }
 }
 

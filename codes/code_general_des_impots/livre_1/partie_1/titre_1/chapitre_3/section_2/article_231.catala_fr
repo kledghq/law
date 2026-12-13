@@ -80,6 +80,10 @@ déclaration champ d'application TaxeIndividuelle:
   résultat texte contenu Texte
   résultat seuils_connus contenu booléen
   résultat taux_normal contenu décimal
+  # Taux majorés du 2 bis, premier alinéa, donnés en résultat pour que l'API
+  # les expose.
+  résultat taux_premier_majoré contenu décimal
+  résultat taux_second_majoré contenu décimal
   résultat base_taux_normal contenu argent
   résultat base_premier_taux_majoré contenu argent
   résultat base_second_taux_majoré contenu argent
@@ -101,6 +105,10 @@ déclaration champ d'application Assujettissement:
   résultat exonération_franchise contenu booléen
   résultat redevable contenu booléen
   résultat rapport contenu décimal
+  # Part du chiffre d'affaires assujettie à la TVA à partir de laquelle
+  # l'employeur n'est pas redevable (1, premier alinéa, « 90 % au moins »),
+  # donnée en résultat pour que l'API l'expose.
+  résultat part_assujettie_minimale contenu décimal
 ```
 
 ### Texte applicable
@@ -1829,10 +1837,12 @@ champ d'application TaxeIndividuelle:
 
   # 2 bis, premier alinéa : 8,50 % pour la fraction comprise entre les deux
   # limites, 13,60 % pour la fraction qui excède la seconde.
+  définition taux_premier_majoré égal à 8,50 %
+  définition taux_second_majoré égal à 13,60 %
   définition taxe égal à
     base_taux_normal * taux_normal
-    + base_premier_taux_majoré * 0,085
-    + base_second_taux_majoré * 0,136
+    + base_premier_taux_majoré * taux_premier_majoré
+    + base_second_taux_majoré * taux_second_majoré
 
 champ d'application Assujettissement:
   définition texte égal à
@@ -1859,10 +1869,13 @@ champ d'application Assujettissement:
   # TVA sur 90 % au moins de son chiffre d'affaires de l'année civile
   # précédente, c'est-à-dire dont plus de 10 % des recettes n'ont pas ouvert
   # droit à déduction.
+  définition part_assujettie_minimale
+  sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 90 %
   définition redevable égal à
     non (texte sous forme AucunTexte)
     et non exonération_franchise
-    et rapport > 0,1
+    et rapport > 1,0 - part_assujettie_minimale
 ```
 
 ### Tests
@@ -2024,4 +2037,35 @@ champ d'application TestAssujettissement:
   assertion franchise.exonération_franchise et non franchise.redevable
   assertion franchise.texte sous forme Cgi231_2027_01_01
   assertion non sans_recettes.redevable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat métropole contenu TaxeIndividuelle
+  résultat guyane contenu TaxeIndividuelle
+  résultat assujettissement contenu Assujettissement
+
+champ d'application TestParamètres:
+  définition métropole égal à résultat de TaxeIndividuelle avec {
+    -- millésime: 2026
+    -- territoire: Métropole
+    -- rémunération_annuelle: 0 €
+  }
+  définition guyane égal à résultat de TaxeIndividuelle avec {
+    -- millésime: 2026
+    -- territoire: GuyaneMayotte
+    -- rémunération_annuelle: 0 €
+  }
+  définition assujettissement égal à résultat de Assujettissement avec {
+    -- date_appréciation: |2019-01-01|
+    -- recettes_totales: 0 €
+    -- recettes_sans_droit_à_déduction: 0 €
+    -- dans_limites_franchise: faux
+  }
+  assertion métropole.taux_normal = 4,25 %
+  assertion métropole.taux_premier_majoré = 8,5 %
+  assertion métropole.taux_second_majoré = 13,6 %
+  assertion guyane.taux_normal = 2,55 %
+  assertion assujettissement.part_assujettie_minimale = 90 %
 ```

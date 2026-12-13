@@ -82,6 +82,12 @@ déclaration champ d'application RéserveLégale:
   interne texte contenu Texte
   # Bénéfice de l'exercice diminué des pertes antérieures, au moins 0 €.
   résultat base contenu argent
+  # Les deux fractions de l'article, données en résultat pour que l'API les
+  # expose : la part du bénéfice prélevée (alinéa 1, « un vingtième au
+  # moins ») et la part du capital où le prélèvement cesse d'être obligatoire
+  # (alinéa 2, « le dixième du capital social »).
+  résultat fraction_du_bénéfice contenu décimal
+  résultat fraction_du_capital contenu décimal
   résultat vingtième contenu argent
   # Ce qui manque à la réserve pour atteindre le dixième du capital.
   résultat complément_au_dixième contenu argent
@@ -166,19 +172,27 @@ champ d'application RéserveLégale:
 
   # Alinéa 1 : « un prélèvement d'un vingtième au moins » ; au centime
   # supérieur.
+  définition fraction_du_bénéfice sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à 1,0 / 20,0
+  définition fraction_du_capital sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à 1,0 / 10,0
   définition vingtième sous condition non (texte sous forme AucunTexte)
   conséquence égal à
-    soit proche égal à base * 5 % dans
-    si proche * 20,0 < base alors proche + 0,01 € sinon proche
+    soit proche égal à base * fraction_du_bénéfice dans
+    si proche * (1,0 / fraction_du_bénéfice) < base
+    alors proche + 0,01 € sinon proche
 
   # Alinéa 2 : « lorsque la réserve atteint le dixième du capital social » ;
   # le dixième au centime supérieur.
   définition complément_au_dixième sous condition
     non (texte sous forme AucunTexte)
   conséquence égal à
-    soit proche égal à capital_social * 10 % dans
+    soit proche égal à capital_social * fraction_du_capital dans
     soit dixième égal à
-      si proche * 10,0 < capital_social alors proche + 0,01 € sinon proche dans
+      si proche * (1,0 / fraction_du_capital) < capital_social
+      alors proche + 0,01 € sinon proche dans
     Argent.positif de (dixième - réserve_légale)
 
   définition prélèvement_obligatoire sous condition
@@ -383,4 +397,22 @@ champ d'application TestGrandsMontants:
   assertion r.vingtième = 30 000 000 €
   assertion r.complément_au_dixième = 50 000 000 €
   assertion r.dotation_minimale = 30 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r contenu RéserveLégale
+
+champ d'application TestParamètres:
+  définition r égal à résultat de RéserveLégale avec {
+    -- date_appréciation: |2025-10-01|
+    -- société_soumise: vrai
+    -- bénéfice: 0 €
+    -- pertes_antérieures: 0 €
+    -- réserve_légale: 0 €
+    -- capital_social: 0 €
+  }
+  assertion r.fraction_du_bénéfice = 5 %
+  assertion r.fraction_du_capital = 10 %
 ```

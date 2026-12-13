@@ -14,6 +14,7 @@
 
 import * as R from '@kledg/catala-runtime'
 import { cents, money, type LawSource } from './common.js'
+import { percentOf } from './decimals.js'
 import type { ForMillesime } from './formulaires.js'
 import * as A33 from '../generated/F2033_2026_2033_a.js'
 import * as B33 from '../generated/F2033_2026_2033_b.js'
@@ -537,6 +538,22 @@ export function form2059FCapital(input: CapitalInput): ForMillesime<Capital> {
       detentionsIn: (input.holdingsHundredths ?? []).map((h, i) => holding(h, `holdingsHundredths[${i}]`)),
     })
     return capital(r.ligneP5, r.ligneP6, r.aLister)
+  })
+}
+
+/** Share of the capital from which a holder is listed on the 2033-F-SD (10 %). */
+export function form2033FListingThreshold(input: { millesime: number }): ForMillesime<{ thresholdPercent: number }> {
+  return held(input.millesime, SOURCES_2033, () => {
+    const r = pick(input.millesime, F33_25, F33).compositionDuCapital({ ligne901In: 0n, ligne902In: 0n, ligne903In: 0n, ligne904In: 0n, detentionsIn: [] })
+    return { thresholdPercent: percentOf(r.seuilDetention) }
+  })
+}
+
+/** Share of the capital from which a holder is listed on the 2059-F-SD (10 %). */
+export function form2059FListingThreshold(input: { millesime: number }): ForMillesime<{ thresholdPercent: number }> {
+  return held(input.millesime, SOURCES_2050, () => {
+    const r = pick(input.millesime, F59_25, F59).compositionDuCapital({ ligneP1In: 0n, ligneP3In: 0n, ligneP2In: 0n, ligneP4In: 0n, detentionsIn: [] })
+    return { thresholdPercent: percentOf(r.seuilDetention) }
   })
 }
 

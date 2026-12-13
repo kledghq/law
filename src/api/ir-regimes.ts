@@ -9,6 +9,7 @@
 
 import * as R from '@kledg/catala-runtime'
 import { art, cents, count, day, iso, money, type Dated, type LawSource } from './common.js'
+import { decimalOf, percentOf } from './decimals.js'
 import * as Micro from '../generated/Cgi_50_0.js'
 import * as Pay from '../generated/Cgi_62.js'
 import * as Gain from '../generated/Cgi_151_septies.js'
@@ -385,6 +386,32 @@ export function highIncomeContribution(input: HighIncomeContributionInput): Date
   }
 }
 
+export interface HighIncomeContributionScale {
+  /** Thresholds of the 3 % and 4 % rates for a single person and for joint taxation. */
+  single: { firstCents: number; secondCents: number }
+  joint: { firstCents: number; secondCents: number }
+  firstRatePercent: number
+  secondRatePercent: number
+}
+
+/** The scale of the contribution on high incomes (CGI art. 223 sexies, I, 1) on `asOf`. */
+export function highIncomeContributionScale(input: { asOf: string }): Dated<HighIncomeContributionScale> {
+  const asOf = day(input.asOf)
+  const { texte } = Cehr.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Cehr.contributionHautsRevenus({ dateAppreciationIn: asOf, revenuFiscalDeReferenceIn: 0n, impositionCommuneIn: false, revenuAnneePrecedenteIn: 0n, revenuPenultiemeAnneeIn: 0n, passibleDeuxAnneesPrecedentesIn: false })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 223 sexies', 'LEGIARTI000036427364')],
+    single: { firstCents: cents(r.premierSeuilPersonneSeule), secondCents: cents(r.secondSeuilPersonneSeule) },
+    joint: { firstCents: cents(r.premierSeuilImpositionCommune), secondCents: cents(r.secondSeuilImpositionCommune) },
+    firstRatePercent: percentOf(r.premierTaux),
+    secondRatePercent: percentOf(r.secondTaux),
+  }
+}
+
 // Contribution différentielle sur les hauts revenus (CGI art. 224)
 
 const CDHR_IDS: Versions<Cdhr.Texte> = {
@@ -453,6 +480,41 @@ export function highIncomeDifferentialContribution(input: HighIncomeDifferential
     sources: [art('CGI, art. 224', CDHR_IDS[texte.tag]), art('CGI, art. 223 sexies', 'LEGIARTI000036427364')],
     incomeCents: cents(r.revenuDeReference), liable: r.passible, twentyPercentCents: cents(r.montantVingtPourCent), decoteCents: cents(r.decote),
     highIncomeContributionCents: cents(r.contributionHautsRevenusRetenue), incomeTaxKeptCents: cents(r.impotRetenu), taxesCents: cents(r.impositionsMajorees), contributionCents: cents(r.contribution),
+  }
+}
+
+export interface HighIncomeDifferentialRules {
+  /** Reference income above which the contribution is due (I): single person and joint taxation. */
+  thresholdSingleCents: number
+  thresholdJointCents: number
+  /** Rate of III, 1° (20). */
+  ratePercent: number
+  /** V: décote up to these incomes, at this share of the difference (82,5). */
+  decoteUpToSingleCents: number
+  decoteUpToJointCents: number
+  decoteRatePercent: number
+  /** III, 2°: added per dependant (1 500 €) and for joint taxation (12 500 €). */
+  perDependantCents: number
+  jointTaxationCents: number
+}
+
+/** The figures of the contribution différentielle sur les hauts revenus (CGI art. 224) for the income of `incomeYear`. */
+export function highIncomeDifferentialRules(input: { incomeYear: number }): Dated<HighIncomeDifferentialRules> {
+  if (!Number.isSafeInteger(input.incomeYear)) throw new RangeError(`incomeYear must be a year, got ${input.incomeYear}`)
+  const asOf = `${input.incomeYear}-12-31`
+  const { texte } = Cdhr.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = Cdhr.contributionDifferentielle({
+    dateAppreciationIn: day(asOf), revenuFiscalDeReferenceIn: 100n, elementsExclusIn: 0n, impositionCommuneIn: false, personnesAChargeIn: 0n,
+    impotSurLeRevenuIn: 0n, avantagesReintegresIn: 0n, impositionsRetrancheesIn: 0n, prelevementsLiberatoiresIn: 0n,
+  })
+  return {
+    applicable: true, asOf, version: texte.tag,
+    sources: [art('CGI, art. 224', CDHR_IDS[texte.tag])],
+    thresholdSingleCents: cents(r.seuilPersonneSeule), thresholdJointCents: cents(r.seuilImpositionCommune),
+    ratePercent: percentOf(r.taux),
+    decoteUpToSingleCents: cents(r.seuilDecotePersonneSeule), decoteUpToJointCents: cents(r.seuilDecoteImpositionCommune), decoteRatePercent: percentOf(r.tauxDecote),
+    perDependantCents: cents(r.majorationParPersonneACharge), jointTaxationCents: cents(r.majorationImpositionCommune),
   }
 }
 
@@ -535,6 +597,50 @@ export function mileageAllowance(input: MileageAllowanceInput): Dated<MileageAll
     powerLabel: POWER_LABELS[r.puissanceDeLaLigne.tag],
     band, rate: ratio(rate), fixedCents: band === 2 ? cents(r.ligne.fixe) : 0,
     scaleCents: cents(r.montantBareme), electricIncreaseCents: cents(r.majoration), amountCents: cents(r.montant),
+  }
+}
+
+export interface MileageScaleRow {
+  /** Fiscal power covered: `fromCv` to `toCv` included (null: and above; both null for mopeds). */
+  fromCv: number | null
+  toCv: number | null
+  /** Band 1: distance x firstRate; band 2: distance x secondRate + fixedCents; band 3: distance x thirdRate. */
+  firstRate: number
+  secondRate: number
+  fixedCents: number
+  thirdRate: number
+}
+
+export interface MileageScaleTable {
+  /** Distances (km) up to which bands 1 and 2 apply, for each category. */
+  limitsKm: Record<MileageVehicle, { first: number; second: number }>
+  rows: Record<MileageVehicle, MileageScaleRow[]>
+  /** II: increase for an electric vehicle (20), 0 when the scale has none. */
+  electricIncreasePercent: number
+}
+
+/** The whole mileage scale for the income of `year` (CGI annexe IV, art. 6 B), read as mileageAllowance reads it (version in force on 31 December of the next year). */
+export function mileageScale(input: { year: number }): Dated<MileageScaleTable> {
+  if (!Number.isSafeInteger(input.year) || input.year < 1 || input.year > 9998) throw new RangeError(`year must be a calendar year, got ${input.year}`)
+  const asOf = `${String(input.year + 1).padStart(4, '0')}-12-31`
+  const { texte } = Mileage.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = Mileage.fraisKilometriques({ dateAppreciationIn: day(asOf), categorieIn: Mileage.Categorie.Automobile(null), puissanceIn: 3n, distanceIn: R.Decimal.of('0'), electriqueIn: false })
+  const b = r.bareme
+  const row = (l: Mileage.Ligne, fromCv: number | null, toCv: number | null): MileageScaleRow => ({ fromCv, toCv, firstRate: ratio(l.premier), secondRate: ratio(l.second), fixedCents: cents(l.fixe), thirdRate: ratio(l.troisieme) })
+  return {
+    applicable: true, asOf, version: texte.tag, sources: [art('CGI, annexe IV, art. 6 B', MILEAGE_IDS[texte.tag])],
+    limitsKm: {
+      car: { first: decimalOf(r.premierSeuilAutomobile), second: decimalOf(r.secondSeuilAutomobile) },
+      motorcycle: { first: decimalOf(r.premierSeuilMotocyclette), second: decimalOf(r.secondSeuilMotocyclette) },
+      moped: { first: decimalOf(b.seuilCyclo1), second: decimalOf(b.seuilCyclo2) },
+    },
+    rows: {
+      car: [row(b.auto3, null, 3), row(b.auto4, 4, 4), row(b.auto5, 5, 5), row(b.auto6, 6, 6), row(b.auto7, 7, null)],
+      motorcycle: [row(b.moto2, 1, 2), row(b.moto5, 3, 5), row(b.motoPlus, 6, null)],
+      moped: [row(b.cyclo, null, null)],
+    },
+    electricIncreasePercent: percentOf(r.tauxMajorationElectrique),
   }
 }
 

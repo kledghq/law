@@ -28,6 +28,15 @@ déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
 
+# Paramètres du I : le nombre de versements anticipés (deuxième alinéa,
+# « quatre ») et leur taux sur l'impôt de l'exercice précédent diminué de
+# l'abattement (« 3,3 % »). VersementsAnticipés les lit ici.
+déclaration champ d'application ParamètresVersementsAnticipés:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat taux contenu décimal
+  résultat nombre_de_versements contenu entier
+
 déclaration champ d'application VersementsAnticipés:
   entrée date_appréciation contenu date
   # Impôt sur les sociétés de l'exercice ou de la période d'imposition qui
@@ -39,6 +48,7 @@ déclaration champ d'application VersementsAnticipés:
   # Contribution dont l'entreprise prévoit d'être finalement redevable.
   entrée contribution_prévue contenu argent
   interne texte contenu Texte
+  interne paramètres contenu ParamètresVersementsAnticipés
   résultat base contenu argent
   résultat montant_des_versements contenu argent
   résultat nombre_de_versements contenu entier
@@ -84,10 +94,23 @@ peut se dispenser du paiement de nouveaux versements.
 II. – Les modalités d'application du présent article sont fixées par décret.
 
 ```catala
+champ d'application ParamètresVersementsAnticipés:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition taux sous condition texte sous forme Cgi1668d_2010_05_01
+  conséquence égal à 3,3 %
+  définition nombre_de_versements
+  sous condition texte sous forme Cgi1668d_2010_05_01
+  conséquence égal à 4
+
 champ d'application VersementsAnticipés:
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
+  définition paramètres égal à
+    résultat de ParamètresVersementsAnticipés avec
+      { -- date_appréciation: date_appréciation }
 
   # I, troisième alinéa.
   définition base égal à
@@ -95,8 +118,9 @@ champ d'application VersementsAnticipés:
     alors impôt_sociétés_précédent - abattement
     sinon 0 €
   définition montant_des_versements égal à
-    si texte sous forme AucunTexte alors 0 € sinon base * 3,3 %
-  définition nombre_de_versements égal à 4
+    si texte sous forme AucunTexte alors 0 € sinon base * paramètres.taux
+  définition nombre_de_versements égal à
+    si texte sous forme AucunTexte alors 0 sinon paramètres.nombre_de_versements
 
   # I, quatrième alinéa : « égal ou supérieur à la contribution ».
   définition dispense_de_nouveaux_versements égal à
@@ -167,4 +191,16 @@ champ d'application TestDispense:
   }
   assertion r.montant_des_versements = 2 809 499,42 €
   assertion r.dispense_de_nouveaux_versements
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r contenu ParamètresVersementsAnticipés
+
+champ d'application TestParamètres:
+  définition r égal à résultat de ParamètresVersementsAnticipés
+    avec { -- date_appréciation: |2010-05-01| }
+  assertion r.taux = 3,3 %
+  assertion r.nombre_de_versements = 4
 ```

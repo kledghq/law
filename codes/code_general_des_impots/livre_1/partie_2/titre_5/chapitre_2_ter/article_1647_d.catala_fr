@@ -64,7 +64,14 @@ déclaration champ d'application BaseMinimum:
   entrée durée_mois contenu entier
   interne texte contenu Texte
   # Limite inférieure puis limites supérieures des six tranches.
-  interne barème contenu liste de argent
+  # Le tableau du I, 1 (bornes hautes des cinq premières tranches de
+  # chiffre d'affaires, puis les sept montants entre lesquels le conseil
+  # municipal fixe la base minimum) et le chiffre d'affaires jusqu'auquel les
+  # redevables sont exonérés (deuxième alinéa), donnés en résultat pour que
+  # l'API les expose.
+  résultat bornes_tranches contenu liste de argent
+  résultat barème contenu liste de argent
+  résultat seuil_exonération contenu argent
   résultat chiffre_affaires_sur_douze_mois contenu argent
   # Rang de la tranche du barème, de 1 à 6.
   résultat tranche contenu entier
@@ -3820,13 +3827,12 @@ champ d'application BaseMinimum:
     sinon chiffre_affaires * (12,0 / décimal de durée_mois)
 
   # I, 1, tableau : tranches de chiffre d'affaires (toutes rédactions).
+  définition bornes_tranches sous condition non (texte sous forme AucunTexte)
+  conséquence égal à [10 000 €; 32 600 €; 100 000 €; 250 000 €; 500 000 €]
+  # La tranche : 1 plus le nombre de bornes que le chiffre d'affaires dépasse.
   définition tranche égal à
-    si chiffre_affaires_sur_douze_mois <= 10 000 € alors 1
-    sinon si chiffre_affaires_sur_douze_mois <= 32 600 € alors 2
-    sinon si chiffre_affaires_sur_douze_mois <= 100 000 € alors 3
-    sinon si chiffre_affaires_sur_douze_mois <= 250 000 € alors 4
-    sinon si chiffre_affaires_sur_douze_mois <= 500 000 € alors 5
-    sinon 6
+    1 + nombre de (liste de borne parmi bornes_tranches
+      tel que chiffre_affaires_sur_douze_mois > borne)
 
   # I, 1, tableau : entre 210 et 500, 1000, 2100, 3500, 5000, 6500.
   définition barème sous condition
@@ -3942,8 +3948,12 @@ champ d'application BaseMinimum:
     ou texte sous forme Cgi1647d_2026_01_01
     ou texte sous forme Cgi1647d_2026_07_01
   conséquence égal à vrai
+  définition seuil_exonération égal à 0 €
+  exception
+  définition seuil_exonération sous condition exonération_prévue
+  conséquence égal à 5 000 €
   définition exonéré égal à
-    exonération_prévue et chiffre_affaires_sur_douze_mois <= 5 000 €
+    exonération_prévue et chiffre_affaires_sur_douze_mois <= seuil_exonération
 ```
 
 ### Tests
@@ -4205,4 +4215,32 @@ champ d'application TestRédactions:
   assertion r2026_07_01.base_minimum_plancher = 250 €
   assertion r2026_07_01.base_minimum_plafond = 597 €
   assertion r2026_07_01.exonéré
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTableau:
+  résultat veille_2026_07 contenu BaseMinimum
+  résultat premier_jour_2026_07 contenu BaseMinimum
+
+champ d'application TestTableau:
+  # Le tableau la veille et le premier jour de la rédaction du 1er juillet
+  # 2026.
+  définition veille_2026_07 égal à résultat de BaseMinimum avec {
+    -- date_appréciation: |2026-06-30|
+    -- chiffre_affaires: 0 €
+    -- durée_mois: 12
+  }
+  définition premier_jour_2026_07 égal à résultat de BaseMinimum avec {
+    -- date_appréciation: |2026-07-01|
+    -- chiffre_affaires: 0 €
+    -- durée_mois: 12
+  }
+  assertion veille_2026_07.bornes_tranches
+    = [10 000 €; 32 600 €; 100 000 €; 250 000 €; 500 000 €]
+  assertion veille_2026_07.barème
+    = [247 €; 589 €; 1 179 €; 2 477 €; 4 129 €; 5 897 €; 7 669 €]
+  assertion premier_jour_2026_07.barème
+    = [250 €; 597 €; 1 194 €; 2 509 €; 4 183 €; 5 974 €; 7 769 €]
+  assertion premier_jour_2026_07.seuil_exonération = 5 000 €
 ```

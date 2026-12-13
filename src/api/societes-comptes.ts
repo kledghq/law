@@ -15,6 +15,7 @@
 
 import * as R from '@kledg/catala-runtime'
 import { art, cents, day, iso, money, type Dated, type LawSource } from './common.js'
+import { percentOf } from './decimals.js'
 import type { SizeCategory } from './comptabilite.js'
 import * as L12316 from '../generated/Ccom_l123_16.js'
 import * as L12322 from '../generated/Ccom_l123_22.js'
@@ -773,6 +774,15 @@ export function accountsConfidentiality(input: AccountsConfidentialityInput): Da
   }
 }
 
+/** Shares of the legal reserve (C. com. L232-10): at least a twentieth (5 %) of the profit until the reserve reaches a tenth (10 %) of the capital. */
+export function legalReserveRates(input: { asOf: string }): Dated<{ profitSharePercent: number; capitalSharePercent: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = L23210.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = L23210.reserveLegale({ dateAppreciationIn: asOf, societeSoumiseIn: true, beneficeIn: 0n, pertesAnterieuresIn: 0n, reserveLegaleIn: 0n, capitalSocialIn: 0n })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: RESERVE_SOURCES[texte.tag], profitSharePercent: percentOf(r.fractionDuBenefice), capitalSharePercent: percentOf(r.fractionDuCapital) }
+}
+
 // Subsidiary (Code de commerce art. L233-1)
 
 const SUBSIDIARY_SOURCES: Versions<L2331.Texte> = {
@@ -786,6 +796,15 @@ export function isSubsidiary(input: { asOf: string; capitalBasisPoints: number }
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
   const r = L2331.filiale({ dateAppreciationIn: asOf, fractionDuCapitalIn: share(input.capitalBasisPoints, 'capitalBasisPoints') })
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: SUBSIDIARY_SOURCES[texte.tag], subsidiary: r.filiale }
+}
+
+/** Share of the capital above which a company is a subsidiary (C. com. L233-1: more than half, 50 % excluded). */
+export function subsidiaryThreshold(input: { asOf: string }): Dated<{ capitalAbovePercent: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = L2331.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = L2331.filiale({ dateAppreciationIn: asOf, fractionDuCapitalIn: R.Decimal.of('0') })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: SUBSIDIARY_SOURCES[texte.tag], capitalAbovePercent: percentOf(r.seuil) }
 }
 
 // Participation (Code de commerce art. L233-2), with the subsidiary of L233-1

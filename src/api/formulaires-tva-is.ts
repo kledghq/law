@@ -7,6 +7,7 @@
 
 import * as R from '@kledg/catala-runtime'
 import { art, cents, day, money, type LawSource } from './common.js'
+import { percentOf } from './decimals.js'
 import type { ForMillesime } from './formulaires.js'
 import * as Arrondis from '../generated/Ca3_2026_arrondis.js'
 import * as Ca3A from '../generated/Ca3_2026_cadre_a.js'
@@ -917,6 +918,64 @@ export interface CvaeInstalment1329AcInput extends CvaeBaseInput {
   decreaseCents?: number
   /** Period of the instalment (box « PÉRIODE DE L'ACOMPTE »); only the 2025 form uses it: box O is due in September. */
   period?: 'june' | 'september'
+}
+
+export interface IsInstalment2571Rates {
+  /** A01 (normal rate, a quarter of 25 %), A02 (reduced rate, a quarter of 15 %), A03 (patents, 2,5 %). */
+  normalRatePercent: number
+  reducedRatePercent: number
+  patentRatePercent: number
+  /** B01: contribution on rental income (2,5 %), none to pay up to `rentalExemptUpToCents` (100 €). */
+  rentalRatePercent: number
+  rentalExemptUpToCents: number
+  /** B03: instalment of the social contribution (0,825 % of the reference IS). */
+  socialContributionRatePercent: number
+  /** B08 and B11: share of the estimated exceptional contributions (98 %). */
+  exceptionalSharePercent: number
+  /** B10: rate of the exceptional contribution of shipping companies (12 %). */
+  shippingRatePercent: number
+}
+
+/** The rates the notice of the relevé d'acompte 2571-SD gives for each line, for the form of `millesime`. */
+export function isInstalment2571Rates(input: { millesime: number }): ForMillesime<IsInstalment2571Rates> {
+  const sources = sourcesOf('acompte2571', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const r = (input.millesime === 2025 ? Acompte2571_2025 : Acompte2571).releveDAcompte({
+    beneficeTauxNormalIn: 0n, beneficeTauxReduitIn: 0n, resultatBrevetsIn: 0n, regularisationPremierAcompteIn: 0n, imputationsIn: [],
+    recettesRevenusLocatifsIn: 0n, impotDeReferenceContributionSocialeIn: 0n, regularisationContributionSocialeIn: 0n,
+    contributionExceptionnelleEstimeeIn: 0n, assietteTransportMaritimeIn: 0n, plusValueSiicIn: 0n,
+  })
+  return {
+    available: true, millesime: input.millesime, sources,
+    normalRatePercent: percentOf(r.tauxA01), reducedRatePercent: percentOf(r.tauxA02), patentRatePercent: percentOf(r.tauxA03),
+    rentalRatePercent: percentOf(r.tauxB01), rentalExemptUpToCents: cents(r.dispenseB01),
+    socialContributionRatePercent: percentOf(r.tauxB03), exceptionalSharePercent: percentOf(r.tauxB08), shippingRatePercent: percentOf(r.tauxB10),
+  }
+}
+
+export interface CvaeInstalment1329AcRates {
+  /** M: additional tax for the chambers of commerce (13,84 % in 2025, 9,23 % in 2026). */
+  additionalTaxPercent: number
+  /** O, 2025 only: complementary contribution (47,4 %); null on the 2026 form. */
+  complementaryContributionPercent: number | null
+  /** No payment when the total (P) does not exceed this (750 €). */
+  exemptUpToCents: number
+}
+
+/** The rates and the payment threshold printed on the relevé d'acompte 1329-AC-SD of `millesime`. */
+export function cvaeInstalment1329AcRates(input: { millesime: number }): ForMillesime<CvaeInstalment1329AcRates> {
+  const sources = sourcesOf('cvae1329ac', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const common = {
+    chiffreDAffairesA1In: 0n, periodeDifferenteDeDouzeMoisIn: false, chiffreDAffairesReelA2In: 0n, membreDUnGroupeIn: false, chiffreDAffairesGroupeA3In: 0n,
+    valeurAjouteeIn: 0n, caseD0In: false, exonerationsIn: 0n, reductionSupplementaireIn: 0n, augmentationIn: 0n, diminutionIn: 0n, caseM0In: false,
+  }
+  if (input.millesime === 2025) {
+    const r = Cvae1329ac2025.releveDAcompte({ ...common, acompteDeSeptembreIn: false })
+    return { available: true, millesime: input.millesime, sources, additionalTaxPercent: percentOf(r.tauxTaxeAdditionnelle), complementaryContributionPercent: percentOf(r.tauxContributionComplementaire), exemptUpToCents: cents(r.seuilDispense) }
+  }
+  const r = Cvae1329ac.releveDAcompte(common)
+  return { available: true, millesime: input.millesime, sources, additionalTaxPercent: percentOf(r.tauxTaxeAdditionnelle), complementaryContributionPercent: null, exemptUpToCents: cents(r.seuilDispense) }
 }
 
 export interface CvaeInstalment1329Ac {

@@ -189,10 +189,12 @@ déclaration champ d'application ImpôtSurLesSociétés:
   entrée détention_personnes_physiques contenu booléen
   interne texte contenu Texte
   interne prorata contenu décimal
-  interne taux_normal contenu décimal
-  interne taux_réduit contenu décimal
-  interne plafond_bénéfice_douze_mois contenu argent
-  interne plafond_chiffre_affaires contenu argent
+  # Paramètres du I (taux normal, taux réduit du b et ses deux plafonds pour
+  # douze mois), donnés en résultat pour que l'API les expose tels quels.
+  résultat taux_normal contenu décimal
+  résultat taux_réduit contenu décimal
+  résultat plafond_bénéfice_douze_mois contenu argent
+  résultat plafond_chiffre_affaires contenu argent
   résultat bénéfice_arrondi contenu argent
   résultat chiffre_affaires_douze_mois contenu argent
   résultat taux_réduit_applicable contenu booléen
@@ -1054,6 +1056,44 @@ champ d'application TestImpositionLongTerme:
 ```
 
 ```catala
+#[test]
+déclaration champ d'application TestParamètresPremierJour2023:
+  résultat r contenu ImpôtSurLesSociétés
+
+champ d'application TestParamètresPremierJour2023:
+  # Paramètres du I au premier jour de la rédaction de 2023.
+  définition r égal à résultat de ImpôtSurLesSociétés avec {
+    -- date_appréciation: |2023-01-01|
+    -- bénéfice_imposable: 0 €
+    -- chiffre_affaires: 0 €
+    -- durée_exercice: MoisEntiers contenu 12
+    -- capital_entièrement_libéré: vrai
+    -- détention_personnes_physiques: vrai
+  }
+  assertion r.taux_normal = 25%
+  assertion r.taux_réduit = 15%
+  assertion r.plafond_bénéfice_douze_mois = 42 500 €
+  assertion r.plafond_chiffre_affaires = 10 000 000 €
+
+#[test]
+déclaration champ d'application TestParamètresPremierJour2026:
+  résultat r contenu ImpôtSurLesSociétés
+
+champ d'application TestParamètresPremierJour2026:
+  # Paramètres du I au premier jour de la rédaction de 2026.
+  définition r égal à résultat de ImpôtSurLesSociétés avec {
+    -- date_appréciation: |2026-02-21|
+    -- bénéfice_imposable: 0 €
+    -- chiffre_affaires: 0 €
+    -- durée_exercice: MoisEntiers contenu 12
+    -- capital_entièrement_libéré: faux
+    -- détention_personnes_physiques: faux
+  }
+  assertion r.taux_normal = 25%
+  assertion r.taux_réduit = 15%
+  assertion r.plafond_bénéfice_douze_mois = 42 500 €
+  assertion r.plafond_chiffre_affaires = 10 000 000 €
+
 #[test]
 déclaration champ d'application TestDétentionCapital:
   résultat directe contenu DétentionCapital

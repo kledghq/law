@@ -79,6 +79,13 @@ déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
 
+# Paramètre du premier alinéa du I, le même dans toutes les rédactions
+# tenues : le montant fixe (1 000 000 €) qui borne le bénéfice sur lequel le
+# déficit s'impute. ReportEnArrière le lit ici.
+déclaration champ d'application ParamètresReportEnArrière:
+  entrée date_appréciation contenu date
+  résultat montant_maximal contenu argent
+
 déclaration champ d'application ReportEnArrière:
   # Date de clôture de l'exercice déficitaire.
   entrée date_appréciation contenu date
@@ -102,6 +109,7 @@ déclaration champ d'application ReportEnArrière:
   entrée option_exclue contenu booléen
   interne texte contenu Texte
   interne positif contenu argent dépend de montant contenu argent
+  interne paramètres contenu ParamètresReportEnArrière
   interne bénéfice_imposé contenu argent
   # Part non distribuée du bénéfice dont l'impôt a été payé par des crédits.
   résultat bénéfice_crédits_exclu contenu argent
@@ -1043,11 +1051,18 @@ Commun aux rédactions tenues (premier et troisième alinéas du I, premier
 alinéa du II).
 
 ```catala
+champ d'application ParamètresReportEnArrière:
+  # « un montant de 1 000 000 € » (premier alinéa du I).
+  définition montant_maximal égal à 1 000 000 €
+
 champ d'application ReportEnArrière:
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
   définition positif de montant égal à si montant > 0 € alors montant sinon 0 €
+  définition paramètres égal à
+    résultat de ParamètresReportEnArrière avec
+      { -- date_appréciation: date_appréciation }
 
   # Le bénéfice imposé : déclaré, hors bénéfice exonéré ou exclu.
   définition bénéfice_imposé égal à
@@ -1075,7 +1090,9 @@ champ d'application ReportEnArrière:
           soit non_distribué égal à
             positif de (déclaré - positif de bénéfice_distribué
               - positif de bénéfice_exclu - bénéfice_crédits_exclu) dans
-          soit plafond égal à si déclaré < 1 000 000 € alors déclaré sinon 1 000 000 € dans
+          soit plafond égal à
+            si déclaré < paramètres.montant_maximal alors déclaré
+            sinon paramètres.montant_maximal dans
           si non_distribué < plafond alors non_distribué sinon plafond))
 
   définition déficit_reporté_en_arrière égal à
@@ -1737,4 +1754,15 @@ champ d'application TestRemboursementAuDelàDe2Puissance31:
     -- procédure_de_conciliation: faux
   }
   assertion r.montant_remboursable = 85 899 344,92 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r contenu ParamètresReportEnArrière
+
+champ d'application TestParamètres:
+  définition r égal à résultat de ParamètresReportEnArrière
+    avec { -- date_appréciation: |2026-02-21| }
+  assertion r.montant_maximal = 1 000 000 €
 ```
