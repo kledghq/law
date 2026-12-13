@@ -14,7 +14,18 @@ compte des taxes récupérables (4456), puis les comptes des effets à payer
 (403, 405), des avances et acomptes versés (4091, virés en fin d'exercice à
 237 ou 238 pour une commande d'immobilisation), des factures non parvenues
 (408, taxes comprises, contre-passé à l'ouverture), des rabais hors factures
-(609) et des autres avoirs (4097).
+(609) et des autres avoirs (4097). `SensDesÉcritures` donne le sens dans
+lequel s'inscrivent, sur une facture ou sur un avoir reçu, le compte
+fournisseur, la contrepartie hors taxes et les taxes récupérables.
+
+Lectures retenues : l'article dit que 401 est « débité par le crédit [...]
+d'un compte de la classe 6 pour le montant des factures d'avoir reçues » ;
+l'avoir reçu inverse donc les sens de la facture. Il ne le dit ni pour le
+compte 404 (débité « notamment » par la trésorerie et 405), ni pour les
+taxes : l'avoir sur immobilisation et les taxes qu'un avoir comprend suivent
+le même renversement, l'avoir annulant la facture à concurrence de son
+montant. Pour les exercices ouverts de 2019 à 2024, l'article 944-40 de la
+consolidation de 2019 (module Pcg2019_944_40) dit la même chose.
 
 ```catala-metadata
 déclaration énumération NatureDeLAchat:
@@ -39,6 +50,22 @@ déclaration champ d'application FactureDAchat:
   résultat compte_des_factures_non_parvenues contenu entier
   résultat compte_des_rabais_hors_factures contenu entier
   résultat compte_des_autres_avoirs contenu entier
+
+déclaration énumération Pièce:
+  -- Facture
+  -- Avoir
+
+déclaration énumération Sens:
+  -- Débit
+  -- Crédit
+
+déclaration champ d'application SensDesÉcritures:
+  entrée pièce contenu Pièce
+  résultat sens_du_compte_fournisseur contenu Sens
+  # Comptes de la classe 6, ou comptes d'immobilisations, hors taxes
+  # récupérables.
+  résultat sens_de_la_contrepartie contenu Sens
+  résultat sens_des_taxes_récupérables contenu Sens
 ```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 163
@@ -168,6 +195,24 @@ champ d'application FactureDAchat:
   définition compte_des_factures_non_parvenues égal à 408
   définition compte_des_rabais_hors_factures égal à 609
   définition compte_des_autres_avoirs égal à 4097
+
+champ d'application SensDesÉcritures:
+  # « Le compte 401 « Fournisseurs » est crédité [...] par le débit des
+  # comptes concernés de la classe 6 [...] du compte 4456 » ; « Le compte 401
+  # est débité par le crédit [...] d'un compte de la classe 6 pour le montant
+  # des factures d'avoir reçues ».
+  définition sens_du_compte_fournisseur égal à
+    selon pièce sous forme
+    -- Facture: Crédit
+    -- Avoir: Débit
+  définition sens_de_la_contrepartie égal à
+    selon pièce sous forme
+    -- Facture: Débit
+    -- Avoir: Crédit
+  définition sens_des_taxes_récupérables égal à
+    selon pièce sous forme
+    -- Facture: Débit
+    -- Avoir: Crédit
 ```
 
 ### Tests
@@ -209,4 +254,19 @@ champ d'application TestImmobilisationIncorporelle:
     -- nature: ImmobilisationIncorporelle
   }
   assertion r.compte_des_avances_en_fin_d_exercice = Présent contenu 237
+
+#[test]
+déclaration champ d'application TestSens:
+  résultat facture contenu SensDesÉcritures
+  résultat avoir contenu SensDesÉcritures
+
+champ d'application TestSens:
+  définition facture égal à résultat de SensDesÉcritures avec { -- pièce: Facture }
+  assertion facture.sens_du_compte_fournisseur = Crédit
+  assertion facture.sens_de_la_contrepartie = Débit
+  assertion facture.sens_des_taxes_récupérables = Débit
+  définition avoir égal à résultat de SensDesÉcritures avec { -- pièce: Avoir }
+  assertion avoir.sens_du_compte_fournisseur = Débit
+  assertion avoir.sens_de_la_contrepartie = Crédit
+  assertion avoir.sens_des_taxes_récupérables = Crédit
 ```
