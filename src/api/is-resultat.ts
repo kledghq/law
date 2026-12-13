@@ -2,6 +2,7 @@
 
 import * as R from '@kledg/catala-runtime'
 import { art, cents, count, day, iso, money, type Dated, type LawSource } from './common.js'
+import { decimalOf, percentOf } from './decimals.js'
 import * as A8 from '../generated/Cgi_8.js'
 import * as A38 from '../generated/Cgi_38.js'
 import * as A39 from '../generated/Cgi_39.js'
@@ -470,6 +471,53 @@ export function decliningBalance(input: { asOf: string; usefulLifeYears: number;
       straightLineRate: num(r.tauxLineaire),
       decliningRate: num(loi.tauxDegressif),
       raisedCoefficient: loi.bienConcerne || tag === 'Cgi39a2008_12_04',
+    }
+  })
+}
+
+export interface DecliningBalanceBand {
+  /** Normal duration of use from which the band applies, in years (included). */
+  fromYears: number
+  /** Duration up to which it applies (included for the middle band, "5 or 6 years"); null for the last band ("more than 6 years"). */
+  toYears: number | null
+  /** True when `toYears` is excluded (the first band stops below the second). */
+  toExcluded: boolean
+  coefficient: number
+}
+
+export interface DecliningBalanceCoefficients {
+  /** Shortest normal duration for which art. 39 A, 1 fixes a coefficient (3 years). */
+  minimumYears: number
+  /** The three bands of the 1, second paragraph: 3 or 4 years, 5 or 6 years, more than 6 years. */
+  bands: DecliningBalanceBand[]
+  /** Acquired from 2008-12-04 to 2009-12-31: the raised coefficients (loi n° 2008-1443, art. 29). */
+  raisedCoefficients: boolean
+}
+
+/**
+ * The table of the coefficients of declining-balance depreciation (CGI art. 39 A, 1, second paragraph) for an
+ * asset acquired or made on `asOf`; `readOn` as in decliningBalance (the day the rule is read, by default `asOf`).
+ */
+export function decliningBalanceCoefficients(input: { asOf: string; readOn?: string }): Dated<DecliningBalanceCoefficients> {
+  const asOf = day(input.asOf)
+  if (A39A.texteApplicable({ dateAppreciationIn: asOf }).texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const loi = Loi2008_29.biensConcernes({ dateAppreciationIn: day(input.readOn ?? input.asOf), dateAcquisitionIn: asOf, dureeNormaleIn: R.Decimal.of('1') })
+  const readAt = loi.bienConcerne ? loi.debutPeriode : asOf
+  const tag = A39A.texteApplicable({ dateAppreciationIn: readAt }).texte.tag
+  const sources = (v: Version<A39A.Texte>): LawSource[] => [art('CGI, art. 39 A, 1', `LEGIARTI${A39A_IDS[v]}`), ...(loi.bienConcerne || v === 'Cgi39a2008_12_04' ? [LOI_2008_1443_29] : [])]
+  return rule(input.asOf, tag, sources, () => {
+    const r = A39A.amortissementDegressif({ dateAppreciationIn: readAt, dureeNormaleIn: R.Decimal.of('1') })
+    const minimumYears = decimalOf(r.dureeMinimale)
+    const middle = decimalOf(r.dureeTrancheMoyenne)
+    const long = decimalOf(r.dureeTrancheLongue)
+    return {
+      minimumYears,
+      bands: [
+        { fromYears: minimumYears, toYears: middle, toExcluded: true, coefficient: decimalOf(r.coefficientCourt) },
+        { fromYears: middle, toYears: long, toExcluded: false, coefficient: decimalOf(r.coefficientMoyen) },
+        { fromYears: long, toYears: null, toExcluded: false, coefficient: decimalOf(r.coefficientLong) },
+      ],
+      raisedCoefficients: loi.bienConcerne || tag === 'Cgi39a2008_12_04',
     }
   })
 }
@@ -1188,5 +1236,42 @@ export function taxBaseRounding(input: { asOf: string; amountCents: number }): D
     const r = A1649Undecies.arrondiDeLaBase({ dateAppreciationIn: asOf, montantIn: money(input.amountCents, 'amountCents') })
     const rounded = cents(r.montantArrondi)
     return { roundedCents: rounded, euros: rounded / 100 }
+  })
+}
+
+// Figures of the rules above, read from the Catala that applies them
+
+export interface ParentSubsidiaryThresholds {
+  /** Share of the capital at least (5). */
+  capitalSharePercent: number
+  /** Derogatory thresholds of a company controlled by non-profit bodies: capital (2,5) and voting rights (5). */
+  derogatoryCapitalSharePercent: number
+  derogatoryVotingSharePercent: number
+  /** Holding period, in years (2), and at the derogatory threshold (5). */
+  holdingYears: number
+  derogatoryHoldingYears: number
+}
+
+/** Thresholds and holding periods of the parent-subsidiary regime (CGI art. 145, 1, b and c) on `asOf`. */
+export function parentSubsidiaryThresholds(input: { asOf: string }): Dated<ParentSubsidiaryThresholds> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A145.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A145_SOURCES, () => {
+    const r = A145.parametresRegimeSocietesMeres({ dateAppreciationIn: asOf })
+    return {
+      capitalSharePercent: percentOf(r.seuilCapital),
+      derogatoryCapitalSharePercent: percentOf(r.seuilCapitalDerogatoire),
+      derogatoryVotingSharePercent: percentOf(r.seuilDroitsDeVoteDerogatoire),
+      holdingYears: Number(r.delaiDeConservationEnAnnees),
+      derogatoryHoldingYears: Number(r.delaiDerogatoireEnAnnees),
+    }
+  })
+}
+
+/** Rate (3,3 % of the previous IS above the allowance) and number (4) of the advance payments of the contribution sociale (CGI art. 1668 D, I) on `asOf`. */
+export function socialContributionInstalmentRates(input: { asOf: string }): Dated<{ ratePercent: number; instalments: number }> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A1668D.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A1668D_SOURCES, () => {
+    const r = A1668D.parametresVersementsAnticipes({ dateAppreciationIn: asOf })
+    return { ratePercent: percentOf(r.taux), instalments: Number(r.nombreDeVersements) }
   })
 }

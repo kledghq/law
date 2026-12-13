@@ -353,6 +353,31 @@ export function sarlStatutesAmendment(input: SarlStatutesAmendmentInput): Dated<
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: SARL_STATUTES_SOURCES[texte.tag], rule2005: r.regimeDe2005, quorumMet: r.quorumAtteint, adopted: r.adoptee }
 }
 
+export interface SarlStatutesAmendmentRules {
+  /** Rule of 2005 (al. 3): quorum of the parts on the first call (25) and the second (20), majority of the parts held by those present or represented (66,67: two thirds). */
+  firstCallQuorumPercent: number
+  secondCallQuorumPercent: number
+  majority2005Percent: number
+  /** Earlier rule (al. 2): majority of all the parts (75). */
+  majorityEarlierPercent: number
+}
+
+/** Quorums and majorities of a decision amending the statuts of a SARL (C. com. L223-30), as percents of the parts. */
+export function sarlStatutesAmendmentRules(input: { asOf: string }): Dated<SarlStatutesAmendmentRules> {
+  const asOf = day(input.asOf)
+  const { texte } = SarlStatutes.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = SarlStatutes.modificationStatuts({
+    dateAppreciationIn: asOf, decisionIn: SarlStatutes.Decision.AutreModification(R.UNIT), dateConstitutionIn: asOf, optionPourLeRegimeDe2005In: false,
+    partsTotalesIn: 100n, partsPresentesIn: 100n, voixPourIn: 100n, deuxiemeConvocationIn: false,
+  })
+  return {
+    applicable: true, asOf: input.asOf, version: texte.tag, sources: SARL_STATUTES_SOURCES[texte.tag],
+    firstCallQuorumPercent: percentOf(r.quorumPremiereConvocation), secondCallQuorumPercent: percentOf(r.quorumDeuxiemeConvocation),
+    majority2005Percent: percentOf(r.majoriteRegimeDe2005), majorityEarlierPercent: percentOf(r.majoriteRegimeAnterieur),
+  }
+}
+
 // SA: ordinary general meeting (C. com. L225-98)
 
 export interface SaOrdinaryMeetingVoteInput {

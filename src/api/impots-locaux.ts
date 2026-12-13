@@ -10,6 +10,7 @@
 
 import * as R from '@kledg/catala-runtime'
 import { art, cents, count, day, iso, money, type Dated } from './common.js'
+import { percentOf } from './decimals.js'
 import * as BareRental from '../generated/Cgi_1447.js'
 import * as Base from '../generated/Cgi_1467.js'
 import * as CfeDecl from '../generated/Cgi_1477.js'
@@ -634,5 +635,179 @@ export function cibsTaxRoundedToEuro(input: { asOf: string; amountCents: number 
     version: texte.tag,
     sources: [art('CIBS, art. L171-3', 'LEGIARTI000044604065'), art('CGI, art. 1724', 'LEGIARTI000006312863')],
     amountCents: cents(r.montantArrondi),
+  }
+}
+
+// Figures of the rules above, read from the Catala that applies them
+
+export interface CvaeRateBand {
+  /** Turnover from which the band applies (included), and up to which (excluded; null for the last band). */
+  fromCents: number
+  toCents: number | null
+  /** Rate at the start of the band, in percent, and the points added linearly across it (0 for a flat band). */
+  startPercent: number
+  risePercent: number
+}
+
+export interface CvaeRateScale {
+  /** I, a to e: the rate is nil below 500 000 €, then rises across bands b to d, flat in e. */
+  bands: CvaeRateBand[]
+  /** II: dégrèvement for a turnover below `reliefBelowCents`. */
+  reliefCents: number
+  reliefBelowCents: number
+}
+
+/** The scale of the CVAE rate of a year (CGI art. 1586 quater, I and II), as the rule applies it. */
+export function cvaeRateScale(input: { year: number }): Dated<CvaeRateScale> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = Rate.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = Rate.tauxCvae({ dateAppreciationIn: day(asOf), chiffreAffairesIn: 0n })
+  const [a, b, c, d] = [cents(r.seuilTauxNul), cents(r.seuilB), cents(r.seuilC), cents(r.seuilD)]
+  return {
+    applicable: true,
+    asOf,
+    version: texte.tag,
+    sources: quaterSource(texte.tag),
+    bands: [
+      { fromCents: 0, toCents: a, startPercent: 0, risePercent: 0 },
+      { fromCents: a, toCents: b, startPercent: 0, risePercent: number(r.tauxB) },
+      { fromCents: b, toCents: c, startPercent: number(r.tauxB), risePercent: number(r.tauxC) },
+      { fromCents: c, toCents: d, startPercent: number(r.baseD), risePercent: number(r.tauxD) },
+      { fromCents: d, toCents: null, startPercent: number(r.tauxE), risePercent: 0 },
+    ],
+    reliefCents: cents(r.degrevementPetiteEntreprise),
+    reliefBelowCents: cents(r.seuilDegrevement),
+  }
+}
+
+/** The cap of the value added (CGI art. 1586 sexies, I, 7): 80 % of the turnover up to 7 600 000 €, 85 % above. */
+export function cvaeValueAddedCapRates(input: { year: number }): Dated<{ thresholdCents: number; upToPercent: number; abovePercent: number }> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = VaCap.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = VaCap.plafondValeurAjoutee({ dateAppreciationIn: day(asOf), chiffreAffairesIn: 0n, valeurAjouteeIn: 0n })
+  return {
+    applicable: true,
+    asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 1586 sexies, I, 7', idOf(IDS_1586_SEXIES, texte.tag))],
+    thresholdCents: cents(r.seuilChiffreAffaires),
+    upToPercent: percentOf(r.pourcentageJusquAuSeuil),
+    abovePercent: percentOf(r.pourcentageAuDelaDuSeuil),
+  }
+}
+
+export interface CvaeMinimumRules {
+  /** Minimum CVAE (to 2023) and the turnover above which it applies; 0 when the version has none. */
+  minimumCents: number
+  minimumAboveTurnoverCents: number
+  /** From 2024: a CVAE up to `franchiseUpToCents` is not due. */
+  franchiseProvided: boolean
+  franchiseUpToCents: number
+}
+
+/** The minimum (to 2023) or the franchise (from 2024) of the CVAE of a year (CGI art. 1586 septies). */
+export function cvaeMinimumRules(input: { year: number }): Dated<CvaeMinimumRules> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = CvaeMin.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = CvaeMin.cotisationDue({ dateAppreciationIn: day(asOf), chiffreAffairesIn: 0n, cotisationIn: 0n })
+  return {
+    applicable: true,
+    asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 1586 septies', idOf(IDS_1586_SEPTIES, texte.tag))],
+    minimumCents: cents(r.minimumPrevu),
+    minimumAboveTurnoverCents: cents(r.seuilChiffreAffairesMinimum),
+    franchiseProvided: r.franchisePrevue,
+    franchiseUpToCents: cents(r.seuilFranchise),
+  }
+}
+
+export interface CfeMinimumBand {
+  band: number
+  /** Turnover above which the band applies (null for the first) and up to which it applies (null for the last). */
+  aboveCents: number | null
+  upToCents: number | null
+  /** Limits between which the commune sets the minimum base (the floor is the same for all the bands). */
+  floorCents: number
+  ceilingCents: number
+}
+
+export interface CfeMinimumBaseTable {
+  bands: CfeMinimumBand[]
+  /** Turnover up to which the cotisation minimum is not due (5 000 € since 2019); null when the version has no such exemption. */
+  exemptUpToCents: number | null
+}
+
+/** The table of the minimum base of CFE (CGI art. 1647 D, I, 1) in the version in force on `asOf`. */
+export function cfeMinimumBaseTable(input: { asOf: string }): Dated<CfeMinimumBaseTable> {
+  const asOf = day(input.asOf)
+  const { texte } = Minimum.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Minimum.baseMinimum({ dateAppreciationIn: asOf, chiffreAffairesIn: 0n, dureeMoisIn: 12n })
+  const limits = r.bornesTranches.map(cents)
+  const scale = r.bareme.map(cents)
+  // The table reads « entre 250 et 597 », « entre 250 et 1 194 »...: one floor for all the bands.
+  const bands: CfeMinimumBand[] = scale.slice(1).map((ceilingCents, i) => ({
+    band: i + 1,
+    aboveCents: i === 0 ? null : limits[i - 1]!,
+    upToCents: i < limits.length ? limits[i]! : null,
+    floorCents: scale[0]!,
+    ceilingCents,
+  }))
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 1647 D, I', idOf(IDS_1647_D, texte.tag))],
+    bands,
+    exemptUpToCents: r.exonerationPrevue ? cents(r.seuilExoneration) : null,
+  }
+}
+
+/** Share of the CFE of the year before paid as an instalment (50 %) and the CFE from which it is due (3 000 €), CGI art. 1679 quinquies. */
+export function cfeInstalmentRules(input: { year: number }): Dated<{ sharePercent: number; thresholdCents: number }> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = CfeInst.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = CfeInst.acompteCfe({ dateAppreciationIn: day(asOf), cotisationAnneePrecedenteIn: 0n })
+  return {
+    applicable: true,
+    asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 1679 quinquies', idOf(IDS_1679_QUINQUIES, texte.tag))],
+    sharePercent: percentOf(r.fractionAcompte),
+    thresholdCents: cents(r.seuil),
+  }
+}
+
+export interface VehicleE85AllowanceRules {
+  allowanceProvided: boolean
+  /** Emissions taken less this share (40), unless above `maxEmissions` g/km (250). */
+  emissionsAllowancePercent: number
+  maxEmissions: number
+  /** Power taken less these CV (2), unless above `maxHorsepower` (12). */
+  horsepowerAllowance: number
+  maxHorsepower: number
+}
+
+/** The E85 allowance of the CO2 scales (CIBS art. L421-125) on `asOf`; all 0 before 2025, when the article held another rule. */
+export function vehicleE85AllowanceRules(input: { asOf: string }): Dated<VehicleE85AllowanceRules> {
+  const asOf = day(input.asOf)
+  const { texte } = E85.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = E85.abattementE85({ dateAppreciationIn: asOf, superethanolE85In: true, emissionsIn: R.Decimal.of('0'), puissanceIn: 0n })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CIBS, art. L421-125', idOf(IDS_L421_125, texte.tag))],
+    allowanceProvided: r.abattementPrevu,
+    emissionsAllowancePercent: percentOf(r.tauxAbattementEmissions),
+    maxEmissions: number(r.emissionsMaximales),
+    horsepowerAllowance: Number(r.abattementPuissance),
+    maxHorsepower: Number(r.puissanceMaximale),
   }
 }
