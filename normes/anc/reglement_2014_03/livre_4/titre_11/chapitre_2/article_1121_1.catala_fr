@@ -9,10 +9,15 @@ consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
 tient. Le champ d'application `PlanDeComptes` donne les numéros des comptes de
 la liste, dans l'ordre du texte ; `CompteDuPlan` dit si un numéro y figure.
 Les numéros sont lus dans le texte par `scripts/pcg_comptes.py`, qui écrit
-aussi leurs intitulés pour l'API (Catala n'a pas de chaînes de caractères) ;
-le texte ne distingue plus les comptes en italiques (d'utilisation
-facultative) des autres : la liste ne dit pas lesquels forment le plan de
-comptes minimal.
+aussi leurs intitulés pour l'API (Catala n'a pas de chaînes de caractères).
+Le texte dit que le plan de comptes minimal est fait des comptes imprimés en
+caractères normaux et que les comptes imprimés en italiques sont
+d'utilisation facultative : les italiques, que le texte ne garde pas, sont
+lus dans le PDF de l'ANC par `scripts/anc_styles.sh` et
+`scripts/pcg_comptes.py` (liste `comptes_en_italiques`) ; `plan_minimal`
+donne les autres comptes, `CompteDuPlan` dit si un compte est facultatif.
+Lecture : une plage (« 471 à 473 ») prend les caractères de son premier
+numéro, le seul que le PDF imprime.
 
 Dates : la liste de la consolidation est celle du règlement ANC n° 2022-06,
 applicable aux exercices ouverts à compter du 1er janvier 2025 (son article
@@ -37,6 +42,10 @@ déclaration champ d'application PlanDeComptes:
   entrée date_appréciation contenu date
   interne texte contenu Texte
   résultat comptes contenu liste de entier
+  # Imprimés en italiques : d'utilisation facultative.
+  résultat comptes_en_italiques contenu liste de entier
+  # Les comptes imprimés en caractères normaux.
+  résultat plan_minimal contenu liste de entier
 
 déclaration champ d'application CompteDuPlan:
   entrée date_appréciation contenu date
@@ -45,6 +54,8 @@ déclaration champ d'application CompteDuPlan:
   interne texte contenu Texte
   résultat applicable contenu booléen
   résultat dans_la_liste contenu booléen
+  résultat facultatif contenu booléen
+  résultat du_plan_minimal contenu booléen
 ```
 
 ### Texte applicable
@@ -66,6 +77,10 @@ champ d'application PlanDeComptes:
       { -- date_appréciation: date_appréciation }).texte
   définition comptes sous condition texte sous forme AucunTexte
   conséquence égal à []
+  définition comptes_en_italiques sous condition texte sous forme AucunTexte
+  conséquence égal à []
+  définition plan_minimal égal à
+    liste de c parmi comptes tel que non (comptes_en_italiques contient c)
 
 champ d'application CompteDuPlan:
   définition plan égal à
@@ -75,6 +90,8 @@ champ d'application CompteDuPlan:
       { -- date_appréciation: date_appréciation }).texte
   définition applicable égal à non (texte sous forme AucunTexte)
   définition dans_la_liste égal à plan.comptes contient numéro
+  définition facultatif égal à plan.comptes_en_italiques contient numéro
+  définition du_plan_minimal égal à plan.plan_minimal contient numéro
 ```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 133
@@ -1507,6 +1524,46 @@ champ d'application PlanDeComptes:
     7817; 78173; 78174; 786; 7865; 7866; 78662; 78665; 787; 7872; 78725; 7873;
     7874; 7875; 7876
   ]
+
+  # Les comptes imprimés en italiques dans le PDF de l'ANC (lus par
+  # scripts/anc_styles.sh) : d'utilisation facultative.
+  définition comptes_en_italiques sous condition texte sous forme Consolidation2026
+  conséquence égal à [
+    1011; 1012; 1013; 10131; 10132; 1018; 102; 1041; 1042; 1043; 1044; 1045;
+    1209; 1511; 1512; 1514; 1515; 1516; 1518; 1521; 1522; 1523; 1524; 1525;
+    1526; 1527; 1618; 1638; 1648; 1651; 1655; 1658; 1661; 1662; 1668; 16711;
+    16712; 1681; 1682; 1685; 1687; 1688; 171; 174; 178; 181; 186; 187;
+    188; 2011; 2012; 20121; 20122; 2013; 2081; 2111; 2112; 2113; 2114; 2115;
+    2131; 2135; 2138; 2151; 21511; 21514; 2153; 21531; 21534; 2154; 2155; 2157;
+    2181; 2182; 2183; 2184; 2185; 2186; 2187; 2611; 2618; 2661; 2671; 2674;
+    2675; 2676; 2677; 2678; 2681; 2688; 2711; 2718; 2721; 2722; 2741; 2742;
+    2743; 2748; 2751; 2755; 2771; 2772; 278; 28187; 29081; 29187; 3221; 3222;
+    3223; 3224; 3225; 3261; 3265; 3267; 3581; 3585; 3586; 4011; 4017; 4041;
+    4047; 40971; 40974; 4111; 4117; 4181; 4188; 4246; 4248; 4282; 4284; 4286;
+    4382; 4386; 4421; 4422; 4423; 44551; 44558; 44562; 44563; 44566; 44567; 44568;
+    44571; 44578; 44581; 44583; 44584; 44586; 44587; 44811; 44812; 449; 4551; 4558;
+    4561; 45611; 45615; 45621; 45625; 4563; 4564; 4566; 4567; 4581; 4588; 471;
+    472; 473; 4741; 4742; 4746; 4751; 4752; 4756; 4761; 4762; 4768; 4771;
+    4772; 4778; 4781; 4871; 488; 4886; 4887; 4951; 4955; 4958; 4962; 4965;
+    4967; 5021; 5022; 5031; 5035; 5061; 5065; 5081; 5082; 5088; 5111; 5112;
+    5113; 5114; 5121; 5124; 5181; 5188; 5191; 5193; 5198; 5903; 5904; 5906;
+    5908; 6021; 6022; 60221; 60222; 60223; 60224; 60225; 6026; 60261; 60262; 60265;
+    60267; 6061; 6063; 6064; 6068; 6098; 6132; 6135; 6152; 6155; 6156; 6161;
+    6162; 6163; 61636; 61637; 61638; 6164; 6165; 6181; 6183; 6185; 6211; 6214;
+    6221; 6222; 6224; 6225; 6226; 6227; 6228; 6231; 6232; 6233; 6234; 6235;
+    6236; 6237; 6238; 6241; 6242; 6243; 6244; 6247; 6248; 6251; 6255; 6256;
+    6257; 6271; 6272; 6275; 6276; 6278; 6281; 6284; 6311; 6314; 6318; 6331;
+    6332; 6333; 6334; 6335; 6338; 6351; 63511; 63512; 63513; 63514; 6352; 6353;
+    6354; 63541; 6358; 6371; 6372; 6374; 6378; 6411; 6412; 6413; 6414; 6415;
+    644; 6451; 6452; 6453; 6454; 6458; 646; 6471; 6472; 6474; 6475; 6511;
+    6516; 6518; 6541; 6544; 6551; 6555; 6581; 6582; 6583; 6584; 6588; 6611;
+    66116; 66117; 6612; 6615; 6616; 6617; 6618; 66181; 66188; 6683; 68111; 68112;
+    68161; 68162; 68173; 68174; 68662; 68665; 68725; 6951; 6952; 6954; 7081; 7082;
+    7083; 7084; 7085; 7086; 7087; 7088; 71331; 71335; 71341; 71345; 71351; 71355;
+    71358; 7511; 7516; 7518; 7551; 7555; 7581; 7582; 7583; 7584; 7585; 7586;
+    7587; 7588; 7611; 7612; 7616; 7617; 7621; 7626; 7627; 7631; 7638; 7683;
+    78111; 78112; 78161; 78162; 78173; 78174; 78662; 78665; 78725
+  ]
 ```
 
 ### Tests
@@ -1617,4 +1674,51 @@ champ d'application TestNombreDeComptes:
     -- date_appréciation: |2026-06-30|
   }
   assertion nombre de p.comptes = 831
+  assertion nombre de p.plan_minimal + nombre de p.comptes_en_italiques = 831
+
+#[test]
+déclaration champ d'application TestCompteFacultatif:
+  résultat r contenu CompteDuPlan
+
+champ d'application TestCompteFacultatif:
+  définition r égal à résultat de CompteDuPlan avec {
+    -- date_appréciation: |2025-01-01|
+    -- numéro: 102
+  }
+  assertion r.dans_la_liste
+  assertion r.facultatif
+  assertion non r.du_plan_minimal
+
+#[test]
+déclaration champ d'application TestCompteDuPlanMinimal:
+  résultat r contenu CompteDuPlan
+
+champ d'application TestCompteDuPlanMinimal:
+  définition r égal à résultat de CompteDuPlan avec {
+    -- date_appréciation: |2026-06-30|
+    -- numéro: 1061
+  }
+  assertion r.du_plan_minimal
+  assertion non r.facultatif
+
+#[test]
+déclaration champ d'application TestPlageFacultative:
+  résultat r contenu CompteDuPlan
+
+champ d'application TestPlageFacultative:
+  définition r égal à résultat de CompteDuPlan avec {
+    -- date_appréciation: |2026-06-30|
+    -- numéro: 472
+  }
+  assertion r.facultatif
+
+#[test]
+déclaration champ d'application TestPlanMinimalAvant2025:
+  résultat p contenu PlanDeComptes
+
+champ d'application TestPlanMinimalAvant2025:
+  définition p égal à résultat de PlanDeComptes avec {
+    -- date_appréciation: |2024-12-31|
+  }
+  assertion nombre de p.plan_minimal = 0
 ```

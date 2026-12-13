@@ -1,0 +1,110 @@
+> Module Cgi_281_sexies
+
+## Code général des impôts, article 281 sexies
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section V : Calcul de la taxe ; I : Taux ; G : Taux particuliers_
+
+**Taux particulier de 2,10 % des ventes d'animaux de boucherie.** Le champ
+Taux donne le taux de la taxe sur la valeur ajoutée des ventes d'animaux
+vivants de boucherie et de charcuterie à des personnes non assujetties, de
+la rédaction du 31 mars 2001 (applicable depuis le 1er janvier 2001, note (1)
+du texte) à son abrogation par l'ordonnance n° 2025-1247 au 1er janvier 2027.
+La date d'appréciation est le jour de l'opération ; la note n'est pas
+appliquée avant le 31 mars 2001, date de la rédaction dans LEGI. Avant, pas
+de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi281sexies_2001_03_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Taux:
+  # Jour de l'opération.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat taux contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2001-03-31|
+  conséquence égal à Cgi281sexies_2001_03_31
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2001-03-31 au 2027-01-01 | LEGIARTI000006309516
+
+La taxe sur la valeur ajoutée est perçue au taux de 2,10 % en ce qui concerne
+les ventes d'animaux vivants de boucherie et de charcuterie faites à des
+personnes non assujetties à cette taxe (1).
+
+(1) Dispositions applicables à compter du 1er janvier 2001.
+
+```catala
+champ d'application Taux:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « perçue au taux de 2,10 % »
+  définition taux sous condition texte sous forme Cgi281sexies_2001_03_31
+  conséquence égal à 2,10%
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2001-03-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaux:
+  résultat r contenu Taux
+
+champ d'application TestTaux:
+  définition r égal à résultat de Taux avec
+    { -- date_appréciation: |2001-03-31| }
+  assertion r.taux = 0,021
+
+#[test]
+déclaration champ d'application TestDernierJour:
+  résultat r contenu Taux
+
+champ d'application TestDernierJour:
+  définition r égal à résultat de Taux avec
+    { -- date_appréciation: |2026-12-31| }
+  assertion r.taux = 0,021
+
+#[test]
+déclaration champ d'application Test2027:
+  résultat texte contenu Texte
+
+champ d'application Test2027:
+  # Recodification au code des impositions sur les biens et services.
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2027-01-01| }).texte
+  assertion texte sous forme AucunTexte
+```

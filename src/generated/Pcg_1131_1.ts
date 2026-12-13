@@ -256,10 +256,10 @@ export function compteDivisionnaire(compteDivisionnaireIn: CompteDivisionnaireIn
   numero = compteDivisionnaireIn.numeroIn;
   debutsDuNumero = compteDivisionnaireIn.debutsDuNumeroIn;
   result = pcg1121_1.planDeComptes({ dateAppreciationIn: dateAppreciation });
-  result1 = { comptes: result.comptes };
+  result1 = { comptes: result.comptes, comptesEnItaliques: result.comptesEnItaliques, planMinimal: result.planMinimal };
   plan = R.present([result1, loc[11]] as const);
   result__1 = pcg1121_1.compteDuPlan({ dateAppreciationIn: dateAppreciation, numeroIn: numero });
-  result1__1 = { applicable: result__1.applicable, dansLaListe: result__1.dansLaListe };
+  result1__1 = { applicable: result__1.applicable, dansLaListe: result__1.dansLaListe, facultatif: result__1.facultatif, duPlanMinimal: result__1.duPlanMinimal };
   applicable__1 = R.present([result1__1.applicable, loc[12]] as const);
   if (applicable__1.tag === "Absent") {
     R.error("NoValue", loc[3]);

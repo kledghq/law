@@ -321,6 +321,11 @@ export interface SarlStatutesAmendmentInput {
 export interface SarlStatutesAmendment {
   /** The quorum and two-thirds rule of al. 3 applies (false: three quarters of all the parts, al. 2). */
   rule2005: boolean
+  /**
+   * The quorum of al. 3 in percent of the parts: 25 on first call, 20 on second call; null when it does not apply
+   * (rule of al. 2, or a decision al. 3 does not cover).
+   */
+  legalQuorumPercent: number | null
   quorumMet: boolean
   adopted: boolean
 }
@@ -350,7 +355,8 @@ export function sarlStatutesAmendment(input: SarlStatutesAmendmentInput): Dated<
     voixPourIn: whole(input.votesFor, 'votesFor'),
     deuxiemeConvocationIn: input.secondCall ?? false,
   })
-  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: SARL_STATUTES_SOURCES[texte.tag], rule2005: r.regimeDe2005, quorumMet: r.quorumAtteint, adopted: r.adoptee }
+  const legalQuorumPercent = r.quorumLegal.tag === 'Present' ? percentOf(r.quorumLegal.value) : null
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: SARL_STATUTES_SOURCES[texte.tag], rule2005: r.regimeDe2005, legalQuorumPercent, quorumMet: r.quorumAtteint, adopted: r.adoptee }
 }
 
 // SA: ordinary general meeting (C. com. L225-98)

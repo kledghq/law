@@ -1,0 +1,150 @@
+> Module Ordonnance_2025_1247_49
+
+## Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49
+
+_Chapitre IV : Dispositions diverses et finales_
+
+**Entrée en vigueur de la recodification de la TVA.** L'ordonnance déplace
+la taxe sur la valeur ajoutée du code général des impôts vers le code des
+impositions sur les biens et services. Le champ EntréeEnVigueur donne le jour
+de son entrée en vigueur générale, selon la rédaction de l'article en vigueur
+au jour examiné, et dit si l'ordonnance est en vigueur ce jour-là : le 1er
+septembre 2026 dans la rédaction d'origine, le 1er janvier 2027 depuis celle
+du 29 juillet 2026, qui l'a reportée avant le 1er septembre 2026.
+
+Lectures retenues. La date d'appréciation est le jour examiné. Les
+dispositions exceptées, qui « entrent en vigueur aux dates qu'elles
+prévoient », ne sont pas écrites ici : chacune a ses dates dans son article.
+Avant le 21 décembre 2025, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ordonnance2025124749_2025_12_21
+  -- Ordonnance2025124749_2026_07_29
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application EntréeEnVigueur:
+  # Jour examiné.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat date_d_entrée_en_vigueur contenu date
+  résultat en_vigueur contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-12-21|
+  conséquence égal à Ordonnance2025124749_2025_12_21
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2026-07-29|
+  conséquence égal à Ordonnance2025124749_2026_07_29
+```
+
+### Version du 2025-12-21 au 2026-07-29 | LEGIARTI000053100911
+
+La présente ordonnance entre en vigueur le 1er septembre 2026, à l'exception
+des 7° et 8° de l'article 4, du 3° de l'article 9, 29° de l'article 10, du f
+du 22° du I et du II de l'article 11, du 3° du II de l'article 17 et des
+articles 18 à 21 qui entrent en vigueur aux dates qu'ils prévoient.
+
+```catala
+champ d'application EntréeEnVigueur:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « La présente ordonnance entre en vigueur le 1er septembre 2026 ».
+  définition date_d_entrée_en_vigueur
+    sous condition texte sous forme Ordonnance2025124749_2025_12_21
+  conséquence égal à |2026-09-01|
+
+  définition en_vigueur sous condition non (texte sous forme AucunTexte)
+  conséquence égal à date_appréciation >= date_d_entrée_en_vigueur
+```
+
+### Version à compter du 2026-07-29 | LEGIARTI000054587047
+
+La présente ordonnance entre en vigueur le 1er janvier 2027, à l'exception des
+7° et 8° de l'article 4, du 3° de l'article 9, du 29° de l'article 10, des
+16°, 17°, 18° bis, 20 bis, du f du 22°, du I et du II de l'article 11, du c du
+2° du III de l'article 14, du 3° du II de l'article 17, des articles 19 à 21,
+du 16° bis de l'article 23, du b du 6° et du 8° de l'article 25, du a du 1° de
+l'article 31, du 6° de l'article 33 et du 17° de l'article 35 qui entrent en
+vigueur aux dates qu'ils prévoient.
+
+```catala
+champ d'application EntréeEnVigueur:
+  # « La présente ordonnance entre en vigueur le 1er janvier 2027 ».
+  définition date_d_entrée_en_vigueur
+    sous condition texte sous forme Ordonnance2025124749_2026_07_29
+  conséquence égal à |2027-01-01|
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2025-12-20| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRédactionDOrigine:
+  résultat r contenu EntréeEnVigueur
+
+champ d'application TestRédactionDOrigine:
+  définition r égal à résultat de EntréeEnVigueur avec
+    { -- date_appréciation: |2026-07-28| }
+  assertion r.date_d_entrée_en_vigueur = |2026-09-01|
+  assertion non r.en_vigueur
+
+#[test]
+déclaration champ d'application TestReport:
+  résultat r contenu EntréeEnVigueur
+
+champ d'application TestReport:
+  # Rédaction du 29 juillet 2026 : le 1er septembre 2026 n'est plus le jour.
+  définition r égal à résultat de EntréeEnVigueur avec
+    { -- date_appréciation: |2026-09-01| }
+  assertion r.date_d_entrée_en_vigueur = |2027-01-01|
+  assertion non r.en_vigueur
+
+#[test]
+déclaration champ d'application TestVeille2027:
+  résultat r contenu EntréeEnVigueur
+
+champ d'application TestVeille2027:
+  définition r égal à résultat de EntréeEnVigueur avec
+    { -- date_appréciation: |2026-12-31| }
+  assertion non r.en_vigueur
+
+#[test]
+déclaration champ d'application Test2027:
+  résultat r contenu EntréeEnVigueur
+
+champ d'application Test2027:
+  définition r égal à résultat de EntréeEnVigueur avec
+    { -- date_appréciation: |2027-01-01| }
+  assertion r.date_d_entrée_en_vigueur = |2027-01-01|
+  assertion r.en_vigueur
+```

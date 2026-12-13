@@ -26,6 +26,9 @@ const DUE_SOURCES: Record<Exclude<Due.Texte['tag'], 'AucunTexte'>, LawSource> = 
   Cibsa16128_2025_03_22: art('CIBS, art. A161-28', 'LEGIARTI000051359502'),
 }
 const CALENDAR_SOURCES: Record<Exclude<Calendar.Texte['tag'], 'AucunTexte'>, LawSource> = {
+  Cgian2242sexies1979_07_01: art('CGI, annexe II, art. 242 sexies (version 1979-1999)', 'LEGIARTI000006294475'),
+  Cgian2242sexies1999_03_31: art('CGI, annexe II, art. 242 sexies (version du 31 mars 1999)', 'LEGIARTI000006294476'),
+  Cgian2242sexies2000_03_31: art('CGI, annexe II, art. 242 sexies (version 2000-2009)', 'LEGIARTI000006294477'),
   Cgian2242sexies2009_03_23: art('CGI, annexe II, art. 242 sexies (version 2009-2014)', 'LEGIARTI000020425478'),
   Cgian2242sexies2015_01_01: art('CGI, annexe II, art. 242 sexies (version 2015-2024)', 'LEGIARTI000030066029'),
   Cgian2242sexies2025_01_01: art('CGI, annexe II, art. 242 sexies', 'LEGIARTI000049826459'),
@@ -106,8 +109,12 @@ function simplifiedReturnDueBefore2025(input: VatReturnDueDateInput): Dated<{ du
     if (input.period !== 'calendar_year' || input.periodEnd !== input.exerciceEnd) return { applicable: false, asOf: input.asOf }
     const { texte } = Calendar.texteApplicable({ dateAppreciationIn: closing })
     if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+    // For the years declared under a wording before 2009, the wording in force on 1 April of the year of filing.
     const r = Calendar.declarationAnnuelle({ dateAppreciationIn: closing })
-    return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [CALENDAR_SOURCES[texte.tag], WORKING_DAYS_SOURCE], dueDate: optionalDay(r.dateLimite) }
+    const filing = r.texteDuDepot
+    if (filing.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+    const working = ['Cgian2242sexies1979_07_01', 'Cgian2242sexies1999_03_31', 'Cgian2242sexies2000_03_31'].includes(filing.tag) ? [] : [WORKING_DAYS_SOURCE]
+    return { applicable: true, asOf: input.asOf, version: filing.tag, sources: [CALENDAR_SOURCES[filing.tag], ...working], dueDate: optionalDay(r.dateLimite) }
   }
   if (input.periodEnd !== input.exerciceEnd) return { applicable: false, asOf: input.asOf }
   const { texte } = Shifted.texteApplicable({ dateAppreciationIn: asOf })

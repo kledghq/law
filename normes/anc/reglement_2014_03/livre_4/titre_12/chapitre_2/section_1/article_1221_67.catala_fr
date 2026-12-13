@@ -1,0 +1,115 @@
+> Module Pcg_1221_67
+
+## PCG (règlement ANC n° 2014-03), article 1221-67
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre II : Comptes de gestion ; Section 1 : Comptes de charges (Classe 6)_
+
+**Charges exceptionnelles.** PCG, article 1221-67, dans la consolidation de
+l'ANC au 1er janvier 2026, la seule version que ce dépôt tient (comme les
+autres articles de fonctionnement des comptes de charges). `ChargeExceptionnelle`
+donne le compte dont une subdivision est débitée d'une charge exceptionnelle
+(678 « Autres charges exceptionnelles ») ; quand l'entité n'a pas pu la
+distinguer en passant l'écriture, la même subdivision est débitée en fin
+d'exercice par le crédit du compte de charges d'abord imputé
+(`reclassement_en_fin_d_exercice`). `ChargeSurExerciceAntérieur` dit qu'en
+cours de période le compte 672 peut recevoir les charges sur exercices
+antérieurs, à réimputer en fin d'exercice. Ce qu'est une charge
+exceptionnelle (article 513-5 : un événement majeur et inhabituel) reste au
+jugement de l'entité : c'est une entrée. Ainsi une perte sur créance
+irrécouvrable sans caractère habituel (que l'article 1221-65 ne range pas au
+compte 654) va au compte 678 seulement si elle est exceptionnelle ; sinon le
+texte ne nomme pas de compte.
+
+```catala-metadata
+déclaration champ d'application ChargeExceptionnelle:
+  # La charge se rapporte au résultat exceptionnel (article 513-5).
+  entrée exceptionnelle contenu booléen
+  # L'entité n'a pas pu le distinguer au moment de l'écriture.
+  entrée distinguée_à_l_écriture contenu booléen
+  résultat compte contenu optionnel de entier
+  # Débit de la subdivision de 678 en fin d'exercice, par le crédit du
+  # compte de charges d'abord imputé.
+  résultat reclassement_en_fin_d_exercice contenu booléen
+
+déclaration champ d'application ChargeSurExerciceAntérieur:
+  résultat compte_en_cours_de_période contenu entier
+  résultat réimputation_en_fin_d_exercice contenu booléen
+```
+
+```catala
+champ d'application ChargeExceptionnelle:
+  définition compte égal à
+    si exceptionnelle alors Présent contenu 678 sinon Absent
+  définition reclassement_en_fin_d_exercice égal à
+    exceptionnelle et non distinguée_à_l_écriture
+
+champ d'application ChargeSurExerciceAntérieur:
+  définition compte_en_cours_de_période égal à 672
+  définition réimputation_en_fin_d_exercice égal à vrai
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 178
+
+67 : Charges exceptionnelles
+
+Les charges exceptionnelles sont inscrites au débit d’une subdivision du
+compte 678 « Autres charges exceptionnelles ».
+
+Si l’entité n’est pas en mesure de distinguer au moment même où elle passe les
+écritures que les charges se rapportent au résultat exceptionnel,
+l'affectation des charges à reclasser en résultat exceptionnel sera effectuée,
+en fin d'exercice, en les inscrivant au débit d’une subdivision du compte 678
+par le crédit du compte de charges initialement imputé.
+
+En cours de période, les entités peuvent utiliser le compte 672 pour
+enregistrer les charges sur exercices antérieurs à condition de les réimputer,
+en fin d'exercice, selon leur affectation, dans les charges d'exploitation,
+les charges financières et les charges exceptionnelles.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestExceptionnelle:
+  résultat r contenu ChargeExceptionnelle
+
+champ d'application TestExceptionnelle:
+  définition r égal à résultat de ChargeExceptionnelle avec {
+    -- exceptionnelle: vrai
+    -- distinguée_à_l_écriture: vrai
+  }
+  assertion r.compte = Présent contenu 678
+  assertion non r.reclassement_en_fin_d_exercice
+
+#[test]
+déclaration champ d'application TestReclassement:
+  résultat r contenu ChargeExceptionnelle
+
+champ d'application TestReclassement:
+  définition r égal à résultat de ChargeExceptionnelle avec {
+    -- exceptionnelle: vrai
+    -- distinguée_à_l_écriture: faux
+  }
+  assertion r.compte = Présent contenu 678
+  assertion r.reclassement_en_fin_d_exercice
+
+#[test]
+déclaration champ d'application TestNonExceptionnelle:
+  résultat r contenu ChargeExceptionnelle
+
+champ d'application TestNonExceptionnelle:
+  définition r égal à résultat de ChargeExceptionnelle avec {
+    -- exceptionnelle: faux
+    -- distinguée_à_l_écriture: faux
+  }
+  assertion r.compte = Absent
+  assertion non r.reclassement_en_fin_d_exercice
+
+#[test]
+déclaration champ d'application TestExercicesAntérieurs:
+  résultat r contenu ChargeSurExerciceAntérieur
+
+champ d'application TestExercicesAntérieurs:
+  définition r égal à résultat de ChargeSurExerciceAntérieur
+  assertion r.compte_en_cours_de_période = 672
+```

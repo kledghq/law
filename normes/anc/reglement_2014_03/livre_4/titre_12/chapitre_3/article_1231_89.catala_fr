@@ -1,0 +1,94 @@
+> Module Pcg_1231_89
+
+## PCG (règlement ANC n° 2014-03), article 1231-89
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre III : Comptes spéciaux (Classe 8)_
+
+**Bilan (comptes 890 et 891).** PCG, article 1231-89, dans la consolidation
+de l'ANC au 1er janvier 2026. `Comptes` donne les comptes 890 « Bilan
+d'ouverture » (réouverture des comptes) et 891 « Bilan de clôture » (clôture
+des comptes de l'exercice), que l'entité peut utiliser (« peuvent être
+utilisés »).
+
+Dates : la consolidation est celle du règlement ANC n° 2022-06, applicable
+aux exercices ouverts à compter du 1er janvier 2025 (son article 27) ; la date
+d'appréciation est le premier jour de l'exercice. Avant, le même compte
+figurait à l'article 948-89 de l'ancienne numérotation, qui n'est pas tenu
+ici : aucun texte ne s'applique.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Consolidation2026
+
+déclaration champ d'application TexteApplicable:
+  # Premier jour de l'exercice.
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Comptes:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat bilan_d_ouverture contenu optionnel de entier
+  résultat bilan_de_clôture contenu optionnel de entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  # Règlement ANC n° 2022-06, article 27 : exercices ouverts à compter du
+  # 1er janvier 2025.
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Consolidation2026
+
+champ d'application Comptes:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition bilan_d_ouverture égal à
+    si texte sous forme AucunTexte alors Absent sinon Présent contenu 890
+  définition bilan_de_clôture égal à
+    si texte sous forme AucunTexte alors Absent sinon Présent contenu 891
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 183
+
+89 : Bilan
+
+Les comptes 890 « Bilan d'ouverture » et 891 « Bilan de clôture » peuvent être
+utilisés pour la réouverture et la clôture des comptes de l'exercice. »
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestComptes:
+  résultat r contenu Comptes
+
+champ d'application TestComptes:
+  définition r égal à résultat de Comptes avec {
+    -- date_appréciation: |2025-01-01|
+  }
+  assertion r.bilan_d_ouverture = Présent contenu 890
+  assertion r.bilan_de_clôture = Présent contenu 891
+
+
+#[test]
+déclaration champ d'application TestAvant2025:
+  résultat r contenu Comptes
+
+champ d'application TestAvant2025:
+  définition r égal à résultat de Comptes avec {
+    -- date_appréciation: |2024-12-31|
+  }
+  assertion non r.applicable
+  assertion r.bilan_d_ouverture = Absent
+
+```

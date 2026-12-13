@@ -19,61 +19,106 @@ import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 import * as travailL3133_1 from "./Travail_l3133_1.js"
 
-const $P0 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 38, 12, 38, 17, ["Code général des impôts, annexe II, article 242 sexies"])
-const $P1 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 44, 11, 44, 16, ["Code général des impôts, annexe II, article 242 sexies"])
-const $P2 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 48, 12, 48, 23, ["Code général des impôts, annexe II, article 242 sexies"])
-const $P3 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 56, 27, 56, 37, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
-const $P4 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 61, 22, 61, 48, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
-const $P5 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 66, 22, 66, 48, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
-const $P6 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 71, 22, 71, 48, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
-const $P7 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 90, 5, 91, 57, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P8 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 94, 5, 101, 68, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P9 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 106, 5, 114, 26, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P10 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 107, 7, 107, 34, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P11 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 110, 10, 110, 36, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P12 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 114, 16, 114, 26, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P13 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 117, 5, 117, 10, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P14 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 118, 8, 118, 13, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P15 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 119, 22, 119, 82, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P16 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 119, 38, 119, 82, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P17 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 119, 39, 119, 72, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P18 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 167, 5, 167, 10, ["Version à compter du 2025-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P19 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 168, 22, 168, 28, ["Version à compter du 2025-01-01", "Code général des impôts, annexe II, article 242 sexies"])
-const $P20 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 176, 12, 176, 17, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P21 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 180, 5, 181, 52, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P22 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 182, 3, 182, 40, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P23 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 188, 12, 188, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P24 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 192, 23, 193, 56, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P25 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 194, 3, 194, 45, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P26 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 194, 13, 194, 45, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P27 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 198, 12, 198, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P28 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 199, 12, 199, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P29 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 203, 23, 204, 56, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P30 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 205, 23, 206, 50, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P31 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 207, 3, 207, 45, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P32 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 207, 13, 207, 45, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P33 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 208, 3, 208, 52, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P34 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 212, 12, 212, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P35 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 216, 23, 217, 56, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P36 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 218, 3, 218, 23, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P37 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 218, 13, 218, 23, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P38 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 222, 12, 222, 17, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P39 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 223, 12, 223, 17, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P40 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 226, 27, 227, 50, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P41 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 228, 27, 229, 50, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P42 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 230, 3, 230, 56, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
-const $P43 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 231, 3, 231, 56, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P0 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 52, 12, 52, 17, ["Code général des impôts, annexe II, article 242 sexies"])
+const $P1 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 58, 11, 58, 16, ["Code général des impôts, annexe II, article 242 sexies"])
+const $P2 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 61, 12, 61, 26, ["Code général des impôts, annexe II, article 242 sexies"])
+const $P3 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 64, 12, 64, 23, ["Code général des impôts, annexe II, article 242 sexies"])
+const $P4 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 72, 27, 72, 37, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
+const $P5 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 77, 22, 77, 48, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
+const $P6 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 82, 22, 82, 48, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
+const $P7 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 88, 22, 88, 32, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
+const $P8 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 93, 22, 93, 48, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
+const $P9 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 98, 22, 98, 48, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
+const $P10 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 103, 22, 103, 48, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
+const $P11 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 108, 22, 108, 48, ["Texte applicable", "Code général des impôts, annexe II, article 242 sexies"])
+const $P12 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 124, 5, 125, 90, ["Version du 1979-07-01 au 1999-03-31", "Code général des impôts, annexe II, article 242 sexies"])
+const $P13 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 125, 8, 125, 35, ["Version du 1979-07-01 au 1999-03-31", "Code général des impôts, annexe II, article 242 sexies"])
+const $P14 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 144, 5, 145, 90, ["Version du 1999-03-31 au 1999-07-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P15 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 145, 8, 145, 35, ["Version du 1999-03-31 au 1999-07-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P16 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 178, 5, 179, 57, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P17 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 184, 5, 191, 16, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P18 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 184, 8, 184, 13, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P19 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 185, 10, 185, 15, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P20 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 186, 10, 186, 15, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P21 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 190, 13, 190, 40, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P22 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 191, 11, 191, 16, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P23 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 194, 5, 201, 68, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P24 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 206, 5, 214, 26, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P25 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 207, 7, 207, 34, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P26 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 210, 10, 210, 36, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P27 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 214, 16, 214, 26, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P28 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 219, 22, 219, 82, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P29 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 219, 38, 219, 82, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P30 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 219, 39, 219, 72, ["Version du 2009-03-23 au 2015-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P31 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 268, 22, 268, 28, ["Version à compter du 2025-01-01", "Code général des impôts, annexe II, article 242 sexies"])
+const $P32 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 276, 12, 276, 17, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P33 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 280, 5, 281, 52, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P34 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 282, 3, 282, 40, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P35 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 288, 12, 288, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P36 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 292, 23, 293, 43, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P37 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 294, 3, 294, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P38 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 294, 13, 294, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P39 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 295, 3, 295, 67, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P40 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 299, 12, 299, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P41 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 303, 23, 304, 43, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P42 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 305, 3, 305, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P43 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 305, 13, 305, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P44 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 306, 3, 306, 67, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P45 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 310, 12, 310, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P46 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 313, 23, 314, 50, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P47 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 315, 3, 315, 36, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P48 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 319, 12, 319, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P49 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 322, 23, 323, 43, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P50 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 324, 3, 324, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P51 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 324, 13, 324, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P52 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 325, 3, 325, 67, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P53 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 329, 12, 329, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P54 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 332, 23, 333, 43, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P55 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 334, 3, 334, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P56 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 334, 13, 334, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P57 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 338, 12, 338, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P58 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 343, 23, 344, 43, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P59 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 345, 3, 345, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P60 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 345, 13, 345, 57, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P61 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 346, 3, 346, 67, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P62 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 352, 12, 352, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P63 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 356, 23, 357, 56, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P64 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 358, 3, 358, 45, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P65 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 358, 13, 358, 45, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P66 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 362, 12, 362, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P67 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 363, 12, 363, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P68 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 367, 23, 368, 56, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P69 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 369, 23, 370, 50, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P70 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 371, 3, 371, 45, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P71 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 371, 13, 371, 45, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P72 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 372, 3, 372, 52, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P73 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 376, 12, 376, 13, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P74 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 380, 23, 381, 56, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P75 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 382, 3, 382, 23, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P76 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 382, 13, 382, 23, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P77 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 386, 12, 386, 17, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P78 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 387, 12, 387, 17, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P79 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 390, 27, 391, 50, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P80 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 392, 27, 393, 50, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P81 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 394, 3, 394, 56, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
+const $P82 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/1/article_242_sexies.catala_fr", 395, 3, 395, 56, ["Tests", "Code général des impôts, annexe II, article 242 sexies"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
+  | R.Enum<"Cgian2242sexies1979_07_01", R.Unit>
+  | R.Enum<"Cgian2242sexies1999_03_31", R.Unit>
+  | R.Enum<"Cgian2242sexies2000_03_31", R.Unit>
   | R.Enum<"Cgian2242sexies2009_03_23", R.Unit>
   | R.Enum<"Cgian2242sexies2015_01_01", R.Unit>
   | R.Enum<"Cgian2242sexies2025_01_01", R.Unit>;
 export const Texte = {
   AucunTexte: (v: R.Unit): Texte => R.inj("AucunTexte", v, 0),
-  Cgian2242sexies2009_03_23: (v: R.Unit): Texte => R.inj("Cgian2242sexies2009_03_23", v, 1),
-  Cgian2242sexies2015_01_01: (v: R.Unit): Texte => R.inj("Cgian2242sexies2015_01_01", v, 2),
-  Cgian2242sexies2025_01_01: (v: R.Unit): Texte => R.inj("Cgian2242sexies2025_01_01", v, 3),
+  Cgian2242sexies1979_07_01: (v: R.Unit): Texte => R.inj("Cgian2242sexies1979_07_01", v, 1),
+  Cgian2242sexies1999_03_31: (v: R.Unit): Texte => R.inj("Cgian2242sexies1999_03_31", v, 2),
+  Cgian2242sexies2000_03_31: (v: R.Unit): Texte => R.inj("Cgian2242sexies2000_03_31", v, 3),
+  Cgian2242sexies2009_03_23: (v: R.Unit): Texte => R.inj("Cgian2242sexies2009_03_23", v, 4),
+  Cgian2242sexies2015_01_01: (v: R.Unit): Texte => R.inj("Cgian2242sexies2015_01_01", v, 5),
+  Cgian2242sexies2025_01_01: (v: R.Unit): Texte => R.inj("Cgian2242sexies2025_01_01", v, 6),
 } as const
 
 export interface TexteApplicable {
@@ -81,11 +126,36 @@ export interface TexteApplicable {
 }
 
 export interface DeclarationAnnuelle {
+  readonly texteDuDepot: Texte;
   readonly dateLimite: R.Option<R.CDate>;
 }
 
 export interface TestAvant {
   readonly texte: Texte;
+}
+
+export interface TestAnnee1997 {
+  readonly r: DeclarationAnnuelle;
+}
+
+export interface TestAnnee1998 {
+  readonly r: DeclarationAnnuelle;
+}
+
+export interface TestLacune {
+  readonly t: Texte;
+}
+
+export interface TestAnnee2000 {
+  readonly r: DeclarationAnnuelle;
+}
+
+export interface TestAnnee2007 {
+  readonly r: DeclarationAnnuelle;
+}
+
+export interface TestAnnee2008 {
+  readonly r: DeclarationAnnuelle;
 }
 
 export interface TestAnnee2014 {
@@ -117,6 +187,24 @@ export interface DeclarationAnnuelleIn {
 export interface TestAvantIn {
 }
 
+export interface TestAnnee1997In {
+}
+
+export interface TestAnnee1998In {
+}
+
+export interface TestLacuneIn {
+}
+
+export interface TestAnnee2000In {
+}
+
+export interface TestAnnee2007In {
+}
+
+export interface TestAnnee2008In {
+}
+
 export interface TestAnnee2014In {
 }
 
@@ -129,7 +217,7 @@ export interface TestAnnee2025In {
 export interface TestBornes2015In {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -138,17 +226,65 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let texte1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let texte1__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let texte11!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let texte11__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let texte111!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let texte111__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let texte1111!: R.Option<readonly [Texte, R.SourcePosition]>;
   let x!: readonly [Texte, R.SourcePosition];
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2025, 1, 1)) >= 0)) {
-    texte11 = R.present([R.inj("Cgian2242sexies2025_01_01", R.UNIT, 3), loc[6]] as const);
+    texte1111 = R.present([R.inj("Cgian2242sexies2025_01_01", R.UNIT, 6), loc[11]] as const);
   } else {
-     texte11 = R.absent;
+     texte1111 = R.absent;
+  }
+  if (texte1111.tag === "Absent") {
+    if ((R.compareDate(dateAppreciation, R.date(2015, 1, 1)) >= 0)) {
+      texte111__1 = R.present([R.inj("Cgian2242sexies2015_01_01", R.UNIT, 5), loc[10]] as const);
+    } else {
+       texte111__1 = R.absent;
+    }
+  }
+  else if (texte1111.tag === "Present") {
+    x = texte1111.value;
+    texte111__1 = R.present(x);
+  }
+  if (texte111__1.tag === "Absent") {
+    if ((R.compareDate(dateAppreciation, R.date(2009, 3, 23)) >= 0)) {
+      texte111 = R.present([R.inj("Cgian2242sexies2009_03_23", R.UNIT, 4), loc[9]] as const);
+    } else {
+       texte111 = R.absent;
+    }
+  }
+  else if (texte111__1.tag === "Present") {
+    x = texte111__1.value;
+    texte111 = R.present(x);
+  }
+  if (texte111.tag === "Absent") {
+    if ((R.compareDate(dateAppreciation, R.date(2000, 3, 31)) >= 0)) {
+      texte11__1 = R.present([R.inj("Cgian2242sexies2000_03_31", R.UNIT, 3), loc[8]] as const);
+    } else {
+       texte11__1 = R.absent;
+    }
+  }
+  else if (texte111.tag === "Present") {
+    x = texte111.value;
+    texte11__1 = R.present(x);
+  }
+  if (texte11__1.tag === "Absent") {
+    if ((R.compareDate(dateAppreciation, R.date(1999, 7, 1)) >= 0)) {
+      texte11 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[7]] as const);
+    } else {
+       texte11 = R.absent;
+    }
+  }
+  else if (texte11__1.tag === "Present") {
+    x = texte11__1.value;
+    texte11 = R.present(x);
   }
   if (texte11.tag === "Absent") {
-    if ((R.compareDate(dateAppreciation, R.date(2015, 1, 1)) >= 0)) {
-      texte1__1 = R.present([R.inj("Cgian2242sexies2015_01_01", R.UNIT, 2), loc[5]] as const);
+    if ((R.compareDate(dateAppreciation, R.date(1999, 3, 31)) >= 0)) {
+      texte1__1 = R.present([R.inj("Cgian2242sexies1999_03_31", R.UNIT, 2), loc[6]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -158,8 +294,8 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1__1 = R.present(x);
   }
   if (texte1__1.tag === "Absent") {
-    if ((R.compareDate(dateAppreciation, R.date(2009, 3, 23)) >= 0)) {
-      texte1 = R.present([R.inj("Cgian2242sexies2009_03_23", R.UNIT, 1), loc[4]] as const);
+    if ((R.compareDate(dateAppreciation, R.date(1979, 7, 1)) >= 0)) {
+      texte1 = R.present([R.inj("Cgian2242sexies1979_07_01", R.UNIT, 1), loc[5]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -169,7 +305,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[3]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[4]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -200,22 +336,35 @@ export function declarationAnnuelle(declarationAnnuelleIn: DeclarationAnnuelleIn
   let deuxiemeJourOuvreApres1erMai__1!: R.CDate;
   let deuxiemeJourOuvreApres1erMai1!: R.Option<R.CDate>;
   let j__1!: R.CDate;
+  let texteDuDepot!: Texte;
+  let texteDuDepot__1!: Texte;
+  let texteDuDepot1!: boolean;
+  let texteDuDepot1__1!: Texte;
+  let arg!: any;
+  let texteDuDepot1__2!: boolean;
+  let texteDuDepot12!: Texte;
+  let texteDuDepot1__3!: boolean;
+  let texteDuDepot13!: Texte;
+  let result__2!: TexteApplicable;
+  let result1__2!: TexteApplicable;
+  let texteDuDepot__2!: R.Option<readonly [Texte, R.SourcePosition]>;
   let dateLimite!: R.Option<R.CDate>;
   let dateLimite__1!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
   let dateLimite1!: boolean;
-  let dateLimite1__1!: Texte;
-  let arg!: any;
-  let dateLimite1__2!: boolean;
-  let dateLimite12!: Texte;
-  let dateLimite1__3!: R.CDate;
   let dateLimite__2!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
   let dateLimite2!: boolean;
-  let dateLimite2__1!: Texte;
+  let dateLimite2__1!: boolean;
   let dateLimite__3!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  let dateLimite3!: boolean;
+  let dateLimite3__1!: boolean;
+  let dateLimite3__2!: R.CDate;
+  let dateLimite__4!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  let dateLimite4!: boolean;
+  let dateLimite__5!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
   dateAppreciation = declarationAnnuelleIn.dateAppreciationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[7]] as const);
+  texte = R.present([result1.texte, loc[16]] as const);
   ouvre = (jourExamine: R.CDate): boolean => {
             let feries!: readonly (R.CDate)[];
             let result__1!: travailL3133_1.JoursFeries;
@@ -253,7 +402,7 @@ export function declarationAnnuelle(declarationAnnuelleIn: DeclarationAnnuelleIn
             ouvre__2 = (ferie: R.CDate): boolean => {
                          return (R.compareDate(ferie, jourExamine) === 0);
             };
-            ouvre__3 = R.present([(ouvre__1 && (!(R.find(ouvre__2, feries).tag === "Present"))), loc[8]] as const);
+            ouvre__3 = R.present([(ouvre__1 && (!(R.find(ouvre__2, feries).tag === "Present"))), loc[23]] as const);
             if (ouvre__3.tag === "Absent") {
               R.error("NoValue", loc[1]);
             }
@@ -262,9 +411,9 @@ export function declarationAnnuelle(declarationAnnuelleIn: DeclarationAnnuelleIn
               return arg[0];
             }
   };
-  premierMai = dateFr.depuisAnneeMoisJour(loc[10], (dateFr.accesAnnee(dateAppreciation) + BigInt(1)), BigInt(5), BigInt(1));
+  premierMai = dateFr.depuisAnneeMoisJour(loc[25], (dateFr.accesAnnee(dateAppreciation) + BigInt(1)), BigInt(5), BigInt(1));
   suivants__1 = (n: R.Integer): R.CDate => {
-                  return R.addDatDur(R.DateRounding.AbortOnRound, loc[11], premierMai, R.multDurInt(R.duration(0, 0, 1), n));
+                  return R.addDatDur(R.DateRounding.AbortOnRound, loc[26], premierMai, R.multDurInt(R.duration(0, 0, 1), n));
   };
   suivants = R.map(suivants__1, [BigInt(1), BigInt(2), BigInt(3), BigInt(4), BigInt(5), BigInt(6), BigInt(7), BigInt(8), BigInt(9), BigInt(10)]);
   ouvres__1 = (j: R.CDate): boolean => {
@@ -273,96 +422,280 @@ export function declarationAnnuelle(declarationAnnuelleIn: DeclarationAnnuelleIn
   ouvres = R.filter(ouvres__1, suivants);
   deuxiemeJourOuvreApres1erMai1 = listFr.niemeElement(ouvres, BigInt(2));
   if (deuxiemeJourOuvreApres1erMai1.tag === "Absent") {
-    R.error("Impossible", loc[12]);
+    R.error("Impossible", loc[27]);
   }
   else if (deuxiemeJourOuvreApres1erMai1.tag === "Present") {
     j__1 = deuxiemeJourOuvreApres1erMai1.value;
     deuxiemeJourOuvreApres1erMai__1 = j__1;
   }
-  deuxiemeJourOuvreApres1erMai = R.present([deuxiemeJourOuvreApres1erMai__1, loc[9]] as const);
-  if (texte.tag === "Absent") {
-    R.error("NoValue", loc[13]);
-  }
-  else if (texte.tag === "Present") {
-    arg = texte.value;
-    dateLimite1__1 = arg[0];
-  }
-  if (dateLimite1__1.tag === "AucunTexte") {
-    dateLimite1 = false;
-  }
-  else if (dateLimite1__1.tag === "Cgian2242sexies2009_03_23") {
-    dateLimite1 = true;
-  }
-  else if (dateLimite1__1.tag === "Cgian2242sexies2015_01_01") {
-    dateLimite1 = false;
-  }
-  else if (dateLimite1__1.tag === "Cgian2242sexies2025_01_01") {
-    dateLimite1 = false;
-  }
-  if (texte.tag === "Absent") {
-    R.error("NoValue", loc[14]);
-  }
-  else if (texte.tag === "Present") {
-    arg = texte.value;
-    dateLimite12 = arg[0];
-  }
-  if (dateLimite12.tag === "AucunTexte") {
-    dateLimite1__2 = false;
-  }
-  else if (dateLimite12.tag === "Cgian2242sexies2009_03_23") {
-    dateLimite1__2 = false;
-  }
-  else if (dateLimite12.tag === "Cgian2242sexies2015_01_01") {
-    dateLimite1__2 = true;
-  }
-  else if (dateLimite12.tag === "Cgian2242sexies2025_01_01") {
-    dateLimite1__2 = false;
-  }
-  if ((dateLimite1 || dateLimite1__2)) {
-    if (deuxiemeJourOuvreApres1erMai.tag === "Absent") {
-      R.error("NoValue", loc[17]);
-    }
-    else if (deuxiemeJourOuvreApres1erMai.tag === "Present") {
-      arg = deuxiemeJourOuvreApres1erMai.value;
-      dateLimite1__3 = arg[0];
-    }
-    dateLimite__1 = R.present([R.present(R.addDatDur(R.DateRounding.AbortOnRound, loc[16], dateLimite1__3, R.duration(0, 0, 0))), loc[15]] as const);
-  } else {
-     dateLimite__1 = R.absent;
-  }
+  deuxiemeJourOuvreApres1erMai = R.present([deuxiemeJourOuvreApres1erMai__1, loc[24]] as const);
   if (texte.tag === "Absent") {
     R.error("NoValue", loc[18]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
-    dateLimite2__1 = arg[0];
+    texteDuDepot1__1 = arg[0];
   }
-  if (dateLimite2__1.tag === "AucunTexte") {
+  if (texteDuDepot1__1.tag === "AucunTexte") {
+    texteDuDepot1 = false;
+  }
+  else if (texteDuDepot1__1.tag === "Cgian2242sexies1979_07_01") {
+    texteDuDepot1 = true;
+  }
+  else if (texteDuDepot1__1.tag === "Cgian2242sexies1999_03_31") {
+    texteDuDepot1 = false;
+  }
+  else if (texteDuDepot1__1.tag === "Cgian2242sexies2000_03_31") {
+    texteDuDepot1 = false;
+  }
+  else if (texteDuDepot1__1.tag === "Cgian2242sexies2009_03_23") {
+    texteDuDepot1 = false;
+  }
+  else if (texteDuDepot1__1.tag === "Cgian2242sexies2015_01_01") {
+    texteDuDepot1 = false;
+  }
+  else if (texteDuDepot1__1.tag === "Cgian2242sexies2025_01_01") {
+    texteDuDepot1 = false;
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[19]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    texteDuDepot12 = arg[0];
+  }
+  if (texteDuDepot12.tag === "AucunTexte") {
+    texteDuDepot1__2 = false;
+  }
+  else if (texteDuDepot12.tag === "Cgian2242sexies1979_07_01") {
+    texteDuDepot1__2 = false;
+  }
+  else if (texteDuDepot12.tag === "Cgian2242sexies1999_03_31") {
+    texteDuDepot1__2 = true;
+  }
+  else if (texteDuDepot12.tag === "Cgian2242sexies2000_03_31") {
+    texteDuDepot1__2 = false;
+  }
+  else if (texteDuDepot12.tag === "Cgian2242sexies2009_03_23") {
+    texteDuDepot1__2 = false;
+  }
+  else if (texteDuDepot12.tag === "Cgian2242sexies2015_01_01") {
+    texteDuDepot1__2 = false;
+  }
+  else if (texteDuDepot12.tag === "Cgian2242sexies2025_01_01") {
+    texteDuDepot1__2 = false;
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[20]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    texteDuDepot13 = arg[0];
+  }
+  if (texteDuDepot13.tag === "AucunTexte") {
+    texteDuDepot1__3 = false;
+  }
+  else if (texteDuDepot13.tag === "Cgian2242sexies1979_07_01") {
+    texteDuDepot1__3 = false;
+  }
+  else if (texteDuDepot13.tag === "Cgian2242sexies1999_03_31") {
+    texteDuDepot1__3 = false;
+  }
+  else if (texteDuDepot13.tag === "Cgian2242sexies2000_03_31") {
+    texteDuDepot1__3 = true;
+  }
+  else if (texteDuDepot13.tag === "Cgian2242sexies2009_03_23") {
+    texteDuDepot1__3 = false;
+  }
+  else if (texteDuDepot13.tag === "Cgian2242sexies2015_01_01") {
+    texteDuDepot1__3 = false;
+  }
+  else if (texteDuDepot13.tag === "Cgian2242sexies2025_01_01") {
+    texteDuDepot1__3 = false;
+  }
+  if ((texteDuDepot1 || (texteDuDepot1__2 || texteDuDepot1__3))) {
+    result__2 = texteApplicable({ dateAppreciationIn: dateFr.depuisAnneeMoisJour(loc[21], (dateFr.accesAnnee(dateAppreciation) + BigInt(1)), BigInt(4), BigInt(1)) });
+    result1__2 = { texte: result__2.texte };
+    texteDuDepot__1 = result1__2.texte;
+  } else {
+     if (texte.tag === "Absent") {
+       R.error("NoValue", loc[22]);
+     }
+     else if (texte.tag === "Present") {
+       arg = texte.value;
+       texteDuDepot__1 = arg[0];
+     }
+  }
+  texteDuDepot__2 = R.present([texteDuDepot__1, loc[17]] as const);
+  if (texteDuDepot__2.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (texteDuDepot__2.tag === "Present") {
+    arg = texteDuDepot__2.value;
+    texteDuDepot = arg[0];
+  }
+  if (texteDuDepot.tag === "AucunTexte") {
+    dateLimite1 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies1979_07_01") {
+    dateLimite1 = true;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies1999_03_31") {
+    dateLimite1 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2000_03_31") {
+    dateLimite1 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2009_03_23") {
+    dateLimite1 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2015_01_01") {
+    dateLimite1 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2025_01_01") {
+    dateLimite1 = false;
+  }
+  if (dateLimite1) {
+    dateLimite__1 = R.present([R.present(dateFr.depuisAnneeMoisJour(loc[13], (dateFr.accesAnnee(dateAppreciation) + BigInt(1)), BigInt(3), BigInt(31))), loc[12]] as const);
+  } else {
+     dateLimite__1 = R.absent;
+  }
+  if (texteDuDepot.tag === "AucunTexte") {
     dateLimite2 = false;
   }
-  else if (dateLimite2__1.tag === "Cgian2242sexies2009_03_23") {
+  else if (texteDuDepot.tag === "Cgian2242sexies1979_07_01") {
     dateLimite2 = false;
   }
-  else if (dateLimite2__1.tag === "Cgian2242sexies2015_01_01") {
-    dateLimite2 = false;
-  }
-  else if (dateLimite2__1.tag === "Cgian2242sexies2025_01_01") {
+  else if (texteDuDepot.tag === "Cgian2242sexies1999_03_31") {
     dateLimite2 = true;
   }
-  if (dateLimite2) {
-    dateLimite__2 = R.present([R.absent, loc[19]] as const);
+  else if (texteDuDepot.tag === "Cgian2242sexies2000_03_31") {
+    dateLimite2 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2009_03_23") {
+    dateLimite2 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2015_01_01") {
+    dateLimite2 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2025_01_01") {
+    dateLimite2 = false;
+  }
+  if (texteDuDepot.tag === "AucunTexte") {
+    dateLimite2__1 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies1979_07_01") {
+    dateLimite2__1 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies1999_03_31") {
+    dateLimite2__1 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2000_03_31") {
+    dateLimite2__1 = true;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2009_03_23") {
+    dateLimite2__1 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2015_01_01") {
+    dateLimite2__1 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2025_01_01") {
+    dateLimite2__1 = false;
+  }
+  if ((dateLimite2 || dateLimite2__1)) {
+    dateLimite__2 = R.present([R.present(dateFr.depuisAnneeMoisJour(loc[15], (dateFr.accesAnnee(dateAppreciation) + BigInt(1)), BigInt(4), BigInt(30))), loc[14]] as const);
   } else {
      dateLimite__2 = R.absent;
   }
-  dateLimite__3 = R.handleExceptions([dateLimite__1, dateLimite__2]);
-  if (dateLimite__3.tag === "Absent") {
-    R.error("NoValue", loc[2]);
+  if (texteDuDepot.tag === "AucunTexte") {
+    dateLimite3 = false;
   }
-  else if (dateLimite__3.tag === "Present") {
-    arg = dateLimite__3.value;
+  else if (texteDuDepot.tag === "Cgian2242sexies1979_07_01") {
+    dateLimite3 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies1999_03_31") {
+    dateLimite3 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2000_03_31") {
+    dateLimite3 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2009_03_23") {
+    dateLimite3 = true;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2015_01_01") {
+    dateLimite3 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2025_01_01") {
+    dateLimite3 = false;
+  }
+  if (texteDuDepot.tag === "AucunTexte") {
+    dateLimite3__1 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies1979_07_01") {
+    dateLimite3__1 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies1999_03_31") {
+    dateLimite3__1 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2000_03_31") {
+    dateLimite3__1 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2009_03_23") {
+    dateLimite3__1 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2015_01_01") {
+    dateLimite3__1 = true;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2025_01_01") {
+    dateLimite3__1 = false;
+  }
+  if ((dateLimite3 || dateLimite3__1)) {
+    if (deuxiemeJourOuvreApres1erMai.tag === "Absent") {
+      R.error("NoValue", loc[30]);
+    }
+    else if (deuxiemeJourOuvreApres1erMai.tag === "Present") {
+      arg = deuxiemeJourOuvreApres1erMai.value;
+      dateLimite3__2 = arg[0];
+    }
+    dateLimite__3 = R.present([R.present(R.addDatDur(R.DateRounding.AbortOnRound, loc[29], dateLimite3__2, R.duration(0, 0, 0))), loc[28]] as const);
+  } else {
+     dateLimite__3 = R.absent;
+  }
+  if (texteDuDepot.tag === "AucunTexte") {
+    dateLimite4 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies1979_07_01") {
+    dateLimite4 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies1999_03_31") {
+    dateLimite4 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2000_03_31") {
+    dateLimite4 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2009_03_23") {
+    dateLimite4 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2015_01_01") {
+    dateLimite4 = false;
+  }
+  else if (texteDuDepot.tag === "Cgian2242sexies2025_01_01") {
+    dateLimite4 = true;
+  }
+  if (dateLimite4) {
+    dateLimite__4 = R.present([R.absent, loc[31]] as const);
+  } else {
+     dateLimite__4 = R.absent;
+  }
+  dateLimite__5 = R.handleExceptions([dateLimite__1, dateLimite__2, dateLimite__3, dateLimite__4]);
+  if (dateLimite__5.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (dateLimite__5.tag === "Present") {
+    arg = dateLimite__5.value;
     dateLimite = arg[0];
   }
-  return { dateLimite: dateLimite };
+  return { texteDuDepot: texteDuDepot, dateLimite: dateLimite };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -372,11 +705,11 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let texte__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let arg!: readonly [Texte, R.SourcePosition];
   let testAvant__1!: boolean;
-  result = texteApplicable({ dateAppreciationIn: R.date(2009, 3, 22) });
+  result = texteApplicable({ dateAppreciationIn: R.date(1979, 6, 30) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[21]] as const);
+  texte__1 = R.present([result1.texte, loc[33]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[32]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -384,6 +717,15 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if (texte.tag === "AucunTexte") {
     testAvant__1 = true;
+  }
+  else if (texte.tag === "Cgian2242sexies1979_07_01") {
+    testAvant__1 = false;
+  }
+  else if (texte.tag === "Cgian2242sexies1999_03_31") {
+    testAvant__1 = false;
+  }
+  else if (texte.tag === "Cgian2242sexies2000_03_31") {
+    testAvant__1 = false;
   }
   else if (texte.tag === "Cgian2242sexies2009_03_23") {
     testAvant__1 = false;
@@ -396,9 +738,281 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[34]);
   }
   return { texte: texte };
+}
+
+export function testAnnee1997(testAnnee1997In: TestAnnee1997In): TestAnnee1997 {
+  let r!: DeclarationAnnuelle;
+  let result!: DeclarationAnnuelle;
+  let result1!: DeclarationAnnuelle;
+  let r__1!: R.Option<readonly [DeclarationAnnuelle, R.SourcePosition]>;
+  let arg!: readonly [DeclarationAnnuelle, R.SourcePosition];
+  let testAnnee1997__1!: boolean;
+  let testAnnee19971!: Texte;
+  result = declarationAnnuelle({ dateAppreciationIn: R.date(1997, 12, 31) });
+  result1 = { texteDuDepot: result.texteDuDepot, dateLimite: result.dateLimite };
+  r__1 = R.present([result1, loc[36]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[35]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!R.eq(loc[38], r.dateLimite, R.present(R.date(1998, 3, 31))))) {
+    r;
+    R.error("AssertionFailed", loc[37]);
+  }
+  testAnnee19971 = r.texteDuDepot;
+  if (testAnnee19971.tag === "AucunTexte") {
+    testAnnee1997__1 = false;
+  }
+  else if (testAnnee19971.tag === "Cgian2242sexies1979_07_01") {
+    testAnnee1997__1 = true;
+  }
+  else if (testAnnee19971.tag === "Cgian2242sexies1999_03_31") {
+    testAnnee1997__1 = false;
+  }
+  else if (testAnnee19971.tag === "Cgian2242sexies2000_03_31") {
+    testAnnee1997__1 = false;
+  }
+  else if (testAnnee19971.tag === "Cgian2242sexies2009_03_23") {
+    testAnnee1997__1 = false;
+  }
+  else if (testAnnee19971.tag === "Cgian2242sexies2015_01_01") {
+    testAnnee1997__1 = false;
+  }
+  else if (testAnnee19971.tag === "Cgian2242sexies2025_01_01") {
+    testAnnee1997__1 = false;
+  }
+  if ((!testAnnee1997__1)) {
+    r;
+    R.error("AssertionFailed", loc[39]);
+  }
+  return { r: r };
+}
+
+export function testAnnee1998(testAnnee1998In: TestAnnee1998In): TestAnnee1998 {
+  let r!: DeclarationAnnuelle;
+  let result!: DeclarationAnnuelle;
+  let result1!: DeclarationAnnuelle;
+  let r__1!: R.Option<readonly [DeclarationAnnuelle, R.SourcePosition]>;
+  let arg!: readonly [DeclarationAnnuelle, R.SourcePosition];
+  let testAnnee1998__1!: boolean;
+  let testAnnee19981!: Texte;
+  result = declarationAnnuelle({ dateAppreciationIn: R.date(1998, 12, 31) });
+  result1 = { texteDuDepot: result.texteDuDepot, dateLimite: result.dateLimite };
+  r__1 = R.present([result1, loc[41]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[40]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!R.eq(loc[43], r.dateLimite, R.present(R.date(1999, 4, 30))))) {
+    r;
+    R.error("AssertionFailed", loc[42]);
+  }
+  testAnnee19981 = r.texteDuDepot;
+  if (testAnnee19981.tag === "AucunTexte") {
+    testAnnee1998__1 = false;
+  }
+  else if (testAnnee19981.tag === "Cgian2242sexies1979_07_01") {
+    testAnnee1998__1 = false;
+  }
+  else if (testAnnee19981.tag === "Cgian2242sexies1999_03_31") {
+    testAnnee1998__1 = true;
+  }
+  else if (testAnnee19981.tag === "Cgian2242sexies2000_03_31") {
+    testAnnee1998__1 = false;
+  }
+  else if (testAnnee19981.tag === "Cgian2242sexies2009_03_23") {
+    testAnnee1998__1 = false;
+  }
+  else if (testAnnee19981.tag === "Cgian2242sexies2015_01_01") {
+    testAnnee1998__1 = false;
+  }
+  else if (testAnnee19981.tag === "Cgian2242sexies2025_01_01") {
+    testAnnee1998__1 = false;
+  }
+  if ((!testAnnee1998__1)) {
+    r;
+    R.error("AssertionFailed", loc[44]);
+  }
+  return { r: r };
+}
+
+export function testLacune(testLacuneIn: TestLacuneIn): TestLacune {
+  let t!: Texte;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let t__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let arg!: readonly [Texte, R.SourcePosition];
+  let testLacune__1!: boolean;
+  result = texteApplicable({ dateAppreciationIn: R.date(1999, 12, 31) });
+  result1 = { texte: result.texte };
+  t__1 = R.present([result1.texte, loc[46]] as const);
+  if (t__1.tag === "Absent") {
+    R.error("NoValue", loc[45]);
+  }
+  else if (t__1.tag === "Present") {
+    arg = t__1.value;
+    t = arg[0];
+  }
+  if (t.tag === "AucunTexte") {
+    testLacune__1 = true;
+  }
+  else if (t.tag === "Cgian2242sexies1979_07_01") {
+    testLacune__1 = false;
+  }
+  else if (t.tag === "Cgian2242sexies1999_03_31") {
+    testLacune__1 = false;
+  }
+  else if (t.tag === "Cgian2242sexies2000_03_31") {
+    testLacune__1 = false;
+  }
+  else if (t.tag === "Cgian2242sexies2009_03_23") {
+    testLacune__1 = false;
+  }
+  else if (t.tag === "Cgian2242sexies2015_01_01") {
+    testLacune__1 = false;
+  }
+  else if (t.tag === "Cgian2242sexies2025_01_01") {
+    testLacune__1 = false;
+  }
+  if ((!testLacune__1)) {
+    t;
+    R.error("AssertionFailed", loc[47]);
+  }
+  return { t: t };
+}
+
+export function testAnnee2000(testAnnee2000In: TestAnnee2000In): TestAnnee2000 {
+  let r!: DeclarationAnnuelle;
+  let result!: DeclarationAnnuelle;
+  let result1!: DeclarationAnnuelle;
+  let r__1!: R.Option<readonly [DeclarationAnnuelle, R.SourcePosition]>;
+  let arg!: readonly [DeclarationAnnuelle, R.SourcePosition];
+  let testAnnee2000__1!: boolean;
+  let testAnnee20001!: Texte;
+  result = declarationAnnuelle({ dateAppreciationIn: R.date(2000, 12, 31) });
+  result1 = { texteDuDepot: result.texteDuDepot, dateLimite: result.dateLimite };
+  r__1 = R.present([result1, loc[49]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[48]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!R.eq(loc[51], r.dateLimite, R.present(R.date(2001, 4, 30))))) {
+    r;
+    R.error("AssertionFailed", loc[50]);
+  }
+  testAnnee20001 = r.texteDuDepot;
+  if (testAnnee20001.tag === "AucunTexte") {
+    testAnnee2000__1 = false;
+  }
+  else if (testAnnee20001.tag === "Cgian2242sexies1979_07_01") {
+    testAnnee2000__1 = false;
+  }
+  else if (testAnnee20001.tag === "Cgian2242sexies1999_03_31") {
+    testAnnee2000__1 = false;
+  }
+  else if (testAnnee20001.tag === "Cgian2242sexies2000_03_31") {
+    testAnnee2000__1 = true;
+  }
+  else if (testAnnee20001.tag === "Cgian2242sexies2009_03_23") {
+    testAnnee2000__1 = false;
+  }
+  else if (testAnnee20001.tag === "Cgian2242sexies2015_01_01") {
+    testAnnee2000__1 = false;
+  }
+  else if (testAnnee20001.tag === "Cgian2242sexies2025_01_01") {
+    testAnnee2000__1 = false;
+  }
+  if ((!testAnnee2000__1)) {
+    r;
+    R.error("AssertionFailed", loc[52]);
+  }
+  return { r: r };
+}
+
+export function testAnnee2007(testAnnee2007In: TestAnnee2007In): TestAnnee2007 {
+  let r!: DeclarationAnnuelle;
+  let result!: DeclarationAnnuelle;
+  let result1!: DeclarationAnnuelle;
+  let r__1!: R.Option<readonly [DeclarationAnnuelle, R.SourcePosition]>;
+  let arg!: readonly [DeclarationAnnuelle, R.SourcePosition];
+  result = declarationAnnuelle({ dateAppreciationIn: R.date(2007, 12, 31) });
+  result1 = { texteDuDepot: result.texteDuDepot, dateLimite: result.dateLimite };
+  r__1 = R.present([result1, loc[54]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[53]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!R.eq(loc[56], r.dateLimite, R.present(R.date(2008, 4, 30))))) {
+    r;
+    R.error("AssertionFailed", loc[55]);
+  }
+  return { r: r };
+}
+
+export function testAnnee2008(testAnnee2008In: TestAnnee2008In): TestAnnee2008 {
+  let r!: DeclarationAnnuelle;
+  let result!: DeclarationAnnuelle;
+  let result1!: DeclarationAnnuelle;
+  let r__1!: R.Option<readonly [DeclarationAnnuelle, R.SourcePosition]>;
+  let arg!: readonly [DeclarationAnnuelle, R.SourcePosition];
+  let testAnnee2008__1!: boolean;
+  let testAnnee20081!: Texte;
+  result = declarationAnnuelle({ dateAppreciationIn: R.date(2008, 12, 31) });
+  result1 = { texteDuDepot: result.texteDuDepot, dateLimite: result.dateLimite };
+  r__1 = R.present([result1, loc[58]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[57]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!R.eq(loc[60], r.dateLimite, R.present(R.date(2009, 5, 5))))) {
+    r;
+    R.error("AssertionFailed", loc[59]);
+  }
+  testAnnee20081 = r.texteDuDepot;
+  if (testAnnee20081.tag === "AucunTexte") {
+    testAnnee2008__1 = false;
+  }
+  else if (testAnnee20081.tag === "Cgian2242sexies1979_07_01") {
+    testAnnee2008__1 = false;
+  }
+  else if (testAnnee20081.tag === "Cgian2242sexies1999_03_31") {
+    testAnnee2008__1 = false;
+  }
+  else if (testAnnee20081.tag === "Cgian2242sexies2000_03_31") {
+    testAnnee2008__1 = false;
+  }
+  else if (testAnnee20081.tag === "Cgian2242sexies2009_03_23") {
+    testAnnee2008__1 = true;
+  }
+  else if (testAnnee20081.tag === "Cgian2242sexies2015_01_01") {
+    testAnnee2008__1 = false;
+  }
+  else if (testAnnee20081.tag === "Cgian2242sexies2025_01_01") {
+    testAnnee2008__1 = false;
+  }
+  if ((!testAnnee2008__1)) {
+    r;
+    R.error("AssertionFailed", loc[61]);
+  }
+  return { r: r };
 }
 
 export function testAnnee2014(testAnnee2014In: TestAnnee2014In): TestAnnee2014 {
@@ -408,18 +1022,18 @@ export function testAnnee2014(testAnnee2014In: TestAnnee2014In): TestAnnee2014 {
   let d__1!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
   let arg!: readonly [R.Option<R.CDate>, R.SourcePosition];
   result = declarationAnnuelle({ dateAppreciationIn: R.date(2014, 12, 31) });
-  result1 = { dateLimite: result.dateLimite };
-  d__1 = R.present([result1.dateLimite, loc[24]] as const);
+  result1 = { texteDuDepot: result.texteDuDepot, dateLimite: result.dateLimite };
+  d__1 = R.present([result1.dateLimite, loc[63]] as const);
   if (d__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[62]);
   }
   else if (d__1.tag === "Present") {
     arg = d__1.value;
     d = arg[0];
   }
-  if ((!R.eq(loc[26], d, R.present(R.date(2015, 5, 5))))) {
+  if ((!R.eq(loc[65], d, R.present(R.date(2015, 5, 5))))) {
     d;
-    R.error("AssertionFailed", loc[25]);
+    R.error("AssertionFailed", loc[64]);
   }
   return { d: d };
 }
@@ -436,10 +1050,10 @@ export function testAnnee2024(testAnnee2024In: TestAnnee2024In): TestAnnee2024 {
   let t__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let testAnnee2024__1!: boolean;
   result = declarationAnnuelle({ dateAppreciationIn: R.date(2024, 12, 31) });
-  result1 = { dateLimite: result.dateLimite };
-  d__1 = R.present([result1.dateLimite, loc[29]] as const);
+  result1 = { texteDuDepot: result.texteDuDepot, dateLimite: result.dateLimite };
+  d__1 = R.present([result1.dateLimite, loc[68]] as const);
   if (d__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[66]);
   }
   else if (d__1.tag === "Present") {
     arg = d__1.value;
@@ -447,19 +1061,28 @@ export function testAnnee2024(testAnnee2024In: TestAnnee2024In): TestAnnee2024 {
   }
   result__1 = texteApplicable({ dateAppreciationIn: R.date(2024, 12, 31) });
   result1__1 = { texte: result__1.texte };
-  t__1 = R.present([result1__1.texte, loc[30]] as const);
+  t__1 = R.present([result1__1.texte, loc[69]] as const);
   if (t__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[67]);
   }
   else if (t__1.tag === "Present") {
     arg = t__1.value;
     t = arg[0];
   }
-  if ((!R.eq(loc[32], d, R.present(R.date(2025, 5, 5))))) {
+  if ((!R.eq(loc[71], d, R.present(R.date(2025, 5, 5))))) {
     d;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[70]);
   }
   if (t.tag === "AucunTexte") {
+    testAnnee2024__1 = false;
+  }
+  else if (t.tag === "Cgian2242sexies1979_07_01") {
+    testAnnee2024__1 = false;
+  }
+  else if (t.tag === "Cgian2242sexies1999_03_31") {
+    testAnnee2024__1 = false;
+  }
+  else if (t.tag === "Cgian2242sexies2000_03_31") {
     testAnnee2024__1 = false;
   }
   else if (t.tag === "Cgian2242sexies2009_03_23") {
@@ -473,7 +1096,7 @@ export function testAnnee2024(testAnnee2024In: TestAnnee2024In): TestAnnee2024 {
   }
   if ((!testAnnee2024__1)) {
     t;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[72]);
   }
   return { d: d, t: t };
 }
@@ -485,18 +1108,18 @@ export function testAnnee2025(testAnnee2025In: TestAnnee2025In): TestAnnee2025 {
   let d__1!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
   let arg!: readonly [R.Option<R.CDate>, R.SourcePosition];
   result = declarationAnnuelle({ dateAppreciationIn: R.date(2025, 12, 31) });
-  result1 = { dateLimite: result.dateLimite };
-  d__1 = R.present([result1.dateLimite, loc[35]] as const);
+  result1 = { texteDuDepot: result.texteDuDepot, dateLimite: result.dateLimite };
+  d__1 = R.present([result1.dateLimite, loc[74]] as const);
   if (d__1.tag === "Absent") {
-    R.error("NoValue", loc[34]);
+    R.error("NoValue", loc[73]);
   }
   else if (d__1.tag === "Present") {
     arg = d__1.value;
     d = arg[0];
   }
-  if ((!R.eq(loc[37], d, R.absent))) {
+  if ((!R.eq(loc[76], d, R.absent))) {
     d;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[75]);
   }
   return { d: d };
 }
@@ -515,9 +1138,9 @@ export function testBornes2015(testBornes2015In: TestBornes2015In): TestBornes20
   let testBornes2015__2!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2014, 12, 31) });
   result1 = { texte: result.texte };
-  avant__1 = R.present([result1.texte, loc[40]] as const);
+  avant__1 = R.present([result1.texte, loc[79]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[38]);
+    R.error("NoValue", loc[77]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -525,15 +1148,24 @@ export function testBornes2015(testBornes2015In: TestBornes2015In): TestBornes20
   }
   result__1 = texteApplicable({ dateAppreciationIn: R.date(2015, 1, 1) });
   result1__1 = { texte: result__1.texte };
-  apres__1 = R.present([result1__1.texte, loc[41]] as const);
+  apres__1 = R.present([result1__1.texte, loc[80]] as const);
   if (apres__1.tag === "Absent") {
-    R.error("NoValue", loc[39]);
+    R.error("NoValue", loc[78]);
   }
   else if (apres__1.tag === "Present") {
     arg = apres__1.value;
     apres = arg[0];
   }
   if (avant.tag === "AucunTexte") {
+    testBornes2015__1 = false;
+  }
+  else if (avant.tag === "Cgian2242sexies1979_07_01") {
+    testBornes2015__1 = false;
+  }
+  else if (avant.tag === "Cgian2242sexies1999_03_31") {
+    testBornes2015__1 = false;
+  }
+  else if (avant.tag === "Cgian2242sexies2000_03_31") {
     testBornes2015__1 = false;
   }
   else if (avant.tag === "Cgian2242sexies2009_03_23") {
@@ -547,9 +1179,18 @@ export function testBornes2015(testBornes2015In: TestBornes2015In): TestBornes20
   }
   if ((!testBornes2015__1)) {
     avant;
-    R.error("AssertionFailed", loc[42]);
+    R.error("AssertionFailed", loc[81]);
   }
   if (apres.tag === "AucunTexte") {
+    testBornes2015__2 = false;
+  }
+  else if (apres.tag === "Cgian2242sexies1979_07_01") {
+    testBornes2015__2 = false;
+  }
+  else if (apres.tag === "Cgian2242sexies1999_03_31") {
+    testBornes2015__2 = false;
+  }
+  else if (apres.tag === "Cgian2242sexies2000_03_31") {
     testBornes2015__2 = false;
   }
   else if (apres.tag === "Cgian2242sexies2009_03_23") {
@@ -563,7 +1204,7 @@ export function testBornes2015(testBornes2015In: TestBornes2015In): TestBornes20
   }
   if ((!testBornes2015__2)) {
     apres;
-    R.error("AssertionFailed", loc[43]);
+    R.error("AssertionFailed", loc[82]);
   }
   return { avant: avant, apres: apres };
 }
@@ -574,20 +1215,106 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[20], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[32], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[20], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[32], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
+  },
+  "TestAnnée1997": () => {
+    let testAnnee19971!: TestAnnee1997;
+    let testAnnee1997Test!: TestAnnee1997;
+    testAnnee19971 = testAnnee1997({  });
+    if ((!R.eq(loc[2], testAnnee19971.r.texteDuDepot, R.inj("Cgian2242sexies1979_07_01", R.UNIT, 1)))) {
+      testAnnee19971;
+      R.error("AssertionFailed", loc[2], "Automatic test for texte_du_dépôt: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testAnnee19971.r.dateLimite, R.present(R.date(1998, 3, 31))))) {
+      testAnnee19971;
+      R.error("AssertionFailed", loc[3], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    testAnnee1997Test = testAnnee19971;
+    return testAnnee1997Test;
+  },
+  "TestAnnée1998": () => {
+    let testAnnee19981!: TestAnnee1998;
+    let testAnnee1998Test!: TestAnnee1998;
+    testAnnee19981 = testAnnee1998({  });
+    if ((!R.eq(loc[2], testAnnee19981.r.texteDuDepot, R.inj("Cgian2242sexies1999_03_31", R.UNIT, 2)))) {
+      testAnnee19981;
+      R.error("AssertionFailed", loc[2], "Automatic test for texte_du_dépôt: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testAnnee19981.r.dateLimite, R.present(R.date(1999, 4, 30))))) {
+      testAnnee19981;
+      R.error("AssertionFailed", loc[3], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    testAnnee1998Test = testAnnee19981;
+    return testAnnee1998Test;
+  },
+  "TestLacune": () => {
+    let testLacune1!: TestLacune;
+    let testLacuneTest!: TestLacune;
+    testLacune1 = testLacune({  });
+    if ((!R.eq(loc[45], testLacune1.t, R.inj("AucunTexte", R.UNIT, 0)))) {
+      testLacune1;
+      R.error("AssertionFailed", loc[45], "Automatic test for t: inconsistency between interpreter and runtime detected");
+    }
+    testLacuneTest = testLacune1;
+    return testLacuneTest;
+  },
+  "TestAnnée2000": () => {
+    let testAnnee20001!: TestAnnee2000;
+    let testAnnee2000Test!: TestAnnee2000;
+    testAnnee20001 = testAnnee2000({  });
+    if ((!R.eq(loc[2], testAnnee20001.r.texteDuDepot, R.inj("Cgian2242sexies2000_03_31", R.UNIT, 3)))) {
+      testAnnee20001;
+      R.error("AssertionFailed", loc[2], "Automatic test for texte_du_dépôt: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testAnnee20001.r.dateLimite, R.present(R.date(2001, 4, 30))))) {
+      testAnnee20001;
+      R.error("AssertionFailed", loc[3], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    testAnnee2000Test = testAnnee20001;
+    return testAnnee2000Test;
+  },
+  "TestAnnée2007": () => {
+    let testAnnee20071!: TestAnnee2007;
+    let testAnnee2007Test!: TestAnnee2007;
+    testAnnee20071 = testAnnee2007({  });
+    if ((!R.eq(loc[2], testAnnee20071.r.texteDuDepot, R.inj("Cgian2242sexies2000_03_31", R.UNIT, 3)))) {
+      testAnnee20071;
+      R.error("AssertionFailed", loc[2], "Automatic test for texte_du_dépôt: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testAnnee20071.r.dateLimite, R.present(R.date(2008, 4, 30))))) {
+      testAnnee20071;
+      R.error("AssertionFailed", loc[3], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    testAnnee2007Test = testAnnee20071;
+    return testAnnee2007Test;
+  },
+  "TestAnnée2008": () => {
+    let testAnnee20081!: TestAnnee2008;
+    let testAnnee2008Test!: TestAnnee2008;
+    testAnnee20081 = testAnnee2008({  });
+    if ((!R.eq(loc[2], testAnnee20081.r.texteDuDepot, R.inj("Cgian2242sexies2009_03_23", R.UNIT, 4)))) {
+      testAnnee20081;
+      R.error("AssertionFailed", loc[2], "Automatic test for texte_du_dépôt: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testAnnee20081.r.dateLimite, R.present(R.date(2009, 5, 5))))) {
+      testAnnee20081;
+      R.error("AssertionFailed", loc[3], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    testAnnee2008Test = testAnnee20081;
+    return testAnnee2008Test;
   },
   "TestAnnée2014": () => {
     let testAnnee20141!: TestAnnee2014;
     let testAnnee2014Test!: TestAnnee2014;
     testAnnee20141 = testAnnee2014({  });
-    if ((!R.eq(loc[23], testAnnee20141.d, R.present(R.date(2015, 5, 5))))) {
+    if ((!R.eq(loc[62], testAnnee20141.d, R.present(R.date(2015, 5, 5))))) {
       testAnnee20141;
-      R.error("AssertionFailed", loc[23], "Automatic test for d: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[62], "Automatic test for d: inconsistency between interpreter and runtime detected");
     }
     testAnnee2014Test = testAnnee20141;
     return testAnnee2014Test;
@@ -596,13 +1323,13 @@ export const __tests: Record<string, () => unknown> = {
     let testAnnee20241!: TestAnnee2024;
     let testAnnee2024Test!: TestAnnee2024;
     testAnnee20241 = testAnnee2024({  });
-    if ((!R.eq(loc[27], testAnnee20241.d, R.present(R.date(2025, 5, 5))))) {
+    if ((!R.eq(loc[66], testAnnee20241.d, R.present(R.date(2025, 5, 5))))) {
       testAnnee20241;
-      R.error("AssertionFailed", loc[27], "Automatic test for d: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[66], "Automatic test for d: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[28], testAnnee20241.t, R.inj("Cgian2242sexies2015_01_01", R.UNIT, 2)))) {
+    if ((!R.eq(loc[67], testAnnee20241.t, R.inj("Cgian2242sexies2015_01_01", R.UNIT, 5)))) {
       testAnnee20241;
-      R.error("AssertionFailed", loc[28], "Automatic test for t: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[67], "Automatic test for t: inconsistency between interpreter and runtime detected");
     }
     testAnnee2024Test = testAnnee20241;
     return testAnnee2024Test;
@@ -611,9 +1338,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAnnee20251!: TestAnnee2025;
     let testAnnee2025Test!: TestAnnee2025;
     testAnnee20251 = testAnnee2025({  });
-    if ((!R.eq(loc[34], testAnnee20251.d, R.absent))) {
+    if ((!R.eq(loc[73], testAnnee20251.d, R.absent))) {
       testAnnee20251;
-      R.error("AssertionFailed", loc[34], "Automatic test for d: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[73], "Automatic test for d: inconsistency between interpreter and runtime detected");
     }
     testAnnee2025Test = testAnnee20251;
     return testAnnee2025Test;
@@ -622,13 +1349,13 @@ export const __tests: Record<string, () => unknown> = {
     let testBornes20151!: TestBornes2015;
     let testBornes2015Test!: TestBornes2015;
     testBornes20151 = testBornes2015({  });
-    if ((!R.eq(loc[38], testBornes20151.avant, R.inj("Cgian2242sexies2009_03_23", R.UNIT, 1)))) {
+    if ((!R.eq(loc[77], testBornes20151.avant, R.inj("Cgian2242sexies2009_03_23", R.UNIT, 4)))) {
       testBornes20151;
-      R.error("AssertionFailed", loc[38], "Automatic test for avant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[77], "Automatic test for avant: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[39], testBornes20151.apres, R.inj("Cgian2242sexies2015_01_01", R.UNIT, 2)))) {
+    if ((!R.eq(loc[78], testBornes20151.apres, R.inj("Cgian2242sexies2015_01_01", R.UNIT, 5)))) {
       testBornes20151;
-      R.error("AssertionFailed", loc[39], "Automatic test for après: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[78], "Automatic test for après: inconsistency between interpreter and runtime detected");
     }
     testBornes2015Test = testBornes20151;
     return testBornes2015Test;

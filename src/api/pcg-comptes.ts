@@ -17,8 +17,14 @@
  */
 
 import { day, money, cents, type Dated, type LawSource } from './common.js'
-import { PCG_ACCOUNT_LIST, PCG_CLASSES } from './pcg-plan-de-comptes.js'
+import { PCG_2019_ACCOUNT_LIST, PCG_ACCOUNT_LIST, PCG_CLASSES } from './pcg-plan-de-comptes.js'
 import * as Pcg11211 from '../generated/Pcg_1121_1.js'
+import * as Pcg2019_9321 from '../generated/Pcg2019_932_1.js'
+import * as Pcg121113 from '../generated/Pcg_1211_13.js'
+import * as Pcg122167 from '../generated/Pcg_1221_67.js'
+import * as Pcg123180 from '../generated/Pcg_1231_80.js'
+import * as Pcg123188 from '../generated/Pcg_1231_88.js'
+import * as Pcg123189 from '../generated/Pcg_1231_89.js'
 import * as Pcg11311 from '../generated/Pcg_1131_1.js'
 import * as Pcg121110 from '../generated/Pcg_1211_10.js'
 import * as Pcg121112 from '../generated/Pcg_1211_12.js'
@@ -80,6 +86,10 @@ export interface PcgAccount {
   parent: AccountRef | null
   /** Not in the list, but a subdivision of an account of the list, which the entity may open (art. 1131-1). */
   subdivisionAllowed: boolean
+  /** In the list and printed in italics: its use is optional (art. 1121-1, first paragraph). */
+  optional: boolean
+  /** In the list and printed in normal type: an account of the minimal plan. */
+  minimalPlan: boolean
 }
 
 /**
@@ -88,9 +98,11 @@ export interface PcgAccount {
  * year: before 1 January 2025 no list held here applies. The labels are
  * those of the consolidation of 1 January 2026; for fiscal years opened in
  * 2025, accounts 1045 and 16 read as before règlement ANC n° 2024-07
- * ("Bons de souscription d'actions", "Emprunts et dettes assimilées"). The
- * text does not tell the optional accounts (in italics in the PDF) from the
- * minimal plan. A number that is not all digits, or starts with 0, is
+ * ("Bons de souscription d'actions", "Emprunts et dettes assimilées").
+ * `optional` and `minimalPlan` follow the type the ANC's PDF prints the
+ * account in (italics: optional; normal: the minimal plan), read by
+ * scripts/anc_styles.sh. For fiscal years opened before 2025, see
+ * `pcgAccountBefore2025`. A number that is not all digits, or starts with 0, is
  * never in the list; its leading digits still give its parent.
  */
 export function pcgAccount(number: string, asOf: string): Dated<PcgAccount> {
@@ -102,6 +114,7 @@ export function pcgAccount(number: string, asOf: string): Dated<PcgAccount> {
   for (let k = longest; k >= 2; k--) if (digits[0] !== '0') starts.push(BigInt(digits.slice(0, k)))
   const r = Pcg11311.compteDivisionnaire({ dateAppreciationIn: date, numeroIn: numeric ? BigInt(number) : -1n, debutsDuNumeroIn: starts })
   if (!r.applicable) return { applicable: false, asOf }
+  const plan = Pcg11211.compteDuPlan({ dateAppreciationIn: date, numeroIn: numeric ? BigInt(number) : -1n })
   const first = Number(number[0])
   const classLabel = PCG_CLASSES.get(first) ?? null
   return {
@@ -116,12 +129,165 @@ export function pcgAccount(number: string, asOf: string): Dated<PcgAccount> {
     classLabel,
     parent: optionalRef(r.compteSubdivise),
     subdivisionAllowed: r.subdivisionAdmise,
+    optional: plan.facultatif,
+    minimalPlan: plan.duPlanMinimal,
   }
 }
 
 /** The numbers of the list of art. 1121-1 that apply on the first day of a fiscal year, in the order of the text; empty before 2025. */
 export function pcgAccountNumbers(asOf: string): string[] {
   return Pcg11211.planDeComptes({ dateAppreciationIn: day(asOf) }).comptes.map(String)
+}
+
+/**
+ * The minimal plan of accounts on the first day of a fiscal year: the
+ * accounts of the list printed in normal type, and the optional ones,
+ * printed in italics (PCG art. 1121-1, first paragraph), in the order of
+ * the text. Not applicable before fiscal years opened on 1 January 2025.
+ */
+export function pcgMinimalPlan(asOf: string): Dated<{ minimal: AccountRef[]; optional: AccountRef[] }> {
+  const date = day(asOf)
+  const t = Pcg11211.texteApplicable({ dateAppreciationIn: date }).texte
+  if (t.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = Pcg11211.planDeComptes({ dateAppreciationIn: date })
+  return { applicable: true, asOf, version: t.tag, sources: [LIST], minimal: r.planMinimal.map(ref), optional: r.comptesEnItaliques.map(ref) }
+}
+
+// The list before règlement ANC n° 2022-06 (PCG art. 932-1, consolidation of 1 January 2019)
+
+const PCG_2019_PDF = 'https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/Reglements/Recueils/PCG_Janvier2019/PCG_2019.pdf'
+const LIST_2019: LawSource = { label: 'PCG, art. 932-1 (consolidation of 1 January 2019)', url: `${PCG_2019_PDF}#page=171` }
+const REG_2020_05: LawSource = {
+  label: 'Règlement ANC n° 2020-05, art. 6',
+  url: 'https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/Reglements/2020/Reglt_2020_05/Reglt_2020_05_PSAN.pdf',
+}
+const LABELS_2019: ReadonlyMap<string, string> = new Map(PCG_2019_ACCOUNT_LIST.map((a) => [a.account, a.label]))
+
+/** System of the PCG before 2025 (art. 932-1): abrégé (bold), de base (normal and bold), développé (all). */
+export type PcgSystem = 'abridged' | 'base' | 'developed'
+
+const SYSTEMS: Record<PcgSystem, Pcg2019_9321.Systeme> = {
+  abridged: Pcg2019_9321.Systeme.Abrege(null),
+  base: Pcg2019_9321.Systeme.DeBase(null),
+  developed: Pcg2019_9321.Systeme.Developpe(null),
+}
+
+const sources2019 = (version: string): LawSource[] => (version === 'Reglement2020_05' ? [LIST_2019, REG_2020_05] : [LIST_2019])
+
+/**
+ * The accounts of a system of the PCG for a fiscal year opened from 1
+ * January 2019 to 31 December 2024 (art. 932-1, with the accounts 4786, 4787
+ * and 524 règlement ANC n° 2020-05 inserts from 1 January 2021), in the
+ * order of the text. `asOf` is the first day of the fiscal year. Not
+ * applicable before 2019 (the earlier lists are not held) nor from 2025
+ * (`pcgAccountNumbers`).
+ */
+export function pcgAccountListBefore2025(input: { asOf: string; system: PcgSystem }): Dated<{ accounts: { number: string; label: string }[] }> {
+  const r = Pcg2019_9321.planDeComptes({ dateAppreciationIn: day(input.asOf), systemeIn: SYSTEMS[input.system] })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  const t = Pcg2019_9321.texteApplicable({ dateAppreciationIn: day(input.asOf) }).texte
+  const accounts = r.comptesDuSysteme.map((n) => ({ number: String(n), label: LABELS_2019.get(String(n)) ?? '' }))
+  return { applicable: true, asOf: input.asOf, version: t.tag, sources: sources2019(t.tag), accounts }
+}
+
+/** An account number under the list of art. 932-1 (fiscal years opened from 2019 to 2024): whether it is in the list and in which systems. */
+export function pcgAccountBefore2025(number: string, asOf: string): Dated<{ number: string; inList: boolean; label: string | null; abridged: boolean; base: boolean; developed: boolean }> {
+  const date = day(asOf)
+  const numeric = /^[1-9]\d*$/.test(number)
+  const r = Pcg2019_9321.compteDuPlan({ dateAppreciationIn: date, numeroIn: numeric ? BigInt(number) : -1n })
+  if (!r.applicable) return { applicable: false, asOf }
+  const t = Pcg2019_9321.texteApplicable({ dateAppreciationIn: date }).texte
+  return {
+    applicable: true,
+    asOf,
+    version: t.tag,
+    sources: sources2019(t.tag),
+    number,
+    inList: r.dansLeSystemeDeveloppe,
+    label: r.dansLeSystemeDeveloppe ? (LABELS_2019.get(number) ?? null) : null,
+    abridged: r.dansLeSystemeAbrege,
+    base: r.dansLeSystemeDeBase,
+    developed: r.dansLeSystemeDeveloppe,
+  }
+}
+
+// Special accounts, class 8 (PCG art. 1231-80, 1231-88, 1231-89)
+
+/** Labels of the class 8 accounts, as art. 1231-80 to 1231-89 name them (the list of art. 1121-1 has no class 8). */
+const CLASS_8_LABELS: ReadonlyMap<string, string> = new Map([
+  ['80', 'Engagements'],
+  ['801', "Engagements donnés par l'entité"],
+  ['8011', 'Avals, cautions, garanties'],
+  ['8014', "Effets circulant sous l'endos de l'entité"],
+  ['8016', 'Redevances crédit-bail restant à courir'],
+  ['80161', 'Crédit-bail mobilier'],
+  ['80165', 'Crédit-bail immobilier'],
+  ['8018', 'Autres engagements donnés'],
+  ['802', "Engagements reçus par l'entité"],
+  ['8021', 'Avals, cautions, garanties'],
+  ['8024', 'Créances escomptées non échues'],
+  ['8026', 'Engagements reçus pour utilisation en crédit-bail'],
+  ['80261', 'Crédit-bail mobilier'],
+  ['80265', 'Crédit-bail immobilier'],
+  ['8028', 'Autres engagements reçus'],
+  ['809', 'Contrepartie des engagements'],
+  ['8091', 'Contrepartie 801'],
+  ['8092', 'Contrepartie 802'],
+  ['88', "Résultat en instance d'affectation"],
+  ['890', "Bilan d'ouverture"],
+  ['891', 'Bilan de clôture'],
+])
+
+function ref8(n: bigint | number | string): AccountRef {
+  const number = String(n)
+  const label = CLASS_8_LABELS.get(number)
+  if (label === undefined) throw new Error(`account ${number} is not named by PCG art. 1231-80 to 1231-89`)
+  return { number, label }
+}
+
+const optionalRef8 = (o: { tag: 'Present'; value: bigint } | { tag: 'Absent'; value?: unknown }): AccountRef | null => (o.tag === 'Present' ? ref8(o.value) : null)
+
+export interface SpecialAccounts {
+  /** Account 80 and its subdivisions (801 given, 802 received, 809 counterpart), in the order of art. 1231-80. */
+  commitments: AccountRef[]
+  /** 88, which the entity may use for the allocation of the result of the previous year. */
+  resultPendingAllocation: AccountRef | null
+  /** 890 and 891, which the entity may use to reopen and close the accounts. */
+  openingBalance: AccountRef | null
+  closingBalance: AccountRef | null
+}
+
+/** The class 8 accounts on the first day of a fiscal year; not applicable before fiscal years opened on 1 January 2025 (old art. 948-80 to 948-89 not held). */
+export function pcgSpecialAccounts(asOf: string): Dated<SpecialAccounts> {
+  const date = day(asOf)
+  const c = Pcg123180.comptesDEngagements({ dateAppreciationIn: date })
+  if (!c.applicable) return { applicable: false, asOf }
+  const r = Pcg123188.compte({ dateAppreciationIn: date })
+  const b = Pcg123189.comptes({ dateAppreciationIn: date })
+  return {
+    applicable: true,
+    asOf,
+    version: 'Consolidation2026',
+    sources: [pcg('1231-80', 182), pcg('1231-88', 183), pcg('1231-89', 183)],
+    commitments: c.comptes.map(ref8),
+    resultPendingAllocation: optionalRef8(r.compte),
+    openingBalance: optionalRef8(b.bilanDOuverture),
+    closingBalance: optionalRef8(b.bilanDeCloture),
+  }
+}
+
+/** The account of a commitment given (801) or received (802) and its counterpart (8091, 8092), PCG art. 1231-80. */
+export function commitmentAccounts(input: { asOf: string; commitment: 'given' | 'received' }): Dated<{ account: AccountRef; counterpart: AccountRef }> {
+  const r = Pcg123180.contrepartie({ dateAppreciationIn: day(input.asOf), engagementIn: input.commitment === 'given' ? Pcg123180.Engagement.Donne(null) : Pcg123180.Engagement.Recu(null) })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: 'Consolidation2026', sources: [pcg('1231-80', 182)], account: ref8(r.compteDeLEngagement), counterpart: ref8(r.compteDeContrepartie) }
+}
+
+/** At the discount of a bill: debit 8024 (receivables discounted not due), credit 8014 (bills endorsed by the entity), PCG art. 1231-80. */
+export function discountedBillCommitments(asOf: string): Dated<{ debit: AccountRef; credit: AccountRef }> {
+  const r = Pcg123180.escompteDEffets({ dateAppreciationIn: day(asOf) })
+  if (!r.applicable) return { applicable: false, asOf }
+  return { applicable: true, asOf, version: 'Consolidation2026', sources: [pcg('1231-80', 182)], debit: ref8(r.compteDebite), credit: ref8(r.compteCredite) }
 }
 
 // VAT accounts (PCG art. 1214-44)
@@ -350,9 +516,46 @@ export function disposedAssetBookValue(input: { grossCents: number; depreciation
  * business, in 6541 for a receivable of the fiscal year, 6544 for an
  * earlier one (list of accounts); null when not habitual.
  */
-export function badDebtAccount(input: { habitual: boolean; currentYear: boolean }): { account: AccountRef | null; sources: LawSource[] } {
+export function badDebtAccount(input: { habitual: boolean; currentYear: boolean; exceptional?: boolean }): { account: AccountRef | null; sources: LawSource[] } {
   const r = Pcg122165.perteSurCreance({ caractereHabituelIn: input.habitual, creanceDeLExerciceIn: input.currentYear })
-  return { account: optionalRef(r.subdivision), sources: [pcg('1221-65', 177), LIST] }
+  if (r.auCompte654 || input.exceptional === undefined) return { account: optionalRef(r.subdivision), sources: [pcg('1221-65', 177), LIST] }
+  // Not habitual: an exceptional charge goes to 678 (art. 1221-67); otherwise the PCG names no account.
+  const e = exceptionalChargeAccount({ exceptional: input.exceptional, distinguishedWhenBooked: true })
+  return { account: e.account, sources: [pcg('1221-65', 177), pcg('1221-67', 178), LIST] }
+}
+
+/**
+ * The account of an exceptional charge (PCG art. 1221-67): a subdivision of
+ * 678; when the entity could not tell it was exceptional when booking it,
+ * the same subdivision is debited at the end of the fiscal year by the
+ * credit of the charge account first used (`reclassifyAtYearEnd`). What is
+ * exceptional (art. 513-5) is the entity's judgment. Charges of earlier
+ * years may go to 672 during the period, to be reallocated at year end.
+ */
+export function exceptionalChargeAccount(input: { exceptional: boolean; distinguishedWhenBooked: boolean }): { account: AccountRef | null; reclassifyAtYearEnd: boolean; priorYearsInterimAccount: AccountRef; sources: LawSource[] } {
+  const r = Pcg122167.chargeExceptionnelle({ exceptionnelleIn: input.exceptional, distingueeALEcritureIn: input.distinguishedWhenBooked })
+  const p = Pcg122167.chargeSurExerciceAnterieur({})
+  return { account: optionalRef(r.compte), reclassifyAtYearEnd: r.reclassementEnFinDExercice, priorYearsInterimAccount: ref(p.compteEnCoursDePeriode), sources: [pcg('1221-67', 178), LIST] }
+}
+
+// Investment grants (PCG art. 1211-13)
+
+/** Accounts of an investment grant (PCG art. 1211-13): 131 credited when granted; each share taken into the result debits 139 and credits 747. */
+export function investmentGrantAccounts(input: { shareCents: number }): { granted: AccountRef; shareDebit: AccountRef; shareCredit: AccountRef; shareCents: number; sources: LawSource[] } {
+  const o = Pcg121113.octroi({})
+  const r = Pcg121113.reprise({ quotePartIn: money(input.shareCents, 'shareCents') })
+  return { granted: ref(o.compteCredite), shareDebit: ref(r.compteDebite), shareCredit: ref(r.compteCredite), shareCents: cents(r.montant), sources: [pcg('1211-13', 154), LIST] }
+}
+
+/**
+ * Whether 131 and 139 are closed against each other (PCG art. 1211-13: when
+ * the credit of 131 equals the debit of 139), and for what amount. The PCG
+ * says nothing of the balance of a grant whose asset leaves the books before
+ * its transfer ends (CGI art. 42 septies does, for tax).
+ */
+export function investmentGrantClosing(input: { credit131Cents: number; debit139Cents: number }): { closed: boolean; amountCents: number; sources: LawSource[] } {
+  const r = Pcg121113.solde({ credit131In: money(input.credit131Cents, 'credit131Cents'), debit139In: money(input.debit139Cents, 'debit139Cents') })
+  return { closed: r.soldes, amountCents: cents(r.montant), sources: [pcg('1211-13', 154)] }
 }
 
 export type OtherOperatingIncome = 'disposalPrice' | 'insuranceTotalLossOrTheft' | 'insuranceOtherClaim' | 'royalties' | 'cooperativeRebates' | 'jointOperationsShare' | 'commercialExchangeGains'
@@ -404,6 +607,29 @@ export interface AllowanceAccounts {
 export function depreciationAllowanceAccounts(input: { element: AllowanceElement; level: AllowanceLevel }): AllowanceAccounts {
   const r = Pcg122168.dotation({ elementIn: ELEMENTS[input.element], rubriqueIn: LEVELS[input.level] })
   return { debit: ref(r.compteDebite), debitSubdivision: optionalRef(r.subdivisionDebitee), credit: optionalRef(r.compteCredite), sources: [pcg('1221-68', 178), pcg('1212-28', 161), LIST] }
+}
+
+export type AllowanceItem = 'risks' | 'charges' | 'fixedAssets' | 'inventories' | 'thirdPartyAccounts' | 'financialAccounts'
+
+const ITEMS: Record<AllowanceItem, Pcg122168.ObjetDeLaDotation> = {
+  risks: Pcg122168.ObjetDeLaDotation.ProvisionPourRisques(null),
+  charges: Pcg122168.ObjetDeLaDotation.ProvisionPourCharges(null),
+  fixedAssets: Pcg122168.ObjetDeLaDotation.DepreciationDesImmobilisations(null),
+  inventories: Pcg122168.ObjetDeLaDotation.DepreciationDesStocks(null),
+  thirdPartyAccounts: Pcg122168.ObjetDeLaDotation.DepreciationDesComptesDeTiers(null),
+  financialAccounts: Pcg122168.ObjetDeLaDotation.DepreciationDesComptesFinanciers(null),
+}
+
+/**
+ * The account a subdivision of which is credited with an impairment or a
+ * provision, by the item (PCG art. 1221-68, read with the accounts of the
+ * list that bear its name): 151 risks, 152 charges, 29 fixed assets, 39
+ * inventories, 49 third-party accounts, 59 financial accounts. The
+ * subdivision is the entity's choice.
+ */
+export function allowanceCreditAccount(item: AllowanceItem): { account: AccountRef; sources: LawSource[] } {
+  const r = Pcg122168.compteCredite({ objetIn: ITEMS[item] })
+  return { account: ref(r.compte), sources: [pcg('1221-68', 178), LIST] }
 }
 
 export interface ReversalAccounts {

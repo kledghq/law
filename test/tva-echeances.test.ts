@@ -52,7 +52,7 @@ describe('vatReturnDueDate (CIBS A161-28)', () => {
     expect(ca12(2024).sources[0].url).toContain('LEGIARTI000030066029')
     expect(ca12(2020)).toMatchObject({ dueDate: '2021-05-04' })
     expect(ca12(2014)).toMatchObject({ dueDate: '2015-05-05', version: 'Cgian2242sexies2009_03_23' })
-    expect(vatReturnDueDate({ asOf: '2008-12-31', regime: 'simplified', period: 'calendar_year', periodEnd: '2008-12-31', exerciceEnd: '2008-12-31' }).applicable).toBe(false)
+    expect(applied(vatReturnDueDate({ asOf: '2008-12-31', regime: 'simplified', period: 'calendar_year', periodEnd: '2008-12-31', exerciceEnd: '2008-12-31' }))).toMatchObject({ dueDate: '2009-05-05', version: 'Cgian2242sexies2009_03_23' })
     expect(applied(vatReturnDueDate({ asOf: '2023-11-30', regime: 'simplified', period: 'other', periodEnd: '2023-11-30', exerciceEnd: '2023-11-30' }))).toMatchObject({ dueDate: '2024-02-29', version: 'Cgian2242septiesa2015_01_01' })
     expect(vatReturnDueDate({ asOf: '2024-06-30', regime: 'simplified', period: 'other', periodEnd: '2024-06-30', exerciceEnd: '2024-12-31' }).applicable).toBe(false)
   })
