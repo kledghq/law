@@ -49,6 +49,9 @@ déclaration champ d'application AbattementDividendes:
   # Montant brut perçu des revenus distribués éligibles (3, 2°).
   entrée dividendes contenu argent
   interne texte contenu Texte
+  # Taux de l'abattement du 3, 2° (« 40 % »), donné en résultat pour que
+  # l'API l'expose.
+  résultat taux_abattement contenu décimal
   résultat abattement contenu argent
   résultat montant_imposable contenu argent
 ```
@@ -5299,8 +5302,10 @@ champ d'application AbattementDividendes:
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
   # 3, 2° : abattement égal à 40 % du montant brut perçu.
+  définition taux_abattement sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 40 %
   définition abattement égal à
-    si texte sous forme AucunTexte alors 0 € sinon dividendes * 0,40
+    si texte sous forme AucunTexte alors 0 € sinon dividendes * taux_abattement
   définition montant_imposable égal à dividendes - abattement
 ```
 
@@ -5352,4 +5357,17 @@ champ d'application TestAuDelàDe2Puissance31:
     -- dividendes: 30 000 000 €
   }
   assertion r.montant_imposable = 18 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r contenu AbattementDividendes
+
+champ d'application TestParamètres:
+  définition r égal à résultat de AbattementDividendes avec {
+    -- date_appréciation: |2026-07-01|
+    -- dividendes: 0 €
+  }
+  assertion r.taux_abattement = 40 %
 ```
