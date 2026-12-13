@@ -1,0 +1,116 @@
+> Module Ccom_r123_177
+
+> Usage de Ccom_l123_22
+
+## Code de commerce, article R123-177
+
+_Partie réglementaire ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants ; Section 2 : De la comptabilité des commerçants ; Sous-section 1 : Des obligations comptables applicables à tous les commerçants ; Paragraphe 1 : Des livres, documents et pièces comptables obligatoires._
+
+**Inventaire à la date de clôture, conservation de ses données.** Une seule
+rédaction depuis le 1er janvier 2016 (LEGIARTI000030927443), vérifiée le 13
+décembre 2026 dans la base LEGI de la DILA. Le champ Inventaire dit si
+l'inventaire d'un exercice est arrêté à sa date de clôture, et jusqu'à quand
+ses données sont conservées : dix ans, par l'article L123-22 que l'alinéa 2
+renvoie, comptés depuis la clôture.
+
+Lecture retenue : le texte ne dit pas d'où part le délai de L123-22 ; pour
+les données d'inventaire, la clôture de l'exercice qu'elles justifient.
+Laissé au texte : l'organisation des données pour justifier chaque poste du
+bilan.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr123177_2016_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Inventaire:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Date à laquelle l'inventaire relève les éléments d'actif et de passif.
+  entrée date_d_inventaire contenu date
+  interne texte contenu Texte
+  résultat à_la_date_de_clôture contenu booléen
+  résultat fin_de_conservation contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à Ccomr123177_2016_01_01
+```
+
+### Version à compter du 2016-01-01 | LEGIARTI000030927443
+
+L'inventaire est le contrôle annuel de l'existence et de la valeur de tous les
+éléments d'actif et de passif à la date de clôture.
+
+Les données d'inventaire sont conservées dans les conditions prévues à
+l'article L. 123-22 et organisées de manière à justifier le contenu et le mode
+d'évaluation de chacun des postes du bilan.
+
+```catala
+champ d'application Inventaire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 1 : « à la date de clôture ».
+  définition à_la_date_de_clôture sous condition
+    texte sous forme Ccomr123177_2016_01_01
+  conséquence égal à date_d_inventaire = date_appréciation
+
+  # Alinéa 2 : « dans les conditions prévues à l'article L. 123-22 ».
+  définition fin_de_conservation sous condition
+    texte sous forme Ccomr123177_2016_01_01
+  conséquence égal à
+    (résultat de Ccom_l123_22.Conservation avec
+      { -- date_appréciation: date_appréciation }).fin_de_conservation
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2015-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestClôture:
+  résultat r contenu Inventaire
+
+champ d'application TestClôture:
+  définition r égal à résultat de Inventaire avec {
+    -- date_appréciation: |2025-12-31|
+    -- date_d_inventaire: |2025-12-31|
+  }
+  assertion r.à_la_date_de_clôture
+  assertion r.fin_de_conservation = |2035-12-31|
+
+#[test]
+déclaration champ d'application TestAutreDate:
+  résultat r contenu Inventaire
+
+champ d'application TestAutreDate:
+  définition r égal à résultat de Inventaire avec {
+    -- date_appréciation: |2016-01-01|
+    -- date_d_inventaire: |2016-01-15|
+  }
+  assertion non r.à_la_date_de_clôture
+```

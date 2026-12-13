@@ -1,0 +1,200 @@
+> Module Ccom_r123_174
+
+## Code de commerce, article R123-174
+
+_Partie réglementaire ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants ; Section 2 : De la comptabilité des commerçants ; Sous-section 1 : Des obligations comptables applicables à tous les commerçants ; Paragraphe 1 : Des livres, documents et pièces comptables obligatoires._
+
+**Mentions de chaque enregistrement, pièce récapitulative.** Une seule
+rédaction depuis le 27 mars 2007 (LEGIARTI000006257937), vérifiée le 13
+décembre 2026 dans la base LEGI de la DILA. Deux champs :
+
+- Mentions (alinéa 2) : les mentions qui manquent à un enregistrement parmi
+  l'origine, le contenu, l'imputation et la référence de la pièce
+  justificative.
+- PièceRécapitulative (alinéa 3) : des opérations peuvent-elles être
+  récapitulées sur une seule pièce (même nature, même lieu, même journée) ?
+
+Lectures retenues, pour une comptabilité informatisée : l'origine est le
+journal où l'écriture est portée, le contenu son libellé, l'imputation le
+compte de chaque ligne. La référence de la pièce est celle de la pièce
+justificative, pas le numéro de l'écriture. L'appelant dit si chaque
+mention est renseignée. Laissé au texte : l'enregistrement « opération par
+opération et jour par jour » (alinéa 1, la tenue même du livre-journal) et le
+classement des pièces dans l'ordre que fixe le document de R123-172.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr123174_2007_03_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Mention:
+  -- Origine
+  -- Contenu
+  -- Imputation
+  -- RéférenceDeLaPièce
+
+déclaration champ d'application Mentions:
+  entrée date_appréciation contenu date
+  entrée origine contenu booléen
+  entrée libellé contenu booléen
+  # Chaque ligne porte un compte.
+  entrée imputation contenu booléen
+  entrée référence_de_la_pièce contenu booléen
+  interne texte contenu Texte
+  résultat manquantes contenu liste de Mention
+  résultat complet contenu booléen
+
+déclaration structure Opération:
+  donnée date_de_l_opération contenu date
+  donnée même_nature contenu booléen
+  donnée même_lieu contenu booléen
+
+déclaration champ d'application PièceRécapitulative:
+  entrée date_appréciation contenu date
+  # Opérations à récapituler ; même_nature et même_lieu les comparent à la
+  # première.
+  entrée opérations contenu liste de Opération
+  interne texte contenu Texte
+  résultat permise contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2007-03-27|
+  conséquence égal à Ccomr123174_2007_03_27
+```
+
+### Version à compter du 2007-03-27 | LEGIARTI000006257937
+
+Les mouvements affectant le patrimoine de l'entreprise sont enregistrés
+opération par opération et jour par jour pour le livre-journal.
+
+Tout enregistrement comptable précise l'origine, le contenu et l'imputation de
+chaque donnée ainsi que les références de la pièce justificative qui l'appuie.
+
+Les opérations de même nature, réalisées en un même lieu et au cours d'une
+même journée, peuvent être récapitulées sur une pièce justificative unique.
+
+Les pièces justificatives sont classées dans un ordre défini au document
+mentionné à l'article R. 123-172.
+
+```catala
+champ d'application Mentions:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 2.
+  définition manquantes sous condition texte sous forme Ccomr123174_2007_03_27
+  conséquence égal à
+    (si origine alors [] sinon [Origine])
+    ++ (si libellé alors [] sinon [Contenu])
+    ++ (si imputation alors [] sinon [Imputation])
+    ++ (si référence_de_la_pièce alors [] sinon [RéférenceDeLaPièce])
+
+  définition complet sous condition texte sous forme Ccomr123174_2007_03_27
+  conséquence égal à nombre de manquantes = 0
+
+champ d'application PièceRécapitulative:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 3 : « de même nature, réalisées en un même lieu et au cours d'une
+  # même journée ».
+  définition permise sous condition texte sous forme Ccomr123174_2007_03_27
+  conséquence égal à
+    selon (Liste.premier_élément de opérations) sous forme
+    -- Absent: faux
+    -- Présent contenu première:
+      pour tout o parmi opérations on a
+        (o.même_nature et o.même_lieu
+         et o.date_de_l_opération = première.date_de_l_opération)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-03-26| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestComplet:
+  résultat r contenu Mentions
+
+champ d'application TestComplet:
+  définition r égal à résultat de Mentions avec {
+    -- date_appréciation: |2007-03-27|
+    -- origine: vrai
+    -- libellé: vrai
+    -- imputation: vrai
+    -- référence_de_la_pièce: vrai
+  }
+  assertion r.complet
+
+#[test]
+déclaration champ d'application TestSansPièce:
+  résultat r contenu Mentions
+
+champ d'application TestSansPièce:
+  définition r égal à résultat de Mentions avec {
+    -- date_appréciation: |2026-01-01|
+    -- origine: vrai
+    -- libellé: faux
+    -- imputation: vrai
+    -- référence_de_la_pièce: faux
+  }
+  assertion non r.complet
+  assertion r.manquantes = [Contenu; RéférenceDeLaPièce]
+
+#[test]
+déclaration champ d'application TestRécapitulationJournée:
+  résultat r contenu PièceRécapitulative
+
+champ d'application TestRécapitulationJournée:
+  # Ventes au comptoir d'un même magasin, le même jour.
+  définition r égal à résultat de PièceRécapitulative avec {
+    -- date_appréciation: |2026-03-02|
+    -- opérations: [
+      Opération { -- date_de_l_opération: |2026-03-02|
+                  -- même_nature: vrai -- même_lieu: vrai };
+      Opération { -- date_de_l_opération: |2026-03-02|
+                  -- même_nature: vrai -- même_lieu: vrai }
+    ]
+  }
+  assertion r.permise
+
+#[test]
+déclaration champ d'application TestRécapitulationDeuxJours:
+  résultat r contenu PièceRécapitulative
+
+champ d'application TestRécapitulationDeuxJours:
+  définition r égal à résultat de PièceRécapitulative avec {
+    -- date_appréciation: |2026-03-03|
+    -- opérations: [
+      Opération { -- date_de_l_opération: |2026-03-02|
+                  -- même_nature: vrai -- même_lieu: vrai };
+      Opération { -- date_de_l_opération: |2026-03-03|
+                  -- même_nature: vrai -- même_lieu: vrai }
+    ]
+  }
+  assertion non r.permise
+```

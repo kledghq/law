@@ -1,0 +1,145 @@
+> Module Ccom_r123_173
+
+## Code de commerce, article R123-173
+
+_Partie réglementaire ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants ; Section 2 : De la comptabilité des commerçants ; Sous-section 1 : Des obligations comptables applicables à tous les commerçants ; Paragraphe 1 : Des livres, documents et pièces comptables obligatoires._
+
+**Livre-journal et grand-livre.** Une seule rédaction depuis le 1er janvier
+2016 (LEGIARTI000030927447), vérifiée le 13 décembre 2026 dans la base LEGI
+de la DILA. Le champ Livres dit ce qui manque à la tenue des livres : le
+livre-journal, le grand-livre, et, quand ils sont électroniques, leur
+identification et leur datation dès l'établissement.
+
+Laissé au texte : la cotation et le paraphe par le greffier (à la demande du
+commerçant, alinéa 2) et le caractère probant des moyens employés, qui ne se
+calculent pas.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr123173_2016_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Manquement:
+  -- PasDeLivreJournal
+  -- PasDeGrandLivre
+  -- NonIdentifiésNiDatés
+
+déclaration champ d'application Livres:
+  entrée date_appréciation contenu date
+  entrée livre_journal contenu booléen
+  entrée grand_livre contenu booléen
+  entrée sous_forme_électronique contenu booléen
+  # Identifiés et datés dès leur établissement.
+  entrée identifiés_et_datés contenu booléen
+  interne texte contenu Texte
+  résultat manquements contenu liste de Manquement
+  résultat conforme contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à Ccomr123173_2016_01_01
+```
+
+### Version à compter du 2016-01-01 | LEGIARTI000030927447
+
+Tout commerçant tient obligatoirement un livre-journal et un grand-livre.
+
+Le livre-journal et le grand-livre peuvent, à la demande du commerçant, être
+cotés et paraphés, dans la forme ordinaire et sans frais, par le greffier du
+tribunal dans le ressort duquel le commerçant est immatriculé. Chaque livre
+reçoit un numéro d'identification répertorié par le greffier sur un registre
+spécial.
+
+Des documents sous forme électronique peuvent tenir lieu de livre-journal et
+de grand-livre ; dans ce cas, ils sont identifiés et datés dès leur
+établissement par des moyens offrant toute garantie en matière de preuve.
+
+```catala
+champ d'application Livres:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 1 : « tient obligatoirement un livre-journal et un grand-livre » ;
+  # alinéa 3 : « identifiés et datés dès leur établissement ».
+  définition manquements sous condition texte sous forme Ccomr123173_2016_01_01
+  conséquence égal à
+    (si livre_journal alors [] sinon [PasDeLivreJournal])
+    ++ (si grand_livre alors [] sinon [PasDeGrandLivre])
+    ++ (si sous_forme_électronique et non identifiés_et_datés
+        alors [NonIdentifiésNiDatés] sinon [])
+
+  définition conforme sous condition texte sous forme Ccomr123173_2016_01_01
+  conséquence égal à nombre de manquements = 0
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2015-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestÉlectroniqueConforme:
+  résultat r contenu Livres
+
+champ d'application TestÉlectroniqueConforme:
+  définition r égal à résultat de Livres avec {
+    -- date_appréciation: |2016-01-01|
+    -- livre_journal: vrai
+    -- grand_livre: vrai
+    -- sous_forme_électronique: vrai
+    -- identifiés_et_datés: vrai
+  }
+  assertion r.conforme
+
+#[test]
+déclaration champ d'application TestNonDaté:
+  résultat r contenu Livres
+
+champ d'application TestNonDaté:
+  définition r égal à résultat de Livres avec {
+    -- date_appréciation: |2026-01-01|
+    -- livre_journal: vrai
+    -- grand_livre: faux
+    -- sous_forme_électronique: vrai
+    -- identifiés_et_datés: faux
+  }
+  assertion non r.conforme
+  assertion r.manquements = [PasDeGrandLivre; NonIdentifiésNiDatés]
+
+#[test]
+déclaration champ d'application TestPapier:
+  résultat r contenu Livres
+
+champ d'application TestPapier:
+  # Sur papier, l'identification de l'alinéa 3 n'est pas requise.
+  définition r égal à résultat de Livres avec {
+    -- date_appréciation: |2026-01-01|
+    -- livre_journal: vrai
+    -- grand_livre: vrai
+    -- sous_forme_électronique: faux
+    -- identifiés_et_datés: faux
+  }
+  assertion r.conforme
+```
