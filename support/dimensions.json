@@ -26,6 +26,10 @@
     "vatRegime": {
       "label": "VAT regime",
       "values": ["franchise", "simplified", "normal"]
+    },
+    "employer": {
+      "label": "Pays salaries (to employees, or to a director affiliated to the general social security scheme as an assimilé salarié)",
+      "values": ["yes", "no"]
     }
   }
 }

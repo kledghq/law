@@ -2,6 +2,7 @@
  "taggedDomains": [
   "company-law",
   "corporate-tax",
+  "forms",
   "vat"
  ],
  "profiles": [
@@ -135,7 +136,7 @@
     },
     "forms": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 96,
      "counts": {
       "calls": 59,
@@ -416,7 +417,7 @@
     },
     "forms": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 96,
      "counts": {
       "calls": 59,
@@ -700,7 +701,7 @@
     },
     "forms": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 96,
      "counts": {
       "calls": 59,
@@ -981,7 +982,7 @@
     },
     "forms": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 96,
      "counts": {
       "calls": 59,
@@ -1252,15 +1253,15 @@
     },
     "forms": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 96,
+     "tagged": true,
+     "rules": 79,
      "counts": {
-      "calls": 59,
-      "partial": 10,
-      "api-unused": 9,
+      "calls": 46,
+      "partial": 9,
+      "api-unused": 8,
       "missing": 8,
-      "not-suited": 6,
-      "no-rule": 4
+      "not-suited": 5,
+      "no-rule": 3
      },
      "open": {
       "partial": [
@@ -1268,7 +1269,6 @@
        "FRM-010",
        "FRM-011",
        "FRM-016",
-       "FRM-019",
        "FRM-059",
        "FRM-064",
        "FRM-071",
@@ -1279,7 +1279,6 @@
        "FRM-001",
        "FRM-013",
        "FRM-048",
-       "FRM-057",
        "FRM-065",
        "FRM-070",
        "FRM-074",
@@ -1533,7 +1532,7 @@
     },
     "forms": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 96,
      "counts": {
       "calls": 59,
@@ -1817,7 +1816,7 @@
     },
     "forms": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 96,
      "counts": {
       "calls": 59,
@@ -2098,7 +2097,7 @@
     },
     "forms": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 96,
      "counts": {
       "calls": 59,
@@ -2367,15 +2366,15 @@
     },
     "forms": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 96,
+     "tagged": true,
+     "rules": 79,
      "counts": {
-      "calls": 59,
-      "partial": 10,
-      "api-unused": 9,
+      "calls": 46,
+      "partial": 9,
+      "api-unused": 8,
       "missing": 8,
-      "not-suited": 6,
-      "no-rule": 4
+      "not-suited": 5,
+      "no-rule": 3
      },
      "open": {
       "partial": [
@@ -2383,7 +2382,6 @@
        "FRM-010",
        "FRM-011",
        "FRM-016",
-       "FRM-019",
        "FRM-059",
        "FRM-064",
        "FRM-071",
@@ -2394,7 +2392,6 @@
        "FRM-001",
        "FRM-013",
        "FRM-048",
-       "FRM-057",
        "FRM-065",
        "FRM-070",
        "FRM-074",
@@ -2646,7 +2643,7 @@
     },
     "forms": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 96,
      "counts": {
       "calls": 59,
@@ -2913,15 +2910,15 @@
     },
     "forms": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 96,
+     "tagged": true,
+     "rules": 79,
      "counts": {
-      "calls": 59,
-      "partial": 10,
-      "api-unused": 9,
+      "calls": 46,
+      "partial": 9,
+      "api-unused": 8,
       "missing": 8,
-      "not-suited": 6,
-      "no-rule": 4
+      "not-suited": 5,
+      "no-rule": 3
      },
      "open": {
       "partial": [
@@ -2929,7 +2926,6 @@
        "FRM-010",
        "FRM-011",
        "FRM-016",
-       "FRM-019",
        "FRM-059",
        "FRM-064",
        "FRM-071",
@@ -2940,7 +2936,6 @@
        "FRM-001",
        "FRM-013",
        "FRM-048",
-       "FRM-057",
        "FRM-065",
        "FRM-070",
        "FRM-074",
@@ -3180,15 +3175,15 @@
     },
     "forms": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 96,
+     "tagged": true,
+     "rules": 79,
      "counts": {
-      "calls": 59,
-      "partial": 10,
-      "api-unused": 9,
+      "calls": 46,
+      "partial": 9,
+      "api-unused": 8,
       "missing": 8,
-      "not-suited": 6,
-      "no-rule": 4
+      "not-suited": 5,
+      "no-rule": 3
      },
      "open": {
       "partial": [
@@ -3196,7 +3191,6 @@
        "FRM-010",
        "FRM-011",
        "FRM-016",
-       "FRM-019",
        "FRM-059",
        "FRM-064",
        "FRM-071",
@@ -3207,7 +3201,6 @@
        "FRM-001",
        "FRM-013",
        "FRM-048",
-       "FRM-057",
        "FRM-065",
        "FRM-070",
        "FRM-074",
@@ -3461,7 +3454,7 @@
     },
     "forms": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 96,
      "counts": {
       "calls": 59,
@@ -3725,15 +3718,15 @@
     },
     "forms": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 96,
+     "tagged": true,
+     "rules": 79,
      "counts": {
-      "calls": 59,
-      "partial": 10,
-      "api-unused": 9,
+      "calls": 46,
+      "partial": 9,
+      "api-unused": 8,
       "missing": 8,
-      "not-suited": 6,
-      "no-rule": 4
+      "not-suited": 5,
+      "no-rule": 3
      },
      "open": {
       "partial": [
@@ -3741,7 +3734,6 @@
        "FRM-010",
        "FRM-011",
        "FRM-016",
-       "FRM-019",
        "FRM-059",
        "FRM-064",
        "FRM-071",
@@ -3752,7 +3744,6 @@
        "FRM-001",
        "FRM-013",
        "FRM-048",
-       "FRM-057",
        "FRM-065",
        "FRM-070",
        "FRM-074",

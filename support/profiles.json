@@ -5,7 +5,8 @@
     "domains": [
       "company-law",
       "vat",
-      "corporate-tax"
+      "corporate-tax",
+      "forms"
     ]
   },
   "profiles": [
