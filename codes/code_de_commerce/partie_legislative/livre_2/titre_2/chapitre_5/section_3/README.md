@@ -2,11 +2,11 @@
 
 [Code de commerce](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique.](../../../README.md) › [TITRE II : Dispositions particulières aux diverses sociétés commerciales.](../../README.md) › [Chapitre V : Des sociétés anonymes.](../README.md)
 
-30 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+30 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
-- [Article L225-96](article_l225_96.md)
+- [Article L225-96](article_l225_96.catala_fr): in Catala, module Ccom_l225_96
 - [Article L225-97](article_l225_97.md)
 - [Article L225-98](article_l225_98.catala_fr): in Catala, module Ccom_l225_98
 - [Article L225-99](article_l225_99.md)
