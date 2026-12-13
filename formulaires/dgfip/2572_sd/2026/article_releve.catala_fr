@@ -28,6 +28,10 @@ proche :
   (case 12), remboursement demandé (case 14 = 12 − 13 − imputation sur
   échéance future).
 
+Le champ CodeDeLaLigne donne le code que le relevé imprime pour chaque
+résultat (le même que son nom en 2026 ; le millésime 2025 décale II-A et
+II-C d'une ligne).
+
 Ce que le relevé laisse au déclarant est une entrée : les bases de l'impôt
 (article 219 du CGI), chaque créance (pour son montant net du
 préfinancement, et sans le report en arrière de la ligne II-B12 dans le
@@ -102,6 +106,42 @@ déclaration champ d'application RelevéDeSolde:
   résultat case_12 contenu argent
   résultat case_13 contenu argent
   résultat case_14 contenu argent
+
+déclaration énumération LigneDuRelevé:
+  # Les résultats du champ RelevéDeSolde, sous leurs noms de 2026.
+  -- RIA01
+  -- RIA02
+  -- RIA05
+  -- RIIA05
+  -- RIIA06
+  -- RIIB22
+  -- RIIB23
+  -- RIIC24
+  -- RIIC25
+  -- RIID01
+  -- RIIIA01
+  -- RIIIA03
+  -- RIVA02
+
+déclaration énumération CodeImprimé:
+  -- IA01
+  -- IA02
+  -- IA05
+  -- IIA05
+  -- IIA06
+  -- IIB22
+  -- IIB23
+  -- IIC24
+  -- IIC25
+  -- IID01
+  -- IIIA01
+  -- IIIA03
+  -- IVA02
+
+déclaration champ d'application CodeDeLaLigne:
+  entrée ligne contenu LigneDuRelevé
+  # Le code que le relevé imprime pour la ligne.
+  résultat code contenu CodeImprimé
 ```
 
 ### Formulaire
@@ -1400,6 +1440,29 @@ champ d'application RelevéDeSolde:
     positif de (case_12 - case_13 - (arrondi de imputation_sur_échéance_future))
 ```
 
+
+```catala
+champ d'application CodeDeLaLigne:
+  # « II-A05 | Sous total (total des lignes II-A01 à II-A04) »
+  # « II-A06 | IS dû après imputation des créances non reportables et non restituables [...] »
+  # « II-C24 | Sous total (total des lignes II-C01 à II-C22 [...]) »
+  # « II-C25 | IS dû après imputation des créances non reportables et restituables [...] »
+  définition code égal à
+    selon ligne sous forme
+    -- RIA01: IA01
+    -- RIA02: IA02
+    -- RIA05: IA05
+    -- RIIA05: IIA05
+    -- RIIA06: IIA06
+    -- RIIB22: IIB22
+    -- RIIB23: IIB23
+    -- RIIC24: IIC24
+    -- RIIC25: IIC25
+    -- RIID01: IID01
+    -- RIIIA01: IIIA01
+    -- RIIIA03: IIIA03
+    -- RIVA02: IVA02
+```
 ### Tests
 
 ```catala
@@ -1531,4 +1594,15 @@ champ d'application TestGrandeEntreprise:
   assertion r.case_05 = 2 436 000 €
   assertion r.case_10 = 30 000 €
   assertion r.case_11 = 2 406 000 €
+
+#[test]
+déclaration champ d'application TestCodesImprimés:
+  résultat c contenu CodeDeLaLigne
+  résultat a contenu CodeDeLaLigne
+
+champ d'application TestCodesImprimés:
+  définition c égal à résultat de CodeDeLaLigne avec { -- ligne: RIIC25 }
+  assertion c.code = IIC25
+  définition a égal à résultat de CodeDeLaLigne avec { -- ligne: RIA01 }
+  assertion a.code = IA01
 ```

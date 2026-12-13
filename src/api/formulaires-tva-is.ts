@@ -1551,3 +1551,19 @@ export function ca12DisposalLine(millesime: number): ForMillesime<{ line: string
   return { available: true, millesime, sources, line: lineName(m.ligneDesCessionsDImmobilisations({}).ligne.tag) }
 }
 
+/** A line `isBalance2572` returns, by its field name (the code of the millésime 2026). */
+export type IsBalance2572Line = 'IA01' | 'IA02' | 'IA05' | 'IIA05' | 'IIA06' | 'IIB22' | 'IIB23' | 'IIC24' | 'IIC25' | 'IID01' | 'IIIA01' | 'IIIA03' | 'IVA02'
+
+/**
+ * The code the relevé de solde 2572-SD of a millésime prints for a line
+ * `isBalance2572` returns ('II-C25' for `lineIIC24` in 2025, 'II-C24' in
+ * 2026): the 2025 form has one more line in II-A and in II-C.
+ */
+export function isBalance2572LineCode(input: { millesime: number; line: IsBalance2572Line }): ForMillesime<{ code: string }> {
+  const sources = sourcesOf('solde2572', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const m = input.millesime === 2025 ? Solde2572_2025 : Solde2572
+  const r = m.codeDeLaLigne({ ligneIn: m.LigneDuReleve[`R${input.line}`](null) })
+  const code = r.code.tag.replace(/^(IV|III|II|I)([A-D])(\d\d)$/, '$1-$2$3')
+  return { available: true, millesime: input.millesime, sources, code }
+}
