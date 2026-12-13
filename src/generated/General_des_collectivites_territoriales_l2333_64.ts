@@ -23,49 +23,65 @@ const $P1 = R.pos("codes/code_general_des_collectivites_territoriales/partie_leg
 const $P2 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 55, 12, 55, 19, ["Code général des collectivités territoriales, article L2333-64"])
 const $P3 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 56, 12, 56, 21, ["Code général des collectivités territoriales, article L2333-64"])
 const $P4 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 58, 12, 58, 24, ["Code général des collectivités territoriales, article L2333-64"])
-const $P5 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 66, 27, 66, 37, ["Texte applicable", "Code général des collectivités territoriales, article L2333-64"])
-const $P6 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 71, 22, 71, 76, ["Texte applicable", "Code général des collectivités territoriales, article L2333-64"])
-const $P7 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 76, 22, 76, 76, ["Texte applicable", "Code général des collectivités territoriales, article L2333-64"])
-const $P8 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 81, 22, 81, 76, ["Texte applicable", "Code général des collectivités territoriales, article L2333-64"])
-const $P9 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 210, 5, 211, 57, ["Règles", "Code général des collectivités territoriales, article L2333-64"])
-const $P10 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 212, 32, 212, 65, ["Règles", "Code général des collectivités territoriales, article L2333-64"])
-const $P11 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 212, 37, 212, 42, ["Règles", "Code général des collectivités territoriales, article L2333-64"])
-const $P12 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 217, 5, 218, 110, ["Règles", "Code général des collectivités territoriales, article L2333-64"])
-const $P13 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 218, 38, 218, 43, ["Règles", "Code général des collectivités territoriales, article L2333-64"])
-const $P14 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 221, 31, 221, 74, ["Règles", "Code général des collectivités territoriales, article L2333-64"])
-const $P15 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 224, 34, 224, 66, ["Règles", "Code général des collectivités territoriales, article L2333-64"])
-const $P16 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 230, 5, 230, 10, ["Règles", "Code général des collectivités territoriales, article L2333-64"])
-const $P17 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 232, 5, 235, 71, ["Règles", "Code général des collectivités territoriales, article L2333-64"])
-const $P18 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 243, 12, 243, 17, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P19 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 247, 5, 248, 52, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P20 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 249, 3, 249, 40, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P21 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 255, 12, 255, 15, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P22 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 256, 12, 256, 15, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P23 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 257, 12, 257, 21, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P24 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 258, 12, 258, 30, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P25 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 259, 12, 259, 30, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P26 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 260, 12, 260, 25, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P27 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 261, 12, 261, 23, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P28 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 262, 12, 262, 21, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P29 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 265, 25, 271, 4, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P30 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 272, 25, 278, 4, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P31 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 280, 5, 286, 6, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P32 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 288, 5, 294, 6, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P33 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 296, 5, 302, 6, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P34 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 305, 5, 311, 6, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P35 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 314, 5, 320, 6, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P36 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 324, 5, 330, 6, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P37 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 331, 3, 331, 30, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P38 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 332, 3, 332, 35, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P39 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 333, 3, 333, 26, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P40 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 334, 3, 334, 35, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P41 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 335, 3, 335, 36, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P42 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 336, 3, 336, 41, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P43 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 337, 3, 337, 45, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P44 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 338, 3, 338, 36, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P45 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 339, 3, 339, 45, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P46 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 340, 3, 340, 43, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
-const $P47 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 341, 3, 341, 41, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P5 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 65, 12, 65, 22, ["Code général des collectivités territoriales, article L2333-64"])
+const $P6 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 67, 12, 67, 17, ["Code général des collectivités territoriales, article L2333-64"])
+const $P7 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 75, 27, 75, 37, ["Texte applicable", "Code général des collectivités territoriales, article L2333-64"])
+const $P8 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 80, 22, 80, 76, ["Texte applicable", "Code général des collectivités territoriales, article L2333-64"])
+const $P9 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 85, 22, 85, 76, ["Texte applicable", "Code général des collectivités territoriales, article L2333-64"])
+const $P10 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 90, 22, 90, 76, ["Texte applicable", "Code général des collectivités territoriales, article L2333-64"])
+const $P11 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 219, 5, 220, 57, ["Règles", "Code général des collectivités territoriales, article L2333-64"])
+const $P12 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 221, 32, 221, 65, ["Règles", "Code général des collectivités territoriales, article L2333-64"])
+const $P13 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 221, 37, 221, 42, ["Règles", "Code général des collectivités territoriales, article L2333-64"])
+const $P14 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 226, 5, 227, 110, ["Règles", "Code général des collectivités territoriales, article L2333-64"])
+const $P15 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 227, 38, 227, 43, ["Règles", "Code général des collectivités territoriales, article L2333-64"])
+const $P16 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 230, 31, 230, 74, ["Règles", "Code général des collectivités territoriales, article L2333-64"])
+const $P17 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 233, 34, 233, 66, ["Règles", "Code général des collectivités territoriales, article L2333-64"])
+const $P18 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 239, 5, 239, 10, ["Règles", "Code général des collectivités territoriales, article L2333-64"])
+const $P19 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 241, 5, 244, 71, ["Règles", "Code général des collectivités territoriales, article L2333-64"])
+const $P20 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 250, 5, 251, 57, ["Règles", "Code général des collectivités territoriales, article L2333-64"])
+const $P21 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 252, 32, 252, 65, ["Règles", "Code général des collectivités territoriales, article L2333-64"])
+const $P22 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 252, 37, 252, 42, ["Règles", "Code général des collectivités territoriales, article L2333-64"])
+const $P23 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 254, 27, 254, 29, ["Règles", "Code général des collectivités territoriales, article L2333-64"])
+const $P24 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 262, 12, 262, 17, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P25 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 266, 5, 267, 52, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P26 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 268, 3, 268, 40, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P27 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 274, 12, 274, 15, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P28 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 275, 12, 275, 15, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P29 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 276, 12, 276, 21, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P30 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 277, 12, 277, 30, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P31 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 278, 12, 278, 30, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P32 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 279, 12, 279, 25, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P33 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 280, 12, 280, 23, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P34 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 281, 12, 281, 21, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P35 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 284, 25, 290, 4, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P36 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 291, 25, 297, 4, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P37 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 299, 5, 305, 6, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P38 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 307, 5, 313, 6, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P39 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 315, 5, 321, 6, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P40 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 324, 5, 330, 6, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P41 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 333, 5, 339, 6, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P42 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 343, 5, 349, 6, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P43 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 350, 3, 350, 30, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P44 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 351, 3, 351, 35, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P45 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 352, 3, 352, 26, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P46 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 353, 3, 353, 35, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P47 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 354, 3, 354, 36, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P48 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 355, 3, 355, 41, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P49 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 356, 3, 356, 45, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P50 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 357, 3, 357, 36, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P51 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 358, 3, 358, 45, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P52 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 359, 3, 359, 43, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P53 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 360, 3, 360, 41, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P54 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 366, 12, 366, 17, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P55 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 367, 12, 367, 24, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P56 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 368, 12, 368, 20, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P57 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 371, 27, 372, 41, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P58 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 373, 34, 374, 41, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P59 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 375, 30, 376, 41, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P60 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 377, 3, 377, 33, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P61 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 378, 3, 378, 36, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P62 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 379, 3, 379, 36, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
+const $P63 = R.pos("codes/code_general_des_collectivites_territoriales/partie_legislative/partie_2/livre_3/titre_3/chapitre_3/section_8/article_l2333_64.catala_fr", 380, 3, 380, 32, ["Tests", "Code général des collectivités territoriales, article L2333-64"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -90,6 +106,11 @@ export interface AssujettissementVersementMobilite {
   readonly fractionDue: R.Decimal;
 }
 
+export interface SeuilEffectif {
+  readonly applicable: boolean;
+  readonly seuil: R.Integer;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -105,6 +126,12 @@ export interface TestAssujettissement {
   readonly rang2020: AssujettissementVersementMobilite;
 }
 
+export interface TestSeuilEffectif {
+  readonly avant: SeuilEffectif;
+  readonly premierJour: SeuilEffectif;
+  readonly fin2026: SeuilEffectif;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -117,13 +144,20 @@ export interface AssujettissementVersementMobiliteIn {
   readonly rangAnneeFranchissementIn: R.Integer;
 }
 
+export interface SeuilEffectifIn {
+  readonly dateAppreciationIn: R.CDate;
+}
+
 export interface TestAvantIn {
 }
 
 export interface TestAssujettissementIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47];
+export interface TestSeuilEffectifIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -136,13 +170,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2020, 12, 31)) >= 0)) {
-    texte11 = R.present([R.inj("Generaldescollectivitesterritorialesl233364_2020_12_31", R.UNIT, 3), loc[8]] as const);
+    texte11 = R.present([R.inj("Generaldescollectivitesterritorialesl233364_2020_12_31", R.UNIT, 3), loc[10]] as const);
   } else {
      texte11 = R.absent;
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2020, 1, 1)) >= 0)) {
-      texte1__1 = R.present([R.inj("Generaldescollectivitesterritorialesl233364_2020_01_01", R.UNIT, 2), loc[7]] as const);
+      texte1__1 = R.present([R.inj("Generaldescollectivitesterritorialesl233364_2020_01_01", R.UNIT, 2), loc[9]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -153,7 +187,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2016, 1, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Generaldescollectivitesterritorialesl233364_2016_01_01", R.UNIT, 1), loc[6]] as const);
+      texte1 = R.present([R.inj("Generaldescollectivitesterritorialesl233364_2016_01_01", R.UNIT, 1), loc[8]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -163,7 +197,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[5]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[7]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -213,9 +247,9 @@ export function assujettissementVersementMobilite(assujettissementVersementMobil
   rangAnneeFranchissement = assujettissementVersementMobiliteIn.rangAnneeFranchissementIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[9]] as const);
+  texte = R.present([result1.texte, loc[11]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[13]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -233,7 +267,7 @@ export function assujettissementVersementMobilite(assujettissementVersementMobil
   else if (applicable1.tag === "Generaldescollectivitesterritorialesl233364_2020_12_31") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[10]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[12]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -242,7 +276,7 @@ export function assujettissementVersementMobilite(assujettissementVersementMobil
     applicable = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[15]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -260,7 +294,7 @@ export function assujettissementVersementMobilite(assujettissementVersementMobil
   else if (exonere1.tag === "Generaldescollectivitesterritorialesl233364_2020_12_31") {
     exonere__1 = true;
   }
-  exonere__2 = R.present([(organismeSocialReconnuUtilitePublique || (associationIntermediaire && exonere__1)), loc[12]] as const);
+  exonere__2 = R.present([(organismeSocialReconnuUtilitePublique || (associationIntermediaire && exonere__1)), loc[14]] as const);
   if (exonere__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -268,7 +302,7 @@ export function assujettissementVersementMobilite(assujettissementVersementMobil
     arg = exonere__2.value;
     exonere = arg[0];
   }
-  assujetti__1 = R.present([(applicable && ((!exonere) && (effectif >= BigInt(11)))), loc[14]] as const);
+  assujetti__1 = R.present([(applicable && ((!exonere) && (effectif >= BigInt(11)))), loc[16]] as const);
   if (assujetti__1.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -277,7 +311,7 @@ export function assujettissementVersementMobilite(assujettissementVersementMobil
     assujetti = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[18]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -313,7 +347,7 @@ export function assujettissementVersementMobilite(assujettissementVersementMobil
           }
        }
     }
-    fractionDue1 = R.present([fractionDue1__2, loc[17]] as const);
+    fractionDue1 = R.present([fractionDue1__2, loc[19]] as const);
   } else {
      fractionDue1 = R.absent;
   }
@@ -323,7 +357,7 @@ export function assujettissementVersementMobilite(assujettissementVersementMobil
     } else {
        fractionDue1__2 = R.Decimal.of("0");
     }
-    fractionDue__1 = R.present([fractionDue1__2, loc[15]] as const);
+    fractionDue__1 = R.present([fractionDue1__2, loc[17]] as const);
   }
   else if (fractionDue1.tag === "Present") {
     x = fractionDue1.value;
@@ -339,6 +373,60 @@ export function assujettissementVersementMobilite(assujettissementVersementMobil
   return { applicable: applicable, exonere: exonere, assujetti: assujetti, fractionDue: fractionDue };
 }
 
+export function seuilEffectif(seuilEffectifIn: SeuilEffectifIn): SeuilEffectif {
+  let dateAppreciation!: R.CDate;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable1!: Texte;
+  let arg!: any;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let seuil!: R.Integer;
+  let seuil__1!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  dateAppreciation = seuilEffectifIn.dateAppreciationIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[20]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[22]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    applicable1 = arg[0];
+  }
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Generaldescollectivitesterritorialesl233364_2016_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Generaldescollectivitesterritorialesl233364_2020_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Generaldescollectivitesterritorialesl233364_2020_12_31") {
+    applicable__1 = false;
+  }
+  applicable__2 = R.present([(!applicable__1), loc[21]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  seuil__1 = R.present([BigInt(11), loc[23]] as const);
+  if (seuil__1.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (seuil__1.tag === "Present") {
+    arg = seuil__1.value;
+    seuil = arg[0];
+  }
+  return { applicable: applicable, seuil: seuil };
+}
+
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let texte!: Texte;
   let result!: TexteApplicable;
@@ -348,9 +436,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2015, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[19]] as const);
+  texte__1 = R.present([result1.texte, loc[25]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[24]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -370,7 +458,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[20]);
+    R.error("AssertionFailed", loc[26]);
   }
   return { texte: texte };
 }
@@ -411,9 +499,9 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
   let rang2020__1!: R.Option<readonly [AssujettissementVersementMobilite, R.SourcePosition]>;
   result = assujettissementVersementMobilite({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: BigInt(10), organismeSocialReconnuUtilitePubliqueIn: false, associationIntermediaireIn: false, rangAnneeFranchissementIn: BigInt(0) });
   result1 = { applicable: result.applicable, exonere: result.exonere, assujetti: result.assujetti, fractionDue: result.fractionDue };
-  e10__1 = R.present([result1, loc[29]] as const);
+  e10__1 = R.present([result1, loc[35]] as const);
   if (e10__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[27]);
   }
   else if (e10__1.tag === "Present") {
     arg = e10__1.value;
@@ -421,9 +509,9 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
   }
   result__1 = assujettissementVersementMobilite({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: BigInt(11), organismeSocialReconnuUtilitePubliqueIn: false, associationIntermediaireIn: false, rangAnneeFranchissementIn: BigInt(0) });
   result1__1 = { applicable: result__1.applicable, exonere: result__1.exonere, assujetti: result__1.assujetti, fractionDue: result__1.fractionDue };
-  e11__1 = R.present([result1__1, loc[30]] as const);
+  e11__1 = R.present([result1__1, loc[36]] as const);
   if (e11__1.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[28]);
   }
   else if (e11__1.tag === "Present") {
     arg = e11__1.value;
@@ -431,9 +519,9 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
   }
   result__2 = assujettissementVersementMobilite({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: BigInt(200), organismeSocialReconnuUtilitePubliqueIn: true, associationIntermediaireIn: false, rangAnneeFranchissementIn: BigInt(0) });
   result1__2 = { applicable: result__2.applicable, exonere: result__2.exonere, assujetti: result__2.assujetti, fractionDue: result__2.fractionDue };
-  fondation__1 = R.present([result1__2, loc[31]] as const);
+  fondation__1 = R.present([result1__2, loc[37]] as const);
   if (fondation__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[29]);
   }
   else if (fondation__1.tag === "Present") {
     arg = fondation__1.value;
@@ -441,9 +529,9 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
   }
   result__3 = assujettissementVersementMobilite({ dateAppreciationIn: R.date(2020, 12, 30), effectifIn: BigInt(20), organismeSocialReconnuUtilitePubliqueIn: false, associationIntermediaireIn: true, rangAnneeFranchissementIn: BigInt(0) });
   result1__3 = { applicable: result__3.applicable, exonere: result__3.exonere, assujetti: result__3.assujetti, fractionDue: result__3.fractionDue };
-  intermediaire2020__1 = R.present([result1__3, loc[32]] as const);
+  intermediaire2020__1 = R.present([result1__3, loc[38]] as const);
   if (intermediaire2020__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[30]);
   }
   else if (intermediaire2020__1.tag === "Present") {
     arg = intermediaire2020__1.value;
@@ -451,9 +539,9 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
   }
   result__4 = assujettissementVersementMobilite({ dateAppreciationIn: R.date(2020, 12, 31), effectifIn: BigInt(20), organismeSocialReconnuUtilitePubliqueIn: false, associationIntermediaireIn: true, rangAnneeFranchissementIn: BigInt(0) });
   result1__4 = { applicable: result__4.applicable, exonere: result__4.exonere, assujetti: result__4.assujetti, fractionDue: result__4.fractionDue };
-  intermediaire2021__1 = R.present([result1__4, loc[33]] as const);
+  intermediaire2021__1 = R.present([result1__4, loc[39]] as const);
   if (intermediaire2021__1.tag === "Absent") {
-    R.error("NoValue", loc[25]);
+    R.error("NoValue", loc[31]);
   }
   else if (intermediaire2021__1.tag === "Present") {
     arg = intermediaire2021__1.value;
@@ -461,9 +549,9 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
   }
   result__5 = assujettissementVersementMobilite({ dateAppreciationIn: R.date(2019, 6, 30), effectifIn: BigInt(12), organismeSocialReconnuUtilitePubliqueIn: false, associationIntermediaireIn: false, rangAnneeFranchissementIn: BigInt(2) });
   result1__5 = { applicable: result__5.applicable, exonere: result__5.exonere, assujetti: result__5.assujetti, fractionDue: result__5.fractionDue };
-  dispense2019__1 = R.present([result1__5, loc[34]] as const);
+  dispense2019__1 = R.present([result1__5, loc[40]] as const);
   if (dispense2019__1.tag === "Absent") {
-    R.error("NoValue", loc[26]);
+    R.error("NoValue", loc[32]);
   }
   else if (dispense2019__1.tag === "Present") {
     arg = dispense2019__1.value;
@@ -471,9 +559,9 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
   }
   result__6 = assujettissementVersementMobilite({ dateAppreciationIn: R.date(2019, 6, 30), effectifIn: BigInt(12), organismeSocialReconnuUtilitePubliqueIn: false, associationIntermediaireIn: false, rangAnneeFranchissementIn: BigInt(5) });
   result1__6 = { applicable: result__6.applicable, exonere: result__6.exonere, assujetti: result__6.assujetti, fractionDue: result__6.fractionDue };
-  reduit2019__1 = R.present([result1__6, loc[35]] as const);
+  reduit2019__1 = R.present([result1__6, loc[41]] as const);
   if (reduit2019__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[33]);
   }
   else if (reduit2019__1.tag === "Present") {
     arg = reduit2019__1.value;
@@ -481,9 +569,9 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
   }
   result__7 = assujettissementVersementMobilite({ dateAppreciationIn: R.date(2020, 1, 1), effectifIn: BigInt(12), organismeSocialReconnuUtilitePubliqueIn: false, associationIntermediaireIn: false, rangAnneeFranchissementIn: BigInt(2) });
   result1__7 = { applicable: result__7.applicable, exonere: result__7.exonere, assujetti: result__7.assujetti, fractionDue: result__7.fractionDue };
-  rang2020__1 = R.present([result1__7, loc[36]] as const);
+  rang2020__1 = R.present([result1__7, loc[42]] as const);
   if (rang2020__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[34]);
   }
   else if (rang2020__1.tag === "Present") {
     arg = rang2020__1.value;
@@ -491,49 +579,112 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
   }
   if ((!(!e10.assujetti))) {
     e10;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[43]);
   }
   if ((!(R.compareRat(e10.fractionDue, R.Decimal.of("0")) === 0))) {
     e10;
-    R.error("AssertionFailed", loc[38]);
+    R.error("AssertionFailed", loc[44]);
   }
   if ((!e11.assujetti)) {
     e11;
-    R.error("AssertionFailed", loc[39]);
+    R.error("AssertionFailed", loc[45]);
   }
   if ((!(R.compareRat(e11.fractionDue, R.Decimal.of("1")) === 0))) {
     e11;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[46]);
   }
   if ((!(!fondation.assujetti))) {
     fondation;
-    R.error("AssertionFailed", loc[41]);
+    R.error("AssertionFailed", loc[47]);
   }
   if ((!intermediaire2020.assujetti)) {
     intermediaire2020;
-    R.error("AssertionFailed", loc[42]);
+    R.error("AssertionFailed", loc[48]);
   }
   if ((!(!intermediaire2021.assujetti))) {
     intermediaire2021;
-    R.error("AssertionFailed", loc[43]);
+    R.error("AssertionFailed", loc[49]);
   }
   if ((!dispense2019.assujetti)) {
     dispense2019;
-    R.error("AssertionFailed", loc[44]);
+    R.error("AssertionFailed", loc[50]);
   }
   if ((!(R.compareRat(dispense2019.fractionDue, R.Decimal.of("0")) === 0))) {
     dispense2019;
-    R.error("AssertionFailed", loc[45]);
+    R.error("AssertionFailed", loc[51]);
   }
   if ((!(R.compareRat(reduit2019.fractionDue, R.Decimal.of("1/2")) === 0))) {
     reduit2019;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[52]);
   }
   if ((!(R.compareRat(rang2020.fractionDue, R.Decimal.of("1")) === 0))) {
     rang2020;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[53]);
   }
   return { e10: e10, e11: e11, fondation: fondation, intermediaire2020: intermediaire2020, intermediaire2021: intermediaire2021, dispense2019: dispense2019, reduit2019: reduit2019, rang2020: rang2020 };
+}
+
+export function testSeuilEffectif(testSeuilEffectifIn: TestSeuilEffectifIn): TestSeuilEffectif {
+  let avant!: SeuilEffectif;
+  let result!: SeuilEffectif;
+  let result1!: SeuilEffectif;
+  let avant__1!: R.Option<readonly [SeuilEffectif, R.SourcePosition]>;
+  let arg!: readonly [SeuilEffectif, R.SourcePosition];
+  let premierJour!: SeuilEffectif;
+  let result__1!: SeuilEffectif;
+  let result1__1!: SeuilEffectif;
+  let premierJour__1!: R.Option<readonly [SeuilEffectif, R.SourcePosition]>;
+  let fin2026!: SeuilEffectif;
+  let result__2!: SeuilEffectif;
+  let result1__2!: SeuilEffectif;
+  let fin2026__1!: R.Option<readonly [SeuilEffectif, R.SourcePosition]>;
+  result = seuilEffectif({ dateAppreciationIn: R.date(2015, 12, 31) });
+  result1 = { applicable: result.applicable, seuil: result.seuil };
+  avant__1 = R.present([result1, loc[57]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[54]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  result__1 = seuilEffectif({ dateAppreciationIn: R.date(2016, 1, 1) });
+  result1__1 = { applicable: result__1.applicable, seuil: result__1.seuil };
+  premierJour__1 = R.present([result1__1, loc[58]] as const);
+  if (premierJour__1.tag === "Absent") {
+    R.error("NoValue", loc[55]);
+  }
+  else if (premierJour__1.tag === "Present") {
+    arg = premierJour__1.value;
+    premierJour = arg[0];
+  }
+  result__2 = seuilEffectif({ dateAppreciationIn: R.date(2026, 12, 31) });
+  result1__2 = { applicable: result__2.applicable, seuil: result__2.seuil };
+  fin2026__1 = R.present([result1__2, loc[59]] as const);
+  if (fin2026__1.tag === "Absent") {
+    R.error("NoValue", loc[56]);
+  }
+  else if (fin2026__1.tag === "Present") {
+    arg = fin2026__1.value;
+    fin2026 = arg[0];
+  }
+  if ((!(!avant.applicable))) {
+    avant;
+    R.error("AssertionFailed", loc[60]);
+  }
+  if ((!premierJour.applicable)) {
+    premierJour;
+    R.error("AssertionFailed", loc[61]);
+  }
+  if ((!(premierJour.seuil === BigInt(11)))) {
+    premierJour;
+    R.error("AssertionFailed", loc[62]);
+  }
+  if ((!(fin2026.seuil === BigInt(11)))) {
+    fin2026;
+    R.error("AssertionFailed", loc[63]);
+  }
+  return { avant: avant, premierJour: premierJour, fin2026: fin2026 };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -542,9 +693,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[18], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[24], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[18], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[24], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -683,6 +834,37 @@ export const __tests: Record<string, () => unknown> = {
     }
     testAssujettissementTest = testAssujettissement1;
     return testAssujettissementTest;
+  },
+  "TestSeuilEffectif": () => {
+    let testSeuilEffectif1!: TestSeuilEffectif;
+    let testSeuilEffectifTest!: TestSeuilEffectif;
+    testSeuilEffectif1 = testSeuilEffectif({  });
+    if ((!(testSeuilEffectif1.avant.applicable === false))) {
+      testSeuilEffectif1;
+      R.error("AssertionFailed", loc[5], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSeuilEffectif1.avant.seuil === BigInt(11)))) {
+      testSeuilEffectif1;
+      R.error("AssertionFailed", loc[6], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSeuilEffectif1.premierJour.applicable === true))) {
+      testSeuilEffectif1;
+      R.error("AssertionFailed", loc[5], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSeuilEffectif1.premierJour.seuil === BigInt(11)))) {
+      testSeuilEffectif1;
+      R.error("AssertionFailed", loc[6], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSeuilEffectif1.fin2026.applicable === true))) {
+      testSeuilEffectif1;
+      R.error("AssertionFailed", loc[5], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSeuilEffectif1.fin2026.seuil === BigInt(11)))) {
+      testSeuilEffectif1;
+      R.error("AssertionFailed", loc[6], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    testSeuilEffectifTest = testSeuilEffectif1;
+    return testSeuilEffectifTest;
   },
 }
 

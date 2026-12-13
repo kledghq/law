@@ -51,6 +51,15 @@ déclaration champ d'application Taxe:
   résultat montant contenu argent
   résultat assiette_déclarée contenu argent
   résultat montant_déclaré contenu argent
+
+# I : « employeurs de moins de onze salariés » (effectif du I de l'article L. 130-1 du code de la sécurité sociale).
+déclaration champ d'application SeuilEffectif:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  # Nombre de salariés de l'employeur à partir duquel la règle change.
+  résultat seuil contenu entier
 ```
 
 ### Texte applicable
@@ -184,6 +193,16 @@ champ d'application Taxe:
   définition montant_déclaré égal à arrondi de (assiette_déclarée * taux)
 ```
 
+```catala
+champ d'application SeuilEffectif:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # I : « employeurs de moins de onze salariés » (effectif du I de l'article L. 130-1 du code de la sécurité sociale).
+  définition seuil égal à 11
+```
+
 ### Tests
 
 ```catala
@@ -287,4 +306,24 @@ champ d'application TestAuDelàDe2Puissance31:
   assertion r.montant = 584 115,55 €
   assertion r.assiette_déclarée = 85 899 346 €
   assertion r.montant_déclaré = 584 116 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeuilEffectif:
+  résultat avant contenu SeuilEffectif
+  résultat premier_jour contenu SeuilEffectif
+  résultat fin_2026 contenu SeuilEffectif
+
+champ d'application TestSeuilEffectif:
+  définition avant égal à résultat de SeuilEffectif avec {
+    -- date_appréciation: |2021-12-31| }
+  définition premier_jour égal à résultat de SeuilEffectif avec {
+    -- date_appréciation: |2022-01-01| }
+  définition fin_2026 égal à résultat de SeuilEffectif avec {
+    -- date_appréciation: |2026-12-31| }
+  assertion non avant.applicable
+  assertion premier_jour.applicable
+  assertion premier_jour.seuil = 11
+  assertion fin_2026.seuil = 11
 ```
