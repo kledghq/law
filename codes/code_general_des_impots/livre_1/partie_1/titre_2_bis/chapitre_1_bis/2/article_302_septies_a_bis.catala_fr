@@ -31,6 +31,15 @@ janvier du triennat, LEGI ne les porte qu'à la date du décret de codification
 date_appréciation est le 31 décembre de cette année. Les chiffres d'affaires
 sont donnés hors taxes et ajustés au prorata du temps d'exploitation.
 
+SeuilAjusté applique la dernière phrase du c du III (à compter du 1er
+janvier 2027) : le seuil est ajusté au prorata du temps d'exploitation au
+cours de l'année de référence. Lecture retenue, comme pour l'article L162-6
+du code des impositions sur les biens et services qui le disait jusqu'en
+2026 : le temps se compte en jours de l'année civile de référence, premier
+et dernier jour compris ; un début antérieur vaut 1er janvier, une fin
+postérieure 31 décembre ; le seuil ajusté est arrondi au centime le plus
+proche. Avant 2027, la proportion est 1 (le prorata est celui de L162-6).
+
 Laissé à l'appréciation : l'activité principale, l'option des entreprises du
 régime micro (a du III), la renonciation au régime (V), les sociétés civiles
 de moyens. Rédactions tenues depuis celle en vigueur le 1er janvier 2019.
@@ -74,6 +83,22 @@ déclaration champ d'application RégimeSimplifié:
   résultat seuil_respecté contenu booléen
   résultat maintien_après_dépassement contenu booléen
   résultat régime_ouvert contenu booléen
+
+déclaration champ d'application SeuilAjusté:
+  entrée date_appréciation contenu date
+  # Année civile de référence (celle dont le chiffre d'affaires est comparé).
+  entrée année contenu entier
+  entrée début_exploitation contenu date
+  entrée fin_exploitation contenu date
+  entrée seuil contenu argent
+  interne texte contenu Texte
+  interne premier_jour contenu date
+  interne dernier_jour contenu date
+  interne début_retenu contenu date
+  interne fin_retenue contenu date
+  résultat ajustement_prévu contenu booléen
+  résultat proportion contenu décimal
+  résultat seuil_ajusté contenu argent
 
 déclaration champ d'application DispenseDeBilan:
   entrée date_appréciation contenu date
@@ -506,6 +531,40 @@ tous les trois ans dans la même proportion que l'évolution triennale de la
 limite supérieure de la première tranche du barème de l'impôt sur le revenu et
 arrondis au millier d'euros le plus proche.
 
+```catala
+champ d'application SeuilAjusté:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition ajustement_prévu égal à
+    texte sous forme Cgi302septiesabis_2027_01_01
+
+  définition premier_jour égal à Date.depuis_année_mois_jour de année, 1, 1
+  définition dernier_jour égal à Date.depuis_année_mois_jour de année, 12, 31
+  définition début_retenu égal à
+    si début_exploitation > premier_jour alors début_exploitation
+    sinon premier_jour
+  définition fin_retenue égal à
+    si fin_exploitation < dernier_jour alors fin_exploitation
+    sinon dernier_jour
+
+  définition proportion égal à 1,0
+  # « ajustés s'il y a lieu au prorata du temps d'exploitation au cours de
+  # l'année de référence »
+  exception
+  définition proportion sous condition
+    ajustement_prévu et fin_retenue >= début_retenu
+  conséquence égal à
+    (fin_retenue - début_retenu + 1 jour)
+    / (dernier_jour - premier_jour + 1 jour)
+  exception
+  définition proportion sous condition
+    ajustement_prévu et fin_retenue < début_retenu
+  conséquence égal à 0,0
+
+  définition seuil_ajusté égal à seuil * proportion
+```
+
 IV. - Les personnes morales passibles de l'impôt sur les sociétés dont le
 chiffre d'affaires n'excède pas les limites définies au b du III sont admises
 au bénéfice du régime prévu au I.
@@ -764,4 +823,32 @@ champ d'application TestDispenseDeBilan:
   assertion en_2026.seuil = 189 000 € et en_2026.dispense
   assertion en_2027.seuil = 66 000 € et en_2027.dispense
   assertion non société_à_l_is.dispense
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeuilAjusté:
+  résultat création contenu SeuilAjusté
+  résultat année_entière contenu SeuilAjusté
+  résultat avant contenu SeuilAjusté
+
+champ d'application TestSeuilAjusté:
+  # Création le 1er juillet 2027 : 184 jours sur 365.
+  définition création égal à résultat de SeuilAjusté avec {
+    -- date_appréciation: |2028-01-01| -- année: 2027
+    -- début_exploitation: |2027-07-01| -- fin_exploitation: |2099-12-31|
+    -- seuil: 254 000 € }
+  définition année_entière égal à résultat de SeuilAjusté avec {
+    -- date_appréciation: |2028-01-01| -- année: 2027
+    -- début_exploitation: |2020-01-01| -- fin_exploitation: |2099-12-31|
+    -- seuil: 30 000 000 000 € }
+  # Avant 2027 : L162-6 du CIBS, pas d'ajustement ici.
+  définition avant égal à résultat de SeuilAjusté avec {
+    -- date_appréciation: |2026-12-31| -- année: 2026
+    -- début_exploitation: |2026-07-01| -- fin_exploitation: |2099-12-31|
+    -- seuil: 254 000 € }
+  assertion création.ajustement_prévu
+  assertion création.seuil_ajusté = 128 043,84 €
+  assertion année_entière.seuil_ajusté = 30 000 000 000 €
+  assertion non avant.ajustement_prévu et avant.seuil_ajusté = 254 000 €
 ```

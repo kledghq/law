@@ -13,6 +13,7 @@ import { incomeTaxChargeAccounts, payAccount } from '../src/api/pcg-comptes.js'
 import { cfePaymentDeadlines, companyBorneVehicleMinorationAmount, paymentDeadline, vehicleShortRental } from '../src/api/impots-locaux.js'
 import { payrollTaxPaymentRules } from '../src/api/derniers.js'
 import { payrollTaxAssociationAbatementAmount, payrollTaxVatGroupShare } from '../src/api/paie-autres.js'
+import { simplifiedRegimeAdjustedCeiling } from '../src/api/ir-regimes.js'
 import { selfEmployedContributionRules } from '../src/api/paie-dirigeants.js'
 import { csgReductionRules } from '../src/api/paie-cotisations.js'
 import { dividendFlatTaxRate } from '../src/api/paie-dirigeants.js'
@@ -229,5 +230,13 @@ describe('vehicle figures', () => {
   it('companyBorneVehicleMinorationAmount: 15 000 € from 2022', () => {
     expect(on(companyBorneVehicleMinorationAmount({ asOf: TODAY })).minorationCents).toBe(15_000 * E)
     expect(companyBorneVehicleMinorationAmount({ asOf: '2021-12-31' }).applicable).toBe(false)
+  })
+})
+
+describe('régime simplifié', () => {
+  it('simplifiedRegimeAdjustedCeiling: days of activity in the reference year, from 2027', () => {
+    expect(on(simplifiedRegimeAdjustedCeiling({ asOf: '2028-01-01', year: 2027, start: '2027-07-01', ceilingCents: 254_000 * E }))).toMatchObject({ adjustmentProvided: true, ceilingCents: 12_804_384 })
+    expect(on(simplifiedRegimeAdjustedCeiling({ asOf: '2028-01-01', year: 2027, ceilingCents: 30_000_000_000 * E })).ceilingCents).toBe(30_000_000_000 * E)
+    expect(on(simplifiedRegimeAdjustedCeiling({ asOf: '2026-12-31', year: 2026, start: '2026-07-01', ceilingCents: 254_000 * E }))).toMatchObject({ adjustmentProvided: false, ceilingCents: 254_000 * E })
   })
 })
