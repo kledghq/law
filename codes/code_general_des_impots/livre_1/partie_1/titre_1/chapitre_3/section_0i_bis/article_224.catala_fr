@@ -83,6 +83,18 @@ déclaration champ d'application ContributionDifférentielle:
   # Prélèvements libératoires du c du 1° du IV de l'article 1417.
   entrée prélèvements_libératoires contenu argent
   interne texte contenu Texte
+  # Paramètres de l'article, donnés en résultat pour que l'API les expose :
+  # seuils du I et de la décote du V (personne seule, imposition commune),
+  # taux du III, 1° et de la décote, majorations du III, 2° (par personne à
+  # charge et pour un couple soumis à imposition commune).
+  résultat seuil_personne_seule contenu argent
+  résultat seuil_imposition_commune contenu argent
+  résultat seuil_décote_personne_seule contenu argent
+  résultat seuil_décote_imposition_commune contenu argent
+  résultat taux contenu décimal
+  résultat taux_décote contenu décimal
+  résultat majoration_par_personne_à_charge contenu argent
+  résultat majoration_imposition_commune contenu argent
   interne seuil contenu argent
   interne seuil_décote contenu argent
   interne contribution_223_sexies contenu argent
@@ -362,22 +374,30 @@ champ d'application ContributionDifférentielle:
     revenu_fiscal_de_référence - éléments_exclus
 
   # I : 250 000 € ou 500 000 € ; V : 330 000 € ou 660 000 €.
+  définition seuil_personne_seule égal à 250 000 €
+  définition seuil_imposition_commune égal à 500 000 €
+  définition seuil_décote_personne_seule égal à 330 000 €
+  définition seuil_décote_imposition_commune égal à 660 000 €
   définition seuil égal à
-    si imposition_commune alors 500 000 € sinon 250 000 €
+    si imposition_commune alors seuil_imposition_commune
+    sinon seuil_personne_seule
   définition seuil_décote égal à
-    si imposition_commune alors 660 000 € sinon 330 000 €
+    si imposition_commune alors seuil_décote_imposition_commune
+    sinon seuil_décote_personne_seule
   définition passible égal à
     non (texte sous forme AucunTexte) et revenu_de_référence > seuil
 
   # III, 1°.
-  définition montant_vingt_pour_cent égal à revenu_de_référence * 0,2
+  définition taux égal à 20 %
+  définition montant_vingt_pour_cent égal à revenu_de_référence * taux
 
   # V : différence, positive, entre le montant du 1° du III et 82,5 % de la
   # part du revenu au-delà du seuil.
+  définition taux_décote égal à 82,5 %
   définition décote égal à
     si passible et revenu_de_référence <= seuil_décote alors
       soit écart égal à
-        montant_vingt_pour_cent - (revenu_de_référence - seuil) * 0,825
+        montant_vingt_pour_cent - (revenu_de_référence - seuil) * taux_décote
       dans si écart > 0 € alors écart sinon 0 €
     sinon 0 €
 
@@ -410,11 +430,13 @@ champ d'application ContributionDifférentielle:
     impôt_sur_le_revenu + avantages_réintégrés - impositions_retranchées
 
   # III, 2°.
+  définition majoration_par_personne_à_charge égal à 1 500 €
+  définition majoration_imposition_commune égal à 12 500 €
   définition impositions_majorées égal à
     impôt_retenu + contribution_hauts_revenus_retenue
     + prélèvements_libératoires
-    + 1 500 € * (décimal de personnes_à_charge)
-    + (si imposition_commune alors 12 500 € sinon 0 €)
+    + majoration_par_personne_à_charge * (décimal de personnes_à_charge)
+    + (si imposition_commune alors majoration_imposition_commune sinon 0 €)
 
   # III : la différence, lorsqu'elle est positive.
   définition contribution égal à
@@ -598,4 +620,31 @@ champ d'application TestSeuilsEtDécote:
     -- prélèvements_libératoires: 0 €
   }
   assertion non avant.passible et avant.contribution = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r contenu ContributionDifférentielle
+
+champ d'application TestParamètres:
+  définition r égal à résultat de ContributionDifférentielle avec {
+    -- date_appréciation: |2025-02-16|
+    -- revenu_fiscal_de_référence: 0 €
+    -- éléments_exclus: 0 €
+    -- imposition_commune: faux
+    -- personnes_à_charge: 0
+    -- impôt_sur_le_revenu: 0 €
+    -- avantages_réintégrés: 0 €
+    -- impositions_retranchées: 0 €
+    -- prélèvements_libératoires: 0 €
+  }
+  assertion r.seuil_personne_seule = 250 000 €
+  assertion r.seuil_imposition_commune = 500 000 €
+  assertion r.seuil_décote_personne_seule = 330 000 €
+  assertion r.seuil_décote_imposition_commune = 660 000 €
+  assertion r.taux = 20 %
+  assertion r.taux_décote = 82,5 %
+  assertion r.majoration_par_personne_à_charge = 1 500 €
+  assertion r.majoration_imposition_commune = 12 500 €
 ```
