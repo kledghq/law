@@ -1,0 +1,106 @@
+> Module Ccom_r247_3
+
+> Usage de Penal_131_13
+
+## Code de commerce, article R247-3
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE IV : Dispositions pénales. ; Chapitre VII : Des infractions communes aux diverses formes de sociétés commerciales._
+
+**What this article computes.** Le champ DéfautDeDépôt dit que le défaut
+de dépôt des comptes et documents prévus aux articles L232-21 à L232-23 est
+une contravention de la cinquième classe, et donne l'amende maximale
+(article 131-13 du code pénal) : 1 500 €, 3 000 € en récidive, le présent
+article prévoyant la peine de récidive. Avant le 2007-03-27 : AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr2473_2007_03_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DéfautDeDépôt:
+  entrée date_appréciation contenu date
+  # Une obligation de dépôt des articles L232-21 à L232-23 n'est pas remplie.
+  entrée dépôt_manquant contenu booléen
+  entrée récidive contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat contravention_de_cinquième_classe contenu booléen
+  résultat amende_maximale contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2007-03-27|
+  conséquence égal à Ccomr2473_2007_03_27
+```
+
+### Version à compter du 2007-03-27 | LEGIARTI000006265627
+
+Le fait de ne pas satisfaire aux obligations de dépôt prévues aux articles L.
+232-21 à L. 232-23 est puni de l'amende prévue par le 5e de l'article 131-13
+du code pénal pour les contraventions de la cinquième classe. En cas de
+récidive, la peine applicable est celle prévue par le 5e de l'article 131-13
+du code pénal pour les contraventions de la cinquième classe commises en
+récidive.
+
+```catala
+champ d'application DéfautDeDépôt:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition contravention_de_cinquième_classe égal à applicable et dépôt_manquant
+  définition amende_maximale égal à
+    si non contravention_de_cinquième_classe alors 0 €
+    sinon (résultat de Penal_131_13.AmendeContraventionnelle avec {
+      -- date_appréciation: date_appréciation -- classe: 5
+      -- récidive_prévue_par_le_règlement: récidive }).amende_maximale
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-03-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéfautDeDépôt:
+  résultat premier_jour contenu DéfautDeDépôt
+  résultat veille contenu DéfautDeDépôt
+  résultat récidive contenu DéfautDeDépôt
+  résultat déposé contenu DéfautDeDépôt
+
+champ d'application TestDéfautDeDépôt:
+  définition premier_jour égal à résultat de DéfautDeDépôt avec {
+    -- date_appréciation: |2007-03-27| -- dépôt_manquant: vrai -- récidive: faux }
+  définition veille égal à résultat de DéfautDeDépôt avec {
+    -- date_appréciation: |2007-03-26| -- dépôt_manquant: vrai -- récidive: faux }
+  définition récidive égal à résultat de DéfautDeDépôt avec {
+    -- date_appréciation: |2026-12-13| -- dépôt_manquant: vrai -- récidive: vrai }
+  définition déposé égal à résultat de DéfautDeDépôt avec {
+    -- date_appréciation: |2026-12-13| -- dépôt_manquant: faux -- récidive: faux }
+  assertion premier_jour.amende_maximale = 1 500 €
+  assertion non veille.contravention_de_cinquième_classe
+  assertion récidive.amende_maximale = 3 000 €
+  assertion non déposé.contravention_de_cinquième_classe
+```

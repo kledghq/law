@@ -1,0 +1,98 @@
+> Module Ccom_l123_5_1
+
+## Code de commerce, article L123-5-1
+
+_Partie législative ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants. ; Section 1 : Du registre du commerce et des sociétés ; Sous-section 1 : Des personnes tenues à l'immatriculation._
+
+**What this article computes.** Le champ Injonction dit que, lorsqu'une
+personne morale n'a pas déposé au registre du commerce et des sociétés les
+pièces et actes qu'un texte lui impose, le président du tribunal, saisi en
+référé par tout intéressé ou le ministère public, peut enjoindre sous
+astreinte à son dirigeant de les déposer, ou désigner un mandataire chargé
+des formalités. Avant le 2001-05-16 : AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml12351_2001_05_16
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Injonction:
+  entrée date_appréciation contenu date
+  # Un dépôt au RCS imposé par un texte n'est pas fait.
+  entrée dépôt_manquant contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat injonction_sous_astreinte_possible contenu booléen
+  résultat mandataire_possible contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2001-05-16|
+  conséquence égal à Ccoml12351_2001_05_16
+```
+
+### Version à compter du 2001-05-16 | LEGIARTI000006219291
+
+A la demande de tout intéressé ou du ministère public, le président du
+tribunal, statuant en référé, peut enjoindre sous astreinte au dirigeant de
+toute personne morale de procéder au dépôt des pièces et actes au registre du
+commerce et des sociétés auquel celle-ci est tenue par des dispositions
+législatives ou réglementaires.
+
+Le président peut, dans les mêmes conditions et à cette même fin, désigner un
+mandataire chargé d'effectuer ces formalités.
+
+```catala
+champ d'application Injonction:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition injonction_sous_astreinte_possible égal à applicable et dépôt_manquant
+  définition mandataire_possible égal à injonction_sous_astreinte_possible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2001-05-15| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestInjonction:
+  résultat premier_jour contenu Injonction
+  résultat veille contenu Injonction
+  résultat aujourd_hui contenu Injonction
+
+champ d'application TestInjonction:
+  définition premier_jour égal à résultat de Injonction avec {
+    -- date_appréciation: |2001-05-16| -- dépôt_manquant: vrai }
+  définition veille égal à résultat de Injonction avec {
+    -- date_appréciation: |2001-05-15| -- dépôt_manquant: vrai }
+  définition aujourd_hui égal à résultat de Injonction avec {
+    -- date_appréciation: |2026-12-13| -- dépôt_manquant: faux }
+  assertion premier_jour.injonction_sous_astreinte_possible
+  assertion non veille.injonction_sous_astreinte_possible
+  assertion non aujourd_hui.mandataire_possible
+```
