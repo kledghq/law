@@ -10,6 +10,7 @@ import * as A39Duodecies from '../generated/Cgi_39_duodecies.js'
 import * as A42Septies from '../generated/Cgi_42_septies.js'
 import * as A145 from '../generated/Cgi_145.js'
 import * as A206 from '../generated/Cgi_206.js'
+import * as A1655Sexies from '../generated/Cgi_1655_sexies.js'
 import * as A216 from '../generated/Cgi_216.js'
 import * as A217Octies from '../generated/Cgi_217_octies.js'
 import * as A223A from '../generated/Cgi_223_a.js'
@@ -744,6 +745,53 @@ export function corporateTaxLiability(input: CorporateTaxLiabilityInput): Dated<
       activiteDesArticles34Et35In: input.commercialActivity ?? false,
     })
     return { liability: A206_LIABILITY[r.assujettissement.tag] }
+  })
+}
+
+// Entrepreneur individuel: IR unless the option for the assimilation to an EURL or EARL (CGI art. 1655 sexies)
+
+const A1655_SEXIES_SOURCES = versions<Version<A1655Sexies.Texte>>('CGI, art. 1655 sexies', {
+  Cgi1655sexies2011_01_01: '000023371316',
+  Cgi1655sexies2011_06_12: '000024188646',
+  Cgi1655sexies2011_07_30: '000024430044',
+  Cgi1655sexies2016_01_01: '000031815550',
+  Cgi1655sexies2018_12_31: '000037988630',
+  Cgi1655sexies2022_05_15: '000044978592',
+  Cgi1655sexies2026_02_21: '000053543064',
+})
+
+export interface SoleTraderTaxationInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  /** Entrepreneur individuel of C. com. L526-22 (since 2022-05-15), or an EIRL (L526-6). */
+  kind: 'soleTrader' | 'eirl'
+  /** Under the micro regimes of CGI 50-0, 64 bis (64 before 2016) or 102 ter. */
+  microRegime: boolean
+  /** Option for the assimilation to an EURL or EARL exercised (before 2011-07-30: the EURL's option of art. 239). */
+  opted: boolean
+  /** Renounced the option as art. 239, 1, third paragraph allows (from 2018-12-31). */
+  renounced?: boolean
+}
+
+/**
+ * Whether an entrepreneur individuel is liable to the impôt sur les
+ * sociétés: only by the option for the assimilation to an EURL or EARL,
+ * which is worth an option for the IS, open outside the micro regimes, to
+ * the EIRL since 2011-07-30 and to every entrepreneur individuel since
+ * 2022-05-15 (CGI art. 1655 sexies). Without it, not liable: the profits
+ * are taxed at the impôt sur le revenu. No rule before 2011.
+ */
+export function soleTraderCorporateTax(input: SoleTraderTaxationInput): Dated<{ assimilatedByLaw: boolean; optionAvailable: boolean; corporateTax: boolean }> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A1655Sexies.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A1655_SEXIES_SOURCES, () => {
+    const r = A1655Sexies.impositionDeLEntrepreneur({
+      dateAppreciationIn: asOf,
+      entrepriseIn: input.kind === 'eirl' ? A1655Sexies.Entreprise.Eirl(null) : A1655Sexies.Entreprise.EntrepreneurIndividuel(null),
+      microIn: input.microRegime,
+      optionExerceeIn: input.opted,
+      renonciationIn: input.renounced ?? false,
+    })
+    return { assimilatedByLaw: r.assimileeDePleinDroit, optionAvailable: r.optionPossible, corporateTax: r.impotSurLesSocietes }
   })
 }
 

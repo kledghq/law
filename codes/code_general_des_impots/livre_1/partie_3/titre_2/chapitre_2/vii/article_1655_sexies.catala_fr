@@ -1,0 +1,392 @@
+> Module Cgi_1655_sexies
+
+## Code général des impôts, article 1655 sexies
+
+_Livre premier : Assiette et liquidation de l'impôt ; Troisième partie : Dispositions communes aux première et deuxième parties ; Titre II : Dispositions diverses ; Chapitre II : Régime de certains organismes et sociétés ; VII : Entrepreneur individuel à responsabilité limitée_
+
+**Entrepreneur individuel : option pour l'assimilation à une EURL ou une
+EARL, qui vaut option pour l'impôt sur les sociétés.** Le champ
+ImpositionDeLEntrepreneur dit si l'entrepreneur peut opter et s'il est
+soumis à l'impôt sur les sociétés : l'option est ouverte à l'EIRL qui ne
+relève pas des régimes des articles 50-0, 64 (64 bis à compter de 2016) et
+102 ter (à compter du 30 juillet 2011 ; auparavant l'EIRL est assimilée de
+plein droit, et l'impôt sur les sociétés n'est que celui de l'EURL qui opte
+selon l'article 239), et, à compter du 15 mai 2022, à l'entrepreneur
+individuel des articles L. 526-22 et suivants du code de commerce qui ne
+relève pas de ces régimes. L'option est irrévocable et vaut option pour
+l'impôt sur les sociétés ; à compter du 31 décembre 2018, l'entreprise peut y
+renoncer dans les conditions du troisième alinéa du 1 de l'article 239
+(renonciation : une entrée).
+
+Lecture retenue : sans option, l'entrepreneur individuel n'est pas soumis à
+l'impôt sur les sociétés ; ses bénéfices sont imposés à l'impôt sur le
+revenu (articles 1 A, 34, 63, 92) ; le 2 de l'article 206 est hors du champ
+de l'article. La date d'appréciation est la date de clôture de l'exercice.
+Avant le 1er janvier 2011, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1655sexies_2011_01_01
+  -- Cgi1655sexies_2011_06_12
+  -- Cgi1655sexies_2011_07_30
+  -- Cgi1655sexies_2016_01_01
+  -- Cgi1655sexies_2018_12_31
+  -- Cgi1655sexies_2022_05_15
+  -- Cgi1655sexies_2026_02_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Entreprise:
+  # Entrepreneur individuel des articles L. 526-22 et suivants du code de
+  # commerce.
+  -- EntrepreneurIndividuel
+  # Entreprise individuelle à responsabilité limitée (L. 526-6).
+  -- Eirl
+
+déclaration champ d'application ImpositionDeLEntrepreneur:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  entrée entreprise contenu Entreprise
+  # Relève d'un régime des articles 50-0, 64 (64 bis) ou 102 ter.
+  entrée micro contenu booléen
+  # Option pour l'assimilation exercée (pour les rédactions de 2011
+  # antérieures au 30 juillet : option de l'EURL pour l'impôt sur les
+  # sociétés, article 239).
+  entrée option_exercée contenu booléen
+  # Renonciation à l'option dans les conditions de l'article 239, 1,
+  # troisième alinéa.
+  entrée renonciation contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat assimilée_de_plein_droit contenu booléen
+  résultat option_possible contenu booléen
+  résultat impôt_sur_les_sociétés contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2011-01-01|
+  conséquence égal à Cgi1655sexies_2011_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2011-06-12|
+  conséquence égal à Cgi1655sexies_2011_06_12
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2011-07-30|
+  conséquence égal à Cgi1655sexies_2011_07_30
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à Cgi1655sexies_2016_01_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2018-12-31|
+  conséquence égal à Cgi1655sexies_2018_12_31
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2022-05-15|
+  conséquence égal à Cgi1655sexies_2022_05_15
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2026-02-21|
+  conséquence égal à Cgi1655sexies_2026_02_21
+```
+
+### Version du 2011-01-01 au 2011-06-12 | LEGIARTI000023371316
+
+Pour l'application du présent code et de ses annexes, à l'exception du 2 de
+l'article 206 et du 5° du 1 de l'article 635 et de l'article 638 A,
+l'entreprise individuelle à responsabilité limitée ne bénéficiant pas des
+régimes définis aux articles 50-0,64 et 102 ter est assimilée à une entreprise
+unipersonnelle à responsabilité limitée ou à une exploitation agricole à
+responsabilité limitée dont la personne mentionnée à l'article L. 526-6 du
+code de commerce tient lieu d'associé unique. La liquidation de l'entreprise
+individuelle à responsabilité limitée emporte les mêmes conséquences fiscales
+que la cessation d'entreprise et l'annulation des droits sociaux d'une
+entreprise unipersonnelle à responsabilité limitée ou d'une exploitation
+agricole à responsabilité limitée.
+
+```catala
+champ d'application ImpositionDeLEntrepreneur:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « l'entreprise individuelle à responsabilité limitée ne bénéficiant pas
+  # des régimes [...] est assimilée »
+  définition assimilée_de_plein_droit égal à
+    (texte sous forme Cgi1655sexies_2011_01_01
+     ou texte sous forme Cgi1655sexies_2011_06_12)
+    et entreprise = Eirl et non micro
+
+  # À compter du 30 juillet 2011 : « peut opter pour l'assimilation » ; à
+  # compter du 15 mai 2022, l'entrepreneur individuel aussi.
+  définition option_possible égal à
+    selon texte sous forme
+    -- AucunTexte: faux
+    -- Cgi1655sexies_2011_01_01: faux
+    -- Cgi1655sexies_2011_06_12: faux
+    -- Cgi1655sexies_2022_05_15: non micro
+    -- Cgi1655sexies_2026_02_21: non micro
+    -- n'importe quel: entreprise = Eirl et non micro
+
+  # « L'option [...] est irrévocable et vaut option pour l'impôt sur les
+  # sociétés » ; renonciation à compter du 31 décembre 2018.
+  définition impôt_sur_les_sociétés égal à
+    si assimilée_de_plein_droit alors option_exercée
+    sinon
+      option_possible et option_exercée
+      et non (renonciation
+        et (texte sous forme Cgi1655sexies_2018_12_31
+            ou texte sous forme Cgi1655sexies_2022_05_15
+            ou texte sous forme Cgi1655sexies_2026_02_21))
+```
+
+### Version du 2011-06-12 au 2011-07-30 | LEGIARTI000024188646
+
+Pour l'application du présent code et de ses annexes, à l'exception du 2 de
+l'article 206, du 5° du 1 de l'article 635 et de l'article 638 A, l'entreprise
+individuelle à responsabilité limitée ne bénéficiant pas des régimes définis
+aux articles 50-0,64 et 102 ter est assimilée à une entreprise unipersonnelle
+à responsabilité limitée ou à une exploitation agricole à responsabilité
+limitée dont la personne mentionnée à l'article L. 526-6 du code de commerce
+tient lieu d'associé unique. La liquidation de l'entreprise individuelle à
+responsabilité limitée emporte les mêmes conséquences fiscales que la
+cessation d'entreprise et l'annulation des droits sociaux d'une entreprise
+unipersonnelle à responsabilité limitée ou d'une exploitation agricole à
+responsabilité limitée.
+
+### Version du 2011-07-30 au 2016-01-01 | LEGIARTI000024430044
+
+1. Pour l'application du présent code et de ses annexes, à l'exception du 2 de
+l'article 206, du 5° du 1 de l'article 635 et de l'article 638 A,
+l'entrepreneur individuel qui exerce son activité dans le cadre d'une
+entreprise individuelle à responsabilité limitée ne bénéficiant pas des
+régimes définis aux articles 50-0,64 et 102 ter peut opter pour l'assimilation
+à une entreprise unipersonnelle à responsabilité limitée ou à une exploitation
+agricole à responsabilité limitée dont la personne mentionnée à l'article L.
+526-6 du code de commerce tient lieu d'associé unique. Lorsque l'option est
+exercée, l'article 151 sexies s'applique aux biens nécessaires à l'exercice de
+son activité professionnelle. La liquidation de l'entreprise individuelle à
+responsabilité limitée emporte alors les mêmes conséquences fiscales que la
+cessation d'entreprise et l'annulation des droits sociaux d'une entreprise
+unipersonnelle à responsabilité limitée ou d'une exploitation agricole à
+responsabilité limitée.
+
+2. L'option mentionnée au 1, exercée dans des conditions fixées par décret,
+est irrévocable et vaut option pour l'impôt sur les sociétés.
+
+### Version du 2016-01-01 au 2018-12-31 | LEGIARTI000031815550
+
+1. Pour l'application du présent code et de ses annexes, à l'exception du 2 de
+l'article 206, du 5° du 1 de l'article 635 et de l'article 638 A,
+l'entrepreneur individuel qui exerce son activité dans le cadre d'une
+entreprise individuelle à responsabilité limitée ne bénéficiant pas des
+régimes définis aux articles 50-0, 64 bis et 102 ter peut opter pour
+l'assimilation à une entreprise unipersonnelle à responsabilité limitée ou à
+une exploitation agricole à responsabilité limitée dont la personne mentionnée
+à l'article L. 526-6 du code de commerce tient lieu d'associé unique. Lorsque
+l'option est exercée, l'article 151 sexies s'applique aux biens nécessaires à
+l'exercice de son activité professionnelle. La liquidation de l'entreprise
+individuelle à responsabilité limitée emporte alors les mêmes conséquences
+fiscales que la cessation d'entreprise et l'annulation des droits sociaux
+d'une entreprise unipersonnelle à responsabilité limitée ou d'une exploitation
+agricole à responsabilité limitée.
+
+2. L'option mentionnée au 1, exercée dans des conditions fixées par décret,
+est irrévocable et vaut option pour l'impôt sur les sociétés.
+
+### Version du 2018-12-31 au 2022-05-15 | LEGIARTI000037988630
+
+1. Pour l'application du présent code et de ses annexes, à l'exception du 2 de
+l'article 206, du 5° du 1 de l'article 635 et de l'article 638 A,
+l'entrepreneur individuel qui exerce son activité dans le cadre d'une
+entreprise individuelle à responsabilité limitée ne bénéficiant pas des
+régimes définis aux articles 50-0,64 bis et 102 ter peut opter pour
+l'assimilation à une entreprise unipersonnelle à responsabilité limitée ou à
+une exploitation agricole à responsabilité limitée dont la personne mentionnée
+à l'article L. 526-6 du code de commerce tient lieu d'associé unique. Lorsque
+l'option est exercée, l'article 151 sexies s'applique aux biens nécessaires à
+l'exercice de son activité professionnelle. La liquidation de l'entreprise
+individuelle à responsabilité limitée emporte alors les mêmes conséquences
+fiscales que la cessation d'entreprise et l'annulation des droits sociaux
+d'une entreprise unipersonnelle à responsabilité limitée ou d'une exploitation
+agricole à responsabilité limitée.
+
+2. L'option mentionnée au 1, exercée dans des conditions fixées par décret,
+est irrévocable et vaut option pour l'impôt sur les sociétés.
+
+L'entreprise peut cependant renoncer à l'option pour l'impôt sur les sociétés
+dans les conditions mentionnées au troisième alinéa du 1 de l'article 239.
+Sous réserve des dispositions de l'article 221 bis, la révocation de cette
+option emporte les conséquences fiscales prévues au deuxième alinéa du 2 de
+l'article 221.
+
+### Version du 2022-05-15 au 2026-02-21 | LEGIARTI000044978592
+
+1. Pour l'application du présent code et de ses annexes, à l'exception du 2 de
+l'article 206, du 5° du 1 de l'article 635 et de l'article 638 A,
+l'entrepreneur individuel mentionné aux articles L. 526-22 et suivants du code
+de commerce qui ne bénéficie pas des régimes définis aux articles 50-0,64 bis
+et 102 ter du présent code peut opter pour l'assimilation à une entreprise
+unipersonnelle à responsabilité limitée ou à une exploitation agricole à
+responsabilité limitée dont cet entrepreneur tient lieu d'associé unique.
+Lorsque l'option est exercée, l'article 151 sexies s'applique aux biens utiles
+à l'exercice de son activité professionnelle. La liquidation de l'entreprise
+individuelle emporte alors les mêmes conséquences fiscales que la cessation
+d'entreprise et l'annulation des droits sociaux d'une entreprise
+unipersonnelle à responsabilité limitée ou d'une exploitation agricole à
+responsabilité limitée.
+
+2. Pour l'application du présent code et de ses annexes, à l'exception du 2 de
+l'article 206, du 5° du 1 de l'article 635 et de l'article 638 A,
+l'entrepreneur individuel qui exerce son activité dans le cadre d'une
+entreprise individuelle à responsabilité limitée ne bénéficiant pas des
+régimes définis aux articles 50-0,64 bis et 102 ter peut opter pour
+l'assimilation à une entreprise unipersonnelle à responsabilité limitée ou à
+une exploitation agricole à responsabilité limitée dont la personne mentionnée
+à l'article L. 526-6 du code de commerce tient lieu d'associé unique. Lorsque
+l'option est exercée, l'article 151 sexies s'applique aux biens nécessaires à
+l'exercice de son activité professionnelle. La liquidation de l'entreprise
+individuelle à responsabilité limitée emporte alors les mêmes conséquences
+fiscales que la cessation d'entreprise et l'annulation des droits sociaux
+d'une entreprise unipersonnelle à responsabilité limitée ou d'une exploitation
+agricole à responsabilité limitée.
+
+3. Les options mentionnées aux 1 et 2, exercées dans des conditions fixées par
+décret, sont irrévocables et valent option pour l'impôt sur les sociétés.
+
+L'entreprise peut cependant renoncer à l'option pour l'impôt sur les sociétés
+dans les conditions mentionnées au troisième alinéa du 1 de l'article 239.
+Sous réserve des dispositions de l'article 221 bis, la révocation de cette
+option emporte les conséquences fiscales prévues au deuxième alinéa du 2 de
+l'article 221.
+
+### Version à compter du 2026-02-21 | LEGIARTI000053543064
+
+1. Pour l'application du présent code et de ses annexes, à l'exception du 2 de
+l'article 206, du 5° du 1 de l'article 635 et de l'article 638 A,
+l'entrepreneur individuel mentionné aux articles L. 526-22 et suivants du code
+de commerce qui ne bénéficie pas des régimes définis aux articles 50-0,64 bis
+et 102 ter du présent code peut opter pour l'assimilation à une entreprise
+unipersonnelle à responsabilité limitée ou à une exploitation agricole à
+responsabilité limitée dont cet entrepreneur tient lieu d'associé unique.
+Lorsque l'option est exercée, l'article 151 sexies s'applique aux biens utiles
+à l'exercice de son activité professionnelle. La liquidation de l'entreprise
+individuelle emporte alors les mêmes conséquences fiscales que la cessation
+d'entreprise et l'annulation des droits sociaux d'une entreprise
+unipersonnelle à responsabilité limitée ou d'une exploitation agricole à
+responsabilité limitée.
+
+2. Pour l'application du présent code et de ses annexes, à l'exception du 2 de
+l'article 206, du 5° du 1 de l'article 635 et de l'article 638 A,
+l'entrepreneur individuel qui exerce son activité dans le cadre d'une
+entreprise individuelle à responsabilité limitée ne bénéficiant pas des
+régimes définis aux articles 50-0,64 bis et 102 ter peut opter pour
+l'assimilation à une entreprise unipersonnelle à responsabilité limitée ou à
+une exploitation agricole à responsabilité limitée dont la personne mentionnée
+à l'article L. 526-6 du code de commerce tient lieu d'associé unique. Lorsque
+l'option est exercée, l'article 151 sexies s'applique aux biens nécessaires à
+l'exercice de son activité professionnelle. La liquidation de l'entreprise
+individuelle à responsabilité limitée emporte alors les mêmes conséquences
+fiscales que la cessation d'entreprise et l'annulation des droits sociaux
+d'une entreprise unipersonnelle à responsabilité limitée ou d'une exploitation
+agricole à responsabilité limitée.
+
+3. Les options mentionnées aux 1 et 2, exercées dans des conditions fixées par
+décret, sont irrévocables et valent option pour l'impôt sur les sociétés.
+
+L'entreprise peut cependant renoncer à l'option pour l'impôt sur les sociétés
+dans les conditions mentionnées au troisième alinéa du 1 de l'article 239.
+Sous réserve des dispositions de l'article 221 bis, la révocation de cette
+option emporte les conséquences fiscales prévues au deuxième alinéa du 2 de
+l'article 221.
+
+4. Les options exprimées en application des 1 ou 2 du présent article
+entraînent la cessation de l'entreprise individuelle ou de l'entreprise
+individuelle à responsabilité limitée. A la suite des options exprimées en
+application des mêmes 1 ou 2, les actifs et les passifs de l'entreprise cessée
+sont transférés au bilan de l'entreprise assimilée à une entreprise
+unipersonnelle à responsabilité limitée ou à une exploitation agricole à
+responsabilité limitée et y sont inscrits à leur valeur réelle. Ce transfert
+entraîne les mêmes conséquences qu'un apport en société, notamment pour
+l'application des articles 39 duodecies à 39 quindecies.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2010-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestEntrepreneur:
+  résultat sans_option contenu ImpositionDeLEntrepreneur
+  résultat avec_option contenu ImpositionDeLEntrepreneur
+  résultat micro contenu ImpositionDeLEntrepreneur
+  résultat veille_2022 contenu ImpositionDeLEntrepreneur
+  résultat renonciation contenu ImpositionDeLEntrepreneur
+  résultat eirl_2011 contenu ImpositionDeLEntrepreneur
+  résultat avant contenu ImpositionDeLEntrepreneur
+
+champ d'application TestEntrepreneur:
+  définition sans_option égal à résultat de ImpositionDeLEntrepreneur avec {
+    -- date_appréciation: |2026-12-13| -- entreprise: EntrepreneurIndividuel
+    -- micro: faux -- option_exercée: faux -- renonciation: faux }
+  assertion sans_option.option_possible
+  assertion non sans_option.impôt_sur_les_sociétés
+  définition avec_option égal à résultat de ImpositionDeLEntrepreneur avec {
+    -- date_appréciation: |2022-05-15| -- entreprise: EntrepreneurIndividuel
+    -- micro: faux -- option_exercée: vrai -- renonciation: faux }
+  assertion avec_option.impôt_sur_les_sociétés
+  définition micro égal à résultat de ImpositionDeLEntrepreneur avec {
+    -- date_appréciation: |2026-12-13| -- entreprise: EntrepreneurIndividuel
+    -- micro: vrai -- option_exercée: vrai -- renonciation: faux }
+  assertion non micro.option_possible
+  assertion non micro.impôt_sur_les_sociétés
+  # Veille de la rédaction de 2022 : l'entrepreneur individuel sans EIRL ne
+  # peut opter.
+  définition veille_2022 égal à résultat de ImpositionDeLEntrepreneur avec {
+    -- date_appréciation: |2022-05-14| -- entreprise: EntrepreneurIndividuel
+    -- micro: faux -- option_exercée: vrai -- renonciation: faux }
+  assertion non veille_2022.option_possible
+  assertion non veille_2022.impôt_sur_les_sociétés
+  définition renonciation égal à résultat de ImpositionDeLEntrepreneur avec {
+    -- date_appréciation: |2019-12-31| -- entreprise: Eirl
+    -- micro: faux -- option_exercée: vrai -- renonciation: vrai }
+  assertion non renonciation.impôt_sur_les_sociétés
+  définition eirl_2011 égal à résultat de ImpositionDeLEntrepreneur avec {
+    -- date_appréciation: |2011-01-01| -- entreprise: Eirl
+    -- micro: faux -- option_exercée: faux -- renonciation: faux }
+  assertion eirl_2011.assimilée_de_plein_droit
+  assertion non eirl_2011.impôt_sur_les_sociétés
+  définition avant égal à résultat de ImpositionDeLEntrepreneur avec {
+    -- date_appréciation: |2010-12-31| -- entreprise: Eirl
+    -- micro: faux -- option_exercée: vrai -- renonciation: faux }
+  assertion non avant.applicable
+  assertion non avant.impôt_sur_les_sociétés
+```
