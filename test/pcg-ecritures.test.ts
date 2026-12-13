@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { allowanceCreditAccount, badDebtAccount, exceptionalChargeAccount, investmentGrantAccounts, investmentGrantClosing } from '../src/index.js'
+import { allowanceCreditAccount, badDebtAccount, exceptionalChargeAccount, investmentGrantAccounts, investmentGrantClosing, pcgAccount } from '../src/index.js'
 
 const TWO_POW_31 = 2 ** 31
 
@@ -31,6 +31,11 @@ describe('exceptional charges (PCG art. 1221-67) and bad debts not habitual (art
 describe('investment grants (PCG art. 1211-13)', () => {
   it('credits 131, then debits 139 and credits 747 for each share', () => {
     expect(investmentGrantAccounts({ shareCents: 200_000 })).toMatchObject({ granted: { number: '131' }, shareDebit: { number: '139' }, shareCredit: { number: '747' }, shareCents: 200_000 })
+  })
+  it('names the heading 13, whose accounts in the list are 131 and 139 (no 138 since fiscal years opened in 2025)', () => {
+    expect(investmentGrantAccounts({ shareCents: 0 }).heading).toEqual({ number: '13', label: "Subventions d'investissement" })
+    expect(investmentGrantAccounts({ shareCents: TWO_POW_31 + 1 }).shareCents).toBe(TWO_POW_31 + 1)
+    for (const asOf of ['2025-01-01', '2026-12-13']) expect(pcgAccount('138', asOf)).toMatchObject({ applicable: true, inList: false })
   })
   it('closes 131 against 139 when they are equal, amounts above 2^31 cents', () => {
     const big = TWO_POW_31 * 3

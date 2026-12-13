@@ -562,11 +562,18 @@ export function exceptionalChargeAccount(input: { exceptional: boolean; distingu
 
 // Investment grants (PCG art. 1211-13)
 
-/** Accounts of an investment grant (PCG art. 1211-13): 131 credited when granted; each share taken into the result debits 139 and credits 747. */
-export function investmentGrantAccounts(input: { shareCents: number }): { granted: AccountRef; shareDebit: AccountRef; shareCredit: AccountRef; shareCents: number; sources: LawSource[] } {
+/**
+ * Accounts of an investment grant (PCG art. 1211-13): 131 credited when
+ * granted; each share taken into the result debits 139 and credits 747.
+ * `heading` is 13 « Subventions d'investissement », whose only accounts in
+ * the list of art. 1121-1 (fiscal years opened from 1 January 2025) are 131
+ * and 139: the grant goes to 131, never to 139, and 138 « Autres subventions
+ * d'investissement » of the former list is no longer an account of it.
+ */
+export function investmentGrantAccounts(input: { shareCents: number }): { heading: AccountRef; granted: AccountRef; shareDebit: AccountRef; shareCredit: AccountRef; shareCents: number; sources: LawSource[] } {
   const o = Pcg121113.octroi({})
   const r = Pcg121113.reprise({ quotePartIn: money(input.shareCents, 'shareCents') })
-  return { granted: ref(o.compteCredite), shareDebit: ref(r.compteDebite), shareCredit: ref(r.compteCredite), shareCents: cents(r.montant), sources: [pcg('1211-13', 154), LIST] }
+  return { heading: ref(o.rubrique), granted: ref(o.compteCredite), shareDebit: ref(r.compteDebite), shareCredit: ref(r.compteCredite), shareCents: cents(r.montant), sources: [pcg('1211-13', 154), LIST] }
 }
 
 /**
