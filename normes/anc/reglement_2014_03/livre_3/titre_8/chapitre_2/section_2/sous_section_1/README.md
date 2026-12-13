@@ -4,4 +4,4 @@
 
 ## Articles
 
-- [Article 822-1](article_822_1.md)
+- [Article 822-1](article_822_1.catala_fr): in Catala, module Pcg_822_1
