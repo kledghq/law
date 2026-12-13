@@ -7,10 +7,10 @@ Each cell counts the rules of the domain that apply to the profile and how
 many of them call `@kledg/law` or are settled (not suited, no legal rule).
 ✅ all settled; 🟡 some partial or not called yet; 🔴 some missing from the law.
 
-Domains whose rules are tagged by profile: company-law, corporate-tax, forms, local-taxes, payroll, vat. In the others (marked *) every rule is counted for every profile, so the cell
+Domains whose rules are tagged by profile: company-law, corporate-tax, forms, local-taxes, other, payroll, vat. In the others (marked *) every rule is counted for every profile, so the cell
 overstates what the profile needs.
 
-| Profile | Status | accounting* | company-law | corporate-tax | fec* | forms | local-taxes | other* | payroll | vat |
+| Profile | Status | accounting* | company-law | corporate-tax | fec* | forms | local-taxes | other | payroll | vat |
 |---|---|---|---|---|---|---|---|---|---|---|
 | SASU at IS | target | 🟡 186/196 | 🟡 64/70 | 🔴 111/128 | 🔴 59/63 | 🔴 69/96 | 🟡 41/42 | 🔴 19/22 | 🔴 64/68 | 🔴 164/177 |
 | SAS at IS | next | 🟡 186/196 | 🟡 65/70 | 🔴 111/128 | 🔴 59/63 | 🔴 69/96 | 🟡 41/42 | 🔴 19/22 | 🔴 64/68 | 🔴 164/177 |
@@ -37,7 +37,7 @@ overstates what the profile needs.
 - fec*: partial: FEC-024; api-unused: FEC-025; missing: FEC-013, FEC-014
 - forms: partial: FRM-009, FRM-010, FRM-011, FRM-016, FRM-019, FRM-059, FRM-064, FRM-071, FRM-075, FRM-082; api-unused: FRM-001, FRM-013, FRM-048, FRM-057, FRM-065, FRM-070, FRM-074, FRM-076, FRM-080; missing: FRM-004, FRM-006, FRM-007, FRM-050, FRM-051, FRM-052, FRM-054, FRM-060
 - local-taxes: partial: LOC-028
-- other*: partial: OTH-008, OTH-016; missing: OTH-010
+- other: partial: OTH-008, OTH-016; missing: OTH-010
 - payroll: partial: PAY-045, PAY-082; api-unused: PAY-041; missing: PAY-026
 - vat: partial: VAT-098, VAT-106, VAT-121, VAT-171, VAT-176; api-unused: VAT-021, VAT-044, VAT-120, VAT-135; missing: VAT-057, VAT-066, VAT-095, VAT-109
 
@@ -49,7 +49,7 @@ overstates what the profile needs.
 - fec*: partial: FEC-024; api-unused: FEC-025; missing: FEC-013, FEC-014
 - forms: partial: FRM-009, FRM-010, FRM-011, FRM-016, FRM-019, FRM-059, FRM-064, FRM-071, FRM-075, FRM-082; api-unused: FRM-001, FRM-013, FRM-048, FRM-057, FRM-065, FRM-070, FRM-074, FRM-076, FRM-080; missing: FRM-004, FRM-006, FRM-007, FRM-050, FRM-051, FRM-052, FRM-054, FRM-060
 - local-taxes: partial: LOC-028
-- other*: partial: OTH-008, OTH-016; missing: OTH-010
+- other: partial: OTH-008, OTH-016; missing: OTH-010
 - payroll: partial: PAY-045, PAY-082; api-unused: PAY-041; missing: PAY-026
 - vat: partial: VAT-098, VAT-106, VAT-121, VAT-171, VAT-176; api-unused: VAT-021, VAT-044, VAT-120, VAT-135; missing: VAT-057, VAT-066, VAT-095, VAT-109
 
@@ -61,7 +61,7 @@ overstates what the profile needs.
 - fec*: partial: FEC-024; api-unused: FEC-025; missing: FEC-013, FEC-014
 - forms: partial: FRM-009, FRM-010, FRM-011, FRM-016, FRM-019, FRM-059, FRM-064, FRM-071, FRM-075, FRM-082; api-unused: FRM-001, FRM-013, FRM-048, FRM-057, FRM-065, FRM-070, FRM-074, FRM-076, FRM-080; missing: FRM-004, FRM-006, FRM-007, FRM-050, FRM-051, FRM-052, FRM-054, FRM-060
 - local-taxes: partial: LOC-028
-- other*: partial: OTH-008, OTH-016; missing: OTH-010
+- other: partial: OTH-008, OTH-016; missing: OTH-010
 - payroll: partial: PAY-045, PAY-082; api-unused: PAY-041; missing: PAY-026
 - vat: partial: VAT-098, VAT-106, VAT-121, VAT-171, VAT-176; api-unused: VAT-021, VAT-044, VAT-120, VAT-135; missing: VAT-057, VAT-066, VAT-095, VAT-109
 
@@ -73,7 +73,7 @@ overstates what the profile needs.
 - fec*: partial: FEC-024; api-unused: FEC-025; missing: FEC-013, FEC-014
 - forms: partial: FRM-009, FRM-010, FRM-011, FRM-016, FRM-019, FRM-059, FRM-064, FRM-071, FRM-075, FRM-082; api-unused: FRM-001, FRM-013, FRM-048, FRM-057, FRM-065, FRM-070, FRM-074, FRM-076, FRM-080; missing: FRM-004, FRM-006, FRM-007, FRM-050, FRM-051, FRM-052, FRM-054, FRM-060
 - local-taxes: partial: LOC-028
-- other*: partial: OTH-008, OTH-016; missing: OTH-010
+- other: partial: OTH-008, OTH-016; missing: OTH-010
 - payroll: partial: PAY-045, PAY-082; api-unused: PAY-041; missing: PAY-026
 - vat: partial: VAT-098, VAT-106, VAT-121, VAT-171, VAT-176; api-unused: VAT-021, VAT-044, VAT-120, VAT-135; missing: VAT-057, VAT-066, VAT-095, VAT-109
 
@@ -85,7 +85,7 @@ overstates what the profile needs.
 - fec*: partial: FEC-024; api-unused: FEC-025; missing: FEC-013, FEC-014
 - forms: partial: FRM-009, FRM-010, FRM-011, FRM-016, FRM-059, FRM-064, FRM-071, FRM-075, FRM-082; api-unused: FRM-001, FRM-013, FRM-048, FRM-065, FRM-070, FRM-074, FRM-076, FRM-080; missing: FRM-004, FRM-006, FRM-007, FRM-050, FRM-051, FRM-052, FRM-054, FRM-060
 - local-taxes: partial: LOC-028
-- other*: partial: OTH-008, OTH-016; missing: OTH-010
+- other: partial: OTH-008, OTH-016; missing: OTH-010
 - payroll: partial: PAY-045, PAY-082; api-unused: PAY-041; missing: PAY-026
 - vat: partial: VAT-098, VAT-106, VAT-121, VAT-171, VAT-176; api-unused: VAT-021, VAT-044, VAT-120, VAT-135; missing: VAT-057, VAT-066, VAT-095, VAT-109
 
@@ -97,7 +97,7 @@ overstates what the profile needs.
 - fec*: partial: FEC-024; api-unused: FEC-025; missing: FEC-013, FEC-014
 - forms: partial: FRM-009, FRM-010, FRM-011, FRM-016, FRM-019, FRM-059, FRM-064, FRM-071, FRM-075, FRM-082; api-unused: FRM-001, FRM-013, FRM-048, FRM-057, FRM-065, FRM-070, FRM-074, FRM-076, FRM-080; missing: FRM-004, FRM-006, FRM-007, FRM-050, FRM-051, FRM-052, FRM-054, FRM-060
 - local-taxes: partial: LOC-028
-- other*: partial: OTH-008, OTH-016; missing: OTH-010
+- other: partial: OTH-008, OTH-016; missing: OTH-010
 - payroll: partial: PAY-045, PAY-082; api-unused: PAY-041; missing: PAY-026
 - vat: partial: VAT-098, VAT-106, VAT-121, VAT-171, VAT-176; api-unused: VAT-021, VAT-044, VAT-120, VAT-135; missing: VAT-057, VAT-066, VAT-095, VAT-109
 
@@ -109,7 +109,7 @@ overstates what the profile needs.
 - fec*: partial: FEC-024; api-unused: FEC-025; missing: FEC-013, FEC-014
 - forms: partial: FRM-009, FRM-010, FRM-011, FRM-016, FRM-019, FRM-059, FRM-064, FRM-071, FRM-075, FRM-082; api-unused: FRM-001, FRM-013, FRM-048, FRM-057, FRM-065, FRM-070, FRM-074, FRM-076, FRM-080; missing: FRM-004, FRM-006, FRM-007, FRM-050, FRM-051, FRM-052, FRM-054, FRM-060
 - local-taxes: partial: LOC-028
-- other*: partial: OTH-008, OTH-016; missing: OTH-010
+- other: partial: OTH-008, OTH-016; missing: OTH-010
 - payroll: partial: PAY-045, PAY-082; api-unused: PAY-041; missing: PAY-026
 - vat: partial: VAT-098, VAT-106, VAT-121, VAT-171, VAT-176; api-unused: VAT-021, VAT-044, VAT-120, VAT-135; missing: VAT-057, VAT-066, VAT-095, VAT-109
 
@@ -121,7 +121,7 @@ overstates what the profile needs.
 - fec*: partial: FEC-024; api-unused: FEC-025; missing: FEC-013, FEC-014
 - forms: partial: FRM-009, FRM-010, FRM-011, FRM-016, FRM-019, FRM-059, FRM-064, FRM-071, FRM-075, FRM-082; api-unused: FRM-001, FRM-013, FRM-048, FRM-057, FRM-065, FRM-070, FRM-074, FRM-076, FRM-080; missing: FRM-004, FRM-006, FRM-007, FRM-050, FRM-051, FRM-052, FRM-054, FRM-060
 - local-taxes: partial: LOC-028
-- other*: partial: OTH-008, OTH-016; missing: OTH-010
+- other: partial: OTH-008, OTH-016; missing: OTH-010
 - payroll: partial: PAY-045, PAY-082; api-unused: PAY-041; missing: PAY-026
 - vat: partial: VAT-098, VAT-106, VAT-121, VAT-171, VAT-176; api-unused: VAT-021, VAT-044, VAT-120, VAT-135; missing: VAT-057, VAT-066, VAT-095, VAT-109
 
@@ -133,7 +133,7 @@ overstates what the profile needs.
 - fec*: partial: FEC-024; api-unused: FEC-025; missing: FEC-013, FEC-014
 - forms: partial: FRM-009, FRM-010, FRM-011, FRM-016, FRM-059, FRM-064, FRM-071, FRM-075, FRM-082; api-unused: FRM-001, FRM-013, FRM-048, FRM-065, FRM-070, FRM-074, FRM-076, FRM-080; missing: FRM-004, FRM-006, FRM-007, FRM-050, FRM-051, FRM-052, FRM-054, FRM-060
 - local-taxes: partial: LOC-028
-- other*: partial: OTH-008, OTH-016; missing: OTH-010
+- other: partial: OTH-008, OTH-016; missing: OTH-010
 - payroll: partial: PAY-045, PAY-082; api-unused: PAY-041; missing: PAY-026
 - vat: partial: VAT-098, VAT-106, VAT-121, VAT-171, VAT-176; api-unused: VAT-021, VAT-044, VAT-120, VAT-135; missing: VAT-057, VAT-066, VAT-095, VAT-109
 
@@ -145,7 +145,7 @@ overstates what the profile needs.
 - fec*: partial: FEC-024; api-unused: FEC-025; missing: FEC-013, FEC-014
 - forms: partial: FRM-009, FRM-010, FRM-011, FRM-016, FRM-019, FRM-059, FRM-064, FRM-071, FRM-075, FRM-082; api-unused: FRM-001, FRM-013, FRM-048, FRM-057, FRM-065, FRM-070, FRM-074, FRM-076, FRM-080; missing: FRM-004, FRM-006, FRM-007, FRM-050, FRM-051, FRM-052, FRM-054, FRM-060
 - local-taxes: partial: LOC-028
-- other*: partial: OTH-008, OTH-016; missing: OTH-010
+- other: partial: OTH-008, OTH-016; missing: OTH-010
 - payroll: partial: PAY-045, PAY-082; api-unused: PAY-041; missing: PAY-026
 - vat: partial: VAT-098, VAT-106, VAT-121, VAT-171, VAT-176; api-unused: VAT-021, VAT-044, VAT-120, VAT-135; missing: VAT-057, VAT-066, VAT-095, VAT-109
 
@@ -157,7 +157,7 @@ overstates what the profile needs.
 - fec*: partial: FEC-024; api-unused: FEC-025; missing: FEC-013, FEC-014
 - forms: partial: FRM-009, FRM-010, FRM-011, FRM-016, FRM-059, FRM-064, FRM-071, FRM-075, FRM-082; api-unused: FRM-001, FRM-013, FRM-048, FRM-065, FRM-070, FRM-074, FRM-076, FRM-080; missing: FRM-004, FRM-006, FRM-007, FRM-050, FRM-051, FRM-052, FRM-054, FRM-060
 - local-taxes: partial: LOC-028
-- other*: partial: OTH-008, OTH-016; missing: OTH-010
+- other: partial: OTH-008, OTH-016; missing: OTH-010
 - payroll: partial: PAY-045, PAY-082; api-unused: PAY-041; missing: PAY-026
 - vat: partial: VAT-098, VAT-106, VAT-121, VAT-171, VAT-176; api-unused: VAT-021, VAT-044, VAT-120, VAT-135; missing: VAT-057, VAT-066, VAT-095, VAT-109
 
@@ -169,7 +169,7 @@ overstates what the profile needs.
 - fec*: partial: FEC-024; api-unused: FEC-025; missing: FEC-013, FEC-014
 - forms: partial: FRM-009, FRM-010, FRM-011, FRM-016, FRM-059, FRM-064, FRM-071, FRM-075, FRM-082; api-unused: FRM-001, FRM-013, FRM-048, FRM-065, FRM-070, FRM-074, FRM-076, FRM-080; missing: FRM-004, FRM-006, FRM-007, FRM-050, FRM-051, FRM-052, FRM-054, FRM-060
 - local-taxes: partial: LOC-028
-- other*: partial: OTH-008, OTH-016; missing: OTH-010
+- other: partial: OTH-008, OTH-016; missing: OTH-010
 - payroll: partial: PAY-045, PAY-082; api-unused: PAY-041; missing: PAY-026
 - vat: partial: VAT-098, VAT-106, VAT-121, VAT-171, VAT-176; api-unused: VAT-021, VAT-044, VAT-120, VAT-135; missing: VAT-057, VAT-066, VAT-095, VAT-109
 
@@ -181,7 +181,7 @@ overstates what the profile needs.
 - fec*: partial: FEC-024; api-unused: FEC-025; missing: FEC-013, FEC-014
 - forms: partial: FRM-009, FRM-010, FRM-011, FRM-016, FRM-019, FRM-059, FRM-064, FRM-071, FRM-075, FRM-082; api-unused: FRM-001, FRM-013, FRM-048, FRM-057, FRM-065, FRM-070, FRM-074, FRM-076, FRM-080; missing: FRM-004, FRM-006, FRM-007, FRM-050, FRM-051, FRM-052, FRM-054, FRM-060
 - local-taxes: partial: LOC-028
-- other*: partial: OTH-008, OTH-016; missing: OTH-010
+- other: partial: OTH-008, OTH-016; missing: OTH-010
 - payroll: partial: PAY-045, PAY-082; api-unused: PAY-041; missing: PAY-026
 - vat: partial: VAT-098, VAT-106, VAT-121, VAT-171, VAT-176; api-unused: VAT-021, VAT-044, VAT-120, VAT-135; missing: VAT-057, VAT-066, VAT-095, VAT-109
 
@@ -192,6 +192,6 @@ overstates what the profile needs.
 - fec*: partial: FEC-024; api-unused: FEC-025; missing: FEC-013, FEC-014
 - forms: partial: FRM-009, FRM-010, FRM-011, FRM-016, FRM-059, FRM-064, FRM-071, FRM-075, FRM-082; api-unused: FRM-001, FRM-013, FRM-048, FRM-065, FRM-070, FRM-074, FRM-076, FRM-080; missing: FRM-004, FRM-006, FRM-007, FRM-050, FRM-051, FRM-052, FRM-054, FRM-060
 - local-taxes: partial: LOC-028; api-unused: LOC-001
-- other*: partial: OTH-008, OTH-016; missing: OTH-010
+- other: partial: OTH-008, OTH-016; missing: OTH-010
 - payroll: partial: PAY-045, PAY-082; api-unused: PAY-041; missing: PAY-026
 - vat: partial: VAT-098, VAT-106, VAT-121, VAT-171, VAT-176; api-unused: VAT-021, VAT-044, VAT-120, VAT-135; missing: VAT-057, VAT-066, VAT-095, VAT-109
