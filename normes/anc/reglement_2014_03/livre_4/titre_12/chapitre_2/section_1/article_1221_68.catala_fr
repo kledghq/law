@@ -1,0 +1,125 @@
+> Module Pcg_1221_68
+> Usage de Pcg_1212_28
+
+## PCG (règlement ANC n° 2014-03), article 1221-68
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre II : Comptes de gestion ; Section 1 : Comptes de charges (Classe 6)_
+
+**Dotations aux amortissements, aux dépréciations et aux provisions.** PCG,
+article 1221-68, dans la consolidation de l'ANC au 1er janvier 2026, la seule
+version que ce dépôt tient. `Dotation` donne le compte débité de la dotation
+de l'exercice (681, 686 ou 687 selon la rubrique ; une subdivision de 6872
+pour les amortissements dérogatoires) et, quand il est unique, le compte
+crédité : 28 pour un amortissement (article 1212-28), 145 « Amortissements
+dérogatoires » (liste des comptes, article 1121-1) ; pour une dépréciation ou
+une provision, le compte crédité dépend de l'élément (comptes 29, 39, 49, 59,
+15). La subdivision de la liste pour l'amortissement d'exploitation des
+immobilisations incorporelles et corporelles est 6811 (68111, 68112).
+
+```catala-metadata
+déclaration énumération Élément:
+  -- Amortissement
+  -- Dépréciation
+  -- Provision
+  -- AmortissementDérogatoire
+
+déclaration champ d'application Dotation:
+  entrée élément contenu Élément
+  entrée rubrique contenu Pcg_1212_28.Rubrique
+  résultat compte_débité contenu entier
+  # Subdivision de la liste des comptes (article 1121-1) pour un
+  # amortissement d'exploitation ou dérogatoire.
+  résultat subdivision_débitée contenu optionnel de entier
+  résultat compte_crédité contenu optionnel de entier
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 178
+
+68 : Dotations aux amortissements, aux dépréciations et aux provisions
+
+Les comptes 681 « Dotations aux amortissements, aux dépréciations et aux
+provisions (à inscrire dans les charges d’exploitation) », 686 « Dotations aux
+amortissements, aux dépréciations et aux provisions (à inscrire dans les
+charges financières) » et 687 « Dotations aux amortissements, aux
+dépréciations et aux provisions (à inscrire dans les charges exceptionnelles)
+» sont débités du montant respectif des dotations de l'exercice aux
+amortissements, aux dépréciations et aux provisions par le crédit des
+subdivisions, des comptes d'amortissements, dépréciations et de provisions
+concernés.
+
+Les amortissements dérogatoires comptabilisés dans l'exercice sont inscrits au
+débit d’une subdivision du compte 6872 « Dotations aux provisions réglementées
+(immobilisations) ».
+
+```catala
+champ d'application Dotation:
+  # « Les amortissements dérogatoires comptabilisés dans l'exercice sont
+  # inscrits au débit d'une subdivision du compte 6872 ».
+  définition compte_débité égal à
+    selon élément sous forme
+    -- AmortissementDérogatoire: 6872
+    -- Amortissement:
+      (résultat de Pcg_1212_28.CompteDAmortissement avec
+        { -- rubrique: rubrique }).compte_débité
+    -- n'importe quel:
+      selon rubrique sous forme
+      -- Exploitation: 681
+      -- Financière: 686
+      -- Exceptionnelle: 687
+  définition subdivision_débitée égal à
+    selon élément sous forme
+    -- AmortissementDérogatoire: Présent contenu 68725
+    -- Amortissement:
+      (selon rubrique sous forme
+       -- Exploitation: Présent contenu 6811
+       -- Exceptionnelle: Présent contenu 6871
+       -- Financière: Absent)
+    -- n'importe quel: Absent
+  définition compte_crédité égal à
+    selon élément sous forme
+    -- Amortissement: Présent contenu 28
+    -- AmortissementDérogatoire: Présent contenu 145
+    -- n'importe quel: Absent
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAmortissement:
+  résultat r contenu Dotation
+
+champ d'application TestAmortissement:
+  définition r égal à résultat de Dotation avec {
+    -- élément: Amortissement
+    -- rubrique: Pcg_1212_28.Rubrique.Exploitation
+  }
+  assertion r.compte_débité = 681
+  assertion r.subdivision_débitée = Présent contenu 6811
+  assertion r.compte_crédité = Présent contenu 28
+
+#[test]
+déclaration champ d'application TestDérogatoire:
+  résultat r contenu Dotation
+
+champ d'application TestDérogatoire:
+  définition r égal à résultat de Dotation avec {
+    -- élément: AmortissementDérogatoire
+    -- rubrique: Pcg_1212_28.Rubrique.Exceptionnelle
+  }
+  assertion r.compte_débité = 6872
+  assertion r.subdivision_débitée = Présent contenu 68725
+  assertion r.compte_crédité = Présent contenu 145
+
+#[test]
+déclaration champ d'application TestProvisionFinancière:
+  résultat r contenu Dotation
+
+champ d'application TestProvisionFinancière:
+  définition r égal à résultat de Dotation avec {
+    -- élément: Provision
+    -- rubrique: Pcg_1212_28.Rubrique.Financière
+  }
+  assertion r.compte_débité = 686
+  assertion r.compte_crédité = Absent
+```
