@@ -19,6 +19,7 @@
 import { day, money, cents, type Dated, type LawSource } from './common.js'
 import { PCG_ACCOUNT_LIST, PCG_CLASSES } from './pcg-plan-de-comptes.js'
 import * as Pcg11211 from '../generated/Pcg_1121_1.js'
+import * as Pcg121113 from '../generated/Pcg_1211_13.js'
 import * as Pcg122167 from '../generated/Pcg_1221_67.js'
 import * as Pcg11311 from '../generated/Pcg_1131_1.js'
 import * as Pcg121110 from '../generated/Pcg_1211_10.js'
@@ -371,6 +372,26 @@ export function exceptionalChargeAccount(input: { exceptional: boolean; distingu
   const r = Pcg122167.chargeExceptionnelle({ exceptionnelleIn: input.exceptional, distingueeALEcritureIn: input.distinguishedWhenBooked })
   const p = Pcg122167.chargeSurExerciceAnterieur({})
   return { account: optionalRef(r.compte), reclassifyAtYearEnd: r.reclassementEnFinDExercice, priorYearsInterimAccount: ref(p.compteEnCoursDePeriode), sources: [pcg('1221-67', 178), LIST] }
+}
+
+// Investment grants (PCG art. 1211-13)
+
+/** Accounts of an investment grant (PCG art. 1211-13): 131 credited when granted; each share taken into the result debits 139 and credits 747. */
+export function investmentGrantAccounts(input: { shareCents: number }): { granted: AccountRef; shareDebit: AccountRef; shareCredit: AccountRef; shareCents: number; sources: LawSource[] } {
+  const o = Pcg121113.octroi({})
+  const r = Pcg121113.reprise({ quotePartIn: money(input.shareCents, 'shareCents') })
+  return { granted: ref(o.compteCredite), shareDebit: ref(r.compteDebite), shareCredit: ref(r.compteCredite), shareCents: cents(r.montant), sources: [pcg('1211-13', 154), LIST] }
+}
+
+/**
+ * Whether 131 and 139 are closed against each other (PCG art. 1211-13: when
+ * the credit of 131 equals the debit of 139), and for what amount. The PCG
+ * says nothing of the balance of a grant whose asset leaves the books before
+ * its transfer ends (CGI art. 42 septies does, for tax).
+ */
+export function investmentGrantClosing(input: { credit131Cents: number; debit139Cents: number }): { closed: boolean; amountCents: number; sources: LawSource[] } {
+  const r = Pcg121113.solde({ credit131In: money(input.credit131Cents, 'credit131Cents'), debit139In: money(input.debit139Cents, 'debit139Cents') })
+  return { closed: r.soldes, amountCents: cents(r.montant), sources: [pcg('1211-13', 154)] }
 }
 
 export type OtherOperatingIncome = 'disposalPrice' | 'insuranceTotalLossOrTheft' | 'insuranceOtherClaim' | 'royalties' | 'cooperativeRebates' | 'jointOperationsShare' | 'commercialExchangeGains'
