@@ -1,0 +1,144 @@
+{
+  "obligations": [
+    {
+      "id": "LOC-CFE",
+      "domain": "local-taxes",
+      "label": "Cotisation foncière des entreprises (CFE): payment of the avis, balance by 15 December",
+      "source": ["CGI art. 1447", "CGI art. 1478, II", "CGI art. 1679 quinquies"],
+      "when": "carries on a professional activity on 1 January; not due the year of creation, base halved the year after",
+      "frequency": "each year",
+      "kledg": {
+        "status": "supported",
+        "where": ["lib/local-taxes/cfe.ts", "lib/local-taxes/prepare-cfe-entry.service.ts", "lib/local-taxes/load-local-taxes.service.ts", "lib/deadlines/rules.ts"],
+        "note": "The amount comes from the avis, entered by the user: the base (rental value) and the municipal rate are unknown to Kledg, which gives the band of the minimum base, the acompte, the deadlines and the entries."
+      },
+      "law": ["cfeYearSituation", "cfeMinimumBase", "cfeMinimumBaseTable", "cfeBase", "cfeInstalment", "cfeInstalmentRules"]
+    },
+    {
+      "id": "LOC-CFE-INSTALMENT",
+      "domain": "local-taxes",
+      "label": "CFE instalment of 50 % of the previous year's CFE, by 15 June",
+      "source": ["CGI art. 1679 quinquies"],
+      "when": "when the CFE of the previous year reached 3 000 €",
+      "frequency": "each year, by 15 June",
+      "kledg": {
+        "status": "supported",
+        "where": ["lib/local-taxes/cfe.ts", "lib/deadlines/rules.ts"],
+        "note": ""
+      },
+      "law": ["cfeInstalment", "cfeInstalmentRules"]
+    },
+    {
+      "id": "LOC-1447-C",
+      "domain": "local-taxes",
+      "label": "Initial CFE declaration 1447-C-SD for a new establishment",
+      "source": ["CGI art. 1477, II"],
+      "when": "the year an establishment is created or taken over, or the activity changes",
+      "frequency": "event-driven, before 1 January of the following year",
+      "kledg": {
+        "status": "partial",
+        "where": ["lib/deadlines/rules.ts", "lib/deadlines/engine.ts", "lib/local-taxes/cfe.ts"],
+        "note": "Kledg gives the deadline for the year the company is created; a later new establishment has no deadline and the form (surfaces, premises, equipment) is filled by hand. Supporting it would take establishments with their opening date (the Establishment model exists) and the premises data of the form."
+      },
+      "law": ["cfeDeclarationsDue"]
+    },
+    {
+      "id": "LOC-1447-M",
+      "domain": "local-taxes",
+      "label": "Amending CFE declaration 1447-M-SD (change of surface, activity, exemption claimed)",
+      "source": ["CGI art. 1477, I"],
+      "when": "if an element of the CFE base changed during the year",
+      "frequency": "event-driven, by the second working day after 1 May of the following year",
+      "kledg": {
+        "status": "partial",
+        "where": ["lib/deadlines/rules.ts", "lib/deadlines/engine.ts"],
+        "note": "Only the deadline, when the setting is turned on; the form is filled by hand. Supporting it would take the premises and their surfaces per establishment."
+      },
+      "law": ["cfeDeclarationsDue"]
+    },
+    {
+      "id": "LOC-1330",
+      "domain": "local-taxes",
+      "label": "Declaration of value added and of employees by establishment 1330-CVAE-SD",
+      "source": ["CGI art. 1586 octies, II"],
+      "when": "turnover above 152 500 €, even when no CVAE is due; until the CVAE of 2029; also within sixty days of a cessation or transfer",
+      "frequency": "each year, by the second working day after 1 May of the following year",
+      "kledg": {
+        "status": "partial",
+        "where": ["lib/local-taxes/cvae.ts", "lib/local-taxes/value-added.ts", "lib/local-taxes/load-local-taxes.service.ts", "lib/deadlines/rules.ts"],
+        "note": "Kledg computes the value added and the turnover of the period and gives the deadline; the employees by establishment or place of employment, required on the form, are not held, and the 1330 itself is not laid out. Supporting it would take the headcount by establishment (from payroll) and the layout of the form (the law package has cvaeReference1330)."
+      },
+      "law": ["cvaeLiability", "cvaeValueAdded", "cvaeValueAddedCap", "cvaeFullYearTurnover", "cvaeDeclarationDue", "cvaeEventDeclarationDue", "cvaeReference1330"]
+    },
+    {
+      "id": "LOC-1329-AC",
+      "domain": "local-taxes",
+      "label": "CVAE instalments with the relevé 1329-AC-SD (15 June and 15 September)",
+      "source": ["CGI art. 1679 septies", "CGI art. 1600, III"],
+      "when": "when the CVAE of the previous year exceeds 1 500 €; until 2029",
+      "frequency": "two instalments a year",
+      "kledg": {
+        "status": "supported",
+        "where": ["lib/local-taxes/cvae.ts", "lib/local-taxes/export-local-taxes.service.tsx", "lib/deadlines/rules.ts"],
+        "note": "Boxes from the law package for the millésimes it holds (2025 and 2026), from the articles for other years."
+      },
+      "law": ["cvaeInstalments", "cvaeInstalment1329Ac", "cvaeInstalment1329AcRates", "cvaeChamberTax"]
+    },
+    {
+      "id": "LOC-1329-DEF",
+      "domain": "local-taxes",
+      "label": "Liquidation of the CVAE with the 1329-DEF-SD",
+      "source": ["CGI art. 1679 septies", "CGI art. 1586 quater", "CGI art. 1586 sexies"],
+      "when": "when CVAE is due (turnover above 500 000 €); until the CVAE of 2029",
+      "frequency": "each year, by the second working day after 1 May of the following year",
+      "kledg": {
+        "status": "supported",
+        "where": ["lib/local-taxes/cvae.ts", "lib/local-taxes/export-local-taxes.service.tsx", "lib/deadlines/rules.ts"],
+        "note": "Value added adjustments the books cannot tell (long rents, capitalised production) are entered."
+      },
+      "law": ["cvae", "cvaeRate", "cvaeRateScale", "cvaeDue", "cvaeLiquidation1329Def", "cvaeComplementaryContribution", "cvaeChamberTax", "cvaeMinimumRules", "cetCap"]
+    },
+    {
+      "id": "LOC-TF",
+      "domain": "local-taxes",
+      "label": "Taxe foncière on the buildings the company owns",
+      "source": ["CGI art. 1380", "CGI art. 1400"],
+      "when": "if the company owns buildings or land on 1 January",
+      "frequency": "each year, on the avis",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Only an expense category in simple mode. Supporting it would take an avis per year entered like the CFE (amount, due date, entry) and a deadline in the calendar."
+      },
+      "law": []
+    },
+    {
+      "id": "LOC-GMBI",
+      "domain": "local-taxes",
+      "label": "Declaration of the occupation of residential premises owned (Gérer mes biens immobiliers)",
+      "source": ["CGI art. 1418"],
+      "when": "if the company owns residential premises and their occupation changed since the last declaration",
+      "frequency": "event-driven, before 1 July of each year",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg; concerns an SCI letting dwellings. Supporting it would take a register of the premises owned and their occupants, and a deadline."
+      },
+      "law": []
+    },
+    {
+      "id": "LOC-TSB",
+      "domain": "local-taxes",
+      "label": "Taxe annuelle sur les locaux à usage de bureaux, commerciaux, de stockage et de stationnement in Île-de-France",
+      "source": ["CGI art. 231 ter"],
+      "when": "if the company owns or holds a real right on such premises in the zone of the article on 1 January, above its surface thresholds",
+      "frequency": "each year",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg. Supporting it would take the premises owned with their surfaces and location."
+      },
+      "law": []
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "obligations": [
+    {
+      "id": "ACC-BOOKS",
+      "domain": "accounting",
+      "label": "Bookkeeping: livre-journal and grand-livre, entries recorded one by one with their supporting piece, chronologically",
+      "source": ["C. com. art. L123-12", "C. com. art. R123-173", "C. com. art. R123-174"],
+      "when": null,
+      "frequency": "continuous",
+      "kledg": {
+        "status": "supported",
+        "where": ["lib/reports/journal/get-journal-report.service.ts", "lib/reports/ledger/grand-livre.ts", "lib/accounting/entry-guards.ts", "lib/accounting/integrity"],
+        "note": "Validated entries are final (database guards, SHA-256 fingerprints and seals); see docs/conformite.md."
+      },
+      "law": ["booksKept", "entryMentions", "entryIsBalanced", "entryCanChange", "recordingChronology", "ledgerMatchesJournal", "centralisationPeriods", "summaryPieceAllowed"]
+    },
+    {
+      "id": "ACC-PERIOD-CLOSING",
+      "domain": "accounting",
+      "label": "Closing of the accounting periods, at the latest before the end of the following period",
+      "source": ["PCG art. 1031-4"],
+      "when": null,
+      "frequency": "each period (month or quarter)",
+      "kledg": {
+        "status": "supported",
+        "where": ["lib/accounting/period-lock", "lib/deadlines/settings.ts"],
+        "note": "Manual closing, or automatic after each VAT return or each month."
+      },
+      "law": ["periodClosingDeadline", "entryRecordingDate"]
+    },
+    {
+      "id": "ACC-ANNUAL-ACCOUNTS",
+      "domain": "accounting",
+      "label": "Annual accounts at the closing: balance sheet, income statement and notes (annexe), giving a true and fair view",
+      "source": ["C. com. art. L123-12", "C. com. art. L123-13", "C. com. art. L123-14", "C. com. art. L123-16-1"],
+      "when": "a micro company may omit the notes (L123-16-1)",
+      "frequency": "each exercice",
+      "kledg": {
+        "status": "supported",
+        "where": ["lib/reports/statements/balance-sheet.ts", "lib/reports/statements/income-statement.ts", "lib/annexe/build-annexe.ts", "lib/accounting/fiscal-year-closure.ts"],
+        "note": "Statements on the 2050-2053 and 2033-A/B layouts; the notes are built by size category with what they miss."
+      },
+      "law": ["balanceSheetPlacement", "incomeStatementPlacement", "abridgedBalanceSheetPlacement", "abridgedIncomeStatementPlacement", "annexRequirements", "companySize", "accountsPresentation", "resultOfTheYear"]
+    },
+    {
+      "id": "ACC-INVENTORY",
+      "domain": "accounting",
+      "label": "Year-end inventory: existence and value of every asset and liability at the closing (stocks, provisions, impairments, accruals)",
+      "source": ["C. com. art. L123-12", "C. com. art. R123-177"],
+      "when": null,
+      "frequency": "each closing",
+      "kledg": {
+        "status": "partial",
+        "where": ["lib/year-end/inventory.ts", "lib/year-end/prepare-year-end-entries.service.ts", "lib/provisions", "lib/fixed-assets/depreciation-entries.ts"],
+        "note": "Kledg proposes the year-end entries for depreciation, provisions, impairments, grants and foreign currency; the physical count and valuation of stocks and the accruals (charges à payer, produits constatés d'avance) are entered by the user. Supporting stocks would take a stock count per item valued by the law package's inventory rules."
+      },
+      "law": ["closingInventory", "inventoryValue", "inventoryDeadline", "commercialAcquisitionCost", "commercialProductionCost", "durableImpairment", "provisionRequired", "liabilityToRecognise", "closingLiability", "foreignCurrencyClosing"]
+    },
+    {
+      "id": "ACC-PROCEDURES",
+      "domain": "accounting",
+      "label": "Document describing the accounting procedures and organisation",
+      "source": ["C. com. art. R123-172"],
+      "when": "when needed to understand the processing system and to audit it",
+      "frequency": "kept up to date",
+      "kledg": {
+        "status": "partial",
+        "where": [],
+        "note": "Kledg publishes a template on its website (docs/conformite.md) that the company completes; nothing is generated from the company's own settings. Supporting it would take filling the template from the settings (automatic closing, roles, journals, sources of entries)."
+      },
+      "law": []
+    },
+    {
+      "id": "ACC-FEC",
+      "domain": "accounting",
+      "label": "Fichier des écritures comptables (FEC), given on request at a tax audit",
+      "source": ["LPF art. L47 A", "LPF art. A47 A-1"],
+      "when": "at a tax audit (the file must be producible for each exercice)",
+      "frequency": "each exercice, on request",
+      "kledg": {
+        "status": "supported",
+        "where": ["lib/fec/export.ts", "lib/fec/format.ts", "lib/fec/validator.ts"],
+        "note": ""
+      },
+      "law": ["fecFieldSpec", "fecHeaderErrors", "fecLineErrors", "fecFileName", "fecEntryOrder", "fecSeparators", "fecCharacterSet"]
+    },
+    {
+      "id": "ACC-RETENTION",
+      "domain": "accounting",
+      "label": "Retention of the books and supporting documents for ten years, in euros and in French (tax right of communication: six years, ten years from 2027)",
+      "source": ["C. com. art. L123-22", "LPF art. L102 B", "LPF art. L102 B (version from 1 January 2027)"],
+      "when": null,
+      "frequency": "continuous",
+      "kledg": {
+        "status": "partial",
+        "where": ["lib/accounting/errors.ts", "lib/accounting/database-guard.ts"],
+        "note": "Entries, invoices and uploaded receipts are kept and a company with validated entries cannot be deleted; the archiving of the original supporting documents with probative value stays outside Kledg (docs/conformite.md). Supporting it would take a probative archive (timestamped, sealed) of every receipt and electronic invoice."
+      },
+      "law": ["accountingRecordsRetention", "taxRecordsRetention"]
+    },
+    {
+      "id": "ACC-ANTI-FRAUD",
+      "domain": "accounting",
+      "label": "Accounting or cash software meeting the conditions of inalterability, security, retention and archiving, with a certificate or attestation",
+      "source": ["CGI art. 286, I, 3° bis"],
+      "when": "if the company records in software sales or services to customers not invoiced (consumers)",
+      "frequency": "continuous",
+      "kledg": {
+        "status": "partial",
+        "where": ["lib/accounting/integrity", "lib/accounting/entry-guards.ts"],
+        "note": "Validated entries cannot change, are fingerprinted and sealed, and the FEC export checks them; Kledg holds no certificate (NF 203 or other) nor an individual attestation of its publisher. Supporting it would take the attestation of the publisher, or a certification, covering archiving of the period data."
+      },
+      "law": ["entryCanChange"]
+    }
+  ]
+}
