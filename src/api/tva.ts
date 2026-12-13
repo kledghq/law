@@ -13,6 +13,7 @@ import * as Ex261C from '../generated/Cgi_261_c.js'
 import * as Ex261D from '../generated/Cgi_261_d.js'
 import * as ExL21393 from '../generated/Cibs_l213_93.js'
 import * as ExL213121 from '../generated/Cibs_l213_121.js'
+import * as ExL213123 from '../generated/Cibs_l213_123.js'
 import * as ExL213129 from '../generated/Cibs_l213_129.js'
 import * as ExL213137 from '../generated/Cibs_l213_137.js'
 import * as ExL213140 from '../generated/Cibs_l213_140.js'
@@ -637,6 +638,8 @@ export type VatExemptOperation =
   | { kind: 'vocational_training'; publicBody?: boolean; certifiedPrivateBody?: boolean }
   /** Postal service of the universal service, supplied by the universal service provider (La Poste). */
   | { kind: 'universal_postal_service'; byUniversalProvider: boolean }
+  /** Sale of a tax stamp or postage stamp valid in France (from 2027 also Monaco, Andorra, or an instrument of the same type); exempt at its face value. */
+  | { kind: 'stamps'; atFaceValue: boolean }
   /** Rental of bare land or of unfurnished premises. */
   | { kind: 'bare_rental'; land?: boolean; parking?: boolean; lessorContinuesBusinessOrSharesProfits?: boolean; closelyAssociatedActivity?: boolean; agricultural?: boolean }
 
@@ -655,8 +658,9 @@ const exemptionOf = (exempt: boolean, provision: string, optionPossible = false)
 /**
  * Whether an operation is exempt from VAT and under which provision, with
  * the mention the invoice carries. Until 31 December 2026 the CGI (art. 261,
- * 4, 4° a and 11°; 261 C, 1° and 2°; 261 D, 2°), from 1 January 2027 the CIBS
- * (art. L213-93, L213-121, L213-129, L213-137, L213-140, L231-28).
+ * 4, 4° a and 11°; 261 C, 1°, 2° and 3°; 261 D, 2°), from 1 January 2027 the
+ * CIBS (art. L213-93, L213-121, L213-123, L213-129, L213-137, L213-140,
+ * L231-28).
  */
 export function vatExemption(input: { asOf: string; operation: VatExemptOperation }): Dated<VatExemption> {
   const asOf = day(input.asOf)
@@ -728,6 +732,18 @@ export function vatExemption(input: { asOf: string; operation: VatExemptOperatio
         prestataireDuServiceUniverselIn: !training && op.byUniversalProvider,
       })
       return done(c.tag, [art('CGI, art. 261', VAT_261_IDS[c.tag])], training ? exemptionOf(r.formationExoneree, 'article 261, 4, 4° a du CGI') : exemptionOf(r.servicePostalExonere, 'article 261, 4, 11° du CGI'))
+    }
+    case 'stamps': {
+      const t = ExL213123.texteApplicable({ dateAppreciationIn: asOf }).texte
+      if (t.tag !== 'AucunTexte') {
+        const r = ExL213123.exoneration({ dateAppreciationIn: asOf, timbreIn: true, cedeASaValeurOfficielleIn: op.atFaceValue })
+        return done(t.tag, cibs('L213-123', 'LEGIARTI000054526102'), exemptionOf(r.exoneree, 'article L. 213-123 du CIBS'))
+      }
+      const c = Ex261C.texteApplicable({ dateAppreciationIn: asOf }).texte
+      if (c.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+      // 3°: « Les livraisons à leur valeur officielle de timbres fiscaux et de timbres-poste »; a sale above it is not one.
+      const r = Ex261C.exoneration({ dateAppreciationIn: asOf, operationIn: op.atFaceValue ? Ex261C.OperationExonerable.Timbres(null) : Ex261C.OperationExonerable.AutreOperation(null) })
+      return done(c.tag, [art('CGI, art. 261 C', 'LEGIARTI000041467574')], exemptionOf(r.exoneree, 'article 261 C, 3° du CGI'))
     }
     case 'bare_rental': {
       const t = ExL23128.texteApplicable({ dateAppreciationIn: asOf }).texte

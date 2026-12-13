@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fixedAssetCorrectionAccounts, franchiseDeduction, pcgSpecialAccounts, longTermLossCarryForward, highCostSharesThreshold, form2033GListingThreshold, form2059GListingThreshold, form2052SalesLine, formBoxes, liasseLinesOfAccount, liasseTableLines, listedAccountFor } from '../src/index.js'
+import { fixedAssetCorrectionAccounts, vatExemption, franchiseDeduction, pcgSpecialAccounts, longTermLossCarryForward, highCostSharesThreshold, form2033GListingThreshold, form2059GListingThreshold, form2052SalesLine, formBoxes, liasseLinesOfAccount, liasseTableLines, listedAccountFor } from '../src/index.js'
 
 describe('boxes of the statements (2050-SD to 2053-SD, 2033-A-SD, 2033-B-SD)', () => {
   it('gives the box of the result of the year', () => {
@@ -249,5 +249,15 @@ describe('CGI 293 E: no deduction under the franchise', () => {
     expect(franchiseDeduction({ asOf: '1991-06-24' })).toMatchObject({ applicable: true, noDeduction: true })
     expect(franchiseDeduction({ asOf: '2024-12-31' })).toMatchObject({ version: 'Cgi293e1999_03_31', noDeduction: true })
     expect(franchiseDeduction({ asOf: '2026-12-31' })).toMatchObject({ version: 'Cgi293e2025_01_01', noDeduction: true })
+  })
+})
+
+describe('VAT exemption of stamps sold at face value', () => {
+  it('is 261 C, 3° until 2026 and CIBS L213-123 from 2027', () => {
+    expect(vatExemption({ asOf: '2026-12-31', operation: { kind: 'stamps', atFaceValue: true } })).toMatchObject({ applicable: true, exempt: true, provision: 'article 261 C, 3° du CGI' })
+    expect(vatExemption({ asOf: '2026-12-31', operation: { kind: 'stamps', atFaceValue: false } })).toMatchObject({ exempt: false })
+    expect(vatExemption({ asOf: '2027-01-01', operation: { kind: 'stamps', atFaceValue: true } })).toMatchObject({ exempt: true, provision: 'article L. 213-123 du CIBS', invoiceMention: 'Exonération de TVA, article L. 213-123 du CIBS' })
+    expect(vatExemption({ asOf: '2027-01-01', operation: { kind: 'stamps', atFaceValue: false } })).toMatchObject({ exempt: false })
+    expect(vatExemption({ asOf: '2019-12-31', operation: { kind: 'stamps', atFaceValue: true } }).applicable).toBe(false)
   })
 })
