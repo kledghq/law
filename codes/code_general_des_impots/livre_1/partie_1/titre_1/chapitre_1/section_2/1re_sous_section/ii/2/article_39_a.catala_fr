@@ -10,7 +10,15 @@ le coefficient du 1 (1,25 pour trois ou quatre ans, 1,75 pour cinq ou six
 ans, 2,25 au-delà de six ans) et le taux dégressif, produit du taux linéaire
 (un divisé par la durée) par ce coefficient. En dessous de trois ans, le
 texte ne donne aucun coefficient : le champ le dit (coefficient_prévu faux)
-et rend le taux linéaire.
+et rend le taux linéaire. Versions tenues depuis le 31 décembre 2006 ; celle
+du 4 décembre 2008 au 31 décembre 2009, issue de l'article 29 de la loi n°
+2008-1443 du 30 décembre 2008 (module Loi_2008_1443_29), porte les
+coefficients à 1,75, 2,25 et 2,75. Avant le 31 décembre 2006, pas de règle.
+
+La date d'appréciation est celle de l'acquisition ou de la fabrication du
+bien : le coefficient est celui du texte en vigueur ce jour-là, et le reste
+pour toute la durée du plan. Les dates de LEGI de la rédaction majorée sont
+celles de la période d'acquisition du II de l'article 29 de la loi.
 
 Lecture retenue : pour une durée qui n'est pas un nombre entier d'années
 (quatre ans et demi, six ans deux tiers), le coefficient est celui de la
@@ -22,6 +30,9 @@ la durée d'usage, et la majoration des taux en cas d'utilisation continue.
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Cgi39a_2006_12_31
+  -- Cgi39a_2008_12_04
+  -- Cgi39a_2009_12_31
   -- Cgi39a_2018_12_31
 
 déclaration champ d'application TexteApplicable:
@@ -50,9 +61,172 @@ champ d'application TexteApplicable:
 
   étiquette version_1
   exception avant_kledg
+  définition texte sous condition date_appréciation >= |2006-12-31|
+  conséquence égal à Cgi39a_2006_12_31
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2008-12-04|
+  conséquence égal à Cgi39a_2008_12_04
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2009-12-31|
+  conséquence égal à Cgi39a_2009_12_31
+
+  étiquette version_4
+  exception version_3
   définition texte sous condition date_appréciation >= |2018-12-31|
   conséquence égal à Cgi39a_2018_12_31
 ```
+
+### Version du 2006-12-31 au 2008-12-04 | LEGIARTI000006302891
+
+1. L'amortissement des biens d'équipement, autres que les immeubles
+d'habitation, les chantiers et les locaux servant à l'exercice de la
+profession, acquis ou fabriqués à compter du 1er janvier 1960 par les
+entreprises industrielles, peut être calculé suivant un système
+d'amortissement dégressif, compte tenu de la durée d'amortissement en usage
+dans chaque nature d'industrie. Un décret en Conseil d'Etat fixe les modalités
+de l'amortissement dégressif.
+
+Les taux d'amortissement dégressif sont obtenus en multipliant les taux
+d'amortissement linéaire par un coefficient fixé à :
+
+a. 1,25 lorsque la durée normale d'utilisation est de trois ou quatre ans ;
+
+b. 1,75 lorsque cette durée normale est de cinq ou six ans ;
+
+c. 2,25 lorsque cette durée normale est supérieure à six ans.
+
+L'amortissement dégressif s'applique annuellement, dans la limite des
+plafonds, à la valeur résiduelle du bien à amortir.
+
+Ces modalités d'amortissement correspondent à une utilisation quotidienne
+traditionnelle quant à la durée ; dans le cas d'utilisation continue des
+matériels considérés, les taux d'amortissement sont majorés.
+
+2. Les dispositions du 1 sont applicables dans les mêmes conditions :
+
+1° Aux investissements hôteliers, meubles et immeubles ;
+
+2° Aux bâtiments industriels dont la durée normale d'utilisation n'excède pas
+quinze années et dont la construction est achevée postérieurement à la date de
+la publication de la loi n° 62-873 du 31 juillet 1962, à l'exclusion cependant
+des immeubles ayant fait l'objet de l'amortissement exceptionnel prévu au 1 de
+l'article 39 quinquies A ;
+
+3° Aux satellites de communication ;
+
+4° Aux immeubles destinés à titre exclusif à accueillir des expositions et des
+congrès et aux équipements affectés à ces mêmes immeubles.
+
+3. (périmé).
+
+4. (Transféré).
+
+### Version du 2008-12-04 au 2009-12-31 | LEGIARTI000020051614
+
+1. L'amortissement des biens d'équipement, autres que les immeubles
+d'habitation, les chantiers et les locaux servant à l'exercice de la
+profession, acquis ou fabriqués à compter du 1er janvier 1960 par les
+entreprises industrielles, peut être calculé suivant un système
+d'amortissement dégressif, compte tenu de la durée d'amortissement en usage
+dans chaque nature d'industrie. Un décret en Conseil d'Etat fixe les modalités
+de l'amortissement dégressif.
+
+Les taux d'amortissement dégressif sont obtenus en multipliant les taux
+d'amortissement linéaire par un coefficient fixé à :
+
+a. 1,75 lorsque la durée normale d'utilisation est de trois ou quatre ans ;
+
+b. 2,25 lorsque cette durée normale est de cinq ou six ans ;
+
+c. 2,75 lorsque cette durée normale est supérieure à six ans.
+
+L'amortissement dégressif s'applique annuellement, dans la limite des
+plafonds, à la valeur résiduelle du bien à amortir.
+
+Ces modalités d'amortissement correspondent à une utilisation quotidienne
+traditionnelle quant à la durée ; dans le cas d'utilisation continue des
+matériels considérés, les taux d'amortissement sont majorés.
+
+2. Les dispositions du 1 sont applicables dans les mêmes conditions :
+
+1° Aux investissements hôteliers, meubles et immeubles ;
+
+2° Aux bâtiments industriels dont la durée normale d'utilisation n'excède pas
+quinze années et dont la construction est achevée postérieurement à la date de
+la publication de la loi n° 62-873 du 31 juillet 1962, à l'exclusion cependant
+des immeubles ayant fait l'objet de l'amortissement exceptionnel prévu au 1 de
+l'article 39 quinquies A ;
+
+3° Aux satellites de communication ;
+
+4° Aux immeubles destinés à titre exclusif à accueillir des expositions et des
+congrès et aux équipements affectés à ces mêmes immeubles.
+
+3. (périmé).
+
+4. (Transféré).
+
+```catala
+champ d'application AmortissementDégressif:
+  # 1, deuxième alinéa, a à c, dans la rédaction issue de l'article 29 de la
+  # loi n° 2008-1443 du 30 décembre 2008 : 1,75, 2,25 et 2,75.
+  exception coefficients
+  définition coefficient sous condition
+    texte sous forme Cgi39a_2008_12_04 et coefficient_prévu
+  conséquence égal à
+    si durée_normale > 6,0 alors 2,75
+    sinon si durée_normale >= 5,0 alors 2,25
+    sinon 1,75
+```
+
+### Version du 2009-12-31 au 2018-12-31 | LEGIARTI000039094794
+
+1. L'amortissement des biens d'équipement, autres que les immeubles
+d'habitation, les chantiers et les locaux servant à l'exercice de la
+profession, acquis ou fabriqués à compter du 1er janvier 1960 par les
+entreprises industrielles, peut être calculé suivant un système
+d'amortissement dégressif, compte tenu de la durée d'amortissement en usage
+dans chaque nature d'industrie. Un décret en Conseil d'Etat fixe les modalités
+de l'amortissement dégressif.
+
+Les taux d'amortissement dégressif sont obtenus en multipliant les taux
+d'amortissement linéaire par un coefficient fixé à :
+
+a. 1,25 lorsque la durée normale d'utilisation est de trois ou quatre ans ;
+
+b. 1,75 lorsque cette durée normale est de cinq ou six ans ;
+
+c. 2,25 lorsque cette durée normale est supérieure à six ans.
+
+L'amortissement dégressif s'applique annuellement, dans la limite des
+plafonds, à la valeur résiduelle du bien à amortir.
+
+Ces modalités d'amortissement correspondent à une utilisation quotidienne
+traditionnelle quant à la durée ; dans le cas d'utilisation continue des
+matériels considérés, les taux d'amortissement sont majorés.
+
+2. Les dispositions du 1 sont applicables dans les mêmes conditions :
+
+1° Aux investissements hôteliers, meubles et immeubles ;
+
+2° Aux bâtiments industriels dont la durée normale d'utilisation n'excède pas
+quinze années et dont la construction est achevée postérieurement à la date de
+la publication de la loi n° 62-873 du 31 juillet 1962, à l'exclusion cependant
+des immeubles ayant fait l'objet de l'amortissement exceptionnel prévu au 1 de
+l'article 39 quinquies A ;
+
+3° Aux satellites de communication ;
+
+4° Aux immeubles destinés à titre exclusif à accueillir des expositions et des
+congrès et aux équipements affectés à ces mêmes immeubles.
+
+3. (périmé).
+
+4. (Transféré).
 
 ### Version à compter du 2018-12-31 | LEGIARTI000037987291
 
@@ -106,7 +280,9 @@ champ d'application AmortissementDégressif:
   définition coefficient_prévu égal à
     non (texte sous forme AucunTexte) et durée_normale >= 3,0
 
-  # 1, deuxième alinéa, a à c.
+  # 1, deuxième alinéa, a à c, dans les rédactions du 31 décembre 2006, du 31
+  # décembre 2009 et du 31 décembre 2018.
+  étiquette coefficients
   définition coefficient égal à
     si non coefficient_prévu alors 1,0
     sinon si durée_normale > 6,0 alors 2,25
@@ -128,7 +304,7 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2018-12-30| }).texte
+      { -- date_appréciation: |2006-12-30| }).texte
   assertion texte sous forme AucunTexte
 ```
 
@@ -205,4 +381,93 @@ champ d'application TestDeuxAns:
   }
   assertion non r.coefficient_prévu
   assertion r.taux_dégressif = 0,5
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersion2006:
+  résultat r contenu AmortissementDégressif
+
+champ d'application TestVersion2006:
+  # Acquis le 3 décembre 2008 : 1,75 pour cinq ans.
+  définition r égal à résultat de AmortissementDégressif avec {
+    -- date_appréciation: |2008-12-03|
+    -- durée_normale: 5,0
+  }
+  assertion r.coefficient = 1,75
+
+#[test]
+déclaration champ d'application TestMajoréTroisAns:
+  résultat r contenu AmortissementDégressif
+
+champ d'application TestMajoréTroisAns:
+  # Acquis le 4 décembre 2008 : 1,25 + 0,5.
+  définition r égal à résultat de AmortissementDégressif avec {
+    -- date_appréciation: |2008-12-04|
+    -- durée_normale: 3,0
+  }
+  assertion r.coefficient = 1,75
+  assertion r.taux_dégressif = 1,75 / 3,0
+
+#[test]
+déclaration champ d'application TestMajoréCinqAns:
+  résultat r contenu AmortissementDégressif
+
+champ d'application TestMajoréCinqAns:
+  # Cinq ans : 20 % x 2,25 = 45 %.
+  définition r égal à résultat de AmortissementDégressif avec {
+    -- date_appréciation: |2009-06-15|
+    -- durée_normale: 5,0
+  }
+  assertion r.coefficient = 2,25
+  assertion r.taux_dégressif = 0,45
+
+#[test]
+déclaration champ d'application TestMajoréDixAns:
+  résultat r contenu AmortissementDégressif
+
+champ d'application TestMajoréDixAns:
+  # Acquis le 30 décembre 2009, dix ans : 10 % x 2,75 = 27,5 %.
+  définition r égal à résultat de AmortissementDégressif avec {
+    -- date_appréciation: |2009-12-30|
+    -- durée_normale: 10,0
+  }
+  assertion r.coefficient = 2,75
+  assertion r.taux_dégressif = 0,275
+
+#[test]
+déclaration champ d'application TestMajoréDeuxAns:
+  résultat r contenu AmortissementDégressif
+
+champ d'application TestMajoréDeuxAns:
+  # Moins de trois ans : pas de coefficient, même majoré.
+  définition r égal à résultat de AmortissementDégressif avec {
+    -- date_appréciation: |2009-06-15|
+    -- durée_normale: 2,0
+  }
+  assertion non r.coefficient_prévu
+  assertion r.coefficient = 1,0
+
+#[test]
+déclaration champ d'application TestFinMajoration:
+  résultat r contenu AmortissementDégressif
+
+champ d'application TestFinMajoration:
+  # Acquis le 31 décembre 2009 : rédaction suivante, 2,25 pour dix ans.
+  définition r égal à résultat de AmortissementDégressif avec {
+    -- date_appréciation: |2009-12-31|
+    -- durée_normale: 10,0
+  }
+  assertion r.coefficient = 2,25
+
+#[test]
+déclaration champ d'application TestVeille2018:
+  résultat r contenu AmortissementDégressif
+
+champ d'application TestVeille2018:
+  définition r égal à résultat de AmortissementDégressif avec {
+    -- date_appréciation: |2018-12-30|
+    -- durée_normale: 4,0
+  }
+  assertion r.coefficient = 1,25
 ```

@@ -1,5 +1,7 @@
 > Module Cgi_235_ter_c
 
+> Usage de Loi_2026_103_7
+
 ## Code général des impôts, article 235 ter C
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section X : Participation des employeurs au développement de la formation professionnelle continue_
@@ -19,8 +21,9 @@ arrondie au centime le plus proche. La part détenue par la personne physique
 revenus passifs (I, B, 2) et l'assiette (valeur vénale des actifs du II, nets
 des dettes admises et de la part affectée à une activité) sont des entrées
 que l'appelant apprécie. L'article ne dit pas à partir de quel exercice la
-taxe est due : cette date vient de la loi de finances qui l'a créé, hors de
-ce texte. Hors de ce champ : les sociétés dont le siège est hors de France
+taxe est due : le II de l'article 7 de la loi n° 2026-103 du 19 février 2026
+le dit (exercices clos à compter du 31 décembre 2026, module
+Loi_2026_103_7), et la taxe n'est due que pour ces exercices. Hors de ce champ : les sociétés dont le siège est hors de France
 (III, 2 ; VI ; X), la déclaration et le paiement (V et VII).
 
 ```catala-metadata
@@ -49,6 +52,9 @@ déclaration champ d'application TaxeActifsNonProfessionnels:
   # professionnelle.
   entrée assiette contenu argent
   interne texte contenu Texte
+  interne exercices contenu Loi_2026_103_7.ExercicesConcernés
+  # Exercice clos à compter du 31 décembre 2026 (loi n° 2026-103, art. 7, II).
+  résultat exercice_concerné contenu booléen
   résultat condition_actifs contenu booléen
   résultat condition_détention contenu booléen
   résultat condition_revenus_passifs contenu booléen
@@ -412,8 +418,16 @@ champ d'application TaxeActifsNonProfessionnels:
   définition condition_revenus_passifs égal à
     revenus_passifs > produits_exploitation_et_financiers * 50 %
 
+  # Loi n° 2026-103, art. 7, II : « La taxe est due au titre des exercices
+  # clos à compter du 31 décembre 2026. »
+  définition exercices égal à résultat de Loi_2026_103_7.ExercicesConcernés avec {
+    -- date_appréciation: date_appréciation
+  }
+  définition exercice_concerné égal à exercices.exercice_concerné
+
   définition taxe_due égal à
     non (texte sous forme AucunTexte)
+    et exercice_concerné
     et condition_actifs et condition_détention et condition_revenus_passifs
 
   # IV.
@@ -525,4 +539,27 @@ champ d'application TestSansDétention:
   }
   assertion non r.condition_détention
   assertion non r.taxe_due
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExerciceClosAvant:
+  résultat r contenu TaxeActifsNonProfessionnels
+
+champ d'application TestExerciceClosAvant:
+  # Exercice clos le 30 septembre 2026 : les conditions sont remplies, mais
+  # la taxe n'est due qu'à compter des exercices clos le 31 décembre 2026.
+  définition r égal à résultat de TaxeActifsNonProfessionnels avec {
+    -- date_appréciation: |2026-09-30|
+    -- valeur_vénale_des_actifs: 5 000 000 €
+    -- part_détenue_par_une_personne_physique: 50 %
+    -- pouvoir_de_décision_en_fait: faux
+    -- revenus_passifs: 600 000 €
+    -- produits_exploitation_et_financiers: 1 000 000 €
+    -- assiette: 800 000 €
+  }
+  assertion r.condition_actifs
+  assertion non r.exercice_concerné
+  assertion non r.taxe_due
+  assertion r.taxe = 0 €
 ```

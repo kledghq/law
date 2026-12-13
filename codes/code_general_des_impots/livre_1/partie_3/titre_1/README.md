@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../README.md) › [Troisième partie : Dispositions communes aux première et deuxième parties](../README.md)
 
-43 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+43 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -14,4 +14,4 @@
 - [Chapitre I ter : Centres de gestion agréés, associations de gestion et de comptabilité, associations agréées des professions libérales et organismes mixtes de gestion agréés](chapitre_1_ter/README.md): 2 articles
 - [Chapitre 000I ter : Dispositifs spécifiques de présomption de revenu et de taxation forfaitaire en fonction des éléments de train de vie](chapitre_000i_ter/README.md): 2 articles
 - [Chapitre II : Casier fiscal](chapitre_2/README.md): 1 article
-- [Chapitre VI : Règles d'arrondissement des bases d'imposition](chapitre_6/README.md): 1 article
+- [Chapitre VI : Règles d'arrondissement des bases d'imposition](chapitre_6/README.md): 1 article, 1 in Catala

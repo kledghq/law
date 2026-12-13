@@ -267,8 +267,8 @@ describe('form2039', () => {
     expect(held(form2039(big))).toMatchObject({ line15: 1_000_000, line18: 49_000_000, line19: 250_000 })
     expect(held(form2039({ ...big, optionCents: 400_000 * E }))).toMatchObject({ line15: 400_000, line18: 49_600_000, line19: 100_000 })
     expect(held(form2039({ ...big, optionExcluded: true }))).toMatchObject({ line15: 0, line18: 50_000_000, line19: 0 })
-    // CGI art. 220 quinquies is held from 2023: a deficit closed before carries nothing back.
-    expect(held(form2039({ ...big, closingDate: '2022-12-31' }))).toMatchObject({ line15: 0, line19: 0 })
+    // CGI art. 220 quinquies is held from 2013-06-07: a deficit closed before carries nothing back.
+    expect(held(form2039({ ...big, closingDate: '2013-06-06' }))).toMatchObject({ line15: 0, line19: 0 })
     expect(held(form2039({ ...big, closingDate: '2023-01-01' })).line15).toBe(1_000_000)
   })
 })

@@ -129,6 +129,8 @@ déclaration champ d'application AmortissementFondsCommercial:
   # Faux avant le 1er janvier 2022 : le 2° ne disait rien des fonds
   # commerciaux.
   résultat règle_prévue contenu booléen
+  # Premier et dernier jour de la période d'acquisition (troisième alinéa).
+  résultat début_période_acquisition contenu date
   résultat fin_période_acquisition contenu date
   résultat déductible contenu booléen
 
@@ -21693,6 +21695,10 @@ champ d'application AmortissementFondsCommercial:
     non (texte sous forme AucunTexte)
     et date_appréciation >= |2022-01-01|
 
+  # 1, 2°, troisième alinéa : « lorsqu'ils sont acquis à compter du 1er
+  # janvier 2022 ».
+  définition début_période_acquisition égal à |2022-01-01|
+
   # 1, 2°, troisième alinéa : « jusqu'au 31 décembre 2025 », puis « jusqu'au
   # 31 décembre 2029 » à compter de la version du 21 février 2026.
   étiquette fin_période
@@ -21705,7 +21711,7 @@ champ d'application AmortissementFondsCommercial:
   étiquette déduction
   définition déductible égal à
     règle_prévue
-    et date_acquisition >= |2022-01-01|
+    et date_acquisition >= début_période_acquisition
     et date_acquisition <= fin_période_acquisition
     et non acquis_auprès_entreprise_liée
   # La version du 1er janvier 2022 n'excluait pas les fonds acquis auprès
@@ -21713,7 +21719,7 @@ champ d'application AmortissementFondsCommercial:
   exception déduction
   définition déductible sous condition texte sous forme Cgi39_2022_01_01
   conséquence égal à
-    date_acquisition >= |2022-01-01|
+    date_acquisition >= début_période_acquisition
     et date_acquisition <= fin_période_acquisition
 
 champ d'application IntérêtsComptesAssociés:
@@ -22052,6 +22058,7 @@ champ d'application TestFonds2026Avant:
     -- date_acquisition: |2026-01-15|
     -- acquis_auprès_entreprise_liée: faux
   }
+  assertion r.début_période_acquisition = |2022-01-01|
   assertion r.fin_période_acquisition = |2025-12-31|
   assertion non r.déductible
 
@@ -22080,6 +22087,20 @@ champ d'application TestFonds2030:
     -- acquis_auprès_entreprise_liée: faux
   }
   assertion non r.déductible
+
+#[test]
+déclaration champ d'application TestFondsPremierJour:
+  résultat r contenu AmortissementFondsCommercial
+
+champ d'application TestFondsPremierJour:
+  # Acquis le 1er janvier 2022, premier jour de la période.
+  définition r égal à résultat de AmortissementFondsCommercial avec {
+    -- date_appréciation: |2022-12-31|
+    -- date_acquisition: |2022-01-01|
+    -- acquis_auprès_entreprise_liée: faux
+  }
+  assertion r.début_période_acquisition = |2022-01-01|
+  assertion r.déductible
 
 #[test]
 déclaration champ d'application TestFondsAncien:

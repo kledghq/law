@@ -72,10 +72,10 @@ Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py 
 - [Code général de la fonction publique](code_general_de_la_fonction_publique/README.md): 4248 articles
 - [Code général de la propriété des personnes publiques](code_general_de_la_propriete_des_personnes_publiques/README.md): 1131 articles
 - [Code général des collectivités territoriales](code_general_des_collectivites_territoriales/README.md): 6654 articles, 2 in Catala
-- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 83 in Catala
+- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 85 in Catala
 - [Code général des impôts, annexe I](code_general_des_impots_annexe_1/README.md): 71 articles
 - [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles, 11 in Catala
-- [Code général des impôts, annexe III](code_general_des_impots_annexe_3/README.md): 1108 articles, 2 in Catala
+- [Code général des impôts, annexe III](code_general_des_impots_annexe_3/README.md): 1108 articles, 3 in Catala
 - [Code général des impôts, annexe IV](code_general_des_impots_annexe_4/README.md): 479 articles, 3 in Catala
 - [Code minier](code_minier/README.md): 167 articles
 - [Code minier (nouveau)](code_minier_nouveau/README.md): 572 articles
@@ -93,10 +93,11 @@ Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py 
 - [Livre des procédures fiscales](livre_des_procedures_fiscales/README.md): 925 articles, 2 in Catala
 - [Loi n°90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales.](textes_non_codifies/lois/loi_90_1258/README.md): 10 articles
 - [Loi n° 2005-882 du 2 août 2005 en faveur des petites et moyennes entreprises.](textes_non_codifies/lois/loi_2005_882/README.md): 100 articles
+- [LOI n° 2008-1443 du 30 décembre 2008 de finances rectificative pour 2008](textes_non_codifies/lois/loi_2008_1443/README.md): 154 articles, 1 in Catala
 - [LOI n° 2023-1250 du 26 décembre 2023 de financement de la sécurité sociale pour 2024](textes_non_codifies/lois/loi_2023_1250/README.md): 117 articles
 - [LOI n° 2025-127 du 14 février 2025 de finances pour 2025](textes_non_codifies/lois/loi_2025_127/README.md): 199 articles, 1 in Catala
 - [LOI n° 2025-1403 du 30 décembre 2025 de financement de la sécurité sociale pour 2026](textes_non_codifies/lois/loi_2025_1403/README.md): 116 articles
-- [LOI n° 2026-103 du 19 février 2026 de finances pour 2026](textes_non_codifies/lois/loi_2026_103/README.md): 209 articles
+- [LOI n° 2026-103 du 19 février 2026 de finances pour 2026](textes_non_codifies/lois/loi_2026_103/README.md): 209 articles, 1 in Catala
 - [LOI n° 2026-403 du 26 mai 2026 de simplification de la vie économique](textes_non_codifies/lois/loi_2026_403/README.md): 84 articles
 - [LOI n° 2026-534 du 25 juin 2026 relative à la lutte contre les fraudes sociales et fiscales](textes_non_codifies/lois/loi_2026_534/README.md): 115 articles
 - [Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services](textes_non_codifies/ordonnances/ordonnance_2025_1247/README.md): 1061 articles

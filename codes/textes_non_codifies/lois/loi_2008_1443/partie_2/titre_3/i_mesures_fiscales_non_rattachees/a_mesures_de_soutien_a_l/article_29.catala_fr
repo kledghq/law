@@ -1,0 +1,195 @@
+> Module Loi_2008_1443_29
+
+> Usage de Cgi_39_a
+
+## LOI n° 2008-1443 du 30 décembre 2008 de finances rectificative pour 2008, article 29
+
+_SECONDE PARTIE MOYENS DES POLITIQUES PUBLIQUES ET DISPOSITIONS SPECIALES ; TITRE III : DISPOSITIONS PERMANENTES ; I. mesures fiscales non rattachées ; A. Mesures de soutien à l'économie_
+
+**Coefficients de l'amortissement dégressif majorés de 0,5 (II).** Le I a
+modifié le 1 de l'article 39 A du code général des impôts : les coefficients
+de 1,25, 1,75 et 2,25 y sont portés à 1,75, 2,25 et 2,75. Le II limite ces
+coefficients aux biens acquis ou fabriqués entre le 4 décembre 2008 et le 31
+décembre 2009. Le champ BiensConcernés dit si un bien est dans cette période
+et donne le coefficient de l'article 39 A, 1 qui s'y applique, lu à la date
+d'acquisition (module Cgi_39_a, dont la rédaction du 4 décembre 2008 au 31
+décembre 2009 est celle de ce I).
+
+Lectures retenues. La loi, publiée le 31 décembre 2008, est en vigueur à
+compter du 1er janvier 2009 et s'applique à des biens acquis avant cette
+date : la date d'appréciation est celle à laquelle la règle est lue (la
+clôture d'un exercice où le bien est amorti), la date d'acquisition une
+autre entrée. « Entre le 4 décembre 2008 et le 31 décembre 2009 » comprend
+ces deux jours. LEGI tient la rédaction de l'article 39 A issue du I du 4
+décembre 2008 au 30 décembre 2009 (la suivante à compter du 31 décembre
+2009) : pour un bien acquis le 31 décembre 2009, la loi l'emporte et le
+coefficient est majoré. Avant le 1er janvier 2009, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Loi2008144329_2009_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application BiensConcernés:
+  # Jour où la règle est lue (clôture d'un exercice où le bien est amorti).
+  entrée date_appréciation contenu date
+  # Date d'acquisition ou de fabrication du bien.
+  entrée date_acquisition contenu date
+  # Durée normale d'utilisation, en années.
+  entrée durée_normale contenu décimal
+  interne texte contenu Texte
+  # Jour où l'article 39 A est lu : celui de l'acquisition, ou pour un bien
+  # concerné le premier jour de la rédaction issue du I.
+  interne date_lecture contenu date
+  interne amortissement contenu Cgi_39_a.AmortissementDégressif
+  résultat début_période contenu date
+  résultat fin_période contenu date
+  résultat bien_concerné contenu booléen
+  # Le 1 de l'article 39 A : le coefficient majoré pour un bien concerné,
+  # celui de la rédaction en vigueur à la date d'acquisition sinon.
+  résultat coefficient_prévu contenu booléen
+  résultat coefficient contenu décimal
+  résultat taux_dégressif contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2009-01-01|
+  conséquence égal à Loi2008144329_2009_01_01
+```
+
+### Version à compter du 2009-01-01 | LEGIARTI000020042283
+
+I. - A modifié les dispositions suivantes :
+
+- CODE GENERAL DES IMPOTS, CGI.
+
+Art. 39 A
+
+II. ― Le I s'applique aux biens acquis ou fabriqués entre le 4 décembre 2008
+et le 31 décembre 2009.
+
+```catala
+champ d'application BiensConcernés:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # II : « entre le 4 décembre 2008 et le 31 décembre 2009 ».
+  définition début_période égal à |2008-12-04|
+  définition fin_période égal à |2009-12-31|
+  définition bien_concerné égal à
+    non (texte sous forme AucunTexte)
+    et date_acquisition >= début_période
+    et date_acquisition <= fin_période
+
+  # I : le 1 de l'article 39 A dans sa rédaction issue du I (en vigueur à
+  # compter du 4 décembre 2008) pour un bien concerné, y compris acquis le 31
+  # décembre 2009, jour où LEGI tient déjà la rédaction suivante ; sinon dans
+  # sa rédaction en vigueur à la date d'acquisition.
+  définition date_lecture égal à
+    si bien_concerné alors début_période sinon date_acquisition
+  définition amortissement égal à résultat de Cgi_39_a.AmortissementDégressif avec {
+    -- date_appréciation: date_lecture
+    -- durée_normale: durée_normale
+  }
+  définition coefficient_prévu égal à amortissement.coefficient_prévu
+  définition coefficient égal à amortissement.coefficient
+  définition taux_dégressif égal à amortissement.taux_dégressif
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVeillePériode:
+  résultat r contenu BiensConcernés
+
+champ d'application TestVeillePériode:
+  # Acquis le 3 décembre 2008 : coefficient de droit commun.
+  définition r égal à résultat de BiensConcernés avec {
+    -- date_appréciation: |2009-12-31|
+    -- date_acquisition: |2008-12-03|
+    -- durée_normale: 5,0
+  }
+  assertion non r.bien_concerné
+  assertion r.coefficient = 1,75
+
+#[test]
+déclaration champ d'application TestPremierJour:
+  résultat r contenu BiensConcernés
+
+champ d'application TestPremierJour:
+  # Acquis le 4 décembre 2008, amorti sur trois ans : 1,25 + 0,5.
+  définition r égal à résultat de BiensConcernés avec {
+    -- date_appréciation: |2009-12-31|
+    -- date_acquisition: |2008-12-04|
+    -- durée_normale: 3,0
+  }
+  assertion r.bien_concerné
+  assertion r.coefficient = 1,75
+
+#[test]
+déclaration champ d'application TestDernierJour:
+  résultat r contenu BiensConcernés
+
+champ d'application TestDernierJour:
+  # Acquis le 31 décembre 2009, dix ans : 2,25 + 0,5.
+  définition r égal à résultat de BiensConcernés avec {
+    -- date_appréciation: |2026-12-31|
+    -- date_acquisition: |2009-12-31|
+    -- durée_normale: 10,0
+  }
+  assertion r.bien_concerné
+  assertion r.coefficient = 2,75
+  assertion r.taux_dégressif = 0,275
+
+#[test]
+déclaration champ d'application TestAprèsPériode:
+  résultat r contenu BiensConcernés
+
+champ d'application TestAprèsPériode:
+  définition r égal à résultat de BiensConcernés avec {
+    -- date_appréciation: |2026-12-31|
+    -- date_acquisition: |2010-01-01|
+    -- durée_normale: 10,0
+  }
+  assertion non r.bien_concerné
+  assertion r.coefficient = 2,25
+
+#[test]
+déclaration champ d'application TestLuAvantLaLoi:
+  résultat r contenu BiensConcernés
+
+champ d'application TestLuAvantLaLoi:
+  # Lue le 31 décembre 2008, avant l'entrée en vigueur de la loi.
+  définition r égal à résultat de BiensConcernés avec {
+    -- date_appréciation: |2008-12-31|
+    -- date_acquisition: |2008-12-10|
+    -- durée_normale: 5,0
+  }
+  assertion non r.bien_concerné
+```

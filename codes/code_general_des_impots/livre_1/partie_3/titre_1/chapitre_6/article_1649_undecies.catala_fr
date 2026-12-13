@@ -1,0 +1,151 @@
+> Module Cgi_1649_undecies
+
+## Code général des impôts, article 1649 undecies
+
+_Livre premier : Assiette et liquidation de l'impôt ; Troisième partie : Dispositions communes aux première et deuxième parties ; Titre premier : Assiette et contrôle de l'impôt ; Chapitre VI : Règles d'arrondissement des bases d'imposition_
+
+**Arrondi des bases d'imposition à l'euro.** Le champ ArrondiDeLaBase
+arrondit une base d'imposition, de toute nature, à l'euro le plus proche, la
+fraction de 0,50 € comptant pour un euro. Une seule rédaction depuis le 31
+mars 2002 ; avant, pas de règle (les bases étaient en francs).
+
+Lectures retenues. Un montant négatif (un déficit, une moins-value) s'arrondit
+comme sa valeur absolue : −2,50 € donne −3 €, ce que fait l'opérateur
+`arrondi de` de Catala sur l'argent, et ce que la notice de la liasse n°
+2050 (« Les arrondis fiscaux », formulaire F2050_2026_arrondis) applique aux
+montants des tableaux, qui reprend le texte de cet article. L'article dit
+l'arrondi d'une base ; qu'un montant d'une déclaration soit une base, et que
+les totaux additionnent les montants arrondis, ce sont les notices qui le
+disent. L'arrondi des cotisations d'impôts directs est celui de l'article
+1657 (module Cgi_1657), celui de la liquidation des sommes à recevoir celui
+de l'article 1724.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1649undecies_2002_03_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ArrondiDeLaBase:
+  entrée date_appréciation contenu date
+  entrée montant contenu argent
+  interne texte contenu Texte
+  résultat règle_prévue contenu booléen
+  # Le montant arrondi, en euros entiers ; le montant tel quel sans règle.
+  résultat montant_arrondi contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à Cgi1649undecies_2002_03_31
+```
+
+### Version à compter du 2002-03-31 | LEGIARTI000006306979
+
+Les bases des impositions de toute nature sont arrondies à l'euro le plus
+proche. La fraction d'euro égale à 0,50 est comptée pour 1.
+
+```catala
+champ d'application ArrondiDeLaBase:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition règle_prévue égal à non (texte sous forme AucunTexte)
+  définition montant_arrondi égal à
+    si règle_prévue alors arrondi de montant sinon montant
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2002-03-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMoinsDeCinquanteCentimes:
+  résultat r contenu ArrondiDeLaBase
+
+champ d'application TestMoinsDeCinquanteCentimes:
+  définition r égal à résultat de ArrondiDeLaBase avec {
+    -- date_appréciation: |2026-12-31|
+    -- montant: 1 234,49 €
+  }
+  assertion r.montant_arrondi = 1 234 €
+
+#[test]
+déclaration champ d'application TestCinquanteCentimes:
+  résultat r contenu ArrondiDeLaBase
+
+champ d'application TestCinquanteCentimes:
+  # « La fraction d'euro égale à 0,50 est comptée pour 1 ».
+  définition r égal à résultat de ArrondiDeLaBase avec {
+    -- date_appréciation: |2002-03-31|
+    -- montant: 1 234,50 €
+  }
+  assertion r.montant_arrondi = 1 235 €
+
+#[test]
+déclaration champ d'application TestNégatif:
+  résultat r contenu ArrondiDeLaBase
+
+champ d'application TestNégatif:
+  définition r égal à résultat de ArrondiDeLaBase avec {
+    -- date_appréciation: |2026-12-31|
+    -- montant: -2,50 €
+  }
+  assertion r.montant_arrondi = -3 €
+
+#[test]
+déclaration champ d'application TestNégatifSousLaMoitié:
+  résultat r contenu ArrondiDeLaBase
+
+champ d'application TestNégatifSousLaMoitié:
+  définition r égal à résultat de ArrondiDeLaBase avec {
+    -- date_appréciation: |2026-12-31|
+    -- montant: -2,49 €
+  }
+  assertion r.montant_arrondi = -2 €
+
+#[test]
+déclaration champ d'application TestSansRègle:
+  résultat r contenu ArrondiDeLaBase
+
+champ d'application TestSansRègle:
+  définition r égal à résultat de ArrondiDeLaBase avec {
+    -- date_appréciation: |2002-03-30|
+    -- montant: 1 234,50 €
+  }
+  assertion non r.règle_prévue
+  assertion r.montant_arrondi = 1 234,50 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu ArrondiDeLaBase
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de ArrondiDeLaBase avec {
+    -- date_appréciation: |2026-12-31|
+    -- montant: 85 899 345,92 €
+  }
+  assertion r.montant_arrondi = 85 899 346 €
+```

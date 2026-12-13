@@ -11,6 +11,10 @@ groupe fiscal ou pour une filiale européenne qui remplirait les conditions
 du groupe), son montant et ce qui se retranche du bénéfice net. À compter de
 la version du 31 décembre 2023, le taux de 1 % entre sociétés du groupe
 suppose que les deux en soient membres depuis plus d'un exercice (I, 1°).
+Versions tenues depuis le 1er janvier 2011 : avant celle du 1er janvier
+2016, le taux est toujours de 5 % (entre sociétés du groupe, l'article 223 B
+retranchait alors la quote-part du résultat d'ensemble, module Cgi_223_b).
+Avant le 1er janvier 2011, pas de règle.
 
 Lectures retenues. Le texte ne dit pas comment arrondir : la quote-part est
 arrondie au centime le plus proche. Les conditions du 2° (et du 3° des
@@ -22,6 +26,9 @@ l'appelant apprécie. Hors de ce champ : l'éligibilité des produits (article
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Cgi216_2011_01_01
+  -- Cgi216_2014_12_30
+  -- Cgi216_2016_01_01
   -- Cgi216_2019_01_01
   -- Cgi216_2020_07_25
   -- Cgi216_2023_12_31
@@ -58,8 +65,23 @@ champ d'application TexteApplicable:
   étiquette avant_kledg
   définition texte égal à AucunTexte
 
-  étiquette version_1
+  étiquette version_01
   exception avant_kledg
+  définition texte sous condition date_appréciation >= |2011-01-01|
+  conséquence égal à Cgi216_2011_01_01
+
+  étiquette version_02
+  exception version_01
+  définition texte sous condition date_appréciation >= |2014-12-30|
+  conséquence égal à Cgi216_2014_12_30
+
+  étiquette version_03
+  exception version_02
+  définition texte sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à Cgi216_2016_01_01
+
+  étiquette version_1
+  exception version_03
   définition texte sous condition date_appréciation >= |2019-01-01|
   conséquence égal à Cgi216_2019_01_01
 
@@ -73,6 +95,76 @@ champ d'application TexteApplicable:
   définition texte sous condition date_appréciation >= |2023-12-31|
   conséquence égal à Cgi216_2023_12_31
 ```
+
+### Version du 2011-01-01 au 2014-12-30 | LEGIARTI000023378028
+
+I. Les produits nets des participations, ouvrant droit à l'application du
+régime des sociétés mères et visées à l'article 145, touchés au cours d'un
+exercice par une société mère, peuvent être retranchés du bénéfice net total
+de celle-ci, défalcation faite d'une quote-part de frais et charges.
+
+La quote-part de frais et charges visée au premier alinéa est fixée
+uniformément à 5 % du produit total des participations, crédit d'impôt
+compris.
+
+II. (Abrogé à compter de la détermination des résultats des exercices ouverts
+à compter du 1er janvier 1993).
+
+III. (Périmé).
+
+### Version du 2014-12-30 au 2016-01-01 | LEGIARTI000030062246
+
+I. Les produits nets des participations, ouvrant droit à l'application du
+régime des sociétés mères et visées à l'article 145, touchés au cours d'un
+exercice par une société mère, peuvent être retranchés du bénéfice net total
+de celle-ci, défalcation faite d'une quote-part de frais et charges.
+
+La quote-part de frais et charges visée au premier alinéa est fixée
+uniformément à 5 % du produit total des participations, crédit d'impôt
+compris.
+
+Dans le cas mentionné au dernier alinéa du 1 de l'article 145, les deux
+premiers alinéas du présent I s'appliquent à la part de bénéfice du
+constituant déterminée dans les conditions prévues à l'article 238 quater F
+correspondant aux produits nets des titres de participation ouvrant droit à
+l'application du régime des sociétés mères précité.
+
+II. (Abrogé à compter de la détermination des résultats des exercices ouverts
+à compter du 1er janvier 1993).
+
+III. (Périmé).
+
+### Version du 2016-01-01 au 2019-01-01 | LEGIARTI000031816191
+
+I. Les produits nets des participations, ouvrant droit à l'application du
+régime des sociétés mères et visées à l'article 145, touchés au cours d'un
+exercice par une société mère, peuvent être retranchés du bénéfice net total
+de celle-ci, défalcation faite d'une quote-part de frais et charges.
+
+La quote-part de frais et charges visée au premier alinéa est fixée
+uniformément à 5 % du produit total des participations, crédit d'impôt
+compris. Ce taux est fixé à 1 % de ce même produit, crédit d'impôt compris,
+perçu par une société membre d'un groupe mentionné aux articles 223 A ou 223 A
+bis à raison d'une participation dans une autre société membre de ce groupe,
+ou par une société membre d'un groupe à raison d'une participation dans une
+société soumise à un impôt équivalent à l'impôt sur les sociétés dans un Etat
+membre de l'Union européenne ou dans un autre Etat partie à l'accord sur
+l'Espace économique européen ayant conclu avec la France une convention
+d'assistance administrative en vue de lutter contre la fraude et l'évasion
+fiscales qui, si elle était établie en France, remplirait les conditions pour
+être membre de ce groupe, en application des articles 223 A ou 223 A bis,
+autres que celle d'être soumise à l'impôt sur les sociétés en France.
+
+Dans le cas mentionné au dernier alinéa du 1 de l'article 145, les deux
+premiers alinéas du présent I s'appliquent à la part de bénéfice du
+constituant déterminée dans les conditions prévues à l'article 238 quater F
+correspondant aux produits nets des titres de participation ouvrant droit à
+l'application du régime des sociétés mères précité.
+
+II. (Abrogé à compter de la détermination des résultats des exercices ouverts
+à compter du 1er janvier 1993).
+
+III. (Périmé).
 
 ### Version du 2019-01-01 au 2020-07-25 | LEGIARTI000037987536
 
@@ -217,11 +309,18 @@ champ d'application QuotePartFraisEtCharges:
   définition taux_réduit_applicable égal à
     (sociétés_du_même_groupe et membres_depuis_plus_d_un_exercice)
     ou filiale_européenne_éligible
-  # I, 1° des versions de 2019 et de 2020 : aucune condition de durée.
+  # I, deuxième alinéa de la version de 2016, et I, 1° des versions de 2019
+  # et de 2020 : aucune condition de durée.
   exception taux_réduit
   définition taux_réduit_applicable sous condition
-    texte sous forme Cgi216_2019_01_01 ou texte sous forme Cgi216_2020_07_25
+    texte sous forme Cgi216_2016_01_01
+    ou texte sous forme Cgi216_2019_01_01 ou texte sous forme Cgi216_2020_07_25
   conséquence égal à sociétés_du_même_groupe ou filiale_européenne_éligible
+  # Versions de 2011 et de 2014 : « fixée uniformément à 5 % ».
+  exception taux_réduit
+  définition taux_réduit_applicable sous condition
+    texte sous forme Cgi216_2011_01_01 ou texte sous forme Cgi216_2014_12_30
+  conséquence égal à faux
 
   # I, deuxième alinéa.
   définition taux égal à si taux_réduit_applicable alors 1 % sinon 5 %
@@ -241,7 +340,7 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2018-12-31| }).texte
+      { -- date_appréciation: |2010-12-31| }).texte
   assertion texte sous forme AucunTexte
 ```
 
@@ -323,4 +422,52 @@ champ d'application TestFilialeEuropéenne:
   }
   assertion r.quote_part = 858 993,46 €
   assertion r.produits_retranchés = 85 040 352,46 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestGroupe2015:
+  résultat r contenu QuotePartFraisEtCharges
+
+champ d'application TestGroupe2015:
+  # Avant 2016, 5 % même entre sociétés du groupe.
+  définition r égal à résultat de QuotePartFraisEtCharges avec {
+    -- date_appréciation: |2015-12-31|
+    -- produits_des_participations: 100 000 €
+    -- sociétés_du_même_groupe: vrai
+    -- membres_depuis_plus_d_un_exercice: vrai
+    -- filiale_européenne_éligible: vrai
+  }
+  assertion r.taux = 5 %
+  assertion r.quote_part = 5 000 €
+
+#[test]
+déclaration champ d'application TestGroupe2016:
+  résultat r contenu QuotePartFraisEtCharges
+
+champ d'application TestGroupe2016:
+  # Version du 1er janvier 2016 : 1 %, sans condition de durée.
+  définition r égal à résultat de QuotePartFraisEtCharges avec {
+    -- date_appréciation: |2016-01-01|
+    -- produits_des_participations: 100 000 €
+    -- sociétés_du_même_groupe: vrai
+    -- membres_depuis_plus_d_un_exercice: faux
+    -- filiale_européenne_éligible: faux
+  }
+  assertion r.taux = 1 %
+
+#[test]
+déclaration champ d'application TestVersion2014:
+  résultat r contenu QuotePartFraisEtCharges
+
+champ d'application TestVersion2014:
+  # 2^33 centimes à 5 % : 4 294 967,30 €.
+  définition r égal à résultat de QuotePartFraisEtCharges avec {
+    -- date_appréciation: |2014-12-30|
+    -- produits_des_participations: 85 899 345,92 €
+    -- sociétés_du_même_groupe: faux
+    -- membres_depuis_plus_d_un_exercice: faux
+    -- filiale_européenne_éligible: faux
+  }
+  assertion r.quote_part = 4 294 967,30 €
 ```

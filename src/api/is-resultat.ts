@@ -18,6 +18,11 @@ import * as A238Bis from '../generated/Cgi_238_bis.js'
 import * as A239BisAA from '../generated/Cgi_239_bis_aa.js'
 import * as A244QuaterW from '../generated/Cgi_244_quater_w.js'
 import * as A1668D from '../generated/Cgi_1668_d.js'
+import * as A223B from '../generated/Cgi_223_b.js'
+import * as A366L from '../generated/Cgian3_366_l.js'
+import * as A1649Undecies from '../generated/Cgi_1649_undecies.js'
+import * as Loi2008_29 from '../generated/Loi_2008_1443_29.js'
+import * as Loi2026_7 from '../generated/Loi_2026_103_7.js'
 
 type Version<T extends { tag: string }> = Exclude<T['tag'], 'AucunTexte'>
 
@@ -233,6 +238,8 @@ export interface GoodwillAmortisationInput {
 export interface GoodwillAmortisation {
   /** The version of the article holds the temporary rule. */
   ruleExists: boolean
+  /** First day of the acquisition window (1 January 2022). */
+  windowStart: string
   /** Last day of the acquisition window. */
   windowEnd: string
   deductible: boolean
@@ -247,7 +254,7 @@ export function goodwillAmortisation(input: GoodwillAmortisationInput): Dated<Go
       dateAcquisitionIn: day(input.acquiredOn),
       acquisAupresEntrepriseLieeIn: input.acquiredFromRelatedCompany,
     })
-    return { ruleExists: r.reglePrevue, windowEnd: iso(r.finPeriodeAcquisition), deductible: r.deductible }
+    return { ruleExists: r.reglePrevue, windowStart: iso(r.debutPeriodeAcquisition), windowEnd: iso(r.finPeriodeAcquisition), deductible: r.deductible }
   })
 }
 
@@ -423,17 +430,47 @@ export interface DecliningBalance {
   coefficient: number
   straightLineRate: number
   decliningRate: number
+  /** Acquired from 2008-12-04 to 2009-12-31: coefficients raised by 0,5 (loi n° 2008-1443, art. 29). */
+  raisedCoefficient: boolean
 }
 
-const A39A_SOURCES = versions<Version<A39A.Texte>>('CGI, art. 39 A, 1', { Cgi39a2018_12_31: '000037987291' })
+const A39A_IDS: Record<Version<A39A.Texte>, string> = {
+  Cgi39a2006_12_31: '000006302891',
+  Cgi39a2008_12_04: '000020051614',
+  Cgi39a2009_12_31: '000039094794',
+  Cgi39a2018_12_31: '000037987291',
+}
+const LOI_2008_1443_29 = art('Loi n° 2008-1443 du 30 décembre 2008, art. 29, II', 'LEGIARTI000020042283')
 
-/** Coefficient (1,25, 1,75 or 2,25) and rate of declining-balance depreciation for a normal duration of use in years. */
-export function decliningBalance(input: { asOf: string; usefulLifeYears: number }): Dated<DecliningBalance> {
+/**
+ * Coefficient (1,25, 1,75 or 2,25; 1,75, 2,25 or 2,75 for an asset acquired from 2008-12-04 to 2009-12-31) and
+ * rate of declining-balance depreciation for a normal duration of use in years. `asOf`: the day the asset was
+ * acquired or made, whose text gives the coefficient for the whole plan (versions held from 2006-12-31).
+ * `readOn`: the day the rule is read (a closing day), by default `asOf`; loi n° 2008-1443, art. 29, in force
+ * from 2009-01-01, raises the coefficients of the assets acquired up to 2009-12-31 included.
+ */
+export function decliningBalance(input: { asOf: string; usefulLifeYears: number; readOn?: string }): Dated<DecliningBalance> {
   const asOf = day(input.asOf)
   if (!Number.isFinite(input.usefulLifeYears) || input.usefulLifeYears <= 0) throw new RangeError(`usefulLifeYears must be positive, got ${input.usefulLifeYears}`)
-  return rule(input.asOf, A39A.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A39A_SOURCES, () => {
-    const r = A39A.amortissementDegressif({ dateAppreciationIn: asOf, dureeNormaleIn: R.Decimal.of(String(input.usefulLifeYears)) })
-    return { coefficientExists: r.coefficientPrevu, coefficient: num(r.coefficient), straightLineRate: num(r.tauxLineaire), decliningRate: num(r.tauxDegressif) }
+  if (A39A.texteApplicable({ dateAppreciationIn: asOf }).texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const loi = Loi2008_29.biensConcernes({
+    dateAppreciationIn: day(input.readOn ?? input.asOf),
+    dateAcquisitionIn: asOf,
+    dureeNormaleIn: R.Decimal.of(String(input.usefulLifeYears)),
+  })
+  // The text of art. 39 A read: that of the acquisition day, or the raised one for an asset the loi covers
+  const readAt = loi.bienConcerne ? loi.debutPeriode : asOf
+  const tag = A39A.texteApplicable({ dateAppreciationIn: readAt }).texte.tag
+  const sources = (v: Version<A39A.Texte>): LawSource[] => [art('CGI, art. 39 A, 1', `LEGIARTI${A39A_IDS[v]}`), ...(loi.bienConcerne || v === 'Cgi39a2008_12_04' ? [LOI_2008_1443_29] : [])]
+  return rule(input.asOf, tag, sources, () => {
+    const r = A39A.amortissementDegressif({ dateAppreciationIn: readAt, dureeNormaleIn: R.Decimal.of(String(input.usefulLifeYears)) })
+    return {
+      coefficientExists: loi.coefficientPrevu,
+      coefficient: num(loi.coefficient),
+      straightLineRate: num(r.tauxLineaire),
+      decliningRate: num(loi.tauxDegressif),
+      raisedCoefficient: loi.bienConcerne || tag === 'Cgi39a2008_12_04',
+    }
   })
 }
 
@@ -612,6 +649,9 @@ export interface DividendCostShare {
 }
 
 const A216_SOURCES = versions<Version<A216.Texte>>('CGI, art. 216, I', {
+  Cgi216_2011_01_01: '000023378028',
+  Cgi216_2014_12_30: '000030062246',
+  Cgi216_2016_01_01: '000031816191',
   Cgi216_2019_01_01: '000037987536',
   Cgi216_2020_07_25: '000042159298',
   Cgi216_2023_12_31: '000048831340',
@@ -765,12 +805,16 @@ export interface GroupHoldingInput {
 export interface GroupHolding {
   setAsideSecurities: number
   holdingRate: number
+  /** The threshold of art. 223 A, I: 0.95 (95 % at least of the capital), also for a rate held indirectly. */
+  thresholdRate: number
   /** 95 % at least. */
   thresholdMet: boolean
   optionExercices: number
 }
 
 const A223A_SOURCES = versions<Version<A223A.Texte>>('CGI, art. 223 A', {
+  Cgi223a2014_01_01: '000021781788',
+  Cgi223a2014_12_30: '000030061911',
   Cgi223a2015_08_08: '000031011058',
   Cgi223a2021_01_01: '000042340402',
   Cgi223a2023_12_31: '000048834056',
@@ -788,9 +832,60 @@ export function groupHolding(input: GroupHoldingInput): Dated<GroupHolding> {
     return {
       setAsideSecurities: num(r.titresEcartes),
       holdingRate: num(r.tauxDeDetention),
+      thresholdRate: num(r.seuil),
       thresholdMet: r.seuilAtteint,
       optionExercices: Number(r.dureeOptionEnExercices),
     }
+  })
+}
+
+// Produits de participation entre sociétés du groupe (CGI art. 223 B)
+
+export interface GroupDividendDeductionInput {
+  /** Closing day of the exercice of the group. */
+  asOf: string
+  /** Dividends a company of the group received from another company of the group. */
+  dividendsCents: number
+  /** The dividends give right to the parent-subsidiary regime (art. 145). */
+  parentSubsidiaryRegime: boolean
+  /** The paying company has been a member of the group for more than one exercice (or is treated so, art. 223 B, second paragraph). */
+  payerMemberForMoreThanOneExercice: boolean
+}
+
+export interface GroupDividendDeduction {
+  /** Share of the dividends outside the parent-subsidiary regime taken off the group result: 1 (to 2018), 0.99 (from 2019), or 0. */
+  deductedRate: number
+  /** Versions of 2014: the quote-part of art. 216 (5 %) taken off the group result. */
+  costShareDeductedCents: number
+  /** Taken off the result of the group (résultat d'ensemble). */
+  deductedCents: number
+}
+
+const A223B_SOURCES = versions<Version<A223B.Texte>>('CGI, art. 223 B, deuxième alinéa', {
+  Cgi223b2014_01_01: '000028434366',
+  Cgi223b2014_12_30: '000030061899',
+  Cgi223b2016_01_01: '000031816168',
+  Cgi223b2019_01_01: '000037987511',
+  Cgi223b2019_05_24: '000038613451',
+  Cgi223b2023_12_31: '000048831317',
+})
+
+/**
+ * What the dividends between companies of a tax group take off the group result: 99 % of those outside the
+ * parent-subsidiary regime (all of them until 2018), nothing for those under it from 2016 (art. 216 sets the
+ * quote-part at 1 %, dividendCostShare), the 5 % quote-part before 2016. Nothing when the payer has not been a
+ * member for more than one exercice.
+ */
+export function groupDividendDeduction(input: GroupDividendDeductionInput): Dated<GroupDividendDeduction> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A223B.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A223B_SOURCES, () => {
+    const r = A223B.produitsDeParticipationDuGroupe({
+      dateAppreciationIn: asOf,
+      produitsIn: positive(input.dividendsCents, 'dividendsCents'),
+      regimeDesSocietesMeresIn: input.parentSubsidiaryRegime,
+      versanteMembreDepuisPlusDUnExerciceIn: input.payerMemberForMoreThanOneExercice,
+    })
+    return { deductedRate: num(r.tauxRetranche), costShareDeductedCents: cents(r.quotePartRetranchee), deductedCents: cents(r.montantRetranche) }
   })
 }
 
@@ -812,6 +907,10 @@ export interface NonProfessionalAssetsTaxInput {
 }
 
 export interface NonProfessionalAssetsTax {
+  /** First closing day of the exercices the tax is due for (loi n° 2026-103, art. 7, II: 2026-12-31). */
+  firstClosing: string
+  /** The exercice closes on or after firstClosing. */
+  exerciceConcerned: boolean
   /** Assets of 5 000 000 € or more. */
   assetsConditionMet: boolean
   holdingConditionMet: boolean
@@ -822,7 +921,10 @@ export interface NonProfessionalAssetsTax {
   taxCents: number
 }
 
-const A235_TER_C_SOURCES = versions<Version<A235TerC.Texte>>('CGI, art. 235 ter C', { Cgi235terc2026_02_21: '000053542687' })
+const A235_TER_C_SOURCES = (v: Version<A235TerC.Texte>): LawSource[] => [
+  ...versions<Version<A235TerC.Texte>>('CGI, art. 235 ter C', { Cgi235terc2026_02_21: '000053542687' })(v),
+  art('Loi n° 2026-103 du 19 février 2026, art. 7, II', 'LEGIARTI000053511615'),
+]
 
 /** The three conditions of the tax on non-professional assets of holding companies, and the tax at 20 %. */
 export function nonProfessionalAssetsTax(input: NonProfessionalAssetsTaxInput): Dated<NonProfessionalAssetsTax> {
@@ -837,7 +939,10 @@ export function nonProfessionalAssetsTax(input: NonProfessionalAssetsTaxInput): 
       produitsExploitationEtFinanciersIn: positive(input.operatingAndFinancialIncomeCents, 'operatingAndFinancialIncomeCents'),
       assietteIn: positive(input.baseCents, 'baseCents'),
     })
+    const loi = Loi2026_7.exercicesConcernes({ dateAppreciationIn: asOf })
     return {
+      firstClosing: iso(loi.premiereCloture),
+      exerciceConcerned: r.exerciceConcerne,
       assetsConditionMet: r.conditionActifs,
       holdingConditionMet: r.conditionDetention,
       passiveIncomeConditionMet: r.conditionRevenusPassifs,
@@ -1020,5 +1125,68 @@ export function socialContributionInstalments(input: SocialContributionInstalmen
       instalments: Number(r.nombreDeVersements),
       mayStopPaying: r.dispenseDeNouveauxVersements,
     }
+  })
+}
+
+// Versements anticipés de la contribution sociale (CGI ann. III art. 366 L)
+
+export interface SocialContributionAdvancePaymentInput {
+  /** Due day of the versement. */
+  asOf: string
+  /** IS at the rates of art. 219, I, of the latest exercice closed on the due day. */
+  referenceTaxCents: number
+  /** Length of that exercice in months (12 by default): the tax is brought to twelve months. */
+  referenceMonths?: number
+  /** Allowance of art. 235 ter ZC, I (763 000 €). */
+  allowanceCents: number
+}
+
+export interface SocialContributionAdvancePayment {
+  referenceTaxTwelveMonthsCents: number
+  baseCents: number
+  /** 3,3 % of the base (art. 1668 D, I). */
+  contributionCents: number
+  /** The contribution does not exceed 3 000 €: no versement. */
+  exempt: boolean
+  /** 0,825 % of the base; 0 when exempt. */
+  instalmentCents: number
+}
+
+const A366L_SOURCES = versions<Version<A366L.Texte>>('CGI, ann. III, art. 366 L', { Cgian3366l2005_01_01: '000006299617' })
+
+/** One versement anticipé of the contribution sociale (0,825 %), and its dispense when the contribution on the reference IS is 3 000 € or less. */
+export function socialContributionAdvancePayment(input: SocialContributionAdvancePaymentInput): Dated<SocialContributionAdvancePayment> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A366L.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A366L_SOURCES, () => {
+    const r = A366L.versementAnticipe({
+      dateAppreciationIn: asOf,
+      impotDeReferenceIn: positive(input.referenceTaxCents, 'referenceTaxCents'),
+      dureeExerciceEnMoisIn: count(input.referenceMonths ?? 12, 'referenceMonths'),
+      abattementIn: positive(input.allowanceCents, 'allowanceCents'),
+    })
+    return {
+      referenceTaxTwelveMonthsCents: cents(r.impotDouzeMois),
+      baseCents: cents(r.base),
+      contributionCents: cents(r.contributionDeReference),
+      exempt: r.dispense,
+      instalmentCents: cents(r.versement),
+    }
+  })
+}
+
+// Arrondi des bases d'imposition (CGI art. 1649 undecies)
+
+const A1649_UNDECIES_SOURCES = versions<Version<A1649Undecies.Texte>>('CGI, art. 1649 undecies', { Cgi1649undecies2002_03_31: '000006306979' })
+
+/**
+ * A tax base of any kind rounded to the nearest euro, 0,50 € counting for one; a negative amount rounds like its
+ * absolute value (-2,50 € gives -3 €). `roundedCents` is a whole number of euros, in cents.
+ */
+export function taxBaseRounding(input: { asOf: string; amountCents: number }): Dated<{ roundedCents: number; euros: number }> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A1649Undecies.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A1649_UNDECIES_SOURCES, () => {
+    const r = A1649Undecies.arrondiDeLaBase({ dateAppreciationIn: asOf, montantIn: money(input.amountCents, 'amountCents') })
+    const rounded = cents(r.montantArrondi)
+    return { roundedCents: rounded, euros: rounded / 100 }
   })
 }

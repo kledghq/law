@@ -24,7 +24,14 @@
  *   of 2021 and 2024);
  * - socialContribution: contribution sociale of 3,3 % on the IS (CGI art.
  *   235 ter ZC);
- * - carryBack: carry-back of a deficit (CGI art. 220 quinquies);
+ * - carryBack, carryBackClaimUse, carryBackClaimRefund: carry-back of a
+ *   deficit, use of the claim against the IS and its refund (CGI art. 220
+ *   quinquies, versions from 2013-06-07);
+ * - groupDividendDeduction: dividends within a tax group (CGI art. 223 B,
+ *   versions from 2014);
+ * - socialContributionAdvancePayment: versements anticipés of the
+ *   contribution sociale and their dispense (CGI ann. III art. 366 L);
+ * - taxBaseRounding: tax bases rounded to the euro (CGI art. 1649 undecies);
  * - corporateTaxInstalment, lastInstalmentMinimum, instalmentExemption:
  *   acomptes of the IS (CGI art. 1668, ann. III art. 359);
  * - corporateTaxReturnDue: due date of the IS return (CGI art. 223, 1);

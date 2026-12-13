@@ -1,0 +1,43 @@
+# II. ― AUTRES MESURES
+
+[LOI n° 2008-1443 du 30 décembre 2008 de finances rectificative pour 2008](../../../README.md) › [SECONDE PARTIE MOYENS DES POLITIQUES PUBLIQUES ET DISPOSITIONS SPECIALES](../../README.md) › [TITRE III : DISPOSITIONS PERMANENTES](../README.md)
+
+35 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article 115](article_115.md)
+- [Article 116](article_116.md)
+- [Article 117](article_117.md)
+- [Article 118](article_118.md)
+- [Article 119](article_119.md)
+- [Article 120](article_120.md)
+- [Article 121](article_121.md)
+- [Article 122](article_122.md)
+- [Article 123](article_123.md)
+- [Article 124](article_124.md)
+- [Article 125](article_125.md)
+- [Article 126](article_126.md)
+- [Article 127](article_127.md)
+- [Article 128](article_128.md)
+- [Article 129](article_129.md)
+- [Article 130](article_130.md)
+- [Article 131](article_131.md)
+- [Article 132](article_132.md)
+- [Article 133](article_133.md)
+- [Article 134](article_134.md)
+- [Article 135](article_135.md)
+- [Article 136](article_136.md)
+- [Article 137](article_137.md)
+- [Article 138](article_138.md)
+- [Article 139](article_139.md)
+- [Article 140](article_140.md)
+- [Article 141](article_141.md)
+- [Article 142](article_142.md)
+- [Article 143](article_143.md)
+- [Article 144](article_144.md)
+- [Article 145](article_145.md)
+- [Article 146](article_146.md)
+- [Article 147](article_147.md)
+- [Article 148](article_148.md)
+- [Article 149](article_149.md)

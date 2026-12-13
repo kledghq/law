@@ -15,15 +15,56 @@ réductions d'impôt. Le reste du déficit demeure reportable en avant (art.
 totale, de fusion ou opération assimilée, ou de jugement de liquidation
 judiciaire (II).
 
-La date d'appréciation est la date de clôture de l'exercice déficitaire. Les
-rédactions tenues ne diffèrent, pour ce calcul, que par la liste des
-régimes d'exonération du premier alinéa : la part exclue est une entrée. Le
-montant de la créance (l'excédent d'impôt, quatrième alinéa) dépend du taux
-appliqué au bénéfice de l'exercice précédent et n'est pas écrit ici.
+**Utilisation et remboursement de la créance (I, cinquième et sixième
+alinéas).** Le champ UtilisationDeLaCréance dit si la créance peut payer
+l'impôt sur les sociétés d'un exercice (clos au cours des cinq années
+suivant celle de la clôture de l'exercice de l'option) et pour quel montant ;
+le champ RemboursementDeLaCréance donne le terme de ces cinq années (le 31
+décembre de la cinquième), la fraction non utilisée et son remboursement une
+fois le terme passé, ou dès l'ouverture d'une procédure de sauvegarde, de
+redressement ou de liquidation judiciaires (et de conciliation à compter de
+la version du 1er janvier 2021).
+
+La date d'appréciation est la date de clôture de l'exercice déficitaire, au
+titre duquel l'option est exercée. Rédactions tenues depuis le 7 juin 2013 :
+elles ne diffèrent, pour ces calculs, que par la liste des régimes
+d'exonération du premier alinéa (la part exclue est une entrée), par les
+« réductions d'impôts » ajoutées aux crédits d'impôt le 1er janvier 2022 et
+par la conciliation, ajoutée aux procédures du sixième alinéa le 1er janvier
+2021. Avant le 7 juin 2013, pas de règle. Le montant de la créance
+(l'excédent d'impôt, quatrième alinéa) dépend du taux appliqué au bénéfice
+de l'exercice précédent et n'est pas écrit ici (formulaire 2039-SD).
+
+Lectures retenues. « Dans la limite de la fraction non distribuée de ce
+bénéfice et à l'exclusion du bénéfice [...] qui a donné lieu à un impôt payé
+au moyen de crédits » : l'exclusion se lit dans la fraction non distribuée,
+sans retirer deux fois le bénéfice distribué dont l'impôt a été payé par des
+crédits. Le bénéfice dont l'impôt a été payé par des crédits ou réductions
+n'est retiré qu'à proportion de la part non distribuée du bénéfice imposé
+(bénéfice déclaré moins le bénéfice exonéré ou taxé au taux du f), comme le
+font la doctrine (BOI-IS-DEF-20-10, § 180) et le formulaire 2039-SD (ligne 7) ;
+le reste exclu (bénéfice exonéré, taxé au taux du f, ou ayant ouvert droit au
+crédit d'impôt des articles 220 quater et 220 quater A) est retiré en entier.
+La part retirée est arrondie au centime le plus proche.
+Les « cinq années suivant celle de la clôture » sont les cinq années civiles
+qui suivent l'année de la clôture de l'exercice de l'option : la créance paie
+l'impôt des exercices clos du 1er janvier de la première au 31 décembre de
+la cinquième, et elle est remboursée « au terme » de ces années, soit à
+compter du lendemain du 31 décembre de la cinquième. L'intérêt du
+remboursement anticipé (sixième alinéa) n'est pas calculé : le texte ne dit
+pas comment compter la durée, et le taux de l'intérêt légal est publié chaque
+semestre. Restent à l'appréciation : l'option elle-même et ses délais, la
+cession de la créance et son transfert en cas de fusion (II).
 
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Cgi220quinquies_2013_06_07
+  -- Cgi220quinquies_2014_05_30
+  -- Cgi220quinquies_2017_12_30
+  -- Cgi220quinquies_2018_12_31
+  -- Cgi220quinquies_2021_01_01
+  -- Cgi220quinquies_2022_01_01
   -- Cgi220quinquies_2023_01_01
   -- Cgi220quinquies_2024_07_01
   -- Cgi220quinquies_2025_06_19
@@ -45,15 +86,65 @@ déclaration champ d'application ReportEnArrière:
   entrée bénéfice_précédent contenu argent
   # Part de ce bénéfice distribuée.
   entrée bénéfice_distribué contenu argent
-  # Part exonérée, taxée au taux du f du I de l'article 219, ou dont l'impôt a été payé par des crédits ou réductions.
+  # Part exonérée, taxée au taux du f du I de l'article 219, ou ayant ouvert
+  # droit au crédit d'impôt des articles 220 quater et 220 quater A : retirée
+  # en entier.
   entrée bénéfice_exclu contenu argent
+  # Bénéfice dont l'impôt a été payé au moyen de crédits (ou de réductions,
+  # à compter du 1er janvier 2022) d'impôts, distribué ou non : retiré à
+  # proportion de la part non distribuée.
+  entrée bénéfice_impôt_payé_par_crédits contenu argent
   # Exercice de cession, cessation, fusion ou liquidation judiciaire (II).
   entrée option_exclue contenu booléen
   interne texte contenu Texte
   interne positif contenu argent dépend de montant contenu argent
+  interne bénéfice_imposé contenu argent
+  # Part non distribuée du bénéfice dont l'impôt a été payé par des crédits.
+  résultat bénéfice_crédits_exclu contenu argent
   résultat limite contenu argent
   résultat déficit_reporté_en_arrière contenu argent
   résultat déficit_reportable_en_avant contenu argent
+
+déclaration champ d'application UtilisationDeLaCréance:
+  # Date de clôture de l'exercice au titre duquel l'option a été exercée.
+  entrée date_appréciation contenu date
+  # Créance non encore utilisée ni remboursée.
+  entrée créance_disponible contenu argent
+  # Date de clôture de l'exercice dont l'impôt est payé.
+  entrée date_clôture_exercice contenu date
+  # Impôt sur les sociétés dû au titre de cet exercice.
+  entrée impôt_dû contenu argent
+  interne texte contenu Texte
+  interne positif contenu argent dépend de montant contenu argent
+  résultat première_clôture contenu date
+  résultat dernière_clôture contenu date
+  résultat utilisable contenu booléen
+  résultat créance_utilisée contenu argent
+  résultat créance_restante contenu argent
+
+déclaration champ d'application RemboursementDeLaCréance:
+  # Date de clôture de l'exercice au titre duquel l'option a été exercée.
+  entrée date_appréciation contenu date
+  entrée créance contenu argent
+  # Créance utilisée pour le paiement de l'impôt sur les sociétés des
+  # exercices clos au cours des cinq années.
+  entrée créance_utilisée contenu argent
+  # Jour où le remboursement est demandé ou examiné.
+  entrée date_demande contenu date
+  # Une procédure du sixième alinéa est ouverte à la date de la demande
+  # (décision ou jugement d'ouverture intervenu).
+  entrée procédure_ouverte contenu booléen
+  # La procédure ouverte est une conciliation.
+  entrée procédure_de_conciliation contenu booléen
+  interne texte contenu Texte
+  interne positif contenu argent dépend de montant contenu argent
+  résultat date_terme contenu date
+  résultat créance_non_utilisée contenu argent
+  résultat remboursable_au_terme contenu booléen
+  résultat remboursement_anticipé_possible contenu booléen
+  # Montant remboursable à la date de la demande (avant l'intérêt du
+  # remboursement anticipé).
+  résultat montant_remboursable contenu argent
 ```
 
 ### Texte applicable
@@ -63,8 +154,38 @@ champ d'application TexteApplicable:
   étiquette avant_kledg
   définition texte égal à AucunTexte
 
-  étiquette version_1
+  étiquette version_01
   exception avant_kledg
+  définition texte sous condition date_appréciation >= |2013-06-07|
+  conséquence égal à Cgi220quinquies_2013_06_07
+
+  étiquette version_02
+  exception version_01
+  définition texte sous condition date_appréciation >= |2014-05-30|
+  conséquence égal à Cgi220quinquies_2014_05_30
+
+  étiquette version_03
+  exception version_02
+  définition texte sous condition date_appréciation >= |2017-12-30|
+  conséquence égal à Cgi220quinquies_2017_12_30
+
+  étiquette version_04
+  exception version_03
+  définition texte sous condition date_appréciation >= |2018-12-31|
+  conséquence égal à Cgi220quinquies_2018_12_31
+
+  étiquette version_05
+  exception version_04
+  définition texte sous condition date_appréciation >= |2021-01-01|
+  conséquence égal à Cgi220quinquies_2021_01_01
+
+  étiquette version_06
+  exception version_05
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi220quinquies_2022_01_01
+
+  étiquette version_1
+  exception version_06
   définition texte sous condition date_appréciation >= |2023-01-01|
   conséquence égal à Cgi220quinquies_2023_01_01
 
@@ -88,6 +209,447 @@ champ d'application TexteApplicable:
   définition texte sous condition date_appréciation >= |2026-02-21|
   conséquence égal à Cgi220quinquies_2026_02_21
 ```
+
+### Version du 2013-06-07 au 2014-05-30 | LEGIARTI000027518068
+
+I. Par dérogation aux dispositions du troisième alinéa du I de l'article 209,
+le déficit constaté au titre d'un exercice ouvert à compter du 1er janvier
+1984 par une entreprise soumise à l'impôt sur les sociétés peut, sur option,
+être considéré comme une charge déductible du bénéfice de l'exercice
+précédent, dans la limite de la fraction non distribuée de ce bénéfice et à
+l'exclusion du bénéfice exonéré en application des articles 44 sexies, 44
+sexies A, 44 septies, 44 octies, 44 octies A,
+
+44 undecies, 44 terdecies, 44 quaterdecies, 44 quindecies et 207 à 208 sexies
+ou qui a bénéficié des dispositions du premier alinéa du f du I de l'article
+219 ou qui a ouvert droit au crédit d'impôt prévu aux articles 220 quater et
+220 quater A ou qui a donné lieu à un impôt payé au moyen de crédits d'impôts.
+
+Le déficit imputé dans les conditions prévues au premier alinéa cesse d'être
+reportable sur les résultats des exercices suivant celui au titre duquel il a
+été constaté.
+
+L'option mentionnée au premier alinéa n'est admise qu'à la condition qu'elle
+porte sur le déficit constaté au titre de l'exercice, dans la limite du
+montant le plus faible entre le bénéfice déclaré au titre de l'exercice
+précédent et un montant de 1 000 000 €.
+
+L'excédent d'impôt sur les sociétés résultant de l'application du premier
+alinéa fait naître au profit de l'entreprise une créance non imposable d'égal
+montant.
+
+La créance est remboursée au terme des cinq années suivant celle de la clôture
+de l'exercice au titre duquel l'option visée au premier alinéa a été exercée.
+Toutefois, l'entreprise peut utiliser la créance pour le paiement de l'impôt
+sur les sociétés dû au titre des exercices clos au cours de ces cinq années.
+Dans ce cas, la créance n'est remboursée qu'à hauteur de la fraction qui n'a
+pas été utilisée dans ces conditions.
+
+Par exception aux dispositions du cinquième alinéa, les entreprises ayant fait
+l'objet d'une procédure de sauvegarde, d'un redressement ou d'une liquidation
+judiciaires peuvent demander le remboursement de leur créance non utilisée à
+compter de la date du jugement qui a ouvert ces procédures. Ce remboursement
+est effectué sous déduction d'un intérêt appliqué à la créance restant à
+imputer. Cet intérêt, dont le taux est celui de l'intérêt légal applicable le
+mois suivant la demande de l'entreprise, est calculé à compter du premier jour
+du mois suivant cette demande jusqu'au terme des cinq années suivant celle de
+la clôture de l'exercice au titre duquel l'option a été exercée.
+
+La créance est inaliénable et incessible, sauf dans les conditions prévues par
+les articles L. 313-23 à L. 313-35 du code monétaire et financier, ou dans des
+conditions fixées par décret.
+
+II. L'option visée au I est exercée au titre de l'exercice au cours duquel le
+déficit est constaté et dans les mêmes délais que ceux prévus pour le dépôt de
+la déclaration de résultats de cet exercice. Elle ne peut pas être exercée au
+titre d'un exercice au cours duquel intervient une cession ou une cessation
+totale d'entreprise, une fusion de sociétés ou une opération assimilée, ou un
+jugement prononçant la liquidation judiciaire de la société.
+
+En cas de fusion, de scission ou d'opération assimilée intervenant au cours
+des cinq années suivant celle de la clôture de l'exercice au titre duquel
+l'option visée au I a été exercée, la créance de la société absorbée, scindée
+ou apporteuse peut être transférée à la ou les sociétés bénéficiaires des
+apports. Le transfert de la créance est effectué pour sa valeur nominale.
+
+En cas de scission ou d'apport partiel d'actif, la créance est transmise au
+prorata du montant de l'actif net réel apporté à la ou aux sociétés
+bénéficiaires des apports apprécié à la date d'effet de l'opération.
+
+(Alinéa disjoint).
+
+III. (Abrogé).
+
+IV. Un décret fixe les conditions d'application du présent article, notamment
+les obligations déclaratives des entreprises.
+
+### Version du 2014-05-30 au 2017-12-30 | LEGIARTI000029041994
+
+I. Par dérogation aux dispositions du troisième alinéa du I de l'article 209,
+le déficit constaté au titre d'un exercice ouvert à compter du 1er janvier
+1984 par une entreprise soumise à l'impôt sur les sociétés peut, sur option,
+être considéré comme une charge déductible du bénéfice de l'exercice
+précédent, dans la limite de la fraction non distribuée de ce bénéfice et à
+l'exclusion du bénéfice exonéré en application des articles 44 sexies, 44
+sexies A, 44 septies, 44 octies, 44 octies A,
+
+44 terdecies, 44 quaterdecies, 44 quindecies et 207 à 208 sexies ou qui a
+bénéficié des dispositions du premier alinéa du f du I de l'article 219 ou qui
+a ouvert droit au crédit d'impôt prévu aux articles 220 quater et 220 quater A
+ou qui a donné lieu à un impôt payé au moyen de crédits d'impôts.
+
+Le déficit imputé dans les conditions prévues au premier alinéa cesse d'être
+reportable sur les résultats des exercices suivant celui au titre duquel il a
+été constaté.
+
+L'option mentionnée au premier alinéa n'est admise qu'à la condition qu'elle
+porte sur le déficit constaté au titre de l'exercice, dans la limite du
+montant le plus faible entre le bénéfice déclaré au titre de l'exercice
+précédent et un montant de 1 000 000 €.
+
+L'excédent d'impôt sur les sociétés résultant de l'application du premier
+alinéa fait naître au profit de l'entreprise une créance non imposable d'égal
+montant.
+
+La créance est remboursée au terme des cinq années suivant celle de la clôture
+de l'exercice au titre duquel l'option visée au premier alinéa a été exercée.
+Toutefois, l'entreprise peut utiliser la créance pour le paiement de l'impôt
+sur les sociétés dû au titre des exercices clos au cours de ces cinq années.
+Dans ce cas, la créance n'est remboursée qu'à hauteur de la fraction qui n'a
+pas été utilisée dans ces conditions.
+
+Par exception aux dispositions du cinquième alinéa, les entreprises ayant fait
+l'objet d'une procédure de sauvegarde, d'un redressement ou d'une liquidation
+judiciaires peuvent demander le remboursement de leur créance non utilisée à
+compter de la date du jugement qui a ouvert ces procédures. Ce remboursement
+est effectué sous déduction d'un intérêt appliqué à la créance restant à
+imputer. Cet intérêt, dont le taux est celui de l'intérêt légal applicable le
+mois suivant la demande de l'entreprise, est calculé à compter du premier jour
+du mois suivant cette demande jusqu'au terme des cinq années suivant celle de
+la clôture de l'exercice au titre duquel l'option a été exercée.
+
+La créance est inaliénable et incessible, sauf dans les conditions prévues par
+les articles L. 313-23 à L. 313-35 du code monétaire et financier, ou dans des
+conditions fixées par décret.
+
+II. L'option visée au I est exercée au titre de l'exercice au cours duquel le
+déficit est constaté et dans les mêmes délais que ceux prévus pour le dépôt de
+la déclaration de résultats de cet exercice. Elle ne peut pas être exercée au
+titre d'un exercice au cours duquel intervient une cession ou une cessation
+totale d'entreprise, une fusion de sociétés ou une opération assimilée, ou un
+jugement prononçant la liquidation judiciaire de la société.
+
+En cas de fusion, de scission ou d'opération assimilée intervenant au cours
+des cinq années suivant celle de la clôture de l'exercice au titre duquel
+l'option visée au I a été exercée, la créance de la société absorbée, scindée
+ou apporteuse peut être transférée à la ou les sociétés bénéficiaires des
+apports. Le transfert de la créance est effectué pour sa valeur nominale.
+
+En cas de scission ou d'apport partiel d'actif, la créance est transmise au
+prorata du montant de l'actif net réel apporté à la ou aux sociétés
+bénéficiaires des apports apprécié à la date d'effet de l'opération.
+
+(Alinéa disjoint).
+
+III. (Abrogé).
+
+IV. Un décret fixe les conditions d'application du présent article, notamment
+les obligations déclaratives des entreprises.
+
+### Version du 2017-12-30 au 2018-12-31 | LEGIARTI000036364039
+
+I. Par dérogation aux dispositions du troisième alinéa du I de l'article 209,
+le déficit constaté au titre d'un exercice ouvert à compter du 1er janvier
+1984 par une entreprise soumise à l'impôt sur les sociétés peut, sur option,
+être considéré comme une charge déductible du bénéfice de l'exercice
+précédent, dans la limite de la fraction non distribuée de ce bénéfice et à
+l'exclusion du bénéfice exonéré en application des articles 44 sexies, 44
+sexies A, 44 septies, 44 octies, 44 octies A,
+
+44 terdecies, 44 quaterdecies, 44 quindecies, 44 sexdecies et 207 à 208 sexies
+ou qui a bénéficié des dispositions du premier alinéa du f du I de l'article
+219 ou qui a ouvert droit au crédit d'impôt prévu aux articles 220 quater et
+220 quater A ou qui a donné lieu à un impôt payé au moyen de crédits d'impôts.
+
+Le déficit imputé dans les conditions prévues au premier alinéa cesse d'être
+reportable sur les résultats des exercices suivant celui au titre duquel il a
+été constaté.
+
+L'option mentionnée au premier alinéa n'est admise qu'à la condition qu'elle
+porte sur le déficit constaté au titre de l'exercice, dans la limite du
+montant le plus faible entre le bénéfice déclaré au titre de l'exercice
+précédent et un montant de 1 000 000 €.
+
+L'excédent d'impôt sur les sociétés résultant de l'application du premier
+alinéa fait naître au profit de l'entreprise une créance non imposable d'égal
+montant.
+
+La créance est remboursée au terme des cinq années suivant celle de la clôture
+de l'exercice au titre duquel l'option visée au premier alinéa a été exercée.
+Toutefois, l'entreprise peut utiliser la créance pour le paiement de l'impôt
+sur les sociétés dû au titre des exercices clos au cours de ces cinq années.
+Dans ce cas, la créance n'est remboursée qu'à hauteur de la fraction qui n'a
+pas été utilisée dans ces conditions.
+
+Par exception aux dispositions du cinquième alinéa, les entreprises ayant fait
+l'objet d'une procédure de sauvegarde, d'un redressement ou d'une liquidation
+judiciaires peuvent demander le remboursement de leur créance non utilisée à
+compter de la date du jugement qui a ouvert ces procédures. Ce remboursement
+est effectué sous déduction d'un intérêt appliqué à la créance restant à
+imputer. Cet intérêt, dont le taux est celui de l'intérêt légal applicable le
+mois suivant la demande de l'entreprise, est calculé à compter du premier jour
+du mois suivant cette demande jusqu'au terme des cinq années suivant celle de
+la clôture de l'exercice au titre duquel l'option a été exercée.
+
+La créance est inaliénable et incessible, sauf dans les conditions prévues par
+les articles L. 313-23 à L. 313-35 du code monétaire et financier, ou dans des
+conditions fixées par décret.
+
+II. L'option visée au I est exercée au titre de l'exercice au cours duquel le
+déficit est constaté et dans les mêmes délais que ceux prévus pour le dépôt de
+la déclaration de résultats de cet exercice. Elle ne peut pas être exercée au
+titre d'un exercice au cours duquel intervient une cession ou une cessation
+totale d'entreprise, une fusion de sociétés ou une opération assimilée, ou un
+jugement prononçant la liquidation judiciaire de la société.
+
+En cas de fusion, de scission ou d'opération assimilée intervenant au cours
+des cinq années suivant celle de la clôture de l'exercice au titre duquel
+l'option visée au I a été exercée, la créance de la société absorbée, scindée
+ou apporteuse peut être transférée à la ou les sociétés bénéficiaires des
+apports. Le transfert de la créance est effectué pour sa valeur nominale.
+
+En cas de scission ou d'apport partiel d'actif, la créance est transmise au
+prorata du montant de l'actif net réel apporté à la ou aux sociétés
+bénéficiaires des apports apprécié à la date d'effet de l'opération.
+
+(Alinéa disjoint).
+
+III. (Abrogé).
+
+IV. Un décret fixe les conditions d'application du présent article, notamment
+les obligations déclaratives des entreprises.
+
+### Version du 2018-12-31 au 2021-01-01 | LEGIARTI000037991326
+
+I. Par dérogation aux dispositions du troisième alinéa du I de l'article 209,
+le déficit constaté au titre d'un exercice ouvert à compter du 1er janvier
+1984 par une entreprise soumise à l'impôt sur les sociétés peut, sur option,
+être considéré comme une charge déductible du bénéfice de l'exercice
+précédent, dans la limite de la fraction non distribuée de ce bénéfice et à
+l'exclusion du bénéfice exonéré en application des articles 44 sexies, 44
+sexies A, 44 septies, 44 octies, 44 octies A,
+
+44 terdecies, 44 quaterdecies, 44 quindecies, 44 sexdecies, 44 septdecies et
+207 à 208 sexies ou qui a bénéficié des dispositions du premier alinéa du f du
+I de l'article 219 ou qui a ouvert droit au crédit d'impôt prévu aux articles
+220 quater et 220 quater A ou qui a donné lieu à un impôt payé au moyen de
+crédits d'impôts.
+
+Le déficit imputé dans les conditions prévues au premier alinéa cesse d'être
+reportable sur les résultats des exercices suivant celui au titre duquel il a
+été constaté.
+
+L'option mentionnée au premier alinéa n'est admise qu'à la condition qu'elle
+porte sur le déficit constaté au titre de l'exercice, dans la limite du
+montant le plus faible entre le bénéfice déclaré au titre de l'exercice
+précédent et un montant de 1 000 000 €.
+
+L'excédent d'impôt sur les sociétés résultant de l'application du premier
+alinéa fait naître au profit de l'entreprise une créance non imposable d'égal
+montant.
+
+La créance est remboursée au terme des cinq années suivant celle de la clôture
+de l'exercice au titre duquel l'option visée au premier alinéa a été exercée.
+Toutefois, l'entreprise peut utiliser la créance pour le paiement de l'impôt
+sur les sociétés dû au titre des exercices clos au cours de ces cinq années.
+Dans ce cas, la créance n'est remboursée qu'à hauteur de la fraction qui n'a
+pas été utilisée dans ces conditions.
+
+Par exception aux dispositions du cinquième alinéa, les entreprises ayant fait
+l'objet d'une procédure de sauvegarde, d'un redressement ou d'une liquidation
+judiciaires peuvent demander le remboursement de leur créance non utilisée à
+compter de la date du jugement qui a ouvert ces procédures. Ce remboursement
+est effectué sous déduction d'un intérêt appliqué à la créance restant à
+imputer. Cet intérêt, dont le taux est celui de l'intérêt légal applicable le
+mois suivant la demande de l'entreprise, est calculé à compter du premier jour
+du mois suivant cette demande jusqu'au terme des cinq années suivant celle de
+la clôture de l'exercice au titre duquel l'option a été exercée.
+
+La créance est inaliénable et incessible, sauf dans les conditions prévues par
+les articles L. 313-23 à L. 313-35 du code monétaire et financier, ou dans des
+conditions fixées par décret.
+
+II. L'option visée au I est exercée au titre de l'exercice au cours duquel le
+déficit est constaté et dans les mêmes délais que ceux prévus pour le dépôt de
+la déclaration de résultats de cet exercice. Elle ne peut pas être exercée au
+titre d'un exercice au cours duquel intervient une cession ou une cessation
+totale d'entreprise, une fusion de sociétés ou une opération assimilée, ou un
+jugement prononçant la liquidation judiciaire de la société.
+
+En cas de fusion, de scission ou d'opération assimilée intervenant au cours
+des cinq années suivant celle de la clôture de l'exercice au titre duquel
+l'option visée au I a été exercée, la créance de la société absorbée, scindée
+ou apporteuse peut être transférée à la ou les sociétés bénéficiaires des
+apports. Le transfert de la créance est effectué pour sa valeur nominale.
+
+En cas de scission ou d'apport partiel d'actif, la créance est transmise au
+prorata du montant de l'actif net réel apporté à la ou aux sociétés
+bénéficiaires des apports apprécié à la date d'effet de l'opération.
+
+(Alinéa disjoint).
+
+III. (Abrogé).
+
+IV. Un décret fixe les conditions d'application du présent article, notamment
+les obligations déclaratives des entreprises.
+
+### Version du 2021-01-01 au 2022-01-01 | LEGIARTI000042908656
+
+I. Par dérogation aux dispositions du troisième alinéa du I de l'article 209,
+le déficit constaté au titre d'un exercice ouvert à compter du 1er janvier
+1984 par une entreprise soumise à l'impôt sur les sociétés peut, sur option,
+être considéré comme une charge déductible du bénéfice de l'exercice
+précédent, dans la limite de la fraction non distribuée de ce bénéfice et à
+l'exclusion du bénéfice exonéré en application des articles 44 sexies, 44
+sexies A, 44 septies, 44 octies, 44 octies A,
+
+44 terdecies, 44 quaterdecies, 44 quindecies, 44 sexdecies, 44 septdecies et
+207 à 208 sexies ou qui a bénéficié des dispositions du premier alinéa du f du
+I de l'article 219 ou qui a ouvert droit au crédit d'impôt prévu aux articles
+220 quater et 220 quater A ou qui a donné lieu à un impôt payé au moyen de
+crédits d'impôts.
+
+Le déficit imputé dans les conditions prévues au premier alinéa cesse d'être
+reportable sur les résultats des exercices suivant celui au titre duquel il a
+été constaté.
+
+L'option mentionnée au premier alinéa n'est admise qu'à la condition qu'elle
+porte sur le déficit constaté au titre de l'exercice, dans la limite du
+montant le plus faible entre le bénéfice déclaré au titre de l'exercice
+précédent et un montant de 1 000 000 €.
+
+L'excédent d'impôt sur les sociétés résultant de l'application du premier
+alinéa fait naître au profit de l'entreprise une créance non imposable d'égal
+montant.
+
+La créance est remboursée au terme des cinq années suivant celle de la clôture
+de l'exercice au titre duquel l'option visée au premier alinéa a été exercée.
+Toutefois, l'entreprise peut utiliser la créance pour le paiement de l'impôt
+sur les sociétés dû au titre des exercices clos au cours de ces cinq années.
+Dans ce cas, la créance n'est remboursée qu'à hauteur de la fraction qui n'a
+pas été utilisée dans ces conditions.
+
+Par exception aux dispositions du cinquième alinéa, les entreprises ayant fait
+l'objet d'une procédure de conciliation ou de sauvegarde, d'un redressement ou
+d'une liquidation judiciaires peuvent demander le remboursement de leur
+créance non utilisée à compter de la date de la décision ou du jugement qui a
+ouvert ces procédures. Ce remboursement est effectué sous déduction d'un
+intérêt appliqué à la créance restant à imputer. Cet intérêt, dont le taux est
+celui de l'intérêt légal applicable le mois suivant la demande de
+l'entreprise, est calculé à compter du premier jour du mois suivant cette
+demande jusqu'au terme des cinq années suivant celle de la clôture de
+l'exercice au titre duquel l'option a été exercée.
+
+La créance est inaliénable et incessible, sauf dans les conditions prévues par
+les articles L. 313-23 à L. 313-35 du code monétaire et financier, ou dans des
+conditions fixées par décret.
+
+II. L'option visée au I est exercée au titre de l'exercice au cours duquel le
+déficit est constaté et dans les mêmes délais que ceux prévus pour le dépôt de
+la déclaration de résultats de cet exercice. Elle ne peut pas être exercée au
+titre d'un exercice au cours duquel intervient une cession ou une cessation
+totale d'entreprise, une fusion de sociétés ou une opération assimilée, ou un
+jugement prononçant la liquidation judiciaire de la société.
+
+En cas de fusion, de scission ou d'opération assimilée intervenant au cours
+des cinq années suivant celle de la clôture de l'exercice au titre duquel
+l'option visée au I a été exercée, la créance de la société absorbée, scindée
+ou apporteuse peut être transférée à la ou les sociétés bénéficiaires des
+apports. Le transfert de la créance est effectué pour sa valeur nominale.
+
+En cas de scission ou d'apport partiel d'actif, la créance est transmise au
+prorata du montant de l'actif net réel apporté à la ou aux sociétés
+bénéficiaires des apports apprécié à la date d'effet de l'opération.
+
+(Alinéa disjoint).
+
+III. (Abrogé).
+
+IV. Un décret fixe les conditions d'application du présent article, notamment
+les obligations déclaratives des entreprises.
+
+### Version du 2022-01-01 au 2023-01-01 | LEGIARTI000044988676
+
+I. Par dérogation aux dispositions du troisième alinéa du I de l'article 209,
+le déficit constaté au titre d'un exercice ouvert à compter du 1er janvier
+1984 par une entreprise soumise à l'impôt sur les sociétés peut, sur option,
+être considéré comme une charge déductible du bénéfice de l'exercice
+précédent, dans la limite de la fraction non distribuée de ce bénéfice et à
+l'exclusion du bénéfice exonéré en application des articles 44 sexies, 44
+sexies A, 44 octies A, 44 terdecies, 44 quaterdecies, 44 quindecies, 44
+sexdecies, 44 septdecies et 207 à 208 sexies ou qui a bénéficié des
+dispositions du premier alinéa du f du I de l'article 219 ou qui a ouvert
+droit au crédit d'impôt prévu aux articles 220 quater et 220 quater A ou qui a
+donné lieu à un impôt payé au moyen de crédits ou de réductions d'impôts.
+
+Le déficit imputé dans les conditions prévues au premier alinéa cesse d'être
+reportable sur les résultats des exercices suivant celui au titre duquel il a
+été constaté.
+
+L'option mentionnée au premier alinéa n'est admise qu'à la condition qu'elle
+porte sur le déficit constaté au titre de l'exercice, dans la limite du
+montant le plus faible entre le bénéfice déclaré au titre de l'exercice
+précédent et un montant de 1 000 000 €.
+
+L'excédent d'impôt sur les sociétés résultant de l'application du premier
+alinéa fait naître au profit de l'entreprise une créance non imposable d'égal
+montant.
+
+La créance est remboursée au terme des cinq années suivant celle de la clôture
+de l'exercice au titre duquel l'option visée au premier alinéa a été exercée.
+Toutefois, l'entreprise peut utiliser la créance pour le paiement de l'impôt
+sur les sociétés dû au titre des exercices clos au cours de ces cinq années.
+Dans ce cas, la créance n'est remboursée qu'à hauteur de la fraction qui n'a
+pas été utilisée dans ces conditions.
+
+Par exception aux dispositions du cinquième alinéa, les entreprises ayant fait
+l'objet d'une procédure de conciliation ou de sauvegarde, d'un redressement ou
+d'une liquidation judiciaires peuvent demander le remboursement de leur
+créance non utilisée à compter de la date de la décision ou du jugement qui a
+ouvert ces procédures. Ce remboursement est effectué sous déduction d'un
+intérêt appliqué à la créance restant à imputer. Cet intérêt, dont le taux est
+celui de l'intérêt légal applicable le mois suivant la demande de
+l'entreprise, est calculé à compter du premier jour du mois suivant cette
+demande jusqu'au terme des cinq années suivant celle de la clôture de
+l'exercice au titre duquel l'option a été exercée.
+
+La créance est inaliénable et incessible, sauf dans les conditions prévues par
+les articles L. 313-23 à L. 313-35 du code monétaire et financier, ou dans des
+conditions fixées par décret.
+
+II. L'option visée au I est exercée au titre de l'exercice au cours duquel le
+déficit est constaté et dans les mêmes délais que ceux prévus pour le dépôt de
+la déclaration de résultats de cet exercice. Elle ne peut pas être exercée au
+titre d'un exercice au cours duquel intervient une cession ou une cessation
+totale d'entreprise, une fusion de sociétés ou une opération assimilée, ou un
+jugement prononçant la liquidation judiciaire de la société.
+
+En cas de fusion, de scission ou d'opération assimilée intervenant au cours
+des cinq années suivant celle de la clôture de l'exercice au titre duquel
+l'option visée au I a été exercée, la créance de la société absorbée, scindée
+ou apporteuse peut être transférée à la ou les sociétés bénéficiaires des
+apports. Le transfert de la créance est effectué pour sa valeur nominale.
+
+En cas de scission ou d'apport partiel d'actif, la créance est transmise au
+prorata du montant de l'actif net réel apporté à la ou aux sociétés
+bénéficiaires des apports apprécié à la date d'effet de l'opération.
+
+(Alinéa disjoint).
+
+III. (Abrogé).
+
+IV. Un décret fixe les conditions d'application du présent article, notamment
+les obligations déclaratives des entreprises.
 
 ### Version du 2023-01-01 au 2024-07-01 | LEGIARTI000046860020
 
@@ -467,6 +1029,18 @@ champ d'application ReportEnArrière:
       { -- date_appréciation: date_appréciation }).texte
   définition positif de montant égal à si montant > 0 € alors montant sinon 0 €
 
+  # Le bénéfice imposé : déclaré, hors bénéfice exonéré ou exclu.
+  définition bénéfice_imposé égal à
+    positif de (positif de bénéfice_précédent - positif de bénéfice_exclu)
+  # « à l'exclusion du bénéfice [...] qui a donné lieu à un impôt payé au
+  # moyen de crédits [...] », dans la fraction non distribuée : à proportion
+  # du bénéfice imposé non distribué.
+  définition bénéfice_crédits_exclu égal à
+    si bénéfice_imposé = 0 € alors 0 €
+    sinon
+      positif de bénéfice_impôt_payé_par_crédits
+      * ((positif de (bénéfice_imposé - positif de bénéfice_distribué)) / bénéfice_imposé)
+
   # « dans la limite du montant le plus faible entre le bénéfice déclaré au
   # titre de l'exercice précédent et un montant de 1 000 000 € » ; « dans la
   # limite de la fraction non distribuée de ce bénéfice et à l'exclusion du
@@ -479,7 +1053,8 @@ champ d'application ReportEnArrière:
        sinon
          (soit déclaré égal à positif de bénéfice_précédent dans
           soit non_distribué égal à
-            positif de (déclaré - positif de bénéfice_distribué - positif de bénéfice_exclu) dans
+            positif de (déclaré - positif de bénéfice_distribué
+              - positif de bénéfice_exclu - bénéfice_crédits_exclu) dans
           soit plafond égal à si déclaré < 1 000 000 € alors déclaré sinon 1 000 000 € dans
           si non_distribué < plafond alors non_distribué sinon plafond))
 
@@ -495,6 +1070,75 @@ champ d'application ReportEnArrière:
     positif de déficit - déficit_reporté_en_arrière
 ```
 
+### Créance
+
+Commune aux rédactions tenues (cinquième et sixième alinéas du I).
+
+```catala
+champ d'application UtilisationDeLaCréance:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition positif de montant égal à si montant > 0 € alors montant sinon 0 €
+
+  # « des exercices clos au cours de ces cinq années », les cinq années
+  # « suivant celle de la clôture de l'exercice au titre duquel l'option
+  # [...] a été exercée ».
+  définition première_clôture égal à
+    (Date.premier_jour_de_l_année de date_appréciation) + 1 an
+  définition dernière_clôture égal à
+    Date.dernier_jour_de_l_année de
+      ((Date.premier_jour_de_l_année de date_appréciation) + 5 an)
+  définition utilisable égal à
+    non (texte sous forme AucunTexte)
+    et date_clôture_exercice >= première_clôture
+    et date_clôture_exercice <= dernière_clôture
+  # « l'entreprise peut utiliser la créance pour le paiement de l'impôt sur
+  # les sociétés dû »
+  définition créance_utilisée égal à
+    si non utilisable alors 0 €
+    sinon si positif de impôt_dû < positif de créance_disponible
+    alors positif de impôt_dû
+    sinon positif de créance_disponible
+  définition créance_restante égal à
+    positif de créance_disponible - créance_utilisée
+
+champ d'application RemboursementDeLaCréance:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition positif de montant égal à si montant > 0 € alors montant sinon 0 €
+
+  # « au terme des cinq années suivant celle de la clôture de l'exercice »
+  définition date_terme égal à
+    Date.dernier_jour_de_l_année de
+      ((Date.premier_jour_de_l_année de date_appréciation) + 5 an)
+  # « la créance n'est remboursée qu'à hauteur de la fraction qui n'a pas
+  # été utilisée dans ces conditions »
+  définition créance_non_utilisée égal à
+    positif de (positif de créance - positif de créance_utilisée)
+  définition remboursable_au_terme égal à
+    non (texte sous forme AucunTexte) et date_demande > date_terme
+
+  # Sixième alinéa : sauvegarde, redressement ou liquidation judiciaires ;
+  # la conciliation à compter de la version du 1er janvier 2021.
+  étiquette anticipé
+  définition remboursement_anticipé_possible égal à
+    non (texte sous forme AucunTexte) et procédure_ouverte
+  exception anticipé
+  définition remboursement_anticipé_possible sous condition
+    texte sous forme Cgi220quinquies_2013_06_07
+    ou texte sous forme Cgi220quinquies_2014_05_30
+    ou texte sous forme Cgi220quinquies_2017_12_30
+    ou texte sous forme Cgi220quinquies_2018_12_31
+  conséquence égal à procédure_ouverte et non procédure_de_conciliation
+
+  définition montant_remboursable égal à
+    si remboursable_au_terme ou remboursement_anticipé_possible
+    alors créance_non_utilisée
+    sinon 0 €
+```
+
 ### Tests
 
 ```catala
@@ -505,7 +1149,7 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2022-12-31| }).texte
+      { -- date_appréciation: |2013-06-06| }).texte
   assertion texte sous forme AucunTexte
 ```
 
@@ -523,6 +1167,7 @@ champ d'application TestSousLaLimite:
     -- bénéfice_précédent: 500 000 €
     -- bénéfice_distribué: 0 €
     -- bénéfice_exclu: 0 €
+    -- bénéfice_impôt_payé_par_crédits: 0 €
     -- option_exclue: faux
   }
   assertion r.limite = 500 000 €
@@ -542,6 +1187,7 @@ champ d'application TestPlafondDuMillion:
     -- bénéfice_précédent: 3 000 000 €
     -- bénéfice_distribué: 0 €
     -- bénéfice_exclu: 0 €
+    -- bénéfice_impôt_payé_par_crédits: 0 €
     -- option_exclue: faux
   }
   assertion r.limite = 1 000 000 €
@@ -561,6 +1207,7 @@ champ d'application TestFractionDistribuée:
     -- bénéfice_précédent: 800 000 €
     -- bénéfice_distribué: 600 000 €
     -- bénéfice_exclu: 0 €
+    -- bénéfice_impôt_payé_par_crédits: 0 €
     -- option_exclue: faux
   }
   assertion r.limite = 200 000 €
@@ -579,6 +1226,7 @@ champ d'application TestOptionPartielle:
     -- bénéfice_précédent: 800 000 €
     -- bénéfice_distribué: 0 €
     -- bénéfice_exclu: 50 000 €
+    -- bénéfice_impôt_payé_par_crédits: 0 €
     -- option_exclue: faux
   }
   assertion r.limite = 750 000 €
@@ -598,23 +1246,25 @@ champ d'application TestFusion:
     -- bénéfice_précédent: 800 000 €
     -- bénéfice_distribué: 0 €
     -- bénéfice_exclu: 0 €
+    -- bénéfice_impôt_payé_par_crédits: 0 €
     -- option_exclue: vrai
   }
   assertion r.déficit_reporté_en_arrière = 0 €
 
 #[test]
-déclaration champ d'application TestAvant2023:
+déclaration champ d'application TestAvant2013:
   résultat r contenu ReportEnArrière
 
-champ d'application TestAvant2023:
+champ d'application TestAvant2013:
   # Avant les rédactions tenues.
   définition r égal à résultat de ReportEnArrière avec {
-    -- date_appréciation: |2022-12-31|
+    -- date_appréciation: |2013-06-06|
     -- déficit: 500 000 €
     -- montant_option: 500 000 €
     -- bénéfice_précédent: 800 000 €
     -- bénéfice_distribué: 0 €
     -- bénéfice_exclu: 0 €
+    -- bénéfice_impôt_payé_par_crédits: 0 €
     -- option_exclue: faux
   }
   assertion r.déficit_reporté_en_arrière = 0 €
@@ -632,8 +1282,345 @@ champ d'application TestAuDelàDe2Puissance31:
     -- bénéfice_précédent: 85 899 345,92 €
     -- bénéfice_distribué: 0 €
     -- bénéfice_exclu: 0 €
+    -- bénéfice_impôt_payé_par_crédits: 0 €
     -- option_exclue: faux
   }
   assertion r.déficit_reporté_en_arrière = 1 000 000 €
   assertion r.déficit_reportable_en_avant = 84 899 345,92 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersion2014:
+  résultat r contenu ReportEnArrière
+
+champ d'application TestVersion2014:
+  # Rédaction du 30 mai 2014 : même calcul.
+  définition r égal à résultat de ReportEnArrière avec {
+    -- date_appréciation: |2016-12-31|
+    -- déficit: 300 000 €
+    -- montant_option: 300 000 €
+    -- bénéfice_précédent: 2 000 000 €
+    -- bénéfice_distribué: 0 €
+    -- bénéfice_exclu: 0 €
+    -- bénéfice_impôt_payé_par_crédits: 0 €
+    -- option_exclue: faux
+  }
+  assertion r.déficit_reporté_en_arrière = 300 000 €
+
+#[test]
+déclaration champ d'application TestVeille2023:
+  résultat r contenu ReportEnArrière
+
+champ d'application TestVeille2023:
+  # Rédaction du 1er janvier 2022, la veille de celle de 2023.
+  définition r égal à résultat de ReportEnArrière avec {
+    -- date_appréciation: |2022-12-31|
+    -- déficit: 1 500 000 €
+    -- montant_option: 1 500 000 €
+    -- bénéfice_précédent: 3 000 000 €
+    -- bénéfice_distribué: 0 €
+    -- bénéfice_exclu: 0 €
+    -- bénéfice_impôt_payé_par_crédits: 0 €
+    -- option_exclue: faux
+  }
+  assertion r.déficit_reporté_en_arrière = 1 000 000 €
+
+#[test]
+déclaration champ d'application TestCréditsEtDistribution:
+  résultat r contenu ReportEnArrière
+
+champ d'application TestCréditsEtDistribution:
+  # Bénéfice de 200 000 €, 50 000 € distribués, 30 000 € de bénéfice dont
+  # l'impôt a été payé par des crédits : seuls 30 000 x 150 000 / 200 000
+  # = 22 500 € sont retirés (formulaire 2039-SD, ligne 7).
+  définition r égal à résultat de ReportEnArrière avec {
+    -- date_appréciation: |2026-12-31|
+    -- déficit: 500 000 €
+    -- montant_option: 500 000 €
+    -- bénéfice_précédent: 200 000 €
+    -- bénéfice_distribué: 50 000 €
+    -- bénéfice_exclu: 0 €
+    -- bénéfice_impôt_payé_par_crédits: 30 000 €
+    -- option_exclue: faux
+  }
+  assertion r.bénéfice_crédits_exclu = 22 500 €
+  assertion r.limite = 127 500 €
+  assertion r.déficit_reporté_en_arrière = 127 500 €
+  assertion r.déficit_reportable_en_avant = 372 500 €
+
+#[test]
+déclaration champ d'application TestCréditsEtExonéré:
+  résultat r contenu ReportEnArrière
+
+champ d'application TestCréditsEtExonéré:
+  # 250 000 € déclarés dont 50 000 € exonérés : bénéfice imposé 200 000 €.
+  définition r égal à résultat de ReportEnArrière avec {
+    -- date_appréciation: |2026-12-31|
+    -- déficit: 500 000 €
+    -- montant_option: 500 000 €
+    -- bénéfice_précédent: 250 000 €
+    -- bénéfice_distribué: 50 000 €
+    -- bénéfice_exclu: 50 000 €
+    -- bénéfice_impôt_payé_par_crédits: 30 000 €
+    -- option_exclue: faux
+  }
+  assertion r.bénéfice_crédits_exclu = 22 500 €
+  assertion r.limite = 127 500 €
+
+#[test]
+déclaration champ d'application TestCréditsTotalementDistribué:
+  résultat r contenu ReportEnArrière
+
+champ d'application TestCréditsTotalementDistribué:
+  # Tout le bénéfice distribué : rien à imputer, rien retiré deux fois.
+  définition r égal à résultat de ReportEnArrière avec {
+    -- date_appréciation: |2026-12-31|
+    -- déficit: 500 000 €
+    -- montant_option: 500 000 €
+    -- bénéfice_précédent: 200 000 €
+    -- bénéfice_distribué: 200 000 €
+    -- bénéfice_exclu: 0 €
+    -- bénéfice_impôt_payé_par_crédits: 30 000 €
+    -- option_exclue: faux
+  }
+  assertion r.bénéfice_crédits_exclu = 0 €
+  assertion r.limite = 0 €
+
+#[test]
+déclaration champ d'application TestCréditsAuDelàDe2Puissance31:
+  résultat r contenu ReportEnArrière
+
+champ d'application TestCréditsAuDelàDe2Puissance31:
+  # 2^33 centimes de bénéfice, moitié distribuée, 10 M€ payés par crédits :
+  # 5 M€ retirés, limite 1 M€.
+  définition r égal à résultat de ReportEnArrière avec {
+    -- date_appréciation: |2026-12-31|
+    -- déficit: 85 899 345,92 €
+    -- montant_option: 85 899 345,92 €
+    -- bénéfice_précédent: 85 899 345,92 €
+    -- bénéfice_distribué: 42 949 672,96 €
+    -- bénéfice_exclu: 0 €
+    -- bénéfice_impôt_payé_par_crédits: 10 000 000 €
+    -- option_exclue: faux
+  }
+  assertion r.bénéfice_crédits_exclu = 5 000 000 €
+  assertion r.déficit_reporté_en_arrière = 1 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestUtilisationPremièreAnnée:
+  résultat r contenu UtilisationDeLaCréance
+
+champ d'application TestUtilisationPremièreAnnée:
+  # Option au titre de l'exercice clos le 31 décembre 2024 : la créance de
+  # 50 000 € paie les 20 000 € d'impôt de l'exercice clos en 2025.
+  définition r égal à résultat de UtilisationDeLaCréance avec {
+    -- date_appréciation: |2024-12-31|
+    -- créance_disponible: 50 000 €
+    -- date_clôture_exercice: |2025-12-31|
+    -- impôt_dû: 20 000 €
+  }
+  assertion r.première_clôture = |2025-01-01|
+  assertion r.dernière_clôture = |2029-12-31|
+  assertion r.utilisable
+  assertion r.créance_utilisée = 20 000 €
+  assertion r.créance_restante = 30 000 €
+
+#[test]
+déclaration champ d'application TestUtilisationMêmeAnnée:
+  résultat r contenu UtilisationDeLaCréance
+
+champ d'application TestUtilisationMêmeAnnée:
+  # Exercice clos la même année que celui de l'option : hors des cinq années.
+  définition r égal à résultat de UtilisationDeLaCréance avec {
+    -- date_appréciation: |2024-06-30|
+    -- créance_disponible: 50 000 €
+    -- date_clôture_exercice: |2024-12-31|
+    -- impôt_dû: 20 000 €
+  }
+  assertion non r.utilisable
+  assertion r.créance_utilisée = 0 €
+  assertion r.créance_restante = 50 000 €
+
+#[test]
+déclaration champ d'application TestUtilisationDernierJour:
+  résultat r contenu UtilisationDeLaCréance
+
+champ d'application TestUtilisationDernierJour:
+  # Exercice clos le 31 décembre de la cinquième année : l'impôt dépasse la
+  # créance, toute la créance est utilisée.
+  définition r égal à résultat de UtilisationDeLaCréance avec {
+    -- date_appréciation: |2024-06-30|
+    -- créance_disponible: 50 000 €
+    -- date_clôture_exercice: |2029-12-31|
+    -- impôt_dû: 80 000 €
+  }
+  assertion r.utilisable
+  assertion r.créance_utilisée = 50 000 €
+  assertion r.créance_restante = 0 €
+
+#[test]
+déclaration champ d'application TestUtilisationTropTard:
+  résultat r contenu UtilisationDeLaCréance
+
+champ d'application TestUtilisationTropTard:
+  définition r égal à résultat de UtilisationDeLaCréance avec {
+    -- date_appréciation: |2024-06-30|
+    -- créance_disponible: 50 000 €
+    -- date_clôture_exercice: |2030-03-31|
+    -- impôt_dû: 80 000 €
+  }
+  assertion non r.utilisable
+
+#[test]
+déclaration champ d'application TestUtilisationAvant:
+  résultat r contenu UtilisationDeLaCréance
+
+champ d'application TestUtilisationAvant:
+  # Avant les rédactions tenues : pas de règle.
+  définition r égal à résultat de UtilisationDeLaCréance avec {
+    -- date_appréciation: |2013-06-06|
+    -- créance_disponible: 50 000 €
+    -- date_clôture_exercice: |2014-12-31|
+    -- impôt_dû: 80 000 €
+  }
+  assertion non r.utilisable
+
+#[test]
+déclaration champ d'application TestUtilisationAuDelàDe2Puissance31:
+  résultat r contenu UtilisationDeLaCréance
+
+champ d'application TestUtilisationAuDelàDe2Puissance31:
+  définition r égal à résultat de UtilisationDeLaCréance avec {
+    -- date_appréciation: |2026-12-31|
+    -- créance_disponible: 85 899 345,92 €
+    -- date_clôture_exercice: |2027-12-31|
+    -- impôt_dû: 42 949 672,96 €
+  }
+  assertion r.créance_utilisée = 42 949 672,96 €
+  assertion r.créance_restante = 42 949 672,96 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRemboursementAuTerme:
+  résultat r contenu RemboursementDeLaCréance
+
+champ d'application TestRemboursementAuTerme:
+  # Option au titre de 2019, 50 000 € de créance, 20 000 € utilisés :
+  # 30 000 € remboursés après le 31 décembre 2024.
+  définition r égal à résultat de RemboursementDeLaCréance avec {
+    -- date_appréciation: |2019-12-31|
+    -- créance: 50 000 €
+    -- créance_utilisée: 20 000 €
+    -- date_demande: |2025-01-01|
+    -- procédure_ouverte: faux
+    -- procédure_de_conciliation: faux
+  }
+  assertion r.date_terme = |2024-12-31|
+  assertion r.créance_non_utilisée = 30 000 €
+  assertion r.remboursable_au_terme
+  assertion r.montant_remboursable = 30 000 €
+
+#[test]
+déclaration champ d'application TestRemboursementLeJourDuTerme:
+  résultat r contenu RemboursementDeLaCréance
+
+champ d'application TestRemboursementLeJourDuTerme:
+  définition r égal à résultat de RemboursementDeLaCréance avec {
+    -- date_appréciation: |2019-12-31|
+    -- créance: 50 000 €
+    -- créance_utilisée: 20 000 €
+    -- date_demande: |2024-12-31|
+    -- procédure_ouverte: faux
+    -- procédure_de_conciliation: faux
+  }
+  assertion non r.remboursable_au_terme
+  assertion r.montant_remboursable = 0 €
+
+#[test]
+déclaration champ d'application TestRemboursementExerciceDécalé:
+  résultat r contenu RemboursementDeLaCréance
+
+champ d'application TestRemboursementExerciceDécalé:
+  # Exercice clos le 30 juin 2023 : terme le 31 décembre 2028.
+  définition r égal à résultat de RemboursementDeLaCréance avec {
+    -- date_appréciation: |2023-06-30|
+    -- créance: 50 000 €
+    -- créance_utilisée: 60 000 €
+    -- date_demande: |2029-02-01|
+    -- procédure_ouverte: faux
+    -- procédure_de_conciliation: faux
+  }
+  assertion r.date_terme = |2028-12-31|
+  assertion r.créance_non_utilisée = 0 €
+  assertion r.montant_remboursable = 0 €
+
+#[test]
+déclaration champ d'application TestConciliation2020:
+  résultat r contenu RemboursementDeLaCréance
+
+champ d'application TestConciliation2020:
+  # Rédaction du 31 décembre 2018 : la conciliation n'ouvre pas le
+  # remboursement anticipé.
+  définition r égal à résultat de RemboursementDeLaCréance avec {
+    -- date_appréciation: |2020-12-31|
+    -- créance: 50 000 €
+    -- créance_utilisée: 0 €
+    -- date_demande: |2022-03-01|
+    -- procédure_ouverte: vrai
+    -- procédure_de_conciliation: vrai
+  }
+  assertion non r.remboursement_anticipé_possible
+  assertion r.montant_remboursable = 0 €
+
+#[test]
+déclaration champ d'application TestConciliation2021:
+  résultat r contenu RemboursementDeLaCréance
+
+champ d'application TestConciliation2021:
+  # À compter de la rédaction du 1er janvier 2021, la conciliation aussi.
+  définition r égal à résultat de RemboursementDeLaCréance avec {
+    -- date_appréciation: |2021-01-01|
+    -- créance: 50 000 €
+    -- créance_utilisée: 0 €
+    -- date_demande: |2022-03-01|
+    -- procédure_ouverte: vrai
+    -- procédure_de_conciliation: vrai
+  }
+  assertion r.remboursement_anticipé_possible
+  assertion r.montant_remboursable = 50 000 €
+
+#[test]
+déclaration champ d'application TestRedressement2016:
+  résultat r contenu RemboursementDeLaCréance
+
+champ d'application TestRedressement2016:
+  définition r égal à résultat de RemboursementDeLaCréance avec {
+    -- date_appréciation: |2016-12-31|
+    -- créance: 50 000 €
+    -- créance_utilisée: 10 000 €
+    -- date_demande: |2018-03-01|
+    -- procédure_ouverte: vrai
+    -- procédure_de_conciliation: faux
+  }
+  assertion r.remboursement_anticipé_possible
+  assertion r.montant_remboursable = 40 000 €
+
+#[test]
+déclaration champ d'application TestRemboursementAuDelàDe2Puissance31:
+  résultat r contenu RemboursementDeLaCréance
+
+champ d'application TestRemboursementAuDelàDe2Puissance31:
+  définition r égal à résultat de RemboursementDeLaCréance avec {
+    -- date_appréciation: |2020-12-31|
+    -- créance: 85 899 345,92 €
+    -- créance_utilisée: 1 €
+    -- date_demande: |2026-01-01|
+    -- procédure_ouverte: faux
+    -- procédure_de_conciliation: faux
+  }
+  assertion r.montant_remboursable = 85 899 344,92 €
 ```

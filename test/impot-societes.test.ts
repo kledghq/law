@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { carryBack, corporateTaxInstalment, corporateTaxReturnDue, publicHolidays, instalmentExemption, lastInstalmentMinimum, deficitCarryForward, socialContribution, type Applicable, type Dated } from '../src/index.js'
+import { carryBack, carryBackClaimRefund, carryBackClaimUse, corporateTaxInstalment, corporateTaxReturnDue, publicHolidays, instalmentExemption, lastInstalmentMinimum, deficitCarryForward, socialContribution, type Applicable, type Dated } from '../src/index.js'
 
 function applied<T>(r: Dated<T>): Applicable & T {
   if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
@@ -61,12 +61,38 @@ describe('carryBack', () => {
     expect(applied(carryBack({ asOf: '2024-06-30', deficitCents: eur(500_000), previousProfitCents: eur(800_000), distributedCents: eur(600_000) })).carriedBackCents).toBe(eur(200_000))
     expect(applied(carryBack({ asOf: '2026-12-31', deficitCents: eur(500_000), optionCents: eur(100_000), previousProfitCents: eur(800_000), excludedCents: eur(50_000) }))).toMatchObject({ limitCents: eur(750_000), carriedBackCents: eur(100_000) })
   })
-  it('is excluded in a merger year, and not held before 2023', () => {
+  it('is excluded in a merger year, and not held before 2013-06-07', () => {
     expect(applied(carryBack({ asOf: '2026-12-31', deficitCents: eur(500_000), previousProfitCents: eur(800_000), optionExcluded: true })).carriedBackCents).toBe(0)
-    expect(carryBack({ asOf: '2022-12-31', deficitCents: 1, previousProfitCents: 1 }).applicable).toBe(false)
+    expect(carryBack({ asOf: '2013-06-06', deficitCents: 1, previousProfitCents: 1 }).applicable).toBe(false)
+    const r = applied(carryBack({ asOf: '2016-12-31', deficitCents: eur(500_000), previousProfitCents: eur(800_000) }))
+    expect(r).toMatchObject({ carriedBackCents: eur(500_000), version: 'Cgi220quinquies2014_05_30' })
+    expect(r.sources[0].url).toContain('LEGIARTI000029041994')
+  })
+  it('takes off only the undistributed part of the profit whose tax was paid with credits, as form 2039', () => {
+    // 200 000 € of profit, 50 000 € distributed, 30 000 € paid with credits: 30 000 x 150 000 / 200 000 = 22 500 €
+    const r = applied(carryBack({ asOf: '2026-12-31', deficitCents: eur(500_000), previousProfitCents: eur(200_000), distributedCents: eur(50_000), creditPaidProfitCents: eur(30_000) }))
+    expect(r).toMatchObject({ creditPaidProfitExcludedCents: eur(22_500), limitCents: eur(127_500), carriedBackCents: eur(127_500) })
   })
   it('handles amounts above 2^31 cents', () => {
     expect(applied(carryBack({ asOf: '2025-12-31', deficitCents: 2 ** 33, previousProfitCents: 2 ** 33 })).carriedForwardCents).toBe(2 ** 33 - eur(1_000_000))
+  })
+})
+
+describe('carryBack claim', () => {
+  it('pays the IS of the exercices closed in the five following years', () => {
+    const r = applied(carryBackClaimUse({ asOf: '2024-12-31', availableCents: eur(50_000), exerciceClosing: '2025-12-31', taxDueCents: eur(30_000) }))
+    expect(r).toMatchObject({ firstClosing: '2025-01-01', lastClosing: '2029-12-31', usable: true, usedCents: eur(30_000), remainingCents: eur(20_000) })
+    expect(applied(carryBackClaimUse({ asOf: '2024-12-31', availableCents: eur(50_000), exerciceClosing: '2030-01-01', taxDueCents: eur(30_000) }))).toMatchObject({ usable: false, usedCents: 0, remainingCents: eur(50_000) })
+    expect(carryBackClaimUse({ asOf: '2013-06-06', availableCents: 1, exerciceClosing: '2014-12-31', taxDueCents: 1 }).applicable).toBe(false)
+  })
+  it('refunds the unused part after five years, early on a procedure', () => {
+    const at = (requestOn: string, more = {}) => applied(carryBackClaimRefund({ asOf: '2020-12-31', claimCents: eur(100_000), usedCents: eur(40_000), requestOn, ...more }))
+    expect(at('2025-12-31')).toMatchObject({ term: '2025-12-31', unusedCents: eur(60_000), refundableAtTerm: false, refundableCents: 0 })
+    expect(at('2026-01-01')).toMatchObject({ refundableAtTerm: true, refundableCents: eur(60_000) })
+    expect(at('2023-06-30', { procedureOpen: true })).toMatchObject({ earlyRefundPossible: true, refundableCents: eur(60_000) })
+  })
+  it('handles amounts above 2^31 cents', () => {
+    expect(applied(carryBackClaimUse({ asOf: '2024-12-31', availableCents: 2 ** 33, exerciceClosing: '2026-12-31', taxDueCents: 2 ** 32 })).remainingCents).toBe(2 ** 32)
   })
 })
 
