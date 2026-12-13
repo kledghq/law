@@ -1,0 +1,100 @@
+> Module Pcg_122_6
+
+## PCG (règlement ANC n° 2014-03), article 122-6 : Corrections d'erreurs
+
+_Livre I : principes généraux applicables aux différents postes des documents de synthèse ; Titre I : Objet et principes de la comptabilité ; Chapitre II : Principes de la comptabilité ; Section 2 : Méthodes comptables, changements de méthodes comptables, estimations comptables, changements d’estimation et corrections d’erreurs ; Sous-section 3 : Corrections d’erreurs_
+
+**Corrections d'erreurs.** PCG, article 122-6, dans la consolidation de l'ANC
+au 1er janvier 2026, la seule version que ce dépôt tient. Une correction
+d'erreur (erreur, omission matérielle, interprétation erronée, ou adoption
+d'une méthode non admise) est comptabilisée dans le résultat de l'exercice où
+elle est constatée, sauf quand elle corrige une écriture directement imputée
+sur les capitaux propres ; une correction significative est présentée sur une
+ligne séparée du compte de résultat, hors du résultat courant de l'article
+821-2, ou, le cas échéant (correction en capitaux propres), sur une ligne
+séparée du report à nouveau. `CorrectionDErreur` donne où va la correction et
+comment elle est présentée.
+
+```catala-metadata
+déclaration énumération Comptabilisation:
+  -- RésultatDeLExercice
+  -- CapitauxPropres
+
+déclaration énumération Présentation:
+  -- LigneSéparéeHorsRésultatCourant
+  -- LigneSéparéeDuReportÀNouveau
+  -- SansLigneSéparée
+
+déclaration champ d'application CorrectionDErreur:
+  entrée écriture_imputée_sur_les_capitaux_propres contenu booléen
+  entrée significative contenu booléen
+  résultat comptabilisation contenu Comptabilisation
+  résultat présentation contenu Présentation
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 12
+
+Les corrections d'erreurs résultent d'erreurs, d'omissions matérielles ou
+d'interprétations erronées.
+
+Constitue également une erreur, l'adoption par l'entité d'une méthode
+comptable non admise.
+
+Les corrections d’erreurs sont comptabilisées dans le résultat de l'exercice
+au cours duquel elles sont constatées sauf lorsqu'il s'agit de corriger une
+écriture ayant été directement imputée sur les capitaux propres. L’incidence
+des corrections d'erreurs significatives est présentée sur une ligne séparée
+du compte de résultat, en dehors du résultat courant tel que défini à
+l’article 821-2 du présent règlement ou, le cas échéant, sur une ligne séparée
+du report à nouveau.
+
+```catala
+champ d'application CorrectionDErreur:
+  définition comptabilisation égal à
+    si écriture_imputée_sur_les_capitaux_propres alors CapitauxPropres
+    sinon RésultatDeLExercice
+  définition présentation égal à
+    si non significative alors SansLigneSéparée
+    sinon selon comptabilisation sous forme
+      -- RésultatDeLExercice: LigneSéparéeHorsRésultatCourant
+      -- CapitauxPropres: LigneSéparéeDuReportÀNouveau
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestSignificative:
+  résultat r contenu CorrectionDErreur
+
+champ d'application TestSignificative:
+  définition r égal à résultat de CorrectionDErreur avec {
+    -- écriture_imputée_sur_les_capitaux_propres: faux
+    -- significative: vrai
+  }
+  assertion r.comptabilisation sous forme RésultatDeLExercice
+  assertion r.présentation sous forme LigneSéparéeHorsRésultatCourant
+
+#[test]
+déclaration champ d'application TestCapitauxPropres:
+  résultat r contenu CorrectionDErreur
+
+champ d'application TestCapitauxPropres:
+  définition r égal à résultat de CorrectionDErreur avec {
+    -- écriture_imputée_sur_les_capitaux_propres: vrai
+    -- significative: vrai
+  }
+  assertion r.comptabilisation sous forme CapitauxPropres
+  assertion r.présentation sous forme LigneSéparéeDuReportÀNouveau
+
+#[test]
+déclaration champ d'application TestNonSignificative:
+  résultat r contenu CorrectionDErreur
+
+champ d'application TestNonSignificative:
+  définition r égal à résultat de CorrectionDErreur avec {
+    -- écriture_imputée_sur_les_capitaux_propres: faux
+    -- significative: faux
+  }
+  assertion r.présentation sous forme SansLigneSéparée
+```
