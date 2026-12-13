@@ -1,0 +1,166 @@
+> Module Cgi_294
+
+## Code général des impôts, article 294
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section IX : Régimes spéciaux ; I : Départements d'outre-mer_
+
+**TVA en Guyane et à Mayotte (1).** Le champ Applicabilité dit si la taxe
+sur la valeur ajoutée s'applique dans la collectivité où l'opération est
+effectuée : pas en Guyane ni à Mayotte (1). Lectures, hors du texte de
+l'article : la taxe s'applique en France métropolitaine (Corse comprise) et
+dans les autres départements d'outre-mer (Guadeloupe, Martinique, La
+Réunion), à Monaco par la convention douanière du 18 mai 1963 ; elle ne
+s'applique pas à Saint-Barthélemy, à Saint-Martin, à Saint-Pierre-et-Miquelon
+ni dans les autres collectivités d'outre-mer, qui ne sont pas des
+départements et fixent leurs propres impôts (lois organiques non tenues
+ici). Les exportations et importations entre ces territoires (2 et 3) ne sont
+pas écrites. À compter du 1er janvier 2027, l'article L. 211-7 du code des
+impositions sur les biens et services (module Cibs_l211_7) prend le relais.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi294_2014_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Collectivité:
+  # France métropolitaine continentale.
+  -- Métropole
+  -- Corse
+  -- Monaco
+  -- Guadeloupe
+  -- Martinique
+  -- LaRéunion
+  -- Guyane
+  -- Mayotte
+  -- SaintBarthélemy
+  -- SaintMartin
+  -- SaintPierreEtMiquelon
+  # Nouvelle-Calédonie, Polynésie française, Wallis-et-Futuna, Terres
+  # australes et antarctiques françaises.
+  -- AutreCollectivitéDOutreMer
+
+déclaration champ d'application Applicabilité:
+  entrée date_appréciation contenu date
+  entrée collectivité contenu Collectivité
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat taxe_applicable contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2014-01-01|
+  conséquence égal à Cgi294_2014_01_01
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2014-01-01 au 2027-01-01 | LEGIARTI000027978194
+
+1. La taxe sur la valeur ajoutée n'est provisoirement pas applicable dans les
+départements de la Guyane et de Mayotte.
+
+2. Pour l'application de la taxe sur la valeur ajoutée, est considérée comme
+exportation d'un bien :
+
+1° L'expédition ou le transport d'un bien hors de France métropolitaine à
+destination des départements de la Guadeloupe, de la Guyane, de Mayotte, de la
+Martinique ou de la Réunion ;
+
+2° L'expédition ou le transport d'un bien hors des départements de la
+Guadeloupe ou de la Martinique à destination de la France métropolitaine, d'un
+autre Etat membre de la Communauté européenne, des départements de la Guyane,
+de Mayotte, ou de la Réunion ;
+
+3° L'expédition ou le transport d'un bien hors du département de la Réunion à
+destination de la France métropolitaine, d'un autre Etat membre de la
+Communauté européenne, des départements de la Guadeloupe, de la Guyane, de
+Mayotte, ou de la Martinique.
+
+3. Pour l'application de la taxe sur la valeur ajoutée, est considérée comme
+importation d'un bien :
+
+1° l'entrée en France métropolitaine d'un bien originaire ou en provenance des
+départements de la Guadeloupe, de la Guyane, de Mayotte, de la Martinique ou
+de la Réunion ;
+
+2° l'entrée dans les départements de la Guadeloupe ou de la Martinique d'un
+bien originaire ou en provenance de la France métropolitaine, d'un autre Etat
+membre de la Communauté européenne, des départements de la Guyane, de Mayotte,
+ou de la Réunion ;
+
+3° l'entrée dans le département de la Réunion d'un bien originaire ou en
+provenance de la France métropolitaine, d'un autre Etat membre de la
+Communauté européenne, des départements de la Guadeloupe, de la Guyane, de
+Mayotte, ou de la Martinique.
+
+```catala
+champ d'application Applicabilité:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à texte sous forme Cgi294_2014_01_01
+  définition taxe_applicable égal à
+    applicable et
+    (selon collectivité sous forme
+     # 1 : « n'est provisoirement pas applicable dans les départements de la
+     # Guyane et de Mayotte »
+     -- Guyane: faux
+     -- Mayotte: faux
+     # Lectures (voir plus haut).
+     -- SaintBarthélemy: faux
+     -- SaintMartin: faux
+     -- SaintPierreEtMiquelon: faux
+     -- AutreCollectivitéDOutreMer: faux
+     -- n'importe quel: vrai)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestApplicabilité:
+  résultat guyane contenu booléen
+  résultat réunion contenu booléen
+  résultat saint_martin contenu booléen
+  résultat en_2027 contenu booléen
+
+champ d'application TestApplicabilité:
+  définition guyane égal à (résultat de Applicabilité avec {
+    -- date_appréciation: |2026-06-30| -- collectivité: Guyane }).taxe_applicable
+  définition réunion égal à (résultat de Applicabilité avec {
+    -- date_appréciation: |2026-06-30| -- collectivité: LaRéunion }).taxe_applicable
+  définition saint_martin égal à (résultat de Applicabilité avec {
+    -- date_appréciation: |2026-06-30| -- collectivité: SaintMartin }).taxe_applicable
+  définition en_2027 égal à (résultat de Applicabilité avec {
+    -- date_appréciation: |2027-01-01| -- collectivité: Métropole }).applicable
+  assertion non guyane
+  assertion réunion
+  assertion non saint_martin
+  assertion non en_2027
+```

@@ -6,6 +6,8 @@ import * as Cgi293B from '../generated/Cgi_293_b.js'
 import * as CibsL2333 from '../generated/Cibs_l233_3.js'
 import * as Ca3 from '../generated/Cgi_287.js'
 import * as Coef from '../generated/Cgian2_206.js'
+import * as Terr294 from '../generated/Cgi_294.js'
+import * as TerrL2117 from '../generated/Cibs_l211_7.js'
 import * as Ex261 from '../generated/Cgi_261.js'
 import * as Ex261C from '../generated/Cgi_261_c.js'
 import * as Ex261D from '../generated/Cgi_261_d.js'
@@ -715,4 +717,49 @@ const VAT_261_IDS: Record<Exclude<Ex261.Texte['tag'], 'AucunTexte'>, string> = {
   Cgi261_2025_02_16: 'LEGIARTI000051203168',
   Cgi261_2025_06_19: 'LEGIARTI000051764761',
   Cgi261_2026_07_01: 'LEGIARTI000054374042',
+}
+
+// Where French VAT applies (CGI art. 294, 1 until 2026; CIBS art. L211-7 with L112-4 and L112-4-2 from 2027)
+
+/** Where the operation takes place. The postal code mapping is the caller's (971 Guadeloupe, 972 Martinique, 973 Guyane, 974 La Réunion, 975 Saint-Pierre-et-Miquelon, 976 Mayotte, 977 Saint-Barthélemy, 978 Saint-Martin, 980 Monaco, 986-988 other overseas collectivities, 20 Corsica). */
+export type VatPlace =
+  | 'metropole' | 'corsica' | 'monaco' | 'guadeloupe' | 'martinique' | 'reunion' | 'guyane' | 'mayotte'
+  | 'saint_barthelemy' | 'saint_martin' | 'saint_pierre_et_miquelon' | 'other_overseas_collectivity'
+
+const PLACE_CTOR = {
+  metropole: 'Metropole', corsica: 'Corse', monaco: 'Monaco', guadeloupe: 'Guadeloupe', martinique: 'Martinique', reunion: 'LaReunion', guyane: 'Guyane', mayotte: 'Mayotte',
+  saint_barthelemy: 'SaintBarthelemy', saint_martin: 'SaintMartin', saint_pierre_et_miquelon: 'SaintPierreEtMiquelon', other_overseas_collectivity: 'AutreCollectiviteDOutreMer',
+} as const
+
+export interface VatTerritoryOfPlace {
+  /** French VAT applies where the operation takes place. */
+  vatApplies: boolean
+  /** From 2027, the taxation territory (CIBS L211-7): 'metropolitan' (Corsica and Monaco included), 'guadeloupe_martinique', 'reunion'; null before 2027 or outside. */
+  taxationTerritory: 'metropolitan' | 'guadeloupe_martinique' | 'reunion' | null
+}
+
+/**
+ * Whether French VAT applies where an operation takes place. Until 2026 CGI
+ * art. 294, 1 (not in Guyane nor Mayotte; Saint-Barthélemy, Saint-Martin,
+ * Saint-Pierre-et-Miquelon and the other overseas collectivities are outside
+ * French VAT, Monaco inside: readings written in the module); from 2027 CIBS
+ * art. L211-7 (three taxation territories of L112-4, 1°, 2° and 4°; Monaco
+ * by L112-4-2).
+ */
+export function vatTerritory(input: { asOf: string; place: VatPlace }): Dated<VatTerritoryOfPlace> {
+  const asOf = day(input.asOf)
+  const ctor = PLACE_CTOR[input.place]
+  const cibs = TerrL2117.territoireDeTaxation({ dateAppreciationIn: asOf, collectiviteIn: TerrL2117.Collectivite[ctor](null) })
+  if (cibs.applicable) {
+    const t = cibs.territoire.tag
+    return {
+      applicable: true, asOf: input.asOf, version: 'Cibsl2117_2027_01_01',
+      sources: [art('CIBS, art. L211-7', 'LEGIARTI000054526924'), art('CIBS, art. L112-4-2', 'LEGIARTI000054562052')],
+      vatApplies: cibs.taxeApplicable,
+      taxationTerritory: t === 'TerritoireMetropolitain' ? 'metropolitan' : t === 'GuadeloupeEtMartinique' ? 'guadeloupe_martinique' : t === 'TerritoireDeLaReunion' ? 'reunion' : null,
+    }
+  }
+  const cgi = Terr294.applicabilite({ dateAppreciationIn: asOf, collectiviteIn: Terr294.Collectivite[ctor](null) })
+  if (!cgi.applicable) return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: 'Cgi294_2014_01_01', sources: [art('CGI, art. 294', 'LEGIARTI000027978194')], vatApplies: cgi.taxeApplicable, taxationTerritory: null }
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { vatDeductionExclusion, vatExemption, type Applicable, type Dated } from '../src/index.js'
+import { vatDeductionExclusion, vatExemption, vatTerritory, type Applicable, type Dated } from '../src/index.js'
 
 function applied<T>(r: Dated<T>): Applicable & T {
   if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
@@ -62,5 +62,19 @@ describe('vatExemption', () => {
 
   it('has no rule before the texts held', () => {
     expect(vatExemption({ asOf: '2019-12-31', operation: { kind: 'insurance' } }).applicable).toBe(false)
+  })
+})
+
+describe('vatTerritory', () => {
+  it('leaves Guyane, Mayotte and Saint-Barthélemy outside, under the CGI then the CIBS', () => {
+    expect(applied(vatTerritory({ asOf: '2026-06-30', place: 'guyane' })).vatApplies).toBe(false)
+    expect(applied(vatTerritory({ asOf: '2026-06-30', place: 'saint_barthelemy' })).vatApplies).toBe(false)
+    expect(applied(vatTerritory({ asOf: '2026-06-30', place: 'corsica' }))).toMatchObject({ vatApplies: true, taxationTerritory: null })
+    expect(applied(vatTerritory({ asOf: '2027-01-01', place: 'mayotte' }))).toMatchObject({ vatApplies: false, taxationTerritory: null })
+    expect(applied(vatTerritory({ asOf: '2027-01-01', place: 'monaco' }))).toMatchObject({ vatApplies: true, taxationTerritory: 'metropolitan' })
+    expect(applied(vatTerritory({ asOf: '2027-01-01', place: 'martinique' })).taxationTerritory).toBe('guadeloupe_martinique')
+  })
+  it('has no rule before 2014', () => {
+    expect(vatTerritory({ asOf: '2013-12-31', place: 'metropole' }).applicable).toBe(false)
   })
 })
