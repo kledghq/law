@@ -291,6 +291,17 @@ in force, or to no article. `python3 -I scripts/kledg.py matrix` writes it
 from a Kledg checkout (`KLEDG_REPO`, default `../kledg`) and the
 classification in `kledg-matrix.json`, the one file to edit by hand.
 
+## Inventory of Kledg's rules
+
+[INVENTORY.md](INVENTORY.md) lists every rule Kledg applies from a text, an
+ANC/PCG norm or a DGFiP form, cited or not (a hard-coded threshold, rate,
+account, date, deadline or form box counts), where it is decided in Kledg
+(`lib/`, `app/`, `components/`, the MCP tools), its source, and whether
+Kledg calls `@kledg/law` for it. `inventory.json` is the file to edit;
+`python3 -I scripts/kledg.py inventory` writes INVENTORY.md from it, and
+`kledg.py inventory-check` fails when a row marked `calls` no longer
+imports the function it names from `@kledg/law`.
+
 ## The npm package
 
 The typed API and the generated code are published as
