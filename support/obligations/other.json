@@ -169,9 +169,15 @@
       "cases": [],
       "frequency": "each sale to a French taxable person",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg issues no invoice document and sends nothing (docs/factures-et-tiers.md); its invoice model already follows EN 16931. Supporting it would take generating Factur-X or UBL from the invoice record with the mentions of the reform and sending it through an approved platform's API."
+        "status": "partial",
+        "where": [
+          "lib/e-invoicing/build-document.ts",
+          "lib/e-invoicing/cii.ts",
+          "lib/e-invoicing/ubl.ts",
+          "lib/e-invoicing/facturx-pdf.ts",
+          "lib/e-invoicing/validate.ts"
+        ],
+        "note": "Kledg builds each sale as Factur-X (PDF/A-3b with the EN 16931 XML), CII or UBL, with the four reform mentions, and checks the EN 16931 rules it can check locally (document.test.ts, e-invoicing.db.test.ts; merged in feat/catala-tax-rules fb40f362). Missing: sending through an approved platform (interface and test double only), validation by veraPDF and the official schematron, and the legal values (dates, size categories, mentions, frame codes) are provisional in lib/e-invoicing/law-missing.ts, not from @kledg/law. Simple case: a small domestic SASU issues from 1 September 2027."
       },
       "law": [
         "invoiceNumbering",
@@ -191,9 +197,11 @@
       "cases": [],
       "frequency": "periodic, by the platform",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg transmits no data (docs/conformite.md). It holds the invoices, the Stripe sales and the payments matched; supporting it would take summarising them by period and sending them through an approved platform. Simple case: only the payment data of services sold to French businesses; not sales to consumers nor international operations."
+        "status": "partial",
+        "where": [
+          "lib/e-invoicing/e-reporting.ts"
+        ],
+        "note": "Kledg builds the transaction data (sales to consumers, international) and payment data by period following the VAT regime and exports them as JSON (kledg-e-reporting/1, laid out on the DGFiP flow 10 blocks) or CSV, with tests (merged fb40f362). Missing: transmission through a platform, the DGFiP XML, purchases from foreign suppliers, Stripe sales without an invoice; periodicity and category codes are provisional in lib/e-invoicing/law-missing.ts."
       },
       "law": []
     },
