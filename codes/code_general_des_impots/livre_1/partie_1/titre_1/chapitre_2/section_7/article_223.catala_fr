@@ -50,6 +50,11 @@ déclaration champ d'application DélaiDéclaration:
   interne texte contenu Texte
   interne ouvré contenu booléen dépend de jour_examiné contenu date
   résultat date_limite contenu date
+  # Le délai de droit commun en mois après la clôture (3), et, pour un
+  # exercice clos le 31 décembre, le rang du jour ouvré qui suit le 1er mai
+  # (2, rédactions depuis 2009 ; 0 avant) ; 0 sans texte.
+  résultat mois_après_la_clôture contenu entier
+  résultat jour_ouvré_après_le_premier_mai contenu entier
 ```
 
 ### Texte applicable
@@ -194,10 +199,19 @@ champ d'application DélaiDéclaration:
      -- n'importe quel: vrai)
     et non (existe férié parmi fériés tel que férié = jour_examiné)
 
+  # « dans les trois mois de la clôture de l'exercice ».
+  définition mois_après_la_clôture égal à
+    si texte sous forme AucunTexte alors 0 sinon 3
+  # « au plus tard le deuxième jour ouvré suivant le 1er mai ».
+  définition jour_ouvré_après_le_premier_mai égal à
+    si texte sous forme AucunTexte ou texte sous forme Cgi223_1983_12_30
+       ou texte sous forme Cgi223_1999_03_31
+    alors 0 sinon 2
+
   # « dans les trois mois de la clôture de l'exercice » : les trois rédactions.
   définition date_limite sous condition non (texte sous forme AucunTexte)
   conséquence égal à
-    soit trois_mois égal à Date.ajout_arrondi_inférieur de date_appréciation, 3 mois dans
+    soit trois_mois égal à Date.ajout_arrondi_inférieur de date_appréciation, (mois_après_la_clôture * 1 mois) dans
     si date_appréciation = Date.dernier_jour_du_mois de date_appréciation
     alors Date.dernier_jour_du_mois de trois_mois
     sinon trois_mois
@@ -217,7 +231,7 @@ champ d'application DélaiDéclaration:
       transforme chaque n parmi [1; 2; 3; 4; 5; 6; 7; 8; 9; 10]
       en premier_mai + (n * 1 jour) dans
     soit ouvrés égal à liste de j parmi suivants tel que ouvré de j dans
-    selon (Liste.nième_élément de ouvrés, 2) sous forme
+    selon (Liste.nième_élément de ouvrés, jour_ouvré_après_le_premier_mai) sous forme
     -- Présent contenu j: j
     -- Absent: impossible
 ```
@@ -433,4 +447,24 @@ champ d'application TestClôtureEnCoursDeMois:
   définition d égal à (résultat de DélaiDéclaration avec
     { -- date_appréciation: |2026-02-15| }).date_limite
   assertion d = |2026-05-15|
+
+#[test]
+déclaration champ d'application TestDélais:
+  résultat avant_2009 contenu DélaiDéclaration
+  résultat en_2009 contenu DélaiDéclaration
+  résultat aujourd_hui contenu DélaiDéclaration
+
+champ d'application TestDélais:
+  définition avant_2009 égal à résultat de DélaiDéclaration avec
+    { -- date_appréciation: |2008-12-31| }
+  définition en_2009 égal à résultat de DélaiDéclaration avec
+    { -- date_appréciation: |2009-01-01| }
+  définition aujourd_hui égal à résultat de DélaiDéclaration avec
+    { -- date_appréciation: |2026-12-13| }
+  assertion avant_2009.jour_ouvré_après_le_premier_mai = 0
+  assertion avant_2009.mois_après_la_clôture = 3
+  assertion en_2009.jour_ouvré_après_le_premier_mai = 2
+  assertion aujourd_hui.jour_ouvré_après_le_premier_mai = 2
+  assertion aujourd_hui.mois_après_la_clôture = 3
+  assertion aujourd_hui.date_limite = |2027-03-13|
 ```
