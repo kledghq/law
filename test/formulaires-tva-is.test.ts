@@ -69,7 +69,7 @@ describe('ca12Totals', () => {
       }),
     )
     expect(r).toMatchObject({ line16: 30_021_002, line19: 30_021_602, line22: 6_011, line26: 6_311, line28: 30_015_291, line29: 0, line30: 9_501, line33: 30_005_790, line34: 0 })
-    expect(r).toMatchObject({ lineX5: 450, lineY5: 0, line54: 30_005_340, line55: 121, lineZ5: 80, line56: 30_005_541 })
+    expect(r).toMatchObject({ lineX4: 450, lineZ4: 80, lineX5: 450, lineY5: 0, line54: 30_005_340, line55: 121, lineZ5: 80, line56: 30_005_541 })
     // 30 021 002 − (1 001 + 0 + 6 011) = 30 013 990; 55 % and 40 %.
     expect(r).toMatchObject({ line57: 30_013_990, julyInstalment: 16_507_695, decemberInstalment: 12_005_596 })
   })

@@ -384,6 +384,10 @@ export interface Ca12Totals {
   line50: number
   line51: number
   line52: number
+  /** Line X4: total of the energy excise credits found, carried to X5. */
+  lineX4: number
+  /** Line Z4: total of the energy excise due, carried to Z5. */
+  lineZ4: number
   lineX5: number
   lineY5: number
   line54: number
@@ -482,6 +486,8 @@ export function ca12Totals(input: Ca12TotalsInput): ForMillesime<Ca12Totals> {
     line50: euros(vi.ligne50),
     line51: euros(vi.ligne51),
     line52: euros(vi.ligne52),
+    lineX4: euros(vi.ligneX4),
+    lineZ4: euros(vi.ligneZ4),
     lineX5: euros(vi.ligneX5),
     lineY5: euros(vi.ligneY5),
     line54: euros(vi.ligne54),

@@ -34,117 +34,123 @@ const $P11 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr
 const $P12 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 86, 12, 86, 20, ["Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
 const $P13 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 87, 12, 87, 20, ["Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
 const $P14 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 88, 12, 88, 20, ["Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P15 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 89, 12, 89, 20, ["Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P16 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 90, 12, 90, 20, ["Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P17 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 164, 12, 164, 16, ["Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P18 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 182, 12, 182, 17, ["Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P19 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 201, 12, 201, 17, ["Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P20 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 202, 12, 202, 21, ["Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P21 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 203, 12, 203, 30, ["Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P22 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 433, 5, 433, 95, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P23 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 436, 5, 436, 78, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P24 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 440, 5, 440, 92, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P25 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 444, 5, 444, 97, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P26 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 447, 30, 447, 88, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P27 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 448, 30, 448, 88, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P28 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 451, 5, 453, 103, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P29 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 455, 30, 455, 76, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P30 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 458, 30, 458, 87, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P31 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 462, 5, 463, 47, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P32 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 464, 30, 464, 77, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P33 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 467, 30, 467, 49, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P34 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 468, 30, 468, 60, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P35 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 469, 30, 469, 54, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P36 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 474, 5, 474, 73, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P37 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 475, 30, 475, 71, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P38 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1149, 5, 1149, 57, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P39 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1156, 5, 1223, 21, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P40 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1234, 5, 1264, 19, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P41 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1276, 5, 1280, 48, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P42 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1282, 5, 1282, 63, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P43 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1284, 5, 1284, 54, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P44 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1292, 12, 1292, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P45 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1297, 23, 1306, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P46 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1307, 3, 1307, 34, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P47 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1308, 3, 1308, 33, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P48 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1309, 3, 1309, 34, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P49 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1310, 3, 1310, 29, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P50 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1311, 3, 1311, 34, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P51 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1312, 3, 1312, 34, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P52 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1316, 12, 1316, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P53 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1320, 23, 1329, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P54 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1330, 3, 1330, 33, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P55 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1331, 3, 1331, 33, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P56 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1332, 3, 1332, 29, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P57 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1333, 3, 1333, 42, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P58 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1334, 3, 1334, 29, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P59 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1338, 12, 1338, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P60 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1343, 23, 1352, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P61 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1353, 3, 1353, 31, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P62 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1354, 3, 1354, 42, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P63 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1358, 12, 1358, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P64 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1363, 23, 1372, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P65 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1373, 3, 1373, 31, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P66 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1374, 3, 1374, 31, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P67 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1375, 3, 1375, 29, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P68 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1376, 3, 1376, 30, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P69 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1380, 12, 1380, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P70 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1383, 23, 1392, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P71 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1393, 3, 1393, 33, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P72 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1394, 3, 1394, 29, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P73 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1398, 12, 1398, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P74 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1402, 23, 1411, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P75 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1412, 3, 1412, 38, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P76 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1413, 3, 1413, 38, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P77 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1414, 3, 1414, 38, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P78 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1415, 3, 1415, 34, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P79 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1419, 12, 1419, 15, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P80 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1420, 12, 1420, 14, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P81 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1421, 12, 1421, 15, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P82 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1422, 12, 1422, 15, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P83 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1425, 25, 1425, 74, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P84 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1426, 24, 1426, 73, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P85 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1427, 25, 1427, 74, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P86 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1428, 25, 1428, 74, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P87 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1429, 3, 1429, 27, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P88 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1430, 3, 1430, 26, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P89 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1431, 3, 1431, 26, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P90 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1432, 3, 1432, 28, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P91 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1436, 12, 1436, 18, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P92 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1437, 12, 1437, 25, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P93 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1438, 12, 1438, 22, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P94 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1439, 12, 1439, 17, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P95 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1440, 12, 1440, 19, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P96 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1443, 28, 1444, 48, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P97 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1445, 35, 1446, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P98 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1447, 32, 1448, 41, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P99 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1449, 27, 1450, 34, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P100 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1451, 29, 1452, 47, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P101 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1453, 3, 1453, 51, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P102 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1453, 13, 1453, 51, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P103 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1454, 3, 1454, 58, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P104 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1454, 13, 1454, 58, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P105 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1455, 3, 1455, 55, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P106 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1455, 13, 1455, 55, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P107 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1456, 3, 1456, 50, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P108 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1456, 13, 1456, 50, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P109 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1457, 3, 1457, 35, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P110 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1457, 13, 1457, 35, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P111 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1461, 12, 1461, 23, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P112 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1462, 12, 1462, 18, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P113 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1463, 12, 1463, 23, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P114 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1466, 33, 1467, 50, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P115 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1468, 28, 1469, 49, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P116 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1470, 33, 1471, 58, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P117 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1472, 3, 1472, 56, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P118 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1472, 13, 1472, 56, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P119 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1473, 3, 1473, 47, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P120 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1474, 3, 1474, 51, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P121 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1474, 13, 1474, 51, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P122 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1475, 3, 1475, 38, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P123 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1476, 3, 1476, 39, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P124 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1476, 13, 1476, 39, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
-const $P125 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1477, 3, 1477, 34, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P15 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 91, 12, 91, 20, ["Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P16 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 92, 12, 92, 20, ["Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P17 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 93, 12, 93, 20, ["Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P18 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 94, 12, 94, 20, ["Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P19 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 168, 12, 168, 16, ["Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P20 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 186, 12, 186, 17, ["Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P21 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 205, 12, 205, 17, ["Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P22 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 206, 12, 206, 21, ["Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P23 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 207, 12, 207, 30, ["Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P24 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 437, 5, 437, 95, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P25 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 440, 5, 440, 78, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P26 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 444, 5, 444, 92, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P27 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 448, 5, 448, 97, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P28 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 451, 30, 451, 88, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P29 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 452, 30, 452, 88, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P30 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 455, 5, 457, 103, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P31 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 459, 30, 459, 76, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P32 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 462, 30, 462, 87, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P33 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 466, 5, 467, 47, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P34 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 468, 30, 468, 77, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P35 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 471, 30, 471, 49, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P36 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 472, 30, 472, 60, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P37 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 473, 30, 473, 54, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P38 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 475, 30, 475, 66, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P39 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 476, 30, 476, 54, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P40 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 481, 5, 481, 73, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P41 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 482, 30, 482, 71, ["Formulaire", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P42 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1156, 5, 1156, 57, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P43 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1163, 5, 1230, 21, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P44 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1241, 5, 1271, 19, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P45 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1283, 5, 1287, 48, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P46 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1289, 5, 1289, 63, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P47 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1291, 5, 1291, 54, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P48 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1299, 12, 1299, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P49 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1304, 23, 1313, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P50 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1314, 3, 1314, 34, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P51 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1315, 3, 1315, 33, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P52 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1316, 3, 1316, 34, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P53 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1317, 3, 1317, 29, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P54 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1318, 3, 1318, 34, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P55 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1319, 3, 1319, 34, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P56 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1323, 12, 1323, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P57 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1327, 23, 1336, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P58 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1337, 3, 1337, 33, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P59 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1338, 3, 1338, 33, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P60 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1339, 3, 1339, 29, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P61 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1340, 3, 1340, 42, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P62 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1341, 3, 1341, 29, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P63 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1345, 12, 1345, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P64 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1350, 23, 1359, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P65 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1360, 3, 1360, 31, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P66 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1361, 3, 1361, 42, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P67 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1365, 12, 1365, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P68 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1370, 23, 1379, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P69 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1380, 3, 1380, 31, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P70 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1381, 3, 1381, 31, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P71 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1382, 3, 1382, 30, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P72 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1383, 3, 1383, 31, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P73 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1384, 3, 1384, 29, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P74 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1385, 3, 1385, 30, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P75 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1389, 12, 1389, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P76 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1392, 23, 1401, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P77 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1402, 3, 1402, 33, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P78 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1403, 3, 1403, 29, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P79 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1407, 12, 1407, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P80 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1411, 23, 1420, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P81 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1421, 3, 1421, 38, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P82 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1422, 3, 1422, 38, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P83 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1423, 3, 1423, 38, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P84 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1424, 3, 1424, 34, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P85 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1428, 12, 1428, 15, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P86 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1429, 12, 1429, 14, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P87 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1430, 12, 1430, 15, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P88 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1431, 12, 1431, 15, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P89 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1434, 25, 1434, 74, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P90 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1435, 24, 1435, 73, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P91 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1436, 25, 1436, 74, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P92 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1437, 25, 1437, 74, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P93 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1438, 3, 1438, 27, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P94 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1439, 3, 1439, 26, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P95 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1440, 3, 1440, 26, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P96 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1441, 3, 1441, 28, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P97 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1445, 12, 1445, 18, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P98 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1446, 12, 1446, 25, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P99 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1447, 12, 1447, 22, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P100 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1448, 12, 1448, 17, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P101 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1449, 12, 1449, 19, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P102 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1452, 28, 1453, 48, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P103 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1454, 35, 1455, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P104 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1456, 32, 1457, 41, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P105 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1458, 27, 1459, 34, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P106 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1460, 29, 1461, 47, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P107 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1462, 3, 1462, 51, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P108 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1462, 13, 1462, 51, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P109 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1463, 3, 1463, 58, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P110 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1463, 13, 1463, 58, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P111 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1464, 3, 1464, 55, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P112 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1464, 13, 1464, 55, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P113 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1465, 3, 1465, 50, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P114 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1465, 13, 1465, 50, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P115 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1466, 3, 1466, 35, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P116 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1466, 13, 1466, 35, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P117 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1470, 12, 1470, 23, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P118 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1471, 12, 1471, 18, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P119 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1472, 12, 1472, 23, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P120 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1475, 33, 1476, 50, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P121 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1477, 28, 1478, 49, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P122 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1479, 33, 1480, 58, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P123 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1481, 3, 1481, 56, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P124 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1481, 13, 1481, 56, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P125 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1482, 3, 1482, 47, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P126 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1483, 3, 1483, 51, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P127 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1483, 13, 1483, 51, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P128 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1484, 3, 1484, 38, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P129 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1485, 3, 1485, 39, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P130 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1485, 13, 1485, 39, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
+const $P131 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr", 1486, 3, 1486, 34, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre B : Décompte de la TVA à payer"])
 
 export type LigneDuCadreB =
   | R.Enum<"Ligne08", R.Unit>
@@ -325,6 +331,8 @@ export interface DecompteTva {
   readonly ligne28: R.Money;
   readonly ligne29: R.Money;
   readonly ligneZ5: R.Money;
+  readonly ligneX4: R.Money;
+  readonly ligneZ4: R.Money;
   readonly ligneAb: R.Money;
   readonly ligne32: R.Money;
 }
@@ -439,7 +447,7 @@ export interface TestLignesDesTauxIn {
 export interface TestRegularisationsIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131];
 
 export function decompteTva(decompteTvaIn: DecompteTvaIn): DecompteTva {
   let tvaBrute!: readonly (R.Money)[];
@@ -490,6 +498,10 @@ export function decompteTva(decompteTvaIn: DecompteTvaIn): DecompteTva {
   let ligne29__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let ligneZ5!: R.Money;
   let ligneZ5__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let ligneX4!: R.Money;
+  let ligneX4__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let ligneZ4!: R.Money;
+  let ligneZ4__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let ligneAb!: R.Money;
   let ligneAb__1!: R.Money;
   let ligneAb__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
@@ -510,7 +522,7 @@ export function decompteTva(decompteTvaIn: DecompteTvaIn): DecompteTva {
                 let arg!: readonly [R.Money, R.SourcePosition];
                 result = ca3_2026Arrondis.arrondiFiscal({ montantIn: montant });
                 result1 = { montantArrondi: result.montantArrondi };
-                arrondiDe__1 = R.present([result1.montantArrondi, loc[22]] as const);
+                arrondiDe__1 = R.present([result1.montantArrondi, loc[24]] as const);
                 if (arrondiDe__1.tag === "Absent") {
                   R.error("NoValue", loc[0]);
                 }
@@ -522,7 +534,7 @@ export function decompteTva(decompteTvaIn: DecompteTvaIn): DecompteTva {
   montantNegatif__1 = (n: boolean, x: R.Money): boolean => {
                         return (n || (x < BigInt(0)));
   };
-  montantNegatif__2 = R.present([R.fold(montantNegatif__1, false, tvaBrute), loc[23]] as const);
+  montantNegatif__2 = R.present([R.fold(montantNegatif__1, false, tvaBrute), loc[25]] as const);
   if (montantNegatif__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -533,7 +545,7 @@ export function decompteTva(decompteTvaIn: DecompteTvaIn): DecompteTva {
   ligne16__1 = (total: R.Money, x__1: R.Money): R.Money => {
                  return (total + arrondiDe(x__1));
   };
-  ligne16__2 = R.present([R.fold(ligne16__1, BigInt(0), tvaBrute), loc[24]] as const);
+  ligne16__2 = R.present([R.fold(ligne16__1, BigInt(0), tvaBrute), loc[26]] as const);
   if (ligne16__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -544,7 +556,7 @@ export function decompteTva(decompteTvaIn: DecompteTvaIn): DecompteTva {
   ligne23__1 = (total__1: R.Money, x__2: R.Money): R.Money => {
                  return (total__1 + arrondiDe(x__2));
   };
-  ligne23__2 = R.present([R.fold(ligne23__1, BigInt(0), tvaDeductible), loc[25]] as const);
+  ligne23__2 = R.present([R.fold(ligne23__1, BigInt(0), tvaDeductible), loc[27]] as const);
   if (ligne23__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -557,7 +569,7 @@ export function decompteTva(decompteTvaIn: DecompteTvaIn): DecompteTva {
   } else {
      ligne25__1 = BigInt(0);
   }
-  ligne25__2 = R.present([ligne25__1, loc[26]] as const);
+  ligne25__2 = R.present([ligne25__1, loc[28]] as const);
   if (ligne25__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -570,7 +582,7 @@ export function decompteTva(decompteTvaIn: DecompteTvaIn): DecompteTva {
   } else {
      ligneTd__1 = BigInt(0);
   }
-  ligneTd__2 = R.present([ligneTd__1, loc[27]] as const);
+  ligneTd__2 = R.present([ligneTd__1, loc[29]] as const);
   if (ligneTd__2.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -591,7 +603,7 @@ export function decompteTva(decompteTvaIn: DecompteTvaIn): DecompteTva {
         }
      }
   }
-  ligne26__2 = R.present([ligne26__1, loc[28]] as const);
+  ligne26__2 = R.present([ligne26__1, loc[30]] as const);
   if (ligne26__2.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -604,7 +616,7 @@ export function decompteTva(decompteTvaIn: DecompteTvaIn): DecompteTva {
   } else {
      seuilRemboursementAtteint__1 = BigInt(76000);
   }
-  seuilRemboursementAtteint__2 = R.present([(ligne25 >= seuilRemboursementAtteint__1), loc[38]] as const);
+  seuilRemboursementAtteint__2 = R.present([(ligne25 >= seuilRemboursementAtteint__1), loc[42]] as const);
   if (seuilRemboursementAtteint__2.tag === "Absent") {
     R.error("NoValue", loc[7]);
   }
@@ -617,7 +629,7 @@ export function decompteTva(decompteTvaIn: DecompteTvaIn): DecompteTva {
   } else {
      ligneAa__1 = BigInt(0);
   }
-  ligneAa__2 = R.present([ligneAa__1, loc[29]] as const);
+  ligneAa__2 = R.present([ligneAa__1, loc[31]] as const);
   if (ligneAa__2.tag === "Absent") {
     R.error("NoValue", loc[8]);
   }
@@ -630,7 +642,7 @@ export function decompteTva(decompteTvaIn: DecompteTvaIn): DecompteTva {
   } else {
      ligne27__1 = (ligne25 - ligne26);
   }
-  ligne27__2 = R.present([ligne27__1, loc[30]] as const);
+  ligne27__2 = R.present([ligne27__1, loc[32]] as const);
   if (ligne27__2.tag === "Absent") {
     R.error("NoValue", loc[9]);
   }
@@ -643,7 +655,7 @@ export function decompteTva(decompteTvaIn: DecompteTvaIn): DecompteTva {
   } else {
      ligneX5__1 = arrondiDe(creditAcciseConstate);
   }
-  ligneX5__2 = R.present([ligneX5__1, loc[31]] as const);
+  ligneX5__2 = R.present([ligneX5__1, loc[33]] as const);
   if (ligneX5__2.tag === "Absent") {
     R.error("NoValue", loc[10]);
   }
@@ -651,7 +663,7 @@ export function decompteTva(decompteTvaIn: DecompteTvaIn): DecompteTva {
     arg = ligneX5__2.value;
     ligneX5 = arg[0];
   }
-  ligneY4__1 = R.present([(arrondiDe(creditAcciseConstate) - ligneX5), loc[32]] as const);
+  ligneY4__1 = R.present([(arrondiDe(creditAcciseConstate) - ligneX5), loc[34]] as const);
   if (ligneY4__1.tag === "Absent") {
     R.error("NoValue", loc[11]);
   }
@@ -659,7 +671,7 @@ export function decompteTva(decompteTvaIn: DecompteTvaIn): DecompteTva {
     arg = ligneY4__1.value;
     ligneY4 = arg[0];
   }
-  ligne28__1 = R.present([(ligneTd - ligneX5), loc[33]] as const);
+  ligne28__1 = R.present([(ligneTd - ligneX5), loc[35]] as const);
   if (ligne28__1.tag === "Absent") {
     R.error("NoValue", loc[12]);
   }
@@ -667,7 +679,7 @@ export function decompteTva(decompteTvaIn: DecompteTvaIn): DecompteTva {
     arg = ligne28__1.value;
     ligne28 = arg[0];
   }
-  ligne29__1 = R.present([arrondiDe(taxesAssimilees), loc[34]] as const);
+  ligne29__1 = R.present([arrondiDe(taxesAssimilees), loc[36]] as const);
   if (ligne29__1.tag === "Absent") {
     R.error("NoValue", loc[13]);
   }
@@ -675,7 +687,7 @@ export function decompteTva(decompteTvaIn: DecompteTvaIn): DecompteTva {
     arg = ligne29__1.value;
     ligne29 = arg[0];
   }
-  ligneZ5__1 = R.present([arrondiDe(acciseDue), loc[35]] as const);
+  ligneZ5__1 = R.present([arrondiDe(acciseDue), loc[37]] as const);
   if (ligneZ5__1.tag === "Absent") {
     R.error("NoValue", loc[14]);
   }
@@ -683,28 +695,44 @@ export function decompteTva(decompteTvaIn: DecompteTvaIn): DecompteTva {
     arg = ligneZ5__1.value;
     ligneZ5 = arg[0];
   }
+  ligneX4__1 = R.present([arrondiDe(creditAcciseConstate), loc[38]] as const);
+  if (ligneX4__1.tag === "Absent") {
+    R.error("NoValue", loc[15]);
+  }
+  else if (ligneX4__1.tag === "Present") {
+    arg = ligneX4__1.value;
+    ligneX4 = arg[0];
+  }
+  ligneZ4__1 = R.present([arrondiDe(acciseDue), loc[39]] as const);
+  if (ligneZ4__1.tag === "Absent") {
+    R.error("NoValue", loc[16]);
+  }
+  else if (ligneZ4__1.tag === "Present") {
+    arg = ligneZ4__1.value;
+    ligneZ4 = arg[0];
+  }
   if (membreDUnGroupe) {
     ligneAb__1 = ((ligne28 + ligne29) + ligneZ5);
   } else {
      ligneAb__1 = BigInt(0);
   }
-  ligneAb__2 = R.present([ligneAb__1, loc[36]] as const);
+  ligneAb__2 = R.present([ligneAb__1, loc[40]] as const);
   if (ligneAb__2.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[17]);
   }
   else if (ligneAb__2.tag === "Present") {
     arg = ligneAb__2.value;
     ligneAb = arg[0];
   }
-  ligne32__1 = R.present([(((ligne28 + ligne29) + ligneZ5) - ligneAb), loc[37]] as const);
+  ligne32__1 = R.present([(((ligne28 + ligne29) + ligneZ5) - ligneAb), loc[41]] as const);
   if (ligne32__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[18]);
   }
   else if (ligne32__1.tag === "Present") {
     arg = ligne32__1.value;
     ligne32 = arg[0];
   }
-  return { montantNegatif: montantNegatif, ligne16: ligne16, ligne23: ligne23, ligne25: ligne25, ligneTd: ligneTd, ligne26: ligne26, seuilRemboursementAtteint: seuilRemboursementAtteint, ligneAa: ligneAa, ligne27: ligne27, ligneX5: ligneX5, ligneY4: ligneY4, ligne28: ligne28, ligne29: ligne29, ligneZ5: ligneZ5, ligneAb: ligneAb, ligne32: ligne32 };
+  return { montantNegatif: montantNegatif, ligne16: ligne16, ligne23: ligne23, ligne25: ligne25, ligneTd: ligneTd, ligne26: ligne26, seuilRemboursementAtteint: seuilRemboursementAtteint, ligneAa: ligneAa, ligne27: ligne27, ligneX5: ligneX5, ligneY4: ligneY4, ligne28: ligne28, ligne29: ligne29, ligneZ5: ligneZ5, ligneX4: ligneX4, ligneZ4: ligneZ4, ligneAb: ligneAb, ligne32: ligne32 };
 }
 
 export function codeDeCase(codeDeCaseIn: CodeDeCaseIn): CodeDeCase {
@@ -915,9 +943,9 @@ export function codeDeCase(codeDeCaseIn: CodeDeCaseIn): CodeDeCase {
   else if (ligne.tag === "Ligne32") {
     code__1 = BigInt(9992);
   }
-  code__2 = R.present([code__1, loc[39]] as const);
+  code__2 = R.present([code__1, loc[43]] as const);
   if (code__2.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[19]);
   }
   else if (code__2.tag === "Present") {
     arg = code__2.value;
@@ -1030,9 +1058,9 @@ export function ligneDuTaux(ligneDuTauxIn: LigneDuTauxIn): LigneDuTaux {
        }
     }
   }
-  ligne__2 = R.present([ligne__1, loc[40]] as const);
+  ligne__2 = R.present([ligne__1, loc[44]] as const);
   if (ligne__2.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[20]);
   }
   else if (ligne__2.tag === "Present") {
     arg = ligne__2.value;
@@ -1066,9 +1094,9 @@ export function ligneDeRegularisation(ligneDeRegularisationIn: LigneDeRegularisa
   else if (regularisation.tag === "CoefficientDeTaxationForfaitaire") {
     ligne__1 = R.absent;
   }
-  ligne__2 = R.present([ligne__1, loc[41]] as const);
+  ligne__2 = R.present([ligne__1, loc[45]] as const);
   if (ligne__2.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[21]);
   }
   else if (ligne__2.tag === "Present") {
     arg = ligne__2.value;
@@ -1086,9 +1114,9 @@ export function ligneDeRegularisation(ligneDeRegularisationIn: LigneDeRegularisa
   else if (regularisation.tag === "CoefficientDeTaxationForfaitaire") {
     cadre22a__1 = true;
   }
-  cadre22a__2 = R.present([cadre22a__1, loc[42]] as const);
+  cadre22a__2 = R.present([cadre22a__1, loc[46]] as const);
   if (cadre22a__2.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[22]);
   }
   else if (cadre22a__2.tag === "Present") {
     arg = cadre22a__2.value;
@@ -1106,9 +1134,9 @@ export function ligneDeRegularisation(ligneDeRegularisationIn: LigneDeRegularisa
   else if (regularisation.tag === "CoefficientDeTaxationForfaitaire") {
     dontTvaCollectee__1 = false;
   }
-  dontTvaCollectee__2 = R.present([dontTvaCollectee__1, loc[43]] as const);
+  dontTvaCollectee__2 = R.present([dontTvaCollectee__1, loc[47]] as const);
   if (dontTvaCollectee__2.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[23]);
   }
   else if (dontTvaCollectee__2.tag === "Present") {
     arg = dontTvaCollectee__2.value;
@@ -1124,10 +1152,10 @@ export function testTvaDue(testTvaDueIn: TestTvaDueIn): TestTvaDue {
   let r__1!: R.Option<readonly [DecompteTva, R.SourcePosition]>;
   let arg!: readonly [DecompteTva, R.SourcePosition];
   result = decompteTva({ tvaBruteIn: [BigInt(2000040), BigInt(100050)], tvaDeductibleIn: [BigInt(600049), BigInt(0)], remboursementDemandeIn: BigInt(0), finDAnneeIn: false, membreDUnGroupeIn: false, creditAcciseConstateIn: BigInt(0), acciseDueIn: BigInt(0), taxesAssimileesIn: BigInt(12050) });
-  result1 = { montantNegatif: result.montantNegatif, ligne16: result.ligne16, ligne23: result.ligne23, ligne25: result.ligne25, ligneTd: result.ligneTd, ligne26: result.ligne26, seuilRemboursementAtteint: result.seuilRemboursementAtteint, ligneAa: result.ligneAa, ligne27: result.ligne27, ligneX5: result.ligneX5, ligneY4: result.ligneY4, ligne28: result.ligne28, ligne29: result.ligne29, ligneZ5: result.ligneZ5, ligneAb: result.ligneAb, ligne32: result.ligne32 };
-  r__1 = R.present([result1, loc[45]] as const);
+  result1 = { montantNegatif: result.montantNegatif, ligne16: result.ligne16, ligne23: result.ligne23, ligne25: result.ligne25, ligneTd: result.ligneTd, ligne26: result.ligne26, seuilRemboursementAtteint: result.seuilRemboursementAtteint, ligneAa: result.ligneAa, ligne27: result.ligne27, ligneX5: result.ligneX5, ligneY4: result.ligneY4, ligne28: result.ligne28, ligne29: result.ligne29, ligneZ5: result.ligneZ5, ligneX4: result.ligneX4, ligneZ4: result.ligneZ4, ligneAb: result.ligneAb, ligne32: result.ligne32 };
+  r__1 = R.present([result1, loc[49]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[44]);
+    R.error("NoValue", loc[48]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1135,27 +1163,27 @@ export function testTvaDue(testTvaDueIn: TestTvaDueIn): TestTvaDue {
   }
   if ((!(r.ligne16 === BigInt(2100100)))) {
     r;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[50]);
   }
   if ((!(r.ligne23 === BigInt(600000)))) {
     r;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[51]);
   }
   if ((!(r.ligneTd === BigInt(1500100)))) {
     r;
-    R.error("AssertionFailed", loc[48]);
+    R.error("AssertionFailed", loc[52]);
   }
   if ((!(r.ligne25 === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[49]);
+    R.error("AssertionFailed", loc[53]);
   }
   if ((!(r.ligne28 === BigInt(1500100)))) {
     r;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[54]);
   }
   if ((!(r.ligne32 === BigInt(1512200)))) {
     r;
-    R.error("AssertionFailed", loc[51]);
+    R.error("AssertionFailed", loc[55]);
   }
   return { r: r };
 }
@@ -1167,10 +1195,10 @@ export function testCreditEtRemboursement(testCreditEtRemboursementIn: TestCredi
   let r__1!: R.Option<readonly [DecompteTva, R.SourcePosition]>;
   let arg!: readonly [DecompteTva, R.SourcePosition];
   result = decompteTva({ tvaBruteIn: [BigInt(100000)], tvaDeductibleIn: [BigInt(200000), BigInt(50000)], remboursementDemandeIn: BigInt(200000), finDAnneeIn: false, membreDUnGroupeIn: false, creditAcciseConstateIn: BigInt(0), acciseDueIn: BigInt(0), taxesAssimileesIn: BigInt(0) });
-  result1 = { montantNegatif: result.montantNegatif, ligne16: result.ligne16, ligne23: result.ligne23, ligne25: result.ligne25, ligneTd: result.ligneTd, ligne26: result.ligne26, seuilRemboursementAtteint: result.seuilRemboursementAtteint, ligneAa: result.ligneAa, ligne27: result.ligne27, ligneX5: result.ligneX5, ligneY4: result.ligneY4, ligne28: result.ligne28, ligne29: result.ligne29, ligneZ5: result.ligneZ5, ligneAb: result.ligneAb, ligne32: result.ligne32 };
-  r__1 = R.present([result1, loc[53]] as const);
+  result1 = { montantNegatif: result.montantNegatif, ligne16: result.ligne16, ligne23: result.ligne23, ligne25: result.ligne25, ligneTd: result.ligneTd, ligne26: result.ligne26, seuilRemboursementAtteint: result.seuilRemboursementAtteint, ligneAa: result.ligneAa, ligne27: result.ligne27, ligneX5: result.ligneX5, ligneY4: result.ligneY4, ligne28: result.ligne28, ligne29: result.ligne29, ligneZ5: result.ligneZ5, ligneX4: result.ligneX4, ligneZ4: result.ligneZ4, ligneAb: result.ligneAb, ligne32: result.ligne32 };
+  r__1 = R.present([result1, loc[57]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[52]);
+    R.error("NoValue", loc[56]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1178,23 +1206,23 @@ export function testCreditEtRemboursement(testCreditEtRemboursementIn: TestCredi
   }
   if ((!(r.ligne25 === BigInt(150000)))) {
     r;
-    R.error("AssertionFailed", loc[54]);
+    R.error("AssertionFailed", loc[58]);
   }
   if ((!(r.ligne26 === BigInt(150000)))) {
     r;
-    R.error("AssertionFailed", loc[55]);
+    R.error("AssertionFailed", loc[59]);
   }
   if ((!(r.ligne27 === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[56]);
+    R.error("AssertionFailed", loc[60]);
   }
   if ((!r.seuilRemboursementAtteint)) {
     r;
-    R.error("AssertionFailed", loc[57]);
+    R.error("AssertionFailed", loc[61]);
   }
   if ((!(r.ligne32 === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[58]);
+    R.error("AssertionFailed", loc[62]);
   }
   return { r: r };
 }
@@ -1206,10 +1234,10 @@ export function testSeuilRemboursement(testSeuilRemboursementIn: TestSeuilRembou
   let r__1!: R.Option<readonly [DecompteTva, R.SourcePosition]>;
   let arg!: readonly [DecompteTva, R.SourcePosition];
   result = decompteTva({ tvaBruteIn: [BigInt(50000)], tvaDeductibleIn: [BigInt(100000)], remboursementDemandeIn: BigInt(0), finDAnneeIn: true, membreDUnGroupeIn: false, creditAcciseConstateIn: BigInt(0), acciseDueIn: BigInt(0), taxesAssimileesIn: BigInt(0) });
-  result1 = { montantNegatif: result.montantNegatif, ligne16: result.ligne16, ligne23: result.ligne23, ligne25: result.ligne25, ligneTd: result.ligneTd, ligne26: result.ligne26, seuilRemboursementAtteint: result.seuilRemboursementAtteint, ligneAa: result.ligneAa, ligne27: result.ligne27, ligneX5: result.ligneX5, ligneY4: result.ligneY4, ligne28: result.ligne28, ligne29: result.ligne29, ligneZ5: result.ligneZ5, ligneAb: result.ligneAb, ligne32: result.ligne32 };
-  r__1 = R.present([result1, loc[60]] as const);
+  result1 = { montantNegatif: result.montantNegatif, ligne16: result.ligne16, ligne23: result.ligne23, ligne25: result.ligne25, ligneTd: result.ligneTd, ligne26: result.ligne26, seuilRemboursementAtteint: result.seuilRemboursementAtteint, ligneAa: result.ligneAa, ligne27: result.ligne27, ligneX5: result.ligneX5, ligneY4: result.ligneY4, ligne28: result.ligne28, ligne29: result.ligne29, ligneZ5: result.ligneZ5, ligneX4: result.ligneX4, ligneZ4: result.ligneZ4, ligneAb: result.ligneAb, ligne32: result.ligne32 };
+  r__1 = R.present([result1, loc[64]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[59]);
+    R.error("NoValue", loc[63]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1217,11 +1245,11 @@ export function testSeuilRemboursement(testSeuilRemboursementIn: TestSeuilRembou
   }
   if ((!(r.ligne27 === BigInt(50000)))) {
     r;
-    R.error("AssertionFailed", loc[61]);
+    R.error("AssertionFailed", loc[65]);
   }
   if ((!r.seuilRemboursementAtteint)) {
     r;
-    R.error("AssertionFailed", loc[62]);
+    R.error("AssertionFailed", loc[66]);
   }
   return { r: r };
 }
@@ -1233,10 +1261,10 @@ export function testCreditAccise(testCreditAcciseIn: TestCreditAcciseIn): TestCr
   let r__1!: R.Option<readonly [DecompteTva, R.SourcePosition]>;
   let arg!: readonly [DecompteTva, R.SourcePosition];
   result = decompteTva({ tvaBruteIn: [BigInt(130000)], tvaDeductibleIn: [BigInt(100000)], remboursementDemandeIn: BigInt(0), finDAnneeIn: false, membreDUnGroupeIn: false, creditAcciseConstateIn: BigInt(45000), acciseDueIn: BigInt(8000), taxesAssimileesIn: BigInt(0) });
-  result1 = { montantNegatif: result.montantNegatif, ligne16: result.ligne16, ligne23: result.ligne23, ligne25: result.ligne25, ligneTd: result.ligneTd, ligne26: result.ligne26, seuilRemboursementAtteint: result.seuilRemboursementAtteint, ligneAa: result.ligneAa, ligne27: result.ligne27, ligneX5: result.ligneX5, ligneY4: result.ligneY4, ligne28: result.ligne28, ligne29: result.ligne29, ligneZ5: result.ligneZ5, ligneAb: result.ligneAb, ligne32: result.ligne32 };
-  r__1 = R.present([result1, loc[64]] as const);
+  result1 = { montantNegatif: result.montantNegatif, ligne16: result.ligne16, ligne23: result.ligne23, ligne25: result.ligne25, ligneTd: result.ligneTd, ligne26: result.ligne26, seuilRemboursementAtteint: result.seuilRemboursementAtteint, ligneAa: result.ligneAa, ligne27: result.ligne27, ligneX5: result.ligneX5, ligneY4: result.ligneY4, ligne28: result.ligne28, ligne29: result.ligne29, ligneZ5: result.ligneZ5, ligneX4: result.ligneX4, ligneZ4: result.ligneZ4, ligneAb: result.ligneAb, ligne32: result.ligne32 };
+  r__1 = R.present([result1, loc[68]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[63]);
+    R.error("NoValue", loc[67]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1244,19 +1272,27 @@ export function testCreditAccise(testCreditAcciseIn: TestCreditAcciseIn): TestCr
   }
   if ((!(r.ligneX5 === BigInt(30000)))) {
     r;
-    R.error("AssertionFailed", loc[65]);
+    R.error("AssertionFailed", loc[69]);
+  }
+  if ((!(r.ligneX4 === BigInt(45000)))) {
+    r;
+    R.error("AssertionFailed", loc[70]);
+  }
+  if ((!(r.ligneZ4 === BigInt(8000)))) {
+    r;
+    R.error("AssertionFailed", loc[71]);
   }
   if ((!(r.ligneY4 === BigInt(15000)))) {
     r;
-    R.error("AssertionFailed", loc[66]);
+    R.error("AssertionFailed", loc[72]);
   }
   if ((!(r.ligne28 === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[67]);
+    R.error("AssertionFailed", loc[73]);
   }
   if ((!(r.ligne32 === BigInt(8000)))) {
     r;
-    R.error("AssertionFailed", loc[68]);
+    R.error("AssertionFailed", loc[74]);
   }
   return { r: r };
 }
@@ -1268,10 +1304,10 @@ export function testMembreDUnGroupe(testMembreDUnGroupeIn: TestMembreDUnGroupeIn
   let r__1!: R.Option<readonly [DecompteTva, R.SourcePosition]>;
   let arg!: readonly [DecompteTva, R.SourcePosition];
   result = decompteTva({ tvaBruteIn: [BigInt(200000)], tvaDeductibleIn: [BigInt(50000)], remboursementDemandeIn: BigInt(0), finDAnneeIn: false, membreDUnGroupeIn: true, creditAcciseConstateIn: BigInt(0), acciseDueIn: BigInt(0), taxesAssimileesIn: BigInt(1000) });
-  result1 = { montantNegatif: result.montantNegatif, ligne16: result.ligne16, ligne23: result.ligne23, ligne25: result.ligne25, ligneTd: result.ligneTd, ligne26: result.ligne26, seuilRemboursementAtteint: result.seuilRemboursementAtteint, ligneAa: result.ligneAa, ligne27: result.ligne27, ligneX5: result.ligneX5, ligneY4: result.ligneY4, ligne28: result.ligne28, ligne29: result.ligne29, ligneZ5: result.ligneZ5, ligneAb: result.ligneAb, ligne32: result.ligne32 };
-  r__1 = R.present([result1, loc[70]] as const);
+  result1 = { montantNegatif: result.montantNegatif, ligne16: result.ligne16, ligne23: result.ligne23, ligne25: result.ligne25, ligneTd: result.ligneTd, ligne26: result.ligne26, seuilRemboursementAtteint: result.seuilRemboursementAtteint, ligneAa: result.ligneAa, ligne27: result.ligne27, ligneX5: result.ligneX5, ligneY4: result.ligneY4, ligne28: result.ligne28, ligne29: result.ligne29, ligneZ5: result.ligneZ5, ligneX4: result.ligneX4, ligneZ4: result.ligneZ4, ligneAb: result.ligneAb, ligne32: result.ligne32 };
+  r__1 = R.present([result1, loc[76]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[69]);
+    R.error("NoValue", loc[75]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1279,11 +1315,11 @@ export function testMembreDUnGroupe(testMembreDUnGroupeIn: TestMembreDUnGroupeIn
   }
   if ((!(r.ligneAb === BigInt(151000)))) {
     r;
-    R.error("AssertionFailed", loc[71]);
+    R.error("AssertionFailed", loc[77]);
   }
   if ((!(r.ligne32 === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[72]);
+    R.error("AssertionFailed", loc[78]);
   }
   return { r: r };
 }
@@ -1295,10 +1331,10 @@ export function testMontantsAuDelaDe2Puissance31(testMontantsAuDelaDe2Puissance3
   let r__1!: R.Option<readonly [DecompteTva, R.SourcePosition]>;
   let arg!: readonly [DecompteTva, R.SourcePosition];
   result = decompteTva({ tvaBruteIn: [BigInt(4294967296), BigInt(50)], tvaDeductibleIn: [BigInt(2147483648)], remboursementDemandeIn: BigInt(0), finDAnneeIn: false, membreDUnGroupeIn: false, creditAcciseConstateIn: BigInt(0), acciseDueIn: BigInt(0), taxesAssimileesIn: BigInt(0) });
-  result1 = { montantNegatif: result.montantNegatif, ligne16: result.ligne16, ligne23: result.ligne23, ligne25: result.ligne25, ligneTd: result.ligneTd, ligne26: result.ligne26, seuilRemboursementAtteint: result.seuilRemboursementAtteint, ligneAa: result.ligneAa, ligne27: result.ligne27, ligneX5: result.ligneX5, ligneY4: result.ligneY4, ligne28: result.ligne28, ligne29: result.ligne29, ligneZ5: result.ligneZ5, ligneAb: result.ligneAb, ligne32: result.ligne32 };
-  r__1 = R.present([result1, loc[74]] as const);
+  result1 = { montantNegatif: result.montantNegatif, ligne16: result.ligne16, ligne23: result.ligne23, ligne25: result.ligne25, ligneTd: result.ligneTd, ligne26: result.ligne26, seuilRemboursementAtteint: result.seuilRemboursementAtteint, ligneAa: result.ligneAa, ligne27: result.ligne27, ligneX5: result.ligneX5, ligneY4: result.ligneY4, ligne28: result.ligne28, ligne29: result.ligne29, ligneZ5: result.ligneZ5, ligneX4: result.ligneX4, ligneZ4: result.ligneZ4, ligneAb: result.ligneAb, ligne32: result.ligne32 };
+  r__1 = R.present([result1, loc[80]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[73]);
+    R.error("NoValue", loc[79]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1306,19 +1342,19 @@ export function testMontantsAuDelaDe2Puissance31(testMontantsAuDelaDe2Puissance3
   }
   if ((!(r.ligne16 === BigInt(4294967400)))) {
     r;
-    R.error("AssertionFailed", loc[75]);
+    R.error("AssertionFailed", loc[81]);
   }
   if ((!(r.ligne23 === BigInt(2147483600)))) {
     r;
-    R.error("AssertionFailed", loc[76]);
+    R.error("AssertionFailed", loc[82]);
   }
   if ((!(r.ligne32 === BigInt(2147483800)))) {
     r;
-    R.error("AssertionFailed", loc[77]);
+    R.error("AssertionFailed", loc[83]);
   }
   if ((!(!r.montantNegatif))) {
     r;
-    R.error("AssertionFailed", loc[78]);
+    R.error("AssertionFailed", loc[84]);
   }
   return { r: r };
 }
@@ -1343,9 +1379,9 @@ export function testCodesDuCadreB(testCodesDuCadreBIn: TestCodesDuCadreBIn): Tes
   let l32__1!: R.Option<readonly [CodeDeCase, R.SourcePosition]>;
   result = codeDeCase({ ligneIn: R.inj("Ligne08", R.UNIT, 0) });
   result1 = { code: result.code };
-  l08__1 = R.present([result1, loc[83]] as const);
+  l08__1 = R.present([result1, loc[89]] as const);
   if (l08__1.tag === "Absent") {
-    R.error("NoValue", loc[79]);
+    R.error("NoValue", loc[85]);
   }
   else if (l08__1.tag === "Present") {
     arg = l08__1.value;
@@ -1353,9 +1389,9 @@ export function testCodesDuCadreB(testCodesDuCadreBIn: TestCodesDuCadreBIn): Tes
   }
   result__1 = codeDeCase({ ligneIn: R.inj("LigneI1", R.UNIT, 16) });
   result1__1 = { code: result__1.code };
-  i1__1 = R.present([result1__1, loc[84]] as const);
+  i1__1 = R.present([result1__1, loc[90]] as const);
   if (i1__1.tag === "Absent") {
-    R.error("NoValue", loc[80]);
+    R.error("NoValue", loc[86]);
   }
   else if (i1__1.tag === "Present") {
     arg = i1__1.value;
@@ -1363,9 +1399,9 @@ export function testCodesDuCadreB(testCodesDuCadreBIn: TestCodesDuCadreBIn): Tes
   }
   result__2 = codeDeCase({ ligneIn: R.inj("Ligne21", R.UNIT, 28) });
   result1__2 = { code: result__2.code };
-  l21__1 = R.present([result1__2, loc[85]] as const);
+  l21__1 = R.present([result1__2, loc[91]] as const);
   if (l21__1.tag === "Absent") {
-    R.error("NoValue", loc[81]);
+    R.error("NoValue", loc[87]);
   }
   else if (l21__1.tag === "Present") {
     arg = l21__1.value;
@@ -1373,9 +1409,9 @@ export function testCodesDuCadreB(testCodesDuCadreBIn: TestCodesDuCadreBIn): Tes
   }
   result__3 = codeDeCase({ ligneIn: R.inj("Ligne32", R.UNIT, 66) });
   result1__3 = { code: result__3.code };
-  l32__1 = R.present([result1__3, loc[86]] as const);
+  l32__1 = R.present([result1__3, loc[92]] as const);
   if (l32__1.tag === "Absent") {
-    R.error("NoValue", loc[82]);
+    R.error("NoValue", loc[88]);
   }
   else if (l32__1.tag === "Present") {
     arg = l32__1.value;
@@ -1383,19 +1419,19 @@ export function testCodesDuCadreB(testCodesDuCadreBIn: TestCodesDuCadreBIn): Tes
   }
   if ((!(l08.code === BigInt(207)))) {
     l08;
-    R.error("AssertionFailed", loc[87]);
+    R.error("AssertionFailed", loc[93]);
   }
   if ((!(i1.code === BigInt(210)))) {
     i1;
-    R.error("AssertionFailed", loc[88]);
+    R.error("AssertionFailed", loc[94]);
   }
   if ((!(l21.code === BigInt(59)))) {
     l21;
-    R.error("AssertionFailed", loc[89]);
+    R.error("AssertionFailed", loc[95]);
   }
   if ((!(l32.code === BigInt(9992)))) {
     l32;
-    R.error("AssertionFailed", loc[90]);
+    R.error("AssertionFailed", loc[96]);
   }
   return { l08: l08, i1: i1, l21: l21, l32: l32 };
 }
@@ -1424,9 +1460,9 @@ export function testLignesDesTaux(testLignesDesTauxIn: TestLignesDesTauxIn): Tes
   let inconnu__1!: R.Option<readonly [LigneDuTaux, R.SourcePosition]>;
   result = ligneDuTaux({ lieuIn: R.inj("FranceContinentale", R.UNIT, 0), tauxIn: R.Decimal.of("20") });
   result1 = { ligne: result.ligne };
-  normal__1 = R.present([result1, loc[96]] as const);
+  normal__1 = R.present([result1, loc[102]] as const);
   if (normal__1.tag === "Absent") {
-    R.error("NoValue", loc[91]);
+    R.error("NoValue", loc[97]);
   }
   else if (normal__1.tag === "Present") {
     arg = normal__1.value;
@@ -1434,9 +1470,9 @@ export function testLignesDesTaux(testLignesDesTauxIn: TestLignesDesTauxIn): Tes
   }
   result__1 = ligneDuTaux({ lieuIn: R.inj("Importation", R.UNIT, 3), tauxIn: R.Decimal.of("11/2") });
   result1__1 = { ligne: result__1.ligne };
-  importReduit__1 = R.present([result1__1, loc[97]] as const);
+  importReduit__1 = R.present([result1__1, loc[103]] as const);
   if (importReduit__1.tag === "Absent") {
-    R.error("NoValue", loc[92]);
+    R.error("NoValue", loc[98]);
   }
   else if (importReduit__1.tag === "Present") {
     arg = importReduit__1.value;
@@ -1444,9 +1480,9 @@ export function testLignesDesTaux(testLignesDesTauxIn: TestLignesDesTauxIn): Tes
   }
   result__2 = ligneDuTaux({ lieuIn: R.inj("Importation", R.UNIT, 3), tauxIn: R.Decimal.of("21/20") });
   result1__2 = { ligne: result__2.ligne };
-  importDom__1 = R.present([result1__2, loc[98]] as const);
+  importDom__1 = R.present([result1__2, loc[104]] as const);
   if (importDom__1.tag === "Absent") {
-    R.error("NoValue", loc[93]);
+    R.error("NoValue", loc[99]);
   }
   else if (importDom__1.tag === "Present") {
     arg = importDom__1.value;
@@ -1454,9 +1490,9 @@ export function testLignesDesTaux(testLignesDesTauxIn: TestLignesDesTauxIn): Tes
   }
   result__3 = ligneDuTaux({ lieuIn: R.inj("Corse", R.UNIT, 1), tauxIn: R.Decimal.of("9/10") });
   result1__3 = { ligne: result__3.ligne };
-  corse__1 = R.present([result1__3, loc[99]] as const);
+  corse__1 = R.present([result1__3, loc[105]] as const);
   if (corse__1.tag === "Absent") {
-    R.error("NoValue", loc[94]);
+    R.error("NoValue", loc[100]);
   }
   else if (corse__1.tag === "Present") {
     arg = corse__1.value;
@@ -1464,33 +1500,33 @@ export function testLignesDesTaux(testLignesDesTauxIn: TestLignesDesTauxIn): Tes
   }
   result__4 = ligneDuTaux({ lieuIn: R.inj("FranceContinentale", R.UNIT, 0), tauxIn: R.Decimal.of("7") });
   result1__4 = { ligne: result__4.ligne };
-  inconnu__1 = R.present([result1__4, loc[100]] as const);
+  inconnu__1 = R.present([result1__4, loc[106]] as const);
   if (inconnu__1.tag === "Absent") {
-    R.error("NoValue", loc[95]);
+    R.error("NoValue", loc[101]);
   }
   else if (inconnu__1.tag === "Present") {
     arg = inconnu__1.value;
     inconnu = arg[0];
   }
-  if ((!R.eq(loc[102], normal.ligne, R.present(R.inj("Ligne08", R.UNIT, 0))))) {
+  if ((!R.eq(loc[108], normal.ligne, R.present(R.inj("Ligne08", R.UNIT, 0))))) {
     normal;
-    R.error("AssertionFailed", loc[101]);
-  }
-  if ((!R.eq(loc[104], importReduit.ligne, R.present(R.inj("LigneI4", R.UNIT, 19))))) {
-    importReduit;
-    R.error("AssertionFailed", loc[103]);
-  }
-  if ((!R.eq(loc[106], importDom.ligne, R.present(R.inj("LigneI6", R.UNIT, 21))))) {
-    importDom;
-    R.error("AssertionFailed", loc[105]);
-  }
-  if ((!R.eq(loc[108], corse.ligne, R.present(R.inj("LigneT5", R.UNIT, 10))))) {
-    corse;
     R.error("AssertionFailed", loc[107]);
   }
-  if ((!R.eq(loc[110], inconnu.ligne, R.absent))) {
-    inconnu;
+  if ((!R.eq(loc[110], importReduit.ligne, R.present(R.inj("LigneI4", R.UNIT, 19))))) {
+    importReduit;
     R.error("AssertionFailed", loc[109]);
+  }
+  if ((!R.eq(loc[112], importDom.ligne, R.present(R.inj("LigneI6", R.UNIT, 21))))) {
+    importDom;
+    R.error("AssertionFailed", loc[111]);
+  }
+  if ((!R.eq(loc[114], corse.ligne, R.present(R.inj("LigneT5", R.UNIT, 10))))) {
+    corse;
+    R.error("AssertionFailed", loc[113]);
+  }
+  if ((!R.eq(loc[116], inconnu.ligne, R.absent))) {
+    inconnu;
+    R.error("AssertionFailed", loc[115]);
   }
   return { normal: normal, importReduit: importReduit, importDom: importDom, corse: corse, inconnu: inconnu };
 }
@@ -1511,9 +1547,9 @@ export function testRegularisations(testRegularisationsIn: TestRegularisationsIn
   let coefficient__1!: R.Option<readonly [LigneDeRegularisation, R.SourcePosition]>;
   result = ligneDeRegularisation({ regularisationIn: R.inj("ReversementDeTaxeDeduite", R.UNIT, 0) });
   result1 = { ligne: result.ligne, cadre22a: result.cadre22a, dontTvaCollectee: result.dontTvaCollectee };
-  reversement__1 = R.present([result1, loc[114]] as const);
+  reversement__1 = R.present([result1, loc[120]] as const);
   if (reversement__1.tag === "Absent") {
-    R.error("NoValue", loc[111]);
+    R.error("NoValue", loc[117]);
   }
   else if (reversement__1.tag === "Present") {
     arg = reversement__1.value;
@@ -1521,9 +1557,9 @@ export function testRegularisations(testRegularisationsIn: TestRegularisationsIn
   }
   result__1 = ligneDeRegularisation({ regularisationIn: R.inj("TaxeCollecteeARecuperer", R.UNIT, 2) });
   result1__1 = { ligne: result__1.ligne, cadre22a: result__1.cadre22a, dontTvaCollectee: result__1.dontTvaCollectee };
-  impaye__1 = R.present([result1__1, loc[115]] as const);
+  impaye__1 = R.present([result1__1, loc[121]] as const);
   if (impaye__1.tag === "Absent") {
-    R.error("NoValue", loc[112]);
+    R.error("NoValue", loc[118]);
   }
   else if (impaye__1.tag === "Present") {
     arg = impaye__1.value;
@@ -1531,37 +1567,37 @@ export function testRegularisations(testRegularisationsIn: TestRegularisationsIn
   }
   result__2 = ligneDeRegularisation({ regularisationIn: R.inj("CoefficientDeTaxationForfaitaire", R.UNIT, 3) });
   result1__2 = { ligne: result__2.ligne, cadre22a: result__2.cadre22a, dontTvaCollectee: result__2.dontTvaCollectee };
-  coefficient__1 = R.present([result1__2, loc[116]] as const);
+  coefficient__1 = R.present([result1__2, loc[122]] as const);
   if (coefficient__1.tag === "Absent") {
-    R.error("NoValue", loc[113]);
+    R.error("NoValue", loc[119]);
   }
   else if (coefficient__1.tag === "Present") {
     arg = coefficient__1.value;
     coefficient = arg[0];
   }
-  if ((!R.eq(loc[118], reversement.ligne, R.present(R.inj("Ligne15", R.UNIT, 22))))) {
+  if ((!R.eq(loc[124], reversement.ligne, R.present(R.inj("Ligne15", R.UNIT, 22))))) {
     reversement;
-    R.error("AssertionFailed", loc[117]);
+    R.error("AssertionFailed", loc[123]);
   }
   if ((!(!reversement.dontTvaCollectee))) {
     reversement;
-    R.error("AssertionFailed", loc[119]);
+    R.error("AssertionFailed", loc[125]);
   }
-  if ((!R.eq(loc[121], impaye.ligne, R.present(R.inj("Ligne21", R.UNIT, 28))))) {
+  if ((!R.eq(loc[127], impaye.ligne, R.present(R.inj("Ligne21", R.UNIT, 28))))) {
     impaye;
-    R.error("AssertionFailed", loc[120]);
+    R.error("AssertionFailed", loc[126]);
   }
   if ((!impaye.dontTvaCollectee)) {
     impaye;
-    R.error("AssertionFailed", loc[122]);
+    R.error("AssertionFailed", loc[128]);
   }
-  if ((!R.eq(loc[124], coefficient.ligne, R.absent))) {
+  if ((!R.eq(loc[130], coefficient.ligne, R.absent))) {
     coefficient;
-    R.error("AssertionFailed", loc[123]);
+    R.error("AssertionFailed", loc[129]);
   }
   if ((!coefficient.cadre22a)) {
     coefficient;
-    R.error("AssertionFailed", loc[125]);
+    R.error("AssertionFailed", loc[131]);
   }
   return { reversement: reversement, impaye: impaye, coefficient: coefficient };
 }
@@ -1628,13 +1664,21 @@ export const __tests: Record<string, () => unknown> = {
       testTvaDue1;
       R.error("AssertionFailed", loc[14], "Automatic test for ligne_z5: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testTvaDue1.r.ligneX4 === BigInt(0)))) {
+      testTvaDue1;
+      R.error("AssertionFailed", loc[15], "Automatic test for ligne_x4: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTvaDue1.r.ligneZ4 === BigInt(0)))) {
+      testTvaDue1;
+      R.error("AssertionFailed", loc[16], "Automatic test for ligne_z4: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testTvaDue1.r.ligneAb === BigInt(0)))) {
       testTvaDue1;
-      R.error("AssertionFailed", loc[15], "Automatic test for ligne_ab: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for ligne_ab: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTvaDue1.r.ligne32 === BigInt(1512200)))) {
       testTvaDue1;
-      R.error("AssertionFailed", loc[16], "Automatic test for ligne_32: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for ligne_32: inconsistency between interpreter and runtime detected");
     }
     testTvaDueTest = testTvaDue1;
     return testTvaDueTest;
@@ -1699,13 +1743,21 @@ export const __tests: Record<string, () => unknown> = {
       testCreditEtRemboursement1;
       R.error("AssertionFailed", loc[14], "Automatic test for ligne_z5: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testCreditEtRemboursement1.r.ligneX4 === BigInt(0)))) {
+      testCreditEtRemboursement1;
+      R.error("AssertionFailed", loc[15], "Automatic test for ligne_x4: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCreditEtRemboursement1.r.ligneZ4 === BigInt(0)))) {
+      testCreditEtRemboursement1;
+      R.error("AssertionFailed", loc[16], "Automatic test for ligne_z4: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testCreditEtRemboursement1.r.ligneAb === BigInt(0)))) {
       testCreditEtRemboursement1;
-      R.error("AssertionFailed", loc[15], "Automatic test for ligne_ab: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for ligne_ab: inconsistency between interpreter and runtime detected");
     }
     if ((!(testCreditEtRemboursement1.r.ligne32 === BigInt(0)))) {
       testCreditEtRemboursement1;
-      R.error("AssertionFailed", loc[16], "Automatic test for ligne_32: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for ligne_32: inconsistency between interpreter and runtime detected");
     }
     testCreditEtRemboursementTest = testCreditEtRemboursement1;
     return testCreditEtRemboursementTest;
@@ -1770,13 +1822,21 @@ export const __tests: Record<string, () => unknown> = {
       testSeuilRemboursement1;
       R.error("AssertionFailed", loc[14], "Automatic test for ligne_z5: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testSeuilRemboursement1.r.ligneX4 === BigInt(0)))) {
+      testSeuilRemboursement1;
+      R.error("AssertionFailed", loc[15], "Automatic test for ligne_x4: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSeuilRemboursement1.r.ligneZ4 === BigInt(0)))) {
+      testSeuilRemboursement1;
+      R.error("AssertionFailed", loc[16], "Automatic test for ligne_z4: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testSeuilRemboursement1.r.ligneAb === BigInt(0)))) {
       testSeuilRemboursement1;
-      R.error("AssertionFailed", loc[15], "Automatic test for ligne_ab: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for ligne_ab: inconsistency between interpreter and runtime detected");
     }
     if ((!(testSeuilRemboursement1.r.ligne32 === BigInt(0)))) {
       testSeuilRemboursement1;
-      R.error("AssertionFailed", loc[16], "Automatic test for ligne_32: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for ligne_32: inconsistency between interpreter and runtime detected");
     }
     testSeuilRemboursementTest = testSeuilRemboursement1;
     return testSeuilRemboursementTest;
@@ -1841,13 +1901,21 @@ export const __tests: Record<string, () => unknown> = {
       testCreditAccise1;
       R.error("AssertionFailed", loc[14], "Automatic test for ligne_z5: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testCreditAccise1.r.ligneX4 === BigInt(45000)))) {
+      testCreditAccise1;
+      R.error("AssertionFailed", loc[15], "Automatic test for ligne_x4: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCreditAccise1.r.ligneZ4 === BigInt(8000)))) {
+      testCreditAccise1;
+      R.error("AssertionFailed", loc[16], "Automatic test for ligne_z4: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testCreditAccise1.r.ligneAb === BigInt(0)))) {
       testCreditAccise1;
-      R.error("AssertionFailed", loc[15], "Automatic test for ligne_ab: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for ligne_ab: inconsistency between interpreter and runtime detected");
     }
     if ((!(testCreditAccise1.r.ligne32 === BigInt(8000)))) {
       testCreditAccise1;
-      R.error("AssertionFailed", loc[16], "Automatic test for ligne_32: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for ligne_32: inconsistency between interpreter and runtime detected");
     }
     testCreditAcciseTest = testCreditAccise1;
     return testCreditAcciseTest;
@@ -1912,13 +1980,21 @@ export const __tests: Record<string, () => unknown> = {
       testMembreDUnGroupe1;
       R.error("AssertionFailed", loc[14], "Automatic test for ligne_z5: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testMembreDUnGroupe1.r.ligneX4 === BigInt(0)))) {
+      testMembreDUnGroupe1;
+      R.error("AssertionFailed", loc[15], "Automatic test for ligne_x4: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMembreDUnGroupe1.r.ligneZ4 === BigInt(0)))) {
+      testMembreDUnGroupe1;
+      R.error("AssertionFailed", loc[16], "Automatic test for ligne_z4: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testMembreDUnGroupe1.r.ligneAb === BigInt(151000)))) {
       testMembreDUnGroupe1;
-      R.error("AssertionFailed", loc[15], "Automatic test for ligne_ab: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for ligne_ab: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMembreDUnGroupe1.r.ligne32 === BigInt(0)))) {
       testMembreDUnGroupe1;
-      R.error("AssertionFailed", loc[16], "Automatic test for ligne_32: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for ligne_32: inconsistency between interpreter and runtime detected");
     }
     testMembreDUnGroupeTest = testMembreDUnGroupe1;
     return testMembreDUnGroupeTest;
@@ -1983,13 +2059,21 @@ export const __tests: Record<string, () => unknown> = {
       testMontantsAuDelaDe2Puissance311;
       R.error("AssertionFailed", loc[14], "Automatic test for ligne_z5: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testMontantsAuDelaDe2Puissance311.r.ligneX4 === BigInt(0)))) {
+      testMontantsAuDelaDe2Puissance311;
+      R.error("AssertionFailed", loc[15], "Automatic test for ligne_x4: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMontantsAuDelaDe2Puissance311.r.ligneZ4 === BigInt(0)))) {
+      testMontantsAuDelaDe2Puissance311;
+      R.error("AssertionFailed", loc[16], "Automatic test for ligne_z4: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testMontantsAuDelaDe2Puissance311.r.ligneAb === BigInt(0)))) {
       testMontantsAuDelaDe2Puissance311;
-      R.error("AssertionFailed", loc[15], "Automatic test for ligne_ab: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for ligne_ab: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMontantsAuDelaDe2Puissance311.r.ligne32 === BigInt(2147483800)))) {
       testMontantsAuDelaDe2Puissance311;
-      R.error("AssertionFailed", loc[16], "Automatic test for ligne_32: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for ligne_32: inconsistency between interpreter and runtime detected");
     }
     testMontantsAuDelaDe2Puissance31Test = testMontantsAuDelaDe2Puissance311;
     return testMontantsAuDelaDe2Puissance31Test;
@@ -2000,19 +2084,19 @@ export const __tests: Record<string, () => unknown> = {
     testCodesDuCadreB1 = testCodesDuCadreB({  });
     if ((!(testCodesDuCadreB1.l08.code === BigInt(207)))) {
       testCodesDuCadreB1;
-      R.error("AssertionFailed", loc[17], "Automatic test for code: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for code: inconsistency between interpreter and runtime detected");
     }
     if ((!(testCodesDuCadreB1.i1.code === BigInt(210)))) {
       testCodesDuCadreB1;
-      R.error("AssertionFailed", loc[17], "Automatic test for code: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for code: inconsistency between interpreter and runtime detected");
     }
     if ((!(testCodesDuCadreB1.l21.code === BigInt(59)))) {
       testCodesDuCadreB1;
-      R.error("AssertionFailed", loc[17], "Automatic test for code: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for code: inconsistency between interpreter and runtime detected");
     }
     if ((!(testCodesDuCadreB1.l32.code === BigInt(9992)))) {
       testCodesDuCadreB1;
-      R.error("AssertionFailed", loc[17], "Automatic test for code: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for code: inconsistency between interpreter and runtime detected");
     }
     testCodesDuCadreBTest = testCodesDuCadreB1;
     return testCodesDuCadreBTest;
@@ -2021,25 +2105,25 @@ export const __tests: Record<string, () => unknown> = {
     let testLignesDesTaux1!: TestLignesDesTaux;
     let testLignesDesTauxTest!: TestLignesDesTaux;
     testLignesDesTaux1 = testLignesDesTaux({  });
-    if ((!R.eq(loc[18], testLignesDesTaux1.normal.ligne, R.present(R.inj("Ligne08", R.UNIT, 0))))) {
+    if ((!R.eq(loc[20], testLignesDesTaux1.normal.ligne, R.present(R.inj("Ligne08", R.UNIT, 0))))) {
       testLignesDesTaux1;
-      R.error("AssertionFailed", loc[18], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[18], testLignesDesTaux1.importReduit.ligne, R.present(R.inj("LigneI4", R.UNIT, 19))))) {
+    if ((!R.eq(loc[20], testLignesDesTaux1.importReduit.ligne, R.present(R.inj("LigneI4", R.UNIT, 19))))) {
       testLignesDesTaux1;
-      R.error("AssertionFailed", loc[18], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[18], testLignesDesTaux1.importDom.ligne, R.present(R.inj("LigneI6", R.UNIT, 21))))) {
+    if ((!R.eq(loc[20], testLignesDesTaux1.importDom.ligne, R.present(R.inj("LigneI6", R.UNIT, 21))))) {
       testLignesDesTaux1;
-      R.error("AssertionFailed", loc[18], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[18], testLignesDesTaux1.corse.ligne, R.present(R.inj("LigneT5", R.UNIT, 10))))) {
+    if ((!R.eq(loc[20], testLignesDesTaux1.corse.ligne, R.present(R.inj("LigneT5", R.UNIT, 10))))) {
       testLignesDesTaux1;
-      R.error("AssertionFailed", loc[18], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[18], testLignesDesTaux1.inconnu.ligne, R.absent))) {
+    if ((!R.eq(loc[20], testLignesDesTaux1.inconnu.ligne, R.absent))) {
       testLignesDesTaux1;
-      R.error("AssertionFailed", loc[18], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
     }
     testLignesDesTauxTest = testLignesDesTaux1;
     return testLignesDesTauxTest;
@@ -2048,41 +2132,41 @@ export const __tests: Record<string, () => unknown> = {
     let testRegularisations1!: TestRegularisations;
     let testRegularisationsTest!: TestRegularisations;
     testRegularisations1 = testRegularisations({  });
-    if ((!R.eq(loc[19], testRegularisations1.reversement.ligne, R.present(R.inj("Ligne15", R.UNIT, 22))))) {
+    if ((!R.eq(loc[21], testRegularisations1.reversement.ligne, R.present(R.inj("Ligne15", R.UNIT, 22))))) {
       testRegularisations1;
-      R.error("AssertionFailed", loc[19], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisations1.reversement.cadre22a === false))) {
       testRegularisations1;
-      R.error("AssertionFailed", loc[20], "Automatic test for cadre_22a: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[22], "Automatic test for cadre_22a: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisations1.reversement.dontTvaCollectee === false))) {
       testRegularisations1;
-      R.error("AssertionFailed", loc[21], "Automatic test for dont_tva_collectée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[23], "Automatic test for dont_tva_collectée: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[19], testRegularisations1.impaye.ligne, R.present(R.inj("Ligne21", R.UNIT, 28))))) {
+    if ((!R.eq(loc[21], testRegularisations1.impaye.ligne, R.present(R.inj("Ligne21", R.UNIT, 28))))) {
       testRegularisations1;
-      R.error("AssertionFailed", loc[19], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisations1.impaye.cadre22a === false))) {
       testRegularisations1;
-      R.error("AssertionFailed", loc[20], "Automatic test for cadre_22a: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[22], "Automatic test for cadre_22a: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisations1.impaye.dontTvaCollectee === true))) {
       testRegularisations1;
-      R.error("AssertionFailed", loc[21], "Automatic test for dont_tva_collectée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[23], "Automatic test for dont_tva_collectée: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[19], testRegularisations1.coefficient.ligne, R.absent))) {
+    if ((!R.eq(loc[21], testRegularisations1.coefficient.ligne, R.absent))) {
       testRegularisations1;
-      R.error("AssertionFailed", loc[19], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisations1.coefficient.cadre22a === true))) {
       testRegularisations1;
-      R.error("AssertionFailed", loc[20], "Automatic test for cadre_22a: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[22], "Automatic test for cadre_22a: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisations1.coefficient.dontTvaCollectee === false))) {
       testRegularisations1;
-      R.error("AssertionFailed", loc[21], "Automatic test for dont_tva_collectée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[23], "Automatic test for dont_tva_collectée: inconsistency between interpreter and runtime detected");
     }
     testRegularisationsTest = testRegularisations1;
     return testRegularisationsTest;

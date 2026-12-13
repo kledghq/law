@@ -32,7 +32,7 @@ describe('ca3Totals', () => {
   })
 
   it('imputes the energy excise credit within line TD', () => {
-    expect(ca3({ grossVatCents: [130_000], deductibleVatCents: [100_000], exciseCreditCents: 45_000, exciseDueCents: 8_000 })).toMatchObject({ lineX5: 300, lineY4: 150, line28: 0, line32: 80 })
+    expect(ca3({ grossVatCents: [130_000], deductibleVatCents: [100_000], exciseCreditCents: 45_000, exciseDueCents: 8_000 })).toMatchObject({ lineX4: 450, lineZ4: 80, lineX5: 300, lineY4: 150, line28: 0, line32: 80 })
   })
 
   it('transfers the credit and the payment of a group member', () => {
