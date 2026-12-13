@@ -1,6 +1,6 @@
 /**
- * Liasse fiscale of the companies at the impôt sur les sociétés, millésime
- * 2026: the arithmetic printed on the declaration n° 2065-SD, its annexe
+ * Liasse fiscale of the companies at the impôt sur les sociétés, millésimes
+ * 2025 and 2026: the arithmetic printed on the declaration n° 2065-SD, its annexe
  * 2065 bis-SD, the tables 2033-A-SD to 2033-G-SD (régime simplifié) and the
  * tables 2050-SD to 2059-G-SD (régime réel normal), and in their notices.
  *
@@ -43,22 +43,66 @@ import * as F59 from '../generated/F2050_2026_2059_f.js'
 import * as G59 from '../generated/F2050_2026_2059_g.js'
 import * as D2065 from '../generated/F2065_2026_2065.js'
 import * as Bis2065 from '../generated/F2065_2026_2065_bis.js'
+// Millésime 2025: the same scopes, with the boxes of that year.
+import * as A33_25 from '../generated/F2033_2025_2033_a.js'
+import * as B33_25 from '../generated/F2033_2025_2033_b.js'
+import * as C33_25 from '../generated/F2033_2025_2033_c.js'
+import * as D33_25 from '../generated/F2033_2025_2033_d.js'
+import * as E33_25 from '../generated/F2033_2025_2033_e.js'
+import * as F33_25 from '../generated/F2033_2025_2033_f.js'
+import * as G33_25 from '../generated/F2033_2025_2033_g.js'
+import * as T2050_25 from '../generated/F2050_2025_2050.js'
+import * as T2051_25 from '../generated/F2050_2025_2051.js'
+import * as T2052_25 from '../generated/F2050_2025_2052.js'
+import * as T2053_25 from '../generated/F2050_2025_2053.js'
+import * as T2054_25 from '../generated/F2050_2025_2054.js'
+import * as Bis2054_25 from '../generated/F2050_2025_2054_bis.js'
+import * as T2055_25 from '../generated/F2050_2025_2055.js'
+import * as T2056_25 from '../generated/F2050_2025_2056.js'
+import * as T2057_25 from '../generated/F2050_2025_2057.js'
+import * as A58_25 from '../generated/F2050_2025_2058_a.js'
+import * as B58_25 from '../generated/F2050_2025_2058_b.js'
+import * as C58_25 from '../generated/F2050_2025_2058_c.js'
+import * as A59_25 from '../generated/F2050_2025_2059_a.js'
+import * as B59_25 from '../generated/F2050_2025_2059_b.js'
+import * as C59_25 from '../generated/F2050_2025_2059_c.js'
+import * as D59_25 from '../generated/F2050_2025_2059_d.js'
+import * as E59_25 from '../generated/F2050_2025_2059_e.js'
+import * as F59_25 from '../generated/F2050_2025_2059_f.js'
+import * as G59_25 from '../generated/F2050_2025_2059_g.js'
+import * as Bis2065_25 from '../generated/F2065_2025_2065_bis.js'
 
 const DGFIP = 'https://www.impots.gouv.fr/sites/default/files/formulaires/'
 
-const SOURCES_2033: LawSource[] = [
-  { label: 'Liasse n° 2033-SD 2026 (cerfa n° 15948*08), tableaux n° 2033-A-SD à 2033-G-SD', url: `${DGFIP}2033-sd/2026/2033-sd_5394.pdf` },
-  { label: 'Notice n° 2033-NOT-SD 2026 (n° 50448#28)', url: `${DGFIP}2033-sd/2026/2033-sd_5395.pdf` },
-]
-const SOURCES_2050: LawSource[] = [
-  { label: 'Liasse n° 2050 2026 (cerfa n° 15949*08), tableaux n° 2050-SD à 2059-G-SD', url: `${DGFIP}2050-liasse/2026/2050-liasse_5320.pdf` },
-  { label: 'Notice n° 2032-NOT-SD 2026 (n° 50446#28)', url: `${DGFIP}2032-not-sd/2026/2032-not-sd_5323.pdf` },
-]
-const SOURCES_2065: LawSource[] = [
-  { label: 'Formulaire n° 2065-SD 2026 (cerfa n° 11084*28), annexe n° 2065 bis-SD et notice', url: `${DGFIP}2065-sd/2026/2065-sd_5381.pdf` },
-]
+const SOURCES_2033: Record<number, LawSource[]> = {
+  2025: [
+    { label: 'Liasse n° 2033-SD 2025 (cerfa n° 15948*07), tableaux n° 2033-A-SD à 2033-G-SD', url: `${DGFIP}2033-sd/2025/2033-sd_5015.pdf` },
+    { label: 'Notice n° 2033-NOT-SD 2025 (n° 50448#27)', url: `${DGFIP}2033-sd/2025/2033-sd_5016.pdf` },
+  ],
+  2026: [
+    { label: 'Liasse n° 2033-SD 2026 (cerfa n° 15948*08), tableaux n° 2033-A-SD à 2033-G-SD', url: `${DGFIP}2033-sd/2026/2033-sd_5394.pdf` },
+    { label: 'Notice n° 2033-NOT-SD 2026 (n° 50448#28)', url: `${DGFIP}2033-sd/2026/2033-sd_5395.pdf` },
+  ],
+}
+const SOURCES_2050: Record<number, LawSource[]> = {
+  2025: [
+    { label: 'Liasse n° 2050 2025 (cerfa n° 15949*07), tableaux n° 2050-SD à 2059-G-SD', url: `${DGFIP}2050-liasse/2025/2050-liasse_5013.pdf` },
+    { label: 'Notice n° 2032-NOT-SD 2025 (n° 50446#27)', url: `${DGFIP}2032-not-sd/2025/2032-not-sd_5014.pdf` },
+  ],
+  2026: [
+    { label: 'Liasse n° 2050 2026 (cerfa n° 15949*08), tableaux n° 2050-SD à 2059-G-SD', url: `${DGFIP}2050-liasse/2026/2050-liasse_5320.pdf` },
+    { label: 'Notice n° 2032-NOT-SD 2026 (n° 50446#28)', url: `${DGFIP}2032-not-sd/2026/2032-not-sd_5323.pdf` },
+  ],
+}
+const SOURCES_2065: Record<number, LawSource[]> = {
+  2025: [{ label: 'Formulaire n° 2065-SD 2025 (cerfa n° 11084*26), annexe n° 2065 bis-SD et notice', url: `${DGFIP}2065-sd/2025/2065-sd_4994.pdf` }],
+  2026: [{ label: 'Formulaire n° 2065-SD 2026 (cerfa n° 11084*28), annexe n° 2065 bis-SD et notice', url: `${DGFIP}2065-sd/2026/2065-sd_5381.pdf` }],
+}
+/** Cadres F (CES) and I (CTM) of the 2065-SD: first printed on the millésime 2026 (exercices closed from 31 December 2025). */
+const SOURCES_2065_CONTRIBUTIONS: Record<number, LawSource[]> = { 2026: SOURCES_2065[2026] }
 
-const MILLESIME = 2026
+/** The module of the millésime: 2025, else 2026 (held() has checked the millésime is held). */
+const pick = <A, B>(millesime: number, m2025: A, m2026: B): A | B => (millesime === 2025 ? m2025 : m2026)
 
 /** Values of the boxes of a table, in cents, by the code printed on the form. */
 export type Boxes<K extends string> = Partial<Record<K, number>>
@@ -67,8 +111,9 @@ export type Euros<K extends string> = Record<K, number>
 
 const euros = (m: bigint) => cents(m) / 100
 
-function held<T>(millesime: number, sources: LawSource[], compute: () => T): ForMillesime<T> {
-  if (millesime !== MILLESIME) return { available: false, millesime }
+function held<T>(millesime: number, held: Record<number, LawSource[]>, compute: () => T): ForMillesime<T> {
+  const sources = held[millesime]
+  if (!sources) return { available: false, millesime }
   return { available: true, millesime, sources, ...compute() }
 }
 
@@ -120,7 +165,7 @@ export interface Form2033A {
 export function form2033ABalanceSheet(input: { millesime: number; boxes: Boxes<A33In> }): ForMillesime<Form2033A> {
   return held(input.millesime, SOURCES_2033, () => {
     const b = reader('2033-A-SD', input.boxes, [A33_FIXED_GROSS, A33_FIXED_DEPRECIATION, A33_CURRENT_GROSS, A33_CURRENT_DEPRECIATION, A33_EQUITY, A33_DEBTS, ['154']])
-    const r = A33.bilanSimplifie({
+    const r = pick(input.millesime, A33_25, A33).bilanSimplifie({
       actifImmobiliseBrutIn: b.list(A33_FIXED_GROSS),
       actifImmobiliseAmortissementsIn: b.list(A33_FIXED_DEPRECIATION),
       actifCirculantBrutIn: b.list(A33_CURRENT_GROSS),
@@ -153,7 +198,7 @@ type B33AIn = (typeof B33_OPERATING_INCOME | typeof B33_OPERATING_CHARGES | type
 export function form2033BAccountingResult(input: { millesime: number; boxes: Boxes<B33AIn> }): ForMillesime<{ lines: Euros<'232' | '264' | '270' | '310'> }> {
   return held(input.millesime, SOURCES_2033, () => {
     const b = reader('2033-B-SD (A)', input.boxes, [B33_OPERATING_INCOME, B33_OPERATING_CHARGES, B33_OTHER])
-    const r = B33.resultatComptable({
+    const r = pick(input.millesime, B33_25, B33).resultatComptable({
       produitsDExploitationIn: b.list(B33_OPERATING_INCOME),
       chargesDExploitationIn: b.list(B33_OPERATING_CHARGES),
       ligne280In: b.one('280'),
@@ -195,7 +240,7 @@ export interface Form2033BTaxResult {
 export function form2033BTaxResult(input: TaxResultInput<(typeof B33_REINTEGRATIONS | typeof B33_DEDUCTIONS)[number]>): ForMillesime<Form2033BTaxResult> {
   return held(input.millesime, SOURCES_2033, () => {
     const b = reader('2033-B-SD (B)', input.boxes, [B33_REINTEGRATIONS, B33_DEDUCTIONS])
-    const r = B33.resultatFiscal({
+    const r = pick(input.millesime, B33_25, B33).resultatFiscal({
       ligne310In: money(input.accountingResultCents, 'accountingResultCents'),
       reintegrationsIn: b.list(B33_REINTEGRATIONS),
       deductionsIn: b.list(B33_DEDUCTIONS),
@@ -239,12 +284,12 @@ function movements<K extends string>(input: MovementsInput, codes: readonly [K, 
 
 /** 2033-C-SD, cadre I, immobilisations: totals 490 (opening), 492 (increases), 494 (decreases), 496 (closing). */
 export function form2033CFixedAssets(input: MovementsInput): ForMillesime<{ lines: Euros<'490' | '492' | '494' | '496'> }> {
-  return held(input.millesime, SOURCES_2033, () => movements(input, ['490', '492', '494', '496'], C33.immobilisations))
+  return held(input.millesime, SOURCES_2033, () => movements(input, ['490', '492', '494', '496'], pick(input.millesime, C33_25, C33).immobilisations))
 }
 
 /** 2033-C-SD, cadre II, amortissements: totals 570, 572, 574, 576. */
 export function form2033CDepreciation(input: MovementsInput): ForMillesime<{ lines: Euros<'570' | '572' | '574' | '576'> }> {
-  return held(input.millesime, SOURCES_2033, () => movements(input, ['570', '572', '574', '576'], C33.amortissements))
+  return held(input.millesime, SOURCES_2033, () => movements(input, ['570', '572', '574', '576'], pick(input.millesime, C33_25, C33).amortissements))
 }
 
 export interface Form2033CGainsInput {
@@ -277,7 +322,7 @@ export function form2033CGains(input: Form2033CGainsInput): ForMillesime<Form203
     const b = reader('2033-C-SD (III)', input.boxes, [['590', '594', '595']])
     const column = (pick: (d: Form2033CGainsInput['disposals'][number]) => number | undefined, name: string) =>
       input.disposals.map((d, i) => money(pick(d) ?? 0, `disposals[${i}].${name}`))
-    const r = C33.plusValues({
+    const r = pick(input.millesime, C33_25, C33).plusValues({
       valeursDActifIn: column((d) => d.assetValueCents, 'assetValueCents'),
       amortissementsIn: column((d) => d.depreciationCents, 'depreciationCents'),
       prixDeCessionIn: column((d) => d.salePriceCents, 'salePriceCents'),
@@ -302,20 +347,20 @@ export function form2033CGains(input: Form2033CGainsInput): ForMillesime<Form203
 
 /** 2033-D-SD, cadre I-A, provisions: totals 680 (opening), 682 (dotations), 684 (reprises), 686 (closing). */
 export function form2033DProvisions(input: MovementsInput): ForMillesime<{ lines: Euros<'680' | '682' | '684' | '686'> }> {
-  return held(input.millesime, SOURCES_2033, () => movements(input, ['680', '682', '684', '686'], D33.provisions))
+  return held(input.millesime, SOURCES_2033, () => movements(input, ['680', '682', '684', '686'], pick(input.millesime, D33_25, D33).provisions))
 }
 
 /** 2033-D-SD, cadre I-B, amortissements dérogatoires: totals 770 (dotations) and 775 (reprises). */
 export function form2033DDerogatoryDepreciation(input: { millesime: number; dotationsCents: number[]; reprisesCents: number[] }): ForMillesime<{ lines: Euros<'770' | '775'> }> {
   return held(input.millesime, SOURCES_2033, () => {
-    const r = D33.amortissementsDerogatoires({ dotationsIn: amounts(input.dotationsCents, 'dotationsCents'), reprisesIn: amounts(input.reprisesCents, 'reprisesCents') })
+    const r = pick(input.millesime, D33_25, D33).amortissementsDerogatoires({ dotationsIn: amounts(input.dotationsCents, 'dotationsCents'), reprisesIn: amounts(input.reprisesCents, 'reprisesCents') })
     return { lines: { '770': euros(r.ligne770), '775': euros(r.ligne775) } }
   })
 }
 
 /** 2033-D-SD, cadre I-C: total 780 of the non-deductible provisions and accrued charges, carried to line 322 of the 2033-B-SD. */
 export function form2033DNonDeductibleProvisions(input: { millesime: number; dotationsCents: number[] }): ForMillesime<{ lines: Euros<'780'> }> {
-  return held(input.millesime, SOURCES_2033, () => ({ lines: { '780': euros(D33.provisionsNonDeductibles({ dotationsIn: amounts(input.dotationsCents, 'dotationsCents') }).ligne780) } }))
+  return held(input.millesime, SOURCES_2033, () => ({ lines: { '780': euros(pick(input.millesime, D33_25, D33).provisionsNonDeductibles({ dotationsIn: amounts(input.dotationsCents, 'dotationsCents') }).ligne780) } }))
 }
 
 export interface DeficitsFollowUp<K extends string> {
@@ -328,7 +373,7 @@ export interface DeficitsFollowUp<K extends string> {
 export function form2033DDeficits(input: { millesime: number; boxes: Boxes<'982' | '982 bis' | '983' | '860'> }): ForMillesime<DeficitsFollowUp<'984' | '870'>> {
   return held(input.millesime, SOURCES_2033, () => {
     const b = reader('2033-D-SD (II)', input.boxes, [['982', '982 bis', '983', '860']])
-    const r = D33.deficitsReportables({ ligne982In: b.one('982'), ligne982BisIn: b.one('982 bis'), ligne983In: b.one('983'), ligne860In: b.one('860') })
+    const r = pick(input.millesime, D33_25, D33).deficitsReportables({ ligne982In: b.one('982'), ligne982BisIn: b.one('982 bis'), ligne983In: b.one('983'), ligne860In: b.one('860') })
     return { lines: { '984': euros(r.ligne984), '870': euros(r.ligne870) }, excessImputation: r.imputationExcessive }
   })
 }
@@ -345,16 +390,23 @@ export interface ValueAdded<K extends string> {
 
 const E33_TURNOVER = ['108', '118', '119'] as const
 const E33_OTHER_INCOME = ['115', '143', '113', '111', '153'] as const
+// Millésime 2025: box 105 (refacturations de frais) in total 1, box 116 (transferts de charges) in total 2.
+const E33_TURNOVER_2025 = ['108', '118', '119', '105'] as const
+const E33_OTHER_INCOME_2025 = ['115', '143', '113', '111', '116', '153'] as const
 const E33_CHARGES = ['121', '145', '125', '310', '133', '148', '128', '135', '150'] as const
 
-/** 2033-E-SD: totals 106, 144, 152 and value added 137 (total 1 + total 2 − total 3). Box 310 is the rents line (146 in the notice). */
+/**
+ * 2033-E-SD: totals 106, 144, 152 and value added 137 (total 1 + total 2 − total 3). Box 310 is the rents line (146 in the notice).
+ * Boxes 105 and 116 (transferts de charges) are on the millésime 2025 only.
+ */
 export function form2033EValueAdded(input: {
   millesime: number
-  boxes: Boxes<(typeof E33_TURNOVER | typeof E33_OTHER_INCOME | typeof E33_CHARGES)[number] | '117'>
+  boxes: Boxes<(typeof E33_TURNOVER_2025 | typeof E33_OTHER_INCOME_2025 | typeof E33_CHARGES)[number] | '117'>
 }): ForMillesime<ValueAdded<'106' | '144' | '152' | '137'>> {
   return held(input.millesime, SOURCES_2033, () => {
-    const b = reader('2033-E-SD', input.boxes, [E33_TURNOVER, E33_OTHER_INCOME, E33_CHARGES, ['117']])
-    const r = E33.valeurAjoutee({ chiffreDAffairesIn: b.list(E33_TURNOVER), autresProduitsIn: b.list(E33_OTHER_INCOME), chargesIn: b.list(E33_CHARGES), ligne117In: b.one('117') })
+    const [turnover, other] = input.millesime === 2025 ? [E33_TURNOVER_2025, E33_OTHER_INCOME_2025] : [E33_TURNOVER, E33_OTHER_INCOME]
+    const b = reader('2033-E-SD', input.boxes, [turnover, other, E33_CHARGES, ['117']])
+    const r = pick(input.millesime, E33_25, E33).valeurAjoutee({ chiffreDAffairesIn: b.list(turnover), autresProduitsIn: b.list(other), chargesIn: b.list(E33_CHARGES), ligne117In: b.one('117') })
     return {
       lines: { '106': euros(r.ligne106), '144': euros(r.ligne144), '152': euros(r.ligne152), '137': euros(r.ligne137) },
       carriedToCadreC: euros(r.reportCadreC),
@@ -365,16 +417,20 @@ export function form2033EValueAdded(input: {
 
 const E59_TURNOVER = ['OA', 'OK', 'OL'] as const
 const E59_OTHER_INCOME = ['OH', 'OE', 'OF', 'OD', 'XT'] as const
+// Millésime 2025: box OT (refacturations de frais) in total 1, box OI (transferts de charges) in total 2.
+const E59_TURNOVER_2025 = ['OA', 'OK', 'OL', 'OT'] as const
+const E59_OTHER_INCOME_2025 = ['OH', 'OE', 'OF', 'OD', 'OI', 'XT'] as const
 const E59_CHARGES = ['ON', 'OQ', 'OR', 'OS', 'OZ', 'OW', 'OU', 'O9', 'OY'] as const
 
-/** 2059-E-SD: totals OX, OM, OJ and value added OG (total 1 + total 2 − total 3). */
+/** 2059-E-SD: totals OX, OM, OJ and value added OG (total 1 + total 2 − total 3). Boxes OT and OI are on the millésime 2025 only. */
 export function form2059EValueAdded(input: {
   millesime: number
-  boxes: Boxes<(typeof E59_TURNOVER | typeof E59_OTHER_INCOME | typeof E59_CHARGES)[number] | 'SA'>
+  boxes: Boxes<(typeof E59_TURNOVER_2025 | typeof E59_OTHER_INCOME_2025 | typeof E59_CHARGES)[number] | 'SA'>
 }): ForMillesime<ValueAdded<'OX' | 'OM' | 'OJ' | 'OG'>> {
   return held(input.millesime, SOURCES_2050, () => {
-    const b = reader('2059-E-SD', input.boxes, [E59_TURNOVER, E59_OTHER_INCOME, E59_CHARGES, ['SA']])
-    const r = E59.valeurAjoutee({ chiffreDAffairesIn: b.list(E59_TURNOVER), autresProduitsIn: b.list(E59_OTHER_INCOME), chargesIn: b.list(E59_CHARGES), ligneSaIn: b.one('SA') })
+    const [turnover, other] = input.millesime === 2025 ? [E59_TURNOVER_2025, E59_OTHER_INCOME_2025] : [E59_TURNOVER, E59_OTHER_INCOME]
+    const b = reader('2059-E-SD', input.boxes, [turnover, other, E59_CHARGES, ['SA']])
+    const r = pick(input.millesime, E59_25, E59).valeurAjoutee({ chiffreDAffairesIn: b.list(turnover), autresProduitsIn: b.list(other), chargesIn: b.list(E59_CHARGES), ligneSaIn: b.one('SA') })
     return {
       lines: { OX: euros(r.ligneOx), OM: euros(r.ligneOm), OJ: euros(r.ligneOj), OG: euros(r.ligneOg) },
       carriedToCadreC: euros(r.reportCadreC),
@@ -413,7 +469,7 @@ const capital = (totalHolders: bigint, totalShares: bigint, listed: readonly boo
 /** 2033-F-SD, composition du capital social: 905 (901 + 903), 906 (902 + 904), and who holds 10 % at least. */
 export function form2033FCapital(input: CapitalInput): ForMillesime<Capital> {
   return held(input.millesime, SOURCES_2033, () => {
-    const r = F33.compositionDuCapital({
+    const r = pick(input.millesime, F33_25, F33).compositionDuCapital({
       ligne901In: shares(input.legalHolders, 'legalHolders'),
       ligne902In: shares(input.legalShares, 'legalShares'),
       ligne903In: shares(input.naturalHolders, 'naturalHolders'),
@@ -427,7 +483,7 @@ export function form2033FCapital(input: CapitalInput): ForMillesime<Capital> {
 /** 2059-F-SD, composition du capital social: P5 (P1 + P2), P6 (P3 + P4), and who holds 10 % at least. */
 export function form2059FCapital(input: CapitalInput): ForMillesime<Capital> {
   return held(input.millesime, SOURCES_2050, () => {
-    const r = F59.compositionDuCapital({
+    const r = pick(input.millesime, F59_25, F59).compositionDuCapital({
       ligneP1In: shares(input.legalHolders, 'legalHolders'),
       ligneP3In: shares(input.legalShares, 'legalShares'),
       ligneP2In: shares(input.naturalHolders, 'naturalHolders'),
@@ -448,7 +504,7 @@ export interface Subsidiaries {
 /** 2033-G-SD, filiales et participations: the companies held directly at 10 % at least and their number (905). */
 export function form2033GSubsidiaries(input: { millesime: number; holdingsHundredths: number[] }): ForMillesime<Subsidiaries> {
   return held(input.millesime, SOURCES_2033, () => {
-    const r = G33.filialesEtParticipations({ detentionsIn: input.holdingsHundredths.map((h, i) => holding(h, `holdingsHundredths[${i}]`)) })
+    const r = pick(input.millesime, G33_25, G33).filialesEtParticipations({ detentionsIn: input.holdingsHundredths.map((h, i) => holding(h, `holdingsHundredths[${i}]`)) })
     return { listed: [...r.aDeclarer], count: Number(r.ligne905) }
   })
 }
@@ -456,7 +512,7 @@ export function form2033GSubsidiaries(input: { millesime: number; holdingsHundre
 /** 2059-G-SD, filiales et participations: the companies held directly at 10 % at least and their number (P5). */
 export function form2059GSubsidiaries(input: { millesime: number; holdingsHundredths: number[] }): ForMillesime<Subsidiaries> {
   return held(input.millesime, SOURCES_2050, () => {
-    const r = G59.filialesEtParticipations({ detentionsIn: input.holdingsHundredths.map((h, i) => holding(h, `holdingsHundredths[${i}]`)) })
+    const r = pick(input.millesime, G59_25, G59).filialesEtParticipations({ detentionsIn: input.holdingsHundredths.map((h, i) => holding(h, `holdingsHundredths[${i}]`)) })
     return { listed: [...r.aDeclarer], count: Number(r.ligneP5) }
   })
 }
@@ -468,16 +524,21 @@ const T2050_FIXED_DEPRECIATION = ['AC', 'CQ', 'AG', 'AI', 'AK', 'AM', 'AO', 'AQ'
 const T2050_CURRENT_GROSS = ['BL', 'BN', 'BP', 'BR', 'BT', 'BV', 'BX', 'BZ', 'CB', 'CD', 'CF', 'CH'] as const
 const T2050_CURRENT_DEPRECIATION = ['BM', 'BO', 'BQ', 'BS', 'BU', 'BW', 'BY', 'CA', 'CC', 'CE', 'CG', 'CI'] as const
 const T2050_OTHER = ['AA', 'CW', 'CM', 'CN'] as const
-type T2050In = (typeof T2050_FIXED_GROSS | typeof T2050_FIXED_DEPRECIATION | typeof T2050_CURRENT_GROSS | typeof T2050_CURRENT_DEPRECIATION | typeof T2050_OTHER)[number]
+// Millésime 2025: « Avances et acomptes » on tangible assets have their own line, AX (gross) and AY (depreciation).
+const T2050_FIXED_GROSS_2025 = ['AB', 'CX', 'AF', 'AH', 'AJ', 'AL', 'AN', 'AP', 'AR', 'AT', 'AV', 'AX', 'CS', 'CU', 'BB', 'BD', 'BF', 'BH'] as const
+const T2050_FIXED_DEPRECIATION_2025 = ['AC', 'CQ', 'AG', 'AI', 'AK', 'AM', 'AO', 'AQ', 'AS', 'AU', 'AW', 'AY', 'CT', 'CV', 'BC', 'BE', 'BG', 'BI'] as const
+type T2050In =
+  | (typeof T2050_FIXED_GROSS_2025 | typeof T2050_FIXED_DEPRECIATION_2025 | typeof T2050_CURRENT_GROSS | typeof T2050_CURRENT_DEPRECIATION | typeof T2050_OTHER)[number]
 
-/** 2050-SD, bilan actif: totals BJ, BK (II), CJ, CK (III), CO and 1A (I to VI), and the net grand total. */
+/** 2050-SD, bilan actif: totals BJ, BK (II), CJ, CK (III), CO and 1A (I to VI), and the net grand total. Boxes AX and AY are on the millésime 2025 only. */
 export function form2050Assets(input: { millesime: number; boxes: Boxes<T2050In> }): ForMillesime<{ lines: Euros<'BJ' | 'BK' | 'CJ' | 'CK' | 'CO' | '1A'>; netTotal: number }> {
   return held(input.millesime, SOURCES_2050, () => {
-    const b = reader('2050-SD', input.boxes, [T2050_FIXED_GROSS, T2050_FIXED_DEPRECIATION, T2050_CURRENT_GROSS, T2050_CURRENT_DEPRECIATION, T2050_OTHER])
-    const r = T2050.bilanActif({
+    const [gross, depreciation] = input.millesime === 2025 ? [T2050_FIXED_GROSS_2025, T2050_FIXED_DEPRECIATION_2025] : [T2050_FIXED_GROSS, T2050_FIXED_DEPRECIATION]
+    const b = reader('2050-SD', input.boxes, [gross, depreciation, T2050_CURRENT_GROSS, T2050_CURRENT_DEPRECIATION, T2050_OTHER])
+    const r = pick(input.millesime, T2050_25, T2050).bilanActif({
       ligneAaIn: b.one('AA'),
-      actifImmobiliseBrutIn: b.list(T2050_FIXED_GROSS),
-      actifImmobiliseAmortissementsIn: b.list(T2050_FIXED_DEPRECIATION),
+      actifImmobiliseBrutIn: b.list(gross),
+      actifImmobiliseAmortissementsIn: b.list(depreciation),
       actifCirculantBrutIn: b.list(T2050_CURRENT_GROSS),
       actifCirculantAmortissementsIn: b.list(T2050_CURRENT_DEPRECIATION),
       ligneCwIn: b.one('CW'),
@@ -495,9 +556,11 @@ const T2051_EQUITY = ['DA', 'DB', 'DC', 'DD', 'DE', 'DF', 'DG', 'DH', 'DI', 'DJ'
 const T2051_OTHER_EQUITY = ['DM', 'DN'] as const
 const T2051_PROVISIONS = ['DP', 'DQ'] as const
 const T2051_DEBTS = ['DS', 'DT', 'DU', 'DV', 'D1', 'DW', 'DX', 'DY', 'DZ', 'EA', 'EB'] as const
+// Millésime 2025: no box D1 (instruments financiers à terme).
+const T2051_DEBTS_2025 = ['DS', 'DT', 'DU', 'DV', 'DW', 'DX', 'DY', 'DZ', 'EA', 'EB'] as const
 type T2051In = (typeof T2051_EQUITY | typeof T2051_OTHER_EQUITY | typeof T2051_PROVISIONS | typeof T2051_DEBTS)[number] | 'ED'
 
-/** 2051-SD, bilan passif: totals DL (I), DO (II), DR (III), EC (IV), EE (I to V), compared with the net total of the assets. */
+/** 2051-SD, bilan passif: totals DL (I), DO (II), DR (III), EC (IV), EE (I to V), compared with the net total of the assets. Box D1 is on the millésime 2026 only. */
 export function form2051Liabilities(input: {
   millesime: number
   boxes: Boxes<T2051In>
@@ -505,12 +568,13 @@ export function form2051Liabilities(input: {
   netAssetsCents: number
 }): ForMillesime<{ lines: Euros<'DL' | 'DO' | 'DR' | 'EC' | 'EE'>; balanced: boolean }> {
   return held(input.millesime, SOURCES_2050, () => {
-    const b = reader('2051-SD', input.boxes, [T2051_EQUITY, T2051_OTHER_EQUITY, T2051_PROVISIONS, T2051_DEBTS, ['ED']])
-    const r = T2051.bilanPassif({
+    const debts = input.millesime === 2025 ? T2051_DEBTS_2025 : T2051_DEBTS
+    const b = reader('2051-SD', input.boxes, [T2051_EQUITY, T2051_OTHER_EQUITY, T2051_PROVISIONS, debts, ['ED']])
+    const r = pick(input.millesime, T2051_25, T2051).bilanPassif({
       capitauxPropresIn: b.list(T2051_EQUITY),
       autresFondsPropresIn: b.list(T2051_OTHER_EQUITY),
       provisionsIn: b.list(T2051_PROVISIONS),
-      dettesIn: b.list(T2051_DEBTS),
+      dettesIn: b.list(debts),
       ligneEdIn: b.one('ED'),
       totalNetActifIn: money(input.netAssetsCents, 'netAssetsCents'),
     })
@@ -524,25 +588,30 @@ const T2052_OTHER_INCOME = ['FM', 'FN', 'FO', 'FP', 'F1', 'FQ'] as const
 const T2052_CHARGES = ['FS', 'FT', 'FU', 'FV', 'FW', 'FX', 'FY', 'FZ', 'GA', 'GB', 'GC', 'GD', 'G1', 'GE'] as const
 const T2052_FINANCIAL_INCOME = ['GJ', 'GK', 'GL', 'GM', 'GN', 'GO', 'G2'] as const
 const T2052_FINANCIAL_CHARGES = ['GQ', 'GR', 'GS', 'G3', 'GT'] as const
+// Millésime 2025: no boxes F1, G1, G2, G3 (disposals of assets go to the exceptional result, 2053-SD).
+const without = <K extends string>(codes: readonly K[], gone: readonly string[]) => codes.filter((c) => !gone.includes(c))
+const T2052_2025 = ['F1', 'G1', 'G2', 'G3']
 type T2052In =
   | (typeof T2052_SALES_FRANCE | typeof T2052_SALES_EXPORT | typeof T2052_OTHER_INCOME | typeof T2052_CHARGES | typeof T2052_FINANCIAL_INCOME | typeof T2052_FINANCIAL_CHARGES)[number]
   | 'GH'
   | 'GI'
 type T2052Out = 'FC' | 'FF' | 'FI' | 'FJ' | 'FK' | 'FL' | 'FR' | 'GF' | 'GG' | 'GP' | 'GU' | 'GV' | 'GW'
 
-/** 2052-SD, compte de résultat: sales totals (FC, FF, FI, FJ, FK, FL), FR, GF, GG, GP, GU, GV and the résultat courant avant impôts GW. */
+/** 2052-SD, compte de résultat: sales totals (FC, FF, FI, FJ, FK, FL), FR, GF, GG, GP, GU, GV and the résultat courant avant impôts GW. Boxes F1, G1, G2, G3 are on the millésime 2026 only. */
 export function form2052IncomeStatement(input: { millesime: number; boxes: Boxes<T2052In> }): ForMillesime<{ lines: Euros<T2052Out> }> {
   return held(input.millesime, SOURCES_2050, () => {
-    const b = reader('2052-SD', input.boxes, [T2052_SALES_FRANCE, T2052_SALES_EXPORT, T2052_OTHER_INCOME, T2052_CHARGES, T2052_FINANCIAL_INCOME, T2052_FINANCIAL_CHARGES, ['GH', 'GI']])
-    const r = T2052.compteDeResultat({
+    const gone = input.millesime === 2025 ? T2052_2025 : []
+    const [otherIncome, charges, financialIncome, financialCharges] = [T2052_OTHER_INCOME, T2052_CHARGES, T2052_FINANCIAL_INCOME, T2052_FINANCIAL_CHARGES].map((codes) => without<T2052In>(codes, gone))
+    const b = reader<T2052In>('2052-SD', input.boxes, [T2052_SALES_FRANCE, T2052_SALES_EXPORT, otherIncome, charges, financialIncome, financialCharges, ['GH', 'GI']])
+    const r = pick(input.millesime, T2052_25, T2052).compteDeResultat({
       ventesFranceIn: b.list(T2052_SALES_FRANCE),
       ventesExportIn: b.list(T2052_SALES_EXPORT),
-      autresProduitsDExploitationIn: b.list(T2052_OTHER_INCOME),
-      chargesDExploitationIn: b.list(T2052_CHARGES),
+      autresProduitsDExploitationIn: b.list(otherIncome),
+      chargesDExploitationIn: b.list(charges),
       ligneGhIn: b.one('GH'),
       ligneGiIn: b.one('GI'),
-      produitsFinanciersIn: b.list(T2052_FINANCIAL_INCOME),
-      chargesFinancieresIn: b.list(T2052_FINANCIAL_CHARGES),
+      produitsFinanciersIn: b.list(financialIncome),
+      chargesFinancieresIn: b.list(financialCharges),
     })
     const [fc, ff, fi] = r.totauxDesVentes.map(euros)
     return {
@@ -554,13 +623,27 @@ export function form2052IncomeStatement(input: { millesime: number; boxes: Boxes
   })
 }
 
-/** 2053-SD, compte de résultat (suite): exceptional result HI, total income HL, total charges HM, profit or loss HN (signed). */
+/**
+ * 2053-SD, compte de résultat (suite): exceptional result HI, total income HL, total charges HM, profit or loss HN (signed).
+ * Millésime 2026: the exceptional income HD and charges HH are given. Millésime 2025: they are computed from their lines,
+ * HD = HA + HB + HC and HH = HE + HF + HG, and returned.
+ */
 export function form2053Result(input: {
   millesime: number
-  boxes: Boxes<'FR' | 'GH' | 'GP' | 'GF' | 'GI' | 'GU' | 'HD' | 'HH' | 'HJ' | 'HK'>
-}): ForMillesime<{ lines: Euros<'HI' | 'HL' | 'HM' | 'HN'> }> {
+  boxes: Boxes<'FR' | 'GH' | 'GP' | 'GF' | 'GI' | 'GU' | 'HD' | 'HH' | 'HA' | 'HB' | 'HC' | 'HE' | 'HF' | 'HG' | 'HJ' | 'HK'>
+}): ForMillesime<{ lines: Euros<'HI' | 'HL' | 'HM' | 'HN'> & Partial<Euros<'HD' | 'HH'>> }> {
   return held(input.millesime, SOURCES_2050, () => {
-    const b = reader('2053-SD', input.boxes, [['FR', 'GH', 'GP', 'GF', 'GI', 'GU', 'HD', 'HH', 'HJ', 'HK']])
+    const common = ['FR', 'GH', 'GP', 'GF', 'GI', 'GU', 'HJ', 'HK'] as const
+    if (input.millesime === 2025) {
+      const b = reader('2053-SD', input.boxes, [common, ['HA', 'HB', 'HC', 'HE', 'HF', 'HG']])
+      const r = T2053_25.beneficeOuPerte({
+        ligneFrIn: b.one('FR'), ligneGhIn: b.one('GH'), ligneGpIn: b.one('GP'), ligneGfIn: b.one('GF'), ligneGiIn: b.one('GI'), ligneGuIn: b.one('GU'),
+        ligneHaIn: b.one('HA'), ligneHbIn: b.one('HB'), ligneHcIn: b.one('HC'), ligneHeIn: b.one('HE'), ligneHfIn: b.one('HF'), ligneHgIn: b.one('HG'),
+        ligneHjIn: b.one('HJ'), ligneHkIn: b.one('HK'),
+      })
+      return { lines: { HD: euros(r.ligneHd), HH: euros(r.ligneHh), HI: euros(r.ligneHi), HL: euros(r.ligneHl), HM: euros(r.ligneHm), HN: euros(r.ligneHn) } }
+    }
+    const b = reader('2053-SD', input.boxes, [common, ['HD', 'HH']])
     const r = T2053.beneficeOuPerte({
       ligneFrIn: b.one('FR'), ligneGhIn: b.one('GH'), ligneGpIn: b.one('GP'), ligneGfIn: b.one('GF'), ligneGiIn: b.one('GI'),
       ligneGuIn: b.one('GU'), ligneHdIn: b.one('HD'), ligneHhIn: b.one('HH'), ligneHjIn: b.one('HJ'), ligneHkIn: b.one('HK'),
@@ -615,7 +698,7 @@ export function form2054FixedAssets(input: { millesime: number; boxes: Boxes<T20
     const taken: T2054Taken[] = ['opening', 'revaluation', 'increase', 'transferOut', 'disposal', 'origin']
     const groups = [T2054_INTANGIBLE, T2054_TANGIBLE, T2054_FINANCIAL] as const
     const b = reader<T2054In>('2054-SD', input.boxes, groups.flatMap((g) => taken.map((column): readonly T2054In[] => g[column])))
-    const r = T2054.immobilisations({
+    const r = pick(input.millesime, T2054_25, T2054).immobilisations({
       incorporellesDebutIn: b.list(T2054_INTANGIBLE.opening),
       incorporellesReevaluationsIn: b.list(T2054_INTANGIBLE.revaluation),
       incorporellesAcquisitionsIn: b.list(T2054_INTANGIBLE.increase),
@@ -683,7 +766,7 @@ export interface Form2054Bis {
 export function form2054BisRevaluation(input: { millesime: number; rows: RevaluationRow[] }): ForMillesime<Form2054Bis> {
   return held(input.millesime, SOURCES_2050, () => {
     const column = (pick: (row: RevaluationRow) => number | undefined, name: string) => input.rows.map((row, i) => money(pick(row) ?? 0, `rows[${i}].${name}`))
-    const r = Bis2054.ecartsDeReevaluation({
+    const r = pick(input.millesime, Bis2054_25, Bis2054).ecartsDeReevaluation({
       augmentationsDuBrutIn: column((x) => x.grossIncreaseCents, 'grossIncreaseCents'),
       augmentationsDesAmortissementsIn: column((x) => x.depreciationIncreaseCents, 'depreciationIncreaseCents'),
       supplementsDAmortissementIn: column((x) => x.extraDepreciationCents, 'extraDepreciationCents'),
@@ -713,7 +796,7 @@ export function form2054BisImputedDeficits(input: {
   provisionAtImputationCents: number
 }): ForMillesime<{ line2: number; line3: number }> {
   return held(input.millesime, SOURCES_2050, () => {
-    const r = Bis2054.deficitsImputesSurLaProvisionSpeciale({
+    const r = pick(input.millesime, Bis2054_25, Bis2054).deficitsImputesSurLaProvisionSpeciale({
       ligne1In: money(input.openingFractionCents, 'openingFractionCents'),
       totalColonne3In: money(input.column3TotalCents, 'column3TotalCents'),
       totalColonne4In: money(input.column4TotalCents, 'column4TotalCents'),
@@ -743,7 +826,7 @@ export function form2055Depreciation(input: { millesime: number; boxes: Boxes<T2
     const i = T2055_INTANGIBLE
     const t = T2055_TANGIBLE
     const b = reader<T2055In>('2055-SD (A)', input.boxes, [i.opening, i.allowance, i.decrease, t.opening, t.allowance, t.decrease])
-    const r = T2055.amortissementsTechniques({
+    const r = pick(input.millesime, T2055_25, T2055).amortissementsTechniques({
       incorporellesDebutIn: b.list(i.opening),
       incorporellesDotationsIn: b.list(i.allowance),
       incorporellesDiminutionsIn: b.list(i.decrease),
@@ -801,7 +884,7 @@ export function form2055DerogatoryDepreciation(input: {
     const i = T2055B_INTANGIBLE
     const t = T2055B_TANGIBLE
     const b = reader<T2055BIn>('2055-SD (B)', input.boxes, [i[0], i[1], i[2], i[3], i[4], i[5], t[0], t[1], t[2], t[3], t[4], t[5], ['NL', 'NM']])
-    const r = T2055.amortissementsDerogatoires({
+    const r = pick(input.millesime, T2055_25, T2055).amortissementsDerogatoires({
       incorporellesDotationsDureeIn: b.list(i[0]),
       incorporellesDotationsDegressifIn: b.list(i[1]),
       incorporellesDotationsExceptionnelIn: b.list(i[2]),
@@ -851,7 +934,7 @@ export function form2055DeferredCharges(input: {
 }): ForMillesime<{ lines: Euros<'Z8' | 'SR'> }> {
   return held(input.millesime, SOURCES_2050, () => {
     const b = reader('2055-SD (C)', input.boxes, [['Z9', 'SP']])
-    const r = T2055.chargesReparties({
+    const r = pick(input.millesime, T2055_25, T2055).chargesReparties({
       fraisDEmissionDebutIn: money(input.issueCosts?.openingCents ?? 0, 'issueCosts.openingCents'),
       fraisDEmissionAugmentationsIn: money(input.issueCosts?.increasesCents ?? 0, 'issueCosts.increasesCents'),
       ligneZ9In: b.one('Z9'),
@@ -872,6 +955,13 @@ const T2056_RISKS = {
   reprises: ['4C', '4G', '4R', '4V', '4Z', '5D', '5J', 'EQ', '5T', '5X'],
   closing: ['4D', '4H', '4S', '4W', '5A', '5E', '5K', 'ER', '5U', '5Y'],
 } as const
+// Millésime 2025: one more line of risk provisions, « Provisions pour pertes sur marchés à terme » (4J, 4K, 4L, 4M).
+const T2056_RISKS_2025 = {
+  opening: ['4A', '4E', '4J', '4N', '4T', '4X', '5B', '5F', 'EO', '5R', '5V'],
+  dotations: ['4B', '4F', '4K', '4P', '4U', '4Y', '5C', '5H', 'EP', '5S', '5W'],
+  reprises: ['4C', '4G', '4L', '4R', '4V', '4Z', '5D', '5J', 'EQ', '5T', '5X'],
+  closing: ['4D', '4H', '4M', '4S', '4W', '5A', '5E', '5K', 'ER', '5U', '5Y'],
+} as const
 const T2056_IMPAIRMENT = {
   opening: ['6A', '6E', '02', '9U', '06', '6N', '6T', '6X'],
   dotations: ['6B', '6F', '03', '9V', '07', '6P', '6U', '6Y'],
@@ -879,12 +969,13 @@ const T2056_IMPAIRMENT = {
   closing: ['6D', '6H', '05', '9X', '09', '6S', '6W', '7A'],
 } as const
 const T2056_OTHER = ['D3', 'D4', 'D5', 'UE', 'UG', 'UJ', 'UF', 'UH', 'UK'] as const
-type T2056Group = typeof T2056_REGULATED | typeof T2056_RISKS | typeof T2056_IMPAIRMENT
+type T2056Group = typeof T2056_REGULATED | typeof T2056_RISKS_2025 | typeof T2056_IMPAIRMENT
 type T2056In = T2056Group['opening' | 'dotations' | 'reprises'][number] | (typeof T2056_OTHER)[number]
 type T2056Out = T2056Group['closing'][number] | 'D6' | '3Z' | 'TS' | 'TT' | 'TU' | '5Z' | 'TV' | 'TW' | 'TX' | '7B' | 'TY' | 'TZ' | 'UA' | '7C' | 'UB' | 'UC' | 'UD'
 
 export interface Form2056 {
-  lines: Euros<T2056Out>
+  /** Box 4M (with 4J, 4K, 4L in the input) is on the millésime 2025 only. */
+  lines: Euros<Exclude<T2056Out, '4M'>> & Partial<Euros<'4M'>>
   /** UE + UG + UJ make the total of the dotations (UB). */
   dotationsSplit: boolean
   /** UF + UH + UK make the total of the reprises (UC). */
@@ -901,9 +992,9 @@ export interface Form2056 {
  */
 export function form2056Provisions(input: { millesime: number; boxes: Boxes<T2056In> }): ForMillesime<Form2056> {
   return held(input.millesime, SOURCES_2050, () => {
-    const [g1, g2, g3] = [T2056_REGULATED, T2056_RISKS, T2056_IMPAIRMENT]
+    const [g1, g2, g3] = [T2056_REGULATED, input.millesime === 2025 ? T2056_RISKS_2025 : T2056_RISKS, T2056_IMPAIRMENT]
     const b = reader<T2056In>('2056-SD', input.boxes, [g1.opening, g1.dotations, g1.reprises, g2.opening, g2.dotations, g2.reprises, g3.opening, g3.dotations, g3.reprises, T2056_OTHER])
-    const r = T2056.provisionsInscritesAuBilan({
+    const r = pick(input.millesime, T2056_25, T2056).provisionsInscritesAuBilan({
       reglementeesDebutIn: b.list(g1.opening),
       reglementeesDotationsIn: b.list(g1.dotations),
       reglementeesReprisesIn: b.list(g1.reprises),
@@ -963,7 +1054,7 @@ export function form2057Receivables(input: {
   withinOneYear?: Boxes<T2057Receivable>
 }): ForMillesime<{ lines: Euros<'VT' | 'VU' | 'VV' | 'UN' | 'US' | 'UW'>; overOneYear: Euros<T2057Receivable>; excessMaturity: boolean }> {
   return held(input.millesime, SOURCES_2050, () => {
-    const r = T2057.etatDesCreances({
+    const r = pick(input.millesime, T2057_25, T2057).etatDesCreances({
       brutIn: reader('2057-SD (A), montant brut', input.gross, [T2057_RECEIVABLES]).list(T2057_RECEIVABLES),
       aUnAnAuPlusIn: reader('2057-SD (A), à 1 an au plus', input.withinOneYear, [T2057_RECEIVABLES]).list(T2057_RECEIVABLES),
     })
@@ -989,7 +1080,7 @@ export function form2057Debts(input: {
   oneToFiveYears?: Boxes<T2057Debt>
 }): ForMillesime<{ lines: Euros<'VY' | 'VZ'>; overFiveYears: Euros<T2057Debt>; oneToFiveYearsTotal: number; overFiveYearsTotal: number; excessMaturity: boolean }> {
   return held(input.millesime, SOURCES_2050, () => {
-    const r = T2057.etatDesDettes({
+    const r = pick(input.millesime, T2057_25, T2057).etatDesDettes({
       brutIn: reader('2057-SD (B), montant brut', input.gross, [T2057_DEBTS]).list(T2057_DEBTS),
       aUnAnAuPlusIn: reader('2057-SD (B), à 1 an au plus', input.withinOneYear, [T2057_DEBTS]).list(T2057_DEBTS),
       aPlusDUnAnEtCinqAnsAuPlusIn: reader("2057-SD (B), à plus d'1 an et 5 ans au plus", input.oneToFiveYears, [T2057_DEBTS]).list(T2057_DEBTS),
@@ -1053,7 +1144,7 @@ export function form2059AGains(input: Form2059AInput): ForMillesime<Form2059A> {
     type Disposal = Form2059AInput['disposals'][number]
     const column = (pick: (d: Disposal) => number | undefined, name: string) => input.disposals.map((d, i) => money(pick(d) ?? 0, `disposals[${i}].${name}`))
     const other = (pick: (d: GainQualification) => number | undefined, name: string) => (input.otherItems ?? []).map((d, i) => money(pick(d) ?? 0, `otherItems[${i}].${name}`))
-    const r = A59.plusEtMoinsValues({
+    const r = pick(input.millesime, A59_25, A59).plusEtMoinsValues({
       valeursDOrigineIn: column((d) => d.originalValueCents, 'originalValueCents'),
       valeursNettesReevalueesIn: column((d) => d.revaluedNetValueCents, 'revaluedNetValueCents'),
       amortissementsEnFranchiseIn: column((d) => d.taxFreeDepreciationCents, 'taxFreeDepreciationCents'),
@@ -1100,7 +1191,7 @@ export function form2059BDeferredGains(input: {
   rows: Array<{ netGainCents: number; previouslyReintegratedCents?: number; reintegratedThisYearCents?: number }>
 }): ForMillesime<Form2059B> {
   return held(input.millesime, SOURCES_2050, () => {
-    const r = B59.suiviDesPlusValues({
+    const r = pick(input.millesime, B59_25, B59).suiviDesPlusValues({
       montantsNetsIn: input.rows.map((x, i) => money(x.netGainCents, `rows[${i}].netGainCents`)),
       anterieurementReintegresIn: input.rows.map((x, i) => money(x.previouslyReintegratedCents ?? 0, `rows[${i}].previouslyReintegratedCents`)),
       rapportesAuResultatIn: input.rows.map((x, i) => money(x.reintegratedThisYearCents ?? 0, `rows[${i}].reintegratedThisYearCents`)),
@@ -1137,7 +1228,7 @@ export function form2059CIncomeTaxLosses(input: {
   rows: Array<{ lossesCents: number; imputedCents?: number }>
 }): ForMillesime<LongTermLosses<{ losses: number; imputed: number; balance: number }>> {
   return held(input.millesime, SOURCES_2050, () => {
-    const r = C59.moinsValuesImpotSurLeRevenu({
+    const r = pick(input.millesime, C59_25, C59).moinsValuesImpotSurLeRevenu({
       plusValueDeLExerciceIn: money(input.yearGainCents, 'yearGainCents'),
       moinsValuesIn: input.rows.map((x, i) => money(x.lossesCents, `rows[${i}].lossesCents`)),
       imputationsIn: input.rows.map((x, i) => money(x.imputedCents ?? 0, `rows[${i}].imputedCents`)),
@@ -1162,7 +1253,7 @@ export function form2059CCorporateTaxLosses(input: {
   return held(input.millesime, SOURCES_2050, () => {
     type Row = (typeof input.rows)[number]
     const column = (pick: (x: Row) => number | undefined, name: string) => input.rows.map((x, i) => money(pick(x) ?? 0, `rows[${i}].${name}`))
-    const r = C59.moinsValuesImpotSurLesSocietes({
+    const r = pick(input.millesime, C59_25, C59).moinsValuesImpotSurLesSocietes({
       plusValueDeLExerciceIn: money(input.yearGainCents, 'yearGainCents'),
       moinsValuesIn: column((x) => x.lossesCents, 'lossesCents'),
       moinsValuesImputablesSurLeResultatIn: column((x) => x.lossesImputableOnResultCents, 'lossesImputableOnResultCents'),
@@ -1206,7 +1297,7 @@ export function form2059DSpecialReserve(input: {
       if (!(D59_RATES as readonly string[]).includes(rate)) throw new RangeError(`2059-D-SD has no sub-account at ${rate} %`)
     }
     const line = (pick: (a: SpecialReserveAccount) => number | undefined, name: string) => D59_RATES.map((rate) => money(pick(input.accounts[rate] ?? {}) ?? 0, `accounts[${rate}].${name}`))
-    const r = D59.reserveSpecialeDesPlusValues({
+    const r = pick(input.millesime, D59_25, D59).reserveSpecialeDesPlusValues({
       ligne1In: line((a) => a.previousClosingCents, 'previousClosingCents'),
       ligne2In: line((a) => a.absorbedCents, 'absorbedCents'),
       ligne4In: line((a) => a.withdrawnWithTaxCents, 'withdrawnWithTaxCents'),
@@ -1226,7 +1317,7 @@ export function form2059DPriceFluctuationReserve(input: {
   withdrawnWithoutTaxCents?: number
 }): ForMillesime<{ closing: number; excessWithdrawal: boolean }> {
   return held(input.millesime, SOURCES_2050, () => {
-    const r = D59.reserveSpecialeFluctuationDesCours({
+    const r = pick(input.millesime, D59_25, D59).reserveSpecialeFluctuationDesCours({
       ouvertureIn: money(input.openingCents, 'openingCents'),
       societesAbsorbeesIn: money(input.absorbedCents ?? 0, 'absorbedCents'),
       prelevesAvecComplementIn: money(input.withdrawnWithTaxCents ?? 0, 'withdrawnWithTaxCents'),
@@ -1265,7 +1356,7 @@ export interface Form2058A {
 export function form2058ATaxResult(input: TaxResultInput<A58In>): ForMillesime<Form2058A> {
   return held(input.millesime, SOURCES_2050, () => {
     const b = reader('2058-A-SD', input.boxes, [A58_XE, A58_XW, A58_K7, A58_REINTEGRATIONS, A58_XF, A58_DEDUCTIONS, ['WB']])
-    const r = A58.resultatFiscal({
+    const r = pick(input.millesime, A58_25, A58).resultatFiscal({
       resultatComptableIn: money(input.accountingResultCents, 'accountingResultCents'),
       ligneWbIn: b.one('WB'),
       chargesNonAdmisesIn: b.list(A58_XE),
@@ -1295,7 +1386,7 @@ export function form2058ATaxResult(input: TaxResultInput<A58In>): ForMillesime<F
 export function form2058BDeficits(input: { millesime: number; boxes: Boxes<'K4' | 'K4 bis' | 'XB' | 'XL' | 'XO'> }): ForMillesime<DeficitsFollowUp<'K5' | 'K6' | 'YJ' | 'YK'>> {
   return held(input.millesime, SOURCES_2050, () => {
     const b = reader('2058-B-SD (I)', input.boxes, [['K4', 'K4 bis', 'XB', 'XL', 'XO']])
-    const r = B58.suiviDesDeficits({ ligneK4In: b.one('K4'), ligneK4BisIn: b.one('K4 bis'), ligneXbIn: b.one('XB'), ligneXlIn: b.one('XL'), ligneXoIn: b.one('XO') })
+    const r = pick(input.millesime, B58_25, B58).suiviDesDeficits({ ligneK4In: b.one('K4'), ligneK4BisIn: b.one('K4 bis'), ligneXbIn: b.one('XB'), ligneXlIn: b.one('XL'), ligneXoIn: b.one('XO') })
     return { lines: { K5: euros(r.ligneK5), K6: euros(r.ligneK6), YJ: euros(r.ligneYj), YK: euros(r.ligneYk) }, excessImputation: r.imputationExcessive }
   })
 }
@@ -1310,7 +1401,7 @@ export function form2058BNonDeductibleProvisions(input: {
 }): ForMillesime<{ lines: Euros<'YN' | 'YO'> }> {
   return held(input.millesime, SOURCES_2050, () => {
     const b = reader('2058-B-SD (III)', input.boxes, [B58_DOTATIONS, B58_REPRISES])
-    const r = B58.provisionsNonDeductibles({ dotationsIn: b.list(B58_DOTATIONS), reprisesIn: b.list(B58_REPRISES) })
+    const r = pick(input.millesime, B58_25, B58).provisionsNonDeductibles({ dotationsIn: b.list(B58_DOTATIONS), reprisesIn: b.list(B58_REPRISES) })
     return { lines: { YN: euros(r.ligneYn), YO: euros(r.ligneYo) } }
   })
 }
@@ -1325,7 +1416,7 @@ export function form2058CAllocation(input: {
 }): ForMillesime<{ lines: Euros<'0F' | 'ZH'>; totalsEqual: boolean }> {
   return held(input.millesime, SOURCES_2050, () => {
     const b = reader('2058-C-SD', input.boxes, [C58_ORIGINS, C58_ALLOCATIONS])
-    const r = C58.affectationDuResultat({ originesIn: b.list(C58_ORIGINS), affectationsIn: b.list(C58_ALLOCATIONS) })
+    const r = pick(input.millesime, C58_25, C58).affectationDuResultat({ originesIn: b.list(C58_ORIGINS), affectationsIn: b.list(C58_ALLOCATIONS) })
     return { lines: { '0F': euros(r.ligne0f), ZH: euros(r.ligneZh) }, totalsEqual: r.totauxEgaux }
   })
 }
@@ -1337,7 +1428,7 @@ const C58_TAXES = ['YW', '9Z'] as const
 export function form2058CDetail(input: { millesime: number; boxes: Boxes<(typeof C58_EXTERNAL | typeof C58_TAXES)[number]> }): ForMillesime<{ lines: Euros<'ZJ' | 'YX'> }> {
   return held(input.millesime, SOURCES_2050, () => {
     const b = reader('2058-C-SD', input.boxes, [C58_EXTERNAL, C58_TAXES])
-    const r = C58.detailDesPostes({ autresAchatsEtChargesExternesIn: b.list(C58_EXTERNAL), impotsEtTaxesIn: b.list(C58_TAXES) })
+    const r = pick(input.millesime, C58_25, C58).detailDesPostes({ autresAchatsEtChargesExternesIn: b.list(C58_EXTERNAL), impotsEtTaxesIn: b.list(C58_TAXES) })
     return { lines: { ZJ: euros(r.ligneZj), YX: euros(r.ligneYx) } }
   })
 }
@@ -1372,7 +1463,7 @@ export function form2065ExceptionalContribution(input: {
   corporateTaxCents: number
   previousCorporateTaxCents: number
 }): ForMillesime<FormContribution> {
-  return held(input.millesime, SOURCES_2065, () => {
+  return held(input.millesime, SOURCES_2065_CONTRIBUTIONS, () => {
     const r = D2065.contributionExceptionnelleGrandesEntreprises({
       chiffreDAffairesExerciceIn: money(input.turnoverCents, 'turnoverCents'),
       chiffreDAffairesExercicePrecedentIn: money(input.previousTurnoverCents, 'previousTurnoverCents'),
@@ -1390,7 +1481,7 @@ export function form2065MaritimeContribution(input: {
   operatingResultCents: number
   previousOperatingResultCents: number
 }): ForMillesime<FormContribution> {
-  return held(input.millesime, SOURCES_2065, () => {
+  return held(input.millesime, SOURCES_2065_CONTRIBUTIONS, () => {
     const r = D2065.contributionTransportMaritime({
       chiffreDAffairesIn: money(input.turnoverCents, 'turnoverCents'),
       resultatExploitationExerciceIn: money(input.operatingResultCents, 'operatingResultCents'),
@@ -1406,7 +1497,7 @@ const BIS_DISTRIBUTIONS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'] as const
 export function form2065BisDistributions(input: { millesime: number; boxes: Boxes<(typeof BIS_DISTRIBUTIONS)[number]> }): ForMillesime<{ total: number }> {
   return held(input.millesime, SOURCES_2065, () => {
     const b = reader('2065 bis-SD (G)', input.boxes, [BIS_DISTRIBUTIONS])
-    return { total: euros(Bis2065.repartitionDesDistributions({ distributionsIn: b.list(BIS_DISTRIBUTIONS) }).totalAAH) }
+    return { total: euros(pick(input.millesime, Bis2065_25, Bis2065).repartitionDesDistributions({ distributionsIn: b.list(BIS_DISTRIBUTIONS) }).totalAAH) }
   })
 }
 
@@ -1418,7 +1509,7 @@ export function form2065BisLongTermLosses(input: {
   realisedCents: number
 }): ForMillesime<{ carriedForward: number; excessImputation: boolean }> {
   return held(input.millesime, SOURCES_2065, () => {
-    const r = Bis2065.moinsValuesALongTerme({
+    const r = pick(input.millesime, Bis2065_25, Bis2065).moinsValuesALongTerme({
       aLOuvertureIn: money(input.openingCents, 'openingCents'),
       imputeeIn: money(input.imputedCents, 'imputedCents'),
       realiseeIn: money(input.realisedCents, 'realisedCents'),
