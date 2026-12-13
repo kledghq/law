@@ -12,6 +12,14 @@ prolongation du délai par décision de justice (elle déplace la date, que ce
 champ ne connaît pas). Le délai de communication des documents aux associés
 (deuxième alinéa) est fixé par décret (R223-18), pas par cet article.
 
+Rédactions tenues depuis celle en vigueur le 1er janvier 2014, vérifiées le
+13 décembre 2026 dans la base LEGI : du 24 mars 2012 au 2 août 2014
+(LEGIARTI000025576512), du 3 août 2014 au 13 juillet 2017
+(LEGIARTI000029329309), puis celles de 2017 et 2025. Le délai de six mois
+est le même dans toutes ; la réserve de « prolongation de ce délai par
+décision de justice » n'apparaît qu'au 3 août 2014 (résultat
+prolongeable_par_justice).
+
 Lecture retenue. « Dans les six mois de la clôture » : le même jour du
 sixième mois suivant, et le dernier jour de ce mois quand l'exercice est clos
 le dernier jour d'un mois (30 juin : 31 décembre ; 31 août : 28 ou 29
@@ -20,6 +28,8 @@ février). La date d'appréciation est la date de clôture de l'exercice.
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Ccoml22326_2012_03_24
+  -- Ccoml22326_2014_08_03
   -- Ccoml22326_2017_07_14
   -- Ccoml22326_2025_01_01
 
@@ -32,6 +42,8 @@ déclaration champ d'application DélaiApprobation:
   entrée date_appréciation contenu date
   interne texte contenu Texte
   résultat date_limite contenu date
+  # Le texte réserve la prolongation du délai par décision de justice.
+  résultat prolongeable_par_justice contenu booléen
 ```
 
 ### Texte applicable
@@ -41,8 +53,18 @@ champ d'application TexteApplicable:
   étiquette avant_kledg
   définition texte égal à AucunTexte
 
-  étiquette version_1
+  étiquette version_0a
   exception avant_kledg
+  définition texte sous condition date_appréciation >= |2012-03-24|
+  conséquence égal à Ccoml22326_2012_03_24
+
+  étiquette version_0b
+  exception version_0a
+  définition texte sous condition date_appréciation >= |2014-08-03|
+  conséquence égal à Ccoml22326_2014_08_03
+
+  étiquette version_1
+  exception version_0b
   définition texte sous condition date_appréciation >= |2017-07-14|
   conséquence égal à Ccoml22326_2017_07_14
 
@@ -51,6 +73,71 @@ champ d'application TexteApplicable:
   définition texte sous condition date_appréciation >= |2025-01-01|
   conséquence égal à Ccoml22326_2025_01_01
 ```
+
+### Version du 2012-03-24 au 2014-08-03 | LEGIARTI000025576512
+
+Le rapport de gestion, l'inventaire et les comptes annuels établis par les
+gérants, sont soumis à l'approbation des associés réunis en assemblée, dans le
+délai de six mois à compter de la clôture de l'exercice. Si l'assemblée des
+associés n'a pas été réunie dans ce délai, le ministère public ou toute
+personne intéressée peut saisir le président du tribunal compétent statuant en
+référé afin d'enjoindre, le cas échéant sous astreinte, aux gérants de
+convoquer cette assemblée ou de désigner un mandataire pour y procéder.
+
+Les documents visés à l'alinéa précédent, le texte des résolutions proposées
+ainsi que le cas échéant, le rapport des commissaires aux comptes, les comptes
+consolidés et le rapport sur la gestion du groupe sont communiqués aux
+associés dans les conditions et délais déterminés par décret en Conseil
+d'Etat. Toute délibération, prise en violation des dispositions du présent
+alinéa et du décret pris pour son application, peut être annulée.
+
+A compter de la communication prévue à l'alinéa précédent, tout associé a la
+faculté de poser par écrit des questions auxquelles le gérant est tenu de
+répondre au cours de l'assemblée.
+
+L'associé peut, en outre, et à toute époque, obtenir communication, dans les
+conditions fixées par décret en Conseil d'Etat, des documents sociaux
+déterminés par ledit décret et concernant les trois derniers exercices.
+
+Toute clause contraire aux dispositions du présent article et du décret pris
+pour son application, est réputée non écrite.
+
+Les troisième à sixième alinéas de l'article L. 225-100 et l'article L.
+225-100-1 s'appliquent au rapport de gestion. Le cas échéant, l'article L.
+225-100-2 s'applique au rapport consolidé de gestion.
+
+### Version du 2014-08-03 au 2017-07-14 | LEGIARTI000029329309
+
+Le rapport de gestion, l'inventaire et les comptes annuels établis par les
+gérants, sont soumis à l'approbation des associés réunis en assemblée, dans le
+délai de six mois à compter de la clôture de l'exercice sous réserve de
+prolongation de ce délai par décision de justice. Si l'assemblée des associés
+n'a pas été réunie dans ce délai, le ministère public ou toute personne
+intéressée peut saisir le président du tribunal compétent statuant en référé
+afin d'enjoindre, le cas échéant sous astreinte, aux gérants de convoquer
+cette assemblée ou de désigner un mandataire pour y procéder.
+
+Les documents visés à l'alinéa précédent, le texte des résolutions proposées
+ainsi que le cas échéant, le rapport des commissaires aux comptes, les comptes
+consolidés et le rapport sur la gestion du groupe sont communiqués aux
+associés dans les conditions et délais déterminés par décret en Conseil
+d'Etat. Toute délibération, prise en violation des dispositions du présent
+alinéa et du décret pris pour son application, peut être annulée.
+
+A compter de la communication prévue à l'alinéa précédent, tout associé a la
+faculté de poser par écrit des questions auxquelles le gérant est tenu de
+répondre au cours de l'assemblée.
+
+L'associé peut, en outre, et à toute époque, obtenir communication, dans les
+conditions fixées par décret en Conseil d'Etat, des documents sociaux
+déterminés par ledit décret et concernant les trois derniers exercices.
+
+Toute clause contraire aux dispositions du présent article et du décret pris
+pour son application, est réputée non écrite.
+
+Les troisième à sixième alinéas de l'article L. 225-100 et l'article L.
+225-100-1 s'appliquent au rapport de gestion. Le cas échéant, l'article L.
+225-100-2 s'applique au rapport consolidé de gestion.
 
 ### Version du 2017-07-14 au 2025-01-01 | LEGIARTI000035181800
 
@@ -128,6 +215,12 @@ champ d'application DélaiApprobation:
     si date_appréciation = Date.dernier_jour_du_mois de date_appréciation
     alors Date.dernier_jour_du_mois de six_mois
     sinon six_mois
+
+  # « sous réserve de prolongation de ce délai par décision de justice » :
+  # depuis la rédaction du 3 août 2014.
+  définition prolongeable_par_justice sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à non (texte sous forme Ccoml22326_2012_03_24)
 ```
 
 ### Tests
@@ -140,7 +233,7 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2017-07-13| }).texte
+      { -- date_appréciation: |2012-03-23| }).texte
   assertion texte sous forme AucunTexte
 
 #[test]
@@ -242,4 +335,58 @@ champ d'application TestTexte2025:
     (résultat de TexteApplicable avec
       { -- date_appréciation: |2025-01-01| }).texte
   assertion texte sous forme Ccoml22326_2025_01_01
+
+#[test]
+déclaration champ d'application TestTexte2014Veille:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2014Veille:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-08-02| }).texte
+  assertion texte sous forme Ccoml22326_2012_03_24
+
+#[test]
+déclaration champ d'application TestTexte2014:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2014:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-08-03| }).texte
+  assertion texte sous forme Ccoml22326_2014_08_03
+
+#[test]
+déclaration champ d'application TestTexte2017Veille:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2017Veille:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-07-13| }).texte
+  assertion texte sous forme Ccoml22326_2014_08_03
+
+#[test]
+déclaration champ d'application TestSansProlongation:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestSansProlongation:
+  # Exercice clos le 31 décembre 2013 : six mois, sans réserve de
+  # prolongation dans la rédaction de 2012.
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2013-12-31|
+  }
+  assertion r.date_limite = |2014-06-30|
+  assertion non r.prolongeable_par_justice
+
+#[test]
+déclaration champ d'application TestAvecProlongation:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestAvecProlongation:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2014-12-31|
+  }
+  assertion r.date_limite = |2015-06-30|
+  assertion r.prolongeable_par_justice
 ```
