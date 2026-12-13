@@ -1,0 +1,305 @@
+> Module Cgi_1586_septies
+
+## Code général des impôts, article 1586 septies
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre II : Impositions départementales ; Chapitre premier : Impôts directs et taxes assimilées ; I bis : Cotisation sur la valeur ajoutée des entreprises_
+
+**Cotisation minimum, puis franchise de la CVAE.** Le champ CotisationDue
+part de la cotisation sur la valeur ajoutée des entreprises calculée selon
+l'article 1586 quater (taux, puis dégrèvement) et donne la cotisation due
+selon cet article. Jusqu'en 2023, c'est une cotisation minimum, pour les
+entreprises dont le chiffre d'affaires excède 500 000 € : 250 € jusqu'en
+2020, 125 € en 2021 et 2022, 63 € en 2023. Depuis 2024, c'est une franchise :
+la cotisation n'est pas due quand elle n'excède pas 63 €. L'article est
+abrogé au 1er janvier 2030 (aucun texte à partir de cette date).
+
+La date d'appréciation est le 1er janvier de l'année d'imposition : la
+rédaction du 31 décembre 2020 vaut pour 2021 et 2022.
+
+Lectures retenues. La cotisation de l'entrée est celle « après application
+de l'article 1586 quater », dégrèvement du II de cet article compris
+(module Cgi_1586_quater, champ CotisationCvae) ; le chiffre d'affaires est
+celui des articles 1586 quinquies (corrigé pour une année pleine) et 1586
+sexies. Le minimum s'applique même quand la cotisation calculée est nulle.
+La franchise de 2024 porte sur ce même montant annuel ; une cotisation de 63 €
+exactement n'est pas due. Reste à l'appréciation : l'arrondi à l'euro de
+l'article 1724 et la taxe additionnelle pour frais de chambres (article
+1600, module Cgi_1600), assise sur la cotisation de l'article 1586 quater.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1586septies_2010_01_01
+  -- Cgi1586septies_2020_12_31
+  -- Cgi1586septies_2023_01_01
+  -- Cgi1586septies_2024_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application CotisationDue:
+  # 1er janvier de l'année d'imposition.
+  entrée date_appréciation contenu date
+  # Chiffre d'affaires au sens des articles 1586 quinquies et 1586 sexies.
+  entrée chiffre_affaires contenu argent
+  # Cotisation après application de l'article 1586 quater.
+  entrée cotisation contenu argent
+  interne texte contenu Texte
+  # Montant de la cotisation minimum (rédactions jusqu'en 2023), 0 € sinon.
+  résultat montant_minimum contenu argent
+  résultat minimum_appliqué contenu booléen
+  # Franchise (rédaction de 2024) : la cotisation n'est pas due.
+  résultat franchise contenu booléen
+  résultat cotisation_due contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2010-01-01|
+  conséquence égal à Cgi1586septies_2010_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-12-31|
+  conséquence égal à Cgi1586septies_2020_12_31
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgi1586septies_2023_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2024-01-01|
+  conséquence égal à Cgi1586septies_2024_01_01
+
+  exception version_4
+  définition texte sous condition date_appréciation >= |2030-01-01|
+  conséquence égal à AucunTexte
+```
+
+```catala
+champ d'application CotisationDue:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Hors des rédactions qui le prévoient, pas de minimum ni de franchise.
+  définition montant_minimum égal à 0 €
+  définition franchise égal à faux
+```
+
+### Version du 2010-01-01 au 2020-12-31 | LEGIARTI000021641654
+
+Le montant de la cotisation sur la valeur ajoutée des entreprises, après
+application de l'article 1586 quater, ne peut, pour les entreprises dont le
+chiffre d'affaires, au sens des articles 1586 quinquies et 1586 sexies, excède
+500 000 €, être inférieur à 250 €.
+
+```catala
+champ d'application CotisationDue:
+  exception définition montant_minimum sous condition
+    texte sous forme Cgi1586septies_2010_01_01
+    et chiffre_affaires > 500 000 €
+  conséquence égal à 250 €
+```
+
+### Version du 2020-12-31 au 2023-01-01 | LEGIARTI000042908052
+
+Le montant de la cotisation sur la valeur ajoutée des entreprises, après
+application de l'article 1586 quater, ne peut, pour les entreprises dont le
+chiffre d'affaires, au sens des articles 1586 quinquies et 1586 sexies, excède
+500 000 €, être inférieur à 125 €.
+
+```catala
+champ d'application CotisationDue:
+  exception définition montant_minimum sous condition
+    texte sous forme Cgi1586septies_2020_12_31
+    et chiffre_affaires > 500 000 €
+  conséquence égal à 125 €
+```
+
+### Version du 2023-01-01 au 2024-01-01 | LEGIARTI000046875474
+
+Le montant de la cotisation sur la valeur ajoutée des entreprises, après
+application de l'article 1586 quater, ne peut, pour les entreprises dont le
+chiffre d'affaires, au sens des articles 1586 quinquies et 1586 sexies, excède
+500 000 €, être inférieur à 63 €.
+
+```catala
+champ d'application CotisationDue:
+  exception définition montant_minimum sous condition
+    texte sous forme Cgi1586septies_2023_01_01
+    et chiffre_affaires > 500 000 €
+  conséquence égal à 63 €
+```
+
+### Version du 2024-01-01 au 2030-01-01 | LEGIARTI000048846991
+
+La cotisation sur la valeur ajoutée des entreprises n'est pas due lorsque son
+montant annuel n'excède pas 63 euros.
+
+```catala
+champ d'application CotisationDue:
+  exception définition franchise sous condition
+    texte sous forme Cgi1586septies_2024_01_01
+  conséquence égal à cotisation <= 63 €
+```
+
+### Règles calculées
+
+```catala
+champ d'application CotisationDue:
+  définition minimum_appliqué égal à cotisation < montant_minimum
+  définition cotisation_due égal à
+    si franchise alors 0 €
+    sinon si minimum_appliqué alors montant_minimum
+    sinon cotisation
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2009-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMinimum:
+  résultat an_2020 contenu CotisationDue
+  résultat an_2021 contenu CotisationDue
+  résultat an_2022 contenu CotisationDue
+  résultat an_2023 contenu CotisationDue
+  résultat seuil contenu CotisationDue
+  résultat au_dessus contenu CotisationDue
+  résultat nulle contenu CotisationDue
+  résultat grand contenu CotisationDue
+
+champ d'application TestMinimum:
+  # 2020 : 250 € au moins, au-delà de 500 000 € de chiffre d'affaires.
+  définition an_2020 égal à résultat de CotisationDue avec {
+    -- date_appréciation: |2020-01-01|
+    -- chiffre_affaires: 600 000 €
+    -- cotisation: 40 €
+  }
+  assertion an_2020.montant_minimum = 250 €
+  assertion an_2020.minimum_appliqué
+  assertion an_2020.cotisation_due = 250 €
+  assertion non an_2020.franchise
+  # 2021 et 2022 (rédaction du 31 décembre 2020) : 125 €.
+  définition an_2021 égal à résultat de CotisationDue avec {
+    -- date_appréciation: |2021-01-01|
+    -- chiffre_affaires: 600 000 €
+    -- cotisation: 40 €
+  }
+  assertion an_2021.cotisation_due = 125 €
+  définition an_2022 égal à résultat de CotisationDue avec {
+    -- date_appréciation: |2022-12-31|
+    -- chiffre_affaires: 600 000 €
+    -- cotisation: 40 €
+  }
+  assertion an_2022.cotisation_due = 125 €
+  # 2023 : 63 €.
+  définition an_2023 égal à résultat de CotisationDue avec {
+    -- date_appréciation: |2023-01-01|
+    -- chiffre_affaires: 600 000 €
+    -- cotisation: 40 €
+  }
+  assertion an_2023.cotisation_due = 63 €
+  # Chiffre d'affaires de 500 000 € exactement : il n'excède pas, pas de
+  # minimum.
+  définition seuil égal à résultat de CotisationDue avec {
+    -- date_appréciation: |2020-01-01|
+    -- chiffre_affaires: 500 000 €
+    -- cotisation: 40 €
+  }
+  assertion seuil.montant_minimum = 0 €
+  assertion seuil.cotisation_due = 40 €
+  # Cotisation au-dessus du minimum : inchangée.
+  définition au_dessus égal à résultat de CotisationDue avec {
+    -- date_appréciation: |2020-01-01|
+    -- chiffre_affaires: 600 000 €
+    -- cotisation: 250,01 €
+  }
+  assertion non au_dessus.minimum_appliqué
+  assertion au_dessus.cotisation_due = 250,01 €
+  # Cotisation nulle (dégrèvement) : le minimum s'applique.
+  définition nulle égal à résultat de CotisationDue avec {
+    -- date_appréciation: |2014-01-01|
+    -- chiffre_affaires: 1 000 000 €
+    -- cotisation: 0 €
+  }
+  assertion nulle.cotisation_due = 250 €
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de CotisationDue avec {
+    -- date_appréciation: |2022-01-01|
+    -- chiffre_affaires: 85 899 345,92 €
+    -- cotisation: 21 474 836,48 €
+  }
+  assertion grand.cotisation_due = 21 474 836,48 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFranchise:
+  résultat fin_2023 contenu CotisationDue
+  résultat égale contenu CotisationDue
+  résultat au_dessus contenu CotisationDue
+  résultat an_2029 contenu CotisationDue
+  résultat an_2030 contenu CotisationDue
+
+champ d'application TestFranchise:
+  # Dernier jour de la rédaction de 2023 : minimum de 63 €.
+  définition fin_2023 égal à résultat de CotisationDue avec {
+    -- date_appréciation: |2023-12-31|
+    -- chiffre_affaires: 600 000 €
+    -- cotisation: 40 €
+  }
+  assertion fin_2023.cotisation_due = 63 €
+  # 2024 : franchise, 63 € n'excède pas 63 € : rien n'est dû.
+  définition égale égal à résultat de CotisationDue avec {
+    -- date_appréciation: |2024-01-01|
+    -- chiffre_affaires: 600 000 €
+    -- cotisation: 63 €
+  }
+  assertion égale.franchise
+  assertion égale.montant_minimum = 0 €
+  assertion égale.cotisation_due = 0 €
+  définition au_dessus égal à résultat de CotisationDue avec {
+    -- date_appréciation: |2024-01-01|
+    -- chiffre_affaires: 600 000 €
+    -- cotisation: 63,01 €
+  }
+  assertion non au_dessus.franchise
+  assertion au_dessus.cotisation_due = 63,01 €
+  définition an_2029 égal à résultat de CotisationDue avec {
+    -- date_appréciation: |2029-01-01|
+    -- chiffre_affaires: 600 000 €
+    -- cotisation: 40 €
+  }
+  assertion an_2029.cotisation_due = 0 €
+  # Abrogé au 1er janvier 2030 : ni minimum ni franchise.
+  définition an_2030 égal à résultat de CotisationDue avec {
+    -- date_appréciation: |2030-01-01|
+    -- chiffre_affaires: 600 000 €
+    -- cotisation: 40 €
+  }
+  assertion an_2030.cotisation_due = 40 €
+```
