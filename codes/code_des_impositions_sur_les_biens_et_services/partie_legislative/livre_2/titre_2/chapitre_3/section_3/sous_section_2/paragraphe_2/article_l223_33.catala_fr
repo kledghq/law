@@ -1,0 +1,110 @@
+> Module Cibs_l223_33
+
+## Code des impositions sur les biens et services, article L223-33
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre III : MONTANT DE LA TAXE DÉDUCTIBLE ; Section 3 : Dispositions spécifiques aux biens d'investissement ; Sous-section 2 : Modifications de l'utilisation et réaffectations ; Paragraphe 2 : Modifications de l'utilisation_
+
+**Évènements assimilés à une modification de l'utilisation, à compter de
+2027.** Le champ ÉvènementAssimilé dit si un évènement est assimilé à une
+modification de l'utilisation (3° de l'article L223-32, module Cibs_l223_32)
+: la modification du montant de taxe déductible due à l'évolution des
+exclusions du droit à déduction (section 6 du chapitre Ier du titre II), ou
+le début ou la fin d'un régime particulier dans les cas des articles
+L233-23, L234-22 et L255-27. Ces faits sont des entrées.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl22333_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ÉvènementAssimilé:
+  entrée date_appréciation contenu date
+  # Premier alinéa : le montant de taxe déductible change en raison de
+  # l'évolution des exclusions du droit à déduction.
+  entrée évolution_des_exclusions contenu booléen
+  # Second alinéa : début ou fin d'un régime particulier, dans un cas
+  # prévu par l'article L233-23, L234-22 ou L255-27.
+  entrée début_ou_fin_de_régime_particulier contenu booléen
+  interne texte contenu Texte
+  résultat assimilé contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl22333_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525087
+
+Est assimilée à une modification de l'utilisation du bien d'investissement, la
+modification du montant de taxe déductible en raison de l'évolution des
+dispositions de la section 6 du chapitre Ier du présent titre relative aux
+exclusions du droit à déduction.
+
+Le début ou la fin de l'application d'un régime particulier est également
+assimilé à une modification de l'utilisation des biens d'investissement de
+l'assujetti dans les cas prévus par les articles L. 233-23, L. 234-22 et L.
+255-27.
+
+```catala
+champ d'application ÉvènementAssimilé:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition assimilé égal à
+    (texte sous forme Cibsl22333_2027_01_01)
+    et (évolution_des_exclusions ou début_ou_fin_de_régime_particulier)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAssimilé:
+  résultat exclusions contenu ÉvènementAssimilé
+  résultat régime contenu ÉvènementAssimilé
+  résultat aucun contenu ÉvènementAssimilé
+  résultat avant contenu ÉvènementAssimilé
+
+champ d'application TestAssimilé:
+  définition exclusions égal à résultat de ÉvènementAssimilé avec {
+    -- date_appréciation: |2027-01-01| -- évolution_des_exclusions: vrai
+    -- début_ou_fin_de_régime_particulier: faux }
+  définition régime égal à résultat de ÉvènementAssimilé avec {
+    -- date_appréciation: |2027-01-01| -- évolution_des_exclusions: faux
+    -- début_ou_fin_de_régime_particulier: vrai }
+  définition aucun égal à résultat de ÉvènementAssimilé avec {
+    -- date_appréciation: |2027-01-01| -- évolution_des_exclusions: faux
+    -- début_ou_fin_de_régime_particulier: faux }
+  définition avant égal à résultat de ÉvènementAssimilé avec {
+    -- date_appréciation: |2026-12-31| -- évolution_des_exclusions: vrai
+    -- début_ou_fin_de_régime_particulier: faux }
+  assertion exclusions.assimilé et régime.assimilé
+  assertion non aucun.assimilé
+  assertion non avant.assimilé
+```

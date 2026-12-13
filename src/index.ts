@@ -46,6 +46,9 @@
  *   to 811-9);
  * - depreciationPeriod, depreciableAmount, depreciationMethod: PCG art.
  *   214-3, 214-4 and 214-13;
+ * - residualTaxOnExit, changeOfUseResidualTax, changeOfUseYearDeduction:
+ *   residual VAT of an investment good on a reallocation or a change of use
+ *   (CIBS art. L223-27 to L223-42, from 2027-01-01);
  * - ca3Totals: cadre B of the VAT return 3310-CA3-SD (form and notice of
  *   the 2026 millésime, formulaires/).
  */
@@ -65,6 +68,7 @@ export * from './api/tva-echeances.js'
 export * from './api/tva-redevable.js'
 export * from './api/paie-dirigeants.js'
 export * from './api/tva-regularisations.js'
+export * from './api/tva-biens-investissement.js'
 export * from './api/societes-decisions.js'
 export * from './api/paie-autres.js'
 export * from './api/paie-travail.js'

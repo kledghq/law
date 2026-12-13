@@ -1,0 +1,125 @@
+> Module Cibs_l223_41
+
+> Usage de Cibs_l223_35
+
+## Code des impositions sur les biens et services, article L223-41
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre III : MONTANT DE LA TAXE DÉDUCTIBLE ; Section 3 : Dispositions spécifiques aux biens d'investissement ; Sous-section 2 : Modifications de l'utilisation et réaffectations ; Paragraphe 3 : Réaffectations_
+
+**Taxe résiduelle intégralement déductible, à compter de 2027.** Le champ
+RéaffectationOuvrantDroit dit si la taxe résiduelle d'une livraison ou
+prestation à titre onéreux (4° de l'article L223-35, module Cibs_l223_35)
+est intégralement déductible : quand cette opération ouvre droit à déduction
+de la taxe d'amont (vente soumise à la taxe, ou exonérée avec droit à
+déduction). Il donne alors la taxe déductible : toute la taxe résiduelle,
+quelle qu'ait été la proportion de taxe déductible du bien.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl22341_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application RéaffectationOuvrantDroit:
+  # Date de la réaffectation.
+  entrée date_appréciation contenu date
+  entrée évènement contenu Cibs_l223_35.Évènement
+  # La réaffectation est une opération ouvrant droit à déduction de la
+  # taxe d'amont.
+  entrée opération_ouvrant_droit_à_déduction contenu booléen
+  # Taxe résiduelle (article L223-29).
+  entrée taxe_résiduelle contenu argent
+  interne texte contenu Texte
+  résultat intégralement_déductible contenu booléen
+  résultat taxe_déductible contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl22341_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525069
+
+Dans le cas mentionné au 4° de l'article L. 223-35, la taxe résiduelle est
+intégralement déductible lorsque la réaffectation est une opération ouvrant
+droit à déduction de la taxe d'amont.
+
+```catala
+champ d'application RéaffectationOuvrantDroit:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition intégralement_déductible égal à
+    (texte sous forme Cibsl22341_2027_01_01)
+    et (évènement sous forme Cibs_l223_35.Évènement.TransmissionOnéreuse)
+    et opération_ouvrant_droit_à_déduction
+
+  # « la taxe résiduelle est intégralement déductible »
+  définition taxe_déductible égal à
+    si intégralement_déductible alors taxe_résiduelle sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéductible:
+  résultat vente_taxée contenu RéaffectationOuvrantDroit
+  résultat vente_exonérée contenu RéaffectationOuvrantDroit
+  résultat secteurs contenu RéaffectationOuvrantDroit
+  résultat avant contenu RéaffectationOuvrantDroit
+
+champ d'application TestDéductible:
+  # 2^33 centimes de taxe résiduelle.
+  définition vente_taxée égal à résultat de RéaffectationOuvrantDroit avec {
+    -- date_appréciation: |2027-01-01|
+    -- évènement: Cibs_l223_35.Évènement.TransmissionOnéreuse
+    -- opération_ouvrant_droit_à_déduction: vrai
+    -- taxe_résiduelle: 85 899 345,92 € }
+  définition vente_exonérée égal à résultat de RéaffectationOuvrantDroit avec {
+    -- date_appréciation: |2027-01-01|
+    -- évènement: Cibs_l223_35.Évènement.TransmissionOnéreuse
+    -- opération_ouvrant_droit_à_déduction: faux
+    -- taxe_résiduelle: 6 000 € }
+  définition secteurs égal à résultat de RéaffectationOuvrantDroit avec {
+    -- date_appréciation: |2027-01-01|
+    -- évènement: Cibs_l223_35.Évènement.TransfertEntreSecteurs
+    -- opération_ouvrant_droit_à_déduction: vrai
+    -- taxe_résiduelle: 6 000 € }
+  définition avant égal à résultat de RéaffectationOuvrantDroit avec {
+    -- date_appréciation: |2026-12-31|
+    -- évènement: Cibs_l223_35.Évènement.TransmissionOnéreuse
+    -- opération_ouvrant_droit_à_déduction: vrai
+    -- taxe_résiduelle: 6 000 € }
+  assertion vente_taxée.intégralement_déductible
+  assertion vente_taxée.taxe_déductible = 85 899 345,92 €
+  assertion non vente_exonérée.intégralement_déductible
+  assertion vente_exonérée.taxe_déductible = 0 €
+  assertion non secteurs.intégralement_déductible
+  assertion avant.taxe_déductible = 0 €
+```

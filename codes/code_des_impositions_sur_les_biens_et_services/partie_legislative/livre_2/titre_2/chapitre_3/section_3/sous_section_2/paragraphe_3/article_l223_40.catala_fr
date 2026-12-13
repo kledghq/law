@@ -1,0 +1,173 @@
+> Module Cibs_l223_40
+
+> Usage de Cibs_l223_24
+
+## Code des impositions sur les biens et services, article L223-40
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre III : MONTANT DE LA TAXE DÉDUCTIBLE ; Section 3 : Dispositions spécifiques aux biens d'investissement ; Sous-section 2 : Modifications de l'utilisation et réaffectations ; Paragraphe 3 : Réaffectations_
+
+**Taxe résiduelle transférée au destinataire, à compter de 2027.** Le champ
+TaxeRésiduelleDuDestinataire donne, quand les conditions du 2° de l'article
+L223-39 sont remplies (module Cibs_l223_39, résultat
+transfert_au_destinataire), la taxe résiduelle réputée supportée par le
+destinataire au lieu du fournisseur, et la période de déduction propre au
+destinataire, qui débute l'année où il commence à utiliser le bien (article
+L223-24, module Cibs_l223_24). Si le bien perd sa qualification de bien
+d'investissement avant d'être utilisé, la taxe est déductible dans les
+conditions des autres biens, sans période. Lecture retenue : chez le
+destinataire, la taxe résiduelle tient lieu de taxe grevant le bien pour
+l'article L223-25 (20 %, ou 5 % pour un immeuble, par année de sa période).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl22340_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TaxeRésiduelleDuDestinataire:
+  entrée date_appréciation contenu date
+  # Les conditions du 2° de l'article L223-39 sont remplies.
+  entrée conditions_remplies contenu booléen
+  # Taxe résiduelle supportée par le fournisseur (article L223-29).
+  entrée taxe_résiduelle contenu argent
+  entrée immeuble contenu booléen
+  # Année civile où le destinataire commence à utiliser le bien.
+  entrée année_début_utilisation contenu entier
+  # Le bien perd sa qualification de bien d'investissement avant d'être
+  # utilisé par le destinataire.
+  entrée perte_qualification_avant_utilisation contenu booléen
+  interne texte contenu Texte
+  interne transfert contenu booléen
+  interne période contenu Cibs_l223_24.PériodeDéduction
+  résultat taxe_supportée_par_le_destinataire contenu argent
+  résultat déductible_comme_autres_biens contenu booléen
+  # Période propre au destinataire ; 0 sans période.
+  résultat première_année contenu entier
+  résultat dernière_année contenu entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl22340_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525071
+
+Lorsque les conditions prévues au 2° de l'article L. 223-39 sont remplies, la
+taxe résiduelle ayant été supportée par le fournisseur est réputée, à la
+place, être supportée par le destinataire.
+
+Le montant de la taxe résiduelle déductible par le destinataire est déterminé
+dans le cadre de la période de déduction qui lui est propre et qui débute
+lorsqu'il commence à utiliser le bien en application de l'article L. 223-24.
+
+Toutefois, si le bien perd sa qualification de bien d'investissement avant
+d'être utilisé, la taxe résiduelle est déductible dans les conditions prévues
+pour les biens ou services autres que les biens d'investissement.
+
+```catala
+champ d'application TaxeRésiduelleDuDestinataire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition transfert égal à
+    (texte sous forme Cibsl22340_2027_01_01) et conditions_remplies
+
+  # Premier alinéa : « la taxe résiduelle ayant été supportée par le
+  # fournisseur est réputée, à la place, être supportée par le
+  # destinataire ».
+  définition taxe_supportée_par_le_destinataire égal à
+    si transfert alors taxe_résiduelle sinon 0 €
+
+  # Troisième alinéa.
+  définition déductible_comme_autres_biens égal à
+    transfert et perte_qualification_avant_utilisation
+
+  # Deuxième alinéa : « la période de déduction qui lui est propre et
+  # qui débute lorsqu'il commence à utiliser le bien en application de
+  # l'article L. 223-24 ».
+  définition période égal à résultat de Cibs_l223_24.PériodeDéduction avec {
+    -- date_appréciation: date_appréciation
+    -- année_début: année_début_utilisation
+    -- immeuble: immeuble -- année: année_début_utilisation }
+
+  définition première_année égal à
+    si transfert et non perte_qualification_avant_utilisation
+    alors année_début_utilisation sinon 0
+
+  définition dernière_année égal à
+    si transfert et non perte_qualification_avant_utilisation
+    alors période.dernière_année sinon 0
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDestinataire:
+  résultat meuble contenu TaxeRésiduelleDuDestinataire
+  résultat immeuble contenu TaxeRésiduelleDuDestinataire
+  résultat perte contenu TaxeRésiduelleDuDestinataire
+  résultat sans_transfert contenu TaxeRésiduelleDuDestinataire
+  résultat avant contenu TaxeRésiduelleDuDestinataire
+
+champ d'application TestDestinataire:
+  définition meuble égal à résultat de TaxeRésiduelleDuDestinataire avec {
+    -- date_appréciation: |2028-06-30| -- conditions_remplies: vrai
+    -- taxe_résiduelle: 6 000 € -- immeuble: faux
+    -- année_début_utilisation: 2028
+    -- perte_qualification_avant_utilisation: faux }
+  # 2^33 centimes de taxe résiduelle sur un immeuble.
+  définition immeuble égal à résultat de TaxeRésiduelleDuDestinataire avec {
+    -- date_appréciation: |2028-06-30| -- conditions_remplies: vrai
+    -- taxe_résiduelle: 85 899 345,92 € -- immeuble: vrai
+    -- année_début_utilisation: 2029
+    -- perte_qualification_avant_utilisation: faux }
+  définition perte égal à résultat de TaxeRésiduelleDuDestinataire avec {
+    -- date_appréciation: |2028-06-30| -- conditions_remplies: vrai
+    -- taxe_résiduelle: 6 000 € -- immeuble: faux
+    -- année_début_utilisation: 2028
+    -- perte_qualification_avant_utilisation: vrai }
+  définition sans_transfert égal à résultat de TaxeRésiduelleDuDestinataire avec {
+    -- date_appréciation: |2028-06-30| -- conditions_remplies: faux
+    -- taxe_résiduelle: 6 000 € -- immeuble: faux
+    -- année_début_utilisation: 2028
+    -- perte_qualification_avant_utilisation: faux }
+  définition avant égal à résultat de TaxeRésiduelleDuDestinataire avec {
+    -- date_appréciation: |2026-06-30| -- conditions_remplies: vrai
+    -- taxe_résiduelle: 6 000 € -- immeuble: faux
+    -- année_début_utilisation: 2026
+    -- perte_qualification_avant_utilisation: faux }
+  assertion meuble.taxe_supportée_par_le_destinataire = 6 000 €
+  assertion meuble.première_année = 2028 et meuble.dernière_année = 2032
+  assertion non meuble.déductible_comme_autres_biens
+  assertion immeuble.taxe_supportée_par_le_destinataire = 85 899 345,92 €
+  assertion immeuble.dernière_année = 2048
+  assertion perte.déductible_comme_autres_biens et perte.première_année = 0
+  assertion sans_transfert.taxe_supportée_par_le_destinataire = 0 €
+  assertion avant.taxe_supportée_par_le_destinataire = 0 €
+```

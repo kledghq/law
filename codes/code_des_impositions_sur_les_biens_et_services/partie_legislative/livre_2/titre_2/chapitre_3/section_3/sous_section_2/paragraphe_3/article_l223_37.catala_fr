@@ -1,0 +1,93 @@
+> Module Cibs_l223_37
+
+## Code des impositions sur les biens et services, article L223-37
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre III : MONTANT DE LA TAXE DÉDUCTIBLE ; Section 3 : Dispositions spécifiques aux biens d'investissement ; Sous-section 2 : Modifications de l'utilisation et réaffectations ; Paragraphe 3 : Réaffectations_
+
+**Fin anticipée de la période de déduction, à compter de 2027.** Le champ
+FinAnticipée donne la dernière année de la période de déduction d'un bien
+réaffecté : l'année civile de la réaffectation. Les montants imputés aux
+années suivantes forment la taxe résiduelle (article L223-29, module
+Cibs_l223_29), dont les articles L223-38 à L223-42 disent le sort.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl22337_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application FinAnticipée:
+  # Date de la réaffectation.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # 0 sans texte.
+  résultat dernière_année contenu entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl22337_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525077
+
+La période de déduction s'achève par anticipation à la fin de l'année au cours
+de laquelle intervient la réaffectation.
+
+```catala
+champ d'application FinAnticipée:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « à la fin de l'année au cours de laquelle intervient la
+  # réaffectation »
+  définition dernière_année égal à
+    selon texte sous forme
+    -- AucunTexte: 0
+    -- Cibsl22337_2027_01_01: Date.accès_année de date_appréciation
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFin:
+  résultat début_d_année contenu entier
+  résultat fin_d_année contenu entier
+  résultat avant contenu entier
+
+champ d'application TestFin:
+  définition début_d_année égal à (résultat de FinAnticipée avec
+    { -- date_appréciation: |2027-01-01| }).dernière_année
+  définition fin_d_année égal à (résultat de FinAnticipée avec
+    { -- date_appréciation: |2029-12-31| }).dernière_année
+  définition avant égal à (résultat de FinAnticipée avec
+    { -- date_appréciation: |2026-12-31| }).dernière_année
+  assertion début_d_année = 2027
+  assertion fin_d_année = 2029
+  assertion avant = 0
+```

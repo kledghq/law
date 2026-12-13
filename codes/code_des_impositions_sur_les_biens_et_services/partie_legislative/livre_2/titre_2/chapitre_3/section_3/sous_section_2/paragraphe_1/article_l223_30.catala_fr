@@ -1,0 +1,96 @@
+> Module Cibs_l223_30
+
+## Code des impositions sur les biens et services, article L223-30
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre III : MONTANT DE LA TAXE DÉDUCTIBLE ; Section 3 : Dispositions spécifiques aux biens d'investissement ; Sous-section 2 : Modifications de l'utilisation et réaffectations ; Paragraphe 1 : Dispositions communes_
+
+**Années non modifiées par une modification ou une réaffectation, à compter
+de 2027.** Le champ AnnéeInchangée dit si la taxe déductible imputée à une
+année de la période reste la même malgré une modification de l'utilisation
+ou une réaffectation : l'année de l'évènement et les années antérieures.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl22330_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application AnnéeInchangée:
+  # Date de la modification de l'utilisation ou de la réaffectation.
+  entrée date_appréciation contenu date
+  entrée année contenu entier
+  interne texte contenu Texte
+  résultat inchangée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl22330_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525095
+
+La modification de l'utilisation ou la réaffectation du bien d'investissement
+est sans incidence sur le montant de la taxe déductible grevant ce bien qui
+est imputée au titre de l'année au cours de laquelle intervient cet évènement
+ainsi que, le cas échéant, au titre des années antérieures.
+
+```catala
+champ d'application AnnéeInchangée:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « l'année au cours de laquelle intervient cet évènement ainsi que [...]
+  # les années antérieures »
+  définition inchangée égal à
+    (texte sous forme Cibsl22330_2027_01_01)
+    et année <= Date.accès_année de date_appréciation
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAnnées:
+  résultat même contenu AnnéeInchangée
+  résultat antérieure contenu AnnéeInchangée
+  résultat suivante contenu AnnéeInchangée
+  résultat avant contenu AnnéeInchangée
+
+champ d'application TestAnnées:
+  définition même égal à résultat de AnnéeInchangée avec {
+    -- date_appréciation: |2028-12-31| -- année: 2028 }
+  définition antérieure égal à résultat de AnnéeInchangée avec {
+    -- date_appréciation: |2028-01-01| -- année: 2027 }
+  définition suivante égal à résultat de AnnéeInchangée avec {
+    -- date_appréciation: |2028-12-31| -- année: 2029 }
+  définition avant égal à résultat de AnnéeInchangée avec {
+    -- date_appréciation: |2026-12-31| -- année: 2026 }
+  assertion même.inchangée et antérieure.inchangée
+  assertion non suivante.inchangée
+  assertion non avant.inchangée
+```

@@ -1,0 +1,278 @@
+> Module Cibs_l223_34
+
+> Usage de Cibs_l223_25
+> Usage de Cibs_l223_26
+> Usage de Cibs_l223_29
+> Usage de Cibs_l223_31
+
+## Code des impositions sur les biens et services, article L223-34
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre III : MONTANT DE LA TAXE DÉDUCTIBLE ; Section 3 : Dispositions spécifiques aux biens d'investissement ; Sous-section 2 : Modifications de l'utilisation et réaffectations ; Paragraphe 2 : Modifications de l'utilisation_
+
+**Taxe résiduelle déductible après une modification de l'utilisation, à
+compter de 2027.** Le champ TaxeRésiduelleDéductible donne, à la date de la
+modification, la taxe résiduelle (article L223-29, module Cibs_l223_29) et
+sa part déductible compte tenu de la nouvelle utilisation : pour chaque
+année restante, le montant imputé multiplié par la proportion de taxe
+déductible de la nouvelle utilisation (article L223-25, module
+Cibs_l223_25). Le champ TaxeDéductibleAnnéeRestante donne la taxe déductible
+d'une année restante une fois sa proportion connue : l'année de prise en
+compte prend la sienne (article L223-31, module Cibs_l223_31) ; une année
+suivante garde celle de l'année de prise en compte quand l'écart n'excède
+pas 10 % (article L223-26, module Cibs_l223_26, l'année de prise en compte
+tenant lieu de première année de la période). Lectures retenues : à la date
+de la modification, une seule proportion, celle de la nouvelle utilisation,
+vaut pour toutes les années restantes ; la part déductible est la somme des
+montants de chaque année, chacun arrondi au centime.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl22334_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TaxeRésiduelleDéductible:
+  # Date de la modification de l'utilisation.
+  entrée date_appréciation contenu date
+  # Taxe grevant le bien d'investissement.
+  entrée taxe contenu argent
+  entrée immeuble contenu booléen
+  # Première année civile de la période de déduction du bien.
+  entrée année_début contenu entier
+  # Proportion de taxe déductible de la nouvelle utilisation, de 0 à 1.
+  entrée proportion_nouvelle contenu décimal
+  interne texte contenu Texte
+  interne résiduelle contenu Cibs_l223_29.TaxeRésiduelle
+  interne année_type contenu Cibs_l223_25.TaxeDéductibleAnnée
+  résultat dans_le_champ contenu booléen
+  résultat année_de_prise_en_compte contenu entier
+  résultat années_restantes contenu entier
+  résultat montant_imputé contenu argent
+  résultat taxe_résiduelle contenu argent
+  # Taxe déductible de chaque année restante.
+  résultat taxe_déductible_par_année contenu argent
+  résultat taxe_résiduelle_déductible contenu argent
+
+déclaration champ d'application TaxeDéductibleAnnéeRestante:
+  # Date de la modification de l'utilisation.
+  entrée date_appréciation contenu date
+  entrée taxe contenu argent
+  entrée immeuble contenu booléen
+  entrée année_début contenu entier
+  # Année restante calculée.
+  entrée année contenu entier
+  # Proportions de taxe déductible de l'année de prise en compte et de
+  # l'année calculée, de 0 à 1.
+  entrée proportion_année_de_prise_en_compte contenu décimal
+  entrée proportion_année contenu décimal
+  interne texte contenu Texte
+  interne résiduelle contenu Cibs_l223_29.TaxeRésiduelle
+  interne retenue contenu Cibs_l223_26.ProportionRetenue
+  interne imputation contenu Cibs_l223_25.TaxeDéductibleAnnée
+  résultat année_restante contenu booléen
+  résultat réputée_identique contenu booléen
+  résultat proportion_retenue contenu décimal
+  # 0 hors des années restantes.
+  résultat taxe_déductible contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl22334_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525085
+
+Le montant de la taxe résiduelle déductible à la suite d'une modification de
+l'utilisation est déterminé, pour chaque année restante de la période de
+déduction en cours dans les conditions prévues par les dispositions du présent
+chapitre compte tenu de la nouvelle utilisation ou affectation du bien.
+
+Le cas échéant, pour les années ultérieures à l'année de prise en compte,
+l'article L. 223-26 est applicable en substituant l'année de prise en compte à
+la première des années de la période de déduction.
+
+```catala
+champ d'application TaxeRésiduelleDéductible:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition résiduelle égal à résultat de Cibs_l223_29.TaxeRésiduelle avec {
+    -- date_appréciation: date_appréciation -- taxe: taxe
+    -- immeuble: immeuble -- année_début: année_début }
+
+  définition dans_le_champ égal à
+    (texte sous forme Cibsl22334_2027_01_01) et résiduelle.dans_le_champ
+
+  définition année_de_prise_en_compte égal à
+    résiduelle.année_de_prise_en_compte
+
+  définition années_restantes égal à
+    si dans_le_champ alors résiduelle.années_restantes sinon 0
+
+  définition montant_imputé égal à résiduelle.montant_imputé
+
+  définition taxe_résiduelle égal à
+    si dans_le_champ alors résiduelle.taxe_résiduelle sinon 0 €
+
+  # Premier alinéa : « pour chaque année restante de la période de
+  # déduction [...] compte tenu de la nouvelle utilisation ou affectation
+  # du bien » : le montant imputé (article L223-25) multiplié par la
+  # proportion de la nouvelle utilisation.
+  définition année_type égal à
+    résultat de Cibs_l223_25.TaxeDéductibleAnnée avec {
+      -- date_appréciation: date_appréciation -- taxe: taxe
+      -- immeuble: immeuble -- proportion_déductible: proportion_nouvelle }
+
+  définition taxe_déductible_par_année égal à
+    si dans_le_champ alors année_type.taxe_déductible sinon 0 €
+
+  définition taxe_résiduelle_déductible égal à
+    taxe_déductible_par_année * (décimal de années_restantes)
+
+champ d'application TaxeDéductibleAnnéeRestante:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition résiduelle égal à résultat de Cibs_l223_29.TaxeRésiduelle avec {
+    -- date_appréciation: date_appréciation -- taxe: taxe
+    -- immeuble: immeuble -- année_début: année_début }
+
+  définition année_restante égal à
+    (texte sous forme Cibsl22334_2027_01_01)
+    et résiduelle.dans_le_champ
+    et année >= résiduelle.année_de_prise_en_compte
+    et année <= résiduelle.dernière_année
+
+  # Second alinéa : l'article L223-26 « en substituant l'année de prise
+  # en compte à la première des années de la période de déduction » ;
+  # article L223-31 : pas pour l'année de prise en compte elle-même.
+  définition retenue égal à résultat de Cibs_l223_26.ProportionRetenue avec {
+    -- date_appréciation: date_appréciation
+    -- proportion_première_année: proportion_année_de_prise_en_compte
+    -- proportion_année: proportion_année
+    -- année_de_prise_en_compte:
+      (résultat de Cibs_l223_31.ÉcartNonApplicable avec {
+        -- date_appréciation: date_appréciation -- année: année }).écarté }
+
+  définition réputée_identique égal à
+    année_restante et retenue.réputée_identique
+
+  définition proportion_retenue égal à retenue.proportion_retenue
+
+  définition imputation égal à
+    résultat de Cibs_l223_25.TaxeDéductibleAnnée avec {
+      -- date_appréciation: date_appréciation -- taxe: taxe
+      -- immeuble: immeuble -- proportion_déductible: proportion_retenue }
+
+  définition taxe_déductible égal à
+    si année_restante alors imputation.taxe_déductible sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéductible:
+  résultat meuble contenu TaxeRésiduelleDéductible
+  résultat grand contenu TaxeRésiduelleDéductible
+  résultat dernière contenu TaxeRésiduelleDéductible
+  résultat avant contenu TaxeRésiduelleDéductible
+
+champ d'application TestDéductible:
+  # 10 000 € de taxe, utilisé en 2027, déduction ramenée à 25 % en
+  # 2028 : 2029 à 2031, trois fois 2 000 € x 25 %.
+  définition meuble égal à résultat de TaxeRésiduelleDéductible avec {
+    -- date_appréciation: |2028-05-01| -- taxe: 10 000 €
+    -- immeuble: faux -- année_début: 2027 -- proportion_nouvelle: 0,25 }
+  # 2^33 centimes, modification en 2027 : quatre années à 57 %.
+  définition grand égal à résultat de TaxeRésiduelleDéductible avec {
+    -- date_appréciation: |2027-06-01| -- taxe: 85 899 345,92 €
+    -- immeuble: faux -- année_début: 2027 -- proportion_nouvelle: 0,57 }
+  définition dernière égal à résultat de TaxeRésiduelleDéductible avec {
+    -- date_appréciation: |2031-05-01| -- taxe: 10 000 €
+    -- immeuble: faux -- année_début: 2027 -- proportion_nouvelle: 0,25 }
+  définition avant égal à résultat de TaxeRésiduelleDéductible avec {
+    -- date_appréciation: |2026-05-01| -- taxe: 10 000 €
+    -- immeuble: faux -- année_début: 2026 -- proportion_nouvelle: 0,25 }
+  assertion meuble.année_de_prise_en_compte = 2029
+  assertion meuble.années_restantes = 3 et meuble.taxe_résiduelle = 6 000 €
+  assertion meuble.taxe_déductible_par_année = 500 €
+  assertion meuble.taxe_résiduelle_déductible = 1 500 €
+  assertion grand.années_restantes = 4
+  assertion grand.taxe_déductible_par_année = 9 792 525,43 €
+  assertion grand.taxe_résiduelle_déductible = 39 170 101,72 €
+  assertion non dernière.dans_le_champ
+  assertion dernière.taxe_résiduelle_déductible = 0 €
+  assertion non avant.dans_le_champ et avant.taxe_résiduelle = 0 €
+
+#[test]
+déclaration champ d'application TestAnnéeRestante:
+  résultat prise_en_compte contenu TaxeDéductibleAnnéeRestante
+  résultat tolérance contenu TaxeDéductibleAnnéeRestante
+  résultat écart contenu TaxeDéductibleAnnéeRestante
+  résultat année_de_l_évènement contenu TaxeDéductibleAnnéeRestante
+
+champ d'application TestAnnéeRestante:
+  # Modification en 2028 : l'année de prise en compte 2029 prend sa
+  # proportion, 25 %.
+  définition prise_en_compte égal à
+    résultat de TaxeDéductibleAnnéeRestante avec {
+      -- date_appréciation: |2028-05-01| -- taxe: 10 000 €
+      -- immeuble: faux -- année_début: 2027 -- année: 2029
+      -- proportion_année_de_prise_en_compte: 0,25
+      -- proportion_année: 0,25 }
+  # 2030 à 35 % : écart de dix points avec 2029, 25 % gardé.
+  définition tolérance égal à
+    résultat de TaxeDéductibleAnnéeRestante avec {
+      -- date_appréciation: |2028-05-01| -- taxe: 10 000 €
+      -- immeuble: faux -- année_début: 2027 -- année: 2030
+      -- proportion_année_de_prise_en_compte: 0,25
+      -- proportion_année: 0,35 }
+  définition écart égal à
+    résultat de TaxeDéductibleAnnéeRestante avec {
+      -- date_appréciation: |2028-05-01| -- taxe: 10 000 €
+      -- immeuble: faux -- année_début: 2027 -- année: 2030
+      -- proportion_année_de_prise_en_compte: 0,25
+      -- proportion_année: 0,4 }
+  définition année_de_l_évènement égal à
+    résultat de TaxeDéductibleAnnéeRestante avec {
+      -- date_appréciation: |2028-05-01| -- taxe: 10 000 €
+      -- immeuble: faux -- année_début: 2027 -- année: 2028
+      -- proportion_année_de_prise_en_compte: 0,25
+      -- proportion_année: 0,25 }
+  assertion prise_en_compte.année_restante
+  assertion non prise_en_compte.réputée_identique
+  assertion prise_en_compte.taxe_déductible = 500 €
+  assertion tolérance.réputée_identique
+  assertion tolérance.proportion_retenue = 0,25
+  assertion tolérance.taxe_déductible = 500 €
+  assertion non écart.réputée_identique et écart.taxe_déductible = 800 €
+  assertion non année_de_l_évènement.année_restante
+  assertion année_de_l_évènement.taxe_déductible = 0 €
+```

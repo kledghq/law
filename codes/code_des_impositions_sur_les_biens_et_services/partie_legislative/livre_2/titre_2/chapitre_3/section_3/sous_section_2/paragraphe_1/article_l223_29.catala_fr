@@ -1,0 +1,168 @@
+> Module Cibs_l223_29
+
+> Usage de Cibs_l223_25
+> Usage de Cibs_l223_27
+> Usage de Cibs_l223_28
+
+## Code des impositions sur les biens et services, article L223-29
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre III : MONTANT DE LA TAXE DÉDUCTIBLE ; Section 3 : Dispositions spécifiques aux biens d'investissement ; Sous-section 2 : Modifications de l'utilisation et réaffectations ; Paragraphe 1 : Dispositions communes_
+
+**Taxe résiduelle d'un bien d'investissement, à compter de 2027.** Le champ
+TaxeRésiduelle donne, à la date d'une modification de l'utilisation ou d'une
+réaffectation, la taxe résiduelle : le montant imputé à l'année de prise en
+compte (article L223-28, module Cibs_l223_28) et à chacune des années
+suivantes de la période de déduction, soit 20 % de la taxe grevant le bien
+(5 % pour un immeuble, article L223-25, module Cibs_l223_25) par année
+restante. Elle est nulle hors du champ de l'article L223-27 (module
+Cibs_l223_27) : évènement hors de la période, ou au cours de sa dernière
+année. Lectures retenues : le montant imputé est celui de l'article L223-25
+avant la proportion de taxe déductible ; la taxe résiduelle est la somme des
+montants imputés à chaque année, chacun arrondi au centime ; les années
+suivantes vont jusqu'à la fin de la période de l'article L223-24, l'article
+L223-25 imputant aussi les années qui suivent une interruption anticipée.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl22329_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TaxeRésiduelle:
+  # Date de la modification de l'utilisation ou de la réaffectation.
+  entrée date_appréciation contenu date
+  # Taxe grevant le bien d'investissement.
+  entrée taxe contenu argent
+  entrée immeuble contenu booléen
+  # Première année civile de la période de déduction du bien.
+  entrée année_début contenu entier
+  interne texte contenu Texte
+  interne champ contenu Cibs_l223_27.ChampRégularisation
+  interne imputation contenu Cibs_l223_25.TaxeDéductibleAnnée
+  résultat dans_le_champ contenu booléen
+  # 0 hors du champ.
+  résultat année_de_prise_en_compte contenu entier
+  résultat dernière_année contenu entier
+  résultat années_restantes contenu entier
+  # Montant imputé à chaque année (article L223-25).
+  résultat montant_imputé contenu argent
+  résultat taxe_résiduelle contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl22329_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525097
+
+La taxe résiduelle s'entend du montant imputé au titre de l'année de prise en
+compte et, le cas échéant, au titre des années ultérieures de la période de
+déduction, en application de l'article L. 223-25.
+
+```catala
+champ d'application TaxeRésiduelle:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition champ égal à résultat de Cibs_l223_27.ChampRégularisation avec {
+    -- date_appréciation: date_appréciation -- année_début: année_début
+    -- immeuble: immeuble }
+
+  définition dans_le_champ égal à
+    (texte sous forme Cibsl22329_2027_01_01) et champ.applicable
+
+  définition année_de_prise_en_compte égal à
+    si dans_le_champ
+    alors (résultat de Cibs_l223_28.AnnéePriseEnCompte avec
+      { -- date_appréciation: date_appréciation }).année
+    sinon 0
+
+  définition dernière_année égal à champ.dernière_année_de_la_période
+
+  # « l'année de prise en compte et, le cas échéant, [...] les années
+  # ultérieures de la période de déduction »
+  définition années_restantes égal à
+    si dans_le_champ alors dernière_année - année_de_prise_en_compte + 1
+    sinon 0
+
+  définition imputation égal à résultat de Cibs_l223_25.TaxeDéductibleAnnée avec {
+    -- date_appréciation: date_appréciation -- taxe: taxe
+    -- immeuble: immeuble -- proportion_déductible: 1,0 }
+
+  définition montant_imputé égal à imputation.montant_imputé
+
+  # « le montant imputé au titre de l'année de prise en compte et [...]
+  # des années ultérieures [...], en application de l'article L. 223-25 »
+  définition taxe_résiduelle égal à
+    montant_imputé * (décimal de années_restantes)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRésiduelle:
+  résultat meuble contenu TaxeRésiduelle
+  résultat première_année contenu TaxeRésiduelle
+  résultat dernière contenu TaxeRésiduelle
+  résultat immeuble contenu TaxeRésiduelle
+  résultat avant contenu TaxeRésiduelle
+
+champ d'application TestRésiduelle:
+  # 10 000 € de taxe, bien utilisé en 2027, évènement en 2028 : 2029 à
+  # 2031, trois fois 2 000 €.
+  définition meuble égal à résultat de TaxeRésiduelle avec {
+    -- date_appréciation: |2028-07-01| -- taxe: 10 000 €
+    -- immeuble: faux -- année_début: 2027 }
+  # 2^33 centimes, évènement la première année : 2028 à 2031.
+  définition première_année égal à résultat de TaxeRésiduelle avec {
+    -- date_appréciation: |2027-03-01| -- taxe: 85 899 345,92 €
+    -- immeuble: faux -- année_début: 2027 }
+  définition dernière égal à résultat de TaxeRésiduelle avec {
+    -- date_appréciation: |2031-03-01| -- taxe: 10 000 €
+    -- immeuble: faux -- année_début: 2027 }
+  # Immeuble, 2^33 centimes, évènement en 2030 : 2031 à 2046, seize fois
+  # 5 %, chacun arrondi au centime.
+  définition immeuble égal à résultat de TaxeRésiduelle avec {
+    -- date_appréciation: |2030-05-01| -- taxe: 85 899 345,92 €
+    -- immeuble: vrai -- année_début: 2027 }
+  définition avant égal à résultat de TaxeRésiduelle avec {
+    -- date_appréciation: |2026-12-31| -- taxe: 10 000 €
+    -- immeuble: faux -- année_début: 2026 }
+  assertion meuble.dans_le_champ et meuble.année_de_prise_en_compte = 2029
+  assertion meuble.années_restantes = 3
+  assertion meuble.montant_imputé = 2 000 € et meuble.taxe_résiduelle = 6 000 €
+  assertion première_année.années_restantes = 4
+  assertion première_année.montant_imputé = 17 179 869,18 €
+  assertion première_année.taxe_résiduelle = 68 719 476,72 €
+  assertion non dernière.dans_le_champ et dernière.taxe_résiduelle = 0 €
+  assertion immeuble.années_restantes = 16
+  assertion immeuble.montant_imputé = 4 294 967,30 €
+  assertion immeuble.taxe_résiduelle = 68 719 476,80 €
+  assertion non avant.dans_le_champ et avant.taxe_résiduelle = 0 €
+```

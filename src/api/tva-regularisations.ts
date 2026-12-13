@@ -6,7 +6,8 @@
  *   vatRepaymentDeadline: CGI ann. II art. 207 (fifths and twentieths, global
  *   regularisation on a sale or a change of use);
  * - investmentGoodYearlyDeduction: the regime of the CIBS from 2027-01-01
- *   (art. L223-24 to L223-26 and L231-31);
+ *   (art. L223-24 to L223-26 and L231-31); the residual tax of a change of
+ *   use or a reallocation is in tva-biens-investissement.ts;
  * - fixedAssetBookValue, sectorMemberSales: CGI ann. II art. 209;
  * - lowValueGift: CGI ann. IV art. 28-00 A (65, 69 then 73 euros);
  * - pressVatRate: CGI art. 298 septies, CIBS art. L213-212 from 2027;
