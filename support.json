@@ -17,9 +17,9 @@
      "tagged": false,
      "rules": 196,
      "counts": {
-      "calls": 135,
+      "calls": 136,
       "partial": 9,
-      "api-unused": 2,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 18
@@ -37,8 +37,7 @@
        "ACC-191"
       ],
       "api-unused": [
-       "ACC-062",
-       "ACC-112"
+       "ACC-062"
       ],
       "missing": []
      }
@@ -48,9 +47,9 @@
      "tagged": true,
      "rules": 70,
      "counts": {
-      "calls": 55,
+      "calls": 57,
       "partial": 3,
-      "api-unused": 5,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 4,
       "no-rule": 3
@@ -62,11 +61,9 @@
        "CO-071"
       ],
       "api-unused": [
-       "CO-022",
        "CO-028",
        "CO-045",
-       "CO-046",
-       "CO-049"
+       "CO-046"
       ],
       "missing": []
      }
@@ -139,9 +136,9 @@
      "tagged": false,
      "rules": 96,
      "counts": {
-      "calls": 54,
+      "calls": 59,
       "partial": 10,
-      "api-unused": 14,
+      "api-unused": 9,
       "missing": 8,
       "not-suited": 6,
       "no-rule": 4
@@ -162,18 +159,13 @@
       "api-unused": [
        "FRM-001",
        "FRM-013",
-       "FRM-020",
-       "FRM-022",
-       "FRM-024",
-       "FRM-025",
        "FRM-048",
        "FRM-057",
        "FRM-065",
        "FRM-070",
        "FRM-074",
        "FRM-076",
-       "FRM-080",
-       "FRM-083"
+       "FRM-080"
       ],
       "missing": [
        "FRM-004",
@@ -237,9 +229,9 @@
      "tagged": false,
      "rules": 82,
      "counts": {
-      "calls": 68,
+      "calls": 70,
       "partial": 2,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 5,
       "no-rule": 3
@@ -250,9 +242,7 @@
        "PAY-082"
       ],
       "api-unused": [
-       "PAY-025",
-       "PAY-041",
-       "PAY-046"
+       "PAY-041"
       ],
       "missing": [
        "PAY-026"
@@ -264,9 +254,9 @@
      "tagged": false,
      "rules": 177,
      "counts": {
-      "calls": 133,
+      "calls": 136,
       "partial": 5,
-      "api-unused": 7,
+      "api-unused": 4,
       "missing": 4,
       "not-suited": 17,
       "no-rule": 11
@@ -282,9 +272,6 @@
       "api-unused": [
        "VAT-021",
        "VAT-044",
-       "VAT-104",
-       "VAT-108",
-       "VAT-118",
        "VAT-120",
        "VAT-135"
       ],
@@ -312,9 +299,9 @@
      "tagged": false,
      "rules": 196,
      "counts": {
-      "calls": 135,
+      "calls": 136,
       "partial": 9,
-      "api-unused": 2,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 18
@@ -332,8 +319,7 @@
        "ACC-191"
       ],
       "api-unused": [
-       "ACC-062",
-       "ACC-112"
+       "ACC-062"
       ],
       "missing": []
      }
@@ -343,9 +329,9 @@
      "tagged": true,
      "rules": 70,
      "counts": {
-      "calls": 56,
+      "calls": 58,
       "partial": 2,
-      "api-unused": 5,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 4,
       "no-rule": 3
@@ -356,11 +342,9 @@
        "CO-071"
       ],
       "api-unused": [
-       "CO-022",
        "CO-028",
        "CO-045",
-       "CO-046",
-       "CO-049"
+       "CO-046"
       ],
       "missing": []
      }
@@ -433,9 +417,9 @@
      "tagged": false,
      "rules": 96,
      "counts": {
-      "calls": 54,
+      "calls": 59,
       "partial": 10,
-      "api-unused": 14,
+      "api-unused": 9,
       "missing": 8,
       "not-suited": 6,
       "no-rule": 4
@@ -456,18 +440,13 @@
       "api-unused": [
        "FRM-001",
        "FRM-013",
-       "FRM-020",
-       "FRM-022",
-       "FRM-024",
-       "FRM-025",
        "FRM-048",
        "FRM-057",
        "FRM-065",
        "FRM-070",
        "FRM-074",
        "FRM-076",
-       "FRM-080",
-       "FRM-083"
+       "FRM-080"
       ],
       "missing": [
        "FRM-004",
@@ -531,9 +510,9 @@
      "tagged": false,
      "rules": 82,
      "counts": {
-      "calls": 68,
+      "calls": 70,
       "partial": 2,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 5,
       "no-rule": 3
@@ -544,9 +523,7 @@
        "PAY-082"
       ],
       "api-unused": [
-       "PAY-025",
-       "PAY-041",
-       "PAY-046"
+       "PAY-041"
       ],
       "missing": [
        "PAY-026"
@@ -558,9 +535,9 @@
      "tagged": false,
      "rules": 177,
      "counts": {
-      "calls": 133,
+      "calls": 136,
       "partial": 5,
-      "api-unused": 7,
+      "api-unused": 4,
       "missing": 4,
       "not-suited": 17,
       "no-rule": 11
@@ -576,9 +553,6 @@
       "api-unused": [
        "VAT-021",
        "VAT-044",
-       "VAT-104",
-       "VAT-108",
-       "VAT-118",
        "VAT-120",
        "VAT-135"
       ],
@@ -606,9 +580,9 @@
      "tagged": false,
      "rules": 196,
      "counts": {
-      "calls": 135,
+      "calls": 136,
       "partial": 9,
-      "api-unused": 2,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 18
@@ -626,8 +600,7 @@
        "ACC-191"
       ],
       "api-unused": [
-       "ACC-062",
-       "ACC-112"
+       "ACC-062"
       ],
       "missing": []
      }
@@ -637,9 +610,9 @@
      "tagged": true,
      "rules": 81,
      "counts": {
-      "calls": 67,
+      "calls": 69,
       "partial": 5,
-      "api-unused": 5,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 3,
       "no-rule": 1
@@ -653,11 +626,9 @@
        "CO-071"
       ],
       "api-unused": [
-       "CO-022",
        "CO-028",
        "CO-045",
-       "CO-046",
-       "CO-049"
+       "CO-046"
       ],
       "missing": []
      }
@@ -730,9 +701,9 @@
      "tagged": false,
      "rules": 96,
      "counts": {
-      "calls": 54,
+      "calls": 59,
       "partial": 10,
-      "api-unused": 14,
+      "api-unused": 9,
       "missing": 8,
       "not-suited": 6,
       "no-rule": 4
@@ -753,18 +724,13 @@
       "api-unused": [
        "FRM-001",
        "FRM-013",
-       "FRM-020",
-       "FRM-022",
-       "FRM-024",
-       "FRM-025",
        "FRM-048",
        "FRM-057",
        "FRM-065",
        "FRM-070",
        "FRM-074",
        "FRM-076",
-       "FRM-080",
-       "FRM-083"
+       "FRM-080"
       ],
       "missing": [
        "FRM-004",
@@ -828,9 +794,9 @@
      "tagged": false,
      "rules": 82,
      "counts": {
-      "calls": 68,
+      "calls": 70,
       "partial": 2,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 5,
       "no-rule": 3
@@ -841,9 +807,7 @@
        "PAY-082"
       ],
       "api-unused": [
-       "PAY-025",
-       "PAY-041",
-       "PAY-046"
+       "PAY-041"
       ],
       "missing": [
        "PAY-026"
@@ -855,9 +819,9 @@
      "tagged": false,
      "rules": 177,
      "counts": {
-      "calls": 133,
+      "calls": 136,
       "partial": 5,
-      "api-unused": 7,
+      "api-unused": 4,
       "missing": 4,
       "not-suited": 17,
       "no-rule": 11
@@ -873,9 +837,6 @@
       "api-unused": [
        "VAT-021",
        "VAT-044",
-       "VAT-104",
-       "VAT-108",
-       "VAT-118",
        "VAT-120",
        "VAT-135"
       ],
@@ -903,9 +864,9 @@
      "tagged": false,
      "rules": 196,
      "counts": {
-      "calls": 135,
+      "calls": 136,
       "partial": 9,
-      "api-unused": 2,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 18
@@ -923,8 +884,7 @@
        "ACC-191"
       ],
       "api-unused": [
-       "ACC-062",
-       "ACC-112"
+       "ACC-062"
       ],
       "missing": []
      }
@@ -934,9 +894,9 @@
      "tagged": true,
      "rules": 65,
      "counts": {
-      "calls": 54,
+      "calls": 56,
       "partial": 3,
-      "api-unused": 4,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 3,
       "no-rule": 1
@@ -948,10 +908,8 @@
        "CO-071"
       ],
       "api-unused": [
-       "CO-022",
        "CO-028",
-       "CO-046",
-       "CO-049"
+       "CO-046"
       ],
       "missing": []
      }
@@ -1024,9 +982,9 @@
      "tagged": false,
      "rules": 96,
      "counts": {
-      "calls": 54,
+      "calls": 59,
       "partial": 10,
-      "api-unused": 14,
+      "api-unused": 9,
       "missing": 8,
       "not-suited": 6,
       "no-rule": 4
@@ -1047,18 +1005,13 @@
       "api-unused": [
        "FRM-001",
        "FRM-013",
-       "FRM-020",
-       "FRM-022",
-       "FRM-024",
-       "FRM-025",
        "FRM-048",
        "FRM-057",
        "FRM-065",
        "FRM-070",
        "FRM-074",
        "FRM-076",
-       "FRM-080",
-       "FRM-083"
+       "FRM-080"
       ],
       "missing": [
        "FRM-004",
@@ -1122,9 +1075,9 @@
      "tagged": false,
      "rules": 82,
      "counts": {
-      "calls": 68,
+      "calls": 70,
       "partial": 2,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 5,
       "no-rule": 3
@@ -1135,9 +1088,7 @@
        "PAY-082"
       ],
       "api-unused": [
-       "PAY-025",
-       "PAY-041",
-       "PAY-046"
+       "PAY-041"
       ],
       "missing": [
        "PAY-026"
@@ -1149,9 +1100,9 @@
      "tagged": false,
      "rules": 177,
      "counts": {
-      "calls": 133,
+      "calls": 136,
       "partial": 5,
-      "api-unused": 7,
+      "api-unused": 4,
       "missing": 4,
       "not-suited": 17,
       "no-rule": 11
@@ -1167,9 +1118,6 @@
       "api-unused": [
        "VAT-021",
        "VAT-044",
-       "VAT-104",
-       "VAT-108",
-       "VAT-118",
        "VAT-120",
        "VAT-135"
       ],
@@ -1197,9 +1145,9 @@
      "tagged": false,
      "rules": 196,
      "counts": {
-      "calls": 135,
+      "calls": 136,
       "partial": 9,
-      "api-unused": 2,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 18
@@ -1217,8 +1165,7 @@
        "ACC-191"
       ],
       "api-unused": [
-       "ACC-062",
-       "ACC-112"
+       "ACC-062"
       ],
       "missing": []
      }
@@ -1228,9 +1175,9 @@
      "tagged": true,
      "rules": 65,
      "counts": {
-      "calls": 54,
+      "calls": 56,
       "partial": 3,
-      "api-unused": 4,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 3,
       "no-rule": 1
@@ -1242,10 +1189,8 @@
        "CO-071"
       ],
       "api-unused": [
-       "CO-022",
        "CO-028",
-       "CO-046",
-       "CO-049"
+       "CO-046"
       ],
       "missing": []
      }
@@ -1318,9 +1263,9 @@
      "tagged": false,
      "rules": 96,
      "counts": {
-      "calls": 54,
+      "calls": 59,
       "partial": 10,
-      "api-unused": 14,
+      "api-unused": 9,
       "missing": 8,
       "not-suited": 6,
       "no-rule": 4
@@ -1341,18 +1286,13 @@
       "api-unused": [
        "FRM-001",
        "FRM-013",
-       "FRM-020",
-       "FRM-022",
-       "FRM-024",
-       "FRM-025",
        "FRM-048",
        "FRM-057",
        "FRM-065",
        "FRM-070",
        "FRM-074",
        "FRM-076",
-       "FRM-080",
-       "FRM-083"
+       "FRM-080"
       ],
       "missing": [
        "FRM-004",
@@ -1416,9 +1356,9 @@
      "tagged": false,
      "rules": 82,
      "counts": {
-      "calls": 68,
+      "calls": 70,
       "partial": 2,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 5,
       "no-rule": 3
@@ -1429,9 +1369,7 @@
        "PAY-082"
       ],
       "api-unused": [
-       "PAY-025",
-       "PAY-041",
-       "PAY-046"
+       "PAY-041"
       ],
       "missing": [
        "PAY-026"
@@ -1443,9 +1381,9 @@
      "tagged": false,
      "rules": 177,
      "counts": {
-      "calls": 133,
+      "calls": 136,
       "partial": 5,
-      "api-unused": 7,
+      "api-unused": 4,
       "missing": 4,
       "not-suited": 17,
       "no-rule": 11
@@ -1461,9 +1399,6 @@
       "api-unused": [
        "VAT-021",
        "VAT-044",
-       "VAT-104",
-       "VAT-108",
-       "VAT-118",
        "VAT-120",
        "VAT-135"
       ],
@@ -1491,9 +1426,9 @@
      "tagged": false,
      "rules": 196,
      "counts": {
-      "calls": 135,
+      "calls": 136,
       "partial": 9,
-      "api-unused": 2,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 18
@@ -1511,8 +1446,7 @@
        "ACC-191"
       ],
       "api-unused": [
-       "ACC-062",
-       "ACC-112"
+       "ACC-062"
       ],
       "missing": []
      }
@@ -1522,9 +1456,9 @@
      "tagged": true,
      "rules": 74,
      "counts": {
-      "calls": 63,
+      "calls": 65,
       "partial": 3,
-      "api-unused": 4,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 3,
       "no-rule": 1
@@ -1536,10 +1470,8 @@
        "CO-071"
       ],
       "api-unused": [
-       "CO-022",
        "CO-028",
-       "CO-046",
-       "CO-049"
+       "CO-046"
       ],
       "missing": []
      }
@@ -1612,9 +1544,9 @@
      "tagged": false,
      "rules": 96,
      "counts": {
-      "calls": 54,
+      "calls": 59,
       "partial": 10,
-      "api-unused": 14,
+      "api-unused": 9,
       "missing": 8,
       "not-suited": 6,
       "no-rule": 4
@@ -1635,18 +1567,13 @@
       "api-unused": [
        "FRM-001",
        "FRM-013",
-       "FRM-020",
-       "FRM-022",
-       "FRM-024",
-       "FRM-025",
        "FRM-048",
        "FRM-057",
        "FRM-065",
        "FRM-070",
        "FRM-074",
        "FRM-076",
-       "FRM-080",
-       "FRM-083"
+       "FRM-080"
       ],
       "missing": [
        "FRM-004",
@@ -1710,9 +1637,9 @@
      "tagged": false,
      "rules": 82,
      "counts": {
-      "calls": 68,
+      "calls": 70,
       "partial": 2,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 5,
       "no-rule": 3
@@ -1723,9 +1650,7 @@
        "PAY-082"
       ],
       "api-unused": [
-       "PAY-025",
-       "PAY-041",
-       "PAY-046"
+       "PAY-041"
       ],
       "missing": [
        "PAY-026"
@@ -1737,9 +1662,9 @@
      "tagged": false,
      "rules": 177,
      "counts": {
-      "calls": 133,
+      "calls": 136,
       "partial": 5,
-      "api-unused": 7,
+      "api-unused": 4,
       "missing": 4,
       "not-suited": 17,
       "no-rule": 11
@@ -1755,9 +1680,6 @@
       "api-unused": [
        "VAT-021",
        "VAT-044",
-       "VAT-104",
-       "VAT-108",
-       "VAT-118",
        "VAT-120",
        "VAT-135"
       ],
@@ -1785,9 +1707,9 @@
      "tagged": false,
      "rules": 196,
      "counts": {
-      "calls": 135,
+      "calls": 136,
       "partial": 9,
-      "api-unused": 2,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 18
@@ -1805,8 +1727,7 @@
        "ACC-191"
       ],
       "api-unused": [
-       "ACC-062",
-       "ACC-112"
+       "ACC-062"
       ],
       "missing": []
      }
@@ -1816,9 +1737,9 @@
      "tagged": true,
      "rules": 81,
      "counts": {
-      "calls": 67,
+      "calls": 69,
       "partial": 5,
-      "api-unused": 5,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 3,
       "no-rule": 1
@@ -1832,11 +1753,9 @@
        "CO-071"
       ],
       "api-unused": [
-       "CO-022",
        "CO-028",
        "CO-045",
-       "CO-046",
-       "CO-049"
+       "CO-046"
       ],
       "missing": []
      }
@@ -1909,9 +1828,9 @@
      "tagged": false,
      "rules": 96,
      "counts": {
-      "calls": 54,
+      "calls": 59,
       "partial": 10,
-      "api-unused": 14,
+      "api-unused": 9,
       "missing": 8,
       "not-suited": 6,
       "no-rule": 4
@@ -1932,18 +1851,13 @@
       "api-unused": [
        "FRM-001",
        "FRM-013",
-       "FRM-020",
-       "FRM-022",
-       "FRM-024",
-       "FRM-025",
        "FRM-048",
        "FRM-057",
        "FRM-065",
        "FRM-070",
        "FRM-074",
        "FRM-076",
-       "FRM-080",
-       "FRM-083"
+       "FRM-080"
       ],
       "missing": [
        "FRM-004",
@@ -2007,9 +1921,9 @@
      "tagged": false,
      "rules": 82,
      "counts": {
-      "calls": 68,
+      "calls": 70,
       "partial": 2,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 5,
       "no-rule": 3
@@ -2020,9 +1934,7 @@
        "PAY-082"
       ],
       "api-unused": [
-       "PAY-025",
-       "PAY-041",
-       "PAY-046"
+       "PAY-041"
       ],
       "missing": [
        "PAY-026"
@@ -2034,9 +1946,9 @@
      "tagged": false,
      "rules": 177,
      "counts": {
-      "calls": 133,
+      "calls": 136,
       "partial": 5,
-      "api-unused": 7,
+      "api-unused": 4,
       "missing": 4,
       "not-suited": 17,
       "no-rule": 11
@@ -2052,9 +1964,6 @@
       "api-unused": [
        "VAT-021",
        "VAT-044",
-       "VAT-104",
-       "VAT-108",
-       "VAT-118",
        "VAT-120",
        "VAT-135"
       ],
@@ -2082,9 +1991,9 @@
      "tagged": false,
      "rules": 196,
      "counts": {
-      "calls": 135,
+      "calls": 136,
       "partial": 9,
-      "api-unused": 2,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 18
@@ -2102,8 +2011,7 @@
        "ACC-191"
       ],
       "api-unused": [
-       "ACC-062",
-       "ACC-112"
+       "ACC-062"
       ],
       "missing": []
      }
@@ -2113,9 +2021,9 @@
      "tagged": true,
      "rules": 70,
      "counts": {
-      "calls": 56,
+      "calls": 58,
       "partial": 2,
-      "api-unused": 5,
+      "api-unused": 3,
       "missing": 0,
       "not-suited": 4,
       "no-rule": 3
@@ -2126,11 +2034,9 @@
        "CO-071"
       ],
       "api-unused": [
-       "CO-022",
        "CO-028",
        "CO-045",
-       "CO-046",
-       "CO-049"
+       "CO-046"
       ],
       "missing": []
      }
@@ -2203,9 +2109,9 @@
      "tagged": false,
      "rules": 96,
      "counts": {
-      "calls": 54,
+      "calls": 59,
       "partial": 10,
-      "api-unused": 14,
+      "api-unused": 9,
       "missing": 8,
       "not-suited": 6,
       "no-rule": 4
@@ -2226,18 +2132,13 @@
       "api-unused": [
        "FRM-001",
        "FRM-013",
-       "FRM-020",
-       "FRM-022",
-       "FRM-024",
-       "FRM-025",
        "FRM-048",
        "FRM-057",
        "FRM-065",
        "FRM-070",
        "FRM-074",
        "FRM-076",
-       "FRM-080",
-       "FRM-083"
+       "FRM-080"
       ],
       "missing": [
        "FRM-004",
@@ -2301,9 +2202,9 @@
      "tagged": false,
      "rules": 82,
      "counts": {
-      "calls": 68,
+      "calls": 70,
       "partial": 2,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 5,
       "no-rule": 3
@@ -2314,9 +2215,7 @@
        "PAY-082"
       ],
       "api-unused": [
-       "PAY-025",
-       "PAY-041",
-       "PAY-046"
+       "PAY-041"
       ],
       "missing": [
        "PAY-026"
@@ -2328,9 +2227,9 @@
      "tagged": false,
      "rules": 177,
      "counts": {
-      "calls": 133,
+      "calls": 136,
       "partial": 5,
-      "api-unused": 7,
+      "api-unused": 4,
       "missing": 4,
       "not-suited": 17,
       "no-rule": 11
@@ -2346,9 +2245,6 @@
       "api-unused": [
        "VAT-021",
        "VAT-044",
-       "VAT-104",
-       "VAT-108",
-       "VAT-118",
        "VAT-120",
        "VAT-135"
       ],
@@ -2376,9 +2272,9 @@
      "tagged": false,
      "rules": 196,
      "counts": {
-      "calls": 135,
+      "calls": 136,
       "partial": 9,
-      "api-unused": 2,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 18
@@ -2396,8 +2292,7 @@
        "ACC-191"
       ],
       "api-unused": [
-       "ACC-062",
-       "ACC-112"
+       "ACC-062"
       ],
       "missing": []
      }
@@ -2407,9 +2302,9 @@
      "tagged": true,
      "rules": 46,
      "counts": {
-      "calls": 37,
+      "calls": 38,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 3,
       "no-rule": 2
@@ -2419,7 +2314,6 @@
        "CO-058"
       ],
       "api-unused": [
-       "CO-022",
        "CO-028",
        "CO-045"
       ],
@@ -2494,9 +2388,9 @@
      "tagged": false,
      "rules": 96,
      "counts": {
-      "calls": 54,
+      "calls": 59,
       "partial": 10,
-      "api-unused": 14,
+      "api-unused": 9,
       "missing": 8,
       "not-suited": 6,
       "no-rule": 4
@@ -2517,18 +2411,13 @@
       "api-unused": [
        "FRM-001",
        "FRM-013",
-       "FRM-020",
-       "FRM-022",
-       "FRM-024",
-       "FRM-025",
        "FRM-048",
        "FRM-057",
        "FRM-065",
        "FRM-070",
        "FRM-074",
        "FRM-076",
-       "FRM-080",
-       "FRM-083"
+       "FRM-080"
       ],
       "missing": [
        "FRM-004",
@@ -2592,9 +2481,9 @@
      "tagged": false,
      "rules": 82,
      "counts": {
-      "calls": 68,
+      "calls": 70,
       "partial": 2,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 5,
       "no-rule": 3
@@ -2605,9 +2494,7 @@
        "PAY-082"
       ],
       "api-unused": [
-       "PAY-025",
-       "PAY-041",
-       "PAY-046"
+       "PAY-041"
       ],
       "missing": [
        "PAY-026"
@@ -2619,9 +2506,9 @@
      "tagged": false,
      "rules": 177,
      "counts": {
-      "calls": 133,
+      "calls": 136,
       "partial": 5,
-      "api-unused": 7,
+      "api-unused": 4,
       "missing": 4,
       "not-suited": 17,
       "no-rule": 11
@@ -2637,9 +2524,6 @@
       "api-unused": [
        "VAT-021",
        "VAT-044",
-       "VAT-104",
-       "VAT-108",
-       "VAT-118",
        "VAT-120",
        "VAT-135"
       ],
@@ -2667,9 +2551,9 @@
      "tagged": false,
      "rules": 196,
      "counts": {
-      "calls": 135,
+      "calls": 136,
       "partial": 9,
-      "api-unused": 2,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 18
@@ -2687,8 +2571,7 @@
        "ACC-191"
       ],
       "api-unused": [
-       "ACC-062",
-       "ACC-112"
+       "ACC-062"
       ],
       "missing": []
      }
@@ -2698,9 +2581,9 @@
      "tagged": true,
      "rules": 46,
      "counts": {
-      "calls": 37,
+      "calls": 38,
       "partial": 1,
-      "api-unused": 3,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 3,
       "no-rule": 2
@@ -2710,7 +2593,6 @@
        "CO-058"
       ],
       "api-unused": [
-       "CO-022",
        "CO-028",
        "CO-045"
       ],
@@ -2785,9 +2667,9 @@
      "tagged": false,
      "rules": 96,
      "counts": {
-      "calls": 54,
+      "calls": 59,
       "partial": 10,
-      "api-unused": 14,
+      "api-unused": 9,
       "missing": 8,
       "not-suited": 6,
       "no-rule": 4
@@ -2808,18 +2690,13 @@
       "api-unused": [
        "FRM-001",
        "FRM-013",
-       "FRM-020",
-       "FRM-022",
-       "FRM-024",
-       "FRM-025",
        "FRM-048",
        "FRM-057",
        "FRM-065",
        "FRM-070",
        "FRM-074",
        "FRM-076",
-       "FRM-080",
-       "FRM-083"
+       "FRM-080"
       ],
       "missing": [
        "FRM-004",
@@ -2883,9 +2760,9 @@
      "tagged": false,
      "rules": 82,
      "counts": {
-      "calls": 68,
+      "calls": 70,
       "partial": 2,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 5,
       "no-rule": 3
@@ -2896,9 +2773,7 @@
        "PAY-082"
       ],
       "api-unused": [
-       "PAY-025",
-       "PAY-041",
-       "PAY-046"
+       "PAY-041"
       ],
       "missing": [
        "PAY-026"
@@ -2910,9 +2785,9 @@
      "tagged": false,
      "rules": 177,
      "counts": {
-      "calls": 133,
+      "calls": 136,
       "partial": 5,
-      "api-unused": 7,
+      "api-unused": 4,
       "missing": 4,
       "not-suited": 17,
       "no-rule": 11
@@ -2928,9 +2803,6 @@
       "api-unused": [
        "VAT-021",
        "VAT-044",
-       "VAT-104",
-       "VAT-108",
-       "VAT-118",
        "VAT-120",
        "VAT-135"
       ],
@@ -2958,9 +2830,9 @@
      "tagged": false,
      "rules": 196,
      "counts": {
-      "calls": 135,
+      "calls": 136,
       "partial": 9,
-      "api-unused": 2,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 18
@@ -2978,8 +2850,7 @@
        "ACC-191"
       ],
       "api-unused": [
-       "ACC-062",
-       "ACC-112"
+       "ACC-062"
       ],
       "missing": []
      }
@@ -2989,9 +2860,9 @@
      "tagged": true,
      "rules": 48,
      "counts": {
-      "calls": 40,
+      "calls": 42,
       "partial": 0,
-      "api-unused": 4,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 3,
       "no-rule": 1
@@ -2999,10 +2870,8 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "CO-022",
        "CO-028",
-       "CO-046",
-       "CO-049"
+       "CO-046"
       ],
       "missing": []
      }
@@ -3075,9 +2944,9 @@
      "tagged": false,
      "rules": 96,
      "counts": {
-      "calls": 54,
+      "calls": 59,
       "partial": 10,
-      "api-unused": 14,
+      "api-unused": 9,
       "missing": 8,
       "not-suited": 6,
       "no-rule": 4
@@ -3098,18 +2967,13 @@
       "api-unused": [
        "FRM-001",
        "FRM-013",
-       "FRM-020",
-       "FRM-022",
-       "FRM-024",
-       "FRM-025",
        "FRM-048",
        "FRM-057",
        "FRM-065",
        "FRM-070",
        "FRM-074",
        "FRM-076",
-       "FRM-080",
-       "FRM-083"
+       "FRM-080"
       ],
       "missing": [
        "FRM-004",
@@ -3173,9 +3037,9 @@
      "tagged": false,
      "rules": 82,
      "counts": {
-      "calls": 68,
+      "calls": 70,
       "partial": 2,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 5,
       "no-rule": 3
@@ -3186,9 +3050,7 @@
        "PAY-082"
       ],
       "api-unused": [
-       "PAY-025",
-       "PAY-041",
-       "PAY-046"
+       "PAY-041"
       ],
       "missing": [
        "PAY-026"
@@ -3200,9 +3062,9 @@
      "tagged": false,
      "rules": 177,
      "counts": {
-      "calls": 133,
+      "calls": 136,
       "partial": 5,
-      "api-unused": 7,
+      "api-unused": 4,
       "missing": 4,
       "not-suited": 17,
       "no-rule": 11
@@ -3218,9 +3080,6 @@
       "api-unused": [
        "VAT-021",
        "VAT-044",
-       "VAT-104",
-       "VAT-108",
-       "VAT-118",
        "VAT-120",
        "VAT-135"
       ],
@@ -3248,9 +3107,9 @@
      "tagged": false,
      "rules": 196,
      "counts": {
-      "calls": 135,
+      "calls": 136,
       "partial": 9,
-      "api-unused": 2,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 18
@@ -3268,8 +3127,7 @@
        "ACC-191"
       ],
       "api-unused": [
-       "ACC-062",
-       "ACC-112"
+       "ACC-062"
       ],
       "missing": []
      }
@@ -3279,9 +3137,9 @@
      "tagged": true,
      "rules": 48,
      "counts": {
-      "calls": 40,
+      "calls": 42,
       "partial": 0,
-      "api-unused": 4,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 3,
       "no-rule": 1
@@ -3289,10 +3147,8 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "CO-022",
        "CO-028",
-       "CO-046",
-       "CO-049"
+       "CO-046"
       ],
       "missing": []
      }
@@ -3365,9 +3221,9 @@
      "tagged": false,
      "rules": 96,
      "counts": {
-      "calls": 54,
+      "calls": 59,
       "partial": 10,
-      "api-unused": 14,
+      "api-unused": 9,
       "missing": 8,
       "not-suited": 6,
       "no-rule": 4
@@ -3388,18 +3244,13 @@
       "api-unused": [
        "FRM-001",
        "FRM-013",
-       "FRM-020",
-       "FRM-022",
-       "FRM-024",
-       "FRM-025",
        "FRM-048",
        "FRM-057",
        "FRM-065",
        "FRM-070",
        "FRM-074",
        "FRM-076",
-       "FRM-080",
-       "FRM-083"
+       "FRM-080"
       ],
       "missing": [
        "FRM-004",
@@ -3463,9 +3314,9 @@
      "tagged": false,
      "rules": 82,
      "counts": {
-      "calls": 68,
+      "calls": 70,
       "partial": 2,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 5,
       "no-rule": 3
@@ -3476,9 +3327,7 @@
        "PAY-082"
       ],
       "api-unused": [
-       "PAY-025",
-       "PAY-041",
-       "PAY-046"
+       "PAY-041"
       ],
       "missing": [
        "PAY-026"
@@ -3490,9 +3339,9 @@
      "tagged": false,
      "rules": 177,
      "counts": {
-      "calls": 133,
+      "calls": 136,
       "partial": 5,
-      "api-unused": 7,
+      "api-unused": 4,
       "missing": 4,
       "not-suited": 17,
       "no-rule": 11
@@ -3508,9 +3357,6 @@
       "api-unused": [
        "VAT-021",
        "VAT-044",
-       "VAT-104",
-       "VAT-108",
-       "VAT-118",
        "VAT-120",
        "VAT-135"
       ],
@@ -3538,9 +3384,9 @@
      "tagged": false,
      "rules": 196,
      "counts": {
-      "calls": 135,
+      "calls": 136,
       "partial": 9,
-      "api-unused": 2,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 18
@@ -3558,8 +3404,7 @@
        "ACC-191"
       ],
       "api-unused": [
-       "ACC-062",
-       "ACC-112"
+       "ACC-062"
       ],
       "missing": []
      }
@@ -3569,9 +3414,9 @@
      "tagged": true,
      "rules": 74,
      "counts": {
-      "calls": 63,
+      "calls": 65,
       "partial": 3,
-      "api-unused": 4,
+      "api-unused": 2,
       "missing": 0,
       "not-suited": 3,
       "no-rule": 1
@@ -3583,10 +3428,8 @@
        "CO-071"
       ],
       "api-unused": [
-       "CO-022",
        "CO-028",
-       "CO-046",
-       "CO-049"
+       "CO-046"
       ],
       "missing": []
      }
@@ -3659,9 +3502,9 @@
      "tagged": false,
      "rules": 96,
      "counts": {
-      "calls": 54,
+      "calls": 59,
       "partial": 10,
-      "api-unused": 14,
+      "api-unused": 9,
       "missing": 8,
       "not-suited": 6,
       "no-rule": 4
@@ -3682,18 +3525,13 @@
       "api-unused": [
        "FRM-001",
        "FRM-013",
-       "FRM-020",
-       "FRM-022",
-       "FRM-024",
-       "FRM-025",
        "FRM-048",
        "FRM-057",
        "FRM-065",
        "FRM-070",
        "FRM-074",
        "FRM-076",
-       "FRM-080",
-       "FRM-083"
+       "FRM-080"
       ],
       "missing": [
        "FRM-004",
@@ -3757,9 +3595,9 @@
      "tagged": false,
      "rules": 82,
      "counts": {
-      "calls": 68,
+      "calls": 70,
       "partial": 2,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 5,
       "no-rule": 3
@@ -3770,9 +3608,7 @@
        "PAY-082"
       ],
       "api-unused": [
-       "PAY-025",
-       "PAY-041",
-       "PAY-046"
+       "PAY-041"
       ],
       "missing": [
        "PAY-026"
@@ -3784,9 +3620,9 @@
      "tagged": false,
      "rules": 177,
      "counts": {
-      "calls": 133,
+      "calls": 136,
       "partial": 5,
-      "api-unused": 7,
+      "api-unused": 4,
       "missing": 4,
       "not-suited": 17,
       "no-rule": 11
@@ -3802,9 +3638,6 @@
       "api-unused": [
        "VAT-021",
        "VAT-044",
-       "VAT-104",
-       "VAT-108",
-       "VAT-118",
        "VAT-120",
        "VAT-135"
       ],
@@ -3832,9 +3665,9 @@
      "tagged": false,
      "rules": 196,
      "counts": {
-      "calls": 135,
+      "calls": 136,
       "partial": 9,
-      "api-unused": 2,
+      "api-unused": 1,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 18
@@ -3852,8 +3685,7 @@
        "ACC-191"
       ],
       "api-unused": [
-       "ACC-062",
-       "ACC-112"
+       "ACC-062"
       ],
       "missing": []
      }
@@ -3944,9 +3776,9 @@
      "tagged": false,
      "rules": 96,
      "counts": {
-      "calls": 54,
+      "calls": 59,
       "partial": 10,
-      "api-unused": 14,
+      "api-unused": 9,
       "missing": 8,
       "not-suited": 6,
       "no-rule": 4
@@ -3967,18 +3799,13 @@
       "api-unused": [
        "FRM-001",
        "FRM-013",
-       "FRM-020",
-       "FRM-022",
-       "FRM-024",
-       "FRM-025",
        "FRM-048",
        "FRM-057",
        "FRM-065",
        "FRM-070",
        "FRM-074",
        "FRM-076",
-       "FRM-080",
-       "FRM-083"
+       "FRM-080"
       ],
       "missing": [
        "FRM-004",
@@ -4042,9 +3869,9 @@
      "tagged": false,
      "rules": 82,
      "counts": {
-      "calls": 68,
+      "calls": 70,
       "partial": 2,
-      "api-unused": 3,
+      "api-unused": 1,
       "missing": 1,
       "not-suited": 5,
       "no-rule": 3
@@ -4055,9 +3882,7 @@
        "PAY-082"
       ],
       "api-unused": [
-       "PAY-025",
-       "PAY-041",
-       "PAY-046"
+       "PAY-041"
       ],
       "missing": [
        "PAY-026"
@@ -4069,9 +3894,9 @@
      "tagged": false,
      "rules": 177,
      "counts": {
-      "calls": 133,
+      "calls": 136,
       "partial": 5,
-      "api-unused": 7,
+      "api-unused": 4,
       "missing": 4,
       "not-suited": 17,
       "no-rule": 11
@@ -4087,9 +3912,6 @@
       "api-unused": [
        "VAT-021",
        "VAT-044",
-       "VAT-104",
-       "VAT-108",
-       "VAT-118",
        "VAT-120",
        "VAT-135"
       ],
