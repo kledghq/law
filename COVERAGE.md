@@ -11,92 +11,94 @@ calls `@kledg/law` too, with named imports (one rule adds about 15 KB gzipped).
 The goal is no local module. A module that imports `@kledg/law` may still hold local
 constants: they are listed under it, and counted below.
 
-**43 of 100 rule modules covered (43 %).** 23 constants named like legal values remain in modules that call `@kledg/law`.
+**70 of 102 rule modules covered (68 %).** 22 constants named like legal values remain in modules that call `@kledg/law`.
 
 | Status | Modules |
 |---|---|
-| Calls @kledg/law | 12 |
+| Calls @kledg/law | 39 |
 | Not suited | 8 |
 | No rule | 23 |
-| Local, parity-tested (should call @kledg/law) | 37 |
-| Local | 20 |
+| Local, parity-tested (should call @kledg/law) | 15 |
+| Local | 17 |
 
 ## Local
 
-- `lib/banking/bank-vat.ts`: `MAX_BANK_VAT_RATE_PERCENT`
-- `lib/corporate-tax/load-corporate-tax.service.ts`: `MAX_SHAREHOLDERS`, `CARRY_BACK_MAX_CENTS`
-- `lib/corporate-tax/non-professional-assets.ts`: `NON_PROFESSIONAL_ASSETS_THRESHOLD_CENTS`
-- `lib/deadlines/french-holidays.ts`
-- `lib/expense-reports/amounts.ts`
-- `lib/expense-reports/mileage-scale.ts`: `ELECTRIC_INCREASE_PERCENT`
+- `lib/accounting/fiscal-year-closure/close-fiscal-year.service.ts`
+- `lib/annexe/schemas.ts`
+- `lib/corporate-tax/load-corporate-tax.service.ts`: `MAX_SHAREHOLDERS`
+- `lib/corporate-tax/record-corporate-tax.service.ts`
+- `lib/corporate-tax/vehicle-register.service.ts`
 - `lib/fixed-assets/depreciation-entries.ts`
 - `lib/group/periods.ts`
 - `lib/group/tax-integration.ts`: `GROUP_QUOTE_PART_BP`, `NON_PARENT_DEDUCTION_BP`, `INTEGRATION_MIN_BP`
 - `lib/invoices/manage-invoices.service.ts`
 - `lib/lettering/rules.ts`
-- `lib/liasse/capital.ts`: `DECLARATION_THRESHOLD_HUNDREDTHS`
-- `lib/reconciliation/prefill.ts`: `KNOWN_VAT_RATES`
-- `lib/reconciliation/validation.ts`: `MAX_VAT_RATE_PERCENT`
-- `lib/reports/capital-composition/compute.ts`: `DECLARATION_THRESHOLD`
-- `lib/rules-library/catalog/services.ts`: `PRESS_RATE_BP`
+- `lib/local-taxes/load-local-taxes.service.ts`
 - `lib/vat-deduction/coefficient.ts`
 - `lib/vat-deduction/load-vat-deduction.service.ts`
-- `lib/vat-deduction/share.ts`
+- `lib/vat-deduction/prepare-fixed-asset-regularisation.service.ts`
+- `lib/vat-returns/load-vat-return.service.ts`: `DEADLINE_HORIZON_DAYS`
 - `lib/vat-returns/periods.ts`
+- `lib/year-end/set-closing-rate.service.ts`: `CLOSING_RATE_INVALID`
 
 ## Local, parity-tested (should call @kledg/law)
 
-- `lib/accounting/result-allocation/compute.ts`
 - `lib/annexe/fixed-asset-report.ts`
-- `lib/annexe/schemas.ts`
-- `lib/approval/documents/build.ts`
-- `lib/approval/pack.ts`
-- `lib/approval/schemas.ts`
-- `lib/approval/size.ts`: `SIZE_THRESHOLDS_2024_FROM`
-- `lib/approval/votes.ts`
-- `lib/corporate-tax/acomptes.ts`: `A01_RATE_BP`, `A02_RATE_BP`, `SOCIAL_INSTALMENT_RATE_PER_100_000`, `SOCIAL_INSTALMENT_EXEMPTION_CENTS`, `RENTAL_CONTRIBUTION_RATE_BP`, `RENTAL_CONTRIBUTION_MIN_CENTS`, `NON_PROFIT_ACOMPTE_TURNOVER_CENTS`
+- `lib/approval/schemas.ts`: `MAX_SHARE_CATEGORIES`
+- `lib/approval/stakes.ts`
 - `lib/corporate-tax/checks.ts`
-- `lib/corporate-tax/compute.ts`: `CARRY_BACK_MAX_CENTS`
-- `lib/corporate-tax/rules.ts`: `NORMAL_RATE_BP`, `REDUCED_RATE_BP`, `REDUCED_RATE_PROFIT_CEILING_CENTS`, `REDUCED_RATE_TURNOVER_CEILING_CENTS`, `SOCIAL_CONTRIBUTION_RATE_BP`, `SOCIAL_CONTRIBUTION_ALLOWANCE_CENTS`, `SOCIAL_CONTRIBUTION_TURNOVER_CENTS`, `DEFICIT_CAP_BASE_CENTS`, `DEFICIT_CAP_EXCESS_SHARE_BP`, `ACOMPTE_EXEMPTION_CENTS`, `LAST_ACOMPTE_TURNOVER_CENTS`, `LAST_ACOMPTE_HIGH_TURNOVER_CENTS` and 2 more
-- `lib/expense-reports/vat-recovery.ts`: `SIMPLIFIED_RECEIPT_MAX_EXCL_TAX_CENTS`, `GIFT_MAX_INCL_TAX_CENTS`, `FUEL_RECOVERY_PERCENT`, `GAS_FUEL_RECOVERY_PERCENT`, `VAT_TOLERANCE_CENTS`
-- `lib/fixed-assets/depreciation-plan.ts`
-- `lib/fixed-assets/disposal.ts`: `PARTICIPATION_LONG_TERM_RATE_BP`, `PARTICIPATION_COST_SHARE_BP`
-- `lib/investment-grants/schedule.ts`
-- `lib/invoices/amounts.ts`: `FRENCH_VAT_RATES_BP`, `COMMON_VAT_RATES_BP`
-- `lib/invoices/posting-plan.ts`
-- `lib/invoices/reverse-charge.ts`: `REVERSE_CHARGE_DEFAULT_RATE_BP`
 - `lib/invoices/vat-citations.ts`
-- `lib/invoices/vat-rates.ts`: `VAT_RATES_HELD_FROM`
+- `lib/invoices/write-off.ts`
+- `lib/liasse/answers.ts`: `RESERVE_RATES`
 - `lib/liasse/cells.ts`
-- `lib/liasse/value-added.ts`: `VALUE_ADDED_TURNOVER_THRESHOLD_CENTS`
 - `lib/payroll-tax/sources.ts`
-- `lib/pcg/assets/depreciation.ts`
-- `lib/provisions/rules.ts`
 - `lib/remuneration/income-tax.ts`
 - `lib/remuneration/rules.ts`: `PASS_BY_YEAR`, `HOURLY_SMIC_ON_1_JANUARY`, `DEFAULT_ACCIDENT_RATE_BP`
 - `lib/remuneration/schemas.ts`: `MAX_CENTS`
 - `lib/remuneration/simulate.ts`: `MIN_STEP_CENTS`
 - `lib/remuneration/social-contributions.ts`: `FORFAIT_SOCIAL_PREVOYANCE_BP`, `TRAINING_FROM_ELEVEN_BP`, `FNAL_FROM_FIFTY_BP`
-- `lib/reports/third-parties/payment-terms.ts`: `MAX_PAYMENT_DAYS`, `MAX_END_OF_MONTH_DAYS`, `MAX_TERMS_DAYS`, `SAMPLE_DAYS`
-- `lib/rules-library/template.ts`
 - `lib/simple/categories.ts`: `ASSET_THRESHOLD_EXCL_TAX_CENTS`
-- `lib/simple/posting.ts`: `SELF_ASSESSED_RATE_BP`
-- `lib/vat-returns/classify.ts`: `DECLARED_RATES_BP`
-- `lib/vat-returns/franchise.ts`
 
 ## Calls @kledg/law
 
 - `lib/annexe/build-annexe.ts`
+- `lib/approval/documents/build.ts`
 - `lib/approval/equity.ts`: `SA_MINIMUM_CAPITAL_CENTS`
+- `lib/approval/pack.ts`
+- `lib/approval/size.ts`: `FIRST_THRESHOLDS_DAY`
+- `lib/approval/votes.ts`: `EXTRAORDINARY_QUORUM_PERCENT`
+- `lib/banking/bank-vat.ts`
 - `lib/companies/regime-turnover.ts`
+- `lib/corporate-tax/acomptes.ts`: `SOCIAL_INSTALMENT_EXEMPTION_CENTS`
 - `lib/corporate-tax/adjustments.ts`
-- `lib/deadlines/engine.ts`: `CFE_ACOMPTE_THRESHOLD_CENTS`, `SIMPLIFIED_MONTHLY_VAT_CENTS`, `QUARTER_MONTHS`
-- `lib/deadlines/vat-filing-day.ts`: `IMPORT_VAT_FILING_DAY`
-- `lib/local-taxes/cfe.ts`
-- `lib/local-taxes/cvae.ts`: `CVAE_PAYMENT_THRESHOLD_CENTS`, `CVAE_DECLARATION_THRESHOLD_CENTS`, `CVAE_FRANCHISE_CENTS`, `CVAE_FRANCHISE_FIRST_YEAR`, `CVAE_INSTALMENT_DISPENSE_CENTS`
-- `lib/payroll-tax/rules.ts`: `RATE_BASE`, `OVERSEAS_RATE`, `RATE_FIRST`, `RATE_SECOND`, `FRANCHISE_CENTS`, `DECOTE_LIMIT_CENTS`, `MONTHLY_ABOVE_CENTS`, `QUARTERLY_FROM_CENTS`, `FRANCHISE_TOTAL_CEILING_CENTS`, `FRANCHISE_SERVICES_CEILING_CENTS`
+- `lib/corporate-tax/compute.ts`
+- `lib/corporate-tax/forms.ts`
+- `lib/corporate-tax/non-professional-assets.ts`
+- `lib/corporate-tax/partner-interest.ts`
+- `lib/corporate-tax/rules.ts`: `TWELVE_MONTHS`, `RATE_PROBE_CENTS`
+- `lib/corporate-tax/vehicle-depreciation.ts`
+- `lib/deadlines/engine.ts`: `SIMPLIFIED_MONTHLY_VAT_CENTS`, `QUARTER_MONTHS`
+- `lib/expense-reports/amounts.ts`
+- `lib/expense-reports/vat-recovery.ts`: `SIMPLIFIED_RECEIPT_MAX_EXCL_TAX_CENTS`, `VAT_TOLERANCE_CENTS`
+- `lib/fixed-assets/depreciation-plan.ts`: `DECLINING_FIRST_KNOWN_DAY`, `DECLINING_ALLOWED_FIRST_KNOWN_DAY`
+- `lib/fixed-assets/disposal.ts`
+- `lib/investment-grants/schedule.ts`
+- `lib/invoices/posting-plan.ts`
+- `lib/invoices/reverse-charge.ts`
+- `lib/invoices/vat-rates.ts`: `VAT_RATES_HELD_FROM`, `BEFORE_2027_BP`, `CORSICA_PARTICULAR_BP`
+- `lib/liasse/value-added.ts`: `VALUE_ADDED_TURNOVER_THRESHOLD_CENTS`
+- `lib/local-taxes/cvae.ts`: `CVAE_INSTALMENT_DISPENSE_CENTS`
+- `lib/payroll-tax/rules.ts`
+- `lib/pcg/assets/depreciation.ts`
+- `lib/provisions/rules.ts`
+- `lib/reconciliation/validation.ts`
+- `lib/reports/capital-composition/compute.ts`
+- `lib/reports/third-parties/payment-terms.ts`: `MAX_TERMS_DAYS`, `SAMPLE_DAYS`
+- `lib/rules-library/template.ts`
 - `lib/vat-deduction/fixed-asset-regularisation.ts`
-- `lib/vat-returns/compute.ts`: `ACOMPTE_THRESHOLD_EUROS`, `FORM_RATE_ORDER`
+- `lib/vat-deduction/share.ts`
+- `lib/vat-returns/compute.ts`: `JULY_ACOMPTE_PERCENT`, `DECEMBER_ACOMPTE_PERCENT`
+- `lib/vat-returns/franchise.ts`
 - `lib/year-end/foreign-currency.ts`: `CLOSING_RATE_PATTERN`
 
 ## Not suited
