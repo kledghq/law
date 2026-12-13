@@ -1,7 +1,8 @@
-/** Commercial law: payment terms between professionals. */
+/** Commercial law: payment terms between professionals, the form of the SIREN and SIRET numbers. */
 
 import { art, day, type Dated, type LawSource } from './common.js'
 import * as Payment from '../generated/Ccom_l441_10.js'
+import * as Sirene from '../generated/Ccom_r123_221.js'
 
 // Payment terms between professionals (Code de commerce art. L441-10, I)
 
@@ -104,5 +105,40 @@ export function paymentTerm(input: PaymentTermInput): Dated<PaymentTerm> {
     agreedTermCap: r.plafondDuDelaiConvenu.toString(),
     dueDate: r.echeance.toString(),
     withinCap: r.dansLesPlafonds,
+  }
+}
+
+// SIREN and SIRET (Code de commerce art. R123-221)
+
+const SIRENE_SOURCES: Record<Exclude<Sirene.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Ccomr123221_2007_03_27: [art('Code de commerce, art. R123-221 (version 2007-2022)', 'LEGIARTI000006258753')],
+  Ccomr123221_2023_01_01: [art('Code de commerce, art. R123-221', 'LEGIARTI000046073469')],
+}
+
+/**
+ * Whether a SIREN (nine digits) and a SIRET (the SIREN followed by the
+ * establishment number: two to five digits until 2022, five from 2023) have
+ * the form of R123-221 on `asOf`. Pass the SIRET to check both; the Luhn key
+ * the INSEE uses is not in the article and is not checked.
+ */
+export function sireneNumberForm(input: { asOf: string; siren: string; siret?: string }): Dated<{ sirenConforming: boolean; siretConforming: boolean | null }> {
+  const asOf = day(input.asOf)
+  const { texte } = Sirene.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const complement = input.siret === undefined ? '' : input.siret.startsWith(input.siren) ? input.siret.slice(input.siren.length) : null
+  const r = Sirene.formeDuNumero({
+    dateAppreciationIn: asOf,
+    seulementDesChiffresIn: /^\d+$/.test(input.siren),
+    nombreDeChiffresIn: BigInt(input.siren.length),
+    complementSeulementDesChiffresIn: complement !== null && /^\d*$/.test(complement),
+    chiffresDuComplementIn: BigInt(complement?.length ?? 0),
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: SIRENE_SOURCES[texte.tag],
+    sirenConforming: r.sirenConforme,
+    siretConforming: input.siret === undefined ? null : complement !== null && r.siretConforme,
   }
 }
