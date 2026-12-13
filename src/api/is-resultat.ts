@@ -1233,6 +1233,40 @@ export function patronageReduction(input: PatronageReductionInput): Dated<Patron
   })
 }
 
+export interface PatronageReductionRules {
+  /** Rate of the reduction (art. 238 bis, 1: 60). */
+  ratePercent: number
+  /** Rate above `secondRateFromCents` (2: 40 from the version of 31 December 2020; the same as `ratePercent` before). */
+  secondRatePercent: number
+  /** Gifts above which the second rate applies (2: 2 000 000 €), except gifts to bodies helping people in difficulty. */
+  secondRateFromCents: number
+  /** Share of the turnover the gifts are retained within (3: 5 per mille). */
+  turnoverCeilingPerMille: number
+  /** Amount retained when larger than that share (3: 20 000 €; 10 000 € in the version of 31 December 2019; none before, 0). */
+  amountCeilingCents: number
+  /** Whether the declaration of 6 exists (repealed in the version of 1 January 2027). */
+  declarationProvided: boolean
+  /** Gifts above which the declaration of 6 is due (10 000 €). */
+  declarationAboveCents: number
+}
+
+/** Figures of the mécénat reduction (CGI art. 238 bis, 1 to 3 and 6) for an exercice closed on `asOf`, as patronageReduction applies them. */
+export function patronageReductionRules(input: { asOf: string }): Dated<PatronageReductionRules> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A238Bis.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A238_BIS_SOURCES, () => {
+    const r = A238Bis.reductionMecenat({ dateAppreciationIn: asOf, versementsIn: 0n, versementsAideAuxPersonnesIn: 0n, chiffreAffairesIn: 0n })
+    return {
+      ratePercent: percentOf(r.taux),
+      secondRatePercent: percentOf(r.tauxAuDelaDuSeuil),
+      secondRateFromCents: cents(r.seuilSecondTaux),
+      turnoverCeilingPerMille: Math.round(num(r.fractionChiffreAffaires) * 1_000_000) / 1_000,
+      amountCeilingCents: cents(r.plancherDuPlafond),
+      declarationProvided: r.declarationPrevue,
+      declarationAboveCents: cents(r.seuilDeclaration),
+    }
+  })
+}
+
 // SARL de famille (CGI art. 239 bis AA)
 
 export interface FamilyCompanyOptionInput {
