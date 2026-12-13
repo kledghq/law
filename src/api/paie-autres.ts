@@ -12,7 +12,7 @@
  */
 
 import * as R from '@kledg/catala-runtime'
-import { art, cents, day, money, type Dated, type LawSource } from './common.js'
+import { art, cents, day, iso, money, type Dated, type LawSource } from './common.js'
 import { monthlyCeilingOn } from './securite-sociale.js'
 import { employerThresholds, type HeadcountMeasure } from './seuils-effectif.js'
 import * as OfChomage from '../generated/Openfisca_ps_cotisations_regime_assurance_chomage.js'
@@ -678,13 +678,21 @@ export function payrollTaxAssociationAbatement(input: { year: number; taxCents: 
  * Exemption of the pay paid by a member of a VAT group (assujetti unique)
  * that would not be liable on its own, when at least 90 % of the group's
  * taxable turnover of the reference year opens a right to deduct (CGI art.
- * 231 A, from 16 February 2025).
+ * 231 A, from 16 February 2025). `inForceFrom` is the first day of the
+ * article (its first version), `thresholdPercent` the 90 % of 2°.
  */
-export function payrollTaxVatGroupExemption(input: { asOf: string; liableOnItsOwn: boolean; deductibleTurnoverCents: number; taxableTurnoverCents: number }): Dated<{ exempt: boolean; deductibleSharePercent: number }> {
+export function payrollTaxVatGroupExemption(input: { asOf: string; liableOnItsOwn: boolean; deductibleTurnoverCents: number; taxableTurnoverCents: number }): Dated<{
+  exempt: boolean
+  deductibleSharePercent: number
+  /** First day of CGI art. 231 A (yyyy-mm-dd): 2025-02-16. */
+  inForceFrom: string
+  /** The share of 2° the turnover opening a right to deduct must reach: 90. */
+  thresholdPercent: number
+}> {
   const asOf = day(input.asOf)
   const r = TsMembre.exonerationMembre({ dateAppreciationIn: asOf, redevableHorsAssujettiUniqueIn: input.liableOnItsOwn, chiffreAffairesOuvrantDroitADeductionIn: money(input.deductibleTurnoverCents, 'deductibleTurnoverCents'), chiffreAffairesImposableIn: money(input.taxableTurnoverCents, 'taxableTurnoverCents') })
   if (r.texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
-  return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource('cgi_231_a', 'CGI, art. 231 A', r.texte.tag)], exempt: r.exoneration, deductibleSharePercent: percent(r.partOuvrantDroit) }
+  return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource('cgi_231_a', 'CGI, art. 231 A', r.texte.tag)], exempt: r.exoneration, deductibleSharePercent: percent(r.partOuvrantDroit), inForceFrom: iso(r.premierJour), thresholdPercent: percent(r.seuilOuvrantDroit) }
 }
 
 // Withholding of income tax at the default rate (CGI art. 204 H, III)
