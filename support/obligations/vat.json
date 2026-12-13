@@ -9,9 +9,9 @@
       "when": "at the normal regime; from 1 January 2027 also a company formerly at the simplified regime, which is abolished",
       "frequency": "each month, or each quarter (until 2026 when the annual VAT is under 4 000 €; from 2027 when turnover stays within 1 000 000 € the year before and 1 100 000 € the current year), on a day between the 15th and the 24th of the following month",
       "kledg": {
-        "status": "supported",
-        "where": ["lib/vat-returns/compute.ts", "lib/vat-returns/forms.ts", "lib/vat-returns/export-vat-return.service.tsx", "lib/vat-returns/record-vat-filing.service.ts", "lib/deadlines/vat-filing-day.ts"],
-        "note": "Prepares every line from the validated entries, asks the amounts the books cannot hold (special regimes, sales without VAT by kind), books the settlement and records the filing; the company files and pays on impots.gouv.fr."
+        "status": "partial",
+        "where": ["lib/vat-returns/compute.ts", "lib/vat-returns/forms.ts", "lib/vat-returns/classify.ts", "lib/vat-returns/adjustments.ts", "lib/vat-returns/export-vat-return.service.tsx", "lib/pdf/templates/vat-return-pdf.tsx", "lib/vat-returns/record-vat-filing.service.ts", "lib/deadlines/engine.ts", "lib/deadlines/vat-filing-day.ts"],
+        "note": "compute.ts calls ca3Totals, ca3CadreA and ca3RateLine, forms.ts ca3BoxCodes and ca3OperationLine; cadre A, the rate lines, lines 15 to 28 and 32 (credit carried on line 22 from 44567) come from the validated entries, the deadline from ca3Periodicity and vatFilingDay, and a worksheet PDF/CSV is produced (tests compute.test.ts, vat-returns.db.test.ts, credit-carried.db.test.ts, adjustments.db.test.ts). Missing: forms.ts lists no line for 43 of the box codes of ca3BoxCodes(2026) (10, 11, 13, 18, T1, TC, T3 to T5, T7, P1, P2, I3, I6, 2E, the energy excise lines X, Y, Z and M, among them the overseas and Corsica rates); the split of sales without VAT into E1 (exports) and F2 (intra-EU supplies) is left to the user although the invoices tell them apart; 5B, 2C and line 26 without a recorded refund are to fill by hand; line 29 is a typed total with no 3310-A annex; the PDF is a worksheet with lines 'À remplir', not the filled form."
       },
       "law": ["ca3Periodicity", "ca3Totals", "ca3CadreA", "ca3BoxCodes", "ca3RateLine", "ca3OperationLine", "vatReturnDueDate", "vatReturnDue", "vatFilingDay", "vatFilingPlaceOfPostalCode"]
     },
@@ -24,9 +24,9 @@
       "when": "until the exercice that includes 31 December 2026; the last CA12 is the one of 2026",
       "frequency": "each year (or exercice), by the second working day after 1 May, or within three months of the closing of an exercice not ending on 31 December",
       "kledg": {
-        "status": "supported",
-        "where": ["lib/vat-returns/compute.ts", "lib/vat-returns/forms.ts", "lib/vat-returns/periods.ts", "lib/vat-returns/export-vat-return.service.tsx"],
-        "note": "Including the start and end periods of the regime (CIBS art. D162-2) and the transition to the CA3 in 2027."
+        "status": "partial",
+        "where": ["lib/vat-returns/compute.ts", "lib/vat-returns/forms.ts", "lib/vat-returns/periods.ts", "lib/vat-returns/regime.ts", "lib/vat-returns/export-vat-return.service.tsx", "lib/pdf/templates/vat-return-pdf.tsx", "lib/deadlines/engine.ts"],
+        "note": "compute.ts calls ca12Totals and ca12RateLine, forms.ts ca12BoxCodes and ca12DisposalLine; the first, last and additional periods (simplifiedRegimeFirstPeriod, simplifiedRegimeLastPeriod, simplifiedRegimeAdditionalPeriod, simplifiedVatRegimeEnd) and the deadline of a shifted exercice are in the engine; cadres I to VII, the credit carried (line 24), the instalments paid (line 30, from 44581) and the refund (cadre VII) are filled, with a worksheet PDF/CSV (tests compute.test.ts, periods-and-checks.test.ts, engine.test.ts). Missing: lines 02 and 04 are left to split from 03 by hand; 5B, 07, 08, 9A, 10, AA, 17, AD, 21, AE, 2E, 52 and Y5 are to fill by hand, 11 and 12 unless booked alone on 757/775/72; imports have no line; lines 36 to 94 are not listed (line 55 is a typed total) nor X1 to Z4; the PDF is a worksheet, not the filled form."
       },
       "law": ["ca12Totals", "ca12BoxCodes", "ca12RateLine", "ca12RegularisationLine", "ca12DisposalLine", "simplifiedRegimeFiling", "simplifiedRegimeFirstPeriod", "simplifiedRegimeLastPeriod", "simplifiedRegimeAdditionalPeriod", "simplifiedVatRegimeEnd", "shiftedExerciceVatReturnDueDate"]
     },
@@ -39,9 +39,9 @@
       "when": "when the VAT of the previous exercice reaches the threshold of the article; none after the end of the regime",
       "frequency": "July and December",
       "kledg": {
-        "status": "supported",
-        "where": ["lib/vat-returns/compute.ts", "lib/deadlines/rules.ts", "lib/deadlines/engine.ts"],
-        "note": ""
+        "status": "partial",
+        "where": ["lib/deadlines/engine.ts", "lib/deadlines/rules.ts", "lib/vat-returns/compute.ts", "lib/vat-returns/vat-return-for-deadline.service.ts"],
+        "note": "The engine gives the July and December instalments from simplifiedRegimeInstalments (vatInstalmentsOfShiftedExercice for a shifted exercice) and compute.ts the 55 % and 40 % of line 57 of the last CA12, shown on the deadline (tests engine.test.ts, compute.test.ts). Missing: the deadline is emitted with a condition in words ('Pas d'acompte si…'), not from the previous year's VAT against the 1 000 € threshold; vatInstalment3514 is never called and no 3514 is laid out; no amount when the previous CA12 is not in Kledg; the reduction or suspension of the instalments is not handled."
       },
       "law": ["simplifiedRegimeInstalments", "vatInstalment3514", "vatInstalmentsOfShiftedExercice"]
     },
@@ -56,7 +56,7 @@
       "kledg": {
         "status": "partial",
         "where": ["lib/vat-returns/compute.ts", "lib/vat-returns/settlement.ts", "lib/vat-returns/record-vat-filing.service.ts"],
-        "note": "The refund requested goes on CA3 line 26 or CA12 line 50, is checked against the minimum and booked to 44583; the 3519 form itself is not produced. Supporting it would take laying out the 3519 from the credit of the return (the law package has vatRefund3519)."
+        "note": "The refund requested goes on CA3 line 26 or CA12 line 50, capped by ca3Totals and ca12Totals, checked against vatCreditRefundMinimum, and vatCreditAfterRefundRequest books it to 44583 (record-vat-filing.service.ts; tests compute.test.ts). Missing: vatRefund3519 is never called (LAW-MISSING comments only) and the 3519 is not laid out (docs/declarations-tva.md: Kledg does not prepare it); leasingVatCreditRefund is not called."
       },
       "law": ["vatRefund3519", "vatCreditRefundMinimum", "vatCreditAfterRefundRequest", "leasingVatCreditRefund"]
     },
@@ -70,8 +70,8 @@
       "frequency": "with the CA3 of the period of the tax (April for the vehicle taxes of the previous year)",
       "kledg": {
         "status": "partial",
-        "where": ["lib/vat-returns/adjustments.ts", "lib/corporate-tax/vehicle-taxes.ts", "lib/vat-returns/forms.ts"],
-        "note": "The total of the annex is entered on line 29; Kledg gives the amounts and lines 117 and 118 of the vehicle taxes but does not lay out the annex. Supporting it would take the annex lines from the vehicle register and the other taxes entered (the law package has annex3310A and touristVehicleTaxLine)."
+        "where": ["lib/vat-returns/adjustments.ts", "lib/vat-returns/compute.ts", "lib/corporate-tax/vehicle-taxes.ts"],
+        "note": "Line 29 of the CA3 (line 55 of the CA12) is a total typed by the user ('à remplir à la main'; tests adjustments.db.test.ts); vehicle-taxes.ts calls touristVehicleTaxLine only to name lines 117 and 118 on the vehicles page, and the vehicle taxes Kledg computes are not carried to the return. Missing: annex3310A is never called (comment only) and no annex is laid out; the vehicle taxes and the other taxes of the annex would have to fill its lines and line 29."
       },
       "law": ["annex3310A", "touristVehicleTaxLine"]
     },
@@ -84,9 +84,9 @@
       "when": "if the company imports goods from outside the European Union",
       "frequency": "each return of the period of the import",
       "kledg": {
-        "status": "supported",
-        "where": ["lib/vat-returns/classify.ts", "lib/vat-returns/compute.ts"],
-        "note": "Reads the self-assessed VAT on 44575 (A4, I1 to I6, line 24); an import booked without its base is asked."
+        "status": "partial",
+        "where": ["lib/vat-returns/classify.ts", "lib/vat-returns/compute.ts", "lib/vat-returns/forms.ts", "lib/deadlines/engine.ts"],
+        "note": "Self-assessed import VAT booked on 44575 (44527 before) goes to A4, I1, I2, I4 and I5 and its deduction to line 24 through ca3OperationLine and ca3RateLine; a period with imports is due on the 24th (tests compute.test.ts, 'imports (CA3 A4, I1 to I6, 24)'). Missing: importVatCollection, importVatOptionEligibility and importVatOptionPeriod are never called; I3 and I6 are to fill by hand; an import booked without its base in the same entry is not identified; on the CA12 the import VAT stays to split by hand."
       },
       "law": ["importVatCollection", "importVatOptionEligibility", "importVatOptionPeriod"]
     },
@@ -99,9 +99,9 @@
       "when": "if its distance sales and electronic services to consumers in other member states exceed 10 000 € a year, or on option",
       "frequency": "each quarter, by the end of the following month",
       "kledg": {
-        "status": "supported",
-        "where": ["lib/vat-returns/oss-return.ts", "lib/vat-returns/oss-return.service.ts", "lib/invoices/oss-threshold.service.ts"],
-        "note": ""
+        "status": "partial",
+        "where": ["lib/vat-returns/oss-return.ts", "lib/vat-returns/oss-return.service.ts", "app/api/companies/[id]/vat-returns/oss/route.ts", "components/features/vat-returns/vat-return-page.tsx", "lib/invoices/oss-threshold.service.ts"],
+        "note": "oss-return.ts calls ossScheme, ossReturnDueDate and ossCorrectionDeadline, oss-threshold.service.ts distanceSalesThreshold; the VAT return page and its route list the base and VAT by member state, rate and goods or services, with the corrections of earlier quarters (tests oss-return.test.ts, oss-threshold.db.test.ts, stripe-import.db.test.ts, stripe-tax-payments.db.test.ts). Missing: no OSS deadline in lib/deadlines (the quarter is only on the card); no export (PDF, CSV or the portal's upload file) of the return; digitalServicePlace is not called and the member state and rate come from the seller's tool (Stripe, invoice vatCountry), not checked by Kledg."
       },
       "law": ["ossScheme", "ossReturnDueDate", "ossCorrectionDeadline", "distanceSalesThreshold", "distanceSalePlace", "digitalServicePlace"]
     },
@@ -129,9 +129,9 @@
       "when": null,
       "frequency": "continuous; event-driven when a ceiling is crossed",
       "kledg": {
-        "status": "supported",
+        "status": "partial",
         "where": ["lib/vat-returns/franchise.ts", "lib/vat-returns/franchise-check.service.ts"],
-        "note": "Compares the turnover of the year and of the previous year with the ceilings and warns; the regime is not changed for the company."
+        "note": "franchise.ts calls franchiseEligibility, franchiseReferenceAmounts and proratedFranchiseCeiling on the class 70 turnover by day and warns on the returns page, the deadlines and the dashboard (tests franchise.test.ts, vat-returns.db.test.ts). Missing: crossing the ceiling only warns: from that day Kledg still refuses VAT on invoices and plans no return until the user edits the regime history; the turnover is approximated (sales of goods and services are not told apart for the two ceilings)."
       },
       "law": ["franchiseEligibility", "franchiseReferenceAmounts", "franchiseOperationExemption", "proratedFranchiseCeiling"]
     },
@@ -144,9 +144,9 @@
       "when": "if the company is partially liable (mixed activities) or an investment good leaves the business or changes use within the adjustment period",
       "frequency": "each year (with the return of April, or the CA12) and on each event",
       "kledg": {
-        "status": "supported",
-        "where": ["lib/vat-deduction/coefficient.ts", "lib/vat-deduction/fixed-asset-regularisation.ts", "lib/vat-deduction/prepare-regularisation.service.ts"],
-        "note": ""
+        "status": "partial",
+        "where": ["lib/vat-deduction/rules.ts", "lib/vat-deduction/fixed-asset-regularisation.ts", "lib/vat-deduction/prepare-regularisation.service.ts", "lib/vat-deduction/prepare-fixed-asset-regularisation.service.ts", "lib/fixed-assets/record-disposal.service.ts", "lib/vat-returns/classify.ts"],
+        "note": "rules.ts calls deductionCoefficient and ca3RegularisationLine/ca12RegularisationLine; fixed-asset-regularisation.ts calls annualVatRegularisation, globalVatRegularisation, regularisationPeriod, investmentGoodYearlyDeduction, residualTaxOnExit and changeOfUseResidualTax; the draft entries are read onto CA3 lines 15 and 21 and CA12 lines 18 and 25 (tests rules.test.ts, fixed-asset-regularisation.test.ts, prepare-fixed-asset-regularisation.db.test.ts). Missing: no deadline for the regularisation with the April return (the user starts it from the coefficient page); from 2027 a transfer between sectors or a deemed supply is computed and shown but no entry is drafted; goods other than fixed assets are not covered."
       },
       "law": ["deductionCoefficient", "annualVatRegularisation", "globalVatRegularisation", "regularisationPeriod", "investmentGoodYearlyDeduction", "residualTaxOnExit", "changeOfUseResidualTax"]
     },
@@ -159,8 +159,8 @@
       "frequency": "each sale",
       "kledg": {
         "status": "partial",
-        "where": ["lib/invoices/numbering/series.ts", "lib/invoices/create-in-qonto.service.ts", "lib/management-fees/bill-management-fees.service.ts"],
-        "note": "Kledg records sales invoices and numbers them in a continuous series, and creates them in Qonto with the late-payment mentions; it does not produce the invoice document itself (except management-fee invoices). Supporting it would take an invoice PDF (Factur-X) built from the invoice record, which already follows EN 16931 (the law package has invoiceNumbering, latePaymentMentions, simplifiedInvoiceMentions)."
+        "where": ["lib/invoices/numbering/series.ts", "lib/invoices/amounts.ts", "lib/invoices/status.ts", "lib/invoices/create-in-qonto.service.ts", "lib/management-fees/bill-management-fees.service.ts"],
+        "note": "series.ts numbers invoices in a continuous series with invoiceNumbering, amounts.ts calls invoiceVatTotals, status.ts paymentTerm and maxPaymentDueDate, and create-in-qonto.service.ts sends latePaymentMentions to Qonto, which issues the document (tests numbering.db.test.ts, create-in-qonto.db.test.ts). Missing: Kledg issues no invoice document itself, management-fee invoices included (they are invoice records without a PDF); an invoice PDF or Factur-X with every mention of CGI ann. II art. 242 nonies A and C. com. L441-9, and the reference of the invoice a credit note corrects."
       },
       "law": ["invoiceNumbering", "invoiceVatTotals", "latePaymentMentions", "simplifiedInvoiceMentions", "paymentTerm", "maxPaymentDueDate"]
     }

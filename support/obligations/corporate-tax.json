@@ -10,8 +10,8 @@
       "frequency": "each exercice, within three months of the closing; for an exercice closed on 31 December, by the second working day after 1 May",
       "kledg": {
         "status": "partial",
-        "where": ["lib/liasse/build-liasse.ts", "lib/liasse/form-2065.ts", "lib/liasse/export-liasse.service.ts", "lib/corporate-tax/forms.ts", "lib/deadlines/rules.ts"],
-        "note": "Kledg prepares every table of the liasse box by box from the validated entries (PDF, CSV) and names each box it cannot read in the books; docs/conformite.md says it prepares only part of the lines of the liasse to file, and it transmits nothing (the return must go by EDI-TDFC, CGI art. 1649 quater B quater). Full support would take the remaining manual boxes (fed by records Kledg does not hold yet) and an EDI-TDFC export or a partner integration."
+        "where": ["lib/liasse/tables.ts", "lib/liasse/build-liasse.ts", "lib/liasse/form-2065.ts", "lib/liasse/cells.ts", "lib/liasse/liasse-document.ts", "lib/liasse/export-liasse.service.ts", "lib/corporate-tax/compute.ts", "lib/reports/statements/official-boxes.ts", "lib/deadlines/engine.ts", "docs/liasse-fiscale.md"],
+        "note": "Every table of the regime is listed (LIASSE_TABLES) and laid out box by box: the 2065 and most tables on the liasse page, 2033-A/B and 2050 to 2053 on the statements (form2033ABalanceSheet, form2050Assets, form2051Liabilities, form2052IncomeStatement), 2058-A and 2033-B cadre B on the IS page (form2058ATaxResult, form2033BTaxResult), 2054, 2055 A, 2033-C and 2059-A on the fixed assets page; the deadline comes from corporateTaxReturnDue (tests lib/liasse/__tests__: forms-2050, form-2033d, typed-forms, capital-and-cover, whole-euros). Missing: 134 boxes are manual, among them on the 2065 the activity, group, exemptions, cadre D imputations and cadre E rents (held on the IS worksheet), and the whole 2065-bis (form2065BisDistributions is never called), and lines of 2033-C, 2033-D, 2033-E, 2056, 2057, 2058-B, 2058-C and 2059-E; the 2059-C is not prepared; the liasse PDF/CSV holds only the tables of the liasse page, not the statements and fixed-asset tables; no EDI-TDFC file."
       },
       "law": ["corporateTaxReturnDue", "returnAttachments", "form2033ABalanceSheet", "form2033BTaxResult", "form2050Assets", "form2051Liabilities", "form2052IncomeStatement", "form2058ATaxResult", "form2058BDeficits", "form2065BisDistributions", "liasseAdjustmentLine"]
     },
@@ -24,9 +24,9 @@
       "when": "from the second exercice, when the corporate tax of reference exceeds the exemption threshold of CGI art. 1668, 1",
       "frequency": "four instalments, by 15 March, 15 June, 15 September and 15 December, in an order set by the closing date",
       "kledg": {
-        "status": "supported",
-        "where": ["lib/corporate-tax/acomptes.ts", "lib/corporate-tax/load-corporate-tax.service.ts", "lib/deadlines/rules.ts"],
-        "note": "Computes the instalments of the next exercice on the relevé 2571 and lists them in the deadline calendar; the company pays them on impots.gouv.fr."
+        "status": "partial",
+        "where": ["lib/corporate-tax/acomptes.ts", "lib/corporate-tax/load-corporate-tax.service.ts", "lib/corporate-tax/export-corporate-tax.service.tsx", "lib/pdf/templates/corporate-tax-pdf.tsx", "components/features/corporate-tax/corporate-tax-page.tsx", "lib/deadlines/engine.ts"],
+        "note": "scheduleAcomptes computes each instalment with corporateTaxInstalment, isInstalment2571, corporateTaxInstalmentReference, instalmentExemption, socialContributionInstalments and socialContributionAdvancePayment, and the deadline engine dates them from the closing (corporateTaxInstalmentDates) (tests law-rules.test.ts, vehicles-and-inputs.test.ts, engine.test.ts). Missing: no relevé per instalment with every line and its total to pay (the page and PDF give A06 per instalment and a single B03 for all four; A17, A18 and B01 are not exported); the first instalment of the social contribution rests on the current reference instead of the previous exercice; the rents of B01 are typed, not read from the books; A03, B07 to B11 and the last-instalment estimate of large companies are not covered."
       },
       "law": ["corporateTaxInstalment", "corporateTaxInstalmentDates", "corporateTaxInstalmentRates", "corporateTaxInstalmentReference", "isInstalment2571", "isInstalment2571Rates", "instalmentExemption", "lastInstalmentMinimum", "socialContributionInstalments", "rentalIncomeContributionInstalment"]
     },
@@ -39,9 +39,9 @@
       "when": null,
       "frequency": "each exercice, by the 15th of the fourth month after the closing (15 May for a closing on 31 December)",
       "kledg": {
-        "status": "supported",
-        "where": ["lib/corporate-tax/form-2572.ts", "lib/corporate-tax/compute.ts", "lib/corporate-tax/export-corporate-tax.service.tsx", "lib/deadlines/rules.ts"],
-        "note": "Fills the relevé 2572 from the IS worksheet (tax, contributions, instalments paid, credits entered) and books the charge."
+        "status": "partial",
+        "where": ["lib/corporate-tax/form-2572.ts", "lib/corporate-tax/load-corporate-tax.service.ts", "lib/corporate-tax/export-corporate-tax.service.tsx", "lib/pdf/templates/corporate-tax-pdf.tsx", "lib/deadlines/engine.ts"],
+        "note": "balance2572 calls isBalance2572 and isBalance2572LineCode with the bases of the IS worksheet, the patronage reduction and the credits entered, shown on the page, PDF and CSV; the deadline comes from corporateTaxBalanceDue (tests forms.test.ts, 'relevé de solde 2572-SD'). Missing: socialContributionPaidCents and rentalContributionPaidCents are never passed, so boxes 03 and 04 are the whole contributions without the instalments paid; the IS instalments paid are typed by the user (only compared with the debits of 444); credits other than patronage are typed and classified by hand; II-A, V, VI and box 13 are not fed."
       },
       "law": ["isBalance2572", "isBalance2572LineCode", "corporateTaxBalanceDue", "corporateTaxSettlement", "corporateTax", "corporateTaxRates", "corporateTaxLiability"]
     },
@@ -54,9 +54,9 @@
       "when": "when the corporate tax of a twelve-month period exceeds 763 000 €",
       "frequency": "each exercice, with the instalments (2571) and the balance (2572)",
       "kledg": {
-        "status": "supported",
-        "where": ["lib/corporate-tax/compute.ts", "lib/corporate-tax/acomptes.ts"],
-        "note": ""
+        "status": "partial",
+        "where": ["lib/corporate-tax/rules.ts", "lib/corporate-tax/compute.ts", "lib/corporate-tax/acomptes.ts", "lib/corporate-tax/form-2572.ts"],
+        "note": "socialContribution computes the contribution (rules.ts, compute.ts), socialContributionInstalments and socialContributionAdvancePayment its instalments (line B03) (tests law-rules.test.ts). Missing: the 2572 box 03 does not deduct the instalments paid (socialContributionPaidCents is not passed); a single B03 amount serves the four instalments, so the first one, due on the previous exercice, is wrong when the base changes."
       },
       "law": ["socialContribution", "socialContributionRates", "socialContributionInstalments", "socialContributionInstalmentRates", "socialContributionAdvancePayment"]
     },
@@ -69,9 +69,9 @@
       "when": "if it lets premises in buildings completed for fifteen years or more, outside VAT, for more than 1 830 € a year per premises",
       "frequency": "each exercice, with the instalments and the balance of the corporate tax",
       "kledg": {
-        "status": "supported",
-        "where": ["lib/corporate-tax/form-2572.ts", "lib/corporate-tax/acomptes.ts"],
-        "note": "The rents subject to the contribution are entered on the IS worksheet; Kledg computes the contribution on the 2572 and its instalments on the 2571."
+        "status": "partial",
+        "where": ["lib/corporate-tax/acomptes.ts", "lib/corporate-tax/form-2572.ts", "lib/liasse/form-2065.ts", "components/features/corporate-tax/corporate-tax-page.tsx"],
+        "note": "From the rents typed on the IS worksheet, Kledg computes the instalment (isInstalment2571 line B01, with the last instalment) and the balance (isBalance2572 IV, rentalIncomeContribution) (tests law-rules.test.ts, vehicles-and-inputs.test.ts). Missing: rentalIncomeScope (premises of fifteen years or more, outside VAT) is never called and the rents are not read from the books; 2065 cadre E stays manual; the 2572 box 04 does not deduct the B01 instalment paid (rentalContributionPaidCents not passed)."
       },
       "law": ["rentalIncomeContribution", "rentalIncomeContributionInstalment", "rentalIncomeScope"]
     },
@@ -85,8 +85,8 @@
       "frequency": "event-driven, with the relevé de solde or within the claim period",
       "kledg": {
         "status": "partial",
-        "where": ["lib/corporate-tax/form-2572.ts", "lib/corporate-tax/checks.ts"],
-        "note": "Kledg shows the excess on the 2572 (box 12) and when a carry-back claim becomes refundable, and says to claim it on the 2573-SD; it does not fill the 2573. Supporting it would take laying out the 2573 from the 2572 excess and the claims recorded (the law package has carryBackClaimRefund and carryBackEarlyRefundInterest)."
+        "where": ["lib/corporate-tax/form-2572.ts", "lib/corporate-tax/checks.ts", "lib/corporate-tax/forms.ts", "components/features/corporate-tax/corporate-tax-page.tsx"],
+        "note": "The excess shows on the 2572 (box 12) and checks.ts says when a carry-back claim becomes refundable (carryBackClaimRefund); the page tells the user to claim it on the 2573-SD. Missing: the 2573 itself (no layout or file), carryBackEarlyRefundInterest and corporateTaxSettlement are not called, and the refundable credits other than the carry-back claim are not listed."
       },
       "law": ["carryBackClaimRefund", "carryBackEarlyRefundInterest", "corporateTaxSettlement"]
     },
@@ -99,9 +99,9 @@
       "when": "if the company opts to carry a deficit back against the profit of the previous exercice",
       "frequency": "event-driven, with the return of the deficit exercice",
       "kledg": {
-        "status": "supported",
-        "where": ["lib/corporate-tax/forms.ts", "lib/corporate-tax/adjustments.ts", "lib/corporate-tax/checks.ts"],
-        "note": "Computes the claim within the cap and the undistributed profit and lays out the 2039 from the law package."
+        "status": "partial",
+        "where": ["lib/corporate-tax/forms.ts", "lib/corporate-tax/compute.ts", "lib/corporate-tax/adjustments.ts", "lib/corporate-tax/checks.ts", "components/features/corporate-tax/corporate-tax-page.tsx", "lib/mcp/corporate-tax-tools.ts"],
+        "note": "carryBackForm2039 calls form2039, carryBackClaimRefund and carryBackClaimUse, and carryBackCap and carryBackClaim feed the worksheet (tests vehicles-and-inputs.test.ts, law-rules.test.ts, corporate-tax-page.test.tsx). Missing: only nine summary figures are shown, not the boxes of the form by column (Kledg says it computes the amounts without reproducing the boxes); the distributed part is split between columns pro rata; the 2039 is not in the IS PDF or CSV (page and MCP only)."
       },
       "law": ["form2039", "carryBack", "carryBackCap", "carryBackClaim", "carryBackClaimUse", "carryBackClaimRefund"]
     },
@@ -115,8 +115,8 @@
       "frequency": "each exercice, with the balance of the tax",
       "kledg": {
         "status": "partial",
-        "where": ["lib/corporate-tax/compute.ts", "lib/corporate-tax/adjustments.ts", "lib/corporate-tax/checks.ts"],
-        "note": "Kledg computes the patronage reduction (60 %, caps) and imputes it; other credits are entered as amounts on the worksheet; neither the 2069-RCI nor the 2069-A is produced and no credit other than patronage is computed. Supporting it would take the 2069-RCI layout and the base of each credit (research expenses for the CIR)."
+        "where": ["lib/corporate-tax/adjustments.ts", "lib/corporate-tax/checks.ts", "lib/corporate-tax/compute.ts", "lib/corporate-tax/forms.ts"],
+        "note": "patronageReduction computes the patronage reduction (adjustments.ts, checks.ts; tests law-rules.test.ts); other credits are typed as amounts on the worksheet and on the credit lines of the 2571. Missing: no 2069-RCI or 2069-A; no credit other than patronage is computed (overseasInvestmentCredit is never called; research, innovation and family credits have no base)."
       },
       "law": ["patronageReduction", "overseasInvestmentCredit"]
     },
@@ -145,8 +145,8 @@
       "frequency": "each exercice, paid by the balance date of the corporate tax",
       "kledg": {
         "status": "partial",
-        "where": ["lib/corporate-tax/non-professional-assets.ts", "lib/corporate-tax/adjustments.ts", "lib/deadlines/rules.ts"],
-        "note": "The IS worksheet flags companies that may owe it and the deadline names it; the tax is not computed. Supporting it would take the classification of the assets (professional or not) and their value at the closing; the law package has nonProfessionalAssetsTax."
+        "where": ["lib/corporate-tax/non-professional-assets.ts", "lib/corporate-tax/adjustments.ts", "lib/corporate-tax/checks.ts", "lib/deadlines/rules.ts"],
+        "note": "nonProfessionalAssetsTest calls nonProfessionalAssetsTax with a zero base only to flag a company that may be liable, from book values and passive income; the balance deadline names the tax. Missing: the tax itself (classification and market value of the assets at the closing, control by natural persons), its annex to the return and its entry."
       },
       "law": ["nonProfessionalAssetsTax"]
     },
@@ -174,9 +174,9 @@
       "when": null,
       "frequency": "each exercice, at the approval of the accounts",
       "kledg": {
-        "status": "supported",
-        "where": ["lib/approval/documents/build.ts", "lib/corporate-tax/forms.ts"],
-        "note": "The approval resolution approves the amount entered, or states that there is none."
+        "status": "partial",
+        "where": ["lib/approval/documents/build.ts", "lib/approval/pack.ts", "components/features/approval/approval-form.tsx"],
+        "note": "build.ts calls sumptuaryExpensesApproval and writes the CGI 223 quater paragraph in the decision and the management report (tests pack.test.ts). Missing: the amount is typed in the approval form, not taken from the CGI 39, 4 lines of the IS worksheet (the excess vehicle depreciation Kledg computes included); an empty field leaves the paragraph out without flagging it."
       },
       "law": ["sumptuaryExpensesApproval"]
     },
@@ -189,9 +189,9 @@
       "when": null,
       "frequency": "each exercice, at the approval of the accounts",
       "kledg": {
-        "status": "supported",
-        "where": ["lib/approval/documents/build.ts"],
-        "note": "The dividends of the three previous exercices are asked when Kledg does not hold them."
+        "status": "partial",
+        "where": ["lib/approval/pack.ts", "lib/approval/documents/build.ts", "components/features/approval/approval-form.tsx"],
+        "note": "pack.ts and build.ts call priorDividendsRecall for the three exercices, the part eligible to the 40 % allowance and the split by category, and the pack lists the recall as a missing decision until it is answered (tests pack.test.ts). Missing: the dividends of the three previous exercices are always typed in the approval form, never prefilled from the allocations and distributions recorded in Kledg."
       },
       "law": ["priorDividendsRecall"]
     },
@@ -220,8 +220,8 @@
       "frequency": "each exercice of the group",
       "kledg": {
         "status": "partial",
-        "where": ["lib/group/tax-integration.ts", "lib/group/get-group-tax.service.ts"],
-        "note": "The group view simulates the perimeter and the tax of an integrated group; the option and the group return (result of the group and its neutralisations) are not produced. Supporting it would take the group return tables from the results of each member."
+        "where": ["lib/group/tax-integration.ts", "lib/group/get-group-tax.service.ts", "components/features/group/tax-view.tsx"],
+        "note": "tax-integration.ts simulates the perimeter (groupHolding, groupMemberExercice), the result of the group with groupDividendDeduction and its tax, as an indicative view (tests tax-integration.test.ts). Missing: the option, the group return (result of the group and its neutralisations, 2058-A-SD to 2058-ES), the group box of the 2065, the instalments and balance of the parent for the group; groupIndirectHolding is not called."
       },
       "law": ["groupHolding", "groupIndirectHolding", "groupMemberExercice", "groupDividendDeduction"]
     },

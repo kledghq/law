@@ -8,9 +8,9 @@
       "when": "carries on a professional activity on 1 January; not due the year of creation, base halved the year after",
       "frequency": "each year",
       "kledg": {
-        "status": "supported",
-        "where": ["lib/local-taxes/cfe.ts", "lib/local-taxes/prepare-cfe-entry.service.ts", "lib/local-taxes/load-local-taxes.service.ts", "lib/deadlines/rules.ts"],
-        "note": "The amount comes from the avis, entered by the user: the base (rental value) and the municipal rate are unknown to Kledg, which gives the band of the minimum base, the acompte, the deadlines and the entries."
+        "status": "partial",
+        "where": ["lib/local-taxes/cfe.ts", "lib/local-taxes/load-local-taxes.service.ts", "lib/local-taxes/prepare-cfe-entry.service.ts", "lib/local-taxes/export-local-taxes.service.tsx", "lib/deadlines/engine.ts", "components/features/local-taxes/local-taxes-page.tsx"],
+        "note": "Kledg computes nothing of the tax: the user types the total of the avis, and the page shows 'Avis à saisir' until then. It calls cfeYearSituation (year of creation, half base), cfeMinimumBase (band of the minimum base from the turnover of N-2) and cfeInstalment, derives the balance as the avis less the instalment and drafts the entries 63511/512 or 447 (tests local-taxes.test.ts, local-taxes.db.test.ts). Missing: the base (rental value of the premises, minimum base chosen by the commune) and the rates, so the amount can be checked or provisioned before the avis; the monthly payment option; the 15 December date is a LAW-MISSING constant, not from the law package."
       },
       "law": ["cfeYearSituation", "cfeMinimumBase", "cfeMinimumBaseTable", "cfeBase", "cfeInstalment", "cfeInstalmentRules"]
     },
@@ -22,9 +22,9 @@
       "when": "when the CFE of the previous year reached 3 000 €",
       "frequency": "each year, by 15 June",
       "kledg": {
-        "status": "supported",
-        "where": ["lib/local-taxes/cfe.ts", "lib/deadlines/rules.ts"],
-        "note": ""
+        "status": "partial",
+        "where": ["lib/local-taxes/cfe.ts", "lib/deadlines/engine.ts", "lib/local-taxes/prepare-cfe-entry.service.ts", "lib/local-taxes/load-local-taxes.service.ts"],
+        "note": "cfeInstalment gives the 3 000 € threshold, the 50 % and the 15 June date (engine.ts, cfe.ts) and the instalment is drafted as an entry (tests local-taxes.test.ts, local-taxes.db.test.ts). Missing: the base is last year's avis typed by hand, and without it the deadline depends on the cfeAcompte setting (off by default); the monthly payment that replaces the instalment is not covered."
       },
       "law": ["cfeInstalment", "cfeInstalmentRules"]
     },
@@ -37,8 +37,8 @@
       "frequency": "event-driven, before 1 January of the following year",
       "kledg": {
         "status": "partial",
-        "where": ["lib/deadlines/rules.ts", "lib/deadlines/engine.ts", "lib/local-taxes/cfe.ts"],
-        "note": "Kledg gives the deadline for the year the company is created; a later new establishment has no deadline and the form (surfaces, premises, equipment) is filled by hand. Supporting it would take establishments with their opening date (the Establishment model exists) and the premises data of the form."
+        "where": ["lib/deadlines/engine.ts", "lib/deadlines/rules.ts", "lib/local-taxes/cfe.ts"],
+        "note": "engine.ts calls cfeDeclarationsDue for the 31 December deadline, only for the year the company is created (tests local-taxes.test.ts). Missing: the deadline for a later new establishment or change of activity (the Establishment model has no opening date used here), and the form itself (premises, surfaces, equipment), which Kledg neither holds nor lays out."
       },
       "law": ["cfeDeclarationsDue"]
     },
@@ -51,8 +51,8 @@
       "frequency": "event-driven, by the second working day after 1 May of the following year",
       "kledg": {
         "status": "partial",
-        "where": ["lib/deadlines/rules.ts", "lib/deadlines/engine.ts"],
-        "note": "Only the deadline, when the setting is turned on; the form is filled by hand. Supporting it would take the premises and their surfaces per establishment."
+        "where": ["lib/deadlines/engine.ts", "lib/deadlines/rules.ts"],
+        "note": "Only a deadline (cfeDeclarationsDue, second working day after 1 May), shown when the cfeChanges setting (off by default) is on (tests local-taxes.test.ts). Missing: any trigger from the company's data (premises, surfaces, exemptions per establishment) and the form."
       },
       "law": ["cfeDeclarationsDue"]
     },
@@ -65,8 +65,8 @@
       "frequency": "each year, by the second working day after 1 May of the following year",
       "kledg": {
         "status": "partial",
-        "where": ["lib/local-taxes/cvae.ts", "lib/local-taxes/value-added.ts", "lib/local-taxes/load-local-taxes.service.ts", "lib/deadlines/rules.ts"],
-        "note": "Kledg computes the value added and the turnover of the period and gives the deadline; the employees by establishment or place of employment, required on the form, are not held, and the 1330 itself is not laid out. Supporting it would take the headcount by establishment (from payroll) and the layout of the form (the law package has cvaeReference1330)."
+        "where": ["lib/local-taxes/cvae.ts", "lib/local-taxes/value-added.ts", "lib/local-taxes/period.ts", "lib/local-taxes/load-local-taxes.service.ts", "lib/deadlines/engine.ts", "lib/liasse/value-added.ts"],
+        "note": "Kledg computes the value added (cvaeValueAdded), the full-year turnover (cvaeFullYearTurnover) and who must file (cvaeLiability: the 1330 above 152 500 €, the CVAE above 500 000 €) (tests local-taxes.test.ts). Missing: the deadline (cvaeDeclarationDue) shows only when the cvae setting is on; the 1330 is not laid out (cvaeReference1330 is never imported); employees by establishment are not held; cvaeEventDeclarationDue is not called; the CVAE boxes of the 2033-E and 2059-E that replace the 1330 for a single establishment are manual."
       },
       "law": ["cvaeLiability", "cvaeValueAdded", "cvaeValueAddedCap", "cvaeFullYearTurnover", "cvaeDeclarationDue", "cvaeEventDeclarationDue", "cvaeReference1330"]
     },
@@ -78,9 +78,9 @@
       "when": "when the CVAE of the previous year exceeds 1 500 €; until 2029",
       "frequency": "two instalments a year",
       "kledg": {
-        "status": "supported",
-        "where": ["lib/local-taxes/cvae.ts", "lib/local-taxes/export-local-taxes.service.tsx", "lib/deadlines/rules.ts"],
-        "note": "Boxes from the law package for the millésimes it holds (2025 and 2026), from the articles for other years."
+        "status": "partial",
+        "where": ["lib/local-taxes/cvae.ts", "lib/local-taxes/load-local-taxes.service.ts", "lib/local-taxes/export-local-taxes.service.tsx", "lib/pdf/templates/local-taxes-pdf.tsx", "lib/deadlines/engine.ts"],
+        "note": "cvaeAcomptes calls cvaeInstalments, then cvaeInstalment1329Ac (millésimes 2025 and 2026) or cvaeRate, cvaeValueAddedCap, cvae and cvaeChamberTax for other years, on last year's value added from the books (tests local-taxes.test.ts, local-taxes-law.test.ts, local-taxes-export.test.ts). Missing: the export is a worksheet without the box letters of the relevé (LAW-MISSING); boxes J and K (adjustment of the first instalment) are not computed and G and H are typed; no entries; the deadline needs the cvaeAcomptes setting (off by default)."
       },
       "law": ["cvaeInstalments", "cvaeInstalment1329Ac", "cvaeInstalment1329AcRates", "cvaeChamberTax"]
     },
@@ -92,9 +92,9 @@
       "when": "when CVAE is due (turnover above 500 000 €); until the CVAE of 2029",
       "frequency": "each year, by the second working day after 1 May of the following year",
       "kledg": {
-        "status": "supported",
-        "where": ["lib/local-taxes/cvae.ts", "lib/local-taxes/export-local-taxes.service.tsx", "lib/deadlines/rules.ts"],
-        "note": "Value added adjustments the books cannot tell (long rents, capitalised production) are entered."
+        "status": "partial",
+        "where": ["lib/local-taxes/cvae.ts", "lib/local-taxes/value-added.ts", "lib/local-taxes/load-local-taxes.service.ts", "lib/local-taxes/export-local-taxes.service.tsx", "lib/pdf/templates/local-taxes-pdf.tsx", "lib/deadlines/engine.ts"],
+        "note": "computeCvae calls cvaeLiability, cvaeRate, cvaeValueAddedCap, cvae, cvaeDue, cvaeChamberTax and cetCap, and reads the boxes from cvaeLiquidation1329Def for the millésimes it holds (tests local-taxes.test.ts, local-taxes-law.test.ts, local-taxes.db.test.ts). Missing: the liquidation stops before the instalments paid (no balance to pay or excess); box letters are absent from the worksheet; G, H and the value-added adjustments are typed; no CVAE entries; the deadline needs the cvaeDue setting (off by default)."
       },
       "law": ["cvae", "cvaeRate", "cvaeRateScale", "cvaeDue", "cvaeLiquidation1329Def", "cvaeComplementaryContribution", "cvaeChamberTax", "cvaeMinimumRules", "cetCap"]
     },

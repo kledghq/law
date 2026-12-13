@@ -15,10 +15,10 @@
       "kledg": {
         "status": "partial",
         "where": [
-          "lib/deadlines/rules.ts",
-          "lib/deadlines/engine.ts"
+          "lib/deadlines/engine.ts",
+          "lib/deadlines/rules.ts"
         ],
-        "note": "Kledg gives the deadline and the threshold when the setting is turned on; it lists no beneficiary and produces no declaration. Supporting it would take the fees booked per supplier (accounts 6226, 6222, 651, with the Tiers record: SIRET, address) above the threshold, laid out as the online form or the DGFiP file."
+        "note": "Deadline only: feesReturnDue and feesReturnThreshold, shown when the das2 setting (off by default) is on (tests engine.test.ts). Missing: the beneficiaries and amounts from the books (6222, 6226, 651 per supplier, with SIRET and address from the Tiers), the threshold per beneficiary and the declaration or its file; undeclaredSumsFine is not called."
       },
       "law": [
         "feesReturnDue",
@@ -41,9 +41,12 @@
         "status": "partial",
         "where": [
           "lib/dividends/rules.ts",
-          "lib/dividends/export-dividends.service.tsx"
+          "lib/dividends/law-missing.ts",
+          "lib/dividends/export-dividends.service.tsx",
+          "lib/pdf/templates/dividends-pdf.tsx",
+          "lib/deadlines/engine.ts"
         ],
-        "note": "Kledg builds the yearly IFU per beneficiary with boxes 2DC/2CK/2BH and a beneficiary copy (PDF), and its deadline (b523ec94). Missing: boxes for non-resident and legal-person beneficiaries, the due date and boxes from the law package (provisional in lib/dividends/law-missing.ts), the EDI/TD-RCM filing."
+        "note": "Kledg builds the yearly IFU per beneficiary from the payments recorded (dividendFlatTax, dividendAbatementEligibility), with a beneficiary copy in PDF and a deadline (tests dividends.test.ts, dividends.db.test.ts). Missing: the due date and the boxes are provisional constants of lib/dividends/law-missing.ts, not @kledg/law; no boxes for legal-person or non-resident beneficiaries; interest (current accounts of associés) is not covered; no TD-RCM file."
       },
       "law": [
         "dividendFlatTax"
@@ -64,11 +67,12 @@
         "status": "partial",
         "where": [
           "lib/dividends/rules.ts",
+          "lib/dividends/law-missing.ts",
           "lib/dividends/prepare-2777-entry.service.ts",
           "lib/dividends/export-dividends.service.tsx",
           "app/(company)/[companyId]/dividendes"
         ],
-        "note": "Kledg computes the withholding and levies per payment, drafts the entries (457/4422/4423/512), the monthly 2777 worksheet (PDF), its payment entry and the deadline (feat/catala-tax-rules b523ec94; tests lib/dividends/__tests__). Missing for supported: the due date and the 2777 line numbers come from provisional values in lib/dividends/law-missing.ts until catala/dividends is released; Kledg files and pays nothing."
+        "note": "The withholding and social levies of each payment come from dividendFlatTax, csgRate, crdsContribution and solidarityLevy; Kledg drafts the entries 457/4422/4423/512, the monthly 2777 worksheet (PDF), its payment entry and a deadline (tests dividends.test.ts, dividends.db.test.ts). Missing: the due date, the lines of the 2777 (without line numbers) and the dispense thresholds are provisional constants of lib/dividends/law-missing.ts, so the user matches each amount to a line by its label; interest is not covered."
       },
       "law": [
         "dividendFlatTax",
@@ -90,9 +94,10 @@
       "kledg": {
         "status": "partial",
         "where": [
-          "lib/dividends/rules.ts"
+          "lib/dividends/rules.ts",
+          "lib/dividends/law-missing.ts"
         ],
-        "note": "Kledg withholds on payments to non-residents with a provisional rate (lib/dividends/law-missing.ts) or a treaty rate typed by the user (b523ec94). Missing: the CGI 187 rates from the law package, form 5000."
+        "note": "Payments to non-residents are withheld at a provisional rate of lib/dividends/law-missing.ts or at a treaty rate typed by the user and carried to the 2777 (tests dividends.test.ts). Missing: the CGI 187 rates from @kledg/law, the 75 % rate for non-cooperative States, forms 5000 and 5001, IFU boxes for non-residents."
       },
       "law": []
     },
@@ -129,7 +134,7 @@
           "lib/invoices/e-invoice/parse-e-invoice.ts",
           "lib/invoices/import-e-invoice.service.ts"
         ],
-        "note": "Kledg is not an approved platform and connects to none: the company chooses one, and Kledg imports the files it receives (Factur-X, CII, UBL) and keeps them as received. Supporting it end to end would take a connection to the API of one or more approved platforms to fetch received invoices."
+        "note": "Kledg imports Factur-X, CII and UBL files received elsewhere, checks them against EN 16931 and keeps them as received (tests parse-e-invoice.test.ts, import-e-invoice.db.test.ts); no @kledg/law function exists for it. Missing: Kledg is not an approved platform and connects to none (docs/conformite.md), so received invoices are not fetched from the company's platform; that would take a connection to the API of one or more approved platforms."
       },
       "law": []
     },
@@ -188,9 +193,11 @@
         "status": "partial",
         "where": [
           "lib/corporate-tax/vehicle-taxes.ts",
-          "lib/corporate-tax/vehicle-register.service.ts"
+          "lib/corporate-tax/vehicle-register.service.ts",
+          "components/features/corporate-tax/vehicles-page.tsx",
+          "app/api/companies/[id]/corporate-tax/vehicles/route.ts"
         ],
-        "note": "The vehicle register serves as the yearly statement and Kledg computes both taxes and their lines; vehicles of employees or directors reimbursed by the company (L421-95, 2°: mileage share and allowance) are not covered. Supporting them would take the mileage reimbursed per vehicle."
+        "note": "From the vehicle register, vehicleTaxes calls vehicleCo2TariffWltp, vehicleCo2TariffNedc, vehicleCo2TariffPower, vehiclePollutantTariff, vehicleTaxWeightedTariff, vehicleTaxAmount, vehicleTaxExemption and vehicleE85Allowance per vehicle, and names the lines and month of filing (touristVehicleTaxLine, vehicleTaxFilingPeriod) (tests vehicles-and-inputs.test.ts). Missing: no deadline in the calendar; the amounts are not carried to the 3310-A or the CA12, and the yearly statement has no PDF or CSV; vehicles of employees or directors reimbursed by the company (L421-95, 2°; companyBorneVehicleShare and companyBorneVehicleMinoration not called), immobilised vehicles and the exemptions for part of the period are not covered."
       },
       "law": [
         "vehicleCo2TariffWltp",
@@ -273,12 +280,17 @@
       "when": null,
       "frequency": "each year, for the last exercice closed",
       "kledg": {
-        "status": "supported",
+        "status": "partial",
         "where": [
-          "lib/training-report",
-          "lib/deadlines/rules.ts"
+          "lib/training-report/compute.ts",
+          "lib/training-report/deadline.ts",
+          "lib/training-report/load-training-report.service.ts",
+          "lib/training-report/export-training-report.service.ts",
+          "lib/training-report/origins.ts",
+          "lib/deadlines/engine.ts",
+          "components/features/training-report/training-report-page.tsx"
         ],
-        "note": ""
+        "note": "Frame C comes from trainingReportFrameC and TRAINING_REPORT_C_LINES with the revenue assigned by customer or account, frame D from trainingReportFrameD, and the deadline from trainingReportDeadline for establishments with a declaration number (tests compute.test.ts, deadline.test.ts, training-organisation.db.test.ts). Missing: frames E, F-1 to F-4 and G (trainers, trainees, hours) are typed; frame D takes every class 6 charge unless typed; the output is a CSV worksheet, no filled form; the millésime is fixed at 2026."
       },
       "law": [
         "trainingReportFrameC",
