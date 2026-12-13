@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { participationKind } from '../src/api/societes-comptes.js'
 import type { Applicable, Dated } from '../src/api/common.js'
 import {
   accountingRecordsRetention,
@@ -527,5 +528,29 @@ describe('accountsFiling before 2017 (C. com. L232-23)', () => {
     expect(r).toMatchObject({ required: true, deadline: '2014-08-30', managementReportFiled: false, version: 'Ccoml23223_2012_03_24' })
     expect(applied(accountsFiling({ asOf: '2016-12-11', form: 'SA', online: false, listed: true }))).toMatchObject({ deadline: '2017-01-11', managementReportFiled: true, version: 'Ccoml23223_2016_12_11' })
     expect(accountsFiling({ asOf: '2012-03-23', form: 'SA', online: false })).toEqual({ applicable: false, asOf: '2012-03-23' })
+  })
+})
+
+describe('participationKind (C. com. L233-1 and L233-2)', () => {
+  const kind = (bp: number, asOf = '2026-12-31') => applied(participationKind({ asOf, capitalBasisPoints: bp })).kind
+
+  it('a subsidiary above half, a participation from 10 % to 50 %, both included', () => {
+    expect(kind(999)).toBe('none')
+    expect(kind(1000)).toBe('participation')
+    expect(kind(5000)).toBe('participation')
+    expect(kind(5001)).toBe('subsidiary')
+    expect(kind(10_000)).toBe('subsidiary')
+    expect(kind(0)).toBe('none')
+  })
+
+  it('cites both articles, and holds no rule before 2016', () => {
+    expect(participationKind({ asOf: '2015-12-31', capitalBasisPoints: 2000 }).applicable).toBe(false)
+    const r = applied(participationKind({ asOf: '2016-01-01', capitalBasisPoints: 2000 }))
+    expect(r.kind).toBe('participation')
+    expect(r.sources.map((s) => s.url)).toEqual([expect.stringContaining('LEGIARTI000030927196'), expect.stringContaining('LEGIARTI000030927192')])
+  })
+
+  it('refuses a share above 100 %', () => {
+    expect(() => participationKind({ asOf: '2026-12-31', capitalBasisPoints: 10_001 })).toThrow(RangeError)
   })
 })

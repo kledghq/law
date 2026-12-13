@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { lowValueAsset } from '../src/api/pcg.js'
 import {
   accountNumber,
   accountsPresentation,
@@ -407,5 +408,39 @@ describe('accountNumber (PCG art. 1111-1, 1131-2 to 1131-4)', () => {
     expect(accountNumber('401000').ending).toBe('globalZero')
     expect(accountNumber('410', { siblingsExist: true }).ending).toBe('groupingZero')
     expect(accountNumber('41A').ending).toBe('none')
+  })
+})
+
+describe('lowValueAsset (PCG art. 212-6, BOI-BIC-CHG-20-30-10)', () => {
+  const at = (input: Partial<Parameters<typeof lowValueAsset>[0]>) => {
+    const r = lowValueAsset({ asOf: '2026-12-13', kind: 'tools', unitValueExclTaxCents: 0, ...input })
+    if (!r.applicable) throw new Error('no rule')
+    return r
+  }
+
+  it('expenses an asset of 500 € excluding tax at most', () => {
+    expect(at({ unitValueExclTaxCents: 50_000 })).toMatchObject({ thresholdExclTaxCents: 50_000, expensed: true })
+    expect(at({ unitValueExclTaxCents: 50_001 }).expensed).toBe(false)
+    expect(at({ kind: 'software', unitValueExclTaxCents: 49_999 }).expensed).toBe(true)
+    expect(at({ unitValueExclTaxCents: 2_147_483_649 }).expensed).toBe(false)
+  })
+
+  it('not when using the asset is the very object of the business', () => {
+    expect(at({ unitValueExclTaxCents: 8_000, coreActivity: true }).expensed).toBe(false)
+  })
+
+  it('office furniture: a current renewal, or an initial equipment of 500 € at most', () => {
+    expect(at({ kind: 'office', unitValueExclTaxCents: 45_000 }).expensed).toBe(true)
+    expect(at({ kind: 'office', unitValueExclTaxCents: 45_000, initialOrCompleteRenewal: true, wholeExclTaxCents: 2_147_483_649 }).expensed).toBe(false)
+    expect(at({ kind: 'office', unitValueExclTaxCents: 20_000, initialOrCompleteRenewal: true, wholeExclTaxCents: 50_000 }).expensed).toBe(true)
+    // The initial equipment question is about furniture only
+    expect(at({ kind: 'tools', unitValueExclTaxCents: 20_000, initialOrCompleteRenewal: true, wholeExclTaxCents: 900_000 }).expensed).toBe(true)
+  })
+
+  it('reads the publication of 1 March 2017, no rule before', () => {
+    expect(lowValueAsset({ asOf: '2017-02-28', kind: 'tools', unitValueExclTaxCents: 100 }).applicable).toBe(false)
+    const r = at({ asOf: '2017-03-01', unitValueExclTaxCents: 100 })
+    expect(r.version).toBe('BOI-BIC-CHG-20-30-10-20170301')
+    expect(r.sources.map((s) => s.label)).toEqual(['PCG, art. 212-6', 'BOI-BIC-CHG-20-30-10, § 1, 20, 30 et 40 (doctrine)'])
   })
 })

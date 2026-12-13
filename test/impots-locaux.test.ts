@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { cibsTaxRoundedToEuro, taxRoundedToEuro } from '../src/api/impots-locaux.js'
 import type { Applicable, Dated } from '../src/api/common.js'
 import {
   cetCap,
@@ -302,5 +303,38 @@ describe('cvae with art. 1586 septies and 1600', () => {
     // 2020: 0,02 % of 100 000 € = 20 €, under the 1 000 € of dégrèvement; minimum 250 €
     expect(applied(cvae({ year: 2020, turnoverCents: eur(600_000), valueAddedCents: eur(100_000) }))).toMatchObject({ cvaeCents: 0, dueCents: eur(250), minimumCents: eur(250), chamberTaxRatePercent: 1.73, chamberTaxCents: 0 })
     expect(applied(cvae({ year: 2018, turnoverCents: eur(60_000_000), valueAddedCents: eur(100_000_000) }))).toMatchObject({ cvaeCents: eur(1_500_000), chamberTaxRatePercent: null, chamberTaxCents: null })
+  })
+})
+
+describe('taxRoundedToEuro (CGI art. 1724)', () => {
+  it('rounds to the nearest euro, 0,50 € counted as 1', () => {
+    expect(applied(taxRoundedToEuro({ asOf: '2026-12-13', amountCents: 12_549 })).amountCents).toBe(12_500)
+    expect(applied(taxRoundedToEuro({ asOf: '2026-12-13', amountCents: 12_550 })).amountCents).toBe(12_600)
+    expect(applied(taxRoundedToEuro({ asOf: '2026-12-13', amountCents: 0 })).amountCents).toBe(0)
+  })
+
+  it('holds no rule before 31 March 2002', () => {
+    expect(taxRoundedToEuro({ asOf: '2002-03-30', amountCents: 100 }).applicable).toBe(false)
+    expect(applied(taxRoundedToEuro({ asOf: '2002-03-31', amountCents: 18_249 }))).toMatchObject({ version: 'Cgi1724_2002_03_31', amountCents: 18_200 })
+  })
+
+  it('takes amounts above 2^31 cents', () => {
+    expect(applied(taxRoundedToEuro({ asOf: '2026-12-13', amountCents: 2_147_483_698 })).amountCents).toBe(2_147_483_700)
+  })
+
+  it('refuses a negative amount or a fraction of a cent', () => {
+    expect(() => taxRoundedToEuro({ asOf: '2026-12-13', amountCents: -1 })).toThrow(RangeError)
+    expect(() => taxRoundedToEuro({ asOf: '2026-12-13', amountCents: 1.5 })).toThrow(RangeError)
+  })
+})
+
+describe('cibsTaxRoundedToEuro (CIBS art. L171-3)', () => {
+  it('rounds each CIBS tax as art. 1724 says, from 2022', () => {
+    expect(cibsTaxRoundedToEuro({ asOf: '2021-12-31', amountCents: 18_350 }).applicable).toBe(false)
+    const r = applied(cibsTaxRoundedToEuro({ asOf: '2022-01-01', amountCents: 18_350 }))
+    expect(r.amountCents).toBe(18_400)
+    expect(r.sources.map((s) => s.label)).toEqual(['CIBS, art. L171-3', 'CGI, art. 1724'])
+    expect(applied(cibsTaxRoundedToEuro({ asOf: '2026-12-31', amountCents: 12_515 })).amountCents).toBe(12_500)
+    expect(applied(cibsTaxRoundedToEuro({ asOf: '2026-12-31', amountCents: 2_147_483_649 })).amountCents).toBe(2_147_483_600)
   })
 })

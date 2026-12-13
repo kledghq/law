@@ -1,0 +1,304 @@
+> Module Pcg_212_6
+
+## PCG (règlement ANC n° 2014-03), article 212-6
+
+_Livre I : principes généraux applicables aux différents postes des documents de synthèse ; Titre II : L’actif ; Chapitre I : Actifs non financiers ; Section 2 : Conditions d’inscription à l’actif ; Sous-section 2 : Dispositions particulières_
+
+**Éléments d'actif non significatifs ; biens de faible valeur.** PCG,
+article 212-6, dans la consolidation de l'ANC au 1er janvier 2026, la seule
+version que ce dépôt tient : un élément d'actif non significatif peut être
+comptabilisé en charges (champ NonSignificatif ; le caractère non
+significatif est laissé au jugement de l'entité, c'est une entrée). La
+doctrine fiscale qui s'appuie sur cet article, BOI-BIC-CHG-20-30-10, fixe la
+limite que l'administration admet : 500 € hors taxes de valeur unitaire pour
+les petits matériels et outillages, les matériels et mobiliers de bureau et
+les logiciels (champ BienDeFaibleValeur, qui donne la limite et si le bien
+peut être compté parmi les charges immédiatement déductibles).
+
+```catala-metadata
+déclaration champ d'application NonSignificatif:
+  # L'entité juge l'élément d'actif non significatif.
+  entrée non_significatif contenu booléen
+  résultat peut_être_en_charges contenu booléen
+
+déclaration énumération NatureDuBien:
+  # I, B : matériels et outillages des comptes 2154 et 2155 (matériel de
+  # transport exclu).
+  -- MatérielEtOutillage
+  # II : matériels de bureau et mobiliers.
+  -- MatérielEtMobilierDeBureau
+  # III : logiciels.
+  -- Logiciel
+
+# Doctrine : BOI-BIC-CHG-20-30-10, § 1, 20, 30 et 40.
+déclaration champ d'application BienDeFaibleValeur:
+  # Date à laquelle la doctrine est lue.
+  entrée date_appréciation contenu date
+  entrée nature contenu NatureDuBien
+  # Valeur unitaire hors taxes du bien ; pour un bien composé d'éléments, le
+  # prix global de l'ensemble de ses éléments (§ 20 et 30).
+  entrée valeur_unitaire_hors_taxes contenu argent
+  # L'utilisation du bien constitue l'objet même de l'activité (§ 1).
+  entrée objet_même_de_l_activité contenu booléen
+  # Matériels et mobiliers de bureau : l'achat est l'équipement initial ou
+  # le renouvellement complet du mobilier, et non son renouvellement
+  # courant (§ 30).
+  entrée équipement_initial_ou_renouvellement_complet contenu booléen
+  # Valeur hors taxes de cet équipement initial ou renouvellement complet.
+  entrée valeur_de_l_ensemble_hors_taxes contenu argent
+  # La publication du 1er mars 2017 est en vigueur à la date.
+  résultat applicable contenu booléen
+  résultat plafond contenu argent
+  résultat en_charges contenu booléen
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 15
+
+Les éléments d’actif non significatifs peuvent ne pas être inscrits au bilan ;
+dans ce cas, ils sont comptabilisés en charges de l’exercice.
+
+```catala
+champ d'application NonSignificatif:
+  # « peuvent ne pas être inscrits au bilan ; dans ce cas, ils sont
+  # comptabilisés en charges de l'exercice »
+  définition peut_être_en_charges égal à non_significatif
+```
+
+### Doctrine administrative : BOI-BIC-CHG-20-30-10, § 1, 20, 30 et 40
+
+BOI-BIC-CHG-20-30-10, publication en vigueur depuis le 1er mars 2017
+(bofip/bic/chg/boi_bic_chg_20_30_10.md,
+https://bofip.impots.gouv.fr/bofip/2109-PGP.html/identifiant=BOI-BIC-CHG-20-30-10-20170301).
+La doctrine lie l'administration (livre des procédures fiscales, article L.
+80 A), non le juge ; elle n'est pas un texte de l'ANC ni de LEGI et n'est
+vérifiée par aucun script : les passages ci-dessous sont copiés du fichier
+cité.
+
+**1** [...]
+
+Néanmoins certains biens de faible valeur peuvent être admis en charges au
+titre de l'exercice d'acquisition dès lors que leur utilisation ne constitue
+pas pour l'entreprise l'objet même de son activité.
+
+Sur le plan comptable, l’article 212-6 du Plan comptable général prévoit que
+les éléments d’actif non significatifs peuvent ne pas être inscrits au bilan.
+Dans ce cas, ces éléments sont comptabilisés en charges de l’exercice.
+
+I, B :
+
+**20** Les entreprises sont également autorisées à comprendre parmi leurs
+charges immédiatement déductibles le prix d'acquisition des matériels et
+outillages d'une valeur unitaire hors taxes n'excédant pas 500 €.
+
+[...]
+
+Le dépassement du plafond de 500 € est apprécié le cas échéant en
+considération du prix global de l'ensemble des éléments composant le matériel
+ou l'outillage.
+
+II :
+
+**30** Les entreprises sont admises à comprendre dans leurs charges
+immédiatement déductibles les matériels de bureau et mobiliers dont le prix
+d'achat unitaire hors taxes n'excède pas 500 €.
+
+[...]
+
+Les acquisitions en cause doivent donc résulter du renouvellement courant du
+mobilier installé. La mesure n'est notamment pas applicable à l'équipement
+initial en mobilier d'un immeuble de bureaux, d'un restaurant ou d'un magasin
+commercial, ni au renouvellement complet de ce mobilier, même si la valeur
+unitaire de chaque meuble est inférieure à 500 € hors taxes. Cette tolérance
+demeure cependant applicable lorsque l'équipement initial ou le
+renouvellement complet n'excède pas cette limite.
+
+Si un bien déterminé se compose de plusieurs éléments qui peuvent être
+achetés séparément (meubles de rangement modulables par exemple), il y a lieu
+de prendre en considération le prix global de ce bien, et non la valeur de
+chaque élément, pour apprécier la limite de 500 € prévue ci-dessus.
+
+III :
+
+**40** Cette tolérance est aussi applicable aux dépenses d'acquisition de
+logiciels d'une valeur unitaire hors taxes n'excédant pas 500 €.
+
+Lectures retenues. « N'excédant pas 500 € » inclut 500 € ; la valeur
+unitaire est une entrée, déjà portée au prix global quand le bien se compose
+d'éléments (§ 20 et 30). La condition du § 1 (l'utilisation du bien n'est
+pas l'objet même de l'activité) vaut pour les trois natures de biens. Pour
+les matériels et mobiliers de bureau, l'équipement initial ou le
+renouvellement complet n'est admis que si sa valeur d'ensemble n'excède pas
+500 € (§ 30). Ce que sont un matériel ou un outillage des comptes 2154 et
+2155, un menu équipement de bureau ou un « petit nombre d'unités » (§ 30)
+est laissé au jugement : c'est la nature donnée en entrée. Le champ ne
+répond qu'à compter du 1er mars 2017 : la publication antérieure du
+document n'est pas tenue (`applicable` faux avant).
+
+```catala
+champ d'application BienDeFaibleValeur:
+  définition applicable égal à date_appréciation >= |2017-03-01|
+  # « d'une valeur unitaire hors taxes n'excédant pas 500 € » (§ 20, 30, 40)
+  définition plafond égal à 500 €
+  définition en_charges égal à
+    applicable
+    et non objet_même_de_l_activité
+    et valeur_unitaire_hors_taxes <= plafond
+    et (selon nature sous forme
+      -- MatérielEtMobilierDeBureau:
+        # « Cette tolérance demeure cependant applicable lorsque l'équipement
+        # initial ou le renouvellement complet n'excède pas cette limite. »
+        non équipement_initial_ou_renouvellement_complet
+        ou valeur_de_l_ensemble_hors_taxes <= plafond
+      -- MatérielEtOutillage: vrai
+      -- Logiciel: vrai)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestNonSignificatif:
+  résultat r contenu NonSignificatif
+
+champ d'application TestNonSignificatif:
+  définition r égal à résultat de NonSignificatif avec {
+    -- non_significatif: vrai
+  }
+  assertion r.peut_être_en_charges
+
+#[test]
+déclaration champ d'application TestSignificatif:
+  résultat r contenu NonSignificatif
+
+champ d'application TestSignificatif:
+  définition r égal à résultat de NonSignificatif avec {
+    -- non_significatif: faux
+  }
+  assertion non r.peut_être_en_charges
+
+#[test]
+déclaration champ d'application TestAvantPublication:
+  résultat r contenu BienDeFaibleValeur
+
+champ d'application TestAvantPublication:
+  définition r égal à résultat de BienDeFaibleValeur avec {
+    -- date_appréciation: |2017-02-28|
+    -- nature: MatérielEtOutillage
+    -- valeur_unitaire_hors_taxes: 100 €
+    -- objet_même_de_l_activité: faux
+    -- équipement_initial_ou_renouvellement_complet: faux
+    -- valeur_de_l_ensemble_hors_taxes: 0 €
+  }
+  assertion non r.applicable
+  assertion non r.en_charges
+
+#[test]
+déclaration champ d'application TestPublication:
+  résultat r contenu BienDeFaibleValeur
+
+champ d'application TestPublication:
+  # Un extincteur de 500 € hors taxes, le jour de la publication.
+  définition r égal à résultat de BienDeFaibleValeur avec {
+    -- date_appréciation: |2017-03-01|
+    -- nature: MatérielEtOutillage
+    -- valeur_unitaire_hors_taxes: 500 €
+    -- objet_même_de_l_activité: faux
+    -- équipement_initial_ou_renouvellement_complet: faux
+    -- valeur_de_l_ensemble_hors_taxes: 0 €
+  }
+  assertion r.applicable
+  assertion r.plafond = 500 €
+  assertion r.en_charges
+
+#[test]
+déclaration champ d'application TestAuDelaDuPlafond:
+  résultat r contenu BienDeFaibleValeur
+
+champ d'application TestAuDelaDuPlafond:
+  définition r égal à résultat de BienDeFaibleValeur avec {
+    -- date_appréciation: |2026-12-13|
+    -- nature: Logiciel
+    -- valeur_unitaire_hors_taxes: 500,01 €
+    -- objet_même_de_l_activité: faux
+    -- équipement_initial_ou_renouvellement_complet: faux
+    -- valeur_de_l_ensemble_hors_taxes: 0 €
+  }
+  assertion non r.en_charges
+
+#[test]
+déclaration champ d'application TestObjetMêmeDeLActivité:
+  résultat r contenu BienDeFaibleValeur
+
+champ d'application TestObjetMêmeDeLActivité:
+  définition r égal à résultat de BienDeFaibleValeur avec {
+    -- date_appréciation: |2026-12-13|
+    -- nature: MatérielEtOutillage
+    -- valeur_unitaire_hors_taxes: 80 €
+    -- objet_même_de_l_activité: vrai
+    -- équipement_initial_ou_renouvellement_complet: faux
+    -- valeur_de_l_ensemble_hors_taxes: 0 €
+  }
+  assertion non r.en_charges
+
+#[test]
+déclaration champ d'application TestRenouvellementCourant:
+  résultat r contenu BienDeFaibleValeur
+
+champ d'application TestRenouvellementCourant:
+  définition r égal à résultat de BienDeFaibleValeur avec {
+    -- date_appréciation: |2026-12-13|
+    -- nature: MatérielEtMobilierDeBureau
+    -- valeur_unitaire_hors_taxes: 450 €
+    -- objet_même_de_l_activité: faux
+    -- équipement_initial_ou_renouvellement_complet: faux
+    -- valeur_de_l_ensemble_hors_taxes: 0 €
+  }
+  assertion r.en_charges
+
+#[test]
+déclaration champ d'application TestÉquipementInitial:
+  résultat r contenu BienDeFaibleValeur
+
+champ d'application TestÉquipementInitial:
+  # Équipement initial d'un magasin, chaque meuble sous 500 €, l'ensemble
+  # au-delà : pas en charges.
+  définition r égal à résultat de BienDeFaibleValeur avec {
+    -- date_appréciation: |2026-12-13|
+    -- nature: MatérielEtMobilierDeBureau
+    -- valeur_unitaire_hors_taxes: 450 €
+    -- objet_même_de_l_activité: faux
+    -- équipement_initial_ou_renouvellement_complet: vrai
+    -- valeur_de_l_ensemble_hors_taxes: 21 474 836,49 €
+  }
+  assertion non r.en_charges
+
+#[test]
+déclaration champ d'application TestÉquipementInitialSousLaLimite:
+  résultat r contenu BienDeFaibleValeur
+
+champ d'application TestÉquipementInitialSousLaLimite:
+  définition r égal à résultat de BienDeFaibleValeur avec {
+    -- date_appréciation: |2026-12-13|
+    -- nature: MatérielEtMobilierDeBureau
+    -- valeur_unitaire_hors_taxes: 200 €
+    -- objet_même_de_l_activité: faux
+    -- équipement_initial_ou_renouvellement_complet: vrai
+    -- valeur_de_l_ensemble_hors_taxes: 500 €
+  }
+  assertion r.en_charges
+
+#[test]
+déclaration champ d'application TestAuDelaDe2Puissance31Centimes:
+  résultat r contenu BienDeFaibleValeur
+
+champ d'application TestAuDelaDe2Puissance31Centimes:
+  définition r égal à résultat de BienDeFaibleValeur avec {
+    -- date_appréciation: |2026-12-13|
+    -- nature: MatérielEtOutillage
+    -- valeur_unitaire_hors_taxes: 21 474 836,49 €
+    -- objet_même_de_l_activité: faux
+    -- équipement_initial_ou_renouvellement_complet: faux
+    -- valeur_de_l_ensemble_hors_taxes: 0 €
+  }
+  assertion non r.en_charges
+```

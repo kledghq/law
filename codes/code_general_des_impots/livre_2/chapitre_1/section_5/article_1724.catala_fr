@@ -1,0 +1,142 @@
+> Module Cgi_1724
+
+## Code général des impôts, article 1724
+
+_Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section V : Dispositions communes_
+
+**Arrondi à l'euro des sommes à recevoir.** Le champ ArrondiEuro arrondit
+le décompte d'un impôt ou d'une taxe à l'euro le plus proche, 0,50 € compté
+pour 1. Une seule rédaction, en vigueur depuis le 31 mars 2002
+(LEGIARTI000006312863), vérifiée le 13 décembre 2026 dans la base LEGI de la
+DILA. Le CIBS y renvoie pour les impositions qu'il régit (module
+Cibs_l171_3).
+
+Lectures retenues : l'arrondi porte sur le décompte de chaque impôt ou taxe
+(second alinéa), c'est-à-dire sur le total dû au titre de cet impôt, et non
+sur chacune des lignes qui le composent ; une somme à recevoir est positive
+ou nulle (pour un montant négatif, l'arrondi de Catala compte la fraction de
+0,50 pour 1 en valeur absolue). Avant le 31 mars 2002, Kledg ne tient pas de
+règle : TexteApplicable donne AucunTexte et ArrondiEuro n'a pas de valeur.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1724_2002_03_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ArrondiEuro:
+  entrée date_appréciation contenu date
+  # Décompte d'un impôt ou d'une taxe, au centime.
+  entrée montant contenu argent
+  interne texte contenu Texte
+  résultat montant_arrondi contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à Cgi1724_2002_03_31
+
+champ d'application ArrondiEuro:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+```
+
+### Version à compter du 2002-03-31 | LEGIARTI000006312863
+
+La liquidation de toutes sommes à recevoir, à quelque titre et pour quelque
+cause que ce soit, est arrondie à l'euro le plus proche. La fraction d'euro
+égale à 0,50 est comptée pour 1.
+
+Il est procédé à cet arrondissement au niveau du décompte de chaque impôt ou
+taxe.
+
+```catala
+champ d'application ArrondiEuro:
+  # « est arrondie à l'euro le plus proche. La fraction d'euro égale à 0,50
+  # est comptée pour 1. »
+  définition montant_arrondi
+  sous condition texte sous forme Cgi1724_2002_03_31
+  conséquence égal à arrondi de montant
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2002-03-30| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestPremierJour:
+  résultat r contenu ArrondiEuro
+
+champ d'application TestPremierJour:
+  définition r égal à résultat de ArrondiEuro avec {
+    -- date_appréciation: |2002-03-31|
+    -- montant: 182,49 €
+  }
+  assertion r.montant_arrondi = 182 €
+
+#[test]
+déclaration champ d'application TestDemiEuro:
+  résultat r contenu ArrondiEuro
+
+champ d'application TestDemiEuro:
+  définition r égal à résultat de ArrondiEuro avec {
+    -- date_appréciation: |2026-12-13|
+    -- montant: 125,50 €
+  }
+  assertion r.montant_arrondi = 126 €
+
+#[test]
+déclaration champ d'application TestSousDemiEuro:
+  résultat r contenu ArrondiEuro
+
+champ d'application TestSousDemiEuro:
+  définition r égal à résultat de ArrondiEuro avec {
+    -- date_appréciation: |2026-12-13|
+    -- montant: 125,49 €
+  }
+  assertion r.montant_arrondi = 125 €
+
+#[test]
+déclaration champ d'application TestNul:
+  résultat r contenu ArrondiEuro
+
+champ d'application TestNul:
+  définition r égal à résultat de ArrondiEuro avec {
+    -- date_appréciation: |2026-12-13|
+    -- montant: 0 €
+  }
+  assertion r.montant_arrondi = 0 €
+
+#[test]
+déclaration champ d'application TestAuDelaDe2Puissance31Centimes:
+  résultat r contenu ArrondiEuro
+
+champ d'application TestAuDelaDe2Puissance31Centimes:
+  # 2 147 483 648 centimes et 50 centimes de plus.
+  définition r égal à résultat de ArrondiEuro avec {
+    -- date_appréciation: |2026-12-13|
+    -- montant: 21 474 836,98 €
+  }
+  assertion r.montant_arrondi = 21 474 837 €
+```

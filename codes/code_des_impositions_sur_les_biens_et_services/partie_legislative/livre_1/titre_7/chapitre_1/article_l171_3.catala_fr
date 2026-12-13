@@ -1,0 +1,123 @@
+> Module Cibs_l171_3
+
+> Usage de Cgi_1724
+
+## Code des impositions sur les biens et services, article L171-3
+
+_PARTIE LÉGISLATIVE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VII : PAIEMENT DE L'IMPÔT ; Chapitre Ier : DISPOSITIONS GÉNÉRALES_
+
+**Arrondi des montants acquittés au titre du CIBS.** Le champ
+ArrondiMontantAcquitté donne le montant d'une imposition régie par le CIBS
+(les taxes annuelles sur les véhicules de tourisme, par exemple) arrondi
+comme le dit l'article 1724 du code général des impôts, auquel l'article
+renvoie : à l'euro le plus proche, 0,50 € compté pour 1, au niveau du
+décompte de chaque taxe (module Cgi_1724). Une seule rédaction, en vigueur
+depuis le 1er janvier 2022 (LEGIARTI000044604065), vérifiée le 13 décembre
+2026 dans la base LEGI de la DILA.
+
+Lectures retenues : seul le renvoi à l'article 1724 (arrondi des montants
+acquittés) est écrit ; les prélèvements de l'article 1724 bis et les
+montants minimaux de perception de l'article 1724 A ne le sont pas. Avant le
+1er janvier 2022, Kledg ne tient pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl1713_2022_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ArrondiMontantAcquitté:
+  entrée date_appréciation contenu date
+  # Décompte d'une imposition régie par le code, au centime.
+  entrée montant contenu argent
+  interne texte contenu Texte
+  résultat montant_arrondi contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cibsl1713_2022_01_01
+
+champ d'application ArrondiMontantAcquitté:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+```
+
+### Version à compter du 2022-01-01 | LEGIARTI000044604065
+
+Les règles d'arrondis des montants acquittés, du montant des prélèvements
+opérés à l'initiative de l'administration fiscale et des montants minimaux de
+perception sont déterminées respectivement par les dispositions des articles
+1724, 1724 bis et 1724 A du code général des impôts.
+
+```catala
+champ d'application ArrondiMontantAcquitté:
+  # « Les règles d'arrondis des montants acquittés [...] sont déterminées
+  # [...] par les dispositions des articles 1724 [...] du code général des
+  # impôts. »
+  définition montant_arrondi
+  sous condition texte sous forme Cibsl1713_2022_01_01
+  conséquence égal à
+    (résultat de Cgi_1724.ArrondiEuro avec {
+      -- date_appréciation: date_appréciation
+      -- montant: montant }).montant_arrondi
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestPremierJour:
+  résultat r contenu ArrondiMontantAcquitté
+
+champ d'application TestPremierJour:
+  définition r égal à résultat de ArrondiMontantAcquitté avec {
+    -- date_appréciation: |2022-01-01|
+    -- montant: 183,50 €
+  }
+  assertion r.montant_arrondi = 184 €
+
+#[test]
+déclaration champ d'application TestSousDemiEuro:
+  résultat r contenu ArrondiMontantAcquitté
+
+champ d'application TestSousDemiEuro:
+  définition r égal à résultat de ArrondiMontantAcquitté avec {
+    -- date_appréciation: |2026-12-13|
+    -- montant: 125,15 €
+  }
+  assertion r.montant_arrondi = 125 €
+
+#[test]
+déclaration champ d'application TestAuDelaDe2Puissance31Centimes:
+  résultat r contenu ArrondiMontantAcquitté
+
+champ d'application TestAuDelaDe2Puissance31Centimes:
+  définition r égal à résultat de ArrondiMontantAcquitté avec {
+    -- date_appréciation: |2026-12-13|
+    -- montant: 21 474 836,49 €
+  }
+  assertion r.montant_arrondi = 21 474 836 €
+```

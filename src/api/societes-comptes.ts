@@ -33,6 +33,7 @@ import * as L23222 from '../generated/Ccom_l232_22.js'
 import * as L23223 from '../generated/Ccom_l232_23.js'
 import * as L23225 from '../generated/Ccom_l232_25.js'
 import * as L2331 from '../generated/Ccom_l233_1.js'
+import * as L2332 from '../generated/Ccom_l233_2.js'
 import * as L2336 from '../generated/Ccom_l233_6.js'
 import * as L23316 from '../generated/Ccom_l233_16.js'
 import * as L44111 from '../generated/Ccom_l441_11.js'
@@ -779,6 +780,37 @@ export function isSubsidiary(input: { asOf: string; capitalBasisPoints: number }
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
   const r = L2331.filiale({ dateAppreciationIn: asOf, fractionDuCapitalIn: share(input.capitalBasisPoints, 'capitalBasisPoints') })
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: SUBSIDIARY_SOURCES[texte.tag], subsidiary: r.filiale }
+}
+
+// Participation (Code de commerce art. L233-2), with the subsidiary of L233-1
+
+export type ParticipationKind = 'subsidiary' | 'participation' | 'none'
+
+const PARTICIPATION_SOURCES: Versions<L2332.Texte> = {
+  Ccoml2332_2016_01_01: [art('Code de commerce, art. L233-2', 'LEGIARTI000030927192')],
+}
+
+/**
+ * What a holding of `capitalBasisPoints` of another company's capital is,
+ * for sections 2 and 4 of the chapter (and the 2033-G / 2059-G lists):
+ * more than half, a subsidiary (L233-1); from 10 % to 50 %, both included,
+ * a participation (L233-2); below 10 %, neither.
+ */
+export function participationKind(input: { asOf: string; capitalBasisPoints: number }): Dated<{ kind: ParticipationKind }> {
+  const asOf = day(input.asOf)
+  const fraction = share(input.capitalBasisPoints, 'capitalBasisPoints')
+  const t1 = L2331.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const t2 = L2332.texteApplicable({ dateAppreciationIn: asOf }).texte
+  if (t1.tag === 'AucunTexte' || t2.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const subsidiary = L2331.filiale({ dateAppreciationIn: asOf, fractionDuCapitalIn: fraction }).filiale
+  const participation = L2332.participation({ dateAppreciationIn: asOf, fractionDuCapitalIn: fraction }).participation
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: `${t1.tag}+${t2.tag}`,
+    sources: [...SUBSIDIARY_SOURCES[t1.tag], ...PARTICIPATION_SOURCES[t2.tag]],
+    kind: subsidiary ? 'subsidiary' : participation ? 'participation' : 'none',
+  }
 }
 
 // Stakes taken during the year, to mention in the report (Code de commerce art. L233-6, al. 1)

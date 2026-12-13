@@ -1,0 +1,140 @@
+> Module Ccom_l233_2
+
+## Code de commerce, article L233-2
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre III : Des filiales, des participations et des sociétés contrôlées ; Section 1 : Définitions_
+
+**Participation : entre 10 et 50 % du capital.** Le champ Participation dit
+si une société a une participation dans une autre : elle possède une
+fraction de son capital comprise entre 10 et 50 %. Une seule rédaction tenue,
+en vigueur depuis le 1er janvier 2016 (LEGIARTI000030927192), vérifiée le
+13 décembre 2026 dans la base LEGI de la DILA. La qualification vaut pour
+les sections 2 et 4 du chapitre ; au-delà de la moitié, la société détenue
+est une filiale (article L. 233-1, module Ccom_l233_1).
+
+Lectures retenues : la fraction du capital possédée est une entrée, entre 0
+et 1 ; « comprise entre 10 et 50 % » inclut les deux bornes : exactement
+10 % et exactement la moitié sont une participation (la moitié n'est pas
+« plus de la moitié » de l'article L. 233-1, les deux articles ne se
+recouvrent donc pas). Rien n'est laissé à l'appréciation ; la détention
+indirecte relève de l'article L. 233-4, hors de ce champ.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml2332_2016_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Participation:
+  entrée date_appréciation contenu date
+  # Fraction du capital de l'autre société possédée par la première, de 0 à 1.
+  entrée fraction_du_capital contenu décimal
+  interne texte contenu Texte
+  résultat participation contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à Ccoml2332_2016_01_01
+```
+
+### Version à compter du 2016-01-01 | LEGIARTI000030927192
+
+Lorsqu'une société possède dans une autre société une fraction du capital
+comprise entre 10 et 50 %, la première est considérée, pour l'application des
+sections 2 et 4 du présent chapitre, comme ayant une participation dans la
+seconde.
+
+```catala
+champ d'application Participation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « une fraction du capital comprise entre 10 et 50 % »
+  définition participation sous condition texte sous forme Ccoml2332_2016_01_01
+  conséquence égal à
+    fraction_du_capital >= 10 % et fraction_du_capital <= 50 %
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2015-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestPremierJour:
+  résultat r contenu Participation
+
+champ d'application TestPremierJour:
+  définition r égal à résultat de Participation avec {
+    -- date_appréciation: |2016-01-01|
+    -- fraction_du_capital: 25 %
+  }
+  assertion r.participation
+
+#[test]
+déclaration champ d'application TestDixPourCent:
+  résultat r contenu Participation
+
+champ d'application TestDixPourCent:
+  # Exactement 10 % : une participation.
+  définition r égal à résultat de Participation avec {
+    -- date_appréciation: |2026-12-31|
+    -- fraction_du_capital: 10 %
+  }
+  assertion r.participation
+
+#[test]
+déclaration champ d'application TestSousDixPourCent:
+  résultat r contenu Participation
+
+champ d'application TestSousDixPourCent:
+  définition r égal à résultat de Participation avec {
+    -- date_appréciation: |2026-12-31|
+    -- fraction_du_capital: 9,99 %
+  }
+  assertion non r.participation
+
+#[test]
+déclaration champ d'application TestMoitié:
+  résultat r contenu Participation
+
+champ d'application TestMoitié:
+  # Exactement la moitié : une participation, pas une filiale (L. 233-1).
+  définition r égal à résultat de Participation avec {
+    -- date_appréciation: |2026-12-31|
+    -- fraction_du_capital: 50 %
+  }
+  assertion r.participation
+
+#[test]
+déclaration champ d'application TestPlusDeLaMoitié:
+  résultat r contenu Participation
+
+champ d'application TestPlusDeLaMoitié:
+  définition r égal à résultat de Participation avec {
+    -- date_appréciation: |2026-12-31|
+    -- fraction_du_capital: 50,01 %
+  }
+  assertion non r.participation
+```
