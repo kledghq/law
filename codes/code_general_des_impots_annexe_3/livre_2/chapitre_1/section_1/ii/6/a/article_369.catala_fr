@@ -69,6 +69,11 @@ déclaration champ d'application DéclarationAnnuelle:
   interne quinze_janvier contenu date
   interne délai contenu date
   résultat date_limite contenu date
+  # Les délais du 4 : jours après une cession ou une cessation (b), mois
+  # après le décès (c) ; et le jour de janvier du 3.
+  résultat jours_après_la_cession contenu entier
+  résultat mois_après_le_décès contenu entier
+  résultat jour_de_janvier contenu entier
 
 # Doctrine : BOI-TPS-TS-40, § 50 (remarque) et § 280.
 déclaration champ d'application ToléranceDéclarationAnnuelle:
@@ -205,16 +210,20 @@ champ d'application DateLimiteVersement:
 champ d'application DéclarationAnnuelle:
   # 3 : au plus tard le 15 janvier de l'année qui suit celle au titre de
   # laquelle la taxe est due.
+  définition jour_de_janvier égal à 15
   définition quinze_janvier égal à
-    Date.depuis_année_mois_jour de (année_taxe + 1), 1, 15
+    Date.depuis_année_mois_jour de (année_taxe + 1), 1, jour_de_janvier
+  # 4, b : dans les soixante jours.
+  définition jours_après_la_cession égal à 60
+  # 4, c : dans les six mois du décès.
+  définition mois_après_le_décès égal à 6
   définition délai égal à
     selon événement sous forme
     -- Aucun: quinze_janvier
-    # 4, b : dans les soixante jours.
-    -- CessionOuCessation contenu jour_événement: jour_événement + 60 jour
-    # 4, c : dans les six mois du décès.
+    -- CessionOuCessation contenu jour_événement:
+      jour_événement + (jours_après_la_cession * 1 jour)
     -- Décès contenu jour_décès:
-      Date.ajout_arrondi_inférieur de jour_décès, 6 mois
+      Date.ajout_arrondi_inférieur de jour_décès, (mois_après_le_décès * 1 mois)
   # 4, b et c : « et au plus tard le 15 janvier de l'année suivante ».
   définition date_limite égal à
     si délai < quinze_janvier alors délai sinon quinze_janvier
@@ -367,6 +376,9 @@ champ d'application TestDates:
   assertion mois_.date_limite = |2026-03-15|
   assertion trimestre.date_limite = |2026-10-15|
   assertion annuelle.date_limite = |2027-01-15|
+  assertion annuelle.jours_après_la_cession = 60
+  assertion annuelle.mois_après_le_décès = 6
+  assertion annuelle.jour_de_janvier = 15
   assertion cessation.date_limite = |2026-08-29|
   assertion cessation_tardive.date_limite = |2027-01-15|
   assertion décès.date_limite = |2026-09-10|

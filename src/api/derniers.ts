@@ -113,7 +113,14 @@ export interface PayrollTaxEvent {
  * year, or the sixty days or six months when they end before; null when
  * `asOf` is before that publication.
  */
-export function payrollTaxAnnualReturnDueDate(input: { asOf: string; year: number; event?: PayrollTaxEvent }): Dated<{ dueDate: string; admittedDueDate: string | null }> {
+export function payrollTaxAnnualReturnDueDate(input: { asOf: string; year: number; event?: PayrollTaxEvent }): Dated<{
+  dueDate: string
+  admittedDueDate: string | null
+  /** The delays of 369, 3 and 4 as values: the day of January of the next year (15), days after a transfer or an end of business (60), months after a death (6). */
+  januaryDay: number
+  daysAfterTransfer: number
+  monthsAfterDeath: number
+}> {
   const version = payrollTaxVersion(input.asOf)
   if (!version) return { applicable: false, asOf: input.asOf }
   if (!Number.isInteger(input.year) || input.year < 1 || input.year > 9998) throw new RangeError(`year must be a calendar year, got ${input.year}`)
@@ -128,7 +135,7 @@ export function payrollTaxAnnualReturnDueDate(input: { asOf: string; year: numbe
   const t = PayrollTax.toleranceDeclarationAnnuelle({ dateAppreciationIn: day(input.asOf), anneeTaxeIn: BigInt(input.year), evenementIn: event })
   const sources = [PAYROLL_TAX_SOURCE(input.event ? '3 et 4' : '3')]
   if (t.applicable) sources.push(PAYROLL_TAX_TOLERANCE_SOURCE)
-  return { applicable: true, asOf: input.asOf, version, sources, dueDate: iso(r.dateLimite), admittedDueDate: t.applicable ? iso(t.dateAdmise) : null }
+  return { applicable: true, asOf: input.asOf, version, sources, dueDate: iso(r.dateLimite), admittedDueDate: t.applicable ? iso(t.dateAdmise) : null, januaryDay: Number(r.jourDeJanvier), daysAfterTransfer: Number(r.joursApresLaCession), monthsAfterDeath: Number(r.moisApresLeDeces) }
 }
 
 /**

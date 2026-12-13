@@ -65,6 +65,12 @@ describe('taxe sur les salaires (CGI ann. III art. 369)', () => {
     expect(due(2026, { kind: 'death', date: '2026-07-15' })).toBe('2027-01-15')
     expect(() => due(2026, { kind: 'death', date: '2025-07-15' })).toThrow(RangeError)
   })
+  it('gives the delays of 369, 3 and 4 as values (15 January, 60 days, 6 months)', () => {
+    const on = (asOf: string) => payrollTaxAnnualReturnDueDate({ asOf, year: Number(asOf.slice(0, 4)) })
+    expect(applied(on('2026-12-13'))).toMatchObject({ januaryDay: 15, daysAfterTransfer: 60, monthsAfterDeath: 6 })
+    expect(applied(on('2013-01-01'))).toMatchObject({ januaryDay: 15, daysAfterTransfer: 60, monthsAfterDeath: 6 })
+    expect(on('2012-12-31').applicable).toBe(false)
+  })
   it('adds the 31 January the administration admits (BOI-TPS-TS-40, publication of 2020-06-24)', () => {
     const r = applied(payrollTaxAnnualReturnDueDate({ asOf: '2026-12-31', year: 2026 }))
     expect(r).toMatchObject({ dueDate: '2027-01-15', admittedDueDate: '2027-01-31' })
