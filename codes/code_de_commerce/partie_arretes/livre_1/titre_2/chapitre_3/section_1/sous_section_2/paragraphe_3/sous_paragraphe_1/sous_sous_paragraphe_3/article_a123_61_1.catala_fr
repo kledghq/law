@@ -1,0 +1,202 @@
+> Module Ccom_a123_61_1
+
+## Code de commerce, article A123-61-1
+
+_Partie Arrêtés ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants ; Section 1 : Du registre du commerce et des sociétés ; Sous-section 2 : De la tenue du registre et des effets attachés à l'immatriculation ; Paragraphe 3 : Des dépôts en annexe au registre ; Sous-paragraphe 1 : Des dépôts incombant aux personnes morales dont le siège est sur le territoire français ; Sous-sous-paragraphe 3 : Du dépôt des documents comptables_
+
+**What this article computes.** Le champ ModèleDeDéclaration donne, pour
+la catégorie d'entreprise qui use de l'article L232-25, le modèle type de
+déclaration à joindre au dépôt des comptes (article R123-111-1) et ce que
+le représentant légal y atteste, lu dans les annexes du livre Ier (partie
+Arrêtés) : annexe 1-5 (micro-entreprise : comptes annuels non publiés ;
+définition de l'article L123-16-1, hors L123-16-2, activité autre que la
+gestion de titres de participations et de valeurs mobilières), annexe 1-5-1
+(petite entreprise, depuis le 2016-06-11 : compte de résultat non publié ;
+définition de l'article L123-16, hors L123-16-2, hors groupe de l'article
+L233-16), annexe 1-5-2 (moyenne entreprise, depuis le 2019-11-23 : bilan et
+annexe publiés selon une présentation simplifiée ; mêmes attestations). Les
+renseignements du déclarant (dénomination, numéro RCS, représentant légal,
+date de clôture) sont à remplir. Avant le 2014-10-18 : AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoma123611_2014_10_18
+  -- Ccoma123611_2016_06_11
+  -- Ccoma123611_2019_11_23
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération CatégorieDEntreprise:
+  -- MicroEntreprise
+  -- PetiteEntreprise
+  -- MoyenneEntreprise
+
+déclaration énumération Modèle:
+  -- AucunModèle
+  -- Annexe1_5
+  -- Annexe1_5_1
+  -- Annexe1_5_2
+
+déclaration champ d'application ModèleDeDéclaration:
+  entrée date_appréciation contenu date
+  entrée catégorie contenu CatégorieDEntreprise
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat modèle contenu Modèle
+  # Objet : comptes annuels non publiés (1-5), compte de résultat non
+  # publié (1-5-1), bilan et annexe en présentation simplifiée (1-5-2).
+  résultat comptes_annuels_non_publiés contenu booléen
+  résultat compte_de_résultat_non_publié contenu booléen
+  résultat bilan_et_annexe_simplifiés contenu booléen
+  # Attestations sur l'honneur du représentant légal.
+  résultat atteste_hors_article_l123_16_2 contenu booléen
+  résultat atteste_hors_groupe_l233_16 contenu booléen
+  résultat atteste_activité_autre_que_gestion_de_titres contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2014-10-18|
+  conséquence égal à Ccoma123611_2014_10_18
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2016-06-11|
+  conséquence égal à Ccoma123611_2016_06_11
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2019-11-23|
+  conséquence égal à Ccoma123611_2019_11_23
+```
+
+### Version du 2014-10-18 au 2016-06-11 | LEGIARTI000029601594
+
+Un modèle type de déclaration de confidentialité des comptes annuels prévue à
+l'article R. 123-111-1 figure à l'annexe 1-5 au présent livre.
+
+```catala
+champ d'application ModèleDeDéclaration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (modèle sous forme AucunModèle)
+  définition modèle sous condition texte sous forme AucunTexte
+  conséquence égal à AucunModèle
+  définition comptes_annuels_non_publiés égal à modèle sous forme Annexe1_5
+  définition compte_de_résultat_non_publié égal à modèle sous forme Annexe1_5_1
+  définition bilan_et_annexe_simplifiés égal à modèle sous forme Annexe1_5_2
+  définition atteste_hors_article_l123_16_2 égal à applicable
+  définition atteste_hors_groupe_l233_16 égal à
+    modèle sous forme Annexe1_5_1 ou modèle sous forme Annexe1_5_2
+  définition atteste_activité_autre_que_gestion_de_titres égal à
+    modèle sous forme Annexe1_5
+```
+
+```catala
+champ d'application ModèleDeDéclaration:
+  définition modèle sous condition texte sous forme Ccoma123611_2014_10_18
+  conséquence égal à
+    selon catégorie sous forme
+    -- MicroEntreprise: Annexe1_5
+    -- PetiteEntreprise: AucunModèle
+    -- MoyenneEntreprise: AucunModèle
+```
+
+### Version du 2016-06-11 au 2019-11-23 | LEGIARTI000032674707
+
+Un modèle type de déclaration de confidentialité des comptes annuels prévue au
+premier alinéa de l'article R. 123-111-1 figure à l'annexe 1-5 au présent
+livre.
+
+Un modèle type de déclaration de confidentialité des comptes annuels prévue au
+deuxième alinéa de l'article R. 123-111-1 figure à l'annexe 1-5-1.
+
+```catala
+champ d'application ModèleDeDéclaration:
+  définition modèle sous condition texte sous forme Ccoma123611_2016_06_11
+  conséquence égal à
+    selon catégorie sous forme
+    -- MicroEntreprise: Annexe1_5
+    -- PetiteEntreprise: Annexe1_5_1
+    -- MoyenneEntreprise: AucunModèle
+```
+
+### Version à compter du 2019-11-23 | LEGIARTI000039411680
+
+Un modèle type de déclaration de confidentialité des comptes annuels prévue au
+premier alinéa de l'article R. 123-111-1 figure à l'annexe 1-5 au présent
+livre.
+
+Un modèle type de déclaration de confidentialité des comptes annuels prévue au
+deuxième alinéa de l'article R. 123-111-1 figure à l'annexe 1-5-1.
+
+Un modèle type de déclaration de publication simplifiée des comptes annuels
+prévue au troisième alinéa de l'article R. 123-111-1 figure à l'annexe 1-5-2.
+
+```catala
+champ d'application ModèleDeDéclaration:
+  définition modèle sous condition texte sous forme Ccoma123611_2019_11_23
+  conséquence égal à
+    selon catégorie sous forme
+    -- MicroEntreprise: Annexe1_5
+    -- PetiteEntreprise: Annexe1_5_1
+    -- MoyenneEntreprise: Annexe1_5_2
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-10-17| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestModèle:
+  résultat premier_jour contenu ModèleDeDéclaration
+  résultat veille contenu ModèleDeDéclaration
+  résultat petite_2015 contenu ModèleDeDéclaration
+  résultat petite contenu ModèleDeDéclaration
+  résultat moyenne_veille contenu ModèleDeDéclaration
+  résultat moyenne contenu ModèleDeDéclaration
+
+champ d'application TestModèle:
+  définition premier_jour égal à résultat de ModèleDeDéclaration avec {
+    -- date_appréciation: |2014-10-18| -- catégorie: MicroEntreprise }
+  définition veille égal à résultat de ModèleDeDéclaration avec {
+    -- date_appréciation: |2014-10-17| -- catégorie: MicroEntreprise }
+  définition petite_2015 égal à résultat de ModèleDeDéclaration avec {
+    -- date_appréciation: |2015-06-30| -- catégorie: PetiteEntreprise }
+  définition petite égal à résultat de ModèleDeDéclaration avec {
+    -- date_appréciation: |2026-12-13| -- catégorie: PetiteEntreprise }
+  définition moyenne_veille égal à résultat de ModèleDeDéclaration avec {
+    -- date_appréciation: |2019-11-22| -- catégorie: MoyenneEntreprise }
+  définition moyenne égal à résultat de ModèleDeDéclaration avec {
+    -- date_appréciation: |2019-11-23| -- catégorie: MoyenneEntreprise }
+  assertion premier_jour.modèle = Annexe1_5
+  assertion premier_jour.atteste_activité_autre_que_gestion_de_titres
+  assertion non premier_jour.atteste_hors_groupe_l233_16
+  assertion non veille.applicable
+  assertion non petite_2015.applicable
+  assertion petite.compte_de_résultat_non_publié et petite.atteste_hors_groupe_l233_16
+  assertion non moyenne_veille.applicable
+  assertion moyenne.bilan_et_annexe_simplifiés et moyenne.atteste_hors_article_l123_16_2
+```
