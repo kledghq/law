@@ -406,6 +406,29 @@ export function depreciationAllowanceAccounts(input: { element: AllowanceElement
   return { debit: ref(r.compteDebite), debitSubdivision: optionalRef(r.subdivisionDebitee), credit: optionalRef(r.compteCredite), sources: [pcg('1221-68', 178), pcg('1212-28', 161), LIST] }
 }
 
+export type AllowanceItem = 'risks' | 'charges' | 'fixedAssets' | 'inventories' | 'thirdPartyAccounts' | 'financialAccounts'
+
+const ITEMS: Record<AllowanceItem, Pcg122168.ObjetDeLaDotation> = {
+  risks: Pcg122168.ObjetDeLaDotation.ProvisionPourRisques(null),
+  charges: Pcg122168.ObjetDeLaDotation.ProvisionPourCharges(null),
+  fixedAssets: Pcg122168.ObjetDeLaDotation.DepreciationDesImmobilisations(null),
+  inventories: Pcg122168.ObjetDeLaDotation.DepreciationDesStocks(null),
+  thirdPartyAccounts: Pcg122168.ObjetDeLaDotation.DepreciationDesComptesDeTiers(null),
+  financialAccounts: Pcg122168.ObjetDeLaDotation.DepreciationDesComptesFinanciers(null),
+}
+
+/**
+ * The account a subdivision of which is credited with an impairment or a
+ * provision, by the item (PCG art. 1221-68, read with the accounts of the
+ * list that bear its name): 151 risks, 152 charges, 29 fixed assets, 39
+ * inventories, 49 third-party accounts, 59 financial accounts. The
+ * subdivision is the entity's choice.
+ */
+export function allowanceCreditAccount(item: AllowanceItem): { account: AccountRef; sources: LawSource[] } {
+  const r = Pcg122168.compteCredite({ objetIn: ITEMS[item] })
+  return { account: ref(r.compte), sources: [pcg('1221-68', 178), LIST] }
+}
+
 export interface ReversalAccounts {
   /** Credited with the reversal: 781, 786, 787, or 7872 for derogatory depreciation reintegrated. */
   credit: AccountRef
