@@ -6,6 +6,17 @@ import * as Cgi293B from '../generated/Cgi_293_b.js'
 import * as CibsL2333 from '../generated/Cibs_l233_3.js'
 import * as Ca3 from '../generated/Cgi_287.js'
 import * as Coef from '../generated/Cgian2_206.js'
+import * as Terr294 from '../generated/Cgi_294.js'
+import * as TerrL2117 from '../generated/Cibs_l211_7.js'
+import * as Ex261 from '../generated/Cgi_261.js'
+import * as Ex261C from '../generated/Cgi_261_c.js'
+import * as Ex261D from '../generated/Cgi_261_d.js'
+import * as ExL21393 from '../generated/Cibs_l213_93.js'
+import * as ExL213121 from '../generated/Cibs_l213_121.js'
+import * as ExL213129 from '../generated/Cibs_l213_129.js'
+import * as ExL213137 from '../generated/Cibs_l213_137.js'
+import * as ExL213140 from '../generated/Cibs_l213_140.js'
+import * as ExL23128 from '../generated/Cibs_l231_28.js'
 import * as Ded from '../generated/Cgian2_205.js'
 import * as FuelCgi from '../generated/Cgi_298.js'
 import * as Prorata from '../generated/Cgi_293_d.js'
@@ -284,6 +295,74 @@ export function deductionCoefficient(input: DeductionCoefficientInput): Dated<De
   }
 }
 
+// Exclusions from the right of deduction (CGI ann. II art. 206, IV, 2)
+
+export type VehicleException = 'resale_new' | 'rented_out' | 'staff_shuttle_over_8_seats' | 'driving_school' | 'ski_area_off_road' | 'public_passenger_transport' | 'horse_transport'
+
+/** What the expense is, as art. 206, IV, 2 sorts it. */
+export type ExcludedExpense =
+  | { kind: 'other' }
+  /** 1°: share of use foreign to the business, 0 to 1. */
+  | { kind: 'private_use'; share: number }
+  /** 2°: free lodging of directors or staff; caretakers, security and surveillance staff excepted. */
+  | { kind: 'free_lodging'; caretaker?: boolean }
+  /** 3°: good given away or for a price far below its value; very low value gifts excepted (ann. IV art. 28-00 A). */
+  | { kind: 'gift'; veryLowValue?: boolean }
+  /** 4°: advertising prohibited by the code de la santé publique. */
+  | { kind: 'prohibited_advertising' }
+  /** 5°: passenger transport (train, plane, taxi, VTC...); transport for a public transport company or by a permanent staff shuttle contract excepted. */
+  | { kind: 'passenger_transport'; publicOperatorOrStaffShuttle?: boolean }
+  /** 6°: vehicle designed to carry persons or mixed use. */
+  | { kind: 'passenger_vehicle'; exception?: VehicleException }
+  /** 7°: parts and accessories of such a vehicle. */
+  | { kind: 'passenger_vehicle_part'; exception?: VehicleException }
+  /** 8°: jet fuel and petroleum products of art. 298, 4, 1°, d and e; the cases of 1° bis excepted. */
+  | { kind: 'jet_fuel_or_petroleum'; article298Case1Bis?: boolean }
+  /** 9°: goods and services counted for art. 266, 1, e or 297 A. */
+  | { kind: 'article_266_or_297a' }
+
+const VEHICLE_EXCEPTIONS: Record<VehicleException, Coef.ExceptionVehicule> = {
+  resale_new: Coef.ExceptionVehicule.DestineALaReventeALEtatNeuf(null),
+  rented_out: Coef.ExceptionVehicule.DonneEnLocation(null),
+  staff_shuttle_over_8_seats: Coef.ExceptionVehicule.PlusDeHuitPlacesRamassageDuPersonnel(null),
+  driving_school: Coef.ExceptionVehicule.EnseignementDeLaConduite(null),
+  ski_area_off_road: Coef.ExceptionVehicule.ToutTerrainRemonteesMecaniques(null),
+  public_passenger_transport: Coef.ExceptionVehicule.TransportPublicDeVoyageurs(null),
+  horse_transport: Coef.ExceptionVehicule.TransportDesEquides(null),
+}
+const vehicleException = (e?: VehicleException): Coef.ExceptionVehicule => (e ? VEHICLE_EXCEPTIONS[e] : Coef.ExceptionVehicule.AucuneException(null))
+
+function expenseOf(e: ExcludedExpense): Coef.Depense {
+  switch (e.kind) {
+    case 'other': return Coef.Depense.AutreDepense(null)
+    case 'private_use': return Coef.Depense.UsageEtrangerALEntreprise(share(e.share, 'expense.share'))
+    case 'free_lodging': return Coef.Depense.LogementGratuitDirigeantsOuPersonnel(e.caretaker ?? false)
+    case 'gift': return Coef.Depense.BienCedeSansRemuneration(e.veryLowValue ?? false)
+    case 'prohibited_advertising': return Coef.Depense.PubliciteProhibee(null)
+    case 'passenger_transport': return Coef.Depense.TransportDePersonnes(e.publicOperatorOrStaffShuttle ?? false)
+    case 'passenger_vehicle': return Coef.Depense.VehiculeTransportDePersonnes(vehicleException(e.exception))
+    case 'passenger_vehicle_part': return Coef.Depense.ElementDeVehicule(vehicleException(e.exception))
+    case 'jet_fuel_or_petroleum': return Coef.Depense.CarbureacteurOuProduitPetrolier(e.article298Case1Bis ?? false)
+    case 'article_266_or_297a': return Coef.Depense.BienOuServiceArticle266Ou297A(null)
+  }
+}
+
+/**
+ * Whether an expense is excluded from the right of deduction (CGI ann. II art.
+ * 206, IV, 2): the case (1 to 10, 0 for none) and the coefficient d'admission
+ * (0 when excluded, else 1). `relatedService`: the expense is a service (rental,
+ * upkeep...) for the good described, excluded under 10° when the good is under
+ * 1° to 8°. Fuels with a partial deduction are in fuelVatDeduction.
+ */
+export function vatDeductionExclusion(input: { asOf: string; expense: ExcludedExpense; relatedService?: boolean }): Dated<{ excluded: boolean; exclusionCase: number; admissionPercent: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Coef.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Coef.admissionNulle({ dateAppreciationIn: asOf, depenseIn: expenseOf(input.expense), serviceAfferentIn: input.relatedService ?? false })
+  const exclusionCase = Number(r.cas)
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: COEFFICIENT_SOURCES[texte.tag], excluded: exclusionCase > 0, exclusionCase, admissionPercent: percent(r.coefficientAdmission) }
+}
+
 /** VAT deductible on a good or service: the VAT borne times its coefficient de déduction in whole percents, rounded to the cent (CGI ann. II art. 205). */
 export function deductibleVat(input: { asOf: string; vatCents: number; deductionPercent: number }): Dated<{ deductibleCents: number }> {
   const asOf = day(input.asOf)
@@ -537,4 +616,199 @@ export function vatFilingDay(input: { asOf: string; place: VatFilingPlace; legal
   const sources = [art('CIBS, art. A161-29', texte.tag === 'Cibsa16129_2025_01_01' ? 'LEGIARTI000049803720' : 'LEGIARTI000051359495')]
   if (on24) sources.push(art('CIBS, art. A161-30', 'LEGIARTI000049803722'))
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources, day: Number(r.jourLimite) }
+}
+
+// Exempt operations (CGI art. 261, 4, 4° a and 11°, 261 C, 261 D, 2° until 2026; CIBS art. L213-93, L213-121, L213-129, L213-137, L213-140, L231-28 from 2027)
+
+/** An operation that may be exempt from VAT, with the facts the exemption turns on. */
+export type VatExemptOperation =
+  /** Granting (or negotiating) a credit. */
+  | { kind: 'credit' }
+  /** Managing a credit or its guarantees; exempt when done by the lender. */
+  | { kind: 'credit_management'; byLender: boolean }
+  /** Deposits, current accounts, payments, transfers, debts, cheques (bank fees); debt collection is taxed. */
+  | { kind: 'money_transfer'; debtCollection?: boolean }
+  /** Insurance or reinsurance. */
+  | { kind: 'insurance' }
+  /** Insurance brokerage and intermediation. */
+  | { kind: 'insurance_intermediation' }
+  /** Continuing vocational training, by a public body or a certified (recognised) private body. */
+  | { kind: 'vocational_training'; publicBody?: boolean; certifiedPrivateBody?: boolean }
+  /** Postal service of the universal service, supplied by the universal service provider (La Poste). */
+  | { kind: 'universal_postal_service'; byUniversalProvider: boolean }
+  /** Rental of bare land or of unfurnished premises. */
+  | { kind: 'bare_rental'; land?: boolean; parking?: boolean; lessorContinuesBusinessOrSharesProfits?: boolean; closelyAssociatedActivity?: boolean; agricultural?: boolean }
+
+export interface VatExemption {
+  exempt: boolean
+  /** The provision, e.g. 'article 261 C, 1°, c du CGI' or 'article L. 213-140 du CIBS'. */
+  provision: string
+  /** Mention for the invoice (CGI ann. II art. 242 nonies A, I, 12°): the exemption and its provision. */
+  invoiceMention: string
+  /** Bare premises (not land, from 2027): the lessor may opt for VAT (CGI art. 260, 2°; CIBS art. L231-27). */
+  optionPossible: boolean
+}
+
+const exemptionOf = (exempt: boolean, provision: string, optionPossible = false): VatExemption => ({ exempt, provision, invoiceMention: `Exonération de TVA, ${provision}`, optionPossible })
+
+/**
+ * Whether an operation is exempt from VAT and under which provision, with
+ * the mention the invoice carries. Until 31 December 2026 the CGI (art. 261,
+ * 4, 4° a and 11°; 261 C, 1° and 2°; 261 D, 2°), from 1 January 2027 the CIBS
+ * (art. L213-93, L213-121, L213-129, L213-137, L213-140, L231-28).
+ */
+export function vatExemption(input: { asOf: string; operation: VatExemptOperation }): Dated<VatExemption> {
+  const asOf = day(input.asOf)
+  const op = input.operation
+  const done = (version: string, sources: LawSource[], r: VatExemption): Dated<VatExemption> => ({ applicable: true, asOf: input.asOf, version, sources, ...r })
+  const cibs = (label: string, id: string): LawSource[] => [art(`CIBS, art. ${label}`, id)]
+  switch (op.kind) {
+    case 'credit':
+    case 'credit_management': {
+      const t = ExL213137.texteApplicable({ dateAppreciationIn: asOf }).texte
+      if (t.tag !== 'AucunTexte') {
+        const r = ExL213137.exoneration({ dateAppreciationIn: asOf, octroiDUnCreditIn: op.kind === 'credit', gestionDUnCreditIn: op.kind === 'credit_management', parLePreteurIn: op.kind === 'credit_management' && op.byLender })
+        return done(t.tag, cibs('L213-137', 'LEGIARTI000054526054'), exemptionOf(r.exoneree, `article L. 213-137, ${op.kind === 'credit' ? '1°' : '2°'} du CIBS`))
+      }
+      const c = Ex261C.texteApplicable({ dateAppreciationIn: asOf }).texte
+      if (c.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+      const credit = op.kind === 'credit' || op.byLender
+      const r = Ex261C.exoneration({ dateAppreciationIn: asOf, operationIn: credit ? Ex261C.OperationExonerable.Credit(null) : Ex261C.OperationExonerable.AutreOperation(null) })
+      return done(c.tag, [art('CGI, art. 261 C', 'LEGIARTI000041467574')], exemptionOf(r.exoneree, 'article 261 C, 1°, a du CGI'))
+    }
+    case 'money_transfer': {
+      const collection = op.debtCollection ?? false
+      const t = ExL213140.texteApplicable({ dateAppreciationIn: asOf }).texte
+      if (t.tag !== 'AucunTexte') {
+        const r = ExL213140.exoneration({ dateAppreciationIn: asOf, transfertDArgentIn: true, recouvrementDeCreancesIn: collection })
+        return done(t.tag, cibs('L213-140', 'LEGIARTI000054526046'), exemptionOf(r.exoneree, 'article L. 213-140 du CIBS'))
+      }
+      const c = Ex261C.texteApplicable({ dateAppreciationIn: asOf }).texte
+      if (c.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+      const r = Ex261C.exoneration({ dateAppreciationIn: asOf, operationIn: Ex261C.OperationExonerable.DepotsEtPaiements(collection) })
+      return done(c.tag, [art('CGI, art. 261 C', 'LEGIARTI000041467574')], exemptionOf(r.exoneree, 'article 261 C, 1°, c du CGI'))
+    }
+    case 'insurance':
+    case 'insurance_intermediation': {
+      const t = ExL213129.texteApplicable({ dateAppreciationIn: asOf }).texte
+      if (t.tag !== 'AucunTexte') {
+        const r = ExL213129.exoneration({ dateAppreciationIn: asOf, assuranceOuReassuranceIn: op.kind === 'insurance', intermediationEnAssuranceIn: op.kind === 'insurance_intermediation', serviceAfferentDeLIntermediaireIn: false, releveDeLArticleL213_25In: false })
+        return done(t.tag, cibs('L213-129', 'LEGIARTI000054526076'), exemptionOf(r.exoneree, `article L. 213-129, ${op.kind === 'insurance' ? '1°' : '2°'} du CIBS`))
+      }
+      const c = Ex261C.texteApplicable({ dateAppreciationIn: asOf }).texte
+      if (c.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+      const r = Ex261C.exoneration({ dateAppreciationIn: asOf, operationIn: Ex261C.OperationExonerable.Assurance(null) })
+      return done(c.tag, [art('CGI, art. 261 C', 'LEGIARTI000041467574')], exemptionOf(r.exoneree, 'article 261 C, 2° du CGI'))
+    }
+    case 'vocational_training':
+    case 'universal_postal_service': {
+      if (op.kind === 'vocational_training') {
+        const t = ExL21393.texteApplicable({ dateAppreciationIn: asOf }).texte
+        if (t.tag !== 'AucunTexte') {
+          const r = ExL21393.exoneration({ dateAppreciationIn: asOf, formationProfessionnelleContinueIn: true, organismePublicIn: op.publicBody ?? false, organismePriveReconnuIn: op.certifiedPrivateBody ?? false })
+          return done(t.tag, cibs('L213-93', 'LEGIARTI000054526207'), exemptionOf(r.exoneree, 'article L. 213-93 du CIBS'))
+        }
+      } else {
+        const t = ExL213121.texteApplicable({ dateAppreciationIn: asOf }).texte
+        if (t.tag !== 'AucunTexte') {
+          const r = ExL213121.exoneration({ dateAppreciationIn: asOf, serviceUniverselPostalIn: true, fourniParLePrestataireIn: op.byUniversalProvider })
+          return done(t.tag, cibs('L213-121', 'LEGIARTI000054526107'), exemptionOf(r.exoneree, 'article L. 213-121 du CIBS'))
+        }
+      }
+      const c = Ex261.texteApplicable({ dateAppreciationIn: asOf }).texte
+      if (c.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+      const training = op.kind === 'vocational_training'
+      const r = Ex261.exonerationsDuQuatre({
+        dateAppreciationIn: asOf,
+        formationProfessionnelleContinueIn: training,
+        personneMoraleDeDroitPublicIn: training && (op.publicBody ?? false),
+        titulaireDeLAttestationIn: training && (op.certifiedPrivateBody ?? false),
+        serviceUniverselPostalIn: !training,
+        prestataireDuServiceUniverselIn: !training && op.byUniversalProvider,
+      })
+      return done(c.tag, [art('CGI, art. 261', VAT_261_IDS[c.tag])], training ? exemptionOf(r.formationExoneree, 'article 261, 4, 4° a du CGI') : exemptionOf(r.servicePostalExonere, 'article 261, 4, 11° du CGI'))
+    }
+    case 'bare_rental': {
+      const t = ExL23128.texteApplicable({ dateAppreciationIn: asOf }).texte
+      if (t.tag !== 'AucunTexte') {
+        const r = ExL23128.exoneration({ dateAppreciationIn: asOf, terrainNonAmenageIn: op.land ?? false, activiteEtroitementAssocieeIn: op.closelyAssociatedActivity ?? false, usageAgricoleIn: op.agricultural ?? false })
+        return done(t.tag, cibs('L231-28', 'LEGIARTI000054524894'), exemptionOf(r.exoneree, 'article L. 231-28 du CIBS', r.optionPossible))
+      }
+      const c = Ex261D.texteApplicable({ dateAppreciationIn: asOf }).texte
+      if (c.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+      const shared = op.lessorContinuesBusinessOrSharesProfits ?? false
+      const r = Ex261D.locationNue({ dateAppreciationIn: asOf, stationnementIn: op.parking ?? false, poursuiteDExploitationIn: shared, bailleurParticipeAuxResultatsIn: shared })
+      return done(c.tag, [art('CGI, art. 261 D', c.tag === 'Cgi261d2023_12_31' ? 'LEGIARTI000048827285' : c.tag === 'Cgi261d2017_05_05' ? 'LEGIARTI000034596921' : 'LEGIARTI000021957393')], exemptionOf(r.exoneree, 'article 261 D, 2° du CGI', r.exoneree))
+    }
+  }
+}
+
+const VAT_261_IDS: Record<Exclude<Ex261.Texte['tag'], 'AucunTexte'>, string> = {
+  Cgi261_2013_07_24: 'LEGIARTI000027748201',
+  Cgi261_2015_01_01: 'LEGIARTI000030021707',
+  Cgi261_2015_06_06: 'LEGIARTI000030701250',
+  Cgi261_2016_06_13: 'LEGIARTI000032701514',
+  Cgi261_2017_01_29: 'LEGIARTI000033971428',
+  Cgi261_2017_05_05: 'LEGIARTI000034596929',
+  Cgi261_2018_01_01: 'LEGIARTI000036426360',
+  Cgi261_2018_04_15: 'LEGIARTI000036802210',
+  Cgi261_2018_06_23: 'LEGIARTI000037100354',
+  Cgi261_2018_12_31: 'LEGIARTI000037988914',
+  Cgi261_2019_06_08: 'LEGIARTI000038686963',
+  Cgi261_2020_01_01: 'LEGIARTI000041467500',
+  Cgi261_2020_12_31: 'LEGIARTI000042909959',
+  Cgi261_2021_06_12: 'LEGIARTI000043662408',
+  Cgi261_2022_05_07: 'LEGIARTI000045765308',
+  Cgi261_2023_01_01: 'LEGIARTI000046869059',
+  Cgi261_2023_06_03: 'LEGIARTI000047622773',
+  Cgi261_2023_12_20: 'LEGIARTI000048590042',
+  Cgi261_2024_06_02: 'LEGIARTI000049641494',
+  Cgi261_2025_02_16: 'LEGIARTI000051203168',
+  Cgi261_2025_06_19: 'LEGIARTI000051764761',
+  Cgi261_2026_07_01: 'LEGIARTI000054374042',
+}
+
+// Where French VAT applies (CGI art. 294, 1 until 2026; CIBS art. L211-7 with L112-4 and L112-4-2 from 2027)
+
+/** Where the operation takes place. The postal code mapping is the caller's (971 Guadeloupe, 972 Martinique, 973 Guyane, 974 La Réunion, 975 Saint-Pierre-et-Miquelon, 976 Mayotte, 977 Saint-Barthélemy, 978 Saint-Martin, 980 Monaco, 986-988 other overseas collectivities, 20 Corsica). */
+export type VatPlace =
+  | 'metropole' | 'corsica' | 'monaco' | 'guadeloupe' | 'martinique' | 'reunion' | 'guyane' | 'mayotte'
+  | 'saint_barthelemy' | 'saint_martin' | 'saint_pierre_et_miquelon' | 'other_overseas_collectivity'
+
+const PLACE_CTOR = {
+  metropole: 'Metropole', corsica: 'Corse', monaco: 'Monaco', guadeloupe: 'Guadeloupe', martinique: 'Martinique', reunion: 'LaReunion', guyane: 'Guyane', mayotte: 'Mayotte',
+  saint_barthelemy: 'SaintBarthelemy', saint_martin: 'SaintMartin', saint_pierre_et_miquelon: 'SaintPierreEtMiquelon', other_overseas_collectivity: 'AutreCollectiviteDOutreMer',
+} as const
+
+export interface VatTerritoryOfPlace {
+  /** French VAT applies where the operation takes place. */
+  vatApplies: boolean
+  /** From 2027, the taxation territory (CIBS L211-7): 'metropolitan' (Corsica and Monaco included), 'guadeloupe_martinique', 'reunion'; null before 2027 or outside. */
+  taxationTerritory: 'metropolitan' | 'guadeloupe_martinique' | 'reunion' | null
+}
+
+/**
+ * Whether French VAT applies where an operation takes place. Until 2026 CGI
+ * art. 294, 1 (not in Guyane nor Mayotte; Saint-Barthélemy, Saint-Martin,
+ * Saint-Pierre-et-Miquelon and the other overseas collectivities are outside
+ * French VAT, Monaco inside: readings written in the module); from 2027 CIBS
+ * art. L211-7 (three taxation territories of L112-4, 1°, 2° and 4°; Monaco
+ * by L112-4-2).
+ */
+export function vatTerritory(input: { asOf: string; place: VatPlace }): Dated<VatTerritoryOfPlace> {
+  const asOf = day(input.asOf)
+  const ctor = PLACE_CTOR[input.place]
+  const cibs = TerrL2117.territoireDeTaxation({ dateAppreciationIn: asOf, collectiviteIn: TerrL2117.Collectivite[ctor](null) })
+  if (cibs.applicable) {
+    const t = cibs.territoire.tag
+    return {
+      applicable: true, asOf: input.asOf, version: 'Cibsl2117_2027_01_01',
+      sources: [art('CIBS, art. L211-7', 'LEGIARTI000054526924'), art('CIBS, art. L112-4-2', 'LEGIARTI000054562052')],
+      vatApplies: cibs.taxeApplicable,
+      taxationTerritory: t === 'TerritoireMetropolitain' ? 'metropolitan' : t === 'GuadeloupeEtMartinique' ? 'guadeloupe_martinique' : t === 'TerritoireDeLaReunion' ? 'reunion' : null,
+    }
+  }
+  const cgi = Terr294.applicabilite({ dateAppreciationIn: asOf, collectiviteIn: Terr294.Collectivite[ctor](null) })
+  if (!cgi.applicable) return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: 'Cgi294_2014_01_01', sources: [art('CGI, art. 294', 'LEGIARTI000027978194')], vatApplies: cgi.taxeApplicable, taxationTerritory: null }
 }

@@ -23,6 +23,24 @@ pour une note de 150 € hors taxe au plus, et la déduction de la TVA suppose
 qu'il l'ait fait. La version antérieure du document n'est pas tenue : le
 champ ne répond qu'à compter du 19 janvier 2022 (`applicable` faux avant).
 
+**Mentions du I : numérotation, date de l'opération, totaux par taux,
+exonération (6°, 7°, 10°, 11° et 12°).** Le champ NumérotationDesFactures dit
+si les numéros d'une série, pris dans l'ordre d'émission, forment une
+séquence continue (chaque numéro suit le précédent d'une unité) et
+chronologique (aucune date d'émission antérieure à celle de la facture
+précédente) (7°). Le champ MentionsDeLaFacture dit si la date de la
+livraison, de la prestation ou de l'acompte doit figurer (10° : date
+déterminée et différente de la date d'émission), donne par taux le total
+hors taxe et la taxe correspondante et le montant de la taxe à payer (11°),
+et dit si la référence d'une exonération est due (12°). Ces alinéas sont les
+mêmes dans les quatre rédactions. Lectures : la taxe d'un taux est calculée
+une fois sur le total hors taxe de ce taux et arrondie au centime le plus
+proche (la moitié s'arrondit en s'éloignant de zéro) ; le texte ne fixe pas
+d'arrondi et ne demande pas de taxe par ligne. Le remise à zéro annuelle
+d'une série et le choix des séries distinctes (« lorsque les conditions
+d'exercice de l'activité [...] le justifient ») ne sont pas calculés : une
+série est donnée en entrée.
+
 Lectures retenues. Le montant de la facture est son total hors taxe (« inférieur
 ou égal à 150 € hors taxe ») ; les natures d'opérations (5 du I de l'article
 289, a à c du II) sont des faits donnés en entrée. Les autres mentions du I
@@ -62,6 +80,45 @@ déclaration champ d'application MentionsAllégées:
   résultat seuil contenu argent
   # Les mentions du 2° et du 12° du I peuvent être omises.
   résultat mentions_2_et_12_facultatives contenu booléen
+
+déclaration structure LigneDeFacture:
+  # Montant hors taxe de la ligne, rabais compris (9°).
+  donnée base contenu argent
+  donnée taux contenu décimal
+  # La ligne bénéficie d'une exonération (8° et 12°).
+  donnée exonérée contenu booléen
+
+déclaration structure TotalParTaux:
+  donnée taux contenu décimal
+  donnée total_hors_taxe contenu argent
+  donnée taxe contenu argent
+
+déclaration champ d'application NumérotationDesFactures:
+  entrée date_appréciation contenu date
+  # Numéros de la série, dans l'ordre d'émission.
+  entrée numéros contenu liste de entier
+  # Dates d'émission correspondantes.
+  entrée dates_émission contenu liste de date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat séquence_continue contenu booléen
+  résultat chronologique contenu booléen
+
+déclaration champ d'application MentionsDeLaFacture:
+  # Date d'émission de la facture (6°).
+  entrée date_appréciation contenu date
+  entrée lignes contenu liste de LigneDeFacture
+  # La date de l'opération ou de l'acompte est déterminée (10°).
+  entrée date_opération_déterminée contenu booléen
+  entrée date_opération contenu date
+  interne texte contenu Texte
+  interne lignes_taxées contenu liste de LigneDeFacture
+  interne taux_appliqués contenu liste de décimal
+  résultat applicable contenu booléen
+  résultat date_opération_à_mentionner contenu booléen
+  résultat totaux_par_taux contenu liste de TotalParTaux
+  résultat taxe_à_payer contenu argent
+  résultat référence_exonération_due contenu booléen
 
 # Doctrine : BOI-TVA-DECLA-30-20-20-20, § 130 à 150.
 déclaration champ d'application ToléranceRestauration:
@@ -116,6 +173,32 @@ suivantes :
 
 [...]
 
+6° Sa date d'émission ;
+
+7° Un numéro unique basé sur une séquence chronologique et continue ; la
+numérotation peut être établie dans ces conditions par séries distinctes
+lorsque les conditions d'exercice de l'activité de l'assujetti le justifient ;
+l'assujetti doit faire des séries distinctes un usage conforme à leur
+justification initiale ;
+
+[...]
+
+10° La date à laquelle est effectuée, ou achevée, la livraison de biens ou la
+prestation de services ou la date à laquelle est versé l'acompte visé au c du
+1 du I de l'article 289 du code précité, dans la mesure où une telle date est
+déterminée et qu'elle est différente de la date d'émission de la facture ;
+
+11° Le montant de la taxe à payer et, par taux d'imposition, le total hors
+taxe et la taxe correspondante mentionnés distinctement ;
+
+12° En cas d'exonération, la référence à la disposition pertinente du code
+général des impôts ou à la disposition correspondante de la directive
+2006/112/CE du Conseil du 28 novembre 2006 relative au système commun de taxe
+sur la valeur ajoutée ou à toute autre mention indiquant que l'opération
+bénéficie d'une mesure d'exonération ;
+
+[...]
+
 II. – Les factures dont le montant est inférieur ou égal à 150 € hors taxe
 ainsi que celles mentionnées au 5 du I de l'article 289 du code général des
 impôts peuvent ne pas comporter les mentions énoncées aux 2° et 12° du I du
@@ -162,6 +245,39 @@ suivantes :
 
 [...]
 
+6° Sa date d'émission ;
+
+7° Un numéro unique basé sur une séquence chronologique et continue ; la
+numérotation peut être établie dans ces conditions par séries distinctes
+lorsque les conditions d'exercice de l'activité de l'assujetti le justifient ;
+l'assujetti doit faire des séries distinctes un usage conforme à leur
+justification initiale ;
+
+7° bis L'adresse de livraison des biens si elle est différente de l'adresse du
+client ;
+
+[...]
+
+10° La date à laquelle est effectuée, ou achevée, la livraison de biens ou la
+prestation de services ou la date à laquelle est versé l'acompte visé au c du
+1 du I de l'article 289 du code précité, dans la mesure où une telle date est
+déterminée et qu'elle est différente de la date d'émission de la facture ;
+
+11° Le montant de la taxe à payer et, par taux d'imposition, le total hors
+taxe et la taxe correspondante mentionnés distinctement ;
+
+11° bis Lorsque le prestataire a opté pour le paiement de la taxe d'après les
+débits, la mention : “ Option pour le paiement de la taxe d'après les débits ”
+;
+
+12° En cas d'exonération, la référence à la disposition pertinente du code
+général des impôts ou à la disposition correspondante de la directive
+2006/112/CE du Conseil du 28 novembre 2006 relative au système commun de taxe
+sur la valeur ajoutée ou à toute autre mention indiquant que l'opération
+bénéficie d'une mesure d'exonération ;
+
+[...]
+
 II. – Les factures dont le montant est inférieur ou égal à 150 € hors taxe
 ainsi que celles mentionnées au 5 du I de l'article 289 du code général des
 impôts peuvent ne pas comporter les mentions énoncées aux 2° et 12° du I du
@@ -188,6 +304,39 @@ suivantes :
 
 [...]
 
+6° Sa date d'émission ;
+
+7° Un numéro unique basé sur une séquence chronologique et continue ; la
+numérotation peut être établie dans ces conditions par séries distinctes
+lorsque les conditions d'exercice de l'activité de l'assujetti le justifient ;
+l'assujetti doit faire des séries distinctes un usage conforme à leur
+justification initiale ;
+
+7° bis L'adresse de livraison des biens si elle est différente de l'adresse du
+client ;
+
+[...]
+
+10° La date à laquelle est effectuée, ou achevée, la livraison de biens ou la
+prestation de services ou la date à laquelle est versé l'acompte visé au c du
+1 du I de l'article 289 du code précité, dans la mesure où une telle date est
+déterminée et qu'elle est différente de la date d'émission de la facture ;
+
+11° Le montant de la taxe à payer et, par taux d'imposition, le total hors
+taxe et la taxe correspondante mentionnés distinctement ;
+
+11° bis Lorsque le prestataire a opté pour le paiement de la taxe d'après les
+débits, la mention : “ Option pour le paiement de la taxe d'après les débits ”
+;
+
+12° En cas d'exonération, la référence à la disposition pertinente du code
+général des impôts ou à la disposition correspondante de la directive
+2006/112/CE du Conseil du 28 novembre 2006 relative au système commun de taxe
+sur la valeur ajoutée ou à toute autre mention indiquant que l'opération
+bénéficie d'une mesure d'exonération ;
+
+[...]
+
 II. – Les factures dont le montant est inférieur ou égal à 150 € hors taxe
 ainsi que celles mentionnées au 5 du I de l'article 289 du code général des
 impôts peuvent ne pas comporter les mentions énoncées aux 2° et 12° du I du
@@ -211,6 +360,39 @@ unitaire hors taxe, le taux de la taxe applicable et son montant.
 I. – Les mentions obligatoires qui doivent figurer sur les factures en
 application du II de l'article 289 du code général des impôts sont les
 suivantes :
+
+[...]
+
+6° Sa date d'émission ;
+
+7° Un numéro unique basé sur une séquence chronologique et continue ; la
+numérotation peut être établie dans ces conditions par séries distinctes
+lorsque les conditions d'exercice de l'activité de l'assujetti le justifient ;
+l'assujetti doit faire des séries distinctes un usage conforme à leur
+justification initiale ;
+
+7° bis L'adresse de livraison des biens si elle est différente de l'adresse du
+client ;
+
+[...]
+
+10° La date à laquelle est effectuée, ou achevée, la livraison de biens ou la
+prestation de services ou la date à laquelle est versé l'acompte visé au c du
+1 du I de l'article 289 du code précité, dans la mesure où une telle date est
+déterminée et qu'elle est différente de la date d'émission de la facture ;
+
+11° Le montant de la taxe à payer et, par taux d'imposition, le total hors
+taxe et la taxe correspondante mentionnés distinctement ;
+
+11° bis Lorsque le prestataire a opté pour le paiement de la taxe d'après les
+débits, la mention : “ Option pour le paiement de la taxe d'après les débits ”
+;
+
+12° En cas d'exonération, la référence à la disposition pertinente du code
+général des impôts ou à la disposition correspondante de la directive
+2006/112/ CE du Conseil du 28 novembre 2006 relative au système commun de taxe
+sur la valeur ajoutée ou à toute autre mention indiquant que l'opération
+bénéficie d'une mesure d'exonération ;
 
 [...]
 
@@ -245,6 +427,64 @@ champ d'application MentionsAllégées:
     et non livraison_258_a_258_b
     et non livraison_exonérée_262_ter_298_sexies
     et non opération_289_0_ii_1
+```
+
+### Mentions du I : calcul commun aux quatre rédactions
+
+```catala
+champ d'application NumérotationDesFactures:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # 7° : « séquence chronologique et continue »
+  définition séquence_continue égal à
+    applicable et
+    non (existe (précédent, suivant) parmi
+      ((Liste.retire_dernier_élément de numéros),
+       (Liste.retire_premier_élément de numéros))
+      tel que suivant != précédent + 1)
+  définition chronologique égal à
+    applicable et
+    non (existe (précédente, suivante) parmi
+      ((Liste.retire_dernier_élément de dates_émission),
+       (Liste.retire_premier_élément de dates_émission))
+      tel que suivante < précédente)
+
+champ d'application MentionsDeLaFacture:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # 10° : « dans la mesure où une telle date est déterminée et qu'elle est
+  # différente de la date d'émission de la facture »
+  définition date_opération_à_mentionner égal à
+    applicable et date_opération_déterminée
+    et date_opération != date_appréciation
+  définition lignes_taxées égal à
+    liste de l parmi lignes tel que non l.exonérée
+  définition taux_appliqués égal à
+    combine tout l parmi lignes_taxées dans vus initialement []
+    avec (si existe t parmi vus tel que t = l.taux alors vus
+          sinon vus ++ [l.taux])
+  # 11° : « par taux d'imposition, le total hors taxe et la taxe
+  # correspondante mentionnés distinctement »
+  définition totaux_par_taux égal à
+    si non applicable alors [] sinon
+    transforme chaque t parmi taux_appliqués en
+      (soit total égal à
+        somme argent de
+          (transforme chaque l parmi
+            (liste de l parmi lignes_taxées tel que l.taux = t) en l.base)
+       dans
+       TotalParTaux { -- taux: t -- total_hors_taxe: total
+                      -- taxe: total * t })
+  # 11° : « le montant de la taxe à payer »
+  définition taxe_à_payer égal à
+    somme argent de (transforme chaque x parmi totaux_par_taux en x.taxe)
+  # 12° : « En cas d'exonération, la référence à la disposition pertinente »
+  définition référence_exonération_due égal à
+    applicable et existe l parmi lignes tel que l.exonérée
 ```
 
 ### Doctrine administrative : BOI-TVA-DECLA-30-20-20-20, § 130 à 150
@@ -404,4 +644,63 @@ champ d'application TestRestauration:
   assertion sans_identification.tolérance_admise
   assertion non sans_identification.identification_suffisante_pour_déduire
   assertion non avant_2022.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestNumérotation:
+  résultat suivie contenu NumérotationDesFactures
+  résultat trou contenu NumérotationDesFactures
+  résultat avant contenu NumérotationDesFactures
+
+champ d'application TestNumérotation:
+  définition suivie égal à résultat de NumérotationDesFactures avec {
+    -- date_appréciation: |2026-03-31|
+    -- numéros: [41; 42; 43]
+    -- dates_émission: [|2026-03-01|; |2026-03-01|; |2026-03-31|] }
+  définition trou égal à résultat de NumérotationDesFactures avec {
+    -- date_appréciation: |2026-03-31|
+    -- numéros: [41; 43; 44]
+    -- dates_émission: [|2026-03-02|; |2026-03-01|; |2026-03-31|] }
+  définition avant égal à résultat de NumérotationDesFactures avec {
+    -- date_appréciation: |2013-04-25|
+    -- numéros: [1; 2]
+    -- dates_émission: [|2013-04-01|; |2013-04-02|] }
+  assertion suivie.séquence_continue et suivie.chronologique
+  assertion non trou.séquence_continue et non trou.chronologique
+  assertion non avant.applicable et non avant.séquence_continue
+
+#[test]
+déclaration champ d'application TestMentions:
+  résultat facture contenu MentionsDeLaFacture
+  résultat grosse contenu MentionsDeLaFacture
+
+champ d'application TestMentions:
+  # Deux lignes à 20 % : la taxe est calculée une fois sur 0,05 € + 0,05 €.
+  définition facture égal à résultat de MentionsDeLaFacture avec {
+    -- date_appréciation: |2026-04-02|
+    -- lignes: [
+      LigneDeFacture { -- base: 0,05 € -- taux: 0,20 -- exonérée: faux };
+      LigneDeFacture { -- base: 0,05 € -- taux: 0,20 -- exonérée: faux };
+      LigneDeFacture { -- base: 10,25 € -- taux: 0,055 -- exonérée: faux };
+      LigneDeFacture { -- base: 100,00 € -- taux: 0,0 -- exonérée: vrai } ]
+    -- date_opération_déterminée: vrai
+    -- date_opération: |2026-03-31| }
+  # Montants au-delà de 2^31 centimes.
+  définition grosse égal à résultat de MentionsDeLaFacture avec {
+    -- date_appréciation: |2026-04-02|
+    -- lignes: [
+      LigneDeFacture { -- base: 30 000 000,00 € -- taux: 0,20 -- exonérée: faux };
+      LigneDeFacture { -- base: 12 345 678,90 € -- taux: 0,20 -- exonérée: faux } ]
+    -- date_opération_déterminée: vrai
+    -- date_opération: |2026-04-02| }
+  assertion facture.date_opération_à_mentionner
+  assertion facture.référence_exonération_due
+  assertion facture.totaux_par_taux = [
+    TotalParTaux { -- taux: 0,20 -- total_hors_taxe: 0,10 € -- taxe: 0,02 € };
+    TotalParTaux { -- taux: 0,055 -- total_hors_taxe: 10,25 € -- taxe: 0,56 € } ]
+  assertion facture.taxe_à_payer = 0,58 €
+  assertion non grosse.date_opération_à_mentionner
+  assertion non grosse.référence_exonération_due
+  assertion grosse.taxe_à_payer = 8 469 135,78 €
 ```

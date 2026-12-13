@@ -1,0 +1,109 @@
+> Module Cibs_l213_137
+
+## Code des impositions sur les biens et services, article L213-137
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 3 : Exonérations dérogatoires ; Sous-section 3 : Autres activités économiques ; Paragraphe 2 : Opérations financières ; Sous-Paragraphe 2 : Crédits et garanties_
+
+**Exonération de l'octroi et de la gestion de crédits.** Le champ
+Exonération dit si l'opération est exonérée : octroi d'un crédit (1°),
+gestion d'un crédit ou de ses garanties par celui qui l'a octroyé (2°). La
+rédaction publiée pour le 1er septembre 2026 n'est jamais entrée en
+vigueur ; avant le 1er janvier 2027, la règle est à l'article 261 C, 1°, a
+du code général des impôts (module Cgi_261_c).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl213137_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exonération:
+  # Date de l'opération (fait générateur).
+  entrée date_appréciation contenu date
+  entrée octroi_d_un_crédit contenu booléen
+  # Gestion d'un crédit ou de ses garanties.
+  entrée gestion_d_un_crédit contenu booléen
+  # La gestion est effectuée par la personne qui a octroyé le crédit.
+  entrée par_le_prêteur contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exonérée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl213137_2027_01_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053105895
+
+Est exonéré :
+
+1° L'octroi d'un crédit au sens de l'article L. 213-138 ;
+
+2° La gestion d'un crédit ou des garanties de ce crédit effectuée par la
+personne qui a octroyé ce crédit.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054526054
+
+Est exonéré :
+
+1° L'octroi d'un crédit au sens de l'article L. 213-138 ;
+
+2° La gestion d'un crédit ou des garanties de ce crédit effectuée par la
+personne qui a octroyé ce crédit.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition exonérée égal à
+    texte sous forme Cibsl213137_2027_01_01
+    et (octroi_d_un_crédit ou (gestion_d_un_crédit et par_le_prêteur))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat prêt contenu booléen
+  résultat gestion_tiers contenu booléen
+
+champ d'application TestExonération:
+  définition prêt égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01|
+    -- octroi_d_un_crédit: vrai -- gestion_d_un_crédit: faux
+    -- par_le_prêteur: faux }).exonérée
+  définition gestion_tiers égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01|
+    -- octroi_d_un_crédit: faux -- gestion_d_un_crédit: vrai
+    -- par_le_prêteur: faux }).exonérée
+  assertion prêt
+  assertion non gestion_tiers
+```

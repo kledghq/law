@@ -2,7 +2,7 @@
 
 [Code civil](../README.md)
 
-1603 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1603 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -17,7 +17,7 @@
 - [Titre VII : De l'échange](titre_7/README.md): 6 articles
 - [Titre VIII : Du contrat de louage](titre_8/README.md): 133 articles
 - [Titre VIII bis : Du contrat de promotion immobilière](titre_8_bis/README.md): 5 articles
-- [Titre IX : De la société](titre_9/README.md): 76 articles, 2 in Catala
+- [Titre IX : De la société](titre_9/README.md): 76 articles, 3 in Catala
 - [Titre IX bis : Des conventions relatives à l'exercice des droits indivis](titre_9_bis/README.md): 18 articles
 - [Titre X : Du prêt](titre_10/README.md): 41 articles
 - [Titre XI : Du dépôt et du séquestre](titre_11/README.md): 48 articles

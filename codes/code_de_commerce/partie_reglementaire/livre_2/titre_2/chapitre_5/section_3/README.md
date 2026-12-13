@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique.](../../../README.md) › [TITRE II : Dispositions particulières aux diverses sociétés commerciales.](../../README.md) › [Chapitre V : Des sociétés anonymes.](../README.md)
 
-53 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+53 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -18,7 +18,7 @@
 - [Article R225-66](article_r225_66.md)
 - [Article R225-67](article_r225_67.md)
 - [Article R225-68](article_r225_68.md)
-- [Article R225-69](article_r225_69.md)
+- [Article R225-69](article_r225_69.catala_fr): in Catala, module Ccom_r225_69
 - [Article R225-70](article_r225_70.md)
 - [Article R225-71](article_r225_71.md)
 - [Article R225-72](article_r225_72.md)
@@ -49,7 +49,7 @@
 - [Article R225-98](article_r225_98.md)
 - [Article R225-99](article_r225_99.md)
 - [Article R225-100](article_r225_100.md)
-- [Article R225-101](article_r225_101.md)
+- [Article R225-101](article_r225_101.catala_fr): in Catala, module Ccom_r225_101
 - [Article R225-102](article_r225_102.md)
 - [Article R225-103](article_r225_103.md)
 - [Article R225-106](article_r225_106.md)

@@ -1,0 +1,99 @@
+> Module Civil_1856
+
+## Code civil, article 1856
+
+_Livre III : Des différentes manières dont on acquiert la propriété ; Titre IX : De la société ; Chapitre II : De la société civile ; Section 4 : Information des associés._
+
+**Reddition de compte des gérants de société civile.** Le champ
+RedditionDeCompte dit que les gérants rendent compte de leur gestion au
+moins une fois dans l'année, avec un rapport écrit d'ensemble sur l'activité
+(bénéfices réalisés ou prévisibles, pertes encourues ou prévues), et si une
+reddition est due à une date : quand la dernière remonte à plus d'un an.
+Lecture : « au moins une fois dans l'année » s'entend d'une période de douze
+mois depuis la précédente reddition ; l'envoi des documents est à l'article
+41 du décret n° 78-704 (module Decret_78_704_41).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Civil1856_1978_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application RedditionDeCompte:
+  entrée date_appréciation contenu date
+  # Date de la dernière reddition de compte.
+  entrée dernière_reddition contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat rapport_écrit_requis contenu booléen
+  résultat prochaine_au_plus_tard contenu date
+  résultat reddition_due contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |1978-07-01|
+  conséquence égal à Civil1856_1978_07_01
+```
+
+### Version à compter du 1978-07-01 | LEGIARTI000006444320
+
+Les gérants doivent, au moins une fois dans l'année, rendre compte de leur
+gestion aux associés. Cette reddition de compte doit comporter un rapport
+écrit d'ensemble sur l'activité de la société au cours de l'année ou de
+l'exercice écoulé comportant l'indication des bénéfices réalisés ou
+prévisibles et des pertes encourues ou prévues.
+
+```catala
+champ d'application RedditionDeCompte:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « Cette reddition de compte doit comporter un rapport écrit d'ensemble »
+  définition rapport_écrit_requis égal à applicable
+  # « au moins une fois dans l'année »
+  définition prochaine_au_plus_tard égal à dernière_reddition + 1 an
+  définition reddition_due égal à
+    applicable et date_appréciation >= prochaine_au_plus_tard
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |1978-06-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestReddition:
+  résultat r contenu RedditionDeCompte
+  résultat tôt contenu RedditionDeCompte
+
+champ d'application TestReddition:
+  définition r égal à résultat de RedditionDeCompte avec {
+    -- date_appréciation: |2026-06-30| -- dernière_reddition: |2025-06-30| }
+  définition tôt égal à résultat de RedditionDeCompte avec {
+    -- date_appréciation: |2026-06-29| -- dernière_reddition: |2025-06-30| }
+  assertion r.rapport_écrit_requis et r.reddition_due
+  assertion r.prochaine_au_plus_tard = |2026-06-30|
+  assertion non tôt.reddition_due
+```

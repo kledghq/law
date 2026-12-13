@@ -25,8 +25,8 @@ Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py 
 - [Arrêté du 5 décembre 2017 portant fixation du plafond de la sécurité sociale pour 2018](textes_non_codifies/arretes/arrete_2017_12_05_171732/README.md): 2 articles, 1 in Catala
 - [Arrêté du 7 novembre 2013 portant fixation du plafond de la sécurité sociale pour 2014](textes_non_codifies/arretes/arrete_2013_11_07_214098/README.md): 2 articles, 1 in Catala
 - [Arrêté du 9 décembre 2022 portant fixation du plafond de la sécurité sociale pour 2023](textes_non_codifies/arretes/arrete_2022_12_09_745084/README.md): 2 articles, 1 in Catala
-- [Code civil](code_civil/README.md): 2900 articles, 2 in Catala
-- [Code de commerce](code_de_commerce/README.md): 7267 articles, 46 in Catala
+- [Code civil](code_civil/README.md): 2900 articles, 3 in Catala
+- [Code de commerce](code_de_commerce/README.md): 7267 articles, 53 in Catala
 - [Code de déontologie des architectes](code_de_deontologie_des_architectes/README.md): 48 articles
 - [Code de justice administrative](code_de_justice_administrative/README.md): 1280 articles
 - [Code de justice militaire (nouveau)](code_de_justice_militaire_nouveau/README.md): 735 articles
@@ -61,7 +61,7 @@ Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py 
 - [Code des communes](code_des_communes/README.md): 178 articles
 - [Code des communes de la Nouvelle-Calédonie](code_des_communes_de_la_nouvelle_caledonie/README.md): 819 articles
 - [Code des douanes](code_des_douanes/README.md): 1428 articles
-- [Code des impositions sur les biens et services](code_des_impositions_sur_les_biens_et_services/README.md): 2859 articles, 69 in Catala
+- [Code des impositions sur les biens et services](code_des_impositions_sur_les_biens_et_services/README.md): 2859 articles, 77 in Catala
 - [Code des instruments monétaires et des médailles](code_des_instruments_monetaires_et_des_medailles/README.md): 6 articles
 - [Code des juridictions financières](code_des_juridictions_financieres/README.md): 1310 articles
 - [Code des pensions civiles et militaires de retraite](code_des_pensions_civiles_et_militaires_de_retraite/README.md): 264 articles
@@ -88,10 +88,10 @@ Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py 
 - [Code général de la fonction publique](code_general_de_la_fonction_publique/README.md): 4248 articles
 - [Code général de la propriété des personnes publiques](code_general_de_la_propriete_des_personnes_publiques/README.md): 1131 articles
 - [Code général des collectivités territoriales](code_general_des_collectivites_territoriales/README.md): 6654 articles, 2 in Catala
-- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 89 in Catala
+- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 91 in Catala
 - [Code général des impôts, annexe I](code_general_des_impots_annexe_1/README.md): 71 articles
 - [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles, 11 in Catala
-- [Code général des impôts, annexe III](code_general_des_impots_annexe_3/README.md): 1108 articles, 4 in Catala
+- [Code général des impôts, annexe III](code_general_des_impots_annexe_3/README.md): 1108 articles, 6 in Catala
 - [Code général des impôts, annexe IV](code_general_des_impots_annexe_4/README.md): 479 articles, 3 in Catala
 - [Code minier](code_minier/README.md): 167 articles
 - [Code minier (nouveau)](code_minier_nouveau/README.md): 572 articles
@@ -101,7 +101,7 @@ Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py 
 - [Code rural (ancien)](code_rural_ancien/README.md): 69 articles
 - [Code rural et de la pêche maritime](code_rural_et_de_la_peche_maritime/README.md): 9862 articles
 - [Décret n°2007-566 du 16 avril 2007 relatif aux modalités de déduction de la taxe sur la valeur ajoutée et modifiant l'annexe II au code général des impôts.](textes_non_codifies/decrets/decret_2007_566/README.md): 4 articles
-- [Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil](textes_non_codifies/decrets/decret_78_704/README.md): 62 articles
+- [Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil](textes_non_codifies/decrets/decret_78_704/README.md): 62 articles, 2 in Catala
 - [Décret n° 2013-1190 du 19 décembre 2013 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2013_1190/README.md): 4 articles, 1 in Catala
 - [Décret n° 2014-1569 du 22 décembre 2014 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2014_1569/README.md): 4 articles, 1 in Catala
 - [Décret n° 2015-1688 du 17 décembre 2015 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2015_1688/README.md): 4 articles, 1 in Catala

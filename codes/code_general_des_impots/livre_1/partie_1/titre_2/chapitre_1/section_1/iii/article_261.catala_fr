@@ -18,8 +18,17 @@ part exonérée, dans la limite de 10 % des recettes totales, et le surplus
 qu'une association ou une fondation peut rémunérer sans perdre sa gestion
 désintéressée : un, deux ou trois au-dessus de 200 000 €, 500 000 € et
 1 000 000 € de ressources annuelles moyennes des trois exercices clos
-précédents (7, 1°, d). Les autres exonérations de l'article sont des listes
-d'opérations : elles ne sont pas écrites. Les recettes comptées (hors
+précédents (7, 1°, d). Le champ ExonérationsDuQuatre dit si une
+opération est exonérée au titre de la formation professionnelle continue
+(4, 4°, a, quatrième alinéa : assurée par une personne morale de droit
+public ou par une personne de droit privé titulaire de l'attestation de
+l'autorité administrative) ou du service universel postal (4, 11° : hors
+transports de personnes et télécommunications, fourni par le prestataire du
+service universel) ; ces deux alinéas sont les mêmes dans toutes les
+rédactions tenues. À compter du 1er janvier 2027, les articles L. 213-93 et
+L. 213-121 du code des impositions sur les biens et services prennent le
+relais (modules Cibs_l213_93, Cibs_l213_121). Les autres exonérations de
+l'article sont des listes d'opérations : elles ne sont pas écrites. Les recettes comptées (hors
 opérations du I de l'article 257 et revenus patrimoniaux) et les ressources
 (hors versements de personnes publiques) sont des entrées.
 
@@ -78,6 +87,24 @@ déclaration champ d'application VentesAuxMembres:
   résultat limite contenu argent
   résultat ventes_exonérées contenu argent
   résultat ventes_au_delà contenu argent
+
+déclaration champ d'application ExonérationsDuQuatre:
+  entrée date_appréciation contenu date
+  # 4, 4°, a : formation professionnelle continue.
+  entrée formation_professionnelle_continue contenu booléen
+  entrée personne_morale_de_droit_public contenu booléen
+  # Personne de droit privé titulaire de l'attestation de l'autorité
+  # administrative compétente.
+  entrée titulaire_de_l_attestation contenu booléen
+  # 4, 11° : service ou bien accessoire relevant du service universel postal,
+  # hors transports de personnes et télécommunications.
+  entrée service_universel_postal contenu booléen
+  # Effectué par le prestataire du service universel postal désigné.
+  entrée prestataire_du_service_universel contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat formation_exonérée contenu booléen
+  résultat service_postal_exonéré contenu booléen
 
 déclaration champ d'application DirigeantsRémunérables:
   entrée date_appréciation contenu date
@@ -7548,6 +7575,27 @@ champ d'application FranchiseActivitésLucratives:
   conséquence égal à 81 051 €
 ```
 
+### Formation professionnelle continue et service universel postal (4, 4°, a et 11°)
+
+Commun à toutes les rédactions tenues.
+
+```catala
+champ d'application ExonérationsDuQuatre:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « assurée soit par des personnes morales de droit public, soit par des
+  # personnes de droit privé titulaires d'une attestation »
+  définition formation_exonérée égal à
+    applicable et formation_professionnelle_continue
+    et (personne_morale_de_droit_public ou titulaire_de_l_attestation)
+  # « qui relèvent du service universel postal [...] effectuées par le
+  # prestataire en France du service universel postal »
+  définition service_postal_exonéré égal à
+    applicable et service_universel_postal et prestataire_du_service_universel
+```
+
 ### Tests
 
 ```catala
@@ -7783,4 +7831,39 @@ champ d'application TestDirigeants:
   assertion trois = 3
   assertion au_seuil = 2
   assertion avant = 0
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonérationsDuQuatre:
+  résultat formation contenu ExonérationsDuQuatre
+  résultat sans_attestation contenu ExonérationsDuQuatre
+  résultat avant contenu ExonérationsDuQuatre
+
+champ d'application TestExonérationsDuQuatre:
+  définition formation égal à résultat de ExonérationsDuQuatre avec {
+    -- date_appréciation: |2026-06-30|
+    -- formation_professionnelle_continue: vrai
+    -- personne_morale_de_droit_public: faux
+    -- titulaire_de_l_attestation: vrai
+    -- service_universel_postal: vrai
+    -- prestataire_du_service_universel: vrai }
+  définition sans_attestation égal à résultat de ExonérationsDuQuatre avec {
+    -- date_appréciation: |2026-06-30|
+    -- formation_professionnelle_continue: vrai
+    -- personne_morale_de_droit_public: faux
+    -- titulaire_de_l_attestation: faux
+    -- service_universel_postal: vrai
+    -- prestataire_du_service_universel: faux }
+  définition avant égal à résultat de ExonérationsDuQuatre avec {
+    -- date_appréciation: |2013-07-23|
+    -- formation_professionnelle_continue: vrai
+    -- personne_morale_de_droit_public: vrai
+    -- titulaire_de_l_attestation: faux
+    -- service_universel_postal: vrai
+    -- prestataire_du_service_universel: vrai }
+  assertion formation.formation_exonérée et formation.service_postal_exonéré
+  assertion non sans_attestation.formation_exonérée
+  assertion non sans_attestation.service_postal_exonéré
+  assertion non avant.formation_exonérée
 ```

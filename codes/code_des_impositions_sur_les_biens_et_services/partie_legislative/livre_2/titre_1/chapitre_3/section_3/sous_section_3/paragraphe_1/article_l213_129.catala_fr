@@ -1,0 +1,133 @@
+> Module Cibs_l213_129
+
+## Code des impositions sur les biens et services, article L213-129
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 3 : Exonérations dérogatoires ; Sous-section 3 : Autres activités économiques ; Paragraphe 1 : Assurance_
+
+**Exonération des opérations d'assurance.** Le champ Exonération dit si
+une opération est exonérée : assurance ou réassurance (1°), intermédiation
+en assurance (2°), service afférent fourni par l'intermédiaire (3°) ; et si
+l'exonération ouvre droit à déduction, quand l'opération relève aussi de
+l'article L. 213-25. La rédaction publiée pour le 1er septembre 2026 n'est
+jamais entrée en vigueur ; avant le 1er janvier 2027, la règle est à
+l'article 261 C, 2° du code général des impôts (module Cgi_261_c).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl213129_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exonération:
+  # Date de l'opération (fait générateur).
+  entrée date_appréciation contenu date
+  entrée assurance_ou_réassurance contenu booléen
+  entrée intermédiation_en_assurance contenu booléen
+  # 3° : service afférent fourni par la personne qui a été l'intermédiaire.
+  entrée service_afférent_de_l_intermédiaire contenu booléen
+  # L'opération relève aussi de l'article L. 213-25.
+  entrée relève_de_l_article_l213_25 contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exonérée contenu booléen
+  résultat ouvre_droit_à_déduction contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl213129_2027_01_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053105873
+
+Est exonéré :
+
+1° L'opération d'assurance ou de réassurance au sens de l'article L. 213-130 ;
+
+2° L'opération d'intermédiation en assurance au sens de l'article L. 213-131 ;
+
+3° Le service afférent à une opération d'assurance ou de réassurance fourni
+par une personne qui a effectué une opération d'intermédiation portant sur
+cette opération d'assurance ou de réassurance.
+
+Toutefois, lorsque l'une de ces opérations relève également de l'article L.
+213-25, l'exonération ouvrant droit à la déduction de la taxe d'amont prévue à
+cet article s'applique.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054526076
+
+Est exonéré :
+
+1° L'opération d'assurance ou de réassurance au sens de l'article L. 213-130 ;
+
+2° L'opération d'intermédiation en assurance au sens de l'article L. 213-131 ;
+
+3° Le service afférent à une opération d'assurance ou de réassurance fourni
+par une personne qui a effectué une opération d'intermédiation portant sur
+cette opération d'assurance ou de réassurance.
+
+Toutefois, lorsque l'une de ces opérations relève également de l'article L.
+213-25, l'exonération ouvrant droit à la déduction de la taxe d'amont prévue à
+cet article s'applique.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition exonérée égal à
+    texte sous forme Cibsl213129_2027_01_01
+    et (assurance_ou_réassurance ou intermédiation_en_assurance
+        ou service_afférent_de_l_intermédiaire)
+  # « l'exonération ouvrant droit à la déduction de la taxe d'amont prévue à
+  # cet article s'applique »
+  définition ouvre_droit_à_déduction égal à
+    exonérée et relève_de_l_article_l213_25
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat assurance contenu Exonération
+  résultat courtage_export contenu Exonération
+
+champ d'application TestExonération:
+  définition assurance égal à résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01|
+    -- assurance_ou_réassurance: vrai -- intermédiation_en_assurance: faux
+    -- service_afférent_de_l_intermédiaire: faux
+    -- relève_de_l_article_l213_25: faux }
+  définition courtage_export égal à résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01|
+    -- assurance_ou_réassurance: faux -- intermédiation_en_assurance: vrai
+    -- service_afférent_de_l_intermédiaire: faux
+    -- relève_de_l_article_l213_25: vrai }
+  assertion assurance.exonérée et non assurance.ouvre_droit_à_déduction
+  assertion courtage_export.exonérée et courtage_export.ouvre_droit_à_déduction
+```

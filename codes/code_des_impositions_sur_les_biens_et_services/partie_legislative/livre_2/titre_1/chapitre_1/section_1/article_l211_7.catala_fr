@@ -1,0 +1,177 @@
+> Module Cibs_l211_7
+
+> Usage de Cibs_l112_4_2
+
+## Code des impositions sur les biens et services, article L211-7
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre Ier : CHAMP D'APPLICATION ; Section 1 : Principes de taxation_
+
+**Territoires de taxation de la TVA.** Le champ TerritoireDeTaxation dit,
+pour une collectivité où l'opération est effectuée, si la taxe s'applique et
+sur lequel des trois territoires de taxation distincts : la métropole (Corse
+comprise, et Monaco par l'article L. 112-4-2), la Guadeloupe et la
+Martinique, La Réunion (1°, 2° et 4° de l'article L. 112-4). La Guyane et
+Mayotte (3° et 5°) ne sont pas des territoires de taxation ; Saint-Barthélemy,
+Saint-Martin, Saint-Pierre-et-Miquelon et les autres collectivités d'outre-mer
+ne figurent pas à l'article L. 112-4 et n'en sont pas non plus. Le lieu de
+l'opération (section 4) est une entrée. La rédaction publiée pour le 1er
+septembre 2026 n'est jamais entrée en vigueur ; avant 2027, la règle est à
+l'article 294 du code général des impôts (module Cgi_294).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl2117_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Collectivité:
+  # France métropolitaine continentale.
+  -- Métropole
+  -- Corse
+  -- Monaco
+  -- Guadeloupe
+  -- Martinique
+  -- LaRéunion
+  -- Guyane
+  -- Mayotte
+  -- SaintBarthélemy
+  -- SaintMartin
+  -- SaintPierreEtMiquelon
+  # Nouvelle-Calédonie, Polynésie française, Wallis-et-Futuna, Terres
+  # australes et antarctiques françaises.
+  -- AutreCollectivitéDOutreMer
+
+déclaration énumération Territoire:
+  -- PasDeTerritoireDeTaxation
+  -- TerritoireMétropolitain
+  -- GuadeloupeEtMartinique
+  -- TerritoireDeLaRéunion
+
+déclaration champ d'application TerritoireDeTaxation:
+  # Date de l'opération.
+  entrée date_appréciation contenu date
+  # Collectivité où l'opération est effectuée (section 4).
+  entrée collectivité contenu Collectivité
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat territoire contenu Territoire
+  résultat taxe_applicable contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl2117_2027_01_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053104937
+
+Les articles L. 211-4 à L. 211-6 sont applicables lorsque l'opération est
+effectuée dans l'un des trois territoires mentionnés respectivement aux 1°, 2°
+et 4° de l'article L. 112-4.
+
+Ces trois territoires sont regardés comme des territoires de taxation
+distincts.
+
+Les territoires mentionnés aux 3° et 5° du même article L. 112-4 ne sont pas
+des territoires de taxation.
+
+Le lieu où une opération est effectuée est déterminé dans les conditions
+prévues par les dispositions de la section 4 du présent chapitre.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054526924
+
+Les articles L. 211-4 à L. 211-6 sont applicables lorsque l'opération est
+effectuée sur l'un des trois territoires mentionnés respectivement aux 1°, 2°
+et 4° de l'article L. 112-4.
+
+Ces trois territoires sont regardés comme des territoires de taxation
+distincts.
+
+Les territoires mentionnés aux 3° et 5° du même article L. 112-4 ne sont pas
+des territoires de taxation.
+
+Le lieu où une opération est effectuée est déterminé dans les conditions
+prévues par les dispositions de la section 4 du présent chapitre.
+
+```catala
+champ d'application TerritoireDeTaxation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à texte sous forme Cibsl2117_2027_01_01
+  # « l'un des trois territoires mentionnés respectivement aux 1°, 2° et 4°
+  # de l'article L. 112-4 » ; « Les territoires mentionnés aux 3° et 5° [...]
+  # ne sont pas des territoires de taxation. »
+  définition territoire égal à
+    si non applicable alors PasDeTerritoireDeTaxation sinon
+    selon collectivité sous forme
+    -- Métropole: TerritoireMétropolitain
+    -- Corse: TerritoireMétropolitain
+    -- Monaco:
+      si (résultat de Cibs_l112_4_2.MonacoInclus avec
+           { -- date_appréciation: date_appréciation }).inclus
+      alors TerritoireMétropolitain sinon PasDeTerritoireDeTaxation
+    -- Guadeloupe: GuadeloupeEtMartinique
+    -- Martinique: GuadeloupeEtMartinique
+    -- LaRéunion: TerritoireDeLaRéunion
+    -- Guyane: PasDeTerritoireDeTaxation
+    -- Mayotte: PasDeTerritoireDeTaxation
+    -- SaintBarthélemy: PasDeTerritoireDeTaxation
+    -- SaintMartin: PasDeTerritoireDeTaxation
+    -- SaintPierreEtMiquelon: PasDeTerritoireDeTaxation
+    -- AutreCollectivitéDOutreMer: PasDeTerritoireDeTaxation
+  définition taxe_applicable égal à
+    non (territoire sous forme PasDeTerritoireDeTaxation)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTerritoire:
+  résultat corse contenu TerritoireDeTaxation
+  résultat mayotte contenu TerritoireDeTaxation
+  résultat saint_barthélemy contenu TerritoireDeTaxation
+  résultat monaco contenu TerritoireDeTaxation
+  résultat martinique contenu TerritoireDeTaxation
+
+champ d'application TestTerritoire:
+  définition corse égal à résultat de TerritoireDeTaxation avec {
+    -- date_appréciation: |2027-01-01| -- collectivité: Corse }
+  définition mayotte égal à résultat de TerritoireDeTaxation avec {
+    -- date_appréciation: |2027-01-01| -- collectivité: Mayotte }
+  définition saint_barthélemy égal à résultat de TerritoireDeTaxation avec {
+    -- date_appréciation: |2027-01-01| -- collectivité: SaintBarthélemy }
+  définition monaco égal à résultat de TerritoireDeTaxation avec {
+    -- date_appréciation: |2027-01-01| -- collectivité: Monaco }
+  définition martinique égal à résultat de TerritoireDeTaxation avec {
+    -- date_appréciation: |2027-01-01| -- collectivité: Martinique }
+  assertion corse.territoire sous forme TerritoireMétropolitain
+  assertion non mayotte.taxe_applicable
+  assertion non saint_barthélemy.taxe_applicable
+  assertion monaco.territoire sous forme TerritoireMétropolitain
+  assertion martinique.territoire sous forme GuadeloupeEtMartinique
+```

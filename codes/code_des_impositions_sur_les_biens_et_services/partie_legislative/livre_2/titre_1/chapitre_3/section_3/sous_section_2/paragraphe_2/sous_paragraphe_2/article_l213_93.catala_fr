@@ -1,0 +1,127 @@
+> Module Cibs_l213_93
+
+## Code des impositions sur les biens et services, article L213-93
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 3 : Exonérations dérogatoires ; Sous-section 2 : Activités économiques d'intérêt général ; Paragraphe 2 : Enseignement et formation ; Sous-Paragraphe 2 : Apprentissage et formation professionnelle_
+
+**Exonération de la formation professionnelle continue.** Le champ
+Exonération dit si une formation professionnelle continue (code du travail,
+article L. 6311-1) ou un développement professionnel continu est exonéré :
+dispensé par un organisme public, ou par un organisme privé reconnu par
+l'administration. La rédaction publiée pour le 1er septembre 2026 n'est
+jamais entrée en vigueur (LEGI la clôt le 29 juillet 2026) ; avant le 1er
+janvier 2027, la règle est à l'article 261, 4, 4°, a du code général des
+impôts (module Cgi_261).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl21393_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exonération:
+  # Date de l'opération (fait générateur).
+  entrée date_appréciation contenu date
+  # Formation professionnelle continue ou développement professionnel continu.
+  entrée formation_professionnelle_continue contenu booléen
+  entrée organisme_public contenu booléen
+  # Organisme privé reconnu par l'administration (2°).
+  entrée organisme_privé_reconnu contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exonérée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl21393_2027_01_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053105740
+
+Est exonérée la formation professionnelle continue mentionnée au premier
+alinéa de l'article L. 6311-1 du code du travail ou le développement
+professionnel continu mentionné à l'article L. 4021-1 du code de la santé
+publique dispensé par l'un des organismes suivants :
+
+1° Un organisme public ;
+
+2° Un organisme privé qui a été reconnu comme poursuivant des objectifs
+comparables à un organisme mentionné au 1°. La reconnaissance est accordée sur
+demande par l'administration selon des modalités déterminées par arrêté du
+ministre chargé du budget.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054526207
+
+Est exonérée la formation professionnelle continue mentionnée au premier
+alinéa de l'article L. 6311-1 du code du travail ou le développement
+professionnel continu mentionné à l'article L. 4021-1 du code de la santé
+publique dispensé par l'un des organismes suivants :
+
+1° Un organisme public ;
+
+2° Un organisme privé qui a été reconnu comme poursuivant des objectifs
+comparables à un organisme mentionné au 1°. La reconnaissance est accordée sur
+demande par l'administration selon des modalités déterminées par décret.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition exonérée égal à
+    texte sous forme Cibsl21393_2027_01_01
+    et formation_professionnelle_continue
+    et (organisme_public ou organisme_privé_reconnu)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat reconnu contenu booléen
+  résultat non_reconnu contenu booléen
+  résultat en_2026 contenu booléen
+
+champ d'application TestExonération:
+  définition reconnu égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01|
+    -- formation_professionnelle_continue: vrai
+    -- organisme_public: faux -- organisme_privé_reconnu: vrai }).exonérée
+  définition non_reconnu égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01|
+    -- formation_professionnelle_continue: vrai
+    -- organisme_public: faux -- organisme_privé_reconnu: faux }).exonérée
+  définition en_2026 égal à (résultat de Exonération avec {
+    -- date_appréciation: |2026-12-31|
+    -- formation_professionnelle_continue: vrai
+    -- organisme_public: vrai -- organisme_privé_reconnu: faux }).applicable
+  assertion reconnu
+  assertion non non_reconnu
+  assertion non en_2026
+```

@@ -1,0 +1,240 @@
+> Module Cgian3_46_quater_0_zf
+
+## Code général des impôts, annexe III, article 46 quater-0 ZF
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre I bis : Impôt sur les sociétés ; Section VIII : Régime des groupes de sociétés_
+
+**Détention indirecte dans un groupe fiscal (article 223 A du code).** Le
+champ DétentionIndirecte calcule le pourcentage détenu par une société
+(la société mère du groupe, en pratique) dans une autre, directement et par
+des chaînes de participation : chaque chaîne vaut le produit de ses taux de
+détention successifs, un taux de 95 % au moins comptant pour la totalité du
+capital ; les chaînes et la détention directe s'additionnent (lecture
+retenue : les droits détenus par plusieurs chaînes se cumulent). Depuis le
+29 octobre 2015, la règle des 95 % pour la totalité ne s'applique pas à
+l'appréciation de la détention du capital de la société mère d'un groupe
+formé selon les premier, quatrième ou cinquième alinéas du I de l'article
+223 A, ni d'une entité mère non résidente (entrée).
+
+Lectures retenues. Avant 2015, la détention de 95 % s'entend des droits à
+dividendes et des droits de vote : chaque taux donné est le plus bas des
+deux. Le seuil de 95 % lui-même et l'écart des titres des salariés sont à
+l'article 223 A (module Cgi_223_a, champ DétentionGroupe) ; le troisième
+alinéa (sociétés détenues par un établissement stable) n'est pas calculé.
+Avant le 16 novembre 2012, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian346quater0zf_2012_11_16
+  -- Cgian346quater0zf_2015_10_29
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# Une chaîne de participation, de la société qui détient vers la société
+# détenue : les taux de détention successifs.
+déclaration structure Chaîne:
+  donnée taux contenu liste de décimal
+
+déclaration champ d'application DétentionIndirecte:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  entrée détention_directe contenu décimal
+  entrée chaînes contenu liste de Chaîne
+  # La détention appréciée est celle du capital de la société mère d'un
+  # groupe des premier, quatrième ou cinquième alinéas du I de l'article
+  # 223 A, ou d'une entité mère non résidente.
+  entrée capital_de_la_société_mère contenu booléen
+  interne texte contenu Texte
+  interne pour_la_totalité contenu booléen
+  résultat applicable contenu booléen
+  résultat taux_de_détention contenu décimal
+  résultat seuil_atteint contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2012-11-16|
+  conséquence égal à Cgian346quater0zf_2012_11_16
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2015-10-29|
+  conséquence égal à Cgian346quater0zf_2015_10_29
+```
+
+### Calcul commun aux deux rédactions
+
+```catala
+champ d'application DétentionIndirecte:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition pour_la_totalité sous condition texte sous forme AucunTexte
+  conséquence égal à faux
+
+  # « en multipliant entre eux les taux de détention successifs » ; « est
+  # considérée comme détenant ce capital en totalité » : chaque société
+  # intermédiaire détenue à 95 % au moins l'est pour la totalité ; le
+  # dernier taux, celui de la société dont la détention est appréciée,
+  # reste tel quel.
+  définition taux_de_détention égal à
+    soit total égal à
+      détention_directe +
+      (combine tout c parmi chaînes dans cumul initialement 0,0
+       avec cumul +
+         (selon (Liste.dernier_élément de c.taux) sous forme
+          -- Absent: 0,0
+          -- Présent contenu dernier:
+            dernier *
+            (combine tout t parmi (Liste.retire_dernier_élément de c.taux)
+             dans produit initialement 1,0
+             avec produit * (si pour_la_totalité et t >= 95% alors 1,0 sinon t)))) dans
+    si total > 1,0 alors 1,0 sinon total
+
+  # Article 223 A, I : 95 % au moins.
+  définition seuil_atteint égal à applicable et taux_de_détention >= 95%
+```
+
+### Version du 2012-11-16 au 2015-10-29 | LEGIARTI000026637678
+
+Pour l'application des dispositions de l'article 223 A du code général des
+impôts, la détention de 95% au moins du capital d'une société s'entend de la
+détention en pleine propriété de 95% au moins des droits à dividendes et de
+95% au moins des droits de vote attachés aux titres émis par cette société.
+
+Les droits détenus indirectement s'entendent des droits détenus par
+l'intermédiaire d'une chaîne de participation. Le pourcentage de ces droits
+est apprécié en multipliant entre eux les taux de détention successifs.
+Toutefois, pour cette appréciation, la société qui détient 95% au moins du
+capital d'une autre société est considérée comme détenant ce capital en
+totalité.
+
+```catala
+champ d'application DétentionIndirecte:
+  définition pour_la_totalité sous condition
+    texte sous forme Cgian346quater0zf_2012_11_16
+  conséquence égal à vrai
+```
+
+Peuvent être membres du groupe les sociétés détenues, dans les conditions
+mentionnées aux deux alinéas précédents, par une société étrangère dont
+l'établissement stable est membre du groupe, à la condition que leurs titres
+soient inscrits à l'actif du bilan fiscal de cet établissement stable.
+
+### Version à compter du 2015-10-29 | LEGIARTI000031391602
+
+Pour l'application des dispositions de l'article 223 A du code général des
+impôts, les droits détenus indirectement à 95 % au moins s'entendent des
+droits détenus par l'intermédiaire d'une chaîne de participation. Le
+pourcentage de ces droits est apprécié en multipliant entre eux les taux de
+détention successifs. Toutefois, pour cette appréciation, la société qui
+détient 95% au moins du capital d'une autre société est considérée comme
+détenant ce capital en totalité. La phrase précédente ne s'applique pas pour
+l'appréciation de la détention du capital de la société mère d'un groupe formé
+en application des premier, quatrième ou cinquième alinéas du I de l'article
+223 A du code général des impôts, ni pour l'appréciation de la détention du
+capital d'une entité mère non résidente au sens du deuxième alinéa du I de
+l'article 223 A précité.
+
+```catala
+champ d'application DétentionIndirecte:
+  définition pour_la_totalité sous condition
+    texte sous forme Cgian346quater0zf_2015_10_29
+  conséquence égal à non capital_de_la_société_mère
+```
+
+Peuvent être membres du groupe les sociétés détenues, dans les conditions
+mentionnées au sixième alinéa du I de l'article 223 A du code général des
+impôts, par une société établie hors de France dont l'établissement stable est
+membre du groupe, à la condition que leurs titres soient inscrits à l'actif du
+bilan fiscal de cet établissement stable.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2012-11-15| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestChaînes:
+  résultat à_95_pour_cent contenu DétentionIndirecte
+  résultat sous_95_pour_cent contenu DétentionIndirecte
+  résultat société_mère contenu DétentionIndirecte
+  résultat cumul contenu DétentionIndirecte
+
+champ d'application TestChaînes:
+  # La mère détient 96 % de B, qui détient 96 % de C : C est détenue à 96 %.
+  définition à_95_pour_cent égal à résultat de DétentionIndirecte avec {
+    -- date_appréciation: |2026-12-31|
+    -- détention_directe: 0,0
+    -- chaînes: [ Chaîne { -- taux: [96%; 96%] } ]
+    -- capital_de_la_société_mère: faux }
+  # 94 % puis 99 % : 93,06 %.
+  définition sous_95_pour_cent égal à résultat de DétentionIndirecte avec {
+    -- date_appréciation: |2026-12-31|
+    -- détention_directe: 0,0
+    -- chaînes: [ Chaîne { -- taux: [94%; 99%] } ]
+    -- capital_de_la_société_mère: faux }
+  # Capital de la société mère : pas de règle des 95 % depuis 2015.
+  définition société_mère égal à résultat de DétentionIndirecte avec {
+    -- date_appréciation: |2026-12-31|
+    -- détention_directe: 0,0
+    -- chaînes: [ Chaîne { -- taux: [96%; 99%] } ]
+    -- capital_de_la_société_mère: vrai }
+  # 50 % en direct et 50 % par une filiale détenue à 95 % (pour la totalité).
+  définition cumul égal à résultat de DétentionIndirecte avec {
+    -- date_appréciation: |2026-12-31|
+    -- détention_directe: 50%
+    -- chaînes: [ Chaîne { -- taux: [95%; 50%] } ]
+    -- capital_de_la_société_mère: faux }
+  assertion à_95_pour_cent.taux_de_détention = 96%
+  assertion à_95_pour_cent.seuil_atteint
+  assertion sous_95_pour_cent.taux_de_détention = 93,06%
+  assertion non sous_95_pour_cent.seuil_atteint
+  assertion société_mère.taux_de_détention = 95,04%
+  assertion cumul.taux_de_détention = 100%
+  assertion cumul.seuil_atteint
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvant2015:
+  résultat r contenu DétentionIndirecte
+  résultat avant contenu DétentionIndirecte
+
+champ d'application TestAvant2015:
+  # En 2014, la règle des 95 % pour la totalité vaut aussi pour la mère.
+  définition r égal à résultat de DétentionIndirecte avec {
+    -- date_appréciation: |2015-10-28|
+    -- détention_directe: 0,0
+    -- chaînes: [ Chaîne { -- taux: [96%; 99%] } ]
+    -- capital_de_la_société_mère: vrai }
+  définition avant égal à résultat de DétentionIndirecte avec {
+    -- date_appréciation: |2012-11-15|
+    -- détention_directe: 100%
+    -- chaînes: []
+    -- capital_de_la_société_mère: faux }
+  assertion r.taux_de_détention = 99%
+  assertion non avant.applicable
+  assertion non avant.seuil_atteint
+```

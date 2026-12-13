@@ -2,7 +2,7 @@
 
 [Code général des impôts, annexe III](../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../README.md) › [Première partie : Impôts d'État](../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../README.md)
 
-84 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+84 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -23,7 +23,7 @@
 - [Section VI nonies : Réduction d'impôt pour mise à disposition d'une flotte de vélos](section_6_nonies/README.md): 2 articles
 - [Section VI decies : Crédit d'impôt en faveur des créateurs de jeux vidéo](section_6_decies/README.md): 3 articles
 - [Section VII : Bénéfice imposable des caisses de crédit mutuel agricole et rural](section_7/README.md): 2 articles
-- [Section VIII : Régime des groupes de sociétés](section_8/README.md): 10 articles
+- [Section VIII : Régime des groupes de sociétés](section_8/README.md): 10 articles, 1 in Catala
 - [Section VIII bis : Régime de taxation au tonnage](section_8_bis/README.md): 2 articles
 - [Section VIII ter : Imputation de déficits subis à l'étranger par les petites et moyennes entreprises](section_8_ter/README.md): 1 article
 - [Section XI : Régime des amortissements réputés différés en période déficitaire en cas de reprise ou de transfert d'activités](section_11/README.md): 6 articles

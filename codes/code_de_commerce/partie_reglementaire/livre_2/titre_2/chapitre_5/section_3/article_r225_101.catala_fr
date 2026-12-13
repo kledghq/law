@@ -1,0 +1,106 @@
+> Module Ccom_r225_101
+
+## Code de commerce, article R225-101
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre V : Des sociétés anonymes. ; Section 3 : Des assemblées d'actionnaires._
+
+**Scrutateurs de l'assemblée d'actionnaires.** Le champ Scrutateurs
+désigne, parmi les membres de l'assemblée qui acceptent la fonction, les
+deux qui disposent du plus grand nombre de voix. Le secrétaire, désigné par
+le bureau, n'est pas calculé. Lecture : à égalité de voix, le rang dans la
+feuille de présence départage (le texte ne dit rien) ; les scrutateurs sont
+rendus dans l'ordre de la feuille.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr225101_2007_03_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration structure Membre:
+  # Rang du membre dans la feuille de présence.
+  donnée rang contenu entier
+  donnée voix contenu entier
+  donnée accepte contenu booléen
+
+déclaration champ d'application Scrutateurs:
+  entrée date_appréciation contenu date
+  entrée membres contenu liste de Membre
+  interne texte contenu Texte
+  interne candidats contenu liste de Membre
+  résultat applicable contenu booléen
+  résultat scrutateurs contenu liste de entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2007-03-27|
+  conséquence égal à Ccomr225101_2007_03_27
+```
+
+### Version à compter du 2007-03-27 | LEGIARTI000006261146
+
+Sont scrutateurs de l'assemblée, les deux membres de l'assemblée disposant du
+plus grand nombre de voix et acceptant cette fonction.
+
+Le bureau de l'assemblée en désigne le secrétaire qui, sauf disposition
+contraire des statuts, peut être choisi en dehors des actionnaires.
+
+```catala
+champ d'application Scrutateurs:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition candidats égal à
+    liste de m parmi membres tel que m.accepte
+  # « les deux membres de l'assemblée disposant du plus grand nombre de voix
+  # et acceptant cette fonction »
+  définition scrutateurs égal à
+    si non applicable alors [] sinon
+    transforme chaque m parmi
+      (liste de m parmi candidats tel que
+        nombre de (liste de n parmi candidats tel que
+          (n.voix > m.voix) ou (n.voix = m.voix et n.rang < m.rang)) < 2)
+    en m.rang
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-03-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestScrutateurs:
+  résultat r contenu Scrutateurs
+
+champ d'application TestScrutateurs:
+  définition r égal à résultat de Scrutateurs avec {
+    -- date_appréciation: |2026-06-30|
+    -- membres: [
+      Membre { -- rang: 1 -- voix: 5000 -- accepte: faux };
+      Membre { -- rang: 2 -- voix: 1200 -- accepte: vrai };
+      Membre { -- rang: 3 -- voix: 3000 -- accepte: vrai };
+      Membre { -- rang: 4 -- voix: 1200 -- accepte: vrai } ] }
+  assertion r.scrutateurs = [2; 3]
+```

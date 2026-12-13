@@ -248,6 +248,72 @@ export function cvaeValueAddedCap(input: { year: number; turnoverCents: number; 
   return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1586 sexies, I, 7', idOf(IDS_1586_SEXIES, texte.tag))], capPercent: Number(r.pourcentage.num * 100n) / Number(r.pourcentage.den), capCents: cents(r.plafond), capped: r.plafonnee, valueAddedCents: cents(r.valeurAjouteeRetenue) }
 }
 
+// CVAE: turnover and value added of the general case (CGI art. 1586 sexies, I, 1, 4 and 7)
+
+/** The items of CGI art. 1586 sexies, I, 1 and 4, in cents; all positive except stockChangeCents (positive: increase, added; negative: decrease, deducted). Which accounts go where is the caller's. */
+export interface CvaeValueAddedInput {
+  year: number
+  /** I, 1: sales of goods, services and merchandise. */
+  salesCents: number
+  royaltiesCents?: number
+  /** Gains on disposals of fixed assets from the normal and current activity. */
+  ordinaryDisposalGainsCents?: number
+  /** Re-invoiced costs booked on the transfer-of-charges account. */
+  reinvoicedCostsCents?: number
+  /** I, 4, a: other current operating income (not in turnover, joint-operation shares excluded). */
+  otherOperatingIncomeCents?: number
+  /** Capitalised production, up to the deductible charges that made it. */
+  capitalisedProductionCents?: number
+  operatingGrantsCents?: number
+  stockChangeCents?: number
+  /** Transfers of deductible charges not in turnover. */
+  chargeTransfersCents?: number
+  /** Recoveries on written-off receivables from operations. */
+  recoveredBadDebtsCents?: number
+  /** I, 4, b: purchases with ancillary costs, net of rebates obtained. */
+  purchasesCents?: number
+  /** External services net of rebates, rents and royalties of more than six months (or leasing) excluded. */
+  externalServicesCents?: number
+  /** Turnover taxes and similar, indirect contributions, TICPE. */
+  turnoverTaxesCents?: number
+  otherOperatingChargesCents?: number
+  /** Depreciation of tangible assets let for more than six months, leased or under location-gérance. */
+  leasedAssetsDepreciationCents?: number
+  /** Losses on disposals of fixed assets from the normal and current activity. */
+  ordinaryDisposalLossesCents?: number
+}
+
+/**
+ * Turnover (I, 1) and value added (I, 4) of the general case of CVAE, with
+ * the cap of I, 7 (80 % of turnover up to 7 600 000 €, 85 % above).
+ */
+export function cvaeValueAdded(input: CvaeValueAddedInput): Dated<{ turnoverCents: number; valueAddedCents: number; capped: boolean; valueAddedKeptCents: number }> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = VaCap.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const m = (c: number | undefined, name: string) => money(c ?? 0, name)
+  const r = VaCap.valeurAjouteeGenerale({
+    dateAppreciationIn: day(asOf),
+    ventesIn: m(input.salesCents, 'salesCents'),
+    redevancesIn: m(input.royaltiesCents, 'royaltiesCents'),
+    plusValuesCourantesIn: m(input.ordinaryDisposalGainsCents, 'ordinaryDisposalGainsCents'),
+    refacturationsDeFraisIn: m(input.reinvoicedCostsCents, 'reinvoicedCostsCents'),
+    autresProduitsDeGestionCouranteIn: m(input.otherOperatingIncomeCents, 'otherOperatingIncomeCents'),
+    productionImmobiliseeRetenueIn: m(input.capitalisedProductionCents, 'capitalisedProductionCents'),
+    subventionsDExploitationIn: m(input.operatingGrantsCents, 'operatingGrantsCents'),
+    variationDesStocksIn: m(input.stockChangeCents, 'stockChangeCents'),
+    transfertsDeChargesDeductiblesIn: m(input.chargeTransfersCents, 'chargeTransfersCents'),
+    rentreesSurCreancesAmortiesIn: m(input.recoveredBadDebtsCents, 'recoveredBadDebtsCents'),
+    achatsNetsIn: m(input.purchasesCents, 'purchasesCents'),
+    servicesExterieursRetenusIn: m(input.externalServicesCents, 'externalServicesCents'),
+    taxesSurLeChiffreDAffairesEtAssimileesIn: m(input.turnoverTaxesCents, 'turnoverTaxesCents'),
+    autresChargesDeGestionCouranteIn: m(input.otherOperatingChargesCents, 'otherOperatingChargesCents'),
+    dotationsBiensDonnesEnLocationIn: m(input.leasedAssetsDepreciationCents, 'leasedAssetsDepreciationCents'),
+    moinsValuesCourantesIn: m(input.ordinaryDisposalLossesCents, 'ordinaryDisposalLossesCents'),
+  })
+  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1586 sexies, I', idOf(IDS_1586_SEXIES, texte.tag))], turnoverCents: cents(r.chiffreAffaires), valueAddedCents: cents(r.valeurAjoutee), capped: r.plafonnee, valueAddedKeptCents: cents(r.valeurAjouteeRetenue) }
+}
+
 // CVAE: declaration (CGI art. 1586 octies)
 
 const IDS_1586_OCTIES = {
