@@ -522,6 +522,9 @@ champ d'application Déclaration:
     -- bénéfice_distribué: normal.distributions + réduit.distributions
     -- bénéfice_exclu:
          normal.ligne_7 + normal.ligne_10 + réduit.ligne_7 + réduit.ligne_10
+    # Les lignes 7 et 10 sont déjà la part non distribuée : rien à retirer
+    # en proportion.
+    -- bénéfice_impôt_payé_par_crédits: 0 €
     -- option_exclue: option_exclue
   }
 
@@ -738,10 +741,10 @@ champ d'application TestSansReport:
   assertion exclue.ligne_15 = 0 €
   assertion exclue.ligne_19 = 0 €
   assertion exclue.ligne_18 = 300 000 €
-  # Clôture avant le 1er janvier 2023 : aucune rédaction de l'article 220
+  # Clôture avant le 7 juin 2013 : aucune rédaction de l'article 220
   # quinquies n'est tenue, rien n'est reporté.
   définition avant_2023 égal à résultat de Déclaration avec {
-    -- date_clôture: |2022-12-31|
+    -- date_clôture: |2013-06-06|
     -- bénéfice_normal: 600 000 €
     -- distributions_normal: 0 €
     -- crédits_revenus_mobiliers_normal: 0 €
