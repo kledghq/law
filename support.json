@@ -292,6 +292,10 @@
    },
    "obligations": {
     "supported": [
+     "ACC-BOOKS",
+     "ACC-PERIOD-CLOSING",
+     "ACC-ANNUAL-ACCOUNTS",
+     "ACC-FEC",
      "CO-APPROVAL-SASU",
      "CO-MANAGEMENT-REPORT",
      "CO-CONFIDENTIALITY",
@@ -318,6 +322,10 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "ACC-INVENTORY",
+     "ACC-PROCEDURES",
+     "ACC-RETENTION",
+     "ACC-ANTI-FRAUD",
      "CO-FILING",
      "CO-REGISTER",
      "CO-AGREEMENTS",
@@ -653,6 +661,10 @@
    },
    "obligations": {
     "supported": [
+     "ACC-BOOKS",
+     "ACC-PERIOD-CLOSING",
+     "ACC-ANNUAL-ACCOUNTS",
+     "ACC-FEC",
      "CO-APPROVAL-SASU",
      "CO-APPROVAL-SAS",
      "CO-MANAGEMENT-REPORT",
@@ -680,6 +692,10 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "ACC-INVENTORY",
+     "ACC-PROCEDURES",
+     "ACC-RETENTION",
+     "ACC-ANTI-FRAUD",
      "CO-FILING",
      "CO-REGISTER",
      "CO-AGREEMENTS",
@@ -1018,6 +1034,10 @@
    },
    "obligations": {
     "supported": [
+     "ACC-BOOKS",
+     "ACC-PERIOD-CLOSING",
+     "ACC-ANNUAL-ACCOUNTS",
+     "ACC-FEC",
      "CO-APPROVAL-SARL",
      "CO-MANAGEMENT-REPORT",
      "CO-CONFIDENTIALITY",
@@ -1044,6 +1064,10 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "ACC-INVENTORY",
+     "ACC-PROCEDURES",
+     "ACC-RETENTION",
+     "ACC-ANTI-FRAUD",
      "CO-FILING",
      "CO-REGISTER",
      "CO-AGREEMENTS",
@@ -1380,6 +1404,10 @@
    },
    "obligations": {
     "supported": [
+     "ACC-BOOKS",
+     "ACC-PERIOD-CLOSING",
+     "ACC-ANNUAL-ACCOUNTS",
+     "ACC-FEC",
      "CO-APPROVAL-EURL",
      "CO-MANAGEMENT-REPORT",
      "CO-CONFIDENTIALITY",
@@ -1406,6 +1434,10 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "ACC-INVENTORY",
+     "ACC-PROCEDURES",
+     "ACC-RETENTION",
+     "ACC-ANTI-FRAUD",
      "CO-FILING",
      "CO-REGISTER",
      "CO-AGREEMENTS",
@@ -1730,6 +1762,10 @@
    },
    "obligations": {
     "supported": [
+     "ACC-BOOKS",
+     "ACC-PERIOD-CLOSING",
+     "ACC-ANNUAL-ACCOUNTS",
+     "ACC-FEC",
      "CO-APPROVAL-EURL",
      "CO-MANAGEMENT-REPORT",
      "CO-CONFIDENTIALITY",
@@ -1749,6 +1785,10 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "ACC-INVENTORY",
+     "ACC-PROCEDURES",
+     "ACC-RETENTION",
+     "ACC-ANTI-FRAUD",
      "CO-FILING",
      "CO-REGISTER",
      "CO-AGREEMENTS",
@@ -2074,6 +2114,10 @@
    },
    "obligations": {
     "supported": [
+     "ACC-BOOKS",
+     "ACC-PERIOD-CLOSING",
+     "ACC-ANNUAL-ACCOUNTS",
+     "ACC-FEC",
      "CO-APPROVAL-SA",
      "CO-MANAGEMENT-REPORT",
      "CO-CONFIDENTIALITY",
@@ -2100,6 +2144,10 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "ACC-INVENTORY",
+     "ACC-PROCEDURES",
+     "ACC-RETENTION",
+     "ACC-ANTI-FRAUD",
      "CO-SA-GOVERNANCE",
      "CO-FILING",
      "CO-REGISTER",
@@ -2440,6 +2488,10 @@
    },
    "obligations": {
     "supported": [
+     "ACC-BOOKS",
+     "ACC-PERIOD-CLOSING",
+     "ACC-ANNUAL-ACCOUNTS",
+     "ACC-FEC",
      "CO-APPROVAL-SARL",
      "CO-MANAGEMENT-REPORT",
      "CO-CONFIDENTIALITY",
@@ -2466,6 +2518,10 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "ACC-INVENTORY",
+     "ACC-PROCEDURES",
+     "ACC-RETENTION",
+     "ACC-ANTI-FRAUD",
      "CO-FILING",
      "CO-REGISTER",
      "CO-AGREEMENTS",
@@ -2802,6 +2858,10 @@
    },
    "obligations": {
     "supported": [
+     "ACC-BOOKS",
+     "ACC-PERIOD-CLOSING",
+     "ACC-ANNUAL-ACCOUNTS",
+     "ACC-FEC",
      "CO-APPROVAL-SASU",
      "CO-APPROVAL-SAS",
      "CO-MANAGEMENT-REPORT",
@@ -2829,6 +2889,10 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "ACC-INVENTORY",
+     "ACC-PROCEDURES",
+     "ACC-RETENTION",
+     "ACC-ANTI-FRAUD",
      "CO-FILING",
      "CO-REGISTER",
      "CO-AGREEMENTS",
@@ -3150,6 +3214,10 @@
    },
    "obligations": {
     "supported": [
+     "ACC-BOOKS",
+     "ACC-PERIOD-CLOSING",
+     "ACC-ANNUAL-ACCOUNTS",
+     "ACC-FEC",
      "CO-APPROVAL-SCI",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
@@ -3165,6 +3233,10 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "ACC-INVENTORY",
+     "ACC-PROCEDURES",
+     "ACC-RETENTION",
+     "ACC-ANTI-FRAUD",
      "CO-REGISTER",
      "LOC-1447-C",
      "LOC-1447-M",
@@ -3483,6 +3555,10 @@
    },
    "obligations": {
     "supported": [
+     "ACC-BOOKS",
+     "ACC-PERIOD-CLOSING",
+     "ACC-ANNUAL-ACCOUNTS",
+     "ACC-FEC",
      "CO-APPROVAL-SCI",
      "IS-2571",
      "IS-2572",
@@ -3505,6 +3581,10 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "ACC-INVENTORY",
+     "ACC-PROCEDURES",
+     "ACC-RETENTION",
+     "ACC-ANTI-FRAUD",
      "CO-REGISTER",
      "IS-2065",
      "IS-2573",
@@ -3818,6 +3898,10 @@
    },
    "obligations": {
     "supported": [
+     "ACC-BOOKS",
+     "ACC-PERIOD-CLOSING",
+     "ACC-ANNUAL-ACCOUNTS",
+     "ACC-FEC",
      "CO-MANAGEMENT-REPORT",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
@@ -3833,6 +3917,10 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "ACC-INVENTORY",
+     "ACC-PROCEDURES",
+     "ACC-RETENTION",
+     "ACC-ANTI-FRAUD",
      "CO-REGISTER",
      "CO-PAYMENT-DELAYS",
      "LOC-1447-C",
@@ -4138,6 +4226,10 @@
    },
    "obligations": {
     "supported": [
+     "ACC-BOOKS",
+     "ACC-PERIOD-CLOSING",
+     "ACC-ANNUAL-ACCOUNTS",
+     "ACC-FEC",
      "CO-MANAGEMENT-REPORT",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
@@ -4153,6 +4245,10 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "ACC-INVENTORY",
+     "ACC-PROCEDURES",
+     "ACC-RETENTION",
+     "ACC-ANTI-FRAUD",
      "CO-REGISTER",
      "CO-PAYMENT-DELAYS",
      "LOC-1447-C",
@@ -4474,6 +4570,10 @@
    },
    "obligations": {
     "supported": [
+     "ACC-BOOKS",
+     "ACC-PERIOD-CLOSING",
+     "ACC-ANNUAL-ACCOUNTS",
+     "ACC-FEC",
      "CO-MANAGEMENT-REPORT",
      "CO-CONFIDENTIALITY",
      "CO-LEGAL-RESERVE",
@@ -4499,6 +4599,10 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "ACC-INVENTORY",
+     "ACC-PROCEDURES",
+     "ACC-RETENTION",
+     "ACC-ANTI-FRAUD",
      "CO-FILING",
      "CO-REGISTER",
      "CO-AGREEMENTS",
@@ -4819,6 +4923,10 @@
    },
    "obligations": {
     "supported": [
+     "ACC-BOOKS",
+     "ACC-PERIOD-CLOSING",
+     "ACC-ANNUAL-ACCOUNTS",
+     "ACC-FEC",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1329-AC",
@@ -4833,6 +4941,10 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "ACC-INVENTORY",
+     "ACC-PROCEDURES",
+     "ACC-RETENTION",
+     "ACC-ANTI-FRAUD",
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
