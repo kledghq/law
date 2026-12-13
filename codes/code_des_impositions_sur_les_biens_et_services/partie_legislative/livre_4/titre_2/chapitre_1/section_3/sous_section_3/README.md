@@ -2,11 +2,11 @@
 
 [Code des impositions sur les biens et services](../../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../../README.md) › [Livre IV : AUTRES IMPOSITIONS SECTORIELLES](../../../../README.md) › [Titre II : MOBILITÉS](../../../README.md) › [Chapitre Ier : DÉPLACEMENTS ROUTIERS](../../README.md) › [Section 3 : Taxes sur l'affectation des véhicules à des fins économiques](../README.md)
 
-49 articles, 6 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+49 articles, 7 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Paragraphe 1 : Règle générale de calcul](paragraphe_1/README.md): 2 articles, 1 in Catala
+- [Paragraphe 1 : Règle générale de calcul](paragraphe_1/README.md): 2 articles, 2 in Catala
 - [Paragraphe 2 : Règles particulières de calcul](paragraphe_2/README.md): 3 articles
 - [Paragraphe 3 : Tarifs de la taxe annuelle sur les émissions de dioxyde de carbone des véhicules de tourisme](paragraphe_3/README.md): 15 articles, 4 in Catala
 - [Paragraphe 3 bis : Tarif de la taxe annuelle incitative relative à l'acquisition de véhicules légers à faibles émissions](paragraphe_3_bis/README.md): 6 articles

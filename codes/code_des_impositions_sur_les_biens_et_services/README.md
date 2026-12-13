@@ -1,8 +1,8 @@
 # Code des impositions sur les biens et services
 
-2859 articles, 77 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2859 articles, 81 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [PARTIE RÉGLEMENTAIRE](partie_reglementaire/README.md): 528 articles, 5 in Catala
-- [PARTIE LÉGISLATIVE](partie_legislative/README.md): 2331 articles, 72 in Catala
+- [PARTIE RÉGLEMENTAIRE](partie_reglementaire/README.md): 528 articles, 7 in Catala
+- [PARTIE LÉGISLATIVE](partie_legislative/README.md): 2331 articles, 74 in Catala
