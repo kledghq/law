@@ -1,0 +1,169 @@
+> Module Cibs_l223_42
+
+> Usage de Cibs_l223_35
+> Usage de Cibs_l223_39
+> Usage de Cibs_l223_41
+
+## Code des impositions sur les biens et services, article L223-42
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre III : MONTANT DE LA TAXE DÉDUCTIBLE ; Section 3 : Dispositions spécifiques aux biens d'investissement ; Sous-section 2 : Modifications de l'utilisation et réaffectations ; Paragraphe 3 : Réaffectations_
+
+**Taxe résiduelle non déductible, à compter de 2027.** Le champ
+TaxeRésiduelleNonDéductible dit si la taxe résiduelle d'une réaffectation
+n'est pas déductible : livraison ou prestation à titre onéreux (4° de
+l'article L223-35, module Cibs_l223_35) qui n'ouvre pas droit à déduction
+(article L223-41, module Cibs_l223_41) et dont le destinataire n'est pas un
+assujetti pour lequel le bien est un bien d'investissement (2° de l'article
+L223-39, module Cibs_l223_39) ; rupture du lien direct et immédiat avec les
+opérations d'aval (5°).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl22342_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TaxeRésiduelleNonDéductible:
+  # Date de la réaffectation.
+  entrée date_appréciation contenu date
+  entrée évènement contenu Cibs_l223_35.Évènement
+  # L'opération ouvre droit à déduction de la taxe d'amont.
+  entrée opération_ouvrant_droit_à_déduction contenu booléen
+  # Le destinataire est un assujetti pour lequel le bien est un bien
+  # d'investissement.
+  entrée destinataire_bien_d_investissement contenu booléen
+  interne texte contenu Texte
+  interne relève_de_l223_39 contenu booléen
+  interne relève_de_l223_41 contenu booléen
+  résultat non_déductible contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl22342_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525067
+
+La taxe résiduelle n'est pas déductible dans les cas suivants :
+
+1° Celui mentionné au 4° de l'article L. 223-35, lorsqu'il ne relève ni du 2°
+de l'article L. 223-39, ni de l'article L. 223-41 ;
+
+2° Celui mentionné au 5° du même article L. 223-35.
+
+```catala
+champ d'application TaxeRésiduelleNonDéductible:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition relève_de_l223_39 égal à
+    (résultat de Cibs_l223_39.NouvellePériode avec {
+      -- date_appréciation: date_appréciation
+      -- évènement: évènement
+      -- opération_ouvrant_droit_à_déduction:
+        opération_ouvrant_droit_à_déduction
+      -- destinataire_bien_d_investissement:
+        destinataire_bien_d_investissement
+      -- début_nouvelle_utilisation: date_appréciation
+    }).transfert_au_destinataire
+
+  définition relève_de_l223_41 égal à
+    (résultat de Cibs_l223_41.RéaffectationOuvrantDroit avec {
+      -- date_appréciation: date_appréciation
+      -- évènement: évènement
+      -- opération_ouvrant_droit_à_déduction:
+        opération_ouvrant_droit_à_déduction
+      -- taxe_résiduelle: 0 €
+    }).intégralement_déductible
+
+  # 1° : le 4° de l'article L223-35 « lorsqu'il ne relève ni du 2° de
+  # l'article L. 223-39, ni de l'article L. 223-41 » ; 2° : le 5°.
+  définition non_déductible égal à
+    (texte sous forme Cibsl22342_2027_01_01)
+    et (((évènement sous forme Cibs_l223_35.Évènement.TransmissionOnéreuse)
+        et non relève_de_l223_39
+        et non relève_de_l223_41)
+      ou (évènement sous forme Cibs_l223_35.Évènement.RuptureDuLien))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestNonDéductible:
+  résultat vente_à_un_particulier contenu TaxeRésiduelleNonDéductible
+  résultat vente_à_un_assujetti contenu TaxeRésiduelleNonDéductible
+  résultat vente_taxée contenu TaxeRésiduelleNonDéductible
+  résultat rupture contenu TaxeRésiduelleNonDéductible
+  résultat perte contenu TaxeRésiduelleNonDéductible
+  résultat avant contenu TaxeRésiduelleNonDéductible
+
+champ d'application TestNonDéductible:
+  définition vente_à_un_particulier égal à
+    résultat de TaxeRésiduelleNonDéductible avec {
+      -- date_appréciation: |2027-01-01|
+      -- évènement: Cibs_l223_35.Évènement.TransmissionOnéreuse
+      -- opération_ouvrant_droit_à_déduction: faux
+      -- destinataire_bien_d_investissement: faux }
+  définition vente_à_un_assujetti égal à
+    résultat de TaxeRésiduelleNonDéductible avec {
+      -- date_appréciation: |2027-01-01|
+      -- évènement: Cibs_l223_35.Évènement.TransmissionOnéreuse
+      -- opération_ouvrant_droit_à_déduction: faux
+      -- destinataire_bien_d_investissement: vrai }
+  définition vente_taxée égal à
+    résultat de TaxeRésiduelleNonDéductible avec {
+      -- date_appréciation: |2027-01-01|
+      -- évènement: Cibs_l223_35.Évènement.TransmissionOnéreuse
+      -- opération_ouvrant_droit_à_déduction: vrai
+      -- destinataire_bien_d_investissement: faux }
+  définition rupture égal à
+    résultat de TaxeRésiduelleNonDéductible avec {
+      -- date_appréciation: |2027-01-01|
+      -- évènement: Cibs_l223_35.Évènement.RuptureDuLien
+      -- opération_ouvrant_droit_à_déduction: faux
+      -- destinataire_bien_d_investissement: faux }
+  définition perte égal à
+    résultat de TaxeRésiduelleNonDéductible avec {
+      -- date_appréciation: |2027-01-01|
+      -- évènement: Cibs_l223_35.Évènement.PerteQualification
+      -- opération_ouvrant_droit_à_déduction: faux
+      -- destinataire_bien_d_investissement: faux }
+  définition avant égal à
+    résultat de TaxeRésiduelleNonDéductible avec {
+      -- date_appréciation: |2026-12-31|
+      -- évènement: Cibs_l223_35.Évènement.RuptureDuLien
+      -- opération_ouvrant_droit_à_déduction: faux
+      -- destinataire_bien_d_investissement: faux }
+  assertion vente_à_un_particulier.non_déductible
+  assertion non vente_à_un_assujetti.non_déductible
+  assertion non vente_taxée.non_déductible
+  assertion rupture.non_déductible
+  assertion non perte.non_déductible
+  assertion non avant.non_déductible
+```
