@@ -80,6 +80,12 @@ déclaration champ d'application RelevéDAcompte:
   résultat cadre_m contenu argent
   résultat cadre_o contenu argent
   résultat cadre_p contenu argent
+  # Taux de la taxe additionnelle (M), de la contribution complémentaire (O)
+  # et acompte jusqu'auquel le paiement est dispensé, donnés en résultat pour
+  # que l'API les expose.
+  résultat taux_taxe_additionnelle contenu décimal
+  résultat taux_contribution_complémentaire contenu décimal
+  résultat seuil_dispense contenu argent
   résultat dispensé_de_paiement contenu booléen
   résultat ligne_19 contenu argent
 ```
@@ -1442,17 +1448,22 @@ champ d'application RelevéDAcompte:
     positif de (cadre_i + (arrondi de augmentation) - (arrondi de diminution))
   # « Taxe additionnelle (L x 13,84 %) »
   définition cadre_m égal à
-    si case_m0 alors 0 € sinon arrondi de (cadre_l * 13,84 %)
+    si case_m0 alors 0 € sinon arrondi de (cadre_l * taux_taxe_additionnelle)
+  définition taux_taxe_additionnelle égal à 13,84 %
   # « Acompte de contribution complémentaire (L x 2 x 47,4 %) » ; « dû lors du
   # versement du second acompte de CVAE en septembre 2025 ».
   définition cadre_o égal à
-    si acompte_de_septembre alors arrondi de ((cadre_l * 2,0) * 47,4 %) sinon 0 €
+    si acompte_de_septembre
+    alors arrondi de ((cadre_l * 2,0) * taux_contribution_complémentaire)
+    sinon 0 €
+  définition taux_contribution_complémentaire égal à 47,4 %
   # « TOTAL À PAYER (L + M + O) »
   définition cadre_p égal à cadre_l + cadre_m + cadre_o
 
   # « Vous êtes dispensé du paiement de l'acompte si celui-ci est inférieur
   # ou égal à 750 €. »
-  définition dispensé_de_paiement égal à cadre_p <= 750 €
+  définition seuil_dispense égal à 750 €
+  définition dispensé_de_paiement égal à cadre_p <= seuil_dispense
   # « MONTANT TOTAL À PAYER : Report de la ligne 18 »
   définition ligne_19 égal à si dispensé_de_paiement alors 0 € sinon cadre_p
 ```
@@ -1484,6 +1495,9 @@ champ d'application TestGrandeEntreprise:
     -- case_m0: faux
   }
   assertion septembre.cadre_b = 0,19
+  assertion septembre.taux_taxe_additionnelle = 13,84 %
+  assertion septembre.taux_contribution_complémentaire = 47,4 %
+  assertion septembre.seuil_dispense = 750 €
   assertion septembre.cadre_d = 17 000 000 000 €
   assertion septembre.cadre_e = 30 400 000 €
   assertion septembre.cadre_f = 15 200 000 €
