@@ -1,0 +1,110 @@
+> Module Cibs_d421_48
+
+> Usage de Cibs_d161_27
+
+## Code des impositions sur les biens et services, article D421-48
+
+_PARTIE RÉGLEMENTAIRE ; Livre IV : DISPOSITIFS SECTORIELS ; Titre II : MOBILITÉS ; Chapitre Ier : DÉPLACEMENTS ROUTIERS ; Section 3 : Taxes sur l'affectation des véhicules à des fins économiques_
+
+**Période déclarative des taxes sur l'affectation des véhicules à des fins
+économiques.** Le champ PériodeDéclarative donne la période déclarative de
+ces taxes selon le régime déclaratif du redevable : l'année civile pour les
+régimes mensuel et trimestriel (par dérogation aux 1° et 2° de l'article D.
+161-27), la période de l'article D. 161-27 pour les autres régimes
+(l'exercice comptable au régime simplifié, l'année civile aux régimes
+agricole et annuel). L'échéance de la déclaration de cette période est celle
+de l'article A. 161-28 (avril de l'année suivante pour une année civile au
+régime mensuel ou trimestriel).
+
+La date d'appréciation est un jour de l'année de la taxe. Une seule
+rédaction, depuis le 1er janvier 2025 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsd42148_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PériodeDéclarative:
+  entrée date_appréciation contenu date
+  entrée régime contenu Cibs_d161_27.Régime
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat période contenu optionnel de Cibs_d161_27.Période
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cibsd42148_2025_01_01
+```
+
+### Version à compter du 2025-01-01 | LEGIARTI000049804000
+
+Par dérogation aux 1° et 2° de l'article D. 161-27, pour le redevable relevant
+du régime mensuel ou trimestriel de déclaration mentionnés aux a et b du 1° de
+l'article D. 161-26, la période déclarative est l'année civile.
+
+```catala
+champ d'application PériodeDéclarative:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition période égal à
+    si non applicable alors Absent
+    sinon selon régime sous forme
+      -- Mensuel: Présent contenu Cibs_d161_27.Période.AnnéeCivile
+      -- Trimestriel: Présent contenu Cibs_d161_27.Période.AnnéeCivile
+      -- n'importe quel:
+        (résultat de Cibs_d161_27.PériodeDéclarative avec {
+          -- date_appréciation: date_appréciation
+          -- régime: régime
+          -- période_propre: faux }).période
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestPériodes:
+  résultat mensuel contenu PériodeDéclarative
+  résultat trimestriel contenu PériodeDéclarative
+  résultat simplifié contenu PériodeDéclarative
+  résultat veille contenu PériodeDéclarative
+
+champ d'application TestPériodes:
+  définition mensuel égal à résultat de PériodeDéclarative avec {
+    -- date_appréciation: |2025-01-01| -- régime: Cibs_d161_27.Régime.Mensuel }
+  assertion mensuel.période = Présent contenu Cibs_d161_27.Période.AnnéeCivile
+  définition trimestriel égal à résultat de PériodeDéclarative avec {
+    -- date_appréciation: |2026-12-13| -- régime: Cibs_d161_27.Régime.Trimestriel }
+  assertion trimestriel.période = Présent contenu Cibs_d161_27.Période.AnnéeCivile
+  définition simplifié égal à résultat de PériodeDéclarative avec {
+    -- date_appréciation: |2026-12-13| -- régime: Cibs_d161_27.Régime.Simplifié }
+  assertion simplifié.période = Présent contenu Cibs_d161_27.Période.ExerciceComptable
+  définition veille égal à résultat de PériodeDéclarative avec {
+    -- date_appréciation: |2024-12-31| -- régime: Cibs_d161_27.Régime.Mensuel }
+  assertion veille.période = Absent
+```

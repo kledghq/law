@@ -27,6 +27,8 @@ import * as CfeInst from '../generated/Cgi_1679_quinquies.js'
 import * as CvaeInst from '../generated/Cgi_1679_septies.js'
 import * as VehAmount from '../generated/Cibs_l421_107.js'
 import * as VehWeighted from '../generated/Cibs_l421_108.js'
+import * as VehPeriod from '../generated/Cibs_d421_48.js'
+import * as FilingPeriod from '../generated/Cibs_d161_27.js'
 import * as Rounding from '../generated/Cgi_1724.js'
 import * as CibsRounding from '../generated/Cibs_l171_3.js'
 import * as Wltp from '../generated/Cibs_l421_120.js'
@@ -690,6 +692,38 @@ export function vehicleTaxWeightedTariff(input: { asOf: string; periods: Vehicle
   })
   const r = VehWeighted.tarifMoyen({ dateAppreciationIn: asOf, periodesIn: periodes })
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CIBS, art. L421-108', 'LEGIARTI000044603017')], daysUsed: Number(r.joursAffectation), severalTariffs: r.plusieursTarifs, yearlyTariffCents: cents(r.tarifAnnuel) }
+}
+
+/** Régime déclaratif of CIBS art. D161-26. */
+export type CibsFilingRegime = 'monthly' | 'quarterly' | 'agricultural' | 'simplified' | 'annual'
+
+/**
+ * The période déclarative of the taxes on vehicles used for business: the
+ * calendar year for the monthly and quarterly regimes (CIBS D421-48, by
+ * derogation to D161-27, 1° and 2°), else the period of D161-27 (the
+ * exercice under the simplified regime, the calendar year under the
+ * agricultural and annual ones). Its due date is that of CIBS A161-28
+ * (`vatReturnDueDate`): for a calendar year under the monthly or quarterly
+ * regime, the filing day of April of the next year, not January. `form` is
+ * the return that regime files, where notices 3310-A-SD (lines 117, 118)
+ * and 3517-S-NOT-SD (lines 70B, 70C) put the taxes: the annex 3310-A of the
+ * CA3, or the CA12; null for the other regimes. Since 2025-01-01.
+ */
+export function vehicleTaxFilingPeriod(input: { asOf: string; regime: CibsFilingRegime }): Dated<{ period: 'calendar_month' | 'calendar_quarter' | 'calendar_year' | 'exercice'; form: '3310-A' | '3517-S' | null }> {
+  const asOf = day(input.asOf)
+  const { texte } = VehPeriod.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const G = FilingPeriod.Regime
+  const regime = { monthly: G.Mensuel, quarterly: G.Trimestriel, agricultural: G.Agricole, simplified: G.Simplifie, annual: G.Annuel }[input.regime](null)
+  const r = VehPeriod.periodeDeclarative({ dateAppreciationIn: asOf, regimeIn: regime })
+  if (r.periode.tag !== 'Present') return { applicable: false, asOf: input.asOf }
+  const kinds = { MoisCivil: 'calendar_month', TrimestreCivil: 'calendar_quarter', AnneeCivile: 'calendar_year', ExerciceComptable: 'exercice' } as const
+  const tag = r.periode.value.tag
+  if (tag === 'PeriodePropre') throw new Error('D421-48 gave a period of its own')
+  const sources = [art('CIBS, art. D421-48', 'LEGIARTI000049804000')]
+  if (input.regime !== 'monthly' && input.regime !== 'quarterly') sources.push(art('CIBS, art. D161-27', 'LEGIARTI000049803714'))
+  const form = input.regime === 'monthly' || input.regime === 'quarterly' ? '3310-A' : input.regime === 'simplified' ? '3517-S' : null
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources, period: kinds[tag], form }
 }
 
 // Rounding to the euro of the sums to pay (CGI art. 1724; CIBS art. L171-3 for the taxes of the CIBS)
