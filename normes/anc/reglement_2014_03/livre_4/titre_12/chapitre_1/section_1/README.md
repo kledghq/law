@@ -4,9 +4,9 @@
 
 ## Articles
 
-- [Article 1211-10](article_1211_10.md)
-- [Article 1211-11](article_1211_11.md)
-- [Article 1211-12](article_1211_12.md)
+- [Article 1211-10](article_1211_10.catala_fr): in Catala, module Pcg_1211_10
+- [Article 1211-11](article_1211_11.catala_fr): in Catala, module Pcg_1211_11
+- [Article 1211-12](article_1211_12.catala_fr): in Catala, module Pcg_1211_12
 - [Article 1211-13](article_1211_13.md)
 - [Article 1211-14](article_1211_14.md)
 - [Article 1211-15](article_1211_15.md)

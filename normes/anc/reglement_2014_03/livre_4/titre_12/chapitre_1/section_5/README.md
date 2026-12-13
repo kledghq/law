@@ -5,7 +5,7 @@
 ## Articles
 
 - [Article 1215-50](article_1215_50.md)
-- [Article 1215-51](article_1215_51.md)
+- [Article 1215-51](article_1215_51.catala_fr): in Catala, module Pcg_1215_51
 - [Article 1215-52](article_1215_52.md)
 - [Article 1215-53](article_1215_53.md)
 - [Article 1215-58](article_1215_58.md)

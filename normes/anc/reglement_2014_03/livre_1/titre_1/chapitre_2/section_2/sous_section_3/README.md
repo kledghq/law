@@ -4,4 +4,4 @@
 
 ## Articles
 
-- [Article 122-6](article_122_6.md)
+- [Article 122-6](article_122_6.catala_fr): in Catala, module Pcg_122_6
