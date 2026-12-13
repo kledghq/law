@@ -2,11 +2,11 @@
 
 [Code pénal](../README.md)
 
-1144 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1144 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Livre Ier : Dispositions générales](livre_1/README.md): 236 articles
+- [Livre Ier : Dispositions générales](livre_1/README.md): 236 articles, 1 in Catala
 - [Livre II : Des crimes et délits contre les personnes](livre_2/README.md): 361 articles
 - [Livre III : Des crimes et délits contre les biens](livre_3/README.md): 121 articles
 - [Livre IV : Des crimes et délits contre la nation, l'Etat et la paix publique](livre_4/README.md): 289 articles

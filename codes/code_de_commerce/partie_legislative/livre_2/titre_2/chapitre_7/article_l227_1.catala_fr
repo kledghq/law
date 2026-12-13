@@ -58,6 +58,18 @@ déclaration champ d'application RègleDesSociétésAnonymes:
   interne texte contenu Texte
   # La règle n'est pas au nombre des exceptions du troisième alinéa.
   résultat applicable contenu booléen
+
+déclaration champ d'application AssociéUnique:
+  entrée date_appréciation contenu date
+  # Nombre d'associés inscrits.
+  entrée nombre_d_associés contenu entier
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # La société ne comporte qu'une seule personne : « associé unique ».
+  résultat associé_unique contenu booléen
+  # L'associé unique exerce les pouvoirs dévolus aux associés lorsque le
+  # chapitre prévoit une décision collective.
+  résultat pouvoirs_exercés_par_l_associé_unique contenu booléen
 ```
 
 ### Texte applicable
@@ -118,6 +130,16 @@ personnes qui ne supportent les pertes qu'à concurrence de leur apport.
 Lorsque cette société ne comporte qu'une seule personne, celle-ci est dénommée
 "associé unique". L'associé unique exerce les pouvoirs dévolus aux associés
 lorsque le présent chapitre prévoit une prise de décision collective.
+
+```catala
+champ d'application AssociéUnique:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition associé_unique égal à applicable et nombre_d_associés = 1
+  définition pouvoirs_exercés_par_l_associé_unique égal à associé_unique
+```
 
 Dans la mesure où elles sont compatibles avec les dispositions particulières
 prévues par le présent chapitre, les règles concernant les sociétés anonymes,
@@ -561,4 +583,24 @@ champ d'application TestAssemblées:
   définition approbation égal à (résultat de RègleDesSociétésAnonymes avec
     { -- date_appréciation: |2023-05-26| -- disposition: ArticleL225_100 }).applicable
   assertion non extraordinaire et non ordinaire et non approbation
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAssociéUnique:
+  résultat premier_jour contenu AssociéUnique
+  résultat veille contenu AssociéUnique
+  résultat deux contenu AssociéUnique
+
+champ d'application TestAssociéUnique:
+  définition premier_jour égal à résultat de AssociéUnique avec {
+    -- date_appréciation: |2009-01-01| -- nombre_d_associés: 1 }
+  définition veille égal à résultat de AssociéUnique avec {
+    -- date_appréciation: |2008-12-31| -- nombre_d_associés: 1 }
+  définition deux égal à résultat de AssociéUnique avec {
+    -- date_appréciation: |2026-12-13| -- nombre_d_associés: 2 }
+  assertion premier_jour.associé_unique
+  assertion premier_jour.pouvoirs_exercés_par_l_associé_unique
+  assertion non veille.applicable et non veille.associé_unique
+  assertion deux.applicable et non deux.associé_unique
 ```

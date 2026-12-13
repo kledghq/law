@@ -29,6 +29,8 @@ import * as CivilAccounts from '../generated/Decret_78_704_41.js'
 import * as CivilReport from '../generated/Civil_1856.js'
 import * as CivilUnanimity from '../generated/Civil_1852.js'
 import * as CivilForm from '../generated/Civil_1853.js'
+import * as L2231 from '../generated/Ccom_l223_1.js'
+import * as L2271Sole from '../generated/Ccom_l227_1.js'
 
 function whole(n: number, name: string): R.Integer {
   if (!Number.isSafeInteger(n) || n < 0) throw new RangeError(`${name} must be a whole number, zero or more, got ${n}`)
@@ -652,4 +654,29 @@ export function civilCompanyManagementReport(input: { asOf: string; lastAccount:
   const r = CivilReport.redditionDeCompte({ dateAppreciationIn: day(input.asOf), derniereRedditionIn: day(input.lastAccount) })
   if (!r.applicable) return { applicable: false, asOf: input.asOf }
   return { applicable: true, asOf: input.asOf, version: 'Civil1856_1978_07_01', sources: [art('C. civ., art. 1856', 'LEGIARTI000006444320')], writtenReportRequired: r.rapportEcritRequis, nextAtTheLatest: iso(r.prochaineAuPlusTard), due: r.redditionDue }
+}
+
+// Associé unique (C. com. L223-1, L227-1)
+
+/**
+ * Whether a SARL or an SAS has a single associé, the "associé unique" who
+ * exercises the powers of the meeting of associés (SARL, C. com. L223-1,
+ * second paragraph) or of the associés when the chapter provides a
+ * collective decision (SAS, L227-1), from 2009-01-01: EURL and SASU. The
+ * SEL (loi n° 90-1258) are not read here.
+ */
+export function soleAssociate(input: { asOf: string; form: 'SARL' | 'SAS'; associates: number }): Dated<{ soleAssociate: boolean; exercisesCollectivePowers: boolean }> {
+  if (!Number.isSafeInteger(input.associates) || input.associates < 0) throw new RangeError(`associates must be a whole number, got ${input.associates}`)
+  const asOf = day(input.asOf)
+  const sarl = input.form === 'SARL'
+  const args = { dateAppreciationIn: asOf, nombreDAssociesIn: BigInt(input.associates) }
+  const r = sarl ? L2231.associeUnique(args) : L2271Sole.associeUnique(args)
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  const texte = sarl ? L2231.texteApplicable({ dateAppreciationIn: asOf }).texte.tag : L2271Sole.texteApplicable({ dateAppreciationIn: asOf }).texte.tag
+  const SAS_IDS: Record<string, string> = {
+    Ccoml2271_2009_01_01: 'LEGIARTI000019291777', Ccoml2271_2015_01_01: 'LEGIARTI000030053998', Ccoml2271_2016_12_11: 'LEGIARTI000033613539',
+    Ccoml2271_2019_05_24: 'LEGIARTI000038612784', Ccoml2271_2019_07_21: 'LEGIARTI000038799575', Ccoml2271_2023_05_26: 'LEGIARTI000047591332', Ccoml2271_2025_01_01: 'LEGIARTI000048535177',
+  }
+  const sources = sarl ? [art('Code de commerce, art. L223-1', 'LEGIARTI000019291708')] : [art('Code de commerce, art. L227-1', SAS_IDS[texte] ?? 'LEGIARTI000048535177')]
+  return { applicable: true, asOf: input.asOf, version: texte, sources, soleAssociate: r.associeUnique, exercisesCollectivePowers: r.pouvoirsExercesParLAssocieUnique }
 }

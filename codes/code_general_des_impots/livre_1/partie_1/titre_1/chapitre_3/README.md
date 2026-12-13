@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../README.md) › [Première Partie : Impôts d'État](../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../README.md)
 
-34 articles, 6 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+34 articles, 9 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -12,7 +12,7 @@
 - [Section II ter : Contribution pour le financement des aides à l'accession à la propriété.](section_2_ter/README.md): 1 article
 - [Section II bis : Taxe annuelle sur les locaux à usage de bureaux, les locaux commerciaux et les locaux de stockage perçue dans la région Ile-de-France](section_2_bis/README.md): 1 article
 - [Section III : Taxe annuelle sur les logements vacants.](section_3/README.md): 1 article
-- [Section V bis : Contribution annuelle sur les revenus locatifs](section_5_bis/README.md): 5 articles
+- [Section V bis : Contribution annuelle sur les revenus locatifs](section_5_bis/README.md): 5 articles, 3 in Catala
 - [Section VII : Cotisation perçue au titre de la participation des employeurs à l'effort de construction et de la participation des employeurs agricoles à l'effort de construction](section_7/README.md): 1 article
 - [Section VIII : Prélèvement spécial sur les bénéfices réalisés à l'occasion de la création d'une force de dissuasion.](section_8/README.md): 1 article
 - [Section X : Participation des employeurs au développement de la formation professionnelle continue](section_10/README.md): 1 article, 1 in Catala

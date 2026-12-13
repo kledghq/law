@@ -1,0 +1,246 @@
+> Module Cgi_234_nonies
+
+## Code général des impôts, article 234 nonies
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section V bis : Contribution annuelle sur les revenus locatifs_
+
+**Champ de la contribution sur les revenus locatifs et ses exonérations.**
+Le champ Location dit si les revenus d'un local entrent dans la
+contribution : immeuble achevé depuis quinze ans au moins au 1er janvier de
+l'année d'imposition (I), et aucune exonération du III. Le 1° (loyer annuel
+du local d'au plus 1 830 €) et le 2° (location soumise à la TVA) sont
+calculés ; les 3° à 12° tiennent au preneur, au bailleur ou à l'immeuble et
+sont des entrées (le bailleur dit lequel s'applique, conditions de durée du
+11° et du 12° comprises). Le taux est à l'article 234 quindecies.
+Avant le 2019-09-01 : AucunTexte (la rédaction du 2009-03-28 n'est pas
+tenue).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi234nonies_2019_09_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération AutreExonération:
+  -- Aucune
+  # 3° à 12° du III.
+  -- LocationÀLÉtat
+  -- AideSociale
+  -- ÀVieOuDuréeIllimitée
+  -- ImmeublePublicOuHlm
+  -- ExploitationAgricoleOuRachat
+  -- SociétéÉconomieMixteOuHouillères
+  -- VillageDeVacances
+  -- OrganismeSansButLucratif
+  -- RéhabilitationAnah
+  -- VacanceEtConvention
+
+déclaration énumération Exonération:
+  -- PasExonérée
+  -- LoyerAuPlusSeuil
+  -- SoumiseÀLaTva
+  -- AutreCas contenu AutreExonération
+
+déclaration champ d'application Location:
+  # Un jour de l'année d'imposition.
+  entrée date_appréciation contenu date
+  entrée achèvement_immeuble contenu date
+  # Montant annuel des revenus tirés de la location du local.
+  entrée loyer_annuel_du_local contenu argent
+  entrée soumise_à_la_tva contenu booléen
+  entrée autre_exonération contenu AutreExonération
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat premier_janvier contenu date
+  résultat immeuble_de_quinze_ans contenu booléen
+  résultat seuil_par_local contenu argent
+  résultat exonération contenu Exonération
+  résultat dans_le_champ contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-09-01|
+  conséquence égal à Cgi234nonies_2019_09_01
+```
+
+### Version à compter du 2019-09-01 | LEGIARTI000038834395
+
+I.-Il est institué une contribution annuelle sur les revenus retirés de la
+location de locaux situés dans des immeubles achevés depuis quinze ans au
+moins au 1er janvier de l'année d'imposition, acquittée par les bailleurs
+mentionnés au I de l'article 234 duodecies et aux articles 234 terdecies et
+234 quaterdecies.
+
+```catala
+champ d'application Location:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition premier_janvier égal à
+    Date.depuis_année_mois_jour de (Date.accès_année de date_appréciation), 1, 1
+  # « achevés depuis quinze ans au moins au 1er janvier »
+  définition immeuble_de_quinze_ans égal à
+    achèvement_immeuble + 15 an <= premier_janvier
+  définition dans_le_champ égal à
+    applicable et immeuble_de_quinze_ans
+    et exonération sous forme PasExonérée
+```
+
+II.-(Abrogé)
+
+III.-Sont exonérés de la contribution les revenus tirés de la location :
+
+1° dont le montant annuel n'excède pas 1 830 € par local ;
+
+2° qui donne lieu au paiement de la taxe sur la valeur ajoutée ;
+
+```catala
+champ d'application Location:
+  étiquette aucun_seuil
+  définition seuil_par_local égal à 0 €
+  exception aucun_seuil
+  définition seuil_par_local sous condition
+    texte sous forme Cgi234nonies_2019_09_01
+  conséquence égal à 1 830 €
+
+  étiquette autres_cas
+  définition exonération égal à
+    selon autre_exonération sous forme
+    -- Aucune: PasExonérée
+    -- n'importe quel: AutreCas contenu autre_exonération
+  étiquette tva
+  exception autres_cas
+  définition exonération sous condition soumise_à_la_tva
+  conséquence égal à SoumiseÀLaTva
+  # « dont le montant annuel n'excède pas 1 830 € par local »
+  exception tva
+  définition exonération sous condition
+    applicable et loyer_annuel_du_local <= seuil_par_local
+  conséquence égal à LoyerAuPlusSeuil
+```
+
+3° consentie à l'Etat ou aux établissements publics nationaux scientifiques,
+d'enseignement, d'assistance ou de bienfaisance ;
+
+4° consentie en vertu des livres I et II du code de l'action sociale et des
+familles et exclusivement relative au service de l'aide sociale ;
+
+5° à vie ou à durée illimitée ;
+
+6° des immeubles appartenant ou destinés à appartenir, dans le cadre des
+contrats énumérés à l'article 1048 ter, à l'Etat, aux collectivités
+territoriales, aux établissements et organismes publics qui en dépendent et
+aux organismes d'habitations à loyer modéré ;
+
+7° des locaux d'habitation qui font partie d'une exploitation agricole ou sont
+annexés à celle-ci, ainsi que des locaux dont les propriétaires ont procédé au
+rachat du prélèvement sur les loyers, prévu par l'article 11 de la loi de
+finances rectificative pour 1964 (n° 64-1278 du 23 décembre 1964) ;
+
+8° des immeubles appartenant aux sociétés d'économie mixte de construction ou
+ayant pour objet la rénovation urbaine ou la restauration immobilière dans le
+cadre d'opérations confiées par les collectivités publiques, ainsi que de ceux
+appartenant aux houillères de bassin ;
+
+9° des immeubles faisant partie de villages de vacances ou de maisons
+familiales de vacances agréés ;
+
+10° Des logements appartenant aux organismes sans but lucratif ou aux unions
+d'économie sociale réalisant les activités mentionnées à l'article L. 365-1 du
+code de la construction et de l'habitation, et dont les dirigeants de droit ou
+de fait ne sont pas rémunérés ;
+
+11° Des logements qui ont fait l'objet de travaux de réhabilitation définis
+par décret, lorsque ces travaux ont été financés à hauteur d'au moins 15 % de
+leur montant par une subvention versée par l'Agence nationale de l'habitat,
+pour les quinze années suivant celle de l'achèvement des travaux.
+
+12° Des logements qui ont fait l'objet, après une vacance continue de plus de
+douze mois, d'une mise en location assortie d'une convention conclue à compter
+du 1er juillet 2004 en l'application du 4° de l'article L. 831-1 du code de la
+construction et de l'habitation, le bénéfice de l'exonération s'appliquant
+jusqu'au 31 décembre de la troisième année suivant celle de la conclusion du
+bail.
+
+IV. et V. (Abrogés).
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLocation:
+  résultat premier_jour contenu Location
+  résultat veille contenu Location
+  résultat aujourd_hui contenu Location
+  résultat récent contenu Location
+  résultat petit contenu Location
+  résultat tva contenu Location
+  résultat agréé contenu Location
+  résultat grand contenu Location
+
+champ d'application TestLocation:
+  définition premier_jour égal à résultat de Location avec {
+    -- date_appréciation: |2019-09-01| -- achèvement_immeuble: |2000-01-01|
+    -- loyer_annuel_du_local: 24 000 € -- soumise_à_la_tva: faux
+    -- autre_exonération: Aucune }
+  définition veille égal à résultat de Location avec {
+    -- date_appréciation: |2019-08-31| -- achèvement_immeuble: |2000-01-01|
+    -- loyer_annuel_du_local: 24 000 € -- soumise_à_la_tva: faux
+    -- autre_exonération: Aucune }
+  définition aujourd_hui égal à résultat de Location avec {
+    -- date_appréciation: |2026-12-13| -- achèvement_immeuble: |2011-01-01|
+    -- loyer_annuel_du_local: 1 830,01 € -- soumise_à_la_tva: faux
+    -- autre_exonération: Aucune }
+  définition récent égal à résultat de Location avec {
+    -- date_appréciation: |2026-12-13| -- achèvement_immeuble: |2011-01-02|
+    -- loyer_annuel_du_local: 24 000 € -- soumise_à_la_tva: faux
+    -- autre_exonération: Aucune }
+  définition petit égal à résultat de Location avec {
+    -- date_appréciation: |2026-12-13| -- achèvement_immeuble: |1990-01-01|
+    -- loyer_annuel_du_local: 1 830 € -- soumise_à_la_tva: faux
+    -- autre_exonération: Aucune }
+  définition tva égal à résultat de Location avec {
+    -- date_appréciation: |2026-12-13| -- achèvement_immeuble: |1990-01-01|
+    -- loyer_annuel_du_local: 24 000 € -- soumise_à_la_tva: vrai
+    -- autre_exonération: Aucune }
+  définition agréé égal à résultat de Location avec {
+    -- date_appréciation: |2026-12-13| -- achèvement_immeuble: |1990-01-01|
+    -- loyer_annuel_du_local: 24 000 € -- soumise_à_la_tva: faux
+    -- autre_exonération: VillageDeVacances }
+  définition grand égal à résultat de Location avec {
+    -- date_appréciation: |2026-12-13| -- achèvement_immeuble: |1990-01-01|
+    -- loyer_annuel_du_local: 30 000 000 € -- soumise_à_la_tva: faux
+    -- autre_exonération: Aucune }
+  assertion premier_jour.dans_le_champ et premier_jour.seuil_par_local = 1 830 €
+  assertion non veille.applicable et non veille.dans_le_champ
+  assertion aujourd_hui.dans_le_champ et aujourd_hui.immeuble_de_quinze_ans
+  assertion non récent.immeuble_de_quinze_ans et non récent.dans_le_champ
+  assertion petit.exonération sous forme LoyerAuPlusSeuil
+  assertion tva.exonération sous forme SoumiseÀLaTva et non tva.dans_le_champ
+  assertion agréé.exonération sous forme AutreCas
+  assertion grand.dans_le_champ
+```

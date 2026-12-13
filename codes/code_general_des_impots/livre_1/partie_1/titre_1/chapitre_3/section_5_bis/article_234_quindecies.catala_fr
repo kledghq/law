@@ -1,0 +1,101 @@
+> Module Cgi_234_quindecies
+
+## Code général des impôts, article 234 quindecies
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section V bis : Contribution annuelle sur les revenus locatifs_
+
+**Taux de la contribution sur les revenus locatifs.** Le champ Contribution
+donne 2,5 % de la base (recettes nettes des articles 234 duodecies à 234
+quaterdecies). Lecture : la contribution est rendue au centime ; son arrondi
+à l'euro suit le formulaire qui la déclare (relevé 2571, déclaration 2572).
+Avant le 2005-12-31 : AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi234quindecies_2005_12_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Contribution:
+  # Date de clôture de l'exercice ou fin de l'année d'imposition.
+  entrée date_appréciation contenu date
+  # Base définie aux articles 234 duodecies à 234 quaterdecies.
+  entrée base contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat taux contenu décimal
+  résultat contribution contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2005-12-31|
+  conséquence égal à Cgi234quindecies_2005_12_31
+```
+
+### Version à compter du 2005-12-31 | LEGIARTI000006303828
+
+La contribution prévue à l'article 234 nonies est égale à 2,5 % de la base
+définie aux articles 234 duodecies à 234 quaterdecies.
+
+```catala
+champ d'application Contribution:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  étiquette aucun_taux
+  définition taux égal à 0 %
+  exception aucun_taux
+  définition taux sous condition
+    texte sous forme Cgi234quindecies_2005_12_31
+  conséquence égal à 2,5 %
+  définition contribution égal à base * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2005-12-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestContribution:
+  résultat premier_jour contenu Contribution
+  résultat veille contenu Contribution
+  résultat aujourd_hui contenu Contribution
+  résultat grand contenu Contribution
+
+champ d'application TestContribution:
+  définition premier_jour égal à résultat de Contribution avec {
+    -- date_appréciation: |2005-12-31| -- base: 24 000 € }
+  définition veille égal à résultat de Contribution avec {
+    -- date_appréciation: |2005-12-30| -- base: 24 000 € }
+  définition aujourd_hui égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-12-13| -- base: 24 000 € }
+  définition grand égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-12-13| -- base: 30 000 000,00 € }
+  assertion premier_jour.applicable et premier_jour.contribution = 600 €
+  assertion non veille.applicable et veille.contribution = 0 €
+  assertion aujourd_hui.contribution = 600 €
+  assertion grand.contribution = 750 000 €
+```

@@ -1,0 +1,128 @@
+> Module Cgi_223_quater
+
+## Code général des impôts, article 223 quater
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre II : Impôt sur les bénéfices des sociétés et autres personnes morales ; Section VII : Obligations des personnes morales_
+
+**Dépenses somptuaires soumises à l'assemblée.** Le champ Approbation dit
+qu'une société passible de l'impôt sur les sociétés (article 206, hors le 5
+de cet article) qui supporte des dépenses et charges du 4 de l'article 39
+les fait apparaître distinctement dans sa comptabilité et soumet chaque année
+à l'approbation de l'assemblée générale ordinaire leur montant global et
+l'impôt supporté en raison de ces dépenses. Lecture : l'obligation joue dès
+que le montant global de l'exercice n'est pas nul. Avant le 1980-01-19 :
+AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi223quater_1980_01_19
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Approbation:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Passible de l'impôt sur les sociétés en vertu de l'article 206, hors les
+  # organismes du 5 de cet article.
+  entrée passible_is_hors_206_5 contenu booléen
+  # Montant global des dépenses et charges du 4 de l'article 39.
+  entrée dépenses_article_39_4 contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat comptabilisation_distincte contenu booléen
+  résultat approbation_par_l_assemblée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |1980-01-19|
+  conséquence égal à Cgi223quater_1980_01_19
+```
+
+### Version à compter du 1980-01-19 | LEGIARTI000006308744
+
+Les sociétés et personnes morales passibles de l'impôt sur les sociétés, en
+vertu de l'article 206, à l'exception de celles désignées au 5 de l'article
+précité, qui, directement ou indirectement, notamment par filiales, possèdent
+des biens ou droits générateurs des dépenses et charges visées au 4 de
+l'article 39, doivent faire apparaître distinctement dans leur comptabilité
+lesdites dépenses et charges, quelle que soit la forme sous laquelle elles les
+supportent.
+
+```catala
+champ d'application Approbation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition comptabilisation_distincte égal à
+    applicable et passible_is_hors_206_5 et dépenses_article_39_4 > 0 €
+```
+
+Ces entreprises doivent soumettre chaque année à l'approbation de l'assemblée
+générale ordinaire de leurs actionnaires ou associés le montant global des
+dépenses et charges dont il s'agit, ainsi que de l'impôt supporté en raison de
+ces dépenses et charges.
+
+```catala
+champ d'application Approbation:
+  définition approbation_par_l_assemblée égal à comptabilisation_distincte
+```
+
+Les dispositions ci-dessus sont applicables aux entreprises nationales.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |1980-01-18| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestApprobation:
+  résultat premier_jour contenu Approbation
+  résultat veille contenu Approbation
+  résultat aujourd_hui contenu Approbation
+  résultat aucune_dépense contenu Approbation
+  résultat grand contenu Approbation
+
+champ d'application TestApprobation:
+  définition premier_jour égal à résultat de Approbation avec {
+    -- date_appréciation: |1980-01-19| -- passible_is_hors_206_5: vrai
+    -- dépenses_article_39_4: 1 200 € }
+  définition veille égal à résultat de Approbation avec {
+    -- date_appréciation: |1980-01-18| -- passible_is_hors_206_5: vrai
+    -- dépenses_article_39_4: 1 200 € }
+  définition aujourd_hui égal à résultat de Approbation avec {
+    -- date_appréciation: |2026-12-13| -- passible_is_hors_206_5: vrai
+    -- dépenses_article_39_4: 1 200 € }
+  définition aucune_dépense égal à résultat de Approbation avec {
+    -- date_appréciation: |2026-12-13| -- passible_is_hors_206_5: vrai
+    -- dépenses_article_39_4: 0 € }
+  définition grand égal à résultat de Approbation avec {
+    -- date_appréciation: |2026-12-13| -- passible_is_hors_206_5: vrai
+    -- dépenses_article_39_4: 30 000 000 € }
+  assertion premier_jour.approbation_par_l_assemblée
+  assertion non veille.applicable et non veille.approbation_par_l_assemblée
+  assertion aujourd_hui.comptabilisation_distincte et aujourd_hui.approbation_par_l_assemblée
+  assertion non aucune_dépense.approbation_par_l_assemblée
+  assertion grand.approbation_par_l_assemblée
+```

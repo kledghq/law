@@ -1,0 +1,98 @@
+> Module Cibs_l421_132
+
+## Code des impositions sur les biens et services, article L421-132
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre II : MOBILITÉS ; Chapitre Ier : DÉPLACEMENTS ROUTIERS ; Section 3 : Taxes sur l'affectation des véhicules à des fins économiques ; Sous-section 3 : Montant des taxes ; Paragraphe 3 : Tarifs de la taxe annuelle sur les émissions de dioxyde de carbone des véhicules de tourisme ; Sous-Paragraphe 6 : Exonérations pour certaines activités économiques_
+
+**Exonération des taxes sur l'affectation des véhicules de tourisme
+(taxe annuelle sur les émissions de dioxyde de carbone).** Le champ Exonération dit
+qu'est exonéré tout véhicule affecté à l'enseignement de la conduite ou du pilotage, ou aux compétitions sportives. Avant le 2022-01-01 : AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl421132_2022_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exonération:
+  # Un jour de l'année d'affectation.
+  entrée date_appréciation contenu date
+  # Affecté à l'enseignement de la conduite ou du pilotage, ou aux compétitions sportives.
+  entrée conduite_ou_compétition contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exonéré contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cibsl421132_2022_01_01
+```
+
+### Version à compter du 2022-01-01 | LEGIARTI000044602949
+
+Est exonéré tout véhicule affecté aux activités suivantes :
+
+1° L'enseignement de la conduite ou du pilotage ;
+
+2° Les compétitions sportives.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition exonéré sous condition texte sous forme AucunTexte
+  conséquence égal à faux
+  définition exonéré sous condition texte sous forme Cibsl421132_2022_01_01
+  conséquence égal à conduite_ou_compétition
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat premier_jour contenu Exonération
+  résultat veille contenu Exonération
+  résultat aujourd_hui contenu Exonération
+  résultat non_visé contenu Exonération
+
+champ d'application TestExonération:
+  définition premier_jour égal à résultat de Exonération avec
+    { -- date_appréciation: |2022-01-01| -- conduite_ou_compétition: vrai }
+  définition veille égal à résultat de Exonération avec
+    { -- date_appréciation: |2021-12-31| -- conduite_ou_compétition: vrai }
+  définition aujourd_hui égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-12-13| -- conduite_ou_compétition: vrai }
+  définition non_visé égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-12-13| -- conduite_ou_compétition: faux }
+  assertion premier_jour.exonéré
+  assertion non veille.applicable et non veille.exonéré
+  assertion aujourd_hui.exonéré
+  assertion non non_visé.exonéré
+```

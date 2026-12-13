@@ -1,0 +1,113 @@
+> Module Ccom_r225_166
+
+## Code de commerce, article R225-166
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre V : Des sociétés anonymes. ; Section 7 : De la dissolution des sociétés anonymes._
+
+**Publicité de la décision de l'assemblée sur la dissolution anticipée
+(SA, et SAS par l'article L227-1).** Quand les capitaux propres sont devenus
+inférieurs à la moitié du capital du fait de pertes, la décision prise en
+application du premier alinéa de l'article L225-248 est déposée au greffe,
+inscrite au registre du commerce et des sociétés et publiée dans un support
+habilité à recevoir des annonces légales conformément à l'article R210-11
+(champ Publicité). L'article ne fixe pas de délai.
+Avant le 2020-02-12 (rédaction antérieure non tenue) : AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr225166_2020_02_12
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Publicité:
+  # Date de la décision de l'assemblée générale.
+  entrée date_appréciation contenu date
+  # Capitaux propres inférieurs à la moitié du capital du fait de pertes.
+  entrée capitaux_propres_inférieurs_à_la_moitié contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat annonce_légale contenu booléen
+  résultat dépôt_au_greffe contenu booléen
+  résultat inscription_au_rcs contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2020-02-12|
+  conséquence égal à Ccomr225166_2020_02_12
+```
+
+### Version à compter du 2020-02-12 | LEGIARTI000041564042
+
+Dans le cas où, du fait de pertes constatées dans les documents comptables,
+les capitaux propres de la société deviennent inférieurs à la moitié du
+capital social, la décision de l'assemblée générale prévue au premier alinéa
+de l'article L. 225-248 est déposée au greffe du tribunal de commerce du lieu
+du siège social et inscrite au registre du commerce et des sociétés.
+
+```catala
+champ d'application Publicité:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition dépôt_au_greffe égal à
+    applicable et capitaux_propres_inférieurs_à_la_moitié
+  définition inscription_au_rcs égal à dépôt_au_greffe
+```
+
+En outre, elle est publiée dans un support habilité à recevoir des annonces
+légales conformément aux dispositions de l'article R. 210-11.
+
+```catala
+champ d'application Publicité:
+  # « En outre, elle est publiée »
+  définition annonce_légale égal à dépôt_au_greffe
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2020-02-11| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPublicité:
+  résultat premier_jour contenu Publicité
+  résultat veille contenu Publicité
+  résultat aujourd_hui contenu Publicité
+  résultat sans_pertes contenu Publicité
+
+champ d'application TestPublicité:
+  définition premier_jour égal à résultat de Publicité avec {
+    -- date_appréciation: |2020-02-12| -- capitaux_propres_inférieurs_à_la_moitié: vrai }
+  définition veille égal à résultat de Publicité avec {
+    -- date_appréciation: |2020-02-11| -- capitaux_propres_inférieurs_à_la_moitié: vrai }
+  définition aujourd_hui égal à résultat de Publicité avec {
+    -- date_appréciation: |2026-12-13| -- capitaux_propres_inférieurs_à_la_moitié: vrai }
+  définition sans_pertes égal à résultat de Publicité avec {
+    -- date_appréciation: |2026-12-13| -- capitaux_propres_inférieurs_à_la_moitié: faux }
+  assertion premier_jour.annonce_légale et premier_jour.dépôt_au_greffe
+  assertion non veille.applicable et non veille.annonce_légale
+  assertion aujourd_hui.inscription_au_rcs
+  assertion non sans_pertes.dépôt_au_greffe
+```

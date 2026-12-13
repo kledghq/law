@@ -1,0 +1,77 @@
+> Module Bpf_2026_cadre_d
+
+## Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme
+
+_Cerfa n° 10443*17, notice n° 50199#17, formulaires.service-public.gouv.fr, retrieved 2026-12-13: cerfa-10443_17.pdf, page 1; notice-50199_17.pdf, page 2._
+
+**What this part computes.** Le champ CadreD rend les trois cases du cadre,
+arrondies à l'euro le plus proche (notice des cadres C et D) : le total des
+charges liées à l'activité de formation, dont les salaires des formateurs
+(comptes 6411) et dont les achats de formation et honoraires de formation
+(comptes 604 et 6226). Le total des charges liées à la formation et la part
+des comptes 6411, 604 et 6226 qui se rapporte aux formateurs et à la
+formation restent au déclarant.
+
+```catala-metadata
+déclaration champ d'application CadreD:
+  # Total des charges de l'organisme liées à l'activité de formation.
+  entrée charges_de_formation contenu argent
+  # Salaires des formateurs comptabilisés aux comptes 6411.
+  entrée salaires_des_formateurs_6411 contenu argent
+  # Achats de formation (comptes 604) et honoraires de formation (6226).
+  entrée achats_de_formation_604 contenu argent
+  entrée honoraires_de_formation_6226 contenu argent
+  résultat total_des_charges contenu argent
+  résultat dont_salaires_des_formateurs contenu argent
+  résultat dont_achats_et_honoraires contenu argent
+```
+
+```catala
+champ d'application CadreD:
+  définition total_des_charges égal à arrondi de charges_de_formation
+  définition dont_salaires_des_formateurs égal à
+    arrondi de salaires_des_formateurs_6411
+  définition dont_achats_et_honoraires égal à
+    arrondi de (achats_de_formation_604 + honoraires_de_formation_6226)
+```
+
+### Formulaire
+
+D. BILAN FINANCIER HORS TAXES : CHARGES DE L’ORGANISME
+
+Total des charges de l’organisme liées à l’activité de formation : | └────────────────────┘
+
+• | dont Salaires des formateurs | └───────────────┘
+
+• | dont Achats de prestation de formation et honoraires de formation | └───────────────┘
+
+### Notice
+
+**Cadre D (page 1) – Bilan financier hors taxes : charges de l’organisme**
+
+Ce cadre recense des informations sur les charges de l’organisme. On indiquera
+en première ligne le montant total des charges de l’organisme liées à
+l’activité de dispensateur de formation. On précisera le montant des salaires
+des formateurs comptabilisés dans les comptes 6411 en comptabilité et le
+montant des achats de formation et des honoraires de formation comptabilisés
+respectivement dans les comptes 604 et 6226 dans la comptabilité. Pour les
+organismes de droit public, la correspondance pourra être établie avec la
+comptabilité au travers du libellé des comptes.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestCadreD:
+  résultat organisme contenu CadreD
+
+champ d'application TestCadreD:
+  définition organisme égal à résultat de CadreD avec {
+    -- charges_de_formation: 30 000 000,49 €
+    -- salaires_des_formateurs_6411: 20 000,50 €
+    -- achats_de_formation_604: 1 000,30 €
+    -- honoraires_de_formation_6226: 2 000,30 € }
+  assertion organisme.total_des_charges = 30 000 000 €
+  assertion organisme.dont_salaires_des_formateurs = 20 001 €
+  assertion organisme.dont_achats_et_honoraires = 3 001 €
+```

@@ -1,0 +1,299 @@
+> Module Bpf_2026_cadre_c
+
+## Formulaire n° 10443 (BPF) 2026, cadre C : Bilan financier hors taxes : origine des produits de l'organisme
+
+_Cerfa n° 10443*17, notice n° 50199#17, formulaires.service-public.gouv.fr, retrieved 2026-12-13: cerfa-10443_17.pdf, page 1; notice-50199_17.pdf, page 1._
+
+**What this part computes.** Le champ CadreC prend les produits hors taxes
+de l'exercice par ligne du cadre (1, a à h, 3 à 11) et le chiffre d'affaires
+global ; il rend chaque ligne arrondie à l'euro le plus proche (notice), la
+ligne 2 (somme des lignes a à h), le total (lignes 1 à 11, la ligne 2 pour
+les lignes a à h) et la part du chiffre d'affaires réalisée dans la
+formation, en pourcentage entier, portée à 1 % quand elle est inférieure à
+1 % et que l'organisme a eu une activité de formation. Lecture retenue : le
+pourcentage « sans décimales » est arrondi à l'unité la plus proche ; le
+classement d'un produit dans une ligne (financeur, dispositif) reste au
+déclarant. La ligne 10 reçoit les produits venant d'un autre organisme de
+formation dont l'organisme est le sous-traitant.
+
+```catala-metadata
+déclaration champ d'application CadreC:
+  # Produits hors taxes de l'exercice, par ligne.
+  entrée ligne_1 contenu argent
+  entrée ligne_a contenu argent
+  entrée ligne_b contenu argent
+  entrée ligne_c contenu argent
+  entrée ligne_d contenu argent
+  entrée ligne_e contenu argent
+  entrée ligne_f contenu argent
+  entrée ligne_g contenu argent
+  entrée ligne_h contenu argent
+  entrée ligne_3 contenu argent
+  entrée ligne_4 contenu argent
+  entrée ligne_5 contenu argent
+  entrée ligne_6 contenu argent
+  entrée ligne_7 contenu argent
+  entrée ligne_8 contenu argent
+  entrée ligne_9 contenu argent
+  entrée ligne_10 contenu argent
+  entrée ligne_11 contenu argent
+  # Chiffre d'affaires global hors taxes de l'exercice.
+  entrée chiffre_d_affaires_global contenu argent
+  résultat case_1 contenu argent
+  résultat case_a contenu argent
+  résultat case_b contenu argent
+  résultat case_c contenu argent
+  résultat case_d contenu argent
+  résultat case_e contenu argent
+  résultat case_f contenu argent
+  résultat case_g contenu argent
+  résultat case_h contenu argent
+  résultat case_2 contenu argent
+  résultat case_3 contenu argent
+  résultat case_4 contenu argent
+  résultat case_5 contenu argent
+  résultat case_6 contenu argent
+  résultat case_7 contenu argent
+  résultat case_8 contenu argent
+  résultat case_9 contenu argent
+  résultat case_10 contenu argent
+  résultat case_11 contenu argent
+  résultat total contenu argent
+  résultat part_du_chiffre_d_affaires contenu entier
+```
+
+```catala
+champ d'application CadreC:
+  # « Les montants doivent être portés hors taxes en euros (les montants
+  # seront arrondis à l'euro le plus proche). »
+  définition case_1 égal à arrondi de ligne_1
+  définition case_a égal à arrondi de ligne_a
+  définition case_b égal à arrondi de ligne_b
+  définition case_c égal à arrondi de ligne_c
+  définition case_d égal à arrondi de ligne_d
+  définition case_e égal à arrondi de ligne_e
+  définition case_f égal à arrondi de ligne_f
+  définition case_g égal à arrondi de ligne_g
+  définition case_h égal à arrondi de ligne_h
+  définition case_3 égal à arrondi de ligne_3
+  définition case_4 égal à arrondi de ligne_4
+  définition case_5 égal à arrondi de ligne_5
+  définition case_6 égal à arrondi de ligne_6
+  définition case_7 égal à arrondi de ligne_7
+  définition case_8 égal à arrondi de ligne_8
+  définition case_9 égal à arrondi de ligne_9
+  définition case_10 égal à arrondi de ligne_10
+  définition case_11 égal à arrondi de ligne_11
+  # « Le montant figurant ligne 2 est égal aux montants portés aux lignes a,
+  # b, c, d, e, f, g et h. »
+  définition case_2 égal à
+    case_a + case_b + case_c + case_d + case_e + case_f + case_g + case_h
+  # « Porter le total des montants des lignes 1 à 11. »
+  définition total égal à
+    case_1 + case_2 + case_3 + case_4 + case_5 + case_6 + case_7 + case_8
+    + case_9 + case_10 + case_11
+  # « Pour la part du chiffre d'affaires, ne pas utiliser de décimales. Dans
+  # le cas où cette part est inférieure à 1% et où vous avez eu une activité
+  # de dispensateur de formation, indiquez 1%. »
+  définition part_du_chiffre_d_affaires égal à
+    si chiffre_d_affaires_global <= 0 € ou total <= 0 € alors 0
+    sinon (
+      soit part égal à entier de (arrondi de (total * 100,0 / chiffre_d_affaires_global)) dans
+      si part < 1 alors 1 sinon (si part > 100 alors 100 sinon part))
+```
+
+### Formulaire
+
+C. BILAN FINANCIER HORS TAXES : ORIGINE DES PRODUITS DE L’ORGANISME
+
+Produits provenant :
+
+- des entreprises pour la formation de leurs salariés | 1 └───────────────┘
+
+- des organismes gestionnaires des fonds de la formation professionnelle pour des actions dispensées dans le cadre :
+
+des contrats d’apprentissage | a └───────────────┘
+
+des contrats de professionnalisation | b └───────────────┘
+
+de la promotion ou de la reconversion par alternance | c └───────────────┘
+
+des projets de transition professionnelle | d └───────────────┘
+
+du compte personnel de formation | e └───────────────┘
+
+des dispositifs spécifiques pour les personnes en recherche d’emploi | f └───────────────┘
+
+des dispositifs spécifiques pour les travailleurs non-salariés | g └───────────────┘
+
+du plan de développement des compétences ou d’autres dispositifs | h └───────────────┘
+
+Total des produits provenant des organismes gestionnaires des fonds de la formation (total des lignes a à h) | 2 └───────────────┘
+
+- des pouvoirs publics pour la formation de leurs agents (Etat, collectivités territoriales, établissements publics à caractère administratif) | 3 └───────────────┘
+
+- des pouvoirs publics pour la formation de publics spécifiques : | Instances européennes | 4 └───────────────┘
+
+État | 5 └───────────────┘
+
+Conseils régionaux | 6 └───────────────┘
+
+France travail (ex Pôle emploi) | 7 └───────────────┘
+
+Autres ressources publiques | 8 └───────────────┘
+
+- de contrats conclus avec des personnes à titre individuel et à leurs frais | 9 └───────────────┘
+
+- de contrats conclus avec d’autres organismes de formation (y compris CFA) | 10 └───────────────┘
+
+Autres produits au titre de la formation professionnelle | 11 └───────────────┘
+
+TOTAL DES PRODUITS RÉALISÉS AU TITRE DE LA FORMATION PROFESSIONNELLE (total des lignes 1 à 11) | └────────────────────┘
+
+Part du chiffre d'affaires global réalisée dans le domaine de la formation professionnelle (en %) : | |___|___|___|
+
+### Notice
+
+**Cadres C et D (page 1) - Bilan financier**
+
+Les cadres C et D ont pour buts de connaître l'origine des ressources des
+organismes et les principales charges afférentes à leurs actions.
+
+Les montants doivent être portés hors taxes en euros (les montants seront
+arrondis à l'euro le plus proche).
+
+**Cadre C (page 1) – Bilan financier hors taxes : origine des produits**
+
+Ce cadre recense les montants des produits de l’organisme en fonction des
+financeurs et des dispositifs de formation pour l’exercice de référence.
+
+Ligne 1 : cette ligne recense les produits provenant d’employeurs pour la
+formation de leurs salariés.
+
+Lignes a à h et ligne 2 : ces lignes recensent les produits provenant des
+organismes gestionnaires des fonds de la formation (Opérateurs de compétences
+(OPCO), Commission paritaire interprofessionnelle régionale,
+
+Caisse des dépôts et consignations, Fond d’assurance formation (FAF) de
+non-salariés. On distingue les produits de formation en fonction des
+dispositifs de formation :
+
+Ligne a : pour des actions de formation par apprentissage dispensées dans le
+cadre de contrat d’apprentissage.
+
+Ligne b : pour des actions de formation réalisées dans le cadre de contrat de
+professionnalisation.
+
+Ligne c : pour des actions de formation dispensées dans le cadre de la
+promotion ou de la reconversion par alternance.
+
+Ligne d : pour des actions de formation dispensées dans le cadre de projet de
+transition professionnelle.
+
+Ligne e : pour des actions de formation dispensées dans le cadre du compte
+personnel de formation.
+
+Ligne f : pour des actions de formation dispensées dans le cadre de
+dispositifs spécifiques pour les personnes en recherche d’emploi (contrat de
+sécurisation professionnelle, préparation opérationnelle à l’emploi collective
+ou individuelle, etc.).
+
+Ligne g : pour des actions de formation dispensées aux non-salariés.
+
+Ligne h : pour des actions mise en œuvre dans le cadre du plan de
+développement des compétences ou d’autres dispositifs.
+
+Ligne 2 : Total des produits provenant des organismes gestionnaires des fonds
+de la formation. Le montant figurant ligne 2 est égal aux montants portés aux
+lignes a, b, c, d, e, f, g et h.
+
+Ligne 3 : Produits en provenance des pouvoirs publics pour la formation de
+leurs propres agents.
+
+Ligne 4 : Fonds en provenance des instances européennes pour la formation de
+publics spécifiques.
+
+Ligne 5 : Fonds en provenance de l'Etat pour la formation de publics
+spécifiques.
+
+Ligne 6 : Fonds en provenance des conseils régionaux pour la formation de
+publics spécifiques y compris dans le cadre du compte personnel de formation.
+
+Ligne 7 : Fonds en provenance de France Travail (ex Pôle Emploi) pour la
+formation de publics spécifiques y compris dans le cadre du compte personnel
+de formation.
+
+Ligne 8 : Fonds en provenance d'autres collectivités territoriales et d’autres
+organismes publics pour la formation de publics spécifiques.
+
+Ligne 9 : Fonds en provenance des particuliers (personnes physiques) qui
+entreprennent une formation professionnelle continue à titre individuel et à
+leurs frais en application de contrats individuels de formation (art. L.
+6353-3 et L. 6353-4 du Code du travail). Cette rubrique comprend aussi les
+contributions des stagiaires à une formation financée partiellement sur fonds
+publics ou par des employeurs, la Caisse des dépôts et consignations, des
+OPCO, des AT Pro ou des FAF de non-salariés.
+
+Ligne 10 : Fonds en provenance d'autres organismes de formation.
+
+Dans ce cas, vous êtes sous-traitant d'un autre organisme de formation et vous
+réalisez des prestations de formation pour le compte de celui-ci.
+
+Ligne 11 : Concerne les autres produits perçus notamment :
+
+- les produits résultant de formation facturée à des entreprises étrangères et
+se déroulant à l'étranger (hors TVA),
+
+- les produits résultant de la vente d'outils pédagogiques pouvant être
+directement utilisés dans le cadre de la formation professionnelle par les
+acheteurs (didacticiels, produits multimédias...)
+
+- les produits rattachables à l’activité de prestataire de formation
+professionnelle tels que les frais de restauration, d’hébergement, et de
+transport qui ont fait l’objet d’une facturation.
+
+Ligne « total » : Porter le total des montants des lignes 1 à 11.
+
+Pour la part du chiffre d’affaires, ne pas utiliser de décimales. Dans le cas
+où cette part est inférieure à 1% et où vous avez eu une activité de
+dispensateur de formation, indiquez 1%. ￼ ￼
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestCadreC:
+  résultat organisme contenu CadreC
+  résultat petite_part contenu CadreC
+  résultat sans_activité contenu CadreC
+
+champ d'application TestCadreC:
+  définition organisme égal à résultat de CadreC avec {
+    -- ligne_1: 12 000,40 € -- ligne_a: 0 € -- ligne_b: 1 000,50 €
+    -- ligne_c: 0 € -- ligne_d: 0 € -- ligne_e: 2 999,49 € -- ligne_f: 0 €
+    -- ligne_g: 0 € -- ligne_h: 500 € -- ligne_3: 0 € -- ligne_4: 0 €
+    -- ligne_5: 0 € -- ligne_6: 0 € -- ligne_7: 0 € -- ligne_8: 0 €
+    -- ligne_9: 300 € -- ligne_10: 25 000 000 € -- ligne_11: 0 €
+    -- chiffre_d_affaires_global: 50 000 000 € }
+  définition petite_part égal à résultat de CadreC avec {
+    -- ligne_1: 1 000 € -- ligne_a: 0 € -- ligne_b: 0 €
+    -- ligne_c: 0 € -- ligne_d: 0 € -- ligne_e: 0 € -- ligne_f: 0 €
+    -- ligne_g: 0 € -- ligne_h: 0 € -- ligne_3: 0 € -- ligne_4: 0 €
+    -- ligne_5: 0 € -- ligne_6: 0 € -- ligne_7: 0 € -- ligne_8: 0 €
+    -- ligne_9: 0 € -- ligne_10: 0 € -- ligne_11: 0 €
+    -- chiffre_d_affaires_global: 500 000 € }
+  définition sans_activité égal à résultat de CadreC avec {
+    -- ligne_1: 0 € -- ligne_a: 0 € -- ligne_b: 0 €
+    -- ligne_c: 0 € -- ligne_d: 0 € -- ligne_e: 0 € -- ligne_f: 0 €
+    -- ligne_g: 0 € -- ligne_h: 0 € -- ligne_3: 0 € -- ligne_4: 0 €
+    -- ligne_5: 0 € -- ligne_6: 0 € -- ligne_7: 0 € -- ligne_8: 0 €
+    -- ligne_9: 0 € -- ligne_10: 0 € -- ligne_11: 0 €
+    -- chiffre_d_affaires_global: 500 000 € }
+  assertion organisme.case_1 = 12 000 € et organisme.case_b = 1 001 €
+  assertion organisme.case_e = 2 999 €
+  assertion organisme.case_2 = 4 500 €
+  assertion organisme.total = 25 016 800 €
+  assertion organisme.part_du_chiffre_d_affaires = 50
+  assertion petite_part.part_du_chiffre_d_affaires = 1
+  assertion sans_activité.part_du_chiffre_d_affaires = 0
+```

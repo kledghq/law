@@ -10,6 +10,10 @@ import * as Ac from '../generated/Cgian3_359.js'
 import * as Ac1668 from '../generated/Cgi_1668.js'
 import * as Decl from '../generated/Cgi_223.js'
 import * as Cal from '../generated/Cgian3_360_bis.js'
+import * as Crl from '../generated/Cgi_234_nonies.js'
+import * as CrlInstalment from '../generated/Cgi_234_duodecies.js'
+import * as CrlRate from '../generated/Cgi_234_quindecies.js'
+import * as Sumptuary from '../generated/Cgi_223_quater.js'
 
 // Impôt sur les sociétés (CGI art. 219, I)
 
@@ -730,5 +734,165 @@ export function reducedRateCapitalConditions(input: ReducedRateCapitalInput): Da
     capitalFullyPaidUp: r.capitalEntierementLibere,
     naturalPersonsShare: fraction(r.partRetenue),
     heldByNaturalPersons75: r.detentionPersonnesPhysiques,
+  }
+}
+
+// Contribution sur les revenus locatifs (CGI art. 234 nonies to 234 quindecies)
+
+/** Other grounds of exemption of CGI 234 nonies, II (2° to 11°). */
+export type RentalIncomeExemption =
+  | 'lease-to-state'
+  | 'social-aid'
+  | 'life-or-unlimited-lease'
+  | 'public-or-hlm-building'
+  | 'agricultural-or-buyback'
+  | 'mixed-economy-or-mines'
+  | 'holiday-village'
+  | 'non-profit'
+  | 'anah-rehabilitation'
+  | 'vacancy-and-agreement'
+
+const CRL_EXEMPTIONS: Record<RentalIncomeExemption, Crl.AutreExoneration> = {
+  'lease-to-state': { tag: 'LocationALEtat', value: R.UNIT } as Crl.AutreExoneration,
+  'social-aid': { tag: 'AideSociale', value: R.UNIT } as Crl.AutreExoneration,
+  'life-or-unlimited-lease': { tag: 'AVieOuDureeIllimitee', value: R.UNIT } as Crl.AutreExoneration,
+  'public-or-hlm-building': { tag: 'ImmeublePublicOuHlm', value: R.UNIT } as Crl.AutreExoneration,
+  'agricultural-or-buyback': { tag: 'ExploitationAgricoleOuRachat', value: R.UNIT } as Crl.AutreExoneration,
+  'mixed-economy-or-mines': { tag: 'SocieteEconomieMixteOuHouilleres', value: R.UNIT } as Crl.AutreExoneration,
+  'holiday-village': { tag: 'VillageDeVacances', value: R.UNIT } as Crl.AutreExoneration,
+  'non-profit': { tag: 'OrganismeSansButLucratif', value: R.UNIT } as Crl.AutreExoneration,
+  'anah-rehabilitation': { tag: 'RehabilitationAnah', value: R.UNIT } as Crl.AutreExoneration,
+  'vacancy-and-agreement': { tag: 'VacanceEtConvention', value: R.UNIT } as Crl.AutreExoneration,
+}
+
+export interface RentalIncomeScopeInput {
+  /** A day of the year of taxation. */
+  asOf: string
+  /** Day the building was completed. */
+  completedOn: string
+  /** Yearly income of the rental of the premises. */
+  yearlyRentCents: number
+  /** The rental is subject to VAT. */
+  subjectToVat: boolean
+  otherExemption?: RentalIncomeExemption
+}
+
+export interface RentalIncomeScope {
+  /** Completed for fifteen years at least on 1 January of the year (I). */
+  buildingOfFifteenYears: boolean
+  /** 1 830 € per premises (II, 1°). */
+  thresholdPerPremisesCents: number
+  /** The ground that exempts the rental, or null. */
+  exemption: 'rent-at-most-threshold' | 'subject-to-vat' | RentalIncomeExemption | null
+  /** The income is liable to the contribution. */
+  liable: boolean
+}
+
+/**
+ * Whether the income of a rental is liable to the contribution sur les
+ * revenus locatifs (CGI 234 nonies, version from 2019-09-01): premises in
+ * a building completed fifteen years before 1 January of the year at
+ * least, unless an exemption of II applies.
+ */
+export function rentalIncomeScope(input: RentalIncomeScopeInput): Dated<RentalIncomeScope> {
+  const asOf = day(input.asOf)
+  const r = Crl.location({
+    dateAppreciationIn: asOf,
+    achevementImmeubleIn: day(input.completedOn),
+    loyerAnnuelDuLocalIn: money(input.yearlyRentCents, 'yearlyRentCents'),
+    soumiseALaTvaIn: input.subjectToVat,
+    autreExonerationIn: input.otherExemption ? CRL_EXEMPTIONS[input.otherExemption] : ({ tag: 'Aucune', value: R.UNIT } as Crl.AutreExoneration),
+  })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  const e = r.exoneration
+  const exemption = e.tag === 'PasExoneree' ? null : e.tag === 'LoyerAuPlusSeuil' ? 'rent-at-most-threshold' : e.tag === 'SoumiseALaTva' ? 'subject-to-vat' : (input.otherExemption ?? null)
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: 'Cgi234nonies_2019_09_01',
+    sources: [art('CGI, art. 234 nonies', 'LEGIARTI000038834395')],
+    buildingOfFifteenYears: r.immeubleDeQuinzeAns,
+    thresholdPerPremisesCents: cents(r.seuilParLocal),
+    exemption,
+    liable: r.dansLeChamp,
+  }
+}
+
+/** Contribution sur les revenus locatifs: 2,5 % of the base (CGI 234 quindecies, from 2005-12-31). */
+export function rentalIncomeContribution(input: { asOf: string; baseCents: number }): Dated<{ ratePercent: number; contributionCents: number }> {
+  const r = CrlRate.contribution({ dateAppreciationIn: day(input.asOf), baseIn: money(input.baseCents, 'baseCents') })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: 'Cgi234quindecies2005_12_31',
+    sources: [art('CGI, art. 234 quindecies', 'LEGIARTI000006303828')],
+    ratePercent: Number((r.taux.num * 10_000n) / r.taux.den) / 100,
+    contributionCents: cents(r.contribution),
+  }
+}
+
+export interface RentalIncomeInstalmentInput {
+  /** Day of the last IS instalment of the exercice. */
+  asOf: string
+  /** The company files the return of CGI 223, 1. */
+  filesArticle223Return: boolean
+  /** Taxed at the rates of CGI 219 bis (non-profit bodies). */
+  taxedUnder219Bis: boolean
+  /** Net income (CGI 29) received during the previous exercice. */
+  previousNetIncomeCents: number
+  /** Contribution the company expects to owe, when it reduces its payment (III, third paragraph). */
+  expectedContributionCents?: number
+}
+
+/**
+ * Instalment of the contribution sur les revenus locatifs paid with the last
+ * IS instalment (CGI 234 duodecies, III, version from 2014-01-01): 2,5 % of
+ * the net income of the previous exercice, reduced to the contribution the
+ * company expects when it says so. No tax credit is set off against it.
+ */
+export function rentalIncomeContributionInstalment(input: RentalIncomeInstalmentInput): Dated<{ lessorOfI: boolean; ratePercent: number; instalmentCents: number; paymentCents: number }> {
+  const r = CrlInstalment.acompte({
+    dateAppreciationIn: day(input.asOf),
+    declarationArticle223In: input.filesArticle223Return,
+    tauxArticle219BisIn: input.taxedUnder219Bis,
+    recettesNettesExercicePrecedentIn: money(input.previousNetIncomeCents, 'previousNetIncomeCents'),
+    contributionPrevueIn: input.expectedContributionCents === undefined ? R.absent : R.present(money(input.expectedContributionCents, 'expectedContributionCents')),
+  })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: 'Cgi234duodecies2014_01_01',
+    sources: [art('CGI, art. 234 duodecies', 'LEGIARTI000020013533')],
+    lessorOfI: r.bailleurDuI,
+    ratePercent: Number((r.tauxAcompte.num * 10_000n) / r.tauxAcompte.den) / 100,
+    instalmentCents: cents(r.acompte),
+    paymentCents: cents(r.versement),
+  }
+}
+
+// Sumptuary expenses (CGI art. 223 quater)
+
+/**
+ * The expenses of CGI 39, 4 (sumptuary) of a company liable to the IS
+ * (outside 206, 5): booked in a separate account, and their global amount
+ * submitted to the approval of the meeting of associés (CGI 223 quater, from
+ * 1980-01-19). Reading: the approval is due when the amount is above zero.
+ */
+export function sumptuaryExpensesApproval(input: { asOf: string; liableToCorporateTax: boolean; expensesCents: number }): Dated<{ separateAccount: boolean; meetingApproval: boolean }> {
+  const r = Sumptuary.approbation({
+    dateAppreciationIn: day(input.asOf),
+    passibleIsHors206_5In: input.liableToCorporateTax,
+    depensesArticle39_4In: money(input.expensesCents, 'expensesCents'),
+  })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: 'Cgi223quater1980_01_19',
+    sources: [art('CGI, art. 223 quater', 'LEGIARTI000006308744')],
+    separateAccount: r.comptabilisationDistincte,
+    meetingApproval: r.approbationParLAssemblee,
   }
 }

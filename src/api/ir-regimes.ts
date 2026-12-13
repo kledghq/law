@@ -24,6 +24,7 @@ import * as VatPay from '../generated/Cgi_1692.js'
 import * as VatPayCibs from '../generated/Cibs_l171_2.js'
 import * as Fine from '../generated/Cgi_1736.js'
 import * as Paper from '../generated/Cgi_1738.js'
+import * as Bnc93 from '../generated/Cgi_93.js'
 
 type Versions<T extends { tag: string }> = Record<Exclude<T['tag'], 'AucunTexte'>, string>
 
@@ -724,4 +725,59 @@ export function vatPaymentDay(input: { asOf: string; filedOn: string; customsDec
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
   const r = VatPay.paiementDesTaxes({ dateAppreciationIn: asOf, dateDepotDeclarationIn: filed })
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1692', 'LEGIARTI000021957554')], payOnFiling: r.paiementAuDepot, payOn: iso(r.datePaiement) }
+}
+
+// Meals of the exploitant (CGI art. 93, 1; BOI-BNC-BASE-40-60-60, § 60 to 170)
+
+const BOI_MEALS: Record<number, LawSource> = {
+  2022: { label: 'BOI-BNC-BASE-40-60-60 du 09/02/2022, § 130 et 140 (doctrine)', url: 'https://bofip.impots.gouv.fr/bofip/4628-PGP.html/identifiant=BOI-BNC-BASE-40-60-60-20220209' },
+  2023: { label: 'BOI-BNC-BASE-40-60-60 du 25/01/2023, § 130 et 140 (doctrine)', url: 'https://bofip.impots.gouv.fr/bofip/4628-PGP.html/identifiant=BOI-BNC-BASE-40-60-60-20230125' },
+  2024: { label: 'BOI-BNC-BASE-40-60-60 du 17/01/2024, § 130 et 140 (doctrine)', url: 'https://bofip.impots.gouv.fr/bofip/4628-PGP.html/identifiant=BOI-BNC-BASE-40-60-60-20240117' },
+  2025: { label: 'BOI-BNC-BASE-40-60-60 du 19/02/2025, § 130 et 140 (doctrine; BIC: ACTU-2025-00025)', url: 'https://bofip.impots.gouv.fr/bofip/4628-PGP.html/identifiant=BOI-BNC-BASE-40-60-60-20250219' },
+  2026: { label: 'BOI-BNC-BASE-40-60-60 du 18/02/2026, § 130 et 140 (doctrine; BIC: ACTU-2026-00008)', url: 'https://bofip.impots.gouv.fr/bofip/4628-PGP.html/identifiant=BOI-BNC-BASE-40-60-60-20260218' },
+}
+const IDS_93: Record<string, string> = {
+  Cgi93_2022_01_01: 'LEGIARTI000044873759',
+  Cgi93_2023_01_01: 'LEGIARTI000046872511',
+  Cgi93_2025_02_16: 'LEGIARTI000051213215',
+  Cgi93_2026_01_01: 'LEGIARTI000053559885',
+  Cgi93_2027_01_01: 'LEGIARTI000054567490',
+}
+
+export interface ExploitantMeal {
+  /** Value of a meal taken at home, TTC (§ 130). */
+  homeMealCents: number
+  /** Limit beyond which the expense is excessive, TTC (§ 140). */
+  limitCents: number
+  /** Deductible part: the amount paid, capped at the limit, less the home meal value. */
+  deductibleCents: number
+  /** Personal part (§ 160): the rest of the amount paid. */
+  personalCents: number
+}
+
+/**
+ * Meal taken alone by the exploitant (BIC or BNC) where his activity is
+ * carried on, when the distance keeps him from eating at home (CGI 93, 1;
+ * doctrine BOI-BNC-BASE-40-60-60, § 60 to 170, extended to the BIC): only the
+ * extra cost is deductible. Values of the calendar year of the meal, from
+ * 2022 to 2026; for a year without a published value, { applicable: false }.
+ * The distance condition and the exceptional circumstances (§ 150) are left
+ * to the caller. Amounts TTC.
+ */
+export function exploitantMeal(input: { asOf: string; paidCents: number }): Dated<ExploitantMeal> {
+  const asOf = day(input.asOf)
+  const r = Bnc93.repasDeLExploitant({ dateAppreciationIn: asOf, montantPayeIn: money(input.paidCents, 'paidCents') })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  const { texte } = Bnc93.texteApplicable({ dateAppreciationIn: asOf })
+  const year = Number(input.asOf.slice(0, 4))
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 93, 1', IDS_93[texte.tag] ?? 'LEGIARTI000053559885'), BOI_MEALS[year]],
+    homeMealCents: cents(r.valeurDuRepasAuDomicile),
+    limitCents: cents(r.limiteDeDepenseExcessive),
+    deductibleCents: cents(r.partDeductible),
+    personalCents: cents(r.partPersonnelle),
+  }
 }

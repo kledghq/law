@@ -4,7 +4,12 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 2e Sous-section : Revenu global ; I : Revenu imposable_
 
-**What this article computes.** Le champ AbattementDividendes calcule
+**What this article computes.** Le champ ÉligibilitéAbattement dit si des
+revenus distribués ouvrent droit à l'abattement de 40 % (3, 2° et 3°) :
+société distributrice passible de l'impôt sur les sociétés (ou d'un impôt
+équivalent, ou soumise sur option), siège dans l'Union européenne ou dans un
+État conventionné, décision régulière, hors des cas du 3°. Le champ
+AbattementDividendes calcule
 l'abattement de 40 % du 2° du 3 sur les dividendes et autres revenus
 distribués par une société soumise à l'impôt sur les sociétés, résultant
 d'une décision régulière, quand le contribuable opte pour le barème
@@ -51,6 +56,23 @@ déclaration champ d'application AbattementDividendes:
   interne texte contenu Texte
   résultat abattement contenu argent
   résultat montant_imposable contenu argent
+
+déclaration champ d'application ÉligibilitéAbattement:
+  entrée date_appréciation contenu date
+  # Société distributrice passible de l'impôt sur les sociétés ou d'un impôt
+  # équivalent, ou soumise sur option à cet impôt.
+  entrée distributrice_passible_is contenu booléen
+  # Siège dans un État de l'Union européenne ou un État ou territoire lié à
+  # la France par une convention avec clause d'assistance administrative.
+  entrée siège_ue_ou_convention contenu booléen
+  # Revenus résultant d'une décision régulière des organes compétents.
+  entrée décision_régulière contenu booléen
+  # Un des cas du 3° du 3 (sociétés de capital-risque, SIIC, revenus qui ne
+  # rémunèrent pas l'associé en cette qualité...).
+  entrée cas_exclu contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat éligible contenu booléen
 ```
 
 ### Texte applicable
@@ -5304,6 +5326,20 @@ champ d'application AbattementDividendes:
   définition montant_imposable égal à dividendes - abattement
 ```
 
+```catala
+champ d'application ÉligibilitéAbattement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # 3, 2° : « distribués par les sociétés passibles de l'impôt sur les
+  # sociétés [...] et résultant d'une décision régulière » ; 3, 3° : « Les
+  # dispositions du 2° ne s'appliquent pas » aux cas qu'il énumère.
+  définition éligible égal à
+    applicable et distributrice_passible_is et siège_ue_ou_convention
+    et décision_régulière et non cas_exclu
+```
+
 ### Tests
 
 ```catala
@@ -5352,4 +5388,36 @@ champ d'application TestAuDelàDe2Puissance31:
     -- dividendes: 30 000 000 €
   }
   assertion r.montant_imposable = 18 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestÉligibilité:
+  résultat premier_jour contenu ÉligibilitéAbattement
+  résultat veille contenu ÉligibilitéAbattement
+  résultat aujourd_hui contenu ÉligibilitéAbattement
+  résultat société_à_l_ir contenu ÉligibilitéAbattement
+  résultat exclu contenu ÉligibilitéAbattement
+
+champ d'application TestÉligibilité:
+  définition premier_jour égal à résultat de ÉligibilitéAbattement avec {
+    -- date_appréciation: |2018-12-31| -- distributrice_passible_is: vrai
+    -- siège_ue_ou_convention: vrai -- décision_régulière: vrai -- cas_exclu: faux }
+  définition veille égal à résultat de ÉligibilitéAbattement avec {
+    -- date_appréciation: |2018-12-30| -- distributrice_passible_is: vrai
+    -- siège_ue_ou_convention: vrai -- décision_régulière: vrai -- cas_exclu: faux }
+  définition aujourd_hui égal à résultat de ÉligibilitéAbattement avec {
+    -- date_appréciation: |2026-12-13| -- distributrice_passible_is: vrai
+    -- siège_ue_ou_convention: vrai -- décision_régulière: vrai -- cas_exclu: faux }
+  définition société_à_l_ir égal à résultat de ÉligibilitéAbattement avec {
+    -- date_appréciation: |2026-12-13| -- distributrice_passible_is: faux
+    -- siège_ue_ou_convention: vrai -- décision_régulière: vrai -- cas_exclu: faux }
+  définition exclu égal à résultat de ÉligibilitéAbattement avec {
+    -- date_appréciation: |2026-12-13| -- distributrice_passible_is: vrai
+    -- siège_ue_ou_convention: vrai -- décision_régulière: vrai -- cas_exclu: vrai }
+  assertion premier_jour.éligible
+  assertion non veille.applicable et non veille.éligible
+  assertion aujourd_hui.éligible
+  assertion non société_à_l_ir.éligible
+  assertion non exclu.éligible
 ```

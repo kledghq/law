@@ -1,0 +1,204 @@
+> Module Cibs_l421_110
+
+## Code des impositions sur les biens et services, article L421-110
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre II : MOBILITÉS ; Chapitre Ier : DÉPLACEMENTS ROUTIERS ; Section 3 : Taxes sur l'affectation des véhicules à des fins économiques ; Sous-section 3 : Montant des taxes ; Paragraphe 2 : Règles particulières de calcul ; Sous-Paragraphe 1 : Véhicules dont les frais sont pris en charge par des entreprises_
+
+**Véhicules dont les frais sont remboursés selon la distance.** Le champ
+Pourcentage donne le pourcentage par lequel est multiplié le facteur du 1°
+de l'article L421-107 (durée d'affectation) : 0 % jusqu'à 15 000 km par an,
+25 %, 50 %, 75 %, puis 100 % au-delà de 45 000 km ; la distance est la somme
+des distances de tous les véhicules d'une même personne physique dans
+l'année. Avant le 2022-01-01 : AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl421110_2022_01_01
+  -- Cibsl421110_2022_08_18
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Pourcentage:
+  # Un jour de l'année civile.
+  entrée date_appréciation contenu date
+  # Distance annuelle des déplacements professionnels (km), tous véhicules
+  # de la même personne physique dans l'année.
+  entrée distance_annuelle contenu entier
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat pourcentage contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cibsl421110_2022_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2022-08-18|
+  conséquence égal à Cibsl421110_2022_08_18
+```
+
+### Version du 2022-01-01 au 2022-08-18 | LEGIARTI000044603009
+
+Lorsque les frais pris en charge par l'entreprise affectataire sont déterminés
+en fonction de la distance parcourue par le véhicule pour les déplacements
+professionnels, le facteur mentionné au 1° de l'article L. 421-107 est
+multiplié par le pourcentage suivant, déterminé en fonction de cette distance,
+exprimée en kilomètres sur une année :
+
+DISTANCE ANNUELLE PARCOURUE
+
+(km)
+
+POURCENTAGE
+
+(%)
+
+De 0 à 15 000
+
+0
+
+De 15 001 à 25 000
+
+25
+
+De 25 001 à 35 000
+
+50
+
+De 35 001 à 45 000
+
+75
+
+Supérieure à 45 000
+
+100
+
+```catala
+champ d'application Pourcentage:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition pourcentage sous condition texte sous forme AucunTexte
+  conséquence égal à 0 %
+  définition pourcentage sous condition texte sous forme Cibsl421110_2022_01_01
+  conséquence égal à
+    si distance_annuelle <= 15000 alors 0 %
+    sinon si distance_annuelle <= 25000 alors 25 %
+    sinon si distance_annuelle <= 35000 alors 50 %
+    sinon si distance_annuelle <= 45000 alors 75 %
+    sinon 100 %
+```
+
+Lorsqu'une même personne physique recourt successivement à plusieurs véhicules
+au cours d'une même année civile, ce pourcentage est, déterminé, pour chacun
+de ces véhicules, à partir de la somme des distances relatives à tous ces
+véhicules.
+
+### Version à compter du 2022-08-18 | LEGIARTI000046196651
+
+Lorsque les frais pris en charge par l'entreprise affectataire sont déterminés
+en fonction de la distance parcourue par le véhicule pour les déplacements
+professionnels, le facteur mentionné au 1° de l'article L. 421-107 est
+multiplié par le pourcentage suivant, déterminé en fonction de cette distance,
+exprimée en kilomètres sur une année :
+
+DISTANCE ANNUELLE PARCOURUE
+
+(km)
+
+POURCENTAGE
+
+(%)
+
+De 0 à 15 000
+
+0
+
+De 15 001 à 25 000
+
+25
+
+De 25 001 à 35 000
+
+50
+
+De 35 001 à 45 000
+
+75
+
+Supérieure à 45 000
+
+100
+
+```catala
+champ d'application Pourcentage:
+  définition pourcentage sous condition texte sous forme Cibsl421110_2022_08_18
+  conséquence égal à
+    si distance_annuelle <= 15000 alors 0 %
+    sinon si distance_annuelle <= 25000 alors 25 %
+    sinon si distance_annuelle <= 35000 alors 50 %
+    sinon si distance_annuelle <= 45000 alors 75 %
+    sinon 100 %
+```
+
+Lorsqu'une même personne physique recourt successivement à plusieurs véhicules
+au cours d'une même année civile, ce pourcentage est déterminé, pour chacun de
+ces véhicules, à partir de la somme des distances relatives à tous ces
+véhicules.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPourcentage:
+  résultat premier_jour contenu Pourcentage
+  résultat veille contenu Pourcentage
+  résultat limite contenu Pourcentage
+  résultat au_delà contenu Pourcentage
+  résultat aujourd_hui contenu Pourcentage
+  résultat au_delà_de_45000 contenu Pourcentage
+
+champ d'application TestPourcentage:
+  définition premier_jour égal à résultat de Pourcentage avec {
+    -- date_appréciation: |2022-01-01| -- distance_annuelle: 20000 }
+  définition veille égal à résultat de Pourcentage avec {
+    -- date_appréciation: |2021-12-31| -- distance_annuelle: 20000 }
+  définition limite égal à résultat de Pourcentage avec {
+    -- date_appréciation: |2026-12-13| -- distance_annuelle: 15000 }
+  définition au_delà égal à résultat de Pourcentage avec {
+    -- date_appréciation: |2026-12-13| -- distance_annuelle: 15001 }
+  définition aujourd_hui égal à résultat de Pourcentage avec {
+    -- date_appréciation: |2026-12-13| -- distance_annuelle: 45000 }
+  définition au_delà_de_45000 égal à résultat de Pourcentage avec {
+    -- date_appréciation: |2026-12-13| -- distance_annuelle: 45001 }
+  assertion premier_jour.pourcentage = 25 %
+  assertion non veille.applicable et veille.pourcentage = 0 %
+  assertion limite.pourcentage = 0 % et au_delà.pourcentage = 25 %
+  assertion aujourd_hui.pourcentage = 75 % et au_delà_de_45000.pourcentage = 100 %
+```

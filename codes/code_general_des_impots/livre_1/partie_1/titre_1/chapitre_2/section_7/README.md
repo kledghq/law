@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Première Partie : Impôts d'État](../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../README.md) › [Chapitre II : Impôt sur les bénéfices des sociétés et autres personnes morales](../README.md)
 
-10 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+10 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -10,7 +10,7 @@
 - [Article 222 bis](article_222_bis.md)
 - [Article 223](article_223.catala_fr): in Catala, module Cgi_223
 - [Article 223 bis](article_223_bis.md)
-- [Article 223 quater](article_223_quater.md)
+- [Article 223 quater](article_223_quater.catala_fr): in Catala, module Cgi_223_quater
 - [Article 223 quinquies](article_223_quinquies.md)
 - [Article 223 quinquies A](article_223_quinquies_a.md)
 - [Article 223 quinquies B](article_223_quinquies_b.md)

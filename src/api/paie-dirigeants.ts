@@ -790,6 +790,39 @@ export function dividendAbatement(input: { asOf: string; dividendsCents: number 
   return { ...applicable(input.asOf, texte.tag, [src]), abatementCents: cents(r.abattement), taxableCents: cents(r.montantImposable) }
 }
 
+export interface DividendAbatementEligibilityInput {
+  asOf: string
+  /** The distributing company is liable to the IS (or an equivalent tax, or by option). */
+  distributorLiableToCorporateTax: boolean
+  /** Its seat is in the European Union or a State bound to France by an administrative assistance convention. */
+  seatInEuOrConventionState: boolean
+  /** The income results from a regular decision of the competent bodies. */
+  regularDecision: boolean
+  /** One of the cases of 3° (venture-capital companies, SIIC, income not paid to the associé as such...). */
+  excludedCase?: boolean
+}
+
+/**
+ * Whether distributed income is eligible to the 40 % abatement (CGI 158, 3,
+ * 2° and 3°): the part of a distribution to report as eligible when it is
+ * split (CGI 243 bis). A company at the impôt sur le revenu distributes no
+ * eligible income.
+ */
+export function dividendAbatementEligibility(input: DividendAbatementEligibilityInput): Dated<{ eligible: boolean }> {
+  const asOf = day(input.asOf)
+  const texte = Cgi158.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const src = source('158', texte)
+  if (src === null) return { applicable: false, asOf: input.asOf }
+  const r = Cgi158.eligibiliteAbattement({
+    dateAppreciationIn: asOf,
+    distributricePassibleIsIn: input.distributorLiableToCorporateTax,
+    siegeUeOuConventionIn: input.seatInEuOrConventionState,
+    decisionReguliereIn: input.regularDecision,
+    casExcluIn: input.excludedCase ?? false,
+  })
+  return { ...applicable(input.asOf, texte.tag, [src]), eligible: r.eligible }
+}
+
 export interface DividendFlatTax {
   /** 12,8 %. */
   rate: number

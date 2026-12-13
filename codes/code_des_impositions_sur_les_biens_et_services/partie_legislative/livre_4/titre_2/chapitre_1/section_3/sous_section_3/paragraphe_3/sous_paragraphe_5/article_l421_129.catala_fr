@@ -1,0 +1,95 @@
+> Module Cibs_l421_129
+
+## Code des impositions sur les biens et services, article L421-129
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre II : MOBILITÉS ; Chapitre Ier : DÉPLACEMENTS ROUTIERS ; Section 3 : Taxes sur l'affectation des véhicules à des fins économiques ; Sous-section 3 : Montant des taxes ; Paragraphe 3 : Tarifs de la taxe annuelle sur les émissions de dioxyde de carbone des véhicules de tourisme ; Sous-Paragraphe 5 : Exonérations pour la location_
+
+**Exonération des taxes sur l'affectation des véhicules de tourisme
+(taxe annuelle sur les émissions de dioxyde de carbone).** Le champ Exonération dit
+qu'est exonéré tout véhicule pris en location pour au plus un mois civil ou trente jours consécutifs. Avant le 2022-01-01 : AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl421129_2022_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exonération:
+  # Un jour de l'année d'affectation.
+  entrée date_appréciation contenu date
+  # Pris en location sur une période d'au plus un mois civil ou trente jours consécutifs.
+  entrée location_courte contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exonéré contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cibsl421129_2022_01_01
+```
+
+### Version à compter du 2022-01-01 | LEGIARTI000044602957
+
+Est exonéré tout véhicule pris en location sur une période d'au plus un mois
+civil ou trente jours consécutifs par l'entreprise affectataire.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition exonéré sous condition texte sous forme AucunTexte
+  conséquence égal à faux
+  définition exonéré sous condition texte sous forme Cibsl421129_2022_01_01
+  conséquence égal à location_courte
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat premier_jour contenu Exonération
+  résultat veille contenu Exonération
+  résultat aujourd_hui contenu Exonération
+  résultat non_visé contenu Exonération
+
+champ d'application TestExonération:
+  définition premier_jour égal à résultat de Exonération avec
+    { -- date_appréciation: |2022-01-01| -- location_courte: vrai }
+  définition veille égal à résultat de Exonération avec
+    { -- date_appréciation: |2021-12-31| -- location_courte: vrai }
+  définition aujourd_hui égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-12-13| -- location_courte: vrai }
+  définition non_visé égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-12-13| -- location_courte: faux }
+  assertion premier_jour.exonéré
+  assertion non veille.applicable et non veille.exonéré
+  assertion aujourd_hui.exonéré
+  assertion non non_visé.exonéré
+```

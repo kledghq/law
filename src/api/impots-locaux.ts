@@ -33,6 +33,25 @@ import * as Nedc from '../generated/Cibs_l421_121.js'
 import * as Power from '../generated/Cibs_l421_122.js'
 import * as E85 from '../generated/Cibs_l421_125.js'
 import * as Pollutants from '../generated/Cibs_l421_135.js'
+import * as Ex123 from '../generated/Cibs_l421_123.js'
+import * as Ex124 from '../generated/Cibs_l421_124.js'
+import * as Ex126 from '../generated/Cibs_l421_126.js'
+import * as Ex127 from '../generated/Cibs_l421_127.js'
+import * as Ex128 from '../generated/Cibs_l421_128.js'
+import * as Ex129 from '../generated/Cibs_l421_129.js'
+import * as Ex130 from '../generated/Cibs_l421_130.js'
+import * as Ex131 from '../generated/Cibs_l421_131.js'
+import * as Ex132 from '../generated/Cibs_l421_132.js'
+import * as Ex136 from '../generated/Cibs_l421_136.js'
+import * as Ex138 from '../generated/Cibs_l421_138.js'
+import * as Ex139 from '../generated/Cibs_l421_139.js'
+import * as Ex140 from '../generated/Cibs_l421_140.js'
+import * as Ex141 from '../generated/Cibs_l421_141.js'
+import * as Ex142 from '../generated/Cibs_l421_142.js'
+import * as Ex143 from '../generated/Cibs_l421_143.js'
+import * as Ex144 from '../generated/Cibs_l421_144.js'
+import * as Mileage from '../generated/Cibs_l421_110.js'
+import * as Minoration from '../generated/Cibs_l421_111.js'
 
 const firstOfYear = (year: number): string => {
   if (!Number.isSafeInteger(year) || year < 1 || year > 9999) throw new RangeError(`year must be a calendar year, got ${year}`)
@@ -701,4 +720,103 @@ export function cibsTaxRoundedToEuro(input: { asOf: string; amountCents: number 
     sources: [art('CIBS, art. L171-3', 'LEGIARTI000044604065'), art('CGI, art. 1724', 'LEGIARTI000006312863')],
     amountCents: cents(r.montantArrondi),
   }
+}
+
+// Exemptions of the taxes on the affectation of passenger vehicles (CIBS L421-123 to L421-132, L421-136 to L421-144)
+
+/** Ground of exemption, as the articles name it. */
+export type VehicleExemptionGround =
+  | 'wheelchair'
+  | 'electric-hydrogen'
+  | 'vat-exempt-activity'
+  | 'sole-proprietor'
+  | 'rental'
+  | 'short-rental'
+  | 'public-transport'
+  | 'agricultural'
+  | 'driving-school-or-competition'
+
+/** The tax: on CO2 emissions (L421-94, 1° a) or on pollutant emissions (1° b). */
+export type VehicleTax = 'co2' | 'pollutants'
+
+type ExemptionCall = { num: string; ids: Record<string, string>; texte: (d: R.CDate) => { tag: string }; exempt: (d: R.CDate) => boolean }
+
+const exemption = (num: string, ids: Record<string, string>, m: { texteApplicable: (i: { dateAppreciationIn: R.CDate }) => { texte: { tag: string } } }, exempt: (d: R.CDate) => boolean): ExemptionCall => ({
+  num,
+  ids,
+  texte: (d) => m.texteApplicable({ dateAppreciationIn: d }).texte,
+  exempt,
+})
+
+const EXEMPTIONS: Record<VehicleTax, Partial<Record<VehicleExemptionGround, ExemptionCall>>> = {
+  co2: {
+    wheelchair: exemption('L421-123', { Cibsl421123_2022_01_01: 'LEGIARTI000044602975' }, Ex123, (d) => Ex123.exoneration({ dateAppreciationIn: d, accessibleEnFauteuilRoulantIn: true }).exonere),
+    'electric-hydrogen': exemption('L421-124', { Cibsl421124_2022_01_01: 'LEGIARTI000044602971' }, Ex124, (d) => Ex124.exoneration({ dateAppreciationIn: d, electriciteHydrogeneExclusivementIn: true }).exonere),
+    'vat-exempt-activity': exemption('L421-126', { Cibsl421126_2022_01_01: 'LEGIARTI000044602965', Cibsl421126_2027_01_01: 'LEGIARTI000053150476' }, Ex126, (d) => Ex126.exoneration({ dateAppreciationIn: d, operationsExonereesDeTvaIn: true }).exonere),
+    'sole-proprietor': exemption('L421-127', { Cibsl421127_2022_01_01: 'LEGIARTI000044602963' }, Ex127, (d) => Ex127.exoneration({ dateAppreciationIn: d, personnePhysiqueEnNomPropreIn: true }).exonere),
+    rental: exemption('L421-128', { Cibsl421128_2022_01_01: 'LEGIARTI000044602959' }, Ex128, (d) => Ex128.exoneration({ dateAppreciationIn: d, locationOuRemplacementIn: true }).exonere),
+    'short-rental': exemption('L421-129', { Cibsl421129_2022_01_01: 'LEGIARTI000044602957' }, Ex129, (d) => Ex129.exoneration({ dateAppreciationIn: d, locationCourteIn: true }).exonere),
+    'public-transport': exemption('L421-130', { Cibsl421130_2022_01_01: 'LEGIARTI000044602953' }, Ex130, (d) => Ex130.exoneration({ dateAppreciationIn: d, transportPublicIn: true }).exonere),
+    agricultural: exemption('L421-131', { Cibsl421131_2022_01_01: 'LEGIARTI000044602951' }, Ex131, (d) => Ex131.exoneration({ dateAppreciationIn: d, agricoleOuForestierIn: true }).exonere),
+    'driving-school-or-competition': exemption('L421-132', { Cibsl421132_2022_01_01: 'LEGIARTI000044602949' }, Ex132, (d) => Ex132.exoneration({ dateAppreciationIn: d, conduiteOuCompetitionIn: true }).exonere),
+  },
+  pollutants: {
+    wheelchair: exemption('L421-136', { Cibsl421136_2022_01_01: 'LEGIARTI000044602935' }, Ex136, (d) => Ex136.exoneration({ dateAppreciationIn: d, accessibleEnFauteuilRoulantIn: true }).exonere),
+    'vat-exempt-activity': exemption('L421-138', { Cibsl421138_2022_01_01: 'LEGIARTI000044602927', Cibsl421138_2027_01_01: 'LEGIARTI000053150468' }, Ex138, (d) => Ex138.exoneration({ dateAppreciationIn: d, operationsExonereesDeTvaIn: true }).exonere),
+    'sole-proprietor': exemption('L421-139', { Cibsl421139_2022_01_01: 'LEGIARTI000044602925' }, Ex139, (d) => Ex139.exoneration({ dateAppreciationIn: d, personnePhysiqueEnNomPropreIn: true }).exonere),
+    rental: exemption('L421-140', { Cibsl421140_2022_01_01: 'LEGIARTI000044602921' }, Ex140, (d) => Ex140.exoneration({ dateAppreciationIn: d, locationOuRemplacementIn: true }).exonere),
+    'short-rental': exemption('L421-141', { Cibsl421141_2022_01_01: 'LEGIARTI000044602919' }, Ex141, (d) => Ex141.exoneration({ dateAppreciationIn: d, locationCourteIn: true }).exonere),
+    'public-transport': exemption('L421-142', { Cibsl421142_2022_01_01: 'LEGIARTI000044602915' }, Ex142, (d) => Ex142.exoneration({ dateAppreciationIn: d, transportPublicIn: true }).exonere),
+    agricultural: exemption('L421-143', { Cibsl421143_2022_01_01: 'LEGIARTI000044602913' }, Ex143, (d) => Ex143.exoneration({ dateAppreciationIn: d, agricoleOuForestierIn: true }).exonere),
+    'driving-school-or-competition': exemption('L421-144', { Cibsl421144_2022_01_01: 'LEGIARTI000044602911' }, Ex144, (d) => Ex144.exoneration({ dateAppreciationIn: d, conduiteOuCompetitionIn: true }).exonere),
+  },
+}
+
+/**
+ * Whether a ground exempts a passenger vehicle from the tax on CO2 emissions
+ * (CIBS L421-123 to L421-132) or on pollutant emissions (L421-136 to
+ * L421-144), from 2022-01-01. The pollutant tax has no ground
+ * 'electric-hydrogen' in force (L421-137, until 2023-12-31, is not held):
+ * since 2024 category E carries a zero tariff (vehiclePollutantTariff), so
+ * the answer is { applicable: false }. The de minimis conditions of the
+ * sole-proprietor and agricultural grounds are left to the caller.
+ */
+export function vehicleTaxExemption(input: { asOf: string; tax: VehicleTax; ground: VehicleExemptionGround }): Dated<{ exempt: boolean }> {
+  const asOf = day(input.asOf)
+  const call = EXEMPTIONS[input.tax]?.[input.ground]
+  if (!call) return { applicable: false, asOf: input.asOf }
+  const texte = call.texte(asOf)
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art(`CIBS, art. ${call.num}`, idOf(call.ids, texte.tag))], exempt: call.exempt(asOf) }
+}
+
+// Vehicles whose costs a company bears (CIBS L421-95, 2°; L421-109 to L421-111)
+
+const IDS_L421_110: Record<string, string> = { Cibsl421110_2022_01_01: 'LEGIARTI000044603009', Cibsl421110_2022_08_18: 'LEGIARTI000046196651' }
+
+/**
+ * Percentage by which the affectation factor of L421-107, 1° is multiplied
+ * when the costs refunded depend on the distance (CIBS L421-110): 0 % up to
+ * 15 000 km a year, 25 %, 50 %, 75 %, 100 % beyond 45 000 km. The distance
+ * is the sum of all the vehicles one natural person used in the year.
+ */
+export function companyBorneVehicleShare(input: { asOf: string; yearlyKm: number }): Dated<{ percent: number }> {
+  if (!Number.isSafeInteger(input.yearlyKm) || input.yearlyKm < 0) throw new RangeError(`yearlyKm must be a whole number of km, got ${input.yearlyKm}`)
+  const asOf = day(input.asOf)
+  const r = Mileage.pourcentage({ dateAppreciationIn: asOf, distanceAnnuelleIn: BigInt(input.yearlyKm) })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  const { texte } = Mileage.texteApplicable({ dateAppreciationIn: asOf })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CIBS, art. L421-110', idOf(IDS_L421_110, texte.tag))], percent: number(r.pourcentage) * 100 }
+}
+
+/**
+ * Minoration of 15 000 € of the cumulated taxes on the vehicles whose costs
+ * the company bears (CIBS L421-111): the amount due, never negative. The de
+ * minimis condition is left to the caller.
+ */
+export function companyBorneVehicleMinoration(input: { asOf: string; cumulatedTaxesCents: number }): Dated<{ minorationCents: number; dueCents: number }> {
+  const asOf = day(input.asOf)
+  const r = Minoration.minoration({ dateAppreciationIn: asOf, montantCumuleIn: money(input.cumulatedTaxesCents, 'cumulatedTaxesCents') })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: 'Cibsl421111_2022_01_01', sources: [art('CIBS, art. L421-111', 'LEGIARTI000044603007')], minorationCents: cents(r.minoration), dueCents: cents(r.montantDu) }
 }

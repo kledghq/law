@@ -1,0 +1,180 @@
+> Module Cgi_234_duodecies
+
+## Code général des impôts, article 234 duodecies
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section V bis : Contribution annuelle sur les revenus locatifs_
+
+**Contribution sur les revenus locatifs des sociétés soumises à l'IS.** Le
+champ Acompte dit si le bailleur relève du I (personne morale ou organisme
+souscrivant la déclaration du 1 de l'article 223, hors taux de l'article 219
+bis), et calcule l'acompte du III : 2,5 % des recettes nettes de l'article 29
+perçues au cours de l'exercice précédent, réduit, sur option, à la
+contribution que l'entreprise prévoit de devoir. La contribution elle-même
+(2,5 %, article 234 quindecies) est payée au plus tard à la date du 2 de
+l'article 1668 ; l'acompte, à la date du dernier acompte d'IS. Les crédits
+d'impôt et la créance de l'article 220 quinquies ne s'imputent pas (IV).
+Avant le 2014-01-01 : AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi234duodecies_2014_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Acompte:
+  # Date du dernier acompte d'impôt sur les sociétés de l'exercice.
+  entrée date_appréciation contenu date
+  # Personne morale ou organisme devant souscrire la déclaration du 1 de
+  # l'article 223.
+  entrée déclaration_article_223 contenu booléen
+  # Imposé aux taux de l'impôt sur les sociétés de l'article 219 bis.
+  entrée taux_article_219_bis contenu booléen
+  # Recettes nettes (article 29) perçues au cours de l'exercice précédent.
+  entrée recettes_nettes_exercice_précédent contenu argent
+  # Contribution que l'entreprise prévoit de devoir pour l'exercice, quand
+  # elle réduit son versement (III, troisième alinéa).
+  entrée contribution_prévue contenu optionnel de argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat bailleur_du_i contenu booléen
+  résultat taux_acompte contenu décimal
+  résultat acompte contenu argent
+  résultat versement contenu argent
+  résultat crédits_imputables contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2014-01-01|
+  conséquence égal à Cgi234duodecies_2014_01_01
+```
+
+### Version à compter du 2014-01-01 | LEGIARTI000020013533
+
+I. – Lorsque la location est consentie par une personne morale ou un organisme
+devant souscrire la déclaration prévue au 1 de l'article 223, à l'exclusion de
+ceux imposés aux taux de l'impôt sur les sociétés prévus à l'article 219 bis,
+la contribution prévue à l'article 234 nonies est assise sur les recettes
+nettes définies à l'article 29 qui ont été perçues au cours de l'exercice ou
+de la période d'imposition définie au deuxième alinéa de l'article 37.
+
+```catala
+champ d'application Acompte:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition bailleur_du_i égal à
+    applicable et déclaration_article_223 et non taux_article_219_bis
+```
+
+II. – La contribution est déclarée, contrôlée et recouvrée selon les mêmes
+règles et sous les mêmes garanties et sanctions qu'en matière d'impôt sur les
+sociétés.
+
+III. – La contribution est payée spontanément au comptable public compétent,
+au plus tard à la date prévue au 2 de l'article 1668.
+
+Elle donne lieu au préalable, à la date prévue pour le paiement du dernier
+acompte d'impôt sur les sociétés de l'exercice ou de la période d'imposition,
+à un acompte égal à 2,5 % des recettes nettes définies à l'article 29 qui ont
+été perçues au cours de l'exercice précédent.
+
+Lorsque la somme due au titre d'un exercice ou d'une période d'imposition en
+application du deuxième alinéa est supérieure à la contribution dont
+l'entreprise prévoit qu'elle sera finalement redevable au titre de ce même
+exercice ou de cette même période, l'entreprise peut réduire ce versement à
+concurrence de l'excédent estimé.
+
+```catala
+champ d'application Acompte:
+  étiquette sans_acompte
+  définition taux_acompte égal à 0 %
+  exception sans_acompte
+  définition taux_acompte sous condition
+    bailleur_du_i et texte sous forme Cgi234duodecies_2014_01_01
+  conséquence égal à 2,5 %
+  définition acompte égal à recettes_nettes_exercice_précédent * taux_acompte
+  # « peut réduire ce versement à concurrence de l'excédent estimé »
+  définition versement égal à
+    selon contribution_prévue sous forme
+    -- Absent: acompte
+    -- Présent contenu prévue:
+      si prévue < acompte alors prévue sinon acompte
+```
+
+IV. – Les crédits d'impôt de toute nature ainsi que la créance mentionnée à
+l'article 220 quinquies ne sont pas imputables sur cette contribution.
+
+```catala
+champ d'application Acompte:
+  définition crédits_imputables égal à faux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAcompte:
+  résultat premier_jour contenu Acompte
+  résultat veille contenu Acompte
+  résultat aujourd_hui contenu Acompte
+  résultat réduit contenu Acompte
+  résultat taux_219_bis contenu Acompte
+  résultat grand contenu Acompte
+
+champ d'application TestAcompte:
+  définition premier_jour égal à résultat de Acompte avec {
+    -- date_appréciation: |2014-01-01| -- déclaration_article_223: vrai
+    -- taux_article_219_bis: faux -- recettes_nettes_exercice_précédent: 24 000 €
+    -- contribution_prévue: Absent }
+  définition veille égal à résultat de Acompte avec {
+    -- date_appréciation: |2013-12-31| -- déclaration_article_223: vrai
+    -- taux_article_219_bis: faux -- recettes_nettes_exercice_précédent: 24 000 €
+    -- contribution_prévue: Absent }
+  définition aujourd_hui égal à résultat de Acompte avec {
+    -- date_appréciation: |2026-12-13| -- déclaration_article_223: vrai
+    -- taux_article_219_bis: faux -- recettes_nettes_exercice_précédent: 24 000 €
+    -- contribution_prévue: Absent }
+  définition réduit égal à résultat de Acompte avec {
+    -- date_appréciation: |2026-12-13| -- déclaration_article_223: vrai
+    -- taux_article_219_bis: faux -- recettes_nettes_exercice_précédent: 24 000 €
+    -- contribution_prévue: Présent contenu 450 € }
+  définition taux_219_bis égal à résultat de Acompte avec {
+    -- date_appréciation: |2026-12-13| -- déclaration_article_223: vrai
+    -- taux_article_219_bis: vrai -- recettes_nettes_exercice_précédent: 24 000 €
+    -- contribution_prévue: Absent }
+  définition grand égal à résultat de Acompte avec {
+    -- date_appréciation: |2026-12-13| -- déclaration_article_223: vrai
+    -- taux_article_219_bis: faux
+    -- recettes_nettes_exercice_précédent: 30 000 000 €
+    -- contribution_prévue: Présent contenu 800 000 € }
+  assertion premier_jour.bailleur_du_i et premier_jour.acompte = 600 €
+  assertion non veille.applicable et veille.acompte = 0 €
+  assertion aujourd_hui.versement = 600 € et non aujourd_hui.crédits_imputables
+  assertion réduit.acompte = 600 € et réduit.versement = 450 €
+  assertion non taux_219_bis.bailleur_du_i et taux_219_bis.acompte = 0 €
+  assertion grand.acompte = 750 000 € et grand.versement = 750 000 €
+```

@@ -1,0 +1,112 @@
+> Module Ccom_l441_14
+
+## Code de commerce, article L441-14
+
+_Partie législative ; LIVRE IV : De la liberté des prix et de la concurrence. ; TITRE IV : De la transparence, des pratiques restrictives de concurrence et d'autres pratiques prohibées. ; Chapitre Ier : De la transparence. ; Section 3 : La facturation et les délais de paiement ; Sous-section 2 : Délais de paiement_
+
+**Informations sur les délais de paiement.** Le champ Informations dit si
+une société communique les délais de paiement de ses fournisseurs et de ses
+clients (comptes annuels certifiés par un commissaire aux comptes), avec
+l'attestation du commissaire aux comptes ; les modalités sont à l'article
+D441-6 (module Ccom_d441_6). Avant le 2019-04-26 (ancien article L441-6-1,
+non tenu) : AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml44114_2019_04_26
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Informations:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  entrée comptes_certifiés contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat informations_requises contenu booléen
+  résultat attestation_du_commissaire contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-04-26|
+  conséquence égal à Ccoml44114_2019_04_26
+```
+
+### Version à compter du 2019-04-26 | LEGIARTI000038411648
+
+Les sociétés dont les comptes annuels sont certifiés par un commissaire aux
+comptes communiquent des informations sur les délais de paiement de leurs
+fournisseurs et de leurs clients suivant des modalités définies par décret.
+
+```catala
+champ d'application Informations:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition informations_requises égal à applicable et comptes_certifiés
+```
+
+Ces informations font l'objet d'une attestation du commissaire aux comptes,
+dans des conditions fixées par ce même décret. Lorsque la société concernée
+est une grande entreprise ou une entreprise de taille intermédiaire, au sens
+de l'article 51 de la loi n° 2008-776 du 4 août 2008 de modernisation de
+l'économie, le commissaire aux comptes adresse son attestation au ministre
+chargé de l'économie si elle démontre, de façon répétée, des manquements
+significatifs de la société aux prescriptions du I de l'article L. 441-10 ou
+du 5° du II de l'article L. 441-11.
+
+```catala
+champ d'application Informations:
+  # « Ces informations font l'objet d'une attestation du commissaire aux
+  # comptes »
+  définition attestation_du_commissaire égal à informations_requises
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-04-25| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestInformations:
+  résultat premier_jour contenu Informations
+  résultat veille contenu Informations
+  résultat aujourd_hui contenu Informations
+  résultat sans_commissaire contenu Informations
+
+champ d'application TestInformations:
+  définition premier_jour égal à résultat de Informations avec {
+    -- date_appréciation: |2019-04-26| -- comptes_certifiés: vrai }
+  définition veille égal à résultat de Informations avec {
+    -- date_appréciation: |2019-04-25| -- comptes_certifiés: vrai }
+  définition aujourd_hui égal à résultat de Informations avec {
+    -- date_appréciation: |2026-12-13| -- comptes_certifiés: vrai }
+  définition sans_commissaire égal à résultat de Informations avec {
+    -- date_appréciation: |2026-12-13| -- comptes_certifiés: faux }
+  assertion premier_jour.informations_requises
+  assertion non veille.applicable et non veille.informations_requises
+  assertion aujourd_hui.informations_requises et aujourd_hui.attestation_du_commissaire
+  assertion non sans_commissaire.informations_requises
+```

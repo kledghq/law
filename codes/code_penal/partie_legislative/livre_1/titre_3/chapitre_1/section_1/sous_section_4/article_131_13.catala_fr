@@ -1,0 +1,123 @@
+> Module Penal_131_13
+
+## Code pénal, article 131-13
+
+_Partie législative ; Livre Ier : Dispositions générales ; Titre III : Des peines ; Chapitre Ier : De la nature des peines ; Section 1 : Des peines applicables aux personnes physiques ; Sous-section 4 : Des peines contraventionnelles_
+
+**What this article computes.** Le champ AmendeContraventionnelle donne le
+montant maximal de l'amende d'une contravention selon sa classe (1 à 5),
+pour une personne physique ; pour la cinquième classe, 3 000 € en récidive
+lorsque le règlement le prévoit (l'appelant dit si c'est le cas). Le
+quintuple applicable aux personnes morales (article 131-41) n'est pas
+écrit ici. Avant le 2005-04-01 : AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Penal13113_2005_04_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application AmendeContraventionnelle:
+  entrée date_appréciation contenu date
+  # Classe de la contravention, de 1 à 5.
+  entrée classe contenu entier
+  # Récidive, lorsque le règlement prévoit le montant porté à 3 000 €.
+  entrée récidive_prévue_par_le_règlement contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat amende_maximale contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2005-04-01|
+  conséquence égal à Penal13113_2005_04_01
+```
+
+### Version à compter du 2005-04-01 | LEGIARTI000006417259
+
+Constituent des contraventions les infractions que la loi punit d'une amende
+n'excédant pas 3 000 euros.
+
+Le montant de l'amende est le suivant :
+
+1° 38 euros au plus pour les contraventions de la 1re classe ;
+
+2° 150 euros au plus pour les contraventions de la 2e classe ;
+
+3° 450 euros au plus pour les contraventions de la 3e classe ;
+
+4° 750 euros au plus pour les contraventions de la 4e classe ;
+
+5° 1 500 euros au plus pour les contraventions de la 5e classe, montant qui
+peut être porté à 3 000 euros en cas de récidive lorsque le règlement le
+prévoit, hors les cas où la loi prévoit que la récidive de la contravention
+constitue un délit.
+
+```catala
+champ d'application AmendeContraventionnelle:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à
+    non (texte sous forme AucunTexte) et classe >= 1 et classe <= 5
+  définition amende_maximale égal à
+    si non applicable alors 0 €
+    sinon si classe = 1 alors 38 €
+    sinon si classe = 2 alors 150 €
+    sinon si classe = 3 alors 450 €
+    sinon si classe = 4 alors 750 €
+    sinon si récidive_prévue_par_le_règlement alors 3 000 €
+    sinon 1 500 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2005-03-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAmende:
+  résultat premier_jour contenu AmendeContraventionnelle
+  résultat veille contenu AmendeContraventionnelle
+  résultat récidive contenu AmendeContraventionnelle
+  résultat classe_1 contenu AmendeContraventionnelle
+
+champ d'application TestAmende:
+  définition premier_jour égal à résultat de AmendeContraventionnelle avec {
+    -- date_appréciation: |2005-04-01| -- classe: 5
+    -- récidive_prévue_par_le_règlement: faux }
+  définition veille égal à résultat de AmendeContraventionnelle avec {
+    -- date_appréciation: |2005-03-31| -- classe: 5
+    -- récidive_prévue_par_le_règlement: faux }
+  définition récidive égal à résultat de AmendeContraventionnelle avec {
+    -- date_appréciation: |2026-12-13| -- classe: 5
+    -- récidive_prévue_par_le_règlement: vrai }
+  définition classe_1 égal à résultat de AmendeContraventionnelle avec {
+    -- date_appréciation: |2026-12-13| -- classe: 1
+    -- récidive_prévue_par_le_règlement: vrai }
+  assertion premier_jour.amende_maximale = 1 500 €
+  assertion non veille.applicable
+  assertion récidive.amende_maximale = 3 000 €
+  assertion classe_1.amende_maximale = 38 €
+```
