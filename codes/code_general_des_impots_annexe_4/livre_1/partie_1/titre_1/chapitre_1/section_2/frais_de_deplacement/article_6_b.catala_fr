@@ -94,7 +94,16 @@ déclaration champ d'application FraisKilométriques:
   entrée distance contenu décimal
   entrée électrique contenu booléen
   interne texte contenu Texte
-  interne barème contenu Barème
+  # Le barème de la rédaction applicable (taux et montants fixes de chaque
+  # ligne), les bornes des tranches de distance des automobiles et des
+  # motocyclettes et le taux de la majoration du II (0 sans majoration),
+  # donnés en résultat pour que l'API les expose.
+  résultat barème contenu Barème
+  résultat premier_seuil_automobile contenu décimal
+  résultat second_seuil_automobile contenu décimal
+  résultat premier_seuil_motocyclette contenu décimal
+  résultat second_seuil_motocyclette contenu décimal
+  résultat taux_majoration_électrique contenu décimal
   résultat ligne contenu Ligne
   résultat premier_seuil contenu décimal
   résultat second_seuil contenu décimal
@@ -501,15 +510,19 @@ champ d'application FraisKilométriques:
       sinon barème.moto_plus
     -- Cyclomoteur: barème.cyclo
 
+  définition premier_seuil_automobile égal à 5000,0
+  définition second_seuil_automobile égal à 20000,0
+  définition premier_seuil_motocyclette égal à 3000,0
+  définition second_seuil_motocyclette égal à 6000,0
   définition premier_seuil égal à
     selon catégorie sous forme
-    -- Automobile: 5000,0
-    -- Motocyclette: 3000,0
+    -- Automobile: premier_seuil_automobile
+    -- Motocyclette: premier_seuil_motocyclette
     -- Cyclomoteur: barème.seuil_cyclo_1
   définition second_seuil égal à
     selon catégorie sous forme
-    -- Automobile: 20000,0
-    -- Motocyclette: 6000,0
+    -- Automobile: second_seuil_automobile
+    -- Motocyclette: second_seuil_motocyclette
     -- Cyclomoteur: barème.seuil_cyclo_2
 
   définition tranche égal à
@@ -523,9 +536,10 @@ champ d'application FraisKilométriques:
     sinon 1 € * (distance * ligne.troisième)
 
   # II : majoration de 20 % pour les véhicules électriques.
+  définition taux_majoration_électrique égal à
+    si barème.majoration_électrique alors 20 % sinon 0,0
   définition majoration égal à
-    si électrique et barème.majoration_électrique
-    alors montant_barème * 0,2
+    si électrique alors montant_barème * taux_majoration_électrique
     sinon 0 €
 
   définition montant égal à montant_barème + majoration
@@ -667,4 +681,37 @@ champ d'application TestVersions:
     (résultat de TexteApplicable avec
       { -- date_appréciation: |2013-04-09| }).texte
   assertion avant sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestBarème:
+  résultat veille contenu FraisKilométriques
+  résultat premier_jour contenu FraisKilométriques
+
+champ d'application TestBarème:
+  # La veille et le premier jour de la rédaction du 8 avril 2023.
+  définition veille égal à résultat de FraisKilométriques avec {
+    -- date_appréciation: |2023-04-07|
+    -- catégorie: Automobile
+    -- puissance: 4
+    -- distance: 0,0
+    -- électrique: faux
+  }
+  définition premier_jour égal à résultat de FraisKilométriques avec {
+    -- date_appréciation: |2023-04-08|
+    -- catégorie: Automobile
+    -- puissance: 4
+    -- distance: 0,0
+    -- électrique: faux
+  }
+  assertion veille.barème.auto_4.premier = 0,575
+  assertion premier_jour.barème.auto_4.premier = 0,606
+  assertion premier_jour.barème.auto_4.fixe = 1 330 €
+  assertion premier_jour.barème.cyclo.fixe = 711 €
+  assertion premier_jour.premier_seuil_automobile = 5000,0
+  assertion premier_jour.second_seuil_automobile = 20000,0
+  assertion premier_jour.premier_seuil_motocyclette = 3000,0
+  assertion premier_jour.second_seuil_motocyclette = 6000,0
+  assertion premier_jour.taux_majoration_électrique = 20 %
 ```
