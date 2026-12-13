@@ -299,6 +299,10 @@
      "IS-2039",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "LOC-CFE",
+     "LOC-CFE-INSTALMENT",
+     "LOC-1329-AC",
+     "LOC-1329-DEF",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -313,6 +317,9 @@
      "IS-CREDITS",
      "IS-ASSETS-TAX",
      "IS-GROUP",
+     "LOC-1447-C",
+     "LOC-1447-M",
+     "LOC-1330",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -322,6 +329,9 @@
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
      "IS-2257",
+     "LOC-TF",
+     "LOC-GMBI",
+     "LOC-TSB",
      "VAT-DES"
     ],
     "out-of-scope": []
@@ -614,6 +624,10 @@
      "IS-2039",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "LOC-CFE",
+     "LOC-CFE-INSTALMENT",
+     "LOC-1329-AC",
+     "LOC-1329-DEF",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -628,6 +642,9 @@
      "IS-CREDITS",
      "IS-ASSETS-TAX",
      "IS-GROUP",
+     "LOC-1447-C",
+     "LOC-1447-M",
+     "LOC-1330",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -637,6 +654,9 @@
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
      "IS-2257",
+     "LOC-TF",
+     "LOC-GMBI",
+     "LOC-TSB",
      "VAT-DES"
     ],
     "out-of-scope": []
@@ -932,6 +952,10 @@
      "IS-2039",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "LOC-CFE",
+     "LOC-CFE-INSTALMENT",
+     "LOC-1329-AC",
+     "LOC-1329-DEF",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -946,6 +970,9 @@
      "IS-CREDITS",
      "IS-ASSETS-TAX",
      "IS-GROUP",
+     "LOC-1447-C",
+     "LOC-1447-M",
+     "LOC-1330",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -955,6 +982,9 @@
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
      "IS-2257",
+     "LOC-TF",
+     "LOC-GMBI",
+     "LOC-TSB",
      "VAT-DES"
     ],
     "out-of-scope": []
@@ -1247,6 +1277,10 @@
      "IS-2039",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "LOC-CFE",
+     "LOC-CFE-INSTALMENT",
+     "LOC-1329-AC",
+     "LOC-1329-DEF",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -1261,6 +1295,9 @@
      "IS-CREDITS",
      "IS-ASSETS-TAX",
      "IS-GROUP",
+     "LOC-1447-C",
+     "LOC-1447-M",
+     "LOC-1330",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -1270,6 +1307,9 @@
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
      "IS-2257",
+     "LOC-TF",
+     "LOC-GMBI",
+     "LOC-TSB",
      "VAT-DES"
     ],
     "out-of-scope": []
@@ -1543,6 +1583,10 @@
    },
    "obligations": {
     "supported": [
+     "LOC-CFE",
+     "LOC-CFE-INSTALMENT",
+     "LOC-1329-AC",
+     "LOC-1329-DEF",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -1552,11 +1596,17 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "LOC-1447-C",
+     "LOC-1447-M",
+     "LOC-1330",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
     ],
     "missing": [
+     "LOC-TF",
+     "LOC-GMBI",
+     "LOC-TSB",
      "VAT-DES"
     ],
     "out-of-scope": []
@@ -1849,6 +1899,10 @@
      "IS-2039",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "LOC-CFE",
+     "LOC-CFE-INSTALMENT",
+     "LOC-1329-AC",
+     "LOC-1329-DEF",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -1863,6 +1917,9 @@
      "IS-CREDITS",
      "IS-ASSETS-TAX",
      "IS-GROUP",
+     "LOC-1447-C",
+     "LOC-1447-M",
+     "LOC-1330",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -1872,6 +1929,9 @@
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
      "IS-2257",
+     "LOC-TF",
+     "LOC-GMBI",
+     "LOC-TSB",
      "VAT-DES"
     ],
     "out-of-scope": []
@@ -2167,6 +2227,10 @@
      "IS-2039",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "LOC-CFE",
+     "LOC-CFE-INSTALMENT",
+     "LOC-1329-AC",
+     "LOC-1329-DEF",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -2181,6 +2245,9 @@
      "IS-CREDITS",
      "IS-ASSETS-TAX",
      "IS-GROUP",
+     "LOC-1447-C",
+     "LOC-1447-M",
+     "LOC-1330",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -2190,6 +2257,9 @@
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
      "IS-2257",
+     "LOC-TF",
+     "LOC-GMBI",
+     "LOC-TSB",
      "VAT-DES"
     ],
     "out-of-scope": []
@@ -2482,6 +2552,10 @@
      "IS-2039",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "LOC-CFE",
+     "LOC-CFE-INSTALMENT",
+     "LOC-1329-AC",
+     "LOC-1329-DEF",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -2496,6 +2570,9 @@
      "IS-CREDITS",
      "IS-ASSETS-TAX",
      "IS-GROUP",
+     "LOC-1447-C",
+     "LOC-1447-M",
+     "LOC-1330",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -2505,6 +2582,9 @@
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
      "IS-2257",
+     "LOC-TF",
+     "LOC-GMBI",
+     "LOC-TSB",
      "VAT-DES"
     ],
     "out-of-scope": []
@@ -2776,6 +2856,10 @@
    },
    "obligations": {
     "supported": [
+     "LOC-CFE",
+     "LOC-CFE-INSTALMENT",
+     "LOC-1329-AC",
+     "LOC-1329-DEF",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -2785,11 +2869,17 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "LOC-1447-C",
+     "LOC-1447-M",
+     "LOC-1330",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
     ],
     "missing": [
+     "LOC-TF",
+     "LOC-GMBI",
+     "LOC-TSB",
      "VAT-DES"
     ],
     "out-of-scope": []
@@ -3080,6 +3170,10 @@
      "IS-2039",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "LOC-CFE",
+     "LOC-CFE-INSTALMENT",
+     "LOC-1329-AC",
+     "LOC-1329-DEF",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -3094,6 +3188,9 @@
      "IS-CREDITS",
      "IS-ASSETS-TAX",
      "IS-GROUP",
+     "LOC-1447-C",
+     "LOC-1447-M",
+     "LOC-1330",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -3103,6 +3200,9 @@
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
      "IS-2257",
+     "LOC-TF",
+     "LOC-GMBI",
+     "LOC-TSB",
      "VAT-DES"
     ],
     "out-of-scope": []
@@ -3372,6 +3472,10 @@
    },
    "obligations": {
     "supported": [
+     "LOC-CFE",
+     "LOC-CFE-INSTALMENT",
+     "LOC-1329-AC",
+     "LOC-1329-DEF",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -3381,11 +3485,17 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "LOC-1447-C",
+     "LOC-1447-M",
+     "LOC-1330",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
     ],
     "missing": [
+     "LOC-TF",
+     "LOC-GMBI",
+     "LOC-TSB",
      "VAT-DES"
     ],
     "out-of-scope": []
@@ -3655,6 +3765,10 @@
    },
    "obligations": {
     "supported": [
+     "LOC-CFE",
+     "LOC-CFE-INSTALMENT",
+     "LOC-1329-AC",
+     "LOC-1329-DEF",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -3664,11 +3778,17 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "LOC-1447-C",
+     "LOC-1447-M",
+     "LOC-1330",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
     ],
     "missing": [
+     "LOC-TF",
+     "LOC-GMBI",
+     "LOC-TSB",
      "VAT-DES"
     ],
     "out-of-scope": []
@@ -3961,6 +4081,10 @@
      "IS-2039",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "LOC-CFE",
+     "LOC-CFE-INSTALMENT",
+     "LOC-1329-AC",
+     "LOC-1329-DEF",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -3975,6 +4099,9 @@
      "IS-CREDITS",
      "IS-ASSETS-TAX",
      "IS-GROUP",
+     "LOC-1447-C",
+     "LOC-1447-M",
+     "LOC-1330",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -3984,6 +4111,9 @@
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
      "IS-2257",
+     "LOC-TF",
+     "LOC-GMBI",
+     "LOC-TSB",
      "VAT-DES"
     ],
     "out-of-scope": []
@@ -4252,6 +4382,10 @@
    },
    "obligations": {
     "supported": [
+     "LOC-CFE",
+     "LOC-CFE-INSTALMENT",
+     "LOC-1329-AC",
+     "LOC-1329-DEF",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -4261,11 +4395,17 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "LOC-1447-C",
+     "LOC-1447-M",
+     "LOC-1330",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
     ],
     "missing": [
+     "LOC-TF",
+     "LOC-GMBI",
+     "LOC-TSB",
      "VAT-DES"
     ],
     "out-of-scope": []
