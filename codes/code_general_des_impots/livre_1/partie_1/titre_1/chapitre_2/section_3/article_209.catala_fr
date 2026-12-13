@@ -27,6 +27,15 @@ déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
 
+# Paramètres du troisième alinéa du I : le montant fixe de la limite
+# (1 000 000 €) et la part du bénéfice qui l'excède (50 %).
+# ImputationDéficits les lit ici.
+déclaration champ d'application ParamètresImputationDéficits:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat montant_fixe contenu argent
+  résultat fraction_excédent contenu décimal
+
 déclaration champ d'application ImputationDéficits:
   # Date de clôture de l'exercice.
   entrée date_appréciation contenu date
@@ -40,6 +49,7 @@ déclaration champ d'application ImputationDéficits:
   entrée abandons_article_39 contenu argent
   interne texte contenu Texte
   interne positif contenu argent dépend de montant contenu argent
+  interne paramètres contenu ParamètresImputationDéficits
   résultat limite contenu argent
   résultat plafond contenu argent
   résultat déficit_imputé contenu argent
@@ -70,6 +80,14 @@ champ d'application ImputationDéficits:
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
   définition positif de montant égal à si montant > 0 € alors montant sinon 0 €
+  définition paramètres égal à
+    résultat de ParamètresImputationDéficits avec
+      { -- date_appréciation: date_appréciation }
+
+champ d'application ParamètresImputationDéficits:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
 ```
 
 ### Version du 2020-12-31 au 2023-12-31 | LEGIARTI000042909650
@@ -113,10 +131,16 @@ troisième alinéa du présent I est majorée du montant de ces abandons de
 créances.
 
 ```catala
+champ d'application ParamètresImputationDéficits:
+  définition montant_fixe sous condition texte sous forme Cgi209_2020_12_31
+  conséquence égal à 1 000 000 €
+  définition fraction_excédent sous condition texte sous forme Cgi209_2020_12_31
+  conséquence égal à 50 %
+
 champ d'application ImputationDéficits:
   étiquette cgi_2020
   définition limite sous condition texte sous forme Cgi209_2020_12_31 conséquence égal à
-    1 000 000 € + positif de abandons_procédure + positif de abandons_article_39
+    paramètres.montant_fixe + positif de abandons_procédure + positif de abandons_article_39
 
   # « dans la limite d'un montant de 1 000 000 € majoré de 50 % du montant
   # correspondant au bénéfice imposable dudit exercice excédant ce premier
@@ -125,7 +149,7 @@ champ d'application ImputationDéficits:
   définition plafond sous condition texte sous forme Cgi209_2020_12_31 conséquence égal à
     si résultat_fiscal <= 0 € alors 0 €
     sinon si résultat_fiscal <= limite alors résultat_fiscal
-    sinon limite + (résultat_fiscal - limite) * 50 %
+    sinon limite + (résultat_fiscal - limite) * paramètres.fraction_excédent
 ```
 
 II. – 1. En cas de fusion ou opération assimilée placée sous le régime de
@@ -344,10 +368,16 @@ limite de 1 000 000 € mentionnée au troisième alinéa du présent I est majo
 du montant desdits abandons de créances.
 
 ```catala
+champ d'application ParamètresImputationDéficits:
+  définition montant_fixe sous condition texte sous forme Cgi209_2023_12_31
+  conséquence égal à 1 000 000 €
+  définition fraction_excédent sous condition texte sous forme Cgi209_2023_12_31
+  conséquence égal à 50 %
+
 champ d'application ImputationDéficits:
   étiquette cgi_2024
   définition limite sous condition texte sous forme Cgi209_2023_12_31 conséquence égal à
-    1 000 000 € + positif de abandons_procédure
+    paramètres.montant_fixe + positif de abandons_procédure
 
   # « dans la limite d'un montant de 1 000 000 € majoré de 50 % du montant
   # correspondant au bénéfice imposable dudit exercice excédant ce premier
@@ -356,7 +386,7 @@ champ d'application ImputationDéficits:
   définition plafond sous condition texte sous forme Cgi209_2023_12_31 conséquence égal à
     si résultat_fiscal <= 0 € alors 0 €
     sinon si résultat_fiscal <= limite alors résultat_fiscal
-    sinon limite + (résultat_fiscal - limite) * 50 %
+    sinon limite + (résultat_fiscal - limite) * paramètres.fraction_excédent
 ```
 
 II. – 1. En cas de fusion ou opération assimilée placée sous le régime de
@@ -683,4 +713,22 @@ champ d'application TestAuDelàDe2Puissance31:
   }
   assertion r.plafond = 43 449 672,96 €
   assertion r.bénéfice_imposable = 42 449 672,96 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat premier_jour_2020 contenu ParamètresImputationDéficits
+  résultat premier_jour_2023 contenu ParamètresImputationDéficits
+
+champ d'application TestParamètres:
+  # Paramètres du I au premier jour de chaque rédaction.
+  définition premier_jour_2020 égal à résultat de ParamètresImputationDéficits
+    avec { -- date_appréciation: |2020-12-31| }
+  définition premier_jour_2023 égal à résultat de ParamètresImputationDéficits
+    avec { -- date_appréciation: |2023-12-31| }
+  assertion premier_jour_2020.montant_fixe = 1 000 000 €
+  assertion premier_jour_2020.fraction_excédent = 50 %
+  assertion premier_jour_2023.montant_fixe = 1 000 000 €
+  assertion premier_jour_2023.fraction_excédent = 50 %
 ```
