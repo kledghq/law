@@ -7,7 +7,7 @@
 
 import { describe, expect, it } from 'vitest'
 import type { Applicable, Dated } from '../src/api/common.js'
-import { patronageReductionRules } from '../src/api/is-resultat.js'
+import { patronageReductionRules, vehicleDepreciationCaps } from '../src/api/is-resultat.js'
 
 const TODAY = '2026-12-13'
 const E = 100 // one euro in cents
@@ -28,5 +28,15 @@ describe('corporate tax figures', () => {
     expect(today).toMatchObject({ ratePercent: 60, secondRatePercent: 40, secondRateFromCents: 2_000_000 * E, turnoverCeilingPerMille: 5, amountCeilingCents: 20_000 * E, declarationProvided: true, declarationAboveCents: 10_000 * E })
     expect(today.sources[0]!.url).toContain('LEGIARTI')
     expect(on(patronageReductionRules({ asOf: '2027-01-01' })).declarationProvided).toBe(false)
+  })
+
+  it('vehicleDepreciationCaps: 30 000, 20 300, 18 300 and 9 900 € by CO2 band', () => {
+    expect(vehicleDepreciationCaps({ asOf: '2013-12-31', acquiredOn: '2013-01-01', wltp: false }).applicable).toBe(false)
+    expect(on(vehicleDepreciationCaps({ asOf: '2014-01-01', acquiredOn: '2013-01-01', wltp: false }))).toMatchObject({ lowEmissionCapCents: null, intermediateCapCents: null, generalCapCents: 18_300 * E, reducedCapCents: 9_900 * E, reducedAboveGrams: 200 })
+    expect(on(vehicleDepreciationCaps({ asOf: '2019-12-31', acquiredOn: '2016-06-01', wltp: false }))).toMatchObject({ lowEmissionBelowGrams: 20, intermediateBelowGrams: 60, reducedCapCents: null, reducedAboveGrams: null })
+    expect(on(vehicleDepreciationCaps({ asOf: '2019-12-31', acquiredOn: '2019-03-01', wltp: false })).reducedAboveGrams).toBe(140)
+    expect(on(vehicleDepreciationCaps({ asOf: TODAY, acquiredOn: '2020-06-01', wltp: true })).reducedAboveGrams).toBe(165)
+    expect(on(vehicleDepreciationCaps({ asOf: TODAY, acquiredOn: '2026-03-01', wltp: true }))).toMatchObject({ lowEmissionCapCents: 30_000 * E, lowEmissionBelowGrams: 20, intermediateCapCents: 20_300 * E, intermediateBelowGrams: 50, generalCapCents: 18_300 * E, reducedCapCents: 9_900 * E, reducedAboveGrams: 160 })
+    expect(on(vehicleDepreciationCaps({ asOf: TODAY, acquiredOn: '2026-03-01', wltp: false })).reducedAboveGrams).toBe(130)
   })
 })

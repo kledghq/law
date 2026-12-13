@@ -232,6 +232,39 @@ export function vehicleDepreciationCap(input: VehicleDepreciationCapInput): Date
   })
 }
 
+export interface VehicleDepreciationCaps {
+  /** Cap of a car emitting less than `lowEmissionBelowGrams` (30 000 €); null up to 31 December 2016, when the band did not exist. */
+  lowEmissionCapCents: number | null
+  lowEmissionBelowGrams: number | null
+  /** Cap of a car emitting less than `intermediateBelowGrams` (20 300 €: 50 g WLTP, 60 g otherwise); null up to 31 December 2016. */
+  intermediateCapCents: number | null
+  intermediateBelowGrams: number | null
+  /** Cap of the other cars (18 300 €). */
+  generalCapCents: number
+  /** Cap of a car emitting more than `reducedAboveGrams` (9 900 €); null for a car acquired before 2017 without WLTP, which the 4 leaves at the general cap. */
+  reducedCapCents: number | null
+  /** Grams per kilometre above which the reduced cap applies: 200 up to 31 December 2016, then by year of acquisition (155 to 130), 165 or 160 WLTP. */
+  reducedAboveGrams: number | null
+}
+
+/** Depreciation caps of passenger cars by CO2 band (CGI art. 39, 4, a, then 4, 1°) for a car acquired on `acquiredOn`, measured by the WLTP method or not, in an exercice closed on `asOf`, as vehicleDepreciationCap applies them. */
+export function vehicleDepreciationCaps(input: { asOf: string; acquiredOn: string; wltp: boolean }): Dated<VehicleDepreciationCaps> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A39.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, versions('CGI, art. 39, 4, a', A39_IDS), () => {
+    const r = A39.plafondAmortissementVehicule({ dateAppreciationIn: asOf, dateAcquisitionIn: day(input.acquiredOn), emissionsIn: 0n, methodeWltpIn: input.wltp, prixAcquisitionIn: 0n, amortissementExerciceIn: 0n })
+    const bands = !r.ancienPlafond
+    return {
+      lowEmissionCapCents: bands ? cents(r.plafondFaiblesEmissions) : null,
+      lowEmissionBelowGrams: bands ? Number(r.seuilFaiblesEmissions) : null,
+      intermediateCapCents: bands ? cents(r.plafondIntermediaire) : null,
+      intermediateBelowGrams: bands ? Number(r.seuilPlafondIntermediaire) : null,
+      generalCapCents: cents(r.plafondGeneral),
+      reducedCapCents: r.plafondReduitPrevu ? cents(r.plafondReduit) : null,
+      reducedAboveGrams: r.plafondReduitPrevu ? Number(r.seuilPlafondReduit) : null,
+    }
+  })
+}
+
 export interface GoodwillAmortisationInput {
   /** Closing day of the exercice. */
   asOf: string

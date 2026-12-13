@@ -110,10 +110,19 @@ déclaration champ d'application PlafondAmortissementVéhicule:
   entrée amortissement_exercice contenu argent
   interne texte contenu Texte
   interne régime_wltp contenu booléen
-  interne seuil_plafond_réduit contenu entier
-  interne seuil_plafond_intermédiaire contenu entier
-  interne plafond_réduit_prévu contenu booléen
-  interne ancien_plafond contenu booléen
+  # Plafonds et seuils d'émissions (grammes par kilomètre) applicables au
+  # véhicule, donnés en résultat pour que l'API les expose : 30 000 € en
+  # dessous de 20 grammes, 20 300 € en dessous du seuil intermédiaire,
+  # 18 300 € sinon, 9 900 € au-delà du seuil réduit.
+  résultat ancien_plafond contenu booléen
+  résultat seuil_faibles_émissions contenu entier
+  résultat plafond_faibles_émissions contenu argent
+  résultat seuil_plafond_intermédiaire contenu entier
+  résultat plafond_intermédiaire contenu argent
+  résultat plafond_général contenu argent
+  résultat plafond_réduit_prévu contenu booléen
+  résultat seuil_plafond_réduit contenu entier
+  résultat plafond_réduit contenu argent
   résultat plafond contenu argent
   résultat fraction_non_déductible contenu décimal
   résultat amortissement_non_déductible contenu argent
@@ -21641,11 +21650,18 @@ champ d'application PlafondAmortissementVéhicule:
 
   # 20 300 € : de 20 grammes à moins de 50 grammes (WLTP) ou de 60 grammes
   # (autres véhicules).
+  étiquette intermédiaire
   définition seuil_plafond_intermédiaire égal à
     si régime_wltp alors 50 sinon 60
+  # Pas de plafonds de 30 000 € et 20 300 € jusqu'au 31 décembre 2016 : un
+  # seuil nul ne retient aucun véhicule.
+  exception intermédiaire
+  définition seuil_plafond_intermédiaire sous condition ancien_plafond
+  conséquence égal à 0
 
   # 9 900 € : au-delà de 165 ou 160 grammes (WLTP) ; pour les autres
   # véhicules, au-delà d'un seuil qui dépend de l'année d'acquisition.
+  étiquette réduit
   définition seuil_plafond_réduit égal à
     si régime_wltp alors
       (si date_acquisition < |2021-01-01| alors 165 sinon 160)
@@ -21654,8 +21670,15 @@ champ d'application PlafondAmortissementVéhicule:
     sinon si date_acquisition < |2020-01-01| alors 140
     sinon si date_acquisition < |2021-01-01| alors 135
     sinon 130
+  exception réduit
+  définition seuil_plafond_réduit sous condition ancien_plafond
+  conséquence égal à 200
+  étiquette réduit_prévu
   définition plafond_réduit_prévu égal à
     régime_wltp ou date_acquisition >= |2017-01-01|
+  exception réduit_prévu
+  définition plafond_réduit_prévu sous condition ancien_plafond
+  conséquence égal à vrai
 
   # 4, a, jusqu'au 31 décembre 2016 : 18 300 €, ramenés à 9 900 € au-delà
   # de 200 grammes par kilomètre, sans les plafonds de 30 000 € et 20 300 €.
@@ -21664,16 +21687,25 @@ champ d'application PlafondAmortissementVéhicule:
     ou texte sous forme Cgi39_2016_01_01 ou texte sous forme Cgi39_2016_06_13
     ou texte sous forme Cgi39_2016_08_10
 
+  # 4, a, puis 4, 1° : « 18 300 € », « 30 000 € » en dessous de 20 grammes,
+  # « 20 300 € », « 9 900 € ».
+  définition seuil_faibles_émissions égal à 20
+  définition plafond_faibles_émissions égal à 30 000 €
+  définition plafond_intermédiaire égal à 20 300 €
+  définition plafond_général égal à 18 300 €
+  définition plafond_réduit égal à 9 900 €
+
   étiquette plafond_2017
   définition plafond égal à
-    si émissions < 20 alors 30 000 €
-    sinon si émissions < seuil_plafond_intermédiaire alors 20 300 €
+    si émissions < seuil_faibles_émissions alors plafond_faibles_émissions
+    sinon si émissions < seuil_plafond_intermédiaire alors plafond_intermédiaire
     sinon si plafond_réduit_prévu et émissions > seuil_plafond_réduit
-    alors 9 900 €
-    sinon 18 300 €
+    alors plafond_réduit
+    sinon plafond_général
   exception plafond_2017
   définition plafond sous condition ancien_plafond conséquence égal à
-    si émissions > 200 alors 9 900 € sinon 18 300 €
+    si émissions > seuil_plafond_réduit alors plafond_réduit
+    sinon plafond_général
 
   # « pour la fraction de leur prix d'acquisition qui dépasse » le plafond.
   définition fraction_non_déductible égal à
@@ -22672,4 +22704,48 @@ champ d'application TestVéhicule2017:
     -- amortissement_exercice: 8 000 €
   }
   assertion r.plafond = 30 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlafondsVéhicule:
+  résultat v2016 contenu PlafondAmortissementVéhicule
+  résultat v2019 contenu PlafondAmortissementVéhicule
+  résultat wltp contenu PlafondAmortissementVéhicule
+
+champ d'application TestPlafondsVéhicule:
+  # Jusqu'au 31 décembre 2016 : 18 300 €, 9 900 € au-delà de 200 grammes.
+  définition v2016 égal à résultat de PlafondAmortissementVéhicule avec {
+    -- date_appréciation: |2016-12-31|
+    -- date_acquisition: |2016-06-01|
+    -- émissions: 0
+    -- méthode_wltp: faux
+    -- prix_acquisition: 0 €
+    -- amortissement_exercice: 0 € }
+  définition v2019 égal à résultat de PlafondAmortissementVéhicule avec {
+    -- date_appréciation: |2019-12-31|
+    -- date_acquisition: |2019-03-01|
+    -- émissions: 0
+    -- méthode_wltp: faux
+    -- prix_acquisition: 0 €
+    -- amortissement_exercice: 0 € }
+  définition wltp égal à résultat de PlafondAmortissementVéhicule avec {
+    -- date_appréciation: |2026-12-31|
+    -- date_acquisition: |2026-03-01|
+    -- émissions: 0
+    -- méthode_wltp: vrai
+    -- prix_acquisition: 0 €
+    -- amortissement_exercice: 0 € }
+  assertion v2016.ancien_plafond et v2016.seuil_plafond_réduit = 200
+  assertion v2016.plafond_général = 18 300 € et v2016.plafond_réduit = 9 900 €
+  assertion v2016.plafond = 18 300 €
+  assertion non v2019.ancien_plafond
+  assertion v2019.seuil_faibles_émissions = 20
+  assertion v2019.plafond_faibles_émissions = 30 000 €
+  assertion v2019.seuil_plafond_intermédiaire = 60
+  assertion v2019.plafond_intermédiaire = 20 300 €
+  assertion v2019.seuil_plafond_réduit = 140
+  assertion wltp.seuil_plafond_intermédiaire = 50
+  assertion wltp.seuil_plafond_réduit = 160
+  assertion wltp.plafond = 30 000 €
 ```
