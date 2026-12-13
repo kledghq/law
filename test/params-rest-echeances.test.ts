@@ -5,6 +5,7 @@ import {
   accountsFilingRules,
   civilCompanyConveningRules,
   payrollTaxAnnualReturnRules,
+  sireneNumberLengths,
   cfeInstalmentPaymentDeadline,
   cfeRollPaymentDeadline,
   corporateTaxReturnDueRules,
@@ -138,5 +139,13 @@ describe('civilCompanyConveningRules (décret 78-704, art. 40)', () => {
   it('calls the associés of a SCI by registered letter fifteen days before, with the agenda', () => {
     expect(applied(civilCompanyConveningRules({ meetingDate: '2026-06-30' }))).toMatchObject({ minDays: 15, registeredLetter: true, agendaInCall: true, documentsAtHeadOffice: true })
     expect(civilCompanyConveningRules({ meetingDate: '1978-07-06' }).applicable).toBe(false)
+  })
+})
+
+describe('sireneNumberLengths (C. com. R123-221)', () => {
+  it('gives 9 and 14 digits from 2023, 11 to 14 before', () => {
+    expect(applied(sireneNumberLengths({ asOf: '2023-01-01' }))).toMatchObject({ sirenDigits: 9, siretDigitsMin: 14, siretDigitsMax: 14 })
+    expect(applied(sireneNumberLengths({ asOf: '2022-12-31' }))).toMatchObject({ siretDigitsMin: 11, siretDigitsMax: 14 })
+    expect(sireneNumberLengths({ asOf: '2007-03-26' }).applicable).toBe(false)
   })
 })
