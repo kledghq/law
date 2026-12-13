@@ -1,6 +1,39 @@
+> Module Pcg_1211_10
+
 ## PCG (règlement ANC n° 2014-03), article 1211-10
 
 _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre I : Comptes de bilan ; Section 1 : Comptes de capitaux : capitaux propres, autres fonds propres, emprunts et dettes assimilées (Classe 1)_
+
+**Capital et réserves.** PCG, article 1211-10, dans la consolidation de l'ANC
+au 1er janvier 2026, la seule version que ce dépôt tient. `Réserve` donne le
+compte crédité, lors de l'affectation des bénéfices, des montants destinés à
+chaque réserve : 106 « Réserves », dans la subdivision que la liste des
+comptes (article 1121-1) lui donne (1061 réserve légale, 1062 réserves
+indisponibles, 1063 statutaires ou contractuelles, 1064 réglementées, 1068
+autres réserves) ; 106 est débité des prélèvements sur les réserves.
+`RésultatDeLExploitantIndividuel` donne, pour l'exploitant individuel, le
+compte qui reçoit le résultat de l'exercice précédent (101 « Capital ») et le
+compte de l'exploitant (108), viré à 101 en fin d'exercice. Le reste de
+l'article (apports, primes, bons de souscription, écarts) n'est pas écrit ici.
+
+```catala-metadata
+déclaration énumération NatureDeRéserve:
+  -- RéserveLégale
+  -- RéservesIndisponibles
+  -- RéservesStatutairesOuContractuelles
+  -- RéservesRéglementées
+  -- AutresRéserves
+
+déclaration champ d'application Réserve:
+  entrée réserve contenu NatureDeRéserve
+  résultat compte contenu entier
+  résultat subdivision contenu entier
+
+déclaration champ d'application RésultatDeLExploitantIndividuel:
+  résultat compte_du_résultat_précédent contenu entier
+  résultat compte_de_l_exploitant contenu entier
+  résultat compte_de_virement_en_fin_d_exercice contenu entier
+```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 153
 
@@ -104,6 +137,29 @@ Le compte 105 « Écarts de réévaluation » enregistre les écarts constatés 
 l'occasion d'opérations de réévaluation et qui peuvent être incorporés en tout
 ou partie au capital. Il est subdivisé en tant que de besoin.
 
+```catala
+champ d'application Réserve:
+  # « Ce compte est crédité, lors de l'affectation des bénéfices, des
+  # montants destinés : à la réserve légale ; aux réserves indisponibles [...]
+  # aux réserves statutaires ou contractuelles ; aux réserves réglementées ;
+  # aux autres réserves. »
+  définition compte égal à 106
+  définition subdivision égal à
+    selon réserve sous forme
+    -- RéserveLégale: 1061
+    -- RéservesIndisponibles: 1062
+    -- RéservesStatutairesOuContractuelles: 1063
+    -- RéservesRéglementées: 1064
+    -- AutresRéserves: 1068
+
+champ d'application RésultatDeLExploitantIndividuel:
+  # I : 101 crédité du bénéfice et débité de la perte de l'exercice
+  # précédent ; 108 viré à 101 en fin d'exercice.
+  définition compte_du_résultat_précédent égal à 101
+  définition compte_de_l_exploitant égal à 108
+  définition compte_de_virement_en_fin_d_exercice égal à 101
+```
+
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 
 _Recueil des normes comptables, Recueil-PCG-Janvier-2026-2-.pdf._
@@ -138,3 +194,47 @@ postérieurement, nait une obligation de remboursement de ce montant du fait
 d’un engagement de liquidité nouvellement pris, ce montant n’est plus acquis à
 l’entité émettrice et doit être reclassé dans les dettes à la date à laquelle
 nait l’obligation de remboursement.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestRéserveLégale:
+  résultat r contenu Réserve
+
+champ d'application TestRéserveLégale:
+  définition r égal à résultat de Réserve avec {
+    -- réserve: RéserveLégale
+  }
+  assertion r.compte = 106
+  assertion r.subdivision = 1061
+
+#[test]
+déclaration champ d'application TestStatutaires:
+  résultat r contenu Réserve
+
+champ d'application TestStatutaires:
+  définition r égal à résultat de Réserve avec {
+    -- réserve: RéservesStatutairesOuContractuelles
+  }
+  assertion r.subdivision = 1063
+
+#[test]
+déclaration champ d'application TestAutres:
+  résultat r contenu Réserve
+
+champ d'application TestAutres:
+  définition r égal à résultat de Réserve avec {
+    -- réserve: AutresRéserves
+  }
+  assertion r.subdivision = 1068
+
+#[test]
+déclaration champ d'application TestExploitant:
+  résultat r contenu RésultatDeLExploitantIndividuel
+
+champ d'application TestExploitant:
+  définition r égal à résultat de RésultatDeLExploitantIndividuel avec { }
+  assertion r.compte_du_résultat_précédent = 101
+  assertion r.compte_de_l_exploitant = 108
+```
