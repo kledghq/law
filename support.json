@@ -303,6 +303,7 @@
      "LOC-CFE-INSTALMENT",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "PAY-TS-2502",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -320,6 +321,8 @@
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
+     "PAY-TS-2501",
+     "PAY-HEADCOUNT",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -332,9 +335,28 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "PAY-DSN",
+     "PAY-PAS",
+     "PAY-PAYSLIP",
+     "PAY-DPAE",
+     "PAY-REGISTER",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
+     "PAY-OCCUPATIONAL-HEALTH",
+     "PAY-WORK-ACCIDENT",
+     "PAY-EQUALITY-INDEX",
      "VAT-DES"
     ],
-    "out-of-scope": []
+    "out-of-scope": [
+     "PAY-DUERP",
+     "PAY-CSE",
+     "PAY-RULES",
+     "PAY-CAREER-INTERVIEW"
+    ]
    }
   },
   {
@@ -628,6 +650,7 @@
      "LOC-CFE-INSTALMENT",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "PAY-TS-2502",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -645,6 +668,8 @@
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
+     "PAY-TS-2501",
+     "PAY-HEADCOUNT",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -657,9 +682,28 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "PAY-DSN",
+     "PAY-PAS",
+     "PAY-PAYSLIP",
+     "PAY-DPAE",
+     "PAY-REGISTER",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
+     "PAY-OCCUPATIONAL-HEALTH",
+     "PAY-WORK-ACCIDENT",
+     "PAY-EQUALITY-INDEX",
      "VAT-DES"
     ],
-    "out-of-scope": []
+    "out-of-scope": [
+     "PAY-DUERP",
+     "PAY-CSE",
+     "PAY-RULES",
+     "PAY-CAREER-INTERVIEW"
+    ]
    }
   },
   {
@@ -956,6 +1000,7 @@
      "LOC-CFE-INSTALMENT",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "PAY-TS-2502",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -973,6 +1018,10 @@
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
+     "PAY-TS-2501",
+     "PAY-HEADCOUNT",
+     "PAY-TNS-DIRECTOR",
+     "PAY-TNS-DIVIDENDS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -985,9 +1034,28 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "PAY-DSN",
+     "PAY-PAS",
+     "PAY-PAYSLIP",
+     "PAY-DPAE",
+     "PAY-REGISTER",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
+     "PAY-OCCUPATIONAL-HEALTH",
+     "PAY-WORK-ACCIDENT",
+     "PAY-EQUALITY-INDEX",
      "VAT-DES"
     ],
-    "out-of-scope": []
+    "out-of-scope": [
+     "PAY-DUERP",
+     "PAY-CSE",
+     "PAY-RULES",
+     "PAY-CAREER-INTERVIEW"
+    ]
    }
   },
   {
@@ -1281,6 +1349,7 @@
      "LOC-CFE-INSTALMENT",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "PAY-TS-2502",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -1298,6 +1367,10 @@
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
+     "PAY-TS-2501",
+     "PAY-HEADCOUNT",
+     "PAY-TNS-DIRECTOR",
+     "PAY-TNS-DIVIDENDS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -1310,9 +1383,28 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "PAY-DSN",
+     "PAY-PAS",
+     "PAY-PAYSLIP",
+     "PAY-DPAE",
+     "PAY-REGISTER",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
+     "PAY-OCCUPATIONAL-HEALTH",
+     "PAY-WORK-ACCIDENT",
+     "PAY-EQUALITY-INDEX",
      "VAT-DES"
     ],
-    "out-of-scope": []
+    "out-of-scope": [
+     "PAY-DUERP",
+     "PAY-CSE",
+     "PAY-RULES",
+     "PAY-CAREER-INTERVIEW"
+    ]
    }
   },
   {
@@ -1587,6 +1679,7 @@
      "LOC-CFE-INSTALMENT",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "PAY-TS-2502",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -1599,6 +1692,8 @@
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
+     "PAY-TS-2501",
+     "PAY-HEADCOUNT",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -1607,9 +1702,28 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "PAY-DSN",
+     "PAY-PAS",
+     "PAY-PAYSLIP",
+     "PAY-DPAE",
+     "PAY-REGISTER",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
+     "PAY-OCCUPATIONAL-HEALTH",
+     "PAY-WORK-ACCIDENT",
+     "PAY-EQUALITY-INDEX",
      "VAT-DES"
     ],
-    "out-of-scope": []
+    "out-of-scope": [
+     "PAY-DUERP",
+     "PAY-CSE",
+     "PAY-RULES",
+     "PAY-CAREER-INTERVIEW"
+    ]
    }
   },
   {
@@ -1903,6 +2017,7 @@
      "LOC-CFE-INSTALMENT",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "PAY-TS-2502",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -1920,6 +2035,8 @@
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
+     "PAY-TS-2501",
+     "PAY-HEADCOUNT",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -1932,9 +2049,28 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "PAY-DSN",
+     "PAY-PAS",
+     "PAY-PAYSLIP",
+     "PAY-DPAE",
+     "PAY-REGISTER",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
+     "PAY-OCCUPATIONAL-HEALTH",
+     "PAY-WORK-ACCIDENT",
+     "PAY-EQUALITY-INDEX",
      "VAT-DES"
     ],
-    "out-of-scope": []
+    "out-of-scope": [
+     "PAY-DUERP",
+     "PAY-CSE",
+     "PAY-RULES",
+     "PAY-CAREER-INTERVIEW"
+    ]
    }
   },
   {
@@ -2231,6 +2367,7 @@
      "LOC-CFE-INSTALMENT",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "PAY-TS-2502",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -2248,6 +2385,10 @@
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
+     "PAY-TS-2501",
+     "PAY-HEADCOUNT",
+     "PAY-TNS-DIRECTOR",
+     "PAY-TNS-DIVIDENDS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -2260,9 +2401,28 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "PAY-DSN",
+     "PAY-PAS",
+     "PAY-PAYSLIP",
+     "PAY-DPAE",
+     "PAY-REGISTER",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
+     "PAY-OCCUPATIONAL-HEALTH",
+     "PAY-WORK-ACCIDENT",
+     "PAY-EQUALITY-INDEX",
      "VAT-DES"
     ],
-    "out-of-scope": []
+    "out-of-scope": [
+     "PAY-DUERP",
+     "PAY-CSE",
+     "PAY-RULES",
+     "PAY-CAREER-INTERVIEW"
+    ]
    }
   },
   {
@@ -2556,6 +2716,7 @@
      "LOC-CFE-INSTALMENT",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "PAY-TS-2502",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -2573,6 +2734,8 @@
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
+     "PAY-TS-2501",
+     "PAY-HEADCOUNT",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -2585,9 +2748,28 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "PAY-DSN",
+     "PAY-PAS",
+     "PAY-PAYSLIP",
+     "PAY-DPAE",
+     "PAY-REGISTER",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
+     "PAY-OCCUPATIONAL-HEALTH",
+     "PAY-WORK-ACCIDENT",
+     "PAY-EQUALITY-INDEX",
      "VAT-DES"
     ],
-    "out-of-scope": []
+    "out-of-scope": [
+     "PAY-DUERP",
+     "PAY-CSE",
+     "PAY-RULES",
+     "PAY-CAREER-INTERVIEW"
+    ]
    }
   },
   {
@@ -2860,6 +3042,7 @@
      "LOC-CFE-INSTALMENT",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "PAY-TS-2502",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -2872,6 +3055,8 @@
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
+     "PAY-TS-2501",
+     "PAY-HEADCOUNT",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -2880,9 +3065,28 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "PAY-DSN",
+     "PAY-PAS",
+     "PAY-PAYSLIP",
+     "PAY-DPAE",
+     "PAY-REGISTER",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
+     "PAY-OCCUPATIONAL-HEALTH",
+     "PAY-WORK-ACCIDENT",
+     "PAY-EQUALITY-INDEX",
      "VAT-DES"
     ],
-    "out-of-scope": []
+    "out-of-scope": [
+     "PAY-DUERP",
+     "PAY-CSE",
+     "PAY-RULES",
+     "PAY-CAREER-INTERVIEW"
+    ]
    }
   },
   {
@@ -3174,6 +3378,7 @@
      "LOC-CFE-INSTALMENT",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "PAY-TS-2502",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -3191,6 +3396,8 @@
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
+     "PAY-TS-2501",
+     "PAY-HEADCOUNT",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -3203,9 +3410,28 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "PAY-DSN",
+     "PAY-PAS",
+     "PAY-PAYSLIP",
+     "PAY-DPAE",
+     "PAY-REGISTER",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
+     "PAY-OCCUPATIONAL-HEALTH",
+     "PAY-WORK-ACCIDENT",
+     "PAY-EQUALITY-INDEX",
      "VAT-DES"
     ],
-    "out-of-scope": []
+    "out-of-scope": [
+     "PAY-DUERP",
+     "PAY-CSE",
+     "PAY-RULES",
+     "PAY-CAREER-INTERVIEW"
+    ]
    }
   },
   {
@@ -3476,6 +3702,7 @@
      "LOC-CFE-INSTALMENT",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "PAY-TS-2502",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -3488,6 +3715,8 @@
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
+     "PAY-TS-2501",
+     "PAY-HEADCOUNT",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -3496,9 +3725,28 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "PAY-DSN",
+     "PAY-PAS",
+     "PAY-PAYSLIP",
+     "PAY-DPAE",
+     "PAY-REGISTER",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
+     "PAY-OCCUPATIONAL-HEALTH",
+     "PAY-WORK-ACCIDENT",
+     "PAY-EQUALITY-INDEX",
      "VAT-DES"
     ],
-    "out-of-scope": []
+    "out-of-scope": [
+     "PAY-DUERP",
+     "PAY-CSE",
+     "PAY-RULES",
+     "PAY-CAREER-INTERVIEW"
+    ]
    }
   },
   {
@@ -3769,6 +4017,7 @@
      "LOC-CFE-INSTALMENT",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "PAY-TS-2502",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -3781,6 +4030,8 @@
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
+     "PAY-TS-2501",
+     "PAY-HEADCOUNT",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -3789,9 +4040,28 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "PAY-DSN",
+     "PAY-PAS",
+     "PAY-PAYSLIP",
+     "PAY-DPAE",
+     "PAY-REGISTER",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
+     "PAY-OCCUPATIONAL-HEALTH",
+     "PAY-WORK-ACCIDENT",
+     "PAY-EQUALITY-INDEX",
      "VAT-DES"
     ],
-    "out-of-scope": []
+    "out-of-scope": [
+     "PAY-DUERP",
+     "PAY-CSE",
+     "PAY-RULES",
+     "PAY-CAREER-INTERVIEW"
+    ]
    }
   },
   {
@@ -4085,6 +4355,7 @@
      "LOC-CFE-INSTALMENT",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "PAY-TS-2502",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -4102,6 +4373,8 @@
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
+     "PAY-TS-2501",
+     "PAY-HEADCOUNT",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -4114,9 +4387,28 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "PAY-DSN",
+     "PAY-PAS",
+     "PAY-PAYSLIP",
+     "PAY-DPAE",
+     "PAY-REGISTER",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
+     "PAY-OCCUPATIONAL-HEALTH",
+     "PAY-WORK-ACCIDENT",
+     "PAY-EQUALITY-INDEX",
      "VAT-DES"
     ],
-    "out-of-scope": []
+    "out-of-scope": [
+     "PAY-DUERP",
+     "PAY-CSE",
+     "PAY-RULES",
+     "PAY-CAREER-INTERVIEW"
+    ]
    }
   },
   {
@@ -4386,6 +4678,7 @@
      "LOC-CFE-INSTALMENT",
      "LOC-1329-AC",
      "LOC-1329-DEF",
+     "PAY-TS-2502",
      "VAT-CA3",
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
@@ -4398,6 +4691,8 @@
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
+     "PAY-TS-2501",
+     "PAY-HEADCOUNT",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -4406,9 +4701,28 @@
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
+     "PAY-DSN",
+     "PAY-PAS",
+     "PAY-PAYSLIP",
+     "PAY-DPAE",
+     "PAY-REGISTER",
+     "PAY-END-OF-CONTRACT",
+     "PAY-TRAINING-APPRENTICESHIP",
+     "PAY-OETH",
+     "PAY-PARTICIPATION",
+     "PAY-FORFAIT-SOCIAL",
+     "PAY-HEALTH-COVER",
+     "PAY-OCCUPATIONAL-HEALTH",
+     "PAY-WORK-ACCIDENT",
+     "PAY-EQUALITY-INDEX",
      "VAT-DES"
     ],
-    "out-of-scope": []
+    "out-of-scope": [
+     "PAY-DUERP",
+     "PAY-CSE",
+     "PAY-RULES",
+     "PAY-CAREER-INTERVIEW"
+    ]
    }
   }
  ]

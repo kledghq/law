@@ -1,0 +1,349 @@
+{
+  "obligations": [
+    {
+      "id": "PAY-DSN",
+      "domain": "payroll",
+      "label": "Monthly déclaration sociale nominative (DSN) and payment of the social contributions it declares",
+      "source": ["CSS art. L133-5-3", "CSS art. R133-14", "CSS art. R243-6"],
+      "applies": {"employer": ["yes"]},
+      "when": "pays employees, or a director affiliated to the general scheme (president of an SAS or SASU, managing directors of an SA, minority gérant of a SARL: CSS art. L311-3, 11°, 12° and 23°)",
+      "frequency": "each month, by the 5th (50 employees or more paid in the month worked) or the 15th of the following month",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Payroll is outside Kledg (docs/conformite.md): salaries enter as entries from the payroll software. This is the main gap of a SASU paying its president. Supporting it would take payroll records per person and a DSN file (NEODeS norm); the law package already computes most contributions (oldAgeContributions, healthContribution, csgContribution, generalReduction...)."
+      },
+      "law": ["oldAgeContributions", "healthContribution", "familyContribution", "solidarityAutonomyContribution", "fnalContribution", "csgContribution", "crdsContribution", "unemploymentInsurance", "complementaryPension", "generalReduction", "socialSecurityCeiling", "managerTreatedAsEmployee"]
+    },
+    {
+      "id": "PAY-PAS",
+      "domain": "payroll",
+      "label": "Income tax withheld at source on salaries (prélèvement à la source), declared in the DSN and paid monthly",
+      "source": ["CGI art. 204 A", "CGI art. 87-0 A", "CGI art. 1671"],
+      "applies": {"employer": ["yes"]},
+      "when": null,
+      "frequency": "each month, with the DSN",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg (no payroll). Supporting it would take the rate sent back by the administration for each employee, or the default grid, applied to the taxable net pay; the law package has defaultWithholding."
+      },
+      "law": ["defaultWithholding"]
+    },
+    {
+      "id": "PAY-PAYSLIP",
+      "domain": "payroll",
+      "label": "Payslip (bulletin de paie) given at each payment of the salary",
+      "source": ["C. trav. art. L3243-2"],
+      "applies": {"employer": ["yes"]},
+      "when": null,
+      "frequency": "each pay",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg. The remuneration simulator approximates the contributions of a director's pay but produces no payslip. Supporting it would take payroll records and the layout of the arrêté of 25 February 2016."
+      },
+      "law": ["monthlyPay", "minimumWage", "minimumWageTopUp", "paidLeaveAccrual", "overtimePremium", "generalReductionMonthly"]
+    },
+    {
+      "id": "PAY-DPAE",
+      "domain": "payroll",
+      "label": "Déclaration préalable à l'embauche (DPAE)",
+      "source": ["C. trav. art. L1221-10"],
+      "applies": {"employer": ["yes"]},
+      "when": "before each hiring, including the first employee",
+      "frequency": "event-driven",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg. Supporting it would take an employee record (identity, contract, start date) and a filing on net-entreprises or by API."
+      },
+      "law": []
+    },
+    {
+      "id": "PAY-REGISTER",
+      "domain": "payroll",
+      "label": "Registre unique du personnel",
+      "source": ["C. trav. art. L1221-13"],
+      "applies": {"employer": ["yes"]},
+      "when": "in each establishment that employs salaried staff",
+      "frequency": "kept up to date at each hiring and departure",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg. Supporting it would take employee records (entry and exit dates, job, contract) exported in order of hiring."
+      },
+      "law": []
+    },
+    {
+      "id": "PAY-END-OF-CONTRACT",
+      "domain": "payroll",
+      "label": "End-of-contract documents: certificat de travail, reçu pour solde de tout compte, attestation for France Travail",
+      "source": ["C. trav. art. L1234-19", "C. trav. art. L1234-20", "C. trav. art. R1234-9"],
+      "applies": {"employer": ["yes"]},
+      "when": "at the end of each employment contract",
+      "frequency": "event-driven",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg. Supporting it would take employee records; the law package has the indemnities (dismissalIndemnity, fixedTermEndIndemnity, paidLeaveIndemnity, conventionalTerminationFloor)."
+      },
+      "law": ["dismissalIndemnity", "dismissalIndemnityEntitlement", "fixedTermEndIndemnity", "paidLeaveIndemnity", "conventionalTerminationFloor", "conventionalTerminationDates"]
+    },
+    {
+      "id": "PAY-TS-2502",
+      "domain": "payroll",
+      "label": "Taxe sur les salaires: annual return 2502-SD and balance",
+      "source": ["CGI art. 231", "CGI ann. III art. 369"],
+      "applies": {"employer": ["yes"]},
+      "when": "employer not liable to VAT, or liable on less than 90 % of its turnover (holding, SCI, exempt activities), above the franchise",
+      "frequency": "each year, by 15 January of the following year (sixty days after a cessation)",
+      "kledg": {
+        "status": "supported",
+        "where": ["lib/payroll-tax/rules.ts", "lib/payroll-tax/load-payroll-tax.service.ts", "lib/payroll-tax/prepare-payroll-tax-entry.service.ts", "lib/deadlines/rules.ts"],
+        "note": "Computes the 2502 lines from the annual base of each employee, entered by hand since Kledg has no payroll; DOM rates and specific exemptions are not covered."
+      },
+      "law": ["payrollTax2502", "payrollTaxLiability", "payrollTaxRates", "payrollTaxRelief", "payrollTaxReliefRules", "payrollTaxAssociationAbatement", "payrollTaxVatGroupExemption", "payrollTaxAnnualReturnDueDate", "payrollTaxStatementRequired", "payrollTaxFilingExemption"]
+    },
+    {
+      "id": "PAY-TS-2501",
+      "domain": "payroll",
+      "label": "Taxe sur les salaires: monthly or quarterly relevés 2501-SD",
+      "source": ["CGI ann. III art. 369"],
+      "applies": {"employer": ["yes"]},
+      "when": "when the taxe sur les salaires of the previous year exceeded 4 000 € (quarterly) or 10 000 € (monthly)",
+      "frequency": "within the first fifteen days of the following month or quarter (none for December or the fourth quarter)",
+      "kledg": {
+        "status": "partial",
+        "where": ["lib/payroll-tax/load-payroll-tax.service.ts", "lib/deadlines/rules.ts"],
+        "note": "Kledg gives the frequency and the schedule of the relevés, not the amount of each (the page says the month-by-month computation is not covered). Supporting it would take monthly pay bases per employee."
+      },
+      "law": ["payrollTaxPaymentFrequency", "payrollTaxPaymentDueDate"]
+    },
+    {
+      "id": "PAY-TRAINING-APPRENTICESHIP",
+      "domain": "payroll",
+      "label": "Contribution unique à la formation professionnelle et à l'alternance (taxe d'apprentissage and contribution à la formation), declared in the DSN",
+      "source": ["C. trav. art. L6131-1", "C. trav. art. L6131-2", "C. trav. art. L6241-1", "C. trav. art. L6331-1"],
+      "applies": {"employer": ["yes"]},
+      "when": null,
+      "frequency": "with the DSN",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg (no payroll). The law package has apprenticeshipTax, apprenticeshipSurcharge, trainingContribution and fixedTermTrainingContribution."
+      },
+      "law": ["apprenticeshipTax", "apprenticeshipTaxMonthlyExemption", "apprenticeshipSurcharge", "trainingContribution", "fixedTermTrainingContribution"]
+    },
+    {
+      "id": "PAY-HEADCOUNT",
+      "domain": "payroll",
+      "label": "Annual headcount of the employer (effectif salarié annuel) and the thresholds it triggers",
+      "source": ["CSS art. L130-1"],
+      "applies": {"employer": ["yes"]},
+      "when": null,
+      "frequency": "each calendar year",
+      "kledg": {
+        "status": "partial",
+        "where": ["lib/approval/size.ts", "lib/remuneration/simulate.ts"],
+        "note": "Kledg asks the average headcount for the size category of the accounts; it does not compute the annual headcount of CSS L130-1 nor the thresholds of 11, 20, 50 and 250 employees. Supporting it would take employee records by month; the law package has annualHeadcount, monthlyHeadcountShare, headcountThreshold, headcountThresholds and employerThresholds."
+      },
+      "law": ["annualHeadcount", "monthlyHeadcountShare", "headcountThreshold", "headcountThresholds", "employerThresholds"]
+    },
+    {
+      "id": "PAY-OETH",
+      "domain": "payroll",
+      "label": "Employment of disabled workers (6 %) and its annual declaration in the DSN",
+      "source": ["C. trav. art. L5212-2", "C. trav. art. L5212-5"],
+      "applies": {"employer": ["yes"]},
+      "when": "20 employees or more",
+      "frequency": "each year, in the DSN",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg (no payroll)."
+      },
+      "law": []
+    },
+    {
+      "id": "PAY-PARTICIPATION",
+      "domain": "payroll",
+      "label": "Profit-sharing scheme (participation des salariés aux résultats)",
+      "source": ["C. trav. art. L3322-2"],
+      "applies": {"employer": ["yes"]},
+      "when": "50 employees or more",
+      "frequency": "each exercice",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg; account 691 is placed on the statements but the special reserve is not computed. Supporting it would take the formula of C. trav. art. L3324-1 on the tax result and equity."
+      },
+      "law": []
+    },
+    {
+      "id": "PAY-FORFAIT-SOCIAL",
+      "domain": "payroll",
+      "label": "Forfait social on profit-sharing, incentive and pension contributions of the employer",
+      "source": ["CSS art. L137-15"],
+      "applies": {"employer": ["yes"]},
+      "when": "if the employer pays sums subject to it (participation, intéressement, abondement, supplementary pension contributions)",
+      "frequency": "with the DSN of the payment",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg. The law package has forfaitSocial and forfaitSocialLiability."
+      },
+      "law": ["forfaitSocial", "forfaitSocialLiability"]
+    },
+    {
+      "id": "PAY-HEALTH-COVER",
+      "domain": "payroll",
+      "label": "Collective health insurance for employees (mutuelle d'entreprise), partly paid by the employer",
+      "source": ["CSS art. L911-7"],
+      "applies": {"employer": ["yes"]},
+      "when": null,
+      "frequency": "continuous",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg; the remuneration simulator leaves out the mutuelle. An accounting app can only check that a contribution is booked each month."
+      },
+      "law": []
+    },
+    {
+      "id": "PAY-OCCUPATIONAL-HEALTH",
+      "domain": "payroll",
+      "label": "Membership of an occupational health service (service de prévention et de santé au travail)",
+      "source": ["C. trav. art. L4622-1"],
+      "applies": {"employer": ["yes"]},
+      "when": "from the first employee",
+      "frequency": "continuous, yearly fee",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg; a reminder at the first salary booked would cover what an accounting app can do."
+      },
+      "law": []
+    },
+    {
+      "id": "PAY-WORK-ACCIDENT",
+      "domain": "payroll",
+      "label": "Declaration of a work accident to the CPAM",
+      "source": ["CSS art. L441-2"],
+      "applies": {"employer": ["yes"]},
+      "when": "on each work accident the employer learns of",
+      "frequency": "event-driven, within the delay set by regulation",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg; it needs employee records."
+      },
+      "law": ["workAccidentPricingMode"]
+    },
+    {
+      "id": "PAY-EQUALITY-INDEX",
+      "domain": "payroll",
+      "label": "Publication of the gender pay gap indicators (index de l'égalité professionnelle)",
+      "source": ["C. trav. art. L1142-8"],
+      "applies": {"employer": ["yes"]},
+      "when": "50 employees or more",
+      "frequency": "each year",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg; it needs pay by employee and gender."
+      },
+      "law": []
+    },
+    {
+      "id": "PAY-DUERP",
+      "domain": "payroll",
+      "label": "Document unique d'évaluation des risques professionnels",
+      "source": ["C. trav. art. R4121-1"],
+      "applies": {"employer": ["yes"]},
+      "when": "from the first employee",
+      "frequency": "kept up to date",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "An assessment of the workplace risks, not accounting data: no software can write it for the employer."
+      },
+      "law": []
+    },
+    {
+      "id": "PAY-CSE",
+      "domain": "payroll",
+      "label": "Election of a comité social et économique",
+      "source": ["C. trav. art. L2311-2"],
+      "applies": {"employer": ["yes"]},
+      "when": "11 employees or more for twelve consecutive months",
+      "frequency": "event-driven, then every four years",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "Organising staff elections is not something an accounting app can do; Kledg could at most warn when the headcount crosses 11 (see PAY-HEADCOUNT)."
+      },
+      "law": ["headcountThresholds"]
+    },
+    {
+      "id": "PAY-RULES",
+      "domain": "payroll",
+      "label": "Règlement intérieur",
+      "source": ["C. trav. art. L1311-2"],
+      "applies": {"employer": ["yes"]},
+      "when": "50 employees or more",
+      "frequency": "event-driven",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "A document on discipline, health and safety written by the employer; nothing an accounting app can produce."
+      },
+      "law": []
+    },
+    {
+      "id": "PAY-CAREER-INTERVIEW",
+      "domain": "payroll",
+      "label": "Entretien de parcours professionnel with each employee",
+      "source": ["C. trav. art. L6315-1"],
+      "applies": {"employer": ["yes"]},
+      "when": null,
+      "frequency": "periodic, as the article sets",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "An HR interview, not an accounting matter."
+      },
+      "law": []
+    },
+    {
+      "id": "PAY-TNS-DIRECTOR",
+      "domain": "payroll",
+      "label": "Social contributions of a self-employed gérant (majority gérant of a SARL or SELARL, gérant associé unique of an EURL) at IS: yearly income declaration and contributions",
+      "source": ["CSS art. L613-2", "CSS art. L131-6"],
+      "applies": {"form": ["SARL", "EURL", "SELARL"], "profitTax": ["IS"]},
+      "when": "if the gérant holds with his family more than half of the capital (or is the sole associé of an EURL) and is not an assimilé salarié",
+      "frequency": "each year (income declaration), contributions in monthly or quarterly instalments",
+      "kledg": {
+        "status": "partial",
+        "where": ["lib/remuneration/social-contributions.ts", "lib/remuneration/simulate.ts", "lib/remuneration/export-remuneration.service.tsx"],
+        "note": "The remuneration page simulates the contributions of a non-salaried gérant (an approximation, docs/remuneration-dividendes.md) to choose pay and dividends; the declaration and the instalments are not produced. Supporting it would take the gérant's pay and dividends of the year laid out as the declaration (the law package has the selfEmployed* contributions)."
+      },
+      "law": ["selfEmployedContributionBase", "selfEmployedCsgBase", "selfEmployedBasicPension", "selfEmployedSupplementaryPension", "selfEmployedHealthContribution", "selfEmployedFamilyAllowance", "selfEmployedDailyAllowanceContribution", "selfEmployedDisabilityDeath", "selfEmployedTrainingContribution", "optionalContributionCaps"]
+    },
+    {
+      "id": "PAY-TNS-DIVIDENDS",
+      "domain": "payroll",
+      "label": "Social contributions on the dividends of a self-employed gérant above 10 % of the capital, share premiums and current accounts",
+      "source": ["CSS art. L136-3, II, 2°", "CSS art. L131-6"],
+      "applies": {"form": ["SARL", "EURL", "SELARL"], "profitTax": ["IS"]},
+      "when": "if the company pays dividends to a self-employed gérant, his spouse or partner or minor children",
+      "frequency": "each distribution, declared with the gérant's yearly income",
+      "kledg": {
+        "status": "partial",
+        "where": ["lib/remuneration/simulate.ts", "lib/remuneration/breakdown.ts"],
+        "note": "The remuneration simulator splits the dividends above the 10 % threshold and charges them to contributions; the actual distribution voted is not followed to the declaration. Supporting it would take the dividends paid per beneficiary (see OTH-2777)."
+      },
+      "law": ["selfEmployedDividendShare", "selfEmployedDividendThreshold"]
+    }
+  ]
+}
