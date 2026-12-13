@@ -1,0 +1,169 @@
+> Module Ccom_l441_12
+
+## Code de commerce, article L441-12
+
+_Partie législative ; LIVRE IV : De la liberté des prix et de la concurrence. ; TITRE IV : De la transparence, des pratiques restrictives de concurrence et d'autres pratiques prohibées. ; Chapitre Ier : De la transparence. ; Section 3 : La facturation et les délais de paiement ; Sous-section 2 : Délais de paiement_
+
+**Délai de paiement des achats en franchise destinés à l'exportation.** Le
+champ DélaiExport donne le délai maximal de paiement des achats faits en
+franchise de TVA (CGI 275, puis CIBS L214-16, 2°) de biens livrés en l'état
+hors de l'Union : quatre-vingt-dix jours après l'émission de la facture,
+stipulés expressément ; dit si la dérogation s'applique (pas aux achats des
+grandes entreprises) et si les pénalités de retard sont exigibles, faute de
+stipulation expresse ou si les biens ne reçoivent pas cette destination.
+L'abus manifeste n'est pas calculé.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml44112_2019_04_26
+  -- Ccoml44112_2021_11_01
+  -- Ccoml44112_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DélaiExport:
+  # Date d'émission de la facture.
+  entrée date_appréciation contenu date
+  entrée achat_en_franchise_pour_export contenu booléen
+  entrée grande_entreprise contenu booléen
+  entrée délai_stipulé_expressément contenu booléen
+  entrée biens_exportés_en_l_état contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat dérogation contenu booléen
+  résultat échéance_maximale contenu date
+  résultat pénalités_exigibles contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-04-26|
+  conséquence égal à Ccoml44112_2019_04_26
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2021-11-01|
+  conséquence égal à Ccoml44112_2021_11_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Ccoml44112_2027_01_01
+```
+
+### Version du 2019-04-26 au 2021-11-01 | LEGIARTI000038411644
+
+Par dérogation au I de l'article L. 441-10 et aux 1° à 3° du II de l'article
+L. 441-11, le délai convenu entre les parties pour le paiement des achats
+effectués en franchise de la taxe sur la valeur ajoutée, en application de
+l'article 275 du code général des impôts, de biens destinés à faire l'objet
+d'une livraison en l'état hors de l'Union européenne ne peut dépasser
+quatre-vingt-dix jours après la date d'émission de la facture. Le délai
+convenu entre les parties est expressément stipulé par contrat et ne doit pas
+constituer un abus manifeste à l'égard du créancier.
+
+A défaut de stipulation expresse ou si les biens ne reçoivent pas la
+destination prévue au premier alinéa, les pénalités de retard mentionnées au
+II de l'article L. 441-10 sont exigibles.
+
+Le présent article n'est pas applicable aux achats effectués par les grandes
+entreprises.
+
+### Version du 2021-11-01 au 2027-01-01 | LEGIARTI000043750784
+
+Par dérogation au I de l'article L. 441-10, le délai convenu entre les parties
+pour le paiement des achats effectués en franchise de la taxe sur la valeur
+ajoutée, en application de l'article 275 du code général des impôts, de biens
+destinés à faire l'objet d'une livraison en l'état hors de l'Union européenne
+ne peut dépasser quatre-vingt-dix jours après la date d'émission de la
+facture. Le délai convenu entre les parties est expressément stipulé par
+contrat et ne doit pas constituer un abus manifeste à l'égard du créancier.
+
+A défaut de stipulation expresse ou si les biens ne reçoivent pas la
+destination prévue au premier alinéa, les pénalités de retard mentionnées au
+II de l'article L. 441-10 sont exigibles.
+
+Le présent article n'est pas applicable aux achats effectués par les grandes
+entreprises.
+
+### Version à compter du 2027-01-01 | LEGIARTI000053151434
+
+Par dérogation au I de l'article L. 441-10, le délai convenu entre les parties
+pour le paiement des achats effectués en franchise de la taxe sur la valeur
+ajoutée, en application du 2° de l'article L. 214-16 du code des impositions
+sur les biens et services, de biens destinés à faire l'objet d'une livraison
+en l'état hors de l'Union européenne ne peut dépasser quatre-vingt-dix jours
+après la date d'émission de la facture. Le délai convenu entre les parties est
+expressément stipulé par contrat et ne doit pas constituer un abus manifeste à
+l'égard du créancier.
+
+A défaut de stipulation expresse ou si les biens ne reçoivent pas la
+destination prévue au premier alinéa, les pénalités de retard mentionnées au
+II de l'article L. 441-10 sont exigibles.
+
+Le présent article n'est pas applicable aux achats effectués par les grandes
+entreprises.
+
+```catala
+champ d'application DélaiExport:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « Le présent article n'est pas applicable aux achats effectués par les
+  # grandes entreprises. »
+  définition dérogation égal à
+    applicable et achat_en_franchise_pour_export et non grande_entreprise
+  # « ne peut dépasser quatre-vingt-dix jours après la date d'émission de la
+  # facture » (toutes rédactions)
+  définition échéance_maximale égal à date_appréciation + 90 jour
+  # « A défaut de stipulation expresse ou si les biens ne reçoivent pas la
+  # destination prévue »
+  définition pénalités_exigibles égal à
+    dérogation et
+    (non délai_stipulé_expressément ou non biens_exportés_en_l_état)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-04-25| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExport:
+  résultat pme contenu DélaiExport
+  résultat grande contenu DélaiExport
+
+champ d'application TestExport:
+  définition pme égal à résultat de DélaiExport avec {
+    -- date_appréciation: |2026-03-01| -- achat_en_franchise_pour_export: vrai
+    -- grande_entreprise: faux -- délai_stipulé_expressément: vrai
+    -- biens_exportés_en_l_état: faux }
+  définition grande égal à résultat de DélaiExport avec {
+    -- date_appréciation: |2027-03-01| -- achat_en_franchise_pour_export: vrai
+    -- grande_entreprise: vrai -- délai_stipulé_expressément: vrai
+    -- biens_exportés_en_l_état: vrai }
+  assertion pme.dérogation et pme.pénalités_exigibles
+  assertion pme.échéance_maximale = |2026-05-30|
+  assertion non grande.dérogation
+```

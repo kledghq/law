@@ -1,10 +1,11 @@
 /** Commercial law: payment terms between professionals. */
 
-import { art, cents, day, type Dated, type LawSource } from './common.js'
+import { art, cents, day, iso, type Dated, type LawSource } from './common.js'
 import * as Payment from '../generated/Ccom_l441_10.js'
 import * as Invoicing from '../generated/Ccom_l441_9.js'
 import * as Indemnity from '../generated/Ccom_d441_5.js'
 import * as Ids from '../generated/Ccom_r123_221.js'
+import * as Export from '../generated/Ccom_l441_12.js'
 
 // Payment terms between professionals (Code de commerce art. L441-10, I)
 
@@ -169,4 +170,21 @@ export function sirenSiretFormat(input: { asOf: string; siren: string; siret?: s
   if (!r.applicable) return { applicable: false, asOf: input.asOf }
   const t = Ids.texteApplicable({ dateAppreciationIn: day(input.asOf) }).texte.tag
   return { applicable: true, asOf: input.asOf, version: t, sources: [art('C. com., art. R123-221', t === 'Ccomr123221_2023_01_01' ? 'LEGIARTI000046073469' : 'LEGIARTI000006258753')], sirenValid: r.sirenValide, siretValid: siret === undefined ? null : r.siretValide }
+}
+
+// Payment term of purchases in franchise for export (C. com. L441-12)
+
+/**
+ * Purchases made in VAT franchise (CGI 275; CIBS L214-16, 2° from 2027) of
+ * goods delivered as such outside the EU: up to 90 days after the invoice,
+ * expressly stipulated; not for purchases of large companies. Penalties are
+ * due without express stipulation or if the goods are not exported.
+ */
+export function exportPurchasePaymentTerm(input: { asOf: string; franchiseExportPurchase: boolean; largeCompany: boolean; expresslyStipulated: boolean; exportedAsSuch: boolean }): Dated<{ derogation: boolean; maxDueDate: string; penaltiesDue: boolean }> {
+  const d = day(input.asOf)
+  const r = Export.delaiExport({ dateAppreciationIn: d, achatEnFranchisePourExportIn: input.franchiseExportPurchase, grandeEntrepriseIn: input.largeCompany, delaiStipuleExpressementIn: input.expresslyStipulated, biensExportesEnLEtatIn: input.exportedAsSuch })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  const t = Export.texteApplicable({ dateAppreciationIn: d }).texte.tag
+  const id = { Ccoml44112_2019_04_26: 'LEGIARTI000038411644', Ccoml44112_2021_11_01: 'LEGIARTI000043750784', Ccoml44112_2027_01_01: 'LEGIARTI000053151434', AucunTexte: '' }[t]
+  return { applicable: true, asOf: input.asOf, version: t, sources: [art('C. com., art. L441-12', id)], derogation: r.derogation, maxDueDate: iso(r.echeanceMaximale), penaltiesDue: r.penalitesExigibles }
 }

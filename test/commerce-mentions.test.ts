@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { latePaymentMentions, sirenSiretFormat } from '../src/index.js'
+import { exportPurchasePaymentTerm, latePaymentMentions, sirenSiretFormat } from '../src/index.js'
 
 describe('latePaymentMentions (C. com. L441-9, I; D441-5)', () => {
   it('requires the payment mentions and a 40 € indemnity on professional sales', () => {
@@ -22,5 +22,13 @@ describe('sirenSiretFormat (C. com. R123-221)', () => {
   it('admitted two to five digits before 2023', () => {
     expect(sirenSiretFormat({ asOf: '2022-12-31', siren: '732829320', siret: '732829320001' })).toMatchObject({ siretValid: true })
     expect(sirenSiretFormat({ asOf: '2023-01-01', siren: '732829320', siret: '732829320001' })).toMatchObject({ siretValid: false })
+  })
+})
+
+describe('exportPurchasePaymentTerm (C. com. L441-12)', () => {
+  it('allows 90 days, not for large companies', () => {
+    expect(exportPurchasePaymentTerm({ asOf: '2026-03-01', franchiseExportPurchase: true, largeCompany: false, expresslyStipulated: true, exportedAsSuch: true })).toMatchObject({ derogation: true, maxDueDate: '2026-05-30', penaltiesDue: false })
+    expect(exportPurchasePaymentTerm({ asOf: '2026-03-01', franchiseExportPurchase: true, largeCompany: false, expresslyStipulated: false, exportedAsSuch: true })).toMatchObject({ penaltiesDue: true })
+    expect(exportPurchasePaymentTerm({ asOf: '2027-03-01', franchiseExportPurchase: true, largeCompany: true, expresslyStipulated: true, exportedAsSuch: true })).toMatchObject({ derogation: false })
   })
 })
