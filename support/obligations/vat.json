@@ -1,0 +1,363 @@
+{
+  "obligations": [
+    {
+      "id": "VAT-CA3",
+      "domain": "vat",
+      "label": "VAT return and payment on the 3310-CA3-SD, monthly or quarterly",
+      "source": [
+        "CGI art. 287, 1 and 2 (until 2026)",
+        "CGI art. 287 (version from 1 January 2027)",
+        "CIBS art. L161-1",
+        "CIBS art. A161-28",
+        "CIBS art. A161-29"
+      ],
+      "applies": {
+        "vatRegime": [
+          "normal",
+          "simplified"
+        ]
+      },
+      "when": "at the normal regime; from 1 January 2027 also a company formerly at the simplified regime, which is abolished",
+      "frequency": "each month, or each quarter (until 2026 when the annual VAT is under 4 000 €; from 2027 when turnover stays within 1 000 000 € the year before and 1 100 000 € the current year), on a day between the 15th and the 24th of the following month",
+      "kledg": {
+        "status": "supported",
+        "where": [
+          "lib/vat-returns/compute.ts",
+          "lib/vat-returns/forms.ts",
+          "lib/vat-returns/export-vat-return.service.tsx",
+          "lib/vat-returns/record-vat-filing.service.ts",
+          "lib/deadlines/vat-filing-day.ts"
+        ],
+        "note": "Prepares every line from the validated entries, asks the amounts the books cannot hold (special regimes, sales without VAT by kind), books the settlement and records the filing; the company files and pays on impots.gouv.fr."
+      },
+      "law": [
+        "ca3Periodicity",
+        "ca3Totals",
+        "ca3CadreA",
+        "ca3BoxCodes",
+        "ca3RateLine",
+        "ca3OperationLine",
+        "vatReturnDueDate",
+        "vatReturnDue",
+        "vatFilingDay",
+        "vatFilingPlaceOfPostalCode"
+      ]
+    },
+    {
+      "id": "VAT-CA12",
+      "domain": "vat",
+      "label": "Annual VAT return 3517-S-SD (CA12) of the simplified regime, abolished from 2027",
+      "source": [
+        "CGI art. 287, 3 (until 2026)",
+        "CIBS art. D162-2",
+        "CGI ann. II art. 242 septies A",
+        "Loi n° 2025-127 du 14 février 2025, art. 38"
+      ],
+      "applies": {
+        "vatRegime": [
+          "simplified"
+        ]
+      },
+      "when": "until the exercice that includes 31 December 2026; the last CA12 is the one of 2026",
+      "frequency": "each year (or exercice), by the second working day after 1 May, or within three months of the closing of an exercice not ending on 31 December",
+      "kledg": {
+        "status": "supported",
+        "where": [
+          "lib/vat-returns/compute.ts",
+          "lib/vat-returns/forms.ts",
+          "lib/vat-returns/periods.ts",
+          "lib/vat-returns/export-vat-return.service.tsx"
+        ],
+        "note": "Including the start and end periods of the regime (CIBS art. D162-2) and the transition to the CA3 in 2027."
+      },
+      "law": [
+        "ca12Totals",
+        "ca12BoxCodes",
+        "ca12RateLine",
+        "ca12RegularisationLine",
+        "ca12DisposalLine",
+        "simplifiedRegimeFiling",
+        "simplifiedRegimeFirstPeriod",
+        "simplifiedRegimeLastPeriod",
+        "simplifiedRegimeAdditionalPeriod",
+        "simplifiedVatRegimeEnd",
+        "shiftedExerciceVatReturnDueDate"
+      ]
+    },
+    {
+      "id": "VAT-CA12-INSTALMENTS",
+      "domain": "vat",
+      "label": "Half-yearly VAT instalments of the simplified regime (55 % in July, 40 % in December)",
+      "source": [
+        "CGI art. 287, 3 (until 2026)",
+        "CGI ann. II art. 242 septies A"
+      ],
+      "applies": {
+        "vatRegime": [
+          "simplified"
+        ]
+      },
+      "when": "when the VAT of the previous exercice reaches the threshold of the article; none after the end of the regime",
+      "frequency": "July and December",
+      "kledg": {
+        "status": "supported",
+        "where": [
+          "lib/vat-returns/compute.ts",
+          "lib/deadlines/rules.ts",
+          "lib/deadlines/engine.ts"
+        ],
+        "note": ""
+      },
+      "law": [
+        "simplifiedRegimeInstalments",
+        "vatInstalment3514",
+        "vatInstalmentsOfShiftedExercice"
+      ]
+    },
+    {
+      "id": "VAT-REFUND-3519",
+      "domain": "vat",
+      "label": "Claim for the refund of a VAT credit (3519-SD)",
+      "source": [
+        "CGI ann. II art. 242-0 A",
+        "CGI ann. II art. 242-0 C"
+      ],
+      "applies": {
+        "vatRegime": [
+          "normal",
+          "simplified"
+        ]
+      },
+      "when": "if the company asks for the refund of a VAT credit (annual claim in January of at least 150 €, or monthly or quarterly above the minimum)",
+      "frequency": "event-driven, with the return",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/vat-returns/compute.ts",
+          "lib/vat-returns/settlement.ts",
+          "lib/vat-returns/record-vat-filing.service.ts"
+        ],
+        "note": "The refund requested goes on CA3 line 26 or CA12 line 50, is checked against the minimum and booked to 44583; the 3519 form itself is not produced. Supporting it would take laying out the 3519 from the credit of the return (the law package has vatRefund3519)."
+      },
+      "law": [
+        "vatRefund3519",
+        "vatCreditRefundMinimum",
+        "vatCreditAfterRefundRequest",
+        "leasingVatCreditRefund"
+      ]
+    },
+    {
+      "id": "VAT-3310-A",
+      "domain": "vat",
+      "label": "Annex 3310-A of the CA3 (taxes assimilées: vehicle taxes, other excise and levies)",
+      "source": [
+        "CGI art. 287",
+        "CIBS art. D421-48"
+      ],
+      "applies": {
+        "vatRegime": [
+          "normal",
+          "simplified"
+        ]
+      },
+      "when": "if the company owes a tax declared on the annex (annual vehicle taxes, other levies)",
+      "frequency": "with the CA3 of the period of the tax (April for the vehicle taxes of the previous year)",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/vat-returns/adjustments.ts",
+          "lib/corporate-tax/vehicle-taxes.ts",
+          "lib/vat-returns/forms.ts"
+        ],
+        "note": "The total of the annex is entered on line 29; Kledg gives the amounts and lines 117 and 118 of the vehicle taxes but does not lay out the annex. Supporting it would take the annex lines from the vehicle register and the other taxes entered (the law package has annex3310A and touristVehicleTaxLine)."
+      },
+      "law": [
+        "annex3310A",
+        "touristVehicleTaxLine"
+      ]
+    },
+    {
+      "id": "VAT-IMPORT",
+      "domain": "vat",
+      "label": "Self-assessment of import VAT on the CA3",
+      "source": [
+        "CGI art. 1695"
+      ],
+      "applies": {
+        "vatRegime": [
+          "normal",
+          "simplified"
+        ]
+      },
+      "when": "if the company imports goods from outside the European Union",
+      "frequency": "each return of the period of the import",
+      "kledg": {
+        "status": "supported",
+        "where": [
+          "lib/vat-returns/classify.ts",
+          "lib/vat-returns/compute.ts"
+        ],
+        "note": "Reads the self-assessed VAT on 44575 (A4, I1 to I6, line 24); an import booked without its base is asked."
+      },
+      "law": [
+        "importVatCollection",
+        "importVatOptionEligibility",
+        "importVatOptionPeriod"
+      ]
+    },
+    {
+      "id": "VAT-OSS",
+      "domain": "vat",
+      "label": "Quarterly return of the EU one-stop shop (OSS) for distance sales and services to consumers of other member states",
+      "source": [
+        "CGI art. 298 sexdecies G",
+        "CGI art. 258 A",
+        "CGI art. 259 D",
+        "CGI ann. IV art. 41 nonies"
+      ],
+      "applies": {
+        "vatRegime": [
+          "normal",
+          "simplified"
+        ]
+      },
+      "when": "if its distance sales and electronic services to consumers in other member states exceed 10 000 € a year, or on option",
+      "frequency": "each quarter, by the end of the following month",
+      "kledg": {
+        "status": "supported",
+        "where": [
+          "lib/vat-returns/oss-return.ts",
+          "lib/vat-returns/oss-return.service.ts",
+          "lib/invoices/oss-threshold.service.ts"
+        ],
+        "note": ""
+      },
+      "law": [
+        "ossScheme",
+        "ossReturnDueDate",
+        "ossCorrectionDeadline",
+        "distanceSalesThreshold",
+        "distanceSalePlace",
+        "digitalServicePlace"
+      ]
+    },
+    {
+      "id": "VAT-DES",
+      "domain": "vat",
+      "label": "Déclaration européenne de services (état récapitulatif of services to EU taxable persons)",
+      "source": [
+        "CGI art. 289 B, III"
+      ],
+      "applies": {
+        "vatRegime": [
+          "normal",
+          "simplified"
+        ]
+      },
+      "when": "if it supplies services taxed in another member state where the customer, a taxable person, pays the VAT",
+      "frequency": "each month in which such services became chargeable",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg. Supporting it would take, for each EU customer with a VAT number (held on the invoice), the total of reverse-charged services of the month and a file for the customs portal; the law package has servicePlace."
+      },
+      "law": [
+        "servicePlace"
+      ]
+    },
+    {
+      "id": "VAT-FRANCHISE",
+      "domain": "vat",
+      "label": "Franchise en base: follow the ceilings and charge VAT from the day they are exceeded",
+      "source": [
+        "CGI art. 293 B (until 2026)",
+        "CIBS art. L233-9 (from 2027)"
+      ],
+      "applies": {
+        "vatRegime": [
+          "franchise"
+        ]
+      },
+      "when": null,
+      "frequency": "continuous; event-driven when a ceiling is crossed",
+      "kledg": {
+        "status": "supported",
+        "where": [
+          "lib/vat-returns/franchise.ts",
+          "lib/vat-returns/franchise-check.service.ts"
+        ],
+        "note": "Compares the turnover of the year and of the previous year with the ceilings and warns; the regime is not changed for the company."
+      },
+      "law": [
+        "franchiseEligibility",
+        "franchiseReferenceAmounts",
+        "franchiseOperationExemption",
+        "proratedFranchiseCeiling"
+      ]
+    },
+    {
+      "id": "VAT-REGULARISATION",
+      "domain": "vat",
+      "label": "Annual and global adjustments of deducted VAT (deduction coefficient, investment goods, change of use)",
+      "source": [
+        "CGI ann. II art. 207",
+        "CGI ann. II art. 209"
+      ],
+      "applies": {
+        "vatRegime": [
+          "normal",
+          "simplified"
+        ]
+      },
+      "when": "if the company is partially liable (mixed activities) or an investment good leaves the business or changes use within the adjustment period",
+      "frequency": "each year (with the return of April, or the CA12) and on each event",
+      "kledg": {
+        "status": "supported",
+        "where": [
+          "lib/vat-deduction/coefficient.ts",
+          "lib/vat-deduction/fixed-asset-regularisation.ts",
+          "lib/vat-deduction/prepare-regularisation.service.ts"
+        ],
+        "note": ""
+      },
+      "law": [
+        "deductionCoefficient",
+        "annualVatRegularisation",
+        "globalVatRegularisation",
+        "regularisationPeriod",
+        "investmentGoodYearlyDeduction",
+        "residualTaxOnExit",
+        "changeOfUseResidualTax"
+      ]
+    },
+    {
+      "id": "VAT-INVOICES",
+      "domain": "vat",
+      "label": "Invoicing: issue an invoice with the mandatory mentions and a continuous numbering for each sale to a business",
+      "source": [
+        "CGI art. 289",
+        "CGI ann. II art. 242 nonies A",
+        "C. com. art. L441-9"
+      ],
+      "when": null,
+      "frequency": "each sale",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/invoices/numbering/series.ts",
+          "lib/invoices/create-in-qonto.service.ts",
+          "lib/management-fees/bill-management-fees.service.ts"
+        ],
+        "note": "Kledg records sales invoices and numbers them in a continuous series, and creates them in Qonto with the late-payment mentions; it does not produce the invoice document itself (except management-fee invoices). Supporting it would take an invoice PDF (Factur-X) built from the invoice record, which already follows EN 16931 (the law package has invoiceNumbering, latePaymentMentions, simplifiedInvoiceMentions)."
+      },
+      "law": [
+        "invoiceNumbering",
+        "invoiceVatTotals",
+        "latePaymentMentions",
+        "simplifiedInvoiceMentions",
+        "paymentTerm",
+        "maxPaymentDueDate"
+      ]
+    }
+  ]
+}

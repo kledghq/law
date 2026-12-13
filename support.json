@@ -298,20 +298,31 @@
      "IS-CRL",
      "IS-2039",
      "IS-SUMPTUARY",
-     "IS-243-BIS"
+     "IS-243-BIS",
+     "VAT-CA3",
+     "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
+     "VAT-IMPORT",
+     "VAT-OSS",
+     "VAT-FRANCHISE",
+     "VAT-REGULARISATION"
     ],
     "partial": [
      "IS-2065",
      "IS-2573",
      "IS-CREDITS",
      "IS-ASSETS-TAX",
-     "IS-GROUP"
+     "IS-GROUP",
+     "VAT-REFUND-3519",
+     "VAT-3310-A",
+     "VAT-INVOICES"
     ],
     "missing": [
      "IS-2067",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
-     "IS-2257"
+     "IS-2257",
+     "VAT-DES"
     ],
     "out-of-scope": []
    }
@@ -602,20 +613,31 @@
      "IS-CRL",
      "IS-2039",
      "IS-SUMPTUARY",
-     "IS-243-BIS"
+     "IS-243-BIS",
+     "VAT-CA3",
+     "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
+     "VAT-IMPORT",
+     "VAT-OSS",
+     "VAT-FRANCHISE",
+     "VAT-REGULARISATION"
     ],
     "partial": [
      "IS-2065",
      "IS-2573",
      "IS-CREDITS",
      "IS-ASSETS-TAX",
-     "IS-GROUP"
+     "IS-GROUP",
+     "VAT-REFUND-3519",
+     "VAT-3310-A",
+     "VAT-INVOICES"
     ],
     "missing": [
      "IS-2067",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
-     "IS-2257"
+     "IS-2257",
+     "VAT-DES"
     ],
     "out-of-scope": []
    }
@@ -909,20 +931,31 @@
      "IS-CRL",
      "IS-2039",
      "IS-SUMPTUARY",
-     "IS-243-BIS"
+     "IS-243-BIS",
+     "VAT-CA3",
+     "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
+     "VAT-IMPORT",
+     "VAT-OSS",
+     "VAT-FRANCHISE",
+     "VAT-REGULARISATION"
     ],
     "partial": [
      "IS-2065",
      "IS-2573",
      "IS-CREDITS",
      "IS-ASSETS-TAX",
-     "IS-GROUP"
+     "IS-GROUP",
+     "VAT-REFUND-3519",
+     "VAT-3310-A",
+     "VAT-INVOICES"
     ],
     "missing": [
      "IS-2067",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
-     "IS-2257"
+     "IS-2257",
+     "VAT-DES"
     ],
     "out-of-scope": []
    }
@@ -1213,20 +1246,31 @@
      "IS-CRL",
      "IS-2039",
      "IS-SUMPTUARY",
-     "IS-243-BIS"
+     "IS-243-BIS",
+     "VAT-CA3",
+     "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
+     "VAT-IMPORT",
+     "VAT-OSS",
+     "VAT-FRANCHISE",
+     "VAT-REGULARISATION"
     ],
     "partial": [
      "IS-2065",
      "IS-2573",
      "IS-CREDITS",
      "IS-ASSETS-TAX",
-     "IS-GROUP"
+     "IS-GROUP",
+     "VAT-REFUND-3519",
+     "VAT-3310-A",
+     "VAT-INVOICES"
     ],
     "missing": [
      "IS-2067",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
-     "IS-2257"
+     "IS-2257",
+     "VAT-DES"
     ],
     "out-of-scope": []
    }
@@ -1498,9 +1542,23 @@
     }
    },
    "obligations": {
-    "supported": [],
-    "partial": [],
-    "missing": [],
+    "supported": [
+     "VAT-CA3",
+     "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
+     "VAT-IMPORT",
+     "VAT-OSS",
+     "VAT-FRANCHISE",
+     "VAT-REGULARISATION"
+    ],
+    "partial": [
+     "VAT-REFUND-3519",
+     "VAT-3310-A",
+     "VAT-INVOICES"
+    ],
+    "missing": [
+     "VAT-DES"
+    ],
     "out-of-scope": []
    }
   },
@@ -1790,20 +1848,31 @@
      "IS-CRL",
      "IS-2039",
      "IS-SUMPTUARY",
-     "IS-243-BIS"
+     "IS-243-BIS",
+     "VAT-CA3",
+     "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
+     "VAT-IMPORT",
+     "VAT-OSS",
+     "VAT-FRANCHISE",
+     "VAT-REGULARISATION"
     ],
     "partial": [
      "IS-2065",
      "IS-2573",
      "IS-CREDITS",
      "IS-ASSETS-TAX",
-     "IS-GROUP"
+     "IS-GROUP",
+     "VAT-REFUND-3519",
+     "VAT-3310-A",
+     "VAT-INVOICES"
     ],
     "missing": [
      "IS-2067",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
-     "IS-2257"
+     "IS-2257",
+     "VAT-DES"
     ],
     "out-of-scope": []
    }
@@ -2097,20 +2166,31 @@
      "IS-CRL",
      "IS-2039",
      "IS-SUMPTUARY",
-     "IS-243-BIS"
+     "IS-243-BIS",
+     "VAT-CA3",
+     "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
+     "VAT-IMPORT",
+     "VAT-OSS",
+     "VAT-FRANCHISE",
+     "VAT-REGULARISATION"
     ],
     "partial": [
      "IS-2065",
      "IS-2573",
      "IS-CREDITS",
      "IS-ASSETS-TAX",
-     "IS-GROUP"
+     "IS-GROUP",
+     "VAT-REFUND-3519",
+     "VAT-3310-A",
+     "VAT-INVOICES"
     ],
     "missing": [
      "IS-2067",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
-     "IS-2257"
+     "IS-2257",
+     "VAT-DES"
     ],
     "out-of-scope": []
    }
@@ -2401,20 +2481,31 @@
      "IS-CRL",
      "IS-2039",
      "IS-SUMPTUARY",
-     "IS-243-BIS"
+     "IS-243-BIS",
+     "VAT-CA3",
+     "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
+     "VAT-IMPORT",
+     "VAT-OSS",
+     "VAT-FRANCHISE",
+     "VAT-REGULARISATION"
     ],
     "partial": [
      "IS-2065",
      "IS-2573",
      "IS-CREDITS",
      "IS-ASSETS-TAX",
-     "IS-GROUP"
+     "IS-GROUP",
+     "VAT-REFUND-3519",
+     "VAT-3310-A",
+     "VAT-INVOICES"
     ],
     "missing": [
      "IS-2067",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
-     "IS-2257"
+     "IS-2257",
+     "VAT-DES"
     ],
     "out-of-scope": []
    }
@@ -2684,9 +2775,23 @@
     }
    },
    "obligations": {
-    "supported": [],
-    "partial": [],
-    "missing": [],
+    "supported": [
+     "VAT-CA3",
+     "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
+     "VAT-IMPORT",
+     "VAT-OSS",
+     "VAT-FRANCHISE",
+     "VAT-REGULARISATION"
+    ],
+    "partial": [
+     "VAT-REFUND-3519",
+     "VAT-3310-A",
+     "VAT-INVOICES"
+    ],
+    "missing": [
+     "VAT-DES"
+    ],
     "out-of-scope": []
    }
   },
@@ -2974,20 +3079,31 @@
      "IS-CRL",
      "IS-2039",
      "IS-SUMPTUARY",
-     "IS-243-BIS"
+     "IS-243-BIS",
+     "VAT-CA3",
+     "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
+     "VAT-IMPORT",
+     "VAT-OSS",
+     "VAT-FRANCHISE",
+     "VAT-REGULARISATION"
     ],
     "partial": [
      "IS-2065",
      "IS-2573",
      "IS-CREDITS",
      "IS-ASSETS-TAX",
-     "IS-GROUP"
+     "IS-GROUP",
+     "VAT-REFUND-3519",
+     "VAT-3310-A",
+     "VAT-INVOICES"
     ],
     "missing": [
      "IS-2067",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
-     "IS-2257"
+     "IS-2257",
+     "VAT-DES"
     ],
     "out-of-scope": []
    }
@@ -3255,9 +3371,23 @@
     }
    },
    "obligations": {
-    "supported": [],
-    "partial": [],
-    "missing": [],
+    "supported": [
+     "VAT-CA3",
+     "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
+     "VAT-IMPORT",
+     "VAT-OSS",
+     "VAT-FRANCHISE",
+     "VAT-REGULARISATION"
+    ],
+    "partial": [
+     "VAT-REFUND-3519",
+     "VAT-3310-A",
+     "VAT-INVOICES"
+    ],
+    "missing": [
+     "VAT-DES"
+    ],
     "out-of-scope": []
    }
   },
@@ -3524,9 +3654,23 @@
     }
    },
    "obligations": {
-    "supported": [],
-    "partial": [],
-    "missing": [],
+    "supported": [
+     "VAT-CA3",
+     "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
+     "VAT-IMPORT",
+     "VAT-OSS",
+     "VAT-FRANCHISE",
+     "VAT-REGULARISATION"
+    ],
+    "partial": [
+     "VAT-REFUND-3519",
+     "VAT-3310-A",
+     "VAT-INVOICES"
+    ],
+    "missing": [
+     "VAT-DES"
+    ],
     "out-of-scope": []
    }
   },
@@ -3816,20 +3960,31 @@
      "IS-CRL",
      "IS-2039",
      "IS-SUMPTUARY",
-     "IS-243-BIS"
+     "IS-243-BIS",
+     "VAT-CA3",
+     "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
+     "VAT-IMPORT",
+     "VAT-OSS",
+     "VAT-FRANCHISE",
+     "VAT-REGULARISATION"
     ],
     "partial": [
      "IS-2065",
      "IS-2573",
      "IS-CREDITS",
      "IS-ASSETS-TAX",
-     "IS-GROUP"
+     "IS-GROUP",
+     "VAT-REFUND-3519",
+     "VAT-3310-A",
+     "VAT-INVOICES"
     ],
     "missing": [
      "IS-2067",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
-     "IS-2257"
+     "IS-2257",
+     "VAT-DES"
     ],
     "out-of-scope": []
    }
@@ -4096,9 +4251,23 @@
     }
    },
    "obligations": {
-    "supported": [],
-    "partial": [],
-    "missing": [],
+    "supported": [
+     "VAT-CA3",
+     "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
+     "VAT-IMPORT",
+     "VAT-OSS",
+     "VAT-FRANCHISE",
+     "VAT-REGULARISATION"
+    ],
+    "partial": [
+     "VAT-REFUND-3519",
+     "VAT-3310-A",
+     "VAT-INVOICES"
+    ],
+    "missing": [
+     "VAT-DES"
+    ],
     "out-of-scope": []
    }
   }
