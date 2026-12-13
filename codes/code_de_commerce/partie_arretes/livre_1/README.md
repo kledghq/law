@@ -2,11 +2,11 @@
 
 [Code de commerce](../../README.md) › [Partie Arrêtés](../README.md)
 
-124 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+124 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [TITRE II : Des commerçants.](titre_2/README.md): 108 articles
+- [TITRE II : Des commerçants.](titre_2/README.md): 108 articles, 1 in Catala
 - [TITRE III : Des courtiers, des commissionnaires, des transporteurs et des agents commerciaux.](titre_3/README.md): 7 articles
 - [ANNEXE 1-1 (ANNEXE AUX ARTICLES A. 123-45, A. 123-47, A. 123-50, A. 134-2)](annexe_1_1_annexe_aux_articles/README.md): 4 articles
 - [ANNEXE 1-2 (ANNEXE AUX ARTICLES A. 123-63 ET A. 134-2)](annexe_1_2_annexe_aux_articles/README.md): 1 article

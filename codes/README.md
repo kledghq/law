@@ -4,12 +4,14 @@ Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py 
 
 - [Arrêté du 11 décembre 2018 portant fixation du plafond de la sécurité sociale pour 2019](textes_non_codifies/arretes/arrete_2018_12_11_814803/README.md): 2 articles, 1 in Catala
 - [Arrêté du 15 décembre 2021 portant fixation du plafond de la sécurité sociale pour 2022](textes_non_codifies/arretes/arrete_2021_12_15_514684/README.md): 2 articles, 1 in Catala
+- [Arrêté du 15 octobre 2014 relatif à l'allégement des obligations de publicité des comptes annuels des micro-entreprises](textes_non_codifies/arretes/arrete_2014_10_15_596999/README.md): 8 articles
 - [Arrêté du 17 décembre 2015 portant fixation du plafond de la sécurité sociale pour 2016](textes_non_codifies/arretes/arrete_2015_12_17_680291/README.md): 2 articles, 1 in Catala
 - [Arrêté du 18 novembre 2026 portant fixation du plafond de la sécurité sociale pour l'année 2027](textes_non_codifies/arretes/arrete_2026_11_18_159295/README.md): 2 articles, 1 in Catala
 - [Arrêté du 19 avril 2022 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2022_04_19_602317/README.md): 4 articles, 1 in Catala
 - [Arrêté du 19 décembre 2023 portant fixation du plafond de la sécurité sociale pour 2024](textes_non_codifies/arretes/arrete_2023_12_19_708693/README.md): 2 articles, 1 in Catala
 - [Arrêté du 19 décembre 2024 portant fixation du plafond de la sécurité sociale pour 2025](textes_non_codifies/arretes/arrete_2024_12_19_854392/README.md): 2 articles, 1 in Catala
 - [Arrêté du 20 décembre 2002 relatif aux frais professionnels déductibles pour le calcul des cotisations de sécurité sociale](textes_non_codifies/arretes/arrete_2002_12_20_782916/README.md): 0 article
+- [Arrêté du 20 novembre 2019 relatif à la publicité des comptes annuels des moyennes entreprises](textes_non_codifies/arretes/arrete_2019_11_20_407382/README.md): 4 articles
 - [Arrêté du 22 décembre 2020 portant fixation du plafond de la sécurité sociale pour 2021](textes_non_codifies/arretes/arrete_2020_12_22_748904/README.md): 2 articles, 1 in Catala
 - [Arrêté du 22 décembre 2025 portant fixation du plafond de la sécurité sociale pour 2026](textes_non_codifies/arretes/arrete_2025_12_22_143451/README.md): 2 articles, 1 in Catala
 - [Arrêté du 22 mai 2026 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2026_05_22_126589/README.md): 3 articles, 1 in Catala
@@ -21,12 +23,13 @@ Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py 
 - [Arrêté du 29 juillet 2022 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2022_07_29_113517/README.md): 4 articles, 1 in Catala
 - [Arrêté du 2 décembre 2019 portant fixation du plafond de la sécurité sociale pour 2020](textes_non_codifies/arretes/arrete_2019_12_02_440180/README.md): 2 articles, 1 in Catala
 - [Arrêté du 30 décembre 2025 relatif à la tarification des risques d'accidents du travail et de maladies professionnelles pour l'année 2026](textes_non_codifies/arretes/arrete_2025_12_30_228984/README.md): 8 articles
+- [Arrêté du 30 mai 2016 relatif à l'allégement des obligations de publicité des comptes annuels des petites entreprises](textes_non_codifies/arretes/arrete_2016_05_30_673023/README.md): 6 articles
 - [Arrêté du 5 décembre 2016 portant fixation du plafond de la sécurité sociale pour 2017](textes_non_codifies/arretes/arrete_2016_12_05_578230/README.md): 2 articles, 1 in Catala
 - [Arrêté du 5 décembre 2017 portant fixation du plafond de la sécurité sociale pour 2018](textes_non_codifies/arretes/arrete_2017_12_05_171732/README.md): 2 articles, 1 in Catala
 - [Arrêté du 7 novembre 2013 portant fixation du plafond de la sécurité sociale pour 2014](textes_non_codifies/arretes/arrete_2013_11_07_214098/README.md): 2 articles, 1 in Catala
 - [Arrêté du 9 décembre 2022 portant fixation du plafond de la sécurité sociale pour 2023](textes_non_codifies/arretes/arrete_2022_12_09_745084/README.md): 2 articles, 1 in Catala
 - [Code civil](code_civil/README.md): 2900 articles, 2 in Catala
-- [Code de commerce](code_de_commerce/README.md): 7267 articles, 46 in Catala
+- [Code de commerce](code_de_commerce/README.md): 7267 articles, 55 in Catala
 - [Code de déontologie des architectes](code_de_deontologie_des_architectes/README.md): 48 articles
 - [Code de justice administrative](code_de_justice_administrative/README.md): 1280 articles
 - [Code de justice militaire (nouveau)](code_de_justice_militaire_nouveau/README.md): 735 articles
@@ -61,7 +64,7 @@ Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py 
 - [Code des communes](code_des_communes/README.md): 178 articles
 - [Code des communes de la Nouvelle-Calédonie](code_des_communes_de_la_nouvelle_caledonie/README.md): 819 articles
 - [Code des douanes](code_des_douanes/README.md): 1428 articles
-- [Code des impositions sur les biens et services](code_des_impositions_sur_les_biens_et_services/README.md): 2859 articles, 69 in Catala
+- [Code des impositions sur les biens et services](code_des_impositions_sur_les_biens_et_services/README.md): 2859 articles, 88 in Catala
 - [Code des instruments monétaires et des médailles](code_des_instruments_monetaires_et_des_medailles/README.md): 6 articles
 - [Code des juridictions financières](code_des_juridictions_financieres/README.md): 1310 articles
 - [Code des pensions civiles et militaires de retraite](code_des_pensions_civiles_et_militaires_de_retraite/README.md): 264 articles
@@ -88,7 +91,7 @@ Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py 
 - [Code général de la fonction publique](code_general_de_la_fonction_publique/README.md): 4248 articles
 - [Code général de la propriété des personnes publiques](code_general_de_la_propriete_des_personnes_publiques/README.md): 1131 articles
 - [Code général des collectivités territoriales](code_general_des_collectivites_territoriales/README.md): 6654 articles, 2 in Catala
-- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 89 in Catala
+- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 94 in Catala
 - [Code général des impôts, annexe I](code_general_des_impots_annexe_1/README.md): 71 articles
 - [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles, 11 in Catala
 - [Code général des impôts, annexe III](code_general_des_impots_annexe_3/README.md): 1108 articles, 4 in Catala
@@ -96,7 +99,7 @@ Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py 
 - [Code minier](code_minier/README.md): 167 articles
 - [Code minier (nouveau)](code_minier_nouveau/README.md): 572 articles
 - [Code monétaire et financier](code_monetaire_et_financier/README.md): 5333 articles
-- [Code pénal](code_penal/README.md): 1302 articles
+- [Code pénal](code_penal/README.md): 1302 articles, 1 in Catala
 - [Code pénitentiaire](code_penitentiaire/README.md): 1877 articles
 - [Code rural (ancien)](code_rural_ancien/README.md): 69 articles
 - [Code rural et de la pêche maritime](code_rural_et_de_la_peche_maritime/README.md): 9862 articles

@@ -2,12 +2,12 @@
 
 [Code de commerce](../../README.md) › [Partie réglementaire](../README.md)
 
-242 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+242 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [TITRE III : De la concentration économique.](titre_3/README.md): 9 articles
-- [TITRE IV : De la transparence, des pratiques restrictives de concurrence et d'autres pratiques prohibées.](titre_4/README.md): 30 articles
+- [TITRE IV : De la transparence, des pratiques restrictives de concurrence et d'autres pratiques prohibées.](titre_4/README.md): 30 articles, 1 in Catala
 - [TITRE V : Des pouvoirs d'enquête.](titre_5/README.md): 13 articles
 - [TITRE VI : Du Conseil de la concurrence.](titre_6/README.md): 90 articles
 - [TITRE Ier : Dispositions générales.](titre_1/README.md): 1 article

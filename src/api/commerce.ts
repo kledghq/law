@@ -3,6 +3,8 @@
 import { art, day, type Dated, type LawSource } from './common.js'
 import * as Payment from '../generated/Ccom_l441_10.js'
 import * as Sirene from '../generated/Ccom_r123_221.js'
+import * as L44114 from '../generated/Ccom_l441_14.js'
+import * as D4416 from '../generated/Ccom_d441_6.js'
 
 // Payment terms between professionals (Code de commerce art. L441-10, I)
 
@@ -140,5 +142,69 @@ export function sireneNumberForm(input: { asOf: string; siren: string; siret?: s
     sources: SIRENE_SOURCES[texte.tag],
     sirenConforming: r.sirenConforme,
     siretConforming: input.siret === undefined ? null : complement !== null && r.siretConforme,
+  }
+}
+
+// Payment delays in the management report (C. com. L441-14, D441-6)
+
+export interface PaymentDelaysReport {
+  /** L441-14: the management report gives the payment delays of suppliers and customers. */
+  required: boolean
+  /** L441-14: the statutory auditor attests their sincerity, when the accounts are certified. */
+  auditorAttestation: boolean
+  /** D441-6: invoices due and unpaid at closing (I), or invoices paid late during the exercice (II, by choice). */
+  presentation: 'none' | 'unpaid-at-closing' | 'late-during-exercice'
+  /** Bands of delay in the tables of the model fixed by arrêté. */
+  delayBands: boolean
+  /** I: share of the purchases (suppliers) or turnover (customers) of the exercice. */
+  shareOfPurchasesOrTurnover: boolean
+  /** II: share of the invoices received or issued in the year. */
+  shareOfInvoicesOfTheYear: boolean
+  /** Amounts said excluding or including tax. */
+  statesTaxBasis: boolean
+  /** Reference of the delays: contractual (when specific) or legal. */
+  delaysReference: 'contractual' | 'legal'
+}
+
+const L441_14 = art('Code de commerce, art. L441-14', 'LEGIARTI000038411648')
+const D441_6 = art('Code de commerce, art. D441-6', 'LEGIARTI000043197446')
+
+/**
+ * Payment delays of suppliers and customers in the management report of a
+ * company whose accounts are certified by a statutory auditor (C. com.
+ * L441-14 from 2019-04-26; D441-6 from 2021-02-27). `asOf`: the closing day.
+ * The tables follow the model of the arrêté of 20 March 2017 (not held).
+ */
+export function paymentDelaysReport(input: { asOf: string; certifiedAccounts: boolean; derogatoryPresentation?: boolean; specificContractualDelays?: boolean }): Dated<PaymentDelaysReport> {
+  const asOf = day(input.asOf)
+  const info = L44114.informations({ dateAppreciationIn: asOf, comptesCertifiesIn: input.certifiedAccounts })
+  if (!info.applicable) return { applicable: false, asOf: input.asOf }
+  const r = D4416.rapport({
+    dateAppreciationIn: asOf,
+    comptesCertifiesIn: input.certifiedAccounts,
+    choixDerogationIn: input.derogatoryPresentation ?? false,
+    delaisContractuelsSpecifiquesIn: input.specificContractualDelays ?? false,
+  })
+  if (!r.applicable) {
+    return {
+      applicable: true, asOf: input.asOf, version: 'Ccoml44114_2019_04_26', sources: [L441_14],
+      required: info.informationsRequises, auditorAttestation: info.attestationDuCommissaire,
+      presentation: 'none', delayBands: false, shareOfPurchasesOrTurnover: false, shareOfInvoicesOfTheYear: false, statesTaxBasis: false, delaysReference: 'legal',
+    }
+  }
+  const tag = r.presentation.tag
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: 'Ccomd4416_2021_02_27',
+    sources: [L441_14, D441_6],
+    required: info.informationsRequises,
+    auditorAttestation: info.attestationDuCommissaire,
+    presentation: tag === 'AucuneInformation' ? 'none' : tag === 'FacturesEchuesNonRegleesALaCloture' ? 'unpaid-at-closing' : 'late-during-exercice',
+    delayBands: r.tranchesDeRetard,
+    shareOfPurchasesOrTurnover: r.rapportAuxAchatsEtAuChiffreDAffaires,
+    shareOfInvoicesOfTheYear: r.rapportAuxFacturesDeLAnnee,
+    statesTaxBasis: r.mentionHtOuTtc,
+    delaysReference: r.referenceDesRetards.tag === 'DelaisContractuels' ? 'contractual' : 'legal',
   }
 }

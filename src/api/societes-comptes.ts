@@ -38,6 +38,12 @@ import * as L2336 from '../generated/Ccom_l233_6.js'
 import * as L23316 from '../generated/Ccom_l233_16.js'
 import * as L44111 from '../generated/Ccom_l441_11.js'
 import * as L102B from '../generated/Lpf_l102_b.js'
+import * as L22537 from '../generated/Ccom_l225_37.js'
+import * as R22336 from '../generated/Ccom_r223_36.js'
+import * as R225166 from '../generated/Ccom_r225_166.js'
+import * as R2473 from '../generated/Ccom_r247_3.js'
+import * as L12351 from '../generated/Ccom_l123_5_1.js'
+import * as A123611 from '../generated/Ccom_a123_61_1.js'
 
 type Versions<T extends { tag: string }> = Record<Exclude<T['tag'], 'AucunTexte'>, LawSource[]>
 
@@ -1069,5 +1075,133 @@ export function taxRecordsRetention(input: { asOf: string }): Dated<TaxRecordsRe
     keepUntil: iso(r.finDeConservation),
     electronicFormUntil: iso(r.finDeFormeInformatique),
     registersKeepUntil: iso(r.finDeConservationDesRegistres),
+  }
+}
+
+// Corporate governance report (C. com. L225-37)
+
+const L225_37_SOURCES: Versions<L22537.Texte> = {
+  Ccoml22537_2017_07_14: [art('Code de commerce, art. L225-37 (version 2017-2019)', 'LEGIARTI000035181666')],
+  Ccoml22537_2019_07_21: [art('Code de commerce, art. L225-37 (version 2019-2024)', 'LEGIARTI000038799425')],
+  Ccoml22537_2024_09_14: [art('Code de commerce, art. L225-37', 'LEGIARTI000049720518')],
+}
+
+/**
+ * Whether the board of a société anonyme with a conseil d'administration
+ * presents a report on corporate governance, which may be a section of the
+ * management report (C. com. L225-37, last paragraph, from 2017-07-14).
+ * `asOf`: the day of the meeting that approves the accounts.
+ */
+export function corporateGovernanceReport(input: { asOf: string; boardOfDirectors: boolean }): Dated<{ required: boolean; mayBeSectionOfManagementReport: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = L22537.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = L22537.rapportGouvernement({ dateAppreciationIn: asOf, conseilDAdministrationIn: input.boardOfDirectors })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: L225_37_SOURCES[texte.tag], required: r.rapportRequis, mayBeSectionOfManagementReport: r.sectionDuRapportDeGestionPossible }
+}
+
+// Publicity of the decision on equity below half the capital (C. com. R223-36, R225-166)
+
+/**
+ * Publicity of the decision taken when equity falls below half the capital
+ * (C. com. L223-42 for a SARL, L225-248 for an SA and an SAS): published in
+ * a journal of legal notices, filed at the greffe and registered at the RCS
+ * (R223-36, R225-166, versions from 2020-02-12). These texts set no delay.
+ */
+export function equityBelowHalfPublicity(input: { asOf: string; form: 'SARL' | 'SA' | 'SAS'; equityBelowHalfCapital: boolean }): Dated<{ legalNotice: boolean; filingAtGreffe: boolean; rcsRegistration: boolean }> {
+  const asOf = day(input.asOf)
+  const sarl = input.form === 'SARL'
+  const r = sarl
+    ? R22336.publicite({ dateAppreciationIn: asOf, capitauxPropresInferieursALaMoitieIn: input.equityBelowHalfCapital })
+    : R225166.publicite({ dateAppreciationIn: asOf, capitauxPropresInferieursALaMoitieIn: input.equityBelowHalfCapital })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: sarl ? 'Ccomr22336_2020_02_12' : 'Ccomr225166_2020_02_12',
+    sources: [sarl ? art('Code de commerce, art. R223-36', 'LEGIARTI000041564073') : art('Code de commerce, art. R225-166', 'LEGIARTI000041564042')],
+    legalNotice: r.annonceLegale,
+    filingAtGreffe: r.depotAuGreffe,
+    rcsRegistration: r.inscriptionAuRcs,
+  }
+}
+
+// Failure to file the accounts (C. com. R247-3, L123-5-1; C. pén. 131-13)
+
+/**
+ * Failure to file the documents of C. com. L232-21 to L232-23: a
+ * contravention of the fifth class (R247-3, from 2007-03-27), fine of
+ * 1 500 € at most, 3 000 € in recidivism (C. pén. 131-13, 5°, for a natural
+ * person); and the president of the tribunal, in référé, may order the
+ * manager to file under a penalty, or appoint an agent (L123-5-1, from
+ * 2001-05-16).
+ */
+export function accountsFilingSanction(input: { asOf: string; filingMissing: boolean; recidivism?: boolean }): Dated<{ fifthClassContravention: boolean; maximumFineCents: number; injunctionPossible: boolean }> {
+  const asOf = day(input.asOf)
+  const r = R2473.defautDeDepot({ dateAppreciationIn: asOf, depotManquantIn: input.filingMissing, recidiveIn: input.recidivism ?? false })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  const inj = L12351.injonction({ dateAppreciationIn: asOf, depotManquantIn: input.filingMissing })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: 'Ccomr2473_2007_03_27',
+    sources: [art('Code de commerce, art. R247-3', 'LEGIARTI000006265627'), art('Code pénal, art. 131-13', 'LEGIARTI000006417259'), art('Code de commerce, art. L123-5-1', 'LEGIARTI000006219291')],
+    fifthClassContravention: r.contraventionDeCinquiemeClasse,
+    maximumFineCents: cents(r.amendeMaximale),
+    injunctionPossible: inj.injonctionSousAstreintePossible,
+  }
+}
+
+// Declaration of confidentiality or simplified publication (C. com. R123-111-1, A123-61-1 and its annexes)
+
+const A123_61_1_SOURCES: Versions<A123611.Texte> = {
+  Ccoma123611_2014_10_18: [art('Code de commerce, art. A123-61-1 (version 2014-2016)', 'LEGIARTI000029601594'), art('Code de commerce, annexe 1-5', 'LEGIARTI000029601673')],
+  Ccoma123611_2016_06_11: [art('Code de commerce, art. A123-61-1 (version 2016-2019)', 'LEGIARTI000032674707'), art('Code de commerce, annexe 1-5', 'LEGIARTI000032674713'), art('Code de commerce, annexe 1-5-1', 'LEGIARTI000032674168')],
+  Ccoma123611_2019_11_23: [art('Code de commerce, art. A123-61-1', 'LEGIARTI000039411680'), art('Code de commerce, annexe 1-5', 'LEGIARTI000032674713'), art('Code de commerce, annexe 1-5-1', 'LEGIARTI000032674168'), art('Code de commerce, annexe 1-5-2', 'LEGIARTI000039411280')],
+}
+
+export interface ConfidentialityDeclaration {
+  /** Model of the declaration, as the annexes of book I (arrêtés) number it; null when none applies. */
+  model: 'annexe-1-5' | 'annexe-1-5-1' | 'annexe-1-5-2' | null
+  /** Object: the annual accounts are not made public (micro). */
+  accountsNotPublic: boolean
+  /** Object: the income statement is not made public (small). */
+  incomeStatementNotPublic: boolean
+  /** Object: balance sheet and notes published in a simplified presentation (medium). */
+  simplifiedBalanceSheetAndNotes: boolean
+  /** The legal representative attests the company is not one of C. com. L123-16-2. */
+  attestsOutsideL123_16_2: boolean
+  /** ... that it does not belong to a group of C. com. L233-16 (small, medium). */
+  attestsOutsideGroup: boolean
+  /** ... that its activity is not the management of shareholdings and securities (micro). */
+  attestsNotHoldingActivity: boolean
+}
+
+/**
+ * Model of the declaration filed with the accounts by a company that uses
+ * C. com. L232-25 (R123-111-1), and what the legal representative attests
+ * in it (A123-61-1 and annexes 1-5, 1-5-1, 1-5-2, from 2014-10-18). The
+ * declarant's details (name, RCS number, representative, closing day) are
+ * to fill in.
+ */
+export function accountsConfidentialityDeclaration(input: { asOf: string; category: 'micro' | 'small' | 'medium' }): Dated<ConfidentialityDeclaration> {
+  const asOf = day(input.asOf)
+  const { texte } = A123611.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const categorie = { tag: input.category === 'micro' ? 'MicroEntreprise' : input.category === 'small' ? 'PetiteEntreprise' : 'MoyenneEntreprise', value: R.UNIT } as A123611.CategorieDEntreprise
+  const r = A123611.modeleDeDeclaration({ dateAppreciationIn: asOf, categorieIn: categorie })
+  const model = r.modele.tag === 'Annexe1_5' ? 'annexe-1-5' : r.modele.tag === 'Annexe1_5_1' ? 'annexe-1-5-1' : r.modele.tag === 'Annexe1_5_2' ? 'annexe-1-5-2' : null
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: A123_61_1_SOURCES[texte.tag],
+    model,
+    accountsNotPublic: r.comptesAnnuelsNonPublies,
+    incomeStatementNotPublic: r.compteDeResultatNonPublie,
+    simplifiedBalanceSheetAndNotes: r.bilanEtAnnexeSimplifies,
+    attestsOutsideL123_16_2: r.attesteHorsArticleL123_16_2,
+    attestsOutsideGroup: r.attesteHorsGroupeL233_16,
+    attestsNotHoldingActivity: r.attesteActiviteAutreQueGestionDeTitres,
   }
 }

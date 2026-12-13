@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../README.md) › [Première Partie : Impôts d'État](../../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../../README.md) › [Chapitre premier : Impôt sur le revenu](../../README.md) › [Section II : Revenus imposables](../README.md)
 
-334 articles, 13 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+334 articles, 14 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -11,7 +11,7 @@
 - [III : Rémunérations allouées aux gérants et associés de certaines sociétés](iii/README.md): 1 article, 1 in Catala
 - [IV : Bénéfices de l'exploitation agricole](iv/README.md): 35 articles
 - [V : Traitements, salaires, pensions et rentes viagères](v/README.md): 38 articles, 2 in Catala
-- [VI : Bénéfices des professions non commerciales](vi/README.md): 18 articles
+- [VI : Bénéfices des professions non commerciales](vi/README.md): 18 articles, 1 in Catala
 - [VII : Revenus des capitaux mobiliers](vii/README.md): 58 articles, 1 in Catala
 - [VII ter : Plus-values de cession à titre onéreux de biens ou de droits de toute nature](vii_ter/README.md): 28 articles
 - [VII quater : Taxe sur les métaux précieux, les bijoux, les objets d'art, de collection et d'antiquité](vii_quater/README.md): 5 articles
