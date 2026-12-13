@@ -6,6 +6,7 @@ import * as A8 from '../generated/Cgi_8.js'
 import * as A38 from '../generated/Cgi_38.js'
 import * as A39 from '../generated/Cgi_39.js'
 import * as A39A from '../generated/Cgi_39_a.js'
+import * as Ann2_23 from '../generated/Cgian2_23.js'
 import * as A39Duodecies from '../generated/Cgi_39_duodecies.js'
 import * as A42Septies from '../generated/Cgi_42_septies.js'
 import * as A145 from '../generated/Cgi_145.js'
@@ -480,6 +481,66 @@ export function decliningBalance(input: { asOf: string; usefulLifeYears: number;
       raisedCoefficient: loi.bienConcerne || tag === 'Cgi39a2008_12_04',
     }
   })
+}
+
+export interface DecliningAnnuityInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  costCents: number
+  /** Residual book value at the opening of the exercice. */
+  residualCents: number
+  /** Declining rate of CGI art. 39 A, 1 (`decliningBalance(...).decliningRate`). */
+  decliningRate: number
+  /** The exercice running on the day of acquisition or construction. */
+  firstExercice: boolean
+  acquiredOn: string
+  exerciceOpening: string
+  /** Years of use left from the opening of the exercice. */
+  yearsLeft: number
+  /** Take the straight-line annuity when the last paragraph allows it (default true). */
+  switchToStraightLine?: boolean
+}
+
+/**
+ * The declining-balance annuity of an exercice (CGI ann. II art. 23): in the
+ * first exercice, cost times the rate, reduced by the months from the first
+ * day of the month of acquisition to the closing over the months of the
+ * exercice (1°); afterwards, the rate applied to the residual book value
+ * (2°); and the option for the residual value over the years left when that
+ * quotient is higher (last paragraph). Months are counted whole, both ends
+ * included (a reading); the text does not reduce the later annuities of an
+ * exercice shorter or longer than twelve months. Not applicable before
+ * 2002-03-31.
+ */
+export function decliningAnnuity(input: DecliningAnnuityInput): Dated<{ periodMonths: number; exerciceMonths: number; decliningCents: number; straightLineCents: number; switchAllowed: boolean; annuityCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Ann2_23.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  if (!Number.isFinite(input.decliningRate) || input.decliningRate < 0) throw new RangeError(`decliningRate must be a non-negative number, got ${input.decliningRate}`)
+  if (!Number.isFinite(input.yearsLeft) || input.yearsLeft < 0) throw new RangeError(`yearsLeft must be a non-negative number, got ${input.yearsLeft}`)
+  const r = Ann2_23.annuiteDegressive({
+    dateAppreciationIn: asOf,
+    prixDeRevientIn: money(input.costCents, 'costCents'),
+    valeurResiduelleIn: money(input.residualCents, 'residualCents'),
+    tauxIn: R.Decimal.of(String(input.decliningRate)),
+    premierExerciceIn: input.firstExercice,
+    dateAcquisitionIn: day(input.acquiredOn),
+    ouvertureExerciceIn: day(input.exerciceOpening),
+    anneesRestantesIn: R.Decimal.of(String(input.yearsLeft)),
+    optionLineaireIn: input.switchToStraightLine ?? true,
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, annexe II, art. 23', 'LEGIARTI000006293690')],
+    periodMonths: Number(r.moisDeLaPeriode),
+    exerciceMonths: Number(r.moisDeLExercice),
+    decliningCents: cents(r.annuiteDegressive),
+    straightLineCents: cents(r.annuiteLineaire),
+    switchAllowed: r.passageAuLineairePossible,
+    annuityCents: cents(r.annuite),
+  }
 }
 
 // Plus-values et moins-values à court ou à long terme (CGI art. 39 duodecies)
