@@ -1,28 +1,73 @@
 > Module Cgi_287
 
+> Usage de Loi_2025_127_38
+
 ## Code général des impôts, article 287
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section VII : Obligations des redevables ; I : Obligations générales ; B : Déclarations de recettes_
 
-**Périodicité de la déclaration de TVA (CA3).** Code général des impôts, article 287, en deux rédactions vérifiées le 11
-décembre 2026 dans la base LEGI de la DILA :
+**Déclarations de TVA : périodicité de la CA3, déclaration et acomptes du
+régime simplifié.** Code général des impôts, article 287, dans ses rédactions
+en vigueur depuis le 1er janvier 2011, vérifiées le 13 décembre 2026 dans la
+base LEGI de la DILA. Trois champs :
 
-- du 1er janvier 2025 au 31 décembre 2026 (LEGIARTI000048826856) : dépôt
-  mensuel au régime réel normal, trimestriel lorsque la taxe exigible
-  annuellement est inférieure à 4 000 € ;
-- à compter du 1er janvier 2027 (LEGIARTI000051190827, loi n° 2025-127 du 14
-  février 2025, article 38) : dépôt trimestriel sous deux seuils de chiffre
-  d'affaires, mensuel au-delà ou sur option. Elle s'applique aux opérations
-  dont la TVA est exigible à compter de cette date.
+- PériodicitéCA3 : dépôt mensuel ou trimestriel de la déclaration du régime
+  réel normal. Jusqu'au 31 décembre 2026 (2, troisième alinéa), trimestriel
+  lorsque la taxe exigible annuellement est inférieure à 4 000 € ; à compter
+  du 1er janvier 2027 (loi n° 2025-127 du 14 février 2025, article 38),
+  trimestriel sous deux seuils de chiffre d'affaires, mensuel au-delà ou sur
+  option. Le régime simplifié n'est pas dans ce champ.
+- DéclarationRégimeSimplifié : la déclaration du redevable placé au régime
+  simplifié. Annuelle (3) ; mensuelle quand la taxe exigible de l'année
+  précédente dépasse 15 000 € (3 bis, depuis le 1er janvier 2015) ; mensuelle
+  dès qu'il réalise des acquisitions intracommunautaires, des importations ou
+  des sorties de régime suspensif, trimestrielle si la taxe exigible
+  annuellement est inférieure à 4 000 € (3 ter, du 1er janvier 2022 au 31
+  décembre 2026). Le régime simplifié est supprimé par la rédaction de 2027.
+- AcomptesRégimeSimplifié : les acomptes que détermine la déclaration
+  annuelle (3) : quatre acomptes trimestriels en avril, juillet, octobre (le
+  quart) et décembre (le cinquième) jusqu'au 31 décembre 2014 ; deux acomptes
+  semestriels en juillet (55 %) et décembre (40 %) ensuite ; aucun lorsque la
+  taxe due au titre de l'exercice précédent est inférieure à 1 000 €.
 
-La rédaction de 2026 ne vise ici que le régime réel normal (287, 2) : les
-redevables du régime simplifié déposent une déclaration annuelle (287, 3),
-hors de ce champ d'application. Avant le 1er janvier 2025, Kledg ne tient pas
+Entrée en vigueur de la rédaction de 2027. Elle s'applique aux opérations dont
+la taxe devient exigible à compter du 1er janvier 2027, sauf pour le
+redevable dont l'exercice ne coïncide pas avec l'année civile et qui applique
+le régime simplifié au 31 décembre 2026 : pour lui, aux opérations réalisées
+après l'achèvement de l'exercice qui comprend le 31 décembre 2026 (loi n°
+2025-127, article 38, VI, module Loi_2025_127_38). Les deux champs du régime
+simplifié prennent cette fin d'exercice en entrée (`fin_exercice_transitoire`)
+: avant le premier jour des nouvelles règles, ils lisent la rédaction en
+vigueur le 31 décembre 2026.
+
+Lectures retenues. La « taxe due au titre de l'exercice précédent avant
+déduction de la taxe sur la valeur ajoutée relative aux biens constituant des
+immobilisations » est une entrée : la déclaration annuelle la donne (ligne 57
+de la CA12 de 2026). Le montant d'un acompte est arrondi au centime ;
+l'arrondi à l'euro du formulaire n'est pas dans l'article. Un redevable du 3
+bis dépose des déclarations mensuelles et ne verse pas d'acomptes (« à
+l'exception de ceux mentionnés au 3 bis ») : le champ des acomptes ne le
+vérifie pas, le champ de la déclaration le dit. Quand le 3 bis et le 3 ter
+s'appliquent ensemble, le dépôt est mensuel : l'admission au dépôt
+trimestriel du 3 ter ne vise que les redevables du 3 ter. La modulation et
+la dispense sur déclaration du redevable (troisième à cinquième alinéas du 3),
+les acomptes des nouveaux redevables (80 %) et les mois des acomptes d'un
+exercice qui ne finit pas en décembre (annexe II, article 242 septies A) ne
+sont pas calculés. Les rédactions de 2017 à 2021 ne changent pas les 2, 3 et
+3 bis ; les rédactions mort-nées (LEGIARTI000028447693, 037993400, 041471140,
+042914621, 044873485) n'ont pas d'étiquette. Avant le 1er janvier 2011, pas
 de règle.
 
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Cgi287_2011_01_01
+  -- Cgi287_2015_01_01
+  -- Cgi287_2017_01_01
+  -- Cgi287_2020_01_01
+  -- Cgi287_2021_01_01
+  -- Cgi287_2021_07_01
+  -- Cgi287_2022_01_01
   -- Cgi287_2026
   -- Cgi287_2027
 
@@ -34,6 +79,19 @@ déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
 
+# La rédaction qui s'applique à un redevable du régime simplifié : celle en
+# vigueur le 31 décembre 2026 tant que la rédaction de 2027 ne s'applique pas
+# encore à lui (loi n° 2025-127, art. 38, VI).
+déclaration champ d'application TexteApplicableRégimeSimplifié:
+  entrée date_appréciation contenu date
+  # Fin de l'exercice qui comprend le 31 décembre 2026, pour un redevable
+  # dont l'exercice ne coïncide pas avec l'année civile et qui applique le
+  # régime simplifié au 31 décembre 2026 ; Absent sinon.
+  entrée fin_exercice_transitoire contenu optionnel de date
+  interne entrée_en_vigueur contenu Loi_2025_127_38.EntréeEnVigueur
+  résultat premier_jour_rédaction_2027 contenu date
+  résultat texte contenu Texte
+
 déclaration champ d'application PériodicitéCA3:
   # Premier jour de la période déclarée (mois ou trimestre).
   entrée date_appréciation contenu date
@@ -42,12 +100,15 @@ déclaration champ d'application PériodicitéCA3:
   entrée chiffre_affaires_année_précédente contenu argent
   # Le même, depuis le début de l'année jusqu'au mois considéré inclus.
   entrée chiffre_affaires_année_en_cours contenu argent
-  # Taxe exigible annuellement (287, 2 en 2026).
+  # Taxe exigible annuellement (287, 2 jusqu'en 2026).
   entrée taxe_exigible_annuelle contenu argent
   # Dépôt mensuel choisi alors que le dépôt trimestriel est permis : le
-  # redevable n'use pas de l'admission (2026) ou opte (287, 3 bis, 2027).
+  # redevable n'use pas de l'admission (jusqu'en 2026) ou opte (287, 3 bis,
+  # 2027).
   entrée option_mensuelle contenu booléen
   interne texte contenu Texte
+  # Une rédaction de 2011 à 2026 : le 2 tel qu'en 2011.
+  interne rédaction_2011_2026 contenu booléen
   résultat seuil_taxe_annuelle contenu optionnel de argent
   résultat seuil_année_précédente contenu optionnel de argent
   résultat seuil_année_en_cours contenu optionnel de argent
@@ -57,6 +118,61 @@ déclaration champ d'application PériodicitéCA3:
   # le trimestre en cours.
   résultat dépassement_en_cours_d_année contenu booléen
   résultat périodicité contenu Périodicité
+
+# Déclaration du redevable placé au régime simplifié (3, 3 bis, 3 ter).
+déclaration énumération DéclarationRS:
+  -- DépôtAnnuel
+  -- DépôtMensuel
+  -- DépôtTrimestriel
+  # La rédaction de 2027 ne connaît plus le régime simplifié.
+  -- RégimeSupprimé
+
+déclaration champ d'application DéclarationRégimeSimplifié:
+  # Premier jour de la période considérée.
+  entrée date_appréciation contenu date
+  entrée fin_exercice_transitoire contenu optionnel de date
+  # Chiffre d'affaires sous les limites de l'article 302 septies A (seuils
+  # du 1° et 2° de l'article L. 162-4 du code des impositions sur les biens
+  # et services depuis 2022) : 3 bis.
+  entrée chiffre_affaires_sous_seuils contenu booléen
+  # Taxe exigible au titre de l'année précédente (3 bis).
+  entrée taxe_exigible_année_précédente contenu argent
+  # Acquisitions intracommunautaires, importations ou sorties des régimes
+  # suspensifs du 2° du I de l'article 277 A (3 ter).
+  entrée acquisitions_ou_importations contenu booléen
+  # Taxe exigible annuellement (3 ter, second alinéa).
+  entrée taxe_exigible_annuelle contenu argent
+  interne texte contenu Texte
+  # Seuil du 3 bis : au-delà, dépôt mensuel. Absent avant 2015 et en 2027.
+  résultat seuil_dépôt_mensuel contenu optionnel de argent
+  # Seuil du 3 ter : en dessous, dépôt trimestriel. Absent hors 2022 à 2026.
+  résultat seuil_dépôt_trimestriel contenu optionnel de argent
+  résultat dépôt contenu DéclarationRS
+
+# Un acompte du 3 : son mois (1 à 12), sa part de la taxe de l'exercice
+# précédent et son montant.
+déclaration structure Acompte:
+  donnée mois_acompte contenu entier
+  donnée part_taxe contenu décimal
+  donnée montant_acompte contenu argent
+
+déclaration champ d'application AcomptesRégimeSimplifié:
+  # Jour de l'acompte, ou de la déclaration annuelle qui le détermine.
+  entrée date_appréciation contenu date
+  entrée fin_exercice_transitoire contenu optionnel de date
+  # Taxe due au titre de l'exercice précédent avant déduction de la taxe
+  # relative aux immobilisations.
+  entrée taxe_due_exercice_précédent contenu argent
+  interne texte contenu Texte
+  interne mois_acomptes contenu liste de entier
+  interne parts contenu liste de décimal
+  # La rédaction prévoit des acomptes (faux en 2027).
+  résultat acomptes_prévus contenu booléen
+  # En dessous, dispense d'acomptes : 1 000 € ; Absent en 2027.
+  résultat seuil_dispense contenu optionnel de argent
+  résultat dispense contenu booléen
+  # Vide en cas de dispense ou en 2027.
+  résultat acomptes contenu liste de Acompte
 ```
 
 ### Texte applicable
@@ -66,8 +182,43 @@ champ d'application TexteApplicable:
   étiquette avant_kledg
   définition texte égal à AucunTexte
 
-  étiquette cgi_287_2026
+  étiquette v2011
   exception avant_kledg
+  définition texte sous condition date_appréciation >= |2011-01-01|
+  conséquence égal à Cgi287_2011_01_01
+
+  étiquette v2015
+  exception v2011
+  définition texte sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à Cgi287_2015_01_01
+
+  étiquette v2017
+  exception v2015
+  définition texte sous condition date_appréciation >= |2017-01-01|
+  conséquence égal à Cgi287_2017_01_01
+
+  étiquette v2020
+  exception v2017
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Cgi287_2020_01_01
+
+  étiquette v2021
+  exception v2020
+  définition texte sous condition date_appréciation >= |2021-01-01|
+  conséquence égal à Cgi287_2021_01_01
+
+  étiquette v2021_07
+  exception v2021
+  définition texte sous condition date_appréciation >= |2021-07-01|
+  conséquence égal à Cgi287_2021_07_01
+
+  étiquette v2022
+  exception v2021_07
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi287_2022_01_01
+
+  étiquette cgi_287_2026
+  exception v2022
   définition texte sous condition date_appréciation >= |2025-01-01|
   conséquence égal à Cgi287_2026
 
@@ -75,17 +226,387 @@ champ d'application TexteApplicable:
   définition texte sous condition date_appréciation >= |2027-01-01|
   conséquence égal à Cgi287_2027
 
+champ d'application TexteApplicableRégimeSimplifié:
+  définition entrée_en_vigueur égal à
+    résultat de Loi_2025_127_38.EntréeEnVigueur avec {
+      -- date_appréciation: |2027-01-01|
+      -- exercice_décalé_au_régime_simplifié:
+        (selon fin_exercice_transitoire sous forme
+         -- Présent contenu f: vrai
+         -- Absent: faux)
+      -- fin_exercice_comprenant_31_décembre_2026:
+        (selon fin_exercice_transitoire sous forme
+         -- Présent contenu f: f
+         -- Absent: |2026-12-31|)
+    }
+  définition premier_jour_rédaction_2027 égal à
+    entrée_en_vigueur.premier_jour
+  # Après le 31 décembre 2026 et avant que la rédaction de 2027 s'applique au
+  # redevable : la rédaction en vigueur le 31 décembre 2026.
+  définition texte égal à
+    (résultat de TexteApplicable avec {
+      -- date_appréciation:
+        si date_appréciation >= |2027-01-01|
+          et date_appréciation < premier_jour_rédaction_2027
+        alors |2026-12-31| sinon date_appréciation
+    }).texte
+
 champ d'application PériodicitéCA3:
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
 
-  # Les deux rédactions : trimestriel lorsque les conditions sont remplies,
+  définition rédaction_2011_2026 égal à
+    non (texte sous forme AucunTexte) et non (texte sous forme Cgi287_2027)
+
+  # Toutes les rédactions : trimestriel lorsque les conditions sont remplies,
   # sauf choix du dépôt mensuel.
   définition périodicité égal à
     si conditions_trimestrielles_remplies et non option_mensuelle
     alors Trimestrielle
     sinon Mensuelle
+
+champ d'application DéclarationRégimeSimplifié:
+  définition texte égal à
+    (résultat de TexteApplicableRégimeSimplifié avec {
+      -- date_appréciation: date_appréciation
+      -- fin_exercice_transitoire: fin_exercice_transitoire
+    }).texte
+
+champ d'application AcomptesRégimeSimplifié:
+  définition texte égal à
+    (résultat de TexteApplicableRégimeSimplifié avec {
+      -- date_appréciation: date_appréciation
+      -- fin_exercice_transitoire: fin_exercice_transitoire
+    }).texte
+
+  définition acomptes égal à
+    si dispense ou non acomptes_prévus alors []
+    sinon
+      transforme chaque (m, pt) parmi (mois_acomptes, parts) en
+        Acompte {
+          -- mois_acompte: m
+          -- part_taxe: pt
+          -- montant_acompte: taxe_due_exercice_précédent * pt
+        }
+```
+
+### Version du 2011-01-01 au 2015-01-01 | LEGIARTI000023374020
+
+2. Les redevables soumis au régime réel normal d'imposition déposent
+mensuellement la déclaration visée au 1 indiquant, d'une part, le montant
+total des opérations réalisées, d'autre part, le détail des opérations
+taxables. La taxe exigible est acquittée tous les mois.
+
+Ces redevables peuvent, sur leur demande, être autorisés, dans des conditions
+qui sont fixées par arrêté du ministre de l'économie et des finances, à
+disposer d'un délai supplémentaire d'un mois.
+
+Lorsque la taxe exigible annuellement est inférieure à 4 000 €, ils sont admis
+à déposer leurs déclarations par trimestre civil.
+
+3. Les redevables placés sous le régime simplifié d'imposition prévu à
+l'article 302 septies A déposent au titre de chaque exercice une déclaration
+qui détermine la taxe due au titre de la période et le montant des acomptes
+trimestriels pour la période ultérieure.
+
+Des acomptes trimestriels sont versés en avril, juillet, octobre et décembre.
+Ils sont égaux au quart de la taxe due au titre de l'exercice précédent avant
+déduction de la taxe sur la valeur ajoutée relative aux biens constituant des
+immobilisations, à l'exception de l'acompte dû en décembre qui est égal au
+cinquième de cette taxe. Le complément d'impôt éventuellement exigible est
+versé lors du dépôt de la déclaration annuelle mentionnée au premier alinéa.
+
+Les redevables sont dispensés du versement d'acomptes lorsque la taxe due au
+titre de l'exercice précédent, avant déduction de la taxe sur la valeur
+ajoutée relative aux biens constituant des immobilisations, est inférieure à 1
+000 €. Dans ce cas, le montant total de l'impôt exigible est acquitté lors du
+dépôt de la déclaration annuelle mentionnée au premier alinéa.
+
+[...]
+
+(Le code du 2, troisième alinéa, ci-dessous vaut pour toutes les rédactions
+jusqu'au 31 décembre 2026, qui le reprennent mot pour mot.)
+
+```catala
+champ d'application PériodicitéCA3:
+  étiquette cgi_287_2026_taxe
+  définition seuil_taxe_annuelle
+  sous condition rédaction_2011_2026
+  conséquence égal à Présent contenu 4 000 €
+
+  étiquette cgi_287_2026_seuil_précédente
+  définition seuil_année_précédente
+  sous condition rédaction_2011_2026
+  conséquence égal à Absent
+
+  étiquette cgi_287_2026_seuil_en_cours
+  définition seuil_année_en_cours
+  sous condition rédaction_2011_2026
+  conséquence égal à Absent
+
+  # « Lorsque la taxe exigible annuellement est inférieure à 4 000 € »
+  étiquette cgi_287_2026_conditions
+  définition conditions_trimestrielles_remplies
+  sous condition rédaction_2011_2026
+  conséquence égal à taxe_exigible_annuelle < 4 000 €
+
+  # Pas de seuil en cours d'année dans ces rédactions.
+  étiquette cgi_287_2026_dépassement
+  définition dépassement_en_cours_d_année
+  sous condition rédaction_2011_2026
+  conséquence égal à faux
+
+# 3 : déclaration annuelle, pas de 3 bis ni de 3 ter.
+champ d'application DéclarationRégimeSimplifié:
+  étiquette rs_seuil_mensuel
+  définition seuil_dépôt_mensuel
+  sous condition texte sous forme Cgi287_2011_01_01
+  conséquence égal à Absent
+
+  étiquette rs_seuil_trimestriel
+  définition seuil_dépôt_trimestriel
+  sous condition texte sous forme Cgi287_2011_01_01
+  conséquence égal à Absent
+
+  étiquette rs_dépôt
+  définition dépôt
+  sous condition texte sous forme Cgi287_2011_01_01
+  conséquence égal à DépôtAnnuel
+
+# « Des acomptes trimestriels sont versés en avril, juillet, octobre et
+# décembre. Ils sont égaux au quart [...], à l'exception de l'acompte dû en
+# décembre qui est égal au cinquième »
+champ d'application AcomptesRégimeSimplifié:
+  étiquette rs_prévus
+  définition acomptes_prévus
+  sous condition texte sous forme Cgi287_2011_01_01
+  conséquence égal à vrai
+
+  étiquette rs_mois
+  définition mois_acomptes
+  sous condition texte sous forme Cgi287_2011_01_01
+  conséquence égal à [4; 7; 10; 12]
+
+  étiquette rs_parts
+  définition parts
+  sous condition texte sous forme Cgi287_2011_01_01
+  conséquence égal à [25%; 25%; 25%; 20%]
+
+  # « dispensés du versement d'acomptes lorsque la taxe due au titre de
+  # l'exercice précédent [...] est inférieure à 1 000 € »
+  étiquette rs_seuil_dispense
+  définition seuil_dispense
+  sous condition texte sous forme Cgi287_2011_01_01
+  conséquence égal à Présent contenu 1 000 €
+
+  étiquette rs_dispense
+  définition dispense
+  sous condition texte sous forme Cgi287_2011_01_01
+  conséquence égal à taxe_due_exercice_précédent < 1 000 €
+```
+
+### Version du 2015-01-01 au 2017-01-01 | LEGIARTI000030061485
+
+3. Les redevables placés sous le régime simplifié d'imposition prévu à
+l'article 302 septies A , à l'exception de ceux mentionnés au 3 bis, déposent
+au titre de chaque exercice une déclaration qui détermine la taxe due au titre
+de la période et le montant des acomptes semestriels pour la période
+ultérieure.
+
+Des acomptes semestriels sont versés en juillet et en décembre. Ils sont
+égaux, respectivement, à 55 % et 40 % de la taxe due au titre de l'exercice
+précédent avant déduction de la taxe sur la valeur ajoutée relative aux biens
+constituant des immobilisations. Le complément d'impôt éventuellement exigible
+est versé lors du dépôt de la déclaration annuelle mentionnée au premier
+alinéa.
+
+Les redevables sont dispensés du versement d'acomptes lorsque la taxe due au
+titre de l'exercice précédent, avant déduction de la taxe sur la valeur
+ajoutée relative aux biens constituant des immobilisations, est inférieure à 1
+000 €. Dans ce cas, le montant total de l'impôt exigible est acquitté lors du
+dépôt de la déclaration annuelle mentionnée au premier alinéa.
+
+3 bis. Les redevables dont le chiffre d'affaires est inférieur aux limites
+fixées à l'article 302 septies A et dont le montant de la taxe exigible au
+titre de l'année précédente est supérieur à 15 000 € déposent mensuellement la
+déclaration mentionnée au 1 du présent article.
+
+[...]
+
+(Le code ci-dessous vaut pour les rédactions de 2015 à 2026 : le deuxième
+alinéa du 3 et le seuil du 3 bis n'y changent plus. Le 3 ter, ajouté le 1er
+janvier 2022, est sous la rédaction de 2022.)
+
+```catala
+champ d'application DéclarationRégimeSimplifié:
+  # 3 bis : « supérieur à 15 000 € » de taxe exigible l'année précédente.
+  exception rs_seuil_mensuel
+  définition seuil_dépôt_mensuel
+  sous condition
+    texte sous forme Cgi287_2015_01_01 ou
+    texte sous forme Cgi287_2017_01_01 ou
+    texte sous forme Cgi287_2020_01_01 ou
+    texte sous forme Cgi287_2021_01_01 ou
+    texte sous forme Cgi287_2021_07_01 ou
+    texte sous forme Cgi287_2022_01_01 ou
+    texte sous forme Cgi287_2026
+  conséquence égal à Présent contenu 15 000 €
+
+  exception rs_dépôt
+  définition dépôt
+  sous condition
+    texte sous forme Cgi287_2015_01_01 ou
+    texte sous forme Cgi287_2017_01_01 ou
+    texte sous forme Cgi287_2020_01_01 ou
+    texte sous forme Cgi287_2021_01_01 ou
+    texte sous forme Cgi287_2021_07_01
+  conséquence égal à
+    si chiffre_affaires_sous_seuils
+      et taxe_exigible_année_précédente > 15 000 €
+    alors DépôtMensuel
+    sinon DépôtAnnuel
+
+# « Des acomptes semestriels sont versés en juillet et en décembre. Ils sont
+# égaux, respectivement, à 55 % et 40 % »
+champ d'application AcomptesRégimeSimplifié:
+  exception rs_prévus
+  définition acomptes_prévus
+  sous condition
+    texte sous forme Cgi287_2015_01_01 ou
+    texte sous forme Cgi287_2017_01_01 ou
+    texte sous forme Cgi287_2020_01_01 ou
+    texte sous forme Cgi287_2021_01_01 ou
+    texte sous forme Cgi287_2021_07_01 ou
+    texte sous forme Cgi287_2022_01_01 ou
+    texte sous forme Cgi287_2026
+  conséquence égal à vrai
+
+  exception rs_mois
+  définition mois_acomptes
+  sous condition
+    texte sous forme Cgi287_2015_01_01 ou
+    texte sous forme Cgi287_2017_01_01 ou
+    texte sous forme Cgi287_2020_01_01 ou
+    texte sous forme Cgi287_2021_01_01 ou
+    texte sous forme Cgi287_2021_07_01 ou
+    texte sous forme Cgi287_2022_01_01 ou
+    texte sous forme Cgi287_2026
+  conséquence égal à [7; 12]
+
+  exception rs_parts
+  définition parts
+  sous condition
+    texte sous forme Cgi287_2015_01_01 ou
+    texte sous forme Cgi287_2017_01_01 ou
+    texte sous forme Cgi287_2020_01_01 ou
+    texte sous forme Cgi287_2021_01_01 ou
+    texte sous forme Cgi287_2021_07_01 ou
+    texte sous forme Cgi287_2022_01_01 ou
+    texte sous forme Cgi287_2026
+  conséquence égal à [55%; 40%]
+
+  exception rs_seuil_dispense
+  définition seuil_dispense
+  sous condition
+    texte sous forme Cgi287_2015_01_01 ou
+    texte sous forme Cgi287_2017_01_01 ou
+    texte sous forme Cgi287_2020_01_01 ou
+    texte sous forme Cgi287_2021_01_01 ou
+    texte sous forme Cgi287_2021_07_01 ou
+    texte sous forme Cgi287_2022_01_01 ou
+    texte sous forme Cgi287_2026
+  conséquence égal à Présent contenu 1 000 €
+
+  exception rs_dispense
+  définition dispense
+  sous condition
+    texte sous forme Cgi287_2015_01_01 ou
+    texte sous forme Cgi287_2017_01_01 ou
+    texte sous forme Cgi287_2020_01_01 ou
+    texte sous forme Cgi287_2021_01_01 ou
+    texte sous forme Cgi287_2021_07_01 ou
+    texte sous forme Cgi287_2022_01_01 ou
+    texte sous forme Cgi287_2026
+  conséquence égal à taxe_due_exercice_précédent < 1 000 €
+```
+
+### Version du 2017-01-01 au 2020-01-01 | LEGIARTI000033816998
+
+(Les 2, 3 et 3 bis sont ceux de la rédaction de 2015.)
+
+### Version du 2020-01-01 au 2021-01-01 | LEGIARTI000041534878
+
+(Les 2, 3 et 3 bis sont ceux de la rédaction de 2015.)
+
+### Version du 2021-01-01 au 2021-07-01 | LEGIARTI000038049500
+
+(Les 2, 3 et 3 bis sont ceux de la rédaction de 2015.)
+
+### Version du 2021-07-01 au 2022-01-01 | LEGIARTI000043012134
+
+(Les 2, 3 et 3 bis sont ceux de la rédaction de 2015.)
+
+### Version du 2022-01-01 au 2025-01-01 | LEGIARTI000044983781
+
+3. Les redevables placés sous le régime simplifié d'imposition prévu à
+l'article 302 septies A, à l'exception de ceux mentionnés aux 3 bis et 3 ter,
+déposent au titre de chaque exercice une déclaration qui détermine la taxe due
+au titre de la période et le montant des acomptes semestriels pour la période
+ultérieure.
+
+3 bis. Les redevables dont le chiffre d'affaires est inférieur aux seuils
+prévus aux 1° et 2° de l'article L. 162-4 du code des impositions sur les
+biens et services et dont le montant de la taxe exigible au titre de l'année
+précédente est supérieur à 15 000 € déposent mensuellement la déclaration
+mentionnée au 1 du présent article.
+
+3 ter. Les redevables placés sous le régime simplifié d'imposition prévu à
+l'article 302 septies A déposent mensuellement la déclaration mentionnée au 1
+du présent article dès lors qu'ils réalisent des acquisitions
+intracommunautaires, des importations ou des sorties des régimes suspensifs
+mentionnés au 2° du I de l'article 277 A. La première de ces déclarations
+récapitule l'ensemble des opérations pour lesquelles la taxe est devenue
+exigible depuis le début de l'exercice en cours.
+
+Toutefois, lorsque la taxe exigible annuellement est inférieure à 4 000 €, ils
+sont admis à déposer leurs déclarations par trimestre civil.
+
+```catala
+champ d'application DéclarationRégimeSimplifié:
+  # 3 ter, second alinéa : « inférieure à 4 000 € » (2022 à 2026) ; pas de 3
+  # ter de 2015 à 2021.
+  exception rs_seuil_trimestriel
+  définition seuil_dépôt_trimestriel
+  sous condition
+    texte sous forme Cgi287_2022_01_01 ou texte sous forme Cgi287_2026
+  conséquence égal à Présent contenu 4 000 €
+
+  exception rs_seuil_trimestriel
+  définition seuil_dépôt_trimestriel
+  sous condition
+    texte sous forme Cgi287_2015_01_01 ou
+    texte sous forme Cgi287_2017_01_01 ou
+    texte sous forme Cgi287_2020_01_01 ou
+    texte sous forme Cgi287_2021_01_01 ou
+    texte sous forme Cgi287_2021_07_01
+  conséquence égal à Absent
+
+  # Le 3 bis d'abord, puis le 3 ter et son admission trimestrielle ; le 3
+  # (annuelle) pour les autres, « à l'exception de ceux mentionnés aux 3 bis
+  # et 3 ter ».
+  exception rs_dépôt
+  définition dépôt
+  sous condition
+    texte sous forme Cgi287_2022_01_01 ou texte sous forme Cgi287_2026
+  conséquence égal à
+    si chiffre_affaires_sous_seuils
+      et taxe_exigible_année_précédente > 15 000 €
+    alors DépôtMensuel
+    sinon si acquisitions_ou_importations
+    alors (si taxe_exigible_annuelle < 4 000 € alors DépôtTrimestriel
+           sinon DépôtMensuel)
+    sinon DépôtAnnuel
 ```
 
 ### Version du 2025-01-01 au 2027-01-01 | LEGIARTI000048826856
@@ -102,34 +623,45 @@ finances, à disposer d'un délai supplémentaire d'un mois.
 Lorsque la taxe exigible annuellement est inférieure à 4 000 €, ils sont
 admis à déposer leurs déclarations par trimestre civil.
 
-```catala
-champ d'application PériodicitéCA3:
-  étiquette cgi_287_2026_taxe
-  définition seuil_taxe_annuelle
-  sous condition texte sous forme Cgi287_2026
-  conséquence égal à Présent contenu 4 000 €
+3. Les redevables placés sous le régime simplifié d'imposition prévu à
+l'article 302 septies A, à l'exception de ceux mentionnés aux 3 bis et 3 ter,
+déposent au titre de chaque exercice une déclaration qui détermine la taxe due
+au titre de la période et le montant des acomptes semestriels pour la période
+ultérieure.
 
-  étiquette cgi_287_2026_seuil_précédente
-  définition seuil_année_précédente
-  sous condition texte sous forme Cgi287_2026
-  conséquence égal à Absent
+Des acomptes semestriels sont versés en juillet et en décembre. Ils sont
+égaux, respectivement, à 55 % et 40 % de la taxe due au titre de l'exercice
+précédent avant déduction de la taxe sur la valeur ajoutée relative aux biens
+constituant des immobilisations. Le complément d'impôt éventuellement exigible
+est versé lors du dépôt de la déclaration annuelle mentionnée au premier
+alinéa.
 
-  étiquette cgi_287_2026_seuil_en_cours
-  définition seuil_année_en_cours
-  sous condition texte sous forme Cgi287_2026
-  conséquence égal à Absent
+Les redevables sont dispensés du versement d'acomptes lorsque la taxe due au
+titre de l'exercice précédent, avant déduction de la taxe sur la valeur
+ajoutée relative aux biens constituant des immobilisations, est inférieure à 1
+000 €. Dans ce cas, le montant total de l'impôt exigible est acquitté lors du
+dépôt de la déclaration annuelle mentionnée au premier alinéa.
 
-  étiquette cgi_287_2026_conditions
-  définition conditions_trimestrielles_remplies
-  sous condition texte sous forme Cgi287_2026
-  conséquence égal à taxe_exigible_annuelle < 4 000 €
+3 bis. Les redevables dont le chiffre d'affaires est inférieur aux seuils
+prévus aux 1° et 2° de l'article L. 162-4 du code des impositions sur les
+biens et services et dont le montant de la taxe exigible au titre de l'année
+précédente est supérieur à 15 000 € déposent mensuellement la déclaration
+mentionnée au 1 du présent article.
 
-  # Pas de seuil en cours d'année dans cette rédaction.
-  étiquette cgi_287_2026_dépassement
-  définition dépassement_en_cours_d_année
-  sous condition texte sous forme Cgi287_2026
-  conséquence égal à faux
-```
+3 ter. Les redevables placés sous le régime simplifié d'imposition prévu à
+l'article 302 septies A déposent mensuellement la déclaration mentionnée au 1
+du présent article dès lors qu'ils réalisent des acquisitions
+intracommunautaires, des importations ou des sorties des régimes suspensifs
+mentionnés au 2° du I de l'article 277 A. La première de ces déclarations
+récapitule l'ensemble des opérations pour lesquelles la taxe est devenue
+exigible depuis le début de l'exercice en cours.
+
+Toutefois, lorsque la taxe exigible annuellement est inférieure à 4 000 €, ils
+sont admis à déposer leurs déclarations par trimestre civil.
+
+[...]
+
+(Le code des 3, 3 bis et 3 ter est sous les rédactions de 2015 et 2022.)
 
 ### Version à compter du 2027-01-01 | LEGIARTI000051190827
 
@@ -204,19 +736,62 @@ champ d'application PériodicitéCA3:
   conséquence égal à
     non (chiffre_affaires_année_précédente > 1 000 000 €)
     et non dépassement_en_cours_d_année
+
+champ d'application DéclarationRégimeSimplifié:
+  # Plus de régime simplifié : le 3 bis vise le dépôt mensuel sur option.
+  exception rs_seuil_mensuel
+  définition seuil_dépôt_mensuel
+  sous condition texte sous forme Cgi287_2027
+  conséquence égal à Absent
+
+  exception rs_seuil_trimestriel
+  définition seuil_dépôt_trimestriel
+  sous condition texte sous forme Cgi287_2027
+  conséquence égal à Absent
+
+  exception rs_dépôt
+  définition dépôt
+  sous condition texte sous forme Cgi287_2027
+  conséquence égal à RégimeSupprimé
+
+champ d'application AcomptesRégimeSimplifié:
+  exception rs_prévus
+  définition acomptes_prévus
+  sous condition texte sous forme Cgi287_2027
+  conséquence égal à faux
+
+  exception rs_mois
+  définition mois_acomptes
+  sous condition texte sous forme Cgi287_2027
+  conséquence égal à []
+
+  exception rs_parts
+  définition parts
+  sous condition texte sous forme Cgi287_2027
+  conséquence égal à []
+
+  exception rs_seuil_dispense
+  définition seuil_dispense
+  sous condition texte sous forme Cgi287_2027
+  conséquence égal à Absent
+
+  exception rs_dispense
+  définition dispense
+  sous condition texte sous forme Cgi287_2027
+  conséquence égal à faux
 ```
 
 ### Tests
 
 ```catala
 #[test]
-déclaration champ d'application TestAvant2025:
+déclaration champ d'application TestAvant2011:
   résultat texte contenu Texte
 
-champ d'application TestAvant2025:
+champ d'application TestAvant2011:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2024-12-01| }).texte
+      { -- date_appréciation: |2010-12-31| }).texte
   assertion texte sous forme AucunTexte
 
 #[test]
@@ -307,4 +882,251 @@ champ d'application TestGrandeEntreprise2027:
     -- option_mensuelle: faux
   }
   assertion r.périodicité = Mensuelle
+```
+
+```catala
+#[test]
+déclaration champ d'application TestBornes2015:
+  résultat avant contenu Texte
+  résultat après contenu Texte
+
+champ d'application TestBornes2015:
+  définition avant égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2014-12-31| }).texte
+  définition après égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2015-01-01| }).texte
+  assertion avant sous forme Cgi287_2011_01_01
+  assertion après sous forme Cgi287_2015_01_01
+
+#[test]
+déclaration champ d'application TestPetiteTaxe2014:
+  résultat r contenu PériodicitéCA3
+
+champ d'application TestPetiteTaxe2014:
+  # 2, troisième alinéa, dans la rédaction de 2011.
+  définition r égal à résultat de PériodicitéCA3 avec {
+    -- date_appréciation: |2014-04-01|
+    -- chiffre_affaires_année_précédente: 0 €
+    -- chiffre_affaires_année_en_cours: 0 €
+    -- taxe_exigible_annuelle: 3 999,99 €
+    -- option_mensuelle: faux
+  }
+  assertion r.périodicité = Trimestrielle
+  assertion r.seuil_taxe_annuelle = Présent contenu 4 000 €
+
+#[test]
+déclaration champ d'application TestAcomptes2014:
+  résultat r contenu AcomptesRégimeSimplifié
+
+champ d'application TestAcomptes2014:
+  # Quatre acomptes : le quart en avril, juillet, octobre, le cinquième en
+  # décembre.
+  définition r égal à résultat de AcomptesRégimeSimplifié avec {
+    -- date_appréciation: |2014-05-05|
+    -- fin_exercice_transitoire: Absent
+    -- taxe_due_exercice_précédent: 10 000 €
+  }
+  assertion r.acomptes_prévus
+  assertion non r.dispense
+  assertion r.acomptes = [
+    Acompte { -- mois_acompte: 4 -- part_taxe: 25% -- montant_acompte: 2 500 € };
+    Acompte { -- mois_acompte: 7 -- part_taxe: 25% -- montant_acompte: 2 500 € };
+    Acompte { -- mois_acompte: 10 -- part_taxe: 25% -- montant_acompte: 2 500 € };
+    Acompte { -- mois_acompte: 12 -- part_taxe: 20% -- montant_acompte: 2 000 € }]
+
+#[test]
+déclaration champ d'application TestAcomptes2015:
+  résultat r contenu AcomptesRégimeSimplifié
+
+champ d'application TestAcomptes2015:
+  définition r égal à résultat de AcomptesRégimeSimplifié avec {
+    -- date_appréciation: |2015-01-01|
+    -- fin_exercice_transitoire: Absent
+    -- taxe_due_exercice_précédent: 10 000 €
+  }
+  assertion r.acomptes = [
+    Acompte { -- mois_acompte: 7 -- part_taxe: 55% -- montant_acompte: 5 500 € };
+    Acompte { -- mois_acompte: 12 -- part_taxe: 40% -- montant_acompte: 4 000 € }]
+  assertion r.seuil_dispense = Présent contenu 1 000 €
+
+#[test]
+déclaration champ d'application TestDispense2026:
+  résultat sous_seuil contenu AcomptesRégimeSimplifié
+  résultat au_seuil contenu AcomptesRégimeSimplifié
+
+champ d'application TestDispense2026:
+  # « inférieure à 1 000 € » : dispense ; 1 000 € : acomptes.
+  définition sous_seuil égal à résultat de AcomptesRégimeSimplifié avec {
+    -- date_appréciation: |2026-07-01|
+    -- fin_exercice_transitoire: Absent
+    -- taxe_due_exercice_précédent: 999,99 €
+  }
+  définition au_seuil égal à résultat de AcomptesRégimeSimplifié avec {
+    -- date_appréciation: |2026-12-31|
+    -- fin_exercice_transitoire: Absent
+    -- taxe_due_exercice_précédent: 1 000 €
+  }
+  assertion sous_seuil.dispense et sous_seuil.acomptes = []
+  assertion non au_seuil.dispense
+  assertion au_seuil.acomptes = [
+    Acompte { -- mois_acompte: 7 -- part_taxe: 55% -- montant_acompte: 550 € };
+    Acompte { -- mois_acompte: 12 -- part_taxe: 40% -- montant_acompte: 400 € }]
+
+#[test]
+déclaration champ d'application TestGrandsAcomptes:
+  résultat r contenu AcomptesRégimeSimplifié
+
+champ d'application TestGrandsAcomptes:
+  # 30 000 000 € : au-delà de 2^31 centimes.
+  définition r égal à résultat de AcomptesRégimeSimplifié avec {
+    -- date_appréciation: |2024-07-15|
+    -- fin_exercice_transitoire: Absent
+    -- taxe_due_exercice_précédent: 30 000 000,01 €
+  }
+  assertion r.acomptes = [
+    Acompte { -- mois_acompte: 7 -- part_taxe: 55% -- montant_acompte: 16 500 000,01 € };
+    Acompte { -- mois_acompte: 12 -- part_taxe: 40% -- montant_acompte: 12 000 000 € }]
+
+#[test]
+déclaration champ d'application TestAcomptes2027:
+  résultat r contenu AcomptesRégimeSimplifié
+
+champ d'application TestAcomptes2027:
+  # Exercice civil : plus d'acomptes à compter du 1er janvier 2027.
+  définition r égal à résultat de AcomptesRégimeSimplifié avec {
+    -- date_appréciation: |2027-01-01|
+    -- fin_exercice_transitoire: Absent
+    -- taxe_due_exercice_précédent: 10 000 €
+  }
+  assertion non r.acomptes_prévus
+  assertion r.acomptes = []
+  assertion r.seuil_dispense = Absent
+
+#[test]
+déclaration champ d'application TestAcomptesExerciceDécalé2027:
+  résultat juillet contenu AcomptesRégimeSimplifié
+  résultat octobre contenu AcomptesRégimeSimplifié
+
+champ d'application TestAcomptesExerciceDécalé2027:
+  # Exercice du 1er octobre 2026 au 30 septembre 2027 (loi n° 2025-127, art.
+  # 38, VI) : la rédaction de 2026 jusqu'au 30 septembre 2027.
+  définition juillet égal à résultat de AcomptesRégimeSimplifié avec {
+    -- date_appréciation: |2027-07-15|
+    -- fin_exercice_transitoire: Présent contenu |2027-09-30|
+    -- taxe_due_exercice_précédent: 10 000 €
+  }
+  définition octobre égal à résultat de AcomptesRégimeSimplifié avec {
+    -- date_appréciation: |2027-10-01|
+    -- fin_exercice_transitoire: Présent contenu |2027-09-30|
+    -- taxe_due_exercice_précédent: 10 000 €
+  }
+  assertion juillet.acomptes_prévus
+  assertion non octobre.acomptes_prévus
+
+#[test]
+déclaration champ d'application TestDépôt2014:
+  résultat r contenu DéclarationRégimeSimplifié
+
+champ d'application TestDépôt2014:
+  # Pas de 3 bis avant 2015 : annuelle.
+  définition r égal à résultat de DéclarationRégimeSimplifié avec {
+    -- date_appréciation: |2014-06-01|
+    -- fin_exercice_transitoire: Absent
+    -- chiffre_affaires_sous_seuils: vrai
+    -- taxe_exigible_année_précédente: 20 000 €
+    -- acquisitions_ou_importations: faux
+    -- taxe_exigible_annuelle: 20 000 €
+  }
+  assertion r.dépôt = DépôtAnnuel
+  assertion r.seuil_dépôt_mensuel = Absent
+
+#[test]
+déclaration champ d'application TestDépôt3Bis:
+  résultat au_seuil contenu DéclarationRégimeSimplifié
+  résultat au_delà contenu DéclarationRégimeSimplifié
+
+champ d'application TestDépôt3Bis:
+  # « supérieur à 15 000 € ».
+  définition au_seuil égal à résultat de DéclarationRégimeSimplifié avec {
+    -- date_appréciation: |2016-01-01|
+    -- fin_exercice_transitoire: Absent
+    -- chiffre_affaires_sous_seuils: vrai
+    -- taxe_exigible_année_précédente: 15 000 €
+    -- acquisitions_ou_importations: faux
+    -- taxe_exigible_annuelle: 0 €
+  }
+  définition au_delà égal à résultat de DéclarationRégimeSimplifié avec {
+    -- date_appréciation: |2026-01-01|
+    -- fin_exercice_transitoire: Absent
+    -- chiffre_affaires_sous_seuils: vrai
+    -- taxe_exigible_année_précédente: 15 000,01 €
+    -- acquisitions_ou_importations: faux
+    -- taxe_exigible_annuelle: 0 €
+  }
+  assertion au_seuil.dépôt = DépôtAnnuel
+  assertion au_seuil.seuil_dépôt_mensuel = Présent contenu 15 000 €
+  assertion au_delà.dépôt = DépôtMensuel
+
+#[test]
+déclaration champ d'application TestDépôt3Ter:
+  résultat petit contenu DéclarationRégimeSimplifié
+  résultat grand contenu DéclarationRégimeSimplifié
+  résultat avant_2022 contenu DéclarationRégimeSimplifié
+
+champ d'application TestDépôt3Ter:
+  définition petit égal à résultat de DéclarationRégimeSimplifié avec {
+    -- date_appréciation: |2022-01-01|
+    -- fin_exercice_transitoire: Absent
+    -- chiffre_affaires_sous_seuils: vrai
+    -- taxe_exigible_année_précédente: 3 000 €
+    -- acquisitions_ou_importations: vrai
+    -- taxe_exigible_annuelle: 3 999,99 €
+  }
+  définition grand égal à résultat de DéclarationRégimeSimplifié avec {
+    -- date_appréciation: |2026-12-01|
+    -- fin_exercice_transitoire: Absent
+    -- chiffre_affaires_sous_seuils: vrai
+    -- taxe_exigible_année_précédente: 3 000 €
+    -- acquisitions_ou_importations: vrai
+    -- taxe_exigible_annuelle: 4 000 €
+  }
+  définition avant_2022 égal à résultat de DéclarationRégimeSimplifié avec {
+    -- date_appréciation: |2021-12-31|
+    -- fin_exercice_transitoire: Absent
+    -- chiffre_affaires_sous_seuils: vrai
+    -- taxe_exigible_année_précédente: 3 000 €
+    -- acquisitions_ou_importations: vrai
+    -- taxe_exigible_annuelle: 4 000 €
+  }
+  assertion petit.dépôt = DépôtTrimestriel
+  assertion petit.seuil_dépôt_trimestriel = Présent contenu 4 000 €
+  assertion grand.dépôt = DépôtMensuel
+  assertion avant_2022.dépôt = DépôtAnnuel
+  assertion avant_2022.seuil_dépôt_trimestriel = Absent
+
+#[test]
+déclaration champ d'application TestDépôt2027:
+  résultat civil contenu DéclarationRégimeSimplifié
+  résultat décalé contenu DéclarationRégimeSimplifié
+
+champ d'application TestDépôt2027:
+  définition civil égal à résultat de DéclarationRégimeSimplifié avec {
+    -- date_appréciation: |2027-01-01|
+    -- fin_exercice_transitoire: Absent
+    -- chiffre_affaires_sous_seuils: vrai
+    -- taxe_exigible_année_précédente: 20 000 000 €
+    -- acquisitions_ou_importations: faux
+    -- taxe_exigible_annuelle: 0 €
+  }
+  # Exercice clos le 30 juin 2027 : le 3 bis de 2026 jusqu'à cette date.
+  définition décalé égal à résultat de DéclarationRégimeSimplifié avec {
+    -- date_appréciation: |2027-06-01|
+    -- fin_exercice_transitoire: Présent contenu |2027-06-30|
+    -- chiffre_affaires_sous_seuils: vrai
+    -- taxe_exigible_année_précédente: 20 000 000 €
+    -- acquisitions_ou_importations: faux
+    -- taxe_exigible_annuelle: 0 €
+  }
+  assertion civil.dépôt = RégimeSupprimé
+  assertion décalé.dépôt = DépôtMensuel
 ```

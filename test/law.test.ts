@@ -101,8 +101,11 @@ describe('franchiseEligibility', () => {
 })
 
 describe('ca3Periodicity', () => {
-  it('answers "no rule" before 2025-01-01', () => {
-    expect(ca3Periodicity({ asOf: '2024-12-01', previousYearCents: 0, currentYearCents: 0, annualVatCents: 0 })).toEqual({ applicable: false, asOf: '2024-12-01' })
+  it('answers "no rule" before 2011-01-01, and from 2011 applies the 4 000 € rule of 287, 2', () => {
+    expect(ca3Periodicity({ asOf: '2010-12-01', previousYearCents: 0, currentYearCents: 0, annualVatCents: 0 })).toEqual({ applicable: false, asOf: '2010-12-01' })
+    expect(ca3Periodicity({ asOf: '2014-10-01', previousYearCents: 0, currentYearCents: 0, annualVatCents: 399_999 })).toMatchObject({ version: 'Cgi287_2011_01_01', periodicity: 'quarterly', annualVatThresholdCents: 400_000 })
+    expect(ca3Periodicity({ asOf: '2024-12-01', previousYearCents: 0, currentYearCents: 0, annualVatCents: 400_000 })).toMatchObject({ version: 'Cgi287_2022_01_01', periodicity: 'monthly' })
+    expect(applied(ca3Periodicity({ asOf: '2024-12-01', previousYearCents: 0, currentYearCents: 0, annualVatCents: 0 })).sources[0].url).toContain('LEGIARTI000044983781')
   })
 
   it('in 2026, is quarterly under 4 000 € of annual VAT, whatever the turnover', () => {

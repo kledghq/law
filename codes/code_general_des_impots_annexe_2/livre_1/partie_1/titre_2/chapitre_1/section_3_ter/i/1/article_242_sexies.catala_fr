@@ -1,0 +1,232 @@
+> Module Cgian2_242_sexies
+
+> Usage de Travail_l3133_1
+
+## Code général des impôts, annexe II, article 242 sexies
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section III ter : Obligations des redevables ; I : Régime simplifié d'imposition ; 1° : Entreprises dont l'exercice comptable coïncide avec l'année civile_
+
+**Date limite de la déclaration annuelle du régime simplifié, exercice
+civil.** Le champ DéclarationAnnuelle donne le jour où l'entreprise placée
+au régime simplifié dont l'exercice coïncide avec l'année civile souscrit la
+déclaration annuelle (CA12) de l'année : « au plus tard le deuxième jour ouvré
+suivant le 1er mai » de l'année suivante, dans les rédactions du 23 mars 2009
+et du 1er janvier 2015. Depuis le 1er janvier 2025, l'article renvoie aux
+échéances de la section 5 du chapitre Ier du titre VI du livre Ier du code des
+impositions sur les biens et services (article A. 161-28, module
+Cibs_a161_28) : la date limite est alors Absent ici.
+
+Lectures retenues. La date d'appréciation est le dernier jour de l'année
+déclarée (31 décembre) : la déclaration de l'année 2024 relève de la
+rédaction de 2015. « Jour ouvré » : ni samedi, ni dimanche, ni jour férié de
+l'article L. 3133-1 du code du travail (module Travail_l3133_1). Les mois des
+acomptes (juillet, octobre, décembre et avril jusqu'en 2014, juillet et
+décembre ensuite) sont ceux du 3 de l'article 287 du code général des impôts
+(module Cgi_287). Le report d'une échéance qui tombe un jour non ouvré et le
+délai supplémentaire du dépôt en ligne ne sont pas dans cet article. Avant le
+23 mars 2009, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian2242sexies_2009_03_23
+  -- Cgian2242sexies_2015_01_01
+  -- Cgian2242sexies_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DéclarationAnnuelle:
+  # Dernier jour de l'année déclarée (31 décembre).
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  interne ouvré contenu booléen dépend de jour_examiné contenu date
+  interne deuxième_jour_ouvré_après_1er_mai contenu date
+  # Absent : l'article renvoie au code des impositions sur les biens et
+  # services (rédaction de 2025).
+  résultat date_limite contenu optionnel de date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2009-03-23|
+  conséquence égal à Cgian2242sexies_2009_03_23
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à Cgian2242sexies_2015_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cgian2242sexies_2025_01_01
+```
+
+### Version du 2009-03-23 au 2015-01-01 | LEGIARTI000020425478
+
+Les entreprises placées sous le régime simplifié souscrivent chaque année, au
+plus tard le deuxième jour ouvré suivant le 1er mai la déclaration mentionnée
+au 3 de l'article 287 du code général des impôts suivant le modèle prescrit
+par l'administration.
+
+Cette déclaration détermine les acomptes exigibles en juillet, octobre,
+décembre et avril suivants. Les dates de versement des acomptes sont fixées
+par arrêté.
+
+(Voir l'article 39 de l'annexe IV).
+
+```catala
+champ d'application DéclarationAnnuelle:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition ouvré de jour_examiné égal à
+    soit fériés égal à
+      (résultat de Travail_l3133_1.JoursFériés avec
+        { -- date_appréciation: jour_examiné }).jours dans
+    (selon (Date.jour_de_la_semaine de jour_examiné) sous forme
+     -- Date.Jour_de_la_semaine.Samedi: faux
+     -- Date.Jour_de_la_semaine.Dimanche: faux
+     -- n'importe quel: vrai)
+    et non (existe férié parmi fériés tel que férié = jour_examiné)
+
+  # « au plus tard le deuxième jour ouvré suivant le 1er mai » de l'année
+  # qui suit l'année déclarée.
+  définition deuxième_jour_ouvré_après_1er_mai égal à
+    soit premier_mai égal à
+      Date.depuis_année_mois_jour de (Date.accès_année de date_appréciation + 1), 5, 1 dans
+    soit suivants égal à
+      transforme chaque n parmi [1; 2; 3; 4; 5; 6; 7; 8; 9; 10]
+      en premier_mai + (n * 1 jour) dans
+    soit ouvrés égal à liste de j parmi suivants tel que ouvré de j dans
+    selon (Liste.nième_élément de ouvrés, 2) sous forme
+    -- Présent contenu j: j
+    -- Absent: impossible
+
+  définition date_limite sous condition
+    texte sous forme Cgian2242sexies_2009_03_23
+    ou texte sous forme Cgian2242sexies_2015_01_01
+  conséquence égal à Présent contenu (deuxième_jour_ouvré_après_1er_mai + 0 jour)
+```
+
+### Version du 2015-01-01 au 2025-01-01 | LEGIARTI000030066029
+
+Les entreprises placées sous le régime simplifié souscrivent chaque année, au
+plus tard le deuxième jour ouvré suivant le 1er mai la déclaration mentionnée
+au 3 de l'article 287 du code général des impôts suivant le modèle prescrit
+par l'administration.
+
+Cette déclaration détermine les acomptes exigibles en juillet et décembre
+suivants. Les dates de versement des acomptes sont fixées par arrêté.
+
+Chaque versement est accompagné d'un relevé indiquant son échéance, son
+montant et, le cas échéant, les éléments permettant de déterminer le montant
+du crédit de taxe déductible sur les immobilisations mentionné au III de
+l'article 242-0 C.
+
+(Voir l'article 39 de l'annexe IV).
+
+### Version à compter du 2025-01-01 | LEGIARTI000049826459
+
+La déclaration mentionnée au 3 de l'article 287 du code général des impôts est
+la déclaration commune des impositions sur les biens et services régie par les
+dispositions suivantes :
+
+1° S'agissant des échéances déclaratives et de paiement, celles de la section
+5 du chapitre Ier du titre VI du livre Ier du code des impositions sur les
+biens et services ;
+
+2° S'agissant des autres obligations, celles du chapitre II du titre VI du
+livre Ier de la partie réglementaire du code des impositions sur les biens et
+services.
+
+Cette déclaration détermine les acomptes exigibles en juillet et décembre
+suivants. Les dates de versement des acomptes sont fixées par arrêté.
+
+Chaque versement est accompagné d'un relevé indiquant son échéance, son
+montant et, le cas échéant, les éléments permettant de déterminer le montant
+du crédit de taxe déductible sur les immobilisations mentionné au III de
+l'article 242-0 C.
+
+(Voir l'article 39 de l'annexe IV).
+
+```catala
+champ d'application DéclarationAnnuelle:
+  # Renvoi aux échéances du code des impositions sur les biens et services.
+  définition date_limite sous condition
+    texte sous forme Cgian2242sexies_2025_01_01
+  conséquence égal à Absent
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2009-03-22| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAnnée2014:
+  résultat d contenu optionnel de date
+
+champ d'application TestAnnée2014:
+  # 1er mai 2015 un vendredi, 8 mai un vendredi : lundi 4, mardi 5.
+  définition d égal à (résultat de DéclarationAnnuelle avec
+    { -- date_appréciation: |2014-12-31| }).date_limite
+  assertion d = Présent contenu |2015-05-05|
+
+#[test]
+déclaration champ d'application TestAnnée2024:
+  résultat d contenu optionnel de date
+  résultat t contenu Texte
+
+champ d'application TestAnnée2024:
+  # Rédaction de 2015. 1er mai 2025 un jeudi : vendredi 2, lundi 5.
+  définition d égal à (résultat de DéclarationAnnuelle avec
+    { -- date_appréciation: |2024-12-31| }).date_limite
+  définition t égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2024-12-31| }).texte
+  assertion d = Présent contenu |2025-05-05|
+  assertion t sous forme Cgian2242sexies_2015_01_01
+
+#[test]
+déclaration champ d'application TestAnnée2025:
+  résultat d contenu optionnel de date
+
+champ d'application TestAnnée2025:
+  # Renvoi au code des impositions sur les biens et services.
+  définition d égal à (résultat de DéclarationAnnuelle avec
+    { -- date_appréciation: |2025-12-31| }).date_limite
+  assertion d = Absent
+
+#[test]
+déclaration champ d'application TestBornes2015:
+  résultat avant contenu Texte
+  résultat après contenu Texte
+
+champ d'application TestBornes2015:
+  définition avant égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2014-12-31| }).texte
+  définition après égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2015-01-01| }).texte
+  assertion avant sous forme Cgian2242sexies_2009_03_23
+  assertion après sous forme Cgian2242sexies_2015_01_01
+```

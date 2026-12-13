@@ -70,6 +70,20 @@ déclaration champ d'application DéclarationAnnuelle:
   interne délai contenu date
   résultat date_limite contenu date
 
+# Doctrine : BOI-TPS-TS-40, § 50 (remarque) et § 280.
+déclaration champ d'application ToléranceDéclarationAnnuelle:
+  # Date à laquelle la doctrine est lue.
+  entrée date_appréciation contenu date
+  entrée année_taxe contenu entier
+  entrée événement contenu Événement
+  interne trente_et_un_janvier contenu date
+  interne délai contenu date
+  # La publication du 24 juin 2020 est en vigueur à la date.
+  résultat applicable contenu booléen
+  # Dernier jour admis : le 31 janvier de l'année suivante, ou le délai du 4
+  # (soixante jours, six mois) s'il échoit avant.
+  résultat date_admise contenu date
+
 déclaration champ d'application DispenseDépôt:
   entrée date_appréciation contenu date
   # Montant annuel de la taxe (estimé pour les relevés, constaté pour la
@@ -217,6 +231,64 @@ champ d'application DispenseDépôt:
         ou (bénéficie_abattement et taxe_annuelle <= abattement))
 ```
 
+### Doctrine administrative : BOI-TPS-TS-40, § 50 et § 280
+
+BOI-TPS-TS-40, publication en vigueur depuis le 24 juin 2020
+(bofip/tps/ts/boi_tps_ts_40.md,
+https://bofip.impots.gouv.fr/bofip/6683-PGP.html/identifiant=BOI-TPS-TS-40-20200624).
+La doctrine lie l'administration (livre des procédures fiscales, article L.
+80 A), non le juge ; elle n'est pas un texte de LEGI et n'est vérifiée par
+aucun script : les passages ci-dessous sont copiés du fichier cité.
+
+I, A, 1, a :
+
+**50** Par ailleurs, certaines dispositions sont prévues en cas de cession ou
+cessation d'activité ou décès de l'employeur (CGI, ann. III, art. 369, 4) :
+
+[...]
+
+**Remarque : **Toutefois, il est admis que la déclaration puisse être déposée
+au plus tard à la date légale de dépôt de la déclaration annuelle des salaires
+(DADS1), soit au plus tard le 31 janvier de l'année qui suit celle au titre de
+laquelle la taxe est due.
+
+II, A, 3 :
+
+**280** Les redevables de la taxe sur les salaires doivent déposer chaque
+année une déclaration n° 2502-SD par voie dématérialisée , permettant la
+liquidation et la régularisation de la taxe sur les salaires. Cette
+déclaration doit être déposée au plus tard le 15 janvier de l'année qui suit
+celle au titre de laquelle la taxe est due.
+
+Toutefois, il est admis que la déclaration puisse être déposée au plus tard à
+la date légale du dépôt de la déclaration annuelle des salaires (DADS), soit
+au plus tard le 31 janvier de l'année qui suit celle au titre de laquelle la
+taxe est due.
+
+Lectures retenues. La remarque du § 50 suit les cas de cession, de cessation
+et de décès : le 31 janvier remplace pour eux le plafond du 15 janvier, le
+délai de soixante jours ou de six mois restant dû quand il échoit avant. Le
+champ ne répond qu'à compter du 24 juin 2020 : la publication antérieure du
+document n'est pas tenue (`applicable` faux avant). Le report d'un jour non
+ouvré n'est pas dans la doctrine citée.
+
+```catala
+champ d'application ToléranceDéclarationAnnuelle:
+  définition applicable égal à date_appréciation >= |2020-06-24|
+  # « au plus tard le 31 janvier de l'année qui suit celle au titre de
+  # laquelle la taxe est due »
+  définition trente_et_un_janvier égal à
+    Date.depuis_année_mois_jour de (année_taxe + 1), 1, 31
+  définition délai égal à
+    selon événement sous forme
+    -- Aucun: trente_et_un_janvier
+    -- CessionOuCessation contenu jour_événement: jour_événement + 60 jour
+    -- Décès contenu jour_décès:
+      Date.ajout_arrondi_inférieur de jour_décès, 6 mois
+  définition date_admise égal à
+    si délai < trente_et_un_janvier alors délai sinon trente_et_un_janvier
+```
+
 ### Tests
 
 ```catala
@@ -348,4 +420,32 @@ champ d'application TestDispense:
   assertion association.dispensé
   assertion non sans_abattement.dispensé
   assertion non grand.dispensé
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTolérance:
+  résultat annuelle contenu ToléranceDéclarationAnnuelle
+  résultat cessation contenu ToléranceDéclarationAnnuelle
+  résultat cessation_tardive contenu ToléranceDéclarationAnnuelle
+  résultat avant contenu ToléranceDéclarationAnnuelle
+
+champ d'application TestTolérance:
+  définition annuelle égal à résultat de ToléranceDéclarationAnnuelle avec {
+    -- date_appréciation: |2026-12-31| -- année_taxe: 2026
+    -- événement: Aucun }
+  définition cessation égal à résultat de ToléranceDéclarationAnnuelle avec {
+    -- date_appréciation: |2026-06-30| -- année_taxe: 2026
+    -- événement: CessionOuCessation contenu |2026-06-30| }
+  # Cessation le 1er décembre : soixante jours, le 30 janvier, avant le 31.
+  définition cessation_tardive égal à résultat de ToléranceDéclarationAnnuelle avec {
+    -- date_appréciation: |2026-12-01| -- année_taxe: 2026
+    -- événement: CessionOuCessation contenu |2026-12-01| }
+  définition avant égal à résultat de ToléranceDéclarationAnnuelle avec {
+    -- date_appréciation: |2020-06-23| -- année_taxe: 2019
+    -- événement: Aucun }
+  assertion annuelle.applicable et annuelle.date_admise = |2027-01-31|
+  assertion cessation.date_admise = |2026-08-29|
+  assertion cessation_tardive.date_admise = |2027-01-30|
+  assertion non avant.applicable
 ```

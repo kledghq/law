@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Applicable, Dated } from '../src/api/common.js'
-import { intraEuVatDueDate, vatDeductionDue, vatDeductionRule, vatDueOnPayment, vatDueRule, vatRecoveryOnUnpaidSale } from '../src/api/tva-exigibilite.js'
+import { intraEuVatDueDate, restaurantBillTolerance, simplifiedInvoiceMentions, vatDeductionDue, vatDeductionRule, vatDueOnPayment, vatDueRule, vatRecoveryOnUnpaidSale } from '../src/api/tva-exigibilite.js'
 
 function applied<T>(r: Dated<T>): Applicable & T {
   if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
@@ -121,5 +121,28 @@ describe('vatRecoveryOnUnpaidSale', () => {
   })
   it('has no rule before 2007', () => {
     expect(vatRecoveryOnUnpaidSale({ asOf: '2006-12-31', event: 'cancelled', invoiceCorrected: true, vatCents: 1 }).applicable).toBe(false)
+  })
+})
+
+describe('simplifiedInvoiceMentions and restaurantBillTolerance (CGI ann. II 242 nonies A, II; BOI-TVA-DECLA-30-20-20-20)', () => {
+  it('lets an invoice of 150 € HT at most leave out the 2° and 12° mentions', () => {
+    const m = (asOf: string, amountExclVatCents: number, more: object = {}) => simplifiedInvoiceMentions({ asOf, amountExclVatCents, ...more })
+    expect(m('2014-01-01', 15_000)).toMatchObject({ version: 'Cgian2242noniesa2013_04_26', ceilingCents: 15_000, customerVatIdAndExemptionOptional: true })
+    expect(m('2014-01-01', 15_001)).toMatchObject({ customerVatIdAndExemptionOptional: false })
+    expect(m('2023-06-01', 10_000, { excludedOperation: true })).toMatchObject({ customerVatIdAndExemptionOptional: false })
+    expect(m('2024-12-31', 3_000_000_000, { issuerUnderFranchise: true })).toMatchObject({ customerVatIdAndExemptionOptional: false })
+    expect(m('2025-01-01', 3_000_000_000, { issuerUnderFranchise: true })).toMatchObject({ customerVatIdAndExemptionOptional: true })
+    expect(m('2025-01-01', 3_000_000_000, { article289I5: true })).toMatchObject({ customerVatIdAndExemptionOptional: true })
+    expect(m('2013-04-25', 100).applicable).toBe(false)
+  })
+  it('admits the customer identifying himself on a restaurant bill of 150 € HT at most, from 2022-01-19', () => {
+    const t = (asOf: string, amountExclVatCents: number, customerIdentifiedThemselves = true) => restaurantBillTolerance({ asOf, amountExclVatCents, customerIdentifiedThemselves })
+    const r = t('2026-03-02', 15_000)
+    if (!r.applicable) throw new Error('no rule')
+    expect(r).toMatchObject({ ceilingCents: 15_000, toleranceApplies: true, identificationSufficientToDeduct: true })
+    expect(r.sources[0].url).toContain('BOI-TVA-DECLA-30-20-20-20-20220119')
+    expect(t('2026-03-02', 3_000_000_000)).toMatchObject({ toleranceApplies: false, identificationSufficientToDeduct: false })
+    expect(t('2026-03-02', 4_000, false)).toMatchObject({ toleranceApplies: true, identificationSufficientToDeduct: false })
+    expect(t('2022-01-18', 4_000).applicable).toBe(false)
   })
 })

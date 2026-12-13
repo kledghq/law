@@ -89,8 +89,9 @@ describe('vatRates, taux particuliers', () => {
     expect(applied(vatRates({ asOf: '2026-08-31', territory: 'corsica' })).particularBp).toEqual([1300, 90])
     expect(applied(vatRates({ asOf: '2027-01-01', territory: 'corsica' })).particularBp).toEqual([1300, 90])
   })
-  it('leaves them out in Corsica while LEGI holds no version of CGI 297', () => {
-    expect(applied(vatRates({ asOf: '2026-10-01', territory: 'corsica' })).particularBp).toBeUndefined()
+  it('keeps CGI 297 in Corsica until 2026-12-31 (ordonnance n° 2025-1247, art. 49)', () => {
+    expect(applied(vatRates({ asOf: '2026-09-01', territory: 'corsica' })).particularBp).toEqual([1300, 90])
+    expect(applied(vatRates({ asOf: '2026-12-31', territory: 'corsica' })).particularBp).toEqual([1300, 90])
   })
   it('gives those overseas, CGI 296 bis then CIBS', () => {
     expect(applied(vatRates({ asOf: '2026-12-31', territory: 'overseas' })).particularBp).toEqual([175, 105])

@@ -71,6 +71,8 @@ export function decliningDepreciationAllowed(input: { asOf: string; listedCatego
 
 const PAYROLL_TAX_SOURCE = (part: string): LawSource => art(`CGI, annexe III, art. 369, ${part}`, 'LEGIARTI000026848794')
 
+const PAYROLL_TAX_TOLERANCE_SOURCE: LawSource = { label: 'BOI-TPS-TS-40, § 50 et § 280 (doctrine)', url: 'https://bofip.impots.gouv.fr/bofip/6683-PGP.html/identifiant=BOI-TPS-TS-40-20200624' }
+
 function payrollTaxVersion(asOf: string): string | null {
   const { texte } = PayrollTax.texteApplicable({ dateAppreciationIn: day(asOf) })
   return texte.tag === 'AucunTexte' ? null : texte.tag
@@ -106,8 +108,12 @@ export interface PayrollTaxEvent {
  * `year`: 15 January of the following year (369, 3); sixty days after a
  * transfer or an end of business, six months after the death of the
  * employer, and 15 January of the following year at the latest (4, b and c).
+ * `admittedDueDate`: the day the administration admits instead (BOI-TPS-TS-40,
+ * § 50 and § 280, publication of 24 June 2020): 31 January of the following
+ * year, or the sixty days or six months when they end before; null when
+ * `asOf` is before that publication.
  */
-export function payrollTaxAnnualReturnDueDate(input: { asOf: string; year: number; event?: PayrollTaxEvent }): Dated<{ dueDate: string }> {
+export function payrollTaxAnnualReturnDueDate(input: { asOf: string; year: number; event?: PayrollTaxEvent }): Dated<{ dueDate: string; admittedDueDate: string | null }> {
   const version = payrollTaxVersion(input.asOf)
   if (!version) return { applicable: false, asOf: input.asOf }
   if (!Number.isInteger(input.year) || input.year < 1 || input.year > 9998) throw new RangeError(`year must be a calendar year, got ${input.year}`)
@@ -119,7 +125,10 @@ export function payrollTaxAnnualReturnDueDate(input: { asOf: string; year: numbe
     event = input.event.kind === 'death' ? E.Deces(d) : E.CessionOuCessation(d)
   }
   const r = PayrollTax.declarationAnnuelle({ dateAppreciationIn: day(input.asOf), anneeTaxeIn: BigInt(input.year), evenementIn: event })
-  return { applicable: true, asOf: input.asOf, version, sources: [PAYROLL_TAX_SOURCE(input.event ? '3 et 4' : '3')], dueDate: iso(r.dateLimite) }
+  const t = PayrollTax.toleranceDeclarationAnnuelle({ dateAppreciationIn: day(input.asOf), anneeTaxeIn: BigInt(input.year), evenementIn: event })
+  const sources = [PAYROLL_TAX_SOURCE(input.event ? '3 et 4' : '3')]
+  if (t.applicable) sources.push(PAYROLL_TAX_TOLERANCE_SOURCE)
+  return { applicable: true, asOf: input.asOf, version, sources, dueDate: iso(r.dateLimite), admittedDueDate: t.applicable ? iso(t.dateAdmise) : null }
 }
 
 /**

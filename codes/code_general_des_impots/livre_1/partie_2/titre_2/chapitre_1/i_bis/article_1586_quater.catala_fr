@@ -64,6 +64,9 @@ déclaration champ d'application TauxCvae:
   interne taux_d contenu décimal
   interne taux_e contenu décimal
   interne dégrèvement_petite_entreprise contenu argent
+  # I, a : chiffre d'affaires en dessous duquel le taux est nul (500 000 €
+  # dans toutes les rédactions tenues).
+  résultat seuil_taux_nul contenu argent
   # En pourcentage : 0,08 vaut 0,08 %.
   résultat taux contenu décimal
   résultat dégrèvement contenu argent
@@ -1260,10 +1263,14 @@ champ d'application TauxCvae:
     texte sous forme Cgi1586quater_2029_01_01
   conséquence égal à 63 €
 
+  # I, a : « inférieur à 500 000 €, le taux est nul », dans chaque rédaction.
+  définition seuil_taux_nul sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 500 000 €
+
   définition taux sous condition non (texte sous forme AucunTexte)
   conséquence égal à
     # I, a : inférieur à 500 000 €, taux nul.
-    si chiffre_affaires < 500 000 € alors 0,0
+    si chiffre_affaires < seuil_taux_nul alors 0,0
     # I, b : entre 500 000 € et 3 000 000 €, arrondi au centième.
     sinon si chiffre_affaires <= 3 000 000 € alors
       Décimal.arrondi_à_la_décimale de
@@ -1336,6 +1343,7 @@ champ d'application TestTauxParAnnée:
   définition t2019 égal à résultat de TauxCvae avec
     { -- date_appréciation: |2019-01-01| -- chiffre_affaires: 2 700 000 € }
   assertion t2019.taux = 0,44
+  assertion t2019.seuil_taux_nul = 500 000 €
   assertion t2019.dégrèvement = 0 €
   définition t2021 égal à résultat de TauxCvae avec
     { -- date_appréciation: |2021-01-01| -- chiffre_affaires: 2 700 000 € }
@@ -1364,6 +1372,7 @@ champ d'application TestTauxParAnnée:
   définition t2029 égal à résultat de TauxCvae avec
     { -- date_appréciation: |2029-01-01| -- chiffre_affaires: 2 700 000 € }
   assertion t2029.taux = 0,03
+  assertion t2029.seuil_taux_nul = 500 000 €
 
 #[test]
 déclaration champ d'application TestTranches2026:
@@ -1381,6 +1390,7 @@ champ d'application TestTranches2026:
     { -- date_appréciation: |2026-01-01| -- chiffre_affaires: 499 999,99 € }
   assertion a.taux = 0,0
   assertion a.dégrèvement = 188 €
+  assertion a.seuil_taux_nul = 500 000 €
   définition b égal à résultat de TauxCvae avec
     { -- date_appréciation: |2026-01-01| -- chiffre_affaires: 500 000 € }
   assertion b.taux = 0,0

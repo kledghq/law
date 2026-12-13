@@ -66,6 +66,8 @@ describe('cvaeRate and cvae', () => {
     // 0,063 x 0,88 = 0,0554
     expect(applied(cvaeRate({ year: 2025, turnoverCents: eur(2_700_000) })).ratePercent).toBe(0.06)
     expect(applied(cvaeRate({ year: 2026, turnoverCents: eur(499_999) })).ratePercent).toBe(0)
+    expect(applied(cvaeRate({ year: 2026, turnoverCents: eur(499_999) })).zeroRateBelowCents).toBe(50_000_000)
+    expect(applied(cvaeRate({ year: 2024, turnoverCents: eur(60_000_000) })).zeroRateBelowCents).toBe(50_000_000)
   })
 
   it('gives the dégrèvement of each year under 2 M€ of turnover', () => {
