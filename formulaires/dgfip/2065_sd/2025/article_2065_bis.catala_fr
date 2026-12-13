@@ -1,0 +1,198 @@
+> Module F2065_2025_2065_bis
+
+## Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD
+
+_Cerfa n° 11084*26, notice n° 2065-SD, pages 3 à 5 du formulaire, impots.gouv.fr, retrieved 2026-12-13: 2065-sd_4994.pdf, page 2._
+
+**Annexe n° 2065 bis-SD au formulaire n° 2065-SD (millésime 2025).**
+
+**Différences avec le millésime 2026.** Seule la mise en page diffère : les
+cadres G à K, leurs lignes (a à j), les colonnes 1 à 8 du cadre H et les taux
+des moins-values à long terme du cadre J (0 %, 15 % et 19 %) sont les mêmes ;
+le formulaire porte le cerfa n° 11084*26 au lieu de 11084*28.
+
+- Champ RépartitionDesDistributions (cadre G) : le « montant des revenus
+  répartis », « Total (a à h) ».
+- Champ MoinsValuesÀLongTerme (cadre J, régime simplifié), pour un taux (0 %,
+  15 % ou 19 %) : la moins-value à long terme restant à reporter, celle qui
+  restait à l'ouverture de l'exercice, moins celle imputée sur les
+  plus-values à long terme de l'exercice, plus celle réalisée au cours de
+  l'exercice. `imputation_excessive` signale une imputation supérieure à ce
+  qui restait à reporter. Le formulaire n'imprime pas l'opération : elle
+  découle des intitulés des quatre lignes.
+
+Chaque montant est arrondi à l'euro le plus proche (l'opérateur `arrondi de`
+de Catala : la fraction de 0,50 € compte pour un euro). Les montants des
+distributions, leur éligibilité à l'abattement de 40 % (lignes i et j), les
+rémunérations du cadre H et les moins-values elles-mêmes sont laissés au
+déclarant.
+
+```catala-metadata
+déclaration champ d'application RépartitionDesDistributions:
+  # Lignes a à h du cadre G.
+  entrée distributions contenu liste de argent
+  résultat total_a_à_h contenu argent
+
+déclaration champ d'application MoinsValuesÀLongTerme:
+  # « MVLT restant à reporter à l'ouverture de l'exercice »
+  entrée à_l_ouverture contenu argent
+  # « MVLT imputée sur les PVLT de l'exercice »
+  entrée imputée contenu argent
+  # « MVLT réalisée au cours de l'exercice »
+  entrée réalisée contenu argent
+  résultat imputation_excessive contenu booléen
+  résultat restant_à_reporter contenu argent
+```
+
+```catala
+champ d'application RépartitionDesDistributions:
+  # « Montant des revenus répartis (5) | Total (a à h) »
+  définition total_a_à_h égal à
+    combine tout x parmi distributions dans total initialement 0 €
+    avec total + arrondi de x
+
+champ d'application MoinsValuesÀLongTerme:
+  définition imputation_excessive égal à arrondi de imputée > arrondi de à_l_ouverture
+  # « MVLT restant à reporter »
+  définition restant_à_reporter égal à
+    arrondi de à_l_ouverture - arrondi de imputée + arrondi de réalisée
+```
+
+### Formulaire
+
+IMPOT SUR LES SOCIETES | N° 2065 bis-SD
+
+Formulaire obligatoire | 2025
+
+(art 223 du Code général des impôts) | ANNEXE AU FORMULAIRE N° 2065-SD
+
+G RÉPARTITION DES PRODUITS DES ACTIONS ET PARTS SOCIALES, AINSI QUE DES REVENUS ASSIMILÉS DISTRIBUÉS
+
+Montant global brut des distributions (1) | payées par la société elle-même | a | payées par un établissement chargé du service des titres | b
+
+Montant des distributions correspondant à des rémunérations ou avantages dont la société ne désigne pas le (les) bénéficiaire (s) (2) | c
+
+Montant des prêts, avances ou acomptes consentis aux associés, actionnaires et porteurs de parts, soit directement, soit par
+
+d
+
+personnes interposées
+
+e
+
+Montant des distributions | f
+
+autres que celles visées en
+
+(a), (b), (c) et (d) ci-dessus (3) | g
+
+h
+
+Montant des revenus distribués éligibles à l'abattement de 40% prévu au 2° du 3 de l'article 158 du CGI (4) | i
+
+Montant des revenus distribués non éligibles à l'abattement de 40% prévu au 2° du 3 de l'article 158 du CGI | j
+
+Montant des revenus répartis (5) | Total (a à h)
+
+H RÉMUNÉRATIONS NETTES VERSÉES AUX MEMBRES DE CERTAINES SOCIÉTÉS (si ce cadre est insuffisant, joindre un état du même modèle)
+
+Sommes versées, au cours de la période retenue pour l'assiette de l'impôt sur les sociétés, à chaque
+
+Pour les SARL | associé, gérant ou non, désigné col.1, à titre de traitements, émoluments, indemnités,
+
+remboursements forfaitaires de frais ou autres rémunérations de ses fonctions dans la société.
+
+Nom, prénoms, domicile et qualité (art. 48-1 à 6 ann. III au CGI):
+
+* SARL, tous les associés; | Montant des sommes versées:
+
+Nombre de
+
+* SCA, associés gérants; | parts sociales | Année au | à titre de frais professionnels
+
+* SNC ou SCS, associés en nom ou commandités | appartenant à | cours de | à titre de | à titre de frais de représentation, | autres que ceux visés dans
+
+* SEP et société de copropriétaires de navires, | chaque associé | laquelle le | traitements, | de mission et de déplacement | les colonnes 5 et 6
+
+associés, gérants ou coparticipants | en toute | versement a | émoluments et
+
+propriété ou en | été effectué | indemnités
+
+usufruit. | proprement dits | Indemnités | Indemnités
+
+Remboursements | forfaitaires | Remboursements
+
+forfaitaires
+
+1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
+
+I DIVERS
+
+* NOM ET ADRESSE DU PROPRIETAIRE DU FONDS ( en cas de gérance libre)
+
+* ADRESSES DES AUTRES ETABLISSEMENTS (si ce cadre est insuffisant, joindre un état du même modèle)
+
+J CADRE NE CONCERNANT QUE LES ENTREPRISES PLACÉES SOUS LE RÉGIME SIMPLIFIÉ D'IMPOSITION
+
+RÉMUNÉRATIONS | MOINS-VALUES A LONG TERME IMPOSÉES À 0 %,15% ou 19 %
+
+0% | 15% | 19%
+
+Montant brut des salaires, abstraction faite des sommes comprises dans les | MVLT restant à reporter à l'ouverture de l'exercice
+
+DSN et versées aux apprentis sous contrat et aux handicapés (a) | MVLT imputée sur les PVLT de l'exercice
+
+MVLT réalisée au cours de l'exercice
+
+Rétrocessions d'honoraires, de commissions et de courtages (b)
+
+MVLT restant à reporter
+
+K CADRE NE CONCERNANT QUE LES ORGANISMES BENEFICIAIRES DE DONS (article 222 bis du CGI)
+
+Montant cumulé des dons et versements mentionnés sur les reçus, attestations ou tous autres
+
+documents et perçus au titre de l’exercice
+
+Nombre de reçus, attestations ou tous autres documents délivrés au titre de l’exercice
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestDistributions:
+  résultat r contenu RépartitionDesDistributions
+
+champ d'application TestDistributions:
+  # 25 000 000 € de dividendes payés par la société (a), au-delà de
+  # 21 474 836,47 € ; 1 200,50 € d'intérêts excédentaires (e).
+  définition r égal à résultat de RépartitionDesDistributions avec {
+    -- distributions: [25 000 000 €; 0 €; 0 €; 0 €; 1 200,50 €; 0 €; 0 €; 0 €]
+  }
+  assertion r.total_a_à_h = 25 001 201 €
+
+#[test]
+déclaration champ d'application TestMoinsValues:
+  résultat r contenu MoinsValuesÀLongTerme
+
+champ d'application TestMoinsValues:
+  définition r égal à résultat de MoinsValuesÀLongTerme avec {
+    -- à_l_ouverture: 10 000 €
+    -- imputée: 4 000 €
+    -- réalisée: 1 500 €
+  }
+  assertion r.restant_à_reporter = 7 500 €
+  assertion non r.imputation_excessive
+
+#[test]
+déclaration champ d'application TestMoinsValuesImputationExcessive:
+  résultat r contenu MoinsValuesÀLongTerme
+
+champ d'application TestMoinsValuesImputationExcessive:
+  définition r égal à résultat de MoinsValuesÀLongTerme avec {
+    -- à_l_ouverture: 1 000 €
+    -- imputée: 1 500 €
+    -- réalisée: 0 €
+  }
+  assertion r.imputation_excessive
+```
