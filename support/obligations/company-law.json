@@ -652,6 +652,66 @@
         "note": "Kledg writes no decision other than the approval of the accounts. Supporting it would take a decision template per event (minutes, updated statutes) and the deadline; the filing goes through the guichet unique."
       },
       "law": []
+    },
+    {
+      "id": "CO-MENTIONS",
+      "domain": "company-law",
+      "label": "Mandatory mentions on invoices, order forms, letters, price lists, advertising and the website: name, form and capital, seat, SIREN with « RCS » and the city of the registry",
+      "source": ["C. com. art. R123-237", "C. com. art. R123-238"],
+      "applies": {"form": ["@company"]},
+      "when": null,
+      "frequency": "permanent, on every document addressed to third parties",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg issues no commercial document of its own: invoices are created in Qonto (lib/invoices/create-in-qonto.service.ts) with the late-payment mentions, the identity mentions come from the Qonto organisation; docs/factures-et-tiers.md says the mentions belong to the invoicing tool."
+      },
+      "law": []
+    },
+    {
+      "id": "CO-CAPITAL-PAYUP",
+      "domain": "company-law",
+      "label": "Paying up the subscribed cash capital: the share required at the subscription, the rest on call within five years",
+      "source": ["C. com. art. L227-1", "C. com. art. L225-144", "C. com. art. L223-7"],
+      "applies": {"form": ["@capital"]},
+      "when": "if part of the cash capital was not paid up at the incorporation or the capital increase",
+      "frequency": "calls decided by the president (gérant); the balance within five years of the registration or of the increase",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg reads the uncalled capital accounts for the reduced corporate tax rate condition (capital fully paid up) but tracks neither the calls nor the five-year deadline."
+      },
+      "law": []
+    },
+    {
+      "id": "CO-DISSOLUTION",
+      "domain": "company-law",
+      "label": "Dissolution and liquidation: decision and its publication, liquidator, yearly and final accounts of liquidation filed at the registry, deregistration (or universal transfer of assets to a sole associé that is a legal person)",
+      "source": ["C. com. art. L237-2", "C. com. art. L237-3", "C. com. art. L237-25", "C. com. art. R237-7", "C. com. art. R237-9", "C. com. art. R123-75", "C. civ. art. 1844-5"],
+      "applies": {"form": ["@commercial"]},
+      "when": "on a dissolution (decision of the associé, term, court decision)",
+      "frequency": "event-driven: publication of the liquidator within one month; accounts within three months of each closing of the liquidation; final accounts filed, then deregistration",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg has no liquidation flow (dissolution appears only as an option of the equity-below-half decision in lib/approval). The tax side is IS-CESSATION."
+      },
+      "law": []
+    },
+    {
+      "id": "CO-SUSTAINABILITY",
+      "domain": "company-law",
+      "label": "Sustainability information (CSRD) in the management report, certified, and filed at the registry",
+      "source": ["C. com. art. L232-6-3", "C. com. art. L230-1"],
+      "applies": {"form": ["@commercial"]},
+      "when": "a large undertaking in the sense of L230-1 (or a listed one), from the exercices the article sets",
+      "frequency": "each exercice, in the management report",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "sustainabilityInformation exists in @kledg/law and Kledg does not call it; lib/approval/pack.ts only names the filing of the report by such companies. candidate for out-of-scope: non-financial reporting, outside the accounts."
+      },
+      "law": ["sustainabilityInformation"]
     }
   ]
 }

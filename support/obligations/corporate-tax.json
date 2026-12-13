@@ -19,7 +19,7 @@
       "id": "IS-2571",
       "domain": "corporate-tax",
       "label": "Quarterly corporate tax instalments with the relevé 2571-SD (social contribution and contribution on rental income included)",
-      "source": ["CGI art. 1668, 1", "CGI ann. III art. 359"],
+      "source": ["CGI art. 1668, 1", "CGI ann. III art. 359", "CGI art. 1681 septies, 1", "CGI art. 1649 quater B quater"],
       "applies": {"profitTax": ["IS"]},
       "when": "from the second exercice, when the corporate tax of reference exceeds the exemption threshold of CGI art. 1668, 1",
       "frequency": "four instalments, by 15 March, 15 June, 15 September and 15 December, in an order set by the closing date",
@@ -34,7 +34,7 @@
       "id": "IS-2572",
       "domain": "corporate-tax",
       "label": "Balance of the corporate tax with the relevé de solde 2572-SD",
-      "source": ["CGI art. 1668, 2"],
+      "source": ["CGI art. 1668, 2", "CGI art. 1681 septies, 1", "CGI art. 1649 quater B quater"],
       "applies": {"profitTax": ["IS"]},
       "when": null,
       "frequency": "each exercice, by the 15th of the fourth month after the closing (15 May for a closing on 31 December)",
@@ -237,6 +237,81 @@
         "status": "missing",
         "where": [],
         "note": "Outside the size of Kledg's companies; the management fees module records intra-group billing but no 2257."
+      },
+      "law": []
+    },
+    {
+      "id": "IS-PARTNER-INTEREST",
+      "domain": "corporate-tax",
+      "label": "Deduction cap on interest paid on associés' current accounts (average rate of variable-rate loans to companies, capital fully paid up) and the add-back of the excess on the liasse",
+      "source": ["CGI art. 39, 1, 3°", "CGI art. 212, I"],
+      "applies": {"profitTax": ["IS"]},
+      "when": "if it pays interest on sums left or lent by its associés (current accounts, loans)",
+      "frequency": "each exercice, in the return of results (2058-A line XZ, 2033-B line 330)",
+      "kledg": {
+        "status": "partial",
+        "where": ["lib/corporate-tax/partner-interest.ts", "lib/corporate-tax/checks.ts", "lib/corporate-tax/forms.ts"],
+        "note": "Kledg reads account 6615 and computes the non-deductible excess with partnerInterestLimit once the user types the average sums left by the associés and the rate limit of the exercice (published quarterly, not held by Kledg); the related-company limit of art. 212, I and the cap on net financial charges of art. 212 bis are not computed (lib/corporate-tax/forms.ts). The interest is also reported on the IFU (OTH-IFU) and withheld on the 2777 (OTH-2777)."
+      },
+      "law": ["partnerInterestLimit"]
+    },
+    {
+      "id": "IS-209B",
+      "domain": "corporate-tax",
+      "label": "Profits of a controlled foreign entity in a privileged tax regime (CFC): share taxed in France and the documents attached to the return",
+      "source": ["CGI art. 209 B"],
+      "applies": {"profitTax": ["IS"]},
+      "when": "if it holds more than 50 % (5 % in some cases) of an entity or exploits an enterprise established outside France and subject there to a privileged tax regime (CGI art. 238 A)",
+      "frequency": "each exercice, with the return of results",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "lib/corporate-tax/compute.ts only labels the subtotal line K7 of the liasse; Kledg holds no foreign holding, computes no share of foreign profit and produces none of the documents."
+      },
+      "law": []
+    },
+    {
+      "id": "IS-54-SEPTIES",
+      "domain": "corporate-tax",
+      "label": "Statement of the gains in deferral (état de suivi des plus-values en sursis) and register of the deferred gains after a merger, partial contribution of assets, split or contribution of shares",
+      "source": ["CGI art. 54 septies"],
+      "applies": {"profitTax": ["IS"]},
+      "when": "after an operation placed under a deferral regime (CGI art. 38, 7 bis; 210 A to 210 C; 151 octies...): the company receiving or contributing the assets",
+      "frequency": "the statement each exercice of the operation, with the return; the register kept until the assets leave the company",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg records no restructuring operation and no deferred gain."
+      },
+      "law": []
+    },
+    {
+      "id": "IS-2258",
+      "domain": "corporate-tax",
+      "label": "Country-by-country report (déclaration pays par pays 2258-SD) of a group with a consolidated turnover of 750 million euros or more",
+      "source": ["CGI art. 223 quinquies C"],
+      "applies": {"profitTax": ["IS"]},
+      "when": "it heads such a group, or is a French entity of it designated to file or whose foreign parent files in no state exchanging the report",
+      "frequency": "each exercice, within twelve months of the closing",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Group-level reporting; Kledg holds no group data. candidate for out-of-scope: the report is built from the group's consolidated data, beyond the books of one company."
+      },
+      "law": []
+    },
+    {
+      "id": "IS-PILLAR2",
+      "domain": "corporate-tax",
+      "label": "Global minimum tax of large groups (Pillar 2): notification 2065-INT, information return 2259-SD and complementary tax 2272-SD",
+      "source": ["CGI art. 223 VJ", "CGI art. 223 VL", "CGI art. 223 WW"],
+      "applies": {"profitTax": ["IS"]},
+      "when": "member of a multinational or domestic group whose consolidated revenue reached 750 million euros in at least two of the four previous exercices",
+      "frequency": "each exercice: 2065-INT with the return of results; 2259-SD and 2272-SD within fifteen months of the closing (eighteen for the first exercice)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg holds no group data. candidate for out-of-scope: computed at the level of the group from its consolidated accounts."
       },
       "law": []
     }
