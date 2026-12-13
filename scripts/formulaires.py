@@ -385,6 +385,26 @@ SOURCES = [
         ],
     },
     {
+        "dir": "dgfip/2039_sd/2027",
+        "module": "Rad2039_2027",
+        "name": "2039-SD",
+        "title": "Impôt sur les sociétés, report en arrière des déficits",
+        "year": 2027,
+        "cerfa": "14471*16",
+        "retrieved": "2026-12-13",
+        "notice_no": "51546#16",
+        "form": "2039-sd_5623",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2039-sd/2027/2039-sd_5623.pdf",
+        "notice": "2039-sd_5624",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2039-sd/2027/2039-sd_5624.pdf",
+        "parts": [
+            # Two pages of form, two of notice: one part for the whole form.
+            {"num": "declaration", "label": "déclaration", "title": "Report en arrière des déficits",
+             "form": ("cerfa", None),
+             "notice": ("cerfa", None)},
+        ],
+    },
+    {
         "dir": "dgfip/1329_def/2025",
         "module": "Cvae1329def_2025",
         "name": "1329-DEF",

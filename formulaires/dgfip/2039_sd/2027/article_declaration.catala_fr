@@ -1,0 +1,781 @@
+> Module Rad2039_2027_declaration
+
+> Usage de Cgi_220_quinquies
+
+## Formulaire n° 2039-SD 2027, déclaration : Report en arrière des déficits
+
+_Cerfa n° 14471*16, notice n° 51546#16, impots.gouv.fr, retrieved 2026-12-13: 2039-sd_5623.pdf, pages 1 à 2; 2039-sd_5624.pdf, pages 1 à 2._
+
+**Déclaration de report en arrière des déficits, formulaire n° 2039-SD (millésime 2027).**
+Le champ Déclaration remplit les lignes 6 à 20 du cadre « Exercice N-1 » à
+partir des montants que le déclarant reporte, pour chacune des deux colonnes
+du taux de l'impôt (ligne 1 : 25 % et 15 %), chaque montant étant arrondi à
+l'euro le plus proche :
+
+- ligne 6 = (ligne 4 + ligne 5) divisée par le taux de la colonne ;
+  ligne 7 = ligne 6 x [(ligne 2 - ligne 3) : ligne 2] ;
+- ligne 9 = ligne 8 divisée par le taux ; ligne 10 = ligne 9 x [(ligne 2 -
+  ligne 3 - ligne 7) : ligne 2] ;
+- ligne 11 = lignes 3 + 7 + 10, le bénéfice exclu ; ligne 12 = ligne 2 -
+  ligne 11, le bénéfice d'imputation ;
+- ligne 15, le déficit reporté en arrière, est celui de l'article 220
+  quinquies du code (module Cgi_220_quinquies, champ ReportEnArrière) : le
+  déficit, ou le montant de l'option, dans la limite du plus faible de
+  1 000 000 € et du bénéfice non distribué et non exclu, rien quand l'option
+  est exclue (II) ou que l'article ne s'applique pas à la date de clôture ;
+- ligne 13, la part de la ligne 15 imputée dans chaque colonne, « en
+  priorité sur le bénéfice soumis au taux à 25 %, puis sur le bénéfice
+  soumis au taux réduit » ; ligne 14 = ligne 13 x taux ;
+- lignes 16 à 18 : le déficit, le déficit reporté en arrière, le reste
+  reportable en avant ; ligne 19, la créance, total des lignes 14 ;
+- ligne 20, le crédit d'impôt RES de l'exercice N, reporté tel quel.
+
+Lectures retenues. Le bénéfice déclaré, la fraction distribuée et le
+bénéfice exclu que l'article 220 quinquies compare sont les totaux des deux
+colonnes des lignes 2, 3 et (7 + 10) : la ligne 12 additionnée vaut la
+fraction non distribuée et non exclue de l'article. La ligne 2 est déjà hors
+bénéfice exonéré (notice, ligne 2). Les taux de la ligne 1 sont ceux du
+formulaire (25 % et 15 %), pas ceux de l'article 219 à la date de
+l'exercice N-1. Les montants sont portés en euros entiers, arrondis au plus
+proche : la notice ne dit pas d'arrondi, le formulaire ne prend pas de
+centimes.
+
+Sont laissés au déclarant : les montants des lignes 2 à 5 et 8 (le bénéfice
+par taux, les distributions, la ventilation des crédits d'impôt entre les
+colonnes que la notice décrit aux lignes 4, 5 et 8), le montant sur lequel
+porte l'option, et le point de savoir si elle est exclue.
+
+```catala-metadata
+déclaration champ d'application Colonne:
+  # Ligne 1 : 25 % ou 15 %.
+  entrée taux contenu décimal
+  entrée ligne_2 contenu argent
+  entrée ligne_3 contenu argent
+  entrée ligne_4 contenu argent
+  entrée ligne_5 contenu argent
+  entrée ligne_8 contenu argent
+  interne positif contenu argent dépend de montant contenu argent
+  interne prorata contenu argent dépend de base contenu argent, restant contenu argent
+  résultat bénéfice contenu argent
+  résultat distributions contenu argent
+  résultat ligne_6 contenu argent
+  résultat ligne_7 contenu argent
+  résultat ligne_9 contenu argent
+  résultat ligne_10 contenu argent
+  résultat ligne_11 contenu argent
+  résultat ligne_12 contenu argent
+
+déclaration champ d'application Déclaration:
+  # Date de clôture de l'exercice déficitaire (date d'appréciation de
+  # l'article 220 quinquies).
+  entrée date_clôture contenu date
+  # Lignes 2 à 5 et 8, colonne 25 % (normal) et colonne 15 % (réduit).
+  entrée bénéfice_normal contenu argent
+  entrée distributions_normal contenu argent
+  entrée crédits_revenus_mobiliers_normal contenu argent
+  entrée autres_crédits_normal contenu argent
+  entrée crédit_res_normal contenu argent
+  entrée bénéfice_réduit contenu argent
+  entrée distributions_réduit contenu argent
+  entrée crédits_revenus_mobiliers_réduit contenu argent
+  entrée autres_crédits_réduit contenu argent
+  entrée crédit_res_réduit contenu argent
+  # Ligne 16 : déficit de l'exercice (montant positif).
+  entrée déficit contenu argent
+  # Montant sur lequel porte l'option.
+  entrée montant_option contenu argent
+  # Exercice de cession, cessation, fusion ou liquidation judiciaire.
+  entrée option_exclue contenu booléen
+  # Ligne 20 : crédit d'impôt RES obtenu au titre de l'exercice N.
+  entrée crédit_res_exercice_n contenu argent
+  interne report contenu Cgi_220_quinquies.ReportEnArrière
+  résultat normal contenu Colonne
+  résultat réduit contenu Colonne
+  résultat ligne_13_normal contenu argent
+  résultat ligne_13_réduit contenu argent
+  résultat ligne_14_normal contenu argent
+  résultat ligne_14_réduit contenu argent
+  résultat ligne_15 contenu argent
+  résultat ligne_16 contenu argent
+  résultat ligne_17 contenu argent
+  résultat ligne_18 contenu argent
+  résultat ligne_19 contenu argent
+  résultat ligne_20 contenu argent
+```
+
+### Formulaire
+
+￼
+
+N° 2039-SD
+
+(2027)
+
+cerfa
+
+N° 14471*16
+
+Formulaire obligatoire
+
+(article 220 quinquies du CGI)
+
+REPORT EN ARRIÈRE DES DÉFICITS
+
+(Article 220 quinquies du code général des impôts)
+
+I. IDENTIFICATION DE L’ENTREPRISE
+
+Dénomination de la société et adresse du principal établissement | N° SIREN de l’entreprise :
+
+Adresse du siège social (si elle est différente de
+
+l’adresse ci-contre) :
+
+Tél. :
+
+Activités exercées (souligner l’activité principale) :
+
+Société bénéficiant du régime fiscal des groupes de sociétés (cocher la case) : 
+
+II. OPTION FORMULÉE LORS DU DÉPÔT DE LA DÉCLARATION DE RÉSULTATS
+
+Le soussigné (nom, prénom, qualité)………………………………………………………………………………………………………
+
+Déclare que l’entreprise ci-dessus désignée a opté, lors du dépôt de la déclaration de résultats , pour le report en
+
+arrière :
+
+1 – du déficit constaté au cours de l’exercice ouvert le …………………… et clos le ……………………
+
+2 – | du déficit d’ensemble du groupe (article 223 A du CGI) constaté au cours de l’exercice ouvert
+
+le …………………… et clos le ……………………
+
+Le déficit reporté en arrière s’élève à …………………………………………… (cf. ligne 15)
+
+A ……………………, le ……………………
+
+Signature du déclarant,
+
+Exercice N-1
+
+I. DÉTERMINATION DU BÉNÉFICE D’IMPUTATION
+
+Taux de l’impôt sur les sociétés | 1 | 25 % | 15 %1
+
+Bénéfice fiscal effectivement soumis à l’IS au taux
+
+normal ou au taux réduit | 2
+
+Calcul du bénéfice exclu
+
+Distributions effectuées par prélèvement soit sur le
+
+bénéfice au taux normal, soit sur le bénéfice au taux | 3
+
+réduit
+
+Fraction non distribuée des bénéfices imposés au taux normal et au taux réduit ayant donné lieu à un impôt payé au moyen
+
+de crédits ou réductions d’impôt
+
+Montant de l’IS acquitté au moyen de crédits d’impôt
+
+attachés aux revenus mobiliers | 4
+
+Montant de l’IS acquitté au moyen des autres crédits ou
+
+réductions d’impôt | 5
+
+Total des lignes 4 et 5 divisé par le taux de l’impôt
+
+correspondant à la colonne | 6
+
+Ligne 6 x [(ligne 2 - ligne 3) : ligne 2] | 7
+
+Fraction des bénéfices ayant ouvert droit au crédit d’impôt rachat d’une entreprise par ses salariés (RES) (articles 220 quater
+
+et 220 quater A) qui n’a pas été distribuée et n’a pas donné lieu à un impôt payé au moyen de crédits ou réductions d’impôt
+
+Calcul du crédit d’impôt retenu en application des
+
+articles 220 quater et 220 quater A | 8
+
+Ligne 8 divisée par le taux d’impôt correspondant à la
+
+colonne | 9
+
+Ligne 9 x [(ligne 2 - ligne 3 - ligne 7) : ligne 2] | 10
+
+Montant du bénéfice exclu = total des lignes 3, 7 et 10 | 11
+
+Bénéfice d’imputation = ligne 2 - ligne 11 | 12
+
+II. IMPUTATION DU DÉFICIT
+
+Fraction du déficit reporté en arrière, dans la limite du
+
+montant le plus faible entre 1 000 000 € et le bénéfice | 13
+
+fiscal d’imputation
+
+Calcul de la créance (montant porté ligne 13 multiplié
+
+par le taux de l’impôt correspondant à la colonne) | 14
+
+Montant du déficit reporté en arrière =
+
+(totalisation des sommes portées ligne 13) | 15
+
+III. DÉTERMINATION DES DÉFICITS REPORTABLES EN AVANT
+
+Montant du déficit constaté au titre de l’exercice ouvert le ……………
+
+et clos le ……………… | 16
+
+(report de la ligne XJ du tableau n° 2058-A ou ligne 354 du tableau n° 2033-B)2
+
+Montant du déficit reporté en arrière (reporter le montant de la ligne 15) | 17
+
+Montant du déficit reportable en avant (ligne 16 - ligne 17) | 18
+
+IV. MONTANT DE LA CRÉANCE
+
+Totalisation des sommes portées ligne 143 | 19
+
+V. ENTREPRISE AYANT FAIT L’OBJET D’UN RACHAT PAR SES SALARIÉS
+
+Montant du crédit d’impôt rachat d’une entreprise par ses salariés (RES) (articles 220 quater et 220 quater A du CGI) obtenu par
+
+la société constituée pour le rachat au titre de l’exercice N :
+
+Exercice N | 20
+
+1 Les entreprises dont le chiffre d’affaires, le cas échéant ramené à 12 mois, est inférieur à 10 millions d’euros (pour les exercices clos au 31 décembre
+
+2022) et dont le capital est détenu pour 75 % au moins par des personnes physiques directement ou indirectement sont imposées dans la limite de 42 500
+
+euros par période de 12 mois au taux de 15 %.
+
+2 Reporter dans cette case le montant des lignes K6 et YJ du tableau 2058-B ou 984 et 860 du tableau 2033-D de l’exercice en cours.
+
+3 La créance de report en arrière du déficit est égale à l’impôt acquitté à raison du bénéfice d’imputation (article 220 quinquies I 4ème alinéa du CGI).
+
+2
+
+### Notice
+
+**cerfa**
+
+**N° 51546#16**
+
+**N° 2039-NOT-SD**
+
+**(2027)**
+
+**NOTICE POUR REMPLIR LA DÉCLARATION DE REPORT EN ARRIÈRE DES DÉFICITS**
+
+**(Article 220 quinquies du code général des impôts)**
+
+La déclaration de report en arrière des déficits est déposée auprès du
+comptable des finances publiques à la date de liquidation de l’impôt sur les
+sociétés de l’exercice au titre duquel l’option est exercée. Elle accompagne
+le relevé de solde
+
+n° 2572-SD. Il est rappelé que le seul dépôt de la déclaration de report en
+arrière des déficits n° 2039-SD n’emporte pas option pour le report en arrière
+du déficit, laquelle ne peut être formalisée que dans les mêmes délais que
+ceux prévus pour le dépôt de la déclaration de résultats ayant constaté ce
+déficit.
+
+L’option est en effet effectuée lors du dépôt de la déclaration de résultats
+ayant constaté ce déficit , soit dans les trois mois de la clôture de
+l’exercice (ou au deuxième jour ouvré suivant le 1er mai lorsque l’entreprise
+clôture ses exercices au 31 décembre de chaque année). En fonction de leur
+régime d’imposition, les entreprises formalisent leur option pour le report en
+arrière en complétant soit la ligne ZL du tableau n° 2058-A-SD, soit la ligne
+346 du tableau n° 2033-B-SD.
+
+**Observation : remboursement de la créance née du report en arrière des déficits**
+
+La créance née du report en arrière des déficits est remboursable au terme des
+cinq années suivant la date de clôture de l’exercice d’origine du déficit au
+titre duquel l’entreprise a opté pour le report en arrière des déficits.
+
+Les entreprises ayant fait l’objet d’un jugement prononçant l’ouverture d’une
+procédure de sauvegarde, de redressement ou de liquidation judiciaires peuvent
+demander le remboursement de leurs créances fiscales nées du report en arrière
+des déficits.
+
+L’article 19 de la loi du 29 décembre 2020 de finances pour 2021 étend le
+champ des entreprises autorisées à demander le remboursement anticipé de leurs
+créances de RAD à celles soumises à une procédure de conciliation ouverte en
+application de l’article L.611-4 du code de commerce . Cette mesure s’applique
+pour les créances constatées à compter du 1er janvier 2021
+
+Le remboursement anticipé concerne les créances non utilisées à compter de la
+date du jugement qui a ouvert ces procédures, ainsi que les créances nées
+pendant la période couverte par ces procédures. Cette demande est formulée sur
+l’imprimé n° 2573-SD, étant précisé qu’un intérêt légal vient en déduction du
+montant de la créance remboursée.
+
+La demande de restitution de la créance à l’issue de la période d’imputation
+s’effectue en complétant l’imprimé n° 2573-SD « suivi des créances »
+disponible sur le site www.impots.gouv.fr . La demande de remboursement peut
+être effectuée par voie dématérialisée en téléchargeant le formulaire n°
+2573-SD. Si l'entreprise télédéclare, via TDFC, le formulaire n° 2573-SD
+dématérialisé devra obligatoirement être utilisé pour la demande de
+remboursement.
+
+** Détermination du bénéfice d’imputation**
+
+**Ligne 2 :**
+
+Il s’agit du bénéfice, déterminé dans les conditions mentionnées aux articles
+209 et suivants du CGI, soumis soit au taux normal de l’impôt sur les
+sociétés, soit au taux réduit de 15 % prévu au b du I de l’article 219 du même
+code en faveur des petites et moyennes entreprises. Ce bénéfice apparaît à la
+rubrique 1 « résultat fiscal » du cadre C de la déclaration n° 2065. En outre,
+ce bénéfice ne doit pas avoir fait l’objet d’une exonération ou d’un
+abattement en application des articles 44 sexies, 44 sexies A, 44 octies A, 44
+terdecies, 44 quaterdecies, 44 quindecies, 44 sexdecies et 44 septdecies du
+CGI (exonérations entreprises nouvelles, jeunes entreprises innovantes,
+entreprises implantées dans les zones franches urbaines – territoires
+entrepreneurs, entreprises implantées dans les zones de restructuration de la
+défense, entreprises implantées dans les zones franches d’activités des
+départements d’outre-mer, entreprises implantées dans une zone de
+revitalisation rurale, entreprises implantées dans les bassins urbains à
+dynamiser, entreprises implantées dans les zones de développement
+prioritaire), et 207 à 208 quinquies du CGI (exonérations et régimes
+particuliers).
+
+**Ligne 3 :**
+
+Il s’agit des distributions effectuées par prélèvements sur le bénéfice au
+taux à 25 % ou au taux réduit de 15 %.
+
+**Ligne 4 :**
+
+Pour la détermination du bénéfice d’imputation, les crédits d’impôt sont
+réputés affectés au paiement de l’impôt sur les sociétés dû aux taux de 25 %
+ou au taux réduit dans la proportion existant entre l’impôt dû respectivement
+à ces taux et le montant total de l’impôt sur les sociétés dû au titre de
+l’exercice ou de la période d’imposition considérée.
+
+Effectuer par conséquent les calculs suivants :
+
+- Pour la détermination du bénéfice d’imputation soumis au taux de 25 % :
+crédits d’impôt afférents à des revenus mobiliers x (Montant de l’IS calculé
+au taux de 25 % / Totalité de l’IS de l’exercice avant imputation des crédits
+d’impôt)
+
+- Pour la détermination du bénéfice d’imputation soumis au taux réduit de 15 %
+: crédits d’impôt afférents à des revenus mobiliers x (Montant de l’IS calculé
+au taux réduit / Totalité de l’IS de l’exercice avant imputation des crédits
+d’impôt) ￼
+
+**Ligne 5 :**
+
+Effectuer les calculs suivants :
+
+- Pour la détermination du bénéfice d’imputation soumis au taux de 25 % :
+[montant total des autres crédits ou réductions d’impôt utilisés pour le
+paiement de l’IS x (montant de l’IS calculé au taux de 27,5 % - montant de la
+ligne 4)] / (montant total de l’IS - montant total des crédits d’impôt
+attachés aux revenus de valeurs mobilières utilisés en paiement de l’IS de
+l’exercice) -
+
+- Pour la détermination du bénéfice d’imputation soumis au taux réduit de 15 %
+: [montant total des autres crédits ou réductions d’impôt utilisés pour le
+paiement de l’IS x (montant de l’IS calculé au taux réduit - montant de la
+ligne 4)] / (montant total de l’IS - montant total des crédits d’impôt
+attachés aux revenus de valeurs mobilières utilisés en paiement de l’IS de
+l’exercice)
+
+**Ligne 6 :**
+
+Ce calcul correspond au montant des bénéfices imposés au taux de 25 % ou au
+taux réduit de 15 % ayant donné lieu à un impôt payé au moyen de crédits ou
+réductions d’impôt.
+
+**Ligne 7 :**
+
+Ce calcul correspond au montant des bénéfices ayant donné lieu à un impôt payé
+au moyen de crédits ou réductions d’impôt, limités à la fraction non
+distribuée des bénéfices.
+
+**Ligne 8 :**
+
+Effectuer les calculs suivants :
+
+- Pour la détermination du bénéfice d’imputation soumis au taux de 25 % :
+crédit d’impôt RES x (montant de l’IS au taux de 25 % / montant total de l’IS
+acquitté au titre de l’exercice concerné) -
+
+- Pour la détermination du bénéfice d’imputation soumis au taux réduit de 15 %
+: crédit d’impôt RES x (montant de l’IS au taux réduit / montant total de l’IS
+acquitté au titre de l’exercice concerné)
+
+**Ligne 9 :**
+
+Ce calcul correspond au montant du bénéfice imposé aux taux à 25 % ou au taux
+réduit de 15 % ayant donné lieu à un crédit d’impôt RES (articles 220 quater
+et 220 quater A du CGI).
+
+**Ligne 10 :**
+
+Ce calcul correspond à la fraction des bénéfices ayant donné lieu à un crédit
+d’impôt RES qui n’a pas été distribué et n’a pas donné lieu à un impôt payé au
+moyen de crédits ou réductions d’impôt.
+
+** Imputation des déficits**
+
+**Ligne 13 :**
+
+Il doit être procédé à l’imputation du déficit porté en ligne 15 à hauteur du
+montant le plus faible entre 1 000 000 € et le bénéfice d’imputation .
+Lorsqu’un déficit est susceptible d’être reporté en arrière sur les bénéfices
+d’un exercice soumis pour partie au taux de 15 %, et pour partie au taux de 25
+% , le déficit est imputé en priorité sur le bénéfice soumis au taux à 25 %,
+puis sur le bénéfice soumis au taux réduit.
+
+** Détermination du déficit reportable en avant**
+
+**Ligne 18 :**
+
+La différence entre la ligne 16 et la ligne 17 constitue le montant du déficit
+reportable en avant après application du report en arrière. Le montant du
+déficit est porté ligne YJ du tableau n° 2058-B (régime réel normal) ou ligne
+860 du tableau n° 2033-D (régime simplifié d’imposition).
+
+** Montant de la créance sur l’État résultant du report en arrière**
+
+La créance née du report en arrière des déficits correspond à l’impôt sur les
+sociétés effectivement acquitté à raison du bénéfice sur lequel ce déficit est
+imputé.
+
+** Entreprises ayant fait l’objet d’un rachat par ses salariés (RES)**
+
+La société rachetée doit joindre à la déclaration n° 2039-SD un document
+attestant le montant du crédit d’impôt obtenu par la société constituée pour
+le rachat au titre de l’exercice qui suit celui de la réalisation du bénéfice
+sur lequel le déficit est imputé.
+
+Le crédit d’impôt qui figure dans cette rubrique au titre de l’exercice N est
+pris en compte pour la détermination du bénéfice d’imputation de la société
+rachetée au titre de l’exercice N-1 (cf. lignes 8, 9 et 10).
+
+```catala
+champ d'application Colonne:
+  définition positif de montant égal à si montant > 0 € alors montant sinon 0 €
+  # « [...] x [(restant) : ligne 2] », nul quand la ligne 2 est nulle.
+  définition prorata de base, restant égal à
+    si bénéfice = 0 € alors 0 €
+    sinon arrondi de (base * ((positif de restant) / bénéfice))
+
+  définition bénéfice égal à arrondi de (positif de ligne_2)
+  définition distributions égal à arrondi de (positif de ligne_3)
+  # « Total des lignes 4 et 5 divisé par le taux de l'impôt correspondant à
+  # la colonne »
+  définition ligne_6 égal à
+    arrondi de ((arrondi de (positif de ligne_4) + arrondi de (positif de ligne_5)) * (1,0 / taux))
+  # « Ligne 6 x [(ligne 2 - ligne 3) : ligne 2] »
+  définition ligne_7 égal à prorata de ligne_6, (bénéfice - distributions)
+  # « Ligne 8 divisée par le taux d'impôt correspondant à la colonne »
+  définition ligne_9 égal à arrondi de (arrondi de (positif de ligne_8) * (1,0 / taux))
+  # « Ligne 9 x [(ligne 2 - ligne 3 - ligne 7) : ligne 2] »
+  définition ligne_10 égal à prorata de ligne_9, (bénéfice - distributions - ligne_7)
+  # « Montant du bénéfice exclu = total des lignes 3, 7 et 10 »
+  définition ligne_11 égal à distributions + ligne_7 + ligne_10
+  # « Bénéfice d'imputation = ligne 2 - ligne 11 »
+  définition ligne_12 égal à positif de (bénéfice - ligne_11)
+
+champ d'application Déclaration:
+  # Ligne 1 : « 25 % » et « 15 % ».
+  définition normal égal à résultat de Colonne avec {
+    -- taux: 0,25
+    -- ligne_2: bénéfice_normal
+    -- ligne_3: distributions_normal
+    -- ligne_4: crédits_revenus_mobiliers_normal
+    -- ligne_5: autres_crédits_normal
+    -- ligne_8: crédit_res_normal
+  }
+  définition réduit égal à résultat de Colonne avec {
+    -- taux: 0,15
+    -- ligne_2: bénéfice_réduit
+    -- ligne_3: distributions_réduit
+    -- ligne_4: crédits_revenus_mobiliers_réduit
+    -- ligne_5: autres_crédits_réduit
+    -- ligne_8: crédit_res_réduit
+  }
+
+  # CGI, art. 220 quinquies : « dans la limite du montant le plus faible
+  # entre le bénéfice déclaré au titre de l'exercice précédent et un montant
+  # de 1 000 000 € », « dans la limite de la fraction non distribuée de ce
+  # bénéfice et à l'exclusion du bénéfice [...] qui a donné lieu à un impôt
+  # payé au moyen de crédits ou de réductions d'impôts ».
+  définition report égal à résultat de Cgi_220_quinquies.ReportEnArrière avec {
+    -- date_appréciation: date_clôture
+    -- déficit: arrondi de déficit
+    -- montant_option: arrondi de montant_option
+    -- bénéfice_précédent: normal.bénéfice + réduit.bénéfice
+    -- bénéfice_distribué: normal.distributions + réduit.distributions
+    -- bénéfice_exclu:
+         normal.ligne_7 + normal.ligne_10 + réduit.ligne_7 + réduit.ligne_10
+    -- option_exclue: option_exclue
+  }
+
+  # « Montant du déficit reporté en arrière = (totalisation des sommes
+  # portées ligne 13) »
+  définition ligne_15 égal à report.déficit_reporté_en_arrière
+  # « le déficit est imputé en priorité sur le bénéfice soumis au taux à
+  # 25 %, puis sur le bénéfice soumis au taux réduit. »
+  définition ligne_13_normal égal à
+    si ligne_15 < normal.ligne_12 alors ligne_15 sinon normal.ligne_12
+  définition ligne_13_réduit égal à
+    soit reste égal à ligne_15 - ligne_13_normal dans
+    si reste < réduit.ligne_12 alors reste sinon réduit.ligne_12
+  # « Calcul de la créance (montant porté ligne 13 multiplié par le taux de
+  # l'impôt correspondant à la colonne) »
+  définition ligne_14_normal égal à arrondi de (ligne_13_normal * 25 %)
+  définition ligne_14_réduit égal à arrondi de (ligne_13_réduit * 15 %)
+
+  définition ligne_16 égal à arrondi de déficit
+  # « Montant du déficit reporté en arrière (reporter le montant de la
+  # ligne 15) »
+  définition ligne_17 égal à ligne_15
+  # « Montant du déficit reportable en avant (ligne 16 - ligne 17) »
+  définition ligne_18 égal à report.déficit_reportable_en_avant
+  # « Totalisation des sommes portées ligne 14 »
+  définition ligne_19 égal à ligne_14_normal + ligne_14_réduit
+  définition ligne_20 égal à arrondi de crédit_res_exercice_n
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestSimple:
+  résultat r contenu Déclaration
+
+champ d'application TestSimple:
+  # Bénéfice N-1 de 600 000 € au taux normal, dont 100 000 € distribués, et
+  # 42 500 € au taux réduit ; déficit de 300 000 €, imputé sur le taux normal.
+  définition r égal à résultat de Déclaration avec {
+    -- date_clôture: |2026-12-31|
+    -- bénéfice_normal: 600 000 €
+    -- distributions_normal: 100 000 €
+    -- crédits_revenus_mobiliers_normal: 0 €
+    -- autres_crédits_normal: 0 €
+    -- crédit_res_normal: 0 €
+    -- bénéfice_réduit: 42 500 €
+    -- distributions_réduit: 0 €
+    -- crédits_revenus_mobiliers_réduit: 0 €
+    -- autres_crédits_réduit: 0 €
+    -- crédit_res_réduit: 0 €
+    -- déficit: 300 000 €
+    -- montant_option: 300 000 €
+    -- option_exclue: faux
+    -- crédit_res_exercice_n: 0 €
+  }
+  assertion r.normal.ligne_11 = 100 000 €
+  assertion r.normal.ligne_12 = 500 000 €
+  assertion r.réduit.ligne_12 = 42 500 €
+  assertion r.ligne_13_normal = 300 000 €
+  assertion r.ligne_13_réduit = 0 €
+  assertion r.ligne_14_normal = 75 000 €
+  assertion r.ligne_15 = 300 000 €
+  assertion r.ligne_18 = 0 €
+  assertion r.ligne_19 = 75 000 €
+
+#[test]
+déclaration champ d'application TestDeuxColonnes:
+  résultat r contenu Déclaration
+
+champ d'application TestDeuxColonnes:
+  # Déficit de 2 500 000 € : limite de 942 500 € (le bénéfice d'imputation,
+  # sous 1 000 000 €), d'abord 900 000 € à 25 %, puis 42 500 € à 15 %.
+  définition r égal à résultat de Déclaration avec {
+    -- date_clôture: |2026-12-31|
+    -- bénéfice_normal: 900 000 €
+    -- distributions_normal: 0 €
+    -- crédits_revenus_mobiliers_normal: 0 €
+    -- autres_crédits_normal: 0 €
+    -- crédit_res_normal: 0 €
+    -- bénéfice_réduit: 42 500 €
+    -- distributions_réduit: 0 €
+    -- crédits_revenus_mobiliers_réduit: 0 €
+    -- autres_crédits_réduit: 0 €
+    -- crédit_res_réduit: 0 €
+    -- déficit: 2 500 000 €
+    -- montant_option: 2 500 000 €
+    -- option_exclue: faux
+    -- crédit_res_exercice_n: 0 €
+  }
+  assertion r.ligne_15 = 942 500 €
+  assertion r.ligne_13_normal = 900 000 €
+  assertion r.ligne_13_réduit = 42 500 €
+  assertion r.ligne_14_normal = 225 000 €
+  assertion r.ligne_14_réduit = 6 375 €
+  assertion r.ligne_17 = 942 500 €
+  assertion r.ligne_18 = 1 557 500 €
+  assertion r.ligne_19 = 231 375 €
+
+#[test]
+déclaration champ d'application TestCrédits:
+  résultat r contenu Déclaration
+
+champ d'application TestCrédits:
+  # Ligne 6 = 5 000 / 25 % = 20 000 ; ligne 7 = 20 000 x 300 000 / 400 000
+  # = 15 000 ; ligne 9 = 1 000 / 25 % = 4 000 ; ligne 10 = 4 000 x
+  # 285 000 / 400 000 = 2 850 ; ligne 11 = 117 850 ; ligne 12 = 282 150 ;
+  # créance = 282 150 x 25 % = 70 537,50, arrondi à 70 538 €.
+  définition r égal à résultat de Déclaration avec {
+    -- date_clôture: |2026-12-31|
+    -- bénéfice_normal: 400 000 €
+    -- distributions_normal: 100 000 €
+    -- crédits_revenus_mobiliers_normal: 2 500 €
+    -- autres_crédits_normal: 2 500 €
+    -- crédit_res_normal: 1 000 €
+    -- bénéfice_réduit: 0 €
+    -- distributions_réduit: 0 €
+    -- crédits_revenus_mobiliers_réduit: 0 €
+    -- autres_crédits_réduit: 0 €
+    -- crédit_res_réduit: 0 €
+    -- déficit: 500 000 €
+    -- montant_option: 500 000 €
+    -- option_exclue: faux
+    -- crédit_res_exercice_n: 4 000 €
+  }
+  assertion r.normal.ligne_6 = 20 000 €
+  assertion r.normal.ligne_7 = 15 000 €
+  assertion r.normal.ligne_9 = 4 000 €
+  assertion r.normal.ligne_10 = 2 850 €
+  assertion r.normal.ligne_11 = 117 850 €
+  assertion r.normal.ligne_12 = 282 150 €
+  assertion r.réduit.ligne_12 = 0 €
+  assertion r.ligne_15 = 282 150 €
+  assertion r.ligne_14_normal = 70 538 €
+  assertion r.ligne_18 = 217 850 €
+  assertion r.ligne_19 = 70 538 €
+  assertion r.ligne_20 = 4 000 €
+
+#[test]
+déclaration champ d'application TestMillionEtGrandsMontants:
+  résultat r contenu Déclaration
+  résultat partielle contenu Déclaration
+
+champ d'application TestMillionEtGrandsMontants:
+  # Au-delà de 2^31 centimes : déficit de 50 000 000 €, bénéfice de
+  # 30 000 000 € ; plafond de 1 000 000 €.
+  définition r égal à résultat de Déclaration avec {
+    -- date_clôture: |2026-12-31|
+    -- bénéfice_normal: 30 000 000 €
+    -- distributions_normal: 0 €
+    -- crédits_revenus_mobiliers_normal: 0 €
+    -- autres_crédits_normal: 0 €
+    -- crédit_res_normal: 0 €
+    -- bénéfice_réduit: 0 €
+    -- distributions_réduit: 0 €
+    -- crédits_revenus_mobiliers_réduit: 0 €
+    -- autres_crédits_réduit: 0 €
+    -- crédit_res_réduit: 0 €
+    -- déficit: 50 000 000 €
+    -- montant_option: 50 000 000 €
+    -- option_exclue: faux
+    -- crédit_res_exercice_n: 0 €
+  }
+  assertion r.ligne_15 = 1 000 000 €
+  assertion r.ligne_14_normal = 250 000 €
+  assertion r.ligne_18 = 49 000 000 €
+  # Option sur 400 000 € seulement.
+  définition partielle égal à résultat de Déclaration avec {
+    -- date_clôture: |2026-12-31|
+    -- bénéfice_normal: 30 000 000 €
+    -- distributions_normal: 0 €
+    -- crédits_revenus_mobiliers_normal: 0 €
+    -- autres_crédits_normal: 0 €
+    -- crédit_res_normal: 0 €
+    -- bénéfice_réduit: 0 €
+    -- distributions_réduit: 0 €
+    -- crédits_revenus_mobiliers_réduit: 0 €
+    -- autres_crédits_réduit: 0 €
+    -- crédit_res_réduit: 0 €
+    -- déficit: 50 000 000 €
+    -- montant_option: 400 000 €
+    -- option_exclue: faux
+    -- crédit_res_exercice_n: 0 €
+  }
+  assertion partielle.ligne_15 = 400 000 €
+  assertion partielle.ligne_19 = 100 000 €
+  assertion partielle.ligne_18 = 49 600 000 €
+
+#[test]
+déclaration champ d'application TestSansReport:
+  résultat exclue contenu Déclaration
+  résultat avant_2023 contenu Déclaration
+  résultat en_2023 contenu Déclaration
+
+champ d'application TestSansReport:
+  # Exercice de fusion (II) : pas de report en arrière.
+  définition exclue égal à résultat de Déclaration avec {
+    -- date_clôture: |2026-12-31|
+    -- bénéfice_normal: 600 000 €
+    -- distributions_normal: 0 €
+    -- crédits_revenus_mobiliers_normal: 0 €
+    -- autres_crédits_normal: 0 €
+    -- crédit_res_normal: 0 €
+    -- bénéfice_réduit: 0 €
+    -- distributions_réduit: 0 €
+    -- crédits_revenus_mobiliers_réduit: 0 €
+    -- autres_crédits_réduit: 0 €
+    -- crédit_res_réduit: 0 €
+    -- déficit: 300 000 €
+    -- montant_option: 300 000 €
+    -- option_exclue: vrai
+    -- crédit_res_exercice_n: 0 €
+  }
+  assertion exclue.ligne_15 = 0 €
+  assertion exclue.ligne_19 = 0 €
+  assertion exclue.ligne_18 = 300 000 €
+  # Clôture avant le 1er janvier 2023 : aucune rédaction de l'article 220
+  # quinquies n'est tenue, rien n'est reporté.
+  définition avant_2023 égal à résultat de Déclaration avec {
+    -- date_clôture: |2022-12-31|
+    -- bénéfice_normal: 600 000 €
+    -- distributions_normal: 0 €
+    -- crédits_revenus_mobiliers_normal: 0 €
+    -- autres_crédits_normal: 0 €
+    -- crédit_res_normal: 0 €
+    -- bénéfice_réduit: 0 €
+    -- distributions_réduit: 0 €
+    -- crédits_revenus_mobiliers_réduit: 0 €
+    -- autres_crédits_réduit: 0 €
+    -- crédit_res_réduit: 0 €
+    -- déficit: 300 000 €
+    -- montant_option: 300 000 €
+    -- option_exclue: faux
+    -- crédit_res_exercice_n: 0 €
+  }
+  assertion avant_2023.ligne_15 = 0 €
+  assertion avant_2023.ligne_19 = 0 €
+  définition en_2023 égal à résultat de Déclaration avec {
+    -- date_clôture: |2023-01-01|
+    -- bénéfice_normal: 600 000 €
+    -- distributions_normal: 0 €
+    -- crédits_revenus_mobiliers_normal: 0 €
+    -- autres_crédits_normal: 0 €
+    -- crédit_res_normal: 0 €
+    -- bénéfice_réduit: 0 €
+    -- distributions_réduit: 0 €
+    -- crédits_revenus_mobiliers_réduit: 0 €
+    -- autres_crédits_réduit: 0 €
+    -- crédit_res_réduit: 0 €
+    -- déficit: 300 000 €
+    -- montant_option: 300 000 €
+    -- option_exclue: faux
+    -- crédit_res_exercice_n: 0 €
+  }
+  assertion en_2023.ligne_15 = 300 000 €
+  assertion en_2023.ligne_19 = 75 000 €
+```
