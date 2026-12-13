@@ -1,6 +1,7 @@
 {
  "taggedDomains": [
-  "company-law"
+  "company-law",
+  "vat"
  ],
  "profiles": [
   {
@@ -251,7 +252,7 @@
     },
     "vat": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 177,
      "counts": {
       "calls": 136,
@@ -532,7 +533,7 @@
     },
     "vat": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 177,
      "counts": {
       "calls": 136,
@@ -816,7 +817,7 @@
     },
     "vat": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 177,
      "counts": {
       "calls": 136,
@@ -1097,7 +1098,7 @@
     },
     "vat": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 177,
      "counts": {
       "calls": 136,
@@ -1378,7 +1379,7 @@
     },
     "vat": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 177,
      "counts": {
       "calls": 136,
@@ -1659,7 +1660,7 @@
     },
     "vat": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 177,
      "counts": {
       "calls": 136,
@@ -1943,7 +1944,7 @@
     },
     "vat": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 177,
      "counts": {
       "calls": 136,
@@ -2224,7 +2225,7 @@
     },
     "vat": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 177,
      "counts": {
       "calls": 136,
@@ -2503,7 +2504,7 @@
     },
     "vat": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 177,
      "counts": {
       "calls": 136,
@@ -2782,7 +2783,7 @@
     },
     "vat": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 177,
      "counts": {
       "calls": 136,
@@ -3059,7 +3060,7 @@
     },
     "vat": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 177,
      "counts": {
       "calls": 136,
@@ -3336,7 +3337,7 @@
     },
     "vat": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 177,
      "counts": {
       "calls": 136,
@@ -3617,7 +3618,7 @@
     },
     "vat": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 177,
      "counts": {
       "calls": 136,
@@ -3891,7 +3892,7 @@
     },
     "vat": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 177,
      "counts": {
       "calls": 136,
