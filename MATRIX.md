@@ -16,10 +16,10 @@ Articles: files of the text held here. The other columns count the articles Kled
 
 | Text | Articles | Cited by Kledg | In Catala | Candidates | Partly computable |
 |---|---:|---:|---:|---:|---:|
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2416 | 90 | 92 | 0 | 0 |
-| [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 53 | 0 | 0 |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2416 | 90 | 97 | 0 | 0 |
+| [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 62 | 0 | 0 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 75 | 0 | 0 |
-| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 77 | 0 | 0 |
+| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 96 | 0 | 0 |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 11 | 0 | 0 |
 | [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7480 | 7 | 46 | 0 | 0 |
 | [Code du travail](codes/code_du_travail/README.md) | 11625 | 5 | 41 | 0 | 0 |
@@ -29,7 +29,8 @@ Articles: files of the text held here. The other columns count the articles Kled
 | [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 6 | 0 | 0 |
 | [Code de la construction et de l'habitation](codes/code_de_la_construction_et_de_l_habitation/README.md) | 4143 | 0 | 1 | 0 | 0 |
 | [Code général des collectivités territoriales](codes/code_general_des_collectivites_territoriales/README.md) | 6654 | 0 | 2 | 0 | 0 |
-| [Textes non codifies](codes/textes_non_codifies) | 2406 | 0 | 40 | 0 | 0 |
+| [Code pénal](codes/code_penal/README.md) | 1302 | 0 | 1 | 0 | 0 |
+| [Textes non codifies](codes/textes_non_codifies) | 2424 | 0 | 40 | 0 | 0 |
 | [Recueil des normes comptables du secteur de la gestion d'actifs (règlements ANC n° 2020-07, 2021-09, 2016-02, 2016-03 et 2024-06)](normes/anc/recueil_gestion_actifs/README.md) | 485 | 0 | 0 | 0 | 0 |
 | [Recueil des normes comptables du secteur non lucratif (règlement ANC n° 2018-06 et règlements applicables aux entités du secteur)](normes/anc/recueil_secteur_non_lucratif/README.md) | 286 | 0 | 0 | 0 | 0 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général, version consolidée du 1er janvier 2019 (articles tenus)](normes/anc/reglement_2014_03_2019/README.md) | 1 | 0 | 1 | 0 | 0 |
@@ -102,15 +103,15 @@ Articles: files of the text held here. The other columns count the articles Kled
 | [Règlement ANC n° 2026-04 du 4 mai 2026 modifiant le règlement ANC n° 2014-03 relatif au plan comptable général](normes/anc/reglement_2026_04/README.md) | 2 | 0 | 0 | 0 | 0 |
 | [Règlement ANC n° 2026-05 du 19 novembre 2026 modifiant le règlement ANC n° 2015-11 relatif aux comptes annuels des entreprises d'assurance](normes/anc/reglement_2026_05/README.md) | 4 | 0 | 0 | 0 | 0 |
 
-Every ANC regulation held here is listed; 64 other codes hold articles Kledg
+Every ANC regulation held here is listed; 63 other codes hold articles Kledg
 does not cite.
 
 ## By status
 
 | Status | Articles |
 |---|---:|
-| In Catala | 169 |
-| Not suited | 51 |
+| In Catala | 173 |
+| Not suited | 47 |
 
 ## Articles
 
@@ -137,7 +138,7 @@ does not cite.
 | Code de commerce | [L223-31](codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_3/article_l223_31.catala_fr) | In Catala |  | `lib/approval/sources.ts`, `lib/deadlines/rules.ts` | Single-member SARL: approval and filing deadlines |
 | Code de commerce | [L223-32](codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_3/article_l223_32.md) | Not suited |  | `lib/simple/categories.ts` | Cited for a category label |
 | Code de commerce | [L223-42](codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_3/article_l223_42.catala_fr) | In Catala |  | `lib/approval/equity.ts`, `lib/approval/pack.ts`, `lib/approval/votes.ts` and 3 more | Equity below half the capital: decision within four months, two years to rebuild |
-| Code de commerce | [L225-37](codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_2/sous_section_1/article_l225_37.md) | Not suited |  | `lib/approval/pack.ts` | SA board: procedure |
+| Code de commerce | [L225-37](codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_2/sous_section_1/article_l225_37.catala_fr) | In Catala |  | `lib/approval/pack.ts` | SA board: procedure |
 | Code de commerce | [L225-98](codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr) | In Catala |  | `lib/approval/votes.ts` | SA ordinary meeting: quorum and majority |
 | Code de commerce | [L225-100](codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_100.catala_fr) | In Catala |  | `lib/approval/sources.ts`, `lib/deadlines/rules.ts` | SA: approval within six months |
 | Code de commerce | [L225-248](codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_7/article_l225_248.catala_fr) | In Catala |  | `lib/deadlines/rules.ts` | SA equity below half the capital: same as L223-42 |
@@ -157,13 +158,13 @@ does not cite.
 | Code de commerce | [L233-16](codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_3/article_l233_16.catala_fr) | In Catala |  | `lib/approval/pack.ts`, `lib/group/labels.ts`, `lib/mcp/drafts/approval.ts` | Control: the percentages compute, de facto control is a judgment |
 | Code de commerce | [L441-10](codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr) | In Catala |  | `app/api/companies/[id]/payment-terms/route.ts`, `components/features/invoices/invoice-form.tsx`, `components/features/reports/payment-terms-dialog.tsx` and 6 more |  |
 | Code de commerce | [L441-11](codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_11.catala_fr) | In Catala |  | `lib/reports/third-parties/payment-terms.ts` | Sector payment terms, longer than L441-10 |
-| Code de commerce | [L441-14](codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_14.md) | Not suited |  | `lib/approval/pack.ts` | Payment terms in the management report: a table to show |
+| Code de commerce | [L441-14](codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_14.catala_fr) | In Catala |  | `lib/approval/pack.ts` | Payment terms in the management report: a table to show |
 | Code de commerce | [R123-111-1](codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_3/sous_paragraphe_1/sous_sous_paragraphe_3/article_r123_111_1.md) | Not suited |  | `lib/approval/documents/build.ts` | Filing format |
 | Code de commerce | [R221-3](codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.md) | Not suited |  | `lib/approval/pseudonymise.ts`, `lib/companies/manage-persons.service.ts` | Register entries |
 | Code de commerce | [R223-18](codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_3/article_r223_18.catala_fr) | In Catala |  | `lib/approval/documents/build.ts` | Contents of SARL minutes |
 | Code de commerce | [R223-22](codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_3/article_r223_22.catala_fr) | In Catala |  | `lib/approval/pack.ts` | SARL written consultation: 15 days to answer |
 | Code de commerce | [R225-101](codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_101.catala_fr) | In Catala |  | `components/features/approval/approval-form.tsx`, `lib/approval/pack.ts`, `lib/approval/schemas.ts` and 1 more | SA meeting bureau |
-| Code de commerce | [R247-3](codes/code_de_commerce/partie_reglementaire/livre_2/titre_4/chapitre_7/article_r247_3.md) | Not suited |  | `lib/approval/pack.ts` | Penalty for not filing: a court procedure |
+| Code de commerce | [R247-3](codes/code_de_commerce/partie_reglementaire/livre_2/titre_4/chapitre_7/article_r247_3.catala_fr) | In Catala |  | `lib/approval/pack.ts` | Penalty for not filing: a court procedure |
 | Code de la sécurité sociale | [D613-1](codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_1/chapitre_3/section_1/article_d613_1.catala_fr) | In Catala |  | `lib/remuneration/rules.ts` | Contribution thresholds of the self-employed |
 | Code de la sécurité sociale | [D621-1](codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_1.catala_fr) | In Catala |  | `lib/remuneration/rules.ts` | Contribution rates of the self-employed |
 | Code de la sécurité sociale | [D633-3](codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr) | In Catala |  | `lib/remuneration/rules.ts` | Contribution rates of the self-employed (pension) |
@@ -216,7 +217,7 @@ does not cite.
 | CGI | [222 bis](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_7/article_222_bis.md) | Not suited |  | `lib/liasse/form-2065.ts` | Cited for a form box |
 | CGI | [223](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_7/article_223.catala_fr) | In Catala |  | `lib/deadlines/rules.ts`, `lib/liasse/form-2065.ts` | IS return due date |
 | CGI | [223 A](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_8/1re_sous_section/article_223_a.catala_fr) | In Catala |  | `lib/corporate-tax/checks.ts`, `lib/group/tax-integration.ts`, `lib/liasse/value-added.ts` and 1 more | Tax group: 95 % held, the rest conditions |
-| CGI | [223 quater](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_7/article_223_quater.md) | Not suited |  | `lib/approval/documents/build.ts`, `lib/approval/sources.ts` | Approval of non-deductible expenses |
+| CGI | [223 quater](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_7/article_223_quater.catala_fr) | In Catala |  | `lib/approval/documents/build.ts`, `lib/approval/sources.ts` | Approval of non-deductible expenses |
 | CGI | [223 sexies](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_0i/article_223_sexies.catala_fr) | In Catala |  | `lib/remuneration/income-tax.ts` | Contribution on high incomes: thresholds and rates |
 | CGI | [231](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231.catala_fr) | In Catala |  | `app/api/companies/[id]/payroll-tax/route.ts`, `components/features/payroll-tax/payroll-tax-page.tsx`, `lib/companies/nav-features.ts` and 7 more | Taxe sur les salaires: base, rates, exemptions |
 | CGI | [235 ter C](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr) | In Catala |  | `lib/corporate-tax/adjustments.ts`, `lib/corporate-tax/checks.ts`, `lib/corporate-tax/forms.ts` and 3 more | Tax on non-professional assets: thresholds |
