@@ -1,0 +1,390 @@
+> Module F2050_2025_2053
+
+> Usage de F2050_2025_arrondis
+
+## Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)
+
+_Cerfa n° 15949*07, notice n° 50446#27, impots.gouv.fr, retrieved 2026-12-13: 2050-liasse_5013.pdf, page 4; 2032-not-sd_5014.pdf, page 7._
+
+**Compte de résultat de l'exercice (suite), tableau n° 2053-SD (millésime
+2025).** Le champ BénéficeOuPerte fait les totaux imprimés : « Total des
+produits exceptionnels (VII) » (HD : HA, HB, HC), « Total des charges
+exceptionnelles (VIII) » (HH : HE, HF, HG), « 4 – Résultat
+exceptionnel (VII – VIII) » (HI), « Total des produits (I + III + V + VII) »
+(HL), « Total des charges (II + IV + VI + VIII + IX + X) » (HM) et « 5 –
+Bénéfice ou perte (Total des produits – Total des charges) » (HN), à partir
+des totaux du tableau n° 2052-SD.
+
+Chaque montant est arrondi à l'euro le plus proche avant les totaux. Les
+renvois (HO à HS, « dont ») ne s'ajoutent à rien ; le caractère exceptionnel
+d'un produit ou d'une charge est laissé au déclarant.
+
+**Différences avec le millésime 2026.** Le tableau de 2025 détaille le
+résultat exceptionnel : produits exceptionnels sur opérations de gestion (HA),
+sur opérations en capital (HB), reprises sur provisions et transferts de
+charges (HC), total (VII) en HD ; charges exceptionnelles sur opérations de
+gestion (HE), sur opérations en capital (HF), dotations exceptionnelles aux
+amortissements et provisions (HG), total (VIII) en HH. Le tableau de 2026 n'a
+plus que les deux lignes HD et HH, que le déclarant remplit directement. Ici
+HA, HB, HC, HE, HF et HG sont donc des entrées, et HD et HH des résultats
+(des entrées en 2026). Les renvois diffèrent aussi, sans entrer dans les
+totaux : (9) « Dont transfert de charges » (A1) n'existe qu'en 2025 ; au (13),
+2025 a « Facultatives » (A6) et « Obligatoires » (A9), puis « dont
+cotisations facultatives Madelin » (A7) et « aux nouveaux plans d'épargne
+retraite » (A8), là où 2026 a A8 (total), A10 (Madelin) et A11 (plans
+d'épargne retraite) ; la case A2 (cotisations personnelles de l'exploitant)
+n'est pas décrite par la notice de 2025, qui définit A5 comme les cotisations
+obligatoires hors CSG/CRDS et A6 comme le montant déductible des cotisations
+du I de l'article 154 bis du CGI.
+
+```catala-metadata
+déclaration champ d'application BénéficeOuPerte:
+  # Tableau n° 2052-SD : produits FR (I), GH (III), GP (V) ; charges GF (II),
+  # GI (IV), GU (VI).
+  entrée ligne_fr contenu argent
+  entrée ligne_gh contenu argent
+  entrée ligne_gp contenu argent
+  entrée ligne_gf contenu argent
+  entrée ligne_gi contenu argent
+  entrée ligne_gu contenu argent
+  # Produits exceptionnels : sur opérations de gestion (HA), sur opérations en
+  # capital (HB), reprises sur provisions et transferts de charges (HC).
+  entrée ligne_ha contenu argent
+  entrée ligne_hb contenu argent
+  entrée ligne_hc contenu argent
+  # Charges exceptionnelles : sur opérations de gestion (HE), sur opérations en
+  # capital (HF), dotations exceptionnelles aux amortissements et provisions
+  # (HG).
+  entrée ligne_he contenu argent
+  entrée ligne_hf contenu argent
+  entrée ligne_hg contenu argent
+  # Participation des salariés (IX), impôts sur les bénéfices (X).
+  entrée ligne_hj contenu argent
+  entrée ligne_hk contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  # Totaux des produits exceptionnels (VII) et des charges exceptionnelles
+  # (VIII).
+  résultat ligne_hd contenu argent
+  résultat ligne_hh contenu argent
+  résultat ligne_hi contenu argent
+  résultat ligne_hl contenu argent
+  résultat ligne_hm contenu argent
+  résultat ligne_hn contenu argent
+```
+
+```catala
+champ d'application BénéficeOuPerte:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  # « Total des produits exceptionnels (7) | (VII) | HD »
+  définition ligne_hd égal à
+    arrondi_de de ligne_ha + arrondi_de de ligne_hb + arrondi_de de ligne_hc
+
+  # « Total des charges exceptionnelles (7) | (VIII) | HH »
+  définition ligne_hh égal à
+    arrondi_de de ligne_he + arrondi_de de ligne_hf + arrondi_de de ligne_hg
+
+  # « 4 – RÉSULTAT EXCEPTIONNEL (VII – VIII) | HI »
+  définition ligne_hi égal à ligne_hd - ligne_hh
+
+  # « TOTAL DES PRODUITS (I + III + V + VII) | HL »
+  définition ligne_hl égal à
+    arrondi_de de ligne_fr + arrondi_de de ligne_gh + arrondi_de de ligne_gp
+    + ligne_hd
+
+  # « TOTAL DES CHARGES (II + IV + VI + VIII + IX + X) | HM »
+  définition ligne_hm égal à
+    arrondi_de de ligne_gf + arrondi_de de ligne_gi + arrondi_de de ligne_gu
+    + ligne_hh + arrondi_de de ligne_hj + arrondi_de de ligne_hk
+
+  # « 5 – BÉNÉFICE OU PERTE (Total des produits – Total des charges) | HN »
+  définition ligne_hn égal à ligne_hl - ligne_hm
+```
+
+### Formulaire
+
+ | COMPTE DE RÉSULTAT DE L'EXERCICE (Suite) | DGFiP N° 2053-SD 2025
+
+Formulaire obligatoire (article 53 A
+
+du Code général des impôts)
+
+Désignation de l'entreprise | Néant  *
+
+Exercice N
+
+EXCEPTIONNELS | Produits exceptionnels sur opérations de gestion | HA
+
+PRODUITS
+
+Produits exceptionnels sur opérations en capital * | HB
+
+Reprises sur provisions et transferts de charges | HC
+
+Total des produits exceptionnels (7) | (VII) | HD
+
+EXCEPTIONNELLES | Charges exceptionnelles sur opérations de gestion (6 bis) | HE
+
+CHARGES
+
+Charges exceptionnelles sur opérations en capital * | HF
+
+Dotations exceptionnelles aux amortissements et provisions (6 ter) | HG
+
+Total des charges exceptionnelles (7) | (VIII) | HH
+
+4 – RÉSULTAT EXCEPTIONNEL (VII – VIII) | HI
+
+Participation des salariés aux résultats de l'entreprise | (IX) | HJ
+
+Impôts sur les bénéfices * | (X) | HK
+
+TOTAL DES PRODUITS (I + III + V + VII) | HL
+
+TOTAL DES CHARGES (II + IV + VI + VIII + IX + X) | HM
+
+5 – BÉNÉFICE OU PERTE (Total des produits – Total des charges) | HN
+
+(1) Dont produits nets partiels sur opérations à long terme | HO
+
+(2) Dont {produits de locations immobilières | HY
+
+produits d'exploitation afférents à des exercices antérieurs ( à détailler au (8) ci-dessous) | 1G
+
+(3) Dont {- Crédit-bail mobilier * | HP
+
+- Crédit-bail immobilier | HQ
+
+(4) Dont charges d'exploitation afférentes à des exercices antérieurs (à détailler au (8) ci-dessous) | 1H
+
+(5) Dont produits concernant les entreprises liées | 1J
+
+(6) Dont intérêts concernant les entreprises liées | 1K
+
+(6bis) Dont dons faits aux organismes d'intérêts général (article 238 bis du CGI) | HX
+
+{RC | - amortissements des souscriptions dans des PME innovantes (art. 217 octies du CGI)
+
+(6 ter) Dont
+
+- amortissements exceptionnels de 25% des constructions nouvelles (art. 39 quinquies D du CGI) | RD
+
+(9) Dont transfert de charges | A1
+
+dont montant des cotisations sociales
+
+(10) Dont cotisations personnelles de l'exploitant (13) | ( | A5 obligatoires hors CSG/CRDS | ) | A2
+
+(11) Dont redevances pour concessions de brevets, de licences (produits) | A3
+
+(12) Dont redevances pour concessions de brevets, de licences (charges) | A4
+
+(13) Dont primes et cotisations complémentaires personnelles | Facultatives | A6 | Obligatoires | A9
+
+(14) Dont montant de l'amortissement du fonds de commerce (en application de l'article 39, 1-2°, al.3) | HS
+
+dont cotisations facultatives
+
+A7
+
+Madelin
+
+RENVOIS
+
+dont cotisations facultatives
+
+aux nouveaux plans | A8
+
+d'épargne retraite
+
+Exercice N
+
+(7) Détail des produits et charges exceptionnels (si le nombre de lignes est insuffisant, reproduire le cadre (7) et le
+
+joindre en annexe) : | Charges
+
+Produits exceptionnels
+
+exceptionnelles
+
+(8) Détail des produits et charges sur exercices antérieurs : | Exercice N
+
+Charges antérieures | Produits antérieurs
+
+* Des explications concernant ces rubriques figurent dans la notice n° 2032-NOT-SD
+
+### Notice
+
+**COMPTE DE RÉSULTAT DE L'EXERCICE (suite)**
+
+**N° 2053**
+
+**HB**
+
+**Produits exceptionnels sur opérations en capital**
+
+Fraction des subventions d'investissement rapportée au résultat de l'exercice,
+produits bruts des cessions d'éléments de l'actif immobilisé notamment.
+
+**HF**
+
+**Charges exceptionnelles sur opérations en capital**
+
+Notamment, valeur nette comptable des éléments de l'actif immobilisé cédés
+durant l'exercice.
+
+**HK**
+
+**Impôt sur les bénéfices**
+
+Cette ligne concerne l'impôt sur les sociétés, les contributions
+additionnelles (montant reporté ligne I7 du tableau n° 2058 A-SD),
+éventuellement le montant de la créance née du report en arrière de déficit
+(montant négatif à mentionner entre parenthèses) et les montants des crédits
+d’impôt non imputés sur l’impôt sur les sociétés (montants reporté ligne XG du
+tableau n° 2058 A-SD).
+
+**HG**
+
+**Dotations exceptionnelles aux amortissements et provisions**
+
+Certains amortissements doivent être déclarés de manière distincte dans les
+cases RC et RD prévues à cet effet.
+
+**RC**
+
+**Amortissements des souscriptions dans des PME innovantes (art. 217 octies du CGI)**
+
+Il s'agit des amortissements des sociétés soumises à l'IS qui ont souscrit au
+capital de PME innovantes ou, indirectement, par la souscription de parts ou
+actions de certains fonds ou sociétés conformément aux dispositions de
+l'article 217 octies du CGI (amortissement de cinq ans). Le dispositif ne
+s'applique qu'aux sommes versées à compter du 3 septembre 2016 et pendant les
+dix années suivantes.
+
+**RD**
+
+**Amortissements exceptionnels de 25 % des constructions nouvelles (art. 39 quinquies D du CGI)**
+
+Les entreprises qui réalisent des constructions nouvelles selon les conditions
+visées à l'article 39 quinquies D du CGI peuvent pratiquer un amortissement
+exceptionnel égal à 25 % de leur prix de revient. Le dispositif ne concerne
+que les entreprises qui ont réalisé des constructions nouvelles avant le 1er
+janvier 2016.
+
+**HP**
+
+**Crédit-bail**
+
+En matière de crédit-bail sur fonds de commerce, fonds artisanaux ou sur l'un
+des éléments incorporels non amortissables, la quote-part des loyers, retenue
+pour la fixation du prix de vente convenu pour la promesse unilatérale de
+vente n'est pas déductible du bénéfice imposable du locataire. Cette
+quote-part doit figurer à l'actif au poste avances et acomptes sur
+immobilisations incorporelles (ligne AL du tableau n° 2050-SD).
+
+**A5**
+
+Il convient de reporter dans cette rubrique le montant des cotisations
+sociales obligatoires hors CSG/CRDS.
+
+**A6**
+
+Il convient de reporter dans cette rubrique le montant déductible des
+cotisations versées à des régimes obligatoires, de base ou complémentaires, de
+sécurité sociale et des autres sommes mentionnées au I de l'article 154 bis du
+CGI. I de l'article 154 bis du CGI.
+
+**A7**
+
+Il convient de reporter dans cette rubrique le montant correspondant aux
+cotisations facultatives Madelin.
+
+**IMMOBILISATIONS**
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestBénéfice:
+  résultat r contenu BénéficeOuPerte
+
+champ d'application TestBénéfice:
+  définition r égal à résultat de BénéficeOuPerte avec {
+    -- ligne_fr: 26 517 501 €
+    -- ligne_gh: 0 €
+    -- ligne_gp: 1 000 €
+    -- ligne_gf: 21 706 000 €
+    -- ligne_gi: 0 €
+    -- ligne_gu: 60 000 €
+    -- ligne_ha: 0 €
+    -- ligne_hb: 2 000 €
+    -- ligne_hc: 0 €
+    -- ligne_he: 0 €
+    -- ligne_hf: 0 €
+    -- ligne_hg: 12 000 €
+    -- ligne_hj: 0 €
+    -- ligne_hk: 1 180 000 €
+  }
+  assertion r.ligne_hi = -10 000 €
+  assertion r.ligne_hl = 26 520 501 €
+  assertion r.ligne_hm = 22 958 000 €
+  assertion r.ligne_hn = 3 562 501 €
+
+#[test]
+déclaration champ d'application TestPerte:
+  résultat r contenu BénéficeOuPerte
+
+champ d'application TestPerte:
+  définition r égal à résultat de BénéficeOuPerte avec {
+    -- ligne_fr: 100 000 €
+    -- ligne_gh: 0 €
+    -- ligne_gp: 0 €
+    -- ligne_gf: 140 000 €
+    -- ligne_gi: 0 €
+    -- ligne_gu: 500,50 €
+    -- ligne_ha: 0 €
+    -- ligne_hb: 0 €
+    -- ligne_hc: 0 €
+    -- ligne_he: 0 €
+    -- ligne_hf: 0 €
+    -- ligne_hg: 0 €
+    -- ligne_hj: 0 €
+    -- ligne_hk: 0 €
+  }
+  assertion r.ligne_hn = -40 501 €
+
+#[test]
+déclaration champ d'application TestRésultatExceptionnel:
+  résultat r contenu BénéficeOuPerte
+
+champ d'application TestRésultatExceptionnel:
+  # Différence avec 2026 : HD et HH sont les totaux des lignes HA à HC et HE à
+  # HG, chacune arrondie avant le total. Cession d'un immeuble pour
+  # 3 000 000 000,50 € (HB, au-delà de 21 474 836,47 €), de valeur comptable
+  # 2 400 000 000,40 € (HF) ; 0,50 € de produits de gestion (HA), 1 000 € de
+  # reprises (HC), 0,50 € de charges de gestion (HE).
+  définition r égal à résultat de BénéficeOuPerte avec {
+    -- ligne_fr: 0 €
+    -- ligne_gh: 0 €
+    -- ligne_gp: 0 €
+    -- ligne_gf: 0 €
+    -- ligne_gi: 0 €
+    -- ligne_gu: 0 €
+    -- ligne_ha: 0,50 €
+    -- ligne_hb: 3 000 000 000,50 €
+    -- ligne_hc: 1 000 €
+    -- ligne_he: 0,50 €
+    -- ligne_hf: 2 400 000 000,40 €
+    -- ligne_hg: 0 €
+    -- ligne_hj: 0 €
+    -- ligne_hk: 150 000 000 €
+  }
+  assertion r.ligne_hd = 3 000 001 002 €
+  assertion r.ligne_hh = 2 400 000 001 €
+  assertion r.ligne_hi = 600 001 001 €
+  assertion r.ligne_hl = 3 000 001 002 €
+  assertion r.ligne_hm = 2 550 000 001 €
+  assertion r.ligne_hn = 450 001 001 €
+```

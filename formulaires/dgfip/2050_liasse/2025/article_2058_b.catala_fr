@@ -1,0 +1,357 @@
+> Module F2050_2025_2058_b
+
+> Usage de F2050_2025_arrondis
+
+## Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles
+
+_Cerfa n° 15949*07, notice n° 50446#27, impots.gouv.fr, retrieved 2026-12-13: 2050-liasse_5013.pdf, page 11; 2032-not-sd_5014.pdf, page 12._
+
+**Déficits, indemnités pour congés à payer et provisions non déductibles,
+tableau n° 2058-B-SD (millésime 2025).**
+
+- Champ SuiviDesDéficits (cadre I) : les déficits imputés (K5, « total lignes
+  XB et XL du tableau n° 2058-A-SD »), les déficits reportables (K6,
+  « différence K4 + K4bis – K5 ») et le total des déficits restant à reporter
+  (YK, « somme K6 + YJ »). `imputation_excessive` signale des déficits
+  imputés supérieurs à ceux qui restaient à reporter.
+- Champ ProvisionsNonDéductibles (cadre III) : les totaux YN (« ZV à 9S »,
+  dotations, à reporter ligne WI du tableau n° 2058-A-SD) et YO (« ZW à 9T »,
+  reprises, à reporter ligne WU).
+
+Chaque montant est arrondi à l'euro le plus proche avant les totaux. Les
+déficits transférés de plein droit (K4 bis), le caractère non déductible
+d'une provision ou d'une charge à payer, le cadre II (ZT) et la ligne L1 sont
+laissés au déclarant.
+
+**Différences avec le millésime 2026.** Seule la mise en page diffère : mêmes
+cases, mêmes calculs.
+
+```catala-metadata
+déclaration champ d'application SuiviDesDéficits:
+  # Case K4 : case YK du tableau de l'exercice précédent.
+  entrée ligne_k4 contenu argent
+  entrée ligne_k4_bis contenu argent
+  # Tableau n° 2058-A-SD : cases XB et XL, case XO.
+  entrée ligne_xb contenu argent
+  entrée ligne_xl contenu argent
+  entrée ligne_xo contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_k5 contenu argent
+  résultat imputation_excessive contenu booléen
+  résultat ligne_k6 contenu argent
+  résultat ligne_yj contenu argent
+  résultat ligne_yk contenu argent
+
+déclaration champ d'application ProvisionsNonDéductibles:
+  # Colonne « Dotation de l'exercice » : cases ZV, 8X, 8Z, 9B, 9D, 9F, 9H, 9K, 9M, 9P et 9S.
+  entrée dotations contenu liste de argent
+  # Colonne « Reprises sur l'exercice » : cases ZW, 8Y, 9A, 9C, 9E, 9G, 9J, 9L, 9N, 9R et 9T.
+  entrée reprises contenu liste de argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_yn contenu argent
+  résultat ligne_yo contenu argent
+```
+
+```catala
+champ d'application SuiviDesDéficits:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  # « Déficits imputés (total lignes XB et XL du tableau n° 2058-A-SD) | K5 »
+  définition ligne_k5 égal à arrondi_de de ligne_xb + arrondi_de de ligne_xl
+
+  # « Déficits reportables (différence K4 + K4bis– K5) | K6 »
+  définition ligne_k6 égal à
+    arrondi_de de ligne_k4 + arrondi_de de ligne_k4_bis - ligne_k5
+  définition imputation_excessive égal à ligne_k6 < 0 €
+
+  # « Déficit de l'exercice (tableau n° 2058-A-SD, ligne XO) | YJ »
+  définition ligne_yj égal à arrondi_de de ligne_xo
+
+  # « Total des déficits restant à reporter (somme K6 + YJ) | YK »
+  définition ligne_yk égal à ligne_k6 + ligne_yj
+
+champ d'application ProvisionsNonDéductibles:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  # « TOTAUX (YN = ZV à 9S) et (YO = ZW à 9T) »
+  définition ligne_yn égal à
+    combine tout x parmi dotations dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_yo égal à
+    combine tout x parmi reprises dans total initialement 0 € avec total + arrondi_de de x
+```
+
+### Formulaire
+
+DÉFICITS, INDEMNITÉS POUR CONGÉS À PAYER ET PROVISIONS
+
+NON DÉDUCTIBLES | DGFiP N° 2058-B-SD 2025
+
+Formulaire obligatoire (article 53 A du
+
+Code général des impôts)
+
+Désignation de l'entreprise | Néant  *
+
+I. | SUIVI DES DÉFICITS
+
+Déficits restant à reporter au titre de l'exercice précédent (1) | K4
+
+Déficits transférés de plein droit (art. 209-II-2 du CGI) | K4 bis | Nombre d’opérations sur l’exercice (2) | K4 ter
+
+Déficits imputés (total lignes XB et XL du tableau n° 2058-A-SD) | K5
+
+Déficits reportables (différence K4 + K4bis– K5) | K6
+
+Déficit de l'exercice (tableau n° 2058-A-SD, ligne XO) | YJ
+
+Total des déficits restant à reporter (somme K6 + YJ) | YK
+
+II. | INDEMNITÉS POUR CONGÉS À PAYER, CHARGES SOCIALES ET FISCALES CORRESPONDANTES
+
+Montant déductible correspondant aux droits acquis par les salariés pour les entreprises placées sous le régime de l'article 39-1. 1e bis al. 1er
+
+ZT
+
+du CGI, dotations de l'exercice
+
+III. | PROVISIONS ET CHARGES À PAYER, NON DÉDUCTIBLES POUR L'ASSIETTE DE L'IMPÔT
+
+(à détailler sur feuillet séparé) | Dotation de l'exercice | Reprises sur l'exercice
+
+Indemnités pour congés à payer, charges sociales et fiscales correspondantes non déductibles pour les
+
+ZV | ZW
+
+entreprises placées sous le régime de l'article 39-1. 1e bis al. 2 du CGI *
+
+Provisions pour risques et charges *
+
+8X | 8Y
+
+8Z | 9A
+
+9B | 9C
+
+Provisions pour dépréciation *
+
+9D | 9E
+
+9F | 9G
+
+9H | 9J
+
+Charges à payer
+
+9K | 9L
+
+9M | 9N
+
+9P | 9R
+
+9S | 9T
+
+YN | YO
+
+TOTAUX (YN = ZV à 9S) et (YO = ZW à 9T) |  | 
+
+à reporter au tableau n° 2058-A-SD : | ligne WI | ligne WU
+
+CONSÉQUENCES DE LA MÉTHODE PAR COMPOSANTS (art. 237 septies du CGI)
+
+Montant net à la fin de
+
+Montant au début de l'exercice | Imputations
+
+l'exercice
+
+Montant de la réintégration ou de la déduction
+
+L1
+
+* Des explications concernant ces rubriques figurent dans la notice n° 2032-NOT-SD
+
+(1) Cette case correspond au montant porté sur la ligne YK du tableau n° 2058-B-SD déposé au titre de l'exercice précédent
+
+(2) Indiquer, sur un feuillet séparé, l’identification, opération par opération, du nom de la société (et son n° siren) dont proviennent les déficits et le montant du transfert.
+
+### Notice
+
+**DÉFICITS, INDEMNITES POUR CONGÉS À PAYER ET PROVISIONS NON DÉDUCTIBLES**
+
+**N° 2058-B**
+
+I - Suivi des déficits:
+
+Ce cadre est normalement servi par les seules entreprises relevant de l'impôt
+sur les sociétés.
+
+il s'agit du montant porté sur la ligne YK du tableau n° 2058-B-SD déposé au
+titre de l'exercice précédent.
+
+il s’agit du montant des déficits transférés de plein droit conformément aux
+dispositions de l’article 209,II-2 du CGI.
+
+**K4**
+
+**K4 bis**
+
+**K4 ter**
+
+indiquer le nombre d’opérations impactées par les nouvelles modalités de
+transfert de plein droit.
+
+**K5**
+
+**K6**
+
+il s'agit de la fraction des déficits imputés sur le bénéfice de l'exercice
+par les entreprises relevant de l'impôt sur les sociétés (art. 209 I du CGI).
+
+il s'agit de la fraction des déficits qui n'a pas pu être imputée et qui
+demeure reportable sans limite de durée sur les bénéfices des exercices
+suivants réalisés par les entreprises relevant de l'impôt sur les sociétés
+(art. 209 I et 220 quinquies du CGI).
+
+**YJ**
+
+**YK**
+
+il s'agit du déficit réalisé au titre de l'exercice, mentionné ligne XO du
+tableau n° 2058-A-SD.
+
+il s'agit de la somme des cases K6 et YJ.
+
+Pour les entreprises qui relèvent de l'impôt sur le revenu, le report des
+déficits ne s'effectue pas sur les BIC des années suivantes mais au niveau de
+la déclaration d'impôt sur le revenu n° 2042, soit sur le montant du revenu
+global dont dispose le foyer fiscal, soit sur les revenus tirés d'activités de
+même nature au titre de l'année ou des six années suivantes. Ces entreprises
+n'ont donc pas en principe à servir le cadre I du tableau n° 2058-B-SD et
+doivent mentionner le montant de déficit imputé sur le bénéfice catégoriel sur
+la ligne "déductions diverses" du tableau n° 2058-A-SD (à détailler sur un
+feuillet séparé).
+
+Exception: les entreprises relevant de l'impôt sur le revenu qui n'ont pas
+encore pu apurer la totalité de leur stock d'amortissements réputés différés
+(ARD) existant au 1er janvier 2004 (date de suppression du régime des ARD)
+doivent toutefois servir ce cadre I pour suivre l'imputation de ce stock. En
+effet, ce stock d'ARD existant au 1er janvier 2004 est reportable indéfiniment
+sur les seuls bénéfices des exercices ultérieurs jusqu'à épuisement: le suivi
+de ce stock d'ARD est effectué en remplissant les lignes K4, K5, K6 et YK. Une
+fois ce stock d'ARD définitivement apuré (YK=0), les entreprises concernées
+n'ont plus à servir le cadre I du tableau n° 2058-B-SD.
+
+ZV et ZW
+
+II - Indemnités de congés à payer, charges sociales et fiscales
+correspondantes:
+
+Ce cadre ne concerne que les entreprises qui relèvent du régime de droit
+commun.
+
+III - Provisions et charges à payer, non déductibles pour l'assiette de
+l'impôt:
+
+Indemnités de congés à payer, charges sociales et fiscales correspondantes.
+
+Ces lignes devront être servies par les entreprises placées sous le régime
+optionnel prévu à l'article 39.1.1° bis, 1er alinéa du CGI.
+
+w
+
+**Provisions pour risques et charges:**
+
+La provision pour risques constituée dans le cadre de l'évaluation des
+participations selon la méthode de mise en équivalence n'est pas déductible.
+
+Les provisions pour pertes afférentes à des opérations en cours à la clôture
+de l'exercice ne sont déductibles qu'à concurrence de la perte égale à
+l'excédent du coût de revient des travaux exécutés sur le prix de vente de ces
+travaux (éventuellement révisé) (art. 39-1-5°, 1° alinéa du CGI).
+
+Les provisions pour pertes futures sur stocks ne sont pas déductibles (art.
+39-1-5°, 1° alinéa du CGI).
+
+w
+
+**Provisions pour dépréciation**
+
+La dépréciation des titres évalués selon la méthode de mise en équivalence
+n'est retenue qu'à hauteur de son montant qui est calculé selon les règles de
+l'article 39-1.5° du CGI. Le solde n'est pas déductible.
+
+Les provisions pour dépréciation afférentes à des titres précédemment
+transférés du compte titre de participation à un autre compte du bilan ou
+inversement, dont la valeur comptable est supérieure à la valeur fiscale,
+doivent être réintégrées à concurrence de la différence existant à la date du
+transfert, entre leur valeur comptable et leur valeur fiscale.
+
+**RENSEIGNEMENTS DIVERS**
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestSuivi:
+  résultat r contenu SuiviDesDéficits
+
+champ d'application TestSuivi:
+  # 40 000 000 € à reporter (au-delà de 21 474 836,47 €), 16 000 000 €
+  # imputés sur le bénéfice.
+  définition r égal à résultat de SuiviDesDéficits avec {
+    -- ligne_k4: 40 000 000 €
+    -- ligne_k4_bis: 0 €
+    -- ligne_xb: 0 €
+    -- ligne_xl: 16 000 000 €
+    -- ligne_xo: 0 €
+  }
+  assertion r.ligne_k5 = 16 000 000 €
+  assertion r.ligne_k6 = 24 000 000 €
+  assertion r.ligne_yk = 24 000 000 €
+  assertion non r.imputation_excessive
+
+#[test]
+déclaration champ d'application TestDéficitNouveauEtTransfert:
+  résultat r contenu SuiviDesDéficits
+
+champ d'application TestDéficitNouveauEtTransfert:
+  définition r égal à résultat de SuiviDesDéficits avec {
+    -- ligne_k4: 10 000 €
+    -- ligne_k4_bis: 2 500 €
+    -- ligne_xb: 500 €
+    -- ligne_xl: 0 €
+    -- ligne_xo: 20 000,50 €
+  }
+  assertion r.ligne_k5 = 500 €
+  assertion r.ligne_k6 = 12 000 €
+  assertion r.ligne_yj = 20 001 €
+  assertion r.ligne_yk = 32 001 €
+
+#[test]
+déclaration champ d'application TestImputationExcessive:
+  résultat r contenu SuiviDesDéficits
+
+champ d'application TestImputationExcessive:
+  définition r égal à résultat de SuiviDesDéficits avec {
+    -- ligne_k4: 1 000 €
+    -- ligne_k4_bis: 0 €
+    -- ligne_xb: 0 €
+    -- ligne_xl: 1 500 €
+    -- ligne_xo: 0 €
+  }
+  assertion r.imputation_excessive
+
+#[test]
+déclaration champ d'application TestProvisions:
+  résultat r contenu ProvisionsNonDéductibles
+
+champ d'application TestProvisions:
+  définition r égal à résultat de ProvisionsNonDéductibles avec {
+    -- dotations: [0 €; 1 000,50 €; 0 €; 0 €; 22 000 000 €]
+    -- reprises: [0 €; 400 €]
+  }
+  assertion r.ligne_yn = 22 001 001 €
+  assertion r.ligne_yo = 400 €
+```
