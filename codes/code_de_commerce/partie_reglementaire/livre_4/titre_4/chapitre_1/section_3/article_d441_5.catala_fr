@@ -1,0 +1,94 @@
+> Module Ccom_d441_5
+
+## Code de commerce, article D441-5
+
+_Partie réglementaire ; LIVRE IV : De la liberté des prix et de la concurrence. ; TITRE IV : De la transparence, des pratiques restrictives de concurrence et d'autres pratiques prohibées. ; Chapitre Ier : De la transparence. ; Section 3 : La facturation et les délais de paiement_
+
+**Indemnité forfaitaire pour frais de recouvrement.** Le champ
+IndemnitéForfaitaire donne son montant : 40 euros dans les deux rédactions
+(seul le renvoi change, de l'article L. 441-6 à l'article L. 441-10, II).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomd4415_2013_01_01
+  -- Ccomd4415_2021_02_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application IndemnitéForfaitaire:
+  # Date de la facture.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat montant contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2013-01-01|
+  conséquence égal à Ccomd4415_2013_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2021-02-27|
+  conséquence égal à Ccomd4415_2021_02_27
+```
+
+### Version du 2013-01-01 au 2021-02-27 | LEGIARTI000026454267
+
+Le montant de l'indemnité forfaitaire pour frais de recouvrement prévue au
+douzième alinéa du I de l'article L. 441-6 est fixé à 40 euros.
+
+### Version à compter du 2021-02-27 | LEGIARTI000043197457
+
+Le montant de l'indemnité forfaitaire pour frais de recouvrement prévue au II
+de l'article L. 441-10 est fixé à 40 euros.
+
+```catala
+champ d'application IndemnitéForfaitaire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « est fixé à 40 euros »
+  définition montant égal à si applicable alors 40 € sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2012-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestIndemnité:
+  résultat r contenu IndemnitéForfaitaire
+  résultat avant contenu IndemnitéForfaitaire
+
+champ d'application TestIndemnité:
+  définition r égal à résultat de IndemnitéForfaitaire avec {
+    -- date_appréciation: |2026-06-30| }
+  définition avant égal à résultat de IndemnitéForfaitaire avec {
+    -- date_appréciation: |2012-12-31| }
+  assertion r.montant = 40 €
+  assertion non avant.applicable
+```

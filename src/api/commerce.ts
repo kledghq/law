@@ -1,7 +1,9 @@
 /** Commercial law: payment terms between professionals. */
 
-import { art, day, type Dated, type LawSource } from './common.js'
+import { art, cents, day, type Dated, type LawSource } from './common.js'
 import * as Payment from '../generated/Ccom_l441_10.js'
+import * as Invoicing from '../generated/Ccom_l441_9.js'
+import * as Indemnity from '../generated/Ccom_d441_5.js'
 
 // Payment terms between professionals (Code de commerce art. L441-10, I)
 
@@ -104,5 +106,44 @@ export function paymentTerm(input: PaymentTermInput): Dated<PaymentTerm> {
     agreedTermCap: r.plafondDuDelaiConvenu.toString(),
     dueDate: r.echeance.toString(),
     withinCap: r.dansLesPlafonds,
+  }
+}
+
+// Payment mentions of invoices between professionals (C. com. L441-9, I; D441-5)
+
+export interface LatePaymentMentions {
+  /** The invoice must show the payment date, the early-payment discount terms, the late-payment penalty rate and the fixed recovery indemnity. */
+  paymentMentionsRequired: boolean
+  /** The purchase order number must be shown (one was issued by the buyer). */
+  purchaseOrderNumberRequired: boolean
+  /** Fixed indemnity for recovery costs (D441-5), cents. */
+  recoveryIndemnityCents: number
+  /** Maximum administrative fine for a breach of L441-9, I (II), cents. */
+  maxFineCents: number
+}
+
+/**
+ * Mentions an invoice for a professional purchase must carry (C. com.
+ * L441-9, I): payment date, discount terms, late-payment penalty rate, the
+ * amount of the fixed recovery indemnity (40 €, D441-5), and the purchase
+ * order number when there is one; with the fine of L441-9, II.
+ */
+export function latePaymentMentions(input: { asOf: string; professionalPurchase: boolean; purchaseOrder?: boolean; legalPerson?: boolean; repeated?: boolean }): Dated<LatePaymentMentions> {
+  const d = day(input.asOf)
+  const r = Invoicing.mentionsDeReglement({ dateAppreciationIn: d, activiteProfessionnelleIn: input.professionalPurchase, bonDeCommandeEtabliIn: input.purchaseOrder ?? false, personneMoraleIn: input.legalPerson ?? true, reiterationIn: input.repeated ?? false })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  const t = Invoicing.texteApplicable({ dateAppreciationIn: d }).texte.tag
+  const i = Indemnity.indemniteForfaitaire({ dateAppreciationIn: d })
+  const ti = Indemnity.texteApplicable({ dateAppreciationIn: d }).texte.tag
+  const sources: LawSource[] = [
+    art('C. com., art. L441-9', t === 'Ccoml4419_2027_01_01' ? 'LEGIARTI000054567625' : 'LEGIARTI000038414397'),
+    art('C. com., art. D441-5', ti === 'Ccomd4415_2021_02_27' ? 'LEGIARTI000043197457' : 'LEGIARTI000026454267'),
+  ]
+  return {
+    applicable: true, asOf: input.asOf, version: t, sources,
+    paymentMentionsRequired: r.dateDeReglement && r.tauxDesPenalites && r.indemniteForfaitaire && r.conditionsDEscompte,
+    purchaseOrderNumberRequired: r.numeroBonDeCommande,
+    recoveryIndemnityCents: cents(i.montant),
+    maxFineCents: cents(r.amendeMaximale),
   }
 }
