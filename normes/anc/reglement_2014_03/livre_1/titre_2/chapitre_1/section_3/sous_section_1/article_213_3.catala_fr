@@ -1,6 +1,35 @@
+> Module Pcg_213_3
+
 ## PCG (règlement ANC n° 2014-03), article 213-3
 
 _Livre I : principes généraux applicables aux différents postes des documents de synthèse ; Titre II : L’actif ; Chapitre I : Actifs non financiers ; Section 3 : Evaluation des actifs à la date d’entrée dans le patrimoine ; Sous-section 1 : Dispositions générales_
+
+**Actifs acquis par voie d'échange.** PCG, article 213-3, dans la
+consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. `ActifÉchangé` donne le coût d'une immobilisation corporelle,
+incorporelle ou d'un stock reçu en échange : sa valeur vénale, sauf si
+l'échange n'a pas de substance commerciale ou si la valeur vénale de
+l'immobilisation reçue ou donnée ne peut être évaluée de façon fiable ; dans
+ces cas, la valeur comptable de l'actif cédé. La substance commerciale
+(modification des flux de trésorerie futurs, ou analyse qui la confirme
+explicitement) et la fiabilité de la valeur vénale sont des jugements de
+l'entité, entrées ici. La valeur vénale retenue est celle de l'actif reçu
+(« évalué à la valeur vénale ») ; l'article ne dit pas que faire d'une
+soulte, qui n'est pas calculée.
+
+```catala-metadata
+déclaration énumération Base:
+  -- ValeurVénale
+  -- ValeurComptableDeLActifCédé
+
+déclaration champ d'application ActifÉchangé:
+  entrée substance_commerciale contenu booléen
+  entrée valeur_vénale_fiable contenu booléen
+  entrée valeur_vénale contenu argent
+  entrée valeur_comptable_de_l_actif_cédé contenu argent
+  résultat base contenu Base
+  résultat coût contenu argent
+```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 16
 
@@ -19,6 +48,19 @@ la transaction confirme de manière explicite la substance commerciale.
 
 Si l’immobilisation acquise ne peut pas être évaluée à la valeur vénale, son
 coût est évalué à la valeur comptable de l’actif cédé.
+
+```catala
+champ d'application ActifÉchangé:
+  définition base égal à
+    si substance_commerciale et valeur_vénale_fiable alors ValeurVénale
+    sinon ValeurComptableDeLActifCédé
+  # « Si l'immobilisation acquise ne peut pas être évaluée à la valeur
+  # vénale, son coût est évalué à la valeur comptable de l'actif cédé. »
+  définition coût égal à
+    selon base sous forme
+    -- ValeurVénale: valeur_vénale
+    -- ValeurComptableDeLActifCédé: valeur_comptable_de_l_actif_cédé
+```
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 
@@ -72,3 +114,48 @@ Cette position est étendue aux opérations de fusion intervenant entre sociét�
 détenues à quasi 100%, c’est à dire en présence du nombre minimal
 d’actionnaires minoritaires dans la société absorbée et la société absorbante
 pour répondre aux seules obligations légales de constitution des sociétés.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestValeurVénale:
+  résultat r contenu ActifÉchangé
+
+champ d'application TestValeurVénale:
+  définition r égal à résultat de ActifÉchangé avec {
+    -- substance_commerciale: vrai
+    -- valeur_vénale_fiable: vrai
+    -- valeur_vénale: 25 000 000,00€
+    -- valeur_comptable_de_l_actif_cédé: 18 000 000,00€
+  }
+  assertion r.base sous forme ValeurVénale
+  assertion r.coût = 25 000 000,00€
+
+#[test]
+déclaration champ d'application TestSansSubstance:
+  résultat r contenu ActifÉchangé
+
+champ d'application TestSansSubstance:
+  définition r égal à résultat de ActifÉchangé avec {
+    -- substance_commerciale: faux
+    -- valeur_vénale_fiable: vrai
+    -- valeur_vénale: 25 000 000,00€
+    -- valeur_comptable_de_l_actif_cédé: 18 000 000,00€
+  }
+  assertion r.base sous forme ValeurComptableDeLActifCédé
+  assertion r.coût = 18 000 000,00€
+
+#[test]
+déclaration champ d'application TestNonFiable:
+  résultat r contenu ActifÉchangé
+
+champ d'application TestNonFiable:
+  définition r égal à résultat de ActifÉchangé avec {
+    -- substance_commerciale: vrai
+    -- valeur_vénale_fiable: faux
+    -- valeur_vénale: 10,00€
+    -- valeur_comptable_de_l_actif_cédé: 7,00€
+  }
+  assertion r.coût = 7,00€
+```
