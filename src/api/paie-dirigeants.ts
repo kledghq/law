@@ -882,6 +882,16 @@ export function dividendFlatTax(input: { asOf: string; grossCents: number }): Da
   return { ...applicable(input.asOf, texte.tag, [src]), rate: fraction(r.taux), taxCents: cents(r.impot), scaleOptionIrrevocable: r.optionBaremeIrrevocable }
 }
 
+/** Rate of the income tax at the flat rate on dividends (CGI 200 A, 1, B, 1°: 12,8 %), as dividendFlatTax applies it, and whether the option for the scale is irrevocable. */
+export function dividendFlatTaxRate(input: { asOf: string }): Dated<{ ratePercent: number; scaleOptionIrrevocable: boolean }> {
+  const asOf = day(input.asOf)
+  const texte = Cgi200A.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const src = source('200_a', texte)
+  if (src === null) return { applicable: false, asOf: input.asOf }
+  const r = Cgi200A.impositionForfaitaire({ dateAppreciationIn: asOf, revenusBrutsIn: 0n })
+  return { ...applicable(input.asOf, texte.tag, [src]), ratePercent: percentOf(r.taux), scaleOptionIrrevocable: r.optionBaremeIrrevocable }
+}
+
 /**
  * Prélèvement de solidarité on income from assets (CSS L136-6) or on
  * investment income, dividends included (CSS L136-7): 7,5 % of the base of

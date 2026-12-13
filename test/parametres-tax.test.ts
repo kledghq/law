@@ -8,6 +8,8 @@
 import { describe, expect, it } from 'vitest'
 import type { Applicable, Dated } from '../src/api/common.js'
 import { corporateTaxInstalmentThresholds, corporateTaxRates, deficitCarryForwardLimits } from '../src/api/impot-societes.js'
+import { csgReductionRules } from '../src/api/paie-cotisations.js'
+import { dividendFlatTaxRate } from '../src/api/paie-dirigeants.js'
 import { nonProfessionalAssetsTaxRules, patronageReductionRules, vehicleDepreciationCaps } from '../src/api/is-resultat.js'
 
 const TODAY = '2026-12-13'
@@ -61,5 +63,19 @@ describe('corporate tax figures', () => {
   it('nonProfessionalAssetsTaxRules: 5 M€, 50 %, more than 50 %, 20 %', () => {
     expect(nonProfessionalAssetsTaxRules({ asOf: '2026-02-20' }).applicable).toBe(false)
     for (const asOf of ['2026-02-21', TODAY]) expect(on(nonProfessionalAssetsTaxRules({ asOf }))).toMatchObject({ firstClosing: '2026-12-31', assetsFromCents: 5_000_000 * E, holdingFromPercent: 50, passiveIncomeAbovePercent: 50, ratePercent: 20 })
+  })
+})
+
+describe('remuneration figures', () => {
+  it('dividendFlatTaxRate: 12,8 %, the option for the scale irrevocable until 2026-02-20', () => {
+    expect(dividendFlatTaxRate({ asOf: '2018-12-30' }).applicable).toBe(false)
+    expect(on(dividendFlatTaxRate({ asOf: '2018-12-31' }))).toMatchObject({ ratePercent: 12.8, scaleOptionIrrevocable: true })
+    expect(on(dividendFlatTaxRate({ asOf: '2026-02-20' })).scaleOptionIrrevocable).toBe(true)
+    expect(on(dividendFlatTaxRate({ asOf: TODAY }))).toMatchObject({ ratePercent: 12.8, scaleOptionIrrevocable: false })
+  })
+
+  it('csgReductionRules: 1,75 % up to four ceilings', () => {
+    expect(csgReductionRules({ asOf: '2018-08-31' }).applicable).toBe(false)
+    for (const asOf of ['2018-09-01', '2020-12-16', TODAY]) expect(on(csgReductionRules({ asOf }))).toMatchObject({ ratePercent: 1.75, ceilingMultiple: 4 })
   })
 })

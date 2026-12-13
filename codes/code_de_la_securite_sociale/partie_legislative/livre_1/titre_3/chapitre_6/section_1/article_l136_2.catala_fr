@@ -75,6 +75,10 @@ déclaration champ d'application AssietteCsg:
   interne texte contenu Texte
   # Une rédaction de l'article est en vigueur à la date d'appréciation.
   résultat applicable contenu booléen
+  # Taux de la réduction (1,75 %) et nombre de plafonds sous lequel elle
+  # porte (quatre), donnés en résultat pour que l'API les expose.
+  résultat taux_réduction contenu décimal
+  résultat nombre_de_plafonds contenu décimal
   # Part des revenus sur laquelle porte la réduction.
   résultat part_réduite contenu argent
   résultat réduction contenu argent
@@ -241,11 +245,14 @@ champ d'application AssietteCsg:
   définition applicable égal à non (texte sous forme AucunTexte)
 
   # I : « pour leur montant inférieur à quatre fois la valeur du plafond ».
+  définition nombre_de_plafonds égal à 4,0
   définition part_réduite égal à
     si non applicable ou revenus_avec_réduction <= 0 € alors 0 €
-    sinon (si revenus_avec_réduction < plafond * 4,0
-      alors revenus_avec_réduction sinon plafond * 4,0)
-  définition réduction égal à part_réduite * 1,75%
+    sinon (si revenus_avec_réduction < plafond * nombre_de_plafonds
+      alors revenus_avec_réduction sinon plafond * nombre_de_plafonds)
+  # I : « fixée à 1,75 % ».
+  définition taux_réduction égal à 1,75%
+  définition réduction égal à part_réduite * taux_réduction
   définition assiette égal à
     revenus_avec_réduction - réduction + revenus_sans_réduction
 ```
@@ -314,4 +321,6 @@ champ d'application TestAssiette:
   assertion r2019.assiette = 1 965 €
   assertion grand.réduction = 3 364,20 €
   assertion grand.assiette = 29 996 635,80 €
+  assertion r2019.taux_réduction = 1,75% et r2019.nombre_de_plafonds = 4,0
+  assertion courant.taux_réduction = 1,75% et courant.nombre_de_plafonds = 4,0
 ```
