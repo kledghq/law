@@ -1,0 +1,64 @@
+> Module Pcg_213_2
+
+## PCG (règlement ANC n° 2014-03), article 213-2
+
+_Livre I : principes généraux applicables aux différents postes des documents de synthèse ; Titre II : L’actif ; Chapitre I : Actifs non financiers ; Section 3 : Evaluation des actifs à la date d’entrée dans le patrimoine ; Sous-section 1 : Dispositions générales_
+
+**Apports en nature.** PCG, article 213-2, dans la consolidation de l'ANC au
+1er janvier 2026, la seule version que ce dépôt tient. Pour la société qui
+reçoit un apport en nature, `ApportEnNature` dit comment se détermine le coût
+d'acquisition des biens et titres apportés : les valeurs du traité d'apport
+(déterminées selon le titre VII, fusions et opérations assimilées), ou, pour
+les actifs corporels ou incorporels isolés, comme un échange (article
+213-3).
+
+```catala-metadata
+déclaration énumération Évaluation:
+  -- ValeursDuTraitéDApport
+  -- CommeUnÉchange
+
+déclaration champ d'application ApportEnNature:
+  # Actifs corporels ou incorporels isolés figurant dans le traité d'apport.
+  entrée actifs_isolés contenu booléen
+  résultat évaluation contenu Évaluation
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 16
+
+Le coût d’acquisition s’entend pour les biens et titres reçus à titre
+d’apports en nature par la société bénéficiaire, des valeurs figurant dans le
+traité d’apport, déterminées et évaluées selon les dispositions du titre VII.
+
+Les apports en nature d’actifs corporels ou incorporels isolés figurant dans
+le traité d’apport, sont assimilés à des échanges, et évalués selon les
+dispositions de l’article 213-3.
+
+```catala
+champ d'application ApportEnNature:
+  définition évaluation égal à
+    si actifs_isolés alors CommeUnÉchange sinon ValeursDuTraitéDApport
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestTraité:
+  résultat r contenu ApportEnNature
+
+champ d'application TestTraité:
+  définition r égal à résultat de ApportEnNature avec {
+    -- actifs_isolés: faux
+  }
+  assertion r.évaluation sous forme ValeursDuTraitéDApport
+
+#[test]
+déclaration champ d'application TestIsolés:
+  résultat r contenu ApportEnNature
+
+champ d'application TestIsolés:
+  définition r égal à résultat de ApportEnNature avec {
+    -- actifs_isolés: vrai
+  }
+  assertion r.évaluation sous forme CommeUnÉchange
+```
