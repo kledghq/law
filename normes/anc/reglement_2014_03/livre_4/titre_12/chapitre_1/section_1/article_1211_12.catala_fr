@@ -1,0 +1,155 @@
+> Module Pcg_1211_12
+> Usage de Pcg_1211_11
+
+## PCG (règlement ANC n° 2014-03), article 1211-12
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre I : Comptes de bilan ; Section 1 : Comptes de capitaux : capitaux propres, autres fonds propres, emprunts et dettes assimilées (Classe 1)_
+
+**Résultat de l'exercice et son affectation.** PCG, article 1211-12, dans la
+consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. `SoldeDuRésultat` donne le compte du résultat (12, ou 120 pour un
+bénéfice et 129 pour une perte quand l'entité les utilise) et le compte qui
+reçoit, après la décision d'affectation, ce qui n'est ni distribué ni affecté
+à une réserve : le report à nouveau dans les sociétés (110 ou 119 si ces
+comptes sont ouverts, article 1211-11), le capital (101) dans les
+entreprises individuelles. Les acomptes sur dividendes (1209) sont débités
+par le crédit d'une subdivision de 457 et soldés après la décision
+d'affectation. Le compte 88 (résultat en instance d'affectation) est une
+faculté à l'ouverture de l'exercice suivant.
+
+```catala-metadata
+déclaration énumération FormeDeLEntité:
+  -- Société
+  -- EntrepriseIndividuelle
+
+déclaration champ d'application SoldeDuRésultat:
+  entrée forme contenu FormeDeLEntité
+  entrée bénéfice contenu booléen
+  # L'entité utilise 120 et 129.
+  entrée comptes_120_et_129 contenu booléen
+  # Les comptes 110 et 119 sont ouverts.
+  entrée comptes_110_et_119 contenu booléen
+  résultat compte_du_résultat contenu entier
+  résultat compte_du_solde_non_affecté contenu entier
+  résultat compte_des_acomptes_sur_dividendes contenu entier
+  résultat contrepartie_des_acomptes contenu entier
+  résultat compte_du_résultat_en_instance contenu entier
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 154
+
+12 : Résultat de l’exercice
+
+Le compte 12 « Résultat de l'exercice » enregistre pour solde les comptes de
+charges et les comptes de produits de l'exercice.
+
+Le solde créditeur du compte 12 représente un bénéfice, les produits étant
+supérieurs aux charges. Le solde débiteur du compte 12 représente une perte,
+les charges étant supérieures aux produits.
+
+Le compte 12 est soldé après décision d'affectation du résultat. Dans les
+sociétés, les montants non distribués et non affectés à un compte de réserves
+sont virés au compte 11 « Report à nouveau » : au compte 110, en cas de report
+bénéficiaire, et au compte 119, en cas de report déficitaire, si ces comptes
+sont ouverts. À l'ouverture des comptes de l'exercice suivant, les entités ont
+la possibilité d'utiliser un compte spécial 88 « Résultat en instance
+d'affectation ». Dans les entreprises individuelles, le solde du compte 12 est
+viré au compte 101 « Capital ».
+
+Les entités peuvent utiliser le compte 120 « Résultat de l'exercice – bénéfice
+» pour enregistrer le bénéfice et le compte 129 « Résultat de l'exercice –
+perte » pour enregistrer la perte.
+
+Le compte 1209 « Acomptes sur dividendes » enregistre les acomptes de
+dividendes versés avant l’approbation des comptes de l’exercice dans les
+conditions définies à l’article L. 232-12 du code de commerce. Il est débité
+par le crédit d’une subdivision du compte 457 « Associés – Dividendes à payer
+».
+
+Le compte 1209 est soldé au cours de l’exercice suivant après décision des
+associés sur l’affectation du résultat.
+
+```catala
+champ d'application SoldeDuRésultat:
+  définition compte_du_résultat égal à
+    si non comptes_120_et_129 alors 12
+    sinon si bénéfice alors 120
+    sinon 129
+  # « les montants non distribués et non affectés à un compte de réserves
+  # sont virés au compte 11 « Report à nouveau » : au compte 110, en cas de
+  # report bénéficiaire, et au compte 119, en cas de report déficitaire, si
+  # ces comptes sont ouverts. [...] Dans les entreprises individuelles, le
+  # solde du compte 12 est viré au compte 101 « Capital ». »
+  définition compte_du_solde_non_affecté égal à
+    selon forme sous forme
+    -- EntrepriseIndividuelle: 101
+    -- Société:
+      (résultat de Pcg_1211_11.CompteDeReport avec {
+        -- bénéficiaire: bénéfice
+        -- compte_subdivisé: comptes_110_et_119
+      }).compte
+  définition compte_des_acomptes_sur_dividendes égal à 1209
+  définition contrepartie_des_acomptes égal à 457
+  définition compte_du_résultat_en_instance égal à 88
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestSociétéBénéfice:
+  résultat r contenu SoldeDuRésultat
+
+champ d'application TestSociétéBénéfice:
+  définition r égal à résultat de SoldeDuRésultat avec {
+    -- forme: Société
+    -- bénéfice: vrai
+    -- comptes_120_et_129: vrai
+    -- comptes_110_et_119: vrai
+  }
+  assertion r.compte_du_résultat = 120
+  assertion r.compte_du_solde_non_affecté = 110
+  assertion r.compte_des_acomptes_sur_dividendes = 1209
+  assertion r.contrepartie_des_acomptes = 457
+
+#[test]
+déclaration champ d'application TestSociétéPerte:
+  résultat r contenu SoldeDuRésultat
+
+champ d'application TestSociétéPerte:
+  définition r égal à résultat de SoldeDuRésultat avec {
+    -- forme: Société
+    -- bénéfice: faux
+    -- comptes_120_et_129: vrai
+    -- comptes_110_et_119: vrai
+  }
+  assertion r.compte_du_résultat = 129
+  assertion r.compte_du_solde_non_affecté = 119
+
+#[test]
+déclaration champ d'application TestSociétéSansSubdivision:
+  résultat r contenu SoldeDuRésultat
+
+champ d'application TestSociétéSansSubdivision:
+  définition r égal à résultat de SoldeDuRésultat avec {
+    -- forme: Société
+    -- bénéfice: faux
+    -- comptes_120_et_129: faux
+    -- comptes_110_et_119: faux
+  }
+  assertion r.compte_du_résultat = 12
+  assertion r.compte_du_solde_non_affecté = 11
+
+#[test]
+déclaration champ d'application TestEntrepriseIndividuelle:
+  résultat r contenu SoldeDuRésultat
+
+champ d'application TestEntrepriseIndividuelle:
+  définition r égal à résultat de SoldeDuRésultat avec {
+    -- forme: EntrepriseIndividuelle
+    -- bénéfice: vrai
+    -- comptes_120_et_129: faux
+    -- comptes_110_et_119: vrai
+  }
+  assertion r.compte_du_solde_non_affecté = 101
+```
