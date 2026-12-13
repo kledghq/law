@@ -2,6 +2,7 @@
 
 import { art, cents, count, day, money, type Dated, type LawSource } from './common.js'
 import * as Cgi302 from '../generated/Cgi_302_septies_a.js'
+import * as L1621 from '../generated/Cibs_l162_1.js'
 import * as L1624 from '../generated/Cibs_l162_4.js'
 import * as L1625 from '../generated/Cibs_l162_5.js'
 import * as L1626 from '../generated/Cibs_l162_6.js'
@@ -11,6 +12,40 @@ import * as Carry from '../generated/Cgian2_242_0_e.js'
 import * as Leasing from '../generated/Cgian2_242_0_i.js'
 import * as Reference from '../generated/Cibs_l233_14.js'
 import * as Exemption from '../generated/Cibs_l233_21.js'
+
+// Régime simplifié de déclaration: application and renunciation (CIBS art. L162-1)
+
+const L162_1_IDS: Record<Exclude<L1621.Texte['tag'], 'AucunTexte'>, string> = {
+  Cibsl1621_2022_01_01: 'LEGIARTI000044604097',
+  Cibsl1621_2027_01_01: 'LEGIARTI000051193293',
+}
+
+/**
+ * Whether the régime simplifié de déclaration applies for an exercice (CIBS
+ * art. L162-1): by right when the conditions of its section 2 are met
+ * (`conditionsMet`, see simplifiedVatRegimeThresholds), unless the company
+ * renounced it, which the 2022 version allows (« Il peut y être renoncé »:
+ * the réel normal on option; its decree is not held) and the 2027 version
+ * no longer provides. `returnPerExercice`: the regime declares on one
+ * common date the taxes that become due during an exercice (2022 version;
+ * for VAT, the annual CA12 of CGI art. 287, 3, see simplifiedRegimeFiling).
+ * `asOf` is the first day of the exercice. No rule before 2022.
+ */
+export function simplifiedRegimeOption(input: { asOf: string; conditionsMet: boolean; renounced?: boolean }): Dated<{ simplifiedRegime: boolean; renunciationPossible: boolean; returnPerExercice: boolean }> {
+  const d = day(input.asOf)
+  const { texte } = L1621.texteApplicable({ dateAppreciationIn: d })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = L1621.regime({ dateAppreciationIn: d, conditionsRempliesIn: input.conditionsMet, renonciationIn: input.renounced ?? false })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CIBS, art. L162-1', L162_1_IDS[texte.tag])],
+    simplifiedRegime: r.regimeSimplifie,
+    renunciationPossible: r.renonciationPossible,
+    returnPerExercice: r.declarationParExercice,
+  }
+}
 
 // Régime simplifié of VAT: turnover thresholds (CGI art. 302 septies A until 2021; CIBS art. L162-4, L162-5 and A162-7 from 2022 to 2026)
 
