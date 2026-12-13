@@ -1,0 +1,31 @@
+{
+  "about": "The facts about a company that decide which rules apply to it. A rule of inventory.json may carry `applies`: {dimension: [value or @group, ...]}; a rule without `applies`, or without a dimension, applies whatever that dimension is. scripts/support.py builds SUPPORT.md and support.json from these tags.",
+  "dimensions": {
+    "form": {
+      "label": "Legal form (Kledg's list, lib/companies/legal-forms.ts)",
+      "values": ["SASU", "SAS", "SARL", "EURL", "SCI", "SA", "SNC", "SELARL", "SELAS", "SCS", "SCA", "EI"],
+      "groups": {
+        "sarl": {"label": "SARL and its variants (C. com. L223-1 and following)", "values": ["SARL", "EURL", "SELARL"]},
+        "sarl-plural": {"label": "SARL with several associés (collective decisions)", "values": ["SARL", "SELARL"]},
+        "sa": {"label": "SA, and the SCA under C. com. L226-1", "values": ["SA", "SCA"]},
+        "sas": {"label": "SAS and its variants (C. com. L227-1 and following)", "values": ["SAS", "SASU", "SELAS"]},
+        "capital": {"label": "SARL and sociétés par actions", "values": ["SARL", "EURL", "SELARL", "SA", "SCA", "SAS", "SASU", "SELAS"]},
+        "commercial": {"label": "Commercial companies (C. com. L210-1)", "values": ["SARL", "EURL", "SELARL", "SA", "SCA", "SAS", "SASU", "SELAS", "SNC", "SCS"]},
+        "company": {"label": "Every company (not an individual entrepreneur)", "values": ["SASU", "SAS", "SARL", "EURL", "SCI", "SA", "SNC", "SELARL", "SELAS", "SCS", "SCA"]},
+        "civil": {"label": "Sociétés civiles (C. civ. 1845 and following)", "values": ["SCI"]}
+      }
+    },
+    "profitTax": {
+      "label": "Tax on the profit",
+      "values": ["IS", "IR"]
+    },
+    "taxRegime": {
+      "label": "Tax regime of the profit (liasse)",
+      "values": ["normal", "simplified", "micro"]
+    },
+    "vatRegime": {
+      "label": "VAT regime",
+      "values": ["franchise", "simplified", "normal"]
+    }
+  }
+}
