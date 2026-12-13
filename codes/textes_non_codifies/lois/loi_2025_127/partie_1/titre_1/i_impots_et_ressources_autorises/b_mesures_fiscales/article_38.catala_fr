@@ -1,0 +1,151 @@
+> Module Loi_2025_127_38
+
+## LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 38
+
+_PREMIÈRE PARTIE : CONDITIONS GÉNÉRALES DE L'ÉQUILIBRE FINANCIER ; Titre IER : DISPOSITIONS RELATIVES AUX RESSOURCES ; I. - IMPÔTS ET RESSOURCES AUTORISÉS ; B. - Mesures fiscales_
+
+**Entrée en vigueur de la suppression du régime simplifié de TVA (VI).** Le
+I de l'article modifie l'article 287 du code général des impôts (périodicité
+de la déclaration de TVA) et abroge le régime simplifié (article 302 septies A
+du même code, articles L. 162-2 à L. 162-9 du code des impositions sur les
+biens et services). Le champ EntréeEnVigueur donne le premier jour où ces
+règles s'appliquent à un redevable : le 1er janvier 2027 ; pour un assujetti
+dont l'exercice comptable ne coïncide pas avec l'année civile et qui applique
+le régime simplifié au 31 décembre 2026, le lendemain de la fin de l'exercice
+qui comprend le 31 décembre 2026. Le dernier jour du régime simplifié est la
+veille. L'article 287 (module Cgi_287) lit sa rédaction de 2026 jusqu'à ce
+jour.
+
+Lectures retenues. « Il s'applique aux opérations réalisées après
+l'achèvement de l'exercice comptable qui comprend le 31 décembre 2026 » :
+l'exercice s'achève le jour de sa clôture, les nouvelles règles valent dès le
+lendemain. Que l'exercice ne coïncide pas avec l'année civile et que le
+redevable applique le régime simplifié au 31 décembre 2026 sont des faits
+donnés en entrée. Les autres paragraphes (I à V) modifient ou abrogent des
+articles de codes, tenus à leur place ; le V (première actualisation des
+seuils de l'article 302 septies A bis au 1er janvier 2027) n'est pas calculé.
+Avant le 16 février 2025, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Loi202512738_2025_02_16
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application EntréeEnVigueur:
+  entrée date_appréciation contenu date
+  # L'exercice comptable du redevable ne coïncide pas avec l'année civile et
+  # il applique le régime simplifié au 31 décembre 2026.
+  entrée exercice_décalé_au_régime_simplifié contenu booléen
+  # Clôture de l'exercice comptable qui comprend le 31 décembre 2026 (sans
+  # effet quand exercice_décalé_au_régime_simplifié est faux).
+  entrée fin_exercice_comprenant_31_décembre_2026 contenu date
+  interne texte contenu Texte
+  résultat premier_jour contenu date
+  résultat dernier_jour_régime_simplifié contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Loi202512738_2025_02_16
+```
+
+### Version à compter du 2025-02-16 | LEGIARTI000051173121
+
+[...]
+
+VI.-Le présent article entre en vigueur le 1er janvier 2027.
+
+Il s'applique aux opérations pour lesquelles la taxe déclarée devient exigible
+à compter de cette même date.
+
+Toutefois, pour les assujettis dont l'exercice comptable ne coïncide pas avec
+l'année civile et qui, au 31 décembre 2026, appliquent le régime simplifié
+d'imposition régi par le chapitre II du titre VI du livre Ier du code des
+impositions sur les biens et services dans sa rédaction antérieure à la
+présente loi, il s'applique aux opérations réalisées après l'achèvement de
+l'exercice comptable qui comprend le 31 décembre 2026.
+
+```catala
+champ d'application EntréeEnVigueur:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « Le présent article entre en vigueur le 1er janvier 2027. » ;
+  # « Toutefois, [...] il s'applique aux opérations réalisées après
+  # l'achèvement de l'exercice comptable qui comprend le 31 décembre 2026. »
+  définition premier_jour sous condition texte sous forme Loi202512738_2025_02_16
+  conséquence égal à
+    si exercice_décalé_au_régime_simplifié
+      et fin_exercice_comprenant_31_décembre_2026 >= |2026-12-31|
+    alors fin_exercice_comprenant_31_décembre_2026 + 1 jour
+    sinon |2027-01-01|
+
+  définition dernier_jour_régime_simplifié égal à premier_jour - 1 jour
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2025-02-15| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestAnnéeCivile:
+  résultat r contenu EntréeEnVigueur
+
+champ d'application TestAnnéeCivile:
+  définition r égal à résultat de EntréeEnVigueur avec {
+    -- date_appréciation: |2025-02-16|
+    -- exercice_décalé_au_régime_simplifié: faux
+    -- fin_exercice_comprenant_31_décembre_2026: |2026-12-31|
+  }
+  assertion r.premier_jour = |2027-01-01|
+  assertion r.dernier_jour_régime_simplifié = |2026-12-31|
+
+#[test]
+déclaration champ d'application TestExerciceDécalé:
+  résultat r contenu EntréeEnVigueur
+
+champ d'application TestExerciceDécalé:
+  # Exercice du 1er juillet 2026 au 30 juin 2027.
+  définition r égal à résultat de EntréeEnVigueur avec {
+    -- date_appréciation: |2026-12-31|
+    -- exercice_décalé_au_régime_simplifié: vrai
+    -- fin_exercice_comprenant_31_décembre_2026: |2027-06-30|
+  }
+  assertion r.premier_jour = |2027-07-01|
+  assertion r.dernier_jour_régime_simplifié = |2027-06-30|
+
+#[test]
+déclaration champ d'application TestExerciceDécaléRéelNormal:
+  résultat r contenu EntréeEnVigueur
+
+champ d'application TestExerciceDécaléRéelNormal:
+  # Un exercice décalé hors du régime simplifié : 1er janvier 2027.
+  définition r égal à résultat de EntréeEnVigueur avec {
+    -- date_appréciation: |2027-03-01|
+    -- exercice_décalé_au_régime_simplifié: faux
+    -- fin_exercice_comprenant_31_décembre_2026: |2027-03-31|
+  }
+  assertion r.premier_jour = |2027-01-01|
+```

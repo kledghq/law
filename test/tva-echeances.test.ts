@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { shiftedExerciceVatReturnDueDate, simplifiedRegimeAdditionalPeriod, simplifiedRegimeFirstPeriod, simplifiedRegimeLastPeriod, vatInstalmentsOfShiftedExercice, vatReturnDueDate } from '../src/api/tva-echeances.js'
+import { shiftedExerciceVatReturnDueDate, simplifiedRegimeAdditionalPeriod, simplifiedRegimeFiling, simplifiedRegimeInstalments, simplifiedVatRegimeEnd, simplifiedRegimeFirstPeriod, simplifiedRegimeLastPeriod, vatInstalmentsOfShiftedExercice, vatReturnDueDate } from '../src/api/tva-echeances.js'
 import type { Applicable, Dated } from '../src/api/common.js'
 
 function applied<T>(r: Dated<T>): Applicable & T {
@@ -44,7 +44,63 @@ describe('vatReturnDueDate (CIBS A161-28)', () => {
     expect(() => vatReturnDueDate({ asOf: '2026-11-30', regime: 'monthly_or_quarterly', period: 'calendar_month', periodEnd: '2026-11-30' })).toThrow(TypeError)
     expect(() => vatReturnDueDate({ asOf: '2026-11-30', regime: 'monthly_or_quarterly', period: 'calendar_month', periodEnd: '2026-11-30', filingDay: 25 })).toThrow(TypeError)
     expect(() => vatReturnDueDate({ asOf: '2026-12-31', regime: 'simplified', period: 'calendar_year', periodEnd: '2026-12-31' })).toThrow(TypeError)
-    expect(vatReturnDueDate({ asOf: '2024-12-31', regime: 'simplified', period: 'calendar_year', periodEnd: '2024-12-31', exerciceEnd: '2024-12-31' }).applicable).toBe(false)
+    expect(vatReturnDueDate({ asOf: '2024-11-30', regime: 'monthly_or_quarterly', period: 'calendar_month', periodEnd: '2024-11-30', filingDay: 19 }).applicable).toBe(false)
+  })
+  it('before 2025, dates the simplified return from CGI ann. II 242 sexies and 242 septies A', () => {
+    const ca12 = (year: number) => applied(vatReturnDueDate({ asOf: `${year}-12-31`, regime: 'simplified', period: 'calendar_year', periodEnd: `${year}-12-31`, exerciceEnd: `${year}-12-31` }))
+    expect(ca12(2024)).toMatchObject({ dueDate: '2025-05-05', version: 'Cgian2242sexies2015_01_01' })
+    expect(ca12(2024).sources[0].url).toContain('LEGIARTI000030066029')
+    expect(ca12(2020)).toMatchObject({ dueDate: '2021-05-04' })
+    expect(ca12(2014)).toMatchObject({ dueDate: '2015-05-05', version: 'Cgian2242sexies2009_03_23' })
+    expect(vatReturnDueDate({ asOf: '2008-12-31', regime: 'simplified', period: 'calendar_year', periodEnd: '2008-12-31', exerciceEnd: '2008-12-31' }).applicable).toBe(false)
+    expect(applied(vatReturnDueDate({ asOf: '2023-11-30', regime: 'simplified', period: 'other', periodEnd: '2023-11-30', exerciceEnd: '2023-11-30' }))).toMatchObject({ dueDate: '2024-02-29', version: 'Cgian2242septiesa2015_01_01' })
+    expect(vatReturnDueDate({ asOf: '2024-06-30', regime: 'simplified', period: 'other', periodEnd: '2024-06-30', exerciceEnd: '2024-12-31' }).applicable).toBe(false)
+  })
+})
+
+describe('simplified regime: acomptes, returns, end (CGI 287, 3 to 3 ter; loi n° 2025-127, art. 38, VI)', () => {
+  it('gives 55 % in July and 40 % in December from 2015, four acomptes before', () => {
+    const r = applied(simplifiedRegimeInstalments({ asOf: '2015-01-01', previousExerciceVatCents: 1_000_000 }))
+    expect(r).toMatchObject({ version: 'Cgi287_2015_01_01', instalmentsProvided: true, exempt: false, exemptionThresholdCents: 100_000 })
+    expect(r.instalments).toEqual([{ month: 7, percent: 55, amountCents: 550_000 }, { month: 12, percent: 40, amountCents: 400_000 }])
+    expect(applied(simplifiedRegimeInstalments({ asOf: '2014-12-31', previousExerciceVatCents: 1_000_000 })).instalments).toEqual([
+      { month: 4, percent: 25, amountCents: 250_000 },
+      { month: 7, percent: 25, amountCents: 250_000 },
+      { month: 10, percent: 25, amountCents: 250_000 },
+      { month: 12, percent: 20, amountCents: 200_000 },
+    ])
+    expect(simplifiedRegimeInstalments({ asOf: '2010-12-31', previousExerciceVatCents: 0 }).applicable).toBe(false)
+  })
+  it('exempts a tax under 1 000 €, and handles amounts above 2^31 cents', () => {
+    expect(applied(simplifiedRegimeInstalments({ asOf: '2026-07-01', previousExerciceVatCents: 99_999 }))).toMatchObject({ exempt: true, instalments: [] })
+    expect(applied(simplifiedRegimeInstalments({ asOf: '2026-07-01', previousExerciceVatCents: 100_000 })).exempt).toBe(false)
+    expect(applied(simplifiedRegimeInstalments({ asOf: '2024-07-15', previousExerciceVatCents: 3_000_000_001 })).instalments.map((a) => a.amountCents)).toEqual([1_650_000_001, 1_200_000_000])
+  })
+  it('provides no acomptes from 2027, except until the end of a transitional exercice', () => {
+    const r = applied(simplifiedRegimeInstalments({ asOf: '2027-01-01', previousExerciceVatCents: 1_000_000 }))
+    expect(r).toMatchObject({ version: 'Cgi287_2027', instalmentsProvided: false, exemptionThresholdCents: null, instalments: [] })
+    expect(r.sources.map((s) => s.url)).toEqual([expect.stringContaining('LEGIARTI000051190827'), expect.stringContaining('LEGIARTI000051173121')])
+    const july = applied(simplifiedRegimeInstalments({ asOf: '2027-07-15', previousExerciceVatCents: 1_000_000, transitionalExerciceEnd: '2027-09-30' }))
+    expect(july).toMatchObject({ version: 'Cgi287_2026', instalmentsProvided: true })
+    expect(applied(simplifiedRegimeInstalments({ asOf: '2027-10-01', previousExerciceVatCents: 1_000_000, transitionalExerciceEnd: '2027-09-30' })).instalmentsProvided).toBe(false)
+  })
+  it('files annually, monthly above 15 000 € of VAT from 2015, quarterly or monthly under 3 ter from 2022', () => {
+    const filing = (asOf: string, previousYearVatCents: number, more: object = {}) => applied(simplifiedRegimeFiling({ asOf, previousYearVatCents, ...more }))
+    expect(filing('2014-06-01', 2_000_000)).toMatchObject({ filing: 'annual', monthlyThresholdCents: null, quarterlyThresholdCents: null })
+    expect(filing('2015-01-01', 1_500_000)).toMatchObject({ filing: 'annual', monthlyThresholdCents: 1_500_000 })
+    expect(filing('2026-01-01', 1_500_001)).toMatchObject({ filing: 'monthly' })
+    expect(filing('2026-01-01', 2_000_000, { underTurnoverThresholds: false })).toMatchObject({ filing: 'annual' })
+    expect(filing('2022-01-01', 300_000, { acquisitionsOrImports: true, annualVatCents: 399_999 })).toMatchObject({ filing: 'quarterly', quarterlyThresholdCents: 400_000 })
+    expect(filing('2026-12-01', 300_000, { acquisitionsOrImports: true, annualVatCents: 400_000 })).toMatchObject({ filing: 'monthly' })
+    expect(filing('2021-12-31', 300_000, { acquisitionsOrImports: true, annualVatCents: 400_000 })).toMatchObject({ filing: 'annual', quarterlyThresholdCents: null })
+    expect(filing('2027-01-01', 2_000_000_000)).toMatchObject({ filing: 'regime_ended' })
+    expect(filing('2027-06-01', 2_000_000_000, { transitionalExerciceEnd: '2027-06-30' })).toMatchObject({ filing: 'monthly', version: 'Cgi287_2026' })
+    expect(() => simplifiedRegimeFiling({ asOf: '2026-01-01', previousYearVatCents: 0, acquisitionsOrImports: true })).toThrow(TypeError)
+  })
+  it('ends the regime on 31 December 2026, or at the closing of a shifted exercice', () => {
+    expect(applied(simplifiedVatRegimeEnd({ asOf: '2026-12-13' }))).toMatchObject({ firstDayAfter: '2027-01-01', lastDay: '2026-12-31', version: 'Loi202512738_2025_02_16' })
+    expect(applied(simplifiedVatRegimeEnd({ asOf: '2026-12-13', shiftedExerciceEnd: '2027-06-30' }))).toMatchObject({ firstDayAfter: '2027-07-01', lastDay: '2027-06-30' })
+    expect(simplifiedVatRegimeEnd({ asOf: '2025-02-15' }).applicable).toBe(false)
   })
 })
 

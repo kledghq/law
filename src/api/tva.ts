@@ -149,7 +149,7 @@ export interface Ca3PeriodicityInput {
   previousYearCents: number
   /** The same, from 1 January to the end of the month considered. */
   currentYearCents: number
-  /** VAT due over the year, cents (2025-2026 version: quarterly under 4 000 €). Required before 2027. */
+  /** VAT due over the year, cents (2011-2026 versions: quarterly under 4 000 €). Required before 2027. */
   annualVatCents?: number
   /** Monthly returns chosen although quarterly ones are allowed; default false. */
   monthlyOption?: boolean
@@ -161,27 +161,34 @@ export interface Ca3Periodicity {
   quarterlyConditionsMet: boolean
   /** The current-year threshold is exceeded (2027 version): monthly from the first day of the month of the excess. */
   exceededCurrentYear: boolean
-  /** Threshold of the annual VAT (2025-2026 version), else null. */
+  /** Threshold of the annual VAT (2011-2026 versions), else null. */
   annualVatThresholdCents: number | null
   /** Turnover thresholds of 287, 3, a and b (2027 version), else null. */
   turnoverThresholds: CeilingPair | null
 }
 
 const CA3_SOURCES: Record<Exclude<Ca3.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Cgi287_2011_01_01: [art('CGI, art. 287, 2 (version 2011-2014)', 'LEGIARTI000023374020')],
+  Cgi287_2015_01_01: [art('CGI, art. 287, 2 (version 2015-2016)', 'LEGIARTI000030061485')],
+  Cgi287_2017_01_01: [art('CGI, art. 287, 2 (version 2017-2019)', 'LEGIARTI000033816998')],
+  Cgi287_2020_01_01: [art('CGI, art. 287, 2 (version 2020)', 'LEGIARTI000041534878')],
+  Cgi287_2021_01_01: [art('CGI, art. 287, 2 (version du 1er janvier 2021)', 'LEGIARTI000038049500')],
+  Cgi287_2021_07_01: [art('CGI, art. 287, 2 (version du 1er juillet 2021)', 'LEGIARTI000043012134')],
+  Cgi287_2022_01_01: [art('CGI, art. 287, 2 (version 2022-2024)', 'LEGIARTI000044983781')],
   Cgi287_2026: [art('CGI, art. 287, 2 (version 2025-2026)', 'LEGIARTI000048826856')],
   Cgi287_2027: [art('CGI, art. 287, 3 et 3 bis', 'LEGIARTI000051190827')],
 }
 
 /**
- * Monthly or quarterly CA3 for a period starting on `asOf`. The 2025-2026
- * version covers the régime réel normal only (simplified regime: annual
- * CA12, 287, 3).
+ * Monthly or quarterly CA3 for a period starting on `asOf`. The 2011-2026
+ * versions cover the régime réel normal only (simplified regime:
+ * simplifiedRegimeFiling, 287, 3 to 3 ter).
  */
 export function ca3Periodicity(input: Ca3PeriodicityInput): Dated<Ca3Periodicity> {
   const asOf = day(input.asOf)
   const { texte } = Ca3.texteApplicable({ dateAppreciationIn: asOf })
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
-  if (texte.tag === 'Cgi287_2026' && input.annualVatCents === undefined) throw new TypeError(`annualVatCents is required on ${input.asOf} (CGI 287, 2, 2025-2026 version)`)
+  if (texte.tag !== 'Cgi287_2027' && input.annualVatCents === undefined) throw new TypeError(`annualVatCents is required on ${input.asOf} (CGI 287, 2, version before 2027)`)
   const r = Ca3.periodiciteCA3({
     dateAppreciationIn: asOf,
     chiffreAffairesAnneePrecedenteIn: money(input.previousYearCents, 'previousYearCents'),
