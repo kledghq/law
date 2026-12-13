@@ -1,0 +1,202 @@
+> Module Ccom_r223_20
+
+## Code de commerce, article R223-20
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre III : Des sociétés à responsabilité limitée._
+
+**Délai de convocation de l'assemblée des associés de SARL.** Le champ
+Convocation donne le délai minimal entre la convocation par lettre
+recommandée et la réunion : quinze jours, réduit à huit jours quand
+l'assemblée est convoquée, en raison du décès du gérant unique, par le
+commissaire aux comptes ou un associé ; et le dernier jour d'envoi. Le
+délai de vingt jours pour l'accord à la communication électronique (depuis
+le 1er juin 2015) est donné aussi. Les trois rédactions ont le même délai.
+Lecture : le dernier jour d'envoi est la date de la réunion moins le délai
+en jours calendaires.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr22320_2007_03_27
+  -- Ccomr22320_2015_06_01
+  -- Ccomr22320_2018_04_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Convocation:
+  # Date de la réunion de l'assemblée.
+  entrée date_appréciation contenu date
+  # Assemblée convoquée, en raison du décès du gérant unique, par le
+  # commissaire aux comptes ou un associé (article L. 223-27).
+  entrée décès_du_gérant_unique contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat délai_jours contenu entier
+  résultat dernier_jour_d_envoi contenu date
+  # Accord de l'associé à la communication électronique : au plus tard
+  # vingt jours avant la prochaine assemblée (depuis 2015).
+  résultat délai_accord_électronique_jours contenu entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2007-03-27|
+  conséquence égal à Ccomr22320_2007_03_27
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2015-06-01|
+  conséquence égal à Ccomr22320_2015_06_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2018-04-01|
+  conséquence égal à Ccomr22320_2018_04_01
+```
+
+### Version du 2007-03-27 au 2015-06-01 | LEGIARTI000006260411
+
+Les associés sont convoqués, quinze jours au moins avant la réunion de
+l'assemblée, par lettre recommandée. Celle-ci indique l'ordre du jour.
+Toutefois, lorsque l'assemblée est convoquée, en raison du décès du gérant
+unique, par le commissaire aux comptes ou un associé, conformément aux
+dispositions du cinquième alinéa de l'article L. 223-27, le délai est réduit à
+huit jours.
+
+Sous réserve des questions diverses, qui ne doivent présenter qu'une minime
+importance, les questions inscrites à l'ordre du jour sont libellées de telle
+sorte que leur contenu et leur portée apparaissent clairement, sans qu'il y
+ait lieu de se reporter à d'autres documents.
+
+Le mandataire chargé de convoquer l'assemblée dans le cas prévu par le
+quatrième alinéa de l'article L. 223-27 est désigné par ordonnance du
+président du tribunal de commerce statuant en référé.
+
+### Version du 2015-06-01 au 2018-04-01 | LEGIARTI000030615063
+
+Les associés sont convoqués, quinze jours au moins avant la réunion de
+l'assemblée, par lettre recommandée. Celle-ci indique l'ordre du jour.
+Toutefois, lorsque l'assemblée est convoquée, en raison du décès du gérant
+unique, par le commissaire aux comptes ou un associé, conformément aux
+dispositions du cinquième alinéa de l'article L. 223-27, le délai est réduit à
+huit jours.
+
+La société qui entend recourir à la communication électronique en lieu et
+place d'un envoi postal pour satisfaire aux formalités prévues aux articles R.
+223-18, R. 223-19 et R. 223-20 en soumet la proposition aux associés soit par
+voie postale, soit par voie électronique. Chaque associé peut donner son
+accord écrit par lettre recommandée ou par voie électronique, au plus tard
+vingt jours avant la date de la prochaine assemblée des associés. En cas
+d'accord, la convocation et les documents et renseignements mentionnés aux
+dits articles sont transmis à l'adresse indiquée par l'associé.
+
+En l'absence d'accord de l'associé, la société a recours à un envoi postal
+pour satisfaire aux formalités prévues aux articles R. 223-18, R. 223-19 et R.
+223-20. Les associés qui ont consenti à l'utilisation de la voie électronique
+peuvent, par cette voie ou par lettre recommandée, demander le retour à un
+envoi postal vingt jours au moins avant la date de l'assemblée suivante.
+
+Sous réserve des questions diverses, qui ne doivent présenter qu'une minime
+importance, les questions inscrites à l'ordre du jour sont libellées de telle
+sorte que leur contenu et leur portée apparaissent clairement, sans qu'il y
+ait lieu de se reporter à d'autres documents.
+
+Le mandataire chargé de convoquer l'assemblée dans le cas prévu par le
+quatrième alinéa de l'article L. 223-27 est désigné par ordonnance du
+président du tribunal de commerce statuant en référé.
+
+### Version à compter du 2018-04-01 | LEGIARTI000036665390
+
+Les associés sont convoqués, quinze jours au moins avant la réunion de
+l'assemblée, par lettre recommandée. Celle-ci indique l'ordre du jour.
+Toutefois, lorsque l'assemblée est convoquée, en raison du décès du gérant
+unique, par le commissaire aux comptes ou un associé, conformément aux
+dispositions du huitième alinéa de l'article L. 223-27, le délai est réduit à
+huit jours.
+
+La société qui entend recourir à la communication électronique en lieu et
+place d'un envoi postal pour satisfaire aux formalités prévues aux articles R.
+223-18 à R. 223-20, R. 223-20-2 et R. 223-20-3 en soumet la proposition aux
+associés soit par voie postale, soit par voie électronique. Chaque associé
+peut donner son accord écrit par lettre recommandée ou par voie électronique,
+au plus tard vingt jours avant la date de la prochaine assemblée des associés.
+En cas d'accord, la convocation et les documents et renseignements mentionnés
+aux dits articles sont transmis à l'adresse indiquée par l'associé.
+
+En l'absence d'accord de l'associé, la société a recours à un envoi postal
+pour satisfaire aux formalités prévues aux articles R. 223-18 à R. 223-20, R.
+223-20-2 et R. 223-20-3. Les associés qui ont consenti à l'utilisation de la
+voie électronique peuvent, par cette voie ou par lettre recommandée, demander
+le retour à un envoi postal vingt jours au moins avant la date de l'assemblée
+suivante.
+
+Sous réserve des questions diverses, qui ne doivent présenter qu'une minime
+importance, les questions inscrites à l'ordre du jour sont libellées de telle
+sorte que leur contenu et leur portée apparaissent clairement, sans qu'il y
+ait lieu de se reporter à d'autres documents.
+
+Le mandataire chargé de convoquer l'assemblée dans le cas prévu par le
+septième alinéa de l'article L. 223-27 est désigné par ordonnance du président
+du tribunal de commerce statuant en référé.
+
+```catala
+champ d'application Convocation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « quinze jours au moins avant la réunion » ; « le délai est réduit à huit
+  # jours » (toutes rédactions).
+  définition délai_jours égal à
+    si non applicable alors 0
+    sinon si décès_du_gérant_unique alors 8 sinon 15
+  définition dernier_jour_d_envoi égal à
+    date_appréciation - (1 jour * délai_jours)
+  # « au plus tard vingt jours avant la date de la prochaine assemblée »
+  définition délai_accord_électronique_jours égal à
+    si texte sous forme Ccomr22320_2015_06_01
+       ou texte sous forme Ccomr22320_2018_04_01 alors 20 sinon 0
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-03-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestConvocation:
+  résultat ordinaire contenu Convocation
+  résultat décès contenu Convocation
+  résultat avant contenu Convocation
+
+champ d'application TestConvocation:
+  définition ordinaire égal à résultat de Convocation avec {
+    -- date_appréciation: |2026-06-30| -- décès_du_gérant_unique: faux }
+  définition décès égal à résultat de Convocation avec {
+    -- date_appréciation: |2026-06-30| -- décès_du_gérant_unique: vrai }
+  définition avant égal à résultat de Convocation avec {
+    -- date_appréciation: |2007-03-26| -- décès_du_gérant_unique: faux }
+  assertion ordinaire.dernier_jour_d_envoi = |2026-06-15|
+  assertion ordinaire.délai_accord_électronique_jours = 20
+  assertion décès.dernier_jour_d_envoi = |2026-06-22|
+  assertion non avant.applicable
+```

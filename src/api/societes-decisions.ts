@@ -20,6 +20,12 @@ import * as SaVote from '../generated/Ccom_l225_98.js'
 import * as Sa from '../generated/Ccom_l225_100.js'
 import * as Sas from '../generated/Ccom_l227_9.js'
 import * as Written from '../generated/Ccom_r223_22.js'
+import * as SarlDocs from '../generated/Ccom_r223_18.js'
+import * as SarlCall from '../generated/Ccom_r223_20.js'
+import * as SaCall from '../generated/Ccom_r225_69.js'
+import * as SaTellers from '../generated/Ccom_r225_101.js'
+import * as CivilCall from '../generated/Decret_78_704_40.js'
+import * as CivilAccounts from '../generated/Decret_78_704_41.js'
 import * as CivilUnanimity from '../generated/Civil_1852.js'
 import * as CivilForm from '../generated/Civil_1853.js'
 
@@ -541,4 +547,91 @@ export function civilCompanyWrittenConsultation(input: { asOf: string; statutesP
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
   const r = CivilForm.consultationEcrite({ dateAppreciationIn: asOf, statutsLaPrevoientIn: input.statutesProvideIt })
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: CIVIL_FORM_SOURCES[texte.tag], allowed: r.permise, electronicInTheText: r.voieElectroniquePrevueParLeTexte }
+}
+
+// Convening the meeting: SARL (C. com. R223-20, R223-18), SA (R225-69, R225-101), société civile (décret 78-704, art. 40 and 41)
+
+export type ConveningForm = 'sarl' | 'sa' | 'civile'
+
+export interface ConveningInput {
+  form: ConveningForm
+  /** Day of the meeting. */
+  meetingDate: string
+  /** SA: second (or later) call; default false. */
+  secondCall?: boolean
+  /** SA: meeting called during a takeover bid (C. com. L233-32); default false. */
+  takeoverBid?: boolean
+  /** SARL: meeting called, on the death of the sole gérant, by the auditor or an associé (L223-27); default false. */
+  deathOfSoleManager?: boolean
+}
+
+export interface Convening {
+  /** Minimum days between the call and the meeting. */
+  minDays: number
+  /** Last day the call may be sent (meeting day minus minDays, calendar days). */
+  lastDayToConvene: string
+}
+
+/**
+ * Minimum delay between the call and the meeting: SARL 15 days, 8 on the
+ * death of the sole gérant (R223-20); SA 15 days on first call, 10 on a
+ * later call (6 before 26 June 2010), 6 and 4 during a takeover bid
+ * (R225-69); société civile 15 days (décret 78-704, art. 40).
+ */
+export function conveningDelay(input: ConveningInput): Dated<Convening> {
+  const d = day(input.meetingDate)
+  const done = (version: string, source: LawSource, minDays: bigint, last: R.CDate): Dated<Convening> =>
+    ({ applicable: true, asOf: input.meetingDate, version, sources: [source], minDays: Number(minDays), lastDayToConvene: iso(last) })
+  if (input.form === 'sarl') {
+    const r = SarlCall.convocation({ dateAppreciationIn: d, decesDuGerantUniqueIn: input.deathOfSoleManager ?? false })
+    if (!r.applicable) return { applicable: false, asOf: input.meetingDate }
+    const t = SarlCall.texteApplicable({ dateAppreciationIn: d }).texte.tag
+    const id = { Ccomr22320_2007_03_27: 'LEGIARTI000006260411', Ccomr22320_2015_06_01: 'LEGIARTI000030615063', Ccomr22320_2018_04_01: 'LEGIARTI000036665390', AucunTexte: '' }[t]
+    return done(t, art('C. com., art. R223-20', id), r.delaiJours, r.dernierJourDEnvoi)
+  }
+  if (input.form === 'sa') {
+    const r = SaCall.convocation({ dateAppreciationIn: d, convocationSuivanteIn: input.secondCall ?? false, offrePubliqueIn: input.takeoverBid ?? false })
+    if (!r.applicable) return { applicable: false, asOf: input.meetingDate }
+    const t = SaCall.texteApplicable({ dateAppreciationIn: d }).texte.tag
+    return done(t, art('C. com., art. R225-69', t === 'Ccomr22569_2007_03_27' ? 'LEGIARTI000006261106' : 'LEGIARTI000022391100'), r.delaiJours, r.dernierJourDeConvocation)
+  }
+  const r = CivilCall.convocation({ dateAppreciationIn: d })
+  if (!r.applicable) return { applicable: false, asOf: input.meetingDate }
+  return done('Decret7870440_1978_07_07', art('Décret n° 78-704 du 3 juillet 1978, art. 40', 'LEGIARTI000006569398'), r.delaiJours, r.dernierJourDEnvoi)
+}
+
+/**
+ * SARL annual meeting (C. com. R223-18): the accounts, management report,
+ * resolutions and reports are sent 15 days before; the inventory is kept at
+ * the head office during those 15 days, without copy; from 2025 the
+ * sustainability certification report is sent too when there is one.
+ */
+export function sarlMeetingDocuments(input: { meetingDate: string; sustainabilityReport?: boolean }): Dated<{ lastDayToSend: string; inventoryAtHeadOfficeFrom: string; inventoryCopyAllowed: boolean; sendSustainabilityReport: boolean }> {
+  const d = day(input.meetingDate)
+  const r = SarlDocs.documents({ dateAppreciationIn: d, rapportDurabiliteIn: input.sustainabilityReport ?? false })
+  if (!r.applicable) return { applicable: false, asOf: input.meetingDate }
+  const t = SarlDocs.texteApplicable({ dateAppreciationIn: d }).texte.tag
+  return { applicable: true, asOf: input.meetingDate, version: t, sources: [art('C. com., art. R223-18', t === 'Ccomr22318_2025_01_01' ? 'LEGIARTI000048877368' : 'LEGIARTI000006260409')], lastDayToSend: iso(r.dernierJourDEnvoi), inventoryAtHeadOfficeFrom: iso(r.inventaireAuSiegeDes), inventoryCopyAllowed: r.copieDeLInventaire, sendSustainabilityReport: r.rapportDurabiliteAEnvoyer }
+}
+
+/**
+ * Société civile meeting on the gérants' account (décret 78-704, art. 41):
+ * the overall report of C. civ. 1856, the reports, resolutions and documents
+ * are sent to each associé by ordinary letter 15 days before.
+ */
+export function civilCompanyAccountsDocuments(input: { meetingDate: string; managersAccount: boolean }): Dated<{ sendReport: boolean; lastDayToSend: string }> {
+  const r = CivilAccounts.documents({ dateAppreciationIn: day(input.meetingDate), redditionDeCompteIn: input.managersAccount })
+  if (!r.applicable) return { applicable: false, asOf: input.meetingDate }
+  return { applicable: true, asOf: input.meetingDate, version: 'Decret7870441_1978_07_07', sources: [art('Décret n° 78-704 du 3 juillet 1978, art. 41', 'LEGIARTI000006569408')], sendReport: r.rapportDEnsembleAEnvoyer, lastDayToSend: iso(r.dernierJourDEnvoi) }
+}
+
+/**
+ * SA meeting tellers (C. com. R225-101): the two members with the most votes
+ * who accept. Members are given in attendance-sheet order; equal votes are
+ * settled by that order (the text is silent). Returns their indexes.
+ */
+export function saMeetingTellers(input: { asOf: string; members: { votes: number; accepts: boolean }[] }): Dated<{ tellers: number[] }> {
+  const r = SaTellers.scrutateurs({ dateAppreciationIn: day(input.asOf), membresIn: input.members.map((m, i) => ({ rang: BigInt(i), voix: whole(m.votes, `members[${i}].votes`), accepte: m.accepts })) })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: 'Ccomr225101_2007_03_27', sources: [art('C. com., art. R225-101', 'LEGIARTI000006261146')], tellers: r.scrutateurs.map(Number) }
 }

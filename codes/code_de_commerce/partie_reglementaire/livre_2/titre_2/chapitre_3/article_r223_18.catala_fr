@@ -1,0 +1,128 @@
+> Module Ccom_r223_18
+
+## Code de commerce, article R223-18
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre III : Des sociétés à responsabilité limitée._
+
+**Documents de l'assemblée annuelle de SARL.** Le champ Documents donne le
+dernier jour d'envoi aux associés des comptes annuels, du rapport de
+gestion, des résolutions et des rapports (quinze jours au moins avant
+l'assemblée de l'article L. 223-26), et le premier jour où l'inventaire est
+tenu au siège à leur disposition, sans copie (pendant les quinze jours qui
+précèdent). Depuis 2025, le rapport de certification des informations en
+matière de durabilité s'ajoute aux documents envoyés : le champ dit s'il
+est à envoyer quand la société en établit un. Lecture : jours calendaires.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr22318_2007_03_27
+  -- Ccomr22318_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Documents:
+  # Date de l'assemblée.
+  entrée date_appréciation contenu date
+  # La société établit un rapport de certification des informations en
+  # matière de durabilité.
+  entrée rapport_durabilité contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat dernier_jour_d_envoi contenu date
+  résultat inventaire_au_siège_dès contenu date
+  résultat copie_de_l_inventaire contenu booléen
+  résultat rapport_durabilité_à_envoyer contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2007-03-27|
+  conséquence égal à Ccomr22318_2007_03_27
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Ccomr22318_2025_01_01
+```
+
+### Version du 2007-03-27 au 2025-01-01 | LEGIARTI000006260409
+
+Les comptes annuels, le rapport de gestion, le texte des résolutions
+proposées, ainsi que, le cas échéant, les comptes consolidés, le rapport sur
+la gestion du groupe et les rapports du commissaire aux comptes sur les
+comptes annuels et les comptes consolidés sont adressés aux associés quinze
+jours au moins avant la date de l'assemblée prévue par l'article L. 223-26.
+
+Pendant le délai de quinze jours qui précède l'assemblée, l'inventaire est
+tenu, au siège social, à la disposition des associés, qui ne peuvent en
+prendre copie.
+
+### Version à compter du 2025-01-01 | LEGIARTI000048877368
+
+Les comptes annuels, le rapport de gestion, le texte des résolutions
+proposées, ainsi que, le cas échéant, les comptes consolidés, le rapport sur
+la gestion du groupe, les rapports des commissaires aux comptes sur les
+comptes annuels et sur les comptes consolidés et le rapport de certification
+des informations en matière de durabilité sont adressés aux associés quinze
+jours au moins avant la date de l'assemblée prévue par l'article L. 223-26.
+
+Pendant le délai de quinze jours qui précède l'assemblée, l'inventaire est
+tenu, au siège social, à la disposition des associés, qui ne peuvent en
+prendre copie.
+
+```catala
+champ d'application Documents:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « quinze jours au moins avant la date de l'assemblée »
+  définition dernier_jour_d_envoi égal à date_appréciation - 15 jour
+  # « Pendant le délai de quinze jours qui précède l'assemblée »
+  définition inventaire_au_siège_dès égal à date_appréciation - 15 jour
+  # « qui ne peuvent en prendre copie »
+  définition copie_de_l_inventaire égal à faux
+  définition rapport_durabilité_à_envoyer égal à
+    texte sous forme Ccomr22318_2025_01_01 et rapport_durabilité
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-03-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDocuments:
+  résultat assemblée contenu Documents
+  résultat en_2024 contenu Documents
+
+champ d'application TestDocuments:
+  définition assemblée égal à résultat de Documents avec {
+    -- date_appréciation: |2026-06-30| -- rapport_durabilité: vrai }
+  définition en_2024 égal à résultat de Documents avec {
+    -- date_appréciation: |2024-06-30| -- rapport_durabilité: vrai }
+  assertion assemblée.dernier_jour_d_envoi = |2026-06-15|
+  assertion assemblée.inventaire_au_siège_dès = |2026-06-15|
+  assertion assemblée.rapport_durabilité_à_envoyer
+  assertion non en_2024.rapport_durabilité_à_envoyer
+```

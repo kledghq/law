@@ -1,0 +1,95 @@
+> Module Decret_78_704_41
+
+## Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 41
+
+_Chapitre II : Dispositions applicables aux sociétés civiles._
+
+**Reddition de comptes des gérants de société civile.** Le champ Documents
+dit si le rapport d'ensemble sur l'activité (article 1856 du code civil),
+les rapports, les résolutions et documents doivent être adressés à chaque
+associé par lettre simple, quinze jours au moins avant la réunion : quand
+l'ordre du jour porte sur la reddition de compte des gérants ; et donne le
+dernier jour d'envoi. Lecture : jours calendaires.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Decret7870441_1978_07_07
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Documents:
+  # Date de la réunion.
+  entrée date_appréciation contenu date
+  entrée reddition_de_compte contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat rapport_d_ensemble_à_envoyer contenu booléen
+  résultat dernier_jour_d_envoi contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |1978-07-07|
+  conséquence égal à Decret7870441_1978_07_07
+```
+
+### Version à compter du 1978-07-07 | LEGIARTI000006569408
+
+Lorsque l'ordre du jour de l'assemblée porte sur la reddition de compte des
+gérants, le rapport d'ensemble sur l'activité de la société prévu à l'article
+1856 du code civil, les rapports de l'organe de surveillance ou des
+commissaires aux comptes s'il y a lieu, le texte des résolutions proposées et
+tous autres documents nécessaires à l'information des associés sont adressés à
+chacun d'eux par lettre simple, quinze jours au moins avant la réunion de
+l'assemblée. Les mêmes documents sont, pendant ce délai, tenus à la
+disposition des associés au siège social, où ils peuvent en prendre
+connaissance ou copie.
+
+```catala
+champ d'application Documents:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « Lorsque l'ordre du jour de l'assemblée porte sur la reddition de compte
+  # des gérants, le rapport d'ensemble [...] sont adressés à chacun d'eux »
+  définition rapport_d_ensemble_à_envoyer égal à
+    applicable et reddition_de_compte
+  définition dernier_jour_d_envoi égal à date_appréciation - 15 jour
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |1978-07-06| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDocuments:
+  résultat r contenu Documents
+
+champ d'application TestDocuments:
+  définition r égal à résultat de Documents avec {
+    -- date_appréciation: |2026-03-31| -- reddition_de_compte: vrai }
+  assertion r.rapport_d_ensemble_à_envoyer
+  assertion r.dernier_jour_d_envoi = |2026-03-16|
+```

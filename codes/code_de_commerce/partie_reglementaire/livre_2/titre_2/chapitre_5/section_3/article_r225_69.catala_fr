@@ -1,0 +1,158 @@
+> Module Ccom_r225_69
+
+## Code de commerce, article R225-69
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre V : Des sociétés anonymes. ; Section 3 : Des assemblées d'actionnaires._
+
+**Délai de convocation de l'assemblée des actionnaires de SA.** Le champ
+Convocation donne le délai minimal entre l'insertion de l'avis, l'envoi des
+lettres ou la transmission électronique et la date de l'assemblée : quinze
+jours sur première convocation, six jours sur convocation suivante jusqu'au
+25 juin 2010 puis dix jours ; six et quatre jours pour une assemblée
+convoquée pendant une offre publique (article L. 233-32). Le délai fixé par
+le juge en cas d'ajournement n'est pas calculé. Lecture : le dernier jour
+de convocation est la date de l'assemblée moins le délai en jours
+calendaires.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr22569_2007_03_27
+  -- Ccomr22569_2010_06_26
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Convocation:
+  # Date de l'assemblée.
+  entrée date_appréciation contenu date
+  # Convocation suivante (deuxième convocation).
+  entrée convocation_suivante contenu booléen
+  # Assemblée convoquée en application de l'article L. 233-32.
+  entrée offre_publique contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat délai_jours contenu entier
+  résultat dernier_jour_de_convocation contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2007-03-27|
+  conséquence égal à Ccomr22569_2007_03_27
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2010-06-26|
+  conséquence égal à Ccomr22569_2010_06_26
+```
+
+### Version du 2007-03-27 au 2010-06-26 | LEGIARTI000006261106
+
+Le délai entre la date soit de l'insertion ou de la dernière des insertions
+contenant un avis de convocation, soit de l'envoi des lettres, soit de la
+transmission de la convocation par télécommunication électronique, et la date
+de l'assemblée est au moins de quinze jours sur première convocation et de six
+jours sur convocation suivante. Lorsque l'assemblée est convoquée en
+application des dispositions de l'article L. 233-32, ce délai est au moins de
+six jours sur première convocation et de quatre jours sur convocation
+suivante. En cas d'ajournement de l'assemblée par décision de justice, le juge
+peut fixer un délai différent.
+
+```catala
+champ d'application Convocation:
+  # « au moins de quinze jours sur première convocation et de six jours sur
+  # convocation suivante » ; L. 233-32 : « six jours sur première convocation
+  # et de quatre jours sur convocation suivante »
+  exception sans_texte
+  définition délai_jours
+  sous condition texte sous forme Ccomr22569_2007_03_27
+  conséquence égal à
+    si offre_publique alors (si convocation_suivante alors 4 sinon 6)
+    sinon (si convocation_suivante alors 6 sinon 15)
+```
+
+### Version à compter du 2010-06-26 | LEGIARTI000022391100
+
+Le délai entre la date soit de l'insertion ou de la dernière des insertions
+contenant un avis de convocation, soit de l'envoi des lettres, soit de la
+transmission de la convocation par télécommunication électronique, et la date
+de l'assemblée est au moins de quinze jours sur première convocation et de dix
+jours sur convocation suivante. Lorsque l'assemblée est convoquée en
+application des dispositions de l'article L. 233-32, ce délai est au moins de
+six jours sur première convocation et de quatre jours sur convocation
+suivante. En cas d'ajournement de l'assemblée par décision de justice, le juge
+peut fixer un délai différent.
+
+```catala
+champ d'application Convocation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  étiquette sans_texte définition délai_jours égal à 0
+  définition dernier_jour_de_convocation égal à
+    date_appréciation - (1 jour * délai_jours)
+```
+
+```catala
+champ d'application Convocation:
+  # « au moins de quinze jours sur première convocation et de dix jours sur
+  # convocation suivante »
+  exception sans_texte
+  définition délai_jours
+  sous condition texte sous forme Ccomr22569_2010_06_26
+  conséquence égal à
+    si offre_publique alors (si convocation_suivante alors 4 sinon 6)
+    sinon (si convocation_suivante alors 10 sinon 15)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-03-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestConvocation:
+  résultat première contenu Convocation
+  résultat suivante contenu Convocation
+  résultat suivante_2009 contenu Convocation
+  résultat offre contenu Convocation
+
+champ d'application TestConvocation:
+  définition première égal à résultat de Convocation avec {
+    -- date_appréciation: |2026-06-30| -- convocation_suivante: faux
+    -- offre_publique: faux }
+  définition suivante égal à résultat de Convocation avec {
+    -- date_appréciation: |2026-06-30| -- convocation_suivante: vrai
+    -- offre_publique: faux }
+  définition suivante_2009 égal à résultat de Convocation avec {
+    -- date_appréciation: |2009-06-30| -- convocation_suivante: vrai
+    -- offre_publique: faux }
+  définition offre égal à résultat de Convocation avec {
+    -- date_appréciation: |2026-06-30| -- convocation_suivante: faux
+    -- offre_publique: vrai }
+  assertion première.dernier_jour_de_convocation = |2026-06-15|
+  assertion suivante.délai_jours = 10
+  assertion suivante.dernier_jour_de_convocation = |2026-06-20|
+  assertion suivante_2009.délai_jours = 6
+  assertion offre.délai_jours = 6
+```
