@@ -1,0 +1,206 @@
+> Module Ccom_d441_6
+
+> Usage de Ccom_l441_14
+
+## Code de commerce, article D441-6
+
+_Partie réglementaire ; LIVRE IV : De la liberté des prix et de la concurrence. ; TITRE IV : De la transparence, des pratiques restrictives de concurrence et d'autres pratiques prohibées. ; Chapitre Ier : De la transparence. ; Section 3 : La facturation et les délais de paiement_
+
+**Délais de paiement dans le rapport de gestion.** Pour une société tenue
+par l'article L441-14 (comptes certifiés, module Ccom_l441_14), le champ
+Présentation dit ce que le rapport de gestion présente : au choix de la
+société, les factures reçues et émises non réglées à la clôture dont le
+terme est échu, ventilées par tranches de retard et rapportées aux achats et
+au chiffre d'affaires de l'exercice (I), ou par dérogation les factures
+ayant connu un retard au cours de l'exercice, rapportées au nombre et au
+montant des factures de l'année (II) ; la mention hors taxe ou toutes taxes
+comprises (III) ; les retards comptés depuis les délais contractuels, à
+défaut légaux (IV). Les tranches et le modèle des tableaux sont fixés par
+arrêté (non tenu). Avant le 2021-02-27 (ancien article D441-4, non tenu) :
+AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomd4416_2021_02_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Présentation:
+  -- AucuneInformation
+  # I : factures non réglées à la clôture dont le terme est échu.
+  -- FacturesÉchuesNonRégléesÀLaClôture
+  # II : factures ayant connu un retard de paiement au cours de l'exercice.
+  -- FacturesEnRetardAuCoursDeLExercice
+
+déclaration énumération RéférenceDesRetards:
+  -- DélaisContractuels
+  -- DélaisLégaux
+
+déclaration champ d'application Rapport:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  entrée comptes_certifiés contenu booléen
+  # La société choisit la présentation dérogatoire du II.
+  entrée choix_dérogation contenu booléen
+  entrée délais_contractuels_spécifiques contenu booléen
+  interne texte contenu Texte
+  interne l441_14 contenu Ccom_l441_14.Informations
+  résultat applicable contenu booléen
+  résultat présentation contenu Présentation
+  résultat tranches_de_retard contenu booléen
+  résultat rapport_aux_achats_et_au_chiffre_d_affaires contenu booléen
+  résultat rapport_aux_factures_de_l_année contenu booléen
+  résultat mention_ht_ou_ttc contenu booléen
+  résultat référence_des_retards contenu RéférenceDesRetards
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2021-02-27|
+  conséquence égal à Ccomd4416_2021_02_27
+```
+
+### Version à compter du 2021-02-27 | LEGIARTI000043197446
+
+I.-Pour l'application de l'article L. 441-14, les sociétés présentent dans le
+rapport de gestion :
+
+```catala
+champ d'application Rapport:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition l441_14 égal à résultat de Ccom_l441_14.Informations avec {
+    -- date_appréciation: date_appréciation
+    -- comptes_certifiés: comptes_certifiés }
+  étiquette sans_information
+  définition présentation égal à AucuneInformation
+  étiquette requise
+  exception sans_information
+  définition présentation sous condition
+    applicable et l441_14.informations_requises
+  conséquence égal à FacturesÉchuesNonRégléesÀLaClôture
+```
+
+1° Pour les fournisseurs, le nombre et le montant total des factures reçues
+non réglées à la date de clôture de l'exercice dont le terme est échu ; ce
+montant est ventilé par tranches de retard et rapporté en pourcentage au
+montant total des achats de l'exercice ;
+
+2° Pour les clients, le nombre et le montant total des factures émises non
+réglées à la date de clôture de l'exercice dont le terme est échu ; ce montant
+est ventilé par tranches de retard et rapporté en pourcentage au chiffre
+d'affaires de l'exercice.
+
+```catala
+champ d'application Rapport:
+  définition tranches_de_retard égal à non (présentation sous forme AucuneInformation)
+  définition rapport_aux_achats_et_au_chiffre_d_affaires égal à
+    présentation sous forme FacturesÉchuesNonRégléesÀLaClôture
+```
+
+II.-Par dérogation, les sociétés peuvent présenter en lieu et place des
+informations mentionnées au I le nombre et le montant cumulés des factures
+reçues et émises ayant connu un retard de paiement au cours de l'exercice et
+la ventilation de ce montant par tranche de retard. Elles les rapportent aux
+nombre et montant total des factures, respectivement reçues et émises dans
+l'année.
+
+```catala
+champ d'application Rapport:
+  exception requise
+  définition présentation sous condition
+    applicable et l441_14.informations_requises et choix_dérogation
+  conséquence égal à FacturesEnRetardAuCoursDeLExercice
+  définition rapport_aux_factures_de_l_année égal à
+    présentation sous forme FacturesEnRetardAuCoursDeLExercice
+```
+
+III.-Les sociétés précisent si les montants mentionnés aux I et II sont
+présentés hors taxe ou toute taxe comprise.
+
+```catala
+champ d'application Rapport:
+  définition mention_ht_ou_ttc égal à non (présentation sous forme AucuneInformation)
+```
+
+IV.-Les retards mentionnés aux I et II sont déterminés à partir des délais de
+paiement contractuels, ou en l'absence de délais contractuels spécifiques, des
+délais légaux applicables.
+
+```catala
+champ d'application Rapport:
+  définition référence_des_retards égal à
+    si délais_contractuels_spécifiques alors DélaisContractuels sinon DélaisLégaux
+```
+
+Si les sociétés excluent les factures relatives à des dettes et créances
+litigieuses ou non comptabilisées, elles l'indiquent en commentaire et
+mentionnent le nombre et le montant total des factures concernées.
+
+Les tableaux utilisés pour présenter les informations mentionnées au I et au
+II sont établis selon un modèle fixé par arrêté du ministre chargé de
+l'économie.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-02-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRapport:
+  résultat premier_jour contenu Rapport
+  résultat veille contenu Rapport
+  résultat aujourd_hui contenu Rapport
+  résultat dérogation contenu Rapport
+  résultat sans_commissaire contenu Rapport
+
+champ d'application TestRapport:
+  définition premier_jour égal à résultat de Rapport avec {
+    -- date_appréciation: |2021-02-27| -- comptes_certifiés: vrai
+    -- choix_dérogation: faux -- délais_contractuels_spécifiques: vrai }
+  définition veille égal à résultat de Rapport avec {
+    -- date_appréciation: |2021-02-26| -- comptes_certifiés: vrai
+    -- choix_dérogation: faux -- délais_contractuels_spécifiques: vrai }
+  définition aujourd_hui égal à résultat de Rapport avec {
+    -- date_appréciation: |2026-12-13| -- comptes_certifiés: vrai
+    -- choix_dérogation: faux -- délais_contractuels_spécifiques: faux }
+  définition dérogation égal à résultat de Rapport avec {
+    -- date_appréciation: |2026-12-13| -- comptes_certifiés: vrai
+    -- choix_dérogation: vrai -- délais_contractuels_spécifiques: faux }
+  définition sans_commissaire égal à résultat de Rapport avec {
+    -- date_appréciation: |2026-12-13| -- comptes_certifiés: faux
+    -- choix_dérogation: faux -- délais_contractuels_spécifiques: faux }
+  assertion premier_jour.présentation sous forme FacturesÉchuesNonRégléesÀLaClôture
+  assertion premier_jour.référence_des_retards sous forme DélaisContractuels
+  assertion veille.présentation sous forme AucuneInformation
+  assertion aujourd_hui.rapport_aux_achats_et_au_chiffre_d_affaires
+  assertion aujourd_hui.mention_ht_ou_ttc et aujourd_hui.tranches_de_retard
+  assertion aujourd_hui.référence_des_retards sous forme DélaisLégaux
+  assertion dérogation.présentation sous forme FacturesEnRetardAuCoursDeLExercice
+  assertion dérogation.rapport_aux_factures_de_l_année
+  assertion non dérogation.rapport_aux_achats_et_au_chiffre_d_affaires
+  assertion sans_commissaire.présentation sous forme AucuneInformation
+  assertion non sans_commissaire.mention_ht_ou_ttc
+```
