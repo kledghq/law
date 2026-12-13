@@ -349,6 +349,8 @@ export interface Ca12TotalsInput {
   refundRequestedCents?: number
   /** Transfer of the business, death, or entry into a VAT group: a credit under 150 € is refundable. */
   transferDeathOrGroupEntry?: boolean
+  /** Day the request is filed (with the return): when given, `refundAdmissible` applies the minimum of CGI ann. II art. 242-0 C on that day. */
+  asOf?: string
   /** Line 52: credit set against the next instalments. */
   creditOnNextInstalmentsCents?: number
   /** Line X4: energy excise credits found; line Z4: energy excise due. */
@@ -403,6 +405,20 @@ export interface Ca12Totals {
   boxE: number
   /** Credit of line 29 under 150 €, not refundable. */
   nonRefundableCredit: number
+  /**
+   * The request of box d, as asked: within box c (maximum refundable) and,
+   * for what exceeds the overpayment of box b, at least the minimum of CGI
+   * ann. II art. 242-0 C (150 €, I, 2) on `asOf`; null when `asOf` is not
+   * given or the article does not apply on that day. A zero request is not
+   * admissible.
+   */
+  refundAdmissible: boolean | null
+  /** The request asked is above box c; null when `asOf` is not given. */
+  refundAboveMaximum: boolean | null
+  /** Above the overpayment of box b and under the minimum of art. 242-0 C; null as `refundAdmissible`. */
+  refundUnderMinimum: boolean | null
+  /** The minimum of art. 242-0 C on `asOf`, in euros; null as `refundAdmissible`. */
+  refundMinimum: number | null
 }
 
 /**
@@ -441,6 +457,14 @@ export function ca12Totals(input: Ca12TotalsInput): ForMillesime<Ca12Totals> {
     remboursementDemandeIn: m0(input.refundRequestedCents, 'refundRequestedCents'),
     cessionDecesOuEntreeDansUnGroupeIn: input.transferDeathOrGroupEntry ?? false,
   })
+  const admissibility = input.asOf === undefined ? null : Ca12VIIM.recevabiliteDeLaDemande({
+    dateAppreciationIn: day(input.asOf),
+    ligne29In: iii.ligne29,
+    ligne34In: iii.ligne34,
+    remboursementDemandeIn: m0(input.refundRequestedCents, 'refundRequestedCents'),
+    cessionDecesOuEntreeDansUnGroupeIn: input.transferDeathOrGroupEntry ?? false,
+  })
+  const applies = admissibility !== null && admissibility.applicable
   const vi = Ca12VIM.recapitulation({
     ligne11In: rounded(input.line11Cents, 'line11Cents'),
     ligne12In: rounded(input.line12Cents, 'line12Cents'),
@@ -497,6 +521,10 @@ export function ca12Totals(input: Ca12TotalsInput): ForMillesime<Ca12Totals> {
     boxD: euros(vii.caseD),
     boxE: euros(vii.caseE),
     nonRefundableCredit: euros(vii.creditNonRemboursable),
+    refundAdmissible: applies ? admissibility.recevable : null,
+    refundAboveMaximum: admissibility === null ? null : admissibility.auDelaDuMaximum,
+    refundUnderMinimum: applies ? admissibility.sousLeMinimum : null,
+    refundMinimum: applies ? euros(admissibility.montantMinimal) : null,
   }
 }
 
@@ -934,6 +962,8 @@ export interface CvaeInstalment1329Ac {
   boxP: number
   /** The total to pay (box P) does not exceed 750 €: no payment (printed on the 2025 and 2026 forms). */
   exempt: boolean
+  /** The amount up to which no payment is due: 750 €. */
+  exemptUpToCents: number
   line19: number
 }
 
@@ -978,6 +1008,7 @@ export function cvaeInstalment1329Ac(input: CvaeInstalment1329AcInput): ForMille
     boxO: euros(r.cadreO),
     boxP: euros(r.cadreP),
     exempt: r.dispenseDePaiement,
+    exemptUpToCents: cents(r.seuilDeDispense),
     line19: euros(r.ligne19),
   }
 }
@@ -1347,11 +1378,12 @@ const percent = (x: number, name: string): R.Decimal => decimal(x, name)
  * 9992), as the EDI-TVA and EFI channels take them. Codes without leading
  * zeros.
  */
-export function ca3BoxCodes(millesime: number): ForMillesime<{ codes: Record<string, number> }> {
+export function ca3BoxCodes(millesime: number): ForMillesime<{ codes: Record<string, number> } & VatReturnLines> {
   const sources = sourcesOf('ca3', millesime)
   if (!sources) return { available: false, millesime }
   const a = millesime === 2025 ? Ca3A_2025 : Ca3A
   const b = millesime === 2025 ? Ca3B_2025 : Ca3B
+  const w = b.ouSeDeclarent({})
   return {
     available: true,
     millesime,
@@ -1360,7 +1392,122 @@ export function ca3BoxCodes(millesime: number): ForMillesime<{ codes: Record<str
       ...codesOf(a.LigneDuCadreA, (l) => a.codeDeCase({ ligneIn: l }).code),
       ...codesOf(b.LigneDuCadreB, (l) => b.codeDeCase({ ligneIn: l }).code),
     },
+    refund: {
+      line: lineName(w.ligneDuRemboursement.tag),
+      form: w.formulaireDeLaDemande.tag === 'Formulaire3519' ? '3519' : null,
+      cadre: null,
+      creditLine: lineName(w.ligneDuCredit.tag),
+      statementLine: lineName(w.ligneDuCredit.tag),
+      carriedLine: lineName(w.ligneDuCreditReporte.tag),
+      nextReturnLine: lineName(w.ligneDuReportSuivant.tag),
+      unit: 'euro',
+    },
+    excise: {
+      creditTotalLine: lineName(w.totalDuCreditDAccise.tag),
+      imputedLine: lineName(w.ligneDuCreditDAcciseImpute.tag),
+      remainderTotalLine: lineName(w.totalDuReliquatDAccise.tag),
+      dueTotalLine: lineName(w.totalDeLAcciseDue.tag),
+      dueLine: lineName(w.ligneDeLAcciseDue.tag),
+    },
+    assimilatedTaxes: { line: lineName(w.ligneDesTaxesAssimilees.tag), annex: w.annexeDesTaxesAssimilees.tag === 'Annexe3310A' ? '3310 A' : null },
+    instalmentBaseLine: null,
+    labels: millesime === 2025 ? CA3_LABELS_2025 : CA3_LABELS_2026,
   }
+}
+
+/**
+ * Where a VAT return (CA3 or CA12) puts the refund request and its
+ * neighbours, per millésime, as the Catala of the form says
+ * (`OùSeDéclarent`): lines as printed ('26', 'X4').
+ */
+export interface VatReturnLines {
+  refund: {
+    /** The line of the refund requested: CA3 26, CA12 50. */
+    line: string
+    /** The form the request is made on: 3519 for the CA3; null on the CA12, which holds it. */
+    form: '3519' | null
+    /** The cadre of the return that holds the request: VII on the CA12; null on the CA3. */
+    cadre: 'VII' | null
+    /** The credit the request may not exceed: CA3 25, CA12 49 (report of line 35). */
+    creditLine: string
+    /** The line of the statement the credit comes from: CA3 25, CA12 35. */
+    statementLine: string
+    /** The credit carried forward: CA3 27, CA12 51. */
+    carriedLine: string
+    /** Where the credit carried goes on the next return: CA3 22, CA12 24. */
+    nextReturnLine: string
+    /** The unit of the amounts: the euro (each amount rounded to the nearest euro, arrondis fiscaux of the notice). */
+    unit: 'euro'
+  }
+  /** Energy excise totals the declarant reports (X4, Y4, Z4) and where they go (X5, Z5). */
+  excise: { creditTotalLine: string; imputedLine: string; remainderTotalLine: string; dueTotalLine: string; dueLine: string }
+  /** The line of the assimilated taxes (CA3 29, CA12 55) and the annex that computes them on the CA3 (3310 A). */
+  assimilatedTaxes: { line: string; annex: '3310 A' | null }
+  /** CA12: the line of the base of the next year's instalments (57); null on the CA3. */
+  instalmentBaseLine: string | null
+  /** The label printed next to each line of the statement and of the refund, by line, as the form prints it. */
+  labels: Readonly<Record<string, string>>
+}
+
+const CA3_LABELS_COMMON: Record<string, string> = {
+  '16': 'Total de la TVA brute due (lignes 08 à 5B)',
+  '22': 'Report du crédit apparaissant ligne 27 de la précédente déclaration',
+  '23': 'Total TVA déductible (ligne 19 à 2C)',
+  '25': 'Crédit de TVA (ligne 23 – ligne 16)',
+  TD: 'TVA due (ligne 16 – ligne 23)',
+  '26': 'Remboursement de crédit de TVA demandé sur formulaire n°3519',
+  AA: 'Crédit de TVA transféré à la société tête de groupe sur la déclaration récapitulative 3310 CA3G',
+  '27': 'Crédit de TVA à reporter (ligne 25 – ligne 26) (Cette somme est à reporter ligne 22 de la prochaine déclaration)',
+  X5: 'Crédit d’accise sur les énergies des consommateurs imputé sur la TVA (report de la ligne X4)',
+  '28': 'TVA nette due (ligne TD – ligne X5)',
+  '29': 'Taxes assimilées calculées sur l’annexe n° 3310 A',
+  Y5: 'Remboursement de reliquat d’accise sur les énergies demandé par les consommateurs (report de la ligne Y4)',
+  Z5: 'Total de l’accise sur les énergies dû par les consommateurs (report de la ligne Z4)',
+  Y6: 'Remboursement de reliquat d’accise sur les énergies demandé par les consommateurs, transféré à la société tête de groupe sur la déclaration récapitulative 3310-CA3G (report de la ligne Y4)',
+  AB: 'Total à payer acquitté par la société tête de groupe sur la déclaration récapitulative 3310-CA3G (lignes 28 + 29 + Z5)',
+  '32': 'Total à payer (lignes 28 + 29 + Z5 – AB)',
+}
+
+/** Labels of cadre B of the 3310-CA3-SD 2025 (cerfa n° 10963*30), as printed. */
+const CA3_LABELS_2025: Readonly<Record<string, string>> = {
+  ...CA3_LABELS_COMMON,
+  X4: 'TOTAL (X1 + X2 + X3 + M1 + M2 + M3 + XA) à reporter ligne X5',
+  Y4: 'TOTAL (Y1 + Y2 + Y3 + M4 + M5 + M6 + YA) à reporter ligne Y5 ou Y6',
+  Z4: 'TOTAL (Z1 + Z2 + Z3 + M7 + M8 + M9 + ZB) à reporter ligne Z5',
+}
+
+/** Labels of cadre B of the 3310-CA3-SD 2026 (cerfa n° 10963*31), as printed. */
+const CA3_LABELS_2026: Readonly<Record<string, string>> = {
+  ...CA3_LABELS_COMMON,
+  X4: 'TOTAL (X1 + X2 + X3 + XA + M1 + M2 + M3) à reporter ligne X5',
+  Y4: 'TOTAL (Y1 + Y2 + Y3 + YA + M4 + M5 + M6) à reporter ligne Y5 ou Y6',
+  Z4: 'TOTAL (Z1 + Z2 + Z3 + ZB + M7 + M8 + M9) à reporter ligne Z5',
+}
+
+/** Labels of cadres III, VI and VII of the 3517-S-SD (2025 and 2026 print the same), as printed. */
+const CA12_LABELS: Readonly<Record<string, string>> = {
+  '28': 'TVA due : ( Ligne 19 – ligne 26 )',
+  '29': 'CRÉDIT : ( Ligne 26 – ligne 19 )',
+  '30': 'Acomptes payés et / ou restant dus (Tot. 1 + Tot. 2)',
+  '33': 'SOLDE DÛ si ligne 28 – (lignes 29 + 30) ≥ 0',
+  '34': 'EXCÉDENT DE VERSEMENT : si ligne 30 – ligne 28 ≥ 0',
+  '35': 'SOLDE EXCÉDENTAIRE : (lignes 29 + 34)',
+  '49': 'Solde excédentaire (report de la ligne 35)',
+  '50': 'Remboursement de crédit de TVA demandé au cadre VII',
+  '51': 'Crédit à reporter (cette somme est à reporter ligne 24 de la prochaine déclaration CA 12 / CA 12 E)',
+  '52': 'Crédit imputé sur les prochains acomptes',
+  X5: 'Crédit d’accise sur les énergies des consommateurs imputé sur la TVA (report de la ligne X4)',
+  Y5: 'Remboursement de reliquat d’accise sur les énergies demandé par les consommateurs (report de la ligne Y4)',
+  '54': 'TVA nette due (ligne 33 – ligne X5)',
+  '55': 'Taxes assimilées (total lignes 36 à 94)',
+  Z5: 'Total de l’accise sur les énergies dû par les consommateurs (report de la ligne Z4)',
+  '56': 'TOTAL À PAYER (lignes 54 + 55 + Z5)',
+  '57': 'TVA [ligne 16 – (lignes 11 + 12 + 22)]',
+  a: 'Crédit remboursable dégagé à la clôture de l’année ou de l’exercice (≥ 150 €, ou, < à 150 € uniquement en cas de cession, décès, entrée dans un groupe TVA) (ligne 29)',
+  b: 'Excédent de versement dégagé (ligne 34)',
+  c: 'Maximum remboursable (a + b)',
+  d: 'Remboursement demandé',
+  e: 'Crédit reportable (c – d)',
 }
 
 export type Ca3Place = 'mainland' | 'corsica' | 'overseas' | 'import' | 'petroleum'
@@ -1423,13 +1570,35 @@ export function ca3RegularisationLine(input: { millesime: number; regularisation
  * by line, without leading zeros. The extraction of the millésime 2025 form
  * holds no code for cadre III: those are left out for 2025.
  */
-export function ca12BoxCodes(millesime: number): ForMillesime<{ codes: Record<string, number> }> {
+export function ca12BoxCodes(millesime: number): ForMillesime<{ codes: Record<string, number> } & VatReturnLines> {
   const sources = sourcesOf('ca12', millesime)
   if (!sources) return { available: false, millesime }
   const i = millesime === 2025 ? Ca12I_2025 : Ca12I
   const ii = millesime === 2025 ? Ca12II_2025 : Ca12II
   const vi = millesime === 2025 ? Ca12VI_2025 : Ca12VI
+  const w = vi.ouSeDeclarent({})
+  const l = (line: { tag: string }) => line.tag.replace(/^L/, '')
   return {
+    refund: {
+      line: l(w.ligneDuRemboursement),
+      form: null,
+      cadre: w.cadreDeLaDemande.tag === 'CadreVII' ? 'VII' : null,
+      creditLine: l(w.ligneDuSoldeExcedentaire),
+      statementLine: l(w.ligneDuDecompte),
+      carriedLine: l(w.ligneDuCreditReporte),
+      nextReturnLine: l(w.ligneDuReportSuivant),
+      unit: 'euro',
+    },
+    excise: {
+      creditTotalLine: l(w.totalDuCreditDAccise),
+      imputedLine: l(w.ligneDuCreditDAcciseImpute),
+      remainderTotalLine: l(w.totalDuReliquatDAccise),
+      dueTotalLine: l(w.totalDeLAcciseDue),
+      dueLine: l(w.ligneDeLAcciseDue),
+    },
+    assimilatedTaxes: { line: l(w.ligneDesTaxesAssimilees), annex: null },
+    instalmentBaseLine: l(w.ligneDeLaBaseDesAcomptes),
+    labels: CA12_LABELS,
     available: true,
     millesime,
     sources,

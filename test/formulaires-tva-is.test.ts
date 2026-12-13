@@ -193,6 +193,8 @@ describe('CVAE forms', () => {
     expect(big).toMatchObject({ boxB: 0.28, boxD: 17_000_000_000, boxE: 44_800_000, boxF: 22_400_000, boxM: 2_067_520, boxP: 24_467_520, exempt: false, line19: 24_467_520 })
     const small = held(cvaeInstalment1329Ac({ millesime: 2026, turnoverCents: 1_900_000 * E, addedValueCents: 1_700_000 * E }))
     expect(small).toMatchObject({ boxB: 0.05, boxE: 760, boxF: 286, boxM: 26, boxP: 312, exempt: true, line19: 0 })
+    expect(small.exemptUpToCents).toBe(75_000)
+    expect(held(cvaeInstalment1329Ac({ millesime: 2025, turnoverCents: 0, addedValueCents: 0 })).exemptUpToCents).toBe(75_000)
     const group = held(
       cvaeInstalment1329Ac({ millesime: 2026, turnoverCents: 1_000_000 * E, actualTurnoverCents: 750_000 * E, groupTurnoverCents: 8_000_000 * E, addedValueCents: 500_000 * E, exemptionsCents: 31 * E, increaseCents: 1_000 * E, exemptFromAdditionalTax: true }),
     )
