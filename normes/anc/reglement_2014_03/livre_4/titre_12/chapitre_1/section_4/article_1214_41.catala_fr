@@ -1,6 +1,32 @@
+> Module Pcg_1214_41
+
 ## PCG (règlement ANC n° 2014-03), article 1214-41
 
 _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre I : Comptes de bilan ; Section 4 : Comptes de tiers (Classe 4)_
+
+**Comptes clients.** PCG, article 1214-41, dans la consolidation de l'ANC au
+1er janvier 2026, la seule version que ce dépôt tient. Le champ d'application
+`FactureDeVente` donne les comptes d'une facture de vente de biens ou de
+services : 411 débité taxes comprises, une subdivision du compte 70 créditée
+hors taxes collectées, 4457 crédité des taxes, et les comptes que l'article
+fait fonctionner autour : effets à recevoir (413), clients douteux (416),
+retenues de garantie (4117), produits non encore facturés (418, taxes
+comprises, contre-passé à l'ouverture), avances et acomptes reçus (4191),
+rabais hors factures (709).
+
+```catala-metadata
+déclaration champ d'application FactureDeVente:
+  résultat compte_client contenu entier
+  # Le compte dont une subdivision est créditée hors taxes.
+  résultat compte_des_ventes contenu entier
+  résultat compte_des_taxes_collectées contenu entier
+  résultat compte_des_effets_à_recevoir contenu entier
+  résultat compte_des_clients_douteux contenu entier
+  résultat compte_des_retenues_de_garantie contenu entier
+  résultat compte_des_produits_non_facturés contenu entier
+  résultat compte_des_avances_reçues contenu entier
+  résultat compte_des_rabais_hors_factures contenu entier
+```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 164
 
@@ -110,3 +136,37 @@ comptabilisation retenu pour les emballages ;
 • par le crédit du compte 411 et de la subdivision du compte 708 intitulée «
 Bonis sur reprises d'emballages consignés », lorsque la reprise est effectuée
 pour un prix inférieur à celui de la consignation.
+
+```catala
+champ d'application FactureDeVente:
+  # « Le compte 411 « Clients » est débité du montant des factures [...] par
+  # le crédit de l'une des subdivisions du compte 70 [...] du compte 4457 ».
+  définition compte_client égal à 411
+  définition compte_des_ventes égal à 70
+  définition compte_des_taxes_collectées égal à 4457
+  définition compte_des_effets_à_recevoir égal à 413
+  définition compte_des_clients_douteux égal à 416
+  définition compte_des_retenues_de_garantie égal à 4117
+  définition compte_des_produits_non_facturés égal à 418
+  # « Il est crédité par le débit d'un compte de trésorerie du montant des
+  # avances et acomptes reçus des clients. Il est débité, après
+  # l'établissement de la facture, [...] par le crédit du compte 411. »
+  définition compte_des_avances_reçues égal à 4191
+  définition compte_des_rabais_hors_factures égal à 709
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestVente:
+  résultat r contenu FactureDeVente
+
+champ d'application TestVente:
+  définition r égal à résultat de FactureDeVente avec { }
+  assertion r.compte_client = 411
+  assertion r.compte_des_ventes = 70
+  assertion r.compte_des_taxes_collectées = 4457
+  assertion r.compte_des_avances_reçues = 4191
+  assertion r.compte_des_produits_non_facturés = 418
+```
