@@ -673,6 +673,38 @@ export function instalmentExemption(input: InstalmentExemptionInput): Dated<{ ex
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1668', 'LEGIARTI000033836779')], exempt: r.dispense }
 }
 
+export interface CorporateTaxInstalmentThresholds {
+  /** Turnover of the last exercice, brought to twelve months, from which the last acompte has a minimum (1, a: 250 000 000 €). */
+  lastInstalmentFromTurnoverCents: number
+  /** Share of the estimated IS the last acompte must bring the acomptes to (1, a: 95). */
+  lastInstalmentSharePercent: number
+  /** Turnover above which the higher share applies (1, b: 1 000 000 000 €). */
+  lastInstalmentHigherShareAboveTurnoverCents: number
+  lastInstalmentHigherSharePercent: number
+  /** Turnover of the last exercice under which a body of art. 206, 1 bis pays no acompte (1: 84 000 €). */
+  nonProfitExemptBelowTurnoverCents: number
+}
+
+/** Turnover thresholds of the acomptes of IS (CGI art. 1668, 1: dispense of non-profit bodies, minimum of the last acompte of large companies) on `asOf`, as instalmentExemption and lastInstalmentMinimum apply them. */
+export function corporateTaxInstalmentThresholds(input: { asOf: string }): Dated<CorporateTaxInstalmentThresholds> {
+  const asOf = day(input.asOf)
+  const { texte } = Ac1668.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const last = Ac1668.dernierAcompte({ dateAppreciationIn: asOf, chiffreAffairesDouzeMoisIn: 0n, impotEstimeIn: 0n, acomptesVersesIn: 0n })
+  const exemption = Ac1668.dispenseAcomptes({ dateAppreciationIn: asOf, premierExerciceIn: false, organismeSansButLucratifIn: false, chiffreAffairesDernierExerciceIn: 0n, tauxArticle219BisIn: false, acomptesCouvrentLImpotIn: false })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 1668, 1', 'LEGIARTI000033836779')],
+    lastInstalmentFromTurnoverCents: cents(last.seuilA),
+    lastInstalmentSharePercent: percentOf(last.fractionA),
+    lastInstalmentHigherShareAboveTurnoverCents: cents(last.seuilB),
+    lastInstalmentHigherSharePercent: percentOf(last.fractionB),
+    nonProfitExemptBelowTurnoverCents: cents(exemption.seuilOrganismes),
+  }
+}
+
 // Return of the IS: due date (CGI art. 223, 1)
 
 const CGI223_SOURCES: Record<Exclude<Decl.Texte['tag'], 'AucunTexte'>, LawSource> = {

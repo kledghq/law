@@ -7,6 +7,7 @@
 
 import { describe, expect, it } from 'vitest'
 import type { Applicable, Dated } from '../src/api/common.js'
+import { corporateTaxInstalmentThresholds, corporateTaxRates } from '../src/api/impot-societes.js'
 import { nonProfessionalAssetsTaxRules, patronageReductionRules, vehicleDepreciationCaps } from '../src/api/is-resultat.js'
 
 const TODAY = '2026-12-13'
@@ -18,6 +19,16 @@ function on<T>(r: Dated<T>): Applicable & T {
 }
 
 describe('corporate tax figures', () => {
+  it('corporateTaxInstalmentThresholds: 250 M€ and 95 %, 1 Md€ and 98 %, 84 000 €', () => {
+    expect(corporateTaxInstalmentThresholds({ asOf: '2019-12-31' }).applicable).toBe(false)
+    for (const asOf of ['2020-01-01', TODAY]) expect(on(corporateTaxInstalmentThresholds({ asOf }))).toMatchObject({ lastInstalmentFromTurnoverCents: 250_000_000 * E, lastInstalmentSharePercent: 95, lastInstalmentHigherShareAboveTurnoverCents: 1_000_000_000 * E, lastInstalmentHigherSharePercent: 98, nonProfitExemptBelowTurnoverCents: 84_000 * E })
+  })
+
+  it('corporateTaxRates: 75 % held by natural persons for the reduced rate', () => {
+    expect(on(corporateTaxRates({ asOf: '2023-01-01' })).reducedRateNaturalPersonsShareMinPercent).toBe(75)
+    expect(on(corporateTaxRates({ asOf: TODAY })).reducedRateNaturalPersonsShareMinPercent).toBe(75)
+  })
+
   it('patronageReductionRules: 60 %, 40 % above 2 M€, 5 per mille or 20 000 €, declaration above 10 000 €', () => {
     expect(patronageReductionRules({ asOf: '2018-12-30' }).applicable).toBe(false)
     expect(on(patronageReductionRules({ asOf: '2018-12-31' }))).toMatchObject({ ratePercent: 60, secondRatePercent: 60, turnoverCeilingPerMille: 5, amountCeilingCents: 0, declarationProvided: true })
