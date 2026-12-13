@@ -292,6 +292,11 @@
    },
    "obligations": {
     "supported": [
+     "CO-APPROVAL-SASU",
+     "CO-MANAGEMENT-REPORT",
+     "CO-CONFIDENTIALITY",
+     "CO-LEGAL-RESERVE",
+     "CO-EQUITY-HALF",
      "IS-2571",
      "IS-2572",
      "IS-CSB",
@@ -313,6 +318,12 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "CO-FILING",
+     "CO-REGISTER",
+     "CO-AGREEMENTS",
+     "CO-DIVIDENDS",
+     "CO-AUDITOR",
+     "CO-PAYMENT-DELAYS",
      "IS-2065",
      "IS-2573",
      "IS-CREDITS",
@@ -328,6 +339,9 @@
      "VAT-INVOICES"
     ],
     "missing": [
+     "CO-BENEFICIAL-OWNERS",
+     "CO-SHARE-REGISTER",
+     "CO-CHANGES",
      "IS-2067",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
@@ -639,6 +653,12 @@
    },
    "obligations": {
     "supported": [
+     "CO-APPROVAL-SASU",
+     "CO-APPROVAL-SAS",
+     "CO-MANAGEMENT-REPORT",
+     "CO-CONFIDENTIALITY",
+     "CO-LEGAL-RESERVE",
+     "CO-EQUITY-HALF",
      "IS-2571",
      "IS-2572",
      "IS-CSB",
@@ -660,6 +680,12 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "CO-FILING",
+     "CO-REGISTER",
+     "CO-AGREEMENTS",
+     "CO-DIVIDENDS",
+     "CO-AUDITOR",
+     "CO-PAYMENT-DELAYS",
      "IS-2065",
      "IS-2573",
      "IS-CREDITS",
@@ -675,6 +701,9 @@
      "VAT-INVOICES"
     ],
     "missing": [
+     "CO-BENEFICIAL-OWNERS",
+     "CO-SHARE-REGISTER",
+     "CO-CHANGES",
      "IS-2067",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
@@ -989,6 +1018,11 @@
    },
    "obligations": {
     "supported": [
+     "CO-APPROVAL-SARL",
+     "CO-MANAGEMENT-REPORT",
+     "CO-CONFIDENTIALITY",
+     "CO-LEGAL-RESERVE",
+     "CO-EQUITY-HALF",
      "IS-2571",
      "IS-2572",
      "IS-CSB",
@@ -1010,6 +1044,12 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "CO-FILING",
+     "CO-REGISTER",
+     "CO-AGREEMENTS",
+     "CO-DIVIDENDS",
+     "CO-AUDITOR",
+     "CO-PAYMENT-DELAYS",
      "IS-2065",
      "IS-2573",
      "IS-CREDITS",
@@ -1027,6 +1067,8 @@
      "VAT-INVOICES"
     ],
     "missing": [
+     "CO-BENEFICIAL-OWNERS",
+     "CO-CHANGES",
      "IS-2067",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
@@ -1338,6 +1380,11 @@
    },
    "obligations": {
     "supported": [
+     "CO-APPROVAL-EURL",
+     "CO-MANAGEMENT-REPORT",
+     "CO-CONFIDENTIALITY",
+     "CO-LEGAL-RESERVE",
+     "CO-EQUITY-HALF",
      "IS-2571",
      "IS-2572",
      "IS-CSB",
@@ -1359,6 +1406,12 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "CO-FILING",
+     "CO-REGISTER",
+     "CO-AGREEMENTS",
+     "CO-DIVIDENDS",
+     "CO-AUDITOR",
+     "CO-PAYMENT-DELAYS",
      "IS-2065",
      "IS-2573",
      "IS-CREDITS",
@@ -1376,6 +1429,8 @@
      "VAT-INVOICES"
     ],
     "missing": [
+     "CO-BENEFICIAL-OWNERS",
+     "CO-CHANGES",
      "IS-2067",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
@@ -1675,6 +1730,11 @@
    },
    "obligations": {
     "supported": [
+     "CO-APPROVAL-EURL",
+     "CO-MANAGEMENT-REPORT",
+     "CO-CONFIDENTIALITY",
+     "CO-LEGAL-RESERVE",
+     "CO-EQUITY-HALF",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1329-AC",
@@ -1689,6 +1749,12 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "CO-FILING",
+     "CO-REGISTER",
+     "CO-AGREEMENTS",
+     "CO-DIVIDENDS",
+     "CO-AUDITOR",
+     "CO-PAYMENT-DELAYS",
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
@@ -1699,6 +1765,8 @@
      "VAT-INVOICES"
     ],
     "missing": [
+     "CO-BENEFICIAL-OWNERS",
+     "CO-CHANGES",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -2006,6 +2074,11 @@
    },
    "obligations": {
     "supported": [
+     "CO-APPROVAL-SA",
+     "CO-MANAGEMENT-REPORT",
+     "CO-CONFIDENTIALITY",
+     "CO-LEGAL-RESERVE",
+     "CO-EQUITY-HALF",
      "IS-2571",
      "IS-2572",
      "IS-CSB",
@@ -2027,6 +2100,13 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "CO-SA-GOVERNANCE",
+     "CO-FILING",
+     "CO-REGISTER",
+     "CO-AGREEMENTS",
+     "CO-DIVIDENDS",
+     "CO-AUDITOR",
+     "CO-PAYMENT-DELAYS",
      "IS-2065",
      "IS-2573",
      "IS-CREDITS",
@@ -2042,6 +2122,10 @@
      "VAT-INVOICES"
     ],
     "missing": [
+     "CO-SA-FIVE-YEARS",
+     "CO-BENEFICIAL-OWNERS",
+     "CO-SHARE-REGISTER",
+     "CO-CHANGES",
      "IS-2067",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
@@ -2356,6 +2440,11 @@
    },
    "obligations": {
     "supported": [
+     "CO-APPROVAL-SARL",
+     "CO-MANAGEMENT-REPORT",
+     "CO-CONFIDENTIALITY",
+     "CO-LEGAL-RESERVE",
+     "CO-EQUITY-HALF",
      "IS-2571",
      "IS-2572",
      "IS-CSB",
@@ -2377,6 +2466,12 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "CO-FILING",
+     "CO-REGISTER",
+     "CO-AGREEMENTS",
+     "CO-DIVIDENDS",
+     "CO-AUDITOR",
+     "CO-PAYMENT-DELAYS",
      "IS-2065",
      "IS-2573",
      "IS-CREDITS",
@@ -2394,6 +2489,8 @@
      "VAT-INVOICES"
     ],
     "missing": [
+     "CO-BENEFICIAL-OWNERS",
+     "CO-CHANGES",
      "IS-2067",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
@@ -2705,6 +2802,12 @@
    },
    "obligations": {
     "supported": [
+     "CO-APPROVAL-SASU",
+     "CO-APPROVAL-SAS",
+     "CO-MANAGEMENT-REPORT",
+     "CO-CONFIDENTIALITY",
+     "CO-LEGAL-RESERVE",
+     "CO-EQUITY-HALF",
      "IS-2571",
      "IS-2572",
      "IS-CSB",
@@ -2726,6 +2829,12 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "CO-FILING",
+     "CO-REGISTER",
+     "CO-AGREEMENTS",
+     "CO-DIVIDENDS",
+     "CO-AUDITOR",
+     "CO-PAYMENT-DELAYS",
      "IS-2065",
      "IS-2573",
      "IS-CREDITS",
@@ -2741,6 +2850,9 @@
      "VAT-INVOICES"
     ],
     "missing": [
+     "CO-BENEFICIAL-OWNERS",
+     "CO-SHARE-REGISTER",
+     "CO-CHANGES",
      "IS-2067",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
@@ -3038,6 +3150,7 @@
    },
    "obligations": {
     "supported": [
+     "CO-APPROVAL-SCI",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1329-AC",
@@ -3052,6 +3165,7 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "CO-REGISTER",
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
@@ -3062,6 +3176,8 @@
      "VAT-INVOICES"
     ],
     "missing": [
+     "CO-BENEFICIAL-OWNERS",
+     "CO-CHANGES",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -3367,6 +3483,7 @@
    },
    "obligations": {
     "supported": [
+     "CO-APPROVAL-SCI",
      "IS-2571",
      "IS-2572",
      "IS-CSB",
@@ -3388,6 +3505,7 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "CO-REGISTER",
      "IS-2065",
      "IS-2573",
      "IS-CREDITS",
@@ -3403,6 +3521,8 @@
      "VAT-INVOICES"
     ],
     "missing": [
+     "CO-BENEFICIAL-OWNERS",
+     "CO-CHANGES",
      "IS-2067",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
@@ -3698,6 +3818,7 @@
    },
    "obligations": {
     "supported": [
+     "CO-MANAGEMENT-REPORT",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1329-AC",
@@ -3712,6 +3833,8 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "CO-REGISTER",
+     "CO-PAYMENT-DELAYS",
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
@@ -3722,6 +3845,8 @@
      "VAT-INVOICES"
     ],
     "missing": [
+     "CO-BENEFICIAL-OWNERS",
+     "CO-CHANGES",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -4013,6 +4138,7 @@
    },
    "obligations": {
     "supported": [
+     "CO-MANAGEMENT-REPORT",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1329-AC",
@@ -4027,6 +4153,8 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "CO-REGISTER",
+     "CO-PAYMENT-DELAYS",
      "LOC-1447-C",
      "LOC-1447-M",
      "LOC-1330",
@@ -4037,6 +4165,8 @@
      "VAT-INVOICES"
     ],
     "missing": [
+     "CO-BENEFICIAL-OWNERS",
+     "CO-CHANGES",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -4344,6 +4474,10 @@
    },
    "obligations": {
     "supported": [
+     "CO-MANAGEMENT-REPORT",
+     "CO-CONFIDENTIALITY",
+     "CO-LEGAL-RESERVE",
+     "CO-EQUITY-HALF",
      "IS-2571",
      "IS-2572",
      "IS-CSB",
@@ -4365,6 +4499,12 @@
      "VAT-REGULARISATION"
     ],
     "partial": [
+     "CO-FILING",
+     "CO-REGISTER",
+     "CO-AGREEMENTS",
+     "CO-DIVIDENDS",
+     "CO-AUDITOR",
+     "CO-PAYMENT-DELAYS",
      "IS-2065",
      "IS-2573",
      "IS-CREDITS",
@@ -4380,6 +4520,11 @@
      "VAT-INVOICES"
     ],
     "missing": [
+     "CO-APPROVAL-SCA",
+     "CO-SA-FIVE-YEARS",
+     "CO-BENEFICIAL-OWNERS",
+     "CO-SHARE-REGISTER",
+     "CO-CHANGES",
      "IS-2067",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
