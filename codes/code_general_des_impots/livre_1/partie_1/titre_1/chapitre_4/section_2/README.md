@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Première Partie : Impôts d'État](../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../README.md) › [Chapitre IV : Dispositions communes aux impôts et taxes, revenus et bénéfices visés aux chapitres I à III](../README.md)
 
-143 articles, 5 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+143 articles, 6 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -20,7 +20,7 @@
 - [VII ter : Modalités d'imposition de la plus value professionnelle provenant de la transmission ou du rachat de droits relatifs à une société relevant des articles 8 à 8 ter et exerçant une activité immobilière](vii_ter/README.md): 1 article
 - [VII quater : Report d'imposition des plus-values réalisées à l'occasion d'opérations d'échange de biens immobiliers effectuées avec l'Etat, les collectivités territoriales et les établissements publics](vii_quater/README.md): 1 article
 - [III : Fiducie](iii/README.md): 17 articles
-- [VIII bis : Exonération des plus-values réalisées lors de la cession d'une entreprise individuelle ou d'une branche complète d'activité](viii_bis/README.md): 1 article
+- [VIII bis : Exonération des plus-values réalisées lors de la cession d'une entreprise individuelle ou d'une branche complète d'activité](viii_bis/README.md): 1 article, 1 in Catala
 - [VI bis : Primes de remboursement et intérêts capitalisés](vi_bis/README.md): 5 articles
 - [VI ter : Détermination du résultat réalisé par les entreprises à l'occasion de la cession de certains titres de placements à revenu fixe](vi_ter/README.md): 1 article
 - [VIII ter : Exonération des plus-values réalisées lors de la cession de bateaux de navigation intérieure affectés au transport de marchandises](viii_ter/README.md): 1 article
