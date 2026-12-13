@@ -17,14 +17,14 @@ Articles: files of the text held here. The other columns count the articles Kled
 | Text | Articles | Cited by Kledg | In Catala | Candidates | Partly computable |
 |---|---:|---:|---:|---:|---:|
 | [Code général des impôts](codes/code_general_des_impots/README.md) | 2416 | 90 | 83 | 0 | 0 |
-| [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 31 | 0 | 0 |
-| [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 29 | 0 | 0 |
+| [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 41 | 0 | 0 |
+| [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 34 | 0 | 0 |
 | [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 68 | 0 | 0 |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 9 | 0 | 0 |
 | [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7480 | 7 | 46 | 0 | 0 |
 | [Code du travail](codes/code_du_travail/README.md) | 11625 | 5 | 41 | 0 | 0 |
 | [Code civil](codes/code_civil/README.md) | 2900 | 3 | 2 | 0 | 0 |
-| [Livre des procédures fiscales](codes/livre_des_procedures_fiscales/README.md) | 925 | 3 | 1 | 0 | 0 |
+| [Livre des procédures fiscales](codes/livre_des_procedures_fiscales/README.md) | 925 | 3 | 2 | 0 | 0 |
 | [Code général des impôts, annexe IV](codes/code_general_des_impots_annexe_4/README.md) | 479 | 2 | 3 | 0 | 0 |
 | [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 2 | 0 | 0 |
 | [Code de la construction et de l'habitation](codes/code_de_la_construction_et_de_l_habitation/README.md) | 4143 | 0 | 1 | 0 | 0 |
@@ -108,8 +108,8 @@ does not cite.
 
 | Status | Articles |
 |---|---:|
-| In Catala | 151 |
-| Not suited | 69 |
+| In Catala | 156 |
+| Not suited | 64 |
 
 ## Articles
 
@@ -119,11 +119,11 @@ does not cite.
 | Code civil | [1853](codes/code_civil/livre_3/titre_9/chapitre_2/section_3/article_1853.catala_fr) | In Catala |  | `lib/approval/votes.ts` | Majority of a société civile's decisions |
 | Code civil | [1856](codes/code_civil/livre_3/titre_9/chapitre_2/section_4/article_1856.md) | Not suited |  | `lib/approval/pack.ts` | Approval of the accounts of a société civile: procedure |
 | Code de commerce | [D123-200](codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_2/sous_section_1/paragraphe_5/article_d123_200.catala_fr) | In Catala |  | `lib/annexe/build-annexe.ts`, `lib/annexe/schemas.ts`, `lib/approval/size.ts` | Thresholds of micro, small and medium companies (balance sheet, turnover, employees) |
-| Code de commerce | [L123-12](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_12.md) | Not suited |  | `components/features/onboarding/company-wizard.tsx`, `lib/accounting/default-fiscal-year-dates.ts`, `lib/accounting/entry-guards.ts` and 2 more | Obligation to keep accounts |
+| Code de commerce | [L123-12](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_12.catala_fr) | In Catala |  | `components/features/onboarding/company-wizard.tsx`, `lib/accounting/default-fiscal-year-dates.ts`, `lib/accounting/entry-guards.ts` and 2 more | Obligation to keep accounts |
 | Code de commerce | [L123-16](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr) | In Catala |  | `components/features/approval/approval-form.tsx`, `lib/annexe/build-annexe.ts`, `lib/approval/size.ts` and 1 more | Small and medium company categories: two of three thresholds, two consecutive fiscal years |
 | Code de commerce | [L123-16-1](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16_1.catala_fr) | In Catala |  | `lib/annexe/build-annexe.ts`, `lib/approval/get-approval.service.ts` | Micro company category and annex exemption |
-| Code de commerce | [L123-19](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_19.md) | Not suited |  | `components/features/onboarding/opening-balances-form.tsx`, `lib/accounting/fiscal-year-closure/closing-entries.ts`, `lib/accounting/fiscal-year-closure/recorded-opening.ts` and 1 more | Opening balance equals the closing balance: an accounting principle |
-| Code de commerce | [L123-20](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_20.md) | Not suited |  | `lib/provisions/doubtful-receivables.service.ts`, `lib/provisions/rules.ts`, `lib/year-end/inventory.ts` | Prudence principle |
+| Code de commerce | [L123-19](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_19.catala_fr) | In Catala |  | `components/features/onboarding/opening-balances-form.tsx`, `lib/accounting/fiscal-year-closure/closing-entries.ts`, `lib/accounting/fiscal-year-closure/recorded-opening.ts` and 1 more | Opening balance equals the closing balance: an accounting principle |
+| Code de commerce | [L123-20](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_20.catala_fr) | In Catala |  | `lib/provisions/doubtful-receivables.service.ts`, `lib/provisions/rules.ts`, `lib/year-end/inventory.ts` | Prudence principle |
 | Code de commerce | [L123-22](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_22.catala_fr) | In Catala |  | `app/(company)/[companyId]/banking/missing-receipts/page.tsx`, `app/api/banking/missing-receipts/route.ts`, `components/features/companies/persons-privacy-card.tsx` and 8 more | Retention period of accounting documents (10 years) |
 | Code de commerce | [L123-25](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_2/article_l123_25.catala_fr) | In Catala |  | `lib/annexe/build-annexe.ts` | Simplified accounts of an EI: eligibility |
 | Code de commerce | [L221-7](codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_1/article_l221_7.catala_fr) | In Catala |  | `lib/deadlines/engine.ts`, `lib/deadlines/rules.ts` | SNC: approval within six months of the closing |
@@ -287,10 +287,10 @@ does not cite.
 | CGI ann. III | [369](codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr) | In Catala |  | `lib/deadlines/engine.ts`, `lib/payroll-tax/load-payroll-tax.service.ts` | Taxe sur les salaires: no return when nothing is due |
 | CGI ann. IV | [28-00 A](codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_2/chapitre_1/section_3/0i/article_28_00_a.catala_fr) | In Catala |  | `lib/expense-reports/vat-recovery.ts` | Gift of very low value: 73 € a year per beneficiary since 2021-06-12 |
 | CGI ann. IV | [39](codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_2/chapitre_1/section_5/i/a/article_39.catala_fr) | In Catala |  | `lib/deadlines/rules.ts`, `lib/deadlines/settings.ts` | VAT due dates by SIREN and form |
-| LPF | [A47 A-1](codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.md) | Not suited |  | `app/api/fec/route.ts`, `lib/accounting/account-code.ts`, `lib/accounting/entry-date.ts` and 20 more | FEC format |
+| LPF | [A47 A-1](codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr) | In Catala |  | `app/api/fec/route.ts`, `lib/accounting/account-code.ts`, `lib/accounting/entry-date.ts` and 20 more | FEC format |
 | LPF | [L47 A](codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_3/1/article_l47_a.md) | Not suited |  | `lib/lettering/lettering.service.ts` | FEC handed to the tax office |
 | LPF | [L102 B](codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b.catala_fr) | In Catala |  | `lib/invoices/import-e-invoice.service.ts` | Retention of records: 6 years, 10 for documents dated from 2027-01-01 |
-| PCG | [112-2](normes/anc/reglement_2014_03/livre_1/titre_1/chapitre_1/section_2/article_112_2.md) | Not suited |  | `lib/accounting/opening-balance/opening-lines.ts` | Opening balance: principle |
+| PCG | [112-2](normes/anc/reglement_2014_03/livre_1/titre_1/chapitre_1/section_2/article_112_2.catala_fr) | In Catala |  | `lib/accounting/opening-balance/opening-lines.ts` | Opening balance: principle |
 | PCG | [121-5](normes/anc/reglement_2014_03/livre_1/titre_1/chapitre_2/section_1/sous_section_5/article_121_5.md) | Not suited |  | `app/api/accounting-methods/[id]/route.ts`, `components/features/annexe/accounting-methods-page.tsx`, `lib/annexe/methods/manage-accounting-methods.service.ts` and 1 more | Accounting methods: principle |
 | PCG | [122-1](normes/anc/reglement_2014_03/livre_1/titre_1/chapitre_2/section_2/sous_section_1/article_122_1.md) | Not suited |  | `app/api/accounting-changes/route.ts`, `components/features/annexe/accounting-methods-page.tsx`, `lib/annexe/build-annexe.ts` and 2 more | Change of method: conditions |
 | PCG | [122-2](normes/anc/reglement_2014_03/livre_1/titre_1/chapitre_2/section_2/sous_section_1/article_122_2.md) | Not suited |  | `lib/annexe/methods/rules.ts` | Change of method: accounting |
