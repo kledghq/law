@@ -1,0 +1,1418 @@
+> Module Cfe1447c_2025_declaration
+
+## Formulaire n° 1447-C-SD 2025, déclaration : Déclaration initiale
+
+_Cerfa n° 14187*16, notice n° 51447#15, impots.gouv.fr, retrieved 2026-12-13: 1447-c-sd_5226.pdf, pages 1 à 4; 1447-c-sd_5228.pdf, pages 1 à 4._
+
+**Déclaration initiale de cotisation foncière des entreprises, formulaire n° 1447-C-SD (millésime 2025, CFE 2026).**
+La déclaration ne liquide pas la cotisation : elle décrit l'établissement
+créé ou repris, et l'administration calcule. Les champs suivants donnent ce
+que le formulaire et sa notice font calculer ou vérifier :
+
+- RecettesDeRéférence : le chiffre d'affaires ou les recettes ajustés à
+  douze mois quand la période de référence n'en compte pas douze, arrondis à
+  l'euro le plus proche ; l'exonération de cotisation minimum quand ce
+  montant est inférieur ou égal à 5 000 € ; l'assujettissement des locations
+  nues à partir de 100 000 € de recettes ;
+- ActivitéSaisonnière : la durée d'ouverture, de douze à quarante et une
+  semaines, qui ouvre la correction de base de l'article 1478, V du CGI ;
+- AmendeOmissions : l'amende de 15 € par omission ou inexactitude, entre
+  60 € et 10 000 € (CGI, art. 1729 B, 2).
+
+Les surfaces, les biens passibles de taxe foncière et les demandes
+d'exonération sont laissés au déclarant.
+
+**Différences avec le millésime 2026.** Les calculs sont les mêmes : seuil de
+5 000 € de la cotisation minimum, seuil de 100 000 € des locations nues,
+douze à quarante et une semaines d'ouverture, amende de 15 € entre 60 € et
+10 000 €. Les années suivent le millésime : création ou reprise en 2025, CFE
+2026, période de référence 2024 (cadre B1), déclaration avant le 1er janvier
+2026, imprimé n° 1447 M-SD (IFER, puissance des éoliennes) au plus tard le
+5 mai 2026 (4 mai 2027 en 2026). Ce qui change dans les règles, laissées au
+déclarant :
+
+- cadre D2, case 4, renvoi (18) (art. 1466 A-I septies du CGI) : en 2025,
+  petites entreprises commerciales seulement (2026 : commerciales,
+  artisanales ou de santé, au sens du II de l'article 44 octies B) ;
+  établissements existant au 1er janvier 2017 ou créés ou étendus jusqu'au
+  31 décembre 2026 (2026 : créés ou repris du 1er janvier 2026 au
+  31 décembre 2030) ; abattement de 60 %, 40 %, 20 % de la base exonérée de
+  la dernière année (2026 : de la base nette imposable) ; exonération
+  maintenue en cas de changement d'exploitant ;
+- cadre D1, case 2 (zones FRR) : le libellé ne cite pas l'article 1466 G ;
+  le N.B. de 2026 sur le reversement en cas de cessation volontaire pendant
+  ou après une exonération (art. 1464 B, 1465, 1465 B, 1466 G) n'existe pas ;
+- annexe 1447 E : deux renvois de plus en 2025, (27) zones de revitalisation
+  des centres-villes (art. 1464 F) et (30) quartiers prioritaires (art. 1466
+  A-I), d'où des renvois (28) à (41) au lieu de (27) à (39) ; abattement
+  recherche (art. 1518 A quater) aux cases 21 et 22 (2026 : 17 et 18) ;
+  bassins urbains à dynamiser et zones de développement prioritaire aux cases
+  32a, 32b, 33 et 34 (2026 : 28a, 28b, 29 et 30) ;
+- renvoi (23), jeunes entreprises : pas encore « d'innovation à impact »,
+  mais la condition de création depuis moins de huit ans ; renvoi (37),
+  option aides à finalité régionale : ni l'article 1466 G ni l'article 17 du
+  règlement (UE) n° 651/2014 hors zone AFR.
+
+```catala-metadata
+déclaration champ d'application RecettesDeRéférence:
+  # Chiffre d'affaires ou recettes hors taxes de la période de référence,
+  # et sa durée en mois.
+  entrée recettes contenu argent
+  entrée durée_en_mois contenu entier
+  résultat recettes_ajustées_à_douze_mois contenu argent
+  résultat exonéré_de_cotisation_minimum contenu booléen
+  résultat location_nue_soumise contenu booléen
+
+déclaration champ d'application ActivitéSaisonnière:
+  # Semaines civiles d'ouverture, toute semaine commencée comptant en entier.
+  entrée semaines_d_ouverture contenu entier
+  résultat saisonnière contenu booléen
+
+déclaration champ d'application AmendeOmissions:
+  entrée omissions_ou_inexactitudes contenu entier
+  résultat amende contenu argent
+```
+
+### Formulaire
+
+Formulaire obligatoire | N° 1447-C-SD
+
+(art. 1477-II du code général des impôts)
+
+DIRECTION GÉNÉRALE DES FINANCES PUBLIQUES
+
+N° 14187*16
+
+COTISATION FONCIÈRE DES ENTREPRISES 2026
+
+CFEFISCALITÉ DIRECTE
+
+LOCALE
+
+DÉCLARATION INITIALE
+
+en cas de création d’établissement ou de changement
+
+d’exploitant intervenu en 2025
+
+DÉPARTEMENT
+
+COMMUNE
+
+DU LIEU
+
+D’IMPOSITION
+
+TIMBRE À DATE DU SERVICE
+
+Renvoyez un exemplaire AVANT LE 1er JANVIER 2026 au service des impôts des entreprises ci-dessus,
+
+auquel vous pouvez vous adresser pour tout renseignement.
+
+ACCUEIL : Horaires disponibles sur impots.gouv.fr
+
+ou téléphonez au :
+
+ou messagerie :
+
+A1 Identification de l’entreprise | COMPLÉTER ou RECTIFIER dans la partie droite les mentions absentes ou erronées
+
+Dénomination ou nom et prénom
+
+1
+
+Activités exercées
+
+2
+
+Adresse dans la commune
+
+3
+
+Adresse où doit être envoyé l’avis d’imposition en cas d’édition sous format papier
+
+4
+
+Numéro SIRET de l’établissement
+
+5
+
+Code de l’activité de l’établissement (NACE)
+
+6
+
+Inscription au registre national des entreprises en tant qu’entreprise du secteur des métiers et de l’artisanat
+
+7 | OUI | NON
+
+Comptable de l’entreprise (Nom, adresse, n° de téléphone et adresse électronique)
+
+Nom :
+
+Adresse :
+
+Numéro de téléphone :
+
+Adresse éléctronique :
+
+A2 Activité professionnelle exercée de mon domicile ou exercée en clientèle
+
+Si vous ne disposez d’aucun autre local cochez la case  | Précisez la surface occupée pour les besoins
+
+de l’activité exercée à domicile : | m2
+
+Nom et adresse de la personne ayant établi la déclaration si elle ne | À............................................................ le.........................................................
+
+fait pas partie du personnel salarié de l’entreprise. | Signature
+
+Téléphone :
+
+Adresse électronique :
+
+A3 Origine de l’établissement (case à cocher)
+
+ Création d’établissement |  Début d’activité |  Transfert d’activité
+
+ Acquisition d’établissement |  Apport |  Scission |  Fusion
+
+A4 Identification de l’ancien exploitant (1)
+
+Dénomination ou Nom et Prénom
+
+Activité exercée
+
+B1 Renseignements pour l’ensemble de l’entreprise (période de référence : année civile 2024 ou exercice de 12 mois clos en 2024)
+
+Entreprise créée en 2025 | Entreprise existante en 2024
+
+Date de création de l’entreprise (jj/mm/aaaa) | 1 ......./......./............. Date de création de l’entreprise (jj/mm/aaaa) | 8 ......./......./.............
+
+Salariés au cours de l’année civile 2025 (2) | 2 | , | Salariés au cours de l’année civile 2024 (2) | 9 | ,
+
+Apprentis sous contrat | 3 | , | Apprentis sous contrat | 10 | ,
+
+dont | dont
+
+Handicapés physiques | 4 | , | Handicapés physiques | 11 | ,
+
+Dont affectés à une activité artisanale | 5 | , | Dont affectés à une activité artisanale | 12 | ,
+
+Chiffre d’affaires HT ou recettes HT en 2024 (3)
+
+Chiffre d’affaires HT ou recettes HT estimés
+
+pour 2025 (3) | 6 | (ou de l’exercice clos en 2024, lorsque sa durée est égale à 12 | 13
+
+mois mais ne coïncide pas avec l’année civile)
+
+Recettes brutes HT ou chiffre d’affaires | Recettes brutes HT ou chiffre d’affaires
+
+HT provenant de la location ou sous- | HT provenant de la location ou sous-
+
+7 | 14
+
+location d’immeubles nus à usage autre que | location d’immeubles nus à usage autre que
+
+l’habitation estimées pour 2025 (4) | l’habitation en 2024 (4)
+
+B2 Renseignements pour l’établissement
+
+Si cet établissement est celui où est exercée l’activité à titre principal, cochez la case (5) | 1
+
+Nombre de salariés employés par l’établissement au cours de l’année civile 2025 (6) | 2 | ,
+
+Durée d’exploitation pour le nouvel
+
+établissement en 2025 (en semaines) | 3
+
+Activités à caractère saisonnier, indiquer la durée
+
+d’exploitation en semaines (cocher la case) (7) | Durée d’exploitation normalement prévue en
+
+2026 (en semaines) | 4
+
+Micro-entrepreneur bénéficiant du régime micro-social | Indiquer la date d’entrée dans le statut de
+
+prévu à l’article L. 613-7 du code de la sécurité sociale | micro-entrepreneur (jj/mm/aaaaa) | 5 ......./......./.............
+
+(cocher la case) (8)
+
+Activité professionnelle exercée à temps partiel ou pendant moins de 9 mois de l’année, cocher la case | 6
+
+En cas d’éolienne produisant de l’énergie électrique, cocher la case (9) | 7
+
+Date de raccordement au réseau de l’installation produisant de l’énergie électrique (jj/mm/aaaa) (10) | 8
+
+Pour les ouvrages hydrauliques, indiquer le prorata hydraulique relatif à la commune d’imposition
+
+(nombre avec deux chiffres après la virgule) (11) | 9 , | %
+
+Vous êtes dispensé de remplir ce cadre si vous avez coché la case A2 de la page 1.
+
+C Biens du nouvel établissement passibles d’une taxe foncière (12)
+
+Informations obligatoires sauf si elles ont été fournies en réponse à la lettre d’accueil adressée par l’administration lors de la prise en compte
+
+de la création de l’établissement. En vertu de l’article 1729 B.2 du code général des impôts, les omissions ou inexactitudes constatées dans
+
+un document qui doit être remis à l’administration fiscale entraînent l’application d’une amende de 15 € par omission ou inexactitude sans
+
+que le total des amendes applicables aux documents devant être produits simultanément puisse être inférieur à 60 € ni supérieur à 10 000 €.
+
+Si ce cadre est insuffisant, joindre un état établi sur ce même modèle.
+
+Bien n° 1
+
+Nature du bien (13) | 1
+
+Adresse du bien, n° de parcelle | 2
+
+Situation du bien (bâtiment, étage, escalier) | 3
+
+Le cas échéant, numéro de lot dans la copropriété, et joindre un
+
+plan des locaux | 4
+
+Identité de l’occupant précédent | 5
+
+Date de début d’occupation du bien | 6
+
+Superficie totale des locaux en m² | 7
+
+Détaillez ci-dessous (en m2) l’affectation de la superficie à usage :
+
+- Professionnel | 8
+
+- Industriel | 9
+
+- Commercial | 10
+
+- Habitation | 11
+
+Détaillez ci-dessous (en m2) l’utilisation des surfaces à usage professionnel en :
+
+- Magasin | 12
+
+- Entrepôt | 13
+
+- Bureaux | 14
+
+- Autres à préciser | 15
+
+Vous êtes (cocher une case ci-dessous) :
+
+- Propriétaire | 16
+
+- Locataire | Nom et adresse du propriétaire :
+
+Dans l’affirmative, veuillez joindre la copie du bail et préciser le nom | 17
+
+et l’adresse du propriétaire
+
+Nom et adresse du propriétaire :
+
+- Sous-locataire
+
+Préciser les noms du propriétaire ainsi que son adresse, du titulaire | 18
+
+du bail et joindre le contrat de sous location | - Nom du titulaire du bail :
+
+Nom et adresse du propriétaire :
+
+- En domiciliation commerciale
+
+Préciser les noms du propriétaire ainsi que son adresse, de la société | 19
+
+hébergeante et joindre le contrat de domiciliation commerciale | - Nom de la société hébergeante :
+
+Nom et adresse du propriétaire :
+
+- En domiciliation à titre gratuit
+
+Préciser les noms du propriétaire ainsi que son adresse, de la société | 20
+
+hébergeante et joindre le contrat ou la convention de domiciliation | - Nom de la société hébergeante :
+
+Si vous partagez des locaux, veuillez indiquer le SIREN des autres
+
+utilisateurs et la répartition en % ou en m² | 21
+
+Si vous disposez de places de parkings réservées exclusivement à
+
+Nombre de places :
+
+l’exercice de votre activité professionnelle, préciser leur nombre et
+
+22 Adresse :
+
+leur adresse si cette dernière est différente de celle de votre activité
+
+professionnelle.
+
+Si vous êtes membre d’une SCM, SCP ou SEL, veuillez indiquer son
+
+SIREN et la surface du bien occupée à titre privatif (indiquer «0» en | 23 SIREN : | Surface en m2 :
+
+l’absence d’activité exercée hors SCP, SCL)
+
+Si vous êtes loueur en meublé, précisez la nature du local loué :
+
+- local d’habitation personnelle classé « meublé de tourisme » | 24
+
+- local d’habitation personnelle loué meublé autre que ceux visés
+
+aux 1° et 2° de l’art. 1459 du CGI | 25
+
+- autre local loué meublé | 26
+
+Pour les biens bénéficiant de la réduction prévue à l’article 1518 A bis | 27 - Pourcentage de réduction :
+
+du CGI, indiquer le pourcentage de réduction (100, 75, 50 ou 25) et
+
+la 1re année d’entrée du bien dans la base d’imposition. (14) | - 1re année d’entrée du bien :
+
+D Principales exonérations
+
+Veuillez indiquer l’exonération de CFE pour laquelle vous désirez opter en cochant dans la partie droite la case correspondant à votre choix
+
+(une seule ligne de choix possible)
+
+D1 Exonérations accordées sur délibérations des collectivités locales | CFE
+
+Entreprises nouvelles (art. 1464 B du CGI) (15) du régime de l’article 44 sexies du CGI | 1
+
+Création d’établissement dans une zone France ruralités revitalisation ou France ruralités revitalisation
+
+«plus» réalisée par une entreprise qui bénéficie du régime prévu à l’article 44 quindecies A du CGI) (16) | 2
+
+Créations d’établissement (art. 1478 bis du CGI) (17) | 3
+
+D2 Exonérations accordées de droit sauf délibérations contraires des collectivités locales | CFE
+
+Petites entreprises commerciales situées dans un quartier prioritaire de la politique de la ville (art. 1466 A-I septies
+
+du CGI) (18) | 4
+
+Préciser le bien pour lequel l’exonération est
+
+demandée (adresse précise, n° de lot) : | 5
+
+Pour chacun de ces biens, préciser par un pourcentage la proportion du local
+
+concerné affecté à l’activité exonérée : | 6 | %
+
+Exonération en faveur de certaines locations en meublé (art. 1459-3° du CGI) (19) | CFE
+
+Adresse précise et n° de lot du bien | 7
+
+Local classé dans les conditions prévues à l’article L. 324-1
+
+du code de tourisme lorsque ce local est compris dans | 8
+
+votre habitation personnelle
+
+Nature du local exonéré
+
+Tout ou partie de l’habitation personnelle donnée en
+
+location par des personnes autres que celles visées aux 1° | 9
+
+et 2° de l’article 1459 du CGI ainsi qu’à la ligne ci-dessus
+
+D3 Exonérations nécessitant une déclaration spécifique n° 1465-SD disponible sur le site impots.gouv.fr(20) | CFE
+
+- d’aide à finalité régionale (art. 1465 du CGI) | 10
+
+Exonération relative aux opérations réalisées dans les
+
+zones | - d’aide à l’investissement des petites et moyennes
+
+entreprises (art. 1465 B du CGI) | 11
+
+Autres exonérations : compléter et joindre l’annexe 1447 E disponible sur le site impots.gouv.fr
+
+Si vous remplissez les conditions pour bénéficier d’un autre dispositif d’exonération ou d’abattement que ceux proposés ci-dessus, comme par exemple
+
+les contribuables d’outre-mer qui satisfont les conditions pour bénéficier de l’abattement de base nette de CFE prévu à l’article 1466 F du CGI, il convient
+
+de compléter et transmettre l’annexe 1447 E disponible sur le site impots.gouv.fr.
+
+CONFIDENTIALITÉ – PROTECTION DE VOS DONNÉES PERSONNELLES
+
+Les informations recueillies pour l’identification et le calcul des bases d’imposition de la cotisation foncière des entreprises (CFE) et de l’imposition forfaitaire des entreprises de réseaux
+
+(IFER) font l’objet d’un traitement de données à caractère personnel mis en oeuvre par la Direction Générale des Finances Publiques (120 rue de Bercy 75772 Paris). Ce traitement permet
+
+d’établir des rôles d’imposition et/ou des dégrèvements relatifs à la CFE et aux IFER.
+
+Les informations concernant votre CFE et/ou vos taxes annexes et/ou votre IFER peuvent être communiquées aux collectivités territoriales.
+
+Conformément à la loi n° 78-17 du 6 janvier 1978 modifiée et au règlement européen 2016/679 du 27 avril 2016, vous disposez d’un droit d’accès et de rectification des données vous
+
+concernant ainsi que d’un droit à la limitation du traitement auprès de votre centre des finances publiques. En outre, si vous estimez que le traitement de vos données n’est pas conforme
+
+aux dispositions légales et réglementaires, vous pouvez exercer votre droit de réclamation auprès de la Commission nationale de l’informatique et des libertés.
+
+### Notice
+
+N° 1447 C-NOT-SD
+
+DIRECTION GÉNÉRALE DES FINANCES PUBLIQUES
+
+N° 51447#15
+
+FISCALITÉDIRECTE
+
+LOCALE
+
+COTISATION FONCIÈRE DES ENTREPRISES 2026
+
+**CFE**
+
+NOTICE POUR REMPLIR
+
+LA DÉCLARATION INITIALE N° 1447 C ET L'ANNEXE N° 1447 E (Cerfa n°14187*16)
+
+PRÉSENTATION GÉNÉRALE
+
+Cette déclaration ne concerne que les créations ou reprises d’établissements
+redevables de la cotisation foncière des entreprises (CFE) au titre de 2026.
+
+Les informations de ces établissements relatives à l’imposition forfaitaire
+sur les entreprises de réseaux (IFER) seront déclarées sur l’imprimé n° 1447
+M-SD à souscrire au plus tard le 5 mai 2026.
+
+La CFE est calculée d’après les éléments déclarés lors de la création de
+l’établissement sur l’imprimé n° 1447 C.
+
+Ensuite, les entreprises sont tenues de déposer une déclaration modificative
+n° 1447 M-SD en cas de variation de la consistance des locaux, en cas de
+demande d’exonération et/ou en cas de modification d’un élément quelconque de
+la précédente déclaration, survenue au cours de la période de référence.
+
+Par variation de la consistance des locaux il faut entendre modification de la
+surface occupée, en raison notamment :
+
+- d’une augmentation ou d’une diminution de la surface ;
+
+- d’une mise en partage des locaux ou de la prise à bail de nouveaux locaux ;
+
+- d’un changement d’affectation des locaux.
+
+Sont à déclarer, pour chacun des établissements acquis ou créés en 2025, les
+éléments d’imposition de l’année 2025 qui serviront à établir l’imposition de
+2026 ainsi que les compensations à verser aux collectivités locales.
+
+• Aucune déclaration n’est exigée si l’opération s’analyse comme un simple
+transfert dans une même commune du lieu d’exercice de l’activité. Dans ce cas,
+seront taxés pour 2026, les éléments d’imposition de 2024.
+
+Toutefois, si le transfert a lieu, à l’intérieur d’une même commune, entre des
+zones à fiscalités différentes, il convient de déposer une déclaration par
+établissement transféré dans ces zones en 2025.
+
+Il s’agit des communes scindées en au moins deux zones caractérisées par :
+
+- des taux d’imposition différents : commune avec une zone d’activités
+économiques (ZAE) à taux d’imposition différent du reste de la commune ;
+
+- des régimes d’exonération différents : communes comportant par exemple des
+quartiers prioritaires de la politique de la ville ou un bassin d’emploi à
+redynamiser.
+
+Les plans de ces zones sont consultables dans les mairies, les préfectures, ou
+auprès de la délégation interministérielle à la ville (DIV).
+
+• Cette déclaration initiale doit être établie au moyen de l’imprimé n° 1447 C
+(cerfa n° 14187*16).
+
+EXPLICATIONS SUR LES RENVOIS
+
+A2. ACTIVITE PROFESSIONNELLE EXERCEE À DOMICILE OU EN CLIENTÈLE
+
+Les contribuables qui ne disposent pas de local spécifiquement dédié à leur
+activité professionnelle cochent la case du cadre A2 et sont dispensés de
+compléter le cadre C de la page 3.
+
+A4. IDENTIFICATION DE L’ANCIEN EXPLOITANT
+
+(1) En cas de changement d’exploitant, désigner, pour chaque établissement
+repris en 2025, le nom ou la dénomination du prédécesseur et l’activité qu’il
+exerçait.
+
+Sociétés exerçant une activité non commerciale ou assimilée ayant opté, en
+2025, pour l’assujettissement à l’impôt sur les sociétés : indiquer sur papier
+libre les noms et adresses professionnelles des associés encore présents en
+2025 et imposés en 2025.
+
+B1. RENSEIGNEMENTS CONCERNANT L’ENSEMBLE DE L’ENTREPRISE
+
+Période de référence : la période de référence à retenir pour déterminer les
+biens passibles de taxe foncière est l’avant-dernière année civile (N - 2)
+précédant celle de l’imposition ou le dernier exercice de douze mois clos au
+cours de cette même année lorsque cet exercice ne coïncide pas avec l’année
+civile (art. 1467 A du CGI).
+
+Par exception, pour les deux années suivant la création d’un établissement, la
+base d’imposition est calculée d’après les immobilisations dont le redevable a
+disposé au 31 décembre de l’année de création (art. 1478-II du CGI).
+
+(2) Il s’agit du nombre de salariés employés au cours de l’année civile 2025
+(ou de 2024 s’il s’agit d’une entreprise à établissements multiples existant
+en 2024) ; toutefois, les travailleurs à temps incomplet (personnel employé à
+temps partiel, personnel embauché ou débauché en cours d’année) sont retenus
+en proportion de leur temps de travail au cours de cette même période.
+
+(3) Déclarer le montant perçu au cours de la période de référence. Lorsque la
+période de référence ne correspond pas à une période de douze mois, le montant
+du chiffre d'affaires ou des recettes sera ramené automatiquement par
+l'administration à douze mois.
+
+Les redevables réalisant un montant de chiffre d’affaires ou de recettes
+ajusté à douze mois inférieur ou égal à 5 000 € sont exonérés de cotisation
+minimum
+
+(art. 1647 D.-I.1. du CGI). Le bénéfice de cette exonération est subordonné au
+respect du règlement (UE) n° 2023/2831 de la Commission du 13 décembre 2023
+relatif à l’application des articles 107 et 108 du traité sur le
+fonctionnement de l’Union européenne aux aides de minimis.
+
+(4) Les entreprises ayant une activité de location ou sous-location de locaux
+nus à usage autre que l’habitation et dont le montant des recettes ou du
+chiffre d’affaires ajusté à l’année provenant de cette activité est supérieur
+ou égal à 100 000 € hors taxes sont soumises par disposition expresse de la
+loi à la CFE (art. 1447-I du CGI).
+
+Le revenu brut des immeubles ou parties d’immeubles donnés en location ou en
+sous-location, est constitué par le montant du chiffre d’affaires ou des
+recettes brutes hors taxes perçues par le loueur, augmenté du montant des
+dépenses incombant normalement à ce dernier et mises par les conventions à la
+charge des locataires. Les subventions et indemnités destinées à financer des
+charges déductibles sont comprises dans le revenu brut. Il n’est pas tenu
+compte des sommes versées par les locataires au titre des charges leur
+incombant.
+
+Il y a donc lieu de faire abstraction des recettes à caractère exceptionnel de
+type produit de cession d’un élément d’actif.
+
+Remarque : Déclarer le montant perçu au cours de la période de référence.
+Lorsque la période de référence ne correspond pas à une période de douze mois,
+le montant du chiffre d'affaires ou des recettes sera ramené automatiquement
+par l'administration à douze mois.
+
+B2. RENSEIGNEMENTS CONCERNANT L’ÉTABLISSEMENT
+
+(5) Etablissement où est exercée l’activité à titre principal : c’est cet
+établissement, qualifié de principal, qui est assujetti à la base minimum
+instituée à l’article 1647 D du CGI lorsque sa base d’imposition est
+inférieure au montant de la base minimum instaurée par la collectivité locale.
+
+(6) Nombre de salariés employés par l’établissement au cours de l’année civile
+2025
+
+Le nombre de salariés à retenir est le nombre total de salariés de
+l’établissement, quelle que soit leur qualification ou leur affectation,
+qu’ils soient ou non handicapés, apprentis..., employés au cours de l’année
+civile 2025.
+
+Les salariés à temps partiel ou saisonniers, les salariés embauchés ou
+débauchés au cours de l’année civile 2025, les salariés employés de manière
+intermittente sont retenus à concurrence de leur durée de travail effective
+durant cette période. Leur nombre est déterminé en divisant le nombre total de
+mois, journées ou heures de travail effectués par ce personnel par la durée
+moyenne annuelle de travail dans l’entreprise.
+
+(7) Il s’agit des seules entreprises saisonnières visées par le V de l’article
+1478 du CGI : hôtels de tourisme classés dans les conditions fixées par le
+ministre chargé du tourisme, restaurants, cafés, discothèques, établissements
+de spectacles ou de jeux, établissements thermaux et parcs d’attractions et de
+loisirs (ces derniers bénéficient de la correction de base prévue par le V de
+l’article 1478 du CGI seulement sur décision de l’organe délibérant de la
+commune ou de l’établissement public de coopération intercommunale (EPCI) ),
+dont la durée annuelle d’ouverture, continue ou fractionnée sur plusieurs
+périodes, est comprise entre douze et quarante et une semaines civiles, toute
+semaine commencée étant considérée comme entière.
+
+(8) Micro-entrepreneurs (art. 1600 A et 1601-0 A du CGI)
+
+Les entreprises, relevant du régime des micro-entreprises et bénéficiant du
+régime micro-social prévu à l’article L. 613-7 du code de la sécurité sociale,
+bénéficient d’un régime dérogatoire portant sur le calcul et le paiement de
+leurs taxes consulaires auprès des organismes de sécurité sociale.
+
+(9) Les éoliennes produisant de l’énergie électrique peuvent être imposées
+avec un taux spécifique (art. 1609 quinquies C II.1 du CGI). Une déclaration
+n° 1447 C doit être souscrite par éolienne. La puissance électrique installée
+de l’éolienne sera à indiquer sur l’imprimé n° 1447 M-SD à déposer au plus
+tard le 5 mai 2026.
+
+(10) Les établissements produisant de l’énergie électrique sont redevables de
+la CFE à compter de leur date de raccordement au réseau (art. 1478-III du
+CGI).
+
+(11) La valeur locative des ouvrages hydrauliques est répartie entre les
+communes concernées par ces derniers selon un prorata hydraulique défini dans
+le cahier des charges de chaque ouvrage hydraulique.
+
+C. BIENS PASSIBLES DE TAXE FONCIÈRE
+
+Informations obligatoires sous peine de pénalités prévues à l’article 1729 B
+du CGI si ces informations n’ont pas été fournies en réponse à la lettre
+d’accueil adressée par l’administration lors de la prise en compte de la
+création de l’établissement. Les contribuables ayant coché la case du cadre A2
+sont dispensés de compléter cette rubrique.
+
+(12) Il s’agit des immeubles et installations foncières constituant le nouvel
+établissement, y compris ceux ou celles qui bénéficient d’une exonération
+permanente ou temporaire de taxe foncière à l’exclusion des outillages et
+autres installations exonérés de cette taxe en application des 11°, 12°, 13°
+et 15° de l’article 1382 du CGI. Ne sont pas à déclarer les biens destinés à
+la fourniture et à la distribution de l’eau lorsqu’ils sont utilisés pour
+l’irrigation pour les neuf dixièmes au moins de leur capacité
+
+(art. 1467 du CGI).
+
+Les renseignements à produire concernent les biens dont l’établissement avait
+la disposition au dernier jour de la période de référence, à quelque titre que
+ce soit (ex. : propriétaire, concessionnaire, locataire ou utilisateur à titre
+gratuit…), à l’exception des biens cédés ou détruits au cours de la même
+période.
+
+Si le cadre C est insuffisant, mentionner le détail des autres locaux sur
+papier libre établi sur le même modèle.
+
+(13) Indiquer s’il s’agit :
+
+- de locaux (usines, ateliers, boutiques, cabinets de consultation, garages…)
+;
+
+- de terrains passibles de la taxe foncière sur les propriétés bâties en vertu
+des 5°, 6° et 7° de l’article 1381 du CGI. Il s’agit : à l’exception de ceux
+mentionnés au dernier alinéa de l’article 1393 du CGI, des terrains non
+cultivés employés à un usage commercial ou industriel, tels que chantiers,
+lieux de dépôt de marchandises et autres emplacements de même nature, soit que
+le propriétaire les occupe, soit qu’il les fasse occuper par d’autres à titre
+gratuit ou onéreux ; des terrains sur lesquels sont édifiées des installations
+exonérées en application du 11° de l’article 1382 du CGI ; des terrains,
+cultivés ou non, utilisés pour la publicité commerciale ou industrielle, par
+panneaux-réclames, affiches écrans ou affiches sur portatif spécial, établis
+au-delà d’une distance de 100 mètres autour de toute agglomération de maisons
+ou de bâtiments ;
+
+- d’installations destinées à abriter des personnes ou des biens ou à stocker
+des produits ainsi que les ouvrages en maçonnerie présentant le caractère de
+véritables constructions tels que, notamment, les cheminées d’usine, les
+réfrigérants atmosphériques, les formes de radoub, les ouvrages servant de
+support aux moyens matériels d’exploitation (art. 1381-1° du CGI) ;
+
+- d’éléments soumis à la taxe foncière sur les propriétés bâties en vertu des
+dispositions des 2°, 3° et 4° de l’article 1381 du CGI. Il s’agit : des
+ouvrages d’art et des voies de communication ; des bateaux utilisés en un
+point fixe et aménagés pour l’habitation, le commerce ou l’industrie, même
+s’ils sont seulement retenus par des amarres ; des sols, des bâtiments de
+toute nature et des terrains formant une dépendance indispensable et immédiate
+de ces constructions à l’exception des terrains occupés par les serres
+affectées à une exploitation agricole.
+
+(14) Biens bénéficiant de la réduction prévue à l’article 1518 A bis du CGI
+
+Les valeurs locatives des installations spécifiques de manutention portuaire
+cédées ou ayant fait l’objet d’une cession de droits réels dans les conditions
+prévues aux articles 7, 8 et 9 de la loi n° 2008-660 du 4 juillet 2008 portant
+réforme portuaire à un opérateur exploitant un terminal font l’objet d’une
+réduction égale à 100 % pour les deux premières années au titre desquelles les
+biens cédés entrent dans les bases d’imposition de cet opérateur, cette
+réduction est ramenée à 75 %, 50 % et 25 % respectivement pour chacune des
+trois années suivantes.
+
+EXONÉRATIONS ET ABATTEMENTS DE BASE
+
+Même si vous pouvez bénéficier d’une exonération totale ou partielle, vous
+devez souscrire la déclaration n° 1447 C et y faire figurer l’ensemble des
+éléments d’imposition, y compris les éléments qui bénéficient d’une
+exonération. Dans certains cas, les bases exonérées doivent être déclarées sur
+un imprimé spécial ou sur l’annexe n° 1447 E-SD (cf. infra II).
+
+NB : Certaines exonérations permanentes de plein droit (ex. : auteurs et
+compositeurs (art. 1460 3° du CGI)) ne figurent pas sur cet imprimé et doivent
+faire l'objet d'une sollicitation sur papier libre lorsqu'un imprimé 1447 C
+est demandé par le service des impôts des entreprises.
+
+I. EXONÉRATIONS FIGURANT SUR L’IMPRIMÉ PRINCIPAL N° 1447 C
+
+(15) Exonération en faveur des entreprises nouvelles bénéficiant de
+l’exonération d’impôt sur les bénéfices prévue à l'article 44 sexies du CGI
+(art. 1464 B et 1464 C du CGI)
+
+Les entreprises nouvelles bénéficiaires de l'exonération d’impôt sur les
+bénéfices prévue à l'article 44 sexies du CGI peuvent être exonérées de CFE au
+titre des deux à cinq années suivant celle de leur création.
+
+(16) Exonération en faveur des créations et des extensions d'établissement
+dans les zones France ruralités revitalisation (FRR) et France ruralités
+revitalisation « plus »
+
+(FRR+) réalisées par des entreprises bénéficiant du régime prévu à l'article
+44 quindecies A du CGI (art. 1466 G du CGI)
+
+Sur délibération des communes et des EPCI à fiscalité propre, peuvent être
+exonérés de CFE les établissements exerçant une activité industrielle,
+commerciale, artisanale ou professionnelle non commerciale créés par les
+entreprises qui bénéficient de l'exonération d'impôt sur les bénéfices prévue
+à l'article 44 quindecies A du CGI dans une zone FRR ou FRR+. Cette
+exonération concerne également les extensions d'établissement réalisées dans
+une zone FRR+ entre le 1er janvier 2025 et le 31 décembre 2029. Elle
+s'applique pour les créations réalisées entre le 1er juillet 2024 et le 31
+décembre 2029, à 100 % pendant cinq ans, puis à 75 %, 50 % et 25 % pendant
+respectivement les trois années suivantes.
+
+(17) Exonération des créations d’établissement (art. 1478 bis du CGI)
+
+Sur délibération des communes et des EPCI à fiscalité propre, les créations
+d’établissement sont exonérées de CFE, pour une durée de trois ans à compter
+de l’année qui suit celle de la création.
+
+(18) Exonération en faveur des établissements relevant d’une petite entreprise
+commerciale située dans un quartier prioritaire de la politique de la ville
+(QPV) (art.
+
+1466 A-I septies du CGI)
+
+Sauf délibération contraire, les établissements existant au 1er janvier 2017
+dans les quartiers prioritaires de la politique de la ville et ceux qui s’y
+créent ou qui s’y étendent entre cette date et le 31 décembre 2026 peuvent
+bénéficier d’une exonération de CFE de cinq ans suivie d’une période triennale
+d’abattement de base, dont le montant est égal, la première année, à 60 % de
+la base exonérée de la dernière année d’application de l’exonération, à 40 %
+la deuxième année et à 20 % la troisième année. Cette exonération s’applique
+aux petites entreprises (moins de 50 salariés, chiffre d’affaires ou total de
+bilan inférieur à 10 millions d’euros et sans lien de détention d’au moins 25
+% par une entreprise autre que PME) exerçant une activité commerciale. Le
+bénéfice de cette exonération est subordonné au respect du règlement (UE) n°
+2023/2831 de la Commission du 13 décembre 2023, relatif à l’application des
+articles 107 et 108 du traité sur le fonctionnement de l’Union européenne aux
+aides de minimis. Les établissements créés en 2025 qui remplissent ces
+conditions cochent la case 4 du cadre D de l’imprimé n° 1447 CK CFE 2026 pour
+bénéficier de l’exonération à compter de 2026. En cas de pluralité de biens
+imposables, l’adresse précise du bien concerné par cette exonération doit être
+portée sur la case 5 du cadre D2. Sur la case 6, la proportion du local
+concerné affecté à l’activité exonérée doit être précisée. En cas de
+changement d’exploitant au cours de la période d’exonération, celle-ci est
+maintenue pour la période restant à courir et dans les conditions prévues pour
+le prédécesseur.
+
+(19) Exonération en faveur de certaines locations en meublé (art. 1459-3° du
+CGI)
+
+Sont exonérées, sauf délibération contraire des collectivités territoriales ou
+de leurs EPCI dotés d’une fiscalité propre :
+
+- les personnes qui louent en meublé des locaux classés dans les conditions
+prévues à l’article L. 324-1 du code de tourisme, lorsque ces locaux sont
+compris dans leur habitation personnelle ;
+
+- les personnes autres que celles visées aux 1° et 2° de l’article 1459 du CGI
+ainsi qu’au tiret précédent qui louent ou sous-louent en meublé tout ou partie
+de leur habitation personnelle.
+
+(20) La déclaration spéciale n° 1465-SD doit être souscrite pour chaque
+établissement demandeur de :
+
+- l’exonération dans les zones d’aide à finalité régionale (art. 1465 du CGI)
+;
+
+- l’exonération dans les zones d’aide à l’investissement des petites et
+moyennes entreprises (art. 1465 B du CGI).
+
+II. EXONÉRATIONS ET ABATTEMENTS FIGURANT SUR L’ANNEXE 1447-E
+
+(21) Exonération en faveur des entreprises de spectacles vivants (art. 1464
+A-1° du CGI).
+
+Les communes et leurs EPCI peuvent exonérer de CFE dans la limite de 100 %
+certaines entreprises de spectacles vivants dont la liste est énumérée au 1°
+de l’article 1464 A du CGI. Sont également concernés les lieux de diffusion de
+spectacles vivants ayant une capacité d’accueil du public inférieure à 1 500
+places et exploités par une entreprise exerçant l’activité d’exploitant de
+lieux de spectacles aménagés pour les représentations physiques au sens de
+l’article L. 7122-1 du code du travail.
+
+(22) Exonération en faveur des établissements de spectacles cinématographiques
+(art. 1464 A-3° à 4° du CGI)
+
+Les communes et leurs EPCI peuvent exonérer :
+
+- dans la limite de 100 %, les établissements de spectacles cinématographiques
+qui ont réalisé un nombre d’entrées inférieur à 450 000 au cours de l’année
+précédant celle de l’imposition ;
+
+- dans la limite de 100 % les établissements de spectacles cinématographiques
+qui ont réalisé un nombre d’entrées inférieur à 450 000 au cours de l’année
+précédant celle de l’imposition et qui bénéficient d’un classement « art et
+essai » au titre de l’année de référence ;
+
+- dans la limite de 33 %, les autres établissements de spectacles
+cinématographiques.
+
+La demande doit être formulée lors du dépôt de la déclaration afférente à la
+première année à compter de laquelle l’exonération est sollicitée.
+
+(23) Exonération en faveur des jeunes entreprises innovantes, de croissance ou
+universitaires (art. 1466 D du CGI).
+
+Les jeunes entreprises innovantes, de croissance ou universitaires qui
+réalisent des projets de recherche et de développement peuvent, sous certaines
+conditions, être exonérées pour une durée de sept ans. L’entreprise doit avoir
+été créée depuis moins de huit ans au 1er janvier de l’année d’imposition. La
+demande d’exonération doit être formulée lors du dépôt de la déclaration
+afférente à la première année à compter de laquelle l’exonération est
+sollicitée.
+
+(24) Exonération en faveur des caisses de crédit municipal (art. 1464 du CGI).
+
+Les communes ou les EPCI dotés d’une fiscalité propre peuvent décider
+d’exonérer de CFE, en totalité ou en partie, les caisses de crédit municipal.
+
+(25) Exonération en faveur de certains médecins, auxiliaires médicaux et
+vétérinaires (art. 1464 D du CGI)
+
+Certains médecins et auxiliaires médicaux qui exercent leur activité à titre
+libéral dans une commune de moins de 2 000 habitants ou, à compter du 1er
+juillet 2024, dans une zone France ruralités revitalisation (FRR) ainsi que
+certains vétérinaires peuvent être exonérés sous certaines conditions en
+totalité pour une durée comprise entre deux et cinq ans à compter de l’année
+suivant celle de leur installation ou regroupement.
+
+L’exonération est également applicable aux médecins et auxiliaires médicaux
+qui ouvrent un cabinet secondaire en zone FRR ou dans une zone caractérisée
+par une offre de soins insuffisante ou par des difficultés dans l’accès aux
+soins au sens de l’article L. 1434-4 du code de la santé publique.
+L’exonération est subordonnée au respect du règlement (UE) n° 2023/2831 de la
+Commission du 13 décembre 2023 relatif à l’application des articles 107 et 108
+du traité sur le fonctionnement de l’Union européenne aux aides de minimis.
+
+(26) Exonération en faveur des sociétés coopératives agricoles exclues du
+champ d’application de l’exonération de droit prévue à l’article 1451 du CGI
+(art. 1464 E du CGI).
+
+Sur délibération des communes et des EPCI à fiscalité propre, sont exonérées
+de CFE :
+
+- les sociétés coopératives agricoles et leurs unions ainsi que les sociétés
+d’intérêt collectif agricole (SICA) qui emploient entre plus de trois et moins
+de onze salariés ;
+
+- les coopératives agricoles et vinicoles, pour leurs activités autres que la
+vinification et quel que soit le mode de commercialisation employé, lorsque
+l’effectif correspondant est compris entre plus de trois et moins de onze
+personnes.
+
+L’effectif salarié est apprécié selon les modalités prévues au I de l’article
+L. 130-1 du code de la sécurité sociale, pour l’avant-dernière année précédant
+celle de l’imposition. Sont exclues du champ d’application de l’exonération
+les sociétés ne respectant pas certaines conditions afférentes à la
+constitution ou la détention de leur capital. Le bénéfice de l’exonération est
+subordonné au respect du règlement UE n° 2023/2831 de la Commission du 13
+décembre 2023 relatif aux aides de minimis.
+
+Lorsqu’une activité non éligible à l’exonération est exercée dans un local
+occupé par l’entreprise au titre d’une activité éligible, il convient de
+mentionner la proportion du local affectée à l’activité exonérée.
+
+(27) Exonération en faveur des activités commerciales et artisanales
+implantées dans les zones de revitalisation des centre-villes (art. 1464 F du
+CGI).
+
+Sur délibération des collectivités territoriales et des EPCI à fiscalité
+propre, sont exonérés de CFE et de CVAE les établissements :
+
+- exploités par une PME au sens du droit européen ;
+
+- dans lesquels est exercée une activité commerciale ou artisanale ;
+
+- situés dans une zone de revitalisation des centres-villes (ZRCV).
+
+Le bénéfice du dispositif d’exonération est subordonné au respect du règlement
+UE n° 2023/2831 de la Commission du 13 décembre 2023 relatif aux aides de
+minimis.
+
+Lorsqu’une activité non éligible à l’exonération est exercée dans un local
+occupé par l’entreprise au titre d’une activité éligible, il convient de
+mentionner la proportion du local affectée à l’activité exonérée.
+
+(28) Exonération en faveur des activités industrielles et commerciales
+exercées au sein des établissements publics d’enseignement supérieur (art.
+1464 H du CGI).
+
+Sur délibération des communes et des EPCI à fiscalité propre, les activités
+des établissements publics administratifs d’enseignement supérieur ou de
+recherche gérées par des services d’activités industrielles et commerciales
+mentionnés à l’article L. 533-2 du code de la recherche et à l’article L.
+711-1 du code de l’éducation peuvent, sous conditions, être exonérées de CFE.
+
+Les établissements concernés doivent indiquer depuis quand les activités
+imposables sont gérées par le service d’activités industrielles et
+commerciales.
+
+(29) Exonération en faveur de certaines librairies (art. 1464 I et 1464 I bis
+du CGI).
+
+Sur délibération des communes et des EPCI à fiscalité propre, certains
+établissements réalisant une activité de vente de livres neufs au détail qui
+disposent au 1er janvier de l’année d’imposition du label de librairie
+indépendante de référence (LIR) peuvent être exonérés de CFE. La demande
+d’exonération doit être formulée lors du dépôt de la déclaration afférente à
+la première année à compter de laquelle l’exonération est sollicitée.
+
+Pour pouvoir bénéficier de cette exonération prévue à l’article 1464 I du CGI,
+l’entreprise doit notamment avoir moins de 250 salariés et un chiffre
+d’affaires annuel qui n’excède pas 50 millions d’euros ou un total de bilan
+qui n’excède pas 43 millions d’euros.
+
+L’article 1464 I bis du CGI permet l’exonération de certaines librairies ne
+disposant pas du label LIR. Sont concernés les établissements qui d’une part
+réalisent, dans un local librement accessible au public, une activité de vente
+de livres neufs au détail représentant au minimum 50 % du chiffre d’affaires
+au cours de la période de référence et d’autre part, soit disposent du label «
+librairie de référence » au 1er janvier de l’année d’imposition, soit
+relèvent, au cours de la période de référence, d’une PME, au sens de l’annexe
+I au règlement (UE) n° 651/2014 de la Commission du 17 juin 2014, non liée à
+une autre entreprise par un contrat prévu à l’article L. 330-3 du code de
+commerce ou d’une entreprise de taille intermédiaire, au sens de l’article 3
+du décret n° 2008-1354 du 18 décembre 2008, non liée à une autre entreprise
+par un contrat prévu à l’article L. 330-3 du code de commerce.
+
+Le bénéfice de ces exonérations est subordonné au respect de l’article 53 du
+règlement (UE) n° 651/2014 de la Commission du 17 juin 2014 déclarant
+certaines catégories d’aides compatibles avec le marché intérieur en
+application des articles 107 et 108 du traité.
+
+(30) Exonération en faveur des établissements situés dans les quartiers
+prioritaires de la politique de la ville (QPV) (art. 1466 A-I du CGI).
+
+Le nombre de salariés à retenir est le nombre total de salariés de
+l’établissement, employés au cours de la période de référence, quelle que soit
+leur qualification ou leur affectation, qu’ils soient ou non handicapés,
+apprentis...
+
+Les salariés à temps partiel ou saisonniers, les salariés embauchés ou
+débauchés au cours de la période de référence, les salariés employés de
+manière intermittente sont retenus à concurrence de leur durée de travail
+effective durant cette période. Leur nombre est déterminé en divisant le
+nombre total de mois, journées ou heures de travail effectués par ce personnel
+par la durée moyenne annuelle de travail dans l’entreprise.
+
+Conditions à remplir :
+
+L’exonération n’est applicable aux créations (et extensions) d’établissements
+que si l’établissement, au cours de la période de référence, a employé moins
+de 150 salariés et s’il relève d’une entreprise qui emploie moins de 250
+salariés, dont soit le chiffre d’affaires annuel n’excède pas 50 millions
+d’euros, soit le total de bilan n’excède pas 43 millions d’euros, et dont le
+capital n’est pas détenu à hauteur de 25 % ou plus par une ou plusieurs
+entreprises ne répondant pas à ces conditions de chiffre d’affaires ou de
+total de bilan.
+
+(31) Exonération en faveur des établissements situés dans une zone de
+restructuration de la défense (art. 1466 A-I quinquies B du CGI).
+
+Les collectivités territoriales et les EPCI dotés d’une fiscalité propre
+peuvent, par une délibération prise dans les conditions prévues au I de
+l’article 1639 A bis du CGI, exonérer de CFE les créations et extensions
+d’établissements réalisées dans le périmètre des zones de restructuration de
+la défense (ZRD) pendant une période de trois ans débutant à la date de
+publication de l’arrêté délimitant la ZRD concernée, ou, si cette seconde date
+est postérieure, au 1er janvier de l’année précédant celle au titre de
+laquelle le territoire est reconnu comme ZRD. La période de réalisation des
+opérations ouvrant droit à exonération est portée à six ans pour les communes
+reconnues ZRD à compter du 1er janvier 2015. Pour information, les arrêtés ont
+été publiés le 17 septembre 2009, le 14 février 2013, le 30 mai 2015, le 12
+février 2016, le 11 novembre 2016 et le 5 septembre 2021.
+
+(32) Exonération en faveur des disquaires indépendants (art. 1464 M du CGI)
+
+Les disquaires indépendants peuvent être exonérés de CFE.
+
+Cette exonération est subordonnée à une délibération des communes ou des EPCI
+dotés d’une fiscalité propre.
+
+Pour bénéficier de cette exonération, un établissement doit relever d’une
+entreprise qui satisfait aux conditions suivantes :
+
+1° être une PME au sens de l’annexe I au règlement (UE) n° 651/2014 de la
+Commission, du 17 juin 2014, déclarant certaines catégories d’aides
+compatibles avec le marché intérieur en application des articles 107 et 108 du
+traité ;
+
+2° avoir un capital détenu de manière continue à hauteur de 50 % au moins par
+des personnes physiques ou par une société répondant aux conditions du 1° et
+du 3° et dont le capital est détenu à hauteur de 50 % au moins par des
+personnes physiques ;
+
+3° ne pas être liée à une autre entreprise par un contrat prévu par l’article
+L. 330-3 du code de commerce.
+
+Cette exonération est soumise au respect du règlement (UE) n° 2023/2831 de la
+Commission, du 13 décembre 2023, relatif à l’application des articles 107 et
+108 du traité sur le fonctionnement de l’Union européenne aux aides de
+minimis.
+
+Pour bénéficier de l’exonération, les contribuables déclarent, l’année
+précédant celle où l’exonération doit s’appliquer, les éléments entrant dans
+le champ d’application de l’exonération. Cette demande doit être adressée,
+pour chaque établissement exonéré, au service des impôts dont relève
+l’établissement.
+
+(33) Abattement relatif aux installations antipollution et matériels destinés
+à économiser l’énergie ou à réduire le bruit (art. 1518 A du CGI).
+
+En application de l’article 1518 A du CGI, la valeur locative foncière des
+installations passibles de taxe foncière destinées à la lutte contre la
+pollution des eaux et de l’atmosphère achevées avant le 1er janvier 2011 qui
+étaient éligibles à l’amortissement exceptionnel prévu aux articles 39
+quinquies E et 39 quinquies F du CGI est réduite de moitié.
+
+Les matériels destinés à économiser l’énergie et les équipements de production
+d’énergies renouvelables acquis ou fabriqués entre le 1er janvier 1992 et le
+31 décembre 2010, qui étaient éligibles à l’amortissement exceptionnel prévu à
+l’article 39 AB du CGI et les matériels, acquis ou fabriqués entre le 1er
+janvier 1992 et le 31 décembre 2010, destinés à réduire le niveau acoustique
+des installations existant au 31 décembre 1990 qui étaient éligibles à
+l’amortissement exceptionnel prévu à l’article 39 quinquies DA du CGI
+bénéficient également d’une réduction de valeur locative de 50 %, lorsqu’ils
+sont passibles de la taxe foncière. Les communes et leurs EPCI à fiscalité
+propre peuvent porter cette réduction à 100 %, donc exonérer ces matériels
+passibles de taxe foncière, ainsi que les installations antipollution
+susvisées si elles ont été achevées à compter du 1er janvier 1992.
+
+(34) Abattement de 50 % de la valeur locative des biens passibles de taxe
+foncière affectés à des opérations de recherche industrielle (art. 1518 A
+quater du CGI) Les collectivités locales peuvent prendre une délibération afin
+d’instituer un abattement de 50 % appliqué à la valeur locative des bâtiments
+qui font l’objet d’une première imposition à compter du 1er janvier 2016,
+affectés directement aux opérations mentionnées au a du II de l’article 244
+quater B du CGI et évalués en application de l’article 1499 du même code. Il
+s’agit de bâtiments industriels évalués selon la méthode comptable et affectés
+directement à la réalisation d’opérations de recherche scientifique et
+technique, y compris la réalisation d’opérations de conception de prototypes
+ou d’installations pilotes. Le bénéfice de l’abattement, lequel s’applique
+également en matière de taxes consulaires, est subordonné au respect de
+l’article 25 du règlement (UE) n° 651/2014 de la Commission, du 17 juin 2014,
+déclarant certaines catégories d’aides compatibles avec le marché intérieur en
+application des articles 107 et 108 du traité. Pour bénéficier de cet
+abattement, cocher la case 21 de l’annexe 1447 E et indiquer en case 22
+l’identification précise des biens concernés.
+
+(35) Exonération en faveur des établissements situés en bassin d’emploi à
+redynamiser (art. 1466 A-I quinquies A du CGI).
+
+Sauf délibération contraire, les établissements ayant fait l’objet d’une
+création ou d’une extension entre le 1er janvier 2007 et le 31 décembre 2027
+dans un bassin d’emploi à redynamiser peuvent bénéficier d’une exonération
+d’une durée de cinq ans. Aucune condition relative à l’effectif salarié, au
+chiffre d’affaires ou au total de bilan n’est exigée.
+
+(36) Abattement en faveur des établissements situés dans les départements
+d’outre-mer (art. 1466 F du CGI).
+
+Sauf délibération contraire des collectivités territoriales ou des EPCI dotés
+d’une fiscalité propre prise dans les conditions prévues au I de l’article
+1639 A bis du CGI, la base nette d’imposition à la CFE des établissements
+existant au 1er janvier 2009 en Guadeloupe, en Guyane, en Martinique, à La
+Réunion ou à Mayotte ou faisant l’objet d’une création ou d’une extension à
+compter du 1er janvier 2009 dans ces départements et exploités par des
+entreprises répondant, au cours de la période de référence, aux conditions
+fixées au I de l’article 44 quaterdecies du même code, fait l’objet d’un
+abattement dans la limite d’un montant de 150 000 € par année d’imposition. Le
+taux d’abattement peut être majoré dans les cas limitatifs prévus au III de
+l’article 1466 F du CGI.
+
+Conditions : l’établissement doit dépendre d’une entreprise qui emploie moins
+de 250 salariés et dont le chiffre d’affaires annuel est inférieur à 50
+millions d’euros. En outre l’activité principale de l’exploitation doit
+correspondre à l’un des secteurs d’activité éligibles à la réduction d’impôt
+prévue à l’article 199 undecies B du CGI ou, pour les exploitations situées à
+Mayotte, d'une activité industrielle, commerciale ou artisanale au sens des
+articles 34 et 35, ou d'une activité professionnelle au sens du I de l'article
+92 du même code (hors activités financières ou d'assurance, acier, charbon et
+activités de sièges sociaux). Enfin, elle doit être soumise soit à un régime
+réel d’imposition, soit à l’un des régimes définis aux articles 50-0, 64 bis
+et 102 ter du CGI. Le bénéfice de l’abattement est subordonné au respect du
+règlement (UE) n° 651/2014 du 17 juin 2014.
+
+(37) Option pour l’encadrement européen relatif aux aides à finalité
+régionale.
+
+Si votre entreprise bénéficie, pour un établissement situé dans une zone
+d’aide à finalité régionale, de l’une des exonérations prévues par le I
+quinquies A de l’article 1466 A du CGI ou le I quinquies B de ce même article,
+vous avez la possibilité d’opter pour le régime d’encadrement communautaire
+relatif aux aides à finalité régionale. Le bénéfice de l’exonération est alors
+subordonné au respect de l’article 14 du règlement (UE) n° 651/2014 de la
+Commission du 17 juin 2014.
+
+L’option est irrévocable pour l’entreprise et l’ensemble des impôts et taxes
+concernés par l’exonération.
+
+L’option doit être exercée sur la première déclaration fiscale afférente à la
+première année au titre de laquelle l’exonération prend effet.
+
+En l’absence d’option, le bénéfice des exonérations ou abattements de CFE est
+subordonné au respect du règlement (UE) n° 2023/2831 de la Commission du 13
+décembre 2023 relatif aux aides de minimis.
+
+(38) Exonération en faveur des diffuseurs de presse spécialistes (art. 1458
+bis du CGI)
+
+Les établissements qui vendent au public des écrits périodiques en qualité de
+mandataires inscrits à la commission mentionnée à l’article 26 de la loi n°
+47-585 du 2 avril 1947 relative au statut des entreprises de groupage et de
+distribution des journaux et publications périodiques et qui revêtent la
+qualité de diffuseurs de presse spécialistes au sens de l’article 2 du décret
+n° 2011-1086 du 8 septembre 2011 instituant une aide exceptionnelle au
+bénéfice des diffuseurs de presse spécialistes et indépendants, dans sa
+rédaction en vigueur le 29 décembre 2013, sont exonérés de CFE.
+
+Pour bénéficier de cette exonération, un établissement doit relever d’une
+entreprise qui satisfait aux conditions suivantes :
+
+1° être une PME au sens de l’annexe I au règlement (UE) n° 651/2014 de la
+Commission, du 17 juin 2014, déclarant certaines catégories d’aides
+compatibles avec le marché intérieur en application des articles 107 et 108 du
+traité ;
+
+2° avoir un capital détenu de manière continue à hauteur de 50 % au moins par
+des personnes physiques ou par une société répondant aux conditions du 1° et
+du 3° et dont le capital est détenu à hauteur de 50 % au moins par des
+personnes physiques.
+
+Cette exonération est soumise au respect du règlement (UE) n° 1407/2013 de la
+Commission, du 18 décembre 2013, relatif à l’application des articles 107 et
+108 du traité sur le fonctionnement de l’Union européenne aux aides de
+minimis.
+
+Pour bénéficier de l’exonération, les contribuables déclarent, l’année
+précédant celle où l’exonération doit s’appliquer, les éléments entrant dans
+le champ d’application de l’exonération. Cette demande doit être adressée,
+pour chaque établissement exonéré, au service des impôts dont relève
+l’établissement.
+
+(39) Jeunes avocats en début d’exercice et ayant suivi le cursus de formation
+théorique et pratique d’une durée d’au moins dix-huit mois, sanctionné par le
+certificat d’aptitude à la formation d’avocat (CAPA) (art. 1460-8° du CGI)
+
+Les avocats, collaborateurs ou associés de structures non soumises à l’impôt
+sur les bénéfices ayant suivi le cursus de formation théorique et pratique
+d’une durée d’au moins dix-huit mois, sanctionné par le certificat d’aptitude
+à la formation d’avocat (CAPA) (prévue au chapitre II de la loi n° 71-1130 du
+31 décembre 1971) bénéficient d’une exonération d’une durée de deux ans à
+compter de l’année qui suit celle du début de l’exercice de la profession
+d’avocat.
+
+(40) Exonération en faveur de la méthanisation agricole (art. 1451-I-5° du
+CGI)
+
+L’article 1451-I-5° du CGI institue une exonération permanente, de plein
+droit, de CFE, des entreprises pour leur activité de production de biogaz,
+d’électricité et de chaleur par la méthanisation, dans les conditions prévues
+à l’article L. 311-1 du code rural et de la pêche maritime.
+
+(41) Exonération des établissements situés dans un bassin urbain à dynamiser
+(art. 1463 A et 1466 B du CGI), dans une zone de développement prioritaire
+(art. 1463 B et
+
+1466 B bis du CGI).
+
+Les entreprises qui bénéficient de l’exonération d’impôt sur les bénéfices
+prévue à l’article 44 sexdecies du CGI sont exonérées de plein droit de CFE
+pour les établissements situés dans un bassin urbain à dynamiser (BUD)
+qu’elles ont créés entre le 1er janvier 2018 et le 31 décembre 2026.
+
+Les entreprises qui bénéficient de l’exonération d’impôt sur les bénéfices
+prévue à l’article 44 septdecies du CGI sont exonérées de plein droit de CFE
+pour les établissements situés dans une zone de développement prioritaire
+(ZDP) qu’elles ont créés entre le 1er janvier 2019 et le 31 décembre 2026.
+
+Ces exonérations prévues à l’article 1463 A du CGI pour les BUD et à l’article
+1463 B du CGI pour les ZDP portent, pendant sept années à compter de l’année
+qui suit la création, sur la moitié de la base nette imposée. Au titre des
+trois années suivant la période d’exonération, la moitié de la base nette
+imposable fait l’objet d’un abattement de montant égal la première année à 75
+% de la base exonérée la dernière année d’application de l’exonération, à 50 %
+la deuxième année et à 25 % la troisième année.
+
+Les collectivités territoriales et les EPCI dotés d’une fiscalité propre
+peuvent, par une délibération prise dans les conditions prévues au I de
+l’article 1639 A bis du CGI, exonérer de CFE les établissements qui
+bénéficient de l’une des exonérations prévues à l’article 1463 A ou 1463 B du
+CGI. L’exonération prévue à l’article 1466 B du CGI pour les BUD et à
+l’article 1466 B bis du CGI pour les ZDP porte, pendant sept années à compter
+de l’année de création, sur la moitié non exonérée au titre de l’article
+
+1463 A ou 1463 B du CGI de la base nette imposée. La durée de l’exonération,
+les modalités d’application de la période d’abattement à l’issue de
+l’exonération et
+
+l’encadrement communautaire sont identiques à ceux prévus pour l’exonération
+applicable de droit dans les BUD ou les ZDP.
+
+Dans les zones d’aide à finalité régionale (AFR), le bénéfice de l’exonération
+est subordonné au respect des articles 13 et 14 du règlement (UE) n° 651/2014
+de la Commission du 17 juin 2014 déclarant certaines catégories d’aides
+compatibles avec le marché intérieur en application des articles 107 et 108 du
+traité. En dehors des zones AFR, le bénéfice de l’exonération est subordonné
+au respect de l’article 17 du règlement (UE) n° 651/2014 de la Commission du
+17 juin 2014 précité.
+
+Les établissements qui bénéficient de l’exonération de droit bénéficient
+automatiquement de l’exonération sur délibération lorsque la collectivité
+locale a pris une délibération en ce sens.
+
+Les établissements créés en 2025 qui remplissent ces conditions cochent la
+case 32a (BUD) ou 32b (ZDP) de l’annexe n° 1447 E CFE 2026 pour bénéficier de
+l’exonération de CFE à compter de 2026. En cas de pluralité de biens
+imposables, l’adresse précise du bien concerné par cette exonération doit être
+précisée dans la case 33 de l’annexe
+
+n° 1447 E. Dans la case 34, la proportion du local concerné affectée à
+l’activité exonérée peut être précisée lorsqu’elle est différente de 100 %. En
+cas de changement d’exploitant au cours de la période d’exonération, celle-ci
+est maintenue pour la période restant à courir et dans les conditions prévues
+pour le prédécesseur.
+
+```catala
+champ d'application RecettesDeRéférence:
+  # « Lorsque la période de référence ne correspond pas à une période de
+  # douze mois, le montant [...] est ajusté [...] à douze mois. »
+  définition recettes_ajustées_à_douze_mois égal à
+    si durée_en_mois = 12 ou durée_en_mois <= 0 alors (arrondi de recettes)
+    sinon arrondi de (recettes * (12,0 / décimal de durée_en_mois))
+
+  # « ajusté à douze mois inférieur ou égal à 5 000 € sont exonérés de
+  # cotisation minimum »
+  définition exonéré_de_cotisation_minimum égal à
+    recettes_ajustées_à_douze_mois <= 5 000 €
+
+  # Locations nues : recettes « supérieur ou égal à 100 000 € hors taxes ».
+  définition location_nue_soumise égal à
+    recettes_ajustées_à_douze_mois >= 100 000 €
+
+champ d'application ActivitéSaisonnière:
+  # « dont la durée annuelle d'ouverture, continue ou fractionnée sur
+  # plusieurs périodes, est comprise entre douze et quarante et une semaines
+  # civiles »
+  définition saisonnière égal à semaines_d_ouverture >= 12 et semaines_d_ouverture <= 41
+
+champ d'application AmendeOmissions:
+  # « une amende de 15 € par omission ou inexactitude sans que le total des
+  # amendes applicables aux documents devant être produits simultanément
+  # puisse être inférieur à 60 € ni supérieur à 10 000 € »
+  définition amende égal à
+    si omissions_ou_inexactitudes <= 0 alors 0 €
+    sinon (si 15 € * décimal de omissions_ou_inexactitudes < 60 € alors 60 €
+           sinon (si 15 € * décimal de omissions_ou_inexactitudes > 10 000 € alors 10 000 €
+                  sinon 15 € * décimal de omissions_ou_inexactitudes))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestRecettes:
+  résultat petit contenu RecettesDeRéférence
+  résultat six_mois contenu RecettesDeRéférence
+  résultat grand contenu RecettesDeRéférence
+
+champ d'application TestRecettes:
+  définition petit égal à résultat de RecettesDeRéférence avec {
+    -- recettes: 5 000,40 €
+    -- durée_en_mois: 12
+  }
+  assertion petit.recettes_ajustées_à_douze_mois = 5 000 €
+  assertion petit.exonéré_de_cotisation_minimum
+  assertion non petit.location_nue_soumise
+  # 2 501 € en six mois : 5 002 € sur douze mois, plus d'exonération.
+  définition six_mois égal à résultat de RecettesDeRéférence avec {
+    -- recettes: 2 501 €
+    -- durée_en_mois: 6
+  }
+  assertion six_mois.recettes_ajustées_à_douze_mois = 5 002 €
+  assertion non six_mois.exonéré_de_cotisation_minimum
+  # 45 M€ en dix-huit mois : 30 M€ sur douze mois.
+  définition grand égal à résultat de RecettesDeRéférence avec {
+    -- recettes: 45 000 000 €
+    -- durée_en_mois: 18
+  }
+  assertion grand.recettes_ajustées_à_douze_mois = 30 000 000 €
+  assertion grand.location_nue_soumise
+
+#[test]
+déclaration champ d'application TestLocationNue:
+  résultat sous contenu RecettesDeRéférence
+  résultat au_seuil contenu RecettesDeRéférence
+
+champ d'application TestLocationNue:
+  définition sous égal à résultat de RecettesDeRéférence avec {
+    -- recettes: 99 999 €
+    -- durée_en_mois: 12
+  }
+  assertion non sous.location_nue_soumise
+  définition au_seuil égal à résultat de RecettesDeRéférence avec {
+    -- recettes: 100 000 €
+    -- durée_en_mois: 12
+  }
+  assertion au_seuil.location_nue_soumise
+
+#[test]
+déclaration champ d'application TestMillésime2025:
+  résultat créée_en_2025 contenu RecettesDeRéférence
+  résultat existante_en_2024 contenu RecettesDeRéférence
+
+champ d'application TestMillésime2025:
+  # Millésime 2025 : les années du cadre B1 reculent d'un an (case 6,
+  # recettes estimées pour 2025 ; case 13, exercice clos en 2024), le seuil
+  # de 5 000 € ne change pas. 2 900 € sur sept mois de 2025 : 4 971 € sur
+  # douze mois, exonéré de cotisation minimum pour la CFE 2026.
+  définition créée_en_2025 égal à résultat de RecettesDeRéférence avec {
+    -- recettes: 2 900 €
+    -- durée_en_mois: 7
+  }
+  assertion créée_en_2025.recettes_ajustées_à_douze_mois = 4 971 €
+  assertion créée_en_2025.exonéré_de_cotisation_minimum
+  # Case 13 : 3 milliards d'euros sur l'exercice de 12 mois clos en 2024
+  # (au-delà de 2^31 centimes).
+  définition existante_en_2024 égal à résultat de RecettesDeRéférence avec {
+    -- recettes: 3 000 000 000 €
+    -- durée_en_mois: 12
+  }
+  assertion existante_en_2024.recettes_ajustées_à_douze_mois = 3 000 000 000 €
+  assertion non existante_en_2024.exonéré_de_cotisation_minimum
+  assertion existante_en_2024.location_nue_soumise
+
+#[test]
+déclaration champ d'application TestSaisonEtAmende:
+  résultat onze contenu ActivitéSaisonnière
+  résultat douze contenu ActivitéSaisonnière
+  résultat quarante_deux contenu ActivitéSaisonnière
+  résultat une contenu AmendeOmissions
+  résultat dix contenu AmendeOmissions
+  résultat mille contenu AmendeOmissions
+  résultat aucune contenu AmendeOmissions
+
+champ d'application TestSaisonEtAmende:
+  définition onze égal à résultat de ActivitéSaisonnière avec { -- semaines_d_ouverture: 11 }
+  définition douze égal à résultat de ActivitéSaisonnière avec { -- semaines_d_ouverture: 12 }
+  définition quarante_deux égal à
+    résultat de ActivitéSaisonnière avec { -- semaines_d_ouverture: 42 }
+  assertion non onze.saisonnière
+  assertion douze.saisonnière
+  assertion non quarante_deux.saisonnière
+  définition une égal à résultat de AmendeOmissions avec { -- omissions_ou_inexactitudes: 1 }
+  définition dix égal à résultat de AmendeOmissions avec { -- omissions_ou_inexactitudes: 10 }
+  définition mille égal à résultat de AmendeOmissions avec { -- omissions_ou_inexactitudes: 1000 }
+  définition aucune égal à résultat de AmendeOmissions avec { -- omissions_ou_inexactitudes: 0 }
+  assertion une.amende = 60 €
+  assertion dix.amende = 150 €
+  assertion mille.amende = 10 000 €
+  assertion aucune.amende = 0 €
+```

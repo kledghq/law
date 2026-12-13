@@ -28,24 +28,51 @@ import * as Cfe1447c from '../generated/Cfe1447c_2026_declaration.js'
 import * as Cfe1447m from '../generated/Cfe1447m_2026_declaration.js'
 import * as Ts2502 from '../generated/Ts2502_2026_declaration.js'
 import * as Rad2039 from '../generated/Rad2039_2027_declaration.js'
+// The millésimes before: same scopes, their own rates and boxes.
+import * as Ca3A_2025 from '../generated/Ca3_2025_cadre_a.js'
+import * as A3310_2025 from '../generated/A3310_2025_taxes.js'
+import * as Ca12I_2025 from '../generated/Ca12_2025_cadre_i.js'
+import * as Ca12II_2025 from '../generated/Ca12_2025_cadre_ii.js'
+import * as Ca12III_2025 from '../generated/Ca12_2025_cadre_iii.js'
+import * as Ca12VI_2025 from '../generated/Ca12_2025_cadre_vi.js'
+import * as Ca12VII_2025 from '../generated/Ca12_2025_cadre_vii.js'
+import * as Solde2572_2025 from '../generated/Solde2572_2025_releve.js'
+import * as Acompte2571_2025 from '../generated/Acompte2571_2025_releve.js'
+import * as Cvae1330_2025 from '../generated/Cvae1330_2025_declaration.js'
+import * as Cvae1329def_2024 from '../generated/Cvae1329def_2024_declaration.js'
+import * as Cfe1447c_2025 from '../generated/Cfe1447c_2025_declaration.js'
+import * as Cfe1447m_2025 from '../generated/Cfe1447m_2025_declaration.js'
+import * as Ts2502_2025 from '../generated/Ts2502_2025_declaration.js'
 
 const PDF = 'https://www.impots.gouv.fr/sites/default/files/formulaires/'
 const src = (label: string, path: string): LawSource => ({ label, url: `${PDF}${path}` })
 
 const SOURCES = {
   ca3: {
+    2025: [
+      src('Formulaire 3310-CA3-SD (cerfa n° 10963*30), cadre A', '3310-ca3-sd/2025/3310-ca3-sd_4931.pdf'),
+      src('Notice 3310-NOT-CA3-SD (n° 50449#28)', '3310-ca3-sd/2025/3310-ca3-sd_5047.pdf'),
+    ],
     2026: [
       src('Formulaire 3310-CA3-SD (cerfa n° 10963*31), cadre A', '3310-ca3-sd/2026/3310-ca3-sd_5377.pdf'),
       src('Notice 3310-NOT-CA3-SD (n° 50449#29)', '3310-ca3-sd/2026/3310-ca3-sd_5426.pdf'),
     ],
   },
   a3310: {
+    2025: [
+      src('Formulaire 3310-A-SD (cerfa n° 10960*35)', '3310-a-sd/2025/3310-a-sd_4932.pdf'),
+      src('Notice 3310-NOT-CA3-SD (n° 50449#28), VI', '3310-ca3-sd/2025/3310-ca3-sd_5047.pdf'),
+    ],
     2026: [
       src('Formulaire 3310-A-SD (cerfa n° 10960*36)', '3310-a-sd/2026/3310-a-sd_5392.pdf'),
       src('Notice 3310-NOT-CA3-SD (n° 50449#29), VI', '3310-ca3-sd/2026/3310-ca3-sd_5426.pdf'),
     ],
   },
   ca12: {
+    2025: [
+      src('Formulaire 3517-S-SD CA12 / CA12E (cerfa n° 11417*26)', '3517-s-sd/2025/3517-s-sd_4911.pdf'),
+      src('Notice 3517-S-NOT-SD (n° 51306#17)', '3517-s-sd/2025/3517-s-sd_4980.pdf'),
+    ],
     2026: [
       src('Formulaire 3517-S-SD CA12 / CA12E (cerfa n° 11417*27)', '3517-s-sd/2026/3517-s-sd_5291.pdf'),
       src('Notice 3517-S-NOT-SD (n° 51306#18)', '3517-s-sd/2026/3517-s-sd_5424.pdf'),
@@ -54,18 +81,30 @@ const SOURCES = {
   avis3514: { 2015: [src('Formulaire 3514-SD (cerfa n° 11744*10)', '3514-sd/2015/3514-sd_741.pdf')] },
   demande3519: { 2017: [src('Formulaire 3519-SD (cerfa n° 11255*16)', '3519-sd/2017/3519-sd_1854.pdf')] },
   solde2572: {
+    2025: [
+      src('Formulaire 2572-SD (cerfa n° 12404*22)', '2572-sd/2025/2572-sd_4905.pdf'),
+      src('Notice 2572-NOT-SD (n° 51017#22)', '2572-sd/2025/2572-sd_4906.pdf'),
+    ],
     2026: [
       src('Formulaire 2572-SD (cerfa n° 12404*23)', '2572-sd/2026/2572-sd_5285.pdf'),
       src('Notice 2572-NOT-SD (n° 51017#23)', '2572-sd/2026/2572-sd_5286.pdf'),
     ],
   },
   acompte2571: {
+    2025: [
+      src('Formulaire 2571-SD (cerfa n° 12403*23)', '2571-sd/2025/2571-sd_5223.pdf'),
+      src('Notice 2571-NOT-SD (n° 51016#23)', '2571-sd/2025/2571-sd_5224.pdf'),
+    ],
     2026: [
       src('Formulaire 2571-SD (cerfa n° 12403*24)', '2571-sd/2026/2571-sd_5288.pdf'),
       src('Notice 2571-NOT-SD (n° 51016#24)', '2571-sd/2026/2571-sd_5289.pdf'),
     ],
   },
   cvae1330: {
+    2025: [
+      src('Formulaire 1330-CVAE-SD (cerfa n° 14030*14)', '1330-cvae-sd/2025/1330-cvae-sd_5053.pdf'),
+      src('Notice 1330-CVAE-NOT-SD (n° 51409#13)', '1330-cvae-sd/2025/1330-cvae-sd_5056.pdf'),
+    ],
     2026: [
       src('Formulaire 1330-CVAE-SD (cerfa n° 14030*14)', '1330-cvae-sd/2026/1330-cvae-sd_5407.pdf'),
       src('Notice 1330-CVAE-NOT-SD (n° 51409#14)', '1330-cvae-sd/2026/1330-cvae-sd_5410.pdf'),
@@ -83,18 +122,30 @@ const SOURCES = {
     ],
   },
   cvae1329def: {
+    2024: [
+      src('Formulaire 1329-DEF (cerfa n° 14357*15), CVAE 2024', '1329-def/2025/1329-def_5085.pdf'),
+      src('Notice 1329-DEF-NOT-SD (n° 51516#15)', '1329-def/2025/1329-def_5086.pdf'),
+    ],
     2025: [
       src('Formulaire 1329-DEF (cerfa n° 14357*16), CVAE 2025', '1329-def/2026/1329-def_5225.pdf'),
       src('Notice 1329-DEF-NOT (n° 51516#16)', '1329-def/2026/1329-def_5417.pdf'),
     ],
   },
   cfe1447c: {
+    2025: [
+      src('Formulaire 1447-C-SD (cerfa n° 14187*16)', '1447-c-sd/2025/1447-c-sd_5226.pdf'),
+      src('Notice 1447-C-NOT-SD (n° 51447#15)', '1447-c-sd/2025/1447-c-sd_5228.pdf'),
+    ],
     2026: [
       src('Formulaire 1447-C-SD (cerfa n° 14187*17)', '1447-c-sd/2026/1447-c-sd_5568.pdf'),
       src('Notice 1447-C-NOT-SD (n° 51447#16)', '1447-c-sd/2026/1447-c-sd_5570.pdf'),
     ],
   },
   cfe1447m: {
+    2025: [
+      src('Formulaire 1447-M-SD (cerfa n° 14031*15)', '1447-m-sd/2025/1447-m-sd_5066.pdf'),
+      src('Notice 1447-M-NOT-SD (n° 51410#15)', '1447-m-sd/2025/1447-m-sd_5078.pdf'),
+    ],
     2026: [
       src('Formulaire 1447-M-SD (cerfa n° 14031*16)', '1447-m-sd/2026/1447-m-sd_5427.pdf'),
       src('Notice 1447-M-NOT-SD (n° 51410#16)', '1447-m-sd/2026/1447-m-sd_5439.pdf'),
@@ -109,6 +160,10 @@ const SOURCES = {
     ],
   },
   ts2502: {
+    2025: [
+      src('Formulaire 2502-SD (cerfa n° 11824*25), année 2025', '2502-sd/2025/2502-sd_5240.pdf'),
+      src('Notice 2502-NOT-SD (n° 50937#24)', '2502-sd/2025/2502-sd_5241.pdf'),
+    ],
     2026: [
       src('Formulaire 2502-SD (cerfa n° 11824*26), année 2026', '2502-sd/2026/2502-sd_5581.pdf'),
       src('Notice 2502-NOT-SD (n° 50937#25)', '2502-sd/2026/2502-sd_5582.pdf'),
@@ -170,7 +225,7 @@ export interface Ca3CadreA {
 export function ca3CadreA(input: Ca3CadreAInput): ForMillesime<Ca3CadreA> {
   const sources = sourcesOf('ca3', input.millesime)
   if (!sources) return { available: false, millesime: input.millesime }
-  const r = Ca3A.operationsRealisees({
+  const r = (input.millesime === 2025 ? Ca3A_2025 : Ca3A).operationsRealisees({
     operationsTaxeesIn: list(input.taxedCents, 'taxedCents'),
     ligneB5In: m0(input.lineB5Cents, 'lineB5Cents'),
     operationsNonTaxeesIn: list(input.untaxedCents, 'untaxedCents'),
@@ -202,7 +257,7 @@ export interface Ca3ReverseChargeFineInput {
 export function ca3ReverseChargeFine(input: Ca3ReverseChargeFineInput): ForMillesime<{ fineCents: number }> {
   const sources = sourcesOf('ca3', input.millesime)
   if (!sources) return { available: false, millesime: input.millesime }
-  const r = Ca3A.amendeTaxeAutoliquideeNonDeclaree({
+  const r = (input.millesime === 2025 ? Ca3A_2025 : Ca3A).amendeTaxeAutoliquideeNonDeclaree({
     droitsADeductionNonDeclaresIn: money(input.undeclaredDeductibleCents, 'undeclaredDeductibleCents'),
     livraisonASoiMemeIn: input.selfSupply ?? false,
     coutsNonGrevesIn: m0(input.untaxedCostsCents, 'untaxedCostsCents'),
@@ -222,6 +277,8 @@ export interface Annex3310AInput {
   /** Line 90A: bases of the tax on plant protection products at 0,9 % (a) and 0,1 % (b). */
   plantProtectionBaseACents?: number
   plantProtectionBaseBCents?: number
+  /** Line 51 (millésime 2025 only, the form prints its rate, 8 %): base of the tax on capital reductions (CGI art. 235 ter XB). */
+  capitalReductionBaseCents?: number
 }
 
 export interface Annex3310A {
@@ -229,20 +286,29 @@ export interface Annex3310A {
   totalLines47To133: number
   line47: number
   line90A: number
+  /** Line 51 at 8 %: millésime 2025 only (the 2026 form prints no rate for it). */
+  line51?: number
 }
 
 /** Annex 3310-A-SD: its total (lines 47 to 133, to line 29 of the CA3) and the two lines whose rate it prints. */
 export function annex3310A(input: Annex3310AInput): ForMillesime<Annex3310A> {
   const sources = sourcesOf('a3310', input.millesime)
   if (!sources) return { available: false, millesime: input.millesime }
+  if (input.millesime !== 2025 && input.capitalReductionBaseCents !== undefined) {
+    throw new RangeError(`the 3310-A-SD ${input.millesime} prints no rate for line 51: capitalReductionBaseCents is for the millésime 2025`)
+  }
+  const A3310M = input.millesime === 2025 ? A3310_2025 : A3310
   return {
     available: true,
     millesime: input.millesime,
     sources,
-    totalLines47To133: euros(A3310.taxesAssimilees({ taxesIn: list(input.taxesCents, 'taxesCents') }).totalLignes47A133),
-    line47: euros(A3310.taxePubliciteImprimes({ baseImposableIn: m0(input.printedAdvertisingBaseCents, 'printedAdvertisingBaseCents') }).ligne47),
+    ...(input.millesime === 2025
+      ? { line51: euros(A3310_2025.taxeReductionsCapital({ baseImposableIn: m0(input.capitalReductionBaseCents, 'capitalReductionBaseCents') }).ligne51) }
+      : {}),
+    totalLines47To133: euros(A3310M.taxesAssimilees({ taxesIn: list(input.taxesCents, 'taxesCents') }).totalLignes47A133),
+    line47: euros(A3310M.taxePubliciteImprimes({ baseImposableIn: m0(input.printedAdvertisingBaseCents, 'printedAdvertisingBaseCents') }).ligne47),
     line90A: euros(
-      A3310.taxeProduitsPhytopharmaceutiques({
+      A3310M.taxeProduitsPhytopharmaceutiques({
         baseAIn: m0(input.plantProtectionBaseACents, 'plantProtectionBaseACents'),
         baseBIn: m0(input.plantProtectionBaseBCents, 'plantProtectionBaseBCents'),
       }).ligne90a,
@@ -343,13 +409,15 @@ export interface Ca12Totals {
 export function ca12Totals(input: Ca12TotalsInput): ForMillesime<Ca12Totals> {
   const sources = sourcesOf('ca12', input.millesime)
   if (!sources) return { available: false, millesime: input.millesime }
-  const i = Ca12I.tvaBrute({
+  const [Ca12IM, Ca12IIM, Ca12IIIM, Ca12VIM, Ca12VIIM] =
+    input.millesime === 2025 ? [Ca12I_2025, Ca12II_2025, Ca12III_2025, Ca12VI_2025, Ca12VII_2025] : [Ca12I, Ca12II, Ca12III, Ca12VI, Ca12VII]
+  const i = Ca12IM.tvaBrute({
     taxesLignes5aA13In: list(input.taxDueCents, 'taxDueCents'),
     remboursementsProvisionnelsIn: m0(input.provisionalRefundsCents, 'provisionalRefundsCents'),
     tvaAReverserIn: m0(input.vatToRepayCents, 'vatToRepayCents'),
     sommesAAjouterIn: m0(input.amountsToAddCents, 'amountsToAddCents'),
   })
-  const ii = Ca12II.tvaDeductible({
+  const ii = Ca12IIM.tvaDeductible({
     deductionsSurFacturesIn: m0(input.invoiceDeductionsCents, 'invoiceDeductionsCents'),
     deductionsForfaitairesIn: m0(input.flatDeductionsCents, 'flatDeductionsCents'),
     tvaSurImmobilisationsIn: m0(input.fixedAssetsVatCents, 'fixedAssetsVatCents'),
@@ -357,19 +425,19 @@ export function ca12Totals(input: Ca12TotalsInput): ForMillesime<Ca12Totals> {
     complementsDeDeductionsIn: m0(input.extraDeductionsCents, 'extraDeductionsCents'),
     sommesAImputerIn: m0(input.amountsToImputeCents, 'amountsToImputeCents'),
   })
-  const iii = Ca12III.tvaNette({
+  const iii = Ca12IIIM.tvaNette({
     ligne19In: i.ligne19,
     ligne26In: ii.ligne26,
     acomptesPayesIn: m0(input.instalmentsPaidCents, 'instalmentsPaidCents'),
     acomptesRestantAPayerIn: m0(input.instalmentsRemainingCents, 'instalmentsRemainingCents'),
   })
-  const vii = Ca12VII.demandeDeRemboursement({
+  const vii = Ca12VIIM.demandeDeRemboursement({
     ligne29In: iii.ligne29,
     ligne34In: iii.ligne34,
     remboursementDemandeIn: m0(input.refundRequestedCents, 'refundRequestedCents'),
     cessionDecesOuEntreeDansUnGroupeIn: input.transferDeathOrGroupEntry ?? false,
   })
-  const vi = Ca12VI.recapitulation({
+  const vi = Ca12VIM.recapitulation({
     ligne11In: rounded(input.line11Cents, 'line11Cents'),
     ligne12In: rounded(input.line12Cents, 'line12Cents'),
     ligne16In: i.ligne16,
@@ -551,11 +619,11 @@ export interface IsBalance2572Input {
   /** I-A03 and I-A04: tax on net long-term gains, other tax at a special rate. */
   capitalGainsTaxCents?: number
   specialRateTaxCents?: number
-  /** II-A01 to II-A04. */
+  /** II-A01 to II-A04 (2026); II-A01 to II-A05 (2025, with the press réduction PRE at II-A04). */
   nonCarriedCreditsCents?: number[]
   /** II-B01 to II-B20 without II-B12, net of pre-financing. */
   carriedCreditsCents?: number[]
-  /** II-C01 to II-C22, net of pre-financing. */
+  /** II-C01 to II-C22 (2026), II-C01 to II-C23 (2025), net of pre-financing. */
   refundableCreditsCents?: number[]
   /** II-D01: instalments paid less refunds obtained. */
   isPaidCents?: number
@@ -566,12 +634,12 @@ export interface IsBalance2572Input {
   /** IV: rents subject to the contribution on rental income, payments. */
   rentalIncomeCents?: number
   rentalContributionPaidCents?: number
-  /** V: base, rate in percent (20.6, 41.2 or the smoothed rate), foreign tax credits, advance payment. */
+  /** V (2026 only, the 2025 form has no cadre V): base, rate in percent (20.6, 41.2 or the smoothed rate), foreign tax credits, advance payment. */
   exceptionalBaseCents?: number
   exceptionalRatePercent?: number
   exceptionalForeignCreditsCents?: number
   exceptionalPaidCents?: number
-  /** VI: base and advance payment of the contribution of shipping companies. */
+  /** VI (2026 only, the 2025 form has no cadre VI): base and advance payment of the contribution of shipping companies. */
   shippingBaseCents?: number
   shippingPaidCents?: number
   /** Case 13 requested, and amount set against a future payment of another tax. */
@@ -583,29 +651,32 @@ export interface IsBalance2572 {
   lineIA01: number
   lineIA02: number
   lineIA05: number
+  /** Subtotal of section II-A and tax due after it: II-A05 and II-A06 in 2026, II-A06 and II-A07 in 2025. */
   lineIIA05: number
   lineIIA06: number
   lineIIB22: number
   lineIIB23: number
+  /** Subtotal of section II-C and tax due after it: II-C24 and II-C25 in 2026, II-C25 and II-C26 in 2025. */
   lineIIC24: number
   lineIIC25: number
   lineIID01: number
   lineIIIA01: number
   lineIIIA03: number
   lineIVA02: number
-  lineVA04: number
-  lineVA06: number
-  lineVIA04: number
+  /** Cadres V and VI and boxes A0, A3, A2, A4: 2026 only, absent from the 2025 form. */
+  lineVA04?: number
+  lineVA06?: number
+  lineVIA04?: number
   box01: number
   box06: number
   box03: number
   box08: number
   box04: number
   box09: number
-  boxA0: number
-  boxA3: number
-  boxA2: number
-  boxA4: number
+  boxA0?: number
+  boxA3?: number
+  boxA2?: number
+  boxA4?: number
   box05: number
   box10: number
   box11: number
@@ -618,7 +689,7 @@ export interface IsBalance2572 {
 export function isBalance2572(input: IsBalance2572Input): ForMillesime<IsBalance2572> {
   const sources = sourcesOf('solde2572', input.millesime)
   if (!sources) return { available: false, millesime: input.millesime }
-  const r = Solde2572.releveDeSolde({
+  const common = {
     baseTauxNormalIn: m0(input.normalRateBaseCents, 'normalRateBaseCents'),
     baseTauxReduitIn: m0(input.reducedRateBaseCents, 'reducedRateBaseCents'),
     impotPlusValuesIn: m0(input.capitalGainsTaxCents, 'capitalGainsTaxCents'),
@@ -632,17 +703,11 @@ export function isBalance2572(input: IsBalance2572Input): ForMillesime<IsBalance
     versementsContributionSocialeIn: m0(input.socialContributionPaidCents, 'socialContributionPaidCents'),
     recettesRevenusLocatifsIn: m0(input.rentalIncomeCents, 'rentalIncomeCents'),
     versementsRevenusLocatifsIn: m0(input.rentalContributionPaidCents, 'rentalContributionPaidCents'),
-    assietteCesIn: m0(input.exceptionalBaseCents, 'exceptionalBaseCents'),
-    tauxCesIn: share(input.exceptionalRatePercent ?? 0, 'exceptionalRatePercent'),
-    creditsEtrangersCesIn: m0(input.exceptionalForeignCreditsCents, 'exceptionalForeignCreditsCents'),
-    versementAnticipeCesIn: m0(input.exceptionalPaidCents, 'exceptionalPaidCents'),
-    assietteCtmIn: m0(input.shippingBaseCents, 'shippingBaseCents'),
-    versementAnticipeCtmIn: m0(input.shippingPaidCents, 'shippingPaidCents'),
     excedentAImputerSurPremierAcompteIn: m0(input.surplusOnFirstInstalmentCents, 'surplusOnFirstInstalmentCents'),
     imputationSurEcheanceFutureIn: m0(input.surplusOnOtherTaxCents, 'surplusOnOtherTaxCents'),
-  })
-  return {
-    available: true,
+  }
+  const summary = (r: Solde2572_2025.ReleveDeSolde | Solde2572.ReleveDeSolde) => ({
+    available: true as const,
     millesime: input.millesime,
     sources,
     lineIA01: euros(r.iA01),
@@ -658,25 +723,44 @@ export function isBalance2572(input: IsBalance2572Input): ForMillesime<IsBalance
     lineIIIA01: euros(r.iiiA01),
     lineIIIA03: euros(r.iiiA03),
     lineIVA02: euros(r.ivA02),
-    lineVA04: euros(r.vA04),
-    lineVA06: euros(r.vA06),
-    lineVIA04: euros(r.viA04),
     box01: euros(r.case01),
     box06: euros(r.case06),
     box03: euros(r.case03),
     box08: euros(r.case08),
     box04: euros(r.case04),
     box09: euros(r.case09),
-    boxA0: euros(r.caseA0),
-    boxA3: euros(r.caseA3),
-    boxA2: euros(r.caseA2),
-    boxA4: euros(r.caseA4),
     box05: euros(r.case05),
     box10: euros(r.case10),
     box11: euros(r.case11),
     box12: euros(r.case12),
     box13: euros(r.case13),
     box14: euros(r.case14),
+  })
+  if (input.millesime === 2025) {
+    const only2026 = ['exceptionalBaseCents', 'exceptionalRatePercent', 'exceptionalForeignCreditsCents', 'exceptionalPaidCents', 'shippingBaseCents', 'shippingPaidCents'] as const
+    for (const k of only2026) {
+      if (input[k]) throw new RangeError(`the 2572-SD 2025 has no cadre V or VI: ${k} is for the millésime 2026`)
+    }
+    return summary(Solde2572_2025.releveDeSolde(common))
+  }
+  const r = Solde2572.releveDeSolde({
+    ...common,
+    assietteCesIn: m0(input.exceptionalBaseCents, 'exceptionalBaseCents'),
+    tauxCesIn: share(input.exceptionalRatePercent ?? 0, 'exceptionalRatePercent'),
+    creditsEtrangersCesIn: m0(input.exceptionalForeignCreditsCents, 'exceptionalForeignCreditsCents'),
+    versementAnticipeCesIn: m0(input.exceptionalPaidCents, 'exceptionalPaidCents'),
+    assietteCtmIn: m0(input.shippingBaseCents, 'shippingBaseCents'),
+    versementAnticipeCtmIn: m0(input.shippingPaidCents, 'shippingPaidCents'),
+  })
+  return {
+    ...summary(r),
+    lineVA04: euros(r.vA04),
+    lineVA06: euros(r.vA06),
+    lineVIA04: euros(r.viA04),
+    boxA0: euros(r.caseA0),
+    boxA3: euros(r.caseA3),
+    boxA2: euros(r.caseA2),
+    boxA4: euros(r.caseA4),
   }
 }
 
@@ -730,7 +814,7 @@ export interface IsInstalment2571 {
 export function isInstalment2571(input: IsInstalment2571Input): ForMillesime<IsInstalment2571> {
   const sources = sourcesOf('acompte2571', input.millesime)
   if (!sources) return { available: false, millesime: input.millesime }
-  const r = Acompte2571.releveDAcompte({
+  const r = (input.millesime === 2025 ? Acompte2571_2025 : Acompte2571).releveDAcompte({
     beneficeTauxNormalIn: m0(input.normalRateProfitCents, 'normalRateProfitCents'),
     beneficeTauxReduitIn: m0(input.reducedRateProfitCents, 'reducedRateProfitCents'),
     resultatBrevetsIn: m0(input.patentIncomeCents, 'patentIncomeCents'),
@@ -780,16 +864,27 @@ export interface CvaeReference1330 {
   boxA3: number
   /** Turnover above 152 500 €: the declaration is due. */
   declarationRequired: boolean
+  /** Millésime 2025 only: reference turnover of 500 000 € at most, the CVAE is relieved in full (notice 2025, généralités). */
+  automaticFullRelief?: boolean
 }
 
 /** 1330-CVAE-SD: the reference turnover brought to twelve months and the 152 500 € threshold. */
 export function cvaeReference1330(input: CvaeReference1330Input): ForMillesime<CvaeReference1330> {
   const sources = sourcesOf('cvae1330', input.millesime)
   if (!sources) return { available: false, millesime: input.millesime }
-  const r = Cvae1330.chiffreDAffairesDeReference({
-    chiffreDAffairesIn: money(input.turnoverCents, 'turnoverCents'),
-    dureeEnMoisIn: whole(input.months ?? 12, 'months'),
-  })
+  const args = { chiffreDAffairesIn: money(input.turnoverCents, 'turnoverCents'), dureeEnMoisIn: whole(input.months ?? 12, 'months') }
+  if (input.millesime === 2025) {
+    const r = Cvae1330_2025.chiffreDAffairesDeReference(args)
+    return {
+      available: true,
+      millesime: input.millesime,
+      sources,
+      boxA3: euros(r.caseA3),
+      declarationRequired: r.declarationObligatoire,
+      automaticFullRelief: r.degrevementAutomatiqueTotal,
+    }
+  }
+  const r = Cvae1330.chiffreDAffairesDeReference(args)
   return { available: true, millesime: input.millesime, sources, boxA3: euros(r.caseA3), declarationRequired: r.declarationObligatoire }
 }
 
@@ -916,11 +1011,15 @@ export interface CvaeLiquidation1329Def {
   line28: number
 }
 
-/** 1329-DEF (millésime: the year of the CVAE, 2025): 2025 scale, 125 € relief, 63 € franchise, additional tax (13,84 %), complementary contribution (47,4 %), balance. */
+/**
+ * 1329-DEF (millésime: the year of the CVAE, 2024 or 2025): the scale of the year, relief (188 € in 2024, 125 € in 2025),
+ * 63 € franchise, additional tax (9,23 % in 2024, 13,84 % in 2025), complementary contribution (47,4 %, 2025 only: L1 to L4
+ * are 0 in 2024, whose lines 20 to 23 stay blank), balance.
+ */
 export function cvaeLiquidation1329Def(input: CvaeLiquidation1329DefInput): ForMillesime<CvaeLiquidation1329Def> {
   const sources = sourcesOf('cvae1329def', input.millesime)
   if (!sources) return { available: false, millesime: input.millesime }
-  const r = Cvae1329def.liquidation({
+  const r = (input.millesime === 2024 ? Cvae1329def_2024 : Cvae1329def).liquidation({
     chiffreDAffairesA1In: money(input.turnoverCents, 'turnoverCents'),
     periodeDifferenteDeDouzeMoisIn: input.actualTurnoverCents !== undefined,
     chiffreDAffairesReelA2In: m0(input.actualTurnoverCents, 'actualTurnoverCents'),
@@ -1120,7 +1219,7 @@ export function cfeDeclaration1447(input: CfeDeclaration1447Input): ForMillesime
   if (input.form !== 'C' && input.form !== 'M') throw new RangeError(`form must be C or M, got ${String(input.form)}`)
   const sources = sourcesOf(input.form === 'C' ? 'cfe1447c' : 'cfe1447m', input.millesime)
   if (!sources) return { available: false, millesime: input.millesime }
-  const mod = input.form === 'C' ? Cfe1447c : Cfe1447m
+  const mod = input.form === 'C' ? (input.millesime === 2025 ? Cfe1447c_2025 : Cfe1447c) : input.millesime === 2025 ? Cfe1447m_2025 : Cfe1447m
   const r = mod.recettesDeReference({
     recettesIn: money(input.receiptsCents, 'receiptsCents'),
     dureeEnMoisIn: whole(input.months ?? 12, 'months'),
@@ -1140,7 +1239,7 @@ export function cfeDeclaration1447(input: CfeDeclaration1447Input): ForMillesime
 // --- 2502-SD ------------------------------------------------------------------
 
 export interface PayrollTax2502Input {
-  /** The year of the wages (2026). */
+  /** The year of the wages (2025 or 2026). */
   millesime: number
   /** Lines 01 to 05: bases A, A1, A2 (mainland), B and C (overseas). */
   baseACents?: number
@@ -1185,11 +1284,11 @@ export interface PayrollTax2502 {
 
 const PERIODICITY = { Annuelle: 'annual', Trimestrielle: 'quarterly', Mensuelle: 'monthly' } as const
 
-/** 2502-SD: the tax of each base at the printed rates, franchise (1 200 €), décote (2 040 €), allowance (24 256 €), net tax, balance or surplus. */
+/** 2502-SD: the tax of each base at the printed rates, franchise (1 200 €), décote (2 040 €), allowance (24 256 € in 2026, 24 041 € in 2025), net tax, balance or surplus. */
 export function payrollTax2502(input: PayrollTax2502Input): ForMillesime<PayrollTax2502> {
   const sources = sourcesOf('ts2502', input.millesime)
   if (!sources) return { available: false, millesime: input.millesime }
-  const r = Ts2502.liquidation({
+  const r = (input.millesime === 2025 ? Ts2502_2025 : Ts2502).liquidation({
     baseAIn: m0(input.baseACents, 'baseACents'),
     baseA1In: m0(input.baseA1Cents, 'baseA1Cents'),
     baseA2In: m0(input.baseA2Cents, 'baseA2Cents'),

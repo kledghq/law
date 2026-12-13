@@ -1,0 +1,164 @@
+> Module Ca12_2025_cadre_vii
+
+## Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement
+
+_Cerfa n° 11417*26, notice n° 51306#17, impots.gouv.fr, retrieved 2026-12-13: 3517-s-sd_4911.pdf, page 6; 3517-s-sd_4980.pdf, page 9._
+
+**Demande de remboursement, déclaration n° 3517-S-SD CA12 / CA12E (millésime 2025).**
+Le champ DemandeDeRemboursement remplit les cases a à e du cadre VII à partir
+des lignes 29 et 34 du cadre III (en euros entiers) :
+
+- a, le crédit de la ligne 29 quand il est remboursable : au moins 150 €,
+  ou moins de 150 € « uniquement en cas de cession, décès, entrée dans un
+  groupe TVA » ; sinon zéro, et `crédit_non_remboursable` le garde ;
+- b, l'excédent de versement de la ligne 34 ;
+- c, le maximum remboursable (a + b) ;
+- d, le remboursement demandé, jamais plus que c ;
+- e, le crédit reportable (c − d).
+
+Le choix entre remboursement, imputation sur le prochain acompte et report
+ligne 24 de la prochaine déclaration est laissé au déclarant.
+
+**Différences avec le millésime 2026.** Seule la mise en page diffère :
+mêmes cases a à e, même seuil de remboursement (150 €). (La notice 2025 place
+ensuite la notice de l'annexe n° 3310-TIC, qui n'est pas de ce cadre.)
+
+```catala-metadata
+déclaration champ d'application DemandeDeRemboursement:
+  entrée ligne_29 contenu argent
+  entrée ligne_34 contenu argent
+  entrée remboursement_demandé contenu argent
+  # Cession, décès ou entrée dans un groupe TVA.
+  entrée cession_décès_ou_entrée_dans_un_groupe contenu booléen
+  résultat case_a contenu argent
+  résultat case_b contenu argent
+  résultat case_c contenu argent
+  résultat case_d contenu argent
+  résultat case_e contenu argent
+  résultat crédit_non_remboursable contenu argent
+```
+
+### Formulaire
+
+VII – DEMANDE DE REMBOURSEMENT
+
+Crédit remboursable dégagé à la clôture de l’année ou de l’exercice (≥ 150 €, ou, < à 150 € uniquement en cas de cession, | a
+
+décès, entrée dans un groupe TVA) (ligne 29)
+
+Excédent de versement dégagé (ligne 34) | b
+
+Maximum remboursable (a + b) | c
+
+Remboursement demandé | d
+
+Crédit reportable (c – d) | e
+
+Le soussigné (nom, prénom, qualité) :
+
+demande le remboursement de la somme de (en chiffres) | À …………………………………… , Le ……………………………………..
+
+– | à créditer au compte désigné | Cocher | Signature :
+
+selon le
+
+– | à imputer sur une échéance future (joindre l’imprimé n° 3516) | choix
+
+– | 6 –
+
+### Notice
+
+**CADRE VII : DEMANDE DE REMBOURSEMENT**
+
+Si le décompte effectué au cadre III (ligne 35) fait apparaître un solde
+excédentaire, celui-ci est imputable sur l’acompte suivant le dépôt de la
+présente déclaration.
+
+Le solde excédentaire ne peut être reporté ligne 24 de la prochaine
+déclaration CA 12/CA 12 E que si vous ne l’imputez pas sur cet acompte.
+
+Vous avez également la possibilité de demander le remboursement total ou
+partiel des excédents de versement (ligne 34) et du crédit dégagé (ligne 29)
+s’il est supérieur ou égal à 150 euros.
+
+Si vous désirez bénéficier de ce remboursement, remplissez le cadre VII en
+reportant les montants figurant aux lignes 29 et 34 page 3.
+
+```catala
+champ d'application DemandeDeRemboursement:
+  # « Crédit remboursable dégagé à la clôture de l'année ou de l'exercice
+  # (≥ 150 €, ou, < à 150 € uniquement en cas de cession, décès, entrée dans
+  # un groupe TVA) (ligne 29) »
+  définition case_a égal à
+    si ligne_29 >= 150 € ou cession_décès_ou_entrée_dans_un_groupe alors ligne_29
+    sinon 0 €
+  définition crédit_non_remboursable égal à ligne_29 - case_a
+
+  # « Excédent de versement dégagé (ligne 34) »
+  définition case_b égal à ligne_34
+
+  # « Maximum remboursable (a + b) »
+  définition case_c égal à case_a + case_b
+
+  # « Remboursement demandé »
+  définition case_d égal à
+    si (arrondi de remboursement_demandé) > case_c alors case_c
+    sinon (si remboursement_demandé < 0 € alors 0 € sinon arrondi de remboursement_demandé)
+
+  # « Crédit reportable (c – d) »
+  définition case_e égal à case_c - case_d
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestRemboursement:
+  résultat r contenu DemandeDeRemboursement
+
+champ d'application TestRemboursement:
+  définition r égal à résultat de DemandeDeRemboursement avec {
+    -- ligne_29: 30 000 000 €
+    -- ligne_34: 1 500 €
+    -- remboursement_demandé: 20 000 000,50 €
+    -- cession_décès_ou_entrée_dans_un_groupe: faux
+  }
+  assertion r.case_c = 30 001 500 €
+  assertion r.case_d = 20 000 001 €
+  assertion r.case_e = 10 001 499 €
+
+#[test]
+déclaration champ d'application TestSeuilDe150Euros:
+  résultat sous contenu DemandeDeRemboursement
+  résultat au_seuil contenu DemandeDeRemboursement
+  résultat cession contenu DemandeDeRemboursement
+
+champ d'application TestSeuilDe150Euros:
+  # 149 € de crédit : non remboursable, seul l'excédent de versement l'est.
+  définition sous égal à résultat de DemandeDeRemboursement avec {
+    -- ligne_29: 149 €
+    -- ligne_34: 60 €
+    -- remboursement_demandé: 500 €
+    -- cession_décès_ou_entrée_dans_un_groupe: faux
+  }
+  assertion sous.case_a = 0 €
+  assertion sous.case_c = 60 €
+  assertion sous.case_d = 60 €
+  assertion sous.crédit_non_remboursable = 149 €
+  définition au_seuil égal à résultat de DemandeDeRemboursement avec {
+    -- ligne_29: 150 €
+    -- ligne_34: 0 €
+    -- remboursement_demandé: 150 €
+    -- cession_décès_ou_entrée_dans_un_groupe: faux
+  }
+  assertion au_seuil.case_a = 150 €
+  assertion au_seuil.case_e = 0 €
+  définition cession égal à résultat de DemandeDeRemboursement avec {
+    -- ligne_29: 149 €
+    -- ligne_34: 0 €
+    -- remboursement_demandé: 149 €
+    -- cession_décès_ou_entrée_dans_un_groupe: vrai
+  }
+  assertion cession.case_a = 149 €
+  assertion cession.case_d = 149 €
+```

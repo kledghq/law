@@ -7,6 +7,7 @@
 
 import { cents, money, type LawSource } from './common.js'
 import * as Ca3CadreB from '../generated/Ca3_2026_cadre_b.js'
+import * as Ca3CadreB_2025 from '../generated/Ca3_2025_cadre_b.js'
 
 /** No form of that millésime is held. */
 export interface NoForm {
@@ -23,6 +24,16 @@ export interface FormHeld {
 export type ForMillesime<T> = NoForm | (FormHeld & T)
 
 const CA3_SOURCES: Record<number, LawSource[]> = {
+  2025: [
+    {
+      label: 'Formulaire 3310-CA3-SD (cerfa n° 10963*30), cadre B',
+      url: 'https://www.impots.gouv.fr/sites/default/files/formulaires/3310-ca3-sd/2025/3310-ca3-sd_4931.pdf',
+    },
+    {
+      label: 'Notice 3310-NOT-CA3-SD (n° 50449#28)',
+      url: 'https://www.impots.gouv.fr/sites/default/files/formulaires/3310-ca3-sd/2025/3310-ca3-sd_5047.pdf',
+    },
+  ],
   2026: [
     {
       label: 'Formulaire 3310-CA3-SD (cerfa n° 10963*31), cadre B',
@@ -81,12 +92,12 @@ const euros = (m: bigint) => cents(m) / 100
 /**
  * Cadre B of the CA3 (3310-CA3-SD): every amount rounded to the nearest euro,
  * then the totals the form prints next to its lines (16, 23, 25 or TD, 26,
- * 27, X5, 28, 32), for the millésimes held (2026).
+ * 27, X5, 28, 32), for the millésimes held (2025, 2026).
  */
 export function ca3Totals(input: Ca3TotalsInput): ForMillesime<Ca3Totals> {
   const sources = CA3_SOURCES[input.millesime]
   if (!sources) return { available: false, millesime: input.millesime }
-  const r = Ca3CadreB.decompteTva({
+  const r = (input.millesime === 2025 ? Ca3CadreB_2025 : Ca3CadreB).decompteTva({
     tvaBruteIn: input.grossVatCents.map((c, i) => money(c, `grossVatCents[${i}]`)),
     tvaDeductibleIn: input.deductibleVatCents.map((c, i) => money(c, `deductibleVatCents[${i}]`)),
     remboursementDemandeIn: money(input.refundRequestedCents ?? 0, 'refundRequestedCents'),

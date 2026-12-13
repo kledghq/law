@@ -1,0 +1,290 @@
+> Module Ca12_2025_cadre_ii
+
+## Formulaire n° 3517-S-SD 2025, cadre II : TVA déductible
+
+_Cerfa n° 11417*26, notice n° 51306#17, impots.gouv.fr, retrieved 2026-12-13: 3517-s-sd_4911.pdf, page 2; 3517-s-sd_4980.pdf, pages 4 à 5._
+
+**TVA déductible, déclaration n° 3517-S-SD CA12 / CA12E (millésime 2025).**
+Le champ TvaDéductible fait les deux totaux que le cadre II imprime, chaque
+montant étant d'abord arrondi à l'euro le plus proche :
+
+- ligne 22, total des autres biens et services (lignes 20 + 21) ;
+- ligne 26, total de la TVA déductible (lignes 22 + 23 + 24 + 25 + AE).
+
+Le montant de chaque ligne (compte tenu du coefficient de déduction, ligne
+25A) est laissé au déclarant.
+
+**Différences avec le millésime 2026.** Seule la mise en page diffère :
+mêmes lignes, mêmes codes et mêmes totaux (lignes 22 et 26).
+
+```catala-metadata
+déclaration champ d'application TvaDéductible:
+  # Ligne 20 : déductions sur factures.
+  entrée déductions_sur_factures contenu argent
+  # Ligne 21 : déductions forfaitaires.
+  entrée déductions_forfaitaires contenu argent
+  # Ligne 23 : TVA déductible sur immobilisations.
+  entrée tva_sur_immobilisations contenu argent
+  # Ligne 24 : crédit antérieur non imputé et non remboursé.
+  entrée crédit_antérieur contenu argent
+  # Ligne 25 : omissions ou compléments de déductions.
+  entrée compléments_de_déductions contenu argent
+  # Ligne AE : sommes à imputer.
+  entrée sommes_à_imputer contenu argent
+  résultat ligne_20 contenu argent
+  résultat ligne_21 contenu argent
+  résultat ligne_22 contenu argent
+  résultat ligne_23 contenu argent
+  résultat ligne_24 contenu argent
+  résultat ligne_25 contenu argent
+  résultat ligne_ae contenu argent
+  résultat ligne_26 contenu argent
+```
+
+### Formulaire
+
+II – TVA DÉDUCTIBLE
+
+AUTRES BIENS ET SERVICES | Taxe déductible
+
+20 Déductions sur factures (1) | 0702
+
+21 Déductions forfaitaires (1) | 0704
+
+22 | TOTAL (lignes 20 + 21)…………………………………
+
+IMMOBILISATIONS
+
+23 TVA déductible sur immobilisations (1) | 0703
+
+AUTRE TVA À DÉDUIRE
+
+24 Crédit antérieur non imputé et non remboursé | 0058
+
+25 Omissions ou compléments de déductions dont régularisations TVA déductible sur les produits pétroliers | 0059
+
+25A (1) Compte-tenu, le cas échéant, du coefficient de déduction | ……..………… %
+
+AE Sommes à imputer | 0603
+
+26 | TOTAL DE LA TVA DÉDUCTIBLE (lignes 22 + 23 + 24 + 25 + AE)…………………………………
+
+2E Dont TVA déductible sur les produits pétroliers | 0711
+
+Si vous réalisez des opérations intracommunautaires, pensez à l’état récapitulatif des clients (livraisons de biens) ou à la déclaration européenne de services
+
+(prestations de services) à souscrire auprès de la Direction Générale des Douanes et des Droits indirects (cf. notice de la déclaration CA12).
+
+– | 2 –
+
+### Notice
+
+**CADRE II : TVA DÉDUCTIBLE**
+
+Important : Les règles relatives au droit à déduction de la TVA sont prévues
+par les articles 205 à 207 de l’annexe II au code général des impôts). Ces
+dispositions sont commentées au BOFiP Impôts : BOI-TVA-DED-20-10 auquel il
+convient de se reporter. La TVA supportée par les assujettis est déductible à
+proportion d’un coefficient dénommé « coefficient de déduction » qui est égal
+au produit de trois autres coefficients à savoir les coefficients «
+d’assujettissement », de « taxation » et « d’admission ». Le coefficient
+d’assujettissement est égal, pour chaque bien ou service, à la proportion
+d’utilisation de ce bien ou de ce service à des opérations imposables. Le
+coefficient de taxation permet de déterminer la proportion d’utilisation du
+bien ou du service pour des opérations ouvrant droit ou non à déduction. Le
+coefficient d’admission traduit l’existence d’une disposition légale ou
+réglementaire qui exclut de la déduction tout ou partie de la taxe afférente à
+certains biens ou services.
+
+✔
+
+Lignes 20 et 23 :
+
+Indiquez la TVA déductible figurant sur les factures des biens ou services non
+exclus du droit à déduction (sont par exemple exclues du droit à déduction les
+dépenses afférentes à un véhicule de tourisme, certaines dépenses de
+logement…).
+
+Les biens constituant des immobilisations sont les biens acquis ou créés, non
+pour être vendus, mais pour être utilisés d’une manière durable comme
+instruments de travail ou moyens d’exploitation : terrains, constructions,
+matériels.
+
+Seulement si vous êtes redevable de TICPE, c’est-à-dire que vous mettez à la
+consommation des produits pétroliers mentionnés aux articles L.312-2 et
+suivants du CIBS (anciennement tableau B du 1 de l’article 265 du code des
+douanes dans sa rédaction en vigueur au 31 décembre 2021), déclarés à la DGDDI
+dans l’application ISOPE, indiquez également la TVA déductible portant sur les
+acquisitions intra-communautaires de produits pétroliers.
+
+CAS PARTICULIER : les assujettis partiels sont les personnes qui ne réalisent
+pas exclusivement des opérations situées dans le champ d’application de la
+TVA. Ces personnes doivent, pour l’application des droits à déduction,
+comptabiliser dans des comptes distincts les opérations hors du champ
+d’application de la TVA et les opérations situées dans le champ d’application
+de la taxe en application des dispositions du I de l’article 209 de l’annexe
+II au CGI. Il en va de même pour les secteurs d’activité qui ne sont pas
+soumis à des dispositions identiques au regard de la taxe sur la valeur
+ajoutée.
+
+COEFFICIENT D’ASSUJETTISSEMENT : les assujettis partiels (cf. définition
+supra) doivent, dès la réalisation de leurs dépenses, les affecter à leurs
+activités hors du champ d’application de la taxe ou à leurs activités situées
+dans le champ en fonction de leur utilisation. Dans le cas des dépenses de
+biens et de services qu’ils utilisent concurremment pour la réalisation
+d’opérations imposables et d’opérations situées hors du champ d’application de
+la TVA, ces assujettis doivent, pour connaître le montant de la TVA qu’ils
+seront en droit de déduire, déterminer la proportion d’utilisation de ces
+dépenses aux opérations imposables. À titre indicatif, les critères suivants
+peuvent notamment être utilisés : répartition en fonction du temps
+d’utilisation des principaux matériels communs, en fonction des salaires, en
+fonction des surfaces, etc.
+
+Cette proportion d’utilisation devra être mentionnée pour information dans le
+cadre réservé à la correspondance ou sur une note annexée à la déclaration.
+
+POURCENTAGE DE DÉDUCTION OU COEFFICIENT DE TAXATION FORFAITAIRE : en principe,
+l’assujetti doit calculer un coefficient de taxation pour chacun des biens et
+services qu’il acquiert. À cet égard, il est précisé que le coefficient de
+taxation des biens et services utilisés concurremment pour la réalisation
+d’opérations exonérées et ouvrant droit à déduction est calculé
+forfaitairement selon le rapport suivant :
+
+Chiffre d ’ affaires, TVA exclue,afférent aux opérationsouvrant droit
+àdéduction y comprisles subventionsdirectement liéesau prix deces opérations
+Total du chiffre d ’affaires ,TVA exclue , afférentaux opérations situées
+dans≤champ d ’application de laTVA y comprisles subventionsdirectement liéesau
+prix de cesopérations Toutefois, conformément au 2° du 1 du V de l’article 206
+de l’annexe II au CGI, les redevables partiels peuvent, par année civile,
+retenir pour l’ensemble des biens et services acquis un coefficient de
+taxation unique, calculé de manière forfaitaire selon le rapport ci-dessus.
+
+**Précisions :**
+
+Le coefficient de taxation forfaitaire se détermine de manière identique
+quelle que soit la nature du bien ou du service (immobilisation ou autres
+biens et services).
+
+Les subventions non imposables ne sont pas prises en compte dans le calcul du
+coefficient de taxation (sont visées les subventions ne constituant ni une
+contrepartie directe ni un complément de prix d’opérations imposables).
+
+Le coefficient de taxation forfaitaire doit être inscrit dans le cadre
+spécifique prévu à la ligne 25 A de la déclaration CA 12. Pour toutes
+précisions complémentaires, se reporter au BOFiP-Impôts : BOI
+-TVA-DED-20-10-20.
+
+| ✔ | Ligne 21 : |
+|---|---|
+|  | Si vous adoptez une déduction forfaitaire pour les frais généraux, indiquez ligne 21 un montant égal à 0,20 % du CAHT (total des lignes 2 à 10) et ligne |
+|  | 20 la taxe déductible des seuls produits destinés à la revente. |
+| ✔ | Ligne 24 : |
+|  | Indiquez le crédit dont vous disposiez au début de l’exercice et qui n’a pas fait l’objet d’une demande de remboursement (report de la ligne 51 de la |
+|  | précédente CA12/CA12E) ou d’une imputation sur acomptes. Les sommes imputées sur les acomptes sont indiquées ligne AE. |
+| ✔ | Ligne 25 : |
+
+Doit être indiqué ici le complément de la taxe déductible, notamment : –
+
+– la taxe dont la déduction a été omise sur les déclarations déposées depuis
+le 1er janvier de la deuxième année précédant celle du dépôt de la
+déclaration, y compris pour les produits pétroliers; le complément de
+déduction résultant des variations du pourcentage de déduction ;
+
+– les transferts de droits à déduction reçus ; –
+
+– la taxe acquittée à tort au titre d’opérations non imposables ou
+d’opérations facturées à un taux supérieur à celui légalement exigible, y
+compris pour la taxe due sur les produits pétroliers (l’envoi d’une facture
+rectificative est également exigé) ; la taxe acquittée par les entreprises
+soumises au paiement de la TVA d’après les encaissements et correspondant à
+des chèques non provisionnés ;
+
+– la taxe acquittée à l’occasion de ventes ou services définitivement impayés,
+résiliés, annulés ;
+
+La récupération de cette taxe est subordonnée à la justification de la
+rectification préalable de la facture initiale. En ce qui concerne les
+opérations impayées (y compris en cas de liquidation judiciaire), l’entreprise
+doit adresser à son débiteur un duplicata de la facture initiale surchargée de
+la mention « facture demeurée impayée pour la somme de
+................................................ € (prix hors taxe) et pour la
+somme de ................................................ € (TVA
+correspondante) qui ne peut faire l’objet d’une déduction (art. 272 du CGI) ».
+
+L’entreprise est dispensée d’adresser ce duplicata pour chaque facture impayée
+à condition qu’elle délivre à chaque client défaillant un état récapitulatif
+des factures impayées qui mentionne pour chacune d’entre elles :
+
+– le numéro d’ordre, le libellé, la date et la référence du folio
+d’enregistrement de la facture initiale ;
+
+– le montant hors taxe ;
+
+– la mention « facture impayée pour la somme de
+................................................ € (HT) et pour la somme de
+................................................ € (taxe correspondante) qui
+ne peut faire l’objet d’une déduction (art. 272 du CGI) ».
+
+Une copie de l’état récapitulatif doit être conservée à l’appui de la
+comptabilité. Un exemplaire doit être produit au service des impôts lorsque
+celui-ci en fait la demande.
+
+– la taxe acquittée sur des opérations pour lesquelles une réduction de prix a
+été consentie après l’établissement de la facture (l’envoi d’une note d’avoir
+ou l’émission d’une nouvelle facture annulant et remplaçant la précédente est
+également exigé).
+
+Il est à noter que l’envoi de factures rectificatives à un client assujetti
+étranger non établi en France, qui peut obtenir le remboursement de la taxe
+(CGI,
+
+ann. II, art. 242-0M à 242-0Z ter), n’est pas autorisé. Les notes d’avoir,
+éventuellement adressées à ces clients, doivent être nettes de taxes.
+
+| ✔ | Ligne AE : |
+|---|---|
+| mêmes. |  |
+|  | Indiquez le montant du crédit que vous avez imputé sur un ou des acomptes de l’exercice, ainsi que les excédents de déclaration constatés par vous- |
+| ✔ | Ligne 2E : |
+
+Seulement si vous êtes redevable de TICPE, c’est-à-dire que vous mettez à la
+consommation des produits pétroliers mentionnés aux articles L.312-2 et
+suivants du CIBS (anciennement tableau B du 1 de l’article 265 du code des
+douanes dans sa rédaction en vigueur au 31 décembre 2021), déclarés à la DGDDI
+dans l’application ISOPE, indiquez le montant de la TVA déductible relative
+aux produits pétroliers mis à la consommation selon les dispositions prévues
+par l’article 298-3 du CGI.
+
+```catala
+champ d'application TvaDéductible:
+  définition ligne_20 égal à (arrondi de déductions_sur_factures)
+  définition ligne_21 égal à (arrondi de déductions_forfaitaires)
+  # « TOTAL (lignes 20 + 21) »
+  définition ligne_22 égal à ligne_20 + ligne_21
+  définition ligne_23 égal à (arrondi de tva_sur_immobilisations)
+  définition ligne_24 égal à (arrondi de crédit_antérieur)
+  définition ligne_25 égal à (arrondi de compléments_de_déductions)
+  définition ligne_ae égal à (arrondi de sommes_à_imputer)
+  # « TOTAL DE LA TVA DÉDUCTIBLE (lignes 22 + 23 + 24 + 25 + AE) »
+  définition ligne_26 égal à ligne_22 + ligne_23 + ligne_24 + ligne_25 + ligne_ae
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestTvaDéductible:
+  résultat r contenu TvaDéductible
+
+champ d'application TestTvaDéductible:
+  définition r égal à résultat de TvaDéductible avec {
+    -- déductions_sur_factures: 6 000,49 €
+    -- déductions_forfaitaires: 10,50 €
+    -- tva_sur_immobilisations: 25 000 000,50 €
+    -- crédit_antérieur: 300 €
+    -- compléments_de_déductions: 0,50 €
+    -- sommes_à_imputer: 0 €
+  }
+  assertion r.ligne_22 = 6 011 €
+  assertion r.ligne_26 = 25 006 313 €
+```

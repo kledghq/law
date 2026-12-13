@@ -1,0 +1,616 @@
+> Module Ca12_2025_cadre_v
+
+## Formulaire n° 3517-S-SD 2025, cadre V : Consommateurs d'énergie : régularisation d'accise sur les énergies
+
+_Cerfa n° 11417*26, notice n° 51306#17, impots.gouv.fr, retrieved 2026-12-13: 3517-s-sd_4911.pdf, page 6; 3517-s-sd_4980.pdf, pages 8 à 9._
+
+**Régularisation d'accise sur les énergies, déclaration n° 3517-S-SD CA12 /
+CA12E (millésime 2025).** Le cadre V a trois colonnes de crédit (crédit
+constaté (a), crédit imputé sur la TVA (b), reliquat à rembourser (a − b))
+et une colonne de taxe due, pour l'accise sur l'électricité, sur les gaz
+naturels, sur les charbons, sur les autres produits énergétiques, sur le
+gazole non routier agricole, et pour la majoration de l'accise sur
+l'électricité, les gaz naturels et les charbons (CIBS, art. L312-37-1, à
+compter du 1er août 2025). Montants en euros entiers (Ca12_2025_arrondis).
+
+- Le champ RégularisationAccise prend le crédit constaté et le crédit imputé
+  de chaque ligne, et la taxe due ; il donne les lignes X1 à XA et M1 à M3
+  (crédit imputé), Y1 à YA et M4 à M6 (a − b), Z1 à ZB et M7 à M9, les
+  totaux X4, Y4 et Z4 (à reporter lignes X5, Y5 et Z5), le total de la
+  colonne (a), et dit si l'imputation est conforme : chaque crédit imputé
+  entre zéro et le crédit constaté, et leur total égal au crédit constaté
+  « dans la limite du montant inscrit ligne 33 » (les crédits « doivent
+  obligatoirement être imputés »).
+- « Il n'y a pas de priorité d'imputation » : le champ
+  ImputationDansLOrdreDuFormulaire donne une imputation conforme, ligne
+  après ligne dans l'ordre du formulaire (X1, M1, X2, M2, X3, M3, XA), pour
+  le déclarant qui n'en choisit pas d'autre.
+
+Les montants des colonnes (a) et des lignes Z1 à M9, qui viennent de
+l'annexe n° 3310-TIC-SD, et celui de la ligne ZB sont des entrées.
+
+**Différences avec le millésime 2026.** Mêmes lignes, mêmes codes et même
+notice ; seul l'ordre des lignes du formulaire diffère : en 2025, chaque
+majoration (M1 à M9) suit la ligne de l'accise qu'elle majore, et les
+totaux s'écrivent X1+X2+X3+M1+M2+M3+XA, Y1+Y2+Y3+M4+M5+M6+YA et
+Z1+Z2+Z3+M7+M8+M9+ZB. Les totaux sont les mêmes ; l'imputation par défaut
+(ImputationDansLOrdreDuFormulaire) suit cet ordre, X1, M1, X2, M2, X3, M3,
+XA, au lieu de X1, X2, X3, XA, M1, M2, M3.
+
+```catala-metadata
+déclaration champ d'application RégularisationAccise:
+  # Ligne 33 (cadre III), en euros entiers.
+  entrée ligne_33 contenu argent
+  # Colonne (a), crédit constaté.
+  entrée constaté_électricité contenu argent
+  entrée constaté_gaz_naturels contenu argent
+  entrée constaté_charbons contenu argent
+  entrée constaté_autres_produits contenu argent
+  entrée constaté_majoration_électricité contenu argent
+  entrée constaté_majoration_gaz_naturels contenu argent
+  entrée constaté_majoration_charbons contenu argent
+  # Colonne (b), crédit imputé sur la TVA, au choix du déclarant.
+  entrée imputé_électricité contenu argent
+  entrée imputé_gaz_naturels contenu argent
+  entrée imputé_charbons contenu argent
+  entrée imputé_autres_produits contenu argent
+  entrée imputé_majoration_électricité contenu argent
+  entrée imputé_majoration_gaz_naturels contenu argent
+  entrée imputé_majoration_charbons contenu argent
+  # Colonne « Taxe due ».
+  entrée taxe_due_électricité contenu argent
+  entrée taxe_due_gaz_naturels contenu argent
+  entrée taxe_due_charbons contenu argent
+  entrée taxe_due_gazole_non_routier contenu argent
+  entrée taxe_due_majoration_électricité contenu argent
+  entrée taxe_due_majoration_gaz_naturels contenu argent
+  entrée taxe_due_majoration_charbons contenu argent
+  résultat total_constaté contenu argent
+  résultat ligne_x1 contenu argent
+  résultat ligne_x2 contenu argent
+  résultat ligne_x3 contenu argent
+  résultat ligne_xa contenu argent
+  résultat ligne_m1 contenu argent
+  résultat ligne_m2 contenu argent
+  résultat ligne_m3 contenu argent
+  résultat ligne_x4 contenu argent
+  résultat ligne_y1 contenu argent
+  résultat ligne_y2 contenu argent
+  résultat ligne_y3 contenu argent
+  résultat ligne_ya contenu argent
+  résultat ligne_m4 contenu argent
+  résultat ligne_m5 contenu argent
+  résultat ligne_m6 contenu argent
+  résultat ligne_y4 contenu argent
+  résultat ligne_z1 contenu argent
+  résultat ligne_z2 contenu argent
+  résultat ligne_z3 contenu argent
+  résultat ligne_zb contenu argent
+  résultat ligne_m7 contenu argent
+  résultat ligne_m8 contenu argent
+  résultat ligne_m9 contenu argent
+  résultat ligne_z4 contenu argent
+  résultat imputation_conforme contenu booléen
+  interne limite contenu argent
+
+déclaration champ d'application ImputationDansLOrdreDuFormulaire:
+  entrée ligne_33 contenu argent
+  entrée constaté_électricité contenu argent
+  entrée constaté_gaz_naturels contenu argent
+  entrée constaté_charbons contenu argent
+  entrée constaté_autres_produits contenu argent
+  entrée constaté_majoration_électricité contenu argent
+  entrée constaté_majoration_gaz_naturels contenu argent
+  entrée constaté_majoration_charbons contenu argent
+  résultat imputé_électricité contenu argent
+  résultat imputé_gaz_naturels contenu argent
+  résultat imputé_charbons contenu argent
+  résultat imputé_autres_produits contenu argent
+  résultat imputé_majoration_électricité contenu argent
+  résultat imputé_majoration_gaz_naturels contenu argent
+  résultat imputé_majoration_charbons contenu argent
+  interne limite contenu argent
+
+# Arrondi à l'euro le plus proche, la règle de la notice (« Les arrondis
+# fiscaux », module Ca12_2025_arrondis, qui fait de même) ; Catala n'appelle
+# pas un champ d'application hors d'un champ d'application.
+déclaration arrondi_fiscal contenu argent
+  dépend de montant contenu argent
+  égal à arrondi de montant
+
+# Ce qui reste à imputer après un crédit : au plus le crédit, au plus ce qui
+# reste.
+déclaration imputation contenu argent
+  dépend de crédit contenu argent, reste contenu argent
+  égal à
+    soit c égal à (si (arrondi_fiscal de crédit) < 0 € alors 0 € sinon arrondi_fiscal de crédit) dans
+    si c > reste alors reste sinon c
+```
+
+### Formulaire
+
+V – CONSOMMATEURS D’ÉNERGIE : RÉGULARISATION D’ACCISE SUR LES ÉNERGIES
+
+Crédit d’accise sur les énergies | Versement d’accise sur les énergies
+
+Crédit imputé sur la TVA
+
+Crédit constaté | Reliquat de crédit à rembourser
+
+(dans la limite de la ligne 33) | (a-b) | Taxe due
+
+(a)
+
+(b)
+
+Montant | Montant | Montant | Montant
+
+Accise sur
+
+l’électricité | X1 8100 | Y1 8110 | Z1 8120
+
+Majoration de
+
+l’accise sur | M1 8200 | M4 8210 | M7 8220
+
+l’électricité
+
+Accise sur les
+
+gaz naturels | X2 8101 | Y2 8111 | Z2 8121
+
+Majoration de
+
+l’accise sur les | M2 8201 | M5 8211 | M8 8221
+
+gaz naturels
+
+Accise sur les
+
+charbons | X3 8102 | Y3 8112 | Z3 8122
+
+Majoration de
+
+l’accise sur les | M3 8202 | M6 8212 | M9 8222
+
+charbons
+
+Accise sur les
+
+autres produits | XA 8105 | YA 8115
+
+énergétiques
+
+Accise sur le
+
+gazole non | ZB 8125
+
+routier agricole
+
+X4 | Y4 | Z4
+
+(X1+X2+X3+M1+ | (Y1+Y2+Y3+M4+ | (Z1+Z2+Z3+M7+
+
+TOTAL………………… | M2+M3+XA) | M5+M6+YA) | M8+M9+ZB)
+
+à reporter ligne | à reporter ligne | à reporter ligne
+
+X5 | Y5 | Z5
+
+### Notice
+
+**CADRE V : CONSOMMATEURS D’ÉNERGIE : RÉGULARISATION D’ACCISE SUR LES ÉNERGIES**
+
+**ENCADRÉ « Crédit d’accise sur les énergies**
+
+**»**
+
+À compter du 1er août 2025, les tarifs pleins d’accise sur l’électricité, les
+gaz naturels et les charbons comprennent une majoration prévue à l’article L.
+
+312-37-1 du CIBS. Cette majoration fait l’objet d’un suivi dédié car le
+montant collecté est utilisé pour permettre la production et la fourniture
+d’électricité dans les zones non interconnectées au réseau métropolitain
+continental (ZNI).
+
+**1) Colonne (a) « Crédit constaté**
+
+**»**
+
+**:**
+
+Le montant total des crédits d’accise sur l’électricité (ex-TICFE), d’accise
+sur les gaz naturels (ex-TICGN), d’accise sur les charbons (ex-TICC) et/ou
+d’accise sur les autres produits énergétiques (ex-TICPE) est complété
+automatiquement à partir des données renseignées sur l’annexe 3310-TIC-SD.
+
+**2) Colonne (b) « Crédit imputé sur la TVA (dans la limite de la ligne 33)**
+
+**»**
+
+**:**
+
+Les crédits d’accise sur les énergies constatés colonne (a) doivent
+obligatoirement être imputés sur la TVA due, dans la limite du montant inscrit
+ligne
+
+33. Les reliquats éventuels de crédits d’accise sur les énergies qui n’ont pas
+pu être imputés font l’objet d’une demande de remboursement.
+
+✔
+
+**Lignes X1, X2, X3, M1, M2, M3 et XA :**
+
+Indiquez sur les lignes X1, X2, X3, M1, M2, M3 et XA le montant de crédit
+constaté [colonne (a)] à imputer sur le montant de TVA due.
+
+La ligne X1 correspond au montant d’accise sur l’électricité constaté colonne
+(a), imputé sur le montant de TVA due.
+
+La ligne X2 correspond au montant d’accise sur les gaz naturels constaté
+colonne (a), imputé sur le montant de TVA due.
+
+La ligne X3 correspond au montant d’accise sur les charbons constaté colonne
+(a), imputé sur le montant de TVA due.
+
+La ligne M1 correspond au montant de la majoration d‘accise sur l’électricité,
+constaté colonne (a), imputé sur le montant de TVA due.
+
+La ligne M2 correspond au montant de la majoration d‘accise sur les gaz
+naturels, constaté colonne (a), imputé sur le montant de TVA due.
+
+La ligne M3 correspond au montant de la majoration d‘accise sur les charbons,
+constaté colonne (a), imputé sur le montant de TVA due.
+
+La ligne XA correspond au montant d’accise sur les autres produits
+énergétiques constaté colonne (a), imputé sur le montant de TVA due.
+
+Il n’y a pas de priorité d’imputation, vous êtes libre d’imputer les crédits
+d’accise sur les énergies dans l’ordre que vous souhaitez.
+
+✔
+
+**Lignes X4 et X5 :**
+
+La ligne X4 correspond au montant total d’accise sur les énergies (somme des
+lignes X1, X2, X3, M1, M2, M3 et XA) imputé sur le total de TVA due pour
+obtenir la TVA nette due ligne 54. Ce montant est à reporter ligne X5.
+
+**3) Colonne « Reliquat de crédit à rembourser**
+
+**»**
+
+**:**
+
+Cette colonne est à compléter lorsque le montant de crédit d’accise sur les
+énergies est supérieur au montant de TVA due constaté ligne 33.
+
+Elle correspond au calcul « a-b » : crédit d’accise sur les énergies constaté
+– crédit d’accise sur les énergies imputé sur la TVA.
+
+✔
+
+**Lignes Y1, Y2, Y3, M4, M5, M6 et YA :**
+
+La ligne Y1 correspond au reliquat de crédit à rembourser d’accise sur
+l’électricité.
+
+La ligne Y2 correspond au reliquat de crédit à rembourser d’accise sur les gaz
+naturels.
+
+La ligne Y3 correspond au reliquat de crédit à rembourser d’accise sur les
+charbons.
+
+La ligne M4 correspond au reliquat de crédit à rembourser de majoration
+d‘accise sur l’électricité.
+
+La ligne M5 correspond au reliquat de crédit à rembourser de majoration
+d’accise sur les gaz naturels.
+
+La ligne M6 correspond au reliquat de crédit à rembourser de majoration
+d’accise sur les charbons.
+
+La ligne YA correspond au reliquat de crédit à rembourser d’accise sur les
+autres produits énergétiques. ✔
+
+**Lignes Y4 et Y5 :**
+
+La ligne Y4 correspond au total d’accise sur les énergies (somme des lignes
+Y1, Y2, Y3, M4, M5, M6 et YA) restant à rembourser après imputation sur la TVA
+due. Ce montant est à reporter ligne Y5. Le report en ligne Y5 du reliquat de
+crédit d’accise sur les énergies à rembourser vaut demande de remboursement.
+
+**ENCADRÉ « Versement d’accise sur les énergies**
+
+**»**
+
+✔
+
+**Lignes Z1, Z2, Z3, M7, M8 et M9 :**
+
+Les lignes Z1, Z2, Z3, M7, M8 et M9 sont automatiquement complétées, à partir
+des données renseignées sur l’annexe 3310-TIC-SD, des montants des versements
+complémentaires d’accise sur l’électricité (ligne Z1), d’accise sur les gaz
+naturels (ligne Z2), d’accise sur les charbons (ligne Z3), de la majoration
+d‘accise sur l’électricité (M7), de la majoration d’accise sur les gaz
+naturels (M8), et / ou de la majoration d’accise sur les charbons (M9) à
+effectuer.
+
+**✔ Ligne ZB :**
+
+Cette ligne est à compléter du montant d'accise sur les acquisitions de gazole
+non routier à régulariser lorsque vous avez bénéficié à tort du tarif réduit à
+la pompe, pour les quantités de gazole qui n’ont pas été consommées pour les
+besoins de travaux agricoles ou forestiers.
+
+✔
+
+**Lignes Z4 et Z5 :**
+
+La ligne Z4 correspond au total des lignes Z1, Z2, Z3, M7, M8, M9 et ZB. Le
+montant est à reporter ligne Z5 et à payer en sus de la TVA due.
+
+```catala
+champ d'application RégularisationAccise:
+  # Colonne (a) : « Le montant total des crédits d'accise [...] est complété
+  # automatiquement à partir des données renseignées sur l'annexe
+  # 3310-TIC-SD. »
+  définition total_constaté égal à
+    (arrondi_fiscal de constaté_électricité) + (arrondi_fiscal de constaté_gaz_naturels)
+    + (arrondi_fiscal de constaté_charbons) + (arrondi_fiscal de constaté_autres_produits)
+    + (arrondi_fiscal de constaté_majoration_électricité)
+    + (arrondi_fiscal de constaté_majoration_gaz_naturels)
+    + (arrondi_fiscal de constaté_majoration_charbons)
+
+  # Colonne (b) : « Indiquez sur les lignes X1, X2, X3, M1, M2, M3 et XA le
+  # montant de crédit constaté [colonne (a)] à imputer sur le montant de TVA
+  # due. »
+  définition ligne_x1 égal à (arrondi_fiscal de imputé_électricité)
+  définition ligne_x2 égal à (arrondi_fiscal de imputé_gaz_naturels)
+  définition ligne_x3 égal à (arrondi_fiscal de imputé_charbons)
+  définition ligne_xa égal à (arrondi_fiscal de imputé_autres_produits)
+  définition ligne_m1 égal à (arrondi_fiscal de imputé_majoration_électricité)
+  définition ligne_m2 égal à (arrondi_fiscal de imputé_majoration_gaz_naturels)
+  définition ligne_m3 égal à (arrondi_fiscal de imputé_majoration_charbons)
+  # « X4 (X1+X2+X3+M1+ M2+M3+XA) à reporter ligne X5 »
+  définition ligne_x4 égal à
+    ligne_x1 + ligne_x2 + ligne_x3 + ligne_xa + ligne_m1 + ligne_m2 + ligne_m3
+
+  # « Elle correspond au calcul « a-b » : crédit d'accise sur les énergies
+  # constaté – crédit d'accise sur les énergies imputé sur la TVA. »
+  définition ligne_y1 égal à (arrondi_fiscal de constaté_électricité) - ligne_x1
+  définition ligne_y2 égal à (arrondi_fiscal de constaté_gaz_naturels) - ligne_x2
+  définition ligne_y3 égal à (arrondi_fiscal de constaté_charbons) - ligne_x3
+  définition ligne_ya égal à (arrondi_fiscal de constaté_autres_produits) - ligne_xa
+  définition ligne_m4 égal à (arrondi_fiscal de constaté_majoration_électricité) - ligne_m1
+  définition ligne_m5 égal à (arrondi_fiscal de constaté_majoration_gaz_naturels) - ligne_m2
+  définition ligne_m6 égal à (arrondi_fiscal de constaté_majoration_charbons) - ligne_m3
+  # « Y4 (Y1+Y2+Y3+M4+ M5+M6+YA) à reporter ligne Y5 »
+  définition ligne_y4 égal à
+    ligne_y1 + ligne_y2 + ligne_y3 + ligne_ya + ligne_m4 + ligne_m5 + ligne_m6
+
+  définition ligne_z1 égal à (arrondi_fiscal de taxe_due_électricité)
+  définition ligne_z2 égal à (arrondi_fiscal de taxe_due_gaz_naturels)
+  définition ligne_z3 égal à (arrondi_fiscal de taxe_due_charbons)
+  définition ligne_zb égal à (arrondi_fiscal de taxe_due_gazole_non_routier)
+  définition ligne_m7 égal à (arrondi_fiscal de taxe_due_majoration_électricité)
+  définition ligne_m8 égal à (arrondi_fiscal de taxe_due_majoration_gaz_naturels)
+  définition ligne_m9 égal à (arrondi_fiscal de taxe_due_majoration_charbons)
+  # « La ligne Z4 correspond au total des lignes Z1, Z2, Z3, M7, M8, M9 et
+  # ZB. »
+  définition ligne_z4 égal à
+    ligne_z1 + ligne_z2 + ligne_z3 + ligne_zb + ligne_m7 + ligne_m8 + ligne_m9
+
+  # « Les crédits d'accise sur les énergies constatés colonne (a) doivent
+  # obligatoirement être imputés sur la TVA due, dans la limite du montant
+  # inscrit ligne 33. »
+  définition limite égal à
+    si ligne_33 < 0 € alors 0 €
+    sinon (si total_constaté > ligne_33 alors ligne_33 sinon total_constaté)
+  définition imputation_conforme égal à
+    ligne_x1 >= 0 € et ligne_x2 >= 0 € et ligne_x3 >= 0 € et ligne_xa >= 0 €
+    et ligne_m1 >= 0 € et ligne_m2 >= 0 € et ligne_m3 >= 0 €
+    et ligne_y1 >= 0 € et ligne_y2 >= 0 € et ligne_y3 >= 0 € et ligne_ya >= 0 €
+    et ligne_m4 >= 0 € et ligne_m5 >= 0 € et ligne_m6 >= 0 €
+    et ligne_x4 = limite
+
+champ d'application ImputationDansLOrdreDuFormulaire:
+  # « Il n'y a pas de priorité d'imputation, vous êtes libre d'imputer les
+  # crédits d'accise sur les énergies dans l'ordre que vous souhaitez. » :
+  # ici, l'ordre des lignes du formulaire de 2025, chaque majoration sous
+  # l'accise qu'elle majore (X1, M1, X2, M2, X3, M3, XA).
+  définition limite égal à
+    si ligne_33 < 0 € alors 0 € sinon (arrondi_fiscal de ligne_33)
+  définition imputé_électricité égal à imputation de constaté_électricité, limite
+  définition imputé_majoration_électricité égal à
+    imputation de constaté_majoration_électricité,
+      (limite - imputé_électricité)
+  définition imputé_gaz_naturels égal à
+    imputation de constaté_gaz_naturels,
+      (limite - imputé_électricité - imputé_majoration_électricité)
+  définition imputé_majoration_gaz_naturels égal à
+    imputation de constaté_majoration_gaz_naturels,
+      (limite - imputé_électricité - imputé_majoration_électricité - imputé_gaz_naturels)
+  définition imputé_charbons égal à
+    imputation de constaté_charbons,
+      (limite - imputé_électricité - imputé_majoration_électricité - imputé_gaz_naturels - imputé_majoration_gaz_naturels)
+  définition imputé_majoration_charbons égal à
+    imputation de constaté_majoration_charbons,
+      (limite - imputé_électricité - imputé_majoration_électricité - imputé_gaz_naturels - imputé_majoration_gaz_naturels - imputé_charbons)
+  définition imputé_autres_produits égal à
+    imputation de constaté_autres_produits,
+      (limite - imputé_électricité - imputé_majoration_électricité - imputé_gaz_naturels - imputé_majoration_gaz_naturels - imputé_charbons - imputé_majoration_charbons)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestImputationPartielle:
+  résultat ordre contenu ImputationDansLOrdreDuFormulaire
+  résultat r contenu RégularisationAccise
+
+champ d'application TestImputationPartielle:
+  # 1 000 € de TVA due ligne 33 ; 1 450 € de crédits constatés : 1 000 €
+  # imputés (X4), 450 € à rembourser (Y4). Différence avec 2026 : dans
+  # l'ordre du formulaire de 2025, M1 passe avant X2 et XA vient en dernier
+  # (2026 : X2 300 €, XA 100 €, M1 0 €).
+  définition ordre égal à résultat de ImputationDansLOrdreDuFormulaire avec {
+    -- ligne_33: 1 000 €
+    -- constaté_électricité: 600 €
+    -- constaté_gaz_naturels: 300 €
+    -- constaté_charbons: 0 €
+    -- constaté_autres_produits: 250 €
+    -- constaté_majoration_électricité: 200,40 €
+    -- constaté_majoration_gaz_naturels: 99,60 €
+    -- constaté_majoration_charbons: 0 €
+  }
+  assertion ordre.imputé_électricité = 600 €
+  assertion ordre.imputé_majoration_électricité = 200 €
+  assertion ordre.imputé_gaz_naturels = 200 €
+  assertion ordre.imputé_majoration_gaz_naturels = 0 €
+  assertion ordre.imputé_autres_produits = 0 €
+  définition r égal à résultat de RégularisationAccise avec {
+    -- ligne_33: 1 000 €
+    -- constaté_électricité: 600 €
+    -- constaté_gaz_naturels: 300 €
+    -- constaté_charbons: 0 €
+    -- constaté_autres_produits: 250 €
+    -- constaté_majoration_électricité: 200,40 €
+    -- constaté_majoration_gaz_naturels: 99,60 €
+    -- constaté_majoration_charbons: 0 €
+    -- imputé_électricité: ordre.imputé_électricité
+    -- imputé_gaz_naturels: ordre.imputé_gaz_naturels
+    -- imputé_charbons: ordre.imputé_charbons
+    -- imputé_autres_produits: ordre.imputé_autres_produits
+    -- imputé_majoration_électricité: ordre.imputé_majoration_électricité
+    -- imputé_majoration_gaz_naturels: ordre.imputé_majoration_gaz_naturels
+    -- imputé_majoration_charbons: ordre.imputé_majoration_charbons
+    -- taxe_due_électricité: 10 €
+    -- taxe_due_gaz_naturels: 20 €
+    -- taxe_due_charbons: 0 €
+    -- taxe_due_gazole_non_routier: 30,50 €
+    -- taxe_due_majoration_électricité: 1 €
+    -- taxe_due_majoration_gaz_naturels: 0 €
+    -- taxe_due_majoration_charbons: 0 €
+  }
+  assertion r.total_constaté = 1 450 €
+  assertion r.ligne_x4 = 1 000 €
+  assertion r.ligne_y2 = 100 €
+  assertion r.ligne_ya = 250 €
+  assertion r.ligne_m4 = 0 €
+  assertion r.ligne_m5 = 100 €
+  assertion r.ligne_y4 = 450 €
+  assertion r.ligne_z4 = 62 €
+  assertion r.imputation_conforme
+
+#[test]
+déclaration champ d'application TestImputationNonConforme:
+  résultat sous_imputé contenu RégularisationAccise
+  résultat au_delà_du_constaté contenu RégularisationAccise
+
+champ d'application TestImputationNonConforme:
+  # 500 € de crédit et 1 000 € de TVA due : n'imputer que 400 € ne suit pas
+  # « doivent obligatoirement être imputés ».
+  définition sous_imputé égal à résultat de RégularisationAccise avec {
+    -- ligne_33: 1 000 €
+    -- constaté_électricité: 500 €
+    -- constaté_gaz_naturels: 0 €
+    -- constaté_charbons: 0 €
+    -- constaté_autres_produits: 0 €
+    -- constaté_majoration_électricité: 0 €
+    -- constaté_majoration_gaz_naturels: 0 €
+    -- constaté_majoration_charbons: 0 €
+    -- imputé_électricité: 400 €
+    -- imputé_gaz_naturels: 0 €
+    -- imputé_charbons: 0 €
+    -- imputé_autres_produits: 0 €
+    -- imputé_majoration_électricité: 0 €
+    -- imputé_majoration_gaz_naturels: 0 €
+    -- imputé_majoration_charbons: 0 €
+    -- taxe_due_électricité: 0 €
+    -- taxe_due_gaz_naturels: 0 €
+    -- taxe_due_charbons: 0 €
+    -- taxe_due_gazole_non_routier: 0 €
+    -- taxe_due_majoration_électricité: 0 €
+    -- taxe_due_majoration_gaz_naturels: 0 €
+    -- taxe_due_majoration_charbons: 0 €
+  }
+  assertion non sous_imputé.imputation_conforme
+  # Imputer sur une ligne plus que son crédit constaté.
+  définition au_delà_du_constaté égal à résultat de RégularisationAccise avec {
+    -- ligne_33: 1 000 €
+    -- constaté_électricité: 500 €
+    -- constaté_gaz_naturels: 100 €
+    -- constaté_charbons: 0 €
+    -- constaté_autres_produits: 0 €
+    -- constaté_majoration_électricité: 0 €
+    -- constaté_majoration_gaz_naturels: 0 €
+    -- constaté_majoration_charbons: 0 €
+    -- imputé_électricité: 600 €
+    -- imputé_gaz_naturels: 0 €
+    -- imputé_charbons: 0 €
+    -- imputé_autres_produits: 0 €
+    -- imputé_majoration_électricité: 0 €
+    -- imputé_majoration_gaz_naturels: 0 €
+    -- imputé_majoration_charbons: 0 €
+    -- taxe_due_électricité: 0 €
+    -- taxe_due_gaz_naturels: 0 €
+    -- taxe_due_charbons: 0 €
+    -- taxe_due_gazole_non_routier: 0 €
+    -- taxe_due_majoration_électricité: 0 €
+    -- taxe_due_majoration_gaz_naturels: 0 €
+    -- taxe_due_majoration_charbons: 0 €
+  }
+  assertion au_delà_du_constaté.ligne_x4 = 600 €
+  assertion au_delà_du_constaté.ligne_y1 = -100 €
+  assertion non au_delà_du_constaté.imputation_conforme
+
+#[test]
+déclaration champ d'application TestSansTvaDueEtGrandsMontants:
+  résultat ordre contenu ImputationDansLOrdreDuFormulaire
+  résultat r contenu RégularisationAccise
+
+champ d'application TestSansTvaDueEtGrandsMontants:
+  # Pas de TVA due (ligne 33 à 0) : tout le crédit est à rembourser ;
+  # montants au-delà de 2^31 centimes.
+  définition ordre égal à résultat de ImputationDansLOrdreDuFormulaire avec {
+    -- ligne_33: 0 €
+    -- constaté_électricité: 30 000 000 €
+    -- constaté_gaz_naturels: 0 €
+    -- constaté_charbons: 0 €
+    -- constaté_autres_produits: 0 €
+    -- constaté_majoration_électricité: 0 €
+    -- constaté_majoration_gaz_naturels: 0 €
+    -- constaté_majoration_charbons: 0 €
+  }
+  assertion ordre.imputé_électricité = 0 €
+  définition r égal à résultat de RégularisationAccise avec {
+    -- ligne_33: 0 €
+    -- constaté_électricité: 30 000 000 €
+    -- constaté_gaz_naturels: 0 €
+    -- constaté_charbons: 0 €
+    -- constaté_autres_produits: 0 €
+    -- constaté_majoration_électricité: 0 €
+    -- constaté_majoration_gaz_naturels: 0 €
+    -- constaté_majoration_charbons: 0 €
+    -- imputé_électricité: 0 €
+    -- imputé_gaz_naturels: 0 €
+    -- imputé_charbons: 0 €
+    -- imputé_autres_produits: 0 €
+    -- imputé_majoration_électricité: 0 €
+    -- imputé_majoration_gaz_naturels: 0 €
+    -- imputé_majoration_charbons: 0 €
+    -- taxe_due_électricité: 25 000 000 €
+    -- taxe_due_gaz_naturels: 0 €
+    -- taxe_due_charbons: 0 €
+    -- taxe_due_gazole_non_routier: 0 €
+    -- taxe_due_majoration_électricité: 0 €
+    -- taxe_due_majoration_gaz_naturels: 0 €
+    -- taxe_due_majoration_charbons: 0 €
+  }
+  assertion r.ligne_x4 = 0 €
+  assertion r.ligne_y4 = 30 000 000 €
+  assertion r.ligne_z4 = 25 000 000 €
+  assertion r.imputation_conforme
+```

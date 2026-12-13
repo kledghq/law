@@ -62,7 +62,7 @@ function held<T>(r: ForMillesime<T>): FormHeld & T {
 
 describe('millésimes and inputs', () => {
   it('holds the 2026 forms only, with their sources', () => {
-    expect(form2033BTaxResult({ millesime: 2025, accountingResultCents: 0 })).toEqual({ available: false, millesime: 2025 })
+    expect(form2033BTaxResult({ millesime: 2024, accountingResultCents: 0 })).toEqual({ available: false, millesime: 2024 })
     expect(form2058ATaxResult({ millesime: 2027, accountingResultCents: 0 })).toEqual({ available: false, millesime: 2027 })
     expect(held(form2033BTaxResult({ millesime: m, accountingResultCents: 0 })).sources.map((s) => s.url)).toEqual([
       'https://www.impots.gouv.fr/sites/default/files/formulaires/2033-sd/2026/2033-sd_5394.pdf',
@@ -275,7 +275,7 @@ describe('2054-SD to 2057-SD', () => {
     // A closing value or a total is computed, never taken.
     expect(() => form2054FixedAssets({ millesime: m, boxes: { MQ: 100 } as never })).toThrow(/takes no box MQ/)
     expect(() => form2054FixedAssets({ millesime: m, boxes: { L9: 100 } as never })).toThrow(/takes no box L9/)
-    expect(form2054FixedAssets({ millesime: 2025, boxes: {} })).toEqual({ available: false, millesime: 2025 })
+    expect(form2054FixedAssets({ millesime: 2024, boxes: {} })).toEqual({ available: false, millesime: 2024 })
   })
 
   it('follows the revaluation gaps and the special provision of the 2054 bis', () => {

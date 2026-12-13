@@ -1,0 +1,406 @@
+> Module Ca12_2025_cadre_i
+
+## Formulaire n° 3517-S-SD 2025, cadre I : TVA brute
+
+_Cerfa n° 11417*26, notice n° 51306#17, impots.gouv.fr, retrieved 2026-12-13: 3517-s-sd_4911.pdf, page 2; 3517-s-sd_4980.pdf, pages 3 à 4._
+
+**TVA brute, déclaration n° 3517-S-SD CA12 / CA12E (millésime 2025).**
+Le champ TvaBrute fait les deux totaux que le cadre I imprime, à partir des
+montants que le déclarant reporte, avant arrondi :
+
+- chaque montant est arrondi à l'euro le plus proche (notice, « Les arrondis
+  fiscaux »), et les totaux additionnent les montants arrondis ;
+- ligne 16, total de la taxe due (lignes 5A à 13) ;
+- ligne 19, total de la TVA brute due (lignes 16 + 17 + 18 + AD).
+
+La taxe de chaque ligne de taux et le classement des opérations sont laissés
+au déclarant ; `montant_négatif` signale une ligne négative, sans rien
+corriger.
+
+**Différences avec le millésime 2026.** Seule la mise en page diffère :
+mêmes lignes, mêmes codes, mêmes taux et mêmes totaux (lignes 16 et 19).
+
+```catala-metadata
+déclaration champ d'application TvaBrute:
+  # Taxe due de chaque ligne 5A à 13, dans l'ordre du formulaire, avant arrondi.
+  entrée taxes_lignes_5a_à_13 contenu liste de argent
+  # Ligne 17 : remboursements provisionnels obtenus en cours d'année ou d'exercice.
+  entrée remboursements_provisionnels contenu argent
+  # Ligne 18 : TVA antérieurement déduite à reverser.
+  entrée tva_à_reverser contenu argent
+  # Ligne AD : sommes à ajouter.
+  entrée sommes_à_ajouter contenu argent
+  résultat montant_négatif contenu booléen
+  résultat ligne_16 contenu argent
+  résultat ligne_17 contenu argent
+  résultat ligne_18 contenu argent
+  résultat ligne_ad contenu argent
+  résultat ligne_19 contenu argent
+```
+
+### Formulaire
+
+I – TVA BRUTE
+
+OPÉRATIONS NON TAXÉES | Base hors taxe | OPÉRATIONS NON TAXÉES | Base hors taxe
+
+01 Achats en franchise | 0037
+
+04 Livraisons intracommunautaires à destination
+
+02 Exportations hors UE | 0032 | d’une personne assujettie | 0034
+
+03 Autres opérations non imposables | 0033
+
+Ventes à distance taxables dans un autre | Ventes de biens ou prestations de services
+
+3A État membre au profit de personnes non | 0047 | 4B réalisées par un assujetti non établi en France | 0043
+
+assujetties | (article 283-1 du code général des impôts)
+
+3B Mises à la consommation de produits | pétroliers | 0049 | 4D Livraisons d’électricité, de gaz naturel, de
+
+chaleur ou de froid non imposables en France | 0029
+
+OPÉRATIONS TAXÉES | Base hors taxe | Taxe due
+
+– | réalisées en France métropolitaine
+
+5A Taux normal 20 % | 0207
+
+5B Taux normal 20 % sur les produits pétroliers | 0208
+
+06 Taux réduit 5,5 % | 0105
+
+6C Taux réduit 10 % | 0151
+
+– | réalisées dans les DOM
+
+07 Taux normal 8,5 % | 0201
+
+08 Taux réduit 2,1 % | 0100
+
+– | à un autre taux ( France métropolitaine ou DOM )
+
+09 Opérations imposables à un taux particulier | 0950
+
+9A Taux réduit 13 % sur les produits pétroliers | 0152
+
+10 Anciens taux | 0900
+
+– | autres opérations
+
+AA Achats d’électricité, de gaz naturel, de chaleur ou de froid imposables en | 0030
+
+France
+
+AB Achats de biens ou de prestations de services réalisés auprès d’un assujetti | 0040
+
+non établi en France (article 283-1 du code général des impôts)
+
+AC Achats de prestations de services auprès d’un assujetti non établi en France | 0044
+
+(article 283-2 du code général des impôts)
+
+11 Cessions d’immobilisations | 0970
+
+12 Livraisons à soi-même | 0980
+
+13 Autres opérations imposables | 0981
+
+16 | TOTAL DE LA TAXE DUE (ligne 5A à 13)………………………………...
+
+Autre TVA DUE
+
+17 Remboursements provisionnels obtenus en cours d’année ou d’exercice | 0983
+
+18 TVA antérieurement déduite à reverser dont TVA sur les produits pétroliers ……………….. | 0600
+
+AD Sommes à ajouter | 0602
+
+19 | TOTAL DE LA TVA BRUTE DUE (lignes 16 + 17 + 18 + AD)…………………………………
+
+### Notice
+
+**CADRE I : TVA BRUTE**
+
+Les entreprises utilisent le même formulaire pour déclarer les opérations en
+France métropolitaine et/ou dans les DOM. Elles ventilent les opérations en
+fonction du taux applicable. Pour celles qui réalisent des opérations taxables
+à la fois en Métropole et dans les DOM, se reporter à la rubrique «
+
+Opérations réalisées dans les DOM ».
+
+**OPÉRATIONS NON TAXÉES :**
+
+| ✔ | Ligne 01 : |
+|---|---|
+|  | Indiquez le montant total des achats, acquisitions intracommunautaires ou importations réalisés en franchise de taxe (art. 275 du CGI). |
+| ✔ | Ligne 02 : |
+
+Les DOM sont assimilés à un territoire d’exportation pour les ventes à
+destination de la métropole, des pays tiers (membres de l’Union européenne ou
+
+non) ainsi que celles effectuées vers les autres DOM (à l’exception des ventes
+entre Guadeloupe et Martinique, ces deux départements constituant un marché
+unique). ✔
+
+Ligne 03 :
+
+Indiquez les opérations exonérées de TVA constituant votre chiffre d’affaires,
+autres que les exportations ou les livraisons intracommunautaires : les
+livraisons et prestations de façon visées à l’article 283-2 sexies, les
+livraisons de gaz naturel ou d’électricité non destinés à être consommés en
+France à un acquéreur établi et identifié à la TVA en France visées au second
+alinéa de l’article 283-2 quinquies, la fourniture de services de
+communication électroniques visés à l’article 283-2 octies, les travaux de
+construction, y compris ceux de réparation, de nettoyage, d’entretien et de
+démolition effectués en relation avec un bien immobilier visés à l’article
+283-2 nonies et le montant total hors taxe des prestations de services rendues
+à un preneur établi dans un autre État membre et constituant votre chiffre
+d’affaires mais pour lesquelles le redevable de la taxe due est le preneur en
+application de l’article 196 de la directive 2006/112/CE. ✔
+
+Ligne 3A :
+
+Le montant total des ventes à distance taxables dans l’État membre d’arrivée
+(non imposables en France) constitutives de votre chiffre d’affaires doit être
+mentionné sur cette ligne. Il s’agit des ventes à distance au profit d’une
+personne bénéficiant de la dérogation prévue au 2° du 1 de l’article 256 bis
+ou à destination de toute autre personne non assujettie (ventes des
+entreprises aux particuliers consommateurs finaux dénommées « BtoC ») qui
+excèdent le seuil de 10 000 € mentionné au 2 de l’article 259 D du CGI ou pour
+lesquelles l’assujetti a opté pour que leur lieu d’imposition soit situé dans
+l’État membre de destination.
+
+✔
+
+Ligne 3B :
+
+Seulement si vous êtes redevable de TICPE, c’est-à-dire que vous mettez à la
+consommation des produits pétroliers mentionnés aux articles L.312-2 et
+suivants du CIBS (anciennement tableau B du 1 de l’article 265 du code des
+douanes dans sa rédaction en vigueur au 31 décembre 2021), déclarés à la DGDDI
+dans l’application ISOPE, indiquez les sorties de produits pétroliers du
+régime suspensif non taxables :
+
+- les produits pétroliers pour lesquels le redevable est dispensé du paiement
+de la taxe lorsque le bien fait l’objet d’une exportation ou d’une livraison
+exonérée en vertu de l’article 262 ou du I de l’article 262 ter du CGI ;
+
+- les mises à la consommation de produits pétroliers qui ont lieu dans les
+départements de la Guyane, de la Guadeloupe, de la Martinique et de la Réunion
+(art. 295-1-6° du CGI). ✔
+
+Ligne 04 : (pour les DOM, cf. III encadré)
+
+Livraisons intracommunautaires à destination d’une personne assujettie :
+commerce entreprise à entreprise dénommé « BtoB ».
+
+Le montant total hors taxe des livraisons de biens intracommunautaires
+exonérées constituant du chiffre d’affaires (pour la définition de cette
+notion, voir paragraphe III) doit être mentionné sur cette ligne.
+
+Ces opérations sont susceptibles d’ouvrir droit à la procédure des achats,
+acquisitions intracommunautaires ou importations en franchise de taxe. ✔
+
+Ligne 4B :
+
+Les assujettis non établis en France, qui réalisent par ailleurs des
+opérations pour lesquelles ils sont redevables de la TVA au sens de l’article
+283 du CGI et au titre desquelles ils sont tenus de déposer une déclaration de
+chiffre d’affaires, doivent indiquer le montant total hors taxe des livraisons
+de biens ou des prestations de services qu’ils réalisent au profit de clients
+identifiés à la TVA en France et pour lesquelles la TVA doit être acquittée
+par ces derniers en application du deuxième alinéa de l’article 283-1 du CGI
+(cf. BOFiP-Impôts : BOI-TVA-DECLA-10-10-20). ✔
+
+Ligne 4D :
+
+Indiquez le montant des livraisons d’électricité, de gaz naturel, de chaleur
+ou de froid non destinés à être consommés en France, à des clients établis
+hors de France, acheminées par voie de réseau, et non imposables en France
+conformément à l’article 258-III du CGI (Cf. articles 38 et 39 de la directive
+2006/112/CE du 28 novembre 2006).
+
+**OPÉRATIONS TAXÉES :**
+
+| ✔ | Lignes 5A à 13 : |
+|---|---|
+|  | Indiquez le montant hors TVA des opérations réalisées au cours de l’année ou de l’exercice précédent. Ventilez, par taux, les opérations imposables |
+|  | (ventes, services, façons, échanges, etc.) et appliquez à chaque base le taux correspondant. |
+| ✔ | Ligne 5B : |
+
+Seulement si vous êtes redevable de TICPE, c’est-à-dire que vous mettez à la
+consommation des produits pétroliers mentionnés aux articles L.312-2 et
+suivants du CIBS (anciennement tableau B du 1 de l’article 265 du code des
+douanes dans sa rédaction en vigueur au 31 décembre 2021), déclarés à la DGDDI
+dans l’application ISOPE, indiquez la base hors TVA et l’impôt correspondant.
+Le montant de la taxe due relative à la mise à la consommation des produits
+pétroliers au taux de 20 % est prérempli des informations transmises par la
+DGDDI lors des opérations déclarées en TICPE. Vous pouvez corriger ce montant
+si besoin. ✔
+
+Lignes 7 et 8 :
+
+Les départements de la Réunion et de la Guyane constituent un territoire
+d’exportation entre eux et par rapport aux départements de la Guadeloupe et de
+la Martinique.
+
+En revanche, les départements de la Guadeloupe et de la Martinique ne sont pas
+considérés comme territoires d’exportations l’un par rapport à l’autre.
+
+Les échanges sont taxables au taux de 2,10 % (taux réduit) ou 8,5 % (taux
+normal).
+
+Indiquez, pour chaque taux, la base hors TVA et l’impôt correspondant. ✔
+
+Ligne 09 :
+
+Il s’agit des opérations réalisées par des entreprises établies en Métropole
+et soumises à un taux particulier de 2,1 % ou aux taux de 0,90 %, 2,10 %, ou
+10 % pour les opérations réalisées en Corse. Les entreprises établies dans les
+DOM utilisent aussi cette ligne pour déclarer les opérations soumises au taux
+de 1,05 % ou au taux de 1,75 %. ✔
+
+Ligne 9A :
+
+Seulement si vous êtes redevable de TICPE, c’est-à-dire que vous mettez à la
+consommation des produits pétroliers mentionnés aux articles L.312-2 et
+suivants du CIBS (anciennement tableau B du 1 de l’article 265 du code des
+douanes dans sa rédaction en vigueur au 31 décembre 2021), déclarés à la DGDDI
+dans l’application ISOPE, indiquez la base hors TVA et l’impôt correspondant.
+Le montant de la taxe due relative à la mise à la consommation des produits
+pétroliers au taux de 13 % (art. 297-I-1-6°-b du CGI) est prérempli des
+informations transmises par la DGDDI lors des opérations déclarées en TICPE.
+Vous pouvez corriger ce montant si besoin.
+
+| ✔ | Ligne 10 : |
+|---|---|
+|  | Indiquez notamment les opérations soumises au taux de 20,6 % ou 9,5 %. |
+| ✔ | Ligne AA : |
+
+Indiquez le montant des achats d’électricité, de gaz naturel, de chaleur ou de
+froid en provenance d’un fournisseur établi hors de France, acheminés par voie
+de réseau, imposables en France en vertu du premier alinéa de l’article 283-2
+quinquies du CGI ainsi que les acquisitions d’électricité et de gaz naturel
+non destinés à être consommés en France, auprès d’un fournisseur établi et
+identifié à la TVA en France, imposables en vertu du second alinéa de
+l’article 283-2 quinquies du CGI.
+
+| ✔ | Ligne AB : |
+|---|---|
+|  | Indiquez le montant total hors taxe des achats de biens ou de prestations de services réalisés auprès d’un assujetti qui n’est pas établi en France et au |
+|  | titre desquels vous êtes redevable de la taxe en application du deuxième alinéa de l’article 283-1 du CGI (cf. BOI -TVA-GEO et BOI -TVA-SECT). |
+| ✔ | Ligne AC : |
+|  | Indiquez le montant hors taxe des achats de prestations de services fournies par des prestataires non établis en France et pour lesquelles vous êtes |
+|  | redevable de la taxe en application de l’article 283-2 du CGI. |
+| ✔ | Ligne 12 : |
+
+Indiquez l’ensemble des livraisons à soi-même, y compris immobilières. En
+effet, pour les redevables qui relèvent du régime simplifié de déclaration
+mentionné à l’article L162-1 du CIBS, il est admis que ces derniers liquident
+la LASM prévue à l’article 270 du CGI au plus tard sur la déclaration prévue
+au premier alinéa du 3 de l’article 287 qui est déposée la troisième année qui
+suit la date d’achèvement de l’immeuble. ✔
+
+Ligne 13 :
+
+Indiquez les droits d’auteur soumis à la retenue à la source, les opérations
+visées à l’article 283-2 sexies du CGI, les achats de services de
+communication électroniques visés à l’article 283-2 octies et les travaux de
+construction, y compris ceux de réparation, de nettoyage, d’entretien et de
+démolition effectués en relation avec un bien immobilier visés à l’article
+283-2 nonies.
+
+Important : lorsqu'au titre d'une opération donnée le redevable de la taxe sur
+la valeur ajoutée est autorisé à la déduire, le défaut de déclaration de la
+taxe exigible entraîne l'application d'une amende égale à 5 % de la somme
+déductible (art. 1788 A4 du CGI). Sont concernées en particulier les
+opérations visées au b du 5 de l’article 287 pour lesquelles la taxe est
+autoliquidée par le preneur ou l’acquéreur en application de l’article 283 et
+les livraisons à soi-même prévues par les I et II de l’article 257. S’agissant
+des livraisons à soi-même prévues à l’article 257 du CGI, le montant de
+l’amende est toutefois multiplié par le rapport entre les coûts ou les
+dépenses non grevés de TVA figurant dans la base d’imposition de la livraison
+à soi-même telle qu’elle résulte de l’article 266 et la totalité de cette base
+d’imposition. Pour toutes précisions complémentaires, se reporter au
+BOFiP-Impôts : BOI -CF-INF-20-20 § 90 et suivants.
+
+✔
+
+Ligne AD :
+
+Indiquez les insuffisances de déclaration constatées par vous-mêmes.
+
+Suite à contrôle sur place, il convient éventuellement de mentionner le
+montant du crédit de TVA remis en cause au titre des années précédentes.
+
+Lorsque vous utilisez les lignes AD et AE, vous pouvez joindre une note
+explicative ou utiliser le cadre réservé à la correspondance.
+
+| ✔ | Ligne 17 : |
+|---|---|
+|  | est en cours d’instruction. |
+|  | Indiquez-le ou les montants qui ont fait l’objet d’une demande de remboursement de crédit de TVA sur l’imprimé n° 3519, y compris lorsque la demande |
+| ✔ | Ligne 18 : |
+
+Indiquez notamment, les factures d’avoirs fournisseurs, les déductions opérées
+à tort [y compris celles se rapportant aux produits pétroliers mentionnés aux
+articles L.312-2 et suivants du CIBS (anciennement tableau B du 1 de l’article
+265 du code des douanes dans sa rédaction en vigueur au 31 décembre 2021) ou à
+des acquisitions intracommunautaires] et précisez dans une note annexe la
+nature de cette erreur.
+
+```catala
+champ d'application TvaBrute:
+  définition montant_négatif égal à
+    (combine tout x parmi taxes_lignes_5a_à_13 dans n initialement faux avec n ou x < 0 €)
+    ou remboursements_provisionnels < 0 € ou tva_à_reverser < 0 €
+    ou sommes_à_ajouter < 0 €
+
+  # « TOTAL DE LA TAXE DUE (ligne 5A à 13) »
+  définition ligne_16 égal à
+    combine tout x parmi taxes_lignes_5a_à_13 dans total initialement 0 €
+    avec total + (arrondi de x)
+  définition ligne_17 égal à (arrondi de remboursements_provisionnels)
+  définition ligne_18 égal à (arrondi de tva_à_reverser)
+  définition ligne_ad égal à (arrondi de sommes_à_ajouter)
+
+  # « TOTAL DE LA TVA BRUTE DUE (lignes 16 + 17 + 18 + AD) »
+  définition ligne_19 égal à ligne_16 + ligne_17 + ligne_18 + ligne_ad
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestTvaBrute:
+  résultat r contenu TvaBrute
+
+champ d'application TestTvaBrute:
+  # Chaque ligne est arrondie avant le total.
+  définition r égal à résultat de TvaBrute avec {
+    -- taxes_lignes_5a_à_13: [20 000,40 €; 1 000,50 €; 30 000 000,50 €]
+    -- remboursements_provisionnels: 500 €
+    -- tva_à_reverser: 99,50 €
+    -- sommes_à_ajouter: 0,49 €
+  }
+  assertion r.ligne_16 = 30 021 002 €
+  assertion r.ligne_19 = 30 021 602 €
+  assertion non r.montant_négatif
+
+#[test]
+déclaration champ d'application TestMontantNégatif:
+  résultat r contenu TvaBrute
+
+champ d'application TestMontantNégatif:
+  définition r égal à résultat de TvaBrute avec {
+    -- taxes_lignes_5a_à_13: [100 €; -2,50 €]
+    -- remboursements_provisionnels: 0 €
+    -- tva_à_reverser: 0 €
+    -- sommes_à_ajouter: 0 €
+  }
+  assertion r.montant_négatif
+  assertion r.ligne_16 = 97 €
+```

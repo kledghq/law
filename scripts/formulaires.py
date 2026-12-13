@@ -486,6 +486,83 @@ SOURCES = [
     },
 ]
 
+
+def _millesime(of, notice_ends=None, **changes):
+    """Another millésime of the form of SOURCES held in `of`: its entry, with what differs
+    (notice_ends: {part: first line after its notice}, where the notice goes on otherwise)."""
+    src = dict(next(s for s in SOURCES if s["dir"] == of))
+    src.update(changes)
+    if notice_ends:
+        src["parts"] = [dict(p, notice=(p["notice"][0], notice_ends[p["num"]])) if p["num"] in notice_ends else p
+                        for p in src["parts"]]
+    return src
+
+
+# The millésimes before the ones above, for the returns of the previous year.
+_IMPOTS = "https://www.impots.gouv.fr/sites/default/files/formulaires/"
+SOURCES += [
+    _millesime("dgfip/3310_ca3_sd/2026", dir="dgfip/3310_ca3_sd/2025", module="Ca3_2025", year=2025,
+               cerfa="10963*30", retrieved="2026-12-13", notice_no="50449#28",
+               form="3310-ca3-sd_4931", form_url=_IMPOTS + "3310-ca3-sd/2025/3310-ca3-sd_4931.pdf",
+               notice="3310-ca3-sd_5047", notice_url=_IMPOTS + "3310-ca3-sd/2025/3310-ca3-sd_5047.pdf"),
+    _millesime("dgfip/3310_a_sd/2026", dir="dgfip/3310_a_sd/2025", module="A3310_2025", year=2025,
+               cerfa="10960*35", retrieved="2026-12-13", notice_no="50449#28",
+               form="3310-a-sd_4932", form_url=_IMPOTS + "3310-a-sd/2025/3310-a-sd_4932.pdf",
+               notice="3310-ca3-sd_5047", notice_url=_IMPOTS + "3310-ca3-sd/2025/3310-ca3-sd_5047.pdf",
+               notice_ends={"taxes": "VII. ANNEXE N° 3310-TIC À LA DÉCLARATION N°3310-CA3"}),
+    _millesime("dgfip/3517_s_sd/2026", dir="dgfip/3517_s_sd/2025", module="Ca12_2025", year=2025,
+               cerfa="11417*26", retrieved="2026-12-13", notice_no="51306#17",
+               form="3517-s-sd_4911", form_url=_IMPOTS + "3517-s-sd/2025/3517-s-sd_4911.pdf",
+               notice="3517-s-sd_4980", notice_url=_IMPOTS + "3517-s-sd/2025/3517-s-sd_4980.pdf",
+               notice_ends={"cadre_vii": "V. ANNEXE N° 3310-TIC À LA DÉCLARATION N° 3517-S CA12/CA12E"}),
+    _millesime("dgfip/2065_sd/2026", dir="dgfip/2065_sd/2025", module="F2065_2025", year=2025,
+               cerfa="11084*26", retrieved="2026-12-13",
+               form="2065-sd_4994", form_url=_IMPOTS + "2065-sd/2025/2065-sd_4994.pdf",
+               notice="2065-sd_4994", notice_url=_IMPOTS + "2065-sd/2025/2065-sd_4994.pdf"),
+    _millesime("dgfip/2571_sd/2026", dir="dgfip/2571_sd/2025", module="Acompte2571_2025", year=2025,
+               cerfa="12403*23", retrieved="2026-12-13", notice_no="51016#23",
+               form="2571-sd_5223", form_url=_IMPOTS + "2571-sd/2025/2571-sd_5223.pdf",
+               notice="2571-sd_5224", notice_url=_IMPOTS + "2571-sd/2025/2571-sd_5224.pdf"),
+    _millesime("dgfip/2572_sd/2026", dir="dgfip/2572_sd/2025", module="Solde2572_2025", year=2025,
+               cerfa="12404*22", retrieved="2026-12-13", notice_no="51017#22",
+               form="2572-sd_4905", form_url=_IMPOTS + "2572-sd/2025/2572-sd_4905.pdf",
+               notice="2572-sd_4906", notice_url=_IMPOTS + "2572-sd/2025/2572-sd_4906.pdf"),
+    _millesime("dgfip/2050_liasse/2026", dir="dgfip/2050_liasse/2025", module="F2050_2025", year=2025,
+               cerfa="15949*07", retrieved="2026-12-13", notice_no="50446#27",
+               form="2050-liasse_5013", form_url=_IMPOTS + "2050-liasse/2025/2050-liasse_5013.pdf",
+               notice="2032-not-sd_5014", notice_url=_IMPOTS + "2032-not-sd/2025/2032-not-sd_5014.pdf"),
+    _millesime("dgfip/2033_sd/2026", dir="dgfip/2033_sd/2025", module="F2033_2025", year=2025,
+               cerfa="15948*07", retrieved="2026-12-13", notice_no="50448#27",
+               form="2033-sd_5015", form_url=_IMPOTS + "2033-sd/2025/2033-sd_5015.pdf",
+               notice="2033-sd_5016", notice_url=_IMPOTS + "2033-sd/2025/2033-sd_5016.pdf"),
+    _millesime("dgfip/1447_c_sd/2026", dir="dgfip/1447_c_sd/2025", module="Cfe1447c_2025", year=2025,
+               cerfa="14187*16", retrieved="2026-12-13", notice_no="51447#15",
+               form="1447-c-sd_5226", form_url=_IMPOTS + "1447-c-sd/2025/1447-c-sd_5226.pdf",
+               notice="1447-c-sd_5228", notice_url=_IMPOTS + "1447-c-sd/2025/1447-c-sd_5228.pdf",
+               parts=[{"num": "declaration", "label": "déclaration", "title": "Déclaration initiale",
+                       "form": ("N° 14187*16", None), "notice": ("N° 1447 C-NOT-SD", None)}]),
+    _millesime("dgfip/1447_m_sd/2026", dir="dgfip/1447_m_sd/2025", module="Cfe1447m_2025", year=2025,
+               title="Cotisation foncière des entreprises 2026, déclaration modificative",
+               cerfa="14031*15", retrieved="2026-12-13", notice_no="51410#15",
+               form="1447-m-sd_5066", form_url=_IMPOTS + "1447-m-sd/2025/1447-m-sd_5066.pdf",
+               notice="1447-m-sd_5078", notice_url=_IMPOTS + "1447-m-sd/2025/1447-m-sd_5078.pdf",
+               parts=[{"num": "declaration", "label": "déclaration", "title": "Déclaration modificative",
+                       "form": ("N° 14031*15", None), "notice": ("N° 1447-M-NOT-SD", None)}]),
+    _millesime("dgfip/1330_cvae_sd/2026", dir="dgfip/1330_cvae_sd/2025", module="Cvae1330_2025", year=2025,
+               cerfa="14030*14", retrieved="2026-12-13", notice_no="51409#13",
+               form="1330-cvae-sd_5053", form_url=_IMPOTS + "1330-cvae-sd/2025/1330-cvae-sd_5053.pdf",
+               notice="1330-cvae-sd_5056", notice_url=_IMPOTS + "1330-cvae-sd/2025/1330-cvae-sd_5056.pdf"),
+    _millesime("dgfip/2502_sd/2026", dir="dgfip/2502_sd/2025", module="Ts2502_2025", year=2025,
+               cerfa="11824*25", retrieved="2026-12-13", notice_no="50937#24",
+               form="2502-sd_5240", form_url=_IMPOTS + "2502-sd/2025/2502-sd_5240.pdf",
+               notice="2502-sd_5241", notice_url=_IMPOTS + "2502-sd/2025/2502-sd_5241.pdf"),
+    # The CVAE of 2024, filed in 2025.
+    _millesime("dgfip/1329_def/2025", dir="dgfip/1329_def/2024", module="Cvae1329def_2024", year=2024,
+               cerfa="14357*15", retrieved="2026-12-13", notice_no="51516#15",
+               form="1329-def_5085", form_url=_IMPOTS + "1329-def/2025/1329-def_5085.pdf",
+               notice="1329-def_5086", notice_url=_IMPOTS + "1329-def/2025/1329-def_5086.pdf"),
+]
+
 FILL = re.compile(r"^[….·\s]*$")
 PAGE_NUMBER = re.compile(r"^\d+/\d+$")
 

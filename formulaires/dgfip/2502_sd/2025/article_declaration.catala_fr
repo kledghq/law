@@ -1,0 +1,1082 @@
+> Module Ts2502_2025_declaration
+
+## Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation
+
+_Cerfa n° 11824*25, notice n° 50937#24, impots.gouv.fr, retrieved 2026-12-13: 2502-sd_5240.pdf, pages 1 à 2; 2502-sd_5241.pdf, pages 1 à 3._
+
+**Déclaration annuelle de liquidation et régularisation de la taxe sur les salaires, formulaire n° 2502-SD (année 2025).**
+Le champ Liquidation remplit les lignes 06 à 21 de la déclaration à partir
+des bases que le déclarant reporte, bases et cotisations étant arrondies à
+l'euro le plus proche :
+
+- D0 = A × 4,25 %, D1 = A1 × 4,25 %, D2 = A2 × 9,35 %, E = B × 2,95 %,
+  F = C × 2,55 %, G leur total, I = G × H (pourcentage d'imposition) ;
+- J, franchise : toute la taxe quand la ligne 13 est inférieure ou égale à
+  1 200 € ; K, décote : (2 040 − ligne 13) × 3/4 quand elle est supérieure à
+  1 200 € et inférieure ou égale à 2 040 € ;
+- L, abattement des employeurs de l'article 1679 A du CGI : ce qui reste,
+  dans la limite de 24 041 € ;
+- M, taxe nette (ligne 17) ; P, solde à acquitter (17 − 18 − 26 + 27) ou Q,
+  excédent de versement ;
+- la périodicité des versements de 2026 d'après la ligne 17 : annuelle en
+  dessous de 4 000 €, trimestrielle de 4 000 € à 10 000 €, mensuelle au-delà.
+
+La ventilation des salaires entre les bases (fractions jusqu'à 9 147 €, de
+9 147 € à 18 259 € et au-delà), le pourcentage d'imposition et l'emploi de
+l'excédent (lignes 22 à 23) sont laissés au déclarant.
+
+**Différences avec le millésime 2026.** Les salaires versés en 2025 ont
+l'abattement de l'article 1679 A du CGI (ligne 16, L) fixé à 24 041 € au lieu
+de 24 256 €, et les seuils des taux majorés de la notice (II B 1) à 9 147 € et
+18 259 € au lieu de 9 229 € et 18 423 €. Les années suivent le millésime :
+taxe due au titre de 2025, solde au 15 janvier 2026, excédent 2024 reporté,
+périodicité des versements de 2026. Les cases, leurs codes, les taux (4,25 %,
+9,35 %, 2,95 %, 2,55 %), la franchise (1 200 €), la décote (2 040 €) et les
+seuils de périodicité (4 000 €, 10 000 €) ne changent pas.
+
+```catala-metadata
+déclaration énumération Périodicité:
+  -- Annuelle
+  -- Trimestrielle
+  -- Mensuelle
+
+déclaration champ d'application Liquidation:
+  # Lignes 01 à 05 : bases A, A1, A2 (métropole), B et C (DOM).
+  entrée base_a contenu argent
+  entrée base_a1 contenu argent
+  entrée base_a2 contenu argent
+  entrée base_b contenu argent
+  entrée base_c contenu argent
+  # Ligne 12, H, en pourcentage : 100,0 pour 100 %.
+  entrée pourcentage_d_imposition contenu décimal
+  # Employeur mentionné à l'article 1679 A du CGI.
+  entrée employeur_article_1679_a contenu booléen
+  # Ligne 18 : acomptes déjà versés ou excédents reportés.
+  entrée acomptes_versés contenu argent
+  # Lignes 26 et 27 : déclaration initiale déjà déposée pour la période.
+  entrée solde_déjà_versé contenu argent
+  entrée remboursement_déjà_demandé contenu argent
+  interne positif contenu argent dépend de montant contenu argent
+  résultat ligne_d0 contenu argent
+  résultat ligne_d1 contenu argent
+  résultat ligne_d2 contenu argent
+  résultat ligne_e contenu argent
+  résultat ligne_f contenu argent
+  résultat ligne_g contenu argent
+  résultat ligne_i contenu argent
+  résultat ligne_j contenu argent
+  résultat ligne_k contenu argent
+  résultat ligne_l contenu argent
+  résultat ligne_m contenu argent
+  résultat ligne_n contenu argent
+  résultat ligne_p contenu argent
+  résultat ligne_q contenu argent
+  résultat périodicité_de_l_année_suivante contenu Périodicité
+```
+
+### Formulaire
+
+Adresse du service des impôts dont dépend
+
+le siège de l'activité
+
+Au plus tard le
+
+(date limite de paiement)
+
+Identification du déclarant
+
+A compléter uniquement en cas de dépôt auprès du service compétent
+
+SIE | Numéro de dossier | clé | Période
+
+N° d'identification de l'établissement (SIRET)
+
+MODALITÉS DE CALCUL ET DE PAIEMENT (voir notice)
+
+L'arrondissement des bases et des cotisations s'effectue à l'euro le plus proche (cf. les règles d'arrondissement, page 2 de la notice n°2502 NOT-SD disponible
+
+sur le site impots.gouv.fr).
+
+PAIEMENT, DATE, SIGNATURE | RÉSERVÉ A L'ADMINISTRATION
+
+Date : | Somme : | Date : | Date de réception
+
+Téléphone : | Signature :
+
+Adresse électronique : | N° d'opération :
+
+Télépaiement obligatoire pour l'ensemble des assujettis à la taxe sur les salaires
+
+Paiement par imputation (1) : | conformément à l'article 1681 septies alinéa 5 du CGI.
+
+Demande d'imputation sur échéance future
+
+autre que TS : (1)
+
+CADRE RÉSERVÉ A LA CORRESPONDANCE
+
+Les déclarations de taxes sur les salaires doivent à compter du 1er janvier 2019 être obligatoirement souscrites par voie électronique (
+
+XIV de l'article 1649 quater B quater du code général des impôts (CGI)). Cette obligation complète celle prévue en matière de télérèglement prévue à
+
+l'article 1681 septies alinéa 5 du CGI applicable, depuis 2015, à l'ensemble des employeurs assujettis à la taxe.
+
+En cas de non respect des obligations de télédéclaration ou télépaiement, et conformément à l'article 1738 du CGI, les pénalités applicables s'élèvent à 0,2 %
+
+du montant déclaré ou payé avec un minimum de 60 €.
+
+Si vous avez recours aux services d'un prestataire comptable (expert-comptable, organisme agréé...), ce dernier peut vous proposer d'assurer la
+
+télétransmission de vos informations. Par ailleurs, vous pouvez également accéder directement, dans votre espace abonné professionnel sur le site
+
+impots.gouv.fr, au télérèglement en ligne de cette taxe. Pour vous guider, vous trouverez des fiches techniques sur le site www.impots.gouv.fr en renseignant
+
+« | Fiche focus sur les téléprocédures » dans la barre de recherche : « Fiche AIU 9 : Déclarer et payer la taxe sur les salaires ».
+
+(1) Souscrire le document d'imputation d'une créance fiscale n° 3516, disponible sur www.impots.gouv.fr ou auprès du service des impôts des entreprises.
+
+Ce document n'est pas à déposer s'il s'agit d'un report sur les versements de taxe sur les salaires dus au titre de l'année suivante.
+
+Les dispositions des articles 39 et 40 de la loi n°78-17 du 6 janvier 1978 relative à l'informatique, aux fichiers et aux libertés, modifiée par la loi n° 2004-801 du 6 août 2004, garantissent les droits des
+
+personnes physiques à l'égard des traitements des données à caractère personnel.
+
+I. LIQUIDATION DE LA TAXE pour l'année (ensemble des établissements)
+
+ou pour la période du | au | (si début d'activité, cession, cessation ou décès)
+
+Multi secteur | Secteur unique
+
+Salaires | N° | Codes | Secteur unique ou 1er | personnel | Total des colonnes de
+
+Désignation | 2è secteur | 3è secteur
+
+imposables | ligne | lignes | secteur | commun | l'ensemble des secteurs
+
+01 Base taux normal | A
+
+Métropole | 02 Base 1er taux majoré | A1
+
+03 Base 2ème taux majoré | A2
+
+Base taux normal
+
+04 (Guadeloupe, Martinique, | B
+
+DOM | Réunion)
+
+Base taux normal (Guyane,
+
+05 | C
+
+Mayotte)
+
+06 A x 4,25 % | D0
+
+Métropole | 07 A1 x 4,25 % | D1
+
+08 A2 x 9,35 % | D2
+
+09 B x 2,95 % | E
+
+10 C x 2,55 % | F
+
+11 Lignes D0+D1+D2+E+F | G
+
+TOTAUX | 12 Pourcentage d'imposition | H
+
+13 Total taxe brute G x H = | I
+
+II. MESURES D'ALLÈGEMENT
+
+Franchise (voir notice 2502 NOT-SD) si le montant en ligne 13 est inférieur ou égal à 1 200€, reporter le montant
+
+14 | J
+
+inscrit en ligne 13
+
+Décote (si le montant en ligne 13 est supérieur à 1 200 € mais inférieur ou égal à 2 040 €, calculer (2 040 – montant
+
+15 | K
+
+total inscrit en ligne 13) x 3/4)
+
+Abattement réservé aux employeurs mentionnés à l'article 1679 A du CGI (1) [si montant de la ligne 13 – ( ligne 14 ou
+
+16 | L
+
+ligne 15)] < 24 041 € alors porter ce montant, sinon inscrire 24 041 €
+
+Taxe nette avant imputation des acomptes et excédents : ligne 13 – (ligne 14 ou
+
+17 | M
+
+Ligne 15 + ligne 16)
+
+III. PAIEMENT OU EXCÉDENT
+
+Montants des acomptes déjà versés au titre de la période ou excédents reportés (voir tableau figurant au formulaire
+
+18 | N
+
+N° 2502 NOT-SD)
+
+26 | Si déclaration 2502 initiale déposée au titre de la période : montants déjà versés au titre du solde | T
+
+27 | Si déclaration 2502 initiale déposée au titre de la période : remboursement déjà demandé | U
+
+20 | Solde de la taxe à acquitter ( ligne 17 – ligne 18 – ligne 26 + ligne 27 si le résultat est > 0) | P
+
+Excédent de versement (ligne 18 – ligne 17 + ligne 26 – ligne 27 si le résultat est > ou = à 0 alors reporter en ligne
+
+21 | Q
+
+22 ou 22 bis et/ou la ligne 23)
+
+22 | Remboursement demandé (joignez un RIB) | R
+
+22 bis | Ou demande d'imputation sur échéance future (cocher la case page 1) | R
+
+23 | Et/ou report année suivante sur versement provisionnel 2501 | S
+
+(1) Les articles 88 de la loi n° 2016-1917 du 30 décembre 2016 de finances pour 2017 et 89 de la loi 2017-1837 du 30 décembre 2017 de finances pour 2018 ont modifié le champ d'application de
+
+l'article 1679 A du CGI, qui 's'étend, à compter du 1er janvier 2018, aux association loi 1901, fondations reconnues d'utilité publique, centres de lutte contre le cancer mentionnés à
+
+l'article L.6162-1 du code de la santé publique, syndicats professionnels et leurs unions mentionnés au titre III du livre Ier de la deuxième partie du code du travail, aux mutuelles régies par le code de la
+
+mutualité lorsqu'elles emploient moins de trente salariés ou lorsqu'elles relèvent du livre III du même code et emploient au moins trente salariés, ainsi que leurs groupements mentionnés à
+
+l'article 239 quater D lorsqu'ils sont exclusivement constitués de personnes morales mentionnées à ce même article 1679 A du CGI. Pour la taxe due au titre des salaires versés en 2025, l'abattement est fixé
+
+à 24 041 €.
+
+### Notice
+
+**N° 2502-NOT-SD**
+
+(Cette notice vous apporte des indications sur la façon de servir le
+formulaire et de régler la taxe sur les salaires. Elle ne se substitue pas à
+la documentation officielle de l'Administration).
+
+**I**
+
+**A - Lieu de dépôt et de paiement**
+
+**B - Délai de dépôt et de paiement**
+
+**C - Dispense de dépôt**
+
+**IICALCUL DE LA TAXE SUR LES SALAIRES**
+
+**A - Détermination du montant brut**
+
+Il s'agit donc de la même assiette que celle qui est retenue pour le calcul de
+la contribution sociale généralisée (CSG).
+
+2. Certaines rémunérations restent spécifiquement exonérées de taxe sur les
+salaires par le CGI. Il en est ainsi notamment :
+
+**B - Liquidation annuelle de la taxe sur les salaires**
+
+1. Taux d’imposition
+
+a. En métropole
+
+| Une première majoration de | 4,25% par rapport au taux normal s'applique à la fraction de ces rémunérations comprise entre | et | 18 259 € |
+|---|---|---|---|
+| Une seconde majoration de | 9,35% par rapport au taux normal s'applique à la fraction des rémunérations dépassant | 18 259 € |  |
+|  | b. Particularité relative aux redevables domiciliés ou établis dans les départements d’outre-mer |  |  |
+|  | 2,95% dans les départements de Guadeloupe, de Martinique et de la Réunion, et à | 2,55% dans les départements |  |
+
+de la Guyane et de Mayotte. Par ailleurs, les taux majorés ne sont pas
+applicables dans ces départements.
+
+2. Les arrondis fiscaux
+
+**N° 50937 #24**
+
+**NOTICE DE LA DÉCLARATION ANNUELLE PORTANT LIQUIDATION ET RÉGULARISATION DE LA TAXE SUR LES SALAIRES 2025**
+
+**CONDITIONS D’UTILISATION DE LA DÉCLARATION ANNUELLE DE LIQUIDATION ET DE RÉGULARISATION DE LA TAXE SUR LES SALAIRES (FORMULAIRE N°**
+
+**2502-SD)**
+
+Le service des impôts des entreprises (SIE) compétent est celui du lieu de
+situation de votre siège social, votre principal établissement ou votre
+domicile si vous êtes une personne physique ou pour les entreprises relevant
+de la direction des grandes entreprises (DGE), auprès de ce service.
+
+Si l’entreprise comprend plusieurs établissements, elle devra déclarer sur le
+formulaire n° 2502-SD les bases globales correspondantes (lignes A à C du
+formulaire n° 2502-SD) de l’ensemble de ses établissements. Ainsi la ligne I
+«Total taxe brute» correspond à la taxe calculée pour tous les établissements
+de l’entreprise (Cf. II B 4 et 5).
+
+**RAPPEL :**
+
+**Les**
+
+**déclarations**
+
+**de**
+
+**taxe**
+
+**sur**
+
+**les**
+
+**salaires**
+
+**doivent**
+
+**depuis**
+
+**le**
+
+**1er**
+
+**janvier**
+
+**2019**
+
+**être**
+
+**obligatoirement**
+
+**souscrites**
+
+**par**
+
+**voie**
+
+**électronique**
+
+**(**
+
+**XIV de l'article 1649 quater B quater du code général des impôts (CGI). Cette obligation complète celle prévue en matière de télérèglement prévue à l'article 1681 septies 5 du CGI**
+
+**applicable, depuis 2015, à l'ensemble des employeurs assujettis à la taxe.**
+
+**En cas de non respect des obligations de télédéclaration ou télépaiement, et conformément à l'article 1738 du CGI, les pénalités applicables s'élèvent à 0,2 % du montant déclaré ou**
+
+**payé avec un minimum de 60 €.**
+
+**Si vous avez recours aux services d'un prestataire comptable (expert-comptable, organisme de gestion agréé...), ce dernier peut vous proposer d'assurer la télétransmission de vos**
+
+**informations. Par ailleurs, vous pouvez également accéder directement, dans votre espace abonné professionnel sur le site impots.gouv.fr, au télérèglement en ligne de cette taxe.**
+
+**Pour vous guider, vous trouverez des fiches techniques sur le site impots.gouv.fr en renseignant « Fiche focus sur les téléprocédures » dans la barre de recherche : « Fiche AIU 9 :**
+
+**Déclarer et payer la taxe sur les salaires».**
+
+La déclaration annuelle permettant la liquidation et la régularisation de la
+taxe sur les salaires doit être déposée au plus tard le 15 janvier de l’année
+qui suit celle au titre de laquelle la taxe est due.
+
+En cas de transfert de siège, du principal établissement ou du domicile, les
+versements s’effectuent auprès du service des impôts des entreprises (SIE)
+dont dépend la nouvelle adresse.
+
+En cas de cession ou de cessation d’activité, l’employeur est tenu de
+souscrire dans les soixante jours et au plus tard le 15 janvier de l’année
+suivante la déclaration annuelle de liquidation et de régularisation de la
+taxe sur les salaires accompagnée du paiement y afférent.
+
+En cas de décès de l’employeur, la déclaration n° 2502-SD s’effectue dans les
+six mois du décès et au plus tard le 15 janvier de l’année suivante
+accompagnée du paiement y afférent.
+
+**Les employeurs dont le montant annuel de taxe sur les salaires n’excède pas celui de la franchise (1 200 €) ou de l’abattement prévu en faveur de certains**
+
+**organismes ou associations (24 041 €) sont dispensés du dépôt de la déclaration annuelle (Cf. II. C 3 et 4).**
+
+En cas de besoin, vous pouvez vous procurer le formulaire n° 2502-SD sur le
+site du impots.gouv à l’adresse suivante : www.impots.gouv.fr.
+
+1. Base imposable (art. 231 du CGI) :
+
+La taxe sur les salaires due est calculée sur le montant brut des
+rémunérations entendues au sens des règles prévues à l'article L. 136-2 du
+code de la sécurité sociale, sans qu'il soit toutefois fait application du
+deuxième alinéa du I et 6 ° du II de cet article.
+
+Les exonérations prévues au III de l'article L. 136-2 du code de la sécurité
+sociale sont applicables en matière de TS.
+
+Désormais, la taxe sur les salaires due est calculée sur le montant des
+rémunérations retenues pour la détermination de l'assiette de la contribution
+prévue à l'article L. 136-1 du code de la sécurité sociale (CSS), à
+l'exception des avantages mentionnés aux I des articles 80 bis et 80
+quaterdecies du CGI, et sans que la réduction mentionnée au I de l'article L.
+136-2 du CSS ne soit applicable. Par conséquent, les montants exclus de
+l'assiette de la CSG sont également exclus de celle de la taxe sur les
+salaires (cf. code de la sécurité sociale, articles L. 136-1-1 à L. 136-1-3).
+
+– des rémunérations versées aux salariés bénéficiaires d’un contrat
+d’accompagnement dans l’emploi ou d’un contrat d’avenir définis respectivement
+aux articles L. 5134-20 et L. 5134-35 du code du travail ainsi que celles
+versées aux titulaires, dans les départements d’outre-mer, de contrats
+d’insertion par l’activité prévus à l’article L. 522-8 du code de l’action
+sociale et des familles (CGI, art. 231 bis N);
+
+– de la rémunération d’un salarié à domicile dans les conditions prévues à
+l’article 199 sexdecies du CGI ou d’un assistant maternel régi par les
+articles L. 421-1 et suivants et L. 423-1 et suivants du code de l’action
+sociale et des famillesversée par un particulier (CGI, art. 231 bis P);
+
+– la rémunération des personnes recrutées par les organismes et œuvres sans
+but lucratif visés aux a et b du 1° du 7 de l’article 261 du CGI, notamment
+par les associations régies par la loi du 1er juillet 1901, ainsi que par les
+organismes permanents à caractère social des collectivités locales et des
+entreprises, à l’occasion et pour la durée d’une manifestation de bienfaisance
+ou de soutien, exonérées de TVA en application du paragraphe c du 1° du 7 du
+même article (CGI art. 231 bis L);
+
+– des rémunérations versées aux enseignants des centres de formation
+d’apprentis, pour les rémunérations versées à compter du 1er janvier 2006
+(CGI, art. 231 bis R).
+
+– des rémunérations versées aux personnels mis à disposition d'un
+établissement supérieur consulaire mentionné à l'article L. 711-17 du code de
+commerce et organisant des formations conduisant à la délivrance, au nom de
+l'État, d'un diplôme sanctionnant cinq années d'études après le baccalauréat
+(CGI, art. 231 bis V).
+
+Enfin, les rémunérations versées par les employeurs agricoles, à l’exception
+de ceux énumérés par les articles 53 bis et 53 ter de l’annexe III au CGI,
+bénéficient d’une exonération de fait de taxe sur les salaires en application
+de la jurisprudence du Conseil d’État (paragraphe 30 du BOI-TPS-TS).
+
+Pour une présentation détaillée de l'assiette de la taxe sur les salaires,
+vous pouvez vous reporter à la base de documentation BOFiP-Impot à la
+référence BOI-TPS-TS-20 consultable à l'adresse suivante : impots.gouv.fr
+rubrique documentation, "accédez à la documentation fiscale", "accès au
+bulletin officiel des finances publiques – Impots".
+
+Pour la liquidation générale de fin d’année ou en cas de cession ou de
+cessation d’entreprise en cours d’année, le cadre I de la déclaration n°
+2502-SD comprend le montant total des rémunérations brutes individuelles
+versées annuellement (ou jusqu’à la date de cession ou de cessation).
+
+Ce montant est déterminé à partir des éléments figurant, pour la majorité des
+entreprises, sur la déclaration sociale nominative (DSN) ou, pour celles non
+concernées par la DSN, sur la déclaration annuelle des données sociales
+unifiées (DADS-U).
+
+La taxe comporte un taux normal appliqué à la totalité des rémunérations
+brutes individuelles et des taux majorés appliqués aux rémunérations brutes
+individuelles qui dépassent un certain seuil.
+
+Le taux de 4,25 % (taux normal) est d'abord appliqué sur la totalité de la
+base imposable correspondant au montant global des rémunérations brutes
+individuelles versées pendant l'année.
+
+9 147 €
+
+Le taux normal de 4,25 % est réduit à
+
+**cerfa**
+
+**￼**
+
+3. Exemple de calcul pour une entreprise ayant un établissement unique en
+Métropole et employant un seul salarié :
+
+|  |  |  |  |  | (ligne A) : |  |  |  |  | x |  | 4,25% = |  | arrondi à |  |  | . Ce montant est porté ligne D0. |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  |  | ( 18 259 € |  |  | - |  |  | ) x |  | 4,25% = |  | 387,26 € |  | . Ce montant arrondi à |  |  | 387 € |  | est porté ligne D1. |  |
+|  |  | ( |  |  | - | 18 259 € ) x |  |  |  | 9,35%= |  |  |  | . Ce montant arrondi à |  |  |  |  | est porté ligne D2. |  |
+|  |  |  |  |  |  |  |  |  |  |  |  | arrondi à |  | (ligne G). |  |  |  |  |  |  |
+| Total taxe brute = |  |  | x |  | 100% | = |  |  |  |  |  | portée ligne I. |  |  |  |  |  |  |  |  |
+| • Métropole |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  | Soit une rémunération brute annuelle de |  |  |  | 178 000 € |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  | 178 000 € x |  |  | 4,25%= |  |  |  |  |  |  | . Ce montant arrondi à |  |  |  |  | est porté ligne D0. |  |  |  |
+|  |  | ( 18 259 € |  |  | - |  | ) x |  |  | 4,25% = |  | 387,26 € |  | . Ce montant arrondi à |  |  | 387 € |  | est porté ligne D1. |  |
+|  |  | ( 178 000 € - |  |  |  | 18 259 € ) x |  |  |  | 9,35%= |  |  |  | . Ce montant arrondi à |  |  |  |  | est porté ligne D2. |  |
+|  |  | • Départements d’outre-mer : Guadeloupe, Martinique et Réunion |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  | x |  | 2,95% = |  | 442,50 € |  |  |  | . Ce montant arrondi à |  | 443 € |  | est porté ligne E. |  |  |  |  |
+|  |  | • Département d’outre-mer : Guyane |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  | Soit une rémunération brute annuelle de |  |  |  | 20 000 € |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  | 20 000 € |  | x |  | 2,55% = |  |  | 510 € |  |  | (reporté ligne F). |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  | ( |  |  | + | 387 € + |  | + | 443 € |  | + | 510 € | ) = |
+| Ce montant sera porté ligne G. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Soit une taxe brute de |  |  |  |  | x | 100% |  | = |  |  |  | porté ligne I. |  |  |  |  |  |  |  |  |
+|  |  | 5. Exemple de calcul pour une entreprise ayant deux établissements en Métropole et assujettie à la taxe sur les salaires à 100 % (ligne H). |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  | L'établissement n°1 emploie deux salariés ayant chacun une rémunération brute annuelle égale à |  |  |  |  |  |  |  |  |  |  |  |  |  | 20 000 € |  |  |  |  |
+|  |  | 20 000 € |  | x 2 = |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  | 18 259 € |  | - |  |  | = |  |  |  |  | = |  | x 2 = |  |  |  |  |  |  |
+|  |  | 20 000 € |  | - |  | 18 259 € | = |  |  |  |  | = |  | x 2 = |  |  |  |  |  |  |
+|  |  |  |  |  | x 2 = |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  | 18 259 € |  | - |  | = |  |  |  | = |  |  | x 2 = |  |  |  |  |  |  |  |
+|  |  |  |  |  | - 18 259 €= |  |  |  |  |  | = |  | x 2 = |  |  |  |  |  |  |  |
+|  |  | Sur la déclaration n° 2502, indiquer le total entreprise (bases annuelles des établissements n° l et n° 2) : |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  | Calcul des bases totales de l’entreprise : |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  | + |  |  |  | = |  |  |  |  |  | . Ce montant sera porté ligne A. |  |  |  |  |  |  |
+|  |  |  |  |  | + |  |  |  | = |  |  |  |  | . Ce montant sera porté ligne A1. |  |  |  |  |  |  |
+|  |  |  |  |  | + |  |  |  | = |  |  |  |  | . Ce montant sera porté ligne A2. |  |  |  |  |  |  |
+|  |  | Calcul de la taxe brute de l’entreprise : |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  | x | 4,25% = |  |  |  | arrondi à |  |  |  |  |  |  |  | . Ce montant sera porté ligne D0. |  |  |  |  |  |  |
+|  | x | 4,25% = |  |  |  | arrondi à |  |  |  |  |  |  |  | . Ce montant sera porté ligne D1. |  |  |  |  |  |  |
+|  | x | 9,35%= |  |  |  | arrondi à |  |  |  |  |  |  |  | . Ce montant sera porté ligne D2. |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  | + |  |  | + |  | = |  |  |  | Ce montant sera porté ligne G. |  |
+|  |  | Total taxe brute pour l'ensemble de l'entreprise = |  |  |  |  |  |  |  | x |  | 100% | = |  |  |  | .Ce montant sera porté ligne I. |  |  |  |
+
+**C - Mesures d'exonération ou d’allègement en faveur de certains assujettis**
+
+2. Exonération des employeurs partiellement assujettis à la TVA
+
+| 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | Plus de 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 20 |  |
+
+3. Mesures d’allègement total ou partiel (franchise et décote)
+
+La base imposable et le montant net de l’impôt dû sont arrondis à l’euro le
+plus proche. Les bases et cotisations inférieures à 0,50 euro sont négligées
+et celles supérieures ou égales à 0,50 euro sont comptées pour 1.
+
+Il est préconisé d’appliquer les règles d’arrondis avant transmission au
+service compétent de la DGFiP, pour ne transmettre que des bases et
+cotisations déjà arrondies et sans décimales.
+
+Tous les calculs intermédiaires et de report doivent être effectués après
+avoir appliqué les règles d’arrondis, pour ne pas lever d’éventuelles
+anomalies de calcul et/ou report.
+
+Soit une rémunération brute annuelle de 180 000 € versées en 2025 par un
+employeur assujetti à la taxe sur les salaires à 100 % (cf. ligne H).
+
+| Base taux normal : | 180 000 € |  | 180 000 € | 7 650,00 € | 7 650 € |  |
+|---|---|---|---|---|---|---|
+| Base 1er taux majoré : |  | 9 147 € |  |  |  |  |
+| Base 2è taux majoré : | 180 000 € |  |  | 15 122,78 € |  | 15 123 € |
+| Total entreprise : (ligne D0 + D1 +D2) = |  |  | 23 160,00 € | 23 160 € |  |  |
+|  | 23 160 € |  | 23 160 € |  |  |  |
+
+4. Exemple de calcul pour une entreprise ayant un établissement en Métropole,
+un établissement en Guadeloupe et un établissement en Guyane et employant un
+seul salarié dans chacun de ces établissements.
+
+versée en 2025 par un employeur assujetti à la taxe sur les salaires à 100 %
+(cf. ligne H).
+
+| Base taux normal : |  |  | 7 565,00 € |  |  | 7 565 € |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|
+| Base 1er taux majoré : |  | 9 147 € |  |  |  |  |  |  |  |
+| Base 2è taux majoré : |  |  |  |  | 14 935,78 € |  |  | 14 936 € |  |
+| Soit une rémunération brute annuelle de 15 000 € versée en 2025 par un employeur assujetti à la taxe sur les salaires à 100 % (ligne H). |  |  |  |  |  |  |  |  |  |
+| Base taux normal : | 15 000 € |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  | versée en 2025 par un employeur assujetti à la taxe sur les salaires à 100 % (ligne H). |  |  |  |
+| Base taux normal : |  |  |  |  |  |  |  |  |  |
+| Total entreprise : (ligne D0 + D1 +D2 + E + F), soit |  |  | 7 565 € |  |  | 14 936 € |  |  | 23 841 € |
+|  | 23 841 € |  | 23 841 € |  |  |  |  |  |  |
+| Base taux normal : |  | 40 000 € |  |  |  |  |  |  |  |
+| Base 1er taux majoré : |  | 9 147 € | 9 112 € |  | 9 112 € |  | 18 224 € |  |  |
+| Base 2è taux majoré : |  |  | 1 741 € |  | 1 741 € |  | 3 482 € |  |  |
+| L’établissement n° 2 emploie deux salariés ayant chacun une rémunération brute annuelle égale à |  |  |  |  |  |  | 160 000 € |  |  |
+| Base taux normal : | 160 000 € |  | 320 000 € |  |  |  |  |  |  |
+| Base 1er taux majoré : |  | 9 147 € | 9 112 € | 9 112 € |  | 18 224 € |  |  |  |
+| Base 2è taux majoré : | 160 000 € |  | 141 741 € | 141 741 € |  | 283 482 € |  |  |  |
+| Base taux normal : | 40 000 € | 320 000 € | 360 000 € |  |  |  |  |  |  |
+| Base 1er taux majoré : | 18 224 € | 18 224 € | 36 448 € |  |  |  |  |  |  |
+| Base 2è taux majoré : | 3 482 € | 283 482 € | 286 964 € |  |  |  |  |  |  |
+| 360 000 € | 15 300,00 € |  | 15 300 € |  |  |  |  |  |  |
+| 36 448 € | 1 549,04 € |  | 1 549 € |  |  |  |  |  |  |
+| 286 964 € | 26 831,13 € |  | 26 831 € |  |  |  |  |  |  |
+| Total entreprise : (ligne D0 + D1 +D2), soit |  |  | 15 300 € | 1 549 € |  | 26 831 € | 43 680 € |  |  |
+|  |  |  | 43 680 € |  |  | 43 680 € |  |  |  |
+
+1. Chiffre d’affaires n’excédant pas les limites de la franchise en base de
+TVA (CGI, art. 293 B et 231-1 2° alinéa).
+
+Les rémunérations versées par les employeurs dont le chiffre d’affaires
+réalisé au cours de l’année civile précédant le versement de ces rémunérations
+n’excède pas les limites définies au I, III et IV de l’article 293 B du Code
+général des impôts sont exonérées de la taxe sur les salaires.
+
+Ce chiffre d'affaires doit s'apprécier au regard de l'ensemble des recettes et
+autres produits, y compris ceux qui n'entrent pas dans le champ d'application
+de la TVA (notamment la perception de dividendes et subventions non imposables
+à la TVA).
+
+Les personnes ou organismes qui, l’année civile précédant celle des paiements
+des rémunérations, n’ont pas été assujettis à la taxe sur la valeur ajoutée
+sur 90 % au moins de leur chiffre d’affaires restent redevables de la taxe sur
+les salaires dans le rapport existant, au titre de cette même année civile,
+entre le chiffre d’affaires non passible de la taxe sur la valeur ajoutée et
+le chiffre d’affaires total. Pour les employeurs possédant plusieurs
+établissements payant la taxe sur les salaires, le même pourcentage est
+applicable à l’ensemble des établissements, quelle que soit l’activité de
+chacun d’eux, sauf lorsque des secteurs distincts sont constitués en matière
+de TVA.
+
+Toutefois, lorsque ce pourcentage à faire figurer ligne H, cadre I du
+formulaire n° 2502-SD, est compris entre 10 et 20 %, il y a lieu de substituer
+le pourcentage indiqué dans le tableau ci-après :
+
+Pourcentage du chiffre d'affaires non soumis à la TVA
+
+Pourcentage de taxe sur les salaires à retenir (ligne H)
+
+Pas de réduction
+
+Le rapport d'assujettissement à la taxe sur les salaires s'applique après la
+répartition du montant total de chaque rémunération brute individuelle entre
+les tranches du barème progressif d'imposition, c'est à dire au montant de
+chacune des fractions de la rémunérations passibles des taux majorés. A titre
+de simplification, le montant de la taxe due peut également être déterminé en
+appliquant ce rapport directement au montant de la taxe calculée sur le
+montant total de chacune des rémunérations concernées, ainsi que le propose la
+déclaration n° 2502-SD. Ce rapport d'assujettissement à la TS peut faire
+l'objet d'une troncature au centième par l'employeur. En d'autres termes,
+lorsqu'il est exprimé en pourcentage, il peut être arrondi à l'unité
+inférieure. Par exemple, lorsque le rapport d'assujettissement calculé par
+l'employeur est égal à 82,7 %, il peut être arrondi à 82 %.
+
+L'employeur n'ayant, au regard de la TVA, qu'un seul secteur d'activité,
+portera les renseignements A à I dans la première colonne.
+
+L'employeur possédant plusieurs secteurs utilisera par contre les différentes
+colonnes prévues à cet effet. Pour les salariés affectés de manière permanente
+et exclusive à un secteur, le pourcentage d'imposition (ligne H) correspond au
+prorata spécifique de taxe sur les salaires du secteur. Pour le personnel
+commun, on retient le pourcentage général de taxe sur les salaires de
+l'entreprise.
+
+**III**
+
+Désormais, l'ensemble des assujettis à la taxe sur les salaires sont dans
+l'obligation de télépayer cette taxe.
+
+**IV**
+
+Franchise : La taxe sur les salaires n’est pas due pour le calcul de l’année
+2025 lorsque son montant annuel n’excède pas 1 200 € ; cette limite s’apprécie
+quelle que soit la durée d’exercice de l’activité de l’employeur au cours de
+l’année civile.
+
+Décote : L’employeur dont le montant annuel de la taxe sur les salaires est
+supérieur à 1 200 € sans excéder 2 040 € bénéficie pour le calcul de l’année
+2025 d’une décote égale aux trois quarts de la différence entre cette limite
+de 2 040 € et le montant réel de sa taxe.
+
+Exemple de calcul avec pourcentage d’assujettissement et décote :
+
+- Avec un pourcentage d’assujettissement de 50 % : taxe brute : 2 200 € x 50 %
+= 1 100 €.
+
+Aucune taxe n’est due.
+
+- Avec un pourcentage d’assujettissement de 60 % :
+
+Total taxe : 2 200 x 60 % = 1 320 € (ligne I)
+
+Décote : (2 040 – 1 320) x 3/4 = 540 € (case K)
+
+Taxe nette due : 1 320 – 540 = 780 € (case M)
+
+4. Abattement
+
+L'article 88 de la loi n° 2016-1917 du 30 décembre 2016 de finances pour 2017
+a modifié le champ d'application de l'article 1679 A du CGI, qui s'étend, à
+compter du 1er janvier 2017, aux association loi 1901, fondations reconnues
+d'utilité publique, centres de lutte contre le cancer mentionnés à l'article
+L.6162-1 du code de la santé publique, syndicats professionnels et leurs
+unions mentionnés au titre III du livre Ier de la deuxième partie du code du
+travail ainsi qu'aux mutuelles régies par le code de la mutualité lorsqu'elles
+emploient moins de trente salariés ou lorsqu'elles relèvent du livre III du
+même code et emploient au moins trente salariés ainsi que leurs groupements
+mentionnés à l'article 239 quater D du CGI lorsqu'ils sont exclusivement
+constitués de personnes morales mentionnées à ce même article 1679 A du CGI.
+Pour la taxe due au titre des salaires versés en 2025, l'abattement est fixé à
+24 041 €.
+
+**Important : L’abattement s’applique après les mesures d’allègement mentionnées ci-dessus au 3 .**
+
+**L’excédent éventuel de l’abattement par rapport à la taxe n’est ni restituable, ni reportable.**
+
+5. Détails des sommes versées et des excédents imputés au titre de l'année
+2025
+
+MOIS ou
+
+TRIMESTRE
+
+Montant du versement provisionnel (**) (et/ou de l'excédent 2024 utilisé en
+2025)
+
+MOIS ou
+
+TRIMESTRE
+
+Montant du versement provisionnel (et/ou de l'excédent 2024 utilisé en 2025)
+
+Report d'excédent 2024 utilisé en 2025 (*)
+
+Report TOTAL
+
+Janv-25
+
+Juin ou 2e trimestre 2025
+
+| Fév-25 | Juill-25 |
+|---|---|
+| Mars ou 1er |  |
+| trimestre 2025 | Août-25 |
+| Avr-25 | Septembre ou 3e |
+|  | trimestre 2025 |
+| Mai-2025 | Oct-25 |
+
+Nov-25
+
+TOTAL
+
+Total des versements 2025 : à reporter en case N
+
+(*) Ce report d'excédent correspond au total des lignes B des formulaires n°
+2501-SD. (**) Ce versement correspond à la ligne C du formulaire n° 2501-SD.
+
+**MODALITÉS DE PAIEMENT OU DE REMBOURSEMENT**
+
+En principe, le complément de taxe dû au Trésor dans le cadre de la
+liquidation et la régularisation de la taxe sur les salaires doit être versé
+au plus tard le 15 janvier de l’année qui suit celle au titre de laquelle la
+taxe est due.
+
+**Important : Le complément de taxe à verser le 15 janvier 2026 comprend la taxe due au titre du mois de décembre 2025 ou du 4ème trimestre 2025.**
+
+Pour profiter de ce service, vous devez créer votre espace personnel et
+adhérer au service « payer » à partir du site impots.gouv.fr, rubrique « Mon
+espace Abonné».
+
+En cas de situation excédentaire, si l’entreprise souhaite se faire rembourser
+l’excédent de versement constaté à la ligne 21 de la déclaration n° 2502-SD,
+elle doit inscrire le montant du remboursement demandé au cadre R de la ligne
+22 et joindre un RIB à l’appui de sa déclaration.
+
+Si vous disposez d’une créance sur le Trésor (crédit de TVA, excédent d’impôt
+sur les sociétés, ou de taxe sur les salaires) vous pouvez utiliser tout ou
+partie de cette créance pour payer un impôt professionnel encaissé par les
+services des impôts des entreprises de la Direction générale des finances
+publiques (DGFiP). Pour cela, vous devez cocher la case correspondante située
+en première page du formulaire n° 2502-SD et souscrire le formulaire n° 3516.
+Pour obtenir des informations sur ce service et le formulaire à souscrire,
+vous pouvez contacter votre service des impôts ou consulter le site
+impots.gouv.fr.
+
+**TAXE NETTE DUE AU TITRE DE 2025 ET PÉRIODICITE DE VERSEMENTS EN 2026**
+
+La périodicité de versements de taxe sur les salaires en 2026 sera fonction de
+la taxe nette due au titre de l’année 2025.
+
+Elle sera fixée pour l’année entière**. Elle peut être annuelle, trimestrielle
+ou mensuelle.
+
+Périodicité annuelle
+
+- Si votre taxe nette due au titre de l’année 2025 (M de la ligne 17 du
+formulaire n° 2502-SD) est inférieure à 4 000 €, vous êtes dispensé, en 2026,
+d’effectuer des versements infra-annuels. Vous n’effectuerez qu’un seul
+versement annuel et ne déposerez qu’une déclaration annuelle n° 2502-SD au
+plus tard le 15 janvier 2027 pour les salaires versés au titre de l’année
+2026.
+
+**Périodicité trimestrielle**
+
+- Si votre taxe nette due au titre de l’année 2025 (M de la ligne 17 du
+formulaire n° 2502-SD) est comprise entre 4 000 € et 10 000 €, vous déposerez
+le relevé de versement provisionnel n° 2501-SD accompagné du versement
+correspondant dans les 15 premiers jours de chaque trimestre civil pour le
+trimestre écoulé.
+
+**Périodicité mensuelle**
+
+- Si votre taxe nette due au titre de l’année 2025 (M de la ligne 17 du
+formulaire n° 2502-SD) est supérieure à 10 000 €, vous déposerez le relevé de
+versement provisionnel n° 2501-SD accompagné du versement correspondant dans
+les 15 premiers jours du mois suivant celui au titre duquel la taxe est due.
+
+```catala
+champ d'application Liquidation:
+  définition positif de montant égal à si montant > 0 € alors montant sinon 0 €
+
+  # « A x 4,25 % », « A1 x 4,25 % », « A2 x 9,35 % », « B x 2,95 % »,
+  # « C x 2,55 % » ; « L'arrondissement des bases et des cotisations
+  # s'effectue à l'euro le plus proche ».
+  définition ligne_d0 égal à arrondi de ((arrondi de base_a) * 4,25 %)
+  définition ligne_d1 égal à arrondi de ((arrondi de base_a1) * 4,25 %)
+  définition ligne_d2 égal à arrondi de ((arrondi de base_a2) * 9,35 %)
+  définition ligne_e égal à arrondi de ((arrondi de base_b) * 2,95 %)
+  définition ligne_f égal à arrondi de ((arrondi de base_c) * 2,55 %)
+  # « Lignes D0+D1+D2+E+F »
+  définition ligne_g égal à ligne_d0 + ligne_d1 + ligne_d2 + ligne_e + ligne_f
+  # « Total taxe brute G x H »
+  définition ligne_i égal à arrondi de (ligne_g * (pourcentage_d_imposition / 100,0))
+
+  # « Franchise [...] si le montant en ligne 13 est inférieur ou égal à
+  # 1 200€, reporter le montant inscrit en ligne 13 »
+  définition ligne_j égal à si ligne_i <= 1 200 € alors ligne_i sinon 0 €
+  # « Décote (si le montant en ligne 13 est supérieur à 1 200 € mais
+  # inférieur ou égal à 2 040 €, calculer (2 040 – montant total inscrit en
+  # ligne 13) x 3/4) »
+  définition ligne_k égal à
+    si ligne_i > 1 200 € et ligne_i <= 2 040 €
+    alors arrondi de ((2 040 € - ligne_i) * 75 %)
+    sinon 0 €
+  # « Abattement réservé aux employeurs mentionnés à l'article 1679 A du CGI
+  # [si montant de la ligne 13 – ( ligne 14 ou ligne 15)] < 24 041 € alors
+  # porter ce montant, sinon inscrire 24 041 € »
+  définition ligne_l égal à
+    si non employeur_article_1679_a alors 0 €
+    sinon (si ligne_i - ligne_j - ligne_k < 24 041 €
+           alors ligne_i - ligne_j - ligne_k sinon 24 041 €)
+  # « Taxe nette avant imputation des acomptes et excédents : ligne 13 –
+  # (ligne 14 ou Ligne 15 + ligne 16) »
+  définition ligne_m égal à ligne_i - ligne_j - ligne_k - ligne_l
+
+  définition ligne_n égal à (arrondi de acomptes_versés)
+  # « Solde de la taxe à acquitter ( ligne 17 – ligne 18 – ligne 26 + ligne
+  # 27 si le résultat est > 0) »
+  définition ligne_p égal à
+    positif de (ligne_m - ligne_n - (arrondi de solde_déjà_versé)
+                + (arrondi de remboursement_déjà_demandé))
+  # « Excédent de versement (ligne 18 – ligne 17 + ligne 26 – ligne 27 si le
+  # résultat est > ou = à 0 [...]) »
+  définition ligne_q égal à
+    positif de (ligne_n - ligne_m + (arrondi de solde_déjà_versé)
+                - (arrondi de remboursement_déjà_demandé))
+
+  # Notice : taxe nette (ligne 17) « inférieure à 4 000 € » : un seul
+  # versement annuel ; « comprise entre 4 000 € et 10 000 € » : trimestriel ;
+  # « supérieure à 10 000 € » : mensuel.
+  définition périodicité_de_l_année_suivante égal à
+    si ligne_m < 4 000 € alors Annuelle
+    sinon (si ligne_m <= 10 000 € alors Trimestrielle sinon Mensuelle)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestGrandEmployeur:
+  résultat r contenu Liquidation
+
+champ d'application TestGrandEmployeur:
+  définition r égal à résultat de Liquidation avec {
+    -- base_a: 600 000 000 €
+    -- base_a1: 100 000 000 €
+    -- base_a2: 400 000 000 €
+    -- base_b: 15 000 €
+    -- base_c: 10 000 €
+    -- pourcentage_d_imposition: 82,0
+    -- employeur_article_1679_a: faux
+    -- acomptes_versés: 50 000 000 €
+    -- solde_déjà_versé: 0 €
+    -- remboursement_déjà_demandé: 0 €
+  }
+  assertion r.ligne_d0 = 25 500 000 €
+  assertion r.ligne_d1 = 4 250 000 €
+  assertion r.ligne_d2 = 37 400 000 €
+  # 15 000 € x 2,95 % = 442,50 €, arrondi à 443 € (exemple de la notice).
+  assertion r.ligne_e = 443 €
+  assertion r.ligne_f = 255 €
+  assertion r.ligne_g = 67 150 698 €
+  # 82 % de 67 150 698 € = 55 063 572,36 €.
+  assertion r.ligne_i = 55 063 572 €
+  assertion r.ligne_m = 55 063 572 €
+  assertion r.ligne_p = 5 063 572 €
+  assertion r.ligne_q = 0 €
+  assertion r.périodicité_de_l_année_suivante = Mensuelle
+
+#[test]
+déclaration champ d'application TestFranchiseEtDécote:
+  résultat franchise contenu Liquidation
+  résultat décote contenu Liquidation
+  résultat plafond_décote contenu Liquidation
+
+champ d'application TestFranchiseEtDécote:
+  # 28 235 € x 4,25 % = 1 199,99 €, arrondi à 1 200 € : franchise.
+  définition franchise égal à résultat de Liquidation avec {
+    -- base_a: 28 235,29 €
+    -- base_a1: 0 €
+    -- base_a2: 0 €
+    -- base_b: 0 €
+    -- base_c: 0 €
+    -- pourcentage_d_imposition: 100,0
+    -- employeur_article_1679_a: faux
+    -- acomptes_versés: 300 €
+    -- solde_déjà_versé: 0 €
+    -- remboursement_déjà_demandé: 0 €
+  }
+  assertion franchise.ligne_i = 1 200 €
+  assertion franchise.ligne_j = 1 200 €
+  assertion franchise.ligne_m = 0 €
+  assertion franchise.ligne_q = 300 €
+  assertion franchise.périodicité_de_l_année_suivante = Annuelle
+  # 1 700 € : décote de (2 040 − 1 700) x 3/4 = 255 €.
+  définition décote égal à résultat de Liquidation avec {
+    -- base_a: 40 000 €
+    -- base_a1: 0 €
+    -- base_a2: 0 €
+    -- base_b: 0 €
+    -- base_c: 0 €
+    -- pourcentage_d_imposition: 100,0
+    -- employeur_article_1679_a: faux
+    -- acomptes_versés: 0 €
+    -- solde_déjà_versé: 0 €
+    -- remboursement_déjà_demandé: 0 €
+  }
+  assertion décote.ligne_j = 0 €
+  assertion décote.ligne_k = 255 €
+  assertion décote.ligne_m = 1 445 €
+  # 2 040 € : décote nulle ; au-delà, plus de décote.
+  définition plafond_décote égal à résultat de Liquidation avec {
+    -- base_a: 48 000 €
+    -- base_a1: 0 €
+    -- base_a2: 0 €
+    -- base_b: 0 €
+    -- base_c: 0 €
+    -- pourcentage_d_imposition: 100,0
+    -- employeur_article_1679_a: faux
+    -- acomptes_versés: 0 €
+    -- solde_déjà_versé: 0 €
+    -- remboursement_déjà_demandé: 0 €
+  }
+  assertion plafond_décote.ligne_i = 2 040 €
+  assertion plafond_décote.ligne_k = 0 €
+  assertion plafond_décote.ligne_m = 2 040 €
+
+#[test]
+déclaration champ d'application TestAbattement:
+  résultat association contenu Liquidation
+  résultat petite_association contenu Liquidation
+
+champ d'application TestAbattement:
+  # 30 000 € de taxe : abattement de 24 041 € (24 256 € en 2026), reste 5 959 €.
+  définition association égal à résultat de Liquidation avec {
+    -- base_a: 705 882 €
+    -- base_a1: 0 €
+    -- base_a2: 0 €
+    -- base_b: 0 €
+    -- base_c: 0 €
+    -- pourcentage_d_imposition: 100,0
+    -- employeur_article_1679_a: vrai
+    -- acomptes_versés: 4 000 €
+    -- solde_déjà_versé: 1 000 €
+    -- remboursement_déjà_demandé: 200 €
+  }
+  assertion association.ligne_i = 30 000 €
+  assertion association.ligne_l = 24 041 €
+  assertion association.ligne_m = 5 959 €
+  # 5 959 − 4 000 − 1 000 + 200 = 1 159 €.
+  assertion association.ligne_p = 1 159 €
+  assertion association.périodicité_de_l_année_suivante = Trimestrielle
+  # 1 700 € : décote de 255 €, puis abattement du reste.
+  définition petite_association égal à résultat de Liquidation avec {
+    -- base_a: 40 000 €
+    -- base_a1: 0 €
+    -- base_a2: 0 €
+    -- base_b: 0 €
+    -- base_c: 0 €
+    -- pourcentage_d_imposition: 100,0
+    -- employeur_article_1679_a: vrai
+    -- acomptes_versés: 0 €
+    -- solde_déjà_versé: 0 €
+    -- remboursement_déjà_demandé: 0 €
+  }
+  assertion petite_association.ligne_k = 255 €
+  assertion petite_association.ligne_l = 1 445 €
+  assertion petite_association.ligne_m = 0 €
+
+#[test]
+déclaration champ d'application TestMillésime2025:
+  résultat plafond_abattement contenu Liquidation
+  résultat grande_association contenu Liquidation
+  résultat salarié_unique contenu Liquidation
+  résultat deux_établissements contenu Liquidation
+
+champ d'application TestMillésime2025:
+  # Différence avec 2026 : l'abattement est de 24 041 € (24 256 € en 2026).
+  # 570 730 € x 4,25 % = 24 256,03 €, arrondi à 24 256 € : la taxe
+  # entièrement abattue en 2026 laisse 215 € à payer en 2025.
+  définition plafond_abattement égal à résultat de Liquidation avec {
+    -- base_a: 570 730 €
+    -- base_a1: 0 €
+    -- base_a2: 0 €
+    -- base_b: 0 €
+    -- base_c: 0 €
+    -- pourcentage_d_imposition: 100,0
+    -- employeur_article_1679_a: vrai
+    -- acomptes_versés: 0 €
+    -- solde_déjà_versé: 0 €
+    -- remboursement_déjà_demandé: 0 €
+  }
+  assertion plafond_abattement.ligne_i = 24 256 €
+  assertion plafond_abattement.ligne_l = 24 041 €
+  assertion plafond_abattement.ligne_m = 215 €
+  assertion plafond_abattement.ligne_p = 215 €
+  assertion plafond_abattement.périodicité_de_l_année_suivante = Annuelle
+  # Abattement de 24 041 € sur une taxe au-delà de 2^31 centimes.
+  définition grande_association égal à résultat de Liquidation avec {
+    -- base_a: 300 000 000 €
+    -- base_a1: 50 000 000 €
+    -- base_a2: 100 000 000 €
+    -- base_b: 0 €
+    -- base_c: 0 €
+    -- pourcentage_d_imposition: 100,0
+    -- employeur_article_1679_a: vrai
+    -- acomptes_versés: 25 000 000 €
+    -- solde_déjà_versé: 0 €
+    -- remboursement_déjà_demandé: 0 €
+  }
+  # 12 750 000 + 2 125 000 + 9 350 000 = 24 225 000 €.
+  assertion grande_association.ligne_i = 24 225 000 €
+  assertion grande_association.ligne_l = 24 041 €
+  assertion grande_association.ligne_m = 24 200 959 €
+  assertion grande_association.ligne_p = 0 €
+  assertion grande_association.ligne_q = 799 041 €
+  assertion grande_association.périodicité_de_l_année_suivante = Mensuelle
+  # Différence avec 2026 : seuils des taux majorés à 9 147 € et 18 259 €
+  # (9 229 € et 18 423 € en 2026). Exemple II B 3 de la notice, 180 000 € :
+  # A1 = 18 259 − 9 147 = 9 112 €, 9 112 € x 4,25 % = 387,26 €, arrondi à
+  # 387 € ; A2 = 180 000 − 18 259 = 161 741 €, x 9,35 % = 15 122,78 €,
+  # arrondi à 15 123 € ; total 23 160 € (23 148 € en 2026).
+  définition salarié_unique égal à résultat de Liquidation avec {
+    -- base_a: 180 000 €
+    -- base_a1: 9 112 €
+    -- base_a2: 161 741 €
+    -- base_b: 0 €
+    -- base_c: 0 €
+    -- pourcentage_d_imposition: 100,0
+    -- employeur_article_1679_a: faux
+    -- acomptes_versés: 0 €
+    -- solde_déjà_versé: 0 €
+    -- remboursement_déjà_demandé: 0 €
+  }
+  assertion salarié_unique.ligne_d0 = 7 650 €
+  assertion salarié_unique.ligne_d1 = 387 €
+  assertion salarié_unique.ligne_d2 = 15 123 €
+  assertion salarié_unique.ligne_g = 23 160 €
+  assertion salarié_unique.ligne_i = 23 160 €
+  # Exemple II B 5 de la notice : A = 360 000 €, A1 = 36 448 €,
+  # A2 = 286 964 € ; 15 300 € + 1 549 € + 26 831 € = 43 680 €.
+  définition deux_établissements égal à résultat de Liquidation avec {
+    -- base_a: 360 000 €
+    -- base_a1: 36 448 €
+    -- base_a2: 286 964 €
+    -- base_b: 0 €
+    -- base_c: 0 €
+    -- pourcentage_d_imposition: 100,0
+    -- employeur_article_1679_a: faux
+    -- acomptes_versés: 0 €
+    -- solde_déjà_versé: 0 €
+    -- remboursement_déjà_demandé: 0 €
+  }
+  assertion deux_établissements.ligne_d0 = 15 300 €
+  assertion deux_établissements.ligne_d1 = 1 549 €
+  assertion deux_établissements.ligne_d2 = 26 831 €
+  assertion deux_établissements.ligne_i = 43 680 €
+```

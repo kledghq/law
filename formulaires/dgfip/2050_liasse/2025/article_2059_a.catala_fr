@@ -1,0 +1,518 @@
+> Module F2050_2025_2059_a
+
+> Usage de F2050_2025_arrondis
+
+## Formulaire n° 2050-LIASSE 2025, tableau n° 2059-A-SD : Détermination des plus et moins-values
+
+_Cerfa n° 15949*07, notice n° 50446#27, impots.gouv.fr, retrieved 2026-12-13: 2050-liasse_5013.pdf, page 13; 2032-not-sd_5014.pdf, pages 12 à 13._
+
+**Détermination des plus et moins-values, tableau n° 2059-A-SD (millésime
+2025).**
+
+Champ PlusEtMoinsValues :
+
+- pour chaque immobilisation cédée (lignes 1 à 12), la valeur résiduelle
+  (colonne 6 : la valeur nette réévaluée de la colonne 3 lorsqu'elle est
+  servie, sinon la valeur d'origine de la colonne 2, moins les
+  amortissements des colonnes 4 et 5) et le montant global de la plus-value
+  ou de la moins-value (colonne 8 : le prix de vente de la colonne 7 moins la
+  valeur résiduelle) ; `qualification_complète` dit si les montants portés
+  dans les colonnes 9, 10 et 11 font, ligne par ligne, celui de la colonne 8 ;
+- le cadre A, « plus ou moins-value nette à court terme (total algébrique
+  des lignes 1 à 20 de la colonne 9) », le cadre B, « plus ou moins-value
+  nette à long terme (total algébrique des lignes 1 à 20 de la colonne 10) »,
+  « avec une ventilation par taux » (19 %, 15 % ou 12,80 %, 0 %), et le
+  cadre C, « autres plus-values taxables à 19 % (colonne 11) ».
+
+Chaque montant est arrondi à l'euro le plus proche avant les totaux. Le
+tableau n'imprime pas la formule de la colonne 6 : celle retenue ici suit
+les intitulés des colonnes et la notice. La qualification fiscale d'une
+plus-value ou d'une moins-value (court terme, long terme et son taux) et les
+montants des lignes 13 à 20 sont laissés au déclarant.
+
+**Différences avec le millésime 2026.** Mêmes colonnes, mêmes cadres, mêmes
+taux. Seule une règle de la notice diffère, sans entrer dans les calculs : la
+plus-value de cession d'un bien acquis à l'échéance d'un contrat de crédit-bail
+est à court terme à hauteur des amortissements, diminués des sommes réintégrées
+en application des articles 239 sexies, 239 sexies A et 239 sexies B du CGI
+(2026 ne cite plus l'article 239 sexies A). Ce partage entre court et long
+terme reste au déclarant (colonnes 9 et 10).
+
+```catala-metadata
+déclaration champ d'application PlusEtMoinsValues:
+  # Lignes 1 à 12, une valeur par immobilisation cédée : colonnes 2, 3, 4, 5
+  # et 7. La colonne 3 vaut 0 € lorsqu'elle n'est pas servie.
+  entrée valeurs_d_origine contenu liste de argent
+  entrée valeurs_nettes_réévaluées contenu liste de argent
+  entrée amortissements_en_franchise contenu liste de argent
+  entrée autres_amortissements contenu liste de argent
+  entrée prix_de_vente contenu liste de argent
+  # Lignes 1 à 12, colonnes 9, 10 (19 %, 15 % ou 12,80 %, 0 %) et 11, une
+  # valeur signée par immobilisation cédée (moins-value négative).
+  entrée court_terme contenu liste de argent
+  entrée long_terme_19 contenu liste de argent
+  entrée long_terme_15 contenu liste de argent
+  entrée long_terme_0 contenu liste de argent
+  entrée taxables_à_19 contenu liste de argent
+  # Lignes 13 à 20 (autres éléments), mêmes colonnes, une valeur signée par
+  # ligne.
+  entrée autres_court_terme contenu liste de argent
+  entrée autres_long_terme_19 contenu liste de argent
+  entrée autres_long_terme_15 contenu liste de argent
+  entrée autres_long_terme_0 contenu liste de argent
+  entrée autres_taxables_à_19 contenu liste de argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  # Colonnes 6 et 8, une valeur par immobilisation cédée.
+  résultat valeurs_résiduelles contenu liste de argent
+  résultat plus_ou_moins_values contenu liste de argent
+  résultat qualification_complète contenu booléen
+  résultat cadre_a contenu argent
+  résultat cadre_b_19 contenu argent
+  résultat cadre_b_15 contenu argent
+  résultat cadre_b_0 contenu argent
+  résultat cadre_b contenu argent
+  résultat cadre_c contenu argent
+```
+
+```catala
+champ d'application PlusEtMoinsValues:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  # « A – DÉTERMINATION DE LA VALEUR RÉSIDUELLE » : « Valeur d'origine* |
+  # Valeur nette réévaluée* | Amortissements pratiqués en franchise d'impôt |
+  # Autres amortissements* | Valeur résiduelle »
+  définition valeurs_résiduelles égal à
+    transforme chaque (o, n, f, a)
+    parmi (valeurs_d_origine, valeurs_nettes_réévaluées,
+      amortissements_en_franchise, autres_amortissements)
+    en (si n = 0 € alors arrondi_de de o sinon arrondi_de de n)
+      - arrondi_de de f - arrondi_de de a
+
+  # « Prix de vente | Montant global de la plus-value ou de la moins-value »
+  définition plus_ou_moins_values égal à
+    transforme chaque (p, r) parmi (prix_de_vente, valeurs_résiduelles)
+    en arrondi_de de p - r
+
+  # « Qualification fiscale des plus et moins-values réalisées * » : « Court
+  # terme | Long terme 19% | 15% ou 12,80% | 0% | Plus-value taxable à 19%
+  # (1) »
+  définition qualification_complète égal à
+    combine tout (g, c, l19, l15, l0, t)
+    parmi (plus_ou_moins_values, court_terme, long_terme_19, long_terme_15,
+      long_terme_0, taxables_à_19)
+    dans b initialement vrai
+    avec b et g = arrondi_de de c + arrondi_de de l19 + arrondi_de de l15
+      + arrondi_de de l0 + arrondi_de de t
+
+  # « CADRE A : plus ou moins-value nette à court terme (total algébrique des
+  # lignes 1 à 20 de la colonne 9) »
+  définition cadre_a égal à
+    (combine tout x parmi court_terme dans total initialement 0 €
+     avec total + arrondi_de de x)
+    + (combine tout x parmi autres_court_terme dans total initialement 0 €
+       avec total + arrondi_de de x)
+
+  # « CADRE B : plus ou moins-value nette à long terme (total algébrique des
+  # lignes 1 à 20 de la colonne 10) », « (B) avec une ventilation par taux »
+  définition cadre_b_19 égal à
+    (combine tout x parmi long_terme_19 dans total initialement 0 €
+     avec total + arrondi_de de x)
+    + (combine tout x parmi autres_long_terme_19 dans total initialement 0 €
+       avec total + arrondi_de de x)
+  définition cadre_b_15 égal à
+    (combine tout x parmi long_terme_15 dans total initialement 0 €
+     avec total + arrondi_de de x)
+    + (combine tout x parmi autres_long_terme_15 dans total initialement 0 €
+       avec total + arrondi_de de x)
+  définition cadre_b_0 égal à
+    (combine tout x parmi long_terme_0 dans total initialement 0 €
+     avec total + arrondi_de de x)
+    + (combine tout x parmi autres_long_terme_0 dans total initialement 0 €
+       avec total + arrondi_de de x)
+  définition cadre_b égal à cadre_b_19 + cadre_b_15 + cadre_b_0
+
+  # « CADRE C : autres plus-values taxables à 19 % (colonne 11) »
+  définition cadre_c égal à
+    (combine tout x parmi taxables_à_19 dans total initialement 0 €
+     avec total + arrondi_de de x)
+    + (combine tout x parmi autres_taxables_à_19 dans total initialement 0 €
+       avec total + arrondi_de de x)
+```
+
+### Formulaire
+
+DÉTERMINATION DES PLUS ET MOINS VALUES | DGFiP N° 2059-A-SD | 2025
+
+Formulaire obligatoire (article 53 A du Code général des impôts)
+
+Désignation de l'entreprise | Néant  *
+
+A – DÉTERMINATION DE LA VALEUR RÉSIDUELLE
+
+Amortissements
+
+Nature et date d'acquisition des éléments cédés* | Valeur d'origine* | Valeur nette réévaluée* | pratiqués en franchise | Autres amortissements* | Valeur résiduelle
+
+d'impôt
+
+1 | 2 | 3 | 4 | 5 | 6
+
+1
+
+2
+
+3
+
+*
+
+IMMOBILISATIONS
+
+4
+
+5
+
+6
+
+7
+
+I – | 8
+
+9
+
+10
+
+11
+
+12
+
+B – PLUS-VALUES, MOINS-VALUES | Qualification fiscale des plus et moins-values réalisées *
+
+Montant global de la plus- | Long terme
+
+Prix de vente | value ou de la moins-value | Court terme | Plus-value taxable à 19% (1)
+
+19% | 15% ou 12,80% | 0%
+
+7 | 8 | 9 | 10 | 11
+
+1
+
+2
+
+3
+
+4
+
+*
+
+IMMOBILISATIONS | 5
+
+6
+
+7
+
+8
+
+9
+
+I –
+
+10
+
+11
+
+12
+
+Fraction résiduelle de la provision spéciale de réévaluation
+
+13 | +
+
+afférente aux éléments cédés
+
+Amortissements irrégulièrement différés se rapportant aux
+
+14 | +
+
+éléments cédés
+
+Amortissements afférents aux éléments cédés mais exclus
+
+15 | +
+
+des charges déductibles par une disposition légale
+
+Amortissements | non | pratiqués | en | comptabilité | et
+
+ÉLÉMENTS | correspondant à la déduction fiscale pour investissement,
+
+16 | +
+
+définie par les lois de 1966, 1968 et 1975, effectivement
+
+utilisée
+
+Provisions pour dépréciation des titres relevant du régime
+
+18 des plus ou moins-values à long terme devenues sans objet
+
+AUTRES | au cours de l'exercice
+
+Dotations de l'exercice aux comptes de provisions pour
+
+19 dépréciation des titres relevant du régime des plus ou
+
+II – | moins-values à long terme
+
+20 Divers (détail à donner sur une note annexe) *
+
+CADRE A : plus ou moins-value nette à court terme (total
+
+algébrique des lignes 1 à 20 de la colonne 9)
+
+CADRE B : plus ou moins-value nette à long terme (total
+
+algébrique des lignes 1 à 20 de la colonne 10)
+
+(A) | (B) avec une ventilation par taux | (C)
+
+CADRE C : autres plus-values taxables à 19 % (colonne 11)
+
+* Des explications concernant cette rubrique figurent dans la notice n° 2032-NOT-SD
+
+(1) Ces plus-values sont imposables au taux de 19 % en application de l’article 208 C du CGI.
+
+### Notice
+
+**DÉTERMINATION DES PLUS ET MOINS-VALUES**
+
+**N° 2059-A**
+
+**Cadre A**
+
+**Col. 1**
+
+**Col. 2**
+
+**Col. 3**
+
+**Nature et date d'acquisition des éléments cédés**
+
+A côté de la nature de l'immobilisation, indiquer, entre parenthèses, sa date
+d'acquisition.
+
+Les plus-values réalisées à l'occasion de la cession à titre onéreux ou de
+l'expropriation des immobilisations sont à inscrire sur les lignes 1 à 12.
+
+**Lignes 1 à 12**
+
+afférentes aux:
+
+Inscrire, en premier lieu les plus-values afférentes aux éléments
+amortissables ayant fait l'objet d'une réévaluation libre ou légale, puis les
+plus-values
+
+| w | immobilisations non amortissables, réévaluées ou non; |
+|---|---|
+| w | immobilisations amortissables non réévaluées. |
+
+**Valeur d'origine**
+
+La valeur d'origine s'entend, en principe, du coût de revient. Toutefois,
+lorsque le bien cédé a été reçu à l'occasion d'une fusion, la valeur d'origine
+dépend du régime fiscal sous lequel la fusion a été placée. Il convient de
+servir cette colonne en ce qui concerne les éléments non réévalués et ceux qui
+ont fait l'objet de la réévaluation légale (articles 238 bis I et 238 bis J du
+CGI).
+
+**Valeur nette réévaluée**
+
+Il s'agit de la valeur nette réévaluée à la date du 31 décembre 1976
+(réévaluation effectuée en application de l'article 238 bis J du CGI précité)
+ou à celle de la réévaluation libre. Pour les éléments réévaluées sous le
+régime de la loi de 1959, il convient de porter la valeur d'origine réévaluées
+(cf. rubrique "autres amortissements"). En cas de cession de terrain ayant
+fait l'objet de la réévaluation légale (article 238 bis I du CGI précité),
+cette colonne n'est pas utilisée.
+
+**Col. 4**
+
+**Col. 5**
+
+**Amortissements pratiqués en franchise d'impôt**
+
+Ces amortissements s'entendent de ceux qui ont été inscrits en comptabilité et
+qui ont été admis en déduction du résultat fiscal, y compris les
+amortissements dérogatoires.
+
+**Autres amortissements**
+
+Il s'agit des amortissements correspondants aux plus-values d'actif
+réinvesties, à la déduction fiscale pour investissement définie par les lois
+de 1966, 1968 et 1975 ainsi que des amortissements réévalués (loi du 28
+décembre 1959).
+
+**Cadre B**
+
+**Col. 7**
+
+**Col. 9 et 10**
+
+**Prix de vente**
+
+Le prix s'entend du prix net, c'est à dire déduction faite des frais spéciaux
+à la charge du cédant qui s'appliquent directement à l'opération de cession
+(commissions ou courtages versés à un intermédiaire, par exemple).
+
+Pour l'impôt sur les sociétés, le régime des plus et moins-values à long terme
+concerne uniquement les titres de participations et assimilés, les titres de
+FCPR et de SCR remplissant certaines conditions qui sont détenus depuis plus
+de cinq ans ainsi que certaines de leurs distributions (art. 219 I a ter du
+CGI). Ces plus et moins-values à long terme sont inscrites colonne 10 dans la
+colonne correspondant au taux d'imposition dont elles relèvent.
+
+Les plus-values à long terme afférentes aux titres de participations et
+assimilés autres que les titres de sociétés à prépondérance immobilière (SPI)
+sont imposées au taux de 0%, sous réserve de la réintégration d'une quote-part
+de frais et charges égale à 12 % du montant brut des plus-values de cession
+dans le résultat imposable (ligne M8, tableau n° 2058-A). Peuvent également
+bénéficier du taux de 0 % certains profits liés aux titres de FCPR et SCR (
+article 219 I a sexies du CGI).
+
+Les autres plus-values à long terme sont imposées au taux de 15%. Il est
+rappelé que le régime des plus-values à long terme a cessé de s'appliquer aux
+titres de société dont le prix de revient est au moins égal à 22,8 M d'€ et
+qui remplissent les conditions ouvrant droit au régime des sociétés mères
+autres que la détention de 5 % au moins du capital. Cette exclusion du régime
+du long terme ne s’applique cependant pas aux titres qui présenteraient, en
+raison de circonstances particulières, le caractère de titres de participation
+au sens comptable (article 219 I a sexies-0 du CGI ; BOI-IS-BASE-20-20-10-10 §
+90).
+
+Le montant net des plus-values à long terme afférentes à des titres de SPI
+cotées fait l'objet d'une imposition au taux de 19 %.
+
+Le régime des plus et moins-values à long terme ne s'applique pas aux cessions
+de titres de sociétés implantées dans un État ou territoire non coopératifs au
+sens de l'article 238-0 A du CGI sauf si la société détentrice des titres
+apporte la preuve que les opérations de sa filiale étrangère sont réelles et
+ne poursuivent pas un but de fraude fiscale (article 219-I-a sexies-0 ter du
+CGI).
+
+Les plus-values ou moins-values exclues du régime des plus ou moins-values à
+long terme sont soumises au régime des plus ou moins-values à court terme.
+Elles doivent être portées, colonne 9.
+
+**Col. 11**
+
+**Ligne 20**
+
+Il s'agit: w
+
+w du montant des plus-values nettes dégagées lors de la cession d’un local à
+usage de bureau ou à usae commercial ou industriel ou d’un terrain à bâtir par
+une personne morale soumise à l'impôt sur les sociétés au profit d’une
+personne morale (art.210 F du CGI). du montant des plus-values latentes
+imposées en cas d'option pour le régime des SIIC, y compris pour les filiales
+de SIIC ou de SPPICAV (
+
+art. 208 C du CGI).
+
+Porter les ajustements de calcul nécessaires entre les plus-values et les
+moins-values comptables d'une part, les déterminations de la plus-value de
+cession et les plus-values et moins-values fiscales d'autre part.
+
+Inscrire notamment le montant des distributions et répartitions de FCPR, SCR,
+FPCI et SLP qui bénéficient, sous certaines conditions, du régime des
+plus-values à long terme (articles 38-5, 39 terdecies et 1655 sexies A du
+CGI).
+
+Pour le calcul des plus ou moins-values réalisées dans le cadre des opérations
+de crédit-bail, se référer aux commentaires figurant au BOI-BIC-PVMV-40-50
+
+Joindre une note annexe précisant le détail des ajustements opérés.
+
+**Droits attachés à un contrat de crédit-bail**
+
+| w | La plus-value de cession d'un contrat de crédit-bail est à court terme à concurrence de la fraction qui correspond aux amortissements que l'entreprise |
+|---|---|
+|  | cédante aurait pu pratiquer selon le mode linéaire si elle avait été propriétaire du bien qui fait l'objet du contrat (amortissement calculé sur le prix |
+|  | d'acquisition du bien diminué du prix prévu pour l'acceptation de la promesse unilatérale de vente, et sur la durée du contrat). |
+| w | La plus-value de cession d'un tel contrat précédemment acquis est également à court terme à hauteur des amortissements pratiqués sur ces droits. |
+
+w
+
+La plus-value de cession d'un bien acquis à l'échéance d'un contrat de
+crédit-bail est à court terme à hauteur des amortissements pratiqués sur le
+bien, augmentés des amortissements que l'entreprise aurait pu pratiquer comme
+ci-dessus pendant la période au cours de laquelle elle a été titulaire du
+contrat, eux-mêmes diminués du montant des sommes réintégrées en application
+des articles 239 sexies, 239 sexies A et 239 sexies B du CGI.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestCessions:
+  résultat r contenu PlusEtMoinsValues
+
+champ d'application TestCessions:
+  # Un matériel vendu à perte, des titres de participation vendus
+  # 60 000 000 € (plus-value à long terme à 0 %, au-delà de
+  # 21 474 836,47 €), un immeuble réévalué ; une régularisation ligne 15.
+  définition r égal à résultat de PlusEtMoinsValues avec {
+    -- valeurs_d_origine: [50 000 €; 35 000 000 €; 400 000 €]
+    -- valeurs_nettes_réévaluées: [0 €; 0 €; 650 000 €]
+    -- amortissements_en_franchise: [30 000,50 €; 0 €; 150 000 €]
+    -- autres_amortissements: [0 €; 0 €; 20 000 €]
+    -- prix_de_vente: [12 000 €; 60 000 000 €; 700 000 €]
+    -- court_terme: [-7 999 €; 0 €; 170 000 €]
+    -- long_terme_19: [0 €; 0 €; 0 €]
+    -- long_terme_15: [0 €; 0 €; 50 000 €]
+    -- long_terme_0: [0 €; 25 000 000 €; 0 €]
+    -- taxables_à_19: [0 €; 0 €; 0 €]
+    -- autres_court_terme: [0 €; 0 €; 1 200 €; 0 €; 0 €; 0 €; 0 €]
+    -- autres_long_terme_19: []
+    -- autres_long_terme_15: [0 €; 0 €; 0 €; 0 €; 0 €; -10 000 €; 0 €]
+    -- autres_long_terme_0: []
+    -- autres_taxables_à_19: []
+  }
+  assertion r.valeurs_résiduelles = [19 999 €; 35 000 000 €; 480 000 €]
+  assertion r.plus_ou_moins_values = [-7 999 €; 25 000 000 €; 220 000 €]
+  assertion r.qualification_complète
+  assertion r.cadre_a = 163 201 €
+  assertion r.cadre_b_19 = 0 €
+  assertion r.cadre_b_15 = 40 000 €
+  assertion r.cadre_b_0 = 25 000 000 €
+  assertion r.cadre_b = 25 040 000 €
+  assertion r.cadre_c = 0 €
+
+#[test]
+déclaration champ d'application TestQualificationIncomplète:
+  résultat r contenu PlusEtMoinsValues
+
+champ d'application TestQualificationIncomplète:
+  # 4 000 € de plus-value, 3 000 € seulement qualifiés ; une plus-value
+  # taxable à 19 % (article 208 C du CGI) ligne 20.
+  définition r égal à résultat de PlusEtMoinsValues avec {
+    -- valeurs_d_origine: [10 000 €]
+    -- valeurs_nettes_réévaluées: [0 €]
+    -- amortissements_en_franchise: [4 000 €]
+    -- autres_amortissements: [0 €]
+    -- prix_de_vente: [10 000 €]
+    -- court_terme: [3 000 €]
+    -- long_terme_19: [0 €]
+    -- long_terme_15: [0 €]
+    -- long_terme_0: [0 €]
+    -- taxables_à_19: [0 €]
+    -- autres_court_terme: []
+    -- autres_long_terme_19: []
+    -- autres_long_terme_15: []
+    -- autres_long_terme_0: []
+    -- autres_taxables_à_19: [900 000 €]
+  }
+  assertion r.plus_ou_moins_values = [4 000 €]
+  assertion non r.qualification_complète
+  assertion r.cadre_a = 3 000 €
+  assertion r.cadre_c = 900 000 €
+```

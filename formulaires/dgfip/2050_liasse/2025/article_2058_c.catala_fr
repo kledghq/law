@@ -1,0 +1,325 @@
+> Module F2050_2025_2058_c
+
+> Usage de F2050_2025_arrondis
+
+## Formulaire n° 2050-LIASSE 2025, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers
+
+_Cerfa n° 15949*07, notice n° 50446#27, impots.gouv.fr, retrieved 2026-12-13: 2050-liasse_5013.pdf, page 12; 2032-not-sd_5014.pdf, page 12._
+
+**Tableau d'affectation du résultat et renseignements divers, tableau n°
+2058-C-SD (millésime 2025).**
+
+- Champ AffectationDuRésultat : « Total I » (ØF, origines : ØC, ØD, ØE),
+  « Total II » (ZH, affectations : ZB, ZD, ZE, ZF, ZG) et `totaux_égaux`
+  (« le total I doit être égal au total II »).
+- Champ DétailDesPostes : le « total du poste correspondant à la ligne FW du
+  tableau n° 2052-SD » (ZJ : YT, XQ, YU, SS, YV, ST) et le « total du poste
+  correspondant à la ligne FX du tableau n° 2052-SD » (YX : YW, 9Z).
+
+Les cases Ø du tableau sont des zéros barrés (ØC se lit 0C). Chaque montant
+est arrondi à l'euro le plus proche avant les totaux. Les cases « dont » (J7,
+J8, ES, ZS) ne s'ajoutent à rien. Le rattachement d'une écriture à une
+origine ou à une affectation, les engagements, la TVA et le régime de groupe
+sont laissés au déclarant.
+
+**Différences avec le millésime 2026.** Les totaux ne changent pas. Le cadre
+des renseignements divers de 2025 a une ligne « Numéro de centre agréé »
+(case XP), que 2026 n'a plus, et n'a pas les quatre lignes « Travailleurs
+indépendants » que 2026 ajoute pour le revenu brut social (JQ sommes à
+réintégrer, JR sommes à déduire, JS et JT revenu brut social négatif ou
+positif), ni la notice qui en donne la formule. Le montant brut des salaires
+(ØB) est celui de la DSN « au titre 2024 » (2026 : 2025) ; la notice de 2025
+écrit « DSN de 2019 » (2026 : « de 2026 »). Aucune de ces cases n'entre dans
+les totaux calculés ici.
+
+```catala-metadata
+déclaration champ d'application AffectationDuRésultat:
+  # Origines : cases ØC, ØD et ØE.
+  entrée origines contenu liste de argent
+  # Affectations : cases ZB, ZD, ZE, ZF et ZG.
+  entrée affectations contenu liste de argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_0f contenu argent
+  résultat ligne_zh contenu argent
+  résultat totaux_égaux contenu booléen
+
+déclaration champ d'application DétailDesPostes:
+  # Autres achats et charges externes : cases YT, XQ, YU, SS, YV et ST.
+  entrée autres_achats_et_charges_externes contenu liste de argent
+  # Impôts et taxes : cases YW et 9Z.
+  entrée impôts_et_taxes contenu liste de argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_zj contenu argent
+  résultat ligne_yx contenu argent
+```
+
+```catala
+champ d'application AffectationDuRésultat:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  # « TOTAL I | ØF | (N.B : le total I doit être égal au total II) TOTAL II | ZH »
+  définition ligne_0f égal à
+    combine tout x parmi origines dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_zh égal à
+    combine tout x parmi affectations dans total initialement 0 € avec total + arrondi_de de x
+  définition totaux_égaux égal à ligne_0f = ligne_zh
+
+champ d'application DétailDesPostes:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  # « Total du poste correspondant à la ligne FW du tableau n° 2052-SD | ZJ »
+  définition ligne_zj égal à
+    combine tout x parmi autres_achats_et_charges_externes dans total initialement 0 € avec total + arrondi_de de x
+
+  # « Total du poste correspondant à la ligne FX du tableau n° 2052-SD | YX »
+  définition ligne_yx égal à
+    combine tout x parmi impôts_et_taxes dans total initialement 0 € avec total + arrondi_de de x
+```
+
+### Formulaire
+
+TABLEAU D'AFFECTATION DU RÉSULTAT ET
+
+RENSEIGNEMENTS DIVERS | DGFiP N° 2058-C-SD 2025
+
+Formulaire obligatoire (article 53 A du
+
+Code général des impôts)
+
+Désignation de l'entreprise | Néant *
+
+Affectations | - Réserves légales | ZB
+
+Report à nouveau figurant au bilan de l'exercice antérieur à
+
+ØC | aux
+
+celui pour lequel la déclaration est établie
+
+réserves | - Autres réserves | ZD
+
+AFFECTATIONS
+
+ORIGINES | Résultat de l'exercice précédant celui pour lequel la
+
+ØD | Dividendes | ZE
+
+déclaration est établie
+
+Autres répartitions | ZF
+
+Prélèvements sur les réserves | ØE
+
+Report à nouveau | ZG
+
+TOTAL I | ØF | (N.B : le total I doit être égal au total II) TOTAL II | ZH
+
+RENSEIGNEMENTS DIVERS | Exercice N :
+
+ENGAGEMENTS | Précisez le prix de revient
+
+- Engagements de crédit-bail mobilier | ( | J7 des biens pris en crédit-bail | ) YQ
+
+- Engagements de crédit-bail immobilier | YR
+
+- Effets portés à l 'escompte et non échus | YS
+
+EXTERNES | - Sous-traitance | YT
+
+dont montant des loyers des
+
+- Locations, charges locatives et de copropriété | ( | biens pris en location pour | J8 | ) XQ
+
+une durée > 6 mois
+
+CHARGES
+
+- Personnel extérieur à l'entreprise | YU
+
+- Rémunérations d'intermédiaires et honoraires (hors rétrocessions) | SS
+
+POSTES | ET
+
+ACHATS | - Rétrocessions d'honoraires, commissions et courtage | YV
+
+dont cotisations versées aux
+
+DES - Autres comptes | ( | organisations syndicales et | ES | ) ST
+
+AUTRES | professionnelles
+
+DÉTAIL
+
+Total du poste correspondant à la ligne FW du tableau n° 2052-SD | ZJ
+
+- CFE et CVAE | YW
+
+TAXES
+
+dont | taxe | intérieure | de
+
+ET - Autres impôts, taxes et versements assimilés | ( | consommation | sur | les | ZS | ) 9Z
+
+produits énergétiques
+
+IMPÔTS
+
+Total du poste correspondant à la ligne FX du tableau n° 2052-SD | YX
+
+- Montant de la TVA collectée | YY
+
+TVA
+
+- Montant de la TVA déductible comptabilisée au cours de l'exercice au titre des biens et services ne constituant pas des
+
+YZ
+
+immobilisations
+
+- Montant brut des salaires (cf. la dernière déclaration sociale nominative DSN au titre 2024)* | ØB
+
+- Montant de la plus-value constatée en franchise d'impôt lors de la première option pour le régime simplifié d'imposition * | ØS
+
+- Taux d'intérêt le plus élevé servi aux associés à raison des sommes mises à la disposition de la société * | ZK | %
+
+DIVERS
+
+- Filiale et participations (Liste au tableau 2059-G-SD prévue à
+
+- Numéro de centre agréé * | XP | ZR
+
+l'art. 38 II de l'annexe III au CGI) - Si oui, indiquer 1, sinon 0
+
+- Aides perçues ayant donné droit à la réduction d'impôt prévue au 4 de l'article 238 bis du CGI pour l'entreprise donatrice | RG
+
+- Montant de l'investissement reçu qui a donné lieu à amortissement exceptionnel chez l'entreprise investisseur dans le cadre de
+
+RH
+
+l'article 217 octies du CGI
+
+Société : résultat comme si elle
+
+GROUPE* | n'avait jamais été membre du groupe JA | Plus-values à 15 % | JK | Plus-values à 0 % | JL
+
+Plus-values à 19 % | JM | Imputations | JC
+
+DE Groupe : résultat d'ensemble | JD | Plus-values à 15 % | JN | Plus-values à 0 % | JO
+
+RÉGIME
+
+Plus-values à 19 % | JP | Imputations | JF
+
+Si vous relevez du régime de groupe : indiquer 1 si
+
+JH n° SIRET de la société mère du groupe | JJ
+
+société mère ou 2 si société filiale
+
+### Notice
+
+**N° 2058-C**
+
+**J7**
+
+Il s'agit d'indiquer dans cette case le prix de revient d'origine des biens
+mentionnés dans le contrat de crédit-bail.
+
+**J8**
+
+Préciser dans cette case le montant des loyers pris en location pour une durée
+supérieure à six mois.
+
+**YW**
+
+Indiquer le montant de la contribution économique territoriale acquittée par
+l'entreprise.
+
+Il s'agit de la cotisation d'impôt mise en recouvrement au titre de l'année
+civile précédant celle du dépôt de la déclaration de résultats; les
+dégrèvements sollicités ou obtenus ne sont pas à déduire.
+
+**0B**
+
+Montant brut des salaires abstraction faite des sommes comprises dans les DSN
+de 2019 et versées aux apprentis sous contrat et aux handicapés.
+
+**0S**
+
+Cette rubrique ne concerne que les entreprises qui ont opté pour le régime
+simplifié d'imposition à compter du 1er janvier 1984 et qui se sont placés
+sous le régime d'exonération des plus-values.
+
+**JA à JF**
+
+Pour le régime de groupe, se reporter à la notice n° 2058-NOT-SD.
+
+**JH et JJ**
+
+Si vous relevez du régime de groupe,en case JH, indiquer 1 pour société mère,
+2 pour société filiale. En ligne JJ, mentionner le numéro SIRET de la société
+mère du groupe.
+
+**XP**
+
+Indiquer le numéro d'identification du centre de gestion agréé attribué par
+l'administration lors de l'agrément (6 chiffres).
+
+**ZK**
+
+**Taux d'intérêt le plus élevé servi aux associés à raison des sommes mises à la disposition de la société**
+
+Cette ligne doit être servie que la société soit soumise à l'impôt sur le
+revenu ou à l'impôt sur les sociétés. Les sommes mises à disposition de la
+société s'entendent non seulement des comptes courants mais encore des prêts,
+avances, créances non réclamées, etc...
+
+Le taux d'intérêt comprend, le cas échéant, le taux d'indexation et le taux de
+rémunération proprement dit.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAffectation:
+  résultat r contenu AffectationDuRésultat
+
+champ d'application TestAffectation:
+  # 2 000 € de report à nouveau, 30 000 000 € de résultat (au-delà de
+  # 21 474 836,47 €) : 1 500 000 € en réserve légale, 20 000 000 € de
+  # dividendes, le reste en report à nouveau.
+  définition r égal à résultat de AffectationDuRésultat avec {
+    -- origines: [2 000 €; 30 000 000 €; 0 €]
+    -- affectations: [1 500 000 €; 0 €; 20 000 000 €; 0 €; 8 502 000 €]
+  }
+  assertion r.ligne_0f = 30 002 000 €
+  assertion r.ligne_zh = 30 002 000 €
+  assertion r.totaux_égaux
+
+#[test]
+déclaration champ d'application TestAffectationIncomplète:
+  résultat r contenu AffectationDuRésultat
+
+champ d'application TestAffectationIncomplète:
+  # Une perte de 5 000 € laissée sans affectation.
+  définition r égal à résultat de AffectationDuRésultat avec {
+    -- origines: [0 €; -5 000 €; 0 €]
+    -- affectations: [0 €; 0 €; 0 €; 0 €; 0 €]
+  }
+  assertion r.ligne_0f = -5 000 €
+  assertion non r.totaux_égaux
+
+#[test]
+déclaration champ d'application TestDétail:
+  résultat r contenu DétailDesPostes
+
+champ d'application TestDétail:
+  définition r égal à résultat de DétailDesPostes avec {
+    -- autres_achats_et_charges_externes: [1 000 €; 12 000,50 €; 0 €; 3 000 €; 0 €; 8 000,49 €]
+    -- impôts_et_taxes: [700 €; 1 300 €]
+  }
+  assertion r.ligne_zj = 24 001 €
+  assertion r.ligne_yx = 2 000 €
+```

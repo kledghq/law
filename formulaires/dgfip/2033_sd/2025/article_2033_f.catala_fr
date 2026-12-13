@@ -1,0 +1,212 @@
+> Module F2033_2025_2033_f
+
+## Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social
+
+_Cerfa n° 15948*07, notice n° 50448#27, impots.gouv.fr, retrieved 2026-12-13: 2033-sd_5015.pdf, page 6; 2033-sd_5016.pdf, page 21._
+
+**Composition du capital social, tableau n° 2033-F-SD (millésime 2025).**
+Le champ CompositionDuCapital fait les deux totaux imprimés : « Total des
+lignes 901 + 903 » (905, nombre d'associés ou actionnaires) et « Total des
+lignes 902 + 904 » (906, nombre de parts ou d'actions). `à_lister` dit, pour
+chaque associé, s'il est à porter aux cadres I ou II, qui « ne concernent que
+les associés ou actionnaires qui détiennent au moins 10% du capital » (notice,
+qui nomme les cases P1 à P4 du tableau n° 2059-F-SD pour les cases 901 à 904).
+L'identité des associés et leur pourcentage de détention sont laissés au
+déclarant.
+
+**Différences avec le millésime 2026.** Seule la mise en page diffère (et le
+millésime imprimé) : cases, seuil de 10 % et règles sont les mêmes.
+
+```catala-metadata
+déclaration champ d'application CompositionDuCapital:
+  # Personnes morales : nombre d'associés (901), de parts ou d'actions (902).
+  entrée ligne_901 contenu entier
+  entrée ligne_902 contenu entier
+  # Personnes physiques : nombre d'associés (903), de parts ou d'actions (904).
+  entrée ligne_903 contenu entier
+  entrée ligne_904 contenu entier
+  # Pourcentage du capital détenu par chaque associé ou actionnaire.
+  entrée détentions contenu liste de décimal
+  résultat ligne_905 contenu entier
+  résultat ligne_906 contenu entier
+  résultat à_lister contenu liste de booléen
+```
+
+```catala
+champ d'application CompositionDuCapital:
+  # « TOTAL DES LIGNES 901 + 903 | 905 | TOTAL DES LIGNES 902 + 904 | 906 »
+  définition ligne_905 égal à ligne_901 + ligne_903
+  définition ligne_906 égal à ligne_902 + ligne_904
+  # Notice : « les associés ou actionnaires qui détiennent au moins 10% du
+  # capital »
+  définition à_lister égal à transforme chaque d parmi détentions en d >= 10 %
+```
+
+### Formulaire
+
+ | COMPOSITION DU CAPITAL SOCIAL
+
+DGFiP N° 2033-F-SD 2025
+
+Formulaire obligatoire (article 38 de l'annexe III
+
+au CGI)
+
+N° de dépôt
+
+(1) | Néant *
+
+Exercice clos le | SIREN
+
+Dénomination de l'entreprise
+
+Adresse (voie)
+
+Code postal | Ville
+
+NOMBRE TOTAL D'ASSOCIES OU ACTIONNAIRES | NOMBRE | TOTAL | DE PARTS | OU D'ACTIONS
+
+901 | 902
+
+PERSONNES MORALES DE L'ENTREPRISE | CORRESPONDANTES
+
+NOMBRE TOTAL D'ASSOCIES OU ACTIONNAIRES | NOMBRE | TOTAL | DE PARTS | OU D'ACTIONS
+
+903 | 904
+
+PERSONNES PHYSIQUES DE L'ENTREPRISE | CORRESPONDANTES
+
+TOTAL DES LIGNES 901 + 903 | 905 | TOTAL DES LIGNES 902 + 904 | 906
+
+I – CAPITAL DÉTENU PAR LES PERSONNES MORALES :
+
+Forme juridique | Dénomination
+
+N° SIREN (si société établie en France) | % de détention | Nb de parts ou actions
+
+Adresse | N° | Voie
+
+Code postal | Commune | Pays
+
+Forme juridique | Dénomination
+
+N° SIREN (si société établie en France) | % de détention | Nb de parts ou actions
+
+Adresse | N° | Voie
+
+Code postal | Commune | Pays
+
+Forme juridique | Dénomination
+
+N° SIREN (si société établie en France) | % de détention | Nb de parts ou actions
+
+Adresse | N° | Voie
+
+Code postal | Commune | Pays
+
+Forme juridique | Dénomination
+
+N° SIREN (si société établie en France) | % de détention | Nb de parts ou actions
+
+Adresse | N° | Voie
+
+Code postal | Commune | Pays
+
+II – CAPITAL DÉTENU PAR LES PERSONNES PHYSIQUES :
+
+Titre (2) | Nom de famille | Prénom(s)
+
+Nom d’usage | % de détention | Nb de parts ou actions
+
+Naissance : | Date | N° Département | Commune | Pays
+
+Adresse : | N° | Voie
+
+Code postal | Commune | Pays
+
+Tire (2) | Nom de famille | Prénom(s)
+
+Nom d’usage | % de détention | Nb de parts ou actions
+
+Naissance : | Date | N° Département | Commune | Pays
+
+Adresse : | N° | Voie
+
+Code postal | Commune | Pays
+
+(1) Lorsque le nombre d'associés excède le nombre de lignes du formulaire, veuillez utiliser un ou plusieurs tableaux supplémentaires. Dans ce cas, il convient de numéroter
+
+chaque tableau en haut et à gauche de la case prévue à cet effet et de porter le nombre total de tableaux souscrits en bas à droite de cette même case.
+
+(2) Veuillez indiquer : « M » pour Monsieur, « MME » pour Madame.
+
+* Des explications concernant cette rubrique figurent dans la notice n° 2033-NOT-SD
+
+### Notice
+
+**N° 2033-F-SD - COMPOSITION DU CAPITAL SOCIAL**
+
+Ce tableau est destiné aux personnes morales, soumises à un régime réel
+d’imposition, qui sont tenues de joindre à leur déclaration de résultats la
+liste de ceux de leurs associés qui détiennent au moins 10% de leur capital
+(art.38 de l'annexe III au CGI).
+
+Il doit être souscrit par toutes les sociétés sans distinguer selon que leur
+capital est divisé en parts ou actions.
+
+En haut du tableau, il convient d’indiquer la date de clôture de l’exercice,
+la dénomination, l’adresse et le numéro SIRET de l'entreprise déclarante,
+ainsi que, en distinguant les personnes morales (case P1) et les personnes
+physiques (case P2), son nombre d'associés et d'actionnaires et le nombre
+total de parts ou actions correspondantes (case P3 et P4).
+
+Les renseignements à indiquer dans les cadres I (associés personnes morales)
+et II (associés personnes physiques) ne concernent que les associés ou
+actionnaires qui détiennent au moins 10% du capital ou des actifs de la
+société déclarante.
+
+Il y a lieu d’indiquer pour chaque associé ou actionnaire le nombre de parts
+ou actions détenues et le taux de détention et, pour les personnes morales,
+leur forme juridique, leur dénomination, adresse et numéro de SIREN, ou pour
+les personnes physiques, leur nom, prénoms, nom d’usage, adresse, date et lieu
+de naissance.
+
+Lorsque le nombre d'associés excède le nombre de cases de l'imprimé, il y a
+lieu d'utiliser un ou plusieurs tableaux supplémentaires et de les numéroter.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestCapital:
+  résultat r contenu CompositionDuCapital
+
+champ d'application TestCapital:
+  # Une société mère (600 parts) et deux personnes physiques (400 parts).
+  définition r égal à résultat de CompositionDuCapital avec {
+    -- ligne_901: 1
+    -- ligne_902: 600
+    -- ligne_903: 2
+    -- ligne_904: 400
+    -- détentions: [60 %; 30,01 %; 9,99 %]
+  }
+  assertion r.à_lister = [vrai; vrai; faux]
+  assertion r.ligne_905 = 3
+  assertion r.ligne_906 = 1000
+
+#[test]
+déclaration champ d'application TestCapitalGrandNombre:
+  résultat r contenu CompositionDuCapital
+
+champ d'application TestCapitalGrandNombre:
+  # Plus de 2^31 actions.
+  définition r égal à résultat de CompositionDuCapital avec {
+    -- ligne_901: 0
+    -- ligne_902: 0
+    -- ligne_903: 1
+    -- ligne_904: 3000000000
+    -- détentions: [100 %]
+  }
+  assertion r.à_lister = [vrai]
+  assertion r.ligne_906 = 3000000000
+```
