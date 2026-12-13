@@ -2,13 +2,13 @@
 
 [Code de commerce](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [LIVRE Ier : Du commerce en général.](../../../../README.md) › [TITRE II : Des commerçants.](../../../README.md) › [Chapitre III : Des obligations générales des commerçants](../../README.md) › [Section 3 : Dispositions diverses](../README.md)
 
-19 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+19 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
 - [Article R123-220](article_r123_220.md)
 - [Article R123-220-1](article_r123_220_1.md)
-- [Article R123-221](article_r123_221.md)
+- [Article R123-221](article_r123_221.catala_fr): in Catala, module Ccom_r123_221
 - [Article R123-222](article_r123_222.md)
 - [Article R123-222-1](article_r123_222_1.md)
 - [Article R123-222-2](article_r123_222_2.md)
