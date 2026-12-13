@@ -14,6 +14,7 @@ import {
   sarlWrittenConsultationAllowed,
   writtenConsultationEarliestDeadline,
   writtenConsultationLatestReceipt,
+  sasDecisionFormAllowed,
 } from '../src/api/societes-decisions.js'
 
 function applied<T>(r: Dated<T>): Applicable & T {
@@ -311,5 +312,18 @@ describe('saExtraordinaryMeetingVote (C. com. L225-96)', () => {
   it('counts above 2^31 shares', () => {
     const r = applied(saExtraordinaryMeetingVote({ asOf: '2026-06-30', votingShares: 10_000_000_000, presentShares: 2_500_000_000, votesFor: 1_666_666_667, votesAgainst: 833_333_333 }))
     expect(r).toMatchObject({ quorumMet: true, adopted: true })
+  })
+})
+
+describe('sasDecisionFormAllowed (C. com. L227-9, al. 1 and 3)', () => {
+  it('allows a form of decision only when the statuts provide it', () => {
+    expect(applied(sasDecisionFormAllowed({ asOf: '2009-01-01', soleAssociate: false, statutesProvideForm: true })).allowed).toBe(true)
+    expect(applied(sasDecisionFormAllowed({ asOf: '2026-12-13', soleAssociate: false, statutesProvideForm: false }))).toMatchObject({ allowed: false, soleAssociateRegister: false, version: 'Ccoml2279_2025_10_01' })
+  })
+  it('lets the associé unique decide alone, recorded in a register', () => {
+    expect(applied(sasDecisionFormAllowed({ asOf: '2026-12-13', soleAssociate: true, statutesProvideForm: false }))).toMatchObject({ allowed: true, soleAssociateRegister: true })
+  })
+  it('has no rule before 2009', () => {
+    expect(sasDecisionFormAllowed({ asOf: '2008-12-31', soleAssociate: false, statutesProvideForm: true }).applicable).toBe(false)
   })
 })

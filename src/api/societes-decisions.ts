@@ -216,6 +216,30 @@ export function filingWorthApproval(input: FilingWorthApprovalInput): Dated<{ wo
   return { applicable: true, asOf: input.closing, version: texte.tag, sources: SAS_SOURCES[texte.tag], worthApproval: r.vautApprobation, deadline: iso(r.dateLimite) }
 }
 
+// SAS: form of a decision of the associés (C. com. L227-9, al. 1 and 3)
+
+const SAS_FORM_SOURCES: Record<Exclude<Sas.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Ccoml2279_2009_01_01: [art('Code de commerce, art. L227-9, al. 1 et 3 (version 2009-2025)', 'LEGIARTI000019291762')],
+  Ccoml2279_2025_10_01: [art('Code de commerce, art. L227-9, al. 1 et 3', 'LEGIARTI000051322706')],
+}
+
+/**
+ * Whether the associés of an SAS may take a decision in a given form
+ * (written consultation, act signed by all, assembly, remote meeting): only
+ * when the statuts provide that form, since they decide « dans les formes et
+ * conditions qu'ils prévoient » (C. com. L227-9, al. 1). An associé unique
+ * decides alone, with no form of the statuts, and records the decision in a
+ * register (al. 3): `soleAssociateRegister`. Reading the statuts is the
+ * caller's.
+ */
+export function sasDecisionFormAllowed(input: { asOf: string; soleAssociate: boolean; statutesProvideForm: boolean }): Dated<{ allowed: boolean; soleAssociateRegister: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = Sas.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Sas.formeDeDecision({ dateAppreciationIn: asOf, associeUniqueIn: input.soleAssociate, formePrevueParLesStatutsIn: input.statutesProvideForm })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: SAS_FORM_SOURCES[texte.tag], allowed: r.formePermise, soleAssociateRegister: r.registreDeLAssocieUnique }
+}
+
 // SARL: written consultation, remote participation, requests of the associés (C. com. L223-27)
 
 /**
