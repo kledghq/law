@@ -1,0 +1,670 @@
+> Module Cgian4_6_b
+
+## Code général des impôts, annexe IV, article 6 B
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Traitements et salaires ; Frais de déplacement_
+
+**Barème forfaitaire des frais de déplacement en véhicule (barème
+kilométrique).** Le champ FraisKilométriques applique le barème que le 3° de
+l'article 83 du code général des impôts confie à un arrêté, codifié ici par
+les arrêtés annuels : automobiles selon la puissance administrative (3 CV et
+moins, 4, 5, 6, 7 CV et plus ; jusqu'à 5 000 km, de 5 001 à 20 000 km,
+au-delà), motocyclettes (1 ou 2 CV, 3 à 5 CV, plus de 5 CV ; jusqu'à
+3 000 km, de 3 001 à 6 000 km, au-delà) et cyclomoteurs (jusqu'à 2 000 km,
+puis 5 000 km, avant le barème de 2020 ; 3 000 et 6 000 km depuis). Depuis le
+barème du 15 février 2021 (revenus de 2020), le montant est majoré de 20 %
+pour les véhicules électriques (II).
+
+Date d'appréciation. Chaque arrêté s'applique « à compter de l'imposition des
+revenus » de l'année qui précède sa publication (article 2 des arrêtés, note
+de LEGI) et reste en vigueur jusqu'au suivant : le barème des frais d'une
+année est celui en vigueur au 31 décembre de l'année suivante. Ainsi le
+barème du 27 mars 2023 (LEGIARTI000047417683) vaut pour les revenus de 2022
+et des années suivantes tant qu'aucun nouvel arrêté ne paraît (2023 à 2026 à
+ce jour) ; celui du 1er février 2022 pour 2021 ; celui du 15 février 2021 pour
+2020 ; celui du 26 février 2020 pour 2019 ; celui du 11 mars 2019 pour 2018 ;
+celui du 26 février 2015 pour 2014 à 2017 ; celui de 2014 pour 2013 ; celui
+de 2013 pour 2012.
+
+Lectures retenues. « Jusqu'à 5 000 km » comprend 5 000 km ; une distance
+entre 5 000 et 5 001 km (fraction de kilomètre) relève de la tranche
+suivante. Le montant est arrondi au centime, une fois pour le produit de la
+distance par le coefficient ; la majoration de 20 % est arrondie au centime
+à son tour. Une automobile de moins de 3 CV relève de « 3 CV et moins », une
+motocyclette de moins de 1 CV de « 1 ou 2 CV ». « (d *0, 3) » et
+« (d *0, 316) » se lisent d × 0,3 et d × 0,316. Reste à l'appréciation : la
+puissance administrative (carte grise), la distance retenue (trajets
+domicile-travail limités à 40 km sauf circonstances particulières, article
+83, 3°), le caractère électrique du véhicule, la prise en charge par
+l'employeur (barème admis pour les frais professionnels en sécurité
+sociale).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian46b_2013_04_10
+  -- Cgian46b_2014_05_22
+  -- Cgian46b_2015_03_01
+  -- Cgian46b_2019_03_17
+  -- Cgian46b_2020_03_01
+  -- Cgian46b_2021_02_20
+  -- Cgian46b_2022_02_14
+  -- Cgian46b_2023_04_08
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération Catégorie:
+  -- Automobile
+  -- Motocyclette
+  -- Cyclomoteur
+
+# Une ligne du barème : d × premier jusqu'au premier seuil, (d × second) +
+# fixe jusqu'au second seuil, d × troisième au-delà.
+déclaration structure Ligne:
+  donnée premier contenu décimal
+  donnée second contenu décimal
+  donnée fixe contenu argent
+  donnée troisième contenu décimal
+
+déclaration structure Barème:
+  donnée auto_3 contenu Ligne
+  donnée auto_4 contenu Ligne
+  donnée auto_5 contenu Ligne
+  donnée auto_6 contenu Ligne
+  donnée auto_7 contenu Ligne
+  donnée moto_2 contenu Ligne
+  donnée moto_5 contenu Ligne
+  donnée moto_plus contenu Ligne
+  donnée cyclo contenu Ligne
+  donnée seuil_cyclo_1 contenu décimal
+  donnée seuil_cyclo_2 contenu décimal
+  donnée majoration_électrique contenu booléen
+
+déclaration champ d'application FraisKilométriques:
+  # 31 décembre de l'année qui suit celle des déplacements.
+  entrée date_appréciation contenu date
+  entrée catégorie contenu Catégorie
+  # Puissance administrative en chevaux (CV) ; sans effet pour un
+  # cyclomoteur.
+  entrée puissance contenu entier
+  # Distance parcourue dans l'année, en kilomètres.
+  entrée distance contenu décimal
+  entrée électrique contenu booléen
+  interne texte contenu Texte
+  interne barème contenu Barème
+  résultat ligne contenu Ligne
+  résultat premier_seuil contenu décimal
+  résultat second_seuil contenu décimal
+  # 1, 2 ou 3.
+  résultat tranche contenu entier
+  résultat montant_barème contenu argent
+  résultat majoration contenu argent
+  résultat montant contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2013-04-10|
+  conséquence égal à Cgian46b_2013_04_10
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2014-05-22|
+  conséquence égal à Cgian46b_2014_05_22
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2015-03-01|
+  conséquence égal à Cgian46b_2015_03_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2019-03-17|
+  conséquence égal à Cgian46b_2019_03_17
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2020-03-01|
+  conséquence égal à Cgian46b_2020_03_01
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2021-02-20|
+  conséquence égal à Cgian46b_2021_02_20
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2022-02-14|
+  conséquence égal à Cgian46b_2022_02_14
+
+  étiquette version_8
+  exception version_7
+  définition texte sous condition date_appréciation >= |2023-04-08|
+  conséquence égal à Cgian46b_2023_04_08
+```
+
+### Version du 2013-04-10 au 2014-05-22 | LEGIARTI000027287493
+
+Le barème forfaitaire mentionné au 3° de l'article 83 du code général des impôts est fixé comme suit :
+
+| Automobiles, puissance administrative | Jusqu'à 5 000 km | De 5 001 à 20 000 km | Au-delà de 20 000 km |
+|---|---|---|---|
+| 3 CV et moins | d × 0,405 | (d × 0,242) + 818 | d × 0,283 |
+| 4 CV | d × 0,487 | (d × 0,274) + 1063 | d × 0,327 |
+| 5 CV | d × 0,536 | (d × 0,3) + 1180 | d × 0,359 |
+| 6 CV | d × 0,561 | (d × 0,316) + 1223 | d × 0,377 |
+| 7 CV et plus | d × 0,587 | (d × 0,332) + 1278 | d × 0,396 |
+
+| Motocyclettes, puissance administrative | Jusqu'à 3 000 km | De 3 001 à 6 000 km | Au-delà de 6 000 km |
+|---|---|---|---|
+| 1 ou 2 CV | d × 0,333 | (d × 0,083) + 750 | d × 0,208 |
+| 3, 4 ou 5 CV | d × 0,395 | (d × 0,069) + 978 | d × 0,232 |
+| plus de 5 CV | d × 0,511 | (d × 0,067) + 1332 | d × 0,289 |
+
+| Cyclomoteurs | Jusqu'à 2 000 km | De 2 001 à 5 000 km | Au-delà de 5 000 km |
+|---|---|---|---|
+| | d × 0,266 | (d × 0,063) + 406 | d × 0,144 |
+
+(d représente la distance parcourue en kilomètres.)
+
+### Version du 2014-05-22 au 2015-03-01 | LEGIARTI000028965351
+
+Le barème forfaitaire mentionné au 3° de l'article 83 du code général des impôts est fixé comme suit :
+
+| Automobiles, puissance administrative | Jusqu'à 5 000 km | De 5 001 à 20 000 km | Au-delà de 20 000 km |
+|---|---|---|---|
+| 3 CV et moins | d × 0,408 | (d × 0,244) + 820 | d × 0,285 |
+| 4 CV | d × 0,491 | (d × 0,276) + 1077 | d × 0,330 |
+| 5 CV | d × 0,540 | (d × 0,303) + 1182 | d × 0,362 |
+| 6 CV | d × 0,565 | (d × 0,318) + 1238 | d × 0,380 |
+| 7 CV et plus | d × 0,592 | (d × 0,335) + 1282 | d × 0,399 |
+
+| Motocyclettes, puissance administrative | Jusqu'à 3 000 km | De 3 001 à 6 000 km | Au-delà de 6 000 km |
+|---|---|---|---|
+| 1 ou 2 CV | d × 0,336 | (d × 0,084) + 756 | d × 0,210 |
+| 3, 4 ou 5 CV | d × 0,398 | (d × 0,070) + 984 | d × 0,234 |
+| plus de 5 CV | d × 0,515 | (d × 0,067) + 1344 | d × 0,291 |
+
+| Cyclomoteurs | Jusqu'à 2 000 km | De 2 001 à 5 000 km | Au-delà de 5 000 km |
+|---|---|---|---|
+| | d × 0,268 | (d × 0,063) + 410 | d × 0,145 |
+
+(d représente la distance parcourue en kilomètres.)
+
+### Version du 2015-03-01 au 2019-03-17 | LEGIARTI000030306199
+
+Le barème forfaitaire mentionné au 3° de l'article 83 du code général des impôts est fixé comme suit :
+
+| Automobiles, puissance administrative | Jusqu'à 5 000 km | De 5 001 à 20 000 km | Au-delà de 20 000 km |
+|---|---|---|---|
+| 3 CV et moins | d × 0,41 | (d × 0,245) + 824 | d × 0,286 |
+| 4 CV | d × 0,493 | (d × 0,277) + 1082 | d × 0,332 |
+| 5 CV | d × 0,543 | (d × 0,305) + 1188 | d × 0,364 |
+| 6 CV | d × 0,568 | (d × 0,32) + 1244 | d × 0,382 |
+| 7 CV et plus | d × 0,595 | (d × 0,337) + 1288 | d × 0,401 |
+
+| Motocyclettes, puissance administrative | Jusqu'à 3 000 km | De 3 001 à 6 000 km | Au-delà de 6 000 km |
+|---|---|---|---|
+| 1 ou 2 CV | d × 0,338 | (d × 0,084) + 760 | d × 0,211 |
+| 3, 4 ou 5 CV | d × 0,4 | (d × 0,07) + 989 | d × 0,235 |
+| plus de 5 CV | d × 0,518 | (d × 0,067) + 1351 | d × 0,292 |
+
+| Cyclomoteurs | Jusqu'à 2 000 km | De 2 001 à 5 000 km | Au-delà de 5 000 km |
+|---|---|---|---|
+| | d × 0,269 | (d × 0,063) + 412 | d × 0,146 |
+
+(d représente la distance parcourue en kilomètres.)
+
+### Version du 2019-03-17 au 2020-03-01 | LEGIARTI000038245025
+
+Le barème forfaitaire mentionné au 3° de l'article 83 du code général des impôts est fixé comme suit :
+
+| Automobiles, puissance administrative | Jusqu'à 5 000 km | De 5 001 à 20 000 km | Au-delà de 20 000 km |
+|---|---|---|---|
+| 3 CV et moins | d × 0,451 | (d × 0,270) + 906 | d × 0,315 |
+| 4 CV | d × 0,518 | (d × 0,291) + 1136 | d × 0,349 |
+| 5 CV | d × 0,543 | (d × 0,305) + 1188 | d × 0,364 |
+| 6 CV | d × 0,568 | (d × 0,32) + 1244 | d × 0,382 |
+| 7 CV et plus | d × 0,595 | (d × 0,337) + 1288 | d × 0,401 |
+
+| Motocyclettes, puissance administrative | Jusqu'à 3 000 km | De 3 001 à 6 000 km | Au-delà de 6 000 km |
+|---|---|---|---|
+| 1 ou 2 CV | d × 0,338 | (d × 0,084) + 760 | d × 0,211 |
+| 3, 4 ou 5 CV | d × 0,4 | (d × 0,07) + 989 | d × 0,235 |
+| plus de 5 CV | d × 0,518 | (d × 0,067) + 1351 | d × 0,292 |
+
+| Cyclomoteurs | Jusqu'à 2 000 km | De 2 001 à 5 000 km | Au-delà de 5 000 km |
+|---|---|---|---|
+| | d × 0,269 | (d × 0,063) + 412 | d × 0,146 |
+
+(d représente la distance parcourue en kilomètres.)
+
+### Version du 2020-03-01 au 2021-02-20 | LEGIARTI000041672800
+
+Le barème forfaitaire mentionné au 3° de l'article 83 du code général des impôts est fixé comme suit :
+
+| Automobiles, puissance administrative | Jusqu'à 5 000 km | De 5 001 à 20 000 km | Au-delà de 20 000 km |
+|---|---|---|---|
+| 3 CV et moins | d × 0,456 | (d × 0,273) + 915 | d × 0,318 |
+| 4 CV | d × 0,523 | (d × 0,294) + 1147 | d × 0,352 |
+| 5 CV | d × 0,548 | (d × 0,308) + 1200 | d × 0,368 |
+| 6 CV | d × 0,574 | (d × 0,323) + 1256 | d × 0,386 |
+| 7 CV et plus | d × 0,601 | (d × 0,34) + 1301 | d × 0,405 |
+
+| Motocyclettes, puissance administrative | Jusqu'à 3 000 km | De 3 001 à 6 000 km | Au-delà de 6 000 km |
+|---|---|---|---|
+| 1 ou 2 CV | d × 0,341 | (d × 0,085) + 768 | d × 0,213 |
+| 3, 4 ou 5 CV | d × 0,404 | (d × 0,071) + 999 | d × 0,237 |
+| plus de 5 CV | d × 0,523 | (d × 0,068) + 1365 | d × 0,295 |
+
+| Cyclomoteurs | Jusqu'à 3 000 km | De 3 001 à 6 000 km | Au-delà de 6 000 km |
+|---|---|---|---|
+| | d × 0,272 | (d × 0,064) + 416 | d × 0,147 |
+
+(d représente la distance parcourue en kilomètres.)
+
+### Version du 2021-02-20 au 2022-02-14 | LEGIARTI000043158349
+
+I. – Le barème forfaitaire mentionné au 3° de l'article 83 du code général des impôts est fixé comme suit :
+
+| Automobiles, puissance administrative | Jusqu'à 5 000 km | De 5 001 à 20 000 km | Au-delà de 20 000 km |
+|---|---|---|---|
+| 3 CV et moins | d × 0,456 | (d × 0,273) + 915 | d × 0,318 |
+| 4 CV | d × 0,523 | (d × 0,294) + 1147 | d × 0,352 |
+| 5 CV | d × 0,548 | (d × 0,308) + 1200 | d × 0,368 |
+| 6 CV | d × 0,574 | (d × 0,323) + 1256 | d × 0,386 |
+| 7 CV et plus | d × 0,601 | (d × 0,34) + 1301 | d × 0,405 |
+
+| Motocyclettes, puissance administrative | Jusqu'à 3 000 km | De 3 001 à 6 000 km | Au-delà de 6 000 km |
+|---|---|---|---|
+| 1 ou 2 CV | d × 0,341 | (d × 0,085) + 768 | d × 0,213 |
+| 3, 4 ou 5 CV | d × 0,404 | (d × 0,071) + 999 | d × 0,237 |
+| plus de 5 CV | d × 0,523 | (d × 0,068) + 1365 | d × 0,295 |
+
+| Cyclomoteurs | Jusqu'à 3 000 km | De 3 001 à 6 000 km | Au-delà de 6 000 km |
+|---|---|---|---|
+| | d × 0,272 | (d × 0,064) + 416 | d × 0,147 |
+
+(d représente la distance parcourue en kilomètres.)
+
+II. – Pour les véhicules électriques, le montant des frais de déplacement calculés en application du I est majoré de 20 %.
+
+### Version du 2022-02-14 au 2023-04-08 | LEGIARTI000045163590
+
+I. – Le barème forfaitaire mentionné au 3° de l'article 83 du code général des impôts est fixé comme suit :
+
+| Automobiles, puissance administrative | Jusqu'à 5 000 km | De 5 001 à 20 000 km | Au-delà de 20 000 km |
+|---|---|---|---|
+| 3 CV et moins | d × 0,502 | (d × 0,3) + 1007 | d × 0,35 |
+| 4 CV | d × 0,575 | (d × 0,323) + 1262 | d × 0,387 |
+| 5 CV | d × 0,603 | (d × 0,339) + 1320 | d × 0,405 |
+| 6 CV | d × 0,631 | (d × 0,355) + 1382 | d × 0,425 |
+| 7 CV et plus | d × 0,661 | (d × 0,374) + 1435 | d × 0,446 |
+
+| Motocyclettes, puissance administrative | Jusqu'à 3 000 km | De 3 001 à 6 000 km | Au-delà de 6 000 km |
+|---|---|---|---|
+| 1 ou 2 CV | d × 0,375 | (d × 0,094) + 845 | d × 0,234 |
+| 3, 4 ou 5 CV | d × 0,444 | (d × 0,078) + 1099 | d × 0,261 |
+| plus de 5 CV | d × 0,575 | (d × 0,075) + 1502 | d × 0,325 |
+
+| Cyclomoteurs | Jusqu'à 3 000 km | De 3 001 à 6 000 km | Au-delà de 6 000 km |
+|---|---|---|---|
+| | d × 0,299 | (d × 0,07) + 458 | d × 0,162 |
+
+(d représente la distance parcourue en kilomètres.)
+
+II. – Pour les véhicules électriques, le montant des frais de déplacement calculés en application du I est majoré de 20 %.
+
+### Version à compter du 2023-04-08 | LEGIARTI000047417683
+
+I. – Le barème forfaitaire mentionné au 3° de l'article 83 du code général des impôts est fixé comme suit :
+
+| Automobiles, puissance administrative | Jusqu'à 5 000 km | De 5 001 à 20 000 km | Au-delà de 20 000 km |
+|---|---|---|---|
+| 3 CV et moins | d × 0,529 | (d × 0,316) + 1065 | d × 0,370 |
+| 4 CV | d × 0,606 | (d × 0,340) + 1330 | d × 0,407 |
+| 5 CV | d × 0,636 | (d × 0,357) + 1395 | d × 0,427 |
+| 6 CV | d × 0,665 | (d × 0,374) + 1457 | d × 0,447 |
+| 7 CV et plus | d × 0,697 | (d × 0,394) + 1515 | d × 0,470 |
+
+| Motocyclettes, puissance administrative | Jusqu'à 3 000 km | De 3 001 à 6 000 km | Au-delà de 6 000 km |
+|---|---|---|---|
+| 1 ou 2 CV | d × 0,395 | (d × 0,099) + 891 | d × 0,248 |
+| 3, 4 ou 5 CV | d × 0,468 | (d × 0,082) + 1158 | d × 0,275 |
+| plus de 5 CV | d × 0,606 | (d × 0,079) + 1583 | d × 0,343 |
+
+| Cyclomoteurs | Jusqu'à 3 000 km | De 3 001 à 6 000 km | Au-delà de 6 000 km |
+|---|---|---|---|
+| | d × 0,315 | (d × 0,079) + 711 | d × 0,198 |
+
+(d représente la distance parcourue en kilomètres.)
+
+II. – Pour les véhicules électriques, le montant des frais de déplacement calculés en application du I est majoré de 20 %.
+
+### Règles calculées
+
+```catala
+champ d'application FraisKilométriques:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition barème sous condition texte sous forme Cgian46b_2013_04_10
+  conséquence égal à Barème {
+    -- auto_3: Ligne { -- premier: 0,405 -- second: 0,242 -- fixe: 818 € -- troisième: 0,283 }
+    -- auto_4: Ligne { -- premier: 0,487 -- second: 0,274 -- fixe: 1 063 € -- troisième: 0,327 }
+    -- auto_5: Ligne { -- premier: 0,536 -- second: 0,3 -- fixe: 1 180 € -- troisième: 0,359 }
+    -- auto_6: Ligne { -- premier: 0,561 -- second: 0,316 -- fixe: 1 223 € -- troisième: 0,377 }
+    -- auto_7: Ligne { -- premier: 0,587 -- second: 0,332 -- fixe: 1 278 € -- troisième: 0,396 }
+    -- moto_2: Ligne { -- premier: 0,333 -- second: 0,083 -- fixe: 750 € -- troisième: 0,208 }
+    -- moto_5: Ligne { -- premier: 0,395 -- second: 0,069 -- fixe: 978 € -- troisième: 0,232 }
+    -- moto_plus: Ligne { -- premier: 0,511 -- second: 0,067 -- fixe: 1 332 € -- troisième: 0,289 }
+    -- cyclo: Ligne { -- premier: 0,266 -- second: 0,063 -- fixe: 406 € -- troisième: 0,144 }
+    -- seuil_cyclo_1: 2000,0
+    -- seuil_cyclo_2: 5000,0
+    -- majoration_électrique: faux
+  }
+
+  définition barème sous condition texte sous forme Cgian46b_2014_05_22
+  conséquence égal à Barème {
+    -- auto_3: Ligne { -- premier: 0,408 -- second: 0,244 -- fixe: 820 € -- troisième: 0,285 }
+    -- auto_4: Ligne { -- premier: 0,491 -- second: 0,276 -- fixe: 1 077 € -- troisième: 0,330 }
+    -- auto_5: Ligne { -- premier: 0,540 -- second: 0,303 -- fixe: 1 182 € -- troisième: 0,362 }
+    -- auto_6: Ligne { -- premier: 0,565 -- second: 0,318 -- fixe: 1 238 € -- troisième: 0,380 }
+    -- auto_7: Ligne { -- premier: 0,592 -- second: 0,335 -- fixe: 1 282 € -- troisième: 0,399 }
+    -- moto_2: Ligne { -- premier: 0,336 -- second: 0,084 -- fixe: 756 € -- troisième: 0,210 }
+    -- moto_5: Ligne { -- premier: 0,398 -- second: 0,070 -- fixe: 984 € -- troisième: 0,234 }
+    -- moto_plus: Ligne { -- premier: 0,515 -- second: 0,067 -- fixe: 1 344 € -- troisième: 0,291 }
+    -- cyclo: Ligne { -- premier: 0,268 -- second: 0,063 -- fixe: 410 € -- troisième: 0,145 }
+    -- seuil_cyclo_1: 2000,0
+    -- seuil_cyclo_2: 5000,0
+    -- majoration_électrique: faux
+  }
+
+  définition barème sous condition texte sous forme Cgian46b_2015_03_01
+  conséquence égal à Barème {
+    -- auto_3: Ligne { -- premier: 0,41 -- second: 0,245 -- fixe: 824 € -- troisième: 0,286 }
+    -- auto_4: Ligne { -- premier: 0,493 -- second: 0,277 -- fixe: 1 082 € -- troisième: 0,332 }
+    -- auto_5: Ligne { -- premier: 0,543 -- second: 0,305 -- fixe: 1 188 € -- troisième: 0,364 }
+    -- auto_6: Ligne { -- premier: 0,568 -- second: 0,32 -- fixe: 1 244 € -- troisième: 0,382 }
+    -- auto_7: Ligne { -- premier: 0,595 -- second: 0,337 -- fixe: 1 288 € -- troisième: 0,401 }
+    -- moto_2: Ligne { -- premier: 0,338 -- second: 0,084 -- fixe: 760 € -- troisième: 0,211 }
+    -- moto_5: Ligne { -- premier: 0,4 -- second: 0,07 -- fixe: 989 € -- troisième: 0,235 }
+    -- moto_plus: Ligne { -- premier: 0,518 -- second: 0,067 -- fixe: 1 351 € -- troisième: 0,292 }
+    -- cyclo: Ligne { -- premier: 0,269 -- second: 0,063 -- fixe: 412 € -- troisième: 0,146 }
+    -- seuil_cyclo_1: 2000,0
+    -- seuil_cyclo_2: 5000,0
+    -- majoration_électrique: faux
+  }
+
+  définition barème sous condition texte sous forme Cgian46b_2019_03_17
+  conséquence égal à Barème {
+    -- auto_3: Ligne { -- premier: 0,451 -- second: 0,270 -- fixe: 906 € -- troisième: 0,315 }
+    -- auto_4: Ligne { -- premier: 0,518 -- second: 0,291 -- fixe: 1 136 € -- troisième: 0,349 }
+    -- auto_5: Ligne { -- premier: 0,543 -- second: 0,305 -- fixe: 1 188 € -- troisième: 0,364 }
+    -- auto_6: Ligne { -- premier: 0,568 -- second: 0,32 -- fixe: 1 244 € -- troisième: 0,382 }
+    -- auto_7: Ligne { -- premier: 0,595 -- second: 0,337 -- fixe: 1 288 € -- troisième: 0,401 }
+    -- moto_2: Ligne { -- premier: 0,338 -- second: 0,084 -- fixe: 760 € -- troisième: 0,211 }
+    -- moto_5: Ligne { -- premier: 0,4 -- second: 0,07 -- fixe: 989 € -- troisième: 0,235 }
+    -- moto_plus: Ligne { -- premier: 0,518 -- second: 0,067 -- fixe: 1 351 € -- troisième: 0,292 }
+    -- cyclo: Ligne { -- premier: 0,269 -- second: 0,063 -- fixe: 412 € -- troisième: 0,146 }
+    -- seuil_cyclo_1: 2000,0
+    -- seuil_cyclo_2: 5000,0
+    -- majoration_électrique: faux
+  }
+
+  définition barème sous condition texte sous forme Cgian46b_2020_03_01
+  conséquence égal à Barème {
+    -- auto_3: Ligne { -- premier: 0,456 -- second: 0,273 -- fixe: 915 € -- troisième: 0,318 }
+    -- auto_4: Ligne { -- premier: 0,523 -- second: 0,294 -- fixe: 1 147 € -- troisième: 0,352 }
+    -- auto_5: Ligne { -- premier: 0,548 -- second: 0,308 -- fixe: 1 200 € -- troisième: 0,368 }
+    -- auto_6: Ligne { -- premier: 0,574 -- second: 0,323 -- fixe: 1 256 € -- troisième: 0,386 }
+    -- auto_7: Ligne { -- premier: 0,601 -- second: 0,34 -- fixe: 1 301 € -- troisième: 0,405 }
+    -- moto_2: Ligne { -- premier: 0,341 -- second: 0,085 -- fixe: 768 € -- troisième: 0,213 }
+    -- moto_5: Ligne { -- premier: 0,404 -- second: 0,071 -- fixe: 999 € -- troisième: 0,237 }
+    -- moto_plus: Ligne { -- premier: 0,523 -- second: 0,068 -- fixe: 1 365 € -- troisième: 0,295 }
+    -- cyclo: Ligne { -- premier: 0,272 -- second: 0,064 -- fixe: 416 € -- troisième: 0,147 }
+    -- seuil_cyclo_1: 3000,0
+    -- seuil_cyclo_2: 6000,0
+    -- majoration_électrique: faux
+  }
+
+  définition barème sous condition texte sous forme Cgian46b_2021_02_20
+  conséquence égal à Barème {
+    -- auto_3: Ligne { -- premier: 0,456 -- second: 0,273 -- fixe: 915 € -- troisième: 0,318 }
+    -- auto_4: Ligne { -- premier: 0,523 -- second: 0,294 -- fixe: 1 147 € -- troisième: 0,352 }
+    -- auto_5: Ligne { -- premier: 0,548 -- second: 0,308 -- fixe: 1 200 € -- troisième: 0,368 }
+    -- auto_6: Ligne { -- premier: 0,574 -- second: 0,323 -- fixe: 1 256 € -- troisième: 0,386 }
+    -- auto_7: Ligne { -- premier: 0,601 -- second: 0,34 -- fixe: 1 301 € -- troisième: 0,405 }
+    -- moto_2: Ligne { -- premier: 0,341 -- second: 0,085 -- fixe: 768 € -- troisième: 0,213 }
+    -- moto_5: Ligne { -- premier: 0,404 -- second: 0,071 -- fixe: 999 € -- troisième: 0,237 }
+    -- moto_plus: Ligne { -- premier: 0,523 -- second: 0,068 -- fixe: 1 365 € -- troisième: 0,295 }
+    -- cyclo: Ligne { -- premier: 0,272 -- second: 0,064 -- fixe: 416 € -- troisième: 0,147 }
+    -- seuil_cyclo_1: 3000,0
+    -- seuil_cyclo_2: 6000,0
+    -- majoration_électrique: vrai
+  }
+
+  définition barème sous condition texte sous forme Cgian46b_2022_02_14
+  conséquence égal à Barème {
+    -- auto_3: Ligne { -- premier: 0,502 -- second: 0,3 -- fixe: 1 007 € -- troisième: 0,35 }
+    -- auto_4: Ligne { -- premier: 0,575 -- second: 0,323 -- fixe: 1 262 € -- troisième: 0,387 }
+    -- auto_5: Ligne { -- premier: 0,603 -- second: 0,339 -- fixe: 1 320 € -- troisième: 0,405 }
+    -- auto_6: Ligne { -- premier: 0,631 -- second: 0,355 -- fixe: 1 382 € -- troisième: 0,425 }
+    -- auto_7: Ligne { -- premier: 0,661 -- second: 0,374 -- fixe: 1 435 € -- troisième: 0,446 }
+    -- moto_2: Ligne { -- premier: 0,375 -- second: 0,094 -- fixe: 845 € -- troisième: 0,234 }
+    -- moto_5: Ligne { -- premier: 0,444 -- second: 0,078 -- fixe: 1 099 € -- troisième: 0,261 }
+    -- moto_plus: Ligne { -- premier: 0,575 -- second: 0,075 -- fixe: 1 502 € -- troisième: 0,325 }
+    -- cyclo: Ligne { -- premier: 0,299 -- second: 0,07 -- fixe: 458 € -- troisième: 0,162 }
+    -- seuil_cyclo_1: 3000,0
+    -- seuil_cyclo_2: 6000,0
+    -- majoration_électrique: vrai
+  }
+
+  définition barème sous condition texte sous forme Cgian46b_2023_04_08
+  conséquence égal à Barème {
+    -- auto_3: Ligne { -- premier: 0,529 -- second: 0,316 -- fixe: 1 065 € -- troisième: 0,370 }
+    -- auto_4: Ligne { -- premier: 0,606 -- second: 0,340 -- fixe: 1 330 € -- troisième: 0,407 }
+    -- auto_5: Ligne { -- premier: 0,636 -- second: 0,357 -- fixe: 1 395 € -- troisième: 0,427 }
+    -- auto_6: Ligne { -- premier: 0,665 -- second: 0,374 -- fixe: 1 457 € -- troisième: 0,447 }
+    -- auto_7: Ligne { -- premier: 0,697 -- second: 0,394 -- fixe: 1 515 € -- troisième: 0,470 }
+    -- moto_2: Ligne { -- premier: 0,395 -- second: 0,099 -- fixe: 891 € -- troisième: 0,248 }
+    -- moto_5: Ligne { -- premier: 0,468 -- second: 0,082 -- fixe: 1 158 € -- troisième: 0,275 }
+    -- moto_plus: Ligne { -- premier: 0,606 -- second: 0,079 -- fixe: 1 583 € -- troisième: 0,343 }
+    -- cyclo: Ligne { -- premier: 0,315 -- second: 0,079 -- fixe: 711 € -- troisième: 0,198 }
+    -- seuil_cyclo_1: 3000,0
+    -- seuil_cyclo_2: 6000,0
+    -- majoration_électrique: vrai
+  }
+
+  définition ligne égal à
+    selon catégorie sous forme
+    -- Automobile:
+      si puissance <= 3 alors barème.auto_3
+      sinon si puissance = 4 alors barème.auto_4
+      sinon si puissance = 5 alors barème.auto_5
+      sinon si puissance = 6 alors barème.auto_6
+      sinon barème.auto_7
+    -- Motocyclette:
+      si puissance <= 2 alors barème.moto_2
+      sinon si puissance <= 5 alors barème.moto_5
+      sinon barème.moto_plus
+    -- Cyclomoteur: barème.cyclo
+
+  définition premier_seuil égal à
+    selon catégorie sous forme
+    -- Automobile: 5000,0
+    -- Motocyclette: 3000,0
+    -- Cyclomoteur: barème.seuil_cyclo_1
+  définition second_seuil égal à
+    selon catégorie sous forme
+    -- Automobile: 20000,0
+    -- Motocyclette: 6000,0
+    -- Cyclomoteur: barème.seuil_cyclo_2
+
+  définition tranche égal à
+    si distance <= premier_seuil alors 1
+    sinon si distance <= second_seuil alors 2
+    sinon 3
+
+  définition montant_barème égal à
+    si tranche = 1 alors 1 € * (distance * ligne.premier)
+    sinon si tranche = 2 alors 1 € * (distance * ligne.second) + ligne.fixe
+    sinon 1 € * (distance * ligne.troisième)
+
+  # II : majoration de 20 % pour les véhicules électriques.
+  définition majoration égal à
+    si électrique et barème.majoration_électrique
+    alors montant_barème * 0,2
+    sinon 0 €
+
+  définition montant égal à montant_barème + majoration
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-04-09| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestBarème2023:
+  résultat cinq_cv contenu FraisKilométriques
+  résultat limite contenu FraisKilométriques
+  résultat au_delà_limite contenu FraisKilométriques
+  résultat vingt_mille contenu FraisKilométriques
+  résultat sept_cv contenu FraisKilométriques
+  résultat électrique contenu FraisKilométriques
+  résultat moto_1 contenu FraisKilométriques
+  résultat moto_4 contenu FraisKilométriques
+  résultat moto_6 contenu FraisKilométriques
+  résultat cyclo contenu FraisKilométriques
+  résultat grand contenu FraisKilométriques
+
+champ d'application TestBarème2023:
+  # Revenus de 2026 (31 décembre 2027) : barème du 27 mars 2023.
+  définition cinq_cv égal à résultat de FraisKilométriques avec {
+    -- date_appréciation: |2027-12-31| -- catégorie: Automobile
+    -- puissance: 5 -- distance: 4000,0 -- électrique: faux }
+  assertion cinq_cv.tranche = 1 et cinq_cv.montant = 2 544 €
+  définition limite égal à résultat de FraisKilométriques avec {
+    -- date_appréciation: |2024-12-31| -- catégorie: Automobile
+    -- puissance: 5 -- distance: 5000,0 -- électrique: faux }
+  assertion limite.tranche = 1 et limite.montant = 3 180 €
+  # 5 001 km : 5 001 × 0,357 + 1 395 = 3 180,357.
+  définition au_delà_limite égal à résultat de FraisKilométriques avec {
+    -- date_appréciation: |2024-12-31| -- catégorie: Automobile
+    -- puissance: 5 -- distance: 5001,0 -- électrique: faux }
+  assertion au_delà_limite.tranche = 2
+  assertion au_delà_limite.montant = 3 180,36 €
+  définition vingt_mille égal à résultat de FraisKilométriques avec {
+    -- date_appréciation: |2026-12-31| -- catégorie: Automobile
+    -- puissance: 9 -- distance: 20000,0 -- électrique: faux }
+  assertion vingt_mille.tranche = 2 et vingt_mille.montant = 9 395 €
+  définition sept_cv égal à résultat de FraisKilométriques avec {
+    -- date_appréciation: |2026-12-31| -- catégorie: Automobile
+    -- puissance: 7 -- distance: 25000,0 -- électrique: faux }
+  assertion sept_cv.tranche = 3 et sept_cv.montant = 11 750 €
+  # Électrique, 3 CV, 10 000 km : 10 000 × 0,316 + 1 065 = 4 225 €, + 20 %.
+  définition électrique égal à résultat de FraisKilométriques avec {
+    -- date_appréciation: |2027-12-31| -- catégorie: Automobile
+    -- puissance: 2 -- distance: 10000,0 -- électrique: vrai }
+  assertion électrique.montant_barème = 4 225 €
+  assertion électrique.majoration = 845 €
+  assertion électrique.montant = 5 070 €
+  définition moto_1 égal à résultat de FraisKilométriques avec {
+    -- date_appréciation: |2027-12-31| -- catégorie: Motocyclette
+    -- puissance: 1 -- distance: 2000,0 -- électrique: faux }
+  assertion moto_1.montant = 790 €
+  définition moto_4 égal à résultat de FraisKilométriques avec {
+    -- date_appréciation: |2027-12-31| -- catégorie: Motocyclette
+    -- puissance: 4 -- distance: 4000,0 -- électrique: faux }
+  assertion moto_4.montant = 1 486 €
+  définition moto_6 égal à résultat de FraisKilométriques avec {
+    -- date_appréciation: |2027-12-31| -- catégorie: Motocyclette
+    -- puissance: 6 -- distance: 7000,0 -- électrique: faux }
+  assertion moto_6.montant = 2 401 €
+  # Cyclomoteur, 2 500 km : premier tranche (jusqu'à 3 000 km).
+  définition cyclo égal à résultat de FraisKilométriques avec {
+    -- date_appréciation: |2027-12-31| -- catégorie: Cyclomoteur
+    -- puissance: 0 -- distance: 2500,0 -- électrique: faux }
+  assertion cyclo.tranche = 1 et cyclo.montant = 787,50 €
+  # Au-delà de 2^31 centimes : 50 000 000 km × 0,470 = 23 500 000 €, + 20 %.
+  définition grand égal à résultat de FraisKilométriques avec {
+    -- date_appréciation: |2027-12-31| -- catégorie: Automobile
+    -- puissance: 8 -- distance: 50000000,0 -- électrique: vrai }
+  assertion grand.montant_barème = 23 500 000 €
+  assertion grand.montant = 28 200 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat veille_2023 contenu FraisKilométriques
+  résultat jour_2023 contenu FraisKilométriques
+  résultat électrique_2020 contenu FraisKilométriques
+  résultat électrique_2019 contenu FraisKilométriques
+  résultat cyclo_2018 contenu FraisKilométriques
+  résultat an_2012 contenu FraisKilométriques
+  résultat avant contenu Texte
+
+champ d'application TestVersions:
+  # Veille de l'arrêté de 2023 : barème du 1er février 2022 (revenus de 2021),
+  # 4 CV, 10 000 km : 10 000 × 0,323 + 1 262 = 4 492 €.
+  définition veille_2023 égal à résultat de FraisKilométriques avec {
+    -- date_appréciation: |2023-04-07| -- catégorie: Automobile
+    -- puissance: 4 -- distance: 10000,0 -- électrique: faux }
+  assertion veille_2023.montant = 4 492 €
+  # 10 000 × 0,340 + 1 330 = 4 730 €.
+  définition jour_2023 égal à résultat de FraisKilométriques avec {
+    -- date_appréciation: |2023-04-08| -- catégorie: Automobile
+    -- puissance: 4 -- distance: 10000,0 -- électrique: faux }
+  assertion jour_2023.montant = 4 730 €
+  # Revenus de 2020 (barème du 15 février 2021) : majoration électrique,
+  # 3 000 × 0,523 = 1 569 €, + 313,80 €.
+  définition électrique_2020 égal à résultat de FraisKilométriques avec {
+    -- date_appréciation: |2021-12-31| -- catégorie: Automobile
+    -- puissance: 4 -- distance: 3000,0 -- électrique: vrai }
+  assertion électrique_2020.majoration = 313,80 €
+  assertion électrique_2020.montant = 1 882,80 €
+  # Revenus de 2019 (barème du 26 février 2020) : pas de majoration.
+  définition électrique_2019 égal à résultat de FraisKilométriques avec {
+    -- date_appréciation: |2020-12-31| -- catégorie: Automobile
+    -- puissance: 4 -- distance: 3000,0 -- électrique: vrai }
+  assertion électrique_2019.majoration = 0 €
+  assertion électrique_2019.montant = 1 569 €
+  # Revenus de 2018 (barème du 11 mars 2019) : cyclomoteur, seuils de 2 000
+  # et 5 000 km ; 2 500 × 0,063 + 412 = 569,50 €.
+  définition cyclo_2018 égal à résultat de FraisKilométriques avec {
+    -- date_appréciation: |2019-12-31| -- catégorie: Cyclomoteur
+    -- puissance: 0 -- distance: 2500,0 -- électrique: faux }
+  assertion cyclo_2018.tranche = 2 et cyclo_2018.montant = 569,50 €
+  # Revenus de 2012 (barème du 30 mars 2013) : 5 CV, 4 000 × 0,536.
+  définition an_2012 égal à résultat de FraisKilométriques avec {
+    -- date_appréciation: |2013-12-31| -- catégorie: Automobile
+    -- puissance: 5 -- distance: 4000,0 -- électrique: faux }
+  assertion an_2012.montant = 2 144 €
+  définition avant égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-04-09| }).texte
+  assertion avant sous forme AucunTexte
+```

@@ -9,6 +9,7 @@ import {
   highIncomeDifferentialContribution,
   managerPay,
   microCeilings,
+  mileageAllowance,
   microExclusion,
   microProfit,
   microRegime,
@@ -367,3 +368,26 @@ describe('highIncomeDifferentialContribution', () => {
   })
 })
 
+describe('mileageAllowance', () => {
+  it('applies the scale of 27 March 2023 from the trips of 2022 to 2026', () => {
+    for (const year of [2022, 2023, 2024, 2025, 2026]) {
+      expect(applied(mileageAllowance({ year, vehicle: 'car', fiscalPower: 5, distanceKm: 4_000, electric: false })).amountCents).toBe(eur(2_544))
+    }
+    expect(applied(mileageAllowance({ year: 2026, vehicle: 'car', fiscalPower: 5, distanceKm: 5_001, electric: false }))).toMatchObject({ band: 2, rate: 0.357, fixedCents: eur(1_395), amountCents: eur(3_180.36) })
+    expect(applied(mileageAllowance({ year: 2026, vehicle: 'motorcycle', fiscalPower: 4, distanceKm: 4_000, electric: false })).amountCents).toBe(eur(1_486))
+    expect(applied(mileageAllowance({ year: 2026, vehicle: 'moped', fiscalPower: 0, distanceKm: 2_500, electric: false })).amountCents).toBe(eur(787.5))
+  })
+
+  it('adds 20 % for an electric vehicle from the income of 2020', () => {
+    expect(applied(mileageAllowance({ year: 2026, vehicle: 'car', fiscalPower: 3, distanceKm: 10_000, electric: true }))).toMatchObject({ scaleCents: eur(4_225), electricIncreaseCents: eur(845), amountCents: eur(5_070) })
+    expect(applied(mileageAllowance({ year: 2020, vehicle: 'car', fiscalPower: 4, distanceKm: 3_000, electric: true })).electricIncreaseCents).toBe(eur(313.8))
+    expect(applied(mileageAllowance({ year: 2019, vehicle: 'car', fiscalPower: 4, distanceKm: 3_000, electric: true })).electricIncreaseCents).toBe(0)
+  })
+
+  it('takes the scale of each year, and has none before the income of 2012', () => {
+    expect(applied(mileageAllowance({ year: 2021, vehicle: 'car', fiscalPower: 4, distanceKm: 10_000, electric: false })).amountCents).toBe(eur(4_492))
+    expect(applied(mileageAllowance({ year: 2018, vehicle: 'moped', fiscalPower: 0, distanceKm: 2_500, electric: false })).amountCents).toBe(eur(569.5))
+    expect(applied(mileageAllowance({ year: 2012, vehicle: 'car', fiscalPower: 5, distanceKm: 4_000, electric: false })).sources[0].url).toContain('LEGIARTI000027287493')
+    expect(mileageAllowance({ year: 2011, vehicle: 'car', fiscalPower: 5, distanceKm: 4_000, electric: false }).applicable).toBe(false)
+  })
+})

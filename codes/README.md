@@ -1,6 +1,6 @@
 # Codes
 
-Articles in force on 2026-12-12 or later. Written by `python3 -I scripts/law.py sync`: do not edit.
+Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py sync`: do not edit.
 
 - [Arrêté du 19 décembre 2023 portant fixation du plafond de la sécurité sociale pour 2024](textes_non_codifies/arretes/arrete_2023_12_19_708693/README.md): 2 articles
 - [Arrêté du 19 décembre 2024 portant fixation du plafond de la sécurité sociale pour 2025](textes_non_codifies/arretes/arrete_2024_12_19_854392/README.md): 2 articles
@@ -72,11 +72,11 @@ Articles in force on 2026-12-12 or later. Written by `python3 -I scripts/law.py 
 - [Code général de la fonction publique](code_general_de_la_fonction_publique/README.md): 4248 articles
 - [Code général de la propriété des personnes publiques](code_general_de_la_propriete_des_personnes_publiques/README.md): 1131 articles
 - [Code général des collectivités territoriales](code_general_des_collectivites_territoriales/README.md): 6654 articles, 2 in Catala
-- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 79 in Catala
+- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 82 in Catala
 - [Code général des impôts, annexe I](code_general_des_impots_annexe_1/README.md): 71 articles
 - [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles, 9 in Catala
 - [Code général des impôts, annexe III](code_general_des_impots_annexe_3/README.md): 1108 articles, 2 in Catala
-- [Code général des impôts, annexe IV](code_general_des_impots_annexe_4/README.md): 479 articles, 2 in Catala
+- [Code général des impôts, annexe IV](code_general_des_impots_annexe_4/README.md): 479 articles, 3 in Catala
 - [Code minier](code_minier/README.md): 167 articles
 - [Code minier (nouveau)](code_minier_nouveau/README.md): 572 articles
 - [Code monétaire et financier](code_monetaire_et_financier/README.md): 5333 articles

@@ -2,8 +2,8 @@
  * Tax regimes of small businesses (micro, régime simplifié), the personal-tax
  * rules Kledg uses (pay of majority managers, deductible CSG, contribution
  * on high incomes, capital gains of small businesses, optional
- * contributions, the differential contribution on high incomes) and
- * declaration duties (fees return, paper filing,
+ * contributions, the differential contribution on high incomes, the
+ * mileage scale) and declaration duties (fees return, paper filing,
  * payment with the VAT return).
  */
 
@@ -16,6 +16,7 @@ import * as Madelin from '../generated/Cgi_154_bis.js'
 import * as Csg from '../generated/Cgi_154_quinquies.js'
 import * as Cehr from '../generated/Cgi_223_sexies.js'
 import * as Cdhr from '../generated/Cgi_224.js'
+import * as Mileage from '../generated/Cgian4_6_b.js'
 import * as Fees from '../generated/Cgi_240.js'
 import * as Recall from '../generated/Cgi_243_bis.js'
 import * as Simplified from '../generated/Cgi_302_septies_a_bis.js'
@@ -451,6 +452,69 @@ export function highIncomeDifferentialContribution(input: HighIncomeDifferential
     sources: [art('CGI, art. 224', CDHR_IDS[texte.tag]), art('CGI, art. 223 sexies', 'LEGIARTI000036427364')],
     incomeCents: cents(r.revenuDeReference), liable: r.passible, twentyPercentCents: cents(r.montantVingtPourCent), decoteCents: cents(r.decote),
     highIncomeContributionCents: cents(r.contributionHautsRevenusRetenue), incomeTaxKeptCents: cents(r.impotRetenu), taxesCents: cents(r.impositionsMajorees), contributionCents: cents(r.contribution),
+  }
+}
+
+// Mileage scale (CGI art. 83, 3°; annexe IV, art. 6 B)
+
+const MILEAGE_IDS: Versions<Mileage.Texte> = {
+  Cgian46b2013_04_10: 'LEGIARTI000027287493',
+  Cgian46b2014_05_22: 'LEGIARTI000028965351',
+  Cgian46b2015_03_01: 'LEGIARTI000030306199',
+  Cgian46b2019_03_17: 'LEGIARTI000038245025',
+  Cgian46b2020_03_01: 'LEGIARTI000041672800',
+  Cgian46b2021_02_20: 'LEGIARTI000043158349',
+  Cgian46b2022_02_14: 'LEGIARTI000045163590',
+  Cgian46b2023_04_08: 'LEGIARTI000047417683',
+}
+
+export type MileageVehicle = 'car' | 'motorcycle' | 'moped'
+
+export interface MileageAllowanceInput {
+  /** Year of the trips (the year of the income). */
+  year: number
+  vehicle: MileageVehicle
+  /** Fiscal power (CV) of a car or motorcycle; ignored for a moped. */
+  fiscalPower: number
+  /** Distance of the year with this vehicle, in km (may have decimals). */
+  distanceKm: number
+  electric: boolean
+}
+
+export interface MileageAllowance {
+  /** Band of the distance: 1 (up to 5 000 km for a car), 2, 3. */
+  band: number
+  /** Formula of the band: distance x rate + fixed. */
+  rate: number
+  fixedCents: number
+  /** Amount of the scale, to the cent. */
+  scaleCents: number
+  /** 20 % for an electric vehicle (II, from the scale of the income of 2020), to the cent. */
+  electricIncreaseCents: number
+  amountCents: number
+}
+
+/** The mileage allowance (barème kilométrique) of a year's distance: the scale of CGI annexe IV, art. 6 B, set by the yearly arrêté, plus 20 % for an electric vehicle. The scale of the income of a year is the one in force on 31 December of the next year (each arrêté applies from the income of the year before its publication); held from the income of 2012. A trip within the year is the difference of the scale before and after it. */
+export function mileageAllowance(input: MileageAllowanceInput): Dated<MileageAllowance> {
+  if (!Number.isSafeInteger(input.year) || input.year < 1 || input.year > 9998) throw new RangeError(`year must be a calendar year, got ${input.year}`)
+  if (!Number.isFinite(input.distanceKm) || input.distanceKm < 0) throw new RangeError(`distanceKm must be a distance at least 0, got ${input.distanceKm}`)
+  const asOf = `${String(input.year + 1).padStart(4, '0')}-12-31`
+  const { texte } = Mileage.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const category = { car: Mileage.Categorie.Automobile, motorcycle: Mileage.Categorie.Motocyclette, moped: Mileage.Categorie.Cyclomoteur }[input.vehicle](null)
+  const r = Mileage.fraisKilometriques({
+    dateAppreciationIn: day(asOf),
+    categorieIn: category,
+    puissanceIn: whole(input.vehicle === 'moped' ? 0 : input.fiscalPower, 'fiscalPower'),
+    distanceIn: R.Decimal.of(String(input.distanceKm)),
+    electriqueIn: input.electric,
+  })
+  const band = Number(r.tranche)
+  const rate = band === 1 ? r.ligne.premier : band === 2 ? r.ligne.second : r.ligne.troisieme
+  return {
+    applicable: true, asOf, version: texte.tag, sources: [art('CGI, annexe IV, art. 6 B', MILEAGE_IDS[texte.tag])],
+    band, rate: ratio(rate), fixedCents: band === 2 ? cents(r.ligne.fixe) : 0,
+    scaleCents: cents(r.montantBareme), electricIncreaseCents: cents(r.majoration), amountCents: cents(r.montant),
   }
 }
 
