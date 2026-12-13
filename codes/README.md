@@ -59,7 +59,7 @@ Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py 
 - [Code de la sécurité intérieure](code_de_la_securite_interieure/README.md): 2933 articles
 - [Code de la sécurité sociale](code_de_la_securite_sociale/README.md): 7476 articles, 42 in Catala
 - [Code de la voirie routière](code_de_la_voirie_routiere/README.md): 446 articles
-- [Code de procédure civile](code_de_procedure_civile/README.md): 2099 articles
+- [Code de procédure civile](code_de_procedure_civile/README.md): 2099 articles, 1 in Catala
 - [Code de procédure pénale](code_de_procedure_penale/README.md): 8817 articles
 - [Code des assurances](code_des_assurances/README.md): 2402 articles
 - [Code des communes](code_des_communes/README.md): 178 articles
