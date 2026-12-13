@@ -8,6 +8,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Applicable, Dated } from '../src/api/common.js'
 import { corporateTaxInstalmentThresholds, corporateTaxRates, deficitCarryForwardLimits } from '../src/api/impot-societes.js'
+import { cfeFirstYearReduction, cfeInstalmentRules, cvaeInstalmentRules, cvaeLiabilityRules, cvaeRateScale } from '../src/api/impots-locaux.js'
 import { csgReductionRules } from '../src/api/paie-cotisations.js'
 import { dividendFlatTaxRate } from '../src/api/paie-dirigeants.js'
 import { nonProfessionalAssetsTaxRules, patronageReductionRules, vehicleDepreciationCaps } from '../src/api/is-resultat.js'
@@ -77,5 +78,40 @@ describe('remuneration figures', () => {
   it('csgReductionRules: 1,75 % up to four ceilings', () => {
     expect(csgReductionRules({ asOf: '2018-08-31' }).applicable).toBe(false)
     for (const asOf of ['2018-09-01', '2020-12-16', TODAY]) expect(on(csgReductionRules({ asOf }))).toMatchObject({ ratePercent: 1.75, ceilingMultiple: 4 })
+  })
+})
+
+describe('local taxes figures', () => {
+  it('cfeInstalmentRules: 31 May, 15 June from 2019, balance from 1 December', () => {
+    expect(cfeInstalmentRules({ year: 2010 }).applicable).toBe(false)
+    expect(on(cfeInstalmentRules({ year: 2011 }))).toMatchObject({ instalmentPayableFrom: '2011-05-31', instalmentDueOn: null, balancePayableFrom: '2011-12-01' })
+    expect(on(cfeInstalmentRules({ year: 2018 })).instalmentDueOn).toBeNull()
+    expect(on(cfeInstalmentRules({ year: 2019 })).instalmentDueOn).toBe('2019-06-15')
+    expect(on(cfeInstalmentRules({ year: 2026 }))).toMatchObject({ sharePercent: 50, thresholdCents: 3_000 * E, instalmentPayableFrom: '2026-05-31', instalmentDueOn: '2026-06-15', balancePayableFrom: '2026-12-01' })
+  })
+
+  it('cfeFirstYearReduction: half the base the year after the creation', () => {
+    expect(cfeFirstYearReduction({ year: 2011 }).applicable).toBe(false)
+    for (const year of [2012, 2025, 2026]) expect(on(cfeFirstYearReduction({ year })).reductionPercent).toBe(50)
+  })
+
+  it('cvaeLiabilityRules: above 152 500 €, last year 2029', () => {
+    expect(cvaeLiabilityRules({ year: 2013 }).applicable).toBe(false)
+    for (const year of [2014, 2026, 2029]) expect(on(cvaeLiabilityRules({ year }))).toMatchObject({ liableAboveTurnoverCents: 152_500 * E, lastYear: 2029 })
+    expect(cvaeLiabilityRules({ year: 2030 }).applicable).toBe(false)
+  })
+
+  it('cvaeInstalmentRules: above 3 000 € then 1 500 €, 50 % on 15 June and 15 September', () => {
+    expect(cvaeInstalmentRules({ year: 2013 }).applicable).toBe(false)
+    expect(on(cvaeInstalmentRules({ year: 2020 })).thresholdCents).toBe(3_000 * E)
+    expect(on(cvaeInstalmentRules({ year: 2021 })).thresholdCents).toBe(1_500 * E)
+    expect(on(cvaeInstalmentRules({ year: 2026 }))).toMatchObject({ thresholdCents: 1_500 * E, sharePercent: 50, firstDueOn: '2026-06-15', secondDueOn: '2026-09-15', settlementDueOn: '2027-05-04' })
+    expect(cvaeInstalmentRules({ year: 2030 }).applicable).toBe(false)
+  })
+
+  it('cvaeRateScale: the maximum rate from 50 M€', () => {
+    const r = on(cvaeRateScale({ year: 2026 }))
+    expect(r.maximumRateFromCents).toBe(50_000_000 * E)
+    expect(r.maximumRatePercent).toBe(r.bands[4]!.startPercent)
   })
 })
