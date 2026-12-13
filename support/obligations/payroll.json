@@ -19,9 +19,14 @@
       "kledg": {
         "status": "partial",
         "where": [
-          "lib/payroll/dsn/"
+          "lib/payroll/dsn/write-dsn.ts",
+          "lib/payroll/dsn/codes.ts",
+          "lib/payroll/dsn/read-dsn.ts",
+          "lib/payroll/dsn/dsn.service.ts",
+          "lib/payroll/compute-payslip.ts",
+          "docs/paie.md"
         ],
-        "note": "Monthly DSN written and imported for employees and for the président of an SAS/SASU (contract nature 80, no unemployment or AGS) (Kledg feat/catala-tax-rules 79460568; tests lib/payroll/dsn/__tests__/dsn.test.ts, payroll.db.test.ts). Missing: the net social amount (S21.G00.58 type 03), the mutuelle and prévoyance blocks (S21.G00.15 and .70), a président who also has an employment contract, event DSNs (end of contract, sick leave); Kledg never sends the DSN to net-entreprises."
+        "note": "writeDsn writes the monthly file (norm P26V01, S10 to S90) from payslips computed with oldAgeContributions, healthContribution, familyContribution, solidarityAutonomyContribution, fnalContribution, csgContribution, crdsContribution, unemploymentInsurance, complementaryPension, generalReduction, socialSecurityCeiling and managerTreatedAsEmployee, with the payment blocks to the URSSAF, AGIRC-ARRCO and DGFiP and the président block (nature 80) (tests dsn.test.ts, payroll.db.test.ts). Missing: the net social amount (S21.G00.58 type 03, a warning only), mutuelle and prévoyance (S21.G00.15 and 70), sick leave and event DSNs, the versement mobilité (blocks the export), annule-et-remplace, and the 5th or 15th deadline in the calendar."
       },
       "law": [
         "oldAgeContributions",
@@ -55,11 +60,14 @@
       "when": null,
       "frequency": "each month, with the DSN",
       "kledg": {
-        "status": "supported",
+        "status": "partial",
         "where": [
-          "lib/payroll/"
+          "lib/payroll/compute-payslip.ts",
+          "lib/payroll/dsn/write-dsn.ts",
+          "lib/payroll/payroll-entry.ts",
+          "components/features/payroll/payroll-employees.tsx"
         ],
-        "note": "Income tax withheld at the rate the administration sends or the neutral rate, declared in the DSN (S21.G00.50 fields 006/007/009) (Kledg feat/catala-tax-rules 79460568; tests dsn.test.ts)."
+        "note": "Withholding at the rate typed on the contract or at the neutral grid of defaultWithholding, declared in S21.G00.50 (006, 007, 009), paid through a DGFiP payment block when an IBAN is set and booked to 4421 (tests compute-payslip.test.ts, dsn.test.ts). Missing: the rate and its identifier are not read from the DGFiP return (CRM) and S21.G00.50.008 is written '0' with a warning to fix the file; the short-contract and overseas grids of defaultWithholding are not used; no monthly payment deadline in the calendar; no test of the DGFiP payment block."
       },
       "law": [
         "defaultWithholding"
@@ -80,12 +88,13 @@
       "when": null,
       "frequency": "each pay",
       "kledg": {
-        "status": "supported",
+        "status": "partial",
         "where": [
           "lib/payroll/compute-payslip.ts",
-          "lib/payroll/export-payslip.service.tsx"
+          "lib/payroll/export-payslip.service.tsx",
+          "lib/pdf/templates/payslip-pdf.tsx"
         ],
-        "note": "Payslip computed and exported as PDF for employees and the président (mandat social rubric, no unemployment/AGS, no réduction générale, cadre for AGIRC-ARRCO/APEC) (Kledg feat/catala-tax-rules 79460568; tests compute-payslip.test.ts, payroll.db.test.ts)."
+        "note": "computePayslip computes the lines with the law package (minimumWage, overtimePremium, generalReduction and the contributions) and exportPayslip renders a PDF for employees and the président (tests compute-payslip.test.ts, payroll.db.test.ts; the PDF test only checks it is a PDF). Missing mentions of C. trav. R3243-1: the net social amount, the payment date, the classification, the title of the collective agreement, and the layout by risk of the simplified payslip (contributions are grouped by organism). Not covered (docs/paie.md): sick leave, paid leave (paidLeaveAccrual not called), mutuelle and prévoyance, expense allowances and meal vouchers, apprentices, the minimum-wage top-up (minimumWageTopUp not called); monthlyPay and generalReductionMonthly are not called."
       },
       "law": [
         "monthlyPay",
@@ -184,14 +193,16 @@
       "when": "employer not liable to VAT, or liable on less than 90 % of its turnover (holding, SCI, exempt activities), above the franchise",
       "frequency": "each year, by 15 January of the following year (sixty days after a cessation)",
       "kledg": {
-        "status": "supported",
+        "status": "partial",
         "where": [
           "lib/payroll-tax/rules.ts",
           "lib/payroll-tax/load-payroll-tax.service.ts",
           "lib/payroll-tax/prepare-payroll-tax-entry.service.ts",
-          "lib/deadlines/rules.ts"
+          "lib/payroll-tax/schemas.ts",
+          "components/features/payroll-tax/payroll-tax-page.tsx",
+          "lib/deadlines/engine.ts"
         ],
-        "note": "Computes the 2502 lines from the annual base of each employee, entered by hand since Kledg has no payroll; DOM rates and specific exemptions are not covered."
+        "note": "payrollTax2502, payrollTaxRelief, payrollTaxAssociationAbatement and payrollTaxLiability give the lines of the 2502, payrollTaxAnnualReturnDueDate the deadline, and an entry 6311/447 is drafted (tests rules.test.ts, save-payroll-tax.test.ts). Missing: the annual base of each employee is still typed (schemas.ts), not read from the payslips Kledg now computes in lib/payroll; the relevés already paid are not deducted; overseas rates, the exemptions of CGI 231 bis and distinct sectors are not covered; no PDF or export of the 2502."
       },
       "law": [
         "payrollTax2502",
@@ -223,10 +234,11 @@
       "kledg": {
         "status": "partial",
         "where": [
+          "lib/payroll-tax/rules.ts",
           "lib/payroll-tax/load-payroll-tax.service.ts",
-          "lib/deadlines/rules.ts"
+          "lib/deadlines/engine.ts"
         ],
-        "note": "Kledg gives the frequency and the schedule of the relevés, not the amount of each (the page says the month-by-month computation is not covered). Supporting it would take monthly pay bases per employee."
+        "note": "The frequency (payrollTaxPaymentFrequency) and the dates of the relevés (payrollTaxPaymentDueDate) come from the law package (tests rules.test.ts), once a payroll-tax year is entered. Missing: the amount of each relevé (the page says the month-by-month computation is not covered) and the relevé itself; the payslips of lib/payroll are not read."
       },
       "law": [
         "payrollTaxPaymentFrequency",
@@ -251,11 +263,13 @@
       "when": null,
       "frequency": "with the DSN",
       "kledg": {
-        "status": "supported",
+        "status": "partial",
         "where": [
-          "lib/payroll/"
+          "lib/payroll/compute-payslip.ts",
+          "lib/payroll/dsn/codes.ts",
+          "lib/payroll/dsn/write-dsn.ts"
         ],
-        "note": "Training contribution and apprenticeship tax computed on the payslip and declared in the DSN (CTP 959/971) (Kledg feat/catala-tax-rules 79460568)."
+        "note": "trainingContribution, employerThresholds, apprenticeshipTax and fixedTermTrainingContribution are called in compute-payslip.ts and declared in the DSN (CTP 959/971, 992, 987) (tests compute-payslip.test.ts, dsn.test.ts). Missing: each month declares the whole 0,68 % of the apprenticeship tax, while apprenticeshipTax splits it into the monthly 0,59 % and the yearly 0,09 % balance, which is not handled; apprenticeshipSurcharge (CSA) and apprenticeshipTaxMonthlyExemption are not called; the headcount is typed."
       },
       "law": [
         "apprenticeshipTax",
@@ -282,10 +296,11 @@
       "kledg": {
         "status": "partial",
         "where": [
-          "lib/approval/size.ts",
-          "lib/remuneration/simulate.ts"
+          "lib/payroll/compute-payslip.ts",
+          "lib/payroll/payroll-settings.service.ts",
+          "lib/approval/size.ts"
         ],
-        "note": "Kledg asks the average headcount for the size category of the accounts; it does not compute the annual headcount of CSS L130-1 nor the thresholds of 11, 20, 50 and 250 employees. Supporting it would take employee records by month; the law package has annualHeadcount, monthlyHeadcountShare, headcountThreshold, headcountThresholds and employerThresholds."
+        "note": "The payroll settings ask the annual headcount and that of the five previous years, which compute-payslip.ts passes to employerThresholds, fnalContribution and trainingContribution; the approval asks the average headcount for the size category. Missing: Kledg never computes the headcount from the employees and contracts it holds (annualHeadcount, monthlyHeadcountShare, headcountThreshold and headcountThresholds are not called), nor shows the thresholds crossed; no test."
       },
       "law": [
         "annualHeadcount",

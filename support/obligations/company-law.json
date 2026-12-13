@@ -21,9 +21,11 @@
           "lib/approval/legal-regime.ts",
           "lib/approval/pack.ts",
           "lib/approval/documents/build.ts",
-          "lib/deadlines/rules.ts"
+          "lib/approval/export-approval-document.service.tsx",
+          "lib/deadlines/engine.ts",
+          "lib/registers/record-decision.service.ts"
         ],
-        "note": "Prepares the decision of the sole associé, the allocation and the deadline; no electronic signature."
+        "note": "soleAssociate and sasDecisionFormAllowed decide that the sole associé decides alone, in the register; accountsApprovalDeadline gives the six-month deadline from the closing in the calendar and the pack; the decision (approval, allocation, legal reserve, CGI 223 quater, 243 bis recall) is written as PDF and recorded in the register of decisions (tests pack.test.ts, legal-regime.test.ts, engine.test.ts, approval-routes.db.test.ts, registers.db.test.ts). No electronic signature; the sumptuary amount and the prior dividends are typed (see IS-SUMPTUARY and IS-243-BIS)."
       },
       "law": [
         "accountsApprovalDeadline",
@@ -232,13 +234,14 @@
       "when": "unless the company is a micro or small company (L232-1, IV), except holding companies managing securities and the entities of L123-16-2",
       "frequency": "each exercice",
       "kledg": {
-        "status": "supported",
+        "status": "partial",
         "where": [
           "lib/approval/pack.ts",
+          "lib/approval/size.ts",
           "lib/approval/documents/build.ts",
-          "lib/approval/size.ts"
+          "components/features/approval/approval-form.tsx"
         ],
-        "note": "Decides whether the report is required from the size category and writes it from the books and the answers."
+        "note": "managementReport decides the exemption of C. com. L232-1, IV for a micro or small company from the category companySize proposes from the books, and when the report is required managementReportDocument writes it as PDF with the turnover, result, allocation, stakes taken and CGI 39, 4 expenses (tests pack.test.ts, size.test.ts, stakes.test.ts, approval-routes.db.test.ts). Missing: the payment delays table (pack.ts says Kledg does not generate it yet); the average headcount is typed and the category confirmed by the user before the exemption is decided."
       },
       "law": [
         "managementReport",
@@ -312,9 +315,10 @@
         "where": [
           "lib/approval/pack.ts",
           "lib/approval/documents/build.ts",
-          "lib/deadlines/rules.ts"
+          "lib/deadlines/engine.ts",
+          "lib/approval/legal-regime.ts"
         ],
-        "note": "Kledg prepares every document to file, the list of the filing and the deadline from the approval date; the filing itself on the guichet unique is done by the company. Supporting it end to end would take a submission to the guichet unique (formalites.entreprises.gouv.fr) or an Infogreffe integration."
+        "note": "accountsFiling gives the deadline from the approval day (or the approval deadline until it is recorded) and accountsFilingSanction the penalty; the filing checklist (PDF) lists the accounts, the allocation decision, the confidentiality declaration and the auditor's report when there is one, each produced by Kledg (tests pack.test.ts, engine.test.ts, approval-routes.db.test.ts, deadlines-routes.db.test.ts). Missing: the notes filed with the accounts need figures typed by hand that the books hold (see ACC-ANNUAL-ACCOUNTS); with them the filing would be supported, as the filing itself on the guichet unique is not Kledg's."
       },
       "law": [
         "accountsFiling",
@@ -341,7 +345,7 @@
           "lib/approval/pack.ts",
           "lib/approval/documents/build.ts"
         ],
-        "note": ""
+        "note": "accountsConfidentiality opens each option by size category (and closes it for L123-16-2 entities, holdings and groups, saying why); accountsConfidentialityDeclaration words the declaration on the A123-61-1 model, rendered as PDF and listed in the filing checklist (tests pack.test.ts, approval-routes.db.test.ts)."
       },
       "law": [
         "accountsConfidentiality",
@@ -369,10 +373,16 @@
       "kledg": {
         "status": "partial",
         "where": [
-          "lib/approval/documents/build.ts",
-          "lib/approval/documents/pdf.tsx"
+          "lib/registers/record-decision.service.ts",
+          "lib/registers/decision-text.ts",
+          "lib/registers/decision-kinds.ts",
+          "lib/registers/documents.ts",
+          "lib/registers/export-registers.service.ts",
+          "lib/registers/law-missing.ts",
+          "lib/approval/legal-regime.ts",
+          "docs/registres.md"
         ],
-        "note": "Kledg writes the minutes or decision of the approval of the accounts and keeps it; other decisions (change of director, capital, seat) are not written, and no register is kept with its pages numbered. Supporting it would take a register of every decision with sequential pages (the law package has approvalRecords)."
+        "note": "Kledg keeps a register of the decisions of an SAS or SASU: each decision (approval, dividends, capital, president, agreements, seat, share transfers, other) is numbered in order, worded by decision-text.ts with soleAssociate and sasDecisionFormAllowed, and the register exports as a PDF with numbered pages (tests registers-rules.test.ts, registers.db.test.ts). Missing: the form rules of the register (R227-1-1) and the mention of agreements are provisional constants of lib/registers/law-missing.ts, not @kledg/law; no signature or time-stamp for an electronic register."
       },
       "law": [
         "approvalRecords"
@@ -399,9 +409,11 @@
         "status": "partial",
         "where": [
           "lib/approval/documents/build.ts",
-          "lib/approval/votes.ts"
+          "lib/approval/votes.ts",
+          "lib/registers/decision-text.ts",
+          "lib/registers/law-missing.ts"
         ],
-        "note": "The approval minutes carry the resolution on the agreements and exclude the interested associés from the vote; the special report of the gérant or president is not written. Supporting it would take a list of the agreements (party, object, amounts of the year, which current accounts and management fees already show) and the report built from it."
+        "note": "For a SASU the approval decision mentions the agreements recorded in the register, whose 'regulated agreement' kind writes the mention of C. com. L227-10 (tests registers-rules.test.ts); with several associés the interested ones are excluded from the vote (tests votes.test.ts). Missing: agreements are not found from the books (associé current account 455, management fees, remuneration of the president); the SASU rule is a provisional constant of lib/registers/law-missing.ts; the president's report is not written."
       },
       "law": []
     },
@@ -423,9 +435,11 @@
         "status": "supported",
         "where": [
           "lib/accounting/result-allocation/compute.ts",
+          "lib/accounting/result-allocation/allocate-result.service.ts",
+          "lib/approval/pack.ts",
           "lib/approval/documents/build.ts"
         ],
-        "note": ""
+        "note": "legalReserveRequired and legalReserve give the twentieth of the profit less prior losses, up to a tenth of the capital, at each allocation; the pack proposes it, the decision words it and allocate-result.service.ts books 1061 with resultAllocationAccounts (tests result-allocation compute.test.ts, pack.test.ts, approval-routes.db.test.ts)."
       },
       "law": [
         "legalReserve",
@@ -451,12 +465,16 @@
       "when": "if the associés vote a dividend",
       "frequency": "event-driven, payment within nine months of the closing unless extended by the court",
       "kledg": {
-        "status": "supported",
+        "status": "partial",
         "where": [
-          "lib/dividends/",
-          "lib/deadlines/"
+          "lib/accounting/result-allocation/compute.ts",
+          "lib/dividends/rules.ts",
+          "lib/dividends/save-distribution.service.ts",
+          "lib/dividends/record-dividend-payment.service.ts",
+          "lib/deadlines/engine.ts",
+          "components/features/dividends/dividends-page.tsx"
         ],
-        "note": "Distributions recorded against the 457 credit of the allocation of the result, payments per associé bounded by what was voted, and the nine-month deadline of C. com. L232-13 tracked from dividendPaymentDeadline (feat/catala-tax-rules b523ec94; deadline and DB tests in lib/dividends/__tests__)."
+        "note": "The allocation calls distributableProfit and distributionLimit and refuses a distribution above the distributable profit (tests result-allocation compute.test.ts); the nine-month deadline comes from dividendPaymentDeadline and payments per associé are bounded by what was voted (tests dividends.test.ts, dividends.db.test.ts). Missing: interim dividends (C. com. L232-12, said not covered on the page); save-distribution.service.ts does not stop a distribution above the 457 credit of the allocation (a warning only); the court extension of the nine months."
       },
       "law": [
         "distributableProfit",
@@ -483,14 +501,15 @@
       "when": "if the approved accounts show equity below half of the capital",
       "frequency": "event-driven: four months after the approval, then by the closing of the second following exercice",
       "kledg": {
-        "status": "supported",
+        "status": "partial",
         "where": [
           "lib/approval/equity.ts",
           "lib/approval/pack.ts",
-          "lib/deadlines/rules.ts",
+          "lib/approval/documents/build.ts",
+          "lib/deadlines/engine.ts",
           "lib/deadlines/load-deadlines.service.ts"
         ],
-        "note": "Alert, resolution, deadlines of the decision, the rebuilding and the reduction; the legal notice itself is published by the company."
+        "note": "equityBelowHalfCapital is detected from the balances and gives the four-month decision deadline, the rebuilding date and the capital-reduction threshold in the pack and the calendar; equityBelowHalfPublicity lists the formalities in the filing checklist and the continuation resolution goes into the decision (tests equity.test.ts, dissolution-resolution.test.ts, engine.test.ts). Missing: the decision can only say 'no early dissolution'; the legal notice text is not produced; nothing is produced at the rebuilding date for the reduction of the capital."
       },
       "law": [
         "equityBelowHalfCapital",
@@ -521,7 +540,7 @@
           "lib/approval/pack.ts",
           "lib/approval/size.ts"
         ],
-        "note": "The approval page asks whether the company has an auditor and adds the auditor's report to the documents; the thresholds are not checked. Supporting it would take the thresholds of the decree compared with the balance sheet, turnover and headcount Kledg already reads for the size category."
+        "note": "The approval page asks whether the company has an auditor and adds the auditor's report to the decision and the filing checklist. Missing: the thresholds of C. com. L227-9-1 and D221-5 (balance sheet, turnover, headcount, two exercices) and the case of a group head are not checked, though size.ts reads the same figures; no law function exists; no trigger, mandate or tests."
       },
       "law": [
         "companySize"
@@ -547,7 +566,7 @@
         "where": [
           "lib/approval/pack.ts"
         ],
-        "note": "Kledg warns that the table must be added; it does not compute it. Supporting it would take the invoices received and issued unpaid at the closing by delay band, which Kledg holds (the law package has paymentDelaysReport)."
+        "note": "paymentDelaysReport is called (pack.ts) and only produces a warning that Kledg does not generate the table yet; no test. Missing: the tables of C. com. D441-6 (invoices received and issued unpaid at the closing, by delay band, number, amount and share of purchases or turnover) from the invoices Kledg holds, inserted in the management report, with tests."
       },
       "law": [
         "paymentDelaysReport"
@@ -569,9 +588,9 @@
       "when": "on any change of the beneficial owners (holding of more than 25 % of the capital or votes, or control)",
       "frequency": "event-driven, within thirty days",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Not in Kledg. Supporting it would take the chain of shareholders (Kledg already holds shareholders and the group structure) to name the natural persons above 25 %, and a reminder when the cap table changes."
+        "status": "partial",
+        "where": ["lib/registers/beneficial-owners.ts", "lib/registers/save-beneficial-owners.service.ts", "lib/registers/documents.ts", "lib/registers/law-missing.ts", "lib/deadlines/engine.ts", "lib/deadlines/load-deadlines.service.ts"],
+        "note": "Kledg derives the beneficial owners from the share register (holdings above 25 %, the persons entered behind a legal holder, votes and control by other means, the président as fallback), keeps their history, puts the 30-day update in the calendar until the filing is recorded, and exports the list as PDF (tests beneficial-owners.test.ts, registers-rules.test.ts, registers.db.test.ts). Missing: the threshold, the 30-day delay, the fallback owners and the contents of the declaration (CMF R561-1, R561-55, R561-56) are provisional in lib/registers/law-missing.ts, and control from @kledg/law is not called; the document is a list, not the declaration laid out as the guichet unique asks it."
       },
       "law": [
         "control"
@@ -597,11 +616,17 @@
       "when": null,
       "frequency": "each transfer, issue or cancellation of shares",
       "kledg": {
-        "status": "missing",
+        "status": "partial",
         "where": [
-          "prisma/schema.prisma"
+          "lib/registers/share-ledger.ts",
+          "lib/registers/record-share-movement.service.ts",
+          "lib/registers/documents.ts",
+          "lib/registers/export-registers.service.ts",
+          "lib/registers/load-registers.service.ts",
+          "lib/registers/law-missing.ts",
+          "docs/registres.md"
         ],
-        "note": "Kledg holds each shareholder's number of shares today (Shareholder), not their movements. Supporting it would take dated share movements (subscription, transfer) per holder and an export of the register."
+        "note": "Kledg keeps the register of the shares of an SAS or SASU: holder accounts and dated movements (subscription, transfer, pledge and release), checked so that no movement is backdated or gives more shares than an account holds, with the capital table following the register; it exports the movements register, the holder accounts and the ordre de mouvement as PDF (tests share-ledger.test.ts, registers-rules.test.ts, registers.db.test.ts). Missing: the rules (which forms keep it, chronological register, ownership at the inscription of C. com. L228-1, R228-8 and CMF L211-17) are provisional in lib/registers/law-missing.ts (shareRegisterRules), not called from @kledg/law, which has no function for them."
       },
       "law": []
     },
