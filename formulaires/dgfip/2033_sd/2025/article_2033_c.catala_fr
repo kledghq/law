@@ -1,0 +1,434 @@
+> Module F2033_2025_2033_c
+
+> Usage de F2033_2025_arrondis
+
+## Formulaire n° 2033-SD 2025, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values
+
+_Cerfa n° 15948*07, notice n° 50448#27, impots.gouv.fr, retrieved 2026-12-13: 2033-sd_5015.pdf, page 3; 2033-sd_5016.pdf, page 13._
+
+**Immobilisations, amortissements, plus-values et moins-values, tableau
+n° 2033-C-SD (millésime 2025).**
+
+- Champ Immobilisations (cadre I) : les totaux 490 (début d'exercice), 492
+  (augmentations), 494 (diminutions) et 496 (fin d'exercice) des neuf lignes
+  d'actif immobilisé ; la valeur de fin est celle du début, plus les
+  augmentations, moins les diminutions.
+- Champ Amortissements (cadre II) : de même, les totaux 570, 572, 574 et 576
+  des huit lignes d'immobilisations amortissables.
+- Champ PlusValues (cadre III) : les totaux 578 (valeur d'actif), 580
+  (amortissements), 582 (valeur résiduelle, colonne 1 moins colonne 2), 584
+  (prix de cession), le total des plus ou moins-values (prix de cession moins
+  valeur résiduelle), les totaux 586 (court terme), 581, 587 et 589 (long
+  terme à 19 %, à 15 % ou 12,8 %, à 0 %), puis les totaux après
+  régularisations 596 (586 + 590), 597 (587 + 594) et 599 (589 + 595).
+  `ventilation_complète` dit si court terme et long terme reprennent bien
+  toute la plus ou moins-value.
+
+Chaque montant est arrondi à l'euro le plus proche avant les totaux. La
+ventilation d'une plus-value entre court terme et long terme, le taux du long
+terme et les régularisations sont laissés au déclarant. Le total 585 (colonne
+19 %, avec la case 579 des plus-values des articles 210 F et 208 C du CGI)
+n'est pas calculé : ni le tableau ni la notice ne disent comment la case 579
+s'y ajoute.
+
+**Différences avec le millésime 2026.** Seule la mise en page diffère (et le
+millésime imprimé) : cases, taux et règles sont les mêmes.
+
+```catala-metadata
+déclaration champ d'application Immobilisations:
+  # Colonnes du tableau, une valeur par ligne : 400, 410, 420, 430, 440, 450, 460, 470 et 480 (colonne du début).
+  entrée début contenu liste de argent
+  entrée augmentations contenu liste de argent
+  entrée diminutions contenu liste de argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat total_début contenu argent
+  résultat total_augmentations contenu argent
+  résultat total_diminutions contenu argent
+  résultat total_fin contenu argent
+
+déclaration champ d'application Amortissements:
+  # Colonnes du tableau, une valeur par ligne : 495, 500, 510, 520, 530, 540, 550 et 560 (colonne du début).
+  entrée début contenu liste de argent
+  entrée augmentations contenu liste de argent
+  entrée diminutions contenu liste de argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat total_début contenu argent
+  résultat total_augmentations contenu argent
+  résultat total_diminutions contenu argent
+  résultat total_fin contenu argent
+
+déclaration champ d'application PlusValues:
+  # Colonnes 1, 2 et 4, une valeur par immobilisation cédée.
+  entrée valeurs_d_actif contenu liste de argent
+  entrée amortissements contenu liste de argent
+  entrée prix_de_cession contenu liste de argent
+  # Colonnes 5 à 8, une valeur signée par immobilisation (moins-value négative).
+  entrée court_terme contenu liste de argent
+  entrée long_terme_19 contenu liste de argent
+  entrée long_terme_15 contenu liste de argent
+  entrée long_terme_0 contenu liste de argent
+  # Régularisations : cases 590, 594 et 595.
+  entrée ligne_590 contenu argent
+  entrée ligne_594 contenu argent
+  entrée ligne_595 contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_578 contenu argent
+  résultat ligne_580 contenu argent
+  résultat ligne_582 contenu argent
+  résultat ligne_584 contenu argent
+  résultat plus_ou_moins_value contenu argent
+  résultat ligne_586 contenu argent
+  résultat ligne_581 contenu argent
+  résultat ligne_587 contenu argent
+  résultat ligne_589 contenu argent
+  résultat ventilation_complète contenu booléen
+  résultat ligne_596 contenu argent
+  résultat ligne_597 contenu argent
+  résultat ligne_599 contenu argent
+```
+
+```catala
+champ d'application Immobilisations:
+  définition arrondi_de de montant égal à
+    (résultat de F2033_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  définition total_début égal à
+    combine tout x parmi début dans total initialement 0 € avec total + arrondi_de de x
+  définition total_augmentations égal à
+    combine tout x parmi augmentations dans total initialement 0 € avec total + arrondi_de de x
+  définition total_diminutions égal à
+    combine tout x parmi diminutions dans total initialement 0 € avec total + arrondi_de de x
+  définition total_fin égal à total_début + total_augmentations - total_diminutions
+
+champ d'application Amortissements:
+  définition arrondi_de de montant égal à
+    (résultat de F2033_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  définition total_début égal à
+    combine tout x parmi début dans total initialement 0 € avec total + arrondi_de de x
+  définition total_augmentations égal à
+    combine tout x parmi augmentations dans total initialement 0 € avec total + arrondi_de de x
+  définition total_diminutions égal à
+    combine tout x parmi diminutions dans total initialement 0 € avec total + arrondi_de de x
+  définition total_fin égal à total_début + total_augmentations - total_diminutions
+
+champ d'application PlusValues:
+  définition arrondi_de de montant égal à
+    (résultat de F2033_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  définition ligne_578 égal à
+    combine tout x parmi valeurs_d_actif dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_580 égal à
+    combine tout x parmi amortissements dans total initialement 0 € avec total + arrondi_de de x
+  # Colonne 3, « Valeur résiduelle » : valeur d'actif moins amortissements.
+  définition ligne_582 égal à ligne_578 - ligne_580
+  définition ligne_584 égal à
+    combine tout x parmi prix_de_cession dans total initialement 0 € avec total + arrondi_de de x
+  définition plus_ou_moins_value égal à ligne_584 - ligne_582
+  définition ligne_586 égal à
+    combine tout x parmi court_terme dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_581 égal à
+    combine tout x parmi long_terme_19 dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_587 égal à
+    combine tout x parmi long_terme_15 dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_589 égal à
+    combine tout x parmi long_terme_0 dans total initialement 0 € avec total + arrondi_de de x
+  définition ventilation_complète égal à
+    ligne_586 + ligne_581 + ligne_587 + ligne_589 = plus_ou_moins_value
+
+  # « Régularisations | 590 | 583 | 594 | 595 », « TOTAL | 596 | 585 | 597 | 599 »
+  définition ligne_596 égal à ligne_586 + arrondi_de de ligne_590
+  définition ligne_597 égal à ligne_587 + arrondi_de de ligne_594
+  définition ligne_599 égal à ligne_589 + arrondi_de de ligne_595
+```
+
+### Formulaire
+
+ | IMMOBILISATIONS – AMORTISSEMENTS – PLUS-VALUES – MOINS-VALUES | DGFiP N° 2033-C-SD 2025
+
+Désignation de l'entreprise | Néant *
+
+Formulaire obligatoire (article 302 septies A bis du Code
+
+général des impôts)
+
+I IMMOBILISATIONS | Réévaluation légale *
+
+Valeur | brute | des | Valeur | brute | des
+
+ACTIF IMMOBILISÉ | immobilisations au début de | Augmentations | Diminutions | immobilisations à la fin de | Valeur | d'origine | des
+
+l'exercice | l'exercice | immobilisations en fin
+
+d'exercice
+
+Fonds commercial | 400 | 402 | 404 | 406
+
+Immobilisations
+
+incorporelles | Autres | 410 | 412 | 414 | 416
+
+corporelles | Terrains | 420 | 422 | 424 | 426
+
+Constructions | 430 | 432 | 434 | 436
+
+Installations techniques, matériel et
+
+440 | 442 | 444 | 446
+
+outillage industriels
+
+Immobilisations
+
+Installations générales, agencements,
+
+450 | 452 | 454 | 456
+
+aménagements divers
+
+Matériel de transport | 460 | 462 | 464 | 466
+
+Autres immobilisations corporelles | 470 | 472 | 474 | 476
+
+Immobilisations financières | 480 | 482 | 484 | 486
+
+TOTAL 490 | 492 | 494 | 496
+
+II | AMORTISSEMENTS | Diminutions :
+
+Montant des amortissements | Augmentations : | dotations | amortissements | afférents | Montant des amortissements
+
+au début de l'exercice | de l'exercice | aux éléments sortis de l'actif | à la fin de l'exercice
+
+IMMOBILISATIONS AMORTISSABLES | et reprises
+
+Fonds commercial | 495 | 497 | 498 | 499
+
+Autres immobilisations incorporelles | 500 | 502 | 504 | 506
+
+corporelles | Terrains | 510 | 512 | 514 | 516
+
+Constructions | 520 | 522 | 524 | 526
+
+Installations techniques, matériel et outillage industriels | 530 | 532 | 534 | 536
+
+Immobilisations
+
+Installations générales, agencements, aménagements divers | 540 | 542 | 544 | 546
+
+Matériel de transport | 550 | 552 | 554 | 556
+
+Autres immobilisations corporelles | 560 | 562 | 564 | 566
+
+TOTAL | 570 | 572 | 574 | 576
+
+PLUS-VALUES, MOINS-VALUES à 19 %, 15 % et 0 % pour les entreprises à l'IS et 12,8 % pour les entreprises à l'IR (Si ce cadre est insuffisant, joindre un état du
+
+III
+
+même modèle)
+
+Nature des immobilisations cédées | 1 | 2 | 3 | 4 | 5
+
+virées de poste à poste, mise hors
+
+service | ou | réintégrées | dans | le
+
+patrimoine privé
+
+6 | 7 | 8 | 9 | 10
+
+Immobilisations | Plus ou moins-values
+
+Valeur d'actif * | Amortissements* | Valeur résiduelle | Prix de cession*
+
+Court terme* | Long terme
+
+ |  |  |  |  | 19 %  | 15 % ou 12,8 %  | 0 % 
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10
+
+Total 578 | 580 | 582 | 584 | 586 | 581 | 587 | 589
+
+Plus-values taxables à 19 % (1) | 579 | Régularisations | 590 | 583 | 594 | 595
+
+TOTAL | 596 | 585 | 597 | 599
+
+* Des explications concernant ces rubriques figurent dans la notice n° 2033-NOT-SD
+
+(1) Ces plus-values sont imposables au taux de 19 % en application des articles 210 F et 208 C du CGI. Joindre un état établi selon le même modèle, indiquant les modalités
+
+de calcul de ces plus-values.
+
+### Notice
+
+**N° 2033-C-SD IMMOBILISATIONS - AMORTISSEMENTS - PLUS- VALUES - MOINS-VALUES**
+
+Les explications des renvois concernant des rubriques particulières sont
+présentées sous les mêmes rubriques du tableau
+
+n° 2054-SD auxquelles il convient de se reporter ci-dessus.
+
+Cadre III
+
+PLUS-VALUES – MOINS-VALUES
+
+Pour l’impôt sur le revenu, les plus-values et moins-values à long terme
+réalisées dans les conditions prévues aux articles 39 duodecies à 39
+quindecies du CGI sont imposées au taux de 12,8 %. Ces plus et moins-values
+sont inscrites colonne 7. Les colonnes 6 et 8 n'ont pas à être servies.
+
+Pour l’impôt sur les sociétés, le régime des plus et moins-values à long terme
+concerne uniquement les titres de participations et assimilés, les titres de
+FCPR et de SCR remplissant certaines conditions qui sont détenus depuis plus
+de cinq ans ainsi que certaines de leurs distributions (article 219 I a ter et
+article 38-5-2° du CGI). Ces plus et moins-values à long terme sont inscrites
+dans la colonne 7 ou 8 correspondant au taux d'imposition dont elles relèvent.
+
+Colonne 8 : Les plus-values à long terme afférentes aux titres de
+participations et assimilés autres que les titres de sociétés à prépondérance
+immobilière (SPI) sont imposées au taux de 0%, sous réserve de la
+réintégration d'une quote-part de frais et charges égale à 12% du montant brut
+des plus-values de cession dans le résultat imposable (Ligne 330, tableau
+2033-B) (article 219 I a quinquies du CGI). Peuvent également bénéficier du
+taux de 0% certains profits liés aux titres de FCPR et SCR (article 219 I a
+sexies du CGI ).
+
+Colonne 7 : Il est rappelé que le régime des plus-values à long terme a cessé
+de s'appliquer aux titres de sociétés dont le prix de revient est au moins
+égal à 22,8M € et qui remplissent les conditions ouvrant droit au régime des
+sociétés mères autres que la détention de 5% au moins du capital. Cette
+exclusion du régime du long terme ne s’applique cependant pas aux titres qui
+présenteraient, en raison de circonstances particulières, le caractère de
+titres de participation au sens comptable (article 219 I a sexies -0 du CGI ;
+BOI-IS-BASE-20-20-10-10 § 90).
+
+Colonne 6 : Le montant net des plus-values à long terme afférentes à des
+titres de SPI cotées fait l’objet d’une imposition au taux de 19%.
+
+Le régime des plus-values à long terme ne s'applique pas aux cessions de
+titres de sociétés implantées dans un État ou territoire non coopératifs au
+sens de l'article 238-0 A du CGI, sauf si la société détentrice des titres
+apporte la preuve que les opérations de sa filiale étrangère sont réelles et
+ne poursuivent pas un but de fraude fiscale (article 219-I-a-sexies-0 ter du
+CGI ). Les moins-values réalisées lors de la cession de titres de ces sociétés
+exclues du régime des plus et moins-values à long terme s'imputent
+exclusivement sur les plus-values de même nature exclues dudit régime.
+
+Les plus ou moins-values exclues du régime des plus ou moins-values à long
+terme sont soumises au régime des plus ou moins-values à court terme. Elles
+doivent être portées colonne 5.
+
+**• Amortissements (col.2)**
+
+Cette colonne comprend les amortissements techniques et dérogatoires.
+
+**• Prix de cession (col.4)**
+
+Il faut entendre par cession toute opération ou tout événement ayant pour
+résultat de faire sortir un élément de l’actif de l'entreprise (vente,
+expropriation, apport en société, échange, partage, donation, retrait d'actif,
+cessation d'activité, réintégration dans le patrimoine privé).
+
+• Régularisations (rubrique 590, 583, 594 ou 595)
+
+Notamment fraction résiduelle de la provision spéciale de réévaluation (cf.
+immobilisations réévaluées ci-dessous),afférente aux éléments cédés,
+amortissements afférents aux éléments cédés mais exclus des charges
+déductibles par une disposition légale, amortissements irrégulièrement
+différés se rapportant aux éléments cédés, provisions pour dépréciation du
+portefeuille devenues sans objet au cours de l'exercice et certaines
+distributions et répartitions par les FCPR et SCR qui bénéficient, sous
+certaines conditions, du régime des plus-values à long terme (article 38-5 du
+CGI).
+
+**• Crédit-bail.**
+
+Au terme d’un contrat de crédit-bail sur fonds de commerce, établissement
+artisanal ou sur l’un de leurs éléments incorporels non amortissables, si la
+quote-part des loyers représentative du capital n'a pas été imposée, celle-ci
+est ajoutée au prix de vente convenu au contrat pour la détermination de la
+plus-value de cession.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestImmobilisations:
+  résultat r contenu Immobilisations
+
+champ d'application TestImmobilisations:
+  # Un matériel de 30 000 000 € (au-delà de 21 474 836,47 €) acquis, un
+  # autre de 12 000,50 € sorti.
+  définition r égal à résultat de Immobilisations avec {
+    -- début: [0 €; 5 000 €; 0 €; 0 €; 40 000,50 €; 0 €; 0 €; 0 €; 1 500 €]
+    -- augmentations: [0 €; 0 €; 0 €; 0 €; 30 000 000 €; 0 €; 0 €; 0 €; 0 €]
+    -- diminutions: [0 €; 0 €; 0 €; 0 €; 12 000,50 €; 0 €; 0 €; 0 €; 0 €]
+  }
+  assertion r.total_début = 46 501 €
+  assertion r.total_augmentations = 30 000 000 €
+  assertion r.total_diminutions = 12 001 €
+  assertion r.total_fin = 30 034 500 €
+
+#[test]
+déclaration champ d'application TestAmortissements:
+  résultat r contenu Amortissements
+
+champ d'application TestAmortissements:
+  définition r égal à résultat de Amortissements avec {
+    -- début: [0 €; 1 000 €; 0 €; 0 €; 8 000 €; 0 €; 0 €; 0 €]
+    -- augmentations: [0 €; 1 000 €; 0 €; 0 €; 4 000 €; 0 €; 0 €; 0 €]
+    -- diminutions: [0 €; 0 €; 0 €; 0 €; 6 000 €; 0 €; 0 €; 0 €]
+  }
+  assertion r.total_début = 9 000 €
+  assertion r.total_fin = 8 000 €
+
+#[test]
+déclaration champ d'application TestPlusValues:
+  résultat r contenu PlusValues
+
+champ d'application TestPlusValues:
+  # Un matériel de 12 000 € amorti de 6 000 € vendu 7 500 € : 1 500 € de
+  # plus-value à court terme ; des titres de 10 000 € vendus 9 000 € :
+  # 1 000 € de moins-value à long terme à 0 %.
+  définition r égal à résultat de PlusValues avec {
+    -- valeurs_d_actif: [12 000 €; 10 000 €]
+    -- amortissements: [6 000 €; 0 €]
+    -- prix_de_cession: [7 500 €; 9 000 €]
+    -- court_terme: [1 500 €; 0 €]
+    -- long_terme_19: [0 €; 0 €]
+    -- long_terme_15: [0 €; 0 €]
+    -- long_terme_0: [0 €; -1 000 €]
+    -- ligne_590: 200 €
+    -- ligne_594: 0 €
+    -- ligne_595: 0 €
+  }
+  assertion r.ligne_578 = 22 000 €
+  assertion r.ligne_580 = 6 000 €
+  assertion r.ligne_582 = 16 000 €
+  assertion r.ligne_584 = 16 500 €
+  assertion r.plus_ou_moins_value = 500 €
+  assertion r.ligne_586 = 1 500 €
+  assertion r.ligne_589 = -1 000 €
+  assertion r.ventilation_complète
+  assertion r.ligne_596 = 1 700 €
+  assertion r.ligne_599 = -1 000 €
+```
