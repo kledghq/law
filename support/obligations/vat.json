@@ -109,7 +109,7 @@
       "id": "VAT-DES",
       "domain": "vat",
       "label": "Déclaration européenne de services (état récapitulatif of services to EU taxable persons)",
-      "source": ["CGI art. 289 B, III"],
+      "source": ["CGI art. 289 B, III (until 2026)", "CIBS art. L216-46 (from 2027)"],
       "applies": {"vatRegime": ["normal", "simplified"]},
       "when": "if it supplies services taxed in another member state where the customer, a taxable person, pays the VAT",
       "frequency": "each month in which such services became chargeable",
@@ -163,6 +163,21 @@
         "note": "series.ts numbers invoices in a continuous series with invoiceNumbering, amounts.ts calls invoiceVatTotals, status.ts paymentTerm and maxPaymentDueDate, and create-in-qonto.service.ts sends latePaymentMentions to Qonto, which issues the document (tests numbering.db.test.ts, create-in-qonto.db.test.ts). Missing: Kledg issues no invoice document itself, management-fee invoices included (they are invoice records without a PDF); an invoice PDF or Factur-X with every mention of CGI ann. II art. 242 nonies A and C. com. L441-9, and the reference of the invoice a credit note corrects."
       },
       "law": ["invoiceNumbering", "invoiceVatTotals", "latePaymentMentions", "simplifiedInvoiceMentions", "paymentTerm", "maxPaymentDueDate"]
+    },
+    {
+      "id": "VAT-RECAP-GOODS",
+      "domain": "vat",
+      "label": "État récapitulatif TVA of intra-EU supplies of goods (former fiscal part of the DEB): customers' VAT numbers and amounts, filed on the customs service",
+      "source": ["CGI art. 289 B, I and II (until 2026)", "CIBS art. L216-46 (from 2027)", "CIBS art. L216-8 (from 2027)"],
+      "applies": {"vatRegime": ["normal", "simplified"]},
+      "when": "if it makes exempt intra-EU supplies of goods to taxable persons of other member states, or transfers its own goods to another member state (call-off stock included)",
+      "frequency": "each month in which such supplies were made, by the tenth working day of the following month",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg books intra-EU sales on the CA3 (exempt supplies line) but produces no état récapitulatif per customer and VAT number, and no file for the customs online service (DEBWEB2). Without it the exemption can be refused from 2027 (CIBS L216-8)."
+      },
+      "law": []
     }
   ]
 }

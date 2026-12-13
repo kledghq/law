@@ -185,10 +185,12 @@
         "CIBS art. L421-94",
         "CIBS art. L421-95",
         "CIBS art. L421-164",
-        "CIBS art. D421-48"
+        "CIBS art. D421-48",
+        "CIBS art. A161-28",
+        "CIBS art. A161-29"
       ],
       "when": "if it uses passenger vehicles for its business, including vehicles of employees or directors whose costs it reimburses",
-      "frequency": "each year, with the CA3 of January (annex 3310-A) or the CA12 of the exercice",
+      "frequency": "each calendar year: at the normal regime on the annex 3310-A of the return filed between 15 and 24 April of the following year (CIBS A161-28, the declarative period being the calendar year, D421-48); at the simplified regime on the CA12 of the exercice",
       "kledg": {
         "status": "partial",
         "where": [
@@ -298,6 +300,302 @@
         "trainingReportDeadline",
         "TRAINING_REPORT_C_LINES"
       ]
+    },
+    {
+      "id": "OTH-PAYMENT-TERMS",
+      "domain": "other",
+      "label": "Payment terms between businesses capped at 60 days from the invoice (or 45 days end of month), 30 days by default, under an administrative fine",
+      "source": [
+        "C. com. art. L441-10, I",
+        "C. com. art. L441-11",
+        "C. com. art. L441-16"
+      ],
+      "when": "sales to and purchases from businesses",
+      "frequency": "each invoice",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/invoices/status.ts",
+          "lib/reports/third-parties/payment-terms.ts",
+          "lib/mcp/tools.ts"
+        ],
+        "note": "Kledg warns when a sales invoice's due date passes the cap and reports the terms by third party (paymentTerm, maxPaymentDueDate); it does not flag supplier invoices paid late or sector caps it cannot read from the invoice."
+      },
+      "law": [
+        "paymentTerm",
+        "maxPaymentDueDate",
+        "sectorPaymentDueDate"
+      ]
+    },
+    {
+      "id": "OTH-LATE-PENALTIES",
+      "domain": "other",
+      "label": "Late-payment penalties and the 40 € fixed recovery indemnity, due without reminder on every B2B invoice paid late, and their mention on invoices and terms of sale",
+      "source": [
+        "C. com. art. L441-10, II",
+        "C. com. art. D441-5",
+        "C. com. art. L441-9"
+      ],
+      "when": "if a business customer pays after the due date",
+      "frequency": "each invoice paid late",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/invoices/create-in-qonto.service.ts"
+        ],
+        "note": "The mentions are written on the invoices Kledg creates in Qonto (latePaymentMentions); Kledg neither computes the penalties and the indemnity due on overdue receivables nor invoices or books them."
+      },
+      "law": [
+        "latePaymentMentions"
+      ]
+    },
+    {
+      "id": "OTH-REGISTRATION-SHARES",
+      "domain": "other",
+      "label": "Registration duty on a transfer of shares not made by deed: déclaration 2759 within one month (0,1 % for shares of an SAS)",
+      "source": [
+        "CGI art. 635, 2, 7°",
+        "CGI art. 726"
+      ],
+      "when": "if the company buys or sells shares of a company without a deed (and on a transfer of its own shares, a duty of the transferee)",
+      "frequency": "event-driven, within one month of the transfer",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/registers/documents.ts"
+        ],
+        "note": "The share register notes on a transfer that the 2759 is due within the month; Kledg computes no duty and produces no 2759."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-REGISTRATION-ACTS",
+      "domain": "other",
+      "label": "Registration of corporate acts within one month: transformation, capital increase by contribution in kind, reduction, dissolution (fixed or proportional duties)",
+      "source": [
+        "CGI art. 635, 1, 5°",
+        "CGI art. 810",
+        "CGI art. 811"
+      ],
+      "when": "on a transformation, a capital increase other than in cash or by incorporation of reserves, an amortisation or reduction of capital, or a dissolution",
+      "frequency": "event-driven, within one month of the act",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg holds the capital changes only as accounting entries."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-182B",
+      "domain": "other",
+      "label": "Withholding tax on fees, royalties and services paid to a non-resident without a permanent establishment (CGI 182 B), declared and paid on the 2494-SD",
+      "source": [
+        "CGI art. 182 B",
+        "CGI art. 1671 A"
+      ],
+      "when": "if it pays a person or company without a permanent establishment in France for non-commercial services, royalties or services used in France (unless a tax treaty sets the withholding aside)",
+      "frequency": "each payment, declared and paid by the 15th of the following month",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg records the supplier's country but neither computes the withholding nor produces the 2494."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-DAC6",
+      "domain": "other",
+      "label": "Declaration of a reportable cross-border tax arrangement (DAC 6)",
+      "source": [
+        "CGI art. 1649 AD",
+        "CGI art. 1649 AE",
+        "CGI art. 1649 AH"
+      ],
+      "when": "if it takes part in a cross-border arrangement bearing a hallmark of CGI 1649 AH and no intermediary declares it (none, outside the EU, or bound by professional secrecy)",
+      "frequency": "event-driven, within thirty days",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "candidate for out-of-scope: a legal assessment of arrangements, not drawn from the books."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-PRINTED-ADVERTISING",
+      "domain": "other",
+      "label": "Taxe sur la publicité diffusée au moyen de documents imprimés (1 % of the expenses), declared on the 3310-A or the CA12",
+      "source": [
+        "CIBS art. L454-29"
+      ],
+      "when": "if its turnover exceeds 763 000 € and it pays for printed advertising (prospectuses, catalogues, free newspapers) distributed in France",
+      "frequency": "each year: 3310-A of the April return (normal regime), or the CA12",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "annex3310A of @kledg/law computes line 47; Kledg does not call it and does not fill the 3310-A except for the vehicle taxes."
+      },
+      "law": [
+        "annex3310A"
+      ]
+    },
+    {
+      "id": "OTH-FLEET-TAX",
+      "domain": "other",
+      "label": "Annual incentive tax on the acquisition of low-emission light vehicles, for fleets of at least 100 vehicles",
+      "source": [
+        "CIBS art. L421-94, 1° bis",
+        "CIBS art. L421-132-4"
+      ],
+      "when": "if it uses a fleet of at least 100 light vehicles (cars and vans) and the share of low-emission vehicles it acquired in the year is below the target",
+      "frequency": "each year, on the 3310-A of January (line 119) or the CA12",
+      "kledg": {
+        "status": "missing",
+        "where": [
+          "lib/corporate-tax/forms.ts"
+        ],
+        "note": "The vehicle register computes the CO2 and pollutant taxes only; the fleet tax is listed as not computed (docs/impot-societes.md)."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-TSN",
+      "domain": "other",
+      "label": "Taxe sur certains services numériques (TSN): 3 % of French digital services revenue, instalments and balance on the 3310-A or CA12",
+      "source": [
+        "CIBS art. L453-45",
+        "CIBS art. L453-82"
+      ],
+      "when": "if it supplies taxable digital services (targeted advertising, intermediation platforms) and, with its group, exceeds 750 million euros worldwide and 25 million euros in France",
+      "frequency": "balance in April of the following year, instalments in April and October",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "candidate for out-of-scope: applies only to very large groups."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-TGAP",
+      "domain": "other",
+      "label": "Taxe générale sur les activités polluantes (TGAP) and the taxes on waste that replace it: declaration 2020-TGAP, balance and instalment",
+      "source": [
+        "C. douanes art. 266 sexies (until February 2026)",
+        "CIBS art. L433-1 (taxes on waste, from March 2026)"
+      ],
+      "when": "if it carries on an activity subject to it (waste storage or incineration, polluting emissions, lubricants, washing products, extraction materials)",
+      "frequency": "each year: balance by April or May (according to the VAT regime), instalment in October",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not tracked."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-TSCA",
+      "domain": "other",
+      "label": "Taxe spéciale sur les conventions d'assurances owed by the insured when the insurer is not established in France and has no tax representative (2787-SD)",
+      "source": [
+        "CGI art. 991",
+        "CGI art. 1004",
+        "CGI art. 1708"
+      ],
+      "when": "if it insures risks located in France with an insurer established abroad that collects no TSCA in France",
+      "frequency": "each month, 2787-SD by the 15th of the following month for the premiums paid",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg books insurance premiums (616) without the insurer's establishment."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-EMEBI",
+      "domain": "other",
+      "label": "Monthly statistical survey of intra-EU trade in goods (EMEBI), for the companies selected by the customs",
+      "source": [
+        "Règlement (UE) 2019/2152, art. 3",
+        "Loi n° 51-711 du 7 juin 1951, art. 3"
+      ],
+      "when": "if it introduces or dispatches goods within the EU and the customs selected it in the sample (notified by letter), a nil month included",
+      "frequency": "each month, by the tenth working day of the following month",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "candidate for out-of-scope: statistical survey of the customs, not a tax or accounting return (the fiscal part is VAT-RECAP-GOODS)."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-CUSTOMS",
+      "domain": "other",
+      "label": "Customs declarations of imports and exports outside the EU, with an EORI number, and the proof of exportation that justifies the VAT exemption",
+      "source": [
+        "Règlement (UE) n° 952/2013, art. 9",
+        "Règlement (UE) n° 952/2013, art. 158",
+        "CGI art. 262, I"
+      ],
+      "when": "if it imports goods from or exports goods to outside the EU",
+      "frequency": "each operation",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "candidate for out-of-scope: customs formalities, usually done by a broker; the VAT side is VAT-IMPORT."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-CONSUMER-MEDIATOR",
+      "domain": "other",
+      "label": "Consumer mediator: join a consumer mediation scheme and give its contact details to consumers (website, terms, contracts)",
+      "source": [
+        "C. consom. art. L612-1",
+        "C. consom. art. L616-1"
+      ],
+      "when": "if it sells goods or services to consumers",
+      "frequency": "permanent",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "candidate for out-of-scope: commercial compliance, not drawn from the books."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-WEBSITE-NOTICE",
+      "domain": "other",
+      "label": "Legal notice of the company's website (identity of the publisher: name, form, capital, seat, RCS number, director of publication, host) and e-commerce information",
+      "source": [
+        "Loi n° 2004-575 du 21 juin 2004, art. 1-1",
+        "Loi n° 2004-575 du 21 juin 2004, art. 19"
+      ],
+      "when": "if it publishes a website or sells online",
+      "frequency": "permanent",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "candidate for out-of-scope: website content, outside the books."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-ACCESSIBILITY",
+      "domain": "other",
+      "label": "Accessibility of products and services to persons with disabilities (European Accessibility Act: e-commerce, banking and other services to consumers; digital accessibility statement)",
+      "source": [
+        "C. consom. art. L412-13",
+        "C. consom. art. D412-57",
+        "Loi n° 2005-102 du 11 février 2005, art. 47"
+      ],
+      "when": "from 28 June 2025, if it supplies covered services or products to consumers (micro-enterprises supplying services exempt); art. 47 for companies with a turnover above 250 million euros",
+      "frequency": "permanent",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "candidate for out-of-scope: product and website design, outside the books."
+      },
+      "law": []
     }
   ]
 }

@@ -623,6 +623,298 @@
         "selfEmployedDividendShare",
         "selfEmployedDividendThreshold"
       ]
+    },
+    {
+      "id": "PAY-MOBILITY",
+      "domain": "payroll",
+      "label": "Versement mobilité on the pay, at the rate voted by the mobility authority, declared and paid with the DSN",
+      "source": [
+        "CGCT art. L2333-64",
+        "CGCT art. L2333-67",
+        "CGCT art. L2531-2"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "11 employees or more in the area of a mobility authority that levies it (Île-de-France: L2531-2); progressive for the first years after the threshold is crossed",
+      "frequency": "each month, with the DSN",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/payroll/compute-payslip.ts",
+          "lib/payroll/dsn/codes.ts",
+          "docs/paie.md"
+        ],
+        "note": "Kledg computes it on the payslip with mobilityPaymentLiability and mobilityPayment from the rate and population the user enters each month; the DSN export does not write it (no code in lib/payroll/dsn/codes.ts) and docs/paie.md says the versement mobilité blocks the export."
+      },
+      "law": [
+        "mobilityPaymentLiability",
+        "mobilityPayment"
+      ]
+    },
+    {
+      "id": "PAY-FNAL",
+      "domain": "payroll",
+      "label": "Contribution au Fonds national d'aide au logement (FNAL): 0,10 % of the capped pay under 50 employees, 0,50 % of the whole pay from 50",
+      "source": [
+        "CCH art. L813-4",
+        "CCH art. L813-5"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": null,
+      "frequency": "each month, with the DSN",
+      "kledg": {
+        "status": "supported",
+        "where": [
+          "lib/payroll/compute-payslip.ts",
+          "lib/payroll/dsn/codes.ts"
+        ],
+        "note": "Computed on each payslip with fnalContribution from the employer's headcount, and written in the DSN (CTP 332 or 236)."
+      },
+      "law": [
+        "fnalContribution"
+      ]
+    },
+    {
+      "id": "PAY-PEEC",
+      "domain": "payroll",
+      "label": "Participation des employeurs à l'effort de construction (PEEC, « 1 % logement »): 0,45 % of the previous year's pay, invested with Action Logement, or else the 2 % contribution on the bordereau 2485-SD",
+      "source": [
+        "CCH art. L313-1",
+        "CGI art. 235 bis"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "50 employees or more (headcount of CSS L130-1, after the five-year threshold delay)",
+      "frequency": "each year: investment by 31 December; failing that, bordereau 2485-SD filed and paid by the May deadline of the returns",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg computes the headcount thresholds (employerThresholds) for the payslip but neither the PEEC base nor the 2485-SD."
+      },
+      "law": []
+    },
+    {
+      "id": "PAY-TA-BALANCE",
+      "domain": "payroll",
+      "label": "Solde de la taxe d'apprentissage (0,09 % of the previous year's pay), declared in the DSN of April and paid in May, with its allocation to the chosen bodies",
+      "source": [
+        "C. trav. art. L6241-1",
+        "C. trav. art. L6241-2",
+        "C. trav. art. L6131-3"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": null,
+      "frequency": "each year, in the DSN of April (paid in May), on the pay of the previous year",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/payroll/compute-payslip.ts",
+          "lib/payroll/dsn/codes.ts"
+        ],
+        "note": "Kledg calls apprenticeshipTax each month and books its whole rate (taxCents) under CTP 992; the law splits it between the part principale (monthly) and the solde (balanceCents, declaredBalanceCents), which Kledg does not use: no annual solde in the DSN of April."
+      },
+      "law": [
+        "apprenticeshipTax"
+      ]
+    },
+    {
+      "id": "PAY-CSA",
+      "domain": "payroll",
+      "label": "Contribution supplémentaire à l'apprentissage (CSA) of employers of 250 employees or more below the quota of work-study contracts",
+      "source": [
+        "C. trav. art. L6242-1"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "250 employees or more and fewer than 5 % of apprentices, professionalisation contracts and similar",
+      "frequency": "each year, in the DSN of February (paid in March), on the pay of the previous year",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "apprenticeshipSurcharge exists in @kledg/law; Kledg does not call it."
+      },
+      "law": [
+        "apprenticeshipSurcharge"
+      ]
+    },
+    {
+      "id": "PAY-CPF-CDD",
+      "domain": "payroll",
+      "label": "Contribution CPF-CDD: 1 % of the pay of fixed-term contracts",
+      "source": [
+        "C. trav. art. L6331-6"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "if it employs staff under fixed-term contracts (CDD), save the exceptions of the article",
+      "frequency": "each month, with the DSN",
+      "kledg": {
+        "status": "supported",
+        "where": [
+          "lib/payroll/compute-payslip.ts",
+          "lib/payroll/dsn/codes.ts"
+        ],
+        "note": "Computed on the payslip of a fixed-term contract with fixedTermTrainingContribution and written in the DSN (CTP 987)."
+      },
+      "law": [
+        "fixedTermTrainingContribution"
+      ]
+    },
+    {
+      "id": "PAY-EXECUTIVE-DEATH-COVER",
+      "domain": "payroll",
+      "label": "Prévoyance des cadres: employer contribution of 1,50 % of the pay within the social security ceiling, to a death-cover insurer",
+      "source": [
+        "ANI du 17 novembre 2017 relatif à la prévoyance des cadres"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "if it employs cadres or assimilated (including an SAS president paid as a cadre)",
+      "frequency": "each month or quarter, to the insurer, declared in the DSN (blocks 15 and 70)",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/payroll/compute-payslip.ts",
+          "docs/paie.md"
+        ],
+        "note": "Computed on the payslip with executiveDeathCover (with the forfait social); the DSN export does not write the prévoyance blocks 15 and 70 (docs/paie.md), and no insurer contract is recorded."
+      },
+      "law": [
+        "executiveDeathCover"
+      ]
+    },
+    {
+      "id": "PAY-PAYSLIP-RETENTION",
+      "domain": "payroll",
+      "label": "Retention by the employer of a double of the payslips (or of the electronic payslips) for five years",
+      "source": [
+        "C. trav. art. L3243-4"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": null,
+      "frequency": "continuous, five years from each payslip",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/payroll/export-payslip.service.tsx",
+          "docs/paie.md"
+        ],
+        "note": "Kledg keeps the payslips it computes (table payslips) and renders their PDF on demand; a payslip imported from a DSN has no PDF (docs/paie.md), and no retention period is enforced or shown."
+      },
+      "law": []
+    },
+    {
+      "id": "PAY-FOREIGN-WORKER-TAX",
+      "domain": "payroll",
+      "label": "Taxe due par les employeurs de main-d'œuvre étrangère, on the first work authorisation of a foreign employee",
+      "source": [
+        "CESEDA art. L436-10"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "if it hires a foreign worker for the first time in France or receives a work authorisation for one (save the exemptions of the article)",
+      "frequency": "each year, on the 3310-A (line 61) for the hirings of the previous year",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg records no nationality or work permit and does not fill the 3310-A."
+      },
+      "law": []
+    },
+    {
+      "id": "PAY-C2P",
+      "domain": "payroll",
+      "label": "Declaration in the DSN of the employees exposed to professional risk factors beyond the thresholds (compte professionnel de prévention)",
+      "source": [
+        "C. trav. art. L4163-1",
+        "C. trav. art. L4163-4"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "if employees are exposed beyond the thresholds to night work, alternating shifts, repetitive work, hyperbaric environment, extreme temperatures or noise",
+      "frequency": "each year, in the DSN of December (or at the end of the contract)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg records no exposure and the DSN export writes none."
+      },
+      "law": []
+    },
+    {
+      "id": "PAY-PAID-LEAVE-FUND",
+      "domain": "payroll",
+      "label": "Membership of a caisse de congés payés and periodic declarations (building and public works, and the other sectors of the article)",
+      "source": [
+        "C. trav. art. D3141-12"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "if its activity falls under the national collective agreements of building and public works (or another sector with a caisse)",
+      "frequency": "membership from the first employee, then monthly or quarterly declarations and contributions to the caisse",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg computes no contribution to a caisse de congés payés and records no collective agreement effect on leave."
+      },
+      "law": []
+    },
+    {
+      "id": "PAY-EQUITY-GRANTS",
+      "domain": "payroll",
+      "label": "Free shares and stock options granted to employees or directors: employer contribution and special report to the associés",
+      "source": [
+        "CSS art. L137-13",
+        "C. com. art. L225-197-4"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "if it grants free shares (attribution gratuite d'actions) or stock options",
+      "frequency": "contribution with the DSN of the month of acquisition (free shares) or of the grant (options); report each year at the approval of the accounts",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg records no grant of shares or options."
+      },
+      "law": []
     }
   ]
 }

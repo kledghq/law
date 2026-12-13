@@ -139,6 +139,76 @@
         "note": "Not in Kledg. Supporting it would take the premises owned with their surfaces and location."
       },
       "law": []
+    },
+    {
+      "id": "LOC-TASCOM",
+      "domain": "local-taxes",
+      "label": "Taxe sur les surfaces commerciales (TASCOM): declaration 3350-SD and payment, and its additional tax above 2 500 m²",
+      "source": ["Loi n° 72-657 du 13 juillet 1972, art. 3", "CGI art. 302 bis ZA"],
+      "when": "if on 1 January it operates retail premises of more than 400 m² opened from 1960 with a retail turnover of at least 460 000 €, or premises controlled by a network whose total retail surface exceeds 4 000 m²",
+      "frequency": "each year, declaration and payment by 15 June",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "No deadline, surface or retail turnover in Kledg."
+      },
+      "law": []
+    },
+    {
+      "id": "LOC-DECLOYER",
+      "domain": "local-taxes",
+      "label": "Declaration of the rents of the professional premises the company rents (DECLOYER), with the return of results",
+      "source": ["CGI art. 1498 bis"],
+      "when": "if on 1 January it rents professional premises (commercial, office, workshop or storage premises)",
+      "frequency": "each year, with the return of results of the exercice (2065 for a company at IS), for the premises rented on 1 January of the year of filing",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg's liasse has no DECLOYER table; rents (account 6132) are booked but neither the premises (address, surface) nor the lease are recorded."
+      },
+      "law": []
+    },
+    {
+      "id": "LOC-IFER",
+      "domain": "local-taxes",
+      "label": "Imposition forfaitaire sur les entreprises de réseaux (IFER), declared on the 1447-M and paid with the CFE",
+      "source": ["CGI art. 1635-0 quinquies", "CGI art. 1519 D", "CGI art. 1519 F"],
+      "when": "if on 1 January it operates an installation subject to it: photovoltaic or hydraulic power plant of 100 kW or more, wind turbines, transformers, radio stations, gas or rail equipment",
+      "frequency": "each year, on the 1447-M by the second working day after 1 May; paid with the CFE (instalment by 15 June, balance by 15 December)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg has no IFER; the CFE avis amount is entered by the user and IFER would come on the same avis without being identified."
+      },
+      "law": []
+    },
+    {
+      "id": "LOC-THRS",
+      "domain": "local-taxes",
+      "label": "Taxe d'habitation on furnished residential premises the company has at its disposal (résidence secondaire, flat for its director or its guests)",
+      "source": ["CGI art. 1407", "CGI art. 1408"],
+      "when": "if on 1 January it has the use of furnished residential premises not occupied as a main residence by an occupant taxed in its name",
+      "frequency": "each year, on the avis (15 December)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not tracked."
+      },
+      "law": []
+    },
+    {
+      "id": "LOC-VACANCY",
+      "domain": "local-taxes",
+      "label": "Tax on vacant dwellings owned by the company (taxe sur les logements vacants, then taxe sur la vacance des locaux d'habitation)",
+      "source": ["CGI art. 232 (until 2026)", "CGI art. 1406 bis"],
+      "when": "if it owns dwellings vacant on 1 January for at least one year in a zone where the tax applies (two years for the municipal tax elsewhere)",
+      "frequency": "each year, on the avis",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not tracked; it follows the occupation declared on GMBI (LOC-GMBI)."
+      },
+      "law": []
     }
   ]
 }
