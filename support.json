@@ -289,6 +289,12 @@
       ]
      }
     }
+   },
+   "obligations": {
+    "supported": [],
+    "partial": [],
+    "missing": [],
+    "out-of-scope": []
    }
   },
   {
@@ -568,6 +574,12 @@
       ]
      }
     }
+   },
+   "obligations": {
+    "supported": [],
+    "partial": [],
+    "missing": [],
+    "out-of-scope": []
    }
   },
   {
@@ -850,6 +862,12 @@
       ]
      }
     }
+   },
+   "obligations": {
+    "supported": [],
+    "partial": [],
+    "missing": [],
+    "out-of-scope": []
    }
   },
   {
@@ -1129,6 +1147,12 @@
       ]
      }
     }
+   },
+   "obligations": {
+    "supported": [],
+    "partial": [],
+    "missing": [],
+    "out-of-scope": []
    }
   },
   {
@@ -1396,6 +1420,12 @@
       ]
      }
     }
+   },
+   "obligations": {
+    "supported": [],
+    "partial": [],
+    "missing": [],
+    "out-of-scope": []
    }
   },
   {
@@ -1675,6 +1705,12 @@
       ]
      }
     }
+   },
+   "obligations": {
+    "supported": [],
+    "partial": [],
+    "missing": [],
+    "out-of-scope": []
    }
   },
   {
@@ -1957,6 +1993,12 @@
       ]
      }
     }
+   },
+   "obligations": {
+    "supported": [],
+    "partial": [],
+    "missing": [],
+    "out-of-scope": []
    }
   },
   {
@@ -2236,6 +2278,12 @@
       ]
      }
     }
+   },
+   "obligations": {
+    "supported": [],
+    "partial": [],
+    "missing": [],
+    "out-of-scope": []
    }
   },
   {
@@ -2501,6 +2549,12 @@
       ]
      }
     }
+   },
+   "obligations": {
+    "supported": [],
+    "partial": [],
+    "missing": [],
+    "out-of-scope": []
    }
   },
   {
@@ -2778,6 +2832,12 @@
       ]
      }
     }
+   },
+   "obligations": {
+    "supported": [],
+    "partial": [],
+    "missing": [],
+    "out-of-scope": []
    }
   },
   {
@@ -3041,6 +3101,12 @@
       ]
      }
     }
+   },
+   "obligations": {
+    "supported": [],
+    "partial": [],
+    "missing": [],
+    "out-of-scope": []
    }
   },
   {
@@ -3304,6 +3370,12 @@
       ]
      }
     }
+   },
+   "obligations": {
+    "supported": [],
+    "partial": [],
+    "missing": [],
+    "out-of-scope": []
    }
   },
   {
@@ -3583,6 +3655,12 @@
       ]
      }
     }
+   },
+   "obligations": {
+    "supported": [],
+    "partial": [],
+    "missing": [],
+    "out-of-scope": []
    }
   },
   {
@@ -3845,6 +3923,12 @@
       ]
      }
     }
+   },
+   "obligations": {
+    "supported": [],
+    "partial": [],
+    "missing": [],
+    "out-of-scope": []
    }
   }
  ]
