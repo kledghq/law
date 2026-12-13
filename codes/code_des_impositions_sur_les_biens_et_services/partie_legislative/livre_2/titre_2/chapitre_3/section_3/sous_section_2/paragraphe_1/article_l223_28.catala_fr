@@ -1,0 +1,96 @@
+> Module Cibs_l223_28
+
+## Code des impositions sur les biens et services, article L223-28
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre III : MONTANT DE LA TAXE DÉDUCTIBLE ; Section 3 : Dispositions spécifiques aux biens d'investissement ; Sous-section 2 : Modifications de l'utilisation et réaffectations ; Paragraphe 1 : Dispositions communes_
+
+**Année de prise en compte d'une modification ou d'une réaffectation, à
+compter de 2027.** Le champ AnnéePriseEnCompte donne la première année
+civile qui débute après l'évènement : l'année qui suit celle de l'évènement.
+Lecture retenue : l'année en cours a débuté avant un évènement du 1er
+janvier ; l'année de prise en compte est encore la suivante.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl22328_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application AnnéePriseEnCompte:
+  # Date de la modification de l'utilisation ou de la réaffectation.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # 0 sans texte.
+  résultat année contenu entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl22328_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525099
+
+L'année de prise en compte de la modification ou de la réaffectation s'entend
+de la première année civile qui débute postérieurement à cet évènement.
+
+```catala
+champ d'application AnnéePriseEnCompte:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « la première année civile qui débute postérieurement à cet évènement »
+  définition année égal à
+    selon texte sous forme
+    -- AucunTexte: 0
+    -- Cibsl22328_2027_01_01: Date.accès_année de date_appréciation + 1
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAnnée:
+  résultat premier_jour contenu entier
+  résultat milieu contenu entier
+  résultat dernier_jour contenu entier
+  résultat avant contenu entier
+
+champ d'application TestAnnée:
+  définition premier_jour égal à (résultat de AnnéePriseEnCompte avec
+    { -- date_appréciation: |2027-01-01| }).année
+  définition milieu égal à (résultat de AnnéePriseEnCompte avec
+    { -- date_appréciation: |2028-06-15| }).année
+  définition dernier_jour égal à (résultat de AnnéePriseEnCompte avec
+    { -- date_appréciation: |2028-12-31| }).année
+  définition avant égal à (résultat de AnnéePriseEnCompte avec
+    { -- date_appréciation: |2026-12-31| }).année
+  assertion premier_jour = 2028
+  assertion milieu = 2029
+  assertion dernier_jour = 2029
+  assertion avant = 0
+```
