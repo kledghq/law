@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Applicable, Dated } from '../src/api/common.js'
-import { businessRealEstateGainAllowance, businessTransmissionGainExemption, companyBorneVehicleMinorationAmount, fleetIncentiveTaxLiability } from '../src/index.js'
+import { businessRealEstateGainAllowance, businessTransmissionGainExemption, companyBorneVehicleMinorationAmount, employeeCsgReductionRules, fleetIncentiveTaxLiability } from '../src/index.js'
 
 function applied<T>(r: Dated<T>): Applicable & T {
   if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
@@ -49,5 +49,12 @@ describe('vehicle taxes figures (CIBS art. L421-94 and L421-111)', () => {
     expect(applied(fleetIncentiveTaxLiability({ asOf: '2026-12-31', vehicles: 99 })).liable).toBe(false)
     expect(applied(fleetIncentiveTaxLiability({ asOf: '2025-02-28', vehicles: 500 }))).toMatchObject({ thresholdVehicles: 0, liable: false })
     expect(fleetIncentiveTaxLiability({ asOf: '2021-12-31', vehicles: 100 }).applicable).toBe(false)
+  })
+})
+
+describe('employeeCsgReductionRules (CSS L136-2, I)', () => {
+  it('gives 1,75 % up to four ceilings from September 2018', () => {
+    expect(applied(employeeCsgReductionRules({ asOf: '2018-09-01' }))).toMatchObject({ rate: 0.0175, ceilings: 4 })
+    expect(employeeCsgReductionRules({ asOf: '2018-08-31' }).applicable).toBe(false)
   })
 })
