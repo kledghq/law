@@ -8,8 +8,19 @@ function applied<T>(r: Dated<T>): Applicable & T {
 const eur = (n: number) => n * 100
 
 describe('deficitCarryForward', () => {
-  it('has no rule before 2020-12-31', () => {
-    expect(deficitCarryForward({ asOf: '2020-12-30', taxResultCents: 0, openingDeficitsCents: 0 }).applicable).toBe(false)
+  it('has no rule before 2013-01-01', () => {
+    expect(deficitCarryForward({ asOf: '2012-12-31', taxResultCents: 0, openingDeficitsCents: 0 }).applicable).toBe(false)
+  })
+
+  it('answers for the versions of 2013 to 2020 (1 M€ plus 50 %, art. 39 waivers from 2020-04-26)', () => {
+    const first = applied(deficitCarryForward({ asOf: '2013-01-01', taxResultCents: eur(3_000_000), openingDeficitsCents: eur(5_000_000), procedureWaiversCents: eur(400_000), article39WaiversCents: eur(200_000) }))
+    expect(first).toMatchObject({ version: 'Cgi209_2013_01_01', limitCents: eur(1_400_000), capCents: eur(2_200_000) })
+    expect(first.sources[0].url).toContain('LEGIARTI000026947313')
+    expect(applied(deficitCarryForward({ asOf: '2019-12-31', taxResultCents: eur(3_000_000), openingDeficitsCents: eur(5_000_000) }))).toMatchObject({ version: 'Cgi209_2019_01_01', capCents: eur(2_000_000), closingDeficitsCents: eur(3_000_000) })
+    expect(applied(deficitCarryForward({ asOf: '2020-04-25', taxResultCents: eur(3_000_000), openingDeficitsCents: 0, article39WaiversCents: eur(200_000) })).limitCents).toBe(eur(1_000_000))
+    expect(applied(deficitCarryForward({ asOf: '2020-04-26', taxResultCents: eur(3_000_000), openingDeficitsCents: 0, article39WaiversCents: eur(200_000) })).limitCents).toBe(eur(1_200_000))
+    expect(applied(deficitCarryForward({ asOf: '2020-12-30', taxResultCents: 2 ** 33, openingDeficitsCents: eur(100_000_000) })).capCents).toBe(4_344_967_296)
+    expect(applied(deficitCarryForward({ asOf: '2026-12-13', taxResultCents: 0, openingDeficitsCents: 0 })).version).toBe('Cgi209_2023_12_31')
   })
 
   it('caps the deduction at 1 M€ plus 50 % above', () => {
@@ -99,6 +110,13 @@ describe('carryBack claim', () => {
 describe('IS acomptes', () => {
   it('is a quarter of the reference IS, rounded to the euro', () => {
     expect(applied(corporateTaxInstalment({ asOf: '2026-03-15', referenceProfitCents: eur(100_000), length: { months: 12 }, reducedRate: true }))).toMatchObject({ referenceTaxCents: eur(20_750), exempt: false, instalmentCents: eur(5_188) })
+  })
+  it('gives the 3 000 € of ann. III art. 359, 3 as a value', () => {
+    const on = (asOf: string) => corporateTaxInstalment({ asOf, referenceProfitCents: 0, length: { months: 12 }, reducedRate: false })
+    expect(applied(on('2026-12-13')).exemptionThresholdCents).toBe(300_000)
+    // The function answers from 2023-01-01, the first version of art. 219 held (art. 359 itself from 2007).
+    expect(applied(on('2023-01-01')).exemptionThresholdCents).toBe(300_000)
+    expect(on('2022-12-31').applicable).toBe(false)
   })
   it('is not due at 3 000 € of reference IS or less', () => {
     expect(applied(corporateTaxInstalment({ asOf: '2026-06-15', referenceProfitCents: eur(20_000), length: { months: 12 }, reducedRate: true }))).toMatchObject({ exempt: true, instalmentCents: 0 })
