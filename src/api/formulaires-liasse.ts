@@ -1799,3 +1799,95 @@ export function form2065BisLongTermLosses(input: {
     return { carriedForward: euros(r.restantAReporter), excessImputation: r.imputationExcessive }
   })
 }
+
+// ---------------------------------------------------------------- Boxes of the statements: 2050-SD to 2053-SD, 2033-A-SD, 2033-B-SD
+
+/** A table of the liasse whose boxes `formBoxes` lists. */
+export type StatementTable = '2050' | '2051' | '2052' | '2053' | '2033-A' | '2033-B'
+
+/**
+ * What a box carries: an amount the preparer reports, a total the table
+ * prints, an intermediate result ("RÉSULTAT D'EXPLOITATION"...), the result
+ * of the year (bénéfice ou perte), or a "dont" box, a part of the amount of
+ * another box (`of`) that enters no total.
+ */
+export type BoxRole = 'amount' | 'total' | 'result' | 'resultOfTheYear' | 'of'
+
+/** The column of a box: brut and amortissements (2050-SD, 2033-A-SD assets), the liabilities, France, exports and total (sales of the 2052-SD), or the one column of the table. */
+export type BoxColumn = 'gross' | 'depreciation' | 'liabilities' | 'france' | 'exports' | 'total' | 'single'
+
+export interface StatementBox {
+  /** As printed on the form ('DI', '136'; '1A'). */
+  box: string
+  role: BoxRole
+  /** For a "dont" box, the box whose amount it is a part of. */
+  of: string | null
+  column: BoxColumn
+}
+
+/** A result box and the boxes its line names: `plus` added, `minus` subtracted ("1 – RÉSULTAT D'EXPLOITATION (I – II)": GG = FR − GF). */
+export interface ResultFormula {
+  box: string
+  plus: string[]
+  minus: string[]
+}
+
+const BOX_ROLES: Record<string, BoxRole> = { Montant: 'amount', Total: 'total', Resultat: 'result', ResultatDeLExercice: 'resultOfTheYear', Dont: 'of' }
+const BOX_COLUMNS: Record<string, BoxColumn> = {
+  Brut: 'gross',
+  AmortissementsEtDepreciations: 'depreciation',
+  Passif: 'liabilities',
+  France: 'france',
+  Exportations: 'exports',
+  TotalDesColonnes: 'total',
+  ColonneUnique: 'single',
+}
+
+type BoxesScope = () => {
+  cases: readonly { caseDuTableau: { tag: string }; role: { tag: string; value: unknown }; colonne: { tag: string } }[]
+  formules: readonly { caseDuTableau: { tag: string }; termes: readonly { caseDuTableau: { tag: string }; retranche: boolean }[] }[]
+  resultatDeLExercice: { tag: 'Present'; value: { tag: string } } | { tag: 'Absent'; value: unknown }
+}
+
+const boxCode = (c: { tag: string }) => c.tag.replace(/^Case/, '')
+
+/**
+ * The boxes of the body of a table, in the order of the form (the renvois
+ * printed at its foot are not listed), with what each carries and its
+ * column; the result boxes with the boxes their line names; and the box of
+ * the result of the year: DI (2051-SD), HN (2053-SD), 136 (2033-A-SD), 310
+ * (2033-B-SD), none for 2050-SD and 2052-SD. Read from the forms of the
+ * millésime (2050-LIASSE, cerfa 15949; 2033-SD, cerfa 15948): in 2026 the
+ * 2053-SD prints HD and HH alone (HA to HC and HE to HG are gone), the
+ * 2051-SD adds D1, the 2052-SD F1, G1, G2 and G3, the 2050-SD drops AX and
+ * AY, the 2033-B-SD adds the "dont" box 380.
+ */
+export function formBoxes(input: { millesime: number; table: StatementTable }): ForMillesime<{ boxes: StatementBox[]; results: ResultFormula[]; resultOfTheYear: string | null }> {
+  const scopes: Record<StatementTable, [Record<number, LawSource[]>, BoxesScope, BoxesScope]> = {
+    '2050': [SOURCES_2050, () => T2050_25.casesDuTableau({}), () => T2050.casesDuTableau({})],
+    '2051': [SOURCES_2050, () => T2051_25.casesDuTableau({}), () => T2051.casesDuTableau({})],
+    '2052': [SOURCES_2050, () => T2052_25.casesDuTableau({}), () => T2052.casesDuTableau({})],
+    '2053': [SOURCES_2050, () => T2053_25.casesDuTableau({}), () => T2053.casesDuTableau({})],
+    '2033-A': [SOURCES_2033, () => A33_25.casesDuTableau({}), () => A33.casesDuTableau({})],
+    '2033-B': [SOURCES_2033, () => B33_25.casesDuTableau({}), () => B33.casesDuTableau({})],
+  }
+  const s = scopes[input.table]
+  if (!s) throw new RangeError(`table must be one of ${Object.keys(scopes).join(', ')}, got ${String(input.table)}`)
+  return held(input.millesime, s[0], () => {
+    const r = pick(input.millesime, s[1], s[2])()
+    return {
+      boxes: r.cases.map((c) => ({
+        box: boxCode(c.caseDuTableau),
+        role: BOX_ROLES[c.role.tag],
+        of: c.role.tag === 'Dont' ? boxCode(c.role.value as { tag: string }) : null,
+        column: BOX_COLUMNS[c.colonne.tag],
+      })),
+      results: r.formules.map((f) => ({
+        box: boxCode(f.caseDuTableau),
+        plus: f.termes.filter((t) => !t.retranche).map((t) => boxCode(t.caseDuTableau)),
+        minus: f.termes.filter((t) => t.retranche).map((t) => boxCode(t.caseDuTableau)),
+      })),
+      resultOfTheYear: r.resultatDeLExercice.tag === 'Present' ? boxCode(r.resultatDeLExercice.value) : null,
+    }
+  })
+}

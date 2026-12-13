@@ -440,6 +440,186 @@ quote-part de perte supportée (comptabilité des associés non gérants).
 
 Notamment, les dotations aux provisions pour dépréciation des titres.
 
+### Cases du tableau
+
+Le champ d'application CasesDuTableau donne les cases du corps du tableau,
+dans l'ordre du formulaire ci-dessus, avec ce que chacune porte : un montant,
+un total, un résultat, le résultat de l'exercice, ou une part (« dont ») du
+montant d'une autre case ; et, pour chaque case « RÉSULTAT », les cases dont
+son libellé la fait. Les renvois en pied de tableau n'y sont pas.
+
+```catala-metadata
+# Les cases du corps du tableau, dans l'ordre du formulaire (les renvois en
+# pied de tableau n'y sont pas).
+déclaration énumération CaseDuFormulaire:
+  -- FA
+  -- FB
+  -- FC
+  -- FD
+  -- FE
+  -- FF
+  -- FG
+  -- FH
+  -- FI
+  -- FJ
+  -- FK
+  -- FL
+  -- FM
+  -- FN
+  -- FO
+  -- FP
+  -- F1
+  -- FQ
+  -- FR
+  -- FS
+  -- FT
+  -- FU
+  -- FV
+  -- FW
+  -- FX
+  -- FY
+  -- FZ
+  -- GA
+  -- GB
+  -- GC
+  -- GD
+  -- G1
+  -- GE
+  -- GF
+  -- GG
+  -- GH
+  -- GI
+  -- GJ
+  -- GK
+  -- GL
+  -- GM
+  -- GN
+  -- GO
+  -- G2
+  -- GP
+  -- GQ
+  -- GR
+  -- GS
+  -- G3
+  -- GT
+  -- GU
+  -- GV
+  -- GW
+
+déclaration énumération RôleDeLaCase:
+  # Un montant reporté par le déclarant.
+  -- Montant
+  # Un total imprimé, que le tableau fait.
+  -- Total
+  # Un résultat intermédiaire, qu'une ligne « RÉSULTAT » du tableau fait.
+  -- Résultat
+  # Le résultat de l'exercice (bénéfice ou perte).
+  -- RésultatDeLExercice
+  # Une case « dont » : une part du montant d'une autre case, qui n'entre
+  # dans aucun total.
+  -- Dont contenu CaseDuFormulaire
+
+déclaration énumération ColonneDeLaCase:
+  # Colonne « France ».
+  -- France
+  # Colonne « Exportations et livraisons intracommunautaires ».
+  -- Exportations
+  # Colonne « TOTAL ».
+  -- TotalDesColonnes
+  # La seule colonne du tableau.
+  -- ColonneUnique
+
+déclaration structure CaseDuTableau:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée rôle contenu RôleDeLaCase
+  donnée colonne contenu ColonneDeLaCase
+
+# Un terme d'une formule : la case et son signe.
+déclaration structure Terme:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée retranché contenu booléen
+
+déclaration structure Formule:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée termes contenu liste de Terme
+
+déclaration champ d'application CasesDuTableau:
+  résultat cases contenu liste de CaseDuTableau
+  # Les cases « RÉSULTAT » du tableau et les cases dont elles se font,
+  # comme le libellé de la ligne les donne.
+  résultat formules contenu liste de Formule
+  # La case du résultat de l'exercice, quand le tableau en a une.
+  résultat résultat_de_l_exercice contenu optionnel de CaseDuFormulaire
+```
+
+```catala
+champ d'application CasesDuTableau:
+  définition cases égal à [
+    CaseDuTableau { -- case_du_tableau: FA -- rôle: Montant -- colonne: France };
+    CaseDuTableau { -- case_du_tableau: FB -- rôle: Montant -- colonne: Exportations };
+    CaseDuTableau { -- case_du_tableau: FC -- rôle: Total -- colonne: TotalDesColonnes };
+    CaseDuTableau { -- case_du_tableau: FD -- rôle: Montant -- colonne: France };
+    CaseDuTableau { -- case_du_tableau: FE -- rôle: Montant -- colonne: Exportations };
+    CaseDuTableau { -- case_du_tableau: FF -- rôle: Total -- colonne: TotalDesColonnes };
+    CaseDuTableau { -- case_du_tableau: FG -- rôle: Montant -- colonne: France };
+    CaseDuTableau { -- case_du_tableau: FH -- rôle: Montant -- colonne: Exportations };
+    CaseDuTableau { -- case_du_tableau: FI -- rôle: Total -- colonne: TotalDesColonnes };
+    CaseDuTableau { -- case_du_tableau: FJ -- rôle: Total -- colonne: France };
+    CaseDuTableau { -- case_du_tableau: FK -- rôle: Total -- colonne: Exportations };
+    CaseDuTableau { -- case_du_tableau: FL -- rôle: Total -- colonne: TotalDesColonnes };
+    CaseDuTableau { -- case_du_tableau: FM -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FN -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FO -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FP -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: F1 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FQ -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FR -- rôle: Total -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FS -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FT -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FU -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FV -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FW -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FX -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FY -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FZ -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GA -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GB -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GC -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GD -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: G1 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GE -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GF -- rôle: Total -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GG -- rôle: Résultat -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GH -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GI -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GJ -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GK -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GL -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GM -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GN -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GO -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: G2 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GP -- rôle: Total -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GQ -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GR -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GS -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: G3 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GT -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GU -- rôle: Total -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GV -- rôle: Résultat -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GW -- rôle: Résultat -- colonne: ColonneUnique }
+  ]
+  définition formules égal à [
+    # « 1 – RÉSULTAT D'EXPLOITATION (I – II) | GG »
+    Formule { -- case_du_tableau: GG -- termes: [Terme { -- case_du_tableau: FR -- retranché: faux }; Terme { -- case_du_tableau: GF -- retranché: vrai }] };
+    # « 2 – RÉSULTAT FINANCIER (V – VI) | GV »
+    Formule { -- case_du_tableau: GV -- termes: [Terme { -- case_du_tableau: GP -- retranché: faux }; Terme { -- case_du_tableau: GU -- retranché: vrai }] };
+    # « 3 – RÉSULTAT COURANT AVANT IMPÔTS (I – II + III – IV + V – VI) | GW »
+    Formule { -- case_du_tableau: GW -- termes: [Terme { -- case_du_tableau: FR -- retranché: faux }; Terme { -- case_du_tableau: GF -- retranché: vrai }; Terme { -- case_du_tableau: GH -- retranché: faux }; Terme { -- case_du_tableau: GI -- retranché: vrai }; Terme { -- case_du_tableau: GP -- retranché: faux }; Terme { -- case_du_tableau: GU -- retranché: vrai }] }
+  ]
+  définition résultat_de_l_exercice égal à Absent
+```
+
 ### Tests
 
 ```catala
@@ -486,4 +666,17 @@ champ d'application TestClassementDesTravaux:
     -- fournit_main_d_œuvre_et_matériaux: faux }
   assertion bâtiment.rubrique = ProductionVendueDeBiens
   assertion main_d_œuvre_seule.rubrique = ProductionVendueDeServices
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDuTableau:
+  résultat r contenu CasesDuTableau
+
+champ d'application TestCasesDuTableau:
+  définition r égal à résultat de CasesDuTableau
+  assertion nombre de r.cases = 53
+  assertion existe c parmi r.cases tel que c.case_du_tableau = FA
+  assertion r.résultat_de_l_exercice = Absent
+  assertion nombre de r.formules = 3
 ```

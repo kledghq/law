@@ -1109,6 +1109,146 @@ champ d'application LigneDuRetraitement:
     -- n'importe quel: vrai
 ```
 
+### Cases du tableau
+
+Le champ d'application CasesDuTableau donne les cases du corps du tableau,
+dans l'ordre du formulaire ci-dessus, avec ce que chacune porte : un montant,
+un total, un résultat, le résultat de l'exercice, ou une part (« dont ») du
+montant d'une autre case ; et, pour chaque case « RÉSULTAT », les cases dont
+son libellé la fait. Les renvois en pied de tableau n'y sont pas.
+
+```catala-metadata
+# Les cases du corps du tableau, dans l'ordre du formulaire (les renvois en
+# pied de tableau n'y sont pas).
+déclaration énumération CaseDuFormulaire:
+  -- Case209
+  -- Case210
+  -- Case215
+  -- Case214
+  -- Case217
+  -- Case218
+  -- Case222
+  -- Case224
+  -- Case226
+  -- Case230
+  -- Case232
+  -- Case234
+  -- Case236
+  -- Case238
+  -- Case240
+  -- Case242
+  -- Case243
+  -- Case244
+  -- Case250
+  -- Case380
+  -- Case252
+  -- Case255
+  -- Case254
+  -- Case256
+  -- Case259
+  -- Case260
+  -- Case262
+  -- Case264
+  -- Case270
+  -- Case280
+  -- Case290
+  -- Case294
+  -- Case347
+  -- Case348
+  -- Case300
+  -- Case306
+  -- Case310
+
+déclaration énumération RôleDeLaCase:
+  # Un montant reporté par le déclarant.
+  -- Montant
+  # Un total imprimé, que le tableau fait.
+  -- Total
+  # Un résultat intermédiaire, qu'une ligne « RÉSULTAT » du tableau fait.
+  -- Résultat
+  # Le résultat de l'exercice (bénéfice ou perte).
+  -- RésultatDeLExercice
+  # Une case « dont » : une part du montant d'une autre case, qui n'entre
+  # dans aucun total.
+  -- Dont contenu CaseDuFormulaire
+
+déclaration énumération ColonneDeLaCase:
+  # La seule colonne du tableau.
+  -- ColonneUnique
+
+déclaration structure CaseDuTableau:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée rôle contenu RôleDeLaCase
+  donnée colonne contenu ColonneDeLaCase
+
+# Un terme d'une formule : la case et son signe.
+déclaration structure Terme:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée retranché contenu booléen
+
+déclaration structure Formule:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée termes contenu liste de Terme
+
+déclaration champ d'application CasesDuTableau:
+  résultat cases contenu liste de CaseDuTableau
+  # Les cases « RÉSULTAT » du tableau et les cases dont elles se font,
+  # comme le libellé de la ligne les donne.
+  résultat formules contenu liste de Formule
+  # La case du résultat de l'exercice, quand le tableau en a une.
+  résultat résultat_de_l_exercice contenu optionnel de CaseDuFormulaire
+```
+
+```catala
+champ d'application CasesDuTableau:
+  définition cases égal à [
+    CaseDuTableau { -- case_du_tableau: Case209 -- rôle: Dont contenu Case210 -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case210 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case215 -- rôle: Dont contenu Case214 -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case214 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case217 -- rôle: Dont contenu Case218 -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case218 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case222 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case224 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case226 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case230 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case232 -- rôle: Total -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case234 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case236 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case238 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case240 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case242 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case243 -- rôle: Dont contenu Case244 -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case244 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case250 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case380 -- rôle: Dont contenu Case252 -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case252 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case255 -- rôle: Dont contenu Case254 -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case254 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case256 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case259 -- rôle: Dont contenu Case262 -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case260 -- rôle: Dont contenu Case262 -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case262 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case264 -- rôle: Total -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case270 -- rôle: Résultat -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case280 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case290 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case294 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case347 -- rôle: Dont contenu Case300 -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case348 -- rôle: Dont contenu Case300 -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case300 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case306 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: Case310 -- rôle: RésultatDeLExercice -- colonne: ColonneUnique }
+  ]
+  définition formules égal à [
+    # « 1 – RÉSULTAT D'EXPLOITATION (I – II) | 270 »
+    Formule { -- case_du_tableau: Case270 -- termes: [Terme { -- case_du_tableau: Case232 -- retranché: faux }; Terme { -- case_du_tableau: Case264 -- retranché: vrai }] };
+    # « 2 – BÉNÉFICES OU PERTES : Produits (I + III + IV) – Charges (II + V + VI + VII) | 310 »
+    Formule { -- case_du_tableau: Case310 -- termes: [Terme { -- case_du_tableau: Case232 -- retranché: faux }; Terme { -- case_du_tableau: Case280 -- retranché: faux }; Terme { -- case_du_tableau: Case290 -- retranché: faux }; Terme { -- case_du_tableau: Case264 -- retranché: vrai }; Terme { -- case_du_tableau: Case294 -- retranché: vrai }; Terme { -- case_du_tableau: Case300 -- retranché: vrai }; Terme { -- case_du_tableau: Case306 -- retranché: vrai }] }
+  ]
+  définition résultat_de_l_exercice égal à Présent contenu Case310
+```
+
 ### Tests
 
 ```catala
@@ -1277,4 +1417,17 @@ champ d'application TestNouveauxRetraitements:
   définition tanp égal à résultat de LigneDuRetraitement avec {
     -- retraitement: TaxeSurLesActifsNonProfessionnels }
   assertion tanp.ligne = Ligne324
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDuTableau:
+  résultat r contenu CasesDuTableau
+
+champ d'application TestCasesDuTableau:
+  définition r égal à résultat de CasesDuTableau
+  assertion nombre de r.cases = 37
+  assertion existe c parmi r.cases tel que c.case_du_tableau = Case209
+  assertion r.résultat_de_l_exercice = Présent contenu Case310
+  assertion nombre de r.formules = 2
 ```
