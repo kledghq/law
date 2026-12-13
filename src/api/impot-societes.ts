@@ -371,6 +371,69 @@ export function carryBackClaimRefund(input: CarryBackClaimRefundInput): Dated<Ca
   }
 }
 
+export interface CarryBackEarlyRefundInterestInput {
+  /** Closing day of the exercice for which the option was exercised. */
+  asOf: string
+  /** Claim left to use, refunded early. */
+  claimCents: number
+  /** Day the early refund is asked. */
+  requestOn: string
+  /**
+   * Annual legal interest rate applicable in the month after the request, in percent (6.67 for 6,67 %), to four
+   * decimals at most: it is set each half-year by arrêté and is not held here.
+   */
+  legalInterestPercent: number
+}
+
+export interface CarryBackEarlyRefundInterest {
+  /** First day of the month after the request: the interest runs from it. */
+  from: string
+  /** 31 December of the fifth year after the closing: the end of the five years. */
+  to: string
+  /** Whole months from `from` to `to`; 0 when the request comes after the term. */
+  months: number
+  /** Legal interest on the claim, one twelfth of the annual rate a month, rounded to the cent. */
+  interestCents: number
+  /** Claim less the interest: the amount refunded. */
+  refundCents: number
+}
+
+/**
+ * Interest taken off the early refund of the carry-back claim (CGI art. 220
+ * quinquies, I, sixth paragraph, in the wordings that allow it): the legal
+ * interest on the claim left to use, from the first day of the month after
+ * the request to the end of the five years after the closing, counted in
+ * whole months at a twelfth of the annual rate. Whether the early refund is
+ * allowed is `carryBackClaimRefund`.
+ */
+export function carryBackEarlyRefundInterest(input: CarryBackEarlyRefundInterestInput): Dated<CarryBackEarlyRefundInterest> {
+  const asOf = day(input.asOf)
+  const { texte } = Cb.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const percent = input.legalInterestPercent
+  const tenThousandths = Math.round(percent * 10_000)
+  if (!Number.isFinite(percent) || percent < 0 || percent > 100 || Math.abs(tenThousandths - percent * 10_000) > 1e-6) {
+    throw new RangeError(`legalInterestPercent must be a percentage from 0 to 100 with four decimals at most, got ${percent}`)
+  }
+  const r = Cb.interetDuRemboursementAnticipe({
+    dateAppreciationIn: asOf,
+    creanceRestantAImputerIn: money(input.claimCents, 'claimCents'),
+    dateDemandeIn: day(input.requestOn),
+    tauxDeLInteretLegalIn: new R.Decimal(BigInt(tenThousandths), 1_000_000n),
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: CARRY_BACK_SOURCES[texte.tag],
+    from: iso(r.debut),
+    to: iso(r.dateTerme),
+    months: Number(r.nombreDeMois),
+    interestCents: cents(r.interet),
+    refundCents: cents(r.remboursement),
+  }
+}
+
 // Acomptes of the IS (CGI art. 1668; CGI ann. III art. 359)
 
 export interface CorporateTaxInstalmentInput {
