@@ -25,6 +25,7 @@ import * as ChamberTax from '../generated/Cgi_1600.js'
 import * as Cap from '../generated/Cgi_1647_b_sexies.js'
 import * as Minimum from '../generated/Cgi_1647_d.js'
 import * as CfeInst from '../generated/Cgi_1679_quinquies.js'
+import * as CfeSurcharge from '../generated/Cgi_1731_b.js'
 import * as CvaeInst from '../generated/Cgi_1679_septies.js'
 import * as VehAmount from '../generated/Cibs_l421_107.js'
 import * as Cvae2025 from '../generated/Loi_2025_127_62.js'
@@ -586,6 +587,33 @@ export interface CfeInstalment {
   dueOn: string | null
   /** The balance is payable from 1 December. */
   balancePayableFrom: string
+}
+
+const SURCHARGE_SOURCES = [art('CGI, art. 1731 B', 'LEGIARTI000023376534')]
+
+/**
+ * Last day to pay the sums of a CFE roll without the 5 % surcharge (CGI art.
+ * 1731 B, 1°): the forty-fifth day after the roll is put into collection
+ * ("mise en recouvrement", the date on the notice), never before 14
+ * September for the tax of the current year. A roll put into collection on 31
+ * October gives 15 December, the day the doctrine names (BOI-IF-CFE-40). Not
+ * moved to the next working day (CGI ann. IV art. 199-0).
+ */
+export function cfeRollPaymentDeadline(input: { rollCollectionDate: string; currentYearTax: boolean }): Dated<{ lastDayWithoutSurcharge: string }> {
+  const asOf = day(input.rollCollectionDate)
+  const r = CfeSurcharge.role({ dateAppreciationIn: asOf, impotDeLAnneeEnCoursIn: input.currentYearTax })
+  if (!r.applicable) return { applicable: false, asOf: input.rollCollectionDate }
+  const { texte } = CfeSurcharge.texteApplicable({ dateAppreciationIn: asOf })
+  return { applicable: true, asOf: input.rollCollectionDate, version: texte.tag, sources: SURCHARGE_SOURCES, lastDayWithoutSurcharge: iso(r.dernierJourSansMajoration) }
+}
+
+/** Last day to pay a CFE instalment without the 5 % surcharge (CGI art. 1731 B, 2°): the 15th of the month after the one it became due in. */
+export function cfeInstalmentPaymentDeadline(input: { dueSince: string }): Dated<{ lastDayWithoutSurcharge: string }> {
+  const asOf = day(input.dueSince)
+  const r = CfeSurcharge.acompte({ dateAppreciationIn: asOf })
+  if (!r.applicable) return { applicable: false, asOf: input.dueSince }
+  const { texte } = CfeSurcharge.texteApplicable({ dateAppreciationIn: asOf })
+  return { applicable: true, asOf: input.dueSince, version: texte.tag, sources: SURCHARGE_SOURCES, lastDayWithoutSurcharge: iso(r.dernierJourSansMajoration) }
 }
 
 /** The instalment of CFE of a year, from the CFE of the year before. */

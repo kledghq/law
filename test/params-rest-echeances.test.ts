@@ -1,0 +1,109 @@
+import { describe, expect, it } from 'vitest'
+import type { Applicable, Dated } from '../src/api/common.js'
+import {
+  accountsApprovalRegime,
+  accountsFilingRules,
+  cfeInstalmentPaymentDeadline,
+  cfeRollPaymentDeadline,
+  corporateTaxReturnDueRules,
+  equityBelowHalfCapitalRules,
+  thirdPartyReturnPaperFineRules,
+  undeclaredSumsFineRate,
+} from '../src/index.js'
+
+function applied<T>(r: Dated<T>): Applicable & T {
+  if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
+  return r
+}
+
+describe('accountsApprovalRegime (C. com. L227-9)', () => {
+  it('has the associé unique of a SASU approve within six months, without delegation, in a register', () => {
+    expect(applied(accountsApprovalRegime({ form: 'SASU', closing: '2025-12-31' }))).toMatchObject({
+      decidingBody: 'sole_associate',
+      statutoryForms: false,
+      drawnUpByPresident: true,
+      delegationBarred: true,
+      decisionsRegister: true,
+      approvalDelayMonths: 6,
+      version: 'Ccoml2279_2025_10_01',
+    })
+  })
+  it('leaves the forms of a SAS with several associés to the statuts', () => {
+    expect(applied(accountsApprovalRegime({ form: 'SAS', closing: '2009-01-01' }))).toMatchObject({
+      decidingBody: 'associates_collectively',
+      statutoryForms: true,
+      decisionsRegister: false,
+      approvalDelayMonths: null,
+      version: 'Ccoml2279_2009_01_01',
+    })
+  })
+  it('has no rule before 2009', () => {
+    expect(accountsApprovalRegime({ form: 'SASU', closing: '2008-12-31' })).toEqual({ applicable: false, asOf: '2008-12-31' })
+  })
+})
+
+describe('corporateTaxReturnDueRules (CGI art. 223, 1)', () => {
+  it('gives three months and, from 2009, the second working day after 1 May', () => {
+    expect(applied(corporateTaxReturnDueRules({ asOf: '2026-12-31' }))).toMatchObject({ monthsAfterClosing: 3, decemberClosingWorkingDayAfterFirstMay: 2 })
+    expect(applied(corporateTaxReturnDueRules({ asOf: '2009-01-01' })).decemberClosingWorkingDayAfterFirstMay).toBe(2)
+    expect(applied(corporateTaxReturnDueRules({ asOf: '2008-12-31' }))).toMatchObject({ monthsAfterClosing: 3, decemberClosingWorkingDayAfterFirstMay: null })
+  })
+  it('has no rule before 30 December 1983', () => {
+    expect(corporateTaxReturnDueRules({ asOf: '1983-12-29' }).applicable).toBe(false)
+  })
+})
+
+describe('accountsFilingRules (C. com. L232-21 to L232-23)', () => {
+  it('gives one month, two online, for each form', () => {
+    for (const form of ['SNC', 'SARL', 'SA'] as const) {
+      expect(applied(accountsFilingRules({ asOf: '2026-06-30', form }))).toMatchObject({ monthsAfterApproval: 1, onlineMonthsAfterApproval: 2 })
+    }
+    expect(applied(accountsFilingRules({ asOf: '2012-03-24', form: 'SA' })).version).toBe('Ccoml23223_2012_03_24')
+  })
+  it('has no rule before 24 March 2012', () => {
+    expect(accountsFilingRules({ asOf: '2012-03-23', form: 'SARL' }).applicable).toBe(false)
+  })
+})
+
+describe('equityBelowHalfCapitalRules (C. com. L223-42, L225-248)', () => {
+  it('gives four months, two exercices and, from 2023, 1 % of the balance sheet total', () => {
+    for (const form of ['SARL', 'SA', 'SAS'] as const) {
+      expect(applied(equityBelowHalfCapitalRules({ asOf: '2026-06-30', form }))).toMatchObject({
+        decisionMonths: 4,
+        restoreByExercice: 2,
+        capitalReduction: { totalAssetsSharePercent: 1, reduceByExercice: 2 },
+      })
+    }
+  })
+  it('has no capital reduction before 11 March 2023', () => {
+    expect(applied(equityBelowHalfCapitalRules({ asOf: '2023-03-10', form: 'SA' }))).toMatchObject({ decisionMonths: 4, capitalReduction: null })
+    expect(applied(equityBelowHalfCapitalRules({ asOf: '2023-03-11', form: 'SARL' })).capitalReduction).not.toBeNull()
+  })
+})
+
+describe('DAS2 fines (CGI art. 1736 and 1738)', () => {
+  it('gives 50 % of the sums not declared and 15 € per beneficiary on paper', () => {
+    expect(applied(undeclaredSumsFineRate({ asOf: '2026-05-05' })).ratePercent).toBe(50)
+    expect(applied(thirdPartyReturnPaperFineRules({ asOf: '2026-05-05' })).perBeneficiaryCents).toBe(1500)
+  })
+  it('has no rule before their first wordings held', () => {
+    expect(undeclaredSumsFineRate({ asOf: '2018-12-31' }).applicable).toBe(false)
+    expect(thirdPartyReturnPaperFineRules({ asOf: '2018-08-11' }).applicable).toBe(false)
+  })
+})
+
+describe('CFE payment deadlines (CGI art. 1731 B)', () => {
+  it('gives 15 December for a roll put into collection on 31 October', () => {
+    expect(applied(cfeRollPaymentDeadline({ rollCollectionDate: '2026-10-31', currentYearTax: true })).lastDayWithoutSurcharge).toBe('2026-12-15')
+  })
+  it('never applies the surcharge before 15 September for the tax of the year', () => {
+    expect(applied(cfeRollPaymentDeadline({ rollCollectionDate: '2026-06-01', currentYearTax: true })).lastDayWithoutSurcharge).toBe('2026-09-14')
+    expect(applied(cfeRollPaymentDeadline({ rollCollectionDate: '2026-06-01', currentYearTax: false })).lastDayWithoutSurcharge).toBe('2026-07-16')
+  })
+  it('gives the 15th of the next month for an instalment', () => {
+    expect(applied(cfeInstalmentPaymentDeadline({ dueSince: '2026-05-31' })).lastDayWithoutSurcharge).toBe('2026-06-15')
+  })
+  it('has no rule before 2011', () => {
+    expect(cfeRollPaymentDeadline({ rollCollectionDate: '2010-12-31', currentYearTax: true }).applicable).toBe(false)
+  })
+})

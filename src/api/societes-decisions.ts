@@ -216,6 +216,59 @@ export function filingWorthApproval(input: FilingWorthApprovalInput): Dated<{ wo
   return { applicable: true, asOf: input.closing, version: texte.tag, sources: SAS_SOURCES[texte.tag], worthApproval: r.vautApprobation, deadline: iso(r.dateLimite) }
 }
 
+// Who approves the accounts and how (C. com. L227-9 SAS)
+
+/** Forms whose approval regime is written. */
+export type ApprovalRegimeForm = 'SAS' | 'SASU'
+
+export type ApprovalBody = 'sole_associate' | 'associates_collectively'
+
+export interface ApprovalRegime {
+  /** Who approves the annual accounts. */
+  decidingBody: ApprovalBody
+  /** The forms and conditions of the decision are those of the statuts. */
+  statutoryForms: boolean
+  /** The annual accounts and the management report are drawn up (arrêtés) by the président. */
+  drawnUpByPresident: boolean
+  /** The associé unique may not delegate his powers. */
+  delegationBarred: boolean
+  /** The decisions are recorded in a register. */
+  decisionsRegister: boolean
+  /** Months after the closing within which the accounts are approved, null when the statuts set it. */
+  approvalDelayMonths: number | null
+}
+
+/**
+ * Who approves the annual accounts and how, by the wording in force on the
+ * closing day (C. com. L227-9): in a SAS, the associés collectively, in the
+ * forms and conditions of the statuts (first and second paragraphs); in a
+ * SASU, the associé unique, within six months, on accounts drawn up by the
+ * président, without delegation, his decisions recorded in a register (third
+ * paragraph). The deadline day is accountsApprovalDeadline; filing worth
+ * approval is filingWorthApproval.
+ */
+export function accountsApprovalRegime(input: { form: ApprovalRegimeForm; closing: string }): Dated<ApprovalRegime> {
+  const asOf = day(input.closing)
+  const { texte } = Sas.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.closing }
+  const sole = input.form === 'SASU'
+  const r = Sas.regimeApprobation({ dateAppreciationIn: asOf, associeUniqueIn: sole })
+  const p = Sas.parametresApprobation({ dateAppreciationIn: asOf })
+  const id = { Ccoml2279_2009_01_01: 'LEGIARTI000019291762', Ccoml2279_2025_10_01: 'LEGIARTI000051322706' }[texte.tag]
+  return {
+    applicable: true,
+    asOf: input.closing,
+    version: texte.tag,
+    sources: [art(sole ? 'Code de commerce, art. L227-9, al. 3' : 'Code de commerce, art. L227-9, al. 1 et 2', id)],
+    decidingBody: r.organe.tag === 'AssocieUnique' ? 'sole_associate' : 'associates_collectively',
+    statutoryForms: r.formesStatutaires,
+    drawnUpByPresident: r.arretesParLePresident,
+    delegationBarred: r.delegationInterdite,
+    decisionsRegister: r.registreDesDecisions,
+    approvalDelayMonths: sole ? Number(p.delaiAssocieUniqueMois) : null,
+  }
+}
+
 // SARL: written consultation, remote participation, requests of the associés (C. com. L223-27)
 
 /**

@@ -712,7 +712,25 @@ export function undeclaredSumsFine(input: UndeclaredSumsFineInput): Dated<{ rate
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1736, I, 1', FINE_IDS[texte.tag])], rateBp: basisPoints(r.taux), waived: r.amendeEcartee, fineCents: cents(r.amende) }
 }
 
+/** Rate of the fine for sums not declared under CGI art. 240 (art. 1736, I, 1: 50 %). Applying it is undeclaredSumsFine. */
+export function undeclaredSumsFineRate(input: { asOf: string }): Dated<{ ratePercent: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Fine.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Fine.parametresAmende({ dateAppreciationIn: asOf })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1736, I, 1', FINE_IDS[texte.tag])], ratePercent: basisPoints(r.taux) / 100 }
+}
+
 const PAPER = 'LEGIARTI000037312444'
+
+/** Fine per beneficiary of a return of sums paid to third parties (DAS2) filed otherwise than electronically (CGI art. 1738, 2: 15 €). Applying it is thirdPartyReturnPaperFine. */
+export function thirdPartyReturnPaperFineRules(input: { asOf: string }): Dated<{ perBeneficiaryCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Paper.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Paper.parametresDeclarationDeTiers({ dateAppreciationIn: asOf })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1738, 2', PAPER)], perBeneficiaryCents: cents(r.amendeParBeneficiaire) }
+}
 
 /** Fine for a return of sums paid to third parties (DAS2) not filed electronically: 15 € per beneficiary. */
 export function thirdPartyReturnPaperFine(input: { asOf: string; beneficiaries: number }): Dated<{ perBeneficiaryCents: number; fineCents: number }> {
