@@ -19,52 +19,65 @@ import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
 const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 38, 12, 38, 17, ["Code général des impôts, article 1586 sexies"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 49, 12, 49, 23, ["Code général des impôts, article 1586 sexies"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 50, 12, 50, 19, ["Code général des impôts, article 1586 sexies"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 51, 12, 51, 21, ["Code général des impôts, article 1586 sexies"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 52, 12, 52, 34, ["Code général des impôts, article 1586 sexies"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 60, 27, 60, 37, ["Texte applicable", "Code général des impôts, article 1586 sexies"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 65, 22, 65, 46, ["Texte applicable", "Code général des impôts, article 1586 sexies"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 70, 22, 70, 46, ["Texte applicable", "Code général des impôts, article 1586 sexies"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 75, 22, 75, 46, ["Texte applicable", "Code général des impôts, article 1586 sexies"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 80, 22, 80, 46, ["Texte applicable", "Code général des impôts, article 1586 sexies"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 85, 22, 85, 46, ["Texte applicable", "Code général des impôts, article 1586 sexies"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 90, 22, 90, 46, ["Texte applicable", "Code général des impôts, article 1586 sexies"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 94, 22, 94, 32, ["Texte applicable", "Code général des impôts, article 1586 sexies"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2126, 5, 2127, 57, ["Règles calculées", "Code général des impôts, article 1586 sexies"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2131, 46, 2131, 51, ["Règles calculées", "Code général des impôts, article 1586 sexies"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2133, 5, 2133, 60, ["Règles calculées", "Code général des impôts, article 1586 sexies"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2135, 5, 2135, 78, ["Règles calculées", "Code général des impôts, article 1586 sexies"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2136, 31, 2136, 55, ["Règles calculées", "Code général des impôts, article 1586 sexies"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2138, 5, 2138, 52, ["Règles calculées", "Code général des impôts, article 1586 sexies"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2146, 12, 2146, 17, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2150, 5, 2151, 52, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2152, 3, 2152, 40, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2158, 12, 2158, 27, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2159, 12, 2159, 20, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2160, 12, 2160, 21, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2161, 12, 2161, 18, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2162, 12, 2162, 20, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2163, 12, 2163, 19, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2164, 12, 2164, 19, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2167, 37, 2171, 4, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2172, 3, 2172, 42, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2173, 3, 2173, 48, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2174, 3, 2174, 63, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2176, 30, 2180, 4, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2181, 3, 2181, 31, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2182, 3, 2182, 58, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2183, 31, 2187, 4, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2188, 3, 2188, 62, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2190, 28, 2194, 4, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2195, 3, 2195, 57, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2196, 30, 2200, 4, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2201, 3, 2201, 35, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2202, 3, 2202, 61, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2203, 29, 2207, 4, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2208, 3, 2208, 55, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2209, 29, 2213, 4, ["Tests", "Code général des impôts, article 1586 sexies"])
-const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2214, 3, 2214, 55, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 52, 12, 52, 34, ["Code général des impôts, article 1586 sexies"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 53, 12, 53, 38, ["Code général des impôts, article 1586 sexies"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 54, 12, 54, 40, ["Code général des impôts, article 1586 sexies"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 55, 12, 55, 23, ["Code général des impôts, article 1586 sexies"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 56, 12, 56, 19, ["Code général des impôts, article 1586 sexies"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 57, 12, 57, 21, ["Code général des impôts, article 1586 sexies"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 58, 12, 58, 34, ["Code général des impôts, article 1586 sexies"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 66, 27, 66, 37, ["Texte applicable", "Code général des impôts, article 1586 sexies"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 71, 22, 71, 46, ["Texte applicable", "Code général des impôts, article 1586 sexies"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 76, 22, 76, 46, ["Texte applicable", "Code général des impôts, article 1586 sexies"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 81, 22, 81, 46, ["Texte applicable", "Code général des impôts, article 1586 sexies"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 86, 22, 86, 46, ["Texte applicable", "Code général des impôts, article 1586 sexies"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 91, 22, 91, 46, ["Texte applicable", "Code général des impôts, article 1586 sexies"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 96, 22, 96, 46, ["Texte applicable", "Code général des impôts, article 1586 sexies"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 100, 22, 100, 32, ["Texte applicable", "Code général des impôts, article 1586 sexies"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2132, 5, 2133, 57, ["Règles calculées", "Code général des impôts, article 1586 sexies"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2138, 23, 2138, 28, ["Règles calculées", "Code général des impôts, article 1586 sexies"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2139, 22, 2139, 33, ["Règles calculées", "Code général des impôts, article 1586 sexies"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2141, 23, 2141, 28, ["Règles calculées", "Code général des impôts, article 1586 sexies"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2142, 22, 2142, 26, ["Règles calculées", "Code général des impôts, article 1586 sexies"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2144, 23, 2144, 28, ["Règles calculées", "Code général des impôts, article 1586 sexies"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2145, 22, 2145, 26, ["Règles calculées", "Code général des impôts, article 1586 sexies"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2147, 5, 2148, 72, ["Règles calculées", "Code général des impôts, article 1586 sexies"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2150, 5, 2150, 78, ["Règles calculées", "Code général des impôts, article 1586 sexies"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2151, 31, 2151, 55, ["Règles calculées", "Code général des impôts, article 1586 sexies"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2153, 5, 2153, 52, ["Règles calculées", "Code général des impôts, article 1586 sexies"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2161, 12, 2161, 17, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2165, 5, 2166, 52, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2167, 3, 2167, 40, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2173, 12, 2173, 27, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2174, 12, 2174, 20, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2175, 12, 2175, 21, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2176, 12, 2176, 18, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2177, 12, 2177, 20, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2178, 12, 2178, 19, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2179, 12, 2179, 19, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2182, 37, 2186, 4, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2187, 3, 2187, 42, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2188, 3, 2188, 48, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2189, 3, 2189, 63, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2191, 30, 2195, 4, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2196, 3, 2196, 31, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2197, 3, 2197, 58, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2198, 31, 2202, 4, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2203, 3, 2203, 62, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2205, 28, 2209, 4, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2210, 3, 2210, 57, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2211, 30, 2215, 4, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2216, 3, 2216, 35, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2217, 3, 2217, 61, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2218, 29, 2222, 4, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2223, 3, 2223, 55, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2224, 29, 2228, 4, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2229, 3, 2229, 55, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2235, 12, 2235, 13, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2238, 23, 2242, 4, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2243, 3, 2243, 51, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2244, 3, 2244, 48, ["Tests", "Code général des impôts, article 1586 sexies"])
+const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_sexies.catala_fr", 2245, 3, 2245, 50, ["Tests", "Code général des impôts, article 1586 sexies"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -89,6 +102,9 @@ export interface TexteApplicable {
 }
 
 export interface PlafondValeurAjoutee {
+  readonly seuilChiffreAffaires: R.Money;
+  readonly pourcentageJusquAuSeuil: R.Decimal;
+  readonly pourcentageAuDelaDuSeuil: R.Decimal;
   readonly pourcentage: R.Decimal;
   readonly plafond: R.Money;
   readonly plafonnee: boolean;
@@ -109,6 +125,10 @@ export interface TestPlafond {
   readonly en2029: PlafondValeurAjoutee;
 }
 
+export interface TestParametres {
+  readonly r: PlafondValeurAjoutee;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -125,7 +145,10 @@ export interface TestAvantIn {
 export interface TestPlafondIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46];
+export interface TestParametresIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -142,13 +165,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2030, 1, 1)) >= 0)) {
-    texte1111 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[12]] as const);
+    texte1111 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[15]] as const);
   } else {
      texte1111 = R.absent;
   }
   if (texte1111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2029, 1, 1)) >= 0)) {
-      texte111__1 = R.present([R.inj("Cgi1586sexies2029_01_01", R.UNIT, 6), loc[11]] as const);
+      texte111__1 = R.present([R.inj("Cgi1586sexies2029_01_01", R.UNIT, 6), loc[14]] as const);
     } else {
        texte111__1 = R.absent;
     }
@@ -159,7 +182,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2022, 1, 1)) >= 0)) {
-      texte111 = R.present([R.inj("Cgi1586sexies2022_01_01", R.UNIT, 5), loc[10]] as const);
+      texte111 = R.present([R.inj("Cgi1586sexies2022_01_01", R.UNIT, 5), loc[13]] as const);
     } else {
        texte111 = R.absent;
     }
@@ -170,7 +193,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2020, 12, 31)) >= 0)) {
-      texte11__1 = R.present([R.inj("Cgi1586sexies2020_12_31", R.UNIT, 4), loc[9]] as const);
+      texte11__1 = R.present([R.inj("Cgi1586sexies2020_12_31", R.UNIT, 4), loc[12]] as const);
     } else {
        texte11__1 = R.absent;
     }
@@ -181,7 +204,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2018, 1, 1)) >= 0)) {
-      texte11 = R.present([R.inj("Cgi1586sexies2018_01_01", R.UNIT, 3), loc[8]] as const);
+      texte11 = R.present([R.inj("Cgi1586sexies2018_01_01", R.UNIT, 3), loc[11]] as const);
     } else {
        texte11 = R.absent;
     }
@@ -192,7 +215,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2017, 4, 8)) >= 0)) {
-      texte1__1 = R.present([R.inj("Cgi1586sexies2017_04_08", R.UNIT, 2), loc[7]] as const);
+      texte1__1 = R.present([R.inj("Cgi1586sexies2017_04_08", R.UNIT, 2), loc[10]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -203,7 +226,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2014, 1, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Cgi1586sexies2014_01_01", R.UNIT, 1), loc[6]] as const);
+      texte1 = R.present([R.inj("Cgi1586sexies2014_01_01", R.UNIT, 1), loc[9]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -213,7 +236,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[5]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[8]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -236,12 +259,22 @@ export function plafondValeurAjoutee(plafondValeurAjouteeIn: PlafondValeurAjoute
   let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
   let result!: TexteApplicable;
   let result1!: TexteApplicable;
-  let pourcentage!: R.Decimal;
-  let pourcentage__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
-  let pourcentage1!: boolean;
-  let pourcentage1__1!: Texte;
+  let seuilChiffreAffaires!: R.Money;
+  let seuilChiffreAffaires__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let seuilChiffreAffaires1!: boolean;
+  let seuilChiffreAffaires1__1!: Texte;
   let arg!: any;
-  let pourcentage1__2!: R.Decimal;
+  let pourcentageJusquAuSeuil!: R.Decimal;
+  let pourcentageJusquAuSeuil__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let pourcentageJusquAuSeuil1!: boolean;
+  let pourcentageJusquAuSeuil1__1!: Texte;
+  let pourcentageAuDelaDuSeuil!: R.Decimal;
+  let pourcentageAuDelaDuSeuil__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let pourcentageAuDelaDuSeuil1!: boolean;
+  let pourcentageAuDelaDuSeuil1__1!: Texte;
+  let pourcentage!: R.Decimal;
+  let pourcentage__1!: R.Decimal;
+  let pourcentage__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
   let plafond!: R.Money;
   let plafond__1!: R.Money;
   let plafond__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
@@ -255,50 +288,138 @@ export function plafondValeurAjoutee(plafondValeurAjouteeIn: PlafondValeurAjoute
   valeurAjoutee = plafondValeurAjouteeIn.valeurAjouteeIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[13]] as const);
+  texte = R.present([result1.texte, loc[16]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[17]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
-    pourcentage1__1 = arg[0];
+    seuilChiffreAffaires1__1 = arg[0];
   }
-  if (pourcentage1__1.tag === "AucunTexte") {
-    pourcentage1 = true;
+  if (seuilChiffreAffaires1__1.tag === "AucunTexte") {
+    seuilChiffreAffaires1 = true;
   }
-  else if (pourcentage1__1.tag === "Cgi1586sexies2014_01_01") {
-    pourcentage1 = false;
+  else if (seuilChiffreAffaires1__1.tag === "Cgi1586sexies2014_01_01") {
+    seuilChiffreAffaires1 = false;
   }
-  else if (pourcentage1__1.tag === "Cgi1586sexies2017_04_08") {
-    pourcentage1 = false;
+  else if (seuilChiffreAffaires1__1.tag === "Cgi1586sexies2017_04_08") {
+    seuilChiffreAffaires1 = false;
   }
-  else if (pourcentage1__1.tag === "Cgi1586sexies2018_01_01") {
-    pourcentage1 = false;
+  else if (seuilChiffreAffaires1__1.tag === "Cgi1586sexies2018_01_01") {
+    seuilChiffreAffaires1 = false;
   }
-  else if (pourcentage1__1.tag === "Cgi1586sexies2020_12_31") {
-    pourcentage1 = false;
+  else if (seuilChiffreAffaires1__1.tag === "Cgi1586sexies2020_12_31") {
+    seuilChiffreAffaires1 = false;
   }
-  else if (pourcentage1__1.tag === "Cgi1586sexies2022_01_01") {
-    pourcentage1 = false;
+  else if (seuilChiffreAffaires1__1.tag === "Cgi1586sexies2022_01_01") {
+    seuilChiffreAffaires1 = false;
   }
-  else if (pourcentage1__1.tag === "Cgi1586sexies2029_01_01") {
-    pourcentage1 = false;
+  else if (seuilChiffreAffaires1__1.tag === "Cgi1586sexies2029_01_01") {
+    seuilChiffreAffaires1 = false;
   }
-  if ((!pourcentage1)) {
-    if ((chiffreAffaires > BigInt(760000000))) {
-      pourcentage1__2 = R.Decimal.of("17/20");
-    } else {
-       pourcentage1__2 = R.Decimal.of("4/5");
-    }
-    pourcentage__1 = R.present([pourcentage1__2, loc[15]] as const);
+  if ((!seuilChiffreAffaires1)) {
+    seuilChiffreAffaires__1 = R.present([BigInt(760000000), loc[18]] as const);
   } else {
-     pourcentage__1 = R.absent;
+     seuilChiffreAffaires__1 = R.absent;
   }
-  if (pourcentage__1.tag === "Absent") {
+  if (seuilChiffreAffaires__1.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
-  else if (pourcentage__1.tag === "Present") {
-    arg = pourcentage__1.value;
+  else if (seuilChiffreAffaires__1.tag === "Present") {
+    arg = seuilChiffreAffaires__1.value;
+    seuilChiffreAffaires = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[19]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    pourcentageJusquAuSeuil1__1 = arg[0];
+  }
+  if (pourcentageJusquAuSeuil1__1.tag === "AucunTexte") {
+    pourcentageJusquAuSeuil1 = true;
+  }
+  else if (pourcentageJusquAuSeuil1__1.tag === "Cgi1586sexies2014_01_01") {
+    pourcentageJusquAuSeuil1 = false;
+  }
+  else if (pourcentageJusquAuSeuil1__1.tag === "Cgi1586sexies2017_04_08") {
+    pourcentageJusquAuSeuil1 = false;
+  }
+  else if (pourcentageJusquAuSeuil1__1.tag === "Cgi1586sexies2018_01_01") {
+    pourcentageJusquAuSeuil1 = false;
+  }
+  else if (pourcentageJusquAuSeuil1__1.tag === "Cgi1586sexies2020_12_31") {
+    pourcentageJusquAuSeuil1 = false;
+  }
+  else if (pourcentageJusquAuSeuil1__1.tag === "Cgi1586sexies2022_01_01") {
+    pourcentageJusquAuSeuil1 = false;
+  }
+  else if (pourcentageJusquAuSeuil1__1.tag === "Cgi1586sexies2029_01_01") {
+    pourcentageJusquAuSeuil1 = false;
+  }
+  if ((!pourcentageJusquAuSeuil1)) {
+    pourcentageJusquAuSeuil__1 = R.present([R.Decimal.of("4/5"), loc[20]] as const);
+  } else {
+     pourcentageJusquAuSeuil__1 = R.absent;
+  }
+  if (pourcentageJusquAuSeuil__1.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (pourcentageJusquAuSeuil__1.tag === "Present") {
+    arg = pourcentageJusquAuSeuil__1.value;
+    pourcentageJusquAuSeuil = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[21]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    pourcentageAuDelaDuSeuil1__1 = arg[0];
+  }
+  if (pourcentageAuDelaDuSeuil1__1.tag === "AucunTexte") {
+    pourcentageAuDelaDuSeuil1 = true;
+  }
+  else if (pourcentageAuDelaDuSeuil1__1.tag === "Cgi1586sexies2014_01_01") {
+    pourcentageAuDelaDuSeuil1 = false;
+  }
+  else if (pourcentageAuDelaDuSeuil1__1.tag === "Cgi1586sexies2017_04_08") {
+    pourcentageAuDelaDuSeuil1 = false;
+  }
+  else if (pourcentageAuDelaDuSeuil1__1.tag === "Cgi1586sexies2018_01_01") {
+    pourcentageAuDelaDuSeuil1 = false;
+  }
+  else if (pourcentageAuDelaDuSeuil1__1.tag === "Cgi1586sexies2020_12_31") {
+    pourcentageAuDelaDuSeuil1 = false;
+  }
+  else if (pourcentageAuDelaDuSeuil1__1.tag === "Cgi1586sexies2022_01_01") {
+    pourcentageAuDelaDuSeuil1 = false;
+  }
+  else if (pourcentageAuDelaDuSeuil1__1.tag === "Cgi1586sexies2029_01_01") {
+    pourcentageAuDelaDuSeuil1 = false;
+  }
+  if ((!pourcentageAuDelaDuSeuil1)) {
+    pourcentageAuDelaDuSeuil__1 = R.present([R.Decimal.of("17/20"), loc[22]] as const);
+  } else {
+     pourcentageAuDelaDuSeuil__1 = R.absent;
+  }
+  if (pourcentageAuDelaDuSeuil__1.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (pourcentageAuDelaDuSeuil__1.tag === "Present") {
+    arg = pourcentageAuDelaDuSeuil__1.value;
+    pourcentageAuDelaDuSeuil = arg[0];
+  }
+  if ((chiffreAffaires > seuilChiffreAffaires)) {
+    pourcentage__1 = pourcentageAuDelaDuSeuil;
+  } else {
+     pourcentage__1 = pourcentageJusquAuSeuil;
+  }
+  pourcentage__2 = R.present([pourcentage__1, loc[23]] as const);
+  if (pourcentage__2.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (pourcentage__2.tag === "Present") {
+    arg = pourcentage__2.value;
     pourcentage = arg[0];
   }
   if ((chiffreAffaires <= BigInt(0))) {
@@ -306,17 +427,17 @@ export function plafondValeurAjoutee(plafondValeurAjouteeIn: PlafondValeurAjoute
   } else {
      plafond__1 = R.multMonRat(chiffreAffaires, pourcentage);
   }
-  plafond__2 = R.present([plafond__1, loc[16]] as const);
+  plafond__2 = R.present([plafond__1, loc[24]] as const);
   if (plafond__2.tag === "Absent") {
-    R.error("NoValue", loc[2]);
+    R.error("NoValue", loc[5]);
   }
   else if (plafond__2.tag === "Present") {
     arg = plafond__2.value;
     plafond = arg[0];
   }
-  plafonnee__1 = R.present([(valeurAjoutee > plafond), loc[17]] as const);
+  plafonnee__1 = R.present([(valeurAjoutee > plafond), loc[25]] as const);
   if (plafonnee__1.tag === "Absent") {
-    R.error("NoValue", loc[3]);
+    R.error("NoValue", loc[6]);
   }
   else if (plafonnee__1.tag === "Present") {
     arg = plafonnee__1.value;
@@ -327,15 +448,15 @@ export function plafondValeurAjoutee(plafondValeurAjouteeIn: PlafondValeurAjoute
   } else {
      valeurAjouteeRetenue__1 = valeurAjoutee;
   }
-  valeurAjouteeRetenue__2 = R.present([valeurAjouteeRetenue__1, loc[18]] as const);
+  valeurAjouteeRetenue__2 = R.present([valeurAjouteeRetenue__1, loc[26]] as const);
   if (valeurAjouteeRetenue__2.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[7]);
   }
   else if (valeurAjouteeRetenue__2.tag === "Present") {
     arg = valeurAjouteeRetenue__2.value;
     valeurAjouteeRetenue = arg[0];
   }
-  return { pourcentage: pourcentage, plafond: plafond, plafonnee: plafonnee, valeurAjouteeRetenue: valeurAjouteeRetenue };
+  return { seuilChiffreAffaires: seuilChiffreAffaires, pourcentageJusquAuSeuil: pourcentageJusquAuSeuil, pourcentageAuDelaDuSeuil: pourcentageAuDelaDuSeuil, pourcentage: pourcentage, plafond: plafond, plafonnee: plafonnee, valeurAjouteeRetenue: valeurAjouteeRetenue };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -347,9 +468,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2013, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[20]] as const);
+  texte__1 = R.present([result1.texte, loc[28]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[27]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -378,7 +499,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[21]);
+    R.error("AssertionFailed", loc[29]);
   }
   return { texte: texte };
 }
@@ -414,70 +535,70 @@ export function testPlafond(testPlafondIn: TestPlafondIn): TestPlafond {
   let result1__6!: PlafondValeurAjoutee;
   let en2029__1!: R.Option<readonly [PlafondValeurAjoutee, R.SourcePosition]>;
   result = plafondValeurAjoutee({ dateAppreciationIn: R.date(2026, 1, 1), chiffreAffairesIn: BigInt(100000000), valeurAjouteeIn: BigInt(70000000) });
-  result1 = { pourcentage: result.pourcentage, plafond: result.plafond, plafonnee: result.plafonnee, valeurAjouteeRetenue: result.valeurAjouteeRetenue };
-  sousLePlafond__1 = R.present([result1, loc[29]] as const);
+  result1 = { seuilChiffreAffaires: result.seuilChiffreAffaires, pourcentageJusquAuSeuil: result.pourcentageJusquAuSeuil, pourcentageAuDelaDuSeuil: result.pourcentageAuDelaDuSeuil, pourcentage: result.pourcentage, plafond: result.plafond, plafonnee: result.plafonnee, valeurAjouteeRetenue: result.valeurAjouteeRetenue };
+  sousLePlafond__1 = R.present([result1, loc[37]] as const);
   if (sousLePlafond__1.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[30]);
   }
   else if (sousLePlafond__1.tag === "Present") {
     arg = sousLePlafond__1.value;
     sousLePlafond = arg[0];
   }
   result__1 = plafondValeurAjoutee({ dateAppreciationIn: R.date(2026, 1, 1), chiffreAffairesIn: BigInt(760000000), valeurAjouteeIn: BigInt(700000000) });
-  result1__1 = { pourcentage: result__1.pourcentage, plafond: result__1.plafond, plafonnee: result__1.plafonnee, valeurAjouteeRetenue: result__1.valeurAjouteeRetenue };
-  auSeuil__1 = R.present([result1__1, loc[33]] as const);
+  result1__1 = { seuilChiffreAffaires: result__1.seuilChiffreAffaires, pourcentageJusquAuSeuil: result__1.pourcentageJusquAuSeuil, pourcentageAuDelaDuSeuil: result__1.pourcentageAuDelaDuSeuil, pourcentage: result__1.pourcentage, plafond: result__1.plafond, plafonnee: result__1.plafonnee, valeurAjouteeRetenue: result__1.valeurAjouteeRetenue };
+  auSeuil__1 = R.present([result1__1, loc[41]] as const);
   if (auSeuil__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[31]);
   }
   else if (auSeuil__1.tag === "Present") {
     arg = auSeuil__1.value;
     auSeuil = arg[0];
   }
   result__2 = plafondValeurAjoutee({ dateAppreciationIn: R.date(2026, 1, 1), chiffreAffairesIn: BigInt(760000001), valeurAjouteeIn: BigInt(700000000) });
-  result1__2 = { pourcentage: result__2.pourcentage, plafond: result__2.plafond, plafonnee: result__2.plafonnee, valeurAjouteeRetenue: result__2.valeurAjouteeRetenue };
-  auDessus__1 = R.present([result1__2, loc[36]] as const);
+  result1__2 = { seuilChiffreAffaires: result__2.seuilChiffreAffaires, pourcentageJusquAuSeuil: result__2.pourcentageJusquAuSeuil, pourcentageAuDelaDuSeuil: result__2.pourcentageAuDelaDuSeuil, pourcentage: result__2.pourcentage, plafond: result__2.plafond, plafonnee: result__2.plafonnee, valeurAjouteeRetenue: result__2.valeurAjouteeRetenue };
+  auDessus__1 = R.present([result1__2, loc[44]] as const);
   if (auDessus__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[32]);
   }
   else if (auDessus__1.tag === "Present") {
     arg = auDessus__1.value;
     auDessus = arg[0];
   }
   result__3 = plafondValeurAjoutee({ dateAppreciationIn: R.date(2026, 1, 1), chiffreAffairesIn: BigInt(10000000000), valeurAjouteeIn: BigInt(9500000000) });
-  result1__3 = { pourcentage: result__3.pourcentage, plafond: result__3.plafond, plafonnee: result__3.plafonnee, valeurAjouteeRetenue: result__3.valeurAjouteeRetenue };
-  grande__1 = R.present([result1__3, loc[38]] as const);
+  result1__3 = { seuilChiffreAffaires: result__3.seuilChiffreAffaires, pourcentageJusquAuSeuil: result__3.pourcentageJusquAuSeuil, pourcentageAuDelaDuSeuil: result__3.pourcentageAuDelaDuSeuil, pourcentage: result__3.pourcentage, plafond: result__3.plafond, plafonnee: result__3.plafonnee, valeurAjouteeRetenue: result__3.valeurAjouteeRetenue };
+  grande__1 = R.present([result1__3, loc[46]] as const);
   if (grande__1.tag === "Absent") {
-    R.error("NoValue", loc[25]);
+    R.error("NoValue", loc[33]);
   }
   else if (grande__1.tag === "Present") {
     arg = grande__1.value;
     grande = arg[0];
   }
   result__4 = plafondValeurAjoutee({ dateAppreciationIn: R.date(2026, 1, 1), chiffreAffairesIn: BigInt(100000000), valeurAjouteeIn: (BigInt(0) - BigInt(5000000)) });
-  result1__4 = { pourcentage: result__4.pourcentage, plafond: result__4.plafond, plafonnee: result__4.plafonnee, valeurAjouteeRetenue: result__4.valeurAjouteeRetenue };
-  negative__1 = R.present([result1__4, loc[40]] as const);
+  result1__4 = { seuilChiffreAffaires: result__4.seuilChiffreAffaires, pourcentageJusquAuSeuil: result__4.pourcentageJusquAuSeuil, pourcentageAuDelaDuSeuil: result__4.pourcentageAuDelaDuSeuil, pourcentage: result__4.pourcentage, plafond: result__4.plafond, plafonnee: result__4.plafonnee, valeurAjouteeRetenue: result__4.valeurAjouteeRetenue };
+  negative__1 = R.present([result1__4, loc[48]] as const);
   if (negative__1.tag === "Absent") {
-    R.error("NoValue", loc[26]);
+    R.error("NoValue", loc[34]);
   }
   else if (negative__1.tag === "Present") {
     arg = negative__1.value;
     negative = arg[0];
   }
   result__5 = plafondValeurAjoutee({ dateAppreciationIn: R.date(2019, 1, 1), chiffreAffairesIn: BigInt(100000000), valeurAjouteeIn: BigInt(90000000) });
-  result1__5 = { pourcentage: result__5.pourcentage, plafond: result__5.plafond, plafonnee: result__5.plafonnee, valeurAjouteeRetenue: result__5.valeurAjouteeRetenue };
-  en2019__1 = R.present([result1__5, loc[43]] as const);
+  result1__5 = { seuilChiffreAffaires: result__5.seuilChiffreAffaires, pourcentageJusquAuSeuil: result__5.pourcentageJusquAuSeuil, pourcentageAuDelaDuSeuil: result__5.pourcentageAuDelaDuSeuil, pourcentage: result__5.pourcentage, plafond: result__5.plafond, plafonnee: result__5.plafonnee, valeurAjouteeRetenue: result__5.valeurAjouteeRetenue };
+  en2019__1 = R.present([result1__5, loc[51]] as const);
   if (en2019__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[35]);
   }
   else if (en2019__1.tag === "Present") {
     arg = en2019__1.value;
     en2019 = arg[0];
   }
   result__6 = plafondValeurAjoutee({ dateAppreciationIn: R.date(2029, 1, 1), chiffreAffairesIn: BigInt(100000000), valeurAjouteeIn: BigInt(90000000) });
-  result1__6 = { pourcentage: result__6.pourcentage, plafond: result__6.plafond, plafonnee: result__6.plafonnee, valeurAjouteeRetenue: result__6.valeurAjouteeRetenue };
-  en2029__1 = R.present([result1__6, loc[45]] as const);
+  result1__6 = { seuilChiffreAffaires: result__6.seuilChiffreAffaires, pourcentageJusquAuSeuil: result__6.pourcentageJusquAuSeuil, pourcentageAuDelaDuSeuil: result__6.pourcentageAuDelaDuSeuil, pourcentage: result__6.pourcentage, plafond: result__6.plafond, plafonnee: result__6.plafonnee, valeurAjouteeRetenue: result__6.valeurAjouteeRetenue };
+  en2029__1 = R.present([result1__6, loc[53]] as const);
   if (en2029__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[36]);
   }
   else if (en2029__1.tag === "Present") {
     arg = en2029__1.value;
@@ -485,49 +606,80 @@ export function testPlafond(testPlafondIn: TestPlafondIn): TestPlafond {
   }
   if ((!(!sousLePlafond.plafonnee))) {
     sousLePlafond;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[38]);
   }
   if ((!(sousLePlafond.plafond === BigInt(80000000)))) {
     sousLePlafond;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[39]);
   }
   if ((!(sousLePlafond.valeurAjouteeRetenue === BigInt(70000000)))) {
     sousLePlafond;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[40]);
   }
   if ((!auSeuil.plafonnee)) {
     auSeuil;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[42]);
   }
   if ((!(auSeuil.valeurAjouteeRetenue === BigInt(608000000)))) {
     auSeuil;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[43]);
   }
   if ((!(auDessus.valeurAjouteeRetenue === BigInt(646000001)))) {
     auDessus;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[45]);
   }
   if ((!(grande.valeurAjouteeRetenue === BigInt(8500000000)))) {
     grande;
-    R.error("AssertionFailed", loc[39]);
+    R.error("AssertionFailed", loc[47]);
   }
   if ((!(!negative.plafonnee))) {
     negative;
-    R.error("AssertionFailed", loc[41]);
+    R.error("AssertionFailed", loc[49]);
   }
   if ((!(negative.valeurAjouteeRetenue === (BigInt(0) - BigInt(5000000))))) {
     negative;
-    R.error("AssertionFailed", loc[42]);
+    R.error("AssertionFailed", loc[50]);
   }
   if ((!(en2019.valeurAjouteeRetenue === BigInt(80000000)))) {
     en2019;
-    R.error("AssertionFailed", loc[44]);
+    R.error("AssertionFailed", loc[52]);
   }
   if ((!(en2029.valeurAjouteeRetenue === BigInt(80000000)))) {
     en2029;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[54]);
   }
   return { sousLePlafond: sousLePlafond, auSeuil: auSeuil, auDessus: auDessus, grande: grande, negative: negative, en2019: en2019, en2029: en2029 };
+}
+
+export function testParametres(testParametresIn: TestParametresIn): TestParametres {
+  let r!: PlafondValeurAjoutee;
+  let result!: PlafondValeurAjoutee;
+  let result1!: PlafondValeurAjoutee;
+  let r__1!: R.Option<readonly [PlafondValeurAjoutee, R.SourcePosition]>;
+  let arg!: readonly [PlafondValeurAjoutee, R.SourcePosition];
+  result = plafondValeurAjoutee({ dateAppreciationIn: R.date(2022, 1, 1), chiffreAffairesIn: BigInt(0), valeurAjouteeIn: BigInt(0) });
+  result1 = { seuilChiffreAffaires: result.seuilChiffreAffaires, pourcentageJusquAuSeuil: result.pourcentageJusquAuSeuil, pourcentageAuDelaDuSeuil: result.pourcentageAuDelaDuSeuil, pourcentage: result.pourcentage, plafond: result.plafond, plafonnee: result.plafonnee, valeurAjouteeRetenue: result.valeurAjouteeRetenue };
+  r__1 = R.present([result1, loc[56]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[55]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(r.seuilChiffreAffaires === BigInt(760000000)))) {
+    r;
+    R.error("AssertionFailed", loc[57]);
+  }
+  if ((!(R.compareRat(r.pourcentageJusquAuSeuil, R.Decimal.of("4/5")) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[58]);
+  }
+  if ((!(R.compareRat(r.pourcentageAuDelaDuSeuil, R.Decimal.of("17/20")) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[59]);
+  }
+  return { r: r };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -536,9 +688,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[19], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[27], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[19], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[27], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -547,120 +699,239 @@ export const __tests: Record<string, () => unknown> = {
     let testPlafond1!: TestPlafond;
     let testPlafondTest!: TestPlafond;
     testPlafond1 = testPlafond({  });
+    if ((!(testPlafond1.sousLePlafond.seuilChiffreAffaires === BigInt(760000000)))) {
+      testPlafond1;
+      R.error("AssertionFailed", loc[1], "Automatic test for seuil_chiffre_affaires: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPlafond1.sousLePlafond.pourcentageJusquAuSeuil, R.Decimal.of("4/5")) === 0))) {
+      testPlafond1;
+      R.error("AssertionFailed", loc[2], "Automatic test for pourcentage_jusqu_au_seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPlafond1.sousLePlafond.pourcentageAuDelaDuSeuil, R.Decimal.of("17/20")) === 0))) {
+      testPlafond1;
+      R.error("AssertionFailed", loc[3], "Automatic test for pourcentage_au_delà_du_seuil: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareRat(testPlafond1.sousLePlafond.pourcentage, R.Decimal.of("4/5")) === 0))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[1], "Automatic test for pourcentage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for pourcentage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafond1.sousLePlafond.plafond === BigInt(80000000)))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[2], "Automatic test for plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafond1.sousLePlafond.plafonnee === false))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[3], "Automatic test for plafonnée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for plafonnée: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafond1.sousLePlafond.valeurAjouteeRetenue === BigInt(70000000)))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[4], "Automatic test for valeur_ajoutée_retenue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for valeur_ajoutée_retenue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafond1.auSeuil.seuilChiffreAffaires === BigInt(760000000)))) {
+      testPlafond1;
+      R.error("AssertionFailed", loc[1], "Automatic test for seuil_chiffre_affaires: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPlafond1.auSeuil.pourcentageJusquAuSeuil, R.Decimal.of("4/5")) === 0))) {
+      testPlafond1;
+      R.error("AssertionFailed", loc[2], "Automatic test for pourcentage_jusqu_au_seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPlafond1.auSeuil.pourcentageAuDelaDuSeuil, R.Decimal.of("17/20")) === 0))) {
+      testPlafond1;
+      R.error("AssertionFailed", loc[3], "Automatic test for pourcentage_au_delà_du_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPlafond1.auSeuil.pourcentage, R.Decimal.of("4/5")) === 0))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[1], "Automatic test for pourcentage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for pourcentage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafond1.auSeuil.plafond === BigInt(608000000)))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[2], "Automatic test for plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafond1.auSeuil.plafonnee === true))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[3], "Automatic test for plafonnée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for plafonnée: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafond1.auSeuil.valeurAjouteeRetenue === BigInt(608000000)))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[4], "Automatic test for valeur_ajoutée_retenue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for valeur_ajoutée_retenue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafond1.auDessus.seuilChiffreAffaires === BigInt(760000000)))) {
+      testPlafond1;
+      R.error("AssertionFailed", loc[1], "Automatic test for seuil_chiffre_affaires: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPlafond1.auDessus.pourcentageJusquAuSeuil, R.Decimal.of("4/5")) === 0))) {
+      testPlafond1;
+      R.error("AssertionFailed", loc[2], "Automatic test for pourcentage_jusqu_au_seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPlafond1.auDessus.pourcentageAuDelaDuSeuil, R.Decimal.of("17/20")) === 0))) {
+      testPlafond1;
+      R.error("AssertionFailed", loc[3], "Automatic test for pourcentage_au_delà_du_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPlafond1.auDessus.pourcentage, R.Decimal.of("17/20")) === 0))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[1], "Automatic test for pourcentage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for pourcentage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafond1.auDessus.plafond === BigInt(646000001)))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[2], "Automatic test for plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafond1.auDessus.plafonnee === true))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[3], "Automatic test for plafonnée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for plafonnée: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafond1.auDessus.valeurAjouteeRetenue === BigInt(646000001)))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[4], "Automatic test for valeur_ajoutée_retenue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for valeur_ajoutée_retenue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafond1.grande.seuilChiffreAffaires === BigInt(760000000)))) {
+      testPlafond1;
+      R.error("AssertionFailed", loc[1], "Automatic test for seuil_chiffre_affaires: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPlafond1.grande.pourcentageJusquAuSeuil, R.Decimal.of("4/5")) === 0))) {
+      testPlafond1;
+      R.error("AssertionFailed", loc[2], "Automatic test for pourcentage_jusqu_au_seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPlafond1.grande.pourcentageAuDelaDuSeuil, R.Decimal.of("17/20")) === 0))) {
+      testPlafond1;
+      R.error("AssertionFailed", loc[3], "Automatic test for pourcentage_au_delà_du_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPlafond1.grande.pourcentage, R.Decimal.of("17/20")) === 0))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[1], "Automatic test for pourcentage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for pourcentage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafond1.grande.plafond === BigInt(8500000000)))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[2], "Automatic test for plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafond1.grande.plafonnee === true))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[3], "Automatic test for plafonnée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for plafonnée: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafond1.grande.valeurAjouteeRetenue === BigInt(8500000000)))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[4], "Automatic test for valeur_ajoutée_retenue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for valeur_ajoutée_retenue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafond1.negative.seuilChiffreAffaires === BigInt(760000000)))) {
+      testPlafond1;
+      R.error("AssertionFailed", loc[1], "Automatic test for seuil_chiffre_affaires: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPlafond1.negative.pourcentageJusquAuSeuil, R.Decimal.of("4/5")) === 0))) {
+      testPlafond1;
+      R.error("AssertionFailed", loc[2], "Automatic test for pourcentage_jusqu_au_seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPlafond1.negative.pourcentageAuDelaDuSeuil, R.Decimal.of("17/20")) === 0))) {
+      testPlafond1;
+      R.error("AssertionFailed", loc[3], "Automatic test for pourcentage_au_delà_du_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPlafond1.negative.pourcentage, R.Decimal.of("4/5")) === 0))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[1], "Automatic test for pourcentage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for pourcentage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafond1.negative.plafond === BigInt(80000000)))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[2], "Automatic test for plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafond1.negative.plafonnee === false))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[3], "Automatic test for plafonnée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for plafonnée: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafond1.negative.valeurAjouteeRetenue === BigInt(-5000000)))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[4], "Automatic test for valeur_ajoutée_retenue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for valeur_ajoutée_retenue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafond1.en2019.seuilChiffreAffaires === BigInt(760000000)))) {
+      testPlafond1;
+      R.error("AssertionFailed", loc[1], "Automatic test for seuil_chiffre_affaires: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPlafond1.en2019.pourcentageJusquAuSeuil, R.Decimal.of("4/5")) === 0))) {
+      testPlafond1;
+      R.error("AssertionFailed", loc[2], "Automatic test for pourcentage_jusqu_au_seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPlafond1.en2019.pourcentageAuDelaDuSeuil, R.Decimal.of("17/20")) === 0))) {
+      testPlafond1;
+      R.error("AssertionFailed", loc[3], "Automatic test for pourcentage_au_delà_du_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPlafond1.en2019.pourcentage, R.Decimal.of("4/5")) === 0))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[1], "Automatic test for pourcentage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for pourcentage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafond1.en2019.plafond === BigInt(80000000)))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[2], "Automatic test for plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafond1.en2019.plafonnee === true))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[3], "Automatic test for plafonnée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for plafonnée: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafond1.en2019.valeurAjouteeRetenue === BigInt(80000000)))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[4], "Automatic test for valeur_ajoutée_retenue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for valeur_ajoutée_retenue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafond1.en2029.seuilChiffreAffaires === BigInt(760000000)))) {
+      testPlafond1;
+      R.error("AssertionFailed", loc[1], "Automatic test for seuil_chiffre_affaires: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPlafond1.en2029.pourcentageJusquAuSeuil, R.Decimal.of("4/5")) === 0))) {
+      testPlafond1;
+      R.error("AssertionFailed", loc[2], "Automatic test for pourcentage_jusqu_au_seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPlafond1.en2029.pourcentageAuDelaDuSeuil, R.Decimal.of("17/20")) === 0))) {
+      testPlafond1;
+      R.error("AssertionFailed", loc[3], "Automatic test for pourcentage_au_delà_du_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPlafond1.en2029.pourcentage, R.Decimal.of("4/5")) === 0))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[1], "Automatic test for pourcentage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for pourcentage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafond1.en2029.plafond === BigInt(80000000)))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[2], "Automatic test for plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafond1.en2029.plafonnee === true))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[3], "Automatic test for plafonnée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for plafonnée: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPlafond1.en2029.valeurAjouteeRetenue === BigInt(80000000)))) {
       testPlafond1;
-      R.error("AssertionFailed", loc[4], "Automatic test for valeur_ajoutée_retenue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for valeur_ajoutée_retenue: inconsistency between interpreter and runtime detected");
     }
     testPlafondTest = testPlafond1;
     return testPlafondTest;
+  },
+  "TestParamètres": () => {
+    let testParametres1!: TestParametres;
+    let testParametresTest!: TestParametres;
+    testParametres1 = testParametres({  });
+    if ((!(testParametres1.r.seuilChiffreAffaires === BigInt(760000000)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[1], "Automatic test for seuil_chiffre_affaires: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testParametres1.r.pourcentageJusquAuSeuil, R.Decimal.of("4/5")) === 0))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[2], "Automatic test for pourcentage_jusqu_au_seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testParametres1.r.pourcentageAuDelaDuSeuil, R.Decimal.of("17/20")) === 0))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[3], "Automatic test for pourcentage_au_delà_du_seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testParametres1.r.pourcentage, R.Decimal.of("4/5")) === 0))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[4], "Automatic test for pourcentage: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametres1.r.plafond === BigInt(0)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[5], "Automatic test for plafond: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametres1.r.plafonnee === false))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[6], "Automatic test for plafonnée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametres1.r.valeurAjouteeRetenue === BigInt(0)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[7], "Automatic test for valeur_ajoutée_retenue: inconsistency between interpreter and runtime detected");
+    }
+    testParametresTest = testParametres1;
+    return testParametresTest;
   },
 }
 

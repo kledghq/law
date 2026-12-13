@@ -46,6 +46,12 @@ déclaration champ d'application PlafondValeurAjoutée:
   # Valeur ajoutée des 4, 5 ou 6 du I, avant plafond.
   entrée valeur_ajoutée contenu argent
   interne texte contenu Texte
+  # Paramètres du 7 du I, donnés en résultat pour que l'API les expose : le
+  # chiffre d'affaires au-delà duquel le plafond passe du premier pourcentage
+  # au second.
+  résultat seuil_chiffre_affaires contenu argent
+  résultat pourcentage_jusqu_au_seuil contenu décimal
+  résultat pourcentage_au_delà_du_seuil contenu décimal
   résultat pourcentage contenu décimal
   résultat plafond contenu argent
   résultat plafonnée contenu booléen
@@ -2128,9 +2134,18 @@ champ d'application PlafondValeurAjoutée:
 
   # I, 7 : 80 % jusqu'à 7,6 millions d'euros de chiffre d'affaires, 85 %
   # au-delà (toutes rédactions).
-  définition pourcentage sous condition non (texte sous forme AucunTexte)
-  conséquence égal à
-    si chiffre_affaires > 7 600 000 € alors 85 % sinon 80 %
+  définition seuil_chiffre_affaires
+  sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 7 600 000 €
+  définition pourcentage_jusqu_au_seuil
+  sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 80 %
+  définition pourcentage_au_delà_du_seuil
+  sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 85 %
+  définition pourcentage égal à
+    si chiffre_affaires > seuil_chiffre_affaires
+    alors pourcentage_au_delà_du_seuil sinon pourcentage_jusqu_au_seuil
   définition plafond égal à
     si chiffre_affaires <= 0 € alors 0 € sinon chiffre_affaires * pourcentage
   définition plafonnée égal à valeur_ajoutée > plafond
@@ -2212,4 +2227,20 @@ champ d'application TestPlafond:
     -- valeur_ajoutée: 900 000 €
   }
   assertion en_2029.valeur_ajoutée_retenue = 800 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r contenu PlafondValeurAjoutée
+
+champ d'application TestParamètres:
+  définition r égal à résultat de PlafondValeurAjoutée avec {
+    -- date_appréciation: |2022-01-01|
+    -- chiffre_affaires: 0 €
+    -- valeur_ajoutée: 0 €
+  }
+  assertion r.seuil_chiffre_affaires = 7 600 000 €
+  assertion r.pourcentage_jusqu_au_seuil = 80 %
+  assertion r.pourcentage_au_delà_du_seuil = 85 %
 ```
