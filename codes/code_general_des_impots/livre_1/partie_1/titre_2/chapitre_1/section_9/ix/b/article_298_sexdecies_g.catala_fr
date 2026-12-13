@@ -1,0 +1,549 @@
+> Module Cgi_298_sexdecies_g
+
+## Code général des impôts, article 298 sexdecies G
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section IX : Régimes spéciaux ; IX : Services fournis par voie électronique ; B : Régime particulier applicable aux ventes à distance intracommunautaires de biens, aux livraisons de biens effectuées dans un Etat membre par des interfaces électroniques facilitant ces livraisons et aux services fournis par des assujettis établis sur le territoire de l'Union européenne, mais non dans l'Etat membre de consommation_
+
+**Guichet unique de l'Union (OSS) d'un assujetti établi en France.** Deux
+champs :
+
+- RégimeParticulier : si l'assujetti peut se prévaloir du régime particulier
+  de déclaration et de paiement pour une opération (I), et la période de sa
+  déclaration, le trimestre civil qui la contient (IV de la version de 2015,
+  qui renvoie au 5 de l'article 298 sexdecies F ; V à compter du 1er juillet
+  2021). Jusqu'au 30 juin 2021, seulement les prestations de services de
+  l'article 259 D (télécommunications, radiodiffusion et télévision,
+  services électroniques) ; à compter du 1er juillet 2021, toutes les
+  prestations de services à des non-assujettis dont le lieu d'imposition est
+  dans un autre État membre, les ventes à distance intracommunautaires de
+  biens et les livraisons facilitées par une interface électronique dont le
+  départ et l'arrivée sont dans le même État membre ;
+- ModificationDéclaration (VI, à compter du 1er juillet 2021) : la dernière
+  date à laquelle une déclaration ultérieure peut modifier une déclaration
+  déposée, trois ans après la date à laquelle celle-ci devait être déposée.
+
+Lectures retenues. Le délai de dépôt de la déclaration n'est pas dans ce
+texte (article 369 septies de la directive 2006/112/CE, avant la fin du mois
+qui suit le trimestre) : il est une entrée. Le délai de trois ans court du
+lendemain de cette date et expire le même jour trois ans plus tard (le 28
+février pour un 29 février). La version de 2015 ne prévoit pas de
+modification : `modification_prévue` est faux. Restent hors du champ :
+l'assujetti établi hors de l'Union qui y a plusieurs établissements stables
+(I, troisième alinéa de 2015), l'identification (III), l'exclusion (IV),
+les mentions de la déclaration, la déduction et le registre.
+
+Versions tenues : du 1er janvier 2015 (aucune règle avant :
+TexteApplicable donne AucunTexte).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi298sexdeciesg_2015_01_01
+  -- Cgi298sexdeciesg_2021_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Opération:
+  # Prestation de services à une personne non assujettie.
+  -- PrestationDeServices
+  -- VenteÀDistanceIntracommunautaire
+  # Livraison facilitée par une interface électronique (b du 2° du V de
+  # l'article 256).
+  -- LivraisonFacilitéeParUneInterface
+
+déclaration champ d'application RégimeParticulier:
+  # Date de l'opération.
+  entrée date_appréciation contenu date
+  entrée opération contenu Opération
+  # Siège de l'activité économique ou établissement stable en France.
+  entrée établi_en_france contenu booléen
+  # Prestation de services : le destinataire est une personne non
+  # assujettie et le lieu d'imposition est dans un autre État membre que la
+  # France.
+  entrée destinataire_non_assujetti contenu booléen
+  entrée imposable_dans_un_autre_état_membre contenu booléen
+  # Siège ou établissement stable dans l'État membre de consommation.
+  entrée établi_dans_l_état_de_consommation contenu booléen
+  # Version de 2015 : prestation mentionnée à l'article 259 D.
+  entrée service_de_l_article_259_d contenu booléen
+  # Interface : départ et arrivée du transport dans le même État membre.
+  entrée départ_et_arrivée_dans_le_même_état contenu booléen
+  interne texte contenu Texte
+  interne trimestre contenu entier
+  résultat peut_se_prévaloir contenu booléen
+  résultat début_période contenu date
+  résultat fin_période contenu date
+
+déclaration champ d'application ModificationDéclaration:
+  # Date de la déclaration ultérieure qui apporte la modification.
+  entrée date_appréciation contenu date
+  # Date à laquelle la déclaration initiale devait être déposée.
+  entrée date_limite_initiale contenu date
+  interne texte contenu Texte
+  résultat modification_prévue contenu booléen
+  résultat date_limite_modification contenu date
+  résultat dans_le_délai contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à Cgi298sexdeciesg_2015_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2021-07-01|
+  conséquence égal à Cgi298sexdeciesg_2021_07_01
+
+  exception version_2
+  définition texte sous condition date_appréciation >= |2222-02-22|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2015-01-01 au 2021-07-01 | LEGIARTI000021642665
+
+I. – Tout assujetti qui a établi en France le siège de son activité économique
+ou qui y dispose d'un établissement stable, et qui fournit des prestations de
+services mentionnées à l'article 259 D à des personnes non assujetties
+établies dans un Etat membre autre que la France dans lequel sont consommés
+ces services, peut se prévaloir du régime particulier de déclaration et de
+paiement exposé au présent article lorsqu'il n'est pas établi dans l'Etat
+membre de consommation.
+
+Ce régime est applicable à tous les services ainsi fournis dans la Communauté
+européenne.
+
+Un assujetti qui n'a pas établi le siège de son activité économique dans la
+Communauté européenne, mais qui y dispose de plusieurs établissements stables
+dont l'un est situé en France, peut également se prévaloir du régime
+particulier visé au présent article lorsqu'il en informe l'administration.
+
+Est considéré comme un assujetti non établi dans l'Etat membre de
+consommation, un assujetti qui n'y a pas établi le siège de son activité
+économique et qui n'y dispose pas d'un établissement stable.
+
+II. – Un assujetti qui se prévaut du régime particulier n'est identifié, pour
+les opérations imposables dans le cadre dudit régime, qu'en France. A cette
+fin, il utilise le numéro individuel d'identification qui lui a déjà été
+attribué en application de l'article 286 ter.
+
+III. – L'assujetti non établi dans l'Etat membre de consommation est exclu du
+présent régime particulier dans les cas prévus au 4 de l'article 298 sexdecies
+F.
+
+IV. – L'assujetti non établi dans l'Etat membre de consommation qui se prévaut
+du présent régime particulier dépose par voie électronique une déclaration de
+taxe sur la valeur ajoutée dans les conditions prévues au 5 de l'article 298
+sexdecies F.
+
+Lorsque l'assujetti dispose d'un ou de plusieurs établissements stables situés
+ailleurs qu'en France à partir desquels les services sont fournis, la
+déclaration de taxe sur la valeur ajoutée doit également mentionner la valeur
+totale des services de télécommunication, de radiodiffusion et de télévision
+ou des services électroniques qui relèvent du présent régime particulier,
+ventilée par Etat membre de consommation, pour chaque Etat membre dans lequel
+il dispose d'un établissement, ainsi que le numéro d'identification individuel
+à la taxe sur la valeur ajoutée ou le numéro d'enregistrement fiscal de cet
+établissement. Les modalités de cette déclaration sont fixées par arrêté du
+ministre chargé du budget.
+
+V. – Le 2 et les 6 à 9 de l'article 298 sexdecies F s'appliquent à l'assujetti
+non établi qui se prévaut du régime particulier.
+
+Pour l'application du 9 de l'article 298 sexdecies F, on entend par Etat
+d'identification la France.
+
+### Version du 2021-07-01 au 2222-02-22 | LEGIARTI000041471209
+
+I.-Peut se prévaloir du régime particulier de déclaration et de paiement
+exposé au présent article, tout assujetti :
+
+1° Qui a établi en France le siège de son activité économique ou y dispose
+d'un établissement stable et qui fournit des prestations de services à des
+personnes non assujetties dont le lieu d'imposition est situé dans un autre
+Etat membre que la France et dans lequel il n'est pas établi ;
+
+2° Qui effectue des ventes à distance intracommunautaires de biens ;
+
+3° Qui facilite des livraisons de biens conformément au b du 2° du V de
+l'article 256 lorsque le lieu de départ et le lieu d'arrivée du transport des
+biens livrés se situent dans le même Etat membre.
+
+Ce régime est applicable à tous les biens et services ainsi fournis dans
+l'Union européenne.
+
+Est considéré comme un assujetti non établi dans l'Etat membre de consommation
+un assujetti qui a établi le siège de son activité économique dans l'Union ou
+y dispose d'un établissement stable mais qui n'a pas établi le siège de son
+activité économique sur le territoire de l'Etat membre de consommation et n'y
+dispose pas d'un établissement stable.
+
+Est considéré comme Etat membre de consommation :
+
+a) En cas de prestation de services, l'Etat membre dans lequel la prestation
+est réputée avoir lieu selon le chapitre 3 du titre V de la directive
+2006/112/ CE du Conseil du 28 novembre 2006 relative au système commun de taxe
+sur la valeur ajoutée ;
+
+b) En cas de vente à distance intracommunautaire de biens, l'Etat membre
+d'arrivée de l'expédition ou du transport des biens à destination de
+l'acquéreur ;
+
+c) En cas de livraison de biens effectuée par un assujetti qui facilite ces
+livraisons conformément au b du 2° du V de l'article 256 du présent code
+lorsque le lieu de départ et d'arrivée de l'expédition ou du transport des
+biens livrés se situe dans le même Etat membre, ce même Etat membre.
+
+II.-L'assujetti informe l'administration du moment où il commence son activité
+imposable, la cesse ou la modifie au point de ne plus pouvoir se prévaloir de
+ce régime particulier. Il communique cette information et notifie à
+l'administration toute modification par voie électronique dans des conditions
+fixées par arrêté du ministre chargé du budget.
+
+III.-Un assujetti qui se prévaut du présent régime particulier n'est
+identifié, pour les opérations imposables dans le cadre de ce régime, qu'en
+France. A cette fin, il utilise le numéro individuel d'identification qui lui
+a déjà été attribué en application de l'article 286 ter.
+
+IV.-L'administration exclut l'assujetti du présent régime particulier dans les
+cas suivants :
+
+1° S'il notifie qu'il ne réalise plus de livraisons de biens et de prestations
+de services couvertes par le présent régime particulier ;
+
+2° Ou si l'administration peut présumer, par d'autres moyens, que ses
+activités imposables ont pris fin ;
+
+3° Ou s'il ne remplit plus les conditions nécessaires pour être autorisé à se
+prévaloir du présent régime particulier ;
+
+4° Ou si, de manière systématique, il ne se conforme pas aux règles relatives
+au présent régime particulier ;
+
+Les modalités d'une telle exclusion sont fixées par décret.
+
+V.-L'assujetti qui se prévaut du présent régime particulier dépose, pour
+chaque trimestre civil, par voie électronique une déclaration de taxe sur la
+valeur ajoutée, que des livraisons de biens et des prestations de services
+couvertes par le présent régime particulier aient été effectuées ou non au
+titre de la période. La déclaration de taxe sur la valeur ajoutée comporte le
+numéro d'identification et, pour chaque Etat membre de consommation dans
+lequel la taxe est due, la valeur totale hors taxe sur la valeur ajoutée des
+livraisons de biens et des prestations de services couvertes par le présent
+régime particulier pour la période imposable ainsi que le montant total de la
+taxe correspondante ventilé par taux d'imposition. Les taux d'imposition
+applicables et le montant total de la taxe due sont également indiqués.
+
+Lorsque les biens sont expédiés ou transportés à partir d'un Etat membre autre
+que la France, ou lorsque l'assujetti fournissant des services couverts par le
+présent régime particulier dispose d'un ou de plusieurs établissements stables
+situés ailleurs qu'en France à partir desquels les services sont fournis, la
+déclaration de taxe sur la valeur ajoutée comporte également les éléments
+suivants, ventilés par Etat membre de consommation :
+
+1° La valeur totale, hors taxe, des opérations visées, les taux de taxe sur la
+valeur ajoutée applicables et le montant total de la taxe correspondante
+ventilé par taux d'imposition ;
+
+2° Le montant total de la taxe sur la valeur ajoutée due pour les opérations
+visées, pour chaque Etat membre dans lequel l'assujetti dispose d'un
+établissement stable ou à partir duquel les biens sont expédiés ou transportés
+;
+
+3° Le numéro individuel d'identification à la taxe sur la valeur ajoutée ou le
+numéro d'enregistrement fiscal attribué par chacun de ces Etats membres.
+
+Les modalités de cette déclaration sont fixées par arrêté du ministre chargé
+du budget.
+
+VI.-Lorsqu'il est nécessaire d'apporter des modifications à la déclaration de
+taxe sur la valeur ajoutée après la transmission de celle-ci, ces
+modifications sont incluses dans une déclaration ultérieure, dans un délai de
+trois ans à compter de la date à laquelle la déclaration initiale devait être
+déposée conformément au V. Cette déclaration de taxe sur la valeur ajoutée
+ultérieure précise l'Etat membre de consommation concerné, la période
+imposable et le montant de taxe sur la valeur ajoutée pour lequel des
+modifications sont nécessaires.
+
+VII.-La déclaration de taxe sur la valeur ajoutée est libellée en euros.
+
+VIII.-L'assujetti qui se prévaut du présent régime particulier acquitte la
+taxe sur la valeur ajoutée, en mentionnant la déclaration de taxe sur la
+valeur ajoutée concernée mentionnée au V, au plus tard à l'expiration du délai
+dans lequel la déclaration doit être déposée. Le paiement est effectué sur un
+compte bancaire libellé en euros.
+
+IX.-1. Un assujetti qui se prévaut, dans un autre Etat membre, du régime
+particulier prévu à la section 3 du chapitre 6 du titre XII de la directive
+2006/112/ CE du Conseil du 28 novembre 2006 précitée ne peut, en ce qui
+concerne ses activités imposables couvertes par ce régime particulier, déduire
+aucun montant de taxe sur la valeur ajoutée en France. La taxe afférente aux
+livraisons de biens et prestations de services couvertes par ce régime
+particulier est remboursée selon les modalités prévues au d du V de l'article
+271 du présent code.
+
+2. Nonobstant les dispositions du 1 du présent IX, si un assujetti qui se
+prévaut, dans un autre Etat membre, du régime particulier prévu à la section 3
+du chapitre 6 du titre XII de la directive 2006/112/ CE du Conseil du 28
+novembre 2006 précitée est tenu de se faire identifier en France pour des
+activités non couvertes par ce régime particulier, il opère la déduction de la
+taxe sur la valeur ajoutée afférente aux biens et services utilisés pour les
+besoins de ses opérations imposables couvertes par ce régime particulier
+conformément à l'article 271 du présent code.
+
+X.-L'assujetti qui se prévaut du présent régime particulier tient un registre
+des opérations relevant de ce régime particulier. Ce registre doit, sur
+demande, être mis par voie électronique à la disposition de l'administration
+et de l'Etat membre de consommation. Il est suffisamment détaillé pour
+permettre à l'administration de l'Etat membre de consommation de vérifier
+l'exactitude de la déclaration de taxe sur la valeur ajoutée mentionnée au V
+du présent code.
+
+Le registre est conservé pendant dix ans à partir du 31 décembre de l'année de
+l'opération.
+
+```catala
+champ d'application RégimeParticulier:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Le trimestre civil qui contient la date de l'opération.
+  définition trimestre égal à
+    soit numéro_mois égal à Date.accès_mois de date_appréciation dans
+    si numéro_mois <= 3 alors 0 sinon si numéro_mois <= 6 alors 1
+    sinon si numéro_mois <= 9 alors 2 sinon 3
+  définition début_période égal à
+    soit millésime égal à Date.accès_année de date_appréciation dans
+    soit premier_mois égal à trimestre * 3 + 1 dans
+    Date.depuis_année_mois_jour de millésime, premier_mois, 1
+  définition fin_période égal à
+    soit millésime égal à Date.accès_année de date_appréciation dans
+    soit dernier_mois égal à trimestre * 3 + 3 dans
+    Date.dernier_jour_du_mois de
+      (Date.depuis_année_mois_jour de millésime, dernier_mois, 1)
+
+  # I, versions de 2015 et de 2021.
+  définition peut_se_prévaloir égal à
+    si texte sous forme Cgi298sexdeciesg_2015_01_01 alors
+      établi_en_france
+      et opération sous forme PrestationDeServices
+      et service_de_l_article_259_d
+      et destinataire_non_assujetti
+      et imposable_dans_un_autre_état_membre
+      et non établi_dans_l_état_de_consommation
+    sinon si texte sous forme Cgi298sexdeciesg_2021_07_01 alors
+      selon opération sous forme
+      -- PrestationDeServices:
+        établi_en_france
+        et destinataire_non_assujetti
+        et imposable_dans_un_autre_état_membre
+        et non établi_dans_l_état_de_consommation
+      -- VenteÀDistanceIntracommunautaire: vrai
+      -- LivraisonFacilitéeParUneInterface: départ_et_arrivée_dans_le_même_état
+    sinon faux
+
+champ d'application ModificationDéclaration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # VI : « dans un délai de trois ans à compter de la date à laquelle la
+  # déclaration initiale devait être déposée ».
+  définition modification_prévue égal à
+    texte sous forme Cgi298sexdeciesg_2021_07_01
+  définition date_limite_modification égal à
+    Date.ajout_arrondi_inférieur de date_limite_initiale, 3 an
+  définition dans_le_délai égal à
+    modification_prévue et date_appréciation <= date_limite_modification
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestRégimeParticulier:
+  résultat avant contenu RégimeParticulier
+  résultat services_2015 contenu RégimeParticulier
+  résultat services_2015_hors_259d contenu RégimeParticulier
+  résultat vente_2021_06 contenu RégimeParticulier
+  résultat vente_2021_07 contenu RégimeParticulier
+  résultat services_2021 contenu RégimeParticulier
+  résultat établi_ailleurs contenu RégimeParticulier
+  résultat assujetti contenu RégimeParticulier
+  résultat interface contenu RégimeParticulier
+  résultat interface_autre contenu RégimeParticulier
+
+champ d'application TestRégimeParticulier:
+  définition avant égal à résultat de RégimeParticulier avec {
+    -- date_appréciation: |2014-12-31|
+    -- opération: PrestationDeServices
+    -- établi_en_france: vrai
+    -- destinataire_non_assujetti: vrai
+    -- imposable_dans_un_autre_état_membre: vrai
+    -- établi_dans_l_état_de_consommation: faux
+    -- service_de_l_article_259_d: vrai
+    -- départ_et_arrivée_dans_le_même_état: faux
+  }
+  définition services_2015 égal à résultat de RégimeParticulier avec {
+    -- date_appréciation: |2015-01-01|
+    -- opération: PrestationDeServices
+    -- établi_en_france: vrai
+    -- destinataire_non_assujetti: vrai
+    -- imposable_dans_un_autre_état_membre: vrai
+    -- établi_dans_l_état_de_consommation: faux
+    -- service_de_l_article_259_d: vrai
+    -- départ_et_arrivée_dans_le_même_état: faux
+  }
+  définition services_2015_hors_259d égal à résultat de RégimeParticulier avec {
+    -- date_appréciation: |2018-05-15|
+    -- opération: PrestationDeServices
+    -- établi_en_france: vrai
+    -- destinataire_non_assujetti: vrai
+    -- imposable_dans_un_autre_état_membre: vrai
+    -- établi_dans_l_état_de_consommation: faux
+    -- service_de_l_article_259_d: faux
+    -- départ_et_arrivée_dans_le_même_état: faux
+  }
+  définition vente_2021_06 égal à résultat de RégimeParticulier avec {
+    -- date_appréciation: |2021-06-30|
+    -- opération: VenteÀDistanceIntracommunautaire
+    -- établi_en_france: vrai
+    -- destinataire_non_assujetti: vrai
+    -- imposable_dans_un_autre_état_membre: vrai
+    -- établi_dans_l_état_de_consommation: faux
+    -- service_de_l_article_259_d: faux
+    -- départ_et_arrivée_dans_le_même_état: faux
+  }
+  définition vente_2021_07 égal à résultat de RégimeParticulier avec {
+    -- date_appréciation: |2021-07-01|
+    -- opération: VenteÀDistanceIntracommunautaire
+    -- établi_en_france: vrai
+    -- destinataire_non_assujetti: vrai
+    -- imposable_dans_un_autre_état_membre: vrai
+    -- établi_dans_l_état_de_consommation: faux
+    -- service_de_l_article_259_d: faux
+    -- départ_et_arrivée_dans_le_même_état: faux
+  }
+  définition services_2021 égal à résultat de RégimeParticulier avec {
+    -- date_appréciation: |2027-11-30|
+    -- opération: PrestationDeServices
+    -- établi_en_france: vrai
+    -- destinataire_non_assujetti: vrai
+    -- imposable_dans_un_autre_état_membre: vrai
+    -- établi_dans_l_état_de_consommation: faux
+    -- service_de_l_article_259_d: faux
+    -- départ_et_arrivée_dans_le_même_état: faux
+  }
+  définition établi_ailleurs égal à résultat de RégimeParticulier avec {
+    -- date_appréciation: |2026-12-31|
+    -- opération: PrestationDeServices
+    -- établi_en_france: vrai
+    -- destinataire_non_assujetti: vrai
+    -- imposable_dans_un_autre_état_membre: vrai
+    -- établi_dans_l_état_de_consommation: vrai
+    -- service_de_l_article_259_d: faux
+    -- départ_et_arrivée_dans_le_même_état: faux
+  }
+  définition assujetti égal à résultat de RégimeParticulier avec {
+    -- date_appréciation: |2026-12-31|
+    -- opération: PrestationDeServices
+    -- établi_en_france: vrai
+    -- destinataire_non_assujetti: faux
+    -- imposable_dans_un_autre_état_membre: vrai
+    -- établi_dans_l_état_de_consommation: faux
+    -- service_de_l_article_259_d: faux
+    -- départ_et_arrivée_dans_le_même_état: faux
+  }
+  définition interface égal à résultat de RégimeParticulier avec {
+    -- date_appréciation: |2024-02-29|
+    -- opération: LivraisonFacilitéeParUneInterface
+    -- établi_en_france: vrai
+    -- destinataire_non_assujetti: vrai
+    -- imposable_dans_un_autre_état_membre: vrai
+    -- établi_dans_l_état_de_consommation: faux
+    -- service_de_l_article_259_d: faux
+    -- départ_et_arrivée_dans_le_même_état: vrai
+  }
+  définition interface_autre égal à résultat de RégimeParticulier avec {
+    -- date_appréciation: |2024-02-29|
+    -- opération: LivraisonFacilitéeParUneInterface
+    -- établi_en_france: vrai
+    -- destinataire_non_assujetti: vrai
+    -- imposable_dans_un_autre_état_membre: vrai
+    -- établi_dans_l_état_de_consommation: faux
+    -- service_de_l_article_259_d: faux
+    -- départ_et_arrivée_dans_le_même_état: faux
+  }
+  assertion non avant.peut_se_prévaloir
+  assertion services_2015.peut_se_prévaloir
+  assertion services_2015.début_période = |2015-01-01|
+  assertion services_2015.fin_période = |2015-03-31|
+  assertion non services_2015_hors_259d.peut_se_prévaloir
+  assertion services_2015_hors_259d.début_période = |2018-04-01|
+  assertion services_2015_hors_259d.fin_période = |2018-06-30|
+  assertion non vente_2021_06.peut_se_prévaloir
+  assertion vente_2021_07.peut_se_prévaloir
+  assertion vente_2021_07.début_période = |2021-07-01|
+  assertion vente_2021_07.fin_période = |2021-09-30|
+  assertion services_2021.peut_se_prévaloir
+  assertion services_2021.début_période = |2027-10-01|
+  assertion services_2021.fin_période = |2027-12-31|
+  assertion non établi_ailleurs.peut_se_prévaloir
+  assertion non assujetti.peut_se_prévaloir
+  assertion interface.peut_se_prévaloir
+  assertion interface.fin_période = |2024-03-31|
+  assertion non interface_autre.peut_se_prévaloir
+
+#[test]
+déclaration champ d'application TestModificationDéclaration:
+  résultat dernier_jour contenu ModificationDéclaration
+  résultat trop_tard contenu ModificationDéclaration
+  résultat bissextile contenu ModificationDéclaration
+  résultat version_2015 contenu ModificationDéclaration
+
+champ d'application TestModificationDéclaration:
+  définition dernier_jour égal à résultat de ModificationDéclaration avec {
+    -- date_appréciation: |2027-04-30|
+    -- date_limite_initiale: |2024-04-30|
+  }
+  définition trop_tard égal à résultat de ModificationDéclaration avec {
+    -- date_appréciation: |2027-05-01|
+    -- date_limite_initiale: |2024-04-30|
+  }
+  définition bissextile égal à résultat de ModificationDéclaration avec {
+    -- date_appréciation: |2027-02-28|
+    -- date_limite_initiale: |2024-02-29|
+  }
+  définition version_2015 égal à résultat de ModificationDéclaration avec {
+    -- date_appréciation: |2021-06-30|
+    -- date_limite_initiale: |2021-04-30|
+  }
+  assertion dernier_jour.modification_prévue
+  assertion dernier_jour.date_limite_modification = |2027-04-30|
+  assertion dernier_jour.dans_le_délai
+  assertion non trop_tard.dans_le_délai
+  assertion bissextile.date_limite_modification = |2027-02-28|
+  assertion bissextile.dans_le_délai
+  assertion non version_2015.modification_prévue
+  assertion non version_2015.dans_le_délai
+```

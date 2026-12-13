@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../README.md) › [Première Partie : Impôts d'État](../../README.md) › [Titre II : Taxes sur le chiffre d'affaires et taxes assimilées](../README.md)
 
-159 articles, 19 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+159 articles, 20 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -17,5 +17,5 @@
 - [Section VII : Obligations des redevables](section_7/README.md): 22 articles, 1 in Catala
 - [Section VIII : Importations](section_8/README.md): 7 articles
 - [Section VIII bis : Franchise en base](section_8_bis/README.md): 9 articles, 2 in Catala
-- [Section IX : Régimes spéciaux](section_9/README.md): 37 articles, 4 in Catala
+- [Section IX : Régimes spéciaux](section_9/README.md): 37 articles, 5 in Catala
 - [Section X : Modalités d'application](section_10/README.md): 2 articles
