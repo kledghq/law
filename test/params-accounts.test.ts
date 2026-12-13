@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fixedAssetCorrectionAccounts, form2052SalesLine, formBoxes, liasseLinesOfAccount, liasseTableLines, listedAccountFor } from '../src/index.js'
+import { fixedAssetCorrectionAccounts, form2033GListingThreshold, form2059GListingThreshold, form2052SalesLine, formBoxes, liasseLinesOfAccount, liasseTableLines, listedAccountFor } from '../src/index.js'
 
 describe('boxes of the statements (2050-SD to 2053-SD, 2033-A-SD, 2033-B-SD)', () => {
   it('gives the box of the result of the year', () => {
@@ -205,5 +205,15 @@ describe('lines, boxes and accounts of 2033-D-SD, 2056-SD and 2057-SD', () => {
     expect(of('2058-C', '80161', 'debit')).toEqual([['CreditBailMobilier', 'YQ']])
     expect(of('2058-C', '641', 'debit')).toEqual([])
     expect(linesOf('2058-C').find((l) => l.line === 'Retrocessions')).toMatchObject({ boxes: ['YV'], accounts: [] })
+  })
+})
+
+describe('2033-G-SD and 2059-G-SD listing threshold', () => {
+  it('is 10 % in 2025 and 2026, not before', () => {
+    for (const millesime of [2025, 2026]) {
+      expect(form2033GListingThreshold({ millesime })).toMatchObject({ available: true, thresholdPercent: 10 })
+      expect(form2059GListingThreshold({ millesime })).toMatchObject({ available: true, thresholdPercent: 10 })
+    }
+    expect(form2033GListingThreshold({ millesime: 2024 }).available).toBe(false)
   })
 })

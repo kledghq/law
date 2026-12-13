@@ -18,6 +18,8 @@ millésime imprimé) : cases, seuil de 10 % et règles sont les mêmes.
 déclaration champ d'application FilialesEtParticipations:
   # Pourcentage du capital détenu directement dans chaque société (10 % = 10 %).
   entrée détentions contenu liste de décimal
+  # « au moins 10 % du capital » : le seuil, inclus.
+  résultat seuil_détention contenu décimal
   résultat à_déclarer contenu liste de booléen
   résultat ligne_905 contenu entier
 ```
@@ -25,10 +27,11 @@ déclaration champ d'application FilialesEtParticipations:
 ```catala
 champ d'application FilialesEtParticipations:
   # « dont la société détient directement au moins 10 % du capital »
-  définition à_déclarer égal à transforme chaque d parmi détentions en d >= 10 %
+  définition seuil_détention égal à 10 %
+  définition à_déclarer égal à transforme chaque d parmi détentions en d >= seuil_détention
   définition ligne_905 égal à
     combine tout d parmi détentions dans n initialement 0
-    avec (si d >= 10 % alors n + 1 sinon n)
+    avec (si d >= seuil_détention alors n + 1 sinon n)
 ```
 
 ### Formulaire
@@ -157,5 +160,6 @@ champ d'application TestFiliales:
     -- détentions: [100 %; 10 %; 9,99 %]
   }
   assertion r.à_déclarer = [vrai; vrai; faux]
+  assertion r.seuil_détention = 10 %
   assertion r.ligne_905 = 2
 ```

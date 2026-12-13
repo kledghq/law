@@ -590,6 +590,16 @@ export function form2059FListingThreshold(input: { millesime: number }): ForMill
   })
 }
 
+/** Share of the capital held directly from which a company is listed on the 2033-G-SD (10 %, included). */
+export function form2033GListingThreshold(input: { millesime: number }): ForMillesime<{ thresholdPercent: number }> {
+  return held(input.millesime, SOURCES_2033, () => ({ thresholdPercent: percentOf(pick(input.millesime, G33_25, G33).filialesEtParticipations({ detentionsIn: [] }).seuilDetention) }))
+}
+
+/** Share of the capital held directly from which a company is listed on the 2059-G-SD (10 %, included). */
+export function form2059GListingThreshold(input: { millesime: number }): ForMillesime<{ thresholdPercent: number }> {
+  return held(input.millesime, SOURCES_2050, () => ({ thresholdPercent: percentOf(pick(input.millesime, G59_25, G59).filialesEtParticipations({ detentionsIn: [] }).seuilDetention) }))
+}
+
 export interface Subsidiaries {
   /** For each holding: 10 % of the capital at least, held directly, the company is listed. */
   listed: boolean[]
