@@ -1209,6 +1209,34 @@ export function nonProfessionalAssetsTax(input: NonProfessionalAssetsTaxInput): 
   })
 }
 
+export interface NonProfessionalAssetsTaxRules {
+  /** First closing of an exercice the tax is due for (loi n° 2026-103, art. 7, II: 31 December 2026). */
+  firstClosing: string
+  /** Market value of the non-professional assets from which the company is concerned (I, A, 1°: 5 000 000 €). */
+  assetsFromCents: number
+  /** Share of the rights held by a natural person from which the company is concerned (I, A, 2°: 50). */
+  holdingFromPercent: number
+  /** Share of the operating and financial income the passive income must exceed (I, A, 3°: 50). */
+  passiveIncomeAbovePercent: number
+  /** Rate of the tax (IV: 20). */
+  ratePercent: number
+}
+
+/** Figures of the tax on the non-professional assets of holding companies (CGI art. 235 ter C) for an exercice closed on `asOf`, as nonProfessionalAssetsTax applies them. */
+export function nonProfessionalAssetsTaxRules(input: { asOf: string }): Dated<NonProfessionalAssetsTaxRules> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A235TerC.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A235_TER_C_SOURCES, () => {
+    const r = A235TerC.taxeActifsNonProfessionnels({ dateAppreciationIn: asOf, valeurVenaleDesActifsIn: 0n, partDetenueParUnePersonnePhysiqueIn: share(0, 'naturalPersonShare'), pouvoirDeDecisionEnFaitIn: false, revenusPassifsIn: 0n, produitsExploitationEtFinanciersIn: 0n, assietteIn: 0n })
+    return {
+      firstClosing: iso(Loi2026_7.exercicesConcernes({ dateAppreciationIn: asOf }).premiereCloture),
+      assetsFromCents: cents(r.seuilActifs),
+      holdingFromPercent: percentOf(r.seuilDetention),
+      passiveIncomeAbovePercent: percentOf(r.seuilRevenusPassifs),
+      ratePercent: percentOf(r.taux),
+    }
+  })
+}
+
 // Mécénat (CGI art. 238 bis)
 
 export interface PatronageReductionInput {

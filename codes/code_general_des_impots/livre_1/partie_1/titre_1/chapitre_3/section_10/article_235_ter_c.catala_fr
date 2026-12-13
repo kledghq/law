@@ -55,6 +55,11 @@ déclaration champ d'application TaxeActifsNonProfessionnels:
   interne exercices contenu Loi_2026_103_7.ExercicesConcernés
   # Exercice clos à compter du 31 décembre 2026 (loi n° 2026-103, art. 7, II).
   résultat exercice_concerné contenu booléen
+  # Seuils du I, A (valeur des actifs, part du capital, part des revenus
+  # passifs), donnés en résultat pour que l'API les expose.
+  résultat seuil_actifs contenu argent
+  résultat seuil_détention contenu décimal
+  résultat seuil_revenus_passifs contenu décimal
   résultat condition_actifs contenu booléen
   résultat condition_détention contenu booléen
   résultat condition_revenus_passifs contenu booléen
@@ -408,15 +413,18 @@ champ d'application TaxeActifsNonProfessionnels:
       { -- date_appréciation: date_appréciation }).texte
 
   # I, A, 1° : « égale ou supérieure à 5 millions d'euros ».
-  définition condition_actifs égal à valeur_vénale_des_actifs >= 5 000 000 €
+  définition seuil_actifs égal à 5 000 000 €
+  définition condition_actifs égal à valeur_vénale_des_actifs >= seuil_actifs
   # I, A, 2° : « égale ou supérieure à 50 % », ou pouvoir de décision en
   # fait.
   définition condition_détention égal à
-    part_détenue_par_une_personne_physique >= 50 %
+    part_détenue_par_une_personne_physique >= seuil_détention
     ou pouvoir_de_décision_en_fait
+  définition seuil_détention égal à 50 %
   # I, A, 3° : « plus de 50 % ».
   définition condition_revenus_passifs égal à
-    revenus_passifs > produits_exploitation_et_financiers * 50 %
+    revenus_passifs > produits_exploitation_et_financiers * seuil_revenus_passifs
+  définition seuil_revenus_passifs égal à 50 %
 
   # Loi n° 2026-103, art. 7, II : « La taxe est due au titre des exercices
   # clos à compter du 31 décembre 2026. »
@@ -559,6 +567,8 @@ champ d'application TestExerciceClosAvant:
     -- assiette: 800 000 €
   }
   assertion r.condition_actifs
+  assertion r.seuil_actifs = 5 000 000 € et r.seuil_détention = 50 %
+  assertion r.seuil_revenus_passifs = 50 % et r.taux = 20 %
   assertion non r.exercice_concerné
   assertion non r.taxe_due
   assertion r.taxe = 0 €

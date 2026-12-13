@@ -7,7 +7,7 @@
 
 import { describe, expect, it } from 'vitest'
 import type { Applicable, Dated } from '../src/api/common.js'
-import { patronageReductionRules, vehicleDepreciationCaps } from '../src/api/is-resultat.js'
+import { nonProfessionalAssetsTaxRules, patronageReductionRules, vehicleDepreciationCaps } from '../src/api/is-resultat.js'
 
 const TODAY = '2026-12-13'
 const E = 100 // one euro in cents
@@ -38,5 +38,10 @@ describe('corporate tax figures', () => {
     expect(on(vehicleDepreciationCaps({ asOf: TODAY, acquiredOn: '2020-06-01', wltp: true })).reducedAboveGrams).toBe(165)
     expect(on(vehicleDepreciationCaps({ asOf: TODAY, acquiredOn: '2026-03-01', wltp: true }))).toMatchObject({ lowEmissionCapCents: 30_000 * E, lowEmissionBelowGrams: 20, intermediateCapCents: 20_300 * E, intermediateBelowGrams: 50, generalCapCents: 18_300 * E, reducedCapCents: 9_900 * E, reducedAboveGrams: 160 })
     expect(on(vehicleDepreciationCaps({ asOf: TODAY, acquiredOn: '2026-03-01', wltp: false })).reducedAboveGrams).toBe(130)
+  })
+
+  it('nonProfessionalAssetsTaxRules: 5 M€, 50 %, more than 50 %, 20 %', () => {
+    expect(nonProfessionalAssetsTaxRules({ asOf: '2026-02-20' }).applicable).toBe(false)
+    for (const asOf of ['2026-02-21', TODAY]) expect(on(nonProfessionalAssetsTaxRules({ asOf }))).toMatchObject({ firstClosing: '2026-12-31', assetsFromCents: 5_000_000 * E, holdingFromPercent: 50, passiveIncomeAbovePercent: 50, ratePercent: 20 })
   })
 })
