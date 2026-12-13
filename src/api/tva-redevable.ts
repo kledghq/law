@@ -14,6 +14,7 @@ import * as Cgi258A from '../generated/Cgi_258_a.js'
 import * as Cgi259 from '../generated/Cgi_259.js'
 import * as Cgi259D from '../generated/Cgi_259_d.js'
 import * as Cgi298SexdeciesG from '../generated/Cgi_298_sexdecies_g.js'
+import * as Cgian441nonies from '../generated/Cgian4_41_nonies.js'
 import * as CibsL21130 from '../generated/Cibs_l211_30.js'
 import * as CibsL21131 from '../generated/Cibs_l211_31.js'
 import * as CibsL21192 from '../generated/Cibs_l211_92.js'
@@ -482,6 +483,29 @@ export function ossScheme(input: OssSchemeInput): Dated<OssScheme> {
     periodStart: iso(r.debutPeriode),
     periodEnd: iso(r.finPeriode),
   }
+}
+
+const CGIAN4_41_NONIES_IDS: Record<Exclude<Cgian441nonies.Texte['tag'], 'AucunTexte'>, string> = { Cgian441nonies2015_01_01: 'LEGIARTI000030063151', Cgian441nonies2021_07_01: 'LEGIARTI000043592533', Cgian441nonies2022_10_10: 'LEGIARTI000046386959' }
+
+/**
+ * Last day to file the return of a period of the one-stop shop (OSS,
+ * IOSS): within twenty days after the period (version of 2015), then from
+ * 2021-07-01 before the end of the month after it (CGI ann. IV art. 41
+ * nonies, restating Directive 2006/112/CE art. 369 septies). The VAT is paid
+ * by the same day (CGI art. 298 sexdecies G, VIII; Directive art. 369
+ * decies). `asOf` is the last day of the period (ossScheme().periodEnd).
+ */
+export function ossReturnDueDate(input: { asOf: string }): Dated<{ lastDay: string; paymentLastDay: string }> {
+  const asOf = day(input.asOf)
+  const { texte } = Cgian441nonies.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Cgian441nonies.delaiDeDepot({ dateAppreciationIn: asOf })
+  if (r.dernierJour.tag !== 'Present') return { applicable: false, asOf: input.asOf }
+  const g = Cgi298SexdeciesG.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const sources = [art('CGI, annexe IV, art. 41 nonies', CGIAN4_41_NONIES_IDS[texte.tag])]
+  if (g.tag !== 'AucunTexte') sources.push(art('CGI, art. 298 sexdecies G, VIII', CGI_298_SEXDECIES_G_IDS[g.tag]))
+  const lastDay = iso(r.dernierJour.value)
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources, lastDay, paymentLastDay: lastDay }
 }
 
 export interface OssCorrectionDeadline {
