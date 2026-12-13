@@ -59,6 +59,9 @@ déclaration champ d'application DateLimiteVersement:
   entrée date_appréciation contenu date
   # Dernier jour de l'année, du trimestre ou du mois des rémunérations.
   entrée fin_période contenu date
+  # Jours du paiement après la fin de la période (« dans les quinze premiers
+  # jours »), donné en résultat pour que l'API l'expose.
+  résultat jours_de_paiement contenu entier
   résultat date_limite contenu date
 
 déclaration énumération Événement:
@@ -75,6 +78,14 @@ déclaration champ d'application DéclarationAnnuelle:
   entrée événement contenu Événement
   interne quinze_janvier contenu date
   interne délai contenu date
+  # Délais du 3 et du 4, donnés en résultat pour que l'API les expose : jour
+  # et mois de la date limite de l'année suivante (15 janvier), délai après
+  # une cession ou une cessation (soixante jours), après un décès (six
+  # mois).
+  résultat jour_limite contenu entier
+  résultat mois_limite contenu entier
+  résultat jours_après_cession contenu entier
+  résultat mois_après_décès contenu entier
   résultat date_limite contenu date
 
 # Doctrine : BOI-TPS-TS-40, § 50 (remarque) et § 280.
@@ -221,21 +232,27 @@ champ d'application PériodicitéVersements:
 # 1, a à c : « dans les quinze premiers jours » de l'année, du trimestre ou
 # du mois suivant.
 champ d'application DateLimiteVersement:
-  définition date_limite égal à fin_période + 15 jour
+  définition jours_de_paiement égal à 15
+  définition date_limite égal à fin_période + jours_de_paiement * 1 jour
 
 champ d'application DéclarationAnnuelle:
   # 3 : au plus tard le 15 janvier de l'année qui suit celle au titre de
   # laquelle la taxe est due.
+  définition jour_limite égal à 15
+  définition mois_limite égal à 1
   définition quinze_janvier égal à
-    Date.depuis_année_mois_jour de (année_taxe + 1), 1, 15
+    Date.depuis_année_mois_jour de (année_taxe + 1), mois_limite, jour_limite
+  définition jours_après_cession égal à 60
+  définition mois_après_décès égal à 6
   définition délai égal à
     selon événement sous forme
     -- Aucun: quinze_janvier
     # 4, b : dans les soixante jours.
-    -- CessionOuCessation contenu jour_événement: jour_événement + 60 jour
+    -- CessionOuCessation contenu jour_événement:
+      jour_événement + jours_après_cession * 1 jour
     # 4, c : dans les six mois du décès.
     -- Décès contenu jour_décès:
-      Date.ajout_arrondi_inférieur de jour_décès, 6 mois
+      Date.ajout_arrondi_inférieur de jour_décès, (mois_après_décès * 1 mois)
   # 4, b et c : « et au plus tard le 15 janvier de l'année suivante ».
   définition date_limite égal à
     si délai < quinze_janvier alors délai sinon quinze_janvier
@@ -429,6 +446,9 @@ champ d'application TestDates:
   # 31 août 2023 + 6 mois : le 29 février 2024, après le 15 janvier.
   assertion décès_fin_août.date_limite = |2024-01-15|
   assertion décès_tardif.date_limite = |2027-01-15|
+  assertion mois_.jours_de_paiement = 15
+  assertion annuelle.jour_limite = 15 et annuelle.mois_limite = 1
+  assertion annuelle.jours_après_cession = 60 et annuelle.mois_après_décès = 6
 
 #[test]
 déclaration champ d'application TestSixMois:

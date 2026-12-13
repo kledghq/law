@@ -12,7 +12,7 @@
  */
 
 import * as R from '@kledg/catala-runtime'
-import { art, cents, day, money, type Dated, type LawSource } from './common.js'
+import { art, cents, day, iso, money, type Dated, type LawSource } from './common.js'
 import { monthlyCeilingOn } from './securite-sociale.js'
 import { employerThresholds, type HeadcountMeasure } from './seuils-effectif.js'
 import * as OfChomage from '../generated/Openfisca_ps_cotisations_regime_assurance_chomage.js'
@@ -674,6 +674,14 @@ export function payrollTaxAssociationAbatement(input: { year: number; taxCents: 
   return { applicable: true, asOf, version: r.texte.tag, sources: [versionSource('cgi_1679_a', 'CGI, art. 1679 A', r.texte.tag)], abatementCents: cents(r.abattement), dueCents: cents(r.taxeExigible) }
 }
 
+/** Abatement of the taxe sur les salaires of associations, foundations, unions and mutuelles for the pay of `year` (CGI art. 1679 A), as payrollTaxAssociationAbatement applies it; not applicable for a year whose amount is not published yet. */
+export function payrollTaxAssociationAbatementAmount(input: { year: number }): Dated<{ abatementCents: number }> {
+  const asOf = `${input.year}-12-31`
+  const r = TsAbattement.abattement({ millesimeIn: year(input.year), taxeIn: 0n })
+  if (!r.montantConnu) return { applicable: false, asOf }
+  return { applicable: true, asOf, version: r.texte.tag, sources: [versionSource('cgi_1679_a', 'CGI, art. 1679 A', r.texte.tag)], abatementCents: cents(r.abattement) }
+}
+
 /**
  * Exemption of the pay paid by a member of a VAT group (assujetti unique)
  * that would not be liable on its own, when at least 90 % of the group's
@@ -738,12 +746,12 @@ export function payrollTaxReliefRules(input: { asOf: string }): Dated<{ franchis
   return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource('cgi_1679', 'CGI, art. 1679', r.texte.tag)], franchiseUpToCents: cents(r.seuilFranchise), decoteUpToCents: cents(r.seuilDecote), decoteSharePercent: percent(r.fractionDecote) }
 }
 
-/** Least share of the group's taxable turnover opening a right to deduct for the exemption of a member of a VAT group (CGI art. 231 A: 90 %). */
-export function payrollTaxVatGroupShare(input: { asOf: string }): Dated<{ deductibleShareMinPercent: number }> {
+/** Least share of the group's taxable turnover opening a right to deduct for the exemption of a member of a VAT group (CGI art. 231 A: 90 %), and the first day of the article (`inForceFrom`, 16 February 2025). */
+export function payrollTaxVatGroupShare(input: { asOf: string }): Dated<{ deductibleShareMinPercent: number; inForceFrom: string }> {
   const asOf = day(input.asOf)
   const r = TsMembre.exonerationMembre({ dateAppreciationIn: asOf, redevableHorsAssujettiUniqueIn: false, chiffreAffairesOuvrantDroitADeductionIn: 100n, chiffreAffairesImposableIn: 100n })
   if (r.texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
-  return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource('cgi_231_a', 'CGI, art. 231 A', r.texte.tag)], deductibleShareMinPercent: percent(r.partMinimale) }
+  return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource('cgi_231_a', 'CGI, art. 231 A', r.texte.tag)], deductibleShareMinPercent: percent(r.partMinimale), inForceFrom: iso(r.premierJour) }
 }
 
 // Withholding of income tax at the default rate (CGI art. 204 H, III)

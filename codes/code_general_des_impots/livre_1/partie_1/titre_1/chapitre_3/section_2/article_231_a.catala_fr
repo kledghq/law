@@ -39,6 +39,10 @@ déclaration champ d'application ExonérationMembre:
   # le membre est exonéré (« 90 % au moins »), donnée en résultat pour que
   # l'API l'expose.
   résultat part_minimale contenu décimal
+  # Premier jour où l'article est en vigueur (16 février 2025, début de la
+  # rédaction LEGIARTI000051203013, créée par la loi n° 2025-127 du 14
+  # février 2025), donné en résultat pour que l'API l'expose.
+  résultat premier_jour contenu date
   résultat exonération contenu booléen
 ```
 
@@ -131,6 +135,9 @@ champ d'application ExonérationMembre:
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
+
+  # Première rédaction : avant elle, TexteApplicable donne AucunTexte.
+  définition premier_jour égal à |2025-02-16|
 
   définition part_ouvrant_droit égal à
     si chiffre_affaires_imposable <= 0 € alors 0,0
@@ -226,4 +233,8 @@ champ d'application TestParamètres:
     -- chiffre_affaires_imposable: 0 €
   }
   assertion r.part_minimale = 90 %
+  assertion r.premier_jour = |2025-02-16|
+  assertion r.texte sous forme Cgi231a_2025_02_16
+  assertion (résultat de TexteApplicable avec
+    { -- date_appréciation: r.premier_jour - 1 jour }).texte sous forme AucunTexte
 ```

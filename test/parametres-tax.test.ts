@@ -9,6 +9,8 @@ import { describe, expect, it } from 'vitest'
 import type { Applicable, Dated } from '../src/api/common.js'
 import { corporateTaxInstalmentThresholds, corporateTaxRates, deficitCarryForwardLimits } from '../src/api/impot-societes.js'
 import { cfeFirstYearReduction, cfeInstalmentRules, cvaeInstalmentRules, cvaeLiabilityRules, cvaeRateScale } from '../src/api/impots-locaux.js'
+import { payrollTaxPaymentRules } from '../src/api/derniers.js'
+import { payrollTaxAssociationAbatementAmount, payrollTaxVatGroupShare } from '../src/api/paie-autres.js'
 import { csgReductionRules } from '../src/api/paie-cotisations.js'
 import { dividendFlatTaxRate } from '../src/api/paie-dirigeants.js'
 import { dividendCostShareRates, groupDividendDeductionRate, groupRules, nonProfessionalAssetsTaxRules, patronageReductionRules, vehicleDepreciationCaps } from '../src/api/is-resultat.js'
@@ -143,5 +145,24 @@ describe('group figures', () => {
     expect(on(groupDividendDeductionRate({ asOf: '2018-12-31' })).deductedPercent).toBe(100)
     expect(on(groupDividendDeductionRate({ asOf: '2019-01-01' })).deductedPercent).toBe(99)
     expect(on(groupDividendDeductionRate({ asOf: TODAY })).deductedPercent).toBe(99)
+  })
+})
+
+describe('payroll tax figures', () => {
+  it('payrollTaxVatGroupShare: in force from 16 February 2025', () => {
+    expect(payrollTaxVatGroupShare({ asOf: '2025-02-15' }).applicable).toBe(false)
+    for (const asOf of ['2025-02-16', TODAY, '2027-01-01']) expect(on(payrollTaxVatGroupShare({ asOf }))).toMatchObject({ deductibleShareMinPercent: 90, inForceFrom: '2025-02-16' })
+  })
+
+  it('payrollTaxAssociationAbatementAmount: the abatement of the year', () => {
+    expect(payrollTaxAssociationAbatementAmount({ year: 2017 }).applicable).toBe(false)
+    expect(on(payrollTaxAssociationAbatementAmount({ year: 2018 })).abatementCents).toBe(20_507 * E)
+    expect(on(payrollTaxAssociationAbatementAmount({ year: 2026 })).abatementCents).toBe(24_256 * E)
+    expect(payrollTaxAssociationAbatementAmount({ year: 2027 }).applicable).toBe(false)
+  })
+
+  it('payrollTaxPaymentRules: 4 000 € and 10 000 €, fifteen days, 15 January, sixty days, six months', () => {
+    expect(payrollTaxPaymentRules({ asOf: '2012-12-31' }).applicable).toBe(false)
+    for (const asOf of ['2013-01-01', TODAY]) expect(on(payrollTaxPaymentRules({ asOf }))).toMatchObject({ quarterlyFromCents: 4_000 * E, monthlyAboveCents: 10_000 * E, paymentWithinDays: 15, annualReturnDay: 15, annualReturnMonth: 1, transferOrEndDays: 60, deathMonths: 6 })
   })
 })

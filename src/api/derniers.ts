@@ -97,6 +97,43 @@ export function payrollTaxPaymentDueDate(input: { asOf: string; periodEnd: strin
   return { applicable: true, asOf: input.asOf, version, sources: [PAYROLL_TAX_SOURCE('1')], dueDate: iso(r.dateLimite) }
 }
 
+export interface PayrollTaxPaymentRules {
+  /** Tax of the year before from which the tax is paid quarterly (369, 1, b: 4 000 €), and above which monthly (c: 10 000 €). */
+  quarterlyFromCents: number
+  monthlyAboveCents: number
+  /** Days after the year, quarter or month to pay (1: « dans les quinze premiers jours », 15). */
+  paymentWithinDays: number
+  /** Day and month of the year after the one of the tax the annual return is due (3: 15 January). */
+  annualReturnDay: number
+  annualReturnMonth: number
+  /** Delay of the return after a transfer or an end of business (4, b: sixty days) and after the death of the employer (4, c: six months), both at the latest on the annual return day. */
+  transferOrEndDays: number
+  deathMonths: number
+}
+
+/** Thresholds of the payment frequency, days and delays of the taxe sur les salaires (CGI ann. III art. 369, 1, 3 and 4) on `asOf`, as payrollTaxPaymentFrequency, payrollTaxPaymentDueDate and payrollTaxAnnualReturnDueDate apply them. */
+export function payrollTaxPaymentRules(input: { asOf: string }): Dated<PayrollTaxPaymentRules> {
+  const version = payrollTaxVersion(input.asOf)
+  if (!version) return { applicable: false, asOf: input.asOf }
+  const asOf = day(input.asOf)
+  const f = PayrollTax.periodiciteVersements({ dateAppreciationIn: asOf, taxeAnneePrecedenteIn: 0n })
+  const p = PayrollTax.dateLimiteVersement({ dateAppreciationIn: asOf, finPeriodeIn: asOf })
+  const d = PayrollTax.declarationAnnuelle({ dateAppreciationIn: asOf, anneeTaxeIn: BigInt(asOf.year), evenementIn: PayrollTax.Evenement.Aucun(null) })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version,
+    sources: [PAYROLL_TAX_SOURCE('1, 3 et 4')],
+    quarterlyFromCents: cents(f.seuilTrimestriel),
+    monthlyAboveCents: cents(f.seuilMensuel),
+    paymentWithinDays: Number(p.joursDePaiement),
+    annualReturnDay: Number(d.jourLimite),
+    annualReturnMonth: Number(d.moisLimite),
+    transferOrEndDays: Number(d.joursApresCession),
+    deathMonths: Number(d.moisApresDeces),
+  }
+}
+
 /** A transfer or an end of business (369, 4, b) or the death of the employer (4, c), and its day. */
 export interface PayrollTaxEvent {
   kind: 'transfer_or_end' | 'death'
