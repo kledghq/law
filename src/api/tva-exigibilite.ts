@@ -2,7 +2,8 @@
  * When VAT is due and deductible: CGI art. 269 (exigibilité), 271, I, 2
  * (birth of the right to deduct) and 272, 1 (VAT of cancelled or unpaid
  * sales); from 1 January 2027, CIBS art. L214-2 to L214-14, L216-7 and
- * L224-2.
+ * L224-2. Simplified invoices of 150 € HT at most: CGI ann. II art. 242
+ * nonies A, II, and the restaurant tolerance of BOI-TVA-DECLA-30-20-20-20.
  */
 
 import { art, cents, day, iso, money, type Dated, type LawSource } from './common.js'
@@ -17,6 +18,7 @@ import * as NotSupplied from '../generated/Cibs_l214_12.js'
 import * as Irrecoverable from '../generated/Cibs_l214_14.js'
 import * as OnPayment from '../generated/Cibs_l216_7.js'
 import * as DeductionDue from '../generated/Cibs_l224_2.js'
+import * as Mentions from '../generated/Cgian2_242_nonies_a.js'
 
 /**
  * - goods: a supply of goods (CGI 269, 2, a; CIBS L214-2);
@@ -312,4 +314,71 @@ export function vatRecoveryOnUnpaidSale(input: VatRecoveryInput): Dated<{ recove
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
   const r = Cgi272.recuperationTaxe({ dateAppreciationIn, evenementIn: make(), factureRectifieeIn: input.invoiceCorrected, taxeIn })
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 272, 1', SOURCES_272[texte.tag])], recoverable: r.recuperable, recoverableCents: cents(r.taxeRecuperable) }
+}
+
+// Invoices of 150 € HT at most (CGI ann. II art. 242 nonies A, II; BOI-TVA-DECLA-30-20-20-20, § 130 to 150)
+
+const MENTIONS_SOURCES: Record<Exclude<Mentions.Texte['tag'], 'AucunTexte'>, LawSource> = {
+  Cgian2242noniesa2013_04_26: art('CGI, annexe II, art. 242 nonies A, II (version 2013-2022)', 'LEGIARTI000027356476'),
+  Cgian2242noniesa2022_10_10: art('CGI, annexe II, art. 242 nonies A, II (version 2022)', 'LEGIARTI000050189336'),
+  Cgian2242noniesa2023_01_01: art('CGI, annexe II, art. 242 nonies A, II (version 2023-2024)', 'LEGIARTI000046086694'),
+  Cgian2242noniesa2025_01_01: art('CGI, annexe II, art. 242 nonies A, II', 'LEGIARTI000050811276'),
+}
+const RESTAURANT_SOURCE: LawSource = { label: 'BOI-TVA-DECLA-30-20-20-20, § 130 à 150 (doctrine)', url: 'https://bofip.impots.gouv.fr/bofip/142-PGP.html/identifiant=BOI-TVA-DECLA-30-20-20-20-20220119' }
+
+export interface SimplifiedInvoiceInput {
+  /** Day the invoice is issued. */
+  asOf: string
+  /** Total of the invoice, cents HT. */
+  amountExclVatCents: number
+  /** Invoice of CGI art. 289, I, 5 (billets de transport and the like); default false. */
+  article289I5?: boolean
+  /** Issued by a company under the franchise en base (CGI art. 293 B, 293 B ter): from 2025; default false. */
+  issuerUnderFranchise?: boolean
+  /**
+   * The operation is one the II excludes: distance sale of goods (258 A, 258 B),
+   * exempt intra-Community supply (262 ter, I; 298 sexies, II) or operation
+   * of 289-0, II, 1°. Default false.
+   */
+  excludedOperation?: boolean
+}
+
+/**
+ * Whether an invoice may leave out the VAT identification number of the
+ * customer (I, 2°) and the reference of the exemption (I, 12°): 150 € HT at
+ * most, invoices of 289, I, 5, and from 2025 those of a company under the
+ * franchise en base, except the operations the II excludes.
+ */
+export function simplifiedInvoiceMentions(input: SimplifiedInvoiceInput): Dated<{ ceilingCents: number; customerVatIdAndExemptionOptional: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = Mentions.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const excluded = input.excludedOperation ?? false
+  const r = Mentions.mentionsAllegees({
+    dateAppreciationIn: asOf,
+    montantHorsTaxeIn: money(input.amountExclVatCents, 'amountExclVatCents'),
+    facture289I5In: input.article289I5 ?? false,
+    emetteurEnFranchiseIn: input.issuerUnderFranchise ?? false,
+    livraison258A258BIn: excluded,
+    livraisonExoneree262Ter298SexiesIn: false,
+    operation289_0Ii1In: false,
+  })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [MENTIONS_SOURCES[texte.tag]], ceilingCents: cents(r.seuil), customerVatIdAndExemptionOptional: r.mentions2Et12Facultatives }
+}
+
+/**
+ * Restaurant bills (BOI-TVA-DECLA-30-20-20-20, § 130 to 150, publication of
+ * 19 January 2022): the customer may write his own identification on a
+ * bill of 150 € HT at most, and the VAT is deductible, as far as this
+ * mention goes, only once he has. Doctrine: binds the administration, not
+ * the judge. Not applicable before 19 January 2022.
+ */
+export function restaurantBillTolerance(input: { asOf: string; amountExclVatCents: number; customerIdentifiedThemselves: boolean }): Dated<{ ceilingCents: number; toleranceApplies: boolean; identificationSufficientToDeduct: boolean }> {
+  const r = Mentions.toleranceRestauration({
+    dateAppreciationIn: day(input.asOf),
+    montantHorsTaxeIn: money(input.amountExclVatCents, 'amountExclVatCents'),
+    identificationInscriteParLeClientIn: input.customerIdentifiedThemselves,
+  })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: 'BOI-TVA-DECLA-30-20-20-20-20220119', sources: [RESTAURANT_SOURCE], ceilingCents: cents(r.seuil), toleranceApplies: r.toleranceAdmise, identificationSufficientToDeduct: r.identificationSuffisantePourDeduire }
 }

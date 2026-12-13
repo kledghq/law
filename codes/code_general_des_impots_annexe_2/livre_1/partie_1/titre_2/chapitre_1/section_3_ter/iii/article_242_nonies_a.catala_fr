@@ -1,0 +1,407 @@
+> Module Cgian2_242_nonies_a
+
+## Code général des impôts, annexe II, article 242 nonies A
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section III ter : Obligations des redevables ; III : Factures_
+
+**Factures de 150 € hors taxe au plus (II).** Le champ MentionsAllégées dit
+si une facture peut ne pas comporter les mentions du 2° (numéro individuel
+d'identification à la TVA de l'assujetti) et du 12° (référence de
+l'exonération) du I : facture d'un montant inférieur ou égal à 150 € hors
+taxe, facture du 5 du I de l'article 289 du code général des impôts, et depuis
+le 1er janvier 2025 facture d'un assujetti en franchise en base (articles 293
+B et 293 B ter), sauf pour les opérations des a, b et c du II. Les quatre
+rédactions en vigueur depuis le 26 avril 2013 ont le même II, la franchise en
+base en plus depuis 2025.
+
+Le champ ToléranceRestauration écrit la doctrine administrative qui s'y
+rattache (BOI-TVA-DECLA-30-20-20-20, § 130 à 150, publication du 19 janvier
+2022, citée mot pour mot plus bas ; la doctrine lie l'administration, livre
+des procédures fiscales, article L. 80 A, non le juge) : dans la restauration,
+le client peut inscrire lui-même son identification sur le document remis,
+pour une note de 150 € hors taxe au plus, et la déduction de la TVA suppose
+qu'il l'ait fait. La version antérieure du document n'est pas tenue : le
+champ ne répond qu'à compter du 19 janvier 2022 (`applicable` faux avant).
+
+Lectures retenues. Le montant de la facture est son total hors taxe (« inférieur
+ou égal à 150 € hors taxe ») ; les natures d'opérations (5 du I de l'article
+289, a à c du II) sont des faits donnés en entrée. Les autres mentions du I
+et la dispense des mentions du 9° et des prix pour les opérations du c du II
+ne sont pas calculées. La tolérance ne vise que les notes de restaurant : un
+ticket de caisse d'un autre secteur n'en relève pas. Avant le 26 avril 2013,
+pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian2242noniesa_2013_04_26
+  -- Cgian2242noniesa_2022_10_10
+  -- Cgian2242noniesa_2023_01_01
+  -- Cgian2242noniesa_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application MentionsAllégées:
+  # Date d'émission de la facture.
+  entrée date_appréciation contenu date
+  entrée montant_hors_taxe contenu argent
+  # Facture mentionnée au 5 du I de l'article 289 du code général des impôts.
+  entrée facture_289_i_5 contenu booléen
+  # Émise par un assujetti en franchise en base (articles 293 B et 293 B ter).
+  entrée émetteur_en_franchise contenu booléen
+  # a du II : livraisons de biens des articles 258 A et 258 B.
+  entrée livraison_258_a_258_b contenu booléen
+  # b du II : livraisons exonérées du I de l'article 262 ter ou du II de
+  # l'article 298 sexies.
+  entrée livraison_exonérée_262_ter_298_sexies contenu booléen
+  # c du II : opérations du 1° du II de l'article 289-0.
+  entrée opération_289_0_ii_1 contenu booléen
+  interne texte contenu Texte
+  résultat seuil contenu argent
+  # Les mentions du 2° et du 12° du I peuvent être omises.
+  résultat mentions_2_et_12_facultatives contenu booléen
+
+# Doctrine : BOI-TVA-DECLA-30-20-20-20, § 130 à 150.
+déclaration champ d'application ToléranceRestauration:
+  # Date de la note.
+  entrée date_appréciation contenu date
+  entrée montant_hors_taxe contenu argent
+  # Le client a inscrit son identification complète (nom ou raison sociale,
+  # adresse ou siège) dans l'espace réservé du document.
+  entrée identification_inscrite_par_le_client contenu booléen
+  # La publication du 19 janvier 2022 est en vigueur à la date.
+  résultat applicable contenu booléen
+  résultat seuil contenu argent
+  # § 130 et 140 : identification du client par lui-même admise.
+  résultat tolérance_admise contenu booléen
+  # § 150 : la TVA du document est déductible quant à cette mention.
+  résultat identification_suffisante_pour_déduire contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2013-04-26|
+  conséquence égal à Cgian2242noniesa_2013_04_26
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2022-10-10|
+  conséquence égal à Cgian2242noniesa_2022_10_10
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgian2242noniesa_2023_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cgian2242noniesa_2025_01_01
+```
+
+### Version du 2013-04-26 au 2022-10-10 | LEGIARTI000027356476
+
+I. – Les mentions obligatoires qui doivent figurer sur les factures en
+application du II de l'article 289 du code général des impôts sont les
+suivantes :
+
+[...]
+
+II. – Les factures dont le montant est inférieur ou égal à 150 € hors taxe
+ainsi que celles mentionnées au 5 du I de l'article 289 du code général des
+impôts peuvent ne pas comporter les mentions énoncées aux 2° et 12° du I du
+présent article.
+
+Les dispositions du premier alinéa ne s'appliquent pas :
+
+a) Aux livraisons de biens visées aux articles 258 A et 258 B du code précité
+;
+
+b) Aux livraisons de biens exonérées en application du I de l'article 262 ter
+et du II de l'article 298 sexies du même code ;
+
+c) Aux livraisons de biens et prestations de services visées au 1° du II de
+l'article 289-0 du code précité pour lesquelles, toutefois, la facture peut ne
+pas comporter les mentions visées au 9° du I du présent article, le prix
+unitaire hors taxe, le taux de la taxe applicable et son montant.
+
+```catala
+champ d'application MentionsAllégées:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « inférieur ou égal à 150 € hors taxe », dans les quatre rédactions.
+  définition seuil sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 150 €
+
+  étiquette mentions
+  définition mentions_2_et_12_facultatives
+  sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    (montant_hors_taxe <= seuil ou facture_289_i_5)
+    et non livraison_258_a_258_b
+    et non livraison_exonérée_262_ter_298_sexies
+    et non opération_289_0_ii_1
+```
+
+### Version du 2022-10-10 au 2023-01-01 | LEGIARTI000050189336
+
+I. – Les mentions obligatoires qui doivent figurer sur les factures en
+application du II de l'article 289 du code général des impôts sont les
+suivantes :
+
+[...]
+
+II. – Les factures dont le montant est inférieur ou égal à 150 € hors taxe
+ainsi que celles mentionnées au 5 du I de l'article 289 du code général des
+impôts peuvent ne pas comporter les mentions énoncées aux 2° et 12° du I du
+présent article.
+
+Les dispositions du premier alinéa ne s'appliquent pas :
+
+a) Aux livraisons de biens visées aux articles 258 A et 258 B du code précité
+;
+
+b) Aux livraisons de biens exonérées en application du I de l'article 262 ter
+et du II de l'article 298 sexies du même code ;
+
+c) Aux livraisons de biens et prestations de services visées au 1° du II de
+l'article 289-0 du code précité pour lesquelles, toutefois, la facture peut ne
+pas comporter les mentions visées au 9° du I du présent article, le prix
+unitaire hors taxe, le taux de la taxe applicable et son montant.
+
+### Version du 2023-01-01 au 2025-01-01 | LEGIARTI000046086694
+
+I. – Les mentions obligatoires qui doivent figurer sur les factures en
+application du II de l'article 289 du code général des impôts sont les
+suivantes :
+
+[...]
+
+II. – Les factures dont le montant est inférieur ou égal à 150 € hors taxe
+ainsi que celles mentionnées au 5 du I de l'article 289 du code général des
+impôts peuvent ne pas comporter les mentions énoncées aux 2° et 12° du I du
+présent article.
+
+Les dispositions du premier alinéa ne s'appliquent pas :
+
+a) Aux livraisons de biens visées aux articles 258 A et 258 B du code précité
+;
+
+b) Aux livraisons de biens exonérées en application du I de l'article 262 ter
+et du II de l'article 298 sexies du même code ;
+
+c) Aux livraisons de biens et prestations de services visées au 1° du II de
+l'article 289-0 du code précité pour lesquelles, toutefois, la facture peut ne
+pas comporter les mentions visées au 9° du I du présent article, le prix
+unitaire hors taxe, le taux de la taxe applicable et son montant.
+
+### Version à compter du 2025-01-01 | LEGIARTI000050811276
+
+I. – Les mentions obligatoires qui doivent figurer sur les factures en
+application du II de l'article 289 du code général des impôts sont les
+suivantes :
+
+[...]
+
+II. – Les factures dont le montant est inférieur ou égal à 150 € hors taxe
+ainsi que celles établies par les assujettis bénéficiant du régime de
+franchise en base prévu aux articles 293 B et 293 B ter du code général des
+impôts et celles mentionnées au 5 du I de l'article 289 du même code peuvent
+ne pas comporter les mentions énoncées aux 2° et 12° du I du présent article.
+
+Les dispositions du premier alinéa ne s'appliquent pas :
+
+a) Aux livraisons de biens visées aux articles 258 A et 258 B du code précité
+;
+
+b) Aux livraisons de biens exonérées en application du I de l'article 262 ter
+et du II de l'article 298 sexies du même code ;
+
+c) Aux livraisons de biens et prestations de services visées au 1° du II de
+l'article 289-0 du code précité pour lesquelles, toutefois, la facture peut ne
+pas comporter les mentions visées au 9° du I du présent article, le prix
+unitaire hors taxe, le taux de la taxe applicable et son montant.
+
+```catala
+champ d'application MentionsAllégées:
+  # Depuis 2025 : « ainsi que celles établies par les assujettis bénéficiant
+  # du régime de franchise en base ».
+  exception mentions
+  définition mentions_2_et_12_facultatives
+  sous condition texte sous forme Cgian2242noniesa_2025_01_01
+  conséquence égal à
+    (montant_hors_taxe <= seuil ou facture_289_i_5 ou émetteur_en_franchise)
+    et non livraison_258_a_258_b
+    et non livraison_exonérée_262_ter_298_sexies
+    et non opération_289_0_ii_1
+```
+
+### Doctrine administrative : BOI-TVA-DECLA-30-20-20-20, § 130 à 150
+
+BOI-TVA-DECLA-30-20-20-20, publication en vigueur depuis le 19 janvier 2022
+(bofip/tva/decla/boi_tva_decla_30_20_20_20.md,
+https://bofip.impots.gouv.fr/bofip/142-PGP.html/identifiant=BOI-TVA-DECLA-30-20-20-20-20220119),
+III, B, « Secteur de la restauration » :
+
+**130** Afin de tenir compte des spécificités de fonctionnement du secteur de
+la restauration, il est admis que les éléments d'identification du client ne
+soient pas mentionnés par l’entreprise qui émet la facture, mais inscrits par
+le client lui-même dans un espace réservé à cet effet sur le document remis.
+
+**140** Il est toutefois précisé que cette mesure d'assouplissement ne
+s'applique qu'aux factures dont le montant total hors taxe est inférieur ou
+égal à 150 euros. En conséquence, les notes de restaurant dont le montant hors
+taxes excéderait ce seuil doivent comporter l'ensemble des mentions
+obligatoires prévues au I de l'article 242 nonies A de l'annexe II au CGI.
+
+**150** Sur le plan formel, la déduction de la TVA figurant sur le document
+remis est notamment subordonnée à la mention, par le client, de son
+identification complète sur la partie du document prévue à cet effet.
+L’identification complète s’entend du nom ou de la raison sociale du client,
+et de son adresse ou du lieu de son siège social.
+
+```catala
+champ d'application ToléranceRestauration:
+  définition applicable égal à date_appréciation >= |2022-01-19|
+  # § 140 : « montant total hors taxe est inférieur ou égal à 150 euros ».
+  définition seuil égal à 150 €
+  définition tolérance_admise égal à
+    applicable et montant_hors_taxe <= seuil
+  # § 150 : « la déduction de la TVA [...] est notamment subordonnée à la
+  # mention, par le client, de son identification complète ».
+  définition identification_suffisante_pour_déduire égal à
+    tolérance_admise et identification_inscrite_par_le_client
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-04-25| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestSeuil2014:
+  résultat au_seuil contenu MentionsAllégées
+  résultat au_delà contenu MentionsAllégées
+
+champ d'application TestSeuil2014:
+  définition au_seuil égal à résultat de MentionsAllégées avec {
+    -- date_appréciation: |2014-01-01|
+    -- montant_hors_taxe: 150 €
+    -- facture_289_i_5: faux
+    -- émetteur_en_franchise: faux
+    -- livraison_258_a_258_b: faux
+    -- livraison_exonérée_262_ter_298_sexies: faux
+    -- opération_289_0_ii_1: faux
+  }
+  définition au_delà égal à résultat de MentionsAllégées avec {
+    -- date_appréciation: |2014-01-01|
+    -- montant_hors_taxe: 150,01 €
+    -- facture_289_i_5: faux
+    -- émetteur_en_franchise: faux
+    -- livraison_258_a_258_b: faux
+    -- livraison_exonérée_262_ter_298_sexies: faux
+    -- opération_289_0_ii_1: faux
+  }
+  assertion au_seuil.mentions_2_et_12_facultatives
+  assertion au_seuil.seuil = 150 €
+  assertion non au_delà.mentions_2_et_12_facultatives
+
+#[test]
+déclaration champ d'application TestExclusion:
+  résultat r contenu MentionsAllégées
+
+champ d'application TestExclusion:
+  # a du II : vente à distance de l'article 258 A.
+  définition r égal à résultat de MentionsAllégées avec {
+    -- date_appréciation: |2023-06-01|
+    -- montant_hors_taxe: 100 €
+    -- facture_289_i_5: faux
+    -- émetteur_en_franchise: faux
+    -- livraison_258_a_258_b: vrai
+    -- livraison_exonérée_262_ter_298_sexies: faux
+    -- opération_289_0_ii_1: faux
+  }
+  assertion non r.mentions_2_et_12_facultatives
+
+#[test]
+déclaration champ d'application TestFranchise:
+  résultat avant contenu MentionsAllégées
+  résultat après contenu MentionsAllégées
+
+champ d'application TestFranchise:
+  # 30 000 000 € (au-delà de 2^31 centimes) par un assujetti en franchise :
+  # allégée depuis 2025 seulement.
+  définition avant égal à résultat de MentionsAllégées avec {
+    -- date_appréciation: |2024-12-31|
+    -- montant_hors_taxe: 30 000 000 €
+    -- facture_289_i_5: faux
+    -- émetteur_en_franchise: vrai
+    -- livraison_258_a_258_b: faux
+    -- livraison_exonérée_262_ter_298_sexies: faux
+    -- opération_289_0_ii_1: faux
+  }
+  définition après égal à résultat de MentionsAllégées avec {
+    -- date_appréciation: |2025-01-01|
+    -- montant_hors_taxe: 30 000 000 €
+    -- facture_289_i_5: faux
+    -- émetteur_en_franchise: vrai
+    -- livraison_258_a_258_b: faux
+    -- livraison_exonérée_262_ter_298_sexies: faux
+    -- opération_289_0_ii_1: faux
+  }
+  assertion non avant.mentions_2_et_12_facultatives
+  assertion après.mentions_2_et_12_facultatives
+
+#[test]
+déclaration champ d'application TestRestauration:
+  résultat note contenu ToléranceRestauration
+  résultat grande_note contenu ToléranceRestauration
+  résultat sans_identification contenu ToléranceRestauration
+  résultat avant_2022 contenu ToléranceRestauration
+
+champ d'application TestRestauration:
+  définition note égal à résultat de ToléranceRestauration avec {
+    -- date_appréciation: |2026-03-02|
+    -- montant_hors_taxe: 150 €
+    -- identification_inscrite_par_le_client: vrai
+  }
+  définition grande_note égal à résultat de ToléranceRestauration avec {
+    -- date_appréciation: |2026-03-02|
+    -- montant_hors_taxe: 30 000 000 €
+    -- identification_inscrite_par_le_client: vrai
+  }
+  définition sans_identification égal à résultat de ToléranceRestauration avec {
+    -- date_appréciation: |2026-03-02|
+    -- montant_hors_taxe: 40 €
+    -- identification_inscrite_par_le_client: faux
+  }
+  définition avant_2022 égal à résultat de ToléranceRestauration avec {
+    -- date_appréciation: |2022-01-18|
+    -- montant_hors_taxe: 40 €
+    -- identification_inscrite_par_le_client: vrai
+  }
+  assertion note.identification_suffisante_pour_déduire
+  assertion non grande_note.tolérance_admise
+  assertion sans_identification.tolérance_admise
+  assertion non sans_identification.identification_suffisante_pour_déduire
+  assertion non avant_2022.applicable
+```
