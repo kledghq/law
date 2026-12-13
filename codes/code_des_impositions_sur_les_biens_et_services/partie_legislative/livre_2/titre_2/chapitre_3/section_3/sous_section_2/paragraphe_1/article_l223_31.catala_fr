@@ -1,0 +1,99 @@
+> Module Cibs_l223_31
+
+> Usage de Cibs_l223_28
+
+## Code des impositions sur les biens et services, article L223-31
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre III : MONTANT DE LA TAXE DÉDUCTIBLE ; Section 3 : Dispositions spécifiques aux biens d'investissement ; Sous-section 2 : Modifications de l'utilisation et réaffectations ; Paragraphe 1 : Dispositions communes_
+
+**Pas de tolérance de 10 % l'année de prise en compte, à compter de 2027.**
+Le champ ÉcartNonApplicable dit si une année est l'année de prise en compte
+d'une modification de l'utilisation ou d'une réaffectation (article L223-28,
+module Cibs_l223_28), à laquelle l'article L223-26 ne s'applique pas : c'est
+l'entrée année_de_prise_en_compte de son champ ProportionRetenue (module
+Cibs_l223_26).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl22331_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ÉcartNonApplicable:
+  # Date de la modification de l'utilisation ou de la réaffectation.
+  entrée date_appréciation contenu date
+  entrée année contenu entier
+  interne texte contenu Texte
+  résultat écarté contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl22331_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525093
+
+L'article L. 223-26 n'est pas applicable à l'année de prise en compte de la
+modification de l'utilisation ou de la réaffectation du bien d'investissement.
+
+```catala
+champ d'application ÉcartNonApplicable:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « L'article L. 223-26 n'est pas applicable à l'année de prise en
+  # compte »
+  définition écarté égal à
+    (texte sous forme Cibsl22331_2027_01_01)
+    et année = (résultat de Cibs_l223_28.AnnéePriseEnCompte avec
+      { -- date_appréciation: date_appréciation }).année
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestÉcarté:
+  résultat prise_en_compte contenu ÉcartNonApplicable
+  résultat suivante contenu ÉcartNonApplicable
+  résultat évènement contenu ÉcartNonApplicable
+  résultat avant contenu ÉcartNonApplicable
+
+champ d'application TestÉcarté:
+  définition prise_en_compte égal à résultat de ÉcartNonApplicable avec {
+    -- date_appréciation: |2028-03-01| -- année: 2029 }
+  définition suivante égal à résultat de ÉcartNonApplicable avec {
+    -- date_appréciation: |2028-03-01| -- année: 2030 }
+  définition évènement égal à résultat de ÉcartNonApplicable avec {
+    -- date_appréciation: |2028-03-01| -- année: 2028 }
+  définition avant égal à résultat de ÉcartNonApplicable avec {
+    -- date_appréciation: |2026-03-01| -- année: 2027 }
+  assertion prise_en_compte.écarté
+  assertion non suivante.écarté et non évènement.écarté
+  assertion non avant.écarté
+```
