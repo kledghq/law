@@ -85,7 +85,7 @@
       "issue": "salaries",
       "frequency": "event-driven, within days of the event",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/payroll/dsn/write-signal.ts",
           "lib/payroll/dsn/dsn-events.service.ts",
@@ -94,11 +94,19 @@
           "app/api/companies/[id]/payroll/stoppages/route.ts",
           "app/api/companies/[id]/payroll/dsn/signals/route.ts",
           "components/features/payroll/payroll-dsn-events.tsx",
-          "docs/paie.md"
+          "docs/paie.md",
+          "lib/payroll/dsn/deadline.ts",
+          "lib/payroll/dsn/deadline-facts.service.ts",
+          "lib/deadlines/rules.ts",
+          "lib/deadlines/engine.ts"
         ],
-        "note": "Kledg records the work stoppages of a contract and the end of a contract (notice, notification, last day paid), and writes each signalement as its own file per the models of the cahier technique DSN 2026.1.2: arrêt de travail (nature 04, block S21.G00.60 with subrogation and accident date), reprise anticipée (05) and fin du contrat de travail unique (07, the attestation employeur data: the blocks of the employee in the monthly DSN of the month of the end, without the rubrics the usage table forbids, with blocks 62 and 63). Exported again, a signalement replaces the last one sent (type 03, no time limit, CT §1.4.3.4); the one of an end of contract can be cancelled (type 04) (tests dsn-signal.test.ts, payroll.db.test.ts). Partial: the deadlines of the signalements are not in @kledg/law yet, so they are neither shown nor in the deadlines calendar; not covered: temporary workers and AGS cases of the end of contract, the employer IBAN of a subrogation, several contracts ending in one month. Reviewed against the code on 2026-12-14 (Kledg branch claude/dsn-events)."
+        "note": "Kledg records the work stoppages of a contract and the end of a contract (notice, notification, last day paid), and writes each signalement as its own file per the models of the cahier technique DSN 2026.1.2: arrêt de travail (nature 04, block S21.G00.60 with subrogation and accident date), reprise anticipée (05) and fin du contrat de travail unique (07, the attestation employeur data: the blocks of the employee in the monthly DSN of the month of the end, without the rubrics the usage table forbids, with blocks 62 and 63). Exported again, a signalement replaces the last one sent (type 03, no time limit, CT §1.4.3.4); the one of an end of contract can be cancelled (type 04). The deadline of each signalement comes from workStoppageReportDeadline, earlyReturnReportDeadline and endOfContractReportDeadline (CSS art. R133-14, II): five working days, or with the monthly DSN of the month when the employer is subrogated, withholds nothing in the month of the start, or pays in the same month; the headcount and payment date are those of the month's pay period. The date is shown on each stoppage and end of contract until it is sent, and each unsent signalement is a dated item of the deadlines calendar (rule dsn-signalement) (tests dsn-signal.test.ts, payroll.db.test.ts, lib/deadlines/__tests__/engine.test.ts). Outside the simple case (docs/paie.md): temporary workers and AGS cases of the end of contract, the employer IBAN of a subrogation, several contracts ending in one month. Reviewed against the code on 2026-12-15 (Kledg branch claude/payroll-sasu-duties)."
       },
-      "law": []
+      "law": [
+        "workStoppageReportDeadline",
+        "earlyReturnReportDeadline",
+        "endOfContractReportDeadline"
+      ]
     },
     {
       "id": "PAY-PAS",
@@ -141,7 +149,7 @@
       "label": "Payslip (bulletin de paie) given at each payment of the salary",
       "source": [
         "C. trav. art. L3243-2",
-        "Arrêté du 10 décembre 2002 relatif à l'évaluation des avantages en nature"
+        "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature"
       ],
       "applies": {
         "employer": [
@@ -154,16 +162,19 @@
       ],
       "frequency": "each pay",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/payroll/compute-payslip.ts",
           "lib/payroll/payslip-layout.ts",
           "lib/payroll/export-payslip.service.tsx",
           "lib/pdf/templates/payslip-pdf.tsx",
           "components/features/payroll/payslip-view.tsx",
-          "docs/paie.md"
+          "docs/paie.md",
+          "lib/payroll/benefits-in-kind.ts",
+          "components/features/payroll/payroll-benefits.tsx",
+          "components/features/payroll/payroll-elements.tsx"
         ],
-        "note": "computePayslip computes the gross pay and the contributions with the law package (minimumWage, overtimePremium, generalReduction, the contributions of each risk, defaultWithholding) and exportPayslip renders the PDF for employees and the président. The PDF carries the mentions of C. trav. R3243-1: employer, SIRET, APE code, collective agreement (IDCC or none), URSSAF, employee and job (cadre or not), contract and start date, period and hours, gross items, contributions laid out as the simplified model of R3243-2 (arrêté du 25 février 2016, art. 1, payslipLayout: Santé, AT/MP, Retraite, Famille, Assurance chômage, Apec, Autres charges dues par l'employeur, statutory contributions, CSG and CRDS, reductions), the reduction of contributions, net before tax, the PAS with its base, rate and amount, net paid, montant net social, total paid by the employer, the payment date, the year to date and the retention mention of R3243-5. Each payslip has its own page with its computed lines and sources (tests compute-payslip.test.ts, payslip-layout.test.ts, payroll.db.test.ts, payroll-page.test.tsx). Simple case: the président of a SASU and employees in CDI or CDD; outside it (docs/paie.md): sick leave, paid leave accrual (paidLeaveAccrual not called), mutuelle, expense allowances and meal vouchers, apprentices, the minimum-wage top-up (minimumWageTopUp not called), the position in the conventional classification. Beta lifted and status reviewed against the code on 2026-12-14 (user decision: supported once the payroll UX is done, with evidence). Also required: the benefits in kind of the président or employees (company car, housing, phone) valued under the arrêté du 10 décembre 2002 and put on the payslip. Partial: Kledg puts on the payslip the benefit in kind the user types but does not value it under the arrêté."
+        "note": "computePayslip computes the gross pay and the contributions with the law package (minimumWage, overtimePremium, generalReduction, the contributions of each risk, defaultWithholding) and exportPayslip renders the PDF for employees and the président. The PDF carries the mentions of C. trav. R3243-1: employer, SIRET, APE code, collective agreement (IDCC or none), URSSAF, employee and job (cadre or not), contract and start date, period and hours, gross items, contributions laid out as the simplified model of R3243-2 (arrêté du 25 février 2016, art. 1, payslipLayout: Santé, AT/MP, Retraite, Famille, Assurance chômage, Apec, Autres charges dues par l'employeur, statutory contributions, CSG and CRDS, reductions), the reduction of contributions, net before tax, the PAS with its base, rate and amount, net paid, montant net social, total paid by the employer, the payment date, the year to date and the retention mention of R3243-5. Each payslip has its own page with its computed lines and sources (tests compute-payslip.test.ts, payslip-layout.test.ts, payroll.db.test.ts, payroll-page.test.tsx). Simple case: the président of a SASU and employees in CDI or CDD; outside it (docs/paie.md): sick leave, paid leave accrual (paidLeaveAccrual not called), mutuelle, expense allowances and meal vouchers, benefits in kind other than meals, housing, vehicle and NTIC tools (typed at their value), apprentices, the minimum-wage top-up (minimumWageTopUp not called), the position in the conventional classification. Beta lifted and status reviewed against the code on 2026-12-14 (user decision: supported once the payroll UX is done, with evidence). Benefits in kind are valued under the arrêté du 25 février 2025 with mealBenefit (meals entered with the elements of the month), housingBenefit (rooms, on the scale of the gross before benefits), vehicleBenefit (flat or actual, bought or leased, fuel, electric reduction) and nticBenefit (flat or actual), entered on the contract, each one an item of the gross; the revaluation rate of each year from 2026 (art. 8) is a payroll setting, and a payslip that needs a missing one is refused (tests compute-payslip.test.ts, payroll.db.test.ts). Reviewed against the code on 2026-12-15 (Kledg branch claude/payroll-sasu-duties)."
       },
       "law": [
         "monthlyPay",
@@ -171,7 +182,11 @@
         "minimumWageTopUp",
         "paidLeaveAccrual",
         "overtimePremium",
-        "generalReductionMonthly"
+        "generalReductionMonthly",
+        "mealBenefit",
+        "housingBenefit",
+        "vehicleBenefit",
+        "nticBenefit"
       ]
     },
     {
@@ -1205,14 +1220,21 @@
       "frequency": "once, then each yearly rate notification",
       "penalty": "Penalty up to 1,5 % of the monthly social security ceiling per person in the headcount, set by arrêté (CSS art. L242-5)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/payroll/compute-payslip.ts",
-          "lib/payroll/payroll-settings.service.ts"
+          "lib/payroll/payroll-settings.service.ts",
+          "lib/payroll/pay-period.service.ts",
+          "lib/payroll/officer-notices.service.ts",
+          "components/features/payroll/payroll-settings-card.tsx",
+          "components/features/payroll/payroll-employees.tsx",
+          "docs/paie.md"
         ],
-        "note": "Kledg takes the notified rate as a setting (employer.accidentRateBp) and shows the pricing mode with workAccidentPricingMode (compute-payslip.ts); it does not remind the company to open the AT/MP account or to update the rate each year."
+        "note": "The payroll settings record the day the AT/MP account was opened on net-entreprises and the notified rate with the day it applies from (rate and day together). The pay period of a month from that day proposes the notified rate as its AT/MP rate; the payslip applies the rate of the month (employer.accidentRateBp) and shows the pricing mode with workAccidentPricingMode. Until the account is recorded while someone is paid, and until a rate is notified for the current year, the employees page shows a reminder (payrollNotices: accident_account, accident_rate), the président of a SAS included (test payroll.db.test.ts). Kledg does not open the account nor read the notification itself. Reviewed against the code on 2026-12-15 (Kledg branch claude/payroll-sasu-duties)."
       },
-      "law": []
+      "law": [
+        "workAccidentPricingMode"
+      ]
     },
     {
       "id": "PAY-SAFETY-TRAINING",
