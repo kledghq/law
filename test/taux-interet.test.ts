@@ -105,7 +105,9 @@ describe('partnerInterestLimitRate (CGI 39, 1, 3°, avis TMP)', () => {
   it('counts the closing month only when the exercice closes on its last day, and a short exercice over its months', () => {
     const r = applied(partnerInterestLimitRate({ openingDate: '2024-01-01', closingDate: '2024-06-15' }))
     expect(r.months).toBe(5)
-    expect(r.rate).toBeCloseTo((5.97 * 3 + 5.9 * 2) / 5 / 100, 9)
+    // The 2024-Q2 avis is published on 29 June, after the closing: 2024-Q1 (5,97) stands in.
+    expect(r.rate).toBeCloseTo(0.0597, 9)
+    expect(r.quarters).toEqual([{ quarter: '2024-Q1', months: 5, rate: 0.0597 }])
   })
 
   it('is not applicable before 2019 or when the closing precedes the opening', () => {
