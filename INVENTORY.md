@@ -18,20 +18,20 @@ fails when a `calls` row's file no longer imports the function named.
 - **not-suited**: doctrine that cannot be quoted, or a judgment call.
 - **no-rule**: a product choice or a UI limit that looks like a legal value.
 
-**957 rules: 777 call `@kledg/law`.**
+**962 rules: 777 call `@kledg/law`.**
 
 | Domain | Calls @kledg/law | Partly calls | @kledg/law has it, unused | Missing in @kledg/law | Not suited | No rule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [Accounting (PCG)](#accounting-pcg) | 146 | 0 | 0 | 0 | 32 | 18 | 196 |
 | [Bookkeeping and FEC](#bookkeeping-and-fec) | 50 | 0 | 0 | 0 | 8 | 5 | 63 |
 | [VAT](#vat) | 159 | 0 | 0 | 1 | 24 | 11 | 195 |
-| [Corporate tax](#corporate-tax) | 113 | 1 | 0 | 0 | 17 | 3 | 134 |
+| [Corporate tax](#corporate-tax) | 113 | 1 | 5 | 0 | 17 | 3 | 139 |
 | [Local taxes](#local-taxes) | 37 | 0 | 0 | 0 | 5 | 1 | 43 |
 | [Forms](#forms) | 79 | 3 | 0 | 2 | 11 | 4 | 99 |
 | [Company law](#company-law) | 103 | 3 | 0 | 0 | 5 | 3 | 114 |
 | [Remuneration and payroll](#remuneration-and-payroll) | 74 | 0 | 0 | 0 | 5 | 3 | 82 |
 | [Other](#other) | 16 | 1 | 0 | 0 | 10 | 4 | 31 |
-| **Total** | **777** | **8** | **0** | **3** | **117** | **52** | **957** |
+| **Total** | **777** | **8** | **5** | **3** | **117** | **52** | **962** |
 
 ## Differences from the text
 
@@ -661,6 +661,11 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | IS-131 | `lib/provisions/tax.ts:104` `defaultTaxNature` | Default tax nature by account 1514/1521/1516 | none (not cited) | no-rule |  |  |
 | IS-132 | `lib/provisions/tax.ts:163` `nonDeductibleOf / provisionTaxOfYear notices` | Artwork depreciation deductible above 7 600 € only on approved expert finding | CGI art. 39, 1, 5° | calls | `provisionDeductibility` | 7 600 € no longer restated (notices cite the threshold of art. 39, 1, 5°); an artwork without known cost no longer passed as 0: Kledg adds the allowance back and says so (Kledg's choice for missing data) |
 | IS-133 | `lib/general-expenses/law-missing.ts:43` `generalExpensesAccounts / generalExpensesFrames` | PCG accounts and frames of the 2067 statement | CGI ann. IV art. 4 J, 4 K | not-suited |  | no text maps the categories to accounts; the frames are form presentation; thresholds from generalExpensesStatement |
+| IS-135 | `lib/corporate-tax/partner-interest.ts:29` | Interest paid to a related enterprise (from 2026-02-21 also an associée enterprise) deductible up to the higher of the art. 39, 1, 3° rate and the market rate the borrower justifies | CGI art. 212, I | api-unused | `relatedLoanInterest`, `interestDeductionLimits` | Kledg says it does not compute the art. 212 limit; interestDeductionLimits runs art. 212, I then art. 212 bis and gives the add-back of line XZ / 330 |
+| IS-136 | `lib/corporate-tax/partner-interest.ts:31` | Net financial charges deductible up to the higher of 3 M€ (per twelve months) and 30 % of the tax EBITDA; 75 % of the excess for a stand-alone entity or a consolidated-group member; carry-forward of disallowed charges and of unused capacity (five exercices) | CGI art. 212 bis, I, II, III, VI, VI bis, VIII | api-unused | `netFinancialChargesCap`, `interestDeductionLimits` | for a small company interestDeductionLimits says nothingDisallowed (net charges within 3 M€, no related-enterprise loan) from its financial charges and income alone |
+| IS-137 | `lib/corporate-tax/partner-interest.ts:31` | Thin capitalisation: related-enterprise sums above 1.5 times equity; the excess share of net charges capped at the higher of 1 M€ and 10 % of the tax EBITDA, a third of its excess carried forward | CGI art. 212 bis, VII (not cited) | api-unused | `netFinancialChargesCap` | replaces the former art. 212, II (repealed for exercices from 2019); the consolidated-group debt-ratio proof (VII, 3) is an input |
+| IS-138 | `lib/general-expenses/rules.ts:7` | Second relevé with the return: the expenses of art. 238 A, third paragraph (payees in a non-cooperative State, payments to accounts there) that were deducted | CGI art. 54 quater; art. 238 A (not cited) | api-unused | `returnStatements` | Kledg produces only the relevé of general expenses (2067); the second relevé is due as soon as one such expense was deducted |
+| IS-139 | `lib/general-expenses/rules.ts:7` | Interest, royalties and service fees paid to a payee under a privileged tax regime (taxed 40 % or more below the French tax) deductible only with proof of real, normal operations; in a non-cooperative State, also proof that the main purpose is not to locate the expense there | CGI art. 238 A (not cited) | api-unused | `foreignExpenseDeductibility` | the list of non-cooperative States (art. 238-0 A) and the proofs are inputs |
 
 ## Local taxes
 
