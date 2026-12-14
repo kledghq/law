@@ -236,6 +236,30 @@ export function trainingReportFrameD(input: { millesime: number; trainingCharges
   return { available: true, millesime: 2026, sources: BPF_SOURCES, totalCharges: cents(r.totalDesCharges) / 100, trainerSalaries: cents(r.dontSalairesDesFormateurs) / 100, purchasesAndFees: cents(r.dontAchatsEtHonoraires) / 100 }
 }
 
+/**
+ * The accounts the notice of the BPF (n° 50199#17, cadre D) names for the
+ * two « dont » lines of cadre D: the trainers' salaries « comptabilisés dans
+ * les comptes 6411 », the purchases of training and the training fees
+ * « comptabilisés respectivement dans les comptes 604 et 6226 ». A body
+ * governed by public law may match its accounts « au travers du libellé des
+ * comptes » (`byLabel`). Which part of those accounts concerns training stays
+ * with the declarant.
+ */
+export function trainingReportFrameDAccounts(input: { millesime: number; publicBody?: boolean }): ForMillesime<{ trainerSalaries: string[]; trainingPurchases: string[]; trainingFees: string[]; byLabel: boolean }> {
+  if (input.millesime !== 2026) return { available: false, millesime: input.millesime }
+  const r = BpfD.comptesDuCadreD({ organismeDeDroitPublicIn: input.publicBody ?? false })
+  const numbers = (l: readonly bigint[]) => l.map(String)
+  return {
+    available: true,
+    millesime: 2026,
+    sources: BPF_SOURCES,
+    trainerSalaries: numbers(r.salairesDesFormateurs),
+    trainingPurchases: numbers(r.achatsDeFormation),
+    trainingFees: numbers(r.honorairesDeFormation),
+    byLabel: r.correspondanceParLeLibelle,
+  }
+}
+
 // Works sold (704): goods or services (notice 2032-NOT-SD 2026, production vendue)
 
 /**
