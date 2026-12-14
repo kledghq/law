@@ -315,9 +315,11 @@
       ],
       "frequency": "each year, with the return of results of the exercice (2065 for a company at IS), for the premises rented on 1 January of the year of filing",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg's liasse has no DECLOYER table; rents (account 6132) are booked but neither the premises (address, surface) nor the lease are recorded."
+        "status": "supported",
+        "where": [
+          "lib/premises/"
+        ],
+        "note": "Simple case: a premises record; premises rented on 1 January are declared, a domiciliation is to check; rent entered or read from 6132; the DECLOYER worksheet; deadline with 15 days more online and a yearly 'nothing changed, still due' reminder; DECLOYER liasse row (premises.db.test.ts). Filing is online by the user. Values provisional in lib/premises/law-missing.ts (CGI 1498 bis, ann. IV 121 quinquies-0 DC)."
       },
       "law": []
     },

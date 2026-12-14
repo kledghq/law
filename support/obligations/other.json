@@ -139,9 +139,11 @@
       ],
       "frequency": "each year, with the return of results",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Not in Kledg. Supporting it would take the loans received (accounts 16 and 455 with their lender, date, amount, rate and term) and the 2062 layout."
+        "status": "supported",
+        "where": [
+          "lib/loans/"
+        ],
+        "note": "Simple case: a loans register with its yearly schedule; bank loans exempt; contracts of the year counted together for the 5 000 € threshold; money on 455/168 with no register entry flagged to check; PDF worksheet with the 2062 fields; deadline with the 2065 and a 2062 row in the liasse lists (loans.db.test.ts). Kledg does not file. Values provisional in lib/loans/law-missing.ts (CGI ann. IV 23 L, ann. III 49 B)."
       },
       "law": []
     },
@@ -315,9 +317,11 @@
       ],
       "frequency": "event-driven, then every six months",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Not in Kledg. Supporting it would take a document slot on the Tiers record with its date and a reminder every six months while invoices keep coming."
+        "status": "partial",
+        "where": [
+          "lib/vigilance/"
+        ],
+        "note": "Kledg flags suppliers at 5 000 € HT or more over twelve months of invoices, stores the URSSAF attestation and the Kbis as files with their date, tracks the six-month validity with a deadline per supplier and lists missing or expired attestations (vigilance.db.test.ts). Partial: the law counts contracts and Kledg approximates them with invoices; the URSSAF authenticity check is left to the user; values provisional in lib/vigilance/law-missing.ts (C. trav. R8222-1, D8222-5)."
       },
       "law": []
     },
