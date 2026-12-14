@@ -18,121 +18,133 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 62, 12, 62, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P1 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 63, 12, 63, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P2 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 64, 12, 64, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P3 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 65, 12, 65, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P4 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 66, 12, 66, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P5 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 67, 12, 67, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P6 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 68, 12, 68, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P7 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 69, 12, 69, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P8 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 70, 12, 70, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P9 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 73, 12, 73, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P10 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 74, 12, 74, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P11 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 75, 12, 75, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P12 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 76, 12, 76, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P13 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 77, 12, 77, 30, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P14 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 78, 12, 78, 31, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P15 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 93, 12, 93, 16, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P16 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 118, 12, 118, 31, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P17 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 119, 12, 119, 34, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P18 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 122, 12, 122, 39, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P19 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 123, 12, 123, 29, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P20 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 124, 12, 124, 35, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P21 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 125, 12, 125, 35, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P22 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 126, 12, 126, 17, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P23 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 127, 12, 127, 36, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P24 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 128, 12, 128, 43, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P25 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 129, 12, 129, 38, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P26 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 130, 12, 130, 33, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P27 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 131, 12, 131, 33, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P28 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 132, 12, 132, 38, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P29 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 133, 12, 133, 41, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P30 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 206, 30, 206, 38, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P31 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 210, 5, 211, 92, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P32 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 215, 5, 218, 59, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P33 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 222, 30, 222, 60, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P34 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 227, 5, 228, 46, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P35 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 229, 30, 229, 76, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P36 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 232, 30, 232, 49, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P37 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 233, 30, 233, 59, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P38 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 234, 30, 234, 53, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P39 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 236, 30, 236, 65, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P40 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 237, 30, 237, 53, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P41 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 240, 30, 240, 60, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P42 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 244, 5, 246, 14, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P43 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 250, 40, 250, 68, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P44 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 251, 41, 251, 69, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P45 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 258, 41, 258, 49, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P46 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 259, 44, 259, 47, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P47 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 260, 49, 260, 52, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P48 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 261, 39, 261, 42, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P49 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 262, 45, 262, 48, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P50 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 263, 45, 263, 48, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P51 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 267, 27, 267, 31, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P52 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 270, 46, 270, 49, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P53 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 271, 53, 271, 56, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P54 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 272, 48, 272, 51, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P55 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 273, 43, 273, 46, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P56 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 274, 43, 274, 46, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P57 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 276, 48, 276, 51, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P58 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 278, 51, 278, 54, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P59 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 285, 5, 293, 21, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P60 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 301, 12, 301, 13, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P61 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 304, 23, 316, 4, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P62 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 317, 3, 317, 31, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P63 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 318, 3, 318, 31, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P64 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 319, 3, 319, 30, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P65 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 320, 3, 320, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P66 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 321, 3, 321, 38, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P67 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 322, 3, 322, 38, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P68 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 323, 3, 323, 38, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P69 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 325, 3, 325, 48, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P70 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 326, 3, 326, 49, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P71 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 330, 12, 330, 13, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P72 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 335, 23, 347, 4, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P73 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 348, 3, 348, 33, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P74 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 349, 3, 349, 33, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P75 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 350, 3, 350, 33, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P76 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 351, 3, 351, 31, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P77 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 352, 3, 352, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P78 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 353, 3, 353, 31, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P79 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 354, 3, 354, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P80 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 356, 3, 356, 30, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P81 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 357, 3, 357, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P82 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 361, 12, 361, 13, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P83 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 364, 23, 376, 4, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P84 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 377, 3, 377, 31, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P85 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 378, 3, 378, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P86 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 379, 3, 379, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P87 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 383, 12, 383, 15, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P88 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 384, 12, 384, 15, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P89 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 387, 25, 387, 74, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P90 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 388, 25, 388, 74, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P91 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 389, 3, 389, 28, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P92 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 390, 3, 390, 28, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P93 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 394, 12, 394, 13, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P94 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 397, 23, 397, 57, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P95 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 398, 3, 398, 45, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P96 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 398, 13, 398, 45, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P97 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 399, 3, 399, 43, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P98 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 399, 13, 399, 43, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P99 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 400, 3, 400, 48, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P100 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 400, 13, 400, 48, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P101 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 401, 3, 401, 38, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P102 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 401, 13, 401, 38, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P103 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 402, 3, 402, 44, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P104 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 402, 13, 402, 44, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P105 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 403, 3, 403, 27, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P106 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 403, 13, 403, 27, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P107 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 404, 3, 404, 45, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P108 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 404, 13, 404, 45, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P109 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 405, 3, 405, 42, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P110 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 405, 13, 405, 42, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P111 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 406, 3, 406, 47, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P112 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 406, 13, 406, 47, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P113 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 407, 3, 407, 50, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
-const $P114 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 407, 13, 407, 50, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P0 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 63, 12, 63, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P1 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 64, 12, 64, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P2 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 65, 12, 65, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P3 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 66, 12, 66, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P4 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 67, 12, 67, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P5 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 68, 12, 68, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P6 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 69, 12, 69, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P7 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 70, 12, 70, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P8 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 71, 12, 71, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P9 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 74, 12, 74, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P10 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 75, 12, 75, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P11 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 76, 12, 76, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P12 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 77, 12, 77, 20, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P13 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 78, 12, 78, 30, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P14 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 79, 12, 79, 31, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P15 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 94, 12, 94, 16, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P16 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 122, 12, 122, 31, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P17 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 123, 12, 123, 34, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P18 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 126, 12, 126, 39, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P19 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 127, 12, 127, 29, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P20 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 128, 12, 128, 35, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P21 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 129, 12, 129, 35, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P22 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 130, 12, 130, 17, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P23 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 131, 12, 131, 36, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P24 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 132, 12, 132, 43, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P25 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 133, 12, 133, 38, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P26 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 134, 12, 134, 33, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P27 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 135, 12, 135, 33, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P28 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 136, 12, 136, 38, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P29 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 137, 12, 137, 41, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P30 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 139, 12, 139, 31, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P31 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 140, 12, 140, 37, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P32 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 141, 12, 141, 34, ["Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P33 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 214, 30, 214, 38, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P34 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 218, 5, 219, 92, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P35 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 223, 5, 226, 59, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P36 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 230, 30, 230, 60, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P37 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 235, 5, 236, 46, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P38 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 237, 30, 237, 76, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P39 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 240, 30, 240, 49, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P40 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 241, 30, 241, 59, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P41 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 242, 30, 242, 53, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P42 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 244, 30, 244, 65, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P43 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 245, 30, 245, 53, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P44 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 248, 30, 248, 60, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P45 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 252, 5, 254, 14, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P46 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 258, 40, 258, 68, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P47 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 259, 41, 259, 69, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P48 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 266, 41, 266, 49, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P49 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 267, 44, 267, 47, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P50 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 268, 49, 268, 52, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P51 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 269, 39, 269, 42, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P52 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 270, 45, 270, 48, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P53 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 271, 45, 271, 48, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P54 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 275, 27, 275, 31, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P55 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 278, 46, 278, 49, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P56 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 279, 53, 279, 56, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P57 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 280, 48, 280, 51, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P58 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 281, 43, 281, 46, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P59 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 282, 43, 282, 46, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P60 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 284, 48, 284, 51, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P61 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 286, 51, 286, 54, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P62 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 290, 41, 290, 44, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P63 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 291, 47, 291, 50, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P64 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 292, 44, 292, 47, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P65 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 299, 5, 307, 21, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P66 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 315, 12, 315, 13, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P67 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 318, 23, 330, 4, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P68 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 331, 3, 331, 31, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P69 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 332, 3, 332, 31, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P70 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 333, 3, 333, 30, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P71 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 334, 3, 334, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P72 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 335, 3, 335, 38, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P73 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 336, 3, 336, 38, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P74 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 337, 3, 337, 38, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P75 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 339, 3, 339, 48, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P76 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 340, 3, 340, 49, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P77 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 344, 12, 344, 13, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P78 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 349, 23, 361, 4, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P79 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 362, 3, 362, 33, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P80 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 363, 3, 363, 33, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P81 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 364, 3, 364, 33, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P82 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 365, 3, 365, 31, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P83 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 366, 3, 366, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P84 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 367, 3, 367, 31, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P85 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 368, 3, 368, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P86 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 370, 3, 370, 30, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P87 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 371, 3, 371, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P88 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 375, 12, 375, 13, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P89 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 378, 23, 390, 4, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P90 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 391, 3, 391, 31, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P91 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 392, 3, 392, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P92 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 393, 3, 393, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P93 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 397, 12, 397, 15, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P94 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 398, 12, 398, 15, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P95 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 401, 25, 401, 74, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P96 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 402, 25, 402, 74, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P97 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 403, 3, 403, 28, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P98 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 404, 3, 404, 28, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P99 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 408, 12, 408, 13, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P100 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 411, 23, 411, 57, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P101 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 412, 3, 412, 45, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P102 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 412, 13, 412, 45, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P103 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 413, 3, 413, 43, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P104 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 413, 13, 413, 43, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P105 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 414, 3, 414, 48, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P106 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 414, 13, 414, 48, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P107 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 415, 3, 415, 38, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P108 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 415, 13, 415, 38, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P109 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 416, 3, 416, 44, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P110 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 416, 13, 416, 44, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P111 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 417, 3, 417, 27, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P112 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 417, 13, 417, 27, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P113 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 418, 3, 418, 45, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P114 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 418, 13, 418, 45, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P115 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 419, 3, 419, 42, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P116 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 419, 13, 419, 42, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P117 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 420, 3, 420, 47, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P118 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 420, 13, 420, 47, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P119 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 421, 3, 421, 50, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P120 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 421, 13, 421, 50, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P121 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 422, 3, 422, 40, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P122 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 422, 13, 422, 40, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P123 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 423, 3, 423, 46, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P124 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 423, 13, 423, 46, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P125 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 424, 3, 424, 43, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
+const $P126 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr", 424, 13, 424, 43, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation"])
 
 export type LigneDuCadreVI =
   | R.Enum<"LigneX5", R.Unit>
@@ -156,11 +168,14 @@ export const LigneDuCadreVI = {
 
 export type Ligne =
   | R.Enum<"L24", R.Unit>
+  | R.Enum<"L33", R.Unit>
   | R.Enum<"L35", R.Unit>
   | R.Enum<"L49", R.Unit>
   | R.Enum<"L50", R.Unit>
   | R.Enum<"L51", R.Unit>
+  | R.Enum<"L54", R.Unit>
   | R.Enum<"L55", R.Unit>
+  | R.Enum<"L56", R.Unit>
   | R.Enum<"L57", R.Unit>
   | R.Enum<"LX4", R.Unit>
   | R.Enum<"LX5", R.Unit>
@@ -170,18 +185,21 @@ export type Ligne =
   | R.Enum<"LZ5", R.Unit>;
 export const Ligne = {
   L24: (v: R.Unit): Ligne => R.inj("L24", v, 0),
-  L35: (v: R.Unit): Ligne => R.inj("L35", v, 1),
-  L49: (v: R.Unit): Ligne => R.inj("L49", v, 2),
-  L50: (v: R.Unit): Ligne => R.inj("L50", v, 3),
-  L51: (v: R.Unit): Ligne => R.inj("L51", v, 4),
-  L55: (v: R.Unit): Ligne => R.inj("L55", v, 5),
-  L57: (v: R.Unit): Ligne => R.inj("L57", v, 6),
-  LX4: (v: R.Unit): Ligne => R.inj("LX4", v, 7),
-  LX5: (v: R.Unit): Ligne => R.inj("LX5", v, 8),
-  LY4: (v: R.Unit): Ligne => R.inj("LY4", v, 9),
-  LY5: (v: R.Unit): Ligne => R.inj("LY5", v, 10),
-  LZ4: (v: R.Unit): Ligne => R.inj("LZ4", v, 11),
-  LZ5: (v: R.Unit): Ligne => R.inj("LZ5", v, 12),
+  L33: (v: R.Unit): Ligne => R.inj("L33", v, 1),
+  L35: (v: R.Unit): Ligne => R.inj("L35", v, 2),
+  L49: (v: R.Unit): Ligne => R.inj("L49", v, 3),
+  L50: (v: R.Unit): Ligne => R.inj("L50", v, 4),
+  L51: (v: R.Unit): Ligne => R.inj("L51", v, 5),
+  L54: (v: R.Unit): Ligne => R.inj("L54", v, 6),
+  L55: (v: R.Unit): Ligne => R.inj("L55", v, 7),
+  L56: (v: R.Unit): Ligne => R.inj("L56", v, 8),
+  L57: (v: R.Unit): Ligne => R.inj("L57", v, 9),
+  LX4: (v: R.Unit): Ligne => R.inj("LX4", v, 10),
+  LX5: (v: R.Unit): Ligne => R.inj("LX5", v, 11),
+  LY4: (v: R.Unit): Ligne => R.inj("LY4", v, 12),
+  LY5: (v: R.Unit): Ligne => R.inj("LY5", v, 13),
+  LZ4: (v: R.Unit): Ligne => R.inj("LZ4", v, 14),
+  LZ5: (v: R.Unit): Ligne => R.inj("LZ5", v, 15),
 } as const
 
 export type Cadre =
@@ -233,6 +251,9 @@ export interface OuSeDeclarent {
   readonly ligneDeLAcciseDue: Ligne;
   readonly ligneDesTaxesAssimilees: Ligne;
   readonly ligneDeLaBaseDesAcomptes: Ligne;
+  readonly ligneDeLaTvaDue: Ligne;
+  readonly ligneDeLaTvaNetteDue: Ligne;
+  readonly ligneDuTotalAPayer: Ligne;
 }
 
 export interface TestSoldeDuEtAcomptes {
@@ -292,7 +313,7 @@ export interface TestCodesDuCadreVIIn {
 export interface TestOuSeDeclarentIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126];
 
 export function recapitulation(recapitulationIn: RecapitulationIn): Recapitulation {
   let ligne11!: R.Money;
@@ -352,7 +373,7 @@ export function recapitulation(recapitulationIn: RecapitulationIn): Recapitulati
   creditAcciseConstate = recapitulationIn.creditAcciseConstateIn;
   acciseDue = recapitulationIn.acciseDueIn;
   taxesAssimilees = recapitulationIn.taxesAssimileesIn;
-  ligne49__1 = R.present([ligne35, loc[30]] as const);
+  ligne49__1 = R.present([ligne35, loc[33]] as const);
   if (ligne49__1.tag === "Absent") {
     R.error("NoValue", loc[0]);
   }
@@ -369,7 +390,7 @@ export function recapitulation(recapitulationIn: RecapitulationIn): Recapitulati
         ligne50__1 = R.roundMoney(remboursementDemande);
      }
   }
-  ligne50__2 = R.present([ligne50__1, loc[31]] as const);
+  ligne50__2 = R.present([ligne50__1, loc[34]] as const);
   if (ligne50__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -386,7 +407,7 @@ export function recapitulation(recapitulationIn: RecapitulationIn): Recapitulati
         ligne52__1 = R.roundMoney(creditAImputerSurAcomptes);
      }
   }
-  ligne52__2 = R.present([ligne52__1, loc[32]] as const);
+  ligne52__2 = R.present([ligne52__1, loc[35]] as const);
   if (ligne52__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -394,7 +415,7 @@ export function recapitulation(recapitulationIn: RecapitulationIn): Recapitulati
     arg = ligne52__2.value;
     ligne52 = arg[0];
   }
-  ligne51__1 = R.present([((ligne49 - ligne50) - ligne52), loc[33]] as const);
+  ligne51__1 = R.present([((ligne49 - ligne50) - ligne52), loc[36]] as const);
   if (ligne51__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -407,7 +428,7 @@ export function recapitulation(recapitulationIn: RecapitulationIn): Recapitulati
   } else {
      ligneX5__1 = R.roundMoney(creditAcciseConstate);
   }
-  ligneX5__2 = R.present([ligneX5__1, loc[34]] as const);
+  ligneX5__2 = R.present([ligneX5__1, loc[37]] as const);
   if (ligneX5__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -415,7 +436,7 @@ export function recapitulation(recapitulationIn: RecapitulationIn): Recapitulati
     arg = ligneX5__2.value;
     ligneX5 = arg[0];
   }
-  ligneY5__1 = R.present([(R.roundMoney(creditAcciseConstate) - ligneX5), loc[35]] as const);
+  ligneY5__1 = R.present([(R.roundMoney(creditAcciseConstate) - ligneX5), loc[38]] as const);
   if (ligneY5__1.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -423,7 +444,7 @@ export function recapitulation(recapitulationIn: RecapitulationIn): Recapitulati
     arg = ligneY5__1.value;
     ligneY5 = arg[0];
   }
-  ligne54__1 = R.present([(ligne33 - ligneX5), loc[36]] as const);
+  ligne54__1 = R.present([(ligne33 - ligneX5), loc[39]] as const);
   if (ligne54__1.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -431,7 +452,7 @@ export function recapitulation(recapitulationIn: RecapitulationIn): Recapitulati
     arg = ligne54__1.value;
     ligne54 = arg[0];
   }
-  ligne55__1 = R.present([R.roundMoney(taxesAssimilees), loc[37]] as const);
+  ligne55__1 = R.present([R.roundMoney(taxesAssimilees), loc[40]] as const);
   if (ligne55__1.tag === "Absent") {
     R.error("NoValue", loc[7]);
   }
@@ -439,7 +460,7 @@ export function recapitulation(recapitulationIn: RecapitulationIn): Recapitulati
     arg = ligne55__1.value;
     ligne55 = arg[0];
   }
-  ligneZ5__1 = R.present([R.roundMoney(acciseDue), loc[38]] as const);
+  ligneZ5__1 = R.present([R.roundMoney(acciseDue), loc[41]] as const);
   if (ligneZ5__1.tag === "Absent") {
     R.error("NoValue", loc[8]);
   }
@@ -447,7 +468,7 @@ export function recapitulation(recapitulationIn: RecapitulationIn): Recapitulati
     arg = ligneZ5__1.value;
     ligneZ5 = arg[0];
   }
-  ligneX4__1 = R.present([R.roundMoney(creditAcciseConstate), loc[39]] as const);
+  ligneX4__1 = R.present([R.roundMoney(creditAcciseConstate), loc[42]] as const);
   if (ligneX4__1.tag === "Absent") {
     R.error("NoValue", loc[9]);
   }
@@ -455,7 +476,7 @@ export function recapitulation(recapitulationIn: RecapitulationIn): Recapitulati
     arg = ligneX4__1.value;
     ligneX4 = arg[0];
   }
-  ligneZ4__1 = R.present([R.roundMoney(acciseDue), loc[40]] as const);
+  ligneZ4__1 = R.present([R.roundMoney(acciseDue), loc[43]] as const);
   if (ligneZ4__1.tag === "Absent") {
     R.error("NoValue", loc[10]);
   }
@@ -463,7 +484,7 @@ export function recapitulation(recapitulationIn: RecapitulationIn): Recapitulati
     arg = ligneZ4__1.value;
     ligneZ4 = arg[0];
   }
-  ligne56__1 = R.present([((ligne54 + ligne55) + ligneZ5), loc[41]] as const);
+  ligne56__1 = R.present([((ligne54 + ligne55) + ligneZ5), loc[44]] as const);
   if (ligne56__1.tag === "Absent") {
     R.error("NoValue", loc[11]);
   }
@@ -476,7 +497,7 @@ export function recapitulation(recapitulationIn: RecapitulationIn): Recapitulati
   } else {
      ligne57__1 = BigInt(0);
   }
-  ligne57__2 = R.present([ligne57__1, loc[42]] as const);
+  ligne57__2 = R.present([ligne57__1, loc[45]] as const);
   if (ligne57__2.tag === "Absent") {
     R.error("NoValue", loc[12]);
   }
@@ -484,7 +505,7 @@ export function recapitulation(recapitulationIn: RecapitulationIn): Recapitulati
     arg = ligne57__2.value;
     ligne57 = arg[0];
   }
-  acompteDeJuillet__1 = R.present([R.roundMoney(R.multMonRat(ligne57, R.Decimal.of("11/20"))), loc[43]] as const);
+  acompteDeJuillet__1 = R.present([R.roundMoney(R.multMonRat(ligne57, R.Decimal.of("11/20"))), loc[46]] as const);
   if (acompteDeJuillet__1.tag === "Absent") {
     R.error("NoValue", loc[13]);
   }
@@ -492,7 +513,7 @@ export function recapitulation(recapitulationIn: RecapitulationIn): Recapitulati
     arg = acompteDeJuillet__1.value;
     acompteDeJuillet = arg[0];
   }
-  acompteDeDecembre__1 = R.present([R.roundMoney(R.multMonRat(ligne57, R.Decimal.of("2/5"))), loc[44]] as const);
+  acompteDeDecembre__1 = R.present([R.roundMoney(R.multMonRat(ligne57, R.Decimal.of("2/5"))), loc[47]] as const);
   if (acompteDeDecembre__1.tag === "Absent") {
     R.error("NoValue", loc[14]);
   }
@@ -534,7 +555,7 @@ export function codeDeCase(codeDeCaseIn: CodeDeCaseIn): CodeDeCase {
   else if (ligne.tag === "Ligne56") {
     code__1 = BigInt(9992);
   }
-  code__2 = R.present([code__1, loc[59]] as const);
+  code__2 = R.present([code__1, loc[65]] as const);
   if (code__2.tag === "Absent") {
     R.error("NoValue", loc[15]);
   }
@@ -575,7 +596,13 @@ export function ouSeDeclarent(ouSeDeclarentIn: OuSeDeclarentIn): OuSeDeclarent {
   let ligneDesTaxesAssimilees__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
   let ligneDeLaBaseDesAcomptes!: Ligne;
   let ligneDeLaBaseDesAcomptes__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
-  cadreDeLaDemande__1 = R.present([R.inj("CadreVII", R.UNIT, 0), loc[45]] as const);
+  let ligneDeLaTvaDue!: Ligne;
+  let ligneDeLaTvaDue__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
+  let ligneDeLaTvaNetteDue!: Ligne;
+  let ligneDeLaTvaNetteDue__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
+  let ligneDuTotalAPayer!: Ligne;
+  let ligneDuTotalAPayer__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
+  cadreDeLaDemande__1 = R.present([R.inj("CadreVII", R.UNIT, 0), loc[48]] as const);
   if (cadreDeLaDemande__1.tag === "Absent") {
     R.error("NoValue", loc[16]);
   }
@@ -583,7 +610,7 @@ export function ouSeDeclarent(ouSeDeclarentIn: OuSeDeclarentIn): OuSeDeclarent {
     arg = cadreDeLaDemande__1.value;
     cadreDeLaDemande = arg[0];
   }
-  ligneDuRemboursement__1 = R.present([R.inj("L50", R.UNIT, 3), loc[46]] as const);
+  ligneDuRemboursement__1 = R.present([R.inj("L50", R.UNIT, 4), loc[49]] as const);
   if (ligneDuRemboursement__1.tag === "Absent") {
     R.error("NoValue", loc[17]);
   }
@@ -591,7 +618,7 @@ export function ouSeDeclarent(ouSeDeclarentIn: OuSeDeclarentIn): OuSeDeclarent {
     arg = ligneDuRemboursement__1.value;
     ligneDuRemboursement = arg[0];
   }
-  ligneDuSoldeExcedentaire__1 = R.present([R.inj("L49", R.UNIT, 2), loc[47]] as const);
+  ligneDuSoldeExcedentaire__1 = R.present([R.inj("L49", R.UNIT, 3), loc[50]] as const);
   if (ligneDuSoldeExcedentaire__1.tag === "Absent") {
     R.error("NoValue", loc[18]);
   }
@@ -599,7 +626,7 @@ export function ouSeDeclarent(ouSeDeclarentIn: OuSeDeclarentIn): OuSeDeclarent {
     arg = ligneDuSoldeExcedentaire__1.value;
     ligneDuSoldeExcedentaire = arg[0];
   }
-  ligneDuDecompte__1 = R.present([R.inj("L35", R.UNIT, 1), loc[48]] as const);
+  ligneDuDecompte__1 = R.present([R.inj("L35", R.UNIT, 2), loc[51]] as const);
   if (ligneDuDecompte__1.tag === "Absent") {
     R.error("NoValue", loc[19]);
   }
@@ -607,7 +634,7 @@ export function ouSeDeclarent(ouSeDeclarentIn: OuSeDeclarentIn): OuSeDeclarent {
     arg = ligneDuDecompte__1.value;
     ligneDuDecompte = arg[0];
   }
-  ligneDuCreditReporte__1 = R.present([R.inj("L51", R.UNIT, 4), loc[49]] as const);
+  ligneDuCreditReporte__1 = R.present([R.inj("L51", R.UNIT, 5), loc[52]] as const);
   if (ligneDuCreditReporte__1.tag === "Absent") {
     R.error("NoValue", loc[20]);
   }
@@ -615,7 +642,7 @@ export function ouSeDeclarent(ouSeDeclarentIn: OuSeDeclarentIn): OuSeDeclarent {
     arg = ligneDuCreditReporte__1.value;
     ligneDuCreditReporte = arg[0];
   }
-  ligneDuReportSuivant__1 = R.present([R.inj("L24", R.UNIT, 0), loc[50]] as const);
+  ligneDuReportSuivant__1 = R.present([R.inj("L24", R.UNIT, 0), loc[53]] as const);
   if (ligneDuReportSuivant__1.tag === "Absent") {
     R.error("NoValue", loc[21]);
   }
@@ -623,7 +650,7 @@ export function ouSeDeclarent(ouSeDeclarentIn: OuSeDeclarentIn): OuSeDeclarent {
     arg = ligneDuReportSuivant__1.value;
     ligneDuReportSuivant = arg[0];
   }
-  unite__1 = R.present([R.inj("Euro", R.UNIT, 0), loc[51]] as const);
+  unite__1 = R.present([R.inj("Euro", R.UNIT, 0), loc[54]] as const);
   if (unite__1.tag === "Absent") {
     R.error("NoValue", loc[22]);
   }
@@ -631,7 +658,7 @@ export function ouSeDeclarent(ouSeDeclarentIn: OuSeDeclarentIn): OuSeDeclarent {
     arg = unite__1.value;
     unite = arg[0];
   }
-  totalDuCreditDAccise__1 = R.present([R.inj("LX4", R.UNIT, 7), loc[52]] as const);
+  totalDuCreditDAccise__1 = R.present([R.inj("LX4", R.UNIT, 10), loc[55]] as const);
   if (totalDuCreditDAccise__1.tag === "Absent") {
     R.error("NoValue", loc[23]);
   }
@@ -639,7 +666,7 @@ export function ouSeDeclarent(ouSeDeclarentIn: OuSeDeclarentIn): OuSeDeclarent {
     arg = totalDuCreditDAccise__1.value;
     totalDuCreditDAccise = arg[0];
   }
-  ligneDuCreditDAcciseImpute__1 = R.present([R.inj("LX5", R.UNIT, 8), loc[53]] as const);
+  ligneDuCreditDAcciseImpute__1 = R.present([R.inj("LX5", R.UNIT, 11), loc[56]] as const);
   if (ligneDuCreditDAcciseImpute__1.tag === "Absent") {
     R.error("NoValue", loc[24]);
   }
@@ -647,7 +674,7 @@ export function ouSeDeclarent(ouSeDeclarentIn: OuSeDeclarentIn): OuSeDeclarent {
     arg = ligneDuCreditDAcciseImpute__1.value;
     ligneDuCreditDAcciseImpute = arg[0];
   }
-  totalDuReliquatDAccise__1 = R.present([R.inj("LY4", R.UNIT, 9), loc[54]] as const);
+  totalDuReliquatDAccise__1 = R.present([R.inj("LY4", R.UNIT, 12), loc[57]] as const);
   if (totalDuReliquatDAccise__1.tag === "Absent") {
     R.error("NoValue", loc[25]);
   }
@@ -655,7 +682,7 @@ export function ouSeDeclarent(ouSeDeclarentIn: OuSeDeclarentIn): OuSeDeclarent {
     arg = totalDuReliquatDAccise__1.value;
     totalDuReliquatDAccise = arg[0];
   }
-  totalDeLAcciseDue__1 = R.present([R.inj("LZ4", R.UNIT, 11), loc[55]] as const);
+  totalDeLAcciseDue__1 = R.present([R.inj("LZ4", R.UNIT, 14), loc[58]] as const);
   if (totalDeLAcciseDue__1.tag === "Absent") {
     R.error("NoValue", loc[26]);
   }
@@ -663,7 +690,7 @@ export function ouSeDeclarent(ouSeDeclarentIn: OuSeDeclarentIn): OuSeDeclarent {
     arg = totalDeLAcciseDue__1.value;
     totalDeLAcciseDue = arg[0];
   }
-  ligneDeLAcciseDue__1 = R.present([R.inj("LZ5", R.UNIT, 12), loc[56]] as const);
+  ligneDeLAcciseDue__1 = R.present([R.inj("LZ5", R.UNIT, 15), loc[59]] as const);
   if (ligneDeLAcciseDue__1.tag === "Absent") {
     R.error("NoValue", loc[27]);
   }
@@ -671,7 +698,7 @@ export function ouSeDeclarent(ouSeDeclarentIn: OuSeDeclarentIn): OuSeDeclarent {
     arg = ligneDeLAcciseDue__1.value;
     ligneDeLAcciseDue = arg[0];
   }
-  ligneDesTaxesAssimilees__1 = R.present([R.inj("L55", R.UNIT, 5), loc[57]] as const);
+  ligneDesTaxesAssimilees__1 = R.present([R.inj("L55", R.UNIT, 7), loc[60]] as const);
   if (ligneDesTaxesAssimilees__1.tag === "Absent") {
     R.error("NoValue", loc[28]);
   }
@@ -679,7 +706,7 @@ export function ouSeDeclarent(ouSeDeclarentIn: OuSeDeclarentIn): OuSeDeclarent {
     arg = ligneDesTaxesAssimilees__1.value;
     ligneDesTaxesAssimilees = arg[0];
   }
-  ligneDeLaBaseDesAcomptes__1 = R.present([R.inj("L57", R.UNIT, 6), loc[58]] as const);
+  ligneDeLaBaseDesAcomptes__1 = R.present([R.inj("L57", R.UNIT, 9), loc[61]] as const);
   if (ligneDeLaBaseDesAcomptes__1.tag === "Absent") {
     R.error("NoValue", loc[29]);
   }
@@ -687,7 +714,31 @@ export function ouSeDeclarent(ouSeDeclarentIn: OuSeDeclarentIn): OuSeDeclarent {
     arg = ligneDeLaBaseDesAcomptes__1.value;
     ligneDeLaBaseDesAcomptes = arg[0];
   }
-  return { cadreDeLaDemande: cadreDeLaDemande, ligneDuRemboursement: ligneDuRemboursement, ligneDuSoldeExcedentaire: ligneDuSoldeExcedentaire, ligneDuDecompte: ligneDuDecompte, ligneDuCreditReporte: ligneDuCreditReporte, ligneDuReportSuivant: ligneDuReportSuivant, unite: unite, totalDuCreditDAccise: totalDuCreditDAccise, ligneDuCreditDAcciseImpute: ligneDuCreditDAcciseImpute, totalDuReliquatDAccise: totalDuReliquatDAccise, totalDeLAcciseDue: totalDeLAcciseDue, ligneDeLAcciseDue: ligneDeLAcciseDue, ligneDesTaxesAssimilees: ligneDesTaxesAssimilees, ligneDeLaBaseDesAcomptes: ligneDeLaBaseDesAcomptes };
+  ligneDeLaTvaDue__1 = R.present([R.inj("L33", R.UNIT, 1), loc[62]] as const);
+  if (ligneDeLaTvaDue__1.tag === "Absent") {
+    R.error("NoValue", loc[30]);
+  }
+  else if (ligneDeLaTvaDue__1.tag === "Present") {
+    arg = ligneDeLaTvaDue__1.value;
+    ligneDeLaTvaDue = arg[0];
+  }
+  ligneDeLaTvaNetteDue__1 = R.present([R.inj("L54", R.UNIT, 6), loc[63]] as const);
+  if (ligneDeLaTvaNetteDue__1.tag === "Absent") {
+    R.error("NoValue", loc[31]);
+  }
+  else if (ligneDeLaTvaNetteDue__1.tag === "Present") {
+    arg = ligneDeLaTvaNetteDue__1.value;
+    ligneDeLaTvaNetteDue = arg[0];
+  }
+  ligneDuTotalAPayer__1 = R.present([R.inj("L56", R.UNIT, 8), loc[64]] as const);
+  if (ligneDuTotalAPayer__1.tag === "Absent") {
+    R.error("NoValue", loc[32]);
+  }
+  else if (ligneDuTotalAPayer__1.tag === "Present") {
+    arg = ligneDuTotalAPayer__1.value;
+    ligneDuTotalAPayer = arg[0];
+  }
+  return { cadreDeLaDemande: cadreDeLaDemande, ligneDuRemboursement: ligneDuRemboursement, ligneDuSoldeExcedentaire: ligneDuSoldeExcedentaire, ligneDuDecompte: ligneDuDecompte, ligneDuCreditReporte: ligneDuCreditReporte, ligneDuReportSuivant: ligneDuReportSuivant, unite: unite, totalDuCreditDAccise: totalDuCreditDAccise, ligneDuCreditDAcciseImpute: ligneDuCreditDAcciseImpute, totalDuReliquatDAccise: totalDuReliquatDAccise, totalDeLAcciseDue: totalDeLAcciseDue, ligneDeLAcciseDue: ligneDeLAcciseDue, ligneDesTaxesAssimilees: ligneDesTaxesAssimilees, ligneDeLaBaseDesAcomptes: ligneDeLaBaseDesAcomptes, ligneDeLaTvaDue: ligneDeLaTvaDue, ligneDeLaTvaNetteDue: ligneDeLaTvaNetteDue, ligneDuTotalAPayer: ligneDuTotalAPayer };
 }
 
 export function testSoldeDuEtAcomptes(testSoldeDuEtAcomptesIn: TestSoldeDuEtAcomptesIn): TestSoldeDuEtAcomptes {
@@ -698,9 +749,9 @@ export function testSoldeDuEtAcomptes(testSoldeDuEtAcomptesIn: TestSoldeDuEtAcom
   let arg!: readonly [Recapitulation, R.SourcePosition];
   result = recapitulation({ ligne11In: BigInt(100000), ligne12In: BigInt(0), ligne16In: BigInt(3002100100), ligne22In: BigInt(601100), ligne33In: BigInt(3000578700), ligne35In: BigInt(0), remboursementDemandeIn: BigInt(0), creditAImputerSurAcomptesIn: BigInt(0), creditAcciseConstateIn: BigInt(45000), acciseDueIn: BigInt(8000), taxesAssimileesIn: BigInt(12050) });
   result1 = { ligne49: result.ligne49, ligne50: result.ligne50, ligne51: result.ligne51, ligne52: result.ligne52, ligneX5: result.ligneX5, ligneY5: result.ligneY5, ligne54: result.ligne54, ligne55: result.ligne55, ligneZ5: result.ligneZ5, ligneX4: result.ligneX4, ligneZ4: result.ligneZ4, ligne56: result.ligne56, ligne57: result.ligne57, acompteDeJuillet: result.acompteDeJuillet, acompteDeDecembre: result.acompteDeDecembre };
-  r__1 = R.present([result1, loc[61]] as const);
+  r__1 = R.present([result1, loc[67]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[60]);
+    R.error("NoValue", loc[66]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -708,39 +759,39 @@ export function testSoldeDuEtAcomptes(testSoldeDuEtAcomptesIn: TestSoldeDuEtAcom
   }
   if ((!(r.ligneX5 === BigInt(45000)))) {
     r;
-    R.error("AssertionFailed", loc[62]);
+    R.error("AssertionFailed", loc[68]);
   }
   if ((!(r.ligneX4 === BigInt(45000)))) {
     r;
-    R.error("AssertionFailed", loc[63]);
+    R.error("AssertionFailed", loc[69]);
   }
   if ((!(r.ligneZ4 === BigInt(8000)))) {
     r;
-    R.error("AssertionFailed", loc[64]);
+    R.error("AssertionFailed", loc[70]);
   }
   if ((!(r.ligneY5 === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[65]);
+    R.error("AssertionFailed", loc[71]);
   }
   if ((!(r.ligne54 === BigInt(3000533700)))) {
     r;
-    R.error("AssertionFailed", loc[66]);
+    R.error("AssertionFailed", loc[72]);
   }
   if ((!(r.ligne56 === BigInt(3000553800)))) {
     r;
-    R.error("AssertionFailed", loc[67]);
+    R.error("AssertionFailed", loc[73]);
   }
   if ((!(r.ligne57 === BigInt(3001399000)))) {
     r;
-    R.error("AssertionFailed", loc[68]);
+    R.error("AssertionFailed", loc[74]);
   }
   if ((!(r.acompteDeJuillet === BigInt(1650769500)))) {
     r;
-    R.error("AssertionFailed", loc[69]);
+    R.error("AssertionFailed", loc[75]);
   }
   if ((!(r.acompteDeDecembre === BigInt(1200559600)))) {
     r;
-    R.error("AssertionFailed", loc[70]);
+    R.error("AssertionFailed", loc[76]);
   }
   return { r: r };
 }
@@ -753,9 +804,9 @@ export function testSoldeExcedentaire(testSoldeExcedentaireIn: TestSoldeExcedent
   let arg!: readonly [Recapitulation, R.SourcePosition];
   result = recapitulation({ ligne11In: BigInt(0), ligne12In: BigInt(0), ligne16In: BigInt(400000), ligne22In: BigInt(500000), ligne33In: BigInt(0), ligne35In: BigInt(350000), remboursementDemandeIn: BigInt(200000), creditAImputerSurAcomptesIn: BigInt(100000), creditAcciseConstateIn: BigInt(30000), acciseDueIn: BigInt(0), taxesAssimileesIn: BigInt(4000) });
   result1 = { ligne49: result.ligne49, ligne50: result.ligne50, ligne51: result.ligne51, ligne52: result.ligne52, ligneX5: result.ligneX5, ligneY5: result.ligneY5, ligne54: result.ligne54, ligne55: result.ligne55, ligneZ5: result.ligneZ5, ligneX4: result.ligneX4, ligneZ4: result.ligneZ4, ligne56: result.ligne56, ligne57: result.ligne57, acompteDeJuillet: result.acompteDeJuillet, acompteDeDecembre: result.acompteDeDecembre };
-  r__1 = R.present([result1, loc[72]] as const);
+  r__1 = R.present([result1, loc[78]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[71]);
+    R.error("NoValue", loc[77]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -763,39 +814,39 @@ export function testSoldeExcedentaire(testSoldeExcedentaireIn: TestSoldeExcedent
   }
   if ((!(r.ligne49 === BigInt(350000)))) {
     r;
-    R.error("AssertionFailed", loc[73]);
+    R.error("AssertionFailed", loc[79]);
   }
   if ((!(r.ligne50 === BigInt(200000)))) {
     r;
-    R.error("AssertionFailed", loc[74]);
+    R.error("AssertionFailed", loc[80]);
   }
   if ((!(r.ligne52 === BigInt(100000)))) {
     r;
-    R.error("AssertionFailed", loc[75]);
+    R.error("AssertionFailed", loc[81]);
   }
   if ((!(r.ligne51 === BigInt(50000)))) {
     r;
-    R.error("AssertionFailed", loc[76]);
+    R.error("AssertionFailed", loc[82]);
   }
   if ((!(r.ligneX5 === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[77]);
+    R.error("AssertionFailed", loc[83]);
   }
   if ((!(r.ligneY5 === BigInt(30000)))) {
     r;
-    R.error("AssertionFailed", loc[78]);
+    R.error("AssertionFailed", loc[84]);
   }
   if ((!(r.ligne54 === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[79]);
+    R.error("AssertionFailed", loc[85]);
   }
   if ((!(r.ligne56 === BigInt(4000)))) {
     r;
-    R.error("AssertionFailed", loc[80]);
+    R.error("AssertionFailed", loc[86]);
   }
   if ((!(r.ligne57 === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[81]);
+    R.error("AssertionFailed", loc[87]);
   }
   return { r: r };
 }
@@ -808,9 +859,9 @@ export function testRemboursementPlafonne(testRemboursementPlafonneIn: TestRembo
   let arg!: readonly [Recapitulation, R.SourcePosition];
   result = recapitulation({ ligne11In: BigInt(0), ligne12In: BigInt(0), ligne16In: BigInt(0), ligne22In: BigInt(0), ligne33In: BigInt(0), ligne35In: BigInt(80000), remboursementDemandeIn: BigInt(500000), creditAImputerSurAcomptesIn: BigInt(10000), creditAcciseConstateIn: BigInt(0), acciseDueIn: BigInt(0), taxesAssimileesIn: BigInt(0) });
   result1 = { ligne49: result.ligne49, ligne50: result.ligne50, ligne51: result.ligne51, ligne52: result.ligne52, ligneX5: result.ligneX5, ligneY5: result.ligneY5, ligne54: result.ligne54, ligne55: result.ligne55, ligneZ5: result.ligneZ5, ligneX4: result.ligneX4, ligneZ4: result.ligneZ4, ligne56: result.ligne56, ligne57: result.ligne57, acompteDeJuillet: result.acompteDeJuillet, acompteDeDecembre: result.acompteDeDecembre };
-  r__1 = R.present([result1, loc[83]] as const);
+  r__1 = R.present([result1, loc[89]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[82]);
+    R.error("NoValue", loc[88]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -818,15 +869,15 @@ export function testRemboursementPlafonne(testRemboursementPlafonneIn: TestRembo
   }
   if ((!(r.ligne50 === BigInt(80000)))) {
     r;
-    R.error("AssertionFailed", loc[84]);
+    R.error("AssertionFailed", loc[90]);
   }
   if ((!(r.ligne52 === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[85]);
+    R.error("AssertionFailed", loc[91]);
   }
   if ((!(r.ligne51 === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[86]);
+    R.error("AssertionFailed", loc[92]);
   }
   return { r: r };
 }
@@ -843,9 +894,9 @@ export function testCodesDuCadreVI(testCodesDuCadreVIIn: TestCodesDuCadreVIIn): 
   let l56__1!: R.Option<readonly [CodeDeCase, R.SourcePosition]>;
   result = codeDeCase({ ligneIn: R.inj("Ligne51", R.UNIT, 3) });
   result1 = { code: result.code };
-  l51__1 = R.present([result1, loc[89]] as const);
+  l51__1 = R.present([result1, loc[95]] as const);
   if (l51__1.tag === "Absent") {
-    R.error("NoValue", loc[87]);
+    R.error("NoValue", loc[93]);
   }
   else if (l51__1.tag === "Present") {
     arg = l51__1.value;
@@ -853,9 +904,9 @@ export function testCodesDuCadreVI(testCodesDuCadreVIIn: TestCodesDuCadreVIIn): 
   }
   result__1 = codeDeCase({ ligneIn: R.inj("Ligne56", R.UNIT, 7) });
   result1__1 = { code: result__1.code };
-  l56__1 = R.present([result1__1, loc[90]] as const);
+  l56__1 = R.present([result1__1, loc[96]] as const);
   if (l56__1.tag === "Absent") {
-    R.error("NoValue", loc[88]);
+    R.error("NoValue", loc[94]);
   }
   else if (l56__1.tag === "Present") {
     arg = l56__1.value;
@@ -863,11 +914,11 @@ export function testCodesDuCadreVI(testCodesDuCadreVIIn: TestCodesDuCadreVIIn): 
   }
   if ((!(l51.code === BigInt(8003)))) {
     l51;
-    R.error("AssertionFailed", loc[91]);
+    R.error("AssertionFailed", loc[97]);
   }
   if ((!(l56.code === BigInt(9992)))) {
     l56;
-    R.error("AssertionFailed", loc[92]);
+    R.error("AssertionFailed", loc[98]);
   }
   return { l51: l51, l56: l56 };
 }
@@ -879,54 +930,66 @@ export function testOuSeDeclarent(testOuSeDeclarentIn: TestOuSeDeclarentIn): Tes
   let r__1!: R.Option<readonly [OuSeDeclarent, R.SourcePosition]>;
   let arg!: readonly [OuSeDeclarent, R.SourcePosition];
   result = ouSeDeclarent({  });
-  result1 = { cadreDeLaDemande: result.cadreDeLaDemande, ligneDuRemboursement: result.ligneDuRemboursement, ligneDuSoldeExcedentaire: result.ligneDuSoldeExcedentaire, ligneDuDecompte: result.ligneDuDecompte, ligneDuCreditReporte: result.ligneDuCreditReporte, ligneDuReportSuivant: result.ligneDuReportSuivant, unite: result.unite, totalDuCreditDAccise: result.totalDuCreditDAccise, ligneDuCreditDAcciseImpute: result.ligneDuCreditDAcciseImpute, totalDuReliquatDAccise: result.totalDuReliquatDAccise, totalDeLAcciseDue: result.totalDeLAcciseDue, ligneDeLAcciseDue: result.ligneDeLAcciseDue, ligneDesTaxesAssimilees: result.ligneDesTaxesAssimilees, ligneDeLaBaseDesAcomptes: result.ligneDeLaBaseDesAcomptes };
-  r__1 = R.present([result1, loc[94]] as const);
+  result1 = { cadreDeLaDemande: result.cadreDeLaDemande, ligneDuRemboursement: result.ligneDuRemboursement, ligneDuSoldeExcedentaire: result.ligneDuSoldeExcedentaire, ligneDuDecompte: result.ligneDuDecompte, ligneDuCreditReporte: result.ligneDuCreditReporte, ligneDuReportSuivant: result.ligneDuReportSuivant, unite: result.unite, totalDuCreditDAccise: result.totalDuCreditDAccise, ligneDuCreditDAcciseImpute: result.ligneDuCreditDAcciseImpute, totalDuReliquatDAccise: result.totalDuReliquatDAccise, totalDeLAcciseDue: result.totalDeLAcciseDue, ligneDeLAcciseDue: result.ligneDeLAcciseDue, ligneDesTaxesAssimilees: result.ligneDesTaxesAssimilees, ligneDeLaBaseDesAcomptes: result.ligneDeLaBaseDesAcomptes, ligneDeLaTvaDue: result.ligneDeLaTvaDue, ligneDeLaTvaNetteDue: result.ligneDeLaTvaNetteDue, ligneDuTotalAPayer: result.ligneDuTotalAPayer };
+  r__1 = R.present([result1, loc[100]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[93]);
+    R.error("NoValue", loc[99]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[96], r.cadreDeLaDemande, R.inj("CadreVII", R.UNIT, 0)))) {
-    r;
-    R.error("AssertionFailed", loc[95]);
-  }
-  if ((!R.eq(loc[98], r.ligneDuRemboursement, R.inj("L50", R.UNIT, 3)))) {
-    r;
-    R.error("AssertionFailed", loc[97]);
-  }
-  if ((!R.eq(loc[100], r.ligneDuSoldeExcedentaire, R.inj("L49", R.UNIT, 2)))) {
-    r;
-    R.error("AssertionFailed", loc[99]);
-  }
-  if ((!R.eq(loc[102], r.ligneDuDecompte, R.inj("L35", R.UNIT, 1)))) {
+  if ((!R.eq(loc[102], r.cadreDeLaDemande, R.inj("CadreVII", R.UNIT, 0)))) {
     r;
     R.error("AssertionFailed", loc[101]);
   }
-  if ((!R.eq(loc[104], r.ligneDuCreditReporte, R.inj("L51", R.UNIT, 4)))) {
+  if ((!R.eq(loc[104], r.ligneDuRemboursement, R.inj("L50", R.UNIT, 4)))) {
     r;
     R.error("AssertionFailed", loc[103]);
   }
-  if ((!R.eq(loc[106], r.unite, R.inj("Euro", R.UNIT, 0)))) {
+  if ((!R.eq(loc[106], r.ligneDuSoldeExcedentaire, R.inj("L49", R.UNIT, 3)))) {
     r;
     R.error("AssertionFailed", loc[105]);
   }
-  if ((!R.eq(loc[108], r.totalDuCreditDAccise, R.inj("LX4", R.UNIT, 7)))) {
+  if ((!R.eq(loc[108], r.ligneDuDecompte, R.inj("L35", R.UNIT, 2)))) {
     r;
     R.error("AssertionFailed", loc[107]);
   }
-  if ((!R.eq(loc[110], r.totalDeLAcciseDue, R.inj("LZ4", R.UNIT, 11)))) {
+  if ((!R.eq(loc[110], r.ligneDuCreditReporte, R.inj("L51", R.UNIT, 5)))) {
     r;
     R.error("AssertionFailed", loc[109]);
   }
-  if ((!R.eq(loc[112], r.ligneDesTaxesAssimilees, R.inj("L55", R.UNIT, 5)))) {
+  if ((!R.eq(loc[112], r.unite, R.inj("Euro", R.UNIT, 0)))) {
     r;
     R.error("AssertionFailed", loc[111]);
   }
-  if ((!R.eq(loc[114], r.ligneDeLaBaseDesAcomptes, R.inj("L57", R.UNIT, 6)))) {
+  if ((!R.eq(loc[114], r.totalDuCreditDAccise, R.inj("LX4", R.UNIT, 10)))) {
     r;
     R.error("AssertionFailed", loc[113]);
+  }
+  if ((!R.eq(loc[116], r.totalDeLAcciseDue, R.inj("LZ4", R.UNIT, 14)))) {
+    r;
+    R.error("AssertionFailed", loc[115]);
+  }
+  if ((!R.eq(loc[118], r.ligneDesTaxesAssimilees, R.inj("L55", R.UNIT, 7)))) {
+    r;
+    R.error("AssertionFailed", loc[117]);
+  }
+  if ((!R.eq(loc[120], r.ligneDeLaBaseDesAcomptes, R.inj("L57", R.UNIT, 9)))) {
+    r;
+    R.error("AssertionFailed", loc[119]);
+  }
+  if ((!R.eq(loc[122], r.ligneDeLaTvaDue, R.inj("L33", R.UNIT, 1)))) {
+    r;
+    R.error("AssertionFailed", loc[121]);
+  }
+  if ((!R.eq(loc[124], r.ligneDeLaTvaNetteDue, R.inj("L54", R.UNIT, 6)))) {
+    r;
+    R.error("AssertionFailed", loc[123]);
+  }
+  if ((!R.eq(loc[126], r.ligneDuTotalAPayer, R.inj("L56", R.UNIT, 8)))) {
+    r;
+    R.error("AssertionFailed", loc[125]);
   }
   return { r: r };
 }
@@ -1157,19 +1220,19 @@ export const __tests: Record<string, () => unknown> = {
       testOuSeDeclarent1;
       R.error("AssertionFailed", loc[16], "Automatic test for cadre_de_la_demande: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[17], testOuSeDeclarent1.r.ligneDuRemboursement, R.inj("L50", R.UNIT, 3)))) {
+    if ((!R.eq(loc[17], testOuSeDeclarent1.r.ligneDuRemboursement, R.inj("L50", R.UNIT, 4)))) {
       testOuSeDeclarent1;
       R.error("AssertionFailed", loc[17], "Automatic test for ligne_du_remboursement: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[18], testOuSeDeclarent1.r.ligneDuSoldeExcedentaire, R.inj("L49", R.UNIT, 2)))) {
+    if ((!R.eq(loc[18], testOuSeDeclarent1.r.ligneDuSoldeExcedentaire, R.inj("L49", R.UNIT, 3)))) {
       testOuSeDeclarent1;
       R.error("AssertionFailed", loc[18], "Automatic test for ligne_du_solde_excédentaire: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[19], testOuSeDeclarent1.r.ligneDuDecompte, R.inj("L35", R.UNIT, 1)))) {
+    if ((!R.eq(loc[19], testOuSeDeclarent1.r.ligneDuDecompte, R.inj("L35", R.UNIT, 2)))) {
       testOuSeDeclarent1;
       R.error("AssertionFailed", loc[19], "Automatic test for ligne_du_décompte: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[20], testOuSeDeclarent1.r.ligneDuCreditReporte, R.inj("L51", R.UNIT, 4)))) {
+    if ((!R.eq(loc[20], testOuSeDeclarent1.r.ligneDuCreditReporte, R.inj("L51", R.UNIT, 5)))) {
       testOuSeDeclarent1;
       R.error("AssertionFailed", loc[20], "Automatic test for ligne_du_crédit_reporté: inconsistency between interpreter and runtime detected");
     }
@@ -1181,33 +1244,45 @@ export const __tests: Record<string, () => unknown> = {
       testOuSeDeclarent1;
       R.error("AssertionFailed", loc[22], "Automatic test for unité: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[23], testOuSeDeclarent1.r.totalDuCreditDAccise, R.inj("LX4", R.UNIT, 7)))) {
+    if ((!R.eq(loc[23], testOuSeDeclarent1.r.totalDuCreditDAccise, R.inj("LX4", R.UNIT, 10)))) {
       testOuSeDeclarent1;
       R.error("AssertionFailed", loc[23], "Automatic test for total_du_crédit_d_accise: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[24], testOuSeDeclarent1.r.ligneDuCreditDAcciseImpute, R.inj("LX5", R.UNIT, 8)))) {
+    if ((!R.eq(loc[24], testOuSeDeclarent1.r.ligneDuCreditDAcciseImpute, R.inj("LX5", R.UNIT, 11)))) {
       testOuSeDeclarent1;
       R.error("AssertionFailed", loc[24], "Automatic test for ligne_du_crédit_d_accise_imputé: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[25], testOuSeDeclarent1.r.totalDuReliquatDAccise, R.inj("LY4", R.UNIT, 9)))) {
+    if ((!R.eq(loc[25], testOuSeDeclarent1.r.totalDuReliquatDAccise, R.inj("LY4", R.UNIT, 12)))) {
       testOuSeDeclarent1;
       R.error("AssertionFailed", loc[25], "Automatic test for total_du_reliquat_d_accise: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[26], testOuSeDeclarent1.r.totalDeLAcciseDue, R.inj("LZ4", R.UNIT, 11)))) {
+    if ((!R.eq(loc[26], testOuSeDeclarent1.r.totalDeLAcciseDue, R.inj("LZ4", R.UNIT, 14)))) {
       testOuSeDeclarent1;
       R.error("AssertionFailed", loc[26], "Automatic test for total_de_l_accise_due: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[27], testOuSeDeclarent1.r.ligneDeLAcciseDue, R.inj("LZ5", R.UNIT, 12)))) {
+    if ((!R.eq(loc[27], testOuSeDeclarent1.r.ligneDeLAcciseDue, R.inj("LZ5", R.UNIT, 15)))) {
       testOuSeDeclarent1;
       R.error("AssertionFailed", loc[27], "Automatic test for ligne_de_l_accise_due: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[28], testOuSeDeclarent1.r.ligneDesTaxesAssimilees, R.inj("L55", R.UNIT, 5)))) {
+    if ((!R.eq(loc[28], testOuSeDeclarent1.r.ligneDesTaxesAssimilees, R.inj("L55", R.UNIT, 7)))) {
       testOuSeDeclarent1;
       R.error("AssertionFailed", loc[28], "Automatic test for ligne_des_taxes_assimilées: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[29], testOuSeDeclarent1.r.ligneDeLaBaseDesAcomptes, R.inj("L57", R.UNIT, 6)))) {
+    if ((!R.eq(loc[29], testOuSeDeclarent1.r.ligneDeLaBaseDesAcomptes, R.inj("L57", R.UNIT, 9)))) {
       testOuSeDeclarent1;
       R.error("AssertionFailed", loc[29], "Automatic test for ligne_de_la_base_des_acomptes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[30], testOuSeDeclarent1.r.ligneDeLaTvaDue, R.inj("L33", R.UNIT, 1)))) {
+      testOuSeDeclarent1;
+      R.error("AssertionFailed", loc[30], "Automatic test for ligne_de_la_tva_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[31], testOuSeDeclarent1.r.ligneDeLaTvaNetteDue, R.inj("L54", R.UNIT, 6)))) {
+      testOuSeDeclarent1;
+      R.error("AssertionFailed", loc[31], "Automatic test for ligne_de_la_tva_nette_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[32], testOuSeDeclarent1.r.ligneDuTotalAPayer, R.inj("L56", R.UNIT, 8)))) {
+      testOuSeDeclarent1;
+      R.error("AssertionFailed", loc[32], "Automatic test for ligne_du_total_à_payer: inconsistency between interpreter and runtime detected");
     }
     testOuSeDeclarentTest = testOuSeDeclarent1;
     return testOuSeDeclarentTest;

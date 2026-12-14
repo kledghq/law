@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import type { Applicable, Dated } from '../src/api/common.js'
 import {
+  ca12BoxCodes,
+  ca12Totals,
+  ca3BoxCodes,
   latePaymentDefaultMarginPoints,
   latePaymentPenaltyRate,
   vatCreditRefundMinimum,
@@ -101,5 +104,32 @@ describe('the CA12 cadre VII minimum (CGI ann. II art. 242-0 C, I, 2 and 1)', ()
     const m = applied(vatCreditRefundMinimum({ asOf: '2026-12-31', request: 'simplified', creditCents: 14_999 }))
     expect(m.minimumCents).toBe(15_000)
     expect(m.admissible).toBe(false)
+  })
+})
+
+describe('payment lines of the VAT returns (VatReturnLines.payment)', () => {
+  it('CA3: TD, 28, 32, AA and AB, with their box codes', () => {
+    for (const millesime of [2025, 2026]) {
+      const r = held(ca3BoxCodes(millesime))
+      expect(r.payment).toEqual({ dueLine: 'TD', netDueLine: '28', totalLine: '32', groupCreditTransferLine: 'AA', groupPaidLine: 'AB' })
+      expect([r.codes.TD, r.codes['28'], r.codes['32'], r.codes.AA, r.codes.AB]).toEqual([8900, 8901, 9992, 8005, 9991])
+      expect(r.labels['28']).toBe('TVA nette due (ligne TD – ligne X5)')
+    }
+  })
+
+  it('CA12: 33, 54 and 56, no group lines', () => {
+    for (const millesime of [2025, 2026]) {
+      const r = held(ca12BoxCodes(millesime))
+      expect(r.payment).toEqual({ dueLine: '33', netDueLine: '54', totalLine: '56', groupCreditTransferLine: null, groupPaidLine: null })
+      expect(r.codes['54']).toBe(8901)
+      expect(r.codes['56']).toBe(9992)
+      expect(r.labels['33']).toBe('SOLDE DÛ si ligne 28 – (lignes 29 + 30) ≥ 0')
+    }
+  })
+
+  it('names lines that ca12Totals computes', () => {
+    const lines = held(ca12BoxCodes(2026)).payment
+    const t: object = held(ca12Totals({ millesime: 2026, taxDueCents: [10_000] }))
+    for (const line of [lines.dueLine, lines.netDueLine, lines.totalLine]) expect(t).toHaveProperty(`line${line}`)
   })
 })
