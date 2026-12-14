@@ -2,12 +2,12 @@
 
 [Code de commerce](../../../README.md) › [Partie législative](../../README.md) › [LIVRE Ier : Du commerce en général.](../README.md)
 
-136 articles, 8 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+136 articles, 9 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [Chapitre Ier : De la définition et du statut.](chapitre_1/README.md): 8 articles
-- [Chapitre III : Des obligations générales des commerçants.](chapitre_3/README.md): 76 articles, 8 in Catala
+- [Chapitre III : Des obligations générales des commerçants.](chapitre_3/README.md): 76 articles, 9 in Catala
 - [Chapitre IV : Des sociétés coopératives de commerçants détaillants.](chapitre_4/README.md): 19 articles
 - [Chapitre V : Des magasins collectifs de commerçants indépendants](chapitre_5/README.md): 19 articles
 - [Chapitre VI : Des sociétés de caution mutuelle.](chapitre_6/README.md): 1 article
