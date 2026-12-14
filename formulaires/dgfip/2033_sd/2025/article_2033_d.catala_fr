@@ -548,6 +548,152 @@ champ d'application Divers:
     ligne_325 > ligne_381 ou ligne_327 > ligne_381
 ```
 
+### Lignes du tableau et comptes
+
+Le champ d'application LignesDuTableau donne les lignes du tableau (cadre I A « Relevé des provisions – amortissements dérogatoires », colonnes début, dotations, reprises, fin),
+les cases de chacune dans l'ordre des colonnes, et les comptes du plan de
+comptes du PCG (art. 1121-1, consolidation au 1er janvier 2026) dont le solde
+y va. Ni le formulaire ni la notice ne nomment ces comptes : une ligne reçoit
+le compte de la liste qui porte son intitulé, ou les comptes que le tableau
+de passage du PCG (art. 821-1, commentaire IR4) met au poste du même nom ;
+une ligne sans tel compte n'en a pas. LignesDuCompte donne les lignes d'un
+compte.
+
+```catala-metadata
+déclaration énumération CaseDuFormulaire:
+  -- Case600
+  -- Case602
+  -- Case604
+  -- Case606
+  -- Case601
+  -- Case603
+  -- Case605
+  -- Case607
+  -- Case610
+  -- Case612
+  -- Case614
+  -- Case616
+  -- Case620
+  -- Case622
+  -- Case624
+  -- Case626
+  -- Case630
+  -- Case632
+  -- Case634
+  -- Case636
+  -- Case640
+  -- Case642
+  -- Case644
+  -- Case646
+  -- Case650
+  -- Case652
+  -- Case654
+  -- Case656
+  -- Case660
+  -- Case662
+  -- Case664
+  -- Case666
+  -- Case680
+  -- Case682
+  -- Case684
+  -- Case686
+
+déclaration énumération LigneDuTableau:
+  # « Amortissements dérogatoires »
+  -- AmortissementsDérogatoires
+  # « Dont majorations exceptionnelles de 30 % »
+  -- MajorationsExceptionnelles
+  # « Autres provisions réglementées »
+  -- AutresProvisionsRéglementées
+  # « Provisions pour risques et charges »
+  -- ProvisionsPourRisquesEtCharges
+  # « Provisions pour dépréciation sur immobilisations »
+  -- DépréciationSurImmobilisations
+  # « Provisions pour dépréciation sur stocks et en cours »
+  -- DépréciationSurStocks
+  # « Provisions pour dépréciation sur comptes clients »
+  -- DépréciationSurComptesClients
+  # « Autres provisions pour dépréciation »
+  -- AutresProvisionsPourDépréciation
+  # « TOTAL »
+  -- TotalDuRelevé
+
+déclaration énumération RôleDeLaLigne:
+  -- Montant
+  -- Total
+  # Une part du montant d'une autre ligne.
+  -- Dont contenu LigneDuTableau
+
+déclaration énumération CadreDuTableau:
+  -- CadreA
+
+déclaration énumération SoldeRetenu:
+  -- TousSoldes
+  -- SoldeDébiteur
+  -- SoldeCréditeur
+
+déclaration structure Ligne:
+  donnée ligne contenu LigneDuTableau
+  donnée cadre contenu CadreDuTableau
+  # Les cases de la ligne, dans l'ordre des colonnes.
+  donnée cases contenu liste de CaseDuFormulaire
+  donnée rôle contenu RôleDeLaLigne
+  # Les comptes du plan de comptes (PCG, art. 1121-1) dont le solde va à la
+  # ligne, ceux qui en sont exclus, et le sens du solde retenu.
+  donnée comptes contenu liste de entier
+  donnée sauf contenu liste de entier
+  donnée solde contenu SoldeRetenu
+  # Le classement dépend d'un fait que le numéro du compte ne dit pas.
+  donnée sous_condition contenu booléen
+
+déclaration champ d'application LignesDuTableau:
+  résultat lignes contenu liste de Ligne
+
+déclaration champ d'application LignesDuCompte:
+  # Les nombres formés par les premiers chiffres du numéro (4456 : [4; 44; 445; 4456]).
+  entrée débuts_du_numéro contenu liste de entier
+  # Le solde du compte est débiteur (faux : créditeur).
+  entrée solde_débiteur contenu booléen
+  interne tableau contenu LignesDuTableau
+  résultat lignes contenu liste de Ligne
+```
+
+```catala
+champ d'application LignesDuTableau:
+  définition lignes égal à [
+    # 145 « Amortissements dérogatoires ».
+    Ligne { -- ligne: AmortissementsDérogatoires -- cadre: CadreA -- cases: [Case600; Case602; Case604; Case606] -- rôle: Montant -- comptes: [145] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    Ligne { -- ligne: MajorationsExceptionnelles -- cadre: CadreA -- cases: [Case601; Case603; Case605; Case607] -- rôle: Dont contenu AmortissementsDérogatoires -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    # 14 « Provisions réglementées » hors 145 (143, 148).
+    Ligne { -- ligne: AutresProvisionsRéglementées -- cadre: CadreA -- cases: [Case610; Case612; Case614; Case616] -- rôle: Montant -- comptes: [14] -- sauf: [145] -- solde: TousSoldes -- sous_condition: faux };
+    # 15 « Provisions ».
+    Ligne { -- ligne: ProvisionsPourRisquesEtCharges -- cadre: CadreA -- cases: [Case620; Case622; Case624; Case626] -- rôle: Montant -- comptes: [15] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    # 29 « Dépréciations des immobilisations ».
+    Ligne { -- ligne: DépréciationSurImmobilisations -- cadre: CadreA -- cases: [Case630; Case632; Case634; Case636] -- rôle: Montant -- comptes: [29] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    # 39 « Dépréciations des stocks et en-cours ».
+    Ligne { -- ligne: DépréciationSurStocks -- cadre: CadreA -- cases: [Case640; Case642; Case644; Case646] -- rôle: Montant -- comptes: [39] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    # 491 « Dépréciations des comptes de clients ».
+    Ligne { -- ligne: DépréciationSurComptesClients -- cadre: CadreA -- cases: [Case650; Case652; Case654; Case656] -- rôle: Montant -- comptes: [491] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    # 495, 496 (dépréciations des autres comptes de tiers) et 59 « Dépréciations des valeurs mobilières de placement ».
+    Ligne { -- ligne: AutresProvisionsPourDépréciation -- cadre: CadreA -- cases: [Case660; Case662; Case664; Case666] -- rôle: Montant -- comptes: [495; 496; 59] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    Ligne { -- ligne: TotalDuRelevé -- cadre: CadreA -- cases: [Case680; Case682; Case684; Case686] -- rôle: Total -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux }
+  ]
+
+champ d'application LignesDuCompte:
+  définition tableau égal à résultat de LignesDuTableau
+  # Une ligne retient le compte s'il commence par l'un des comptes qu'elle
+  # cite, par aucun de ceux qu'elle exclut, et si son solde est du sens
+  # qu'elle demande.
+  définition lignes égal à
+    liste de l parmi tableau.lignes tel que
+      (existe n parmi l.comptes tel que débuts_du_numéro contient n)
+      et non (existe n parmi l.sauf tel que débuts_du_numéro contient n)
+      et (selon l.solde sous forme
+          -- TousSoldes: vrai
+          -- SoldeDébiteur: solde_débiteur
+          -- SoldeCréditeur: non solde_débiteur)
+```
+
 ### Tests
 
 ```catala
@@ -660,4 +806,17 @@ champ d'application TestCasesDesDéficits:
   définition r égal à résultat de CasesDesDéficits
   assertion nombre de r.cases = 7
   assertion r.cases contient Case982Ter
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLignesDuTableau:
+  résultat r contenu LignesDuTableau
+  résultat c contenu LignesDuCompte
+
+champ d'application TestLignesDuTableau:
+  définition r égal à résultat de LignesDuTableau
+  assertion nombre de r.lignes = 9
+  définition c égal à résultat de LignesDuCompte avec { -- débuts_du_numéro: [1; 14; 145] -- solde_débiteur: vrai }
+  assertion existe l parmi c.lignes tel que l.ligne = AmortissementsDérogatoires
 ```

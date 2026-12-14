@@ -36,93 +36,138 @@ const $P14 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/sect
 const $P15 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 313, 37, 313, 42, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 821-1"])
 const $P16 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 318, 5, 330, 6, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 821-1"])
 const $P17 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 319, 25, 319, 32, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P18 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 541, 5, 543, 77, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P19 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 547, 5, 548, 39, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P20 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 551, 5, 551, 55, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P21 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 700, 38, 700, 43, ["Commentaires de l'ANC (doctrine, non réglementaire)", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P22 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 701, 22, 799, 4, ["Commentaires de l'ANC (doctrine, non réglementaire)", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P23 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 807, 12, 807, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P24 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 810, 23, 823, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P25 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 824, 3, 824, 57, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P26 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 825, 3, 825, 56, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P27 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 826, 3, 826, 30, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P28 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 830, 12, 830, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P29 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 834, 23, 847, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P30 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 848, 3, 848, 50, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P31 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 849, 3, 849, 52, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P32 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 850, 3, 850, 34, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P33 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 854, 12, 854, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P34 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 857, 23, 861, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P35 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 862, 3, 862, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P36 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 863, 3, 865, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P37 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 863, 13, 865, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P38 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 869, 12, 869, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P39 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 874, 23, 878, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P40 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 879, 3, 881, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P41 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 879, 13, 881, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P42 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 885, 12, 885, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P43 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 888, 23, 892, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P44 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 893, 3, 895, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P45 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 893, 13, 895, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P46 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 899, 12, 899, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P47 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 903, 23, 907, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P48 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 908, 3, 910, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P49 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 908, 13, 910, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P50 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 914, 12, 914, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P51 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 917, 23, 921, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P52 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 922, 3, 924, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P53 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 922, 13, 924, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P54 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 928, 12, 928, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P55 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 932, 23, 936, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P56 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 937, 3, 939, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P57 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 937, 13, 939, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P58 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 943, 12, 943, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P59 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 947, 23, 951, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P60 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 952, 3, 954, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P61 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 952, 13, 954, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P62 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 958, 12, 958, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P63 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 963, 23, 967, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P64 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 968, 3, 970, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P65 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 968, 13, 970, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P66 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 974, 12, 974, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P67 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 978, 23, 982, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P68 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 983, 3, 986, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P69 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 983, 13, 986, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P70 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 990, 12, 990, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P71 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 993, 23, 997, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P72 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 998, 3, 1001, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P73 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 998, 13, 1001, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P74 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1005, 12, 1005, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P75 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1009, 23, 1013, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P76 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1014, 3, 1016, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P77 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1014, 13, 1016, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P78 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1020, 12, 1020, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P79 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1023, 23, 1027, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P80 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1028, 3, 1030, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P81 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1028, 13, 1030, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P82 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1034, 12, 1034, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P83 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1037, 23, 1041, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P84 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1042, 3, 1044, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P85 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1042, 13, 1044, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P86 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1048, 12, 1048, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P87 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1052, 23, 1056, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P88 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1057, 3, 1057, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P89 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1058, 3, 1058, 32, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P90 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1058, 13, 1058, 32, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P91 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1062, 12, 1062, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P92 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1065, 23, 1069, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P93 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1070, 3, 1070, 32, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P94 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1070, 13, 1070, 32, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P95 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1074, 12, 1074, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P96 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1077, 23, 1081, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P97 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1082, 3, 1082, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P98 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1083, 3, 1085, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P99 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1083, 13, 1085, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P100 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1089, 12, 1089, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P101 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1092, 23, 1096, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P102 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1097, 3, 1097, 29, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P103 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1098, 3, 1098, 32, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
-const $P104 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1098, 13, 1098, 32, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P18 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 355, 12, 355, 22, ["Comptes d'amortissement et de dépréciation d'une immobilisation", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P19 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 356, 12, 356, 26, ["Comptes d'amortissement et de dépréciation d'une immobilisation", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P20 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 357, 12, 357, 25, ["Comptes d'amortissement et de dépréciation d'une immobilisation", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P21 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 363, 5, 363, 82, ["Comptes d'amortissement et de dépréciation d'une immobilisation", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P22 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 365, 5, 366, 80, ["Comptes d'amortissement et de dépréciation d'une immobilisation", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P23 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 369, 5, 374, 15, ["Comptes d'amortissement et de dépréciation d'une immobilisation", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P24 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 370, 25, 370, 32, ["Comptes d'amortissement et de dépréciation d'une immobilisation", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P25 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 371, 9, 371, 25, ["Comptes d'amortissement et de dépréciation d'une immobilisation", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P26 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 378, 5, 381, 51, ["Comptes d'amortissement et de dépréciation d'une immobilisation", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P27 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 379, 25, 379, 32, ["Comptes d'amortissement et de dépréciation d'une immobilisation", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P28 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 380, 9, 380, 50, ["Comptes d'amortissement et de dépréciation d'une immobilisation", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P29 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 380, 54, 380, 60, ["Comptes d'amortissement et de dépréciation d'une immobilisation", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P30 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 380, 54, 380, 77, ["Comptes d'amortissement et de dépréciation d'une immobilisation", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P31 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 384, 5, 385, 69, ["Comptes d'amortissement et de dépréciation d'une immobilisation", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P32 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 384, 22, 384, 43, ["Comptes d'amortissement et de dépréciation d'une immobilisation", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P33 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 387, 5, 388, 69, ["Comptes d'amortissement et de dépréciation d'une immobilisation", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P34 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 387, 22, 387, 43, ["Comptes d'amortissement et de dépréciation d'une immobilisation", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P35 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 599, 5, 601, 77, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P36 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 605, 5, 606, 39, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P37 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 609, 5, 609, 55, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P38 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 758, 38, 758, 43, ["Commentaires de l'ANC (doctrine, non réglementaire)", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P39 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 759, 22, 857, 4, ["Commentaires de l'ANC (doctrine, non réglementaire)", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P40 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 865, 12, 865, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P41 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 868, 23, 881, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P42 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 882, 3, 882, 57, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P43 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 883, 3, 883, 56, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P44 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 884, 3, 884, 30, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P45 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 888, 12, 888, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P46 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 892, 23, 905, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P47 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 906, 3, 906, 50, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P48 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 907, 3, 907, 52, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P49 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 908, 3, 908, 34, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P50 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 912, 12, 912, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P51 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 915, 23, 919, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P52 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 920, 3, 920, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P53 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 921, 3, 923, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P54 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 921, 13, 923, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P55 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 927, 12, 927, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P56 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 932, 23, 936, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P57 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 937, 3, 939, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P58 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 937, 13, 939, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P59 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 943, 12, 943, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P60 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 946, 23, 950, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P61 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 951, 3, 953, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P62 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 951, 13, 953, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P63 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 957, 12, 957, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P64 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 961, 23, 965, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P65 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 966, 3, 968, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P66 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 966, 13, 968, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P67 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 972, 12, 972, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P68 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 975, 23, 979, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P69 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 980, 3, 982, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P70 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 980, 13, 982, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P71 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 986, 12, 986, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P72 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 990, 23, 994, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P73 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 995, 3, 997, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P74 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 995, 13, 997, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P75 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1001, 12, 1001, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P76 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1005, 23, 1009, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P77 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1010, 3, 1012, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P78 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1010, 13, 1012, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P79 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1016, 12, 1016, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P80 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1021, 23, 1025, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P81 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1026, 3, 1028, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P82 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1026, 13, 1028, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P83 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1032, 12, 1032, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P84 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1036, 23, 1040, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P85 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1041, 3, 1044, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P86 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1041, 13, 1044, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P87 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1048, 12, 1048, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P88 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1051, 23, 1055, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P89 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1056, 3, 1059, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P90 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1056, 13, 1059, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P91 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1063, 12, 1063, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P92 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1067, 23, 1071, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P93 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1072, 3, 1074, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P94 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1072, 13, 1074, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P95 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1078, 12, 1078, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P96 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1081, 23, 1085, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P97 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1086, 3, 1088, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P98 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1086, 13, 1088, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P99 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1092, 12, 1092, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P100 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1095, 23, 1099, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P101 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1100, 3, 1102, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P102 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1100, 13, 1102, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P103 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1106, 12, 1106, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P104 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1110, 23, 1114, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P105 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1115, 3, 1115, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P106 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1116, 3, 1116, 32, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P107 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1116, 13, 1116, 32, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P108 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1120, 12, 1120, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P109 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1123, 23, 1127, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P110 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1128, 3, 1128, 32, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P111 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1128, 13, 1128, 32, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P112 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1132, 12, 1132, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P113 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1135, 23, 1139, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P114 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1140, 3, 1140, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P115 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1141, 3, 1143, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P116 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1141, 13, 1143, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P117 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1147, 12, 1147, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P118 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1150, 23, 1154, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P119 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1155, 3, 1155, 29, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P120 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1156, 3, 1156, 32, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P121 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1156, 13, 1156, 32, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P122 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1162, 12, 1162, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P123 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1165, 23, 1168, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P124 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1169, 3, 1169, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P125 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1170, 3, 1170, 38, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P126 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1170, 13, 1170, 38, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P127 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1171, 3, 1171, 37, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P128 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1171, 13, 1171, 37, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P129 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1175, 12, 1175, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P130 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1178, 23, 1181, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P131 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1182, 3, 1182, 34, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P132 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1182, 13, 1182, 34, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P133 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1183, 3, 1183, 37, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P134 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1183, 13, 1183, 37, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P135 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1187, 12, 1187, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P136 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1190, 23, 1193, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P137 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1194, 3, 1194, 34, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P138 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1194, 13, 1194, 34, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P139 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1195, 3, 1195, 37, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P140 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1195, 13, 1195, 37, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P141 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1199, 12, 1199, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P142 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1202, 23, 1205, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P143 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1206, 3, 1206, 33, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P144 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1206, 13, 1206, 33, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P145 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1210, 12, 1210, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P146 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1213, 23, 1216, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P147 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1217, 3, 1217, 29, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P148 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1218, 3, 1218, 33, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
+const $P149 = R.pos("normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.catala_fr", 1218, 13, 1218, 33, ["Tests", "PCG (règlement ANC n° 2014-03), article 821-1"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -347,6 +392,12 @@ export interface PosteDuCompte {
   readonly affectations: readonly (Affectation)[];
 }
 
+export interface ComptesDeCorrection {
+  readonly applicable: boolean;
+  readonly amortissements: readonly (R.Integer)[];
+  readonly depreciations: readonly (R.Integer)[];
+}
+
 export interface TestEquilibre {
   readonly r: TotauxDuBilan;
 }
@@ -423,6 +474,26 @@ export interface TestAvantLeReglement2022_06 {
   readonly r: PosteDuCompte;
 }
 
+export interface TestComptesDeCorrectionDuMateriel {
+  readonly r: ComptesDeCorrection;
+}
+
+export interface TestComptesDeCorrectionDesTerrains {
+  readonly r: ComptesDeCorrection;
+}
+
+export interface TestComptesDeCorrectionDesDepots {
+  readonly r: ComptesDeCorrection;
+}
+
+export interface TestComptesDeCorrectionHorsImmobilisations {
+  readonly r: ComptesDeCorrection;
+}
+
+export interface TestComptesDeCorrectionAvant2025 {
+  readonly r: ComptesDeCorrection;
+}
+
 export interface TotauxDuBilanIn {
   readonly capitalSouscritNonAppeleIn: R.Money;
   readonly fraisDEtablissementIn: R.Money;
@@ -450,6 +521,11 @@ export interface PosteDuCompteIn {
   readonly dateAppreciationIn: R.CDate;
   readonly debutsDuNumeroIn: readonly (R.Integer)[];
   readonly soldeDebiteurIn: boolean;
+}
+
+export interface ComptesDeCorrectionIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly debutsDuNumeroIn: readonly (R.Integer)[];
 }
 
 export interface TestEquilibreIn {
@@ -509,7 +585,22 @@ export interface TestPremierJourDuReglement2022_06In {
 export interface TestAvantLeReglement2022_06In {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104];
+export interface TestComptesDeCorrectionDuMaterielIn {
+}
+
+export interface TestComptesDeCorrectionDesTerrainsIn {
+}
+
+export interface TestComptesDeCorrectionDesDepotsIn {
+}
+
+export interface TestComptesDeCorrectionHorsImmobilisationsIn {
+}
+
+export interface TestComptesDeCorrectionAvant2025In {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149];
 
 export function totauxDuBilan(totauxDuBilanIn: TotauxDuBilanIn): TotauxDuBilan {
   let capitalSouscritNonAppele!: R.Money;
@@ -543,7 +634,7 @@ export function totauxDuBilan(totauxDuBilanIn: TotauxDuBilanIn): TotauxDuBilan {
   provisions = totauxDuBilanIn.provisionsIn;
   dettes = totauxDuBilanIn.dettesIn;
   differencesDeConversionPassif = totauxDuBilanIn.differencesDeConversionPassifIn;
-  totalGeneralDeLActif__1 = R.present([((((((capitalSouscritNonAppele + fraisDEtablissement) + actifImmobilise) + actifCirculant) + fraisDEmissionDesEmprunts) + primesDeRemboursementDesEmprunts) + differencesDeConversionActif), loc[18]] as const);
+  totalGeneralDeLActif__1 = R.present([((((((capitalSouscritNonAppele + fraisDEtablissement) + actifImmobilise) + actifCirculant) + fraisDEmissionDesEmprunts) + primesDeRemboursementDesEmprunts) + differencesDeConversionActif), loc[35]] as const);
   if (totalGeneralDeLActif__1.tag === "Absent") {
     R.error("NoValue", loc[0]);
   }
@@ -551,7 +642,7 @@ export function totauxDuBilan(totauxDuBilanIn: TotauxDuBilanIn): TotauxDuBilan {
     arg = totalGeneralDeLActif__1.value;
     totalGeneralDeLActif = arg[0];
   }
-  totalGeneralDuPassif__1 = R.present([((((capitauxPropres + autresFondsPropres) + provisions) + dettes) + differencesDeConversionPassif), loc[19]] as const);
+  totalGeneralDuPassif__1 = R.present([((((capitauxPropres + autresFondsPropres) + provisions) + dettes) + differencesDeConversionPassif), loc[36]] as const);
   if (totalGeneralDuPassif__1.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -559,7 +650,7 @@ export function totauxDuBilan(totauxDuBilanIn: TotauxDuBilanIn): TotauxDuBilan {
     arg = totalGeneralDuPassif__1.value;
     totalGeneralDuPassif = arg[0];
   }
-  bilanEquilibre__1 = R.present([(totalGeneralDeLActif === totalGeneralDuPassif), loc[20]] as const);
+  bilanEquilibre__1 = R.present([(totalGeneralDeLActif === totalGeneralDuPassif), loc[37]] as const);
   if (bilanEquilibre__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -637,7 +728,7 @@ export function tableauDePassage(tableauDePassageIn: TableauDePassageIn): Tablea
      cellules__1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[38]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -650,7 +741,7 @@ export function tableauDePassage(tableauDePassageIn: TableauDePassageIn): Tablea
     cellules2 = true;
   }
   if (cellules2) {
-    cellules__2 = R.present([[{ poste: R.inj("CapitalSouscritNonAppele", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(109)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("FraisDEtablissement", R.UNIT, 1), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(201)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("FraisDEtablissement", R.UNIT, 1), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2801), BigInt(2901)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("FraisDeDeveloppement", R.UNIT, 2), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(203)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("FraisDeDeveloppement", R.UNIT, 2), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2803), BigInt(2903)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ConcessionsBrevetsLicences", R.UNIT, 3), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(205)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ConcessionsBrevetsLicences", R.UNIT, 3), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2805), BigInt(2905)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("FondsCommercial", R.UNIT, 4), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(207)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("FondsCommercial", R.UNIT, 4), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2807), BigInt(2907)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresImmobilisationsIncorporelles", R.UNIT, 5), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(206), BigInt(208)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresImmobilisationsIncorporelles", R.UNIT, 5), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2806), BigInt(2808), BigInt(2906), BigInt(2908)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ImmobilisationsIncorporellesEnCours", R.UNIT, 6), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(232), BigInt(237)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ImmobilisationsIncorporellesEnCours", R.UNIT, 6), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2932)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("Terrains", R.UNIT, 7), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(211), BigInt(212)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("Terrains", R.UNIT, 7), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2911), BigInt(2812), BigInt(2912)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("Constructions", R.UNIT, 8), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(213), BigInt(214)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("Constructions", R.UNIT, 8), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2813), BigInt(2814), BigInt(2913), BigInt(2914)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("InstallationsTechniques", R.UNIT, 9), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(215)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("InstallationsTechniques", R.UNIT, 9), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2815), BigInt(2915)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresImmobilisationsCorporelles", R.UNIT, 10), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(218)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresImmobilisationsCorporelles", R.UNIT, 10), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2818), BigInt(2918)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ImmobilisationsCorporellesEnCours", R.UNIT, 11), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(231), BigInt(238)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ImmobilisationsCorporellesEnCours", R.UNIT, 11), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2931)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("Participations", R.UNIT, 12), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(261), BigInt(262), BigInt(266)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("Participations", R.UNIT, 12), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2961), BigInt(2962), BigInt(2966)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("CreancesRattacheesADesParticipations", R.UNIT, 13), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(267), BigInt(268)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("CreancesRattacheesADesParticipations", R.UNIT, 13), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2967), BigInt(2968)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("TitresImmobilisesDeLActiviteDePortefeuille", R.UNIT, 14), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(273)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("TitresImmobilisesDeLActiviteDePortefeuille", R.UNIT, 14), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2973)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresTitresImmobilises", R.UNIT, 15), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(271), BigInt(272), BigInt(27682), BigInt(277)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresTitresImmobilises", R.UNIT, 15), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2971), BigInt(2972)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("Prets", R.UNIT, 16), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(274), BigInt(27684)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("Prets", R.UNIT, 16), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2974)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresImmobilisationsFinancieres", R.UNIT, 17), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(275), BigInt(2761), BigInt(27685), BigInt(27688)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresImmobilisationsFinancieres", R.UNIT, 17), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2975), BigInt(2976)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("MatieresPremieres", R.UNIT, 18), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(31), BigInt(32)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("MatieresPremieres", R.UNIT, 18), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(391), BigInt(392)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("EnCoursDeProduction", R.UNIT, 19), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(33), BigInt(34)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("EnCoursDeProduction", R.UNIT, 19), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(393), BigInt(394)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ProduitsFinis", R.UNIT, 20), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(35)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ProduitsFinis", R.UNIT, 20), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(395)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("Marchandises", R.UNIT, 21), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(37)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("Marchandises", R.UNIT, 21), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(397)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AvancesEtAcomptesVersesSurCommandes", R.UNIT, 22), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(4091)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("CreancesClients", R.UNIT, 23), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(411), BigInt(413), BigInt(416), BigInt(418)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("CreancesClients", R.UNIT, 23), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(491)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresCreances", R.UNIT, 24), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(4096), BigInt(4097), BigInt(4098), BigInt(425), BigInt(439), BigInt(462), BigInt(465), BigInt(467)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresCreances", R.UNIT, 24), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(44)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1) }, { poste: R.inj("AutresCreances", R.UNIT, 24), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(45)], sauf: [BigInt(4562)], solde: R.inj("SoldeDebiteur", R.UNIT, 1) }, { poste: R.inj("AutresCreances", R.UNIT, 24), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(495), BigInt(496)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ChargesConstateesDAvance", R.UNIT, 25), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(486)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("CapitalSouscritAppeleNonVerse", R.UNIT, 26), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(4562)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ActionsPropres", R.UNIT, 27), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(502)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ActionsPropres", R.UNIT, 27), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(590)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresTitres", R.UNIT, 28), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(50)], sauf: [BigInt(502), BigInt(509)], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresTitres", R.UNIT, 28), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(590)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("InstrumentsFinanciersATermeEtJetonsDetenus", R.UNIT, 29), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(52)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1) }, { poste: R.inj("Disponibilites", R.UNIT, 30), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(51)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1) }, { poste: R.inj("Disponibilites", R.UNIT, 30), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(53)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("FraisDEmissionDesEmprunts", R.UNIT, 31), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(481)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("PrimesDeRemboursementDesEmprunts", R.UNIT, 32), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(169)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("EcartsDeConversionActif", R.UNIT, 33), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(474), BigInt(476)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("Capital", R.UNIT, 34), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(101), BigInt(108)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("PrimesDEmissionDeFusionDApport", R.UNIT, 35), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(104)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("EcartsDeReevaluation", R.UNIT, 36), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(105)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("EcartDEquivalence", R.UNIT, 37), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(107)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ReserveLegale", R.UNIT, 38), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(1061)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ReservesStatutairesOuContractuelles", R.UNIT, 39), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(1062), BigInt(1063)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ReservesReglementees", R.UNIT, 40), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(1064)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresReserves", R.UNIT, 41), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(1068)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ReportANouveau", R.UNIT, 42), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(11)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ResultatDeLExercice", R.UNIT, 43), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(12)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("SubventionsDInvestissement", R.UNIT, 44), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(13)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ProvisionsReglementees", R.UNIT, 45), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(14)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("FondsNonRemboursables", R.UNIT, 46), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(1671)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AvancesConditionnees", R.UNIT, 47), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(1673), BigInt(1674)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("DroitsDuConcedant", R.UNIT, 48), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(229)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ProvisionsPourRisques", R.UNIT, 49), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(151)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ProvisionsPourCharges", R.UNIT, 50), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(152)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("EmpruntsObligatairesConvertibles", R.UNIT, 51), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(161)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresEmpruntsObligataires", R.UNIT, 52), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(163)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("EmpruntsAupresDesEtablissementsDeCredit", R.UNIT, 53), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(164)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("EmpruntsAupresDesEtablissementsDeCredit", R.UNIT, 53), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(51)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2) }, { poste: R.inj("EmpruntsEtDettesFinancieresDiverses", R.UNIT, 54), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(165), BigInt(166), BigInt(168), BigInt(17)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("InstrumentsFinanciersATerme", R.UNIT, 55), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(52)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2) }, { poste: R.inj("AvancesEtAcomptesRecusSurCommandes", R.UNIT, 56), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(4191)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("DettesFournisseurs", R.UNIT, 57), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(401), BigInt(403), BigInt(4081), BigInt(4088)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("DettesFiscalesEtSociales", R.UNIT, 58), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(421), BigInt(422), BigInt(424), BigInt(426), BigInt(427), BigInt(428), BigInt(431), BigInt(437), BigInt(438)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("DettesFiscalesEtSociales", R.UNIT, 58), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(44)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2) }, { poste: R.inj("DettesSurImmobilisations", R.UNIT, 59), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(269), BigInt(279), BigInt(404), BigInt(405), BigInt(4084), BigInt(4088)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresDettes", R.UNIT, 60), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(4196), BigInt(4197), BigInt(4198), BigInt(464), BigInt(468), BigInt(509)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresDettes", R.UNIT, 60), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(45)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2) }, { poste: R.inj("ProduitsConstatesDAvance", R.UNIT, 61), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(487)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("EcartsDeConversionPassif", R.UNIT, 62), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(475), BigInt(477)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }], loc[22]] as const);
+    cellules__2 = R.present([[{ poste: R.inj("CapitalSouscritNonAppele", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(109)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("FraisDEtablissement", R.UNIT, 1), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(201)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("FraisDEtablissement", R.UNIT, 1), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2801), BigInt(2901)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("FraisDeDeveloppement", R.UNIT, 2), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(203)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("FraisDeDeveloppement", R.UNIT, 2), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2803), BigInt(2903)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ConcessionsBrevetsLicences", R.UNIT, 3), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(205)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ConcessionsBrevetsLicences", R.UNIT, 3), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2805), BigInt(2905)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("FondsCommercial", R.UNIT, 4), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(207)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("FondsCommercial", R.UNIT, 4), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2807), BigInt(2907)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresImmobilisationsIncorporelles", R.UNIT, 5), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(206), BigInt(208)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresImmobilisationsIncorporelles", R.UNIT, 5), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2806), BigInt(2808), BigInt(2906), BigInt(2908)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ImmobilisationsIncorporellesEnCours", R.UNIT, 6), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(232), BigInt(237)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ImmobilisationsIncorporellesEnCours", R.UNIT, 6), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2932)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("Terrains", R.UNIT, 7), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(211), BigInt(212)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("Terrains", R.UNIT, 7), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2911), BigInt(2812), BigInt(2912)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("Constructions", R.UNIT, 8), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(213), BigInt(214)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("Constructions", R.UNIT, 8), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2813), BigInt(2814), BigInt(2913), BigInt(2914)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("InstallationsTechniques", R.UNIT, 9), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(215)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("InstallationsTechniques", R.UNIT, 9), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2815), BigInt(2915)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresImmobilisationsCorporelles", R.UNIT, 10), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(218)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresImmobilisationsCorporelles", R.UNIT, 10), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2818), BigInt(2918)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ImmobilisationsCorporellesEnCours", R.UNIT, 11), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(231), BigInt(238)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ImmobilisationsCorporellesEnCours", R.UNIT, 11), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2931)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("Participations", R.UNIT, 12), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(261), BigInt(262), BigInt(266)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("Participations", R.UNIT, 12), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2961), BigInt(2962), BigInt(2966)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("CreancesRattacheesADesParticipations", R.UNIT, 13), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(267), BigInt(268)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("CreancesRattacheesADesParticipations", R.UNIT, 13), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2967), BigInt(2968)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("TitresImmobilisesDeLActiviteDePortefeuille", R.UNIT, 14), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(273)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("TitresImmobilisesDeLActiviteDePortefeuille", R.UNIT, 14), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2973)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresTitresImmobilises", R.UNIT, 15), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(271), BigInt(272), BigInt(27682), BigInt(277)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresTitresImmobilises", R.UNIT, 15), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2971), BigInt(2972)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("Prets", R.UNIT, 16), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(274), BigInt(27684)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("Prets", R.UNIT, 16), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2974)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresImmobilisationsFinancieres", R.UNIT, 17), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(275), BigInt(2761), BigInt(27685), BigInt(27688)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresImmobilisationsFinancieres", R.UNIT, 17), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(2975), BigInt(2976)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("MatieresPremieres", R.UNIT, 18), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(31), BigInt(32)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("MatieresPremieres", R.UNIT, 18), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(391), BigInt(392)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("EnCoursDeProduction", R.UNIT, 19), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(33), BigInt(34)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("EnCoursDeProduction", R.UNIT, 19), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(393), BigInt(394)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ProduitsFinis", R.UNIT, 20), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(35)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ProduitsFinis", R.UNIT, 20), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(395)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("Marchandises", R.UNIT, 21), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(37)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("Marchandises", R.UNIT, 21), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(397)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AvancesEtAcomptesVersesSurCommandes", R.UNIT, 22), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(4091)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("CreancesClients", R.UNIT, 23), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(411), BigInt(413), BigInt(416), BigInt(418)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("CreancesClients", R.UNIT, 23), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(491)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresCreances", R.UNIT, 24), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(4096), BigInt(4097), BigInt(4098), BigInt(425), BigInt(439), BigInt(462), BigInt(465), BigInt(467)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresCreances", R.UNIT, 24), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(44)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1) }, { poste: R.inj("AutresCreances", R.UNIT, 24), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(45)], sauf: [BigInt(4562)], solde: R.inj("SoldeDebiteur", R.UNIT, 1) }, { poste: R.inj("AutresCreances", R.UNIT, 24), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(495), BigInt(496)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ChargesConstateesDAvance", R.UNIT, 25), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(486)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("CapitalSouscritAppeleNonVerse", R.UNIT, 26), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(4562)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ActionsPropres", R.UNIT, 27), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(502)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ActionsPropres", R.UNIT, 27), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(590)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresTitres", R.UNIT, 28), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(50)], sauf: [BigInt(502), BigInt(509)], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresTitres", R.UNIT, 28), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1), comptes: [BigInt(590)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("InstrumentsFinanciersATermeEtJetonsDetenus", R.UNIT, 29), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(52)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1) }, { poste: R.inj("Disponibilites", R.UNIT, 30), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(51)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1) }, { poste: R.inj("Disponibilites", R.UNIT, 30), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(53)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("FraisDEmissionDesEmprunts", R.UNIT, 31), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(481)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("PrimesDeRemboursementDesEmprunts", R.UNIT, 32), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(169)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("EcartsDeConversionActif", R.UNIT, 33), colonne: R.inj("Brut", R.UNIT, 0), comptes: [BigInt(474), BigInt(476)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("Capital", R.UNIT, 34), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(101), BigInt(108)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("PrimesDEmissionDeFusionDApport", R.UNIT, 35), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(104)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("EcartsDeReevaluation", R.UNIT, 36), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(105)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("EcartDEquivalence", R.UNIT, 37), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(107)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ReserveLegale", R.UNIT, 38), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(1061)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ReservesStatutairesOuContractuelles", R.UNIT, 39), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(1062), BigInt(1063)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ReservesReglementees", R.UNIT, 40), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(1064)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresReserves", R.UNIT, 41), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(1068)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ReportANouveau", R.UNIT, 42), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(11)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ResultatDeLExercice", R.UNIT, 43), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(12)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("SubventionsDInvestissement", R.UNIT, 44), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(13)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ProvisionsReglementees", R.UNIT, 45), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(14)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("FondsNonRemboursables", R.UNIT, 46), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(1671)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AvancesConditionnees", R.UNIT, 47), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(1673), BigInt(1674)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("DroitsDuConcedant", R.UNIT, 48), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(229)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ProvisionsPourRisques", R.UNIT, 49), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(151)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("ProvisionsPourCharges", R.UNIT, 50), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(152)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("EmpruntsObligatairesConvertibles", R.UNIT, 51), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(161)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresEmpruntsObligataires", R.UNIT, 52), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(163)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("EmpruntsAupresDesEtablissementsDeCredit", R.UNIT, 53), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(164)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("EmpruntsAupresDesEtablissementsDeCredit", R.UNIT, 53), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(51)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2) }, { poste: R.inj("EmpruntsEtDettesFinancieresDiverses", R.UNIT, 54), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(165), BigInt(166), BigInt(168), BigInt(17)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("InstrumentsFinanciersATerme", R.UNIT, 55), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(52)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2) }, { poste: R.inj("AvancesEtAcomptesRecusSurCommandes", R.UNIT, 56), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(4191)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("DettesFournisseurs", R.UNIT, 57), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(401), BigInt(403), BigInt(4081), BigInt(4088)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("DettesFiscalesEtSociales", R.UNIT, 58), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(421), BigInt(422), BigInt(424), BigInt(426), BigInt(427), BigInt(428), BigInt(431), BigInt(437), BigInt(438)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("DettesFiscalesEtSociales", R.UNIT, 58), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(44)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2) }, { poste: R.inj("DettesSurImmobilisations", R.UNIT, 59), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(269), BigInt(279), BigInt(404), BigInt(405), BigInt(4084), BigInt(4088)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresDettes", R.UNIT, 60), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(4196), BigInt(4197), BigInt(4198), BigInt(464), BigInt(468), BigInt(509)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("AutresDettes", R.UNIT, 60), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(45)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2) }, { poste: R.inj("ProduitsConstatesDAvance", R.UNIT, 61), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(487)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }, { poste: R.inj("EcartsDeConversionPassif", R.UNIT, 62), colonne: R.inj("Passif", R.UNIT, 2), comptes: [BigInt(475), BigInt(477)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0) }], loc[39]] as const);
   } else {
      cellules__2 = R.absent;
   }
@@ -665,6 +756,161 @@ export function tableauDePassage(tableauDePassageIn: TableauDePassageIn): Tablea
   return { cellules: cellules };
 }
 
+export function comptesDeCorrection(comptesDeCorrectionIn: ComptesDeCorrectionIn): ComptesDeCorrection {
+  let dateAppreciation!: R.CDate;
+  let debutsDuNumero!: readonly (R.Integer)[];
+  let tableau!: R.Option<readonly [TableauDePassage, R.SourcePosition]>;
+  let result!: TableauDePassage;
+  let result1!: TableauDePassage;
+  let postes!: R.Option<readonly [readonly (Poste)[], R.SourcePosition]>;
+  let postes__1!: ((a0: Cellule) => Poste);
+  let postes__2!: ((a0: Cellule) => boolean);
+  let postes__3!: TableauDePassage;
+  let arg!: any;
+  let comptesDeLaColonne!: R.Option<readonly [readonly (R.Integer)[], R.SourcePosition]>;
+  let comptesDeLaColonne__1!: ((a0: readonly (R.Integer)[], a1: Cellule) => readonly (R.Integer)[]);
+  let comptesDeLaColonne__2!: ((a0: Cellule) => boolean);
+  let comptesDeLaColonne__3!: TableauDePassage;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let result__1!: TexteApplicable;
+  let result1__1!: TexteApplicable;
+  let applicable1!: Texte;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let amortissements!: readonly (R.Integer)[];
+  let amortissements__1!: ((a0: R.Integer) => boolean);
+  let amortissements__2!: readonly (R.Integer)[];
+  let amortissements__3!: R.Option<readonly [readonly (R.Integer)[], R.SourcePosition]>;
+  let depreciations!: readonly (R.Integer)[];
+  let depreciations__1!: ((a0: R.Integer) => boolean);
+  let depreciations__2!: readonly (R.Integer)[];
+  let depreciations__3!: R.Option<readonly [readonly (R.Integer)[], R.SourcePosition]>;
+  dateAppreciation = comptesDeCorrectionIn.dateAppreciationIn;
+  debutsDuNumero = comptesDeCorrectionIn.debutsDuNumeroIn;
+  result = tableauDePassage({ dateAppreciationIn: dateAppreciation });
+  result1 = { cellules: result.cellules };
+  tableau = R.present([result1, loc[21]] as const);
+  postes__1 = (c: Cellule): Poste => {
+                return c.poste;
+  };
+  postes__2 = (c__1: Cellule): boolean => {
+                let postes2!: ((a0: R.Integer) => boolean);
+                let postes2__2!: ((a0: R.Integer) => boolean);
+                postes2 = (n: R.Integer): boolean => {
+                            let postes2__1!: ((a0: R.Integer) => boolean);
+                            postes2__1 = (x: R.Integer): boolean => {
+                                           return (n === x);
+                            };
+                            return (R.find(postes2__1, debutsDuNumero).tag === "Present");
+                };
+                postes2__2 = (n__1: R.Integer): boolean => {
+                               let postes22!: ((a0: R.Integer) => boolean);
+                               postes22 = (x__1: R.Integer): boolean => {
+                                            return (n__1 === x__1);
+                               };
+                               return (R.find(postes22, debutsDuNumero).tag === "Present");
+                };
+                return (R.eq(loc[25], c__1.colonne, R.inj("Brut", R.UNIT, 0)) && ((R.find(postes2, c__1.comptes).tag === "Present") && (!(R.find(postes2__2, c__1.sauf).tag === "Present"))));
+  };
+  if (tableau.tag === "Absent") {
+    R.error("NoValue", loc[24]);
+  }
+  else if (tableau.tag === "Present") {
+    arg = tableau.value;
+    postes__3 = arg[0];
+  }
+  postes = R.present([R.map(postes__1, R.filter(postes__2, postes__3.cellules)), loc[23]] as const);
+  comptesDeLaColonne__1 = (acc: readonly (R.Integer)[], c__2: Cellule): readonly (R.Integer)[] => {
+                            return R.concat(acc, c__2.comptes);
+  };
+  comptesDeLaColonne__2 = (c__3: Cellule): boolean => {
+                            let comptesDeLaColonne2!: ((a0: Poste) => boolean);
+                            let comptesDeLaColonne2__1!: readonly (Poste)[];
+                            let arg!: readonly [readonly (Poste)[], R.SourcePosition];
+                            comptesDeLaColonne2 = (x__2: Poste): boolean => {
+                                                    return R.eq(loc[30], c__3.poste, x__2);
+                            };
+                            if (postes.tag === "Absent") {
+                              R.error("NoValue", loc[29]);
+                            }
+                            else if (postes.tag === "Present") {
+                              arg = postes.value;
+                              comptesDeLaColonne2__1 = arg[0];
+                            }
+                            return (R.eq(loc[28], c__3.colonne, R.inj("AmortissementsEtDepreciations", R.UNIT, 1)) && (R.find(comptesDeLaColonne2, comptesDeLaColonne2__1).tag === "Present"));
+  };
+  if (tableau.tag === "Absent") {
+    R.error("NoValue", loc[27]);
+  }
+  else if (tableau.tag === "Present") {
+    arg = tableau.value;
+    comptesDeLaColonne__3 = arg[0];
+  }
+  comptesDeLaColonne = R.present([R.fold(comptesDeLaColonne__1, [], R.filter(comptesDeLaColonne__2, comptesDeLaColonne__3.cellules)), loc[26]] as const);
+  result__1 = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1__1 = { texte: result__1.texte };
+  applicable1 = result1__1.texte;
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Consolidation2026") {
+    applicable__1 = false;
+  }
+  applicable__2 = R.present([(!applicable__1), loc[22]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[18]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  amortissements__1 = (n__2: R.Integer): boolean => {
+                        let amortissements1!: ((a0: R.Integer) => boolean);
+                        amortissements1 = (x__3: R.Integer): boolean => {
+                                            return ((n__2 - BigInt(2600)) === x__3);
+                        };
+                        return ((n__2 >= BigInt(2800)) && ((n__2 <= BigInt(2899)) && (R.find(amortissements1, debutsDuNumero).tag === "Present")));
+  };
+  if (comptesDeLaColonne.tag === "Absent") {
+    R.error("NoValue", loc[32]);
+  }
+  else if (comptesDeLaColonne.tag === "Present") {
+    arg = comptesDeLaColonne.value;
+    amortissements__2 = arg[0];
+  }
+  amortissements__3 = R.present([R.filter(amortissements__1, amortissements__2), loc[31]] as const);
+  if (amortissements__3.tag === "Absent") {
+    R.error("NoValue", loc[19]);
+  }
+  else if (amortissements__3.tag === "Present") {
+    arg = amortissements__3.value;
+    amortissements = arg[0];
+  }
+  depreciations__1 = (n__3: R.Integer): boolean => {
+                       let depreciations1!: ((a0: R.Integer) => boolean);
+                       depreciations1 = (x__4: R.Integer): boolean => {
+                                          return ((n__3 - BigInt(2700)) === x__4);
+                       };
+                       return ((n__3 >= BigInt(2900)) && ((n__3 <= BigInt(2999)) && (R.find(depreciations1, debutsDuNumero).tag === "Present")));
+  };
+  if (comptesDeLaColonne.tag === "Absent") {
+    R.error("NoValue", loc[34]);
+  }
+  else if (comptesDeLaColonne.tag === "Present") {
+    arg = comptesDeLaColonne.value;
+    depreciations__2 = arg[0];
+  }
+  depreciations__3 = R.present([R.filter(depreciations__1, depreciations__2), loc[33]] as const);
+  if (depreciations__3.tag === "Absent") {
+    R.error("NoValue", loc[20]);
+  }
+  else if (depreciations__3.tag === "Present") {
+    arg = depreciations__3.value;
+    depreciations = arg[0];
+  }
+  return { applicable: applicable, amortissements: amortissements, depreciations: depreciations };
+}
+
 export function testEquilibre(testEquilibreIn: TestEquilibreIn): TestEquilibre {
   let r!: TotauxDuBilan;
   let result!: TotauxDuBilan;
@@ -673,9 +919,9 @@ export function testEquilibre(testEquilibreIn: TestEquilibreIn): TestEquilibre {
   let arg!: readonly [TotauxDuBilan, R.SourcePosition];
   result = totauxDuBilan({ capitalSouscritNonAppeleIn: BigInt(100000), fraisDEtablissementIn: BigInt(200000), actifImmobiliseIn: BigInt(3000000000), actifCirculantIn: BigInt(1200000050), fraisDEmissionDesEmpruntsIn: BigInt(30000), primesDeRemboursementDesEmpruntsIn: BigInt(20000), differencesDeConversionActifIn: BigInt(50000), capitauxPropresIn: BigInt(2000000000), autresFondsPropresIn: BigInt(0), provisionsIn: BigInt(400050), dettesIn: BigInt(2200000000), differencesDeConversionPassifIn: BigInt(0) });
   result1 = { totalGeneralDeLActif: result.totalGeneralDeLActif, totalGeneralDuPassif: result.totalGeneralDuPassif, bilanEquilibre: result.bilanEquilibre };
-  r__1 = R.present([result1, loc[24]] as const);
+  r__1 = R.present([result1, loc[41]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[40]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -683,15 +929,15 @@ export function testEquilibre(testEquilibreIn: TestEquilibreIn): TestEquilibre {
   }
   if ((!(r.totalGeneralDeLActif === BigInt(4200400050)))) {
     r;
-    R.error("AssertionFailed", loc[25]);
+    R.error("AssertionFailed", loc[42]);
   }
   if ((!(r.totalGeneralDuPassif === BigInt(4200400050)))) {
     r;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[43]);
   }
   if ((!r.bilanEquilibre)) {
     r;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[44]);
   }
   return { r: r };
 }
@@ -704,9 +950,9 @@ export function testDesequilibre(testDesequilibreIn: TestDesequilibreIn): TestDe
   let arg!: readonly [TotauxDuBilan, R.SourcePosition];
   result = totauxDuBilan({ capitalSouscritNonAppeleIn: BigInt(0), fraisDEtablissementIn: BigInt(0), actifImmobiliseIn: BigInt(1000000), actifCirculantIn: BigInt(500000), fraisDEmissionDesEmpruntsIn: BigInt(0), primesDeRemboursementDesEmpruntsIn: BigInt(0), differencesDeConversionActifIn: BigInt(0), capitauxPropresIn: BigInt(-200000), autresFondsPropresIn: BigInt(0), provisionsIn: BigInt(0), dettesIn: BigInt(1699999), differencesDeConversionPassifIn: BigInt(0) });
   result1 = { totalGeneralDeLActif: result.totalGeneralDeLActif, totalGeneralDuPassif: result.totalGeneralDuPassif, bilanEquilibre: result.bilanEquilibre };
-  r__1 = R.present([result1, loc[29]] as const);
+  r__1 = R.present([result1, loc[46]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[45]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -714,15 +960,150 @@ export function testDesequilibre(testDesequilibreIn: TestDesequilibreIn): TestDe
   }
   if ((!(r.totalGeneralDeLActif === BigInt(1500000)))) {
     r;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[47]);
   }
   if ((!(r.totalGeneralDuPassif === BigInt(1499999)))) {
     r;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[48]);
   }
   if ((!(!r.bilanEquilibre))) {
     r;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[49]);
+  }
+  return { r: r };
+}
+
+export function testComptesDeCorrectionDuMateriel(testComptesDeCorrectionDuMaterielIn: TestComptesDeCorrectionDuMaterielIn): TestComptesDeCorrectionDuMateriel {
+  let r!: ComptesDeCorrection;
+  let result!: ComptesDeCorrection;
+  let result1!: ComptesDeCorrection;
+  let r__1!: R.Option<readonly [ComptesDeCorrection, R.SourcePosition]>;
+  let arg!: readonly [ComptesDeCorrection, R.SourcePosition];
+  result = comptesDeCorrection({ dateAppreciationIn: R.date(2026, 1, 1), debutsDuNumeroIn: [BigInt(2), BigInt(21), BigInt(215), BigInt(2154)] });
+  result1 = { applicable: result.applicable, amortissements: result.amortissements, depreciations: result.depreciations };
+  r__1 = R.present([result1, loc[123]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[122]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!r.applicable)) {
+    r;
+    R.error("AssertionFailed", loc[124]);
+  }
+  if ((!R.eq(loc[126], r.amortissements, [BigInt(2815)]))) {
+    r;
+    R.error("AssertionFailed", loc[125]);
+  }
+  if ((!R.eq(loc[128], r.depreciations, [BigInt(2915)]))) {
+    r;
+    R.error("AssertionFailed", loc[127]);
+  }
+  return { r: r };
+}
+
+export function testComptesDeCorrectionDesTerrains(testComptesDeCorrectionDesTerrainsIn: TestComptesDeCorrectionDesTerrainsIn): TestComptesDeCorrectionDesTerrains {
+  let r!: ComptesDeCorrection;
+  let result!: ComptesDeCorrection;
+  let result1!: ComptesDeCorrection;
+  let r__1!: R.Option<readonly [ComptesDeCorrection, R.SourcePosition]>;
+  let arg!: readonly [ComptesDeCorrection, R.SourcePosition];
+  result = comptesDeCorrection({ dateAppreciationIn: R.date(2026, 1, 1), debutsDuNumeroIn: [BigInt(2), BigInt(21), BigInt(211)] });
+  result1 = { applicable: result.applicable, amortissements: result.amortissements, depreciations: result.depreciations };
+  r__1 = R.present([result1, loc[130]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[129]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!R.eq(loc[132], r.amortissements, []))) {
+    r;
+    R.error("AssertionFailed", loc[131]);
+  }
+  if ((!R.eq(loc[134], r.depreciations, [BigInt(2911)]))) {
+    r;
+    R.error("AssertionFailed", loc[133]);
+  }
+  return { r: r };
+}
+
+export function testComptesDeCorrectionDesDepots(testComptesDeCorrectionDesDepotsIn: TestComptesDeCorrectionDesDepotsIn): TestComptesDeCorrectionDesDepots {
+  let r!: ComptesDeCorrection;
+  let result!: ComptesDeCorrection;
+  let result1!: ComptesDeCorrection;
+  let r__1!: R.Option<readonly [ComptesDeCorrection, R.SourcePosition]>;
+  let arg!: readonly [ComptesDeCorrection, R.SourcePosition];
+  result = comptesDeCorrection({ dateAppreciationIn: R.date(2026, 1, 1), debutsDuNumeroIn: [BigInt(2), BigInt(27), BigInt(275), BigInt(2751)] });
+  result1 = { applicable: result.applicable, amortissements: result.amortissements, depreciations: result.depreciations };
+  r__1 = R.present([result1, loc[136]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[135]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!R.eq(loc[138], r.amortissements, []))) {
+    r;
+    R.error("AssertionFailed", loc[137]);
+  }
+  if ((!R.eq(loc[140], r.depreciations, [BigInt(2975)]))) {
+    r;
+    R.error("AssertionFailed", loc[139]);
+  }
+  return { r: r };
+}
+
+export function testComptesDeCorrectionHorsImmobilisations(testComptesDeCorrectionHorsImmobilisationsIn: TestComptesDeCorrectionHorsImmobilisationsIn): TestComptesDeCorrectionHorsImmobilisations {
+  let r!: ComptesDeCorrection;
+  let result!: ComptesDeCorrection;
+  let result1!: ComptesDeCorrection;
+  let r__1!: R.Option<readonly [ComptesDeCorrection, R.SourcePosition]>;
+  let arg!: readonly [ComptesDeCorrection, R.SourcePosition];
+  result = comptesDeCorrection({ dateAppreciationIn: R.date(2026, 1, 1), debutsDuNumeroIn: [BigInt(4), BigInt(41), BigInt(411)] });
+  result1 = { applicable: result.applicable, amortissements: result.amortissements, depreciations: result.depreciations };
+  r__1 = R.present([result1, loc[142]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[141]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!R.eq(loc[144], r.depreciations, []))) {
+    r;
+    R.error("AssertionFailed", loc[143]);
+  }
+  return { r: r };
+}
+
+export function testComptesDeCorrectionAvant2025(testComptesDeCorrectionAvant2025In: TestComptesDeCorrectionAvant2025In): TestComptesDeCorrectionAvant2025 {
+  let r!: ComptesDeCorrection;
+  let result!: ComptesDeCorrection;
+  let result1!: ComptesDeCorrection;
+  let r__1!: R.Option<readonly [ComptesDeCorrection, R.SourcePosition]>;
+  let arg!: readonly [ComptesDeCorrection, R.SourcePosition];
+  result = comptesDeCorrection({ dateAppreciationIn: R.date(2024, 12, 31), debutsDuNumeroIn: [BigInt(2), BigInt(21), BigInt(215)] });
+  result1 = { applicable: result.applicable, amortissements: result.amortissements, depreciations: result.depreciations };
+  r__1 = R.present([result1, loc[146]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[145]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(!r.applicable))) {
+    r;
+    R.error("AssertionFailed", loc[147]);
+  }
+  if ((!R.eq(loc[149], r.depreciations, []))) {
+    r;
+    R.error("AssertionFailed", loc[148]);
   }
   return { r: r };
 }
@@ -1031,9 +1412,9 @@ export function testBanqueDebitrice(testBanqueDebitriceIn: TestBanqueDebitriceIn
   let arg!: readonly [PosteDuCompte, R.SourcePosition];
   result = posteDuCompte({ dateAppreciationIn: R.date(2026, 1, 1), debutsDuNumeroIn: [BigInt(5), BigInt(51), BigInt(512)], soldeDebiteurIn: true });
   result1 = { applicable: result.applicable, affectations: result.affectations };
-  r__1 = R.present([result1, loc[34]] as const);
+  r__1 = R.present([result1, loc[51]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[50]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1041,11 +1422,11 @@ export function testBanqueDebitrice(testBanqueDebitriceIn: TestBanqueDebitriceIn
   }
   if ((!r.applicable)) {
     r;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[52]);
   }
-  if ((!R.eq(loc[37], r.affectations, [{ poste: R.inj("Disponibilites", R.UNIT, 30), rubrique: R.inj("ActifCirculantIV", R.UNIT, 5), colonne: R.inj("Brut", R.UNIT, 0) }]))) {
+  if ((!R.eq(loc[54], r.affectations, [{ poste: R.inj("Disponibilites", R.UNIT, 30), rubrique: R.inj("ActifCirculantIV", R.UNIT, 5), colonne: R.inj("Brut", R.UNIT, 0) }]))) {
     r;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[53]);
   }
   return { r: r };
 }
@@ -1058,17 +1439,17 @@ export function testBanqueCreditrice(testBanqueCreditriceIn: TestBanqueCreditric
   let arg!: readonly [PosteDuCompte, R.SourcePosition];
   result = posteDuCompte({ dateAppreciationIn: R.date(2026, 1, 1), debutsDuNumeroIn: [BigInt(5), BigInt(51), BigInt(512), BigInt(5121)], soldeDebiteurIn: false });
   result1 = { applicable: result.applicable, affectations: result.affectations };
-  r__1 = R.present([result1, loc[39]] as const);
+  r__1 = R.present([result1, loc[56]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[38]);
+    R.error("NoValue", loc[55]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[41], r.affectations, [{ poste: R.inj("EmpruntsAupresDesEtablissementsDeCredit", R.UNIT, 53), rubrique: R.inj("DettesIV", R.UNIT, 12), colonne: R.inj("Passif", R.UNIT, 2) }]))) {
+  if ((!R.eq(loc[58], r.affectations, [{ poste: R.inj("EmpruntsAupresDesEtablissementsDeCredit", R.UNIT, 53), rubrique: R.inj("DettesIV", R.UNIT, 12), colonne: R.inj("Passif", R.UNIT, 2) }]))) {
     r;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[57]);
   }
   return { r: r };
 }
@@ -1081,17 +1462,17 @@ export function testAmortissementDuMateriel(testAmortissementDuMaterielIn: TestA
   let arg!: readonly [PosteDuCompte, R.SourcePosition];
   result = posteDuCompte({ dateAppreciationIn: R.date(2026, 1, 1), debutsDuNumeroIn: [BigInt(2), BigInt(28), BigInt(281), BigInt(2815)], soldeDebiteurIn: false });
   result1 = { applicable: result.applicable, affectations: result.affectations };
-  r__1 = R.present([result1, loc[43]] as const);
+  r__1 = R.present([result1, loc[60]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[42]);
+    R.error("NoValue", loc[59]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[45], r.affectations, [{ poste: R.inj("InstallationsTechniques", R.UNIT, 9), rubrique: R.inj("ImmobilisationsCorporelles", R.UNIT, 3), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }]))) {
+  if ((!R.eq(loc[62], r.affectations, [{ poste: R.inj("InstallationsTechniques", R.UNIT, 9), rubrique: R.inj("ImmobilisationsCorporelles", R.UNIT, 3), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }]))) {
     r;
-    R.error("AssertionFailed", loc[44]);
+    R.error("AssertionFailed", loc[61]);
   }
   return { r: r };
 }
@@ -1104,17 +1485,17 @@ export function testTvaDeductible(testTvaDeductibleIn: TestTvaDeductibleIn): Tes
   let arg!: readonly [PosteDuCompte, R.SourcePosition];
   result = posteDuCompte({ dateAppreciationIn: R.date(2026, 1, 1), debutsDuNumeroIn: [BigInt(4), BigInt(44), BigInt(445), BigInt(4456), BigInt(44566)], soldeDebiteurIn: true });
   result1 = { applicable: result.applicable, affectations: result.affectations };
-  r__1 = R.present([result1, loc[47]] as const);
+  r__1 = R.present([result1, loc[64]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[46]);
+    R.error("NoValue", loc[63]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[49], r.affectations, [{ poste: R.inj("AutresCreances", R.UNIT, 24), rubrique: R.inj("ActifCirculantIV", R.UNIT, 5), colonne: R.inj("Brut", R.UNIT, 0) }]))) {
+  if ((!R.eq(loc[66], r.affectations, [{ poste: R.inj("AutresCreances", R.UNIT, 24), rubrique: R.inj("ActifCirculantIV", R.UNIT, 5), colonne: R.inj("Brut", R.UNIT, 0) }]))) {
     r;
-    R.error("AssertionFailed", loc[48]);
+    R.error("AssertionFailed", loc[65]);
   }
   return { r: r };
 }
@@ -1127,17 +1508,17 @@ export function testTvaCollectee(testTvaCollecteeIn: TestTvaCollecteeIn): TestTv
   let arg!: readonly [PosteDuCompte, R.SourcePosition];
   result = posteDuCompte({ dateAppreciationIn: R.date(2026, 1, 1), debutsDuNumeroIn: [BigInt(4), BigInt(44), BigInt(445), BigInt(4457), BigInt(44571)], soldeDebiteurIn: false });
   result1 = { applicable: result.applicable, affectations: result.affectations };
-  r__1 = R.present([result1, loc[51]] as const);
+  r__1 = R.present([result1, loc[68]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[50]);
+    R.error("NoValue", loc[67]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[53], r.affectations, [{ poste: R.inj("DettesFiscalesEtSociales", R.UNIT, 58), rubrique: R.inj("DettesIV", R.UNIT, 12), colonne: R.inj("Passif", R.UNIT, 2) }]))) {
+  if ((!R.eq(loc[70], r.affectations, [{ poste: R.inj("DettesFiscalesEtSociales", R.UNIT, 58), rubrique: R.inj("DettesIV", R.UNIT, 12), colonne: R.inj("Passif", R.UNIT, 2) }]))) {
     r;
-    R.error("AssertionFailed", loc[52]);
+    R.error("AssertionFailed", loc[69]);
   }
   return { r: r };
 }
@@ -1150,17 +1531,17 @@ export function testCapitalAppeleNonVerse(testCapitalAppeleNonVerseIn: TestCapit
   let arg!: readonly [PosteDuCompte, R.SourcePosition];
   result = posteDuCompte({ dateAppreciationIn: R.date(2026, 1, 1), debutsDuNumeroIn: [BigInt(4), BigInt(45), BigInt(456), BigInt(4562)], soldeDebiteurIn: true });
   result1 = { applicable: result.applicable, affectations: result.affectations };
-  r__1 = R.present([result1, loc[55]] as const);
+  r__1 = R.present([result1, loc[72]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[54]);
+    R.error("NoValue", loc[71]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[57], r.affectations, [{ poste: R.inj("CapitalSouscritAppeleNonVerse", R.UNIT, 26), rubrique: R.inj("ActifCirculantIV", R.UNIT, 5), colonne: R.inj("Brut", R.UNIT, 0) }]))) {
+  if ((!R.eq(loc[74], r.affectations, [{ poste: R.inj("CapitalSouscritAppeleNonVerse", R.UNIT, 26), rubrique: R.inj("ActifCirculantIV", R.UNIT, 5), colonne: R.inj("Brut", R.UNIT, 0) }]))) {
     r;
-    R.error("AssertionFailed", loc[56]);
+    R.error("AssertionFailed", loc[73]);
   }
   return { r: r };
 }
@@ -1173,17 +1554,17 @@ export function testCompteCourantDAssocie(testCompteCourantDAssocieIn: TestCompt
   let arg!: readonly [PosteDuCompte, R.SourcePosition];
   result = posteDuCompte({ dateAppreciationIn: R.date(2026, 1, 1), debutsDuNumeroIn: [BigInt(4), BigInt(45), BigInt(455)], soldeDebiteurIn: false });
   result1 = { applicable: result.applicable, affectations: result.affectations };
-  r__1 = R.present([result1, loc[59]] as const);
+  r__1 = R.present([result1, loc[76]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[58]);
+    R.error("NoValue", loc[75]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[61], r.affectations, [{ poste: R.inj("AutresDettes", R.UNIT, 60), rubrique: R.inj("DettesIV", R.UNIT, 12), colonne: R.inj("Passif", R.UNIT, 2) }]))) {
+  if ((!R.eq(loc[78], r.affectations, [{ poste: R.inj("AutresDettes", R.UNIT, 60), rubrique: R.inj("DettesIV", R.UNIT, 12), colonne: R.inj("Passif", R.UNIT, 2) }]))) {
     r;
-    R.error("AssertionFailed", loc[60]);
+    R.error("AssertionFailed", loc[77]);
   }
   return { r: r };
 }
@@ -1196,17 +1577,17 @@ export function testDebiteursDiversCrediteurs(testDebiteursDiversCrediteursIn: T
   let arg!: readonly [PosteDuCompte, R.SourcePosition];
   result = posteDuCompte({ dateAppreciationIn: R.date(2026, 1, 1), debutsDuNumeroIn: [BigInt(4), BigInt(46), BigInt(467)], soldeDebiteurIn: false });
   result1 = { applicable: result.applicable, affectations: result.affectations };
-  r__1 = R.present([result1, loc[63]] as const);
+  r__1 = R.present([result1, loc[80]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[62]);
+    R.error("NoValue", loc[79]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[65], r.affectations, [{ poste: R.inj("AutresCreances", R.UNIT, 24), rubrique: R.inj("ActifCirculantIV", R.UNIT, 5), colonne: R.inj("Brut", R.UNIT, 0) }]))) {
+  if ((!R.eq(loc[82], r.affectations, [{ poste: R.inj("AutresCreances", R.UNIT, 24), rubrique: R.inj("ActifCirculantIV", R.UNIT, 5), colonne: R.inj("Brut", R.UNIT, 0) }]))) {
     r;
-    R.error("AssertionFailed", loc[64]);
+    R.error("AssertionFailed", loc[81]);
   }
   return { r: r };
 }
@@ -1219,17 +1600,17 @@ export function testInteretsCourusFournisseurs(testInteretsCourusFournisseursIn:
   let arg!: readonly [PosteDuCompte, R.SourcePosition];
   result = posteDuCompte({ dateAppreciationIn: R.date(2026, 1, 1), debutsDuNumeroIn: [BigInt(4), BigInt(40), BigInt(408), BigInt(4088)], soldeDebiteurIn: false });
   result1 = { applicable: result.applicable, affectations: result.affectations };
-  r__1 = R.present([result1, loc[67]] as const);
+  r__1 = R.present([result1, loc[84]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[66]);
+    R.error("NoValue", loc[83]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[69], r.affectations, [{ poste: R.inj("DettesFournisseurs", R.UNIT, 57), rubrique: R.inj("DettesIV", R.UNIT, 12), colonne: R.inj("Passif", R.UNIT, 2) }, { poste: R.inj("DettesSurImmobilisations", R.UNIT, 59), rubrique: R.inj("DettesIV", R.UNIT, 12), colonne: R.inj("Passif", R.UNIT, 2) }]))) {
+  if ((!R.eq(loc[86], r.affectations, [{ poste: R.inj("DettesFournisseurs", R.UNIT, 57), rubrique: R.inj("DettesIV", R.UNIT, 12), colonne: R.inj("Passif", R.UNIT, 2) }, { poste: R.inj("DettesSurImmobilisations", R.UNIT, 59), rubrique: R.inj("DettesIV", R.UNIT, 12), colonne: R.inj("Passif", R.UNIT, 2) }]))) {
     r;
-    R.error("AssertionFailed", loc[68]);
+    R.error("AssertionFailed", loc[85]);
   }
   return { r: r };
 }
@@ -1242,17 +1623,17 @@ export function testDepreciationDesValeursMobilieres(testDepreciationDesValeursM
   let arg!: readonly [PosteDuCompte, R.SourcePosition];
   result = posteDuCompte({ dateAppreciationIn: R.date(2026, 1, 1), debutsDuNumeroIn: [BigInt(5), BigInt(59), BigInt(590)], soldeDebiteurIn: false });
   result1 = { applicable: result.applicable, affectations: result.affectations };
-  r__1 = R.present([result1, loc[71]] as const);
+  r__1 = R.present([result1, loc[88]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[70]);
+    R.error("NoValue", loc[87]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[73], r.affectations, [{ poste: R.inj("ActionsPropres", R.UNIT, 27), rubrique: R.inj("ActifCirculantIV", R.UNIT, 5), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { poste: R.inj("AutresTitres", R.UNIT, 28), rubrique: R.inj("ActifCirculantIV", R.UNIT, 5), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }]))) {
+  if ((!R.eq(loc[90], r.affectations, [{ poste: R.inj("ActionsPropres", R.UNIT, 27), rubrique: R.inj("ActifCirculantIV", R.UNIT, 5), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { poste: R.inj("AutresTitres", R.UNIT, 28), rubrique: R.inj("ActifCirculantIV", R.UNIT, 5), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }]))) {
     r;
-    R.error("AssertionFailed", loc[72]);
+    R.error("AssertionFailed", loc[89]);
   }
   return { r: r };
 }
@@ -1265,17 +1646,17 @@ export function testVersementsRestantAEffectuer(testVersementsRestantAEffectuerI
   let arg!: readonly [PosteDuCompte, R.SourcePosition];
   result = posteDuCompte({ dateAppreciationIn: R.date(2026, 1, 1), debutsDuNumeroIn: [BigInt(5), BigInt(50), BigInt(509)], soldeDebiteurIn: false });
   result1 = { applicable: result.applicable, affectations: result.affectations };
-  r__1 = R.present([result1, loc[75]] as const);
+  r__1 = R.present([result1, loc[92]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[74]);
+    R.error("NoValue", loc[91]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[77], r.affectations, [{ poste: R.inj("AutresDettes", R.UNIT, 60), rubrique: R.inj("DettesIV", R.UNIT, 12), colonne: R.inj("Passif", R.UNIT, 2) }]))) {
+  if ((!R.eq(loc[94], r.affectations, [{ poste: R.inj("AutresDettes", R.UNIT, 60), rubrique: R.inj("DettesIV", R.UNIT, 12), colonne: R.inj("Passif", R.UNIT, 2) }]))) {
     r;
-    R.error("AssertionFailed", loc[76]);
+    R.error("AssertionFailed", loc[93]);
   }
   return { r: r };
 }
@@ -1288,17 +1669,17 @@ export function testPrimesDeRemboursement(testPrimesDeRemboursementIn: TestPrime
   let arg!: readonly [PosteDuCompte, R.SourcePosition];
   result = posteDuCompte({ dateAppreciationIn: R.date(2026, 1, 1), debutsDuNumeroIn: [BigInt(1), BigInt(16), BigInt(169)], soldeDebiteurIn: true });
   result1 = { applicable: result.applicable, affectations: result.affectations };
-  r__1 = R.present([result1, loc[79]] as const);
+  r__1 = R.present([result1, loc[96]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[78]);
+    R.error("NoValue", loc[95]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[81], r.affectations, [{ poste: R.inj("PrimesDeRemboursementDesEmprunts", R.UNIT, 32), rubrique: R.inj("PrimesDeRemboursementDesEmpruntsVI", R.UNIT, 7), colonne: R.inj("Brut", R.UNIT, 0) }]))) {
+  if ((!R.eq(loc[98], r.affectations, [{ poste: R.inj("PrimesDeRemboursementDesEmprunts", R.UNIT, 32), rubrique: R.inj("PrimesDeRemboursementDesEmpruntsVI", R.UNIT, 7), colonne: R.inj("Brut", R.UNIT, 0) }]))) {
     r;
-    R.error("AssertionFailed", loc[80]);
+    R.error("AssertionFailed", loc[97]);
   }
   return { r: r };
 }
@@ -1311,17 +1692,17 @@ export function testPerteDeLExercice(testPerteDeLExerciceIn: TestPerteDeLExercic
   let arg!: readonly [PosteDuCompte, R.SourcePosition];
   result = posteDuCompte({ dateAppreciationIn: R.date(2026, 1, 1), debutsDuNumeroIn: [BigInt(1), BigInt(12), BigInt(129)], soldeDebiteurIn: true });
   result1 = { applicable: result.applicable, affectations: result.affectations };
-  r__1 = R.present([result1, loc[83]] as const);
+  r__1 = R.present([result1, loc[100]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[82]);
+    R.error("NoValue", loc[99]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[85], r.affectations, [{ poste: R.inj("ResultatDeLExercice", R.UNIT, 43), rubrique: R.inj("CapitauxPropresI", R.UNIT, 9), colonne: R.inj("Passif", R.UNIT, 2) }]))) {
+  if ((!R.eq(loc[102], r.affectations, [{ poste: R.inj("ResultatDeLExercice", R.UNIT, 43), rubrique: R.inj("CapitauxPropresI", R.UNIT, 9), colonne: R.inj("Passif", R.UNIT, 2) }]))) {
     r;
-    R.error("AssertionFailed", loc[84]);
+    R.error("AssertionFailed", loc[101]);
   }
   return { r: r };
 }
@@ -1334,9 +1715,9 @@ export function testImmobilisationEnConcession(testImmobilisationEnConcessionIn:
   let arg!: readonly [PosteDuCompte, R.SourcePosition];
   result = posteDuCompte({ dateAppreciationIn: R.date(2026, 1, 1), debutsDuNumeroIn: [BigInt(2), BigInt(22)], soldeDebiteurIn: true });
   result1 = { applicable: result.applicable, affectations: result.affectations };
-  r__1 = R.present([result1, loc[87]] as const);
+  r__1 = R.present([result1, loc[104]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[86]);
+    R.error("NoValue", loc[103]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1344,11 +1725,11 @@ export function testImmobilisationEnConcession(testImmobilisationEnConcessionIn:
   }
   if ((!r.applicable)) {
     r;
-    R.error("AssertionFailed", loc[88]);
+    R.error("AssertionFailed", loc[105]);
   }
-  if ((!R.eq(loc[90], r.affectations, []))) {
+  if ((!R.eq(loc[107], r.affectations, []))) {
     r;
-    R.error("AssertionFailed", loc[89]);
+    R.error("AssertionFailed", loc[106]);
   }
   return { r: r };
 }
@@ -1361,17 +1742,17 @@ export function testCompteDeCharges(testCompteDeChargesIn: TestCompteDeChargesIn
   let arg!: readonly [PosteDuCompte, R.SourcePosition];
   result = posteDuCompte({ dateAppreciationIn: R.date(2026, 1, 1), debutsDuNumeroIn: [BigInt(6), BigInt(60), BigInt(607)], soldeDebiteurIn: true });
   result1 = { applicable: result.applicable, affectations: result.affectations };
-  r__1 = R.present([result1, loc[92]] as const);
+  r__1 = R.present([result1, loc[109]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[91]);
+    R.error("NoValue", loc[108]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[94], r.affectations, []))) {
+  if ((!R.eq(loc[111], r.affectations, []))) {
     r;
-    R.error("AssertionFailed", loc[93]);
+    R.error("AssertionFailed", loc[110]);
   }
   return { r: r };
 }
@@ -1384,9 +1765,9 @@ export function testPremierJourDuReglement2022_06(testPremierJourDuReglement2022
   let arg!: readonly [PosteDuCompte, R.SourcePosition];
   result = posteDuCompte({ dateAppreciationIn: R.date(2025, 1, 1), debutsDuNumeroIn: [BigInt(4), BigInt(41), BigInt(411)], soldeDebiteurIn: true });
   result1 = { applicable: result.applicable, affectations: result.affectations };
-  r__1 = R.present([result1, loc[96]] as const);
+  r__1 = R.present([result1, loc[113]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[95]);
+    R.error("NoValue", loc[112]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1394,11 +1775,11 @@ export function testPremierJourDuReglement2022_06(testPremierJourDuReglement2022
   }
   if ((!r.applicable)) {
     r;
-    R.error("AssertionFailed", loc[97]);
+    R.error("AssertionFailed", loc[114]);
   }
-  if ((!R.eq(loc[99], r.affectations, [{ poste: R.inj("CreancesClients", R.UNIT, 23), rubrique: R.inj("ActifCirculantIV", R.UNIT, 5), colonne: R.inj("Brut", R.UNIT, 0) }]))) {
+  if ((!R.eq(loc[116], r.affectations, [{ poste: R.inj("CreancesClients", R.UNIT, 23), rubrique: R.inj("ActifCirculantIV", R.UNIT, 5), colonne: R.inj("Brut", R.UNIT, 0) }]))) {
     r;
-    R.error("AssertionFailed", loc[98]);
+    R.error("AssertionFailed", loc[115]);
   }
   return { r: r };
 }
@@ -1411,9 +1792,9 @@ export function testAvantLeReglement2022_06(testAvantLeReglement2022_06In: TestA
   let arg!: readonly [PosteDuCompte, R.SourcePosition];
   result = posteDuCompte({ dateAppreciationIn: R.date(2024, 12, 31), debutsDuNumeroIn: [BigInt(4), BigInt(41), BigInt(411)], soldeDebiteurIn: true });
   result1 = { applicable: result.applicable, affectations: result.affectations };
-  r__1 = R.present([result1, loc[101]] as const);
+  r__1 = R.present([result1, loc[118]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[100]);
+    R.error("NoValue", loc[117]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1421,11 +1802,11 @@ export function testAvantLeReglement2022_06(testAvantLeReglement2022_06In: TestA
   }
   if ((!(!r.applicable))) {
     r;
-    R.error("AssertionFailed", loc[102]);
+    R.error("AssertionFailed", loc[119]);
   }
-  if ((!R.eq(loc[104], r.affectations, []))) {
+  if ((!R.eq(loc[121], r.affectations, []))) {
     r;
-    R.error("AssertionFailed", loc[103]);
+    R.error("AssertionFailed", loc[120]);
   }
   return { r: r };
 }
@@ -1469,6 +1850,101 @@ export const __tests: Record<string, () => unknown> = {
     }
     testDesequilibreTest = testDesequilibre1;
     return testDesequilibreTest;
+  },
+  "TestComptesDeCorrectionDuMatériel": () => {
+    let testComptesDeCorrectionDuMateriel1!: TestComptesDeCorrectionDuMateriel;
+    let testComptesDeCorrectionDuMaterielTest!: TestComptesDeCorrectionDuMateriel;
+    testComptesDeCorrectionDuMateriel1 = testComptesDeCorrectionDuMateriel({  });
+    if ((!(testComptesDeCorrectionDuMateriel1.r.applicable === true))) {
+      testComptesDeCorrectionDuMateriel1;
+      R.error("AssertionFailed", loc[18], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[19], testComptesDeCorrectionDuMateriel1.r.amortissements, [BigInt(2815)]))) {
+      testComptesDeCorrectionDuMateriel1;
+      R.error("AssertionFailed", loc[19], "Automatic test for amortissements: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[20], testComptesDeCorrectionDuMateriel1.r.depreciations, [BigInt(2915)]))) {
+      testComptesDeCorrectionDuMateriel1;
+      R.error("AssertionFailed", loc[20], "Automatic test for dépréciations: inconsistency between interpreter and runtime detected");
+    }
+    testComptesDeCorrectionDuMaterielTest = testComptesDeCorrectionDuMateriel1;
+    return testComptesDeCorrectionDuMaterielTest;
+  },
+  "TestComptesDeCorrectionDesTerrains": () => {
+    let testComptesDeCorrectionDesTerrains1!: TestComptesDeCorrectionDesTerrains;
+    let testComptesDeCorrectionDesTerrainsTest!: TestComptesDeCorrectionDesTerrains;
+    testComptesDeCorrectionDesTerrains1 = testComptesDeCorrectionDesTerrains({  });
+    if ((!(testComptesDeCorrectionDesTerrains1.r.applicable === true))) {
+      testComptesDeCorrectionDesTerrains1;
+      R.error("AssertionFailed", loc[18], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[19], testComptesDeCorrectionDesTerrains1.r.amortissements, []))) {
+      testComptesDeCorrectionDesTerrains1;
+      R.error("AssertionFailed", loc[19], "Automatic test for amortissements: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[20], testComptesDeCorrectionDesTerrains1.r.depreciations, [BigInt(2911)]))) {
+      testComptesDeCorrectionDesTerrains1;
+      R.error("AssertionFailed", loc[20], "Automatic test for dépréciations: inconsistency between interpreter and runtime detected");
+    }
+    testComptesDeCorrectionDesTerrainsTest = testComptesDeCorrectionDesTerrains1;
+    return testComptesDeCorrectionDesTerrainsTest;
+  },
+  "TestComptesDeCorrectionDesDépôts": () => {
+    let testComptesDeCorrectionDesDepots1!: TestComptesDeCorrectionDesDepots;
+    let testComptesDeCorrectionDesDepotsTest!: TestComptesDeCorrectionDesDepots;
+    testComptesDeCorrectionDesDepots1 = testComptesDeCorrectionDesDepots({  });
+    if ((!(testComptesDeCorrectionDesDepots1.r.applicable === true))) {
+      testComptesDeCorrectionDesDepots1;
+      R.error("AssertionFailed", loc[18], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[19], testComptesDeCorrectionDesDepots1.r.amortissements, []))) {
+      testComptesDeCorrectionDesDepots1;
+      R.error("AssertionFailed", loc[19], "Automatic test for amortissements: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[20], testComptesDeCorrectionDesDepots1.r.depreciations, [BigInt(2975)]))) {
+      testComptesDeCorrectionDesDepots1;
+      R.error("AssertionFailed", loc[20], "Automatic test for dépréciations: inconsistency between interpreter and runtime detected");
+    }
+    testComptesDeCorrectionDesDepotsTest = testComptesDeCorrectionDesDepots1;
+    return testComptesDeCorrectionDesDepotsTest;
+  },
+  "TestComptesDeCorrectionHorsImmobilisations": () => {
+    let testComptesDeCorrectionHorsImmobilisations1!: TestComptesDeCorrectionHorsImmobilisations;
+    let testComptesDeCorrectionHorsImmobilisationsTest!: TestComptesDeCorrectionHorsImmobilisations;
+    testComptesDeCorrectionHorsImmobilisations1 = testComptesDeCorrectionHorsImmobilisations({  });
+    if ((!(testComptesDeCorrectionHorsImmobilisations1.r.applicable === true))) {
+      testComptesDeCorrectionHorsImmobilisations1;
+      R.error("AssertionFailed", loc[18], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[19], testComptesDeCorrectionHorsImmobilisations1.r.amortissements, []))) {
+      testComptesDeCorrectionHorsImmobilisations1;
+      R.error("AssertionFailed", loc[19], "Automatic test for amortissements: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[20], testComptesDeCorrectionHorsImmobilisations1.r.depreciations, []))) {
+      testComptesDeCorrectionHorsImmobilisations1;
+      R.error("AssertionFailed", loc[20], "Automatic test for dépréciations: inconsistency between interpreter and runtime detected");
+    }
+    testComptesDeCorrectionHorsImmobilisationsTest = testComptesDeCorrectionHorsImmobilisations1;
+    return testComptesDeCorrectionHorsImmobilisationsTest;
+  },
+  "TestComptesDeCorrectionAvant2025": () => {
+    let testComptesDeCorrectionAvant20251!: TestComptesDeCorrectionAvant2025;
+    let testComptesDeCorrectionAvant2025Test!: TestComptesDeCorrectionAvant2025;
+    testComptesDeCorrectionAvant20251 = testComptesDeCorrectionAvant2025({  });
+    if ((!(testComptesDeCorrectionAvant20251.r.applicable === false))) {
+      testComptesDeCorrectionAvant20251;
+      R.error("AssertionFailed", loc[18], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[19], testComptesDeCorrectionAvant20251.r.amortissements, []))) {
+      testComptesDeCorrectionAvant20251;
+      R.error("AssertionFailed", loc[19], "Automatic test for amortissements: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[20], testComptesDeCorrectionAvant20251.r.depreciations, []))) {
+      testComptesDeCorrectionAvant20251;
+      R.error("AssertionFailed", loc[20], "Automatic test for dépréciations: inconsistency between interpreter and runtime detected");
+    }
+    testComptesDeCorrectionAvant2025Test = testComptesDeCorrectionAvant20251;
+    return testComptesDeCorrectionAvant2025Test;
   },
   "TestBanqueDébitrice": () => {
     let testBanqueDebitrice1!: TestBanqueDebitrice;
