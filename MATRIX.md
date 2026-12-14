@@ -16,10 +16,10 @@ Articles: files of the text held here. The other columns count the articles Kled
 
 | Text | Articles | Cited by Kledg | In Catala | Candidates | Partly computable |
 |---|---:|---:|---:|---:|---:|
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2416 | 90 | 100 | 0 | 0 |
-| [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 62 | 0 | 0 |
-| [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 75 | 0 | 0 |
-| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 100 | 0 | 0 |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2416 | 90 | 106 | 0 | 0 |
+| [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 67 | 0 | 0 |
+| [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 76 | 0 | 0 |
+| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 105 | 0 | 0 |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 12 | 0 | 0 |
 | [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7480 | 7 | 46 | 0 | 0 |
 | [Code du travail](codes/code_du_travail/README.md) | 11625 | 5 | 41 | 0 | 0 |
@@ -28,9 +28,10 @@ Articles: files of the text held here. The other columns count the articles Kled
 | [Code général des impôts, annexe IV](codes/code_general_des_impots_annexe_4/README.md) | 479 | 2 | 4 | 0 | 0 |
 | [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 6 | 0 | 0 |
 | [Code de la construction et de l'habitation](codes/code_de_la_construction_et_de_l_habitation/README.md) | 4143 | 0 | 1 | 0 | 0 |
+| [Code de procédure civile](codes/code_de_procedure_civile/README.md) | 2099 | 0 | 1 | 0 | 0 |
 | [Code général des collectivités territoriales](codes/code_general_des_collectivites_territoriales/README.md) | 6654 | 0 | 2 | 0 | 0 |
 | [Code pénal](codes/code_penal/README.md) | 1302 | 0 | 1 | 0 | 0 |
-| [Textes non codifies](codes/textes_non_codifies) | 2424 | 0 | 41 | 0 | 0 |
+| [Textes non codifies](codes/textes_non_codifies) | 2429 | 0 | 42 | 0 | 0 |
 | [Recueil des normes comptables du secteur de la gestion d'actifs (règlements ANC n° 2020-07, 2021-09, 2016-02, 2016-03 et 2024-06)](normes/anc/recueil_gestion_actifs/README.md) | 485 | 0 | 0 | 0 | 0 |
 | [Recueil des normes comptables du secteur non lucratif (règlement ANC n° 2018-06 et règlements applicables aux entités du secteur)](normes/anc/recueil_secteur_non_lucratif/README.md) | 286 | 0 | 0 | 0 | 0 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général, version consolidée du 1er janvier 2019 (articles tenus)](normes/anc/reglement_2014_03_2019/README.md) | 1 | 0 | 1 | 0 | 0 |
@@ -103,15 +104,15 @@ Articles: files of the text held here. The other columns count the articles Kled
 | [Règlement ANC n° 2026-04 du 4 mai 2026 modifiant le règlement ANC n° 2014-03 relatif au plan comptable général](normes/anc/reglement_2026_04/README.md) | 2 | 0 | 0 | 0 | 0 |
 | [Règlement ANC n° 2026-05 du 19 novembre 2026 modifiant le règlement ANC n° 2015-11 relatif aux comptes annuels des entreprises d'assurance](normes/anc/reglement_2026_05/README.md) | 4 | 0 | 0 | 0 | 0 |
 
-Every ANC regulation held here is listed; 63 other codes hold articles Kledg
+Every ANC regulation held here is listed; 62 other codes hold articles Kledg
 does not cite.
 
 ## By status
 
 | Status | Articles |
 |---|---:|
-| In Catala | 173 |
-| Not suited | 47 |
+| In Catala | 177 |
+| Not suited | 43 |
 
 ## Articles
 
@@ -160,7 +161,7 @@ does not cite.
 | Code de commerce | [L441-11](codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_11.catala_fr) | In Catala |  | `lib/reports/third-parties/payment-terms.ts` | Sector payment terms, longer than L441-10 |
 | Code de commerce | [L441-14](codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_14.catala_fr) | In Catala |  | `lib/approval/pack.ts` | Payment terms in the management report: a table to show |
 | Code de commerce | [R123-111-1](codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_3/sous_paragraphe_1/sous_sous_paragraphe_3/article_r123_111_1.md) | Not suited |  | `lib/approval/documents/build.ts` | Filing format |
-| Code de commerce | [R221-3](codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.md) | Not suited |  | `lib/approval/pseudonymise.ts`, `lib/companies/manage-persons.service.ts` | Register entries |
+| Code de commerce | [R221-3](codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr) | In Catala |  | `lib/approval/pseudonymise.ts`, `lib/companies/manage-persons.service.ts` | Register entries |
 | Code de commerce | [R223-18](codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_3/article_r223_18.catala_fr) | In Catala |  | `lib/approval/documents/build.ts` | Contents of SARL minutes |
 | Code de commerce | [R223-22](codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_3/article_r223_22.catala_fr) | In Catala |  | `lib/approval/pack.ts` | SARL written consultation: 15 days to answer |
 | Code de commerce | [R225-101](codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_101.catala_fr) | In Catala |  | `components/features/approval/approval-form.tsx`, `lib/approval/pack.ts`, `lib/approval/schemas.ts` and 1 more | SA meeting bureau |
@@ -182,7 +183,7 @@ does not cite.
 | CIBS | [L233-13](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l233_13.catala_fr) | In Catala |  | `lib/vat-returns/franchise.ts` | Franchise ceilings prorated in the creation year |
 | CIBS | [L233-14](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_2/article_l233_14.catala_fr) | In Catala |  | `lib/vat-returns/franchise.ts` | Franchise ceilings: activities and sums counted |
 | CIBS | [L233-21](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_2/article_l233_21.catala_fr) | In Catala |  | `lib/companies/vat-regime-on.ts`, `lib/vat-deduction/coefficient.ts` | No VAT deduction under the franchise |
-| CIBS | [L421-94](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_1/article_l421_94.md) | Not suited |  | `lib/corporate-tax/adjustments.ts` | List of the taxes on vehicles; computes nothing (tariffs are in L421-120 and following) |
+| CIBS | [L421-94](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_1/article_l421_94.catala_fr) | In Catala |  | `lib/corporate-tax/adjustments.ts` | List of the taxes on vehicles; computes nothing (tariffs are in L421-120 and following) |
 | Code du travail | [L3133-1](codes/code_du_travail/partie_legislative/partie_3/livre_1/titre_3/chapitre_3/section_1/sous_section_1/article_l3133_1.catala_fr) | In Catala |  | `lib/deadlines/french-holidays.ts` | Public holidays (deadlines moved to the next working day) |
 | Code du travail | [L6351-6](codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_5/chapitre_1/section_2/article_l6351_6.md) | Not suited |  | `components/features/training-report/training-report-page.tsx`, `lib/training-report/sources.ts` | Training organisations: declaration of activity |
 | Code du travail | [L6352-11](codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_5/chapitre_2/section_4/article_l6352_11.md) | Not suited |  | `lib/mcp/training-tools.ts`, `lib/training-report/sources.ts` | Duty to file the training report; the deadline is in R6352-23 |
@@ -233,8 +234,8 @@ does not cite.
 | CGI | [256 bis](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/i/article_256_bis.md) | Not suited |  | `components/features/accounting/entry-form-reconciliation.tsx`, `lib/invoices/e-invoice/normalize.ts` | Intra-EU acquisitions: definition |
 | CGI | [258 A](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/i_bis/article_258_a.catala_fr) | In Catala |  | `lib/invoices/oss.ts`, `lib/invoices/stripe-mapping.ts` | Distance sales: 10 000 € EU threshold |
 | CGI | [259](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/i_bis/article_259.catala_fr) | In Catala |  | `lib/simple/categories.ts`, `lib/simple/foreign-suppliers.ts`, `lib/simple/posting.ts` | Place of supply of services: general rules compute, exceptions read |
-| CGI | [260](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.md) | Not suited |  | `lib/rules-library/catalog/services.ts`, `lib/rules-library/catalog/sources.ts` | VAT options |
-| CGI | [260 B](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260_b.md) | Not suited |  | `lib/rules-library/catalog/finance.ts` | VAT option for financial operations |
+| CGI | [260](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr) | In Catala |  | `lib/rules-library/catalog/services.ts`, `lib/rules-library/catalog/sources.ts` | VAT options |
+| CGI | [260 B](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260_b.catala_fr) | In Catala |  | `lib/rules-library/catalog/finance.ts` | VAT option for financial operations |
 | CGI | [261](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr) | In Catala |  | `components/features/invoices/invoice-form.tsx`, `components/features/vat-deduction/vat-deduction-page.tsx`, `lib/companies/nav-features.ts` and 8 more | VAT exemptions: a list |
 | CGI | [261 C](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261_c.catala_fr) | In Catala |  | `lib/rules-library/catalog/finance.ts`, `lib/rules-library/catalog/services.ts`, `lib/rules-library/catalog/sources.ts` and 3 more | List of exempt banking, insurance and stamp operations, no threshold or date |
 | CGI | [261 D](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261_d.catala_fr) | In Catala |  | `lib/rules-library/catalog/services.ts`, `lib/rules-library/catalog/sources.ts`, `lib/simple/categories.ts` | VAT exemptions of lettings |

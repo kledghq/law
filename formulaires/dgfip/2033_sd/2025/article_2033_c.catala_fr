@@ -368,6 +368,164 @@ quote-part des loyers représentative du capital n'a pas été imposée, celle-c
 est ajoutée au prix de vente convenu au contrat pour la détermination de la
 plus-value de cession.
 
+### Cases par poste
+
+Les champs CaseDesImmobilisations (cadre I) et CaseDesAmortissements (cadre
+II) donnent, pour chaque poste et chaque colonne (début de l'exercice,
+augmentations ou dotations, diminutions, fin de l'exercice), le code imprimé
+sur la ligne du poste. Le rattachement d'un compte à un poste reste au
+déclarant : ni le tableau ni la notice ne donnent de comptes.
+
+```catala-metadata
+déclaration énumération PosteDesImmobilisations:
+  -- FondsCommercial
+  -- AutresIncorporelles
+  -- Terrains
+  -- Constructions
+  -- InstallationsTechniques
+  -- AménagementsDivers
+  -- MatérielDeTransport
+  -- AutresCorporelles
+  -- Financières
+  -- TotalGénéral
+
+déclaration énumération ColonneDuCadre:
+  -- Début
+  -- Augmentations
+  -- Diminutions
+  -- Fin
+
+déclaration champ d'application CaseDesImmobilisations:
+  entrée poste contenu PosteDesImmobilisations
+  entrée colonne contenu ColonneDuCadre
+  # Le code imprimé, sans zéro de tête.
+  résultat code contenu entier
+
+déclaration énumération PosteDesAmortissements:
+  -- FondsCommercial
+  -- AutresIncorporelles
+  -- Terrains
+  -- Constructions
+  -- InstallationsTechniques
+  -- AménagementsDivers
+  -- MatérielDeTransport
+  -- AutresCorporelles
+  -- TotalGénéral
+
+déclaration champ d'application CaseDesAmortissements:
+  entrée poste contenu PosteDesAmortissements
+  entrée colonne contenu ColonneDuCadre
+  # Le code imprimé, sans zéro de tête.
+  résultat code contenu entier
+```
+
+```catala
+champ d'application CaseDesImmobilisations:
+  # Cadre I : les cases imprimées sur la ligne de chaque poste (début, augmentations, diminutions, fin).
+  définition code égal à
+    selon poste sous forme
+    -- PosteDesImmobilisations.FondsCommercial: (selon colonne sous forme
+      -- Début: 400
+      -- Augmentations: 402
+      -- Diminutions: 404
+      -- Fin: 406)
+    -- PosteDesImmobilisations.AutresIncorporelles: (selon colonne sous forme
+      -- Début: 410
+      -- Augmentations: 412
+      -- Diminutions: 414
+      -- Fin: 416)
+    -- PosteDesImmobilisations.Terrains: (selon colonne sous forme
+      -- Début: 420
+      -- Augmentations: 422
+      -- Diminutions: 424
+      -- Fin: 426)
+    -- PosteDesImmobilisations.Constructions: (selon colonne sous forme
+      -- Début: 430
+      -- Augmentations: 432
+      -- Diminutions: 434
+      -- Fin: 436)
+    -- PosteDesImmobilisations.InstallationsTechniques: (selon colonne sous forme
+      -- Début: 440
+      -- Augmentations: 442
+      -- Diminutions: 444
+      -- Fin: 446)
+    -- PosteDesImmobilisations.AménagementsDivers: (selon colonne sous forme
+      -- Début: 450
+      -- Augmentations: 452
+      -- Diminutions: 454
+      -- Fin: 456)
+    -- PosteDesImmobilisations.MatérielDeTransport: (selon colonne sous forme
+      -- Début: 460
+      -- Augmentations: 462
+      -- Diminutions: 464
+      -- Fin: 466)
+    -- PosteDesImmobilisations.AutresCorporelles: (selon colonne sous forme
+      -- Début: 470
+      -- Augmentations: 472
+      -- Diminutions: 474
+      -- Fin: 476)
+    -- PosteDesImmobilisations.Financières: (selon colonne sous forme
+      -- Début: 480
+      -- Augmentations: 482
+      -- Diminutions: 484
+      -- Fin: 486)
+    -- PosteDesImmobilisations.TotalGénéral: (selon colonne sous forme
+      -- Début: 490
+      -- Augmentations: 492
+      -- Diminutions: 494
+      -- Fin: 496)
+
+champ d'application CaseDesAmortissements:
+  # Cadre II : les cases imprimées sur la ligne de chaque poste (début, dotations, diminutions, fin).
+  définition code égal à
+    selon poste sous forme
+    -- PosteDesAmortissements.FondsCommercial: (selon colonne sous forme
+      -- Début: 495
+      -- Augmentations: 497
+      -- Diminutions: 498
+      -- Fin: 499)
+    -- PosteDesAmortissements.AutresIncorporelles: (selon colonne sous forme
+      -- Début: 500
+      -- Augmentations: 502
+      -- Diminutions: 504
+      -- Fin: 506)
+    -- PosteDesAmortissements.Terrains: (selon colonne sous forme
+      -- Début: 510
+      -- Augmentations: 512
+      -- Diminutions: 514
+      -- Fin: 516)
+    -- PosteDesAmortissements.Constructions: (selon colonne sous forme
+      -- Début: 520
+      -- Augmentations: 522
+      -- Diminutions: 524
+      -- Fin: 526)
+    -- PosteDesAmortissements.InstallationsTechniques: (selon colonne sous forme
+      -- Début: 530
+      -- Augmentations: 532
+      -- Diminutions: 534
+      -- Fin: 536)
+    -- PosteDesAmortissements.AménagementsDivers: (selon colonne sous forme
+      -- Début: 540
+      -- Augmentations: 542
+      -- Diminutions: 544
+      -- Fin: 546)
+    -- PosteDesAmortissements.MatérielDeTransport: (selon colonne sous forme
+      -- Début: 550
+      -- Augmentations: 552
+      -- Diminutions: 554
+      -- Fin: 556)
+    -- PosteDesAmortissements.AutresCorporelles: (selon colonne sous forme
+      -- Début: 560
+      -- Augmentations: 562
+      -- Diminutions: 564
+      -- Fin: 566)
+    -- PosteDesAmortissements.TotalGénéral: (selon colonne sous forme
+      -- Début: 570
+      -- Augmentations: 572
+      -- Diminutions: 574
+      -- Fin: 576)
+```
+
 ### Tests
 
 ```catala
@@ -431,4 +589,19 @@ champ d'application TestPlusValues:
   assertion r.ventilation_complète
   assertion r.ligne_596 = 1 700 €
   assertion r.ligne_599 = -1 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDesPostes:
+  résultat terrains_début contenu CaseDesImmobilisations
+  résultat transport_fin contenu CaseDesAmortissements
+
+champ d'application TestCasesDesPostes:
+  définition terrains_début égal à résultat de CaseDesImmobilisations avec
+    { -- poste: PosteDesImmobilisations.Terrains -- colonne: Début }
+  définition transport_fin égal à résultat de CaseDesAmortissements avec
+    { -- poste: PosteDesAmortissements.MatérielDeTransport -- colonne: Fin }
+  assertion terrains_début.code = 420
+  assertion transport_fin.code = 556
 ```

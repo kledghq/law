@@ -398,8 +398,16 @@ export interface ManagementReportInput {
 export interface ManagementReport {
   /** Exempt from drawing up the report (IV). */
   exempt: boolean
-  /** Items of II the version in force asks for, beyond the situation, outlook, post-closing events, R&D and branches every version asks. */
+  /** Items of II the version in force asks for. */
   items: {
+    /** II (2018), II 1° (from 2025): situation of the year ended and its foreseeable outlook; every version. */
+    situationAndOutlook: boolean
+    /** Same sentence: significant events between the closing and the day the report is drawn up; every version. */
+    postClosingEvents: boolean
+    /** II (2018), II 2° (from 2025): research and development activities; every version. */
+    researchAndDevelopment: boolean
+    /** II (2018), II 3° (from 2025): existing branches (succursales); every version. */
+    branches: boolean
     /** II 1°: analysis of the debt position. */
     debtAnalysis: boolean
     /** II 4°: key performance indicators, as far as needed. */
@@ -445,6 +453,10 @@ export function managementReport(input: ManagementReportInput): Dated<Management
     sources: REPORT_SOURCES[texte.tag],
     exempt: r.dispensee,
     items: {
+      situationAndOutlook: r.situationEtEvolution,
+      postClosingEvents: r.evenementsPosterieurs,
+      researchAndDevelopment: r.rechercheEtDeveloppement,
+      branches: r.succursales,
       debtAnalysis: r.analyseEndettement,
       keyIndicators: r.indicateursClefs,
       risks: r.risquesEtIncertitudes,

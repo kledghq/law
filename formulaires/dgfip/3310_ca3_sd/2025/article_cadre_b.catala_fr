@@ -95,6 +95,10 @@ déclaration champ d'application DécompteTva:
   résultat ligne_28 contenu argent
   résultat ligne_29 contenu argent
   résultat ligne_z5 contenu argent
+  # Lignes X4 et Z4 : totaux des crédits d'accise constatés et de l'accise
+  # due, reportés lignes X5 (dans la limite de la TVA due) et Z5.
+  résultat ligne_x4 contenu argent
+  résultat ligne_z4 contenu argent
   résultat ligne_ab contenu argent
   résultat ligne_32 contenu argent
 
@@ -481,6 +485,9 @@ champ d'application DécompteTva:
   définition ligne_28 égal à ligne_td - ligne_x5
   définition ligne_29 égal à arrondi_de de taxes_assimilées
   définition ligne_z5 égal à arrondi_de de accise_due
+  # « X4 [...] TOTAL [...] à reporter ligne X5 », « Z4 [...] à reporter ligne Z5 »
+  définition ligne_x4 égal à arrondi_de de crédit_accise_constaté
+  définition ligne_z4 égal à arrondi_de de accise_due
 
   # « Total à payer acquitté par la société tête de groupe sur la CA3G
   # (lignes 28 + 29 + Z5) », « Total à payer (lignes 28 + 29 + Z5 – AB) »
@@ -1391,6 +1398,8 @@ champ d'application TestCréditAccise:
     -- taxes_assimilées: 0 €
   }
   assertion r.ligne_x5 = 300 €
+  assertion r.ligne_x4 = 450 €
+  assertion r.ligne_z4 = 80 €
   assertion r.ligne_y4 = 150 €
   assertion r.ligne_28 = 0 €
   assertion r.ligne_32 = 80 €

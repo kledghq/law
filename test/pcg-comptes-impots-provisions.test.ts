@@ -19,6 +19,14 @@ describe('taxes (PCG art. 1214-44)', () => {
     expect(r.paidThroughCash).toBe(true)
   })
 
+  it('books the tax group charges and income to 698, 6981 and 6989 (art. 1221-69)', () => {
+    const r = corporateTaxAccounts()
+    expect(r.taxGroup).toEqual({ number: '698', label: 'Intégration fiscale' })
+    expect(r.taxGroupCharges.number).toBe('6981')
+    expect(r.taxGroupIncome.number).toBe('6989')
+    expect(r.sources.map((s) => s.label)).toContain('PCG, art. 1221-69')
+  })
+
   it('credits the other taxes to 447 by the debit of their charge account', () => {
     expect(otherTaxAccounts('payrollTax')).toMatchObject({ credit: { number: '447' }, charge: { number: '6311' } })
     expect(otherTaxAccounts('cet').charge.number).toBe('63511')

@@ -19,113 +19,125 @@ import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
 const $P0 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 59, 11, 59, 18, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P1 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 60, 12, 60, 20, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P2 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 61, 12, 61, 20, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P3 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 62, 12, 62, 20, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P4 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 63, 12, 63, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P5 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 64, 12, 64, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P6 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 65, 12, 65, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P7 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 66, 12, 66, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P8 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 67, 12, 67, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P9 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 68, 12, 68, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P10 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 69, 12, 69, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P11 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 70, 12, 70, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P12 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 71, 12, 71, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P13 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 72, 12, 72, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P14 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 73, 12, 73, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P15 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 74, 12, 74, 43, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P16 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 804, 40, 804, 80, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P17 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 809, 30, 809, 71, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P18 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 810, 30, 810, 72, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P19 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 811, 30, 811, 72, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P20 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 812, 29, 812, 70, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P21 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 813, 29, 813, 70, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P22 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 815, 29, 815, 79, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P23 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 817, 29, 817, 86, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P24 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 817, 51, 817, 85, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P25 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 821, 29, 821, 74, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P26 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 826, 5, 828, 14, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P27 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 833, 5, 835, 61, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P28 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 838, 29, 838, 66, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P29 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 840, 29, 840, 57, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P30 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 844, 5, 845, 59, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P31 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 849, 5, 850, 59, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P32 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 856, 5, 857, 71, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P33 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 865, 12, 865, 13, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P34 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 868, 23, 879, 4, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P35 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 880, 3, 880, 38, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P36 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 881, 3, 881, 37, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P37 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 882, 3, 882, 38, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P38 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 884, 3, 884, 30, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P39 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 885, 3, 885, 30, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P40 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 886, 3, 886, 37, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P41 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 888, 3, 888, 37, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P42 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 889, 3, 889, 37, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P43 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 890, 3, 890, 36, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P44 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 891, 3, 891, 28, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P45 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 892, 3, 892, 58, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P46 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 892, 13, 892, 58, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P47 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 896, 12, 896, 21, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P48 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 897, 12, 897, 18, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P49 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 898, 12, 898, 26, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P50 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 902, 31, 913, 4, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P51 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 914, 3, 914, 40, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P52 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 915, 3, 915, 40, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P53 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 916, 3, 916, 36, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P54 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 917, 3, 917, 38, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P55 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 918, 3, 918, 65, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P56 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 918, 13, 918, 65, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P57 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 920, 28, 931, 4, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P58 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 932, 3, 932, 33, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P59 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 933, 3, 933, 35, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P60 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 934, 3, 934, 37, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P61 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 936, 36, 947, 4, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P62 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 948, 3, 948, 45, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P63 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 949, 3, 949, 41, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P64 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 950, 3, 950, 45, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P65 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 954, 12, 954, 23, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P66 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 955, 12, 955, 30, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P67 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 959, 33, 970, 4, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P68 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 971, 3, 971, 43, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P69 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 972, 3, 972, 43, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P70 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 973, 3, 973, 42, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P71 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 975, 3, 975, 42, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P72 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 976, 3, 976, 72, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P73 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 976, 13, 976, 72, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P74 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 978, 40, 989, 4, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P75 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 990, 3, 990, 47, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P76 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 991, 3, 991, 49, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P77 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 992, 3, 992, 45, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P78 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 996, 12, 996, 30, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P79 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 997, 12, 997, 30, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P80 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 998, 12, 998, 26, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P81 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 999, 12, 999, 31, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P82 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1005, 40, 1016, 4, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P83 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1017, 3, 1017, 50, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P84 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1018, 3, 1018, 50, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P85 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1019, 3, 1019, 47, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P86 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1020, 3, 1020, 47, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P87 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1021, 3, 1021, 74, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P88 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1021, 13, 1021, 74, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P89 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1023, 40, 1034, 4, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P90 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1036, 3, 1036, 54, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P91 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1037, 3, 1037, 50, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P92 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1038, 3, 1038, 54, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P93 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1039, 3, 1039, 45, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P94 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1040, 3, 1040, 51, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P95 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1041, 3, 1041, 75, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P96 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1041, 13, 1041, 75, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P97 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1047, 36, 1058, 4, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P98 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1059, 3, 1059, 46, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P99 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1060, 3, 1060, 44, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P100 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1061, 3, 1061, 47, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P101 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1062, 3, 1062, 46, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P102 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1063, 3, 1063, 46, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P103 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1066, 41, 1077, 4, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P104 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1078, 3, 1078, 52, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P105 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1079, 3, 1079, 51, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P106 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1080, 3, 1080, 52, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
-const $P107 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1081, 3, 1081, 51, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P1 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 62, 12, 62, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P2 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 63, 12, 63, 20, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P3 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 64, 12, 64, 20, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P4 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 65, 12, 65, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P5 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 66, 12, 66, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P6 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 67, 12, 67, 20, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P7 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 68, 12, 68, 20, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P8 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 69, 12, 69, 20, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P9 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 70, 12, 70, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P10 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 71, 12, 71, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P11 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 72, 12, 72, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P12 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 73, 12, 73, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P13 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 74, 12, 74, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P14 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 75, 12, 75, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P15 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 76, 12, 76, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P16 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 77, 12, 77, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P17 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 78, 12, 78, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P18 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 79, 12, 79, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P19 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 80, 12, 80, 19, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P20 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 81, 12, 81, 43, ["Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P21 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 811, 40, 811, 80, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P22 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 816, 29, 816, 46, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P23 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 817, 30, 817, 48, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P24 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 818, 30, 818, 48, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P25 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 819, 29, 819, 46, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P26 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 820, 29, 820, 46, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P27 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 821, 30, 821, 59, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P28 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 822, 30, 822, 60, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P29 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 823, 30, 823, 60, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P30 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 824, 29, 824, 58, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P31 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 825, 29, 825, 58, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P32 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 827, 29, 827, 79, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P33 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 829, 29, 829, 86, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P34 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 829, 51, 829, 85, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P35 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 833, 29, 833, 74, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P36 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 838, 5, 840, 14, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P37 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 845, 5, 847, 61, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P38 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 850, 29, 850, 66, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P39 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 852, 29, 852, 57, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P40 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 856, 5, 857, 59, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P41 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 861, 5, 862, 59, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P42 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 868, 5, 869, 71, ["Notice", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P43 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 877, 12, 877, 13, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P44 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 880, 23, 891, 4, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P45 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 892, 3, 892, 38, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P46 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 893, 3, 893, 38, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P47 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 894, 3, 894, 37, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P48 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 895, 3, 895, 38, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P49 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 897, 3, 897, 30, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P50 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 898, 3, 898, 30, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P51 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 899, 3, 899, 37, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P52 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 901, 3, 901, 37, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P53 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 902, 3, 902, 37, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P54 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 903, 3, 903, 36, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P55 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 904, 3, 904, 28, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P56 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 905, 3, 905, 58, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P57 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 905, 13, 905, 58, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P58 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 909, 12, 909, 21, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P59 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 910, 12, 910, 18, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P60 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 911, 12, 911, 26, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P61 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 915, 31, 926, 4, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P62 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 927, 3, 927, 41, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P63 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 928, 3, 928, 40, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P64 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 929, 3, 929, 40, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P65 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 930, 3, 930, 36, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P66 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 931, 3, 931, 38, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P67 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 932, 3, 932, 65, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P68 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 932, 13, 932, 65, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P69 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 934, 28, 945, 4, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P70 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 946, 3, 946, 33, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P71 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 947, 3, 947, 35, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P72 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 948, 3, 948, 37, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P73 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 950, 36, 961, 4, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P74 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 962, 3, 962, 45, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P75 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 963, 3, 963, 41, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P76 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 964, 3, 964, 45, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P77 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 968, 12, 968, 23, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P78 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 969, 12, 969, 30, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P79 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 973, 33, 984, 4, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P80 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 985, 3, 985, 43, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P81 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 986, 3, 986, 43, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P82 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 987, 3, 987, 42, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P83 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 989, 3, 989, 42, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P84 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 990, 3, 990, 72, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P85 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 990, 13, 990, 72, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P86 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 992, 40, 1003, 4, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P87 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1004, 3, 1004, 47, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P88 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1005, 3, 1005, 49, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P89 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1006, 3, 1006, 45, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P90 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1010, 12, 1010, 30, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P91 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1011, 12, 1011, 30, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P92 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1012, 12, 1012, 26, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P93 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1013, 12, 1013, 31, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P94 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1019, 40, 1030, 4, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P95 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1031, 3, 1031, 50, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P96 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1032, 3, 1032, 50, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P97 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1033, 3, 1033, 47, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P98 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1034, 3, 1034, 47, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P99 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1035, 3, 1035, 74, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P100 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1035, 13, 1035, 74, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P101 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1037, 40, 1048, 4, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P102 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1050, 3, 1050, 54, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P103 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1051, 3, 1051, 50, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P104 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1052, 3, 1052, 54, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P105 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1053, 3, 1053, 45, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P106 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1054, 3, 1054, 51, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P107 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1055, 3, 1055, 75, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P108 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1055, 13, 1055, 75, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P109 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1061, 36, 1072, 4, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P110 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1073, 3, 1073, 46, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P111 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1074, 3, 1074, 44, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P112 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1075, 3, 1075, 47, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P113 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1076, 3, 1076, 46, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P114 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1077, 3, 1077, 46, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P115 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1080, 41, 1091, 4, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P116 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1092, 3, 1092, 52, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P117 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1093, 3, 1093, 51, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P118 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1094, 3, 1094, 52, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
+const $P119 = R.pos("formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr", 1095, 3, 1095, 51, ["Tests", "Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation"])
 
 export type Periodicite =
   | R.Enum<"Annuelle", R.Unit>
@@ -138,6 +150,11 @@ export const Periodicite = {
 } as const
 
 export interface Liquidation {
+  readonly ligneA: R.Money;
+  readonly ligneA1: R.Money;
+  readonly ligneA2: R.Money;
+  readonly ligneB: R.Money;
+  readonly ligneC: R.Money;
   readonly ligneD0: R.Money;
   readonly ligneD1: R.Money;
   readonly ligneD2: R.Money;
@@ -202,7 +219,7 @@ export interface TestAbattementIn {
 export interface TestMillesime2025In {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119];
 
 export function liquidation(liquidationIn: LiquidationIn): Liquidation {
   let baseA!: R.Money;
@@ -216,9 +233,19 @@ export function liquidation(liquidationIn: LiquidationIn): Liquidation {
   let soldeDejaVerse!: R.Money;
   let remboursementDejaDemande!: R.Money;
   let positif!: ((a0: R.Money) => R.Money);
+  let ligneA!: R.Money;
+  let ligneA__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let arg!: any;
+  let ligneA1!: R.Money;
+  let ligneA1__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let ligneA2!: R.Money;
+  let ligneA2__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let ligneB!: R.Money;
+  let ligneB__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let ligneC!: R.Money;
+  let ligneC__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let ligneD0!: R.Money;
   let ligneD0__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let arg!: any;
   let ligneD1!: R.Money;
   let ligneD1__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let ligneD2!: R.Money;
@@ -270,7 +297,7 @@ export function liquidation(liquidationIn: LiquidationIn): Liquidation {
               } else {
                  positif__1 = BigInt(0);
               }
-              positif__2 = R.present([positif__1, loc[16]] as const);
+              positif__2 = R.present([positif__1, loc[21]] as const);
               if (positif__2.tag === "Absent") {
                 R.error("NoValue", loc[0]);
               }
@@ -279,57 +306,97 @@ export function liquidation(liquidationIn: LiquidationIn): Liquidation {
                 return arg[0];
               }
   };
-  ligneD0__1 = R.present([R.roundMoney(R.multMonRat(R.roundMoney(baseA), R.Decimal.of("17/400"))), loc[17]] as const);
-  if (ligneD0__1.tag === "Absent") {
+  ligneA__1 = R.present([R.roundMoney(baseA), loc[22]] as const);
+  if (ligneA__1.tag === "Absent") {
     R.error("NoValue", loc[1]);
+  }
+  else if (ligneA__1.tag === "Present") {
+    arg = ligneA__1.value;
+    ligneA = arg[0];
+  }
+  ligneA1__1 = R.present([R.roundMoney(baseA1), loc[23]] as const);
+  if (ligneA1__1.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (ligneA1__1.tag === "Present") {
+    arg = ligneA1__1.value;
+    ligneA1 = arg[0];
+  }
+  ligneA2__1 = R.present([R.roundMoney(baseA2), loc[24]] as const);
+  if (ligneA2__1.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (ligneA2__1.tag === "Present") {
+    arg = ligneA2__1.value;
+    ligneA2 = arg[0];
+  }
+  ligneB__1 = R.present([R.roundMoney(baseB), loc[25]] as const);
+  if (ligneB__1.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (ligneB__1.tag === "Present") {
+    arg = ligneB__1.value;
+    ligneB = arg[0];
+  }
+  ligneC__1 = R.present([R.roundMoney(baseC), loc[26]] as const);
+  if (ligneC__1.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (ligneC__1.tag === "Present") {
+    arg = ligneC__1.value;
+    ligneC = arg[0];
+  }
+  ligneD0__1 = R.present([R.roundMoney(R.multMonRat(ligneA, R.Decimal.of("17/400"))), loc[27]] as const);
+  if (ligneD0__1.tag === "Absent") {
+    R.error("NoValue", loc[6]);
   }
   else if (ligneD0__1.tag === "Present") {
     arg = ligneD0__1.value;
     ligneD0 = arg[0];
   }
-  ligneD1__1 = R.present([R.roundMoney(R.multMonRat(R.roundMoney(baseA1), R.Decimal.of("17/400"))), loc[18]] as const);
+  ligneD1__1 = R.present([R.roundMoney(R.multMonRat(ligneA1, R.Decimal.of("17/400"))), loc[28]] as const);
   if (ligneD1__1.tag === "Absent") {
-    R.error("NoValue", loc[2]);
+    R.error("NoValue", loc[7]);
   }
   else if (ligneD1__1.tag === "Present") {
     arg = ligneD1__1.value;
     ligneD1 = arg[0];
   }
-  ligneD2__1 = R.present([R.roundMoney(R.multMonRat(R.roundMoney(baseA2), R.Decimal.of("187/2000"))), loc[19]] as const);
+  ligneD2__1 = R.present([R.roundMoney(R.multMonRat(ligneA2, R.Decimal.of("187/2000"))), loc[29]] as const);
   if (ligneD2__1.tag === "Absent") {
-    R.error("NoValue", loc[3]);
+    R.error("NoValue", loc[8]);
   }
   else if (ligneD2__1.tag === "Present") {
     arg = ligneD2__1.value;
     ligneD2 = arg[0];
   }
-  ligneE__1 = R.present([R.roundMoney(R.multMonRat(R.roundMoney(baseB), R.Decimal.of("59/2000"))), loc[20]] as const);
+  ligneE__1 = R.present([R.roundMoney(R.multMonRat(ligneB, R.Decimal.of("59/2000"))), loc[30]] as const);
   if (ligneE__1.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[9]);
   }
   else if (ligneE__1.tag === "Present") {
     arg = ligneE__1.value;
     ligneE = arg[0];
   }
-  ligneF__1 = R.present([R.roundMoney(R.multMonRat(R.roundMoney(baseC), R.Decimal.of("51/2000"))), loc[21]] as const);
+  ligneF__1 = R.present([R.roundMoney(R.multMonRat(ligneC, R.Decimal.of("51/2000"))), loc[31]] as const);
   if (ligneF__1.tag === "Absent") {
-    R.error("NoValue", loc[5]);
+    R.error("NoValue", loc[10]);
   }
   else if (ligneF__1.tag === "Present") {
     arg = ligneF__1.value;
     ligneF = arg[0];
   }
-  ligneG__1 = R.present([((((ligneD0 + ligneD1) + ligneD2) + ligneE) + ligneF), loc[22]] as const);
+  ligneG__1 = R.present([((((ligneD0 + ligneD1) + ligneD2) + ligneE) + ligneF), loc[32]] as const);
   if (ligneG__1.tag === "Absent") {
-    R.error("NoValue", loc[6]);
+    R.error("NoValue", loc[11]);
   }
   else if (ligneG__1.tag === "Present") {
     arg = ligneG__1.value;
     ligneG = arg[0];
   }
-  ligneI__1 = R.present([R.roundMoney(R.multMonRat(ligneG, R.divRatRat(loc[24], pourcentageDImposition, R.Decimal.of("100")))), loc[23]] as const);
+  ligneI__1 = R.present([R.roundMoney(R.multMonRat(ligneG, R.divRatRat(loc[34], pourcentageDImposition, R.Decimal.of("100")))), loc[33]] as const);
   if (ligneI__1.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[12]);
   }
   else if (ligneI__1.tag === "Present") {
     arg = ligneI__1.value;
@@ -340,9 +407,9 @@ export function liquidation(liquidationIn: LiquidationIn): Liquidation {
   } else {
      ligneJ__1 = BigInt(0);
   }
-  ligneJ__2 = R.present([ligneJ__1, loc[25]] as const);
+  ligneJ__2 = R.present([ligneJ__1, loc[35]] as const);
   if (ligneJ__2.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[13]);
   }
   else if (ligneJ__2.tag === "Present") {
     arg = ligneJ__2.value;
@@ -353,9 +420,9 @@ export function liquidation(liquidationIn: LiquidationIn): Liquidation {
   } else {
      ligneK__1 = BigInt(0);
   }
-  ligneK__2 = R.present([ligneK__1, loc[26]] as const);
+  ligneK__2 = R.present([ligneK__1, loc[36]] as const);
   if (ligneK__2.tag === "Absent") {
-    R.error("NoValue", loc[9]);
+    R.error("NoValue", loc[14]);
   }
   else if (ligneK__2.tag === "Present") {
     arg = ligneK__2.value;
@@ -370,41 +437,41 @@ export function liquidation(liquidationIn: LiquidationIn): Liquidation {
         ligneL__1 = BigInt(2404100);
      }
   }
-  ligneL__2 = R.present([ligneL__1, loc[27]] as const);
+  ligneL__2 = R.present([ligneL__1, loc[37]] as const);
   if (ligneL__2.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[15]);
   }
   else if (ligneL__2.tag === "Present") {
     arg = ligneL__2.value;
     ligneL = arg[0];
   }
-  ligneM__1 = R.present([(((ligneI - ligneJ) - ligneK) - ligneL), loc[28]] as const);
+  ligneM__1 = R.present([(((ligneI - ligneJ) - ligneK) - ligneL), loc[38]] as const);
   if (ligneM__1.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[16]);
   }
   else if (ligneM__1.tag === "Present") {
     arg = ligneM__1.value;
     ligneM = arg[0];
   }
-  ligneN__1 = R.present([R.roundMoney(acomptesVerses), loc[29]] as const);
+  ligneN__1 = R.present([R.roundMoney(acomptesVerses), loc[39]] as const);
   if (ligneN__1.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[17]);
   }
   else if (ligneN__1.tag === "Present") {
     arg = ligneN__1.value;
     ligneN = arg[0];
   }
-  ligneP__1 = R.present([positif((((ligneM - ligneN) - R.roundMoney(soldeDejaVerse)) + R.roundMoney(remboursementDejaDemande))), loc[30]] as const);
+  ligneP__1 = R.present([positif((((ligneM - ligneN) - R.roundMoney(soldeDejaVerse)) + R.roundMoney(remboursementDejaDemande))), loc[40]] as const);
   if (ligneP__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[18]);
   }
   else if (ligneP__1.tag === "Present") {
     arg = ligneP__1.value;
     ligneP = arg[0];
   }
-  ligneQ__1 = R.present([positif((((ligneN - ligneM) + R.roundMoney(soldeDejaVerse)) - R.roundMoney(remboursementDejaDemande))), loc[31]] as const);
+  ligneQ__1 = R.present([positif((((ligneN - ligneM) + R.roundMoney(soldeDejaVerse)) - R.roundMoney(remboursementDejaDemande))), loc[41]] as const);
   if (ligneQ__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[19]);
   }
   else if (ligneQ__1.tag === "Present") {
     arg = ligneQ__1.value;
@@ -419,15 +486,15 @@ export function liquidation(liquidationIn: LiquidationIn): Liquidation {
         periodiciteDeLAnneeSuivante__1 = R.inj("Mensuelle", R.UNIT, 2);
      }
   }
-  periodiciteDeLAnneeSuivante__2 = R.present([periodiciteDeLAnneeSuivante__1, loc[32]] as const);
+  periodiciteDeLAnneeSuivante__2 = R.present([periodiciteDeLAnneeSuivante__1, loc[42]] as const);
   if (periodiciteDeLAnneeSuivante__2.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[20]);
   }
   else if (periodiciteDeLAnneeSuivante__2.tag === "Present") {
     arg = periodiciteDeLAnneeSuivante__2.value;
     periodiciteDeLAnneeSuivante = arg[0];
   }
-  return { ligneD0: ligneD0, ligneD1: ligneD1, ligneD2: ligneD2, ligneE: ligneE, ligneF: ligneF, ligneG: ligneG, ligneI: ligneI, ligneJ: ligneJ, ligneK: ligneK, ligneL: ligneL, ligneM: ligneM, ligneN: ligneN, ligneP: ligneP, ligneQ: ligneQ, periodiciteDeLAnneeSuivante: periodiciteDeLAnneeSuivante };
+  return { ligneA: ligneA, ligneA1: ligneA1, ligneA2: ligneA2, ligneB: ligneB, ligneC: ligneC, ligneD0: ligneD0, ligneD1: ligneD1, ligneD2: ligneD2, ligneE: ligneE, ligneF: ligneF, ligneG: ligneG, ligneI: ligneI, ligneJ: ligneJ, ligneK: ligneK, ligneL: ligneL, ligneM: ligneM, ligneN: ligneN, ligneP: ligneP, ligneQ: ligneQ, periodiciteDeLAnneeSuivante: periodiciteDeLAnneeSuivante };
 }
 
 export function testGrandEmployeur(testGrandEmployeurIn: TestGrandEmployeurIn): TestGrandEmployeur {
@@ -437,58 +504,62 @@ export function testGrandEmployeur(testGrandEmployeurIn: TestGrandEmployeurIn): 
   let r__1!: R.Option<readonly [Liquidation, R.SourcePosition]>;
   let arg!: readonly [Liquidation, R.SourcePosition];
   result = liquidation({ baseAIn: BigInt(60000000000), baseA1In: BigInt(10000000000), baseA2In: BigInt(40000000000), baseBIn: BigInt(1500000), baseCIn: BigInt(1000000), pourcentageDImpositionIn: R.Decimal.of("82"), employeurArticle1679AIn: false, acomptesVersesIn: BigInt(5000000000), soldeDejaVerseIn: BigInt(0), remboursementDejaDemandeIn: BigInt(0) });
-  result1 = { ligneD0: result.ligneD0, ligneD1: result.ligneD1, ligneD2: result.ligneD2, ligneE: result.ligneE, ligneF: result.ligneF, ligneG: result.ligneG, ligneI: result.ligneI, ligneJ: result.ligneJ, ligneK: result.ligneK, ligneL: result.ligneL, ligneM: result.ligneM, ligneN: result.ligneN, ligneP: result.ligneP, ligneQ: result.ligneQ, periodiciteDeLAnneeSuivante: result.periodiciteDeLAnneeSuivante };
-  r__1 = R.present([result1, loc[34]] as const);
+  result1 = { ligneA: result.ligneA, ligneA1: result.ligneA1, ligneA2: result.ligneA2, ligneB: result.ligneB, ligneC: result.ligneC, ligneD0: result.ligneD0, ligneD1: result.ligneD1, ligneD2: result.ligneD2, ligneE: result.ligneE, ligneF: result.ligneF, ligneG: result.ligneG, ligneI: result.ligneI, ligneJ: result.ligneJ, ligneK: result.ligneK, ligneL: result.ligneL, ligneM: result.ligneM, ligneN: result.ligneN, ligneP: result.ligneP, ligneQ: result.ligneQ, periodiciteDeLAnneeSuivante: result.periodiciteDeLAnneeSuivante };
+  r__1 = R.present([result1, loc[44]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[43]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
+  if ((!(r.ligneA === BigInt(60000000000)))) {
+    r;
+    R.error("AssertionFailed", loc[45]);
+  }
   if ((!(r.ligneD0 === BigInt(2550000000)))) {
     r;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[46]);
   }
   if ((!(r.ligneD1 === BigInt(425000000)))) {
     r;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[47]);
   }
   if ((!(r.ligneD2 === BigInt(3740000000)))) {
     r;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[48]);
   }
   if ((!(r.ligneE === BigInt(44300)))) {
     r;
-    R.error("AssertionFailed", loc[38]);
+    R.error("AssertionFailed", loc[49]);
   }
   if ((!(r.ligneF === BigInt(25500)))) {
     r;
-    R.error("AssertionFailed", loc[39]);
+    R.error("AssertionFailed", loc[50]);
   }
   if ((!(r.ligneG === BigInt(6715069800)))) {
     r;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[51]);
   }
   if ((!(r.ligneI === BigInt(5506357200)))) {
     r;
-    R.error("AssertionFailed", loc[41]);
+    R.error("AssertionFailed", loc[52]);
   }
   if ((!(r.ligneM === BigInt(5506357200)))) {
     r;
-    R.error("AssertionFailed", loc[42]);
+    R.error("AssertionFailed", loc[53]);
   }
   if ((!(r.ligneP === BigInt(506357200)))) {
     r;
-    R.error("AssertionFailed", loc[43]);
+    R.error("AssertionFailed", loc[54]);
   }
   if ((!(r.ligneQ === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[44]);
+    R.error("AssertionFailed", loc[55]);
   }
-  if ((!R.eq(loc[46], r.periodiciteDeLAnneeSuivante, R.inj("Mensuelle", R.UNIT, 2)))) {
+  if ((!R.eq(loc[57], r.periodiciteDeLAnneeSuivante, R.inj("Mensuelle", R.UNIT, 2)))) {
     r;
-    R.error("AssertionFailed", loc[45]);
+    R.error("AssertionFailed", loc[56]);
   }
   return { r: r };
 }
@@ -508,78 +579,82 @@ export function testFranchiseEtDecote(testFranchiseEtDecoteIn: TestFranchiseEtDe
   let result1__2!: Liquidation;
   let plafondDecote__1!: R.Option<readonly [Liquidation, R.SourcePosition]>;
   result = liquidation({ baseAIn: BigInt(2823529), baseA1In: BigInt(0), baseA2In: BigInt(0), baseBIn: BigInt(0), baseCIn: BigInt(0), pourcentageDImpositionIn: R.Decimal.of("100"), employeurArticle1679AIn: false, acomptesVersesIn: BigInt(30000), soldeDejaVerseIn: BigInt(0), remboursementDejaDemandeIn: BigInt(0) });
-  result1 = { ligneD0: result.ligneD0, ligneD1: result.ligneD1, ligneD2: result.ligneD2, ligneE: result.ligneE, ligneF: result.ligneF, ligneG: result.ligneG, ligneI: result.ligneI, ligneJ: result.ligneJ, ligneK: result.ligneK, ligneL: result.ligneL, ligneM: result.ligneM, ligneN: result.ligneN, ligneP: result.ligneP, ligneQ: result.ligneQ, periodiciteDeLAnneeSuivante: result.periodiciteDeLAnneeSuivante };
-  franchise__1 = R.present([result1, loc[50]] as const);
+  result1 = { ligneA: result.ligneA, ligneA1: result.ligneA1, ligneA2: result.ligneA2, ligneB: result.ligneB, ligneC: result.ligneC, ligneD0: result.ligneD0, ligneD1: result.ligneD1, ligneD2: result.ligneD2, ligneE: result.ligneE, ligneF: result.ligneF, ligneG: result.ligneG, ligneI: result.ligneI, ligneJ: result.ligneJ, ligneK: result.ligneK, ligneL: result.ligneL, ligneM: result.ligneM, ligneN: result.ligneN, ligneP: result.ligneP, ligneQ: result.ligneQ, periodiciteDeLAnneeSuivante: result.periodiciteDeLAnneeSuivante };
+  franchise__1 = R.present([result1, loc[61]] as const);
   if (franchise__1.tag === "Absent") {
-    R.error("NoValue", loc[47]);
+    R.error("NoValue", loc[58]);
   }
   else if (franchise__1.tag === "Present") {
     arg = franchise__1.value;
     franchise = arg[0];
   }
   result__1 = liquidation({ baseAIn: BigInt(4000000), baseA1In: BigInt(0), baseA2In: BigInt(0), baseBIn: BigInt(0), baseCIn: BigInt(0), pourcentageDImpositionIn: R.Decimal.of("100"), employeurArticle1679AIn: false, acomptesVersesIn: BigInt(0), soldeDejaVerseIn: BigInt(0), remboursementDejaDemandeIn: BigInt(0) });
-  result1__1 = { ligneD0: result__1.ligneD0, ligneD1: result__1.ligneD1, ligneD2: result__1.ligneD2, ligneE: result__1.ligneE, ligneF: result__1.ligneF, ligneG: result__1.ligneG, ligneI: result__1.ligneI, ligneJ: result__1.ligneJ, ligneK: result__1.ligneK, ligneL: result__1.ligneL, ligneM: result__1.ligneM, ligneN: result__1.ligneN, ligneP: result__1.ligneP, ligneQ: result__1.ligneQ, periodiciteDeLAnneeSuivante: result__1.periodiciteDeLAnneeSuivante };
-  decote__1 = R.present([result1__1, loc[57]] as const);
+  result1__1 = { ligneA: result__1.ligneA, ligneA1: result__1.ligneA1, ligneA2: result__1.ligneA2, ligneB: result__1.ligneB, ligneC: result__1.ligneC, ligneD0: result__1.ligneD0, ligneD1: result__1.ligneD1, ligneD2: result__1.ligneD2, ligneE: result__1.ligneE, ligneF: result__1.ligneF, ligneG: result__1.ligneG, ligneI: result__1.ligneI, ligneJ: result__1.ligneJ, ligneK: result__1.ligneK, ligneL: result__1.ligneL, ligneM: result__1.ligneM, ligneN: result__1.ligneN, ligneP: result__1.ligneP, ligneQ: result__1.ligneQ, periodiciteDeLAnneeSuivante: result__1.periodiciteDeLAnneeSuivante };
+  decote__1 = R.present([result1__1, loc[69]] as const);
   if (decote__1.tag === "Absent") {
-    R.error("NoValue", loc[48]);
+    R.error("NoValue", loc[59]);
   }
   else if (decote__1.tag === "Present") {
     arg = decote__1.value;
     decote = arg[0];
   }
   result__2 = liquidation({ baseAIn: BigInt(4800000), baseA1In: BigInt(0), baseA2In: BigInt(0), baseBIn: BigInt(0), baseCIn: BigInt(0), pourcentageDImpositionIn: R.Decimal.of("100"), employeurArticle1679AIn: false, acomptesVersesIn: BigInt(0), soldeDejaVerseIn: BigInt(0), remboursementDejaDemandeIn: BigInt(0) });
-  result1__2 = { ligneD0: result__2.ligneD0, ligneD1: result__2.ligneD1, ligneD2: result__2.ligneD2, ligneE: result__2.ligneE, ligneF: result__2.ligneF, ligneG: result__2.ligneG, ligneI: result__2.ligneI, ligneJ: result__2.ligneJ, ligneK: result__2.ligneK, ligneL: result__2.ligneL, ligneM: result__2.ligneM, ligneN: result__2.ligneN, ligneP: result__2.ligneP, ligneQ: result__2.ligneQ, periodiciteDeLAnneeSuivante: result__2.periodiciteDeLAnneeSuivante };
-  plafondDecote__1 = R.present([result1__2, loc[61]] as const);
+  result1__2 = { ligneA: result__2.ligneA, ligneA1: result__2.ligneA1, ligneA2: result__2.ligneA2, ligneB: result__2.ligneB, ligneC: result__2.ligneC, ligneD0: result__2.ligneD0, ligneD1: result__2.ligneD1, ligneD2: result__2.ligneD2, ligneE: result__2.ligneE, ligneF: result__2.ligneF, ligneG: result__2.ligneG, ligneI: result__2.ligneI, ligneJ: result__2.ligneJ, ligneK: result__2.ligneK, ligneL: result__2.ligneL, ligneM: result__2.ligneM, ligneN: result__2.ligneN, ligneP: result__2.ligneP, ligneQ: result__2.ligneQ, periodiciteDeLAnneeSuivante: result__2.periodiciteDeLAnneeSuivante };
+  plafondDecote__1 = R.present([result1__2, loc[73]] as const);
   if (plafondDecote__1.tag === "Absent") {
-    R.error("NoValue", loc[49]);
+    R.error("NoValue", loc[60]);
   }
   else if (plafondDecote__1.tag === "Present") {
     arg = plafondDecote__1.value;
     plafondDecote = arg[0];
   }
+  if ((!(franchise.ligneA === BigInt(2823500)))) {
+    franchise;
+    R.error("AssertionFailed", loc[62]);
+  }
   if ((!(franchise.ligneI === BigInt(120000)))) {
     franchise;
-    R.error("AssertionFailed", loc[51]);
+    R.error("AssertionFailed", loc[63]);
   }
   if ((!(franchise.ligneJ === BigInt(120000)))) {
     franchise;
-    R.error("AssertionFailed", loc[52]);
+    R.error("AssertionFailed", loc[64]);
   }
   if ((!(franchise.ligneM === BigInt(0)))) {
     franchise;
-    R.error("AssertionFailed", loc[53]);
+    R.error("AssertionFailed", loc[65]);
   }
   if ((!(franchise.ligneQ === BigInt(30000)))) {
     franchise;
-    R.error("AssertionFailed", loc[54]);
+    R.error("AssertionFailed", loc[66]);
   }
-  if ((!R.eq(loc[56], franchise.periodiciteDeLAnneeSuivante, R.inj("Annuelle", R.UNIT, 0)))) {
+  if ((!R.eq(loc[68], franchise.periodiciteDeLAnneeSuivante, R.inj("Annuelle", R.UNIT, 0)))) {
     franchise;
-    R.error("AssertionFailed", loc[55]);
+    R.error("AssertionFailed", loc[67]);
   }
   if ((!(decote.ligneJ === BigInt(0)))) {
     decote;
-    R.error("AssertionFailed", loc[58]);
+    R.error("AssertionFailed", loc[70]);
   }
   if ((!(decote.ligneK === BigInt(25500)))) {
     decote;
-    R.error("AssertionFailed", loc[59]);
+    R.error("AssertionFailed", loc[71]);
   }
   if ((!(decote.ligneM === BigInt(144500)))) {
     decote;
-    R.error("AssertionFailed", loc[60]);
+    R.error("AssertionFailed", loc[72]);
   }
   if ((!(plafondDecote.ligneI === BigInt(204000)))) {
     plafondDecote;
-    R.error("AssertionFailed", loc[62]);
+    R.error("AssertionFailed", loc[74]);
   }
   if ((!(plafondDecote.ligneK === BigInt(0)))) {
     plafondDecote;
-    R.error("AssertionFailed", loc[63]);
+    R.error("AssertionFailed", loc[75]);
   }
   if ((!(plafondDecote.ligneM === BigInt(204000)))) {
     plafondDecote;
-    R.error("AssertionFailed", loc[64]);
+    R.error("AssertionFailed", loc[76]);
   }
   return { franchise: franchise, decote: decote, plafondDecote: plafondDecote };
 }
@@ -595,20 +670,20 @@ export function testAbattement(testAbattementIn: TestAbattementIn): TestAbatteme
   let result1__1!: Liquidation;
   let petiteAssociation__1!: R.Option<readonly [Liquidation, R.SourcePosition]>;
   result = liquidation({ baseAIn: BigInt(70588200), baseA1In: BigInt(0), baseA2In: BigInt(0), baseBIn: BigInt(0), baseCIn: BigInt(0), pourcentageDImpositionIn: R.Decimal.of("100"), employeurArticle1679AIn: true, acomptesVersesIn: BigInt(400000), soldeDejaVerseIn: BigInt(100000), remboursementDejaDemandeIn: BigInt(20000) });
-  result1 = { ligneD0: result.ligneD0, ligneD1: result.ligneD1, ligneD2: result.ligneD2, ligneE: result.ligneE, ligneF: result.ligneF, ligneG: result.ligneG, ligneI: result.ligneI, ligneJ: result.ligneJ, ligneK: result.ligneK, ligneL: result.ligneL, ligneM: result.ligneM, ligneN: result.ligneN, ligneP: result.ligneP, ligneQ: result.ligneQ, periodiciteDeLAnneeSuivante: result.periodiciteDeLAnneeSuivante };
-  association__1 = R.present([result1, loc[67]] as const);
+  result1 = { ligneA: result.ligneA, ligneA1: result.ligneA1, ligneA2: result.ligneA2, ligneB: result.ligneB, ligneC: result.ligneC, ligneD0: result.ligneD0, ligneD1: result.ligneD1, ligneD2: result.ligneD2, ligneE: result.ligneE, ligneF: result.ligneF, ligneG: result.ligneG, ligneI: result.ligneI, ligneJ: result.ligneJ, ligneK: result.ligneK, ligneL: result.ligneL, ligneM: result.ligneM, ligneN: result.ligneN, ligneP: result.ligneP, ligneQ: result.ligneQ, periodiciteDeLAnneeSuivante: result.periodiciteDeLAnneeSuivante };
+  association__1 = R.present([result1, loc[79]] as const);
   if (association__1.tag === "Absent") {
-    R.error("NoValue", loc[65]);
+    R.error("NoValue", loc[77]);
   }
   else if (association__1.tag === "Present") {
     arg = association__1.value;
     association = arg[0];
   }
   result__1 = liquidation({ baseAIn: BigInt(4000000), baseA1In: BigInt(0), baseA2In: BigInt(0), baseBIn: BigInt(0), baseCIn: BigInt(0), pourcentageDImpositionIn: R.Decimal.of("100"), employeurArticle1679AIn: true, acomptesVersesIn: BigInt(0), soldeDejaVerseIn: BigInt(0), remboursementDejaDemandeIn: BigInt(0) });
-  result1__1 = { ligneD0: result__1.ligneD0, ligneD1: result__1.ligneD1, ligneD2: result__1.ligneD2, ligneE: result__1.ligneE, ligneF: result__1.ligneF, ligneG: result__1.ligneG, ligneI: result__1.ligneI, ligneJ: result__1.ligneJ, ligneK: result__1.ligneK, ligneL: result__1.ligneL, ligneM: result__1.ligneM, ligneN: result__1.ligneN, ligneP: result__1.ligneP, ligneQ: result__1.ligneQ, periodiciteDeLAnneeSuivante: result__1.periodiciteDeLAnneeSuivante };
-  petiteAssociation__1 = R.present([result1__1, loc[74]] as const);
+  result1__1 = { ligneA: result__1.ligneA, ligneA1: result__1.ligneA1, ligneA2: result__1.ligneA2, ligneB: result__1.ligneB, ligneC: result__1.ligneC, ligneD0: result__1.ligneD0, ligneD1: result__1.ligneD1, ligneD2: result__1.ligneD2, ligneE: result__1.ligneE, ligneF: result__1.ligneF, ligneG: result__1.ligneG, ligneI: result__1.ligneI, ligneJ: result__1.ligneJ, ligneK: result__1.ligneK, ligneL: result__1.ligneL, ligneM: result__1.ligneM, ligneN: result__1.ligneN, ligneP: result__1.ligneP, ligneQ: result__1.ligneQ, periodiciteDeLAnneeSuivante: result__1.periodiciteDeLAnneeSuivante };
+  petiteAssociation__1 = R.present([result1__1, loc[86]] as const);
   if (petiteAssociation__1.tag === "Absent") {
-    R.error("NoValue", loc[66]);
+    R.error("NoValue", loc[78]);
   }
   else if (petiteAssociation__1.tag === "Present") {
     arg = petiteAssociation__1.value;
@@ -616,35 +691,35 @@ export function testAbattement(testAbattementIn: TestAbattementIn): TestAbatteme
   }
   if ((!(association.ligneI === BigInt(3000000)))) {
     association;
-    R.error("AssertionFailed", loc[68]);
+    R.error("AssertionFailed", loc[80]);
   }
   if ((!(association.ligneL === BigInt(2404100)))) {
     association;
-    R.error("AssertionFailed", loc[69]);
+    R.error("AssertionFailed", loc[81]);
   }
   if ((!(association.ligneM === BigInt(595900)))) {
     association;
-    R.error("AssertionFailed", loc[70]);
+    R.error("AssertionFailed", loc[82]);
   }
   if ((!(association.ligneP === BigInt(115900)))) {
     association;
-    R.error("AssertionFailed", loc[71]);
+    R.error("AssertionFailed", loc[83]);
   }
-  if ((!R.eq(loc[73], association.periodiciteDeLAnneeSuivante, R.inj("Trimestrielle", R.UNIT, 1)))) {
+  if ((!R.eq(loc[85], association.periodiciteDeLAnneeSuivante, R.inj("Trimestrielle", R.UNIT, 1)))) {
     association;
-    R.error("AssertionFailed", loc[72]);
+    R.error("AssertionFailed", loc[84]);
   }
   if ((!(petiteAssociation.ligneK === BigInt(25500)))) {
     petiteAssociation;
-    R.error("AssertionFailed", loc[75]);
+    R.error("AssertionFailed", loc[87]);
   }
   if ((!(petiteAssociation.ligneL === BigInt(144500)))) {
     petiteAssociation;
-    R.error("AssertionFailed", loc[76]);
+    R.error("AssertionFailed", loc[88]);
   }
   if ((!(petiteAssociation.ligneM === BigInt(0)))) {
     petiteAssociation;
-    R.error("AssertionFailed", loc[77]);
+    R.error("AssertionFailed", loc[89]);
   }
   return { association: association, petiteAssociation: petiteAssociation };
 }
@@ -668,40 +743,40 @@ export function testMillesime2025(testMillesime2025In: TestMillesime2025In): Tes
   let result1__3!: Liquidation;
   let deuxEtablissements__1!: R.Option<readonly [Liquidation, R.SourcePosition]>;
   result = liquidation({ baseAIn: BigInt(57073000), baseA1In: BigInt(0), baseA2In: BigInt(0), baseBIn: BigInt(0), baseCIn: BigInt(0), pourcentageDImpositionIn: R.Decimal.of("100"), employeurArticle1679AIn: true, acomptesVersesIn: BigInt(0), soldeDejaVerseIn: BigInt(0), remboursementDejaDemandeIn: BigInt(0) });
-  result1 = { ligneD0: result.ligneD0, ligneD1: result.ligneD1, ligneD2: result.ligneD2, ligneE: result.ligneE, ligneF: result.ligneF, ligneG: result.ligneG, ligneI: result.ligneI, ligneJ: result.ligneJ, ligneK: result.ligneK, ligneL: result.ligneL, ligneM: result.ligneM, ligneN: result.ligneN, ligneP: result.ligneP, ligneQ: result.ligneQ, periodiciteDeLAnneeSuivante: result.periodiciteDeLAnneeSuivante };
-  plafondAbattement__1 = R.present([result1, loc[82]] as const);
+  result1 = { ligneA: result.ligneA, ligneA1: result.ligneA1, ligneA2: result.ligneA2, ligneB: result.ligneB, ligneC: result.ligneC, ligneD0: result.ligneD0, ligneD1: result.ligneD1, ligneD2: result.ligneD2, ligneE: result.ligneE, ligneF: result.ligneF, ligneG: result.ligneG, ligneI: result.ligneI, ligneJ: result.ligneJ, ligneK: result.ligneK, ligneL: result.ligneL, ligneM: result.ligneM, ligneN: result.ligneN, ligneP: result.ligneP, ligneQ: result.ligneQ, periodiciteDeLAnneeSuivante: result.periodiciteDeLAnneeSuivante };
+  plafondAbattement__1 = R.present([result1, loc[94]] as const);
   if (plafondAbattement__1.tag === "Absent") {
-    R.error("NoValue", loc[78]);
+    R.error("NoValue", loc[90]);
   }
   else if (plafondAbattement__1.tag === "Present") {
     arg = plafondAbattement__1.value;
     plafondAbattement = arg[0];
   }
   result__1 = liquidation({ baseAIn: BigInt(30000000000), baseA1In: BigInt(5000000000), baseA2In: BigInt(10000000000), baseBIn: BigInt(0), baseCIn: BigInt(0), pourcentageDImpositionIn: R.Decimal.of("100"), employeurArticle1679AIn: true, acomptesVersesIn: BigInt(2500000000), soldeDejaVerseIn: BigInt(0), remboursementDejaDemandeIn: BigInt(0) });
-  result1__1 = { ligneD0: result__1.ligneD0, ligneD1: result__1.ligneD1, ligneD2: result__1.ligneD2, ligneE: result__1.ligneE, ligneF: result__1.ligneF, ligneG: result__1.ligneG, ligneI: result__1.ligneI, ligneJ: result__1.ligneJ, ligneK: result__1.ligneK, ligneL: result__1.ligneL, ligneM: result__1.ligneM, ligneN: result__1.ligneN, ligneP: result__1.ligneP, ligneQ: result__1.ligneQ, periodiciteDeLAnneeSuivante: result__1.periodiciteDeLAnneeSuivante };
-  grandeAssociation__1 = R.present([result1__1, loc[89]] as const);
+  result1__1 = { ligneA: result__1.ligneA, ligneA1: result__1.ligneA1, ligneA2: result__1.ligneA2, ligneB: result__1.ligneB, ligneC: result__1.ligneC, ligneD0: result__1.ligneD0, ligneD1: result__1.ligneD1, ligneD2: result__1.ligneD2, ligneE: result__1.ligneE, ligneF: result__1.ligneF, ligneG: result__1.ligneG, ligneI: result__1.ligneI, ligneJ: result__1.ligneJ, ligneK: result__1.ligneK, ligneL: result__1.ligneL, ligneM: result__1.ligneM, ligneN: result__1.ligneN, ligneP: result__1.ligneP, ligneQ: result__1.ligneQ, periodiciteDeLAnneeSuivante: result__1.periodiciteDeLAnneeSuivante };
+  grandeAssociation__1 = R.present([result1__1, loc[101]] as const);
   if (grandeAssociation__1.tag === "Absent") {
-    R.error("NoValue", loc[79]);
+    R.error("NoValue", loc[91]);
   }
   else if (grandeAssociation__1.tag === "Present") {
     arg = grandeAssociation__1.value;
     grandeAssociation = arg[0];
   }
   result__2 = liquidation({ baseAIn: BigInt(18000000), baseA1In: BigInt(911200), baseA2In: BigInt(16174100), baseBIn: BigInt(0), baseCIn: BigInt(0), pourcentageDImpositionIn: R.Decimal.of("100"), employeurArticle1679AIn: false, acomptesVersesIn: BigInt(0), soldeDejaVerseIn: BigInt(0), remboursementDejaDemandeIn: BigInt(0) });
-  result1__2 = { ligneD0: result__2.ligneD0, ligneD1: result__2.ligneD1, ligneD2: result__2.ligneD2, ligneE: result__2.ligneE, ligneF: result__2.ligneF, ligneG: result__2.ligneG, ligneI: result__2.ligneI, ligneJ: result__2.ligneJ, ligneK: result__2.ligneK, ligneL: result__2.ligneL, ligneM: result__2.ligneM, ligneN: result__2.ligneN, ligneP: result__2.ligneP, ligneQ: result__2.ligneQ, periodiciteDeLAnneeSuivante: result__2.periodiciteDeLAnneeSuivante };
-  salarieUnique__1 = R.present([result1__2, loc[97]] as const);
+  result1__2 = { ligneA: result__2.ligneA, ligneA1: result__2.ligneA1, ligneA2: result__2.ligneA2, ligneB: result__2.ligneB, ligneC: result__2.ligneC, ligneD0: result__2.ligneD0, ligneD1: result__2.ligneD1, ligneD2: result__2.ligneD2, ligneE: result__2.ligneE, ligneF: result__2.ligneF, ligneG: result__2.ligneG, ligneI: result__2.ligneI, ligneJ: result__2.ligneJ, ligneK: result__2.ligneK, ligneL: result__2.ligneL, ligneM: result__2.ligneM, ligneN: result__2.ligneN, ligneP: result__2.ligneP, ligneQ: result__2.ligneQ, periodiciteDeLAnneeSuivante: result__2.periodiciteDeLAnneeSuivante };
+  salarieUnique__1 = R.present([result1__2, loc[109]] as const);
   if (salarieUnique__1.tag === "Absent") {
-    R.error("NoValue", loc[80]);
+    R.error("NoValue", loc[92]);
   }
   else if (salarieUnique__1.tag === "Present") {
     arg = salarieUnique__1.value;
     salarieUnique = arg[0];
   }
   result__3 = liquidation({ baseAIn: BigInt(36000000), baseA1In: BigInt(3644800), baseA2In: BigInt(28696400), baseBIn: BigInt(0), baseCIn: BigInt(0), pourcentageDImpositionIn: R.Decimal.of("100"), employeurArticle1679AIn: false, acomptesVersesIn: BigInt(0), soldeDejaVerseIn: BigInt(0), remboursementDejaDemandeIn: BigInt(0) });
-  result1__3 = { ligneD0: result__3.ligneD0, ligneD1: result__3.ligneD1, ligneD2: result__3.ligneD2, ligneE: result__3.ligneE, ligneF: result__3.ligneF, ligneG: result__3.ligneG, ligneI: result__3.ligneI, ligneJ: result__3.ligneJ, ligneK: result__3.ligneK, ligneL: result__3.ligneL, ligneM: result__3.ligneM, ligneN: result__3.ligneN, ligneP: result__3.ligneP, ligneQ: result__3.ligneQ, periodiciteDeLAnneeSuivante: result__3.periodiciteDeLAnneeSuivante };
-  deuxEtablissements__1 = R.present([result1__3, loc[103]] as const);
+  result1__3 = { ligneA: result__3.ligneA, ligneA1: result__3.ligneA1, ligneA2: result__3.ligneA2, ligneB: result__3.ligneB, ligneC: result__3.ligneC, ligneD0: result__3.ligneD0, ligneD1: result__3.ligneD1, ligneD2: result__3.ligneD2, ligneE: result__3.ligneE, ligneF: result__3.ligneF, ligneG: result__3.ligneG, ligneI: result__3.ligneI, ligneJ: result__3.ligneJ, ligneK: result__3.ligneK, ligneL: result__3.ligneL, ligneM: result__3.ligneM, ligneN: result__3.ligneN, ligneP: result__3.ligneP, ligneQ: result__3.ligneQ, periodiciteDeLAnneeSuivante: result__3.periodiciteDeLAnneeSuivante };
+  deuxEtablissements__1 = R.present([result1__3, loc[115]] as const);
   if (deuxEtablissements__1.tag === "Absent") {
-    R.error("NoValue", loc[81]);
+    R.error("NoValue", loc[93]);
   }
   else if (deuxEtablissements__1.tag === "Present") {
     arg = deuxEtablissements__1.value;
@@ -709,83 +784,83 @@ export function testMillesime2025(testMillesime2025In: TestMillesime2025In): Tes
   }
   if ((!(plafondAbattement.ligneI === BigInt(2425600)))) {
     plafondAbattement;
-    R.error("AssertionFailed", loc[83]);
+    R.error("AssertionFailed", loc[95]);
   }
   if ((!(plafondAbattement.ligneL === BigInt(2404100)))) {
     plafondAbattement;
-    R.error("AssertionFailed", loc[84]);
+    R.error("AssertionFailed", loc[96]);
   }
   if ((!(plafondAbattement.ligneM === BigInt(21500)))) {
     plafondAbattement;
-    R.error("AssertionFailed", loc[85]);
+    R.error("AssertionFailed", loc[97]);
   }
   if ((!(plafondAbattement.ligneP === BigInt(21500)))) {
     plafondAbattement;
-    R.error("AssertionFailed", loc[86]);
+    R.error("AssertionFailed", loc[98]);
   }
-  if ((!R.eq(loc[88], plafondAbattement.periodiciteDeLAnneeSuivante, R.inj("Annuelle", R.UNIT, 0)))) {
+  if ((!R.eq(loc[100], plafondAbattement.periodiciteDeLAnneeSuivante, R.inj("Annuelle", R.UNIT, 0)))) {
     plafondAbattement;
-    R.error("AssertionFailed", loc[87]);
+    R.error("AssertionFailed", loc[99]);
   }
   if ((!(grandeAssociation.ligneI === BigInt(2422500000)))) {
     grandeAssociation;
-    R.error("AssertionFailed", loc[90]);
+    R.error("AssertionFailed", loc[102]);
   }
   if ((!(grandeAssociation.ligneL === BigInt(2404100)))) {
     grandeAssociation;
-    R.error("AssertionFailed", loc[91]);
+    R.error("AssertionFailed", loc[103]);
   }
   if ((!(grandeAssociation.ligneM === BigInt(2420095900)))) {
     grandeAssociation;
-    R.error("AssertionFailed", loc[92]);
+    R.error("AssertionFailed", loc[104]);
   }
   if ((!(grandeAssociation.ligneP === BigInt(0)))) {
     grandeAssociation;
-    R.error("AssertionFailed", loc[93]);
+    R.error("AssertionFailed", loc[105]);
   }
   if ((!(grandeAssociation.ligneQ === BigInt(79904100)))) {
     grandeAssociation;
-    R.error("AssertionFailed", loc[94]);
+    R.error("AssertionFailed", loc[106]);
   }
-  if ((!R.eq(loc[96], grandeAssociation.periodiciteDeLAnneeSuivante, R.inj("Mensuelle", R.UNIT, 2)))) {
+  if ((!R.eq(loc[108], grandeAssociation.periodiciteDeLAnneeSuivante, R.inj("Mensuelle", R.UNIT, 2)))) {
     grandeAssociation;
-    R.error("AssertionFailed", loc[95]);
+    R.error("AssertionFailed", loc[107]);
   }
   if ((!(salarieUnique.ligneD0 === BigInt(765000)))) {
     salarieUnique;
-    R.error("AssertionFailed", loc[98]);
+    R.error("AssertionFailed", loc[110]);
   }
   if ((!(salarieUnique.ligneD1 === BigInt(38700)))) {
     salarieUnique;
-    R.error("AssertionFailed", loc[99]);
+    R.error("AssertionFailed", loc[111]);
   }
   if ((!(salarieUnique.ligneD2 === BigInt(1512300)))) {
     salarieUnique;
-    R.error("AssertionFailed", loc[100]);
+    R.error("AssertionFailed", loc[112]);
   }
   if ((!(salarieUnique.ligneG === BigInt(2316000)))) {
     salarieUnique;
-    R.error("AssertionFailed", loc[101]);
+    R.error("AssertionFailed", loc[113]);
   }
   if ((!(salarieUnique.ligneI === BigInt(2316000)))) {
     salarieUnique;
-    R.error("AssertionFailed", loc[102]);
+    R.error("AssertionFailed", loc[114]);
   }
   if ((!(deuxEtablissements.ligneD0 === BigInt(1530000)))) {
     deuxEtablissements;
-    R.error("AssertionFailed", loc[104]);
+    R.error("AssertionFailed", loc[116]);
   }
   if ((!(deuxEtablissements.ligneD1 === BigInt(154900)))) {
     deuxEtablissements;
-    R.error("AssertionFailed", loc[105]);
+    R.error("AssertionFailed", loc[117]);
   }
   if ((!(deuxEtablissements.ligneD2 === BigInt(2683100)))) {
     deuxEtablissements;
-    R.error("AssertionFailed", loc[106]);
+    R.error("AssertionFailed", loc[118]);
   }
   if ((!(deuxEtablissements.ligneI === BigInt(4368000)))) {
     deuxEtablissements;
-    R.error("AssertionFailed", loc[107]);
+    R.error("AssertionFailed", loc[119]);
   }
   return { plafondAbattement: plafondAbattement, grandeAssociation: grandeAssociation, salarieUnique: salarieUnique, deuxEtablissements: deuxEtablissements };
 }
@@ -796,65 +871,85 @@ export const __tests: Record<string, () => unknown> = {
     let testGrandEmployeur1!: TestGrandEmployeur;
     let testGrandEmployeurTest!: TestGrandEmployeur;
     testGrandEmployeur1 = testGrandEmployeur({  });
+    if ((!(testGrandEmployeur1.r.ligneA === BigInt(60000000000)))) {
+      testGrandEmployeur1;
+      R.error("AssertionFailed", loc[1], "Automatic test for ligne_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testGrandEmployeur1.r.ligneA1 === BigInt(10000000000)))) {
+      testGrandEmployeur1;
+      R.error("AssertionFailed", loc[2], "Automatic test for ligne_a1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testGrandEmployeur1.r.ligneA2 === BigInt(40000000000)))) {
+      testGrandEmployeur1;
+      R.error("AssertionFailed", loc[3], "Automatic test for ligne_a2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testGrandEmployeur1.r.ligneB === BigInt(1500000)))) {
+      testGrandEmployeur1;
+      R.error("AssertionFailed", loc[4], "Automatic test for ligne_b: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testGrandEmployeur1.r.ligneC === BigInt(1000000)))) {
+      testGrandEmployeur1;
+      R.error("AssertionFailed", loc[5], "Automatic test for ligne_c: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testGrandEmployeur1.r.ligneD0 === BigInt(2550000000)))) {
       testGrandEmployeur1;
-      R.error("AssertionFailed", loc[1], "Automatic test for ligne_d0: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for ligne_d0: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrandEmployeur1.r.ligneD1 === BigInt(425000000)))) {
       testGrandEmployeur1;
-      R.error("AssertionFailed", loc[2], "Automatic test for ligne_d1: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for ligne_d1: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrandEmployeur1.r.ligneD2 === BigInt(3740000000)))) {
       testGrandEmployeur1;
-      R.error("AssertionFailed", loc[3], "Automatic test for ligne_d2: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for ligne_d2: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrandEmployeur1.r.ligneE === BigInt(44300)))) {
       testGrandEmployeur1;
-      R.error("AssertionFailed", loc[4], "Automatic test for ligne_e: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for ligne_e: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrandEmployeur1.r.ligneF === BigInt(25500)))) {
       testGrandEmployeur1;
-      R.error("AssertionFailed", loc[5], "Automatic test for ligne_f: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for ligne_f: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrandEmployeur1.r.ligneG === BigInt(6715069800)))) {
       testGrandEmployeur1;
-      R.error("AssertionFailed", loc[6], "Automatic test for ligne_g: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for ligne_g: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrandEmployeur1.r.ligneI === BigInt(5506357200)))) {
       testGrandEmployeur1;
-      R.error("AssertionFailed", loc[7], "Automatic test for ligne_i: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for ligne_i: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrandEmployeur1.r.ligneJ === BigInt(0)))) {
       testGrandEmployeur1;
-      R.error("AssertionFailed", loc[8], "Automatic test for ligne_j: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for ligne_j: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrandEmployeur1.r.ligneK === BigInt(0)))) {
       testGrandEmployeur1;
-      R.error("AssertionFailed", loc[9], "Automatic test for ligne_k: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for ligne_k: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrandEmployeur1.r.ligneL === BigInt(0)))) {
       testGrandEmployeur1;
-      R.error("AssertionFailed", loc[10], "Automatic test for ligne_l: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for ligne_l: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrandEmployeur1.r.ligneM === BigInt(5506357200)))) {
       testGrandEmployeur1;
-      R.error("AssertionFailed", loc[11], "Automatic test for ligne_m: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for ligne_m: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrandEmployeur1.r.ligneN === BigInt(5000000000)))) {
       testGrandEmployeur1;
-      R.error("AssertionFailed", loc[12], "Automatic test for ligne_n: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for ligne_n: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrandEmployeur1.r.ligneP === BigInt(506357200)))) {
       testGrandEmployeur1;
-      R.error("AssertionFailed", loc[13], "Automatic test for ligne_p: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for ligne_p: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrandEmployeur1.r.ligneQ === BigInt(0)))) {
       testGrandEmployeur1;
-      R.error("AssertionFailed", loc[14], "Automatic test for ligne_q: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for ligne_q: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[15], testGrandEmployeur1.r.periodiciteDeLAnneeSuivante, R.inj("Mensuelle", R.UNIT, 2)))) {
+    if ((!R.eq(loc[20], testGrandEmployeur1.r.periodiciteDeLAnneeSuivante, R.inj("Mensuelle", R.UNIT, 2)))) {
       testGrandEmployeur1;
-      R.error("AssertionFailed", loc[15], "Automatic test for périodicité_de_l_année_suivante: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for périodicité_de_l_année_suivante: inconsistency between interpreter and runtime detected");
     }
     testGrandEmployeurTest = testGrandEmployeur1;
     return testGrandEmployeurTest;
@@ -863,185 +958,245 @@ export const __tests: Record<string, () => unknown> = {
     let testFranchiseEtDecote1!: TestFranchiseEtDecote;
     let testFranchiseEtDecoteTest!: TestFranchiseEtDecote;
     testFranchiseEtDecote1 = testFranchiseEtDecote({  });
+    if ((!(testFranchiseEtDecote1.franchise.ligneA === BigInt(2823500)))) {
+      testFranchiseEtDecote1;
+      R.error("AssertionFailed", loc[1], "Automatic test for ligne_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchiseEtDecote1.franchise.ligneA1 === BigInt(0)))) {
+      testFranchiseEtDecote1;
+      R.error("AssertionFailed", loc[2], "Automatic test for ligne_a1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchiseEtDecote1.franchise.ligneA2 === BigInt(0)))) {
+      testFranchiseEtDecote1;
+      R.error("AssertionFailed", loc[3], "Automatic test for ligne_a2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchiseEtDecote1.franchise.ligneB === BigInt(0)))) {
+      testFranchiseEtDecote1;
+      R.error("AssertionFailed", loc[4], "Automatic test for ligne_b: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchiseEtDecote1.franchise.ligneC === BigInt(0)))) {
+      testFranchiseEtDecote1;
+      R.error("AssertionFailed", loc[5], "Automatic test for ligne_c: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testFranchiseEtDecote1.franchise.ligneD0 === BigInt(120000)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[1], "Automatic test for ligne_d0: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for ligne_d0: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.franchise.ligneD1 === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[2], "Automatic test for ligne_d1: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for ligne_d1: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.franchise.ligneD2 === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[3], "Automatic test for ligne_d2: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for ligne_d2: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.franchise.ligneE === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[4], "Automatic test for ligne_e: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for ligne_e: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.franchise.ligneF === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[5], "Automatic test for ligne_f: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for ligne_f: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.franchise.ligneG === BigInt(120000)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[6], "Automatic test for ligne_g: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for ligne_g: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.franchise.ligneI === BigInt(120000)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[7], "Automatic test for ligne_i: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for ligne_i: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.franchise.ligneJ === BigInt(120000)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[8], "Automatic test for ligne_j: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for ligne_j: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.franchise.ligneK === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[9], "Automatic test for ligne_k: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for ligne_k: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.franchise.ligneL === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[10], "Automatic test for ligne_l: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for ligne_l: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.franchise.ligneM === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[11], "Automatic test for ligne_m: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for ligne_m: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.franchise.ligneN === BigInt(30000)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[12], "Automatic test for ligne_n: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for ligne_n: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.franchise.ligneP === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[13], "Automatic test for ligne_p: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for ligne_p: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.franchise.ligneQ === BigInt(30000)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[14], "Automatic test for ligne_q: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for ligne_q: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[15], testFranchiseEtDecote1.franchise.periodiciteDeLAnneeSuivante, R.inj("Annuelle", R.UNIT, 0)))) {
+    if ((!R.eq(loc[20], testFranchiseEtDecote1.franchise.periodiciteDeLAnneeSuivante, R.inj("Annuelle", R.UNIT, 0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[15], "Automatic test for périodicité_de_l_année_suivante: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for périodicité_de_l_année_suivante: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchiseEtDecote1.decote.ligneA === BigInt(4000000)))) {
+      testFranchiseEtDecote1;
+      R.error("AssertionFailed", loc[1], "Automatic test for ligne_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchiseEtDecote1.decote.ligneA1 === BigInt(0)))) {
+      testFranchiseEtDecote1;
+      R.error("AssertionFailed", loc[2], "Automatic test for ligne_a1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchiseEtDecote1.decote.ligneA2 === BigInt(0)))) {
+      testFranchiseEtDecote1;
+      R.error("AssertionFailed", loc[3], "Automatic test for ligne_a2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchiseEtDecote1.decote.ligneB === BigInt(0)))) {
+      testFranchiseEtDecote1;
+      R.error("AssertionFailed", loc[4], "Automatic test for ligne_b: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchiseEtDecote1.decote.ligneC === BigInt(0)))) {
+      testFranchiseEtDecote1;
+      R.error("AssertionFailed", loc[5], "Automatic test for ligne_c: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.decote.ligneD0 === BigInt(170000)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[1], "Automatic test for ligne_d0: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for ligne_d0: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.decote.ligneD1 === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[2], "Automatic test for ligne_d1: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for ligne_d1: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.decote.ligneD2 === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[3], "Automatic test for ligne_d2: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for ligne_d2: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.decote.ligneE === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[4], "Automatic test for ligne_e: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for ligne_e: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.decote.ligneF === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[5], "Automatic test for ligne_f: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for ligne_f: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.decote.ligneG === BigInt(170000)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[6], "Automatic test for ligne_g: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for ligne_g: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.decote.ligneI === BigInt(170000)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[7], "Automatic test for ligne_i: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for ligne_i: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.decote.ligneJ === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[8], "Automatic test for ligne_j: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for ligne_j: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.decote.ligneK === BigInt(25500)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[9], "Automatic test for ligne_k: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for ligne_k: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.decote.ligneL === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[10], "Automatic test for ligne_l: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for ligne_l: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.decote.ligneM === BigInt(144500)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[11], "Automatic test for ligne_m: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for ligne_m: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.decote.ligneN === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[12], "Automatic test for ligne_n: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for ligne_n: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.decote.ligneP === BigInt(144500)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[13], "Automatic test for ligne_p: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for ligne_p: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.decote.ligneQ === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[14], "Automatic test for ligne_q: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for ligne_q: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[15], testFranchiseEtDecote1.decote.periodiciteDeLAnneeSuivante, R.inj("Annuelle", R.UNIT, 0)))) {
+    if ((!R.eq(loc[20], testFranchiseEtDecote1.decote.periodiciteDeLAnneeSuivante, R.inj("Annuelle", R.UNIT, 0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[15], "Automatic test for périodicité_de_l_année_suivante: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for périodicité_de_l_année_suivante: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchiseEtDecote1.plafondDecote.ligneA === BigInt(4800000)))) {
+      testFranchiseEtDecote1;
+      R.error("AssertionFailed", loc[1], "Automatic test for ligne_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchiseEtDecote1.plafondDecote.ligneA1 === BigInt(0)))) {
+      testFranchiseEtDecote1;
+      R.error("AssertionFailed", loc[2], "Automatic test for ligne_a1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchiseEtDecote1.plafondDecote.ligneA2 === BigInt(0)))) {
+      testFranchiseEtDecote1;
+      R.error("AssertionFailed", loc[3], "Automatic test for ligne_a2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchiseEtDecote1.plafondDecote.ligneB === BigInt(0)))) {
+      testFranchiseEtDecote1;
+      R.error("AssertionFailed", loc[4], "Automatic test for ligne_b: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchiseEtDecote1.plafondDecote.ligneC === BigInt(0)))) {
+      testFranchiseEtDecote1;
+      R.error("AssertionFailed", loc[5], "Automatic test for ligne_c: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.plafondDecote.ligneD0 === BigInt(204000)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[1], "Automatic test for ligne_d0: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for ligne_d0: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.plafondDecote.ligneD1 === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[2], "Automatic test for ligne_d1: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for ligne_d1: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.plafondDecote.ligneD2 === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[3], "Automatic test for ligne_d2: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for ligne_d2: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.plafondDecote.ligneE === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[4], "Automatic test for ligne_e: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for ligne_e: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.plafondDecote.ligneF === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[5], "Automatic test for ligne_f: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for ligne_f: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.plafondDecote.ligneG === BigInt(204000)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[6], "Automatic test for ligne_g: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for ligne_g: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.plafondDecote.ligneI === BigInt(204000)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[7], "Automatic test for ligne_i: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for ligne_i: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.plafondDecote.ligneJ === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[8], "Automatic test for ligne_j: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for ligne_j: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.plafondDecote.ligneK === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[9], "Automatic test for ligne_k: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for ligne_k: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.plafondDecote.ligneL === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[10], "Automatic test for ligne_l: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for ligne_l: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.plafondDecote.ligneM === BigInt(204000)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[11], "Automatic test for ligne_m: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for ligne_m: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.plafondDecote.ligneN === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[12], "Automatic test for ligne_n: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for ligne_n: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.plafondDecote.ligneP === BigInt(204000)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[13], "Automatic test for ligne_p: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for ligne_p: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseEtDecote1.plafondDecote.ligneQ === BigInt(0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[14], "Automatic test for ligne_q: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for ligne_q: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[15], testFranchiseEtDecote1.plafondDecote.periodiciteDeLAnneeSuivante, R.inj("Annuelle", R.UNIT, 0)))) {
+    if ((!R.eq(loc[20], testFranchiseEtDecote1.plafondDecote.periodiciteDeLAnneeSuivante, R.inj("Annuelle", R.UNIT, 0)))) {
       testFranchiseEtDecote1;
-      R.error("AssertionFailed", loc[15], "Automatic test for périodicité_de_l_année_suivante: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for périodicité_de_l_année_suivante: inconsistency between interpreter and runtime detected");
     }
     testFranchiseEtDecoteTest = testFranchiseEtDecote1;
     return testFranchiseEtDecoteTest;
@@ -1050,125 +1205,165 @@ export const __tests: Record<string, () => unknown> = {
     let testAbattement1!: TestAbattement;
     let testAbattementTest!: TestAbattement;
     testAbattement1 = testAbattement({  });
+    if ((!(testAbattement1.association.ligneA === BigInt(70588200)))) {
+      testAbattement1;
+      R.error("AssertionFailed", loc[1], "Automatic test for ligne_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAbattement1.association.ligneA1 === BigInt(0)))) {
+      testAbattement1;
+      R.error("AssertionFailed", loc[2], "Automatic test for ligne_a1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAbattement1.association.ligneA2 === BigInt(0)))) {
+      testAbattement1;
+      R.error("AssertionFailed", loc[3], "Automatic test for ligne_a2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAbattement1.association.ligneB === BigInt(0)))) {
+      testAbattement1;
+      R.error("AssertionFailed", loc[4], "Automatic test for ligne_b: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAbattement1.association.ligneC === BigInt(0)))) {
+      testAbattement1;
+      R.error("AssertionFailed", loc[5], "Automatic test for ligne_c: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testAbattement1.association.ligneD0 === BigInt(3000000)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[1], "Automatic test for ligne_d0: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for ligne_d0: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.association.ligneD1 === BigInt(0)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[2], "Automatic test for ligne_d1: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for ligne_d1: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.association.ligneD2 === BigInt(0)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[3], "Automatic test for ligne_d2: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for ligne_d2: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.association.ligneE === BigInt(0)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[4], "Automatic test for ligne_e: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for ligne_e: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.association.ligneF === BigInt(0)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[5], "Automatic test for ligne_f: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for ligne_f: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.association.ligneG === BigInt(3000000)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[6], "Automatic test for ligne_g: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for ligne_g: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.association.ligneI === BigInt(3000000)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[7], "Automatic test for ligne_i: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for ligne_i: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.association.ligneJ === BigInt(0)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[8], "Automatic test for ligne_j: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for ligne_j: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.association.ligneK === BigInt(0)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[9], "Automatic test for ligne_k: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for ligne_k: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.association.ligneL === BigInt(2404100)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[10], "Automatic test for ligne_l: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for ligne_l: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.association.ligneM === BigInt(595900)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[11], "Automatic test for ligne_m: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for ligne_m: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.association.ligneN === BigInt(400000)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[12], "Automatic test for ligne_n: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for ligne_n: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.association.ligneP === BigInt(115900)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[13], "Automatic test for ligne_p: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for ligne_p: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.association.ligneQ === BigInt(0)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[14], "Automatic test for ligne_q: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for ligne_q: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[15], testAbattement1.association.periodiciteDeLAnneeSuivante, R.inj("Trimestrielle", R.UNIT, 1)))) {
+    if ((!R.eq(loc[20], testAbattement1.association.periodiciteDeLAnneeSuivante, R.inj("Trimestrielle", R.UNIT, 1)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[15], "Automatic test for périodicité_de_l_année_suivante: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for périodicité_de_l_année_suivante: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAbattement1.petiteAssociation.ligneA === BigInt(4000000)))) {
+      testAbattement1;
+      R.error("AssertionFailed", loc[1], "Automatic test for ligne_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAbattement1.petiteAssociation.ligneA1 === BigInt(0)))) {
+      testAbattement1;
+      R.error("AssertionFailed", loc[2], "Automatic test for ligne_a1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAbattement1.petiteAssociation.ligneA2 === BigInt(0)))) {
+      testAbattement1;
+      R.error("AssertionFailed", loc[3], "Automatic test for ligne_a2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAbattement1.petiteAssociation.ligneB === BigInt(0)))) {
+      testAbattement1;
+      R.error("AssertionFailed", loc[4], "Automatic test for ligne_b: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAbattement1.petiteAssociation.ligneC === BigInt(0)))) {
+      testAbattement1;
+      R.error("AssertionFailed", loc[5], "Automatic test for ligne_c: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.petiteAssociation.ligneD0 === BigInt(170000)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[1], "Automatic test for ligne_d0: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for ligne_d0: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.petiteAssociation.ligneD1 === BigInt(0)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[2], "Automatic test for ligne_d1: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for ligne_d1: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.petiteAssociation.ligneD2 === BigInt(0)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[3], "Automatic test for ligne_d2: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for ligne_d2: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.petiteAssociation.ligneE === BigInt(0)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[4], "Automatic test for ligne_e: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for ligne_e: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.petiteAssociation.ligneF === BigInt(0)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[5], "Automatic test for ligne_f: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for ligne_f: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.petiteAssociation.ligneG === BigInt(170000)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[6], "Automatic test for ligne_g: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for ligne_g: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.petiteAssociation.ligneI === BigInt(170000)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[7], "Automatic test for ligne_i: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for ligne_i: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.petiteAssociation.ligneJ === BigInt(0)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[8], "Automatic test for ligne_j: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for ligne_j: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.petiteAssociation.ligneK === BigInt(25500)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[9], "Automatic test for ligne_k: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for ligne_k: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.petiteAssociation.ligneL === BigInt(144500)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[10], "Automatic test for ligne_l: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for ligne_l: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.petiteAssociation.ligneM === BigInt(0)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[11], "Automatic test for ligne_m: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for ligne_m: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.petiteAssociation.ligneN === BigInt(0)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[12], "Automatic test for ligne_n: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for ligne_n: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.petiteAssociation.ligneP === BigInt(0)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[13], "Automatic test for ligne_p: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for ligne_p: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbattement1.petiteAssociation.ligneQ === BigInt(0)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[14], "Automatic test for ligne_q: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for ligne_q: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[15], testAbattement1.petiteAssociation.periodiciteDeLAnneeSuivante, R.inj("Annuelle", R.UNIT, 0)))) {
+    if ((!R.eq(loc[20], testAbattement1.petiteAssociation.periodiciteDeLAnneeSuivante, R.inj("Annuelle", R.UNIT, 0)))) {
       testAbattement1;
-      R.error("AssertionFailed", loc[15], "Automatic test for périodicité_de_l_année_suivante: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for périodicité_de_l_année_suivante: inconsistency between interpreter and runtime detected");
     }
     testAbattementTest = testAbattement1;
     return testAbattementTest;
@@ -1177,245 +1372,325 @@ export const __tests: Record<string, () => unknown> = {
     let testMillesime20251!: TestMillesime2025;
     let testMillesime2025Test!: TestMillesime2025;
     testMillesime20251 = testMillesime2025({  });
+    if ((!(testMillesime20251.plafondAbattement.ligneA === BigInt(57073000)))) {
+      testMillesime20251;
+      R.error("AssertionFailed", loc[1], "Automatic test for ligne_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMillesime20251.plafondAbattement.ligneA1 === BigInt(0)))) {
+      testMillesime20251;
+      R.error("AssertionFailed", loc[2], "Automatic test for ligne_a1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMillesime20251.plafondAbattement.ligneA2 === BigInt(0)))) {
+      testMillesime20251;
+      R.error("AssertionFailed", loc[3], "Automatic test for ligne_a2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMillesime20251.plafondAbattement.ligneB === BigInt(0)))) {
+      testMillesime20251;
+      R.error("AssertionFailed", loc[4], "Automatic test for ligne_b: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMillesime20251.plafondAbattement.ligneC === BigInt(0)))) {
+      testMillesime20251;
+      R.error("AssertionFailed", loc[5], "Automatic test for ligne_c: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testMillesime20251.plafondAbattement.ligneD0 === BigInt(2425600)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[1], "Automatic test for ligne_d0: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for ligne_d0: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.plafondAbattement.ligneD1 === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[2], "Automatic test for ligne_d1: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for ligne_d1: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.plafondAbattement.ligneD2 === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[3], "Automatic test for ligne_d2: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for ligne_d2: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.plafondAbattement.ligneE === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[4], "Automatic test for ligne_e: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for ligne_e: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.plafondAbattement.ligneF === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[5], "Automatic test for ligne_f: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for ligne_f: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.plafondAbattement.ligneG === BigInt(2425600)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[6], "Automatic test for ligne_g: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for ligne_g: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.plafondAbattement.ligneI === BigInt(2425600)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[7], "Automatic test for ligne_i: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for ligne_i: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.plafondAbattement.ligneJ === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[8], "Automatic test for ligne_j: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for ligne_j: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.plafondAbattement.ligneK === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[9], "Automatic test for ligne_k: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for ligne_k: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.plafondAbattement.ligneL === BigInt(2404100)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[10], "Automatic test for ligne_l: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for ligne_l: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.plafondAbattement.ligneM === BigInt(21500)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[11], "Automatic test for ligne_m: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for ligne_m: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.plafondAbattement.ligneN === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[12], "Automatic test for ligne_n: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for ligne_n: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.plafondAbattement.ligneP === BigInt(21500)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[13], "Automatic test for ligne_p: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for ligne_p: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.plafondAbattement.ligneQ === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[14], "Automatic test for ligne_q: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for ligne_q: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[15], testMillesime20251.plafondAbattement.periodiciteDeLAnneeSuivante, R.inj("Annuelle", R.UNIT, 0)))) {
+    if ((!R.eq(loc[20], testMillesime20251.plafondAbattement.periodiciteDeLAnneeSuivante, R.inj("Annuelle", R.UNIT, 0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[15], "Automatic test for périodicité_de_l_année_suivante: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for périodicité_de_l_année_suivante: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMillesime20251.grandeAssociation.ligneA === BigInt(30000000000)))) {
+      testMillesime20251;
+      R.error("AssertionFailed", loc[1], "Automatic test for ligne_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMillesime20251.grandeAssociation.ligneA1 === BigInt(5000000000)))) {
+      testMillesime20251;
+      R.error("AssertionFailed", loc[2], "Automatic test for ligne_a1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMillesime20251.grandeAssociation.ligneA2 === BigInt(10000000000)))) {
+      testMillesime20251;
+      R.error("AssertionFailed", loc[3], "Automatic test for ligne_a2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMillesime20251.grandeAssociation.ligneB === BigInt(0)))) {
+      testMillesime20251;
+      R.error("AssertionFailed", loc[4], "Automatic test for ligne_b: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMillesime20251.grandeAssociation.ligneC === BigInt(0)))) {
+      testMillesime20251;
+      R.error("AssertionFailed", loc[5], "Automatic test for ligne_c: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.grandeAssociation.ligneD0 === BigInt(1275000000)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[1], "Automatic test for ligne_d0: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for ligne_d0: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.grandeAssociation.ligneD1 === BigInt(212500000)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[2], "Automatic test for ligne_d1: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for ligne_d1: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.grandeAssociation.ligneD2 === BigInt(935000000)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[3], "Automatic test for ligne_d2: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for ligne_d2: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.grandeAssociation.ligneE === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[4], "Automatic test for ligne_e: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for ligne_e: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.grandeAssociation.ligneF === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[5], "Automatic test for ligne_f: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for ligne_f: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.grandeAssociation.ligneG === BigInt(2422500000)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[6], "Automatic test for ligne_g: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for ligne_g: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.grandeAssociation.ligneI === BigInt(2422500000)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[7], "Automatic test for ligne_i: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for ligne_i: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.grandeAssociation.ligneJ === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[8], "Automatic test for ligne_j: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for ligne_j: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.grandeAssociation.ligneK === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[9], "Automatic test for ligne_k: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for ligne_k: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.grandeAssociation.ligneL === BigInt(2404100)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[10], "Automatic test for ligne_l: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for ligne_l: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.grandeAssociation.ligneM === BigInt(2420095900)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[11], "Automatic test for ligne_m: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for ligne_m: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.grandeAssociation.ligneN === BigInt(2500000000)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[12], "Automatic test for ligne_n: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for ligne_n: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.grandeAssociation.ligneP === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[13], "Automatic test for ligne_p: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for ligne_p: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.grandeAssociation.ligneQ === BigInt(79904100)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[14], "Automatic test for ligne_q: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for ligne_q: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[15], testMillesime20251.grandeAssociation.periodiciteDeLAnneeSuivante, R.inj("Mensuelle", R.UNIT, 2)))) {
+    if ((!R.eq(loc[20], testMillesime20251.grandeAssociation.periodiciteDeLAnneeSuivante, R.inj("Mensuelle", R.UNIT, 2)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[15], "Automatic test for périodicité_de_l_année_suivante: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for périodicité_de_l_année_suivante: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMillesime20251.salarieUnique.ligneA === BigInt(18000000)))) {
+      testMillesime20251;
+      R.error("AssertionFailed", loc[1], "Automatic test for ligne_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMillesime20251.salarieUnique.ligneA1 === BigInt(911200)))) {
+      testMillesime20251;
+      R.error("AssertionFailed", loc[2], "Automatic test for ligne_a1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMillesime20251.salarieUnique.ligneA2 === BigInt(16174100)))) {
+      testMillesime20251;
+      R.error("AssertionFailed", loc[3], "Automatic test for ligne_a2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMillesime20251.salarieUnique.ligneB === BigInt(0)))) {
+      testMillesime20251;
+      R.error("AssertionFailed", loc[4], "Automatic test for ligne_b: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMillesime20251.salarieUnique.ligneC === BigInt(0)))) {
+      testMillesime20251;
+      R.error("AssertionFailed", loc[5], "Automatic test for ligne_c: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.salarieUnique.ligneD0 === BigInt(765000)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[1], "Automatic test for ligne_d0: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for ligne_d0: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.salarieUnique.ligneD1 === BigInt(38700)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[2], "Automatic test for ligne_d1: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for ligne_d1: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.salarieUnique.ligneD2 === BigInt(1512300)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[3], "Automatic test for ligne_d2: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for ligne_d2: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.salarieUnique.ligneE === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[4], "Automatic test for ligne_e: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for ligne_e: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.salarieUnique.ligneF === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[5], "Automatic test for ligne_f: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for ligne_f: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.salarieUnique.ligneG === BigInt(2316000)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[6], "Automatic test for ligne_g: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for ligne_g: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.salarieUnique.ligneI === BigInt(2316000)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[7], "Automatic test for ligne_i: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for ligne_i: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.salarieUnique.ligneJ === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[8], "Automatic test for ligne_j: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for ligne_j: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.salarieUnique.ligneK === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[9], "Automatic test for ligne_k: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for ligne_k: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.salarieUnique.ligneL === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[10], "Automatic test for ligne_l: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for ligne_l: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.salarieUnique.ligneM === BigInt(2316000)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[11], "Automatic test for ligne_m: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for ligne_m: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.salarieUnique.ligneN === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[12], "Automatic test for ligne_n: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for ligne_n: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.salarieUnique.ligneP === BigInt(2316000)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[13], "Automatic test for ligne_p: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for ligne_p: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.salarieUnique.ligneQ === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[14], "Automatic test for ligne_q: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for ligne_q: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[15], testMillesime20251.salarieUnique.periodiciteDeLAnneeSuivante, R.inj("Mensuelle", R.UNIT, 2)))) {
+    if ((!R.eq(loc[20], testMillesime20251.salarieUnique.periodiciteDeLAnneeSuivante, R.inj("Mensuelle", R.UNIT, 2)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[15], "Automatic test for périodicité_de_l_année_suivante: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for périodicité_de_l_année_suivante: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMillesime20251.deuxEtablissements.ligneA === BigInt(36000000)))) {
+      testMillesime20251;
+      R.error("AssertionFailed", loc[1], "Automatic test for ligne_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMillesime20251.deuxEtablissements.ligneA1 === BigInt(3644800)))) {
+      testMillesime20251;
+      R.error("AssertionFailed", loc[2], "Automatic test for ligne_a1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMillesime20251.deuxEtablissements.ligneA2 === BigInt(28696400)))) {
+      testMillesime20251;
+      R.error("AssertionFailed", loc[3], "Automatic test for ligne_a2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMillesime20251.deuxEtablissements.ligneB === BigInt(0)))) {
+      testMillesime20251;
+      R.error("AssertionFailed", loc[4], "Automatic test for ligne_b: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMillesime20251.deuxEtablissements.ligneC === BigInt(0)))) {
+      testMillesime20251;
+      R.error("AssertionFailed", loc[5], "Automatic test for ligne_c: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.deuxEtablissements.ligneD0 === BigInt(1530000)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[1], "Automatic test for ligne_d0: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for ligne_d0: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.deuxEtablissements.ligneD1 === BigInt(154900)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[2], "Automatic test for ligne_d1: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for ligne_d1: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.deuxEtablissements.ligneD2 === BigInt(2683100)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[3], "Automatic test for ligne_d2: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for ligne_d2: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.deuxEtablissements.ligneE === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[4], "Automatic test for ligne_e: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for ligne_e: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.deuxEtablissements.ligneF === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[5], "Automatic test for ligne_f: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for ligne_f: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.deuxEtablissements.ligneG === BigInt(4368000)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[6], "Automatic test for ligne_g: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for ligne_g: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.deuxEtablissements.ligneI === BigInt(4368000)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[7], "Automatic test for ligne_i: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for ligne_i: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.deuxEtablissements.ligneJ === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[8], "Automatic test for ligne_j: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for ligne_j: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.deuxEtablissements.ligneK === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[9], "Automatic test for ligne_k: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for ligne_k: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.deuxEtablissements.ligneL === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[10], "Automatic test for ligne_l: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for ligne_l: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.deuxEtablissements.ligneM === BigInt(4368000)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[11], "Automatic test for ligne_m: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for ligne_m: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.deuxEtablissements.ligneN === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[12], "Automatic test for ligne_n: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for ligne_n: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.deuxEtablissements.ligneP === BigInt(4368000)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[13], "Automatic test for ligne_p: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for ligne_p: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMillesime20251.deuxEtablissements.ligneQ === BigInt(0)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[14], "Automatic test for ligne_q: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for ligne_q: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[15], testMillesime20251.deuxEtablissements.periodiciteDeLAnneeSuivante, R.inj("Mensuelle", R.UNIT, 2)))) {
+    if ((!R.eq(loc[20], testMillesime20251.deuxEtablissements.periodiciteDeLAnneeSuivante, R.inj("Mensuelle", R.UNIT, 2)))) {
       testMillesime20251;
-      R.error("AssertionFailed", loc[15], "Automatic test for périodicité_de_l_année_suivante: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for périodicité_de_l_année_suivante: inconsistency between interpreter and runtime detected");
     }
     testMillesime2025Test = testMillesime20251;
     return testMillesime2025Test;

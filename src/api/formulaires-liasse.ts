@@ -160,9 +160,11 @@ export interface Form2033A {
   netTotal: number
   /** The net grand total of the assets equals the grand total of the liabilities (180). */
   balanced: boolean
+  /** The line of the poste « Résultat de l'exercice » among the equity boxes: 136. */
+  resultLine: (typeof A33_EQUITY)[number]
 }
 
-/** 2033-A-SD, bilan simplifié: totals 044, 048, 096, 098, 110, 112 (assets), 142, 176, 180 (liabilities). */
+/** 2033-A-SD, bilan simplifié: totals 044, 048, 096, 098, 110, 112 (assets), 142, 176, 180 (liabilities); `resultLine`: the line of the poste « Résultat de l'exercice » (136). */
 export function form2033ABalanceSheet(input: { millesime: number; boxes: Boxes<A33In> }): ForMillesime<Form2033A> {
   return held(input.millesime, SOURCES_2033, () => {
     const b = reader('2033-A-SD', input.boxes, [A33_FIXED_GROSS, A33_FIXED_DEPRECIATION, A33_CURRENT_GROSS, A33_CURRENT_DEPRECIATION, A33_EQUITY, A33_DEBTS, ['154']])
@@ -184,6 +186,7 @@ export function form2033ABalanceSheet(input: { millesime: number; boxes: Boxes<A
       netTotalII: euros(r.netTotalIi),
       netTotal: euros(r.netTotalGeneral),
       balanced: r.equilibre,
+      resultLine: pick(input.millesime, A33_25, A33).resultatDeLExercice({}).ligne.tag.replace(/^Ligne/, '') as (typeof A33_EQUITY)[number],
     }
   })
 }
@@ -656,13 +659,13 @@ const T2051_DEBTS = ['DS', 'DT', 'DU', 'DV', 'D1', 'DW', 'DX', 'DY', 'DZ', 'EA',
 const T2051_DEBTS_2025 = ['DS', 'DT', 'DU', 'DV', 'DW', 'DX', 'DY', 'DZ', 'EA', 'EB'] as const
 type T2051In = (typeof T2051_EQUITY | typeof T2051_OTHER_EQUITY | typeof T2051_PROVISIONS | typeof T2051_DEBTS)[number] | 'ED'
 
-/** 2051-SD, bilan passif: totals DL (I), DO (II), DR (III), EC (IV), EE (I to V), compared with the net total of the assets. Box D1 is on the millésime 2026 only. */
+/** 2051-SD, bilan passif: totals DL (I), DO (II), DR (III), EC (IV), EE (I to V), compared with the net total of the assets; `resultBox`: the box of the poste « RÉSULTAT DE L'EXERCICE » (DI). Box D1 is on the millésime 2026 only. */
 export function form2051Liabilities(input: {
   millesime: number
   boxes: Boxes<T2051In>
   /** Net grand total of the 2050-SD, in cents. */
   netAssetsCents: number
-}): ForMillesime<{ lines: Euros<'DL' | 'DO' | 'DR' | 'EC' | 'EE'>; balanced: boolean }> {
+}): ForMillesime<{ lines: Euros<'DL' | 'DO' | 'DR' | 'EC' | 'EE'>; balanced: boolean; resultBox: (typeof T2051_EQUITY)[number] }> {
   return held(input.millesime, SOURCES_2050, () => {
     const debts = input.millesime === 2025 ? T2051_DEBTS_2025 : T2051_DEBTS
     const b = reader('2051-SD', input.boxes, [T2051_EQUITY, T2051_OTHER_EQUITY, T2051_PROVISIONS, debts, ['ED']])
@@ -674,7 +677,9 @@ export function form2051Liabilities(input: {
       ligneEdIn: b.one('ED'),
       totalNetActifIn: money(input.netAssetsCents, 'netAssetsCents'),
     })
-    return { lines: { DL: euros(r.ligneDl), DO: euros(r.ligneDo), DR: euros(r.ligneDr), EC: euros(r.ligneEc), EE: euros(r.ligneEe) }, balanced: r.equilibre }
+    // The box of the poste « RÉSULTAT DE L'EXERCICE (bénéfice ou perte) »: DI
+    const resultBox = pick(input.millesime, T2051_25, T2051).resultatDeLExercice({}).case__1.tag.replace(/^Case/, '') as (typeof T2051_EQUITY)[number]
+    return { lines: { DL: euros(r.ligneDl), DO: euros(r.ligneDo), DR: euros(r.ligneDr), EC: euros(r.ligneEc), EE: euros(r.ligneEe) }, balanced: r.equilibre, resultBox }
   })
 }
 
@@ -1648,11 +1653,17 @@ export type LiasseAdjustment =
   | 'parentSubsidiaryCostShare'
   | 'corporateTaxRefund'
   | 'nonProfessionalAssetsTax'
+  /** Net long-term gain on participations taxed at 0 % (deducted). */
+  | 'participationNetGain'
+  /** Net long-term loss under the 0 % rate (added back). */
+  | 'participationNetLoss'
+  /** Share of costs of 12 % of the gross gains under the 0 % rate (added back). */
+  | 'participationCostShare'
 
 export interface LiasseAdjustmentLine {
-  /** The line of the table: 316, 318, 322, 324, 330, 350 (2033-B); I7, WD, WE, WG, WI, WJ, WQ, WU, XA, XZ, XG (2058-A). */
+  /** The line of the table: 316, 318, 322, 324, 330, 350 (2033-B); I7, WD, WE, WG, WH, WI, WJ, WQ, WU, XA, XZ, XG, ZN (2058-A). */
   line: string
-  /** The « dont » box the amount is also shown in: 247 or 346 (2033-B), ZI (2058-A, under XG) or 2A (2058-A, the cost share netted in XA); null when none. */
+  /** The « dont » box the amount is also shown in: 247 or 346 (2033-B), ZI (2058-A, under XG), 2A (2058-A, the cost share netted in XA) or M8 (2058-A, under WQ); null when none. */
   dont: string | null
   /** Added back (réintégration); false for a deduction. */
   addBack: boolean
@@ -1669,6 +1680,9 @@ export interface LiasseAdjustmentLine {
  * (« Divers à réintégrer »); the reversal of a provision on the 2033-B and a
  * corporate tax refund booked as income to 350 / XG; the taxe sur les actifs
  * non professionnels to WQ on the 2058-A.
+ * The long-term items of the 0 % rate: net gain WH / 350 (deducted), net
+ * loss ZN / 330, share of costs of 12 % WQ dont M8 / 330 (notices
+ * 2032-NOT-SD and 2033-NOT-SD).
  */
 export function liasseAdjustmentLine(input: { millesime: number; regime: 'simplified' | 'normal'; adjustment: LiasseAdjustment }): ForMillesime<LiasseAdjustmentLine> {
   if (input.regime === 'simplified') {
@@ -1688,6 +1702,9 @@ export function liasseAdjustmentLine(input: { millesime: number; regime: 'simpli
         parentSubsidiaryCostShare: m.Retraitement.QuotePartDeFraisEtCharges(null),
         corporateTaxRefund: m.Retraitement.DegrevementDImpotSurLesSocietes(null),
         nonProfessionalAssetsTax: m.Retraitement.TaxeSurLesActifsNonProfessionnels(null),
+        participationNetGain: m.Retraitement.PlusValueNetteParticipations(null),
+        participationNetLoss: m.Retraitement.MoinsValueNetteParticipations(null),
+        participationCostShare: m.Retraitement.QuotePartSurPlusValues(null),
       }
       const r = m.ligneDuRetraitement({ retraitementIn: kinds[input.adjustment] })
       return { line: r.ligne.tag.replace(/^Ligne/, ''), dont: r.dont.tag === 'Present' ? r.dont.value.tag.replace(/^Ligne/, '') : null, addBack: r.reintegration }
@@ -1709,9 +1726,12 @@ export function liasseAdjustmentLine(input: { millesime: number; regime: 'simpli
       parentSubsidiaryCostShare: m.Retraitement.QuotePartDeFraisEtCharges(null),
       corporateTaxRefund: m.Retraitement.DegrevementDImpotSurLesSocietes(null),
       nonProfessionalAssetsTax: m.Retraitement.TaxeSurLesActifsNonProfessionnels(null),
+      participationNetGain: m.Retraitement.PlusValueNetteParticipations(null),
+      participationNetLoss: m.Retraitement.MoinsValueNetteParticipations(null),
+      participationCostShare: m.Retraitement.QuotePartSurPlusValues(null),
     }
     const r = m.ligneDuRetraitement({ retraitementIn: kinds[input.adjustment] })
-    return { line: r.ligne.tag.replace(/^Ligne/, ''), dont: r.dontZi ? 'ZI' : r.case2a ? '2A' : null, addBack: r.reintegration }
+    return { line: r.ligne.tag.replace(/^Ligne/, ''), dont: r.dontZi ? 'ZI' : r.case2a ? '2A' : r.dontM8 ? 'M8' : null, addBack: r.reintegration }
   })
 }
 
@@ -1797,5 +1817,87 @@ export function form2065BisLongTermLosses(input: {
       realiseeIn: money(input.realisedCents, 'realisedCents'),
     })
     return { carriedForward: euros(r.restantAReporter), excessImputation: r.imputationExcessive }
+  })
+}
+
+// ---------------------------------------------------------------- 2054-SD, 2055-SD, 2033-C-SD: the boxes of each line
+
+/** A table of fixed assets or depreciation whose boxes `fixedAssetFormBoxes` gives by line. */
+export type FixedAssetForm = '2054' | '2055' | '2033C-assets' | '2033C-depreciation'
+
+/**
+ * A line of the table: `line` names the poste (establishment, otherIntangible,
+ * goodwill, land, buildingsOwn, buildingsOther, buildings, buildingFixtures,
+ * equipment, generalFixtures, transport, office, otherTangible, inProgress,
+ * advances, equityMethod, otherParticipations, otherSecurities, loans,
+ * financial, and the totals intangibleTotal, tangibleTotal, financialTotal,
+ * grandTotal); `boxes` the box printed on that line for each column, as on the
+ * form (« Ø » written 0).
+ */
+export interface FixedAssetFormLine {
+  line: string
+  boxes: Record<string, string>
+}
+
+const POSTE_IDS: Record<string, string> = {
+  FraisDEtablissement: 'establishment', AutresIncorporelles: 'otherIntangible', FondsCommercial: 'goodwill', Terrains: 'land',
+  ConstructionsSurSolPropre: 'buildingsOwn', ConstructionsSurSolDAutrui: 'buildingsOther', Constructions: 'buildings',
+  AmenagementsDesConstructions: 'buildingFixtures', InstallationsTechniques: 'equipment', AmenagementsDivers: 'generalFixtures',
+  MaterielDeTransport: 'transport', MaterielDeBureau: 'office', AutresCorporelles: 'otherTangible', CorporellesEnCours: 'inProgress',
+  AvancesEtAcomptes: 'advances', TotalCorporelles: 'tangibleTotal', TotalIncorporelles: 'intangibleTotal', MiseEnEquivalence: 'equityMethod',
+  AutresParticipations: 'otherParticipations', AutresTitres: 'otherSecurities', PretsEtAutres: 'loans', TotalFinancieres: 'financialTotal',
+  TotalGeneral: 'grandTotal', Financieres: 'financial',
+}
+const COLUMN_IDS: Record<string, string> = {
+  Debut: 'opening', Reevaluations: 'revaluation', Augmentations: 'increase', Virements: 'transferOut', Cessions: 'disposal',
+  Fin: 'closing', ValeurDOrigine: 'origin', Dotations: 'allowance', Diminutions: 'decrease',
+}
+
+function tableLines<P extends { tag: string }, C extends { tag: string }>(
+  postes: Record<string, (v: null) => P>,
+  colonnes: Record<string, (v: null) => C>,
+  boxOf: (p: P, c: C) => string,
+  renameIncrease?: string,
+): FixedAssetFormLine[] {
+  return Object.values(postes).map((p) => {
+    const poste = p(null)
+    const boxes: Record<string, string> = {}
+    for (const c of Object.values(colonnes)) {
+      const col = c(null)
+      const id = COLUMN_IDS[col.tag]!
+      boxes[id === 'increase' && renameIncrease ? renameIncrease : id] = boxOf(poste, col)
+    }
+    return { line: POSTE_IDS[poste.tag]!, boxes }
+  })
+}
+
+/**
+ * The box of each line and column of a table of fixed assets (2054-SD,
+ * columns opening, revaluation, increase, transferOut, disposal, closing,
+ * origin), of depreciation (2055-SD cadre A; 2033-C-SD cadre II: opening,
+ * allowance, decrease, closing) or of the simplified fixed assets (2033-C-SD
+ * cadre I: opening, increase, decrease, closing), in the order of the form.
+ * Which account goes on which line is the declarant's: neither the tables
+ * nor the notices give accounts.
+ */
+export function fixedAssetFormBoxes(input: { millesime: number; table: FixedAssetForm }): ForMillesime<{ lines: FixedAssetFormLine[] }> {
+  const caseOf = (tag: string) => tag.replace(/^Case/, '')
+  const pad = (n: bigint) => String(n).padStart(3, '0')
+  if (input.table === '2054') {
+    return held(input.millesime, SOURCES_2050, () => {
+      const m = pick(input.millesime, T2054_25, T2054)
+      return { lines: tableLines(m.PosteDuTableau, m.ColonneDuTableau, (p, c) => caseOf(m.caseDuPoste({ posteIn: p, colonneIn: c }).case__1.tag)) }
+    })
+  }
+  if (input.table === '2055') {
+    return held(input.millesime, SOURCES_2050, () => {
+      const m = pick(input.millesime, T2055_25, T2055)
+      return { lines: tableLines(m.PosteDuCadreA, m.ColonneDuCadreA, (p, c) => caseOf(m.caseDuPoste({ posteIn: p, colonneIn: c }).case__1.tag)) }
+    })
+  }
+  return held(input.millesime, SOURCES_2033, () => {
+    const m = pick(input.millesime, C33_25, C33)
+    if (input.table === '2033C-assets') return { lines: tableLines(m.PosteDesImmobilisations, m.ColonneDuCadre, (p, c) => pad(m.caseDesImmobilisations({ posteIn: p, colonneIn: c }).code)) }
+    return { lines: tableLines(m.PosteDesAmortissements, m.ColonneDuCadre, (p, c) => pad(m.caseDesAmortissements({ posteIn: p, colonneIn: c }).code), 'allowance') }
   })
 }

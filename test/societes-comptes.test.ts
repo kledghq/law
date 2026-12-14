@@ -154,11 +154,18 @@ describe('managementReport (C. com. L232-1)', () => {
     expect(applied(managementReport({ asOf: '2024-12-31', category: 'micro', ...plain })).exempt).toBe(true)
   })
 
+  it('asks every version for post-closing events, R&D and branches', () => {
+    for (const asOf of ['2018-08-12', '2026-12-13', '2027-01-01']) {
+      expect(applied(managementReport({ asOf, category: 'medium', ...plain })).items).toMatchObject({ postClosingEvents: true, researchAndDevelopment: true, branches: true })
+    }
+    expect(managementReport({ asOf: '2018-08-11', category: 'medium', ...plain }).applicable).toBe(false)
+  })
+
   it('adds the items of 2025, then mécénat from 2027-01-01', () => {
     const y2024 = applied(managementReport({ asOf: '2024-12-31', category: 'large', ...plain }))
-    expect(y2024.items).toEqual({ debtAnalysis: false, keyIndicators: false, risks: false, patronage: false, financialInstruments: false, intangibleResources: false })
+    expect(y2024.items).toEqual({ situationAndOutlook: true, postClosingEvents: true, researchAndDevelopment: true, branches: true, debtAnalysis: false, keyIndicators: false, risks: false, patronage: false, financialInstruments: false, intangibleResources: false })
     const y2026 = applied(managementReport({ asOf: '2026-12-31', category: 'large', ...plain }))
-    expect(y2026.items).toEqual({ debtAnalysis: true, keyIndicators: true, risks: true, patronage: false, financialInstruments: true, intangibleResources: true })
+    expect(y2026.items).toEqual({ situationAndOutlook: true, postClosingEvents: true, researchAndDevelopment: true, branches: true, debtAnalysis: true, keyIndicators: true, risks: true, patronage: false, financialInstruments: true, intangibleResources: true })
     const y2027 = applied(managementReport({ asOf: '2027-01-01', category: 'medium', ...plain }))
     expect(y2027.version).toBe('Ccoml2321_2027_01_01')
     expect(y2027.items.patronage).toBe(true)

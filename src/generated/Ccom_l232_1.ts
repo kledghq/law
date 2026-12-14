@@ -23,80 +23,102 @@ import * as ccomL123_16 from "./Ccom_l123_16.js"
 
 const $P0 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 49, 12, 49, 17, ["Code de commerce, article L232-1"])
 const $P1 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 63, 12, 63, 21, ["Code de commerce, article L232-1"])
-const $P2 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 65, 12, 65, 31, ["Code de commerce, article L232-1"])
-const $P3 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 67, 12, 67, 29, ["Code de commerce, article L232-1"])
-const $P4 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 69, 12, 69, 35, ["Code de commerce, article L232-1"])
-const $P5 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 71, 12, 71, 19, ["Code de commerce, article L232-1"])
-const $P6 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 73, 12, 73, 34, ["Code de commerce, article L232-1"])
-const $P7 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 75, 12, 75, 36, ["Code de commerce, article L232-1"])
-const $P8 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 83, 27, 83, 37, ["Texte applicable", "Code de commerce, article L232-1"])
-const $P9 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 88, 22, 88, 42, ["Texte applicable", "Code de commerce, article L232-1"])
-const $P10 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 93, 22, 93, 42, ["Texte applicable", "Code de commerce, article L232-1"])
-const $P11 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 98, 22, 98, 42, ["Texte applicable", "Code de commerce, article L232-1"])
-const $P12 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 103, 22, 103, 42, ["Texte applicable", "Code de commerce, article L232-1"])
-const $P13 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 360, 5, 361, 57, ["Calcul", "Code de commerce, article L232-1"])
-const $P14 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 367, 5, 367, 10, ["Calcul", "Code de commerce, article L232-1"])
-const $P15 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 369, 5, 369, 62, ["Calcul", "Code de commerce, article L232-1"])
-const $P16 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 375, 5, 375, 10, ["Calcul", "Code de commerce, article L232-1"])
-const $P17 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 376, 22, 376, 49, ["Calcul", "Code de commerce, article L232-1"])
-const $P18 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 382, 5, 382, 10, ["Calcul", "Code de commerce, article L232-1"])
-const $P19 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 383, 5, 383, 10, ["Calcul", "Code de commerce, article L232-1"])
-const $P20 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 385, 5, 385, 62, ["Calcul", "Code de commerce, article L232-1"])
-const $P21 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 390, 44, 390, 49, ["Calcul", "Code de commerce, article L232-1"])
-const $P22 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 392, 5, 392, 21, ["Calcul", "Code de commerce, article L232-1"])
-const $P23 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 392, 5, 392, 71, ["Calcul", "Code de commerce, article L232-1"])
-const $P24 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 397, 10, 397, 15, ["Calcul", "Code de commerce, article L232-1"])
-const $P25 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 398, 22, 398, 65, ["Calcul", "Code de commerce, article L232-1"])
-const $P26 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 398, 27, 398, 32, ["Calcul", "Code de commerce, article L232-1"])
-const $P27 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 401, 10, 401, 15, ["Calcul", "Code de commerce, article L232-1"])
-const $P28 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 402, 22, 402, 65, ["Calcul", "Code de commerce, article L232-1"])
-const $P29 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 402, 27, 402, 32, ["Calcul", "Code de commerce, article L232-1"])
-const $P30 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 405, 10, 405, 15, ["Calcul", "Code de commerce, article L232-1"])
-const $P31 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 406, 22, 406, 65, ["Calcul", "Code de commerce, article L232-1"])
-const $P32 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 406, 27, 406, 32, ["Calcul", "Code de commerce, article L232-1"])
-const $P33 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 409, 10, 409, 15, ["Calcul", "Code de commerce, article L232-1"])
-const $P34 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 410, 22, 410, 65, ["Calcul", "Code de commerce, article L232-1"])
-const $P35 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 410, 27, 410, 32, ["Calcul", "Code de commerce, article L232-1"])
-const $P36 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 413, 42, 413, 47, ["Calcul", "Code de commerce, article L232-1"])
-const $P37 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 414, 22, 414, 27, ["Calcul", "Code de commerce, article L232-1"])
-const $P38 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 414, 22, 414, 59, ["Calcul", "Code de commerce, article L232-1"])
-const $P39 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 419, 10, 419, 15, ["Calcul", "Code de commerce, article L232-1"])
-const $P40 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 421, 5, 421, 79, ["Calcul", "Code de commerce, article L232-1"])
-const $P41 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 421, 10, 421, 15, ["Calcul", "Code de commerce, article L232-1"])
-const $P42 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 429, 12, 429, 17, ["Tests", "Code de commerce, article L232-1"])
-const $P43 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 433, 5, 434, 52, ["Tests", "Code de commerce, article L232-1"])
-const $P44 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 435, 3, 435, 40, ["Tests", "Code de commerce, article L232-1"])
-const $P45 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 441, 12, 441, 13, ["Tests", "Code de commerce, article L232-1"])
-const $P46 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 446, 23, 451, 4, ["Tests", "Code de commerce, article L232-1"])
-const $P47 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 452, 3, 452, 24, ["Tests", "Code de commerce, article L232-1"])
-const $P48 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 453, 3, 453, 42, ["Tests", "Code de commerce, article L232-1"])
-const $P49 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 454, 3, 454, 26, ["Tests", "Code de commerce, article L232-1"])
-const $P50 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 458, 12, 458, 13, ["Tests", "Code de commerce, article L232-1"])
-const $P51 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 463, 23, 468, 4, ["Tests", "Code de commerce, article L232-1"])
-const $P52 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 469, 3, 469, 28, ["Tests", "Code de commerce, article L232-1"])
-const $P53 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 470, 3, 470, 34, ["Tests", "Code de commerce, article L232-1"])
-const $P54 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 474, 12, 474, 13, ["Tests", "Code de commerce, article L232-1"])
-const $P55 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 477, 23, 482, 4, ["Tests", "Code de commerce, article L232-1"])
-const $P56 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 483, 3, 483, 24, ["Tests", "Code de commerce, article L232-1"])
-const $P57 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 487, 12, 487, 13, ["Tests", "Code de commerce, article L232-1"])
-const $P58 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 491, 23, 496, 4, ["Tests", "Code de commerce, article L232-1"])
-const $P59 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 497, 3, 497, 24, ["Tests", "Code de commerce, article L232-1"])
-const $P60 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 501, 12, 501, 13, ["Tests", "Code de commerce, article L232-1"])
-const $P61 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 506, 23, 511, 4, ["Tests", "Code de commerce, article L232-1"])
-const $P62 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 512, 3, 512, 28, ["Tests", "Code de commerce, article L232-1"])
-const $P63 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 513, 3, 513, 38, ["Tests", "Code de commerce, article L232-1"])
-const $P64 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 514, 3, 514, 26, ["Tests", "Code de commerce, article L232-1"])
-const $P65 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 515, 3, 515, 43, ["Tests", "Code de commerce, article L232-1"])
-const $P66 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 519, 12, 519, 13, ["Tests", "Code de commerce, article L232-1"])
-const $P67 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 524, 23, 529, 4, ["Tests", "Code de commerce, article L232-1"])
-const $P68 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 530, 3, 530, 28, ["Tests", "Code de commerce, article L232-1"])
-const $P69 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 531, 3, 531, 22, ["Tests", "Code de commerce, article L232-1"])
-const $P70 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 532, 3, 532, 39, ["Tests", "Code de commerce, article L232-1"])
-const $P71 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 536, 12, 536, 13, ["Tests", "Code de commerce, article L232-1"])
-const $P72 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 539, 23, 544, 4, ["Tests", "Code de commerce, article L232-1"])
-const $P73 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 545, 3, 545, 28, ["Tests", "Code de commerce, article L232-1"])
-const $P74 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 546, 3, 546, 22, ["Tests", "Code de commerce, article L232-1"])
-const $P75 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 547, 3, 547, 43, ["Tests", "Code de commerce, article L232-1"])
+const $P2 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 66, 12, 66, 34, ["Code de commerce, article L232-1"])
+const $P3 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 69, 12, 69, 34, ["Code de commerce, article L232-1"])
+const $P4 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 71, 12, 71, 38, ["Code de commerce, article L232-1"])
+const $P5 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 73, 12, 73, 23, ["Code de commerce, article L232-1"])
+const $P6 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 75, 12, 75, 31, ["Code de commerce, article L232-1"])
+const $P7 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 77, 12, 77, 29, ["Code de commerce, article L232-1"])
+const $P8 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 79, 12, 79, 35, ["Code de commerce, article L232-1"])
+const $P9 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 81, 12, 81, 19, ["Code de commerce, article L232-1"])
+const $P10 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 83, 12, 83, 34, ["Code de commerce, article L232-1"])
+const $P11 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 85, 12, 85, 36, ["Code de commerce, article L232-1"])
+const $P12 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 93, 27, 93, 37, ["Texte applicable", "Code de commerce, article L232-1"])
+const $P13 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 98, 22, 98, 42, ["Texte applicable", "Code de commerce, article L232-1"])
+const $P14 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 103, 22, 103, 42, ["Texte applicable", "Code de commerce, article L232-1"])
+const $P15 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 108, 22, 108, 42, ["Texte applicable", "Code de commerce, article L232-1"])
+const $P16 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 113, 22, 113, 42, ["Texte applicable", "Code de commerce, article L232-1"])
+const $P17 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 370, 5, 371, 57, ["Calcul", "Code de commerce, article L232-1"])
+const $P18 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 377, 5, 377, 10, ["Calcul", "Code de commerce, article L232-1"])
+const $P19 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 379, 5, 379, 62, ["Calcul", "Code de commerce, article L232-1"])
+const $P20 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 385, 5, 385, 10, ["Calcul", "Code de commerce, article L232-1"])
+const $P21 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 386, 22, 386, 49, ["Calcul", "Code de commerce, article L232-1"])
+const $P22 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 392, 5, 392, 10, ["Calcul", "Code de commerce, article L232-1"])
+const $P23 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 393, 5, 393, 10, ["Calcul", "Code de commerce, article L232-1"])
+const $P24 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 395, 5, 395, 62, ["Calcul", "Code de commerce, article L232-1"])
+const $P25 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 400, 44, 400, 49, ["Calcul", "Code de commerce, article L232-1"])
+const $P26 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 402, 5, 402, 21, ["Calcul", "Code de commerce, article L232-1"])
+const $P27 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 402, 5, 402, 71, ["Calcul", "Code de commerce, article L232-1"])
+const $P28 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 407, 44, 407, 77, ["Calcul", "Code de commerce, article L232-1"])
+const $P29 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 407, 49, 407, 54, ["Calcul", "Code de commerce, article L232-1"])
+const $P30 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 408, 44, 408, 77, ["Calcul", "Code de commerce, article L232-1"])
+const $P31 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 408, 49, 408, 54, ["Calcul", "Code de commerce, article L232-1"])
+const $P32 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 410, 5, 410, 38, ["Calcul", "Code de commerce, article L232-1"])
+const $P33 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 410, 10, 410, 15, ["Calcul", "Code de commerce, article L232-1"])
+const $P34 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 411, 33, 411, 66, ["Calcul", "Code de commerce, article L232-1"])
+const $P35 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 411, 38, 411, 43, ["Calcul", "Code de commerce, article L232-1"])
+const $P36 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 416, 10, 416, 15, ["Calcul", "Code de commerce, article L232-1"])
+const $P37 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 417, 22, 417, 65, ["Calcul", "Code de commerce, article L232-1"])
+const $P38 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 417, 27, 417, 32, ["Calcul", "Code de commerce, article L232-1"])
+const $P39 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 420, 10, 420, 15, ["Calcul", "Code de commerce, article L232-1"])
+const $P40 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 421, 22, 421, 65, ["Calcul", "Code de commerce, article L232-1"])
+const $P41 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 421, 27, 421, 32, ["Calcul", "Code de commerce, article L232-1"])
+const $P42 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 424, 10, 424, 15, ["Calcul", "Code de commerce, article L232-1"])
+const $P43 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 425, 22, 425, 65, ["Calcul", "Code de commerce, article L232-1"])
+const $P44 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 425, 27, 425, 32, ["Calcul", "Code de commerce, article L232-1"])
+const $P45 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 428, 10, 428, 15, ["Calcul", "Code de commerce, article L232-1"])
+const $P46 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 429, 22, 429, 65, ["Calcul", "Code de commerce, article L232-1"])
+const $P47 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 429, 27, 429, 32, ["Calcul", "Code de commerce, article L232-1"])
+const $P48 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 432, 42, 432, 47, ["Calcul", "Code de commerce, article L232-1"])
+const $P49 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 433, 22, 433, 27, ["Calcul", "Code de commerce, article L232-1"])
+const $P50 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 433, 22, 433, 59, ["Calcul", "Code de commerce, article L232-1"])
+const $P51 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 438, 10, 438, 15, ["Calcul", "Code de commerce, article L232-1"])
+const $P52 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 440, 5, 440, 79, ["Calcul", "Code de commerce, article L232-1"])
+const $P53 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 440, 10, 440, 15, ["Calcul", "Code de commerce, article L232-1"])
+const $P54 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 448, 12, 448, 17, ["Tests", "Code de commerce, article L232-1"])
+const $P55 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 452, 5, 453, 52, ["Tests", "Code de commerce, article L232-1"])
+const $P56 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 454, 3, 454, 40, ["Tests", "Code de commerce, article L232-1"])
+const $P57 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 460, 12, 460, 13, ["Tests", "Code de commerce, article L232-1"])
+const $P58 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 465, 23, 470, 4, ["Tests", "Code de commerce, article L232-1"])
+const $P59 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 471, 3, 471, 24, ["Tests", "Code de commerce, article L232-1"])
+const $P60 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 472, 3, 472, 42, ["Tests", "Code de commerce, article L232-1"])
+const $P61 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 473, 3, 473, 26, ["Tests", "Code de commerce, article L232-1"])
+const $P62 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 474, 3, 475, 49, ["Tests", "Code de commerce, article L232-1"])
+const $P63 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 479, 12, 479, 13, ["Tests", "Code de commerce, article L232-1"])
+const $P64 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 484, 23, 489, 4, ["Tests", "Code de commerce, article L232-1"])
+const $P65 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 490, 3, 490, 28, ["Tests", "Code de commerce, article L232-1"])
+const $P66 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 491, 3, 491, 34, ["Tests", "Code de commerce, article L232-1"])
+const $P67 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 495, 12, 495, 13, ["Tests", "Code de commerce, article L232-1"])
+const $P68 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 498, 23, 503, 4, ["Tests", "Code de commerce, article L232-1"])
+const $P69 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 504, 3, 504, 24, ["Tests", "Code de commerce, article L232-1"])
+const $P70 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 508, 12, 508, 13, ["Tests", "Code de commerce, article L232-1"])
+const $P71 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 512, 23, 517, 4, ["Tests", "Code de commerce, article L232-1"])
+const $P72 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 518, 3, 518, 24, ["Tests", "Code de commerce, article L232-1"])
+const $P73 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 522, 12, 522, 13, ["Tests", "Code de commerce, article L232-1"])
+const $P74 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 527, 23, 532, 4, ["Tests", "Code de commerce, article L232-1"])
+const $P75 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 533, 3, 533, 28, ["Tests", "Code de commerce, article L232-1"])
+const $P76 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 534, 3, 534, 38, ["Tests", "Code de commerce, article L232-1"])
+const $P77 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 535, 3, 535, 26, ["Tests", "Code de commerce, article L232-1"])
+const $P78 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 536, 3, 536, 43, ["Tests", "Code de commerce, article L232-1"])
+const $P79 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 540, 12, 540, 13, ["Tests", "Code de commerce, article L232-1"])
+const $P80 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 545, 23, 550, 4, ["Tests", "Code de commerce, article L232-1"])
+const $P81 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 551, 3, 551, 28, ["Tests", "Code de commerce, article L232-1"])
+const $P82 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 552, 3, 552, 22, ["Tests", "Code de commerce, article L232-1"])
+const $P83 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 553, 3, 553, 39, ["Tests", "Code de commerce, article L232-1"])
+const $P84 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 557, 12, 557, 13, ["Tests", "Code de commerce, article L232-1"])
+const $P85 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 560, 23, 565, 4, ["Tests", "Code de commerce, article L232-1"])
+const $P86 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 566, 3, 566, 28, ["Tests", "Code de commerce, article L232-1"])
+const $P87 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 567, 3, 567, 22, ["Tests", "Code de commerce, article L232-1"])
+const $P88 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 568, 3, 568, 43, ["Tests", "Code de commerce, article L232-1"])
+const $P89 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 574, 12, 574, 24, ["Tests", "Code de commerce, article L232-1"])
+const $P90 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 575, 12, 575, 23, ["Tests", "Code de commerce, article L232-1"])
+const $P91 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 576, 12, 576, 19, ["Tests", "Code de commerce, article L232-1"])
+const $P92 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 579, 34, 582, 60, ["Tests", "Code de commerce, article L232-1"])
+const $P93 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 583, 33, 586, 60, ["Tests", "Code de commerce, article L232-1"])
+const $P94 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 587, 29, 590, 60, ["Tests", "Code de commerce, article L232-1"])
+const $P95 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 591, 3, 592, 75, ["Tests", "Code de commerce, article L232-1"])
+const $P96 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 593, 3, 594, 73, ["Tests", "Code de commerce, article L232-1"])
+const $P97 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_2/section_1/article_l232_1.catala_fr", 595, 3, 596, 65, ["Tests", "Code de commerce, article L232-1"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -118,6 +140,10 @@ export interface TexteApplicable {
 
 export interface RapportDeGestion {
   readonly dispensee: boolean;
+  readonly situationEtEvolution: boolean;
+  readonly evenementsPosterieurs: boolean;
+  readonly rechercheEtDeveloppement: boolean;
+  readonly succursales: boolean;
   readonly analyseEndettement: boolean;
   readonly indicateursClefs: boolean;
   readonly risquesEtIncertitudes: boolean;
@@ -158,6 +184,12 @@ export interface TestMoyenne2027 {
   readonly r: RapportDeGestion;
 }
 
+export interface TestRubriquesCommunes {
+  readonly premierJour: RapportDeGestion;
+  readonly aujourdHui: RapportDeGestion;
+  readonly en2027: RapportDeGestion;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -193,7 +225,10 @@ export interface TestGrande2027In {
 export interface TestMoyenne2027In {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75];
+export interface TestRubriquesCommunesIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -207,13 +242,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2027, 1, 1)) >= 0)) {
-    texte11__1 = R.present([R.inj("Ccoml2321_2027_01_01", R.UNIT, 4), loc[12]] as const);
+    texte11__1 = R.present([R.inj("Ccoml2321_2027_01_01", R.UNIT, 4), loc[16]] as const);
   } else {
      texte11__1 = R.absent;
   }
   if (texte11__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2025, 5, 3)) >= 0)) {
-      texte11 = R.present([R.inj("Ccoml2321_2025_05_03", R.UNIT, 3), loc[11]] as const);
+      texte11 = R.present([R.inj("Ccoml2321_2025_05_03", R.UNIT, 3), loc[15]] as const);
     } else {
        texte11 = R.absent;
     }
@@ -224,7 +259,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2025, 1, 1)) >= 0)) {
-      texte1__1 = R.present([R.inj("Ccoml2321_2025_01_01", R.UNIT, 2), loc[10]] as const);
+      texte1__1 = R.present([R.inj("Ccoml2321_2025_01_01", R.UNIT, 2), loc[14]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -235,7 +270,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2018, 8, 12)) >= 0)) {
-      texte1 = R.present([R.inj("Ccoml2321_2018_08_12", R.UNIT, 1), loc[9]] as const);
+      texte1 = R.present([R.inj("Ccoml2321_2018_08_12", R.UNIT, 1), loc[13]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -245,7 +280,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[8]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[12]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -294,6 +329,22 @@ export function rapportDeGestion(rapportDeGestionIn: RapportDeGestionIn): Rappor
   let dispensee1!: boolean;
   let dispensee1__1!: Texte;
   let dispensee1__2!: boolean;
+  let situationEtEvolution!: boolean;
+  let situationEtEvolution__1!: boolean;
+  let situationEtEvolution1!: Texte;
+  let situationEtEvolution__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let evenementsPosterieurs!: boolean;
+  let evenementsPosterieurs__1!: boolean;
+  let evenementsPosterieurs1!: Texte;
+  let evenementsPosterieurs__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let rechercheEtDeveloppement!: boolean;
+  let rechercheEtDeveloppement__1!: boolean;
+  let rechercheEtDeveloppement1!: Texte;
+  let rechercheEtDeveloppement__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let succursales!: boolean;
+  let succursales__1!: boolean;
+  let succursales1!: Texte;
+  let succursales__2!: R.Option<readonly [boolean, R.SourcePosition]>;
   let analyseEndettement!: boolean;
   let analyseEndettement__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   let analyseEndettement1!: boolean;
@@ -337,9 +388,9 @@ export function rapportDeGestion(rapportDeGestionIn: RapportDeGestionIn): Rappor
   gestionDeTitres = rapportDeGestionIn.gestionDeTitresIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[13]] as const);
+  texte = R.present([result1.texte, loc[17]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[22]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -361,7 +412,7 @@ export function rapportDeGestion(rapportDeGestionIn: RapportDeGestionIn): Rappor
     tailleDispensee1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[23]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -407,12 +458,12 @@ export function rapportDeGestion(rapportDeGestionIn: RapportDeGestionIn): Rappor
     else if (categorie.tag === "Grande") {
       tailleDispensee1__4 = false;
     }
-    tailleDispensee__1 = R.present([(tailleDispensee1__3 || tailleDispensee1__4), loc[20]] as const);
+    tailleDispensee__1 = R.present([(tailleDispensee1__3 || tailleDispensee1__4), loc[24]] as const);
   } else {
      tailleDispensee__1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[20]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -446,12 +497,12 @@ export function rapportDeGestion(rapportDeGestionIn: RapportDeGestionIn): Rappor
     else if (categorie.tag === "Grande") {
       tailleDispensee2__2 = false;
     }
-    tailleDispensee__2 = R.present([tailleDispensee2__2, loc[17]] as const);
+    tailleDispensee__2 = R.present([tailleDispensee2__2, loc[21]] as const);
   } else {
      tailleDispensee__2 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[18]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -497,7 +548,7 @@ export function rapportDeGestion(rapportDeGestionIn: RapportDeGestionIn): Rappor
     else if (categorie.tag === "Grande") {
       tailleDispensee3__3 = false;
     }
-    tailleDispensee__3 = R.present([(tailleDispensee3__2 || tailleDispensee3__3), loc[15]] as const);
+    tailleDispensee__3 = R.present([(tailleDispensee3__2 || tailleDispensee3__3), loc[19]] as const);
   } else {
      tailleDispensee__3 = R.absent;
   }
@@ -510,7 +561,7 @@ export function rapportDeGestion(rapportDeGestionIn: RapportDeGestionIn): Rappor
     tailleDispensee = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[25]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -533,13 +584,13 @@ export function rapportDeGestion(rapportDeGestionIn: RapportDeGestionIn): Rappor
   }
   if ((!dispensee1)) {
     if (tailleDispensee.tag === "Absent") {
-      R.error("NoValue", loc[22]);
+      R.error("NoValue", loc[26]);
     }
     else if (tailleDispensee.tag === "Present") {
       arg = tailleDispensee.value;
       dispensee1__2 = arg[0];
     }
-    dispensee__1 = R.present([(dispensee1__2 && ((!societeL123_16_2) && (!gestionDeTitres))), loc[23]] as const);
+    dispensee__1 = R.present([(dispensee1__2 && ((!societeL123_16_2) && (!gestionDeTitres))), loc[27]] as const);
   } else {
      dispensee__1 = R.absent;
   }
@@ -551,7 +602,127 @@ export function rapportDeGestion(rapportDeGestionIn: RapportDeGestionIn): Rappor
     dispensee = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[29]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    situationEtEvolution1 = arg[0];
+  }
+  if (situationEtEvolution1.tag === "AucunTexte") {
+    situationEtEvolution__1 = true;
+  }
+  else if (situationEtEvolution1.tag === "Ccoml2321_2018_08_12") {
+    situationEtEvolution__1 = false;
+  }
+  else if (situationEtEvolution1.tag === "Ccoml2321_2025_01_01") {
+    situationEtEvolution__1 = false;
+  }
+  else if (situationEtEvolution1.tag === "Ccoml2321_2025_05_03") {
+    situationEtEvolution__1 = false;
+  }
+  else if (situationEtEvolution1.tag === "Ccoml2321_2027_01_01") {
+    situationEtEvolution__1 = false;
+  }
+  situationEtEvolution__2 = R.present([(!situationEtEvolution__1), loc[28]] as const);
+  if (situationEtEvolution__2.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (situationEtEvolution__2.tag === "Present") {
+    arg = situationEtEvolution__2.value;
+    situationEtEvolution = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[31]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    evenementsPosterieurs1 = arg[0];
+  }
+  if (evenementsPosterieurs1.tag === "AucunTexte") {
+    evenementsPosterieurs__1 = true;
+  }
+  else if (evenementsPosterieurs1.tag === "Ccoml2321_2018_08_12") {
+    evenementsPosterieurs__1 = false;
+  }
+  else if (evenementsPosterieurs1.tag === "Ccoml2321_2025_01_01") {
+    evenementsPosterieurs__1 = false;
+  }
+  else if (evenementsPosterieurs1.tag === "Ccoml2321_2025_05_03") {
+    evenementsPosterieurs__1 = false;
+  }
+  else if (evenementsPosterieurs1.tag === "Ccoml2321_2027_01_01") {
+    evenementsPosterieurs__1 = false;
+  }
+  evenementsPosterieurs__2 = R.present([(!evenementsPosterieurs__1), loc[30]] as const);
+  if (evenementsPosterieurs__2.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (evenementsPosterieurs__2.tag === "Present") {
+    arg = evenementsPosterieurs__2.value;
+    evenementsPosterieurs = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[33]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    rechercheEtDeveloppement1 = arg[0];
+  }
+  if (rechercheEtDeveloppement1.tag === "AucunTexte") {
+    rechercheEtDeveloppement__1 = true;
+  }
+  else if (rechercheEtDeveloppement1.tag === "Ccoml2321_2018_08_12") {
+    rechercheEtDeveloppement__1 = false;
+  }
+  else if (rechercheEtDeveloppement1.tag === "Ccoml2321_2025_01_01") {
+    rechercheEtDeveloppement__1 = false;
+  }
+  else if (rechercheEtDeveloppement1.tag === "Ccoml2321_2025_05_03") {
+    rechercheEtDeveloppement__1 = false;
+  }
+  else if (rechercheEtDeveloppement1.tag === "Ccoml2321_2027_01_01") {
+    rechercheEtDeveloppement__1 = false;
+  }
+  rechercheEtDeveloppement__2 = R.present([(!rechercheEtDeveloppement__1), loc[32]] as const);
+  if (rechercheEtDeveloppement__2.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (rechercheEtDeveloppement__2.tag === "Present") {
+    arg = rechercheEtDeveloppement__2.value;
+    rechercheEtDeveloppement = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[35]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    succursales1 = arg[0];
+  }
+  if (succursales1.tag === "AucunTexte") {
+    succursales__1 = true;
+  }
+  else if (succursales1.tag === "Ccoml2321_2018_08_12") {
+    succursales__1 = false;
+  }
+  else if (succursales1.tag === "Ccoml2321_2025_01_01") {
+    succursales__1 = false;
+  }
+  else if (succursales1.tag === "Ccoml2321_2025_05_03") {
+    succursales__1 = false;
+  }
+  else if (succursales1.tag === "Ccoml2321_2027_01_01") {
+    succursales__1 = false;
+  }
+  succursales__2 = R.present([(!succursales__1), loc[34]] as const);
+  if (succursales__2.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (succursales__2.tag === "Present") {
+    arg = succursales__2.value;
+    succursales = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[36]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -574,7 +745,7 @@ export function rapportDeGestion(rapportDeGestionIn: RapportDeGestionIn): Rappor
   }
   if ((!analyseEndettement1)) {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[26]);
+      R.error("NoValue", loc[38]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -595,19 +766,19 @@ export function rapportDeGestion(rapportDeGestionIn: RapportDeGestionIn): Rappor
     else if (analyseEndettement12.tag === "Ccoml2321_2027_01_01") {
       analyseEndettement1__2 = false;
     }
-    analyseEndettement__1 = R.present([(!analyseEndettement1__2), loc[25]] as const);
+    analyseEndettement__1 = R.present([(!analyseEndettement1__2), loc[37]] as const);
   } else {
      analyseEndettement__1 = R.absent;
   }
   if (analyseEndettement__1.tag === "Absent") {
-    R.error("NoValue", loc[2]);
+    R.error("NoValue", loc[6]);
   }
   else if (analyseEndettement__1.tag === "Present") {
     arg = analyseEndettement__1.value;
     analyseEndettement = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[39]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -630,7 +801,7 @@ export function rapportDeGestion(rapportDeGestionIn: RapportDeGestionIn): Rappor
   }
   if ((!indicateursClefs1)) {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[29]);
+      R.error("NoValue", loc[41]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -651,19 +822,19 @@ export function rapportDeGestion(rapportDeGestionIn: RapportDeGestionIn): Rappor
     else if (indicateursClefs12.tag === "Ccoml2321_2027_01_01") {
       indicateursClefs1__2 = false;
     }
-    indicateursClefs__1 = R.present([(!indicateursClefs1__2), loc[28]] as const);
+    indicateursClefs__1 = R.present([(!indicateursClefs1__2), loc[40]] as const);
   } else {
      indicateursClefs__1 = R.absent;
   }
   if (indicateursClefs__1.tag === "Absent") {
-    R.error("NoValue", loc[3]);
+    R.error("NoValue", loc[7]);
   }
   else if (indicateursClefs__1.tag === "Present") {
     arg = indicateursClefs__1.value;
     indicateursClefs = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[30]);
+    R.error("NoValue", loc[42]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -686,7 +857,7 @@ export function rapportDeGestion(rapportDeGestionIn: RapportDeGestionIn): Rappor
   }
   if ((!risquesEtIncertitudes1)) {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[32]);
+      R.error("NoValue", loc[44]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -707,19 +878,19 @@ export function rapportDeGestion(rapportDeGestionIn: RapportDeGestionIn): Rappor
     else if (risquesEtIncertitudes12.tag === "Ccoml2321_2027_01_01") {
       risquesEtIncertitudes1__2 = false;
     }
-    risquesEtIncertitudes__1 = R.present([(!risquesEtIncertitudes1__2), loc[31]] as const);
+    risquesEtIncertitudes__1 = R.present([(!risquesEtIncertitudes1__2), loc[43]] as const);
   } else {
      risquesEtIncertitudes__1 = R.absent;
   }
   if (risquesEtIncertitudes__1.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[8]);
   }
   else if (risquesEtIncertitudes__1.tag === "Present") {
     arg = risquesEtIncertitudes__1.value;
     risquesEtIncertitudes = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[36]);
+    R.error("NoValue", loc[48]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -742,7 +913,7 @@ export function rapportDeGestion(rapportDeGestionIn: RapportDeGestionIn): Rappor
   }
   if ((!mecenat1)) {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[37]);
+      R.error("NoValue", loc[49]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -763,19 +934,19 @@ export function rapportDeGestion(rapportDeGestionIn: RapportDeGestionIn): Rappor
     else if (mecenat12.tag === "Ccoml2321_2027_01_01") {
       mecenat1__2 = true;
     }
-    mecenat__1 = R.present([mecenat1__2, loc[38]] as const);
+    mecenat__1 = R.present([mecenat1__2, loc[50]] as const);
   } else {
      mecenat__1 = R.absent;
   }
   if (mecenat__1.tag === "Absent") {
-    R.error("NoValue", loc[5]);
+    R.error("NoValue", loc[9]);
   }
   else if (mecenat__1.tag === "Present") {
     arg = mecenat__1.value;
     mecenat = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[45]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -798,7 +969,7 @@ export function rapportDeGestion(rapportDeGestionIn: RapportDeGestionIn): Rappor
   }
   if ((!instrumentsFinanciers1)) {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[35]);
+      R.error("NoValue", loc[47]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -819,19 +990,19 @@ export function rapportDeGestion(rapportDeGestionIn: RapportDeGestionIn): Rappor
     else if (instrumentsFinanciers12.tag === "Ccoml2321_2027_01_01") {
       instrumentsFinanciers1__2 = false;
     }
-    instrumentsFinanciers__1 = R.present([(!instrumentsFinanciers1__2), loc[34]] as const);
+    instrumentsFinanciers__1 = R.present([(!instrumentsFinanciers1__2), loc[46]] as const);
   } else {
      instrumentsFinanciers__1 = R.absent;
   }
   if (instrumentsFinanciers__1.tag === "Absent") {
-    R.error("NoValue", loc[6]);
+    R.error("NoValue", loc[10]);
   }
   else if (instrumentsFinanciers__1.tag === "Present") {
     arg = instrumentsFinanciers__1.value;
     instrumentsFinanciers = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[39]);
+    R.error("NoValue", loc[51]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -854,7 +1025,7 @@ export function rapportDeGestion(rapportDeGestionIn: RapportDeGestionIn): Rappor
   }
   if ((!ressourcesIncorporelles1)) {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[41]);
+      R.error("NoValue", loc[53]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -887,18 +1058,18 @@ export function rapportDeGestion(rapportDeGestionIn: RapportDeGestionIn): Rappor
     else if (categorie.tag === "Grande") {
       ressourcesIncorporelles1__3 = true;
     }
-    ressourcesIncorporelles__1 = R.present([((!ressourcesIncorporelles1__2) && ressourcesIncorporelles1__3), loc[40]] as const);
+    ressourcesIncorporelles__1 = R.present([((!ressourcesIncorporelles1__2) && ressourcesIncorporelles1__3), loc[52]] as const);
   } else {
      ressourcesIncorporelles__1 = R.absent;
   }
   if (ressourcesIncorporelles__1.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[11]);
   }
   else if (ressourcesIncorporelles__1.tag === "Present") {
     arg = ressourcesIncorporelles__1.value;
     ressourcesIncorporelles = arg[0];
   }
-  return { dispensee: dispensee, analyseEndettement: analyseEndettement, indicateursClefs: indicateursClefs, risquesEtIncertitudes: risquesEtIncertitudes, mecenat: mecenat, instrumentsFinanciers: instrumentsFinanciers, ressourcesIncorporelles: ressourcesIncorporelles };
+  return { dispensee: dispensee, situationEtEvolution: situationEtEvolution, evenementsPosterieurs: evenementsPosterieurs, rechercheEtDeveloppement: rechercheEtDeveloppement, succursales: succursales, analyseEndettement: analyseEndettement, indicateursClefs: indicateursClefs, risquesEtIncertitudes: risquesEtIncertitudes, mecenat: mecenat, instrumentsFinanciers: instrumentsFinanciers, ressourcesIncorporelles: ressourcesIncorporelles };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -910,9 +1081,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2018, 8, 11) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[43]] as const);
+  texte__1 = R.present([result1.texte, loc[55]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[42]);
+    R.error("NoValue", loc[54]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -935,7 +1106,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[44]);
+    R.error("AssertionFailed", loc[56]);
   }
   return { texte: texte };
 }
@@ -947,88 +1118,7 @@ export function testMicro2024(testMicro2024In: TestMicro2024In): TestMicro2024 {
   let r__1!: R.Option<readonly [RapportDeGestion, R.SourcePosition]>;
   let arg!: readonly [RapportDeGestion, R.SourcePosition];
   result = rapportDeGestion({ dateAppreciationIn: R.date(2024, 12, 31), categorieIn: R.inj("Micro", R.UNIT, 0), societeL123_16_2In: false, gestionDeTitresIn: false });
-  result1 = { dispensee: result.dispensee, analyseEndettement: result.analyseEndettement, indicateursClefs: result.indicateursClefs, risquesEtIncertitudes: result.risquesEtIncertitudes, mecenat: result.mecenat, instrumentsFinanciers: result.instrumentsFinanciers, ressourcesIncorporelles: result.ressourcesIncorporelles };
-  r__1 = R.present([result1, loc[46]] as const);
-  if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[45]);
-  }
-  else if (r__1.tag === "Present") {
-    arg = r__1.value;
-    r = arg[0];
-  }
-  if ((!r.dispensee)) {
-    r;
-    R.error("AssertionFailed", loc[47]);
-  }
-  if ((!(!r.risquesEtIncertitudes))) {
-    r;
-    R.error("AssertionFailed", loc[48]);
-  }
-  if ((!(!r.mecenat))) {
-    r;
-    R.error("AssertionFailed", loc[49]);
-  }
-  return { r: r };
-}
-
-export function testMicroMars2025(testMicroMars2025In: TestMicroMars2025In): TestMicroMars2025 {
-  let r!: RapportDeGestion;
-  let result!: RapportDeGestion;
-  let result1!: RapportDeGestion;
-  let r__1!: R.Option<readonly [RapportDeGestion, R.SourcePosition]>;
-  let arg!: readonly [RapportDeGestion, R.SourcePosition];
-  result = rapportDeGestion({ dateAppreciationIn: R.date(2025, 3, 15), categorieIn: R.inj("Micro", R.UNIT, 0), societeL123_16_2In: false, gestionDeTitresIn: false });
-  result1 = { dispensee: result.dispensee, analyseEndettement: result.analyseEndettement, indicateursClefs: result.indicateursClefs, risquesEtIncertitudes: result.risquesEtIncertitudes, mecenat: result.mecenat, instrumentsFinanciers: result.instrumentsFinanciers, ressourcesIncorporelles: result.ressourcesIncorporelles };
-  r__1 = R.present([result1, loc[51]] as const);
-  if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[50]);
-  }
-  else if (r__1.tag === "Present") {
-    arg = r__1.value;
-    r = arg[0];
-  }
-  if ((!(!r.dispensee))) {
-    r;
-    R.error("AssertionFailed", loc[52]);
-  }
-  if ((!r.analyseEndettement)) {
-    r;
-    R.error("AssertionFailed", loc[53]);
-  }
-  return { r: r };
-}
-
-export function testPetiteMars2025(testPetiteMars2025In: TestPetiteMars2025In): TestPetiteMars2025 {
-  let r!: RapportDeGestion;
-  let result!: RapportDeGestion;
-  let result1!: RapportDeGestion;
-  let r__1!: R.Option<readonly [RapportDeGestion, R.SourcePosition]>;
-  let arg!: readonly [RapportDeGestion, R.SourcePosition];
-  result = rapportDeGestion({ dateAppreciationIn: R.date(2025, 3, 15), categorieIn: R.inj("Petite", R.UNIT, 1), societeL123_16_2In: false, gestionDeTitresIn: false });
-  result1 = { dispensee: result.dispensee, analyseEndettement: result.analyseEndettement, indicateursClefs: result.indicateursClefs, risquesEtIncertitudes: result.risquesEtIncertitudes, mecenat: result.mecenat, instrumentsFinanciers: result.instrumentsFinanciers, ressourcesIncorporelles: result.ressourcesIncorporelles };
-  r__1 = R.present([result1, loc[55]] as const);
-  if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[54]);
-  }
-  else if (r__1.tag === "Present") {
-    arg = r__1.value;
-    r = arg[0];
-  }
-  if ((!r.dispensee)) {
-    r;
-    R.error("AssertionFailed", loc[56]);
-  }
-  return { r: r };
-}
-
-export function testMicroMai2025(testMicroMai2025In: TestMicroMai2025In): TestMicroMai2025 {
-  let r!: RapportDeGestion;
-  let result!: RapportDeGestion;
-  let result1!: RapportDeGestion;
-  let r__1!: R.Option<readonly [RapportDeGestion, R.SourcePosition]>;
-  let arg!: readonly [RapportDeGestion, R.SourcePosition];
-  result = rapportDeGestion({ dateAppreciationIn: R.date(2025, 5, 3), categorieIn: R.inj("Micro", R.UNIT, 0), societeL123_16_2In: false, gestionDeTitresIn: false });
-  result1 = { dispensee: result.dispensee, analyseEndettement: result.analyseEndettement, indicateursClefs: result.indicateursClefs, risquesEtIncertitudes: result.risquesEtIncertitudes, mecenat: result.mecenat, instrumentsFinanciers: result.instrumentsFinanciers, ressourcesIncorporelles: result.ressourcesIncorporelles };
+  result1 = { dispensee: result.dispensee, situationEtEvolution: result.situationEtEvolution, evenementsPosterieurs: result.evenementsPosterieurs, rechercheEtDeveloppement: result.rechercheEtDeveloppement, succursales: result.succursales, analyseEndettement: result.analyseEndettement, indicateursClefs: result.indicateursClefs, risquesEtIncertitudes: result.risquesEtIncertitudes, mecenat: result.mecenat, instrumentsFinanciers: result.instrumentsFinanciers, ressourcesIncorporelles: result.ressourcesIncorporelles };
   r__1 = R.present([result1, loc[58]] as const);
   if (r__1.tag === "Absent") {
     R.error("NoValue", loc[57]);
@@ -1041,6 +1131,91 @@ export function testMicroMai2025(testMicroMai2025In: TestMicroMai2025In): TestMi
     r;
     R.error("AssertionFailed", loc[59]);
   }
+  if ((!(!r.risquesEtIncertitudes))) {
+    r;
+    R.error("AssertionFailed", loc[60]);
+  }
+  if ((!(!r.mecenat))) {
+    r;
+    R.error("AssertionFailed", loc[61]);
+  }
+  if ((!(r.evenementsPosterieurs && (r.rechercheEtDeveloppement && (r.succursales && r.situationEtEvolution))))) {
+    r;
+    R.error("AssertionFailed", loc[62]);
+  }
+  return { r: r };
+}
+
+export function testMicroMars2025(testMicroMars2025In: TestMicroMars2025In): TestMicroMars2025 {
+  let r!: RapportDeGestion;
+  let result!: RapportDeGestion;
+  let result1!: RapportDeGestion;
+  let r__1!: R.Option<readonly [RapportDeGestion, R.SourcePosition]>;
+  let arg!: readonly [RapportDeGestion, R.SourcePosition];
+  result = rapportDeGestion({ dateAppreciationIn: R.date(2025, 3, 15), categorieIn: R.inj("Micro", R.UNIT, 0), societeL123_16_2In: false, gestionDeTitresIn: false });
+  result1 = { dispensee: result.dispensee, situationEtEvolution: result.situationEtEvolution, evenementsPosterieurs: result.evenementsPosterieurs, rechercheEtDeveloppement: result.rechercheEtDeveloppement, succursales: result.succursales, analyseEndettement: result.analyseEndettement, indicateursClefs: result.indicateursClefs, risquesEtIncertitudes: result.risquesEtIncertitudes, mecenat: result.mecenat, instrumentsFinanciers: result.instrumentsFinanciers, ressourcesIncorporelles: result.ressourcesIncorporelles };
+  r__1 = R.present([result1, loc[64]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[63]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(!r.dispensee))) {
+    r;
+    R.error("AssertionFailed", loc[65]);
+  }
+  if ((!r.analyseEndettement)) {
+    r;
+    R.error("AssertionFailed", loc[66]);
+  }
+  return { r: r };
+}
+
+export function testPetiteMars2025(testPetiteMars2025In: TestPetiteMars2025In): TestPetiteMars2025 {
+  let r!: RapportDeGestion;
+  let result!: RapportDeGestion;
+  let result1!: RapportDeGestion;
+  let r__1!: R.Option<readonly [RapportDeGestion, R.SourcePosition]>;
+  let arg!: readonly [RapportDeGestion, R.SourcePosition];
+  result = rapportDeGestion({ dateAppreciationIn: R.date(2025, 3, 15), categorieIn: R.inj("Petite", R.UNIT, 1), societeL123_16_2In: false, gestionDeTitresIn: false });
+  result1 = { dispensee: result.dispensee, situationEtEvolution: result.situationEtEvolution, evenementsPosterieurs: result.evenementsPosterieurs, rechercheEtDeveloppement: result.rechercheEtDeveloppement, succursales: result.succursales, analyseEndettement: result.analyseEndettement, indicateursClefs: result.indicateursClefs, risquesEtIncertitudes: result.risquesEtIncertitudes, mecenat: result.mecenat, instrumentsFinanciers: result.instrumentsFinanciers, ressourcesIncorporelles: result.ressourcesIncorporelles };
+  r__1 = R.present([result1, loc[68]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[67]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!r.dispensee)) {
+    r;
+    R.error("AssertionFailed", loc[69]);
+  }
+  return { r: r };
+}
+
+export function testMicroMai2025(testMicroMai2025In: TestMicroMai2025In): TestMicroMai2025 {
+  let r!: RapportDeGestion;
+  let result!: RapportDeGestion;
+  let result1!: RapportDeGestion;
+  let r__1!: R.Option<readonly [RapportDeGestion, R.SourcePosition]>;
+  let arg!: readonly [RapportDeGestion, R.SourcePosition];
+  result = rapportDeGestion({ dateAppreciationIn: R.date(2025, 5, 3), categorieIn: R.inj("Micro", R.UNIT, 0), societeL123_16_2In: false, gestionDeTitresIn: false });
+  result1 = { dispensee: result.dispensee, situationEtEvolution: result.situationEtEvolution, evenementsPosterieurs: result.evenementsPosterieurs, rechercheEtDeveloppement: result.rechercheEtDeveloppement, succursales: result.succursales, analyseEndettement: result.analyseEndettement, indicateursClefs: result.indicateursClefs, risquesEtIncertitudes: result.risquesEtIncertitudes, mecenat: result.mecenat, instrumentsFinanciers: result.instrumentsFinanciers, ressourcesIncorporelles: result.ressourcesIncorporelles };
+  r__1 = R.present([result1, loc[71]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[70]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!r.dispensee)) {
+    r;
+    R.error("AssertionFailed", loc[72]);
+  }
   return { r: r };
 }
 
@@ -1051,10 +1226,10 @@ export function testHoldingPetite2026(testHoldingPetite2026In: TestHoldingPetite
   let r__1!: R.Option<readonly [RapportDeGestion, R.SourcePosition]>;
   let arg!: readonly [RapportDeGestion, R.SourcePosition];
   result = rapportDeGestion({ dateAppreciationIn: R.date(2026, 12, 31), categorieIn: R.inj("Petite", R.UNIT, 1), societeL123_16_2In: false, gestionDeTitresIn: true });
-  result1 = { dispensee: result.dispensee, analyseEndettement: result.analyseEndettement, indicateursClefs: result.indicateursClefs, risquesEtIncertitudes: result.risquesEtIncertitudes, mecenat: result.mecenat, instrumentsFinanciers: result.instrumentsFinanciers, ressourcesIncorporelles: result.ressourcesIncorporelles };
-  r__1 = R.present([result1, loc[61]] as const);
+  result1 = { dispensee: result.dispensee, situationEtEvolution: result.situationEtEvolution, evenementsPosterieurs: result.evenementsPosterieurs, rechercheEtDeveloppement: result.rechercheEtDeveloppement, succursales: result.succursales, analyseEndettement: result.analyseEndettement, indicateursClefs: result.indicateursClefs, risquesEtIncertitudes: result.risquesEtIncertitudes, mecenat: result.mecenat, instrumentsFinanciers: result.instrumentsFinanciers, ressourcesIncorporelles: result.ressourcesIncorporelles };
+  r__1 = R.present([result1, loc[74]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[60]);
+    R.error("NoValue", loc[73]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1062,19 +1237,19 @@ export function testHoldingPetite2026(testHoldingPetite2026In: TestHoldingPetite
   }
   if ((!(!r.dispensee))) {
     r;
-    R.error("AssertionFailed", loc[62]);
+    R.error("AssertionFailed", loc[75]);
   }
   if ((!r.risquesEtIncertitudes)) {
     r;
-    R.error("AssertionFailed", loc[63]);
+    R.error("AssertionFailed", loc[76]);
   }
   if ((!(!r.mecenat))) {
     r;
-    R.error("AssertionFailed", loc[64]);
+    R.error("AssertionFailed", loc[77]);
   }
   if ((!(!r.ressourcesIncorporelles))) {
     r;
-    R.error("AssertionFailed", loc[65]);
+    R.error("AssertionFailed", loc[78]);
   }
   return { r: r };
 }
@@ -1086,10 +1261,10 @@ export function testGrande2027(testGrande2027In: TestGrande2027In): TestGrande20
   let r__1!: R.Option<readonly [RapportDeGestion, R.SourcePosition]>;
   let arg!: readonly [RapportDeGestion, R.SourcePosition];
   result = rapportDeGestion({ dateAppreciationIn: R.date(2027, 1, 1), categorieIn: R.inj("Grande", R.UNIT, 3), societeL123_16_2In: false, gestionDeTitresIn: false });
-  result1 = { dispensee: result.dispensee, analyseEndettement: result.analyseEndettement, indicateursClefs: result.indicateursClefs, risquesEtIncertitudes: result.risquesEtIncertitudes, mecenat: result.mecenat, instrumentsFinanciers: result.instrumentsFinanciers, ressourcesIncorporelles: result.ressourcesIncorporelles };
-  r__1 = R.present([result1, loc[67]] as const);
+  result1 = { dispensee: result.dispensee, situationEtEvolution: result.situationEtEvolution, evenementsPosterieurs: result.evenementsPosterieurs, rechercheEtDeveloppement: result.rechercheEtDeveloppement, succursales: result.succursales, analyseEndettement: result.analyseEndettement, indicateursClefs: result.indicateursClefs, risquesEtIncertitudes: result.risquesEtIncertitudes, mecenat: result.mecenat, instrumentsFinanciers: result.instrumentsFinanciers, ressourcesIncorporelles: result.ressourcesIncorporelles };
+  r__1 = R.present([result1, loc[80]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[66]);
+    R.error("NoValue", loc[79]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1097,15 +1272,15 @@ export function testGrande2027(testGrande2027In: TestGrande2027In): TestGrande20
   }
   if ((!(!r.dispensee))) {
     r;
-    R.error("AssertionFailed", loc[68]);
+    R.error("AssertionFailed", loc[81]);
   }
   if ((!r.mecenat)) {
     r;
-    R.error("AssertionFailed", loc[69]);
+    R.error("AssertionFailed", loc[82]);
   }
   if ((!r.ressourcesIncorporelles)) {
     r;
-    R.error("AssertionFailed", loc[70]);
+    R.error("AssertionFailed", loc[83]);
   }
   return { r: r };
 }
@@ -1117,10 +1292,10 @@ export function testMoyenne2027(testMoyenne2027In: TestMoyenne2027In): TestMoyen
   let r__1!: R.Option<readonly [RapportDeGestion, R.SourcePosition]>;
   let arg!: readonly [RapportDeGestion, R.SourcePosition];
   result = rapportDeGestion({ dateAppreciationIn: R.date(2027, 6, 30), categorieIn: R.inj("Moyenne", R.UNIT, 2), societeL123_16_2In: false, gestionDeTitresIn: false });
-  result1 = { dispensee: result.dispensee, analyseEndettement: result.analyseEndettement, indicateursClefs: result.indicateursClefs, risquesEtIncertitudes: result.risquesEtIncertitudes, mecenat: result.mecenat, instrumentsFinanciers: result.instrumentsFinanciers, ressourcesIncorporelles: result.ressourcesIncorporelles };
-  r__1 = R.present([result1, loc[72]] as const);
+  result1 = { dispensee: result.dispensee, situationEtEvolution: result.situationEtEvolution, evenementsPosterieurs: result.evenementsPosterieurs, rechercheEtDeveloppement: result.rechercheEtDeveloppement, succursales: result.succursales, analyseEndettement: result.analyseEndettement, indicateursClefs: result.indicateursClefs, risquesEtIncertitudes: result.risquesEtIncertitudes, mecenat: result.mecenat, instrumentsFinanciers: result.instrumentsFinanciers, ressourcesIncorporelles: result.ressourcesIncorporelles };
+  r__1 = R.present([result1, loc[85]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[71]);
+    R.error("NoValue", loc[84]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1128,17 +1303,76 @@ export function testMoyenne2027(testMoyenne2027In: TestMoyenne2027In): TestMoyen
   }
   if ((!(!r.dispensee))) {
     r;
-    R.error("AssertionFailed", loc[73]);
+    R.error("AssertionFailed", loc[86]);
   }
   if ((!r.mecenat)) {
     r;
-    R.error("AssertionFailed", loc[74]);
+    R.error("AssertionFailed", loc[87]);
   }
   if ((!(!r.ressourcesIncorporelles))) {
     r;
-    R.error("AssertionFailed", loc[75]);
+    R.error("AssertionFailed", loc[88]);
   }
   return { r: r };
+}
+
+export function testRubriquesCommunes(testRubriquesCommunesIn: TestRubriquesCommunesIn): TestRubriquesCommunes {
+  let premierJour!: RapportDeGestion;
+  let result!: RapportDeGestion;
+  let result1!: RapportDeGestion;
+  let premierJour__1!: R.Option<readonly [RapportDeGestion, R.SourcePosition]>;
+  let arg!: readonly [RapportDeGestion, R.SourcePosition];
+  let aujourdHui!: RapportDeGestion;
+  let result__1!: RapportDeGestion;
+  let result1__1!: RapportDeGestion;
+  let aujourdHui__1!: R.Option<readonly [RapportDeGestion, R.SourcePosition]>;
+  let en2027!: RapportDeGestion;
+  let result__2!: RapportDeGestion;
+  let result1__2!: RapportDeGestion;
+  let en2027__1!: R.Option<readonly [RapportDeGestion, R.SourcePosition]>;
+  result = rapportDeGestion({ dateAppreciationIn: R.date(2018, 8, 12), categorieIn: R.inj("Moyenne", R.UNIT, 2), societeL123_16_2In: false, gestionDeTitresIn: false });
+  result1 = { dispensee: result.dispensee, situationEtEvolution: result.situationEtEvolution, evenementsPosterieurs: result.evenementsPosterieurs, rechercheEtDeveloppement: result.rechercheEtDeveloppement, succursales: result.succursales, analyseEndettement: result.analyseEndettement, indicateursClefs: result.indicateursClefs, risquesEtIncertitudes: result.risquesEtIncertitudes, mecenat: result.mecenat, instrumentsFinanciers: result.instrumentsFinanciers, ressourcesIncorporelles: result.ressourcesIncorporelles };
+  premierJour__1 = R.present([result1, loc[92]] as const);
+  if (premierJour__1.tag === "Absent") {
+    R.error("NoValue", loc[89]);
+  }
+  else if (premierJour__1.tag === "Present") {
+    arg = premierJour__1.value;
+    premierJour = arg[0];
+  }
+  result__1 = rapportDeGestion({ dateAppreciationIn: R.date(2026, 12, 13), categorieIn: R.inj("Moyenne", R.UNIT, 2), societeL123_16_2In: false, gestionDeTitresIn: false });
+  result1__1 = { dispensee: result__1.dispensee, situationEtEvolution: result__1.situationEtEvolution, evenementsPosterieurs: result__1.evenementsPosterieurs, rechercheEtDeveloppement: result__1.rechercheEtDeveloppement, succursales: result__1.succursales, analyseEndettement: result__1.analyseEndettement, indicateursClefs: result__1.indicateursClefs, risquesEtIncertitudes: result__1.risquesEtIncertitudes, mecenat: result__1.mecenat, instrumentsFinanciers: result__1.instrumentsFinanciers, ressourcesIncorporelles: result__1.ressourcesIncorporelles };
+  aujourdHui__1 = R.present([result1__1, loc[93]] as const);
+  if (aujourdHui__1.tag === "Absent") {
+    R.error("NoValue", loc[90]);
+  }
+  else if (aujourdHui__1.tag === "Present") {
+    arg = aujourdHui__1.value;
+    aujourdHui = arg[0];
+  }
+  result__2 = rapportDeGestion({ dateAppreciationIn: R.date(2027, 1, 1), categorieIn: R.inj("Grande", R.UNIT, 3), societeL123_16_2In: false, gestionDeTitresIn: false });
+  result1__2 = { dispensee: result__2.dispensee, situationEtEvolution: result__2.situationEtEvolution, evenementsPosterieurs: result__2.evenementsPosterieurs, rechercheEtDeveloppement: result__2.rechercheEtDeveloppement, succursales: result__2.succursales, analyseEndettement: result__2.analyseEndettement, indicateursClefs: result__2.indicateursClefs, risquesEtIncertitudes: result__2.risquesEtIncertitudes, mecenat: result__2.mecenat, instrumentsFinanciers: result__2.instrumentsFinanciers, ressourcesIncorporelles: result__2.ressourcesIncorporelles };
+  en2027__1 = R.present([result1__2, loc[94]] as const);
+  if (en2027__1.tag === "Absent") {
+    R.error("NoValue", loc[91]);
+  }
+  else if (en2027__1.tag === "Present") {
+    arg = en2027__1.value;
+    en2027 = arg[0];
+  }
+  if ((!(premierJour.evenementsPosterieurs && (premierJour.rechercheEtDeveloppement && premierJour.succursales)))) {
+    premierJour;
+    R.error("AssertionFailed", loc[95]);
+  }
+  if ((!(aujourdHui.evenementsPosterieurs && (aujourdHui.rechercheEtDeveloppement && aujourdHui.succursales)))) {
+    aujourdHui;
+    R.error("AssertionFailed", loc[96]);
+  }
+  if ((!(en2027.evenementsPosterieurs && (en2027.rechercheEtDeveloppement && en2027.succursales)))) {
+    en2027;
+    R.error("AssertionFailed", loc[97]);
+  }
+  return { premierJour: premierJour, aujourdHui: aujourdHui, en2027: en2027 };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -1147,9 +1381,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[42], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[54], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[42], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[54], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -1162,29 +1396,45 @@ export const __tests: Record<string, () => unknown> = {
       testMicro20241;
       R.error("AssertionFailed", loc[1], "Automatic test for dispensée: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testMicro20241.r.situationEtEvolution === true))) {
+      testMicro20241;
+      R.error("AssertionFailed", loc[2], "Automatic test for situation_et_évolution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMicro20241.r.evenementsPosterieurs === true))) {
+      testMicro20241;
+      R.error("AssertionFailed", loc[3], "Automatic test for événements_postérieurs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMicro20241.r.rechercheEtDeveloppement === true))) {
+      testMicro20241;
+      R.error("AssertionFailed", loc[4], "Automatic test for recherche_et_développement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMicro20241.r.succursales === true))) {
+      testMicro20241;
+      R.error("AssertionFailed", loc[5], "Automatic test for succursales: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testMicro20241.r.analyseEndettement === false))) {
       testMicro20241;
-      R.error("AssertionFailed", loc[2], "Automatic test for analyse_endettement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for analyse_endettement: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMicro20241.r.indicateursClefs === false))) {
       testMicro20241;
-      R.error("AssertionFailed", loc[3], "Automatic test for indicateurs_clefs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for indicateurs_clefs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMicro20241.r.risquesEtIncertitudes === false))) {
       testMicro20241;
-      R.error("AssertionFailed", loc[4], "Automatic test for risques_et_incertitudes: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for risques_et_incertitudes: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMicro20241.r.mecenat === false))) {
       testMicro20241;
-      R.error("AssertionFailed", loc[5], "Automatic test for mécénat: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for mécénat: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMicro20241.r.instrumentsFinanciers === false))) {
       testMicro20241;
-      R.error("AssertionFailed", loc[6], "Automatic test for instruments_financiers: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for instruments_financiers: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMicro20241.r.ressourcesIncorporelles === false))) {
       testMicro20241;
-      R.error("AssertionFailed", loc[7], "Automatic test for ressources_incorporelles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for ressources_incorporelles: inconsistency between interpreter and runtime detected");
     }
     testMicro2024Test = testMicro20241;
     return testMicro2024Test;
@@ -1197,29 +1447,45 @@ export const __tests: Record<string, () => unknown> = {
       testMicroMars20251;
       R.error("AssertionFailed", loc[1], "Automatic test for dispensée: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testMicroMars20251.r.situationEtEvolution === true))) {
+      testMicroMars20251;
+      R.error("AssertionFailed", loc[2], "Automatic test for situation_et_évolution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMicroMars20251.r.evenementsPosterieurs === true))) {
+      testMicroMars20251;
+      R.error("AssertionFailed", loc[3], "Automatic test for événements_postérieurs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMicroMars20251.r.rechercheEtDeveloppement === true))) {
+      testMicroMars20251;
+      R.error("AssertionFailed", loc[4], "Automatic test for recherche_et_développement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMicroMars20251.r.succursales === true))) {
+      testMicroMars20251;
+      R.error("AssertionFailed", loc[5], "Automatic test for succursales: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testMicroMars20251.r.analyseEndettement === true))) {
       testMicroMars20251;
-      R.error("AssertionFailed", loc[2], "Automatic test for analyse_endettement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for analyse_endettement: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMicroMars20251.r.indicateursClefs === true))) {
       testMicroMars20251;
-      R.error("AssertionFailed", loc[3], "Automatic test for indicateurs_clefs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for indicateurs_clefs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMicroMars20251.r.risquesEtIncertitudes === true))) {
       testMicroMars20251;
-      R.error("AssertionFailed", loc[4], "Automatic test for risques_et_incertitudes: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for risques_et_incertitudes: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMicroMars20251.r.mecenat === false))) {
       testMicroMars20251;
-      R.error("AssertionFailed", loc[5], "Automatic test for mécénat: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for mécénat: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMicroMars20251.r.instrumentsFinanciers === true))) {
       testMicroMars20251;
-      R.error("AssertionFailed", loc[6], "Automatic test for instruments_financiers: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for instruments_financiers: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMicroMars20251.r.ressourcesIncorporelles === false))) {
       testMicroMars20251;
-      R.error("AssertionFailed", loc[7], "Automatic test for ressources_incorporelles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for ressources_incorporelles: inconsistency between interpreter and runtime detected");
     }
     testMicroMars2025Test = testMicroMars20251;
     return testMicroMars2025Test;
@@ -1232,29 +1498,45 @@ export const __tests: Record<string, () => unknown> = {
       testPetiteMars20251;
       R.error("AssertionFailed", loc[1], "Automatic test for dispensée: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testPetiteMars20251.r.situationEtEvolution === true))) {
+      testPetiteMars20251;
+      R.error("AssertionFailed", loc[2], "Automatic test for situation_et_évolution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPetiteMars20251.r.evenementsPosterieurs === true))) {
+      testPetiteMars20251;
+      R.error("AssertionFailed", loc[3], "Automatic test for événements_postérieurs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPetiteMars20251.r.rechercheEtDeveloppement === true))) {
+      testPetiteMars20251;
+      R.error("AssertionFailed", loc[4], "Automatic test for recherche_et_développement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPetiteMars20251.r.succursales === true))) {
+      testPetiteMars20251;
+      R.error("AssertionFailed", loc[5], "Automatic test for succursales: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testPetiteMars20251.r.analyseEndettement === true))) {
       testPetiteMars20251;
-      R.error("AssertionFailed", loc[2], "Automatic test for analyse_endettement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for analyse_endettement: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPetiteMars20251.r.indicateursClefs === true))) {
       testPetiteMars20251;
-      R.error("AssertionFailed", loc[3], "Automatic test for indicateurs_clefs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for indicateurs_clefs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPetiteMars20251.r.risquesEtIncertitudes === true))) {
       testPetiteMars20251;
-      R.error("AssertionFailed", loc[4], "Automatic test for risques_et_incertitudes: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for risques_et_incertitudes: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPetiteMars20251.r.mecenat === false))) {
       testPetiteMars20251;
-      R.error("AssertionFailed", loc[5], "Automatic test for mécénat: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for mécénat: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPetiteMars20251.r.instrumentsFinanciers === true))) {
       testPetiteMars20251;
-      R.error("AssertionFailed", loc[6], "Automatic test for instruments_financiers: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for instruments_financiers: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPetiteMars20251.r.ressourcesIncorporelles === false))) {
       testPetiteMars20251;
-      R.error("AssertionFailed", loc[7], "Automatic test for ressources_incorporelles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for ressources_incorporelles: inconsistency between interpreter and runtime detected");
     }
     testPetiteMars2025Test = testPetiteMars20251;
     return testPetiteMars2025Test;
@@ -1267,29 +1549,45 @@ export const __tests: Record<string, () => unknown> = {
       testMicroMai20251;
       R.error("AssertionFailed", loc[1], "Automatic test for dispensée: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testMicroMai20251.r.situationEtEvolution === true))) {
+      testMicroMai20251;
+      R.error("AssertionFailed", loc[2], "Automatic test for situation_et_évolution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMicroMai20251.r.evenementsPosterieurs === true))) {
+      testMicroMai20251;
+      R.error("AssertionFailed", loc[3], "Automatic test for événements_postérieurs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMicroMai20251.r.rechercheEtDeveloppement === true))) {
+      testMicroMai20251;
+      R.error("AssertionFailed", loc[4], "Automatic test for recherche_et_développement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMicroMai20251.r.succursales === true))) {
+      testMicroMai20251;
+      R.error("AssertionFailed", loc[5], "Automatic test for succursales: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testMicroMai20251.r.analyseEndettement === true))) {
       testMicroMai20251;
-      R.error("AssertionFailed", loc[2], "Automatic test for analyse_endettement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for analyse_endettement: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMicroMai20251.r.indicateursClefs === true))) {
       testMicroMai20251;
-      R.error("AssertionFailed", loc[3], "Automatic test for indicateurs_clefs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for indicateurs_clefs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMicroMai20251.r.risquesEtIncertitudes === true))) {
       testMicroMai20251;
-      R.error("AssertionFailed", loc[4], "Automatic test for risques_et_incertitudes: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for risques_et_incertitudes: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMicroMai20251.r.mecenat === false))) {
       testMicroMai20251;
-      R.error("AssertionFailed", loc[5], "Automatic test for mécénat: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for mécénat: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMicroMai20251.r.instrumentsFinanciers === true))) {
       testMicroMai20251;
-      R.error("AssertionFailed", loc[6], "Automatic test for instruments_financiers: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for instruments_financiers: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMicroMai20251.r.ressourcesIncorporelles === false))) {
       testMicroMai20251;
-      R.error("AssertionFailed", loc[7], "Automatic test for ressources_incorporelles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for ressources_incorporelles: inconsistency between interpreter and runtime detected");
     }
     testMicroMai2025Test = testMicroMai20251;
     return testMicroMai2025Test;
@@ -1302,29 +1600,45 @@ export const __tests: Record<string, () => unknown> = {
       testHoldingPetite20261;
       R.error("AssertionFailed", loc[1], "Automatic test for dispensée: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testHoldingPetite20261.r.situationEtEvolution === true))) {
+      testHoldingPetite20261;
+      R.error("AssertionFailed", loc[2], "Automatic test for situation_et_évolution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testHoldingPetite20261.r.evenementsPosterieurs === true))) {
+      testHoldingPetite20261;
+      R.error("AssertionFailed", loc[3], "Automatic test for événements_postérieurs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testHoldingPetite20261.r.rechercheEtDeveloppement === true))) {
+      testHoldingPetite20261;
+      R.error("AssertionFailed", loc[4], "Automatic test for recherche_et_développement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testHoldingPetite20261.r.succursales === true))) {
+      testHoldingPetite20261;
+      R.error("AssertionFailed", loc[5], "Automatic test for succursales: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testHoldingPetite20261.r.analyseEndettement === true))) {
       testHoldingPetite20261;
-      R.error("AssertionFailed", loc[2], "Automatic test for analyse_endettement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for analyse_endettement: inconsistency between interpreter and runtime detected");
     }
     if ((!(testHoldingPetite20261.r.indicateursClefs === true))) {
       testHoldingPetite20261;
-      R.error("AssertionFailed", loc[3], "Automatic test for indicateurs_clefs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for indicateurs_clefs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testHoldingPetite20261.r.risquesEtIncertitudes === true))) {
       testHoldingPetite20261;
-      R.error("AssertionFailed", loc[4], "Automatic test for risques_et_incertitudes: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for risques_et_incertitudes: inconsistency between interpreter and runtime detected");
     }
     if ((!(testHoldingPetite20261.r.mecenat === false))) {
       testHoldingPetite20261;
-      R.error("AssertionFailed", loc[5], "Automatic test for mécénat: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for mécénat: inconsistency between interpreter and runtime detected");
     }
     if ((!(testHoldingPetite20261.r.instrumentsFinanciers === true))) {
       testHoldingPetite20261;
-      R.error("AssertionFailed", loc[6], "Automatic test for instruments_financiers: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for instruments_financiers: inconsistency between interpreter and runtime detected");
     }
     if ((!(testHoldingPetite20261.r.ressourcesIncorporelles === false))) {
       testHoldingPetite20261;
-      R.error("AssertionFailed", loc[7], "Automatic test for ressources_incorporelles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for ressources_incorporelles: inconsistency between interpreter and runtime detected");
     }
     testHoldingPetite2026Test = testHoldingPetite20261;
     return testHoldingPetite2026Test;
@@ -1337,29 +1651,45 @@ export const __tests: Record<string, () => unknown> = {
       testGrande20271;
       R.error("AssertionFailed", loc[1], "Automatic test for dispensée: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testGrande20271.r.situationEtEvolution === true))) {
+      testGrande20271;
+      R.error("AssertionFailed", loc[2], "Automatic test for situation_et_évolution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testGrande20271.r.evenementsPosterieurs === true))) {
+      testGrande20271;
+      R.error("AssertionFailed", loc[3], "Automatic test for événements_postérieurs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testGrande20271.r.rechercheEtDeveloppement === true))) {
+      testGrande20271;
+      R.error("AssertionFailed", loc[4], "Automatic test for recherche_et_développement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testGrande20271.r.succursales === true))) {
+      testGrande20271;
+      R.error("AssertionFailed", loc[5], "Automatic test for succursales: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testGrande20271.r.analyseEndettement === true))) {
       testGrande20271;
-      R.error("AssertionFailed", loc[2], "Automatic test for analyse_endettement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for analyse_endettement: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrande20271.r.indicateursClefs === true))) {
       testGrande20271;
-      R.error("AssertionFailed", loc[3], "Automatic test for indicateurs_clefs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for indicateurs_clefs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrande20271.r.risquesEtIncertitudes === true))) {
       testGrande20271;
-      R.error("AssertionFailed", loc[4], "Automatic test for risques_et_incertitudes: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for risques_et_incertitudes: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrande20271.r.mecenat === true))) {
       testGrande20271;
-      R.error("AssertionFailed", loc[5], "Automatic test for mécénat: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for mécénat: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrande20271.r.instrumentsFinanciers === true))) {
       testGrande20271;
-      R.error("AssertionFailed", loc[6], "Automatic test for instruments_financiers: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for instruments_financiers: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrande20271.r.ressourcesIncorporelles === true))) {
       testGrande20271;
-      R.error("AssertionFailed", loc[7], "Automatic test for ressources_incorporelles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for ressources_incorporelles: inconsistency between interpreter and runtime detected");
     }
     testGrande2027Test = testGrande20271;
     return testGrande2027Test;
@@ -1372,32 +1702,187 @@ export const __tests: Record<string, () => unknown> = {
       testMoyenne20271;
       R.error("AssertionFailed", loc[1], "Automatic test for dispensée: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testMoyenne20271.r.situationEtEvolution === true))) {
+      testMoyenne20271;
+      R.error("AssertionFailed", loc[2], "Automatic test for situation_et_évolution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMoyenne20271.r.evenementsPosterieurs === true))) {
+      testMoyenne20271;
+      R.error("AssertionFailed", loc[3], "Automatic test for événements_postérieurs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMoyenne20271.r.rechercheEtDeveloppement === true))) {
+      testMoyenne20271;
+      R.error("AssertionFailed", loc[4], "Automatic test for recherche_et_développement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMoyenne20271.r.succursales === true))) {
+      testMoyenne20271;
+      R.error("AssertionFailed", loc[5], "Automatic test for succursales: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testMoyenne20271.r.analyseEndettement === true))) {
       testMoyenne20271;
-      R.error("AssertionFailed", loc[2], "Automatic test for analyse_endettement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for analyse_endettement: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMoyenne20271.r.indicateursClefs === true))) {
       testMoyenne20271;
-      R.error("AssertionFailed", loc[3], "Automatic test for indicateurs_clefs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for indicateurs_clefs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMoyenne20271.r.risquesEtIncertitudes === true))) {
       testMoyenne20271;
-      R.error("AssertionFailed", loc[4], "Automatic test for risques_et_incertitudes: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for risques_et_incertitudes: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMoyenne20271.r.mecenat === true))) {
       testMoyenne20271;
-      R.error("AssertionFailed", loc[5], "Automatic test for mécénat: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for mécénat: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMoyenne20271.r.instrumentsFinanciers === true))) {
       testMoyenne20271;
-      R.error("AssertionFailed", loc[6], "Automatic test for instruments_financiers: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for instruments_financiers: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMoyenne20271.r.ressourcesIncorporelles === false))) {
       testMoyenne20271;
-      R.error("AssertionFailed", loc[7], "Automatic test for ressources_incorporelles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for ressources_incorporelles: inconsistency between interpreter and runtime detected");
     }
     testMoyenne2027Test = testMoyenne20271;
     return testMoyenne2027Test;
+  },
+  "TestRubriquesCommunes": () => {
+    let testRubriquesCommunes1!: TestRubriquesCommunes;
+    let testRubriquesCommunesTest!: TestRubriquesCommunes;
+    testRubriquesCommunes1 = testRubriquesCommunes({  });
+    if ((!(testRubriquesCommunes1.premierJour.dispensee === false))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[1], "Automatic test for dispensée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.premierJour.situationEtEvolution === true))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[2], "Automatic test for situation_et_évolution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.premierJour.evenementsPosterieurs === true))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[3], "Automatic test for événements_postérieurs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.premierJour.rechercheEtDeveloppement === true))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[4], "Automatic test for recherche_et_développement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.premierJour.succursales === true))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[5], "Automatic test for succursales: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.premierJour.analyseEndettement === false))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[6], "Automatic test for analyse_endettement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.premierJour.indicateursClefs === false))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[7], "Automatic test for indicateurs_clefs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.premierJour.risquesEtIncertitudes === false))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[8], "Automatic test for risques_et_incertitudes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.premierJour.mecenat === false))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[9], "Automatic test for mécénat: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.premierJour.instrumentsFinanciers === false))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[10], "Automatic test for instruments_financiers: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.premierJour.ressourcesIncorporelles === false))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[11], "Automatic test for ressources_incorporelles: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.aujourdHui.dispensee === false))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[1], "Automatic test for dispensée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.aujourdHui.situationEtEvolution === true))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[2], "Automatic test for situation_et_évolution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.aujourdHui.evenementsPosterieurs === true))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[3], "Automatic test for événements_postérieurs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.aujourdHui.rechercheEtDeveloppement === true))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[4], "Automatic test for recherche_et_développement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.aujourdHui.succursales === true))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[5], "Automatic test for succursales: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.aujourdHui.analyseEndettement === true))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[6], "Automatic test for analyse_endettement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.aujourdHui.indicateursClefs === true))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[7], "Automatic test for indicateurs_clefs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.aujourdHui.risquesEtIncertitudes === true))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[8], "Automatic test for risques_et_incertitudes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.aujourdHui.mecenat === false))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[9], "Automatic test for mécénat: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.aujourdHui.instrumentsFinanciers === true))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[10], "Automatic test for instruments_financiers: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.aujourdHui.ressourcesIncorporelles === false))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[11], "Automatic test for ressources_incorporelles: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.en2027.dispensee === false))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[1], "Automatic test for dispensée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.en2027.situationEtEvolution === true))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[2], "Automatic test for situation_et_évolution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.en2027.evenementsPosterieurs === true))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[3], "Automatic test for événements_postérieurs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.en2027.rechercheEtDeveloppement === true))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[4], "Automatic test for recherche_et_développement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.en2027.succursales === true))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[5], "Automatic test for succursales: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.en2027.analyseEndettement === true))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[6], "Automatic test for analyse_endettement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.en2027.indicateursClefs === true))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[7], "Automatic test for indicateurs_clefs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.en2027.risquesEtIncertitudes === true))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[8], "Automatic test for risques_et_incertitudes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.en2027.mecenat === true))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[9], "Automatic test for mécénat: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.en2027.instrumentsFinanciers === true))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[10], "Automatic test for instruments_financiers: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRubriquesCommunes1.en2027.ressourcesIncorporelles === true))) {
+      testRubriquesCommunes1;
+      R.error("AssertionFailed", loc[11], "Automatic test for ressources_incorporelles: inconsistency between interpreter and runtime detected");
+    }
+    testRubriquesCommunesTest = testRubriquesCommunes1;
+    return testRubriquesCommunesTest;
   },
 }
 

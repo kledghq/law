@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Applicable, Dated } from '../src/api/common.js'
-import { ca3MonthlyOptionRules, franchiseConsequences, franchisePaymentDispense, franchiseTurnover293D, reverseChargeMention, vatReturnDue } from '../src/index.js'
+import { ca3MonthlyOptionRules, franchiseConsequences, franchisePaymentDispense, franchiseTurnover293D, reverseChargeMention } from '../src/index.js'
 
 function applied<T>(r: Dated<T>): Applicable & T {
   if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
@@ -65,17 +65,6 @@ describe('reverseChargeMention (CGI ann. II art. 242 nonies A, I, 13°)', () => 
   })
   it('has no rule before 26 April 2013', () => {
     expect(reverseChargeMention({ asOf: '2013-04-25', customerLiable: true })).toEqual({ applicable: false, asOf: '2013-04-25' })
-  })
-})
-
-describe('vatReturnDue (CGI art. 287, 1)', () => {
-  it('is due from an identified company liable for VAT, not from one that owes none', () => {
-    expect(applied(vatReturnDue({ asOf: '2025-01-01', liable: true }))).toMatchObject({ due: true, version: 'Cgi287_2026' })
-    expect(applied(vatReturnDue({ asOf: '2026-12-31', liable: false })).due).toBe(false)
-    expect(applied(vatReturnDue({ asOf: '2027-01-01', liable: true })).sources[0].url).toContain('LEGIARTI000051190827')
-  })
-  it('has no rule before 2025', () => {
-    expect(vatReturnDue({ asOf: '2024-12-31', liable: true })).toEqual({ applicable: false, asOf: '2024-12-31' })
   })
 })
 

@@ -4,6 +4,7 @@ import * as R from '@kledg/catala-runtime'
 import { art, cents, count, day, iso, money, type Dated, type LawSource } from './common.js'
 import { percentOf } from './decimals.js'
 import * as Is from '../generated/Cgi_219.js'
+import * as Cegt from '../generated/Loi_2025_127_48.js'
 import * as Def from '../generated/Cgi_209.js'
 import * as Csb from '../generated/Cgi_235_ter_zc.js'
 import * as Cb from '../generated/Cgi_220_quinquies.js'
@@ -57,6 +58,30 @@ function lengthOf(length: ExerciceLength): Is.DureeExercice {
   return 'months' in length
     ? Is.DureeExercice.MoisEntiers(count(length.months, 'length.months'))
     : Is.DureeExercice.Jours(count(length.days, 'length.days'))
+}
+
+const CEGE_IDS: Record<Exclude<Cegt.Texte['tag'], 'AucunTexte'>, string> = {
+  Loi202512748_2025_02_16: 'LEGIARTI000051173173',
+  Loi202512748_2026_02_21: 'LEGIARTI000053542882',
+}
+
+/**
+ * The chiffre d'affaires réalisé en France of an exercice, « ramené le cas
+ * échéant à douze mois », as the contribution exceptionnelle sur les
+ * bénéfices des grandes entreprises reads it (loi n° 2025-127 du 14 février
+ * 2025, art. 48, II, second alinéa): by twelfths for whole months, else by
+ * days over 365 (the reading of CGI art. 219), rounded to the cent. `asOf`:
+ * the closing day of that exercice. The result feeds
+ * form2065ExceptionalContribution (turnoverCents, previousTurnoverCents).
+ * No rule before 16 February 2025.
+ */
+export function exceptionalContributionTurnover(input: { asOf: string; turnoverCents: number; length: ExerciceLength }): Dated<{ turnoverCents: number }> {
+  const d = day(input.asOf)
+  const { texte } = Cegt.texteApplicable({ dateAppreciationIn: d })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const length = 'months' in input.length ? Cegt.DureeExercice.MoisEntiers(count(input.length.months, 'length.months')) : Cegt.DureeExercice.Jours(count(input.length.days, 'length.days'))
+  const r = Cegt.chiffreDAffaires({ dateAppreciationIn: d, chiffreAffairesIn: money(input.turnoverCents, 'turnoverCents'), dureeExerciceIn: length })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('Loi n° 2025-127 du 14 février 2025, art. 48, II', CEGE_IDS[texte.tag])], turnoverCents: cents(r.chiffreAffairesDouzeMois) }
 }
 
 /** IS at 15 % (up to 42 500 € per twelve months, eligible SMEs) and 25 %, each rounded to the euro. */
