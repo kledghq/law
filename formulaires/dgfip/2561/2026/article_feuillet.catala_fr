@@ -319,7 +319,7 @@ déclaration champ d'application Feuillet:
   interne zones contenu ZonesDuBénéficiaire
   interne montant_porté contenu argent dépend de zone contenu ZoneDeMontant
   interne montant_des_paiements contenu argent dépend de zone contenu ZoneDeMontant
-  résultat montant contenu argent dépend de zone contenu ZoneDeMontant
+  interne montant contenu argent dépend de zone contenu ZoneDeMontant
   résultat zone_aw contenu argent
   résultat zone_az contenu argent
   résultat zone_ba contenu argent
