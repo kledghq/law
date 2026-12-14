@@ -1,0 +1,134 @@
+> Module Ccom_l225_205
+> Usage de Ccom_r225_152
+
+## Code de commerce, article L225-205
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre V : Des sociétés anonymes. ; Section 4 : Des modifications du capital social et de l'actionnariat des salariés. ; Sous-section 4 : De la réduction du capital._
+
+**Opposition des créanciers à une réduction du capital non motivée par des
+pertes.** Le champ Opposition dit si les créanciers antérieurs au dépôt du
+procès-verbal au greffe peuvent former opposition (réduction « non motivée
+par des pertes », premier alinéa), le dernier jour du délai fixé par décret
+(article R. 225-152, module Ccom_r225_152) et le premier jour où les
+opérations de réduction peuvent commencer, le lendemain de ce dernier jour
+(troisième alinéa : elles « ne peuvent commencer pendant le délai
+d'opposition »). Lectures retenues : pour une réduction motivée par des
+pertes, aucune opposition, et ce premier jour est celui du dépôt ; une
+opposition formée suspend les opérations jusqu'à ce qu'il ait été statué en
+première instance, ce que l'appelant sait (deuxième et quatrième alinéas,
+non calculés). Pour une société par actions simplifiée, la décision de
+l'assemblée est celle que prévoient les statuts (article L. 227-9) ;
+l'article s'y applique (article L. 227-1, module Ccom_l227_1). Une
+rédaction depuis le 26 juin 2004 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml225205_2004_06_26
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Opposition:
+  # Date du dépôt au greffe du procès-verbal de délibération.
+  entrée date_appréciation contenu date
+  entrée motivée_par_des_pertes contenu booléen
+  interne texte contenu Texte
+  interne délai contenu Ccom_r225_152.DélaiDOpposition
+  résultat applicable contenu booléen
+  résultat opposition_ouverte contenu booléen
+  résultat dernier_jour_d_opposition contenu date
+  résultat opérations_possibles_à_compter_du contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2004-06-26|
+  conséquence égal à Ccoml225205_2004_06_26
+```
+
+### Version à compter du 2004-06-26 | LEGIARTI000006225909
+
+Lorsque l'assemblée approuve un projet de réduction du capital non motivée par
+des pertes, le représentant de la masse des obligataires et les créanciers
+dont la créance est antérieure à la date de dépôt au greffe du procès-verbal
+de délibération peuvent former opposition à la réduction, dans le délai fixé
+par décret en Conseil d'Etat.
+
+Une décision de justice rejette l'opposition ou ordonne, soit le remboursement
+des créances, soit la constitution de garanties si la société en offre et si
+elles sont jugées suffisantes.
+
+Les opérations de réduction du capital ne peuvent commencer pendant le délai
+d'opposition ni, le cas échéant, avant qu'il ait été statué en première
+instance sur cette opposition.
+
+Si le juge de première instance accueille l'opposition, la procédure de
+réduction du capital est immédiatement interrompue jusqu'à la constitution de
+garanties suffisantes ou jusqu'au remboursement des créances. S'il la rejette,
+les opérations de réduction peuvent commencer.
+
+```catala
+champ d'application Opposition:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition délai égal à
+    résultat de Ccom_r225_152.DélaiDOpposition avec
+      { -- date_appréciation: date_appréciation }
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « un projet de réduction du capital non motivée par des pertes »
+  définition opposition_ouverte égal à
+    applicable et délai.applicable et non motivée_par_des_pertes
+  définition dernier_jour_d_opposition égal à
+    si opposition_ouverte alors délai.dernier_jour sinon date_appréciation
+  # « Les opérations de réduction du capital ne peuvent commencer pendant le
+  # délai d'opposition »
+  définition opérations_possibles_à_compter_du égal à
+    si opposition_ouverte alors délai.dernier_jour + 1 jour
+    sinon date_appréciation
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2004-06-25| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestOpposition:
+  résultat avant contenu Opposition
+  résultat remboursement contenu Opposition
+  résultat pertes contenu Opposition
+
+champ d'application TestOpposition:
+  définition avant égal à résultat de Opposition avec
+    { -- date_appréciation: |2004-06-25| -- motivée_par_des_pertes: faux }
+  définition remboursement égal à résultat de Opposition avec
+    { -- date_appréciation: |2026-12-14| -- motivée_par_des_pertes: faux }
+  définition pertes égal à résultat de Opposition avec
+    { -- date_appréciation: |2026-12-14| -- motivée_par_des_pertes: vrai }
+  assertion non avant.applicable et non avant.opposition_ouverte
+  assertion remboursement.opposition_ouverte
+  assertion remboursement.dernier_jour_d_opposition = |2027-01-03|
+  assertion remboursement.opérations_possibles_à_compter_du = |2027-01-04|
+  assertion non pertes.opposition_ouverte
+  assertion pertes.opérations_possibles_à_compter_du = |2026-12-14|
+```
