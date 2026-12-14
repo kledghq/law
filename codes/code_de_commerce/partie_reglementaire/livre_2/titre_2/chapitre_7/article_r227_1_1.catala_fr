@@ -1,0 +1,124 @@
+> Module Ccom_r227_1_1
+
+## Code de commerce, article R227-1-1
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre VII : Des sociétés par actions simplifiées._
+
+**Registre des décisions tenu sous forme électronique.** Le champ
+ProcèsVerbauxÉlectroniques dit, lorsque les statuts prévoient la tenue du
+registre des décisions de l'article L. 227-9 et l'établissement des
+procès-verbaux sous forme électronique sans en préciser les modalités, que
+les procès-verbaux sont signés d'une signature électronique au moins
+avancée (article 26 du règlement (UE) n° 910/2014) et datés par un moyen
+d'horodatage offrant toute garantie de preuve. Quand les statuts précisent
+les modalités, ce sont les leurs : l'article ne s'applique pas. Une
+rédaction depuis le 4 novembre 2019 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr22711_2019_11_04
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ProcèsVerbauxÉlectroniques:
+  # Date du procès-verbal.
+  entrée date_appréciation contenu date
+  # Les statuts prévoient la tenue du registre et l'établissement des
+  # procès-verbaux sous forme électronique.
+  entrée forme_électronique_prévue_par_les_statuts contenu booléen
+  # Les statuts en précisent les modalités.
+  entrée modalités_précisées_par_les_statuts contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat signature_électronique_avancée_exigée contenu booléen
+  résultat horodatage_exigé contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-11-04|
+  conséquence égal à Ccomr22711_2019_11_04
+```
+
+### Version à compter du 2019-11-04 | LEGIARTI000039307822
+
+Lorsque les statuts prévoient la tenue du registre des décisions mentionné à
+l'article L. 227-9 et l'établissement des procès-verbaux sous forme
+électronique sans en préciser les modalités, les procès-verbaux sont signés au
+moyen d'une signature électronique qui respecte au moins les exigences
+relatives à une signature électronique avancée prévues par l'article 26 du
+règlement (UE) n° 910/2014 du Parlement européen et du Conseil du 23 juillet
+2014 sur l'identification électronique et les services de confiance pour les
+transactions électroniques au sein du marché intérieur. Les procès-verbaux
+sont datés de façon électronique par un moyen d'horodatage offrant toute
+garantie de preuve.
+
+```catala
+champ d'application ProcèsVerbauxÉlectroniques:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « sans en préciser les modalités »
+  définition signature_électronique_avancée_exigée égal à
+    applicable et forme_électronique_prévue_par_les_statuts
+    et non modalités_précisées_par_les_statuts
+  # « datés de façon électronique par un moyen d'horodatage »
+  définition horodatage_exigé égal à signature_électronique_avancée_exigée
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-11-03| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestÉlectronique:
+  résultat avant contenu ProcèsVerbauxÉlectroniques
+  résultat sans_modalités contenu ProcèsVerbauxÉlectroniques
+  résultat avec_modalités contenu ProcèsVerbauxÉlectroniques
+  résultat papier contenu ProcèsVerbauxÉlectroniques
+
+champ d'application TestÉlectronique:
+  définition avant égal à résultat de ProcèsVerbauxÉlectroniques avec
+    { -- date_appréciation: |2019-11-03|
+      -- forme_électronique_prévue_par_les_statuts: vrai
+      -- modalités_précisées_par_les_statuts: faux }
+  définition sans_modalités égal à résultat de ProcèsVerbauxÉlectroniques avec
+    { -- date_appréciation: |2019-11-04|
+      -- forme_électronique_prévue_par_les_statuts: vrai
+      -- modalités_précisées_par_les_statuts: faux }
+  définition avec_modalités égal à résultat de ProcèsVerbauxÉlectroniques avec
+    { -- date_appréciation: |2026-12-14|
+      -- forme_électronique_prévue_par_les_statuts: vrai
+      -- modalités_précisées_par_les_statuts: vrai }
+  définition papier égal à résultat de ProcèsVerbauxÉlectroniques avec
+    { -- date_appréciation: |2026-12-14|
+      -- forme_électronique_prévue_par_les_statuts: faux
+      -- modalités_précisées_par_les_statuts: faux }
+  assertion non avant.signature_électronique_avancée_exigée
+  assertion sans_modalités.signature_électronique_avancée_exigée
+  assertion sans_modalités.horodatage_exigé
+  assertion non avec_modalités.signature_électronique_avancée_exigée
+  assertion non papier.horodatage_exigé
+```
