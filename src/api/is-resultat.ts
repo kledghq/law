@@ -23,6 +23,11 @@ import * as A239BisAA from '../generated/Cgi_239_bis_aa.js'
 import * as A244QuaterW from '../generated/Cgi_244_quater_w.js'
 import * as A1668D from '../generated/Cgi_1668_d.js'
 import * as A223B from '../generated/Cgi_223_b.js'
+import * as A212 from '../generated/Cgi_212.js'
+import * as A212Bis from '../generated/Cgi_212_bis.js'
+import * as A238A from '../generated/Cgi_238_a.js'
+import * as A54Quater from '../generated/Cgi_54_quater.js'
+import { liasseAdjustmentLine, type LiasseAdjustmentLine } from './formulaires-liasse.js'
 import * as A366L from '../generated/Cgian3_366_l.js'
 import * as Ann3_38 from '../generated/Cgian3_38.js'
 import * as A1649Undecies from '../generated/Cgi_1649_undecies.js'
@@ -309,6 +314,438 @@ export function highestPaidHeadcount(input: { asOf: string; employees: number })
   return rule(input.asOf, A39.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, versions('CGI, art. 39, 5', A39_IDS), () => ({
     persons: Number(A39.personnesLesMieuxRemunerees({ dateAppreciationIn: asOf, effectifIn: whole(input.employees, 'employees') }).nombreDePersonnes),
   }))
+}
+
+// Intérêts des entreprises liées et charges financières nettes (CGI art. 212 et 212 bis)
+
+const A212_IDS: Record<Version<A212.Texte>, string> = {
+  Cgi212_2019_01_01: '000037987591',
+  Cgi212_2020_01_01: '000041468071',
+  Cgi212_2026_02_21: '000053542930',
+}
+
+const A212_BIS_IDS: Record<Version<A212Bis.Texte>, string> = {
+  Cgi212bis2019_01_01: '000037987568',
+  Cgi212bis2019_12_30: '000041468029',
+  Cgi212bis2020_07_25: '000042159307',
+  Cgi212bis2023_03_12: '000047303756',
+  Cgi212bis2024_06_02: '000049641637',
+}
+
+/**
+ * Who lent the sums:
+ * - `related`: an enterprise related to the borrower, directly or indirectly (CGI art. 39, 12);
+ * - `associate`: an enterprise that is an associée of the borrower without being related (covered from 2026-02-21);
+ * - `other`: anyone else (a natural-person associé, whose interest falls under art. 39, 1, 3°, a bank, a third party).
+ */
+export type Lender = 'related' | 'associate' | 'other'
+
+export interface RelatedLoan {
+  lender: Lender
+  interestPaidCents: number
+  /** Average sums left or lent over the period paid. */
+  averageSumsCents: number
+  /** Part of the year the sums were paid, between 0 and 1 (1 for twelve months). */
+  yearFraction: number
+  /** Rate the borrower could have obtained from independent banks in similar conditions, when it justifies one, between 0 and 1. Default 0. */
+  marketRate?: number
+  /** Art. 212, I, b of the version of 2019-01-01: the lender is taxed on this interest at a quarter at least of the French tax (true while the administration does not ask). Default true. */
+  lenderMinimumTaxShown?: boolean
+}
+
+export interface RelatedLoanInterestInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  /** Limit rate of art. 39, 1, 3° for the exercice (partnerInterestLimitRate), between 0 and 1. */
+  limitRate: number
+  loans: RelatedLoan[]
+}
+
+export interface RelatedLoanInterestLine {
+  /** The loan is covered by art. 212, I. */
+  covered: boolean
+  /** The higher of the art. 39 rate and the market rate. */
+  appliedRate: number
+  interestAtAppliedRateCents: number
+  deductibleCents: number
+  nonDeductibleCents: number
+}
+
+export interface RelatedLoanInterest {
+  loans: RelatedLoanInterestLine[]
+  anyCovered: boolean
+  interestPaidCents: number
+  deductibleCents: number
+  /** Added back (2058-A line XZ); excluded from the net financial charges of art. 212 bis. */
+  nonDeductibleCents: number
+}
+
+const lenderOf = (l: Lender): A212.Preteur =>
+  l === 'related' ? A212.Preteur.EntrepriseLiee(null) : l === 'associate' ? A212.Preteur.EntrepriseAssociee(null) : A212.Preteur.AutrePreteur(null)
+
+const loanOf = (l: RelatedLoan, i: number): A212.Pret => ({
+  preteur: lenderOf(l.lender),
+  interetsServis: positive(l.interestPaidCents, `loans[${i}].interestPaidCents`),
+  sommesMisesADisposition: positive(l.averageSumsCents, `loans[${i}].averageSumsCents`),
+  fractionAnnee: share(l.yearFraction, `loans[${i}].yearFraction`),
+  tauxDeMarche: share(l.marketRate ?? 0, `loans[${i}].marketRate`),
+  impositionMinimaleDemontree: l.lenderMinimumTaxShown ?? true,
+})
+
+/**
+ * Interest on sums left or lent by a related enterprise (and, from
+ * 2026-02-21, by an enterprise that is an associée): deductible up to the
+ * interest at the higher of the art. 39, 1, 3° rate and the market rate the
+ * borrower justifies (CGI art. 212, I). Loans from anyone else are not
+ * covered: all their interest is deductible here (art. 39, 1, 3° limits
+ * those of natural-person associés: partnerInterestLimit). Versions from
+ * 2019-01-01; the thin-capitalisation limit of the former 212, II is now
+ * art. 212 bis, VII (netFinancialChargesCap).
+ */
+export function relatedLoanInterest(input: RelatedLoanInterestInput): Dated<RelatedLoanInterest> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A212.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, versions('CGI, art. 212', A212_IDS), () => {
+    const rate = share(input.limitRate, 'limitRate')
+    const loans = input.loans.map(loanOf)
+    const lines = loans.map((pret) => {
+      const r = A212.interetsDUnPret({ dateAppreciationIn: asOf, pretIn: pret, tauxArticle39In: rate })
+      return {
+        covered: r.vise,
+        appliedRate: num(r.tauxRetenu),
+        interestAtAppliedRateCents: cents(r.interetsAuTauxRetenu),
+        deductibleCents: cents(r.interetsDeductibles),
+        nonDeductibleCents: cents(r.interetsNonDeductibles),
+      }
+    })
+    const t = A212.interetsDesPrets({ dateAppreciationIn: asOf, pretsIn: loans, tauxArticle39In: rate })
+    return {
+      loans: lines,
+      anyCovered: t.pretVise,
+      interestPaidCents: cents(t.interetsServis),
+      deductibleCents: cents(t.interetsDeductibles),
+      nonDeductibleCents: cents(t.interetsNonDeductibles),
+    }
+  })
+}
+
+export interface NetFinancialChargesInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  /** Member of a tax group (CGI art. 223 A or 223 A bis): the cap of art. 212 bis does not apply (art. 223 B bis, not written here). Default false. */
+  taxGroupMember?: boolean
+  /** Financial charges deductible after art. 212, I (and art. 39, 1, 3°): interest on every form of debt (art. 212 bis, III, 2). */
+  financialChargesCents: number
+  /** Taxable financial income and equivalent revenue. */
+  financialIncomeCents: number
+  /** Tax result before deficits and before this article (a loss is negative). Default 0. */
+  taxResultCents?: number
+  /** Depreciation deducted, net of taxable reversals (II, 2°). Default 0. */
+  depreciationCents?: number
+  /** Impairment provisions deducted, net of taxable reversals (II, 3°). Default 0. */
+  impairmentProvisionsCents?: number
+  /** Net gains (positive) or net losses (negative) taxed at the rates of art. 219, I, a and IV (II, 4°). Default 0. */
+  reducedRateGainsCents?: number
+  /** Length of the exercice in months. Default 12. */
+  exerciceMonths?: number
+  /** Average sums left or lent by all related enterprises over the exercice (VII, 1; VII, 2 sums excluded). Default 0. */
+  relatedSumsCents?: number
+  /** Average of all sums left or lent over the exercice. Default 0. */
+  totalSumsCents?: number
+  /** Equity at the opening and at the closing of the exercice (the higher is used). Default 0. */
+  openingEquityCents?: number
+  closingEquityCents?: number
+  /** VII, 3: the consolidated group's debt ratio is at least the company's. Default false. */
+  groupDebtRatioShown?: boolean
+  /** VI: member of a consolidated group, with its equity-to-assets ratio and the group's (between 0 and 1). Default false. */
+  consolidatedGroupMember?: boolean
+  equityToAssetsRatio?: number
+  groupEquityToAssetsRatio?: number
+  /** VI bis, 2: an establishment outside France. Default false. */
+  establishmentAbroad?: boolean
+  /** VI bis, 2: an associated enterprise within directive (EU) 2016/1164, art. 2, 4. Default false. */
+  associatedEnterprise?: boolean
+  /** VIII, 1: net financial charges not admitted in earlier exercices, still to deduct. Default 0. */
+  carriedForwardChargesCents?: number
+  /** VIII, 2: unused deduction capacity of the five previous exercices, not yet used. Default 0. */
+  unusedCapacityCents?: number
+}
+
+export interface NetFinancialCharges {
+  /** False for a member of a tax group: nothing is capped here. */
+  ruleApplies: boolean
+  netChargesCents: number
+  /** Tax EBITDA (II). */
+  adjustedResultCents: number
+  /** The higher of 3 M€ (per twelve months) and 30 % of the adjusted result (I). */
+  capCents: number
+  thinlyCapitalised: boolean
+  /** VII, 1, a and b caps (the cap of I when not thinly capitalised; 0 for b). */
+  capACents: number
+  capBCents: number
+  admittedUnderCapCents: number
+  consolidatedGroupExtraCents: number
+  standAlone: boolean
+  standAloneExtraCents: number
+  unusedCapacityUsedCents: number
+  deductibleCents: number
+  nonDeductibleCents: number
+  carriedForwardDeductedCents: number
+  lostCents: number
+  carriedForwardNextCents: number
+  unusedCapacityGeneratedCents: number
+  /** Net amount added back: the non-deductible charges less the carried-forward charges deducted. */
+  addBackCents: number
+  /** Net amount deducted when the carried-forward charges deducted exceed the non-deductible ones. */
+  deductionCents: number
+  /** No net financial charge is excluded from the charges of the exercice. */
+  noLimitation: boolean
+}
+
+/**
+ * The cap on net financial charges (CGI art. 212 bis): deductible up to the
+ * higher of 3 M€ (per twelve months) and 30 % of the tax EBITDA; the reduced
+ * caps of a thinly capitalised company (VII: related sums above 1.5 times
+ * equity; 1 M€ or 10 % on the excess share, a third of its excess carried
+ * forward); 75 % of the excess for a consolidated-group member whose equity
+ * ratio reaches the group's (VI) or for a stand-alone entity (VI bis, the
+ * rest lost, from 2019-12-30); the carry-forward of disallowed charges and
+ * of unused capacity (VIII). Versions from 2019-01-01. Public
+ * infrastructure contracts (III, 3; IV; V) are not written.
+ */
+export function netFinancialChargesCap(input: NetFinancialChargesInput): Dated<NetFinancialCharges> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A212Bis.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, versions('CGI, art. 212 bis', A212_BIS_IDS), () => {
+    const r = A212Bis.chargesFinancieresNettes({
+      dateAppreciationIn: asOf,
+      membreGroupeFiscalIn: input.taxGroupMember ?? false,
+      chargesFinancieresIn: positive(input.financialChargesCents, 'financialChargesCents'),
+      produitsFinanciersIn: positive(input.financialIncomeCents, 'financialIncomeCents'),
+      resultatFiscalIn: money(input.taxResultCents ?? 0, 'taxResultCents'),
+      amortissementsNetsIn: money(input.depreciationCents ?? 0, 'depreciationCents'),
+      provisionsNettesIn: money(input.impairmentProvisionsCents ?? 0, 'impairmentProvisionsCents'),
+      plusValuesTauxParticuliersIn: money(input.reducedRateGainsCents ?? 0, 'reducedRateGainsCents'),
+      dureeExerciceMoisIn: whole(input.exerciceMonths ?? 12, 'exerciceMonths'),
+      sommesEntreprisesLieesIn: positive(input.relatedSumsCents ?? 0, 'relatedSumsCents'),
+      sommesTotalesIn: positive(input.totalSumsCents ?? 0, 'totalSumsCents'),
+      fondsPropresOuvertureIn: money(input.openingEquityCents ?? 0, 'openingEquityCents'),
+      fondsPropresClotureIn: money(input.closingEquityCents ?? 0, 'closingEquityCents'),
+      ratioEndettementGroupeDemontreIn: input.groupDebtRatioShown ?? false,
+      membreGroupeConsolideIn: input.consolidatedGroupMember ?? false,
+      ratioFondsPropresEntrepriseIn: share(input.equityToAssetsRatio ?? 0, 'equityToAssetsRatio'),
+      ratioFondsPropresGroupeIn: share(input.groupEquityToAssetsRatio ?? 0, 'groupEquityToAssetsRatio'),
+      etablissementHorsDeFranceIn: input.establishmentAbroad ?? false,
+      entrepriseAssocieeIn: input.associatedEnterprise ?? false,
+      chargesEnReportIn: positive(input.carriedForwardChargesCents ?? 0, 'carriedForwardChargesCents'),
+      capaciteInemployeeDisponibleIn: positive(input.unusedCapacityCents ?? 0, 'unusedCapacityCents'),
+    })
+    return {
+      ruleApplies: r.regleApplicable,
+      netChargesCents: cents(r.chargesFinancieresNettes),
+      adjustedResultCents: cents(r.resultatCorrige),
+      capCents: cents(r.plafond),
+      thinlyCapitalised: r.sousCapitalisee,
+      capACents: cents(r.plafondA),
+      capBCents: cents(r.plafondB),
+      admittedUnderCapCents: cents(r.chargesAdmisesAuPlafond),
+      consolidatedGroupExtraCents: cents(r.deductionGroupeConsolide),
+      standAlone: r.entrepriseAutonome,
+      standAloneExtraCents: cents(r.deductionEntrepriseAutonome),
+      unusedCapacityUsedCents: cents(r.capaciteUtilisee),
+      deductibleCents: cents(r.chargesDeductibles),
+      nonDeductibleCents: cents(r.chargesNonDeductibles),
+      carriedForwardDeductedCents: cents(r.reportDeduit),
+      lostCents: cents(r.chargesPerdues),
+      carriedForwardNextCents: cents(r.reportANouveau),
+      unusedCapacityGeneratedCents: cents(r.capaciteInemployee),
+      addBackCents: cents(r.reintegration),
+      deductionCents: cents(r.deduction),
+      noLimitation: r.aucuneLimitation,
+    }
+  })
+}
+
+export interface InterestDeductionLimitsInput extends Omit<NetFinancialChargesInput, 'financialChargesCents'> {
+  /** Financial charges of the exercice, before art. 212, I (after art. 39, 1, 3° for natural-person associés). */
+  financialChargesCents: number
+  /** Limit rate of art. 39, 1, 3° (partnerInterestLimitRate), between 0 and 1; needed only with loans. Default 0. */
+  limitRate?: number
+  /** Loans from related or associée enterprises (art. 212, I). Default none. */
+  loans?: RelatedLoan[]
+  /** The return to fill, for the line of the add-back. */
+  liasse?: { millesime: number; regime: 'simplified' | 'normal' }
+}
+
+export interface InterestDeductionLimits {
+  /** Nothing is excluded: no covered loan above its rate, net charges within their cap. */
+  nothingDisallowed: boolean
+  relatedLoans: RelatedLoanInterest
+  netCharges: NetFinancialCharges
+  /** Added back on the return: the art. 212, I excess plus the net add-back of art. 212 bis. */
+  addBackCents: number
+  /** Deducted on the return: carried-forward charges deducted beyond the add-back of art. 212 bis. */
+  deductionCents: number
+  /** The line of the add-back (2058-A XZ, 2033-B 330), as the form module has it; null without `liasse` or when the millésime is not held. The deduction of carried-forward charges has no line there. */
+  liasseLine: LiasseAdjustmentLine | null
+}
+
+/**
+ * The limits on interest and financial charges of a company at corporate
+ * tax, in one call: art. 212, I on loans from related enterprises, then art.
+ * 212 bis on the net financial charges left. A small company gives its
+ * financial charges and income and nothing else: with no loan from a related
+ * enterprise and net charges within 3 M€ per twelve months, `nothingDisallowed`
+ * is true (the 30 % of the tax EBITDA only matters above that).
+ */
+export function interestDeductionLimits(input: InterestDeductionLimitsInput): Dated<InterestDeductionLimits> {
+  const related = relatedLoanInterest({ asOf: input.asOf, limitRate: input.limitRate ?? 0, loans: input.loans ?? [] })
+  if (!related.applicable) return { applicable: false, asOf: input.asOf }
+  const charges = positive(input.financialChargesCents, 'financialChargesCents')
+  const afterI = Number(charges) - related.nonDeductibleCents
+  const { limitRate: _r, loans: _l, liasse, ...rest } = input
+  const net = netFinancialChargesCap({ ...rest, financialChargesCents: afterI > 0 ? afterI : 0 })
+  if (!net.applicable) return { applicable: false, asOf: input.asOf }
+  const strip = <T extends { applicable: true; asOf: string; version: string; sources: LawSource[] }>(d: T): Omit<T, 'applicable' | 'asOf' | 'version' | 'sources'> => {
+    const { applicable: _a, asOf: _o, version: _v, sources: _s, ...body } = d
+    return body
+  }
+  const line = liasse ? liasseAdjustmentLine({ ...liasse, adjustment: 'excessCurrentAccountInterest' }) : null
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: net.version,
+    sources: [...related.sources, ...net.sources],
+    nothingDisallowed: related.nonDeductibleCents === 0 && net.noLimitation,
+    relatedLoans: strip(related),
+    netCharges: strip(net),
+    addBackCents: related.nonDeductibleCents + net.addBackCents,
+    deductionCents: net.deductionCents,
+    liasseLine: line && line.available ? { line: line.line, dont: line.dont, addBack: line.addBack } : null,
+  }
+}
+
+// Dépenses versées à des personnes à régime fiscal privilégié ou dans un État non coopératif (CGI art. 238 A, 54 quater)
+
+const A238A_IDS: Record<Version<A238A.Texte>, string> = {
+  Cgi238a2011_01_01: '000021657945',
+  Cgi238a2020_01_01: '000037526846',
+}
+
+const A54_QUATER_IDS: Record<Version<A54Quater.Texte>, string> = {
+  Cgi54quater2011_01_01: '000021657803',
+}
+
+/**
+ * - `interest`: interest and other income of bonds, receivables, deposits and guarantees;
+ * - `royalties`: royalties on licences, patents, trademarks, processes and similar rights;
+ * - `services`: payment for services;
+ * - `accountPayment`: any payment to an account held in a financial body of the State (fourth paragraph);
+ * - `other`: anything else (not covered).
+ */
+export type ForeignExpenseKind = 'interest' | 'royalties' | 'services' | 'accountPayment' | 'other'
+
+export interface ForeignExpense {
+  kind: ForeignExpenseKind
+  amountCents: number
+  /** The payee (or the financial body) is in a non-cooperative State or territory (CGI art. 238-0 A). */
+  nonCooperativeState: boolean
+  /** The payee is not taxable there. */
+  notTaxable: boolean
+  /** Profit or income tax the payee bears there, and what it would have paid in France. Default 0. */
+  taxPaidCents?: number
+  frenchTaxCents?: number
+  /** Interest on a loan concluded before 2010-03-01, or assimilated. Default false. */
+  loanBeforeMarch2010?: boolean
+  /** The payer proves the operations are real and not abnormal or excessive. */
+  realOperationsProven: boolean
+  /** The payer shows the operations' main object and effect are not to locate the expense in the non-cooperative State. */
+  mainPurposeProven: boolean
+}
+
+export interface ForeignExpenseDeductibility {
+  privilegedRegime: boolean
+  /** Covered by the first paragraph (privileged regime). */
+  firstParagraph: boolean
+  /** Covered by the third paragraph (non-cooperative State). */
+  thirdParagraph: boolean
+  deductible: boolean
+}
+
+const KINDS: Record<ForeignExpenseKind, () => A238A.NatureDepense> = {
+  interest: () => A238A.NatureDepense.InteretsEtProduitsDeCreances(null),
+  royalties: () => A238A.NatureDepense.Redevances(null),
+  services: () => A238A.NatureDepense.RemunerationsDeServices(null),
+  accountPayment: () => A238A.NatureDepense.VersementSurUnCompte(null),
+  other: () => A238A.NatureDepense.AutreDepense(null),
+}
+
+const expenseOf = (e: ForeignExpense, name: string): A238A.Depense => ({
+  nature: KINDS[e.kind](),
+  montant: positive(e.amountCents, `${name}.amountCents`),
+  etatNonCooperatif: e.nonCooperativeState,
+  nonImposable: e.notTaxable,
+  impotAcquitte: positive(e.taxPaidCents ?? 0, `${name}.taxPaidCents`),
+  impotEnFrance: positive(e.frenchTaxCents ?? 0, `${name}.frenchTaxCents`),
+  empruntAnterieurAu1erMars2010: e.loanBeforeMarch2010 ?? false,
+  preuveOperationsReelles: e.realOperationsProven,
+  preuveObjetPrincipal: e.mainPurposeProven,
+})
+
+/**
+ * Whether an expense paid abroad is deductible under CGI art. 238 A: to a
+ * payee under a privileged tax regime (not taxable, or taxed 40 % or more
+ * below the French tax; more than half below until 2019-12-31), only with
+ * proof of real, normal operations; in a non-cooperative State, only with
+ * that proof and proof that the main purpose is not to locate the expense
+ * there. An expense the article does not cover is deductible here. The list
+ * of non-cooperative States and the proofs are inputs.
+ */
+export function foreignExpenseDeductibility(input: { asOf: string; expense: ForeignExpense }): Dated<ForeignExpenseDeductibility> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A238A.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, versions('CGI, art. 238 A', A238A_IDS), () => {
+    const r = A238A.deductibiliteDepense({ dateAppreciationIn: asOf, depenseIn: expenseOf(input.expense, 'expense') })
+    return { privilegedRegime: r.regimePrivilegie, firstParagraph: r.viseePremierAlinea, thirdParagraph: r.viseeTroisiemeAlinea, deductible: r.deductible }
+  })
+}
+
+export interface ReturnStatementsInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  /** A category of general expenses is above its threshold (generalExpensesStatement().required). */
+  generalExpensesAboveThreshold: boolean
+  /** Expenses of the exercice paid to payees established abroad. Default none. */
+  foreignExpenses?: ForeignExpense[]
+}
+
+export interface ReturnStatements {
+  /** The relevé détaillé des frais généraux (2067). */
+  generalExpensesStatement: boolean
+  /** The second relevé: expenses of art. 238 A, third paragraph, deducted. */
+  nonCooperativeStateStatement: boolean
+  /** Indices, in `foreignExpenses`, of the expenses that go on the second relevé. */
+  statementExpenseIndices: number[]
+  statementTotalCents: number
+}
+
+/**
+ * The two relevés filed with the return of results (CGI art. 54 quater):
+ * the relevé of general expenses when a category exceeds its threshold, and
+ * the relevé of the expenses of art. 238 A, third paragraph (payees in a
+ * non-cooperative State, and payments to accounts there) that were deducted,
+ * due as soon as one was, whatever the amount.
+ */
+export function returnStatements(input: ReturnStatementsInput): Dated<ReturnStatements> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A54Quater.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, versions('CGI, art. 54 quater', A54_QUATER_IDS), () => {
+    const expenses = (input.foreignExpenses ?? []).map((e, i) => expenseOf(e, `foreignExpenses[${i}]`))
+    const r = A54Quater.relevesAFournir({ dateAppreciationIn: asOf, fraisGenerauxAuDelaDuSeuilIn: input.generalExpensesAboveThreshold, depensesIn: expenses })
+    const onStatement = new Set(r.depensesAuSecondReleve)
+    return {
+      generalExpensesStatement: r.releveDesFraisGeneraux,
+      nonCooperativeStateStatement: r.secondReleve,
+      statementExpenseIndices: expenses.flatMap((e, i) => (onStatement.has(e) ? [i] : [])),
+      statementTotalCents: cents(r.montantAuSecondReleve),
+    }
+  })
 }
 
 // Provisions (CGI art. 39, 1, 5° et 2)
