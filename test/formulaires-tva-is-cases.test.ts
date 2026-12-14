@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { FormHeld, ForMillesime } from '../src/api/formulaires.js'
-import { isBalance2572, isInstalment2571, payrollTax2502, vatInstalment3514 } from '../src/index.js'
+import { ca3BoxCodes, isBalance2572, isInstalment2571, payrollTax2502, vatInstalment3514 } from '../src/index.js'
 
 const E = 100
 function held<T>(r: ForMillesime<T>): FormHeld & T {
@@ -89,4 +89,14 @@ describe('3514-SD 2015: line 04', () => {
   it('no suspension without the input', () => {
     expect(held(vatInstalment3514({ millesime: 2015, previousYearVatCents: 0, instalmentCents: 0 })).suspension).toBeUndefined()
   })
+})
+
+describe('3310-CA3-SD: boxes 0061 and 0710', () => {
+  for (const millesime of [2025, 2026]) {
+    it(`millésime ${millesime}: F9 is 0061, 24 is 0710`, () => {
+      const r = held(ca3BoxCodes(millesime))
+      expect(r.codes.F9).toBe(61)
+      expect(r.codes['24']).toBe(710)
+    })
+  }
 })

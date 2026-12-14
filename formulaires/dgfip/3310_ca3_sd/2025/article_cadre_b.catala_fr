@@ -1319,6 +1319,8 @@ champ d'application CodeDeCase:
     -- Ligne21: 59
     -- Ligne22: 8001
     -- Ligne2C: 603
+    # 24, dont TVA déductible sur importations hors produits pétroliers :
+    # case 0710.
     -- Ligne24: 710
     -- Ligne2E: 711
     -- Ligne25: 705
