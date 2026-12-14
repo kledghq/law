@@ -92,6 +92,12 @@ const $P70 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1
 const $P71 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 469, 12, 469, 13, ["Tests", "Code de la sécurité sociale, article L136-3"])
 const $P72 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 472, 23, 477, 4, ["Tests", "Code de la sécurité sociale, article L136-3"])
 const $P73 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 478, 3, 478, 36, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P74 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 484, 12, 484, 17, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P75 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 485, 12, 485, 17, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P76 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 488, 27, 490, 33, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P77 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 491, 27, 493, 33, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P78 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 494, 3, 494, 41, ["Tests", "Code de la sécurité sociale, article L136-3"])
+const $P79 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr", 495, 3, 495, 40, ["Tests", "Code de la sécurité sociale, article L136-3"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -169,6 +175,11 @@ export interface TestParametres {
   readonly r: PartDividendesAssujettie;
 }
 
+export interface TestTauxAbattement {
+  readonly r2025: AssietteContribution;
+  readonly r2024: AssietteContribution;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -220,7 +231,10 @@ export interface TestPremierJanvier2025In {
 export interface TestParametresIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73];
+export interface TestTauxAbattementIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -844,6 +858,47 @@ export function testParametres(testParametresIn: TestParametresIn): TestParametr
   return { r: r };
 }
 
+export function testTauxAbattement(testTauxAbattementIn: TestTauxAbattementIn): TestTauxAbattement {
+  let r2025!: AssietteContribution;
+  let result!: AssietteContribution;
+  let result1!: AssietteContribution;
+  let r2025__1!: R.Option<readonly [AssietteContribution, R.SourcePosition]>;
+  let arg!: readonly [AssietteContribution, R.SourcePosition];
+  let r2024!: AssietteContribution;
+  let result__1!: AssietteContribution;
+  let result1__1!: AssietteContribution;
+  let r2024__1!: R.Option<readonly [AssietteContribution, R.SourcePosition]>;
+  result = assietteContribution({ dateAppreciationIn: R.date(2025, 1, 1), montantIn: BigInt(0), plancherIn: BigInt(0), plafondAbattementIn: BigInt(0) });
+  result1 = { abattementApplicable: result.abattementApplicable, tauxAbattement: result.tauxAbattement, abattement: result.abattement, assiette: result.assiette };
+  r2025__1 = R.present([result1, loc[76]] as const);
+  if (r2025__1.tag === "Absent") {
+    R.error("NoValue", loc[74]);
+  }
+  else if (r2025__1.tag === "Present") {
+    arg = r2025__1.value;
+    r2025 = arg[0];
+  }
+  result__1 = assietteContribution({ dateAppreciationIn: R.date(2024, 12, 31), montantIn: BigInt(0), plancherIn: BigInt(0), plafondAbattementIn: BigInt(0) });
+  result1__1 = { abattementApplicable: result__1.abattementApplicable, tauxAbattement: result__1.tauxAbattement, abattement: result__1.abattement, assiette: result__1.assiette };
+  r2024__1 = R.present([result1__1, loc[77]] as const);
+  if (r2024__1.tag === "Absent") {
+    R.error("NoValue", loc[75]);
+  }
+  else if (r2024__1.tag === "Present") {
+    arg = r2024__1.value;
+    r2024 = arg[0];
+  }
+  if ((!(R.compareRat(r2025.tauxAbattement, R.Decimal.of("13/50")) === 0))) {
+    r2025;
+    R.error("AssertionFailed", loc[78]);
+  }
+  if ((!(R.compareRat(r2024.tauxAbattement, R.Decimal.of("0")) === 0))) {
+    r2024;
+    R.error("AssertionFailed", loc[79]);
+  }
+  return { r2025: r2025, r2024: r2024 };
+}
+
 /** Test scopes: each returns the scope's output. */
 export const __tests: Record<string, () => unknown> = {
   "TestAvant": () => {
@@ -1086,6 +1141,45 @@ export const __tests: Record<string, () => unknown> = {
     }
     testParametresTest = testParametres1;
     return testParametresTest;
+  },
+  "TestTauxAbattement": () => {
+    let testTauxAbattement1!: TestTauxAbattement;
+    let testTauxAbattementTest!: TestTauxAbattement;
+    testTauxAbattement1 = testTauxAbattement({  });
+    if ((!(testTauxAbattement1.r2025.abattementApplicable === true))) {
+      testTauxAbattement1;
+      R.error("AssertionFailed", loc[5], "Automatic test for abattement_applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTauxAbattement1.r2025.tauxAbattement, R.Decimal.of("13/50")) === 0))) {
+      testTauxAbattement1;
+      R.error("AssertionFailed", loc[6], "Automatic test for taux_abattement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTauxAbattement1.r2025.abattement === BigInt(0)))) {
+      testTauxAbattement1;
+      R.error("AssertionFailed", loc[7], "Automatic test for abattement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTauxAbattement1.r2025.assiette === BigInt(0)))) {
+      testTauxAbattement1;
+      R.error("AssertionFailed", loc[8], "Automatic test for assiette: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTauxAbattement1.r2024.abattementApplicable === false))) {
+      testTauxAbattement1;
+      R.error("AssertionFailed", loc[5], "Automatic test for abattement_applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTauxAbattement1.r2024.tauxAbattement, R.Decimal.of("0")) === 0))) {
+      testTauxAbattement1;
+      R.error("AssertionFailed", loc[6], "Automatic test for taux_abattement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTauxAbattement1.r2024.abattement === BigInt(0)))) {
+      testTauxAbattement1;
+      R.error("AssertionFailed", loc[7], "Automatic test for abattement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTauxAbattement1.r2024.assiette === BigInt(0)))) {
+      testTauxAbattement1;
+      R.error("AssertionFailed", loc[8], "Automatic test for assiette: inconsistency between interpreter and runtime detected");
+    }
+    testTauxAbattementTest = testTauxAbattement1;
+    return testTauxAbattementTest;
   },
 }
 

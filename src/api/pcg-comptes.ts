@@ -24,6 +24,7 @@ import * as Pcg11211 from '../generated/Pcg_1121_1.js'
 import * as Pcg2019_9321 from '../generated/Pcg2019_932_1.js'
 import * as Pcg121113 from '../generated/Pcg_1211_13.js'
 import * as Pcg122167 from '../generated/Pcg_1221_67.js'
+import * as Pcg122164 from '../generated/Pcg_1221_64.js'
 import * as Pcg123180 from '../generated/Pcg_1231_80.js'
 import * as Pcg123188 from '../generated/Pcg_1231_88.js'
 import * as Pcg123189 from '../generated/Pcg_1231_89.js'
@@ -1163,6 +1164,56 @@ export function corporateTaxAccounts(): { state: AccountRef; charge: AccountRef;
     taxGroupIncome: ref(income.subdivision),
     sources: [pcg('1214-44', 167), pcg('1221-69', 178), LIST],
   }
+}
+
+export interface IncomeTaxChargeAccounts {
+  /** 695: the tax due on the profits taxable in France and abroad (foreign tax on profits included); subdivisions may single out the reminders and relief of earlier exercices (`priorYearSubdivisions`). */
+  tax: AccountRef
+  priorYearSubdivisions: boolean
+  /** 696: the supplement of IS due because of distributions. */
+  distributionSupplement: AccountRef
+  /** 698, with its charges in 6981 and its income in 6989: the tax group. */
+  taxGroup: AccountRef
+  taxGroupCharges: AccountRef
+  taxGroupIncome: AccountRef
+  /** 699: the income of the carry-back of deficits. */
+  carryBack: AccountRef
+  sources: LawSource[]
+}
+
+/** The accounts of the taxes on profits (PCG art. 1221-69): 695 (France and abroad), 696, 698 (6981, 6989), 699. */
+export function incomeTaxChargeAccounts(): IncomeTaxChargeAccounts {
+  const r = Pcg122169.impotsSurLesBenefices({})
+  return {
+    tax: ref(r.compteImpot),
+    priorYearSubdivisions: r.subdivisionsExercicesAnterieurs,
+    distributionSupplement: ref(r.compteSupplementDistributions),
+    taxGroup: ref(r.compteIntegrationFiscale),
+    taxGroupCharges: ref(r.compteIntegrationFiscaleCharges),
+    taxGroupIncome: ref(r.compteIntegrationFiscaleProduits),
+    carryBack: ref(r.compteReportEnArriere),
+    sources: [pcg('1221-69', 178), LIST],
+  }
+}
+
+/** The accounts of the employees' profit-sharing (PCG art. 1221-69): 691 debited by the credit of 4284 at the closing, then a subdivision of 424 once approved. */
+export function profitSharingAccounts(): { charge: AccountRef; provisionedDebt: AccountRef; specialReserve: AccountRef; sources: LawSource[] } {
+  const r = Pcg122169.participation({})
+  return { charge: ref(r.compteCharge), provisionedDebt: ref(r.compteDetteProvisionnee), specialReserve: ref(r.compteReserveSpeciale), sources: [pcg('1221-69', 178), LIST] }
+}
+
+/**
+ * The account of a pay (PCG art. 1221-64): 641 for every pay of the staff,
+ * managers and directors of a company included; a sole trader may book in
+ * 644 the pay and contributions of the exploitant and his family when no
+ * other pay rewards the work (`useAccount644`), and then states how it is
+ * computed and the profit before it (`disclose`). Reimbursements of staff
+ * costs go to 649, staff made available and invoiced to 7084.
+ */
+export function payAccount(input: { soleTrader: boolean; exploitantWork: boolean; useAccount644?: boolean }): { account: AccountRef; disclose: boolean; reimbursements: AccountRef; staffMadeAvailable: AccountRef; sources: LawSource[] } {
+  const r = Pcg122164.remuneration({ entrepriseIndividuelleIn: input.soleTrader, travailDeLExploitantIn: input.exploitantWork, choixDuCompte644In: input.useAccount644 ?? false })
+  const b = Pcg122164.remboursements({})
+  return { account: ref(r.compte), disclose: r.informationsAIndiquer, reimbursements: ref(b.compteRemboursements), staffMadeAvailable: ref(b.compteMiseADisposition), sources: [pcg('1221-64', 177), LIST] }
 }
 
 export type OtherTax = 'payrollTax' | 'cet' | 'propertyTax' | 'otherLocalTax' | 'companyVehicleTax' | 'registrationDuties'

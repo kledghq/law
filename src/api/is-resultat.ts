@@ -232,6 +232,39 @@ export function vehicleDepreciationCap(input: VehicleDepreciationCapInput): Date
   })
 }
 
+export interface VehicleDepreciationCaps {
+  /** Cap of a car emitting less than `lowEmissionBelowGrams` (30 000 €); null up to 31 December 2016, when the band did not exist. */
+  lowEmissionCapCents: number | null
+  lowEmissionBelowGrams: number | null
+  /** Cap of a car emitting less than `intermediateBelowGrams` (20 300 €: 50 g WLTP, 60 g otherwise); null up to 31 December 2016. */
+  intermediateCapCents: number | null
+  intermediateBelowGrams: number | null
+  /** Cap of the other cars (18 300 €). */
+  generalCapCents: number
+  /** Cap of a car emitting more than `reducedAboveGrams` (9 900 €); null for a car acquired before 2017 without WLTP, which the 4 leaves at the general cap. */
+  reducedCapCents: number | null
+  /** Grams per kilometre above which the reduced cap applies: 200 up to 31 December 2016, then by year of acquisition (155 to 130), 165 or 160 WLTP. */
+  reducedAboveGrams: number | null
+}
+
+/** Depreciation caps of passenger cars by CO2 band (CGI art. 39, 4, a, then 4, 1°) for a car acquired on `acquiredOn`, measured by the WLTP method or not, in an exercice closed on `asOf`, as vehicleDepreciationCap applies them. */
+export function vehicleDepreciationCaps(input: { asOf: string; acquiredOn: string; wltp: boolean }): Dated<VehicleDepreciationCaps> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A39.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, versions('CGI, art. 39, 4, a', A39_IDS), () => {
+    const r = A39.plafondAmortissementVehicule({ dateAppreciationIn: asOf, dateAcquisitionIn: day(input.acquiredOn), emissionsIn: 0n, methodeWltpIn: input.wltp, prixAcquisitionIn: 0n, amortissementExerciceIn: 0n })
+    const bands = !r.ancienPlafond
+    return {
+      lowEmissionCapCents: bands ? cents(r.plafondFaiblesEmissions) : null,
+      lowEmissionBelowGrams: bands ? Number(r.seuilFaiblesEmissions) : null,
+      intermediateCapCents: bands ? cents(r.plafondIntermediaire) : null,
+      intermediateBelowGrams: bands ? Number(r.seuilPlafondIntermediaire) : null,
+      generalCapCents: cents(r.plafondGeneral),
+      reducedCapCents: r.plafondReduitPrevu ? cents(r.plafondReduit) : null,
+      reducedAboveGrams: r.plafondReduitPrevu ? Number(r.seuilPlafondReduit) : null,
+    }
+  })
+}
+
 export interface GoodwillAmortisationInput {
   /** Closing day of the exercice. */
   asOf: string
@@ -789,6 +822,26 @@ export function dividendCostShare(input: DividendCostShareInput): Dated<Dividend
   })
 }
 
+export interface DividendCostShareRates {
+  /** Quote-part of costs and charges (art. 216, I: 5). */
+  ratePercent: number
+  /** Whether the reduced rate exists (from the version of 1 January 2016). */
+  reducedRateProvided: boolean
+  /** Reduced quote-part between companies of a tax group or with an eligible European subsidiary (1; 5 before 2016). */
+  reducedRatePercent: number
+  /** Whether, within a tax group, the reduced rate needs the companies to be members for more than one exercice (version of 31 December 2023). */
+  moreThanOneExerciceRequired: boolean
+}
+
+/** Rates of the quote-part of costs and charges on dividends of the parent-subsidiary regime (CGI art. 216, I) for an exercice closed on `asOf`, as dividendCostShare applies them. */
+export function dividendCostShareRates(input: { asOf: string }): Dated<DividendCostShareRates> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A216.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A216_SOURCES, () => {
+    const r = A216.quotePartFraisEtCharges({ dateAppreciationIn: asOf, produitsDesParticipationsIn: 0n, societesDuMemeGroupeIn: false, membresDepuisPlusDUnExerciceIn: false, filialeEuropeenneEligibleIn: false })
+    return { ratePercent: percentOf(r.tauxNormal), reducedRateProvided: r.tauxReduitPrevu, reducedRatePercent: percentOf(r.tauxReduit), moreThanOneExerciceRequired: r.dureeDansLeGroupeRequise }
+  })
+}
+
 // Sociétés passibles de l'impôt sur les sociétés (CGI art. 206, 1 à 4)
 
 export type CompanyForm = 'SA' | 'SCA' | 'SAS' | 'SARL' | 'cooperative' | 'SNC' | 'civil' | 'SCS' | 'participation' | 'EARL' | 'otherProfitMaking'
@@ -1003,6 +1056,26 @@ export function groupHolding(input: GroupHoldingInput): Dated<GroupHolding> {
   })
 }
 
+export interface GroupRules {
+  /** Share of the capital the parent must hold, directly or indirectly, in a member (art. 223 A, I: 95). */
+  holdingThresholdPercent: number
+  /** Exercices an option or an agreement covers (III: 5). */
+  optionExercices: number
+  /** Length of the exercices of the group in principle (12 months), and the number of exercices of another length allowed per option period (1). */
+  exerciceMonths: number
+  otherLengthExercicesPerOption: number
+}
+
+/** Figures of the tax group (CGI art. 223 A) for an exercice closed on `asOf`, as groupHolding and groupMemberExercice apply them. */
+export function groupRules(input: { asOf: string }): Dated<GroupRules> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A223A.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A223A_SOURCES, () => {
+    const h = A223A.detentionGroupe({ dateAppreciationIn: asOf, titresDuCapitalIn: 1n, titresDetenusIn: 0n, titresDesSalariesIn: 0n })
+    const e = A223A.exercicesDuGroupe({ dateAppreciationIn: asOf, soumiseALImpotSurLesSocietesIn: true, ouvertureIn: asOf, clotureIn: asOf, ouvertureSocieteMereIn: asOf, clotureSocieteMereIn: asOf, exceptionDejaUtiliseeIn: false })
+    return { holdingThresholdPercent: percentOf(h.seuil), optionExercices: Number(h.dureeOptionEnExercices), exerciceMonths: Number(e.dureeEnMois), otherLengthExercicesPerOption: Number(e.exceptionsParOption) }
+  })
+}
+
 export interface GroupIndirectHoldingInput {
   /** Closing day of the exercice. */
   asOf: string
@@ -1112,6 +1185,15 @@ export function groupDividendDeduction(input: GroupDividendDeductionInput): Date
   })
 }
 
+/** Share of the dividends received from a member of the group for more than one exercice that do not open the parent-subsidiary regime, deducted from the group result (CGI art. 223 B: 100 until 2018, 99 since 2019), as groupDividendDeduction applies it. */
+export function groupDividendDeductionRate(input: { asOf: string }): Dated<{ deductedPercent: number }> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A223B.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A223B_SOURCES, () => {
+    const r = A223B.produitsDeParticipationDuGroupe({ dateAppreciationIn: asOf, produitsIn: 0n, regimeDesSocietesMeresIn: false, versanteMembreDepuisPlusDUnExerciceIn: true })
+    return { deductedPercent: percentOf(r.tauxHorsRegimeDesSocietesMeres) }
+  })
+}
+
 // Taxe sur les actifs non professionnels (CGI art. 235 ter C)
 
 export interface NonProfessionalAssetsTaxInput {
@@ -1176,6 +1258,34 @@ export function nonProfessionalAssetsTax(input: NonProfessionalAssetsTaxInput): 
   })
 }
 
+export interface NonProfessionalAssetsTaxRules {
+  /** First closing of an exercice the tax is due for (loi n° 2026-103, art. 7, II: 31 December 2026). */
+  firstClosing: string
+  /** Market value of the non-professional assets from which the company is concerned (I, A, 1°: 5 000 000 €). */
+  assetsFromCents: number
+  /** Share of the rights held by a natural person from which the company is concerned (I, A, 2°: 50). */
+  holdingFromPercent: number
+  /** Share of the operating and financial income the passive income must exceed (I, A, 3°: 50). */
+  passiveIncomeAbovePercent: number
+  /** Rate of the tax (IV: 20). */
+  ratePercent: number
+}
+
+/** Figures of the tax on the non-professional assets of holding companies (CGI art. 235 ter C) for an exercice closed on `asOf`, as nonProfessionalAssetsTax applies them. */
+export function nonProfessionalAssetsTaxRules(input: { asOf: string }): Dated<NonProfessionalAssetsTaxRules> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A235TerC.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A235_TER_C_SOURCES, () => {
+    const r = A235TerC.taxeActifsNonProfessionnels({ dateAppreciationIn: asOf, valeurVenaleDesActifsIn: 0n, partDetenueParUnePersonnePhysiqueIn: share(0, 'naturalPersonShare'), pouvoirDeDecisionEnFaitIn: false, revenusPassifsIn: 0n, produitsExploitationEtFinanciersIn: 0n, assietteIn: 0n })
+    return {
+      firstClosing: iso(Loi2026_7.exercicesConcernes({ dateAppreciationIn: asOf }).premiereCloture),
+      assetsFromCents: cents(r.seuilActifs),
+      holdingFromPercent: percentOf(r.seuilDetention),
+      passiveIncomeAbovePercent: percentOf(r.seuilRevenusPassifs),
+      ratePercent: percentOf(r.taux),
+    }
+  })
+}
+
 // Mécénat (CGI art. 238 bis)
 
 export interface PatronageReductionInput {
@@ -1229,6 +1339,40 @@ export function patronageReduction(input: PatronageReductionInput): Dated<Patron
       reductionBeforeCeilingCents: cents(r.reductionAvantPlafond),
       reductionCents: cents(r.reduction),
       declarationRequired: r.declarationRequise,
+    }
+  })
+}
+
+export interface PatronageReductionRules {
+  /** Rate of the reduction (art. 238 bis, 1: 60). */
+  ratePercent: number
+  /** Rate above `secondRateFromCents` (2: 40 from the version of 31 December 2020; the same as `ratePercent` before). */
+  secondRatePercent: number
+  /** Gifts above which the second rate applies (2: 2 000 000 €), except gifts to bodies helping people in difficulty. */
+  secondRateFromCents: number
+  /** Share of the turnover the gifts are retained within (3: 5 per mille). */
+  turnoverCeilingPerMille: number
+  /** Amount retained when larger than that share (3: 20 000 €; 10 000 € in the version of 31 December 2019; none before, 0). */
+  amountCeilingCents: number
+  /** Whether the declaration of 6 exists (repealed in the version of 1 January 2027). */
+  declarationProvided: boolean
+  /** Gifts above which the declaration of 6 is due (10 000 €). */
+  declarationAboveCents: number
+}
+
+/** Figures of the mécénat reduction (CGI art. 238 bis, 1 to 3 and 6) for an exercice closed on `asOf`, as patronageReduction applies them. */
+export function patronageReductionRules(input: { asOf: string }): Dated<PatronageReductionRules> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A238Bis.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A238_BIS_SOURCES, () => {
+    const r = A238Bis.reductionMecenat({ dateAppreciationIn: asOf, versementsIn: 0n, versementsAideAuxPersonnesIn: 0n, chiffreAffairesIn: 0n })
+    return {
+      ratePercent: percentOf(r.taux),
+      secondRatePercent: percentOf(r.tauxAuDelaDuSeuil),
+      secondRateFromCents: cents(r.seuilSecondTaux),
+      turnoverCeilingPerMille: Math.round(num(r.fractionChiffreAffaires) * 1_000_000) / 1_000,
+      amountCeilingCents: cents(r.plancherDuPlafond),
+      declarationProvided: r.declarationPrevue,
+      declarationAboveCents: cents(r.seuilDeclaration),
     }
   })
 }
@@ -1523,3 +1667,4 @@ export function returnAttachments(input: ReturnAttachmentsInput): Dated<{ docume
     documents: r.documents.map((d) => DOCUMENTS[d.tag]),
   }
 }
+

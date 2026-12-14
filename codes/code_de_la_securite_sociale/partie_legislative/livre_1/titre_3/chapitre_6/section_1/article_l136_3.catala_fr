@@ -477,3 +477,20 @@ champ d'application TestParamètres:
   }
   assertion r.fraction_seuil = 10 %
 ```
+
+```catala
+#[test]
+déclaration champ d'application TestTauxAbattement:
+  résultat r2025 contenu AssietteContribution
+  résultat r2024 contenu AssietteContribution
+
+champ d'application TestTauxAbattement:
+  définition r2025 égal à résultat de AssietteContribution avec {
+    -- date_appréciation: |2025-01-01| -- montant: 0 € -- plancher: 0 €
+    -- plafond_abattement: 0 € }
+  définition r2024 égal à résultat de AssietteContribution avec {
+    -- date_appréciation: |2024-12-31| -- montant: 0 € -- plancher: 0 €
+    -- plafond_abattement: 0 € }
+  assertion r2025.taux_abattement = 26 %
+  assertion r2024.taux_abattement = 0,0
+```

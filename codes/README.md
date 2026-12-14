@@ -157,7 +157,7 @@ Articles in force on 2026-12-14 or later. Written by `python3 -I scripts/law.py 
 - [Code général des impôts, annexe I](code_general_des_impots_annexe_1/README.md): 71 articles
 - [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles, 15 in Catala
 - [Code général des impôts, annexe III](code_general_des_impots_annexe_3/README.md): 1108 articles, 8 in Catala
-- [Code général des impôts, annexe IV](code_general_des_impots_annexe_4/README.md): 479 articles, 10 in Catala
+- [Code général des impôts, annexe IV](code_general_des_impots_annexe_4/README.md): 479 articles, 11 in Catala
 - [Code minier](code_minier/README.md): 167 articles
 - [Code minier (nouveau)](code_minier_nouveau/README.md): 572 articles
 - [Code monétaire et financier](code_monetaire_et_financier/README.md): 5333 articles, 4 in Catala

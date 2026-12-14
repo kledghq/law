@@ -1,0 +1,138 @@
+> Module Cgian4_199_0
+
+> Usage de Travail_l3133_1
+
+## Code général des impôts, annexe IV, article 199-0
+
+_Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section V : Dispositions communes ; 1° : Date de limite de paiement ou de prélèvement_
+
+**Date limite de paiement prorogée.** Le champ Prorogation donne la date
+limite de paiement ou de prélèvement d'un impôt du code général des impôts
+après la règle de l'article : quand elle tombe un samedi, un dimanche ou un
+jour férié (C. trav. L3133-1, module Travail_l3133_1), elle est prorogée au
+premier jour ouvrable suivant.
+
+Lecture retenue : le premier jour ouvrable suivant n'est ni un samedi, ni un
+dimanche, ni un jour férié (une date limite reportée un samedi tomberait
+elle-même sous la règle). La date limite d'origine est une entrée : elle
+vient de l'article qui la fixe. La date d'appréciation est cette date
+limite ; avant le 1er janvier 2004, pas de règle (la date est rendue
+telle quelle).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian41990_2004_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Prorogation:
+  # Date limite de paiement fixée par l'article de l'impôt.
+  entrée date_limite contenu date
+  interne texte contenu Texte
+  interne non_ouvré contenu booléen dépend de jour_examiné contenu date
+  résultat prorogée contenu booléen
+  résultat date_limite_prorogée contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2004-01-01|
+  conséquence égal à Cgian41990_2004_01_01
+```
+
+### Version à compter du 2004-01-01 | LEGIARTI000006301997
+
+Lorsque la date limite de paiement ou de prélèvement des impôts, droits, taxes
+et redevances prévus dans le code général des impôts coïncide avec un samedi,
+un dimanche ou un jour férié, celle-ci est prorogée jusqu'au premier jour
+ouvrable suivant.
+
+```catala
+champ d'application Prorogation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_limite }).texte
+
+  # « coïncide avec un samedi, un dimanche ou un jour férié »
+  définition non_ouvré de jour_examiné égal à
+    (selon (Date.jour_de_la_semaine de jour_examiné) sous forme
+     -- Date.Jour_de_la_semaine.Samedi: vrai
+     -- Date.Jour_de_la_semaine.Dimanche: vrai
+     -- n'importe quel: faux)
+    ou (existe férié parmi
+          (résultat de Travail_l3133_1.JoursFériés avec
+            { -- date_appréciation: jour_examiné }).jours
+        tel que férié = jour_examiné)
+
+  définition prorogée égal à
+    non (texte sous forme AucunTexte) et (non_ouvré de date_limite)
+
+  # « prorogée jusqu'au premier jour ouvrable suivant » : au plus quatre
+  # jours suffisent (un jour férié un vendredi, puis le week-end).
+  définition date_limite_prorogée égal à
+    si non prorogée alors date_limite
+    sinon
+      soit suivants égal à
+        transforme chaque n parmi [1; 2; 3; 4; 5; 6; 7]
+        en date_limite + (n * 1 jour) dans
+      selon (Liste.premier_élément de
+               (liste de j parmi suivants tel que non (non_ouvré de j)))
+      sous forme
+      -- Présent contenu j: j
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2003-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestProrogation:
+  résultat lundi contenu Prorogation
+  résultat samedi contenu Prorogation
+  résultat dimanche contenu Prorogation
+  résultat férié contenu Prorogation
+  résultat avant contenu Prorogation
+
+champ d'application TestProrogation:
+  # Lundi 15 décembre 2025 : pas de report.
+  définition lundi égal à résultat de Prorogation avec
+    { -- date_limite: |2025-12-15| }
+  # Samedi 15 mai 2027 : le lundi 17 est le lundi de Pentecôte, férié ; mardi 18.
+  définition samedi égal à résultat de Prorogation avec
+    { -- date_limite: |2027-05-15| }
+  # Dimanche 15 décembre 2024 : lundi 16 décembre.
+  définition dimanche égal à résultat de Prorogation avec
+    { -- date_limite: |2024-12-15| }
+  # Mardi 11 novembre 2025, férié : mercredi 12.
+  définition férié égal à résultat de Prorogation avec
+    { -- date_limite: |2025-11-11| }
+  définition avant égal à résultat de Prorogation avec
+    { -- date_limite: |2003-12-14| }
+  assertion non lundi.prorogée et lundi.date_limite_prorogée = |2025-12-15|
+  assertion samedi.date_limite_prorogée = |2027-05-18|
+  assertion dimanche.date_limite_prorogée = |2024-12-16|
+  assertion férié.date_limite_prorogée = |2025-11-12|
+  assertion non avant.prorogée et avant.date_limite_prorogée = |2003-12-14|
+```

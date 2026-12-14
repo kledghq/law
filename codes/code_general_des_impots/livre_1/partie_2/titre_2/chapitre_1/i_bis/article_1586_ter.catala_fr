@@ -48,6 +48,11 @@ déclaration champ d'application Assujettissement:
   interne texte contenu Texte
   résultat seuil contenu argent
   résultat soumise contenu booléen
+  # Dernière année d'imposition : l'article est abrogé au 1er janvier 2030
+  # (fin de la rédaction LEGIARTI000053188762 ; article 79 de la loi n°
+  # 2023-1322 du 29 décembre 2023, modifié par l'article 62 de la loi n°
+  # 2025-127 du 14 février 2025).
+  résultat dernière_année contenu entier
   # Le 2 du II fixe lui-même le taux (rédactions antérieures à 2023).
   résultat taux_fixé_par_l_article contenu booléen
   # En pourcentage : 1,5 vaut 1,5 % ; 0,0 quand l'article renvoie à 1586 quater.
@@ -437,6 +442,9 @@ champ d'application Assujettissement:
 
   # I, toutes rédactions : chiffre d'affaires supérieur à 152 500 €.
   définition seuil égal à 152 500 €
+  # Fin de la dernière rédaction (TexteApplicable donne AucunTexte à partir
+  # du 1er janvier 2030) : 2029 est la dernière année soumise.
+  définition dernière_année égal à 2029
   définition soumise égal à
     non (texte sous forme AucunTexte) et chiffre_affaires > seuil
 
@@ -520,4 +528,6 @@ champ d'application TestSeuil:
   définition en_2030 égal à résultat de Assujettissement avec
     { -- date_appréciation: |2030-01-01| -- chiffre_affaires: 200 000 € }
   assertion non en_2030.soumise
+  assertion en_2020.seuil = 152 500 € et en_2020.dernière_année = 2029
+  assertion en_2029.dernière_année = 2029
 ```

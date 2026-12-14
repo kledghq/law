@@ -21,54 +21,62 @@ import * as loi2026_103_7 from "./Loi_2026_103_7.js"
 
 const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 36, 12, 36, 17, ["Code général des impôts, article 235 ter C"])
 const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 57, 12, 57, 29, ["Code général des impôts, article 235 ter C"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 58, 12, 58, 28, ["Code général des impôts, article 235 ter C"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 59, 12, 59, 31, ["Code général des impôts, article 235 ter C"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 60, 12, 60, 37, ["Code général des impôts, article 235 ter C"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 61, 12, 61, 20, ["Code général des impôts, article 235 ter C"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 62, 12, 62, 16, ["Code général des impôts, article 235 ter C"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 63, 12, 63, 16, ["Code général des impôts, article 235 ter C"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 71, 27, 71, 37, ["Texte applicable", "Code général des impôts, article 235 ter C"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 76, 22, 76, 43, ["Texte applicable", "Code général des impôts, article 235 ter C"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 407, 5, 408, 57, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 411, 38, 411, 77, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 415, 5, 416, 35, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 419, 5, 419, 65, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 423, 31, 425, 4, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 426, 39, 426, 48, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 426, 39, 426, 66, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 429, 5, 431, 76, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 429, 10, 429, 15, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 434, 26, 434, 30, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 435, 26, 435, 69, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 443, 12, 443, 17, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 447, 5, 448, 52, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 449, 3, 449, 40, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 455, 12, 455, 13, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 460, 23, 468, 4, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 469, 3, 469, 23, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 470, 3, 470, 31, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 474, 12, 474, 13, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 477, 23, 485, 4, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 486, 3, 486, 35, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 487, 3, 487, 25, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 491, 12, 491, 13, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 495, 23, 503, 4, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 504, 3, 504, 44, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 505, 3, 505, 27, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 509, 12, 509, 13, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 514, 23, 522, 4, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 523, 3, 523, 23, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 524, 3, 524, 37, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 528, 12, 528, 13, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 531, 23, 539, 4, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 540, 3, 540, 38, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 541, 3, 541, 27, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 547, 12, 547, 13, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 552, 23, 560, 4, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 561, 3, 561, 31, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 562, 3, 562, 36, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 563, 3, 563, 27, ["Tests", "Code général des impôts, article 235 ter C"])
-const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 564, 3, 564, 25, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 60, 12, 60, 24, ["Code général des impôts, article 235 ter C"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 61, 12, 61, 27, ["Code général des impôts, article 235 ter C"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 62, 12, 62, 33, ["Code général des impôts, article 235 ter C"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 63, 12, 63, 28, ["Code général des impôts, article 235 ter C"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 64, 12, 64, 31, ["Code général des impôts, article 235 ter C"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 65, 12, 65, 37, ["Code général des impôts, article 235 ter C"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 66, 12, 66, 20, ["Code général des impôts, article 235 ter C"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 67, 12, 67, 16, ["Code général des impôts, article 235 ter C"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 68, 12, 68, 16, ["Code général des impôts, article 235 ter C"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 76, 27, 76, 37, ["Texte applicable", "Code général des impôts, article 235 ter C"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 81, 22, 81, 43, ["Texte applicable", "Code général des impôts, article 235 ter C"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 412, 5, 413, 57, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 416, 34, 416, 45, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 417, 38, 417, 78, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 421, 5, 422, 35, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 423, 37, 423, 41, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 426, 5, 426, 82, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 427, 43, 427, 47, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 431, 31, 433, 4, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 434, 39, 434, 48, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 434, 39, 434, 66, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 437, 5, 439, 76, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 437, 10, 437, 15, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 442, 26, 442, 30, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 443, 26, 443, 69, ["Version à compter du 2026-02-21", "Code général des impôts, article 235 ter C"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 451, 12, 451, 17, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 455, 5, 456, 52, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 457, 3, 457, 40, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 463, 12, 463, 13, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 468, 23, 476, 4, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 477, 3, 477, 23, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 478, 3, 478, 31, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 482, 12, 482, 13, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 485, 23, 493, 4, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 494, 3, 494, 35, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 495, 3, 495, 25, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 499, 12, 499, 13, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 503, 23, 511, 4, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 512, 3, 512, 44, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 513, 3, 513, 27, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 517, 12, 517, 13, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 522, 23, 530, 4, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 531, 3, 531, 23, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 532, 3, 532, 37, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 536, 12, 536, 13, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 539, 23, 547, 4, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 548, 3, 548, 38, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 549, 3, 549, 27, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 555, 12, 555, 13, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 560, 23, 568, 4, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 569, 3, 569, 31, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 570, 3, 570, 69, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 571, 3, 571, 60, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 572, 3, 572, 36, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 573, 3, 573, 27, ["Tests", "Code général des impôts, article 235 ter C"])
+const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.catala_fr", 574, 3, 574, 25, ["Tests", "Code général des impôts, article 235 ter C"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -84,6 +92,9 @@ export interface TexteApplicable {
 
 export interface TaxeActifsNonProfessionnels {
   readonly exerciceConcerne: boolean;
+  readonly seuilActifs: R.Money;
+  readonly seuilDetention: R.Decimal;
+  readonly seuilRevenusPassifs: R.Decimal;
   readonly conditionActifs: boolean;
   readonly conditionDetention: boolean;
   readonly conditionRevenusPassifs: boolean;
@@ -155,7 +166,7 @@ export interface TestSansDetentionIn {
 export interface TestExerciceClosAvantIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -166,12 +177,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2026, 2, 21)) >= 0)) {
-    texte1 = R.present([R.inj("Cgi235terc2026_02_21", R.UNIT, 1), loc[9]] as const);
+    texte1 = R.present([R.inj("Cgi235terc2026_02_21", R.UNIT, 1), loc[12]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[8]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[11]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -205,6 +216,12 @@ export function taxeActifsNonProfessionnels(taxeActifsNonProfessionnelsIn: TaxeA
   let exerciceConcerne__1!: loi2026_103_7.ExercicesConcernes;
   let arg!: any;
   let exerciceConcerne__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let seuilActifs!: R.Money;
+  let seuilActifs__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let seuilDetention!: R.Decimal;
+  let seuilDetention__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let seuilRevenusPassifs!: R.Decimal;
+  let seuilRevenusPassifs__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
   let conditionActifs!: boolean;
   let conditionActifs__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   let conditionDetention!: boolean;
@@ -229,18 +246,18 @@ export function taxeActifsNonProfessionnels(taxeActifsNonProfessionnelsIn: TaxeA
   assiette = taxeActifsNonProfessionnelsIn.assietteIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[10]] as const);
+  texte = R.present([result1.texte, loc[13]] as const);
   result__1 = loi2026_103_7.exercicesConcernes({ dateAppreciationIn: dateAppreciation });
   result1__1 = { premiereCloture: result__1.premiereCloture, exerciceConcerne: result__1.exerciceConcerne };
-  exercices = R.present([result1__1, loc[14]] as const);
+  exercices = R.present([result1__1, loc[20]] as const);
   if (exercices.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[21]);
   }
   else if (exercices.tag === "Present") {
     arg = exercices.value;
     exerciceConcerne__1 = arg[0];
   }
-  exerciceConcerne__2 = R.present([exerciceConcerne__1.exerciceConcerne, loc[16]] as const);
+  exerciceConcerne__2 = R.present([exerciceConcerne__1.exerciceConcerne, loc[22]] as const);
   if (exerciceConcerne__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -248,32 +265,56 @@ export function taxeActifsNonProfessionnels(taxeActifsNonProfessionnelsIn: TaxeA
     arg = exerciceConcerne__2.value;
     exerciceConcerne = arg[0];
   }
-  conditionActifs__1 = R.present([(valeurVenaleDesActifs >= BigInt(500000000)), loc[11]] as const);
-  if (conditionActifs__1.tag === "Absent") {
+  seuilActifs__1 = R.present([BigInt(500000000), loc[14]] as const);
+  if (seuilActifs__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
+  }
+  else if (seuilActifs__1.tag === "Present") {
+    arg = seuilActifs__1.value;
+    seuilActifs = arg[0];
+  }
+  seuilDetention__1 = R.present([R.Decimal.of("1/2"), loc[17]] as const);
+  if (seuilDetention__1.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (seuilDetention__1.tag === "Present") {
+    arg = seuilDetention__1.value;
+    seuilDetention = arg[0];
+  }
+  seuilRevenusPassifs__1 = R.present([R.Decimal.of("1/2"), loc[19]] as const);
+  if (seuilRevenusPassifs__1.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (seuilRevenusPassifs__1.tag === "Present") {
+    arg = seuilRevenusPassifs__1.value;
+    seuilRevenusPassifs = arg[0];
+  }
+  conditionActifs__1 = R.present([(valeurVenaleDesActifs >= seuilActifs), loc[15]] as const);
+  if (conditionActifs__1.tag === "Absent") {
+    R.error("NoValue", loc[5]);
   }
   else if (conditionActifs__1.tag === "Present") {
     arg = conditionActifs__1.value;
     conditionActifs = arg[0];
   }
-  conditionDetention__1 = R.present([((R.compareRat(partDetenueParUnePersonnePhysique, R.Decimal.of("1/2")) >= 0) || pouvoirDeDecisionEnFait), loc[12]] as const);
+  conditionDetention__1 = R.present([((R.compareRat(partDetenueParUnePersonnePhysique, seuilDetention) >= 0) || pouvoirDeDecisionEnFait), loc[16]] as const);
   if (conditionDetention__1.tag === "Absent") {
-    R.error("NoValue", loc[3]);
+    R.error("NoValue", loc[6]);
   }
   else if (conditionDetention__1.tag === "Present") {
     arg = conditionDetention__1.value;
     conditionDetention = arg[0];
   }
-  conditionRevenusPassifs__1 = R.present([(revenusPassifs > R.multMonRat(produitsExploitationEtFinanciers, R.Decimal.of("1/2"))), loc[13]] as const);
+  conditionRevenusPassifs__1 = R.present([(revenusPassifs > R.multMonRat(produitsExploitationEtFinanciers, seuilRevenusPassifs)), loc[18]] as const);
   if (conditionRevenusPassifs__1.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[7]);
   }
   else if (conditionRevenusPassifs__1.tag === "Present") {
     arg = conditionRevenusPassifs__1.value;
     conditionRevenusPassifs = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[24]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -285,17 +326,17 @@ export function taxeActifsNonProfessionnels(taxeActifsNonProfessionnelsIn: TaxeA
   else if (taxeDue1.tag === "Cgi235terc2026_02_21") {
     taxeDue__1 = false;
   }
-  taxeDue__2 = R.present([((!taxeDue__1) && (exerciceConcerne && (conditionActifs && (conditionDetention && conditionRevenusPassifs)))), loc[17]] as const);
+  taxeDue__2 = R.present([((!taxeDue__1) && (exerciceConcerne && (conditionActifs && (conditionDetention && conditionRevenusPassifs)))), loc[23]] as const);
   if (taxeDue__2.tag === "Absent") {
-    R.error("NoValue", loc[5]);
+    R.error("NoValue", loc[8]);
   }
   else if (taxeDue__2.tag === "Present") {
     arg = taxeDue__2.value;
     taxeDue = arg[0];
   }
-  taux__1 = R.present([R.Decimal.of("1/5"), loc[19]] as const);
+  taux__1 = R.present([R.Decimal.of("1/5"), loc[25]] as const);
   if (taux__1.tag === "Absent") {
-    R.error("NoValue", loc[6]);
+    R.error("NoValue", loc[9]);
   }
   else if (taux__1.tag === "Present") {
     arg = taux__1.value;
@@ -306,15 +347,15 @@ export function taxeActifsNonProfessionnels(taxeActifsNonProfessionnelsIn: TaxeA
   } else {
      taxe__1 = BigInt(0);
   }
-  taxe__2 = R.present([taxe__1, loc[20]] as const);
+  taxe__2 = R.present([taxe__1, loc[26]] as const);
   if (taxe__2.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[10]);
   }
   else if (taxe__2.tag === "Present") {
     arg = taxe__2.value;
     taxe = arg[0];
   }
-  return { exerciceConcerne: exerciceConcerne, conditionActifs: conditionActifs, conditionDetention: conditionDetention, conditionRevenusPassifs: conditionRevenusPassifs, taxeDue: taxeDue, taux: taux, taxe: taxe };
+  return { exerciceConcerne: exerciceConcerne, seuilActifs: seuilActifs, seuilDetention: seuilDetention, seuilRevenusPassifs: seuilRevenusPassifs, conditionActifs: conditionActifs, conditionDetention: conditionDetention, conditionRevenusPassifs: conditionRevenusPassifs, taxeDue: taxeDue, taux: taux, taxe: taxe };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -326,9 +367,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2026, 2, 20) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[22]] as const);
+  texte__1 = R.present([result1.texte, loc[28]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[27]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -342,7 +383,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[23]);
+    R.error("AssertionFailed", loc[29]);
   }
   return { texte: texte };
 }
@@ -354,10 +395,10 @@ export function testTaxeDue(testTaxeDueIn: TestTaxeDueIn): TestTaxeDue {
   let r__1!: R.Option<readonly [TaxeActifsNonProfessionnels, R.SourcePosition]>;
   let arg!: readonly [TaxeActifsNonProfessionnels, R.SourcePosition];
   result = taxeActifsNonProfessionnels({ dateAppreciationIn: R.date(2026, 12, 31), valeurVenaleDesActifsIn: BigInt(500000000), partDetenueParUnePersonnePhysiqueIn: R.Decimal.of("1/2"), pouvoirDeDecisionEnFaitIn: false, revenusPassifsIn: BigInt(60000000), produitsExploitationEtFinanciersIn: BigInt(100000000), assietteIn: BigInt(80000000) });
-  result1 = { exerciceConcerne: result.exerciceConcerne, conditionActifs: result.conditionActifs, conditionDetention: result.conditionDetention, conditionRevenusPassifs: result.conditionRevenusPassifs, taxeDue: result.taxeDue, taux: result.taux, taxe: result.taxe };
-  r__1 = R.present([result1, loc[25]] as const);
+  result1 = { exerciceConcerne: result.exerciceConcerne, seuilActifs: result.seuilActifs, seuilDetention: result.seuilDetention, seuilRevenusPassifs: result.seuilRevenusPassifs, conditionActifs: result.conditionActifs, conditionDetention: result.conditionDetention, conditionRevenusPassifs: result.conditionRevenusPassifs, taxeDue: result.taxeDue, taux: result.taux, taxe: result.taxe };
+  r__1 = R.present([result1, loc[31]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[30]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -365,11 +406,11 @@ export function testTaxeDue(testTaxeDueIn: TestTaxeDueIn): TestTaxeDue {
   }
   if ((!r.taxeDue)) {
     r;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[32]);
   }
   if ((!(r.taxe === BigInt(16000000)))) {
     r;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[33]);
   }
   return { r: r };
 }
@@ -381,10 +422,10 @@ export function testActifsSousLeSeuil(testActifsSousLeSeuilIn: TestActifsSousLeS
   let r__1!: R.Option<readonly [TaxeActifsNonProfessionnels, R.SourcePosition]>;
   let arg!: readonly [TaxeActifsNonProfessionnels, R.SourcePosition];
   result = taxeActifsNonProfessionnels({ dateAppreciationIn: R.date(2026, 12, 31), valeurVenaleDesActifsIn: BigInt(499999999), partDetenueParUnePersonnePhysiqueIn: R.Decimal.of("1"), pouvoirDeDecisionEnFaitIn: false, revenusPassifsIn: BigInt(60000000), produitsExploitationEtFinanciersIn: BigInt(100000000), assietteIn: BigInt(80000000) });
-  result1 = { exerciceConcerne: result.exerciceConcerne, conditionActifs: result.conditionActifs, conditionDetention: result.conditionDetention, conditionRevenusPassifs: result.conditionRevenusPassifs, taxeDue: result.taxeDue, taux: result.taux, taxe: result.taxe };
-  r__1 = R.present([result1, loc[29]] as const);
+  result1 = { exerciceConcerne: result.exerciceConcerne, seuilActifs: result.seuilActifs, seuilDetention: result.seuilDetention, seuilRevenusPassifs: result.seuilRevenusPassifs, conditionActifs: result.conditionActifs, conditionDetention: result.conditionDetention, conditionRevenusPassifs: result.conditionRevenusPassifs, taxeDue: result.taxeDue, taux: result.taux, taxe: result.taxe };
+  r__1 = R.present([result1, loc[35]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[34]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -392,11 +433,11 @@ export function testActifsSousLeSeuil(testActifsSousLeSeuilIn: TestActifsSousLeS
   }
   if ((!(!r.conditionActifs))) {
     r;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[36]);
   }
   if ((!(r.taxe === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[37]);
   }
   return { r: r };
 }
@@ -408,10 +449,10 @@ export function testRevenusPassifsMoitie(testRevenusPassifsMoitieIn: TestRevenus
   let r__1!: R.Option<readonly [TaxeActifsNonProfessionnels, R.SourcePosition]>;
   let arg!: readonly [TaxeActifsNonProfessionnels, R.SourcePosition];
   result = taxeActifsNonProfessionnels({ dateAppreciationIn: R.date(2026, 12, 31), valeurVenaleDesActifsIn: BigInt(1000000000), partDetenueParUnePersonnePhysiqueIn: R.Decimal.of("1"), pouvoirDeDecisionEnFaitIn: false, revenusPassifsIn: BigInt(50000000), produitsExploitationEtFinanciersIn: BigInt(100000000), assietteIn: BigInt(80000000) });
-  result1 = { exerciceConcerne: result.exerciceConcerne, conditionActifs: result.conditionActifs, conditionDetention: result.conditionDetention, conditionRevenusPassifs: result.conditionRevenusPassifs, taxeDue: result.taxeDue, taux: result.taux, taxe: result.taxe };
-  r__1 = R.present([result1, loc[33]] as const);
+  result1 = { exerciceConcerne: result.exerciceConcerne, seuilActifs: result.seuilActifs, seuilDetention: result.seuilDetention, seuilRevenusPassifs: result.seuilRevenusPassifs, conditionActifs: result.conditionActifs, conditionDetention: result.conditionDetention, conditionRevenusPassifs: result.conditionRevenusPassifs, taxeDue: result.taxeDue, taux: result.taux, taxe: result.taxe };
+  r__1 = R.present([result1, loc[39]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[32]);
+    R.error("NoValue", loc[38]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -419,11 +460,11 @@ export function testRevenusPassifsMoitie(testRevenusPassifsMoitieIn: TestRevenus
   }
   if ((!(!r.conditionRevenusPassifs))) {
     r;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[40]);
   }
   if ((!(!r.taxeDue))) {
     r;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[41]);
   }
   return { r: r };
 }
@@ -435,10 +476,10 @@ export function testPouvoirDeDecision(testPouvoirDeDecisionIn: TestPouvoirDeDeci
   let r__1!: R.Option<readonly [TaxeActifsNonProfessionnels, R.SourcePosition]>;
   let arg!: readonly [TaxeActifsNonProfessionnels, R.SourcePosition];
   result = taxeActifsNonProfessionnels({ dateAppreciationIn: R.date(2027, 6, 30), valeurVenaleDesActifsIn: BigInt(20000000000), partDetenueParUnePersonnePhysiqueIn: R.Decimal.of("4999/10000"), pouvoirDeDecisionEnFaitIn: true, revenusPassifsIn: BigInt(60000001), produitsExploitationEtFinanciersIn: BigInt(120000000), assietteIn: BigInt(8589934592) });
-  result1 = { exerciceConcerne: result.exerciceConcerne, conditionActifs: result.conditionActifs, conditionDetention: result.conditionDetention, conditionRevenusPassifs: result.conditionRevenusPassifs, taxeDue: result.taxeDue, taux: result.taux, taxe: result.taxe };
-  r__1 = R.present([result1, loc[37]] as const);
+  result1 = { exerciceConcerne: result.exerciceConcerne, seuilActifs: result.seuilActifs, seuilDetention: result.seuilDetention, seuilRevenusPassifs: result.seuilRevenusPassifs, conditionActifs: result.conditionActifs, conditionDetention: result.conditionDetention, conditionRevenusPassifs: result.conditionRevenusPassifs, taxeDue: result.taxeDue, taux: result.taux, taxe: result.taxe };
+  r__1 = R.present([result1, loc[43]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[36]);
+    R.error("NoValue", loc[42]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -446,11 +487,11 @@ export function testPouvoirDeDecision(testPouvoirDeDecisionIn: TestPouvoirDeDeci
   }
   if ((!r.taxeDue)) {
     r;
-    R.error("AssertionFailed", loc[38]);
+    R.error("AssertionFailed", loc[44]);
   }
   if ((!(r.taxe === BigInt(1717986918)))) {
     r;
-    R.error("AssertionFailed", loc[39]);
+    R.error("AssertionFailed", loc[45]);
   }
   return { r: r };
 }
@@ -462,10 +503,10 @@ export function testSansDetention(testSansDetentionIn: TestSansDetentionIn): Tes
   let r__1!: R.Option<readonly [TaxeActifsNonProfessionnels, R.SourcePosition]>;
   let arg!: readonly [TaxeActifsNonProfessionnels, R.SourcePosition];
   result = taxeActifsNonProfessionnels({ dateAppreciationIn: R.date(2026, 12, 31), valeurVenaleDesActifsIn: BigInt(1000000000), partDetenueParUnePersonnePhysiqueIn: R.Decimal.of("4999/10000"), pouvoirDeDecisionEnFaitIn: false, revenusPassifsIn: BigInt(90000000), produitsExploitationEtFinanciersIn: BigInt(100000000), assietteIn: BigInt(80000000) });
-  result1 = { exerciceConcerne: result.exerciceConcerne, conditionActifs: result.conditionActifs, conditionDetention: result.conditionDetention, conditionRevenusPassifs: result.conditionRevenusPassifs, taxeDue: result.taxeDue, taux: result.taux, taxe: result.taxe };
-  r__1 = R.present([result1, loc[41]] as const);
+  result1 = { exerciceConcerne: result.exerciceConcerne, seuilActifs: result.seuilActifs, seuilDetention: result.seuilDetention, seuilRevenusPassifs: result.seuilRevenusPassifs, conditionActifs: result.conditionActifs, conditionDetention: result.conditionDetention, conditionRevenusPassifs: result.conditionRevenusPassifs, taxeDue: result.taxeDue, taux: result.taux, taxe: result.taxe };
+  r__1 = R.present([result1, loc[47]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[40]);
+    R.error("NoValue", loc[46]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -473,11 +514,11 @@ export function testSansDetention(testSansDetentionIn: TestSansDetentionIn): Tes
   }
   if ((!(!r.conditionDetention))) {
     r;
-    R.error("AssertionFailed", loc[42]);
+    R.error("AssertionFailed", loc[48]);
   }
   if ((!(!r.taxeDue))) {
     r;
-    R.error("AssertionFailed", loc[43]);
+    R.error("AssertionFailed", loc[49]);
   }
   return { r: r };
 }
@@ -489,10 +530,10 @@ export function testExerciceClosAvant(testExerciceClosAvantIn: TestExerciceClosA
   let r__1!: R.Option<readonly [TaxeActifsNonProfessionnels, R.SourcePosition]>;
   let arg!: readonly [TaxeActifsNonProfessionnels, R.SourcePosition];
   result = taxeActifsNonProfessionnels({ dateAppreciationIn: R.date(2026, 9, 30), valeurVenaleDesActifsIn: BigInt(500000000), partDetenueParUnePersonnePhysiqueIn: R.Decimal.of("1/2"), pouvoirDeDecisionEnFaitIn: false, revenusPassifsIn: BigInt(60000000), produitsExploitationEtFinanciersIn: BigInt(100000000), assietteIn: BigInt(80000000) });
-  result1 = { exerciceConcerne: result.exerciceConcerne, conditionActifs: result.conditionActifs, conditionDetention: result.conditionDetention, conditionRevenusPassifs: result.conditionRevenusPassifs, taxeDue: result.taxeDue, taux: result.taux, taxe: result.taxe };
-  r__1 = R.present([result1, loc[45]] as const);
+  result1 = { exerciceConcerne: result.exerciceConcerne, seuilActifs: result.seuilActifs, seuilDetention: result.seuilDetention, seuilRevenusPassifs: result.seuilRevenusPassifs, conditionActifs: result.conditionActifs, conditionDetention: result.conditionDetention, conditionRevenusPassifs: result.conditionRevenusPassifs, taxeDue: result.taxeDue, taux: result.taux, taxe: result.taxe };
+  r__1 = R.present([result1, loc[51]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[44]);
+    R.error("NoValue", loc[50]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -500,19 +541,27 @@ export function testExerciceClosAvant(testExerciceClosAvantIn: TestExerciceClosA
   }
   if ((!r.conditionActifs)) {
     r;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[52]);
+  }
+  if ((!((r.seuilActifs === BigInt(500000000)) && (R.compareRat(r.seuilDetention, R.Decimal.of("1/2")) === 0)))) {
+    r;
+    R.error("AssertionFailed", loc[53]);
+  }
+  if ((!((R.compareRat(r.seuilRevenusPassifs, R.Decimal.of("1/2")) === 0) && (R.compareRat(r.taux, R.Decimal.of("1/5")) === 0)))) {
+    r;
+    R.error("AssertionFailed", loc[54]);
   }
   if ((!(!r.exerciceConcerne))) {
     r;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[55]);
   }
   if ((!(!r.taxeDue))) {
     r;
-    R.error("AssertionFailed", loc[48]);
+    R.error("AssertionFailed", loc[56]);
   }
   if ((!(r.taxe === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[49]);
+    R.error("AssertionFailed", loc[57]);
   }
   return { r: r };
 }
@@ -523,9 +572,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[21], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[27], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[21], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[27], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -538,29 +587,41 @@ export const __tests: Record<string, () => unknown> = {
       testTaxeDue1;
       R.error("AssertionFailed", loc[1], "Automatic test for exercice_concerné: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testTaxeDue1.r.seuilActifs === BigInt(500000000)))) {
+      testTaxeDue1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_actifs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTaxeDue1.r.seuilDetention, R.Decimal.of("1/2")) === 0))) {
+      testTaxeDue1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_détention: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTaxeDue1.r.seuilRevenusPassifs, R.Decimal.of("1/2")) === 0))) {
+      testTaxeDue1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_revenus_passifs: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testTaxeDue1.r.conditionActifs === true))) {
       testTaxeDue1;
-      R.error("AssertionFailed", loc[2], "Automatic test for condition_actifs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for condition_actifs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTaxeDue1.r.conditionDetention === true))) {
       testTaxeDue1;
-      R.error("AssertionFailed", loc[3], "Automatic test for condition_détention: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for condition_détention: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTaxeDue1.r.conditionRevenusPassifs === true))) {
       testTaxeDue1;
-      R.error("AssertionFailed", loc[4], "Automatic test for condition_revenus_passifs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for condition_revenus_passifs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTaxeDue1.r.taxeDue === true))) {
       testTaxeDue1;
-      R.error("AssertionFailed", loc[5], "Automatic test for taxe_due: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for taxe_due: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTaxeDue1.r.taux, R.Decimal.of("1/5")) === 0))) {
       testTaxeDue1;
-      R.error("AssertionFailed", loc[6], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for taux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTaxeDue1.r.taxe === BigInt(16000000)))) {
       testTaxeDue1;
-      R.error("AssertionFailed", loc[7], "Automatic test for taxe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for taxe: inconsistency between interpreter and runtime detected");
     }
     testTaxeDueTest = testTaxeDue1;
     return testTaxeDueTest;
@@ -573,29 +634,41 @@ export const __tests: Record<string, () => unknown> = {
       testActifsSousLeSeuil1;
       R.error("AssertionFailed", loc[1], "Automatic test for exercice_concerné: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testActifsSousLeSeuil1.r.seuilActifs === BigInt(500000000)))) {
+      testActifsSousLeSeuil1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_actifs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testActifsSousLeSeuil1.r.seuilDetention, R.Decimal.of("1/2")) === 0))) {
+      testActifsSousLeSeuil1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_détention: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testActifsSousLeSeuil1.r.seuilRevenusPassifs, R.Decimal.of("1/2")) === 0))) {
+      testActifsSousLeSeuil1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_revenus_passifs: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testActifsSousLeSeuil1.r.conditionActifs === false))) {
       testActifsSousLeSeuil1;
-      R.error("AssertionFailed", loc[2], "Automatic test for condition_actifs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for condition_actifs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testActifsSousLeSeuil1.r.conditionDetention === true))) {
       testActifsSousLeSeuil1;
-      R.error("AssertionFailed", loc[3], "Automatic test for condition_détention: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for condition_détention: inconsistency between interpreter and runtime detected");
     }
     if ((!(testActifsSousLeSeuil1.r.conditionRevenusPassifs === true))) {
       testActifsSousLeSeuil1;
-      R.error("AssertionFailed", loc[4], "Automatic test for condition_revenus_passifs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for condition_revenus_passifs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testActifsSousLeSeuil1.r.taxeDue === false))) {
       testActifsSousLeSeuil1;
-      R.error("AssertionFailed", loc[5], "Automatic test for taxe_due: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for taxe_due: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testActifsSousLeSeuil1.r.taux, R.Decimal.of("1/5")) === 0))) {
       testActifsSousLeSeuil1;
-      R.error("AssertionFailed", loc[6], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for taux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testActifsSousLeSeuil1.r.taxe === BigInt(0)))) {
       testActifsSousLeSeuil1;
-      R.error("AssertionFailed", loc[7], "Automatic test for taxe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for taxe: inconsistency between interpreter and runtime detected");
     }
     testActifsSousLeSeuilTest = testActifsSousLeSeuil1;
     return testActifsSousLeSeuilTest;
@@ -608,29 +681,41 @@ export const __tests: Record<string, () => unknown> = {
       testRevenusPassifsMoitie1;
       R.error("AssertionFailed", loc[1], "Automatic test for exercice_concerné: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testRevenusPassifsMoitie1.r.seuilActifs === BigInt(500000000)))) {
+      testRevenusPassifsMoitie1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_actifs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testRevenusPassifsMoitie1.r.seuilDetention, R.Decimal.of("1/2")) === 0))) {
+      testRevenusPassifsMoitie1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_détention: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testRevenusPassifsMoitie1.r.seuilRevenusPassifs, R.Decimal.of("1/2")) === 0))) {
+      testRevenusPassifsMoitie1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_revenus_passifs: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testRevenusPassifsMoitie1.r.conditionActifs === true))) {
       testRevenusPassifsMoitie1;
-      R.error("AssertionFailed", loc[2], "Automatic test for condition_actifs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for condition_actifs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRevenusPassifsMoitie1.r.conditionDetention === true))) {
       testRevenusPassifsMoitie1;
-      R.error("AssertionFailed", loc[3], "Automatic test for condition_détention: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for condition_détention: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRevenusPassifsMoitie1.r.conditionRevenusPassifs === false))) {
       testRevenusPassifsMoitie1;
-      R.error("AssertionFailed", loc[4], "Automatic test for condition_revenus_passifs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for condition_revenus_passifs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRevenusPassifsMoitie1.r.taxeDue === false))) {
       testRevenusPassifsMoitie1;
-      R.error("AssertionFailed", loc[5], "Automatic test for taxe_due: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for taxe_due: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testRevenusPassifsMoitie1.r.taux, R.Decimal.of("1/5")) === 0))) {
       testRevenusPassifsMoitie1;
-      R.error("AssertionFailed", loc[6], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for taux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRevenusPassifsMoitie1.r.taxe === BigInt(0)))) {
       testRevenusPassifsMoitie1;
-      R.error("AssertionFailed", loc[7], "Automatic test for taxe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for taxe: inconsistency between interpreter and runtime detected");
     }
     testRevenusPassifsMoitieTest = testRevenusPassifsMoitie1;
     return testRevenusPassifsMoitieTest;
@@ -643,29 +728,41 @@ export const __tests: Record<string, () => unknown> = {
       testPouvoirDeDecision1;
       R.error("AssertionFailed", loc[1], "Automatic test for exercice_concerné: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testPouvoirDeDecision1.r.seuilActifs === BigInt(500000000)))) {
+      testPouvoirDeDecision1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_actifs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPouvoirDeDecision1.r.seuilDetention, R.Decimal.of("1/2")) === 0))) {
+      testPouvoirDeDecision1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_détention: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPouvoirDeDecision1.r.seuilRevenusPassifs, R.Decimal.of("1/2")) === 0))) {
+      testPouvoirDeDecision1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_revenus_passifs: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testPouvoirDeDecision1.r.conditionActifs === true))) {
       testPouvoirDeDecision1;
-      R.error("AssertionFailed", loc[2], "Automatic test for condition_actifs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for condition_actifs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPouvoirDeDecision1.r.conditionDetention === true))) {
       testPouvoirDeDecision1;
-      R.error("AssertionFailed", loc[3], "Automatic test for condition_détention: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for condition_détention: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPouvoirDeDecision1.r.conditionRevenusPassifs === true))) {
       testPouvoirDeDecision1;
-      R.error("AssertionFailed", loc[4], "Automatic test for condition_revenus_passifs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for condition_revenus_passifs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPouvoirDeDecision1.r.taxeDue === true))) {
       testPouvoirDeDecision1;
-      R.error("AssertionFailed", loc[5], "Automatic test for taxe_due: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for taxe_due: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPouvoirDeDecision1.r.taux, R.Decimal.of("1/5")) === 0))) {
       testPouvoirDeDecision1;
-      R.error("AssertionFailed", loc[6], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for taux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPouvoirDeDecision1.r.taxe === BigInt(1717986918)))) {
       testPouvoirDeDecision1;
-      R.error("AssertionFailed", loc[7], "Automatic test for taxe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for taxe: inconsistency between interpreter and runtime detected");
     }
     testPouvoirDeDecisionTest = testPouvoirDeDecision1;
     return testPouvoirDeDecisionTest;
@@ -678,29 +775,41 @@ export const __tests: Record<string, () => unknown> = {
       testSansDetention1;
       R.error("AssertionFailed", loc[1], "Automatic test for exercice_concerné: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testSansDetention1.r.seuilActifs === BigInt(500000000)))) {
+      testSansDetention1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_actifs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testSansDetention1.r.seuilDetention, R.Decimal.of("1/2")) === 0))) {
+      testSansDetention1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_détention: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testSansDetention1.r.seuilRevenusPassifs, R.Decimal.of("1/2")) === 0))) {
+      testSansDetention1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_revenus_passifs: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testSansDetention1.r.conditionActifs === true))) {
       testSansDetention1;
-      R.error("AssertionFailed", loc[2], "Automatic test for condition_actifs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for condition_actifs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testSansDetention1.r.conditionDetention === false))) {
       testSansDetention1;
-      R.error("AssertionFailed", loc[3], "Automatic test for condition_détention: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for condition_détention: inconsistency between interpreter and runtime detected");
     }
     if ((!(testSansDetention1.r.conditionRevenusPassifs === true))) {
       testSansDetention1;
-      R.error("AssertionFailed", loc[4], "Automatic test for condition_revenus_passifs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for condition_revenus_passifs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testSansDetention1.r.taxeDue === false))) {
       testSansDetention1;
-      R.error("AssertionFailed", loc[5], "Automatic test for taxe_due: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for taxe_due: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testSansDetention1.r.taux, R.Decimal.of("1/5")) === 0))) {
       testSansDetention1;
-      R.error("AssertionFailed", loc[6], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for taux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testSansDetention1.r.taxe === BigInt(0)))) {
       testSansDetention1;
-      R.error("AssertionFailed", loc[7], "Automatic test for taxe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for taxe: inconsistency between interpreter and runtime detected");
     }
     testSansDetentionTest = testSansDetention1;
     return testSansDetentionTest;
@@ -713,29 +822,41 @@ export const __tests: Record<string, () => unknown> = {
       testExerciceClosAvant1;
       R.error("AssertionFailed", loc[1], "Automatic test for exercice_concerné: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testExerciceClosAvant1.r.seuilActifs === BigInt(500000000)))) {
+      testExerciceClosAvant1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_actifs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testExerciceClosAvant1.r.seuilDetention, R.Decimal.of("1/2")) === 0))) {
+      testExerciceClosAvant1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_détention: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testExerciceClosAvant1.r.seuilRevenusPassifs, R.Decimal.of("1/2")) === 0))) {
+      testExerciceClosAvant1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_revenus_passifs: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testExerciceClosAvant1.r.conditionActifs === true))) {
       testExerciceClosAvant1;
-      R.error("AssertionFailed", loc[2], "Automatic test for condition_actifs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for condition_actifs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testExerciceClosAvant1.r.conditionDetention === true))) {
       testExerciceClosAvant1;
-      R.error("AssertionFailed", loc[3], "Automatic test for condition_détention: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for condition_détention: inconsistency between interpreter and runtime detected");
     }
     if ((!(testExerciceClosAvant1.r.conditionRevenusPassifs === true))) {
       testExerciceClosAvant1;
-      R.error("AssertionFailed", loc[4], "Automatic test for condition_revenus_passifs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for condition_revenus_passifs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testExerciceClosAvant1.r.taxeDue === false))) {
       testExerciceClosAvant1;
-      R.error("AssertionFailed", loc[5], "Automatic test for taxe_due: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for taxe_due: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testExerciceClosAvant1.r.taux, R.Decimal.of("1/5")) === 0))) {
       testExerciceClosAvant1;
-      R.error("AssertionFailed", loc[6], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for taux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testExerciceClosAvant1.r.taxe === BigInt(0)))) {
       testExerciceClosAvant1;
-      R.error("AssertionFailed", loc[7], "Automatic test for taxe: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for taxe: inconsistency between interpreter and runtime detected");
     }
     testExerciceClosAvantTest = testExerciceClosAvant1;
     return testExerciceClosAvantTest;
