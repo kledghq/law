@@ -1,6 +1,6 @@
 # Code de la sécurité sociale
 
-7476 articles, 42 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+7476 articles, 43 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -8,4 +8,4 @@
 - [Partie réglementaire - Arrêtés](partie_reglementaire_arretes/README.md): 76 articles
 - [Annexes](annexes/README.md): 164 articles
 - [Partie réglementaire - Décrets simples](partie_reglementaire_decrets_simples/README.md): 1655 articles, 24 in Catala
-- [Partie législative](partie_legislative/README.md): 2253 articles, 16 in Catala
+- [Partie législative](partie_legislative/README.md): 2253 articles, 17 in Catala
