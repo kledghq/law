@@ -17,66 +17,292 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as cgi1657 from "./Cgi_1657.js"
+import * as cgi219 from "./Cgi_219.js"
+import * as cgi234Quindecies from "./Cgi_234_quindecies.js"
 
-const $P0 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 39, 12, 39, 21, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P1 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 40, 12, 40, 16, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P2 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 41, 12, 41, 16, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P3 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 42, 12, 42, 24, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P4 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 49, 12, 49, 21, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P5 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 50, 12, 50, 16, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P6 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 51, 12, 51, 16, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P7 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 52, 12, 52, 24, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P8 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 60, 5, 61, 82, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P9 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 65, 31, 65, 49, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P10 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 65, 31, 65, 67, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P11 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 68, 5, 79, 26, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P12 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 68, 8, 68, 26, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P13 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 69, 15, 69, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P14 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 73, 22, 73, 78, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P15 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 73, 24, 73, 42, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P16 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 74, 17, 74, 35, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P17 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 75, 19, 75, 37, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P18 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 78, 19, 78, 75, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P19 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 78, 21, 78, 39, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P20 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 84, 5, 84, 68, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P21 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 86, 5, 86, 58, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P22 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 91, 31, 91, 68, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P23 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 93, 26, 93, 30, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P24 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 97, 5, 98, 69, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P25 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 100, 5, 100, 72, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P26 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 669, 12, 669, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P27 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 673, 23, 678, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P28 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 679, 3, 679, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P29 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 680, 3, 680, 25, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P30 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 681, 3, 681, 33, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P31 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 685, 12, 685, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P32 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 689, 23, 694, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P33 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 695, 3, 695, 24, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P34 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 696, 3, 696, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P35 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 697, 3, 697, 34, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P36 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 698, 3, 698, 41, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P37 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 702, 12, 702, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P38 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 706, 23, 711, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P39 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 712, 3, 712, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P40 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 713, 3, 713, 34, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P41 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 714, 3, 714, 42, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P42 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 718, 12, 718, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P43 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 722, 23, 727, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P44 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 728, 3, 728, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P45 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 729, 3, 729, 42, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P46 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 733, 12, 733, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P47 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 737, 23, 742, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P48 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 743, 3, 743, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P49 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 744, 3, 744, 42, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P50 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 748, 12, 748, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P51 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 751, 23, 755, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P52 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 756, 3, 756, 24, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P53 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 757, 3, 757, 35, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P54 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 758, 3, 758, 42, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P55 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 762, 12, 762, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P56 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 765, 23, 769, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P57 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 770, 3, 770, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P58 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 771, 3, 771, 33, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P0 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 43, 12, 43, 21, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P1 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 44, 12, 44, 16, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P2 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 45, 12, 45, 16, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P3 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 46, 12, 46, 24, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P4 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 53, 12, 53, 21, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P5 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 54, 12, 54, 16, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P6 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 55, 12, 55, 16, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P7 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 56, 12, 56, 24, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P8 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 64, 5, 65, 82, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P9 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 69, 31, 69, 49, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P10 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 69, 31, 69, 67, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P11 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 72, 5, 83, 26, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P12 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 72, 8, 72, 26, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P13 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 73, 15, 73, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P14 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 77, 22, 77, 78, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P15 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 77, 24, 77, 42, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P16 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 78, 17, 78, 35, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P17 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 79, 19, 79, 37, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P18 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 82, 19, 82, 75, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P19 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 82, 21, 82, 39, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P20 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 88, 5, 88, 68, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P21 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 90, 5, 90, 58, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P22 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 95, 31, 95, 68, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P23 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 97, 26, 97, 30, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P24 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 101, 5, 102, 69, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P25 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 104, 5, 104, 72, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P26 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 241, 11, 241, 21, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P27 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 244, 12, 244, 35, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P28 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 245, 12, 245, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P29 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 246, 12, 246, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P30 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 247, 12, 247, 35, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P31 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 248, 12, 248, 46, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P32 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 249, 12, 249, 31, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P33 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 250, 12, 250, 36, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P34 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 251, 12, 251, 45, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P35 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 252, 12, 252, 38, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P36 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 253, 12, 253, 45, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P37 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 254, 12, 254, 19, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P38 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 255, 12, 255, 35, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P39 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 256, 12, 256, 39, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P40 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 257, 12, 257, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P41 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 258, 12, 258, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P42 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 259, 12, 259, 44, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P43 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 260, 12, 260, 29, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P44 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 261, 12, 261, 32, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P45 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 262, 12, 262, 41, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P46 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 263, 12, 263, 52, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P47 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 264, 12, 264, 59, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P48 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 265, 12, 265, 60, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P49 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 266, 12, 266, 53, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P50 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 267, 12, 267, 40, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P51 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 268, 12, 268, 52, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P52 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 269, 12, 269, 44, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P53 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 270, 12, 270, 39, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P54 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 271, 12, 271, 56, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P55 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 272, 12, 272, 51, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P56 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 273, 12, 273, 39, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P57 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 274, 12, 274, 36, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P58 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 275, 12, 275, 45, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P59 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 276, 12, 276, 36, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P60 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 277, 12, 277, 20, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P61 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 278, 12, 278, 34, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P62 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 279, 12, 279, 20, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P63 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 280, 12, 280, 28, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P64 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 281, 12, 281, 20, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P65 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 282, 12, 282, 20, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P66 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 283, 12, 283, 28, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P67 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 284, 12, 284, 24, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P68 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 285, 12, 285, 24, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P69 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 286, 12, 286, 54, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P70 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 287, 12, 287, 49, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P71 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 288, 12, 288, 46, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P72 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 289, 12, 289, 46, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P73 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 290, 12, 290, 47, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P74 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 297, 45, 297, 63, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P75 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 298, 43, 298, 59, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P76 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 300, 5, 300, 40, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P77 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 301, 45, 301, 70, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P78 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 303, 5, 303, 34, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P79 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 304, 41, 304, 54, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P80 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 305, 46, 305, 65, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P81 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 307, 5, 307, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P82 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 308, 48, 308, 69, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P83 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 314, 5, 315, 54, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P84 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 317, 5, 317, 72, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P85 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 319, 5, 327, 24, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P86 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 319, 8, 319, 17, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P87 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 319, 8, 319, 44, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P88 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 322, 30, 322, 38, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P89 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 329, 5, 329, 13, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P90 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 329, 5, 329, 39, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P91 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 331, 5, 331, 80, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P92 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 333, 5, 333, 40, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P93 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 336, 43, 336, 70, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P94 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 337, 43, 337, 70, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P95 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 339, 5, 339, 43, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P96 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 340, 39, 340, 62, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P97 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 341, 42, 341, 68, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P98 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 347, 5, 349, 21, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P99 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 348, 45, 348, 70, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P100 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 350, 51, 350, 83, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P101 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 351, 62, 351, 100, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P102 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 352, 69, 352, 112, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P103 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 353, 70, 353, 113, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P104 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 354, 63, 354, 109, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P105 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 355, 50, 355, 88, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P106 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 356, 62, 356, 102, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P107 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 357, 54, 357, 86, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P108 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 358, 49, 358, 89, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P109 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 359, 66, 359, 110, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P110 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 360, 61, 360, 112, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P111 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 361, 49, 361, 87, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P112 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 362, 46, 362, 82, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P113 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 364, 5, 376, 31, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P114 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 377, 46, 377, 65, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P115 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 381, 5, 386, 66, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P116 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 387, 30, 387, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P117 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 387, 30, 387, 38, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P118 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 389, 5, 391, 65, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P119 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 392, 30, 392, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P120 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 392, 30, 392, 38, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P121 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 393, 38, 393, 41, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P122 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 393, 38, 393, 54, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P123 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 396, 5, 400, 55, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P124 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 401, 30, 401, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P125 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 401, 30, 401, 38, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P126 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 402, 30, 402, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P127 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 402, 30, 402, 38, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P128 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 403, 38, 403, 41, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P129 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 403, 38, 403, 54, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P130 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 406, 34, 406, 73, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P131 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 408, 5, 408, 55, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P132 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 413, 5, 413, 41, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P133 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 415, 5, 417, 74, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P134 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 421, 5, 421, 30, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P135 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 423, 5, 423, 34, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P136 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 426, 5, 426, 35, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P137 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 432, 12, 432, 16, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P138 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 433, 12, 433, 18, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P139 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 434, 12, 434, 23, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P140 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 435, 12, 435, 17, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P141 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 442, 26, 473, 48, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P142 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 474, 3, 474, 52, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P143 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 475, 3, 475, 62, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P144 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 476, 3, 476, 71, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P145 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 477, 3, 477, 57, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P146 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 478, 3, 478, 54, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P147 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 479, 3, 479, 59, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P148 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 480, 3, 480, 63, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P149 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 481, 3, 481, 75, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P150 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 482, 3, 482, 52, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P151 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 483, 3, 483, 82, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P152 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 483, 13, 483, 82, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P153 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 486, 28, 517, 48, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P154 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 518, 3, 518, 49, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P155 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 519, 3, 519, 68, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P156 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 520, 3, 520, 43, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P157 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 521, 3, 521, 70, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P158 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 522, 3, 522, 60, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P159 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 523, 3, 523, 50, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P160 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 524, 3, 524, 68, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P161 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 525, 33, 556, 48, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P162 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 557, 3, 557, 88, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P163 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 558, 3, 558, 64, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P164 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 561, 27, 592, 48, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P165 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 593, 3, 593, 48, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P166 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 594, 3, 594, 63, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P167 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1163, 12, 1163, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P168 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1167, 23, 1172, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P169 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1173, 3, 1173, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P170 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1174, 3, 1174, 25, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P171 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1175, 3, 1175, 33, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P172 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1179, 12, 1179, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P173 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1183, 23, 1188, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P174 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1189, 3, 1189, 24, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P175 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1190, 3, 1190, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P176 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1191, 3, 1191, 34, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P177 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1192, 3, 1192, 41, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P178 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1196, 12, 1196, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P179 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1200, 23, 1205, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P180 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1206, 3, 1206, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P181 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1207, 3, 1207, 34, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P182 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1208, 3, 1208, 42, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P183 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1212, 12, 1212, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P184 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1216, 23, 1221, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P185 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1222, 3, 1222, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P186 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1223, 3, 1223, 42, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P187 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1227, 12, 1227, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P188 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1231, 23, 1236, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P189 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1237, 3, 1237, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P190 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1238, 3, 1238, 42, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P191 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1242, 12, 1242, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P192 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1245, 23, 1249, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P193 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1250, 3, 1250, 24, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P194 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1251, 3, 1251, 35, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P195 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1252, 3, 1252, 42, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P196 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1256, 12, 1256, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P197 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1259, 23, 1263, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P198 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1264, 3, 1264, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P199 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1265, 3, 1265, 33, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+
+export type RegimeDImposition =
+  | R.Enum<"RegimeSimplifieDImposition", R.Unit>
+  | R.Enum<"RegimeReelNormal", R.Unit>;
+export const RegimeDImposition = {
+  RegimeSimplifieDImposition: (v: R.Unit): RegimeDImposition => R.inj("RegimeSimplifieDImposition", v, 0),
+  RegimeReelNormal: (v: R.Unit): RegimeDImposition => R.inj("RegimeReelNormal", v, 1),
+} as const
+
+export type Dispositif =
+  | R.Enum<"EntrepriseNouvelle", R.Unit>
+  | R.Enum<"JeuneEntrepriseInnovante", R.Unit>
+  | R.Enum<"FranceRuralitesRevitalisation", R.Unit>
+  | R.Enum<"ZoneFrancheNouvelleGeneration", R.Unit>
+  | R.Enum<"ZoneDeRestructurationDeLaDefense", R.Unit>
+  | R.Enum<"BassinsUrbainsADynamiser", R.Unit>
+  | R.Enum<"ZoneDeRevitalisationRurale", R.Unit>
+  | R.Enum<"ZoneFrancheUrbaine", R.Unit>
+  | R.Enum<"BassinsDEmploiARedynamiser", R.Unit>
+  | R.Enum<"ZoneDeDeveloppementPrioritaire", R.Unit>
+  | R.Enum<"SocieteDInvestissementImmobilierCotee", R.Unit>
+  | R.Enum<"BeneficeOuDeficitExonere", R.Unit>
+  | R.Enum<"PlusValuesExonereesA15", R.Unit>;
+export const Dispositif = {
+  EntrepriseNouvelle: (v: R.Unit): Dispositif => R.inj("EntrepriseNouvelle", v, 0),
+  JeuneEntrepriseInnovante: (v: R.Unit): Dispositif => R.inj("JeuneEntrepriseInnovante", v, 1),
+  FranceRuralitesRevitalisation: (v: R.Unit): Dispositif => R.inj("FranceRuralitesRevitalisation", v, 2),
+  ZoneFrancheNouvelleGeneration: (v: R.Unit): Dispositif => R.inj("ZoneFrancheNouvelleGeneration", v, 3),
+  ZoneDeRestructurationDeLaDefense: (v: R.Unit): Dispositif => R.inj("ZoneDeRestructurationDeLaDefense", v, 4),
+  BassinsUrbainsADynamiser: (v: R.Unit): Dispositif => R.inj("BassinsUrbainsADynamiser", v, 5),
+  ZoneDeRevitalisationRurale: (v: R.Unit): Dispositif => R.inj("ZoneDeRevitalisationRurale", v, 6),
+  ZoneFrancheUrbaine: (v: R.Unit): Dispositif => R.inj("ZoneFrancheUrbaine", v, 7),
+  BassinsDEmploiARedynamiser: (v: R.Unit): Dispositif => R.inj("BassinsDEmploiARedynamiser", v, 8),
+  ZoneDeDeveloppementPrioritaire: (v: R.Unit): Dispositif => R.inj("ZoneDeDeveloppementPrioritaire", v, 9),
+  SocieteDInvestissementImmobilierCotee: (v: R.Unit): Dispositif => R.inj("SocieteDInvestissementImmobilierCotee", v, 10),
+  BeneficeOuDeficitExonere: (v: R.Unit): Dispositif => R.inj("BeneficeOuDeficitExonere", v, 11),
+  PlusValuesExonereesA15: (v: R.Unit): Dispositif => R.inj("PlusValuesExonereesA15", v, 12),
+} as const
+
+export type MentionARecopier =
+  | R.Enum<"DesignationDeLaSociete", R.Unit>
+  | R.Enum<"AdresseDuSiegeSocial", R.Unit>
+  | R.Enum<"Siret", R.Unit>
+  | R.Enum<"Mel", R.Unit>
+  | R.Enum<"AdresseDuPrincipalEtablissement", R.Unit>
+  | R.Enum<"AncienneAdresse", R.Unit>
+  | R.Enum<"SocieteMere", R.Unit>
+  | R.Enum<"SiretDeLaSocieteMere", R.Unit>
+  | R.Enum<"ActivitesExercees", R.Unit>
+  | R.Enum<"LogicielUtilise", R.Unit>
+  | R.Enum<"ProfessionnelDeLExpertiseComptable", R.Unit>
+  | R.Enum<"TelephoneDuProfessionnel", R.Unit>
+  | R.Enum<"Conseil", R.Unit>
+  | R.Enum<"TelephoneDuConseil", R.Unit>
+  | R.Enum<"IdentiteDuDeclarant", R.Unit>
+  | R.Enum<"QualiteEtNomDuSignataire", R.Unit>
+  | R.Enum<"Signature", R.Unit>
+  | R.Enum<"LieuDeLExamen", R.Unit>
+  | R.Enum<"Prestataire", R.Unit>
+  | R.Enum<"TimbreADateDuService", R.Unit>;
+export const MentionARecopier = {
+  DesignationDeLaSociete: (v: R.Unit): MentionARecopier => R.inj("DesignationDeLaSociete", v, 0),
+  AdresseDuSiegeSocial: (v: R.Unit): MentionARecopier => R.inj("AdresseDuSiegeSocial", v, 1),
+  Siret: (v: R.Unit): MentionARecopier => R.inj("Siret", v, 2),
+  Mel: (v: R.Unit): MentionARecopier => R.inj("Mel", v, 3),
+  AdresseDuPrincipalEtablissement: (v: R.Unit): MentionARecopier => R.inj("AdresseDuPrincipalEtablissement", v, 4),
+  AncienneAdresse: (v: R.Unit): MentionARecopier => R.inj("AncienneAdresse", v, 5),
+  SocieteMere: (v: R.Unit): MentionARecopier => R.inj("SocieteMere", v, 6),
+  SiretDeLaSocieteMere: (v: R.Unit): MentionARecopier => R.inj("SiretDeLaSocieteMere", v, 7),
+  ActivitesExercees: (v: R.Unit): MentionARecopier => R.inj("ActivitesExercees", v, 8),
+  LogicielUtilise: (v: R.Unit): MentionARecopier => R.inj("LogicielUtilise", v, 9),
+  ProfessionnelDeLExpertiseComptable: (v: R.Unit): MentionARecopier => R.inj("ProfessionnelDeLExpertiseComptable", v, 10),
+  TelephoneDuProfessionnel: (v: R.Unit): MentionARecopier => R.inj("TelephoneDuProfessionnel", v, 11),
+  Conseil: (v: R.Unit): MentionARecopier => R.inj("Conseil", v, 12),
+  TelephoneDuConseil: (v: R.Unit): MentionARecopier => R.inj("TelephoneDuConseil", v, 13),
+  IdentiteDuDeclarant: (v: R.Unit): MentionARecopier => R.inj("IdentiteDuDeclarant", v, 14),
+  QualiteEtNomDuSignataire: (v: R.Unit): MentionARecopier => R.inj("QualiteEtNomDuSignataire", v, 15),
+  Signature: (v: R.Unit): MentionARecopier => R.inj("Signature", v, 16),
+  LieuDeLExamen: (v: R.Unit): MentionARecopier => R.inj("LieuDeLExamen", v, 17),
+  Prestataire: (v: R.Unit): MentionARecopier => R.inj("Prestataire", v, 18),
+  TimbreADateDuService: (v: R.Unit): MentionARecopier => R.inj("TimbreADateDuService", v, 19),
+} as const
 
 export interface ContributionExceptionnelleGrandesEntreprises {
   readonly redevable: boolean;
@@ -90,6 +316,68 @@ export interface ContributionTransportMaritime {
   readonly taux: R.Decimal;
   readonly base: R.Money;
   readonly contribution: R.Money;
+}
+
+export interface AbattementOuExoneration {
+  readonly dispositif: Dispositif;
+  readonly montant: R.Money;
+}
+
+export interface Declaration {
+  readonly caseExerciceOuvertLe: R.CDate;
+  readonly caseExerciceClosLe: R.CDate;
+  readonly caseRegimeSimplifie: boolean;
+  readonly caseRegimeReelNormal: boolean;
+  readonly caseResultatDEnsembleDuGroupe: boolean;
+  readonly casePmeInnovantes: boolean;
+  readonly caseTaxationAuTonnage: boolean;
+  readonly caseDateDEntreeDansLeGroupe: R.Option<R.CDate>;
+  readonly caseChangementDActivite: boolean;
+  readonly beneficeImposableAuTauxNormal: R.Money;
+  readonly deficit: R.Money;
+  readonly beneficeImposableA15: R.Money;
+  readonly resultatNetDesBrevets10: R.Money;
+  readonly casePvLongTerme15: R.Money;
+  readonly casePvLongTerme19: R.Money;
+  readonly casePvExonerees238Quindecies: R.Money;
+  readonly caseAutresPv19: R.Money;
+  readonly casePvLongTerme0: R.Money;
+  readonly entrepriseNouvelle44Sexies: R.Money;
+  readonly jeuneEntrepriseInnovante44Sexies0A: R.Money;
+  readonly franceRuralitesRevitalisation44QuindeciesA: R.Money;
+  readonly zoneFrancheNouvelleGeneration44Quaterdecies: R.Money;
+  readonly zoneRestructurationDefense44Terdecies: R.Money;
+  readonly bassinsUrbains44Sexdecies: R.Money;
+  readonly zoneRevitalisationRurale44Quindecies: R.Money;
+  readonly zoneFrancheUrbaine44OctiesA: R.Money;
+  readonly bassinsEmploi44Duodecies: R.Money;
+  readonly zoneDeveloppementPrioritaire44Septdecies: R.Money;
+  readonly societeInvestissementImmobilierCotee: R.Money;
+  readonly beneficeOuDeficitExonere: R.Money;
+  readonly plusValuesExonerees15: R.Money;
+  readonly totalAbattementsEtExonerations: R.Money;
+  readonly caseOption244QuaterW: boolean;
+  readonly cesBase: R.Money;
+  readonly cesChiffreDAffaires: R.Money;
+  readonly cesTaux: R.Decimal;
+  readonly cesContribution: R.Money;
+  readonly ctmBase: R.Money;
+  readonly ctmTaux: R.Decimal;
+  readonly ctmContribution: R.Money;
+  readonly imputation1: R.Money;
+  readonly imputation2: R.Money;
+  readonly recettesNettesSoumisesALaContribution: R.Money;
+  readonly contributionSurLesRevenusLocatifs: R.Money;
+  readonly caseComptabiliteInformatiseeOui: boolean;
+  readonly caseComptabiliteInformatiseeNon: boolean;
+  readonly caseDateDeLExamenDeConformite: R.Option<R.CDate>;
+}
+
+export interface TestDeclaration {
+  readonly sasu: Declaration;
+  readonly grande: Declaration;
+  readonly deficitaire: Declaration;
+  readonly avant: Declaration;
 }
 
 export interface TestSousLeSeuil {
@@ -133,6 +421,43 @@ export interface ContributionTransportMaritimeIn {
   readonly resultatExploitationExercicePrecedentIn: R.Money;
 }
 
+export interface DeclarationIn {
+  readonly exerciceOuvertLeIn: R.CDate;
+  readonly exerciceClosLeIn: R.CDate;
+  readonly dureeExerciceIn: cgi219.DureeExercice;
+  readonly regimeIn: RegimeDImposition;
+  readonly resultatDEnsembleDuGroupeIn: boolean;
+  readonly pmeInnovanteIn: boolean;
+  readonly taxationAuTonnageIn: boolean;
+  readonly dateDEntreeDansLeGroupeIn: R.Option<R.CDate>;
+  readonly changementDActiviteIn: boolean;
+  readonly resultatFiscalIn: R.Money;
+  readonly chiffreDAffairesIn: R.Money;
+  readonly capitalEntierementLibereIn: boolean;
+  readonly detentionPersonnesPhysiquesIn: boolean;
+  readonly resultatNetDesBrevetsIn: R.Money;
+  readonly pvLongTerme15In: R.Money;
+  readonly pvLongTerme19In: R.Money;
+  readonly pvExonerees238QuindeciesIn: R.Money;
+  readonly autresPv19In: R.Money;
+  readonly pvLongTerme0In: R.Money;
+  readonly abattementsIn: readonly (AbattementOuExoneration)[];
+  readonly option244QuaterWIn: boolean;
+  readonly cesChiffreDAffairesExercicePrecedentIn: R.Money;
+  readonly cesImpotExerciceIn: R.Money;
+  readonly cesImpotExercicePrecedentIn: R.Money;
+  readonly ctmResultatExploitationExerciceIn: R.Money;
+  readonly ctmResultatExploitationExercicePrecedentIn: R.Money;
+  readonly imputationRevenusMobiliersIn: R.Money;
+  readonly imputationCreditDImpotConventionnelIn: R.Money;
+  readonly recettesNettesLocativesIn: R.Money;
+  readonly comptabiliteInformatiseeIn: boolean;
+  readonly dateDeLExamenDeConformiteIn: R.Option<R.CDate>;
+}
+
+export interface TestDeclarationIn {
+}
+
 export interface TestSousLeSeuilIn {
 }
 
@@ -154,7 +479,7 @@ export interface TestTransportMaritimeIn {
 export interface TestTransportMaritimeSousLeSeuilIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199];
 
 export function contributionExceptionnelleGrandesEntreprises(contributionExceptionnelleGrandesEntreprisesIn: ContributionExceptionnelleGrandesEntreprisesIn): ContributionExceptionnelleGrandesEntreprises {
   let chiffreDAffairesExercice!: R.Money;
@@ -353,6 +678,831 @@ export function contributionTransportMaritime(contributionTransportMaritimeIn: C
   return { redevable: redevable, taux: taux, base: base, contribution: contribution };
 }
 
+export function declaration(declarationIn: DeclarationIn): Declaration {
+  let exerciceOuvertLe!: R.CDate;
+  let exerciceClosLe!: R.CDate;
+  let dureeExercice!: cgi219.DureeExercice;
+  let regime!: RegimeDImposition;
+  let resultatDEnsembleDuGroupe!: boolean;
+  let pmeInnovante!: boolean;
+  let taxationAuTonnage!: boolean;
+  let dateDEntreeDansLeGroupe!: R.Option<R.CDate>;
+  let changementDActivite!: boolean;
+  let resultatFiscal!: R.Money;
+  let chiffreDAffaires!: R.Money;
+  let capitalEntierementLibere!: boolean;
+  let detentionPersonnesPhysiques!: boolean;
+  let resultatNetDesBrevets!: R.Money;
+  let pvLongTerme15!: R.Money;
+  let pvLongTerme19!: R.Money;
+  let pvExonerees238Quindecies!: R.Money;
+  let autresPv19!: R.Money;
+  let pvLongTerme0!: R.Money;
+  let abattements!: readonly (AbattementOuExoneration)[];
+  let option244QuaterW!: boolean;
+  let cesChiffreDAffairesExercicePrecedent!: R.Money;
+  let cesImpotExercice!: R.Money;
+  let cesImpotExercicePrecedent!: R.Money;
+  let ctmResultatExploitationExercice!: R.Money;
+  let ctmResultatExploitationExercicePrecedent!: R.Money;
+  let imputationRevenusMobiliers!: R.Money;
+  let imputationCreditDImpotConventionnel!: R.Money;
+  let recettesNettesLocatives!: R.Money;
+  let comptabiliteInformatisee!: boolean;
+  let dateDeLExamenDeConformite!: R.Option<R.CDate>;
+  let texte219!: R.Option<readonly [cgi219.Texte, R.SourcePosition]>;
+  let result!: cgi219.TexteApplicable;
+  let result1!: cgi219.TexteApplicable;
+  let benefice!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let benefice__1!: R.Money;
+  let abattement!: ((a0: Dispositif) => R.Money);
+  let ces!: R.Option<readonly [ContributionExceptionnelleGrandesEntreprises, R.SourcePosition]>;
+  let result__1!: ContributionExceptionnelleGrandesEntreprises;
+  let result1__1!: ContributionExceptionnelleGrandesEntreprises;
+  let ctm!: R.Option<readonly [ContributionTransportMaritime, R.SourcePosition]>;
+  let result__2!: ContributionTransportMaritime;
+  let result1__2!: ContributionTransportMaritime;
+  let caseExerciceOuvertLe!: R.CDate;
+  let caseExerciceOuvertLe__1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let arg!: any;
+  let caseExerciceClosLe!: R.CDate;
+  let caseExerciceClosLe__1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let caseRegimeSimplifie!: boolean;
+  let caseRegimeSimplifie__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let caseRegimeReelNormal!: boolean;
+  let caseRegimeReelNormal__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let caseResultatDEnsembleDuGroupe!: boolean;
+  let caseResultatDEnsembleDuGroupe__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let casePmeInnovantes!: boolean;
+  let casePmeInnovantes__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let caseTaxationAuTonnage!: boolean;
+  let caseTaxationAuTonnage__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let caseDateDEntreeDansLeGroupe!: R.Option<R.CDate>;
+  let caseDateDEntreeDansLeGroupe__1!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  let caseChangementDActivite!: boolean;
+  let caseChangementDActivite__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let deficit!: R.Money;
+  let deficit__1!: R.Money;
+  let deficit__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let beneficeImposableA15!: R.Money;
+  let beneficeImposableA15__1!: R.Money;
+  let beneficeImposableA151!: cgi219.Texte;
+  let result__3!: any;
+  let result3!: R.Money;
+  let result1__3!: any;
+  let beneficeImposableA15__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let beneficeImposableAuTauxNormal!: R.Money;
+  let beneficeImposableAuTauxNormal__1!: R.Money;
+  let beneficeImposableAuTauxNormal__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let resultatNetDesBrevets10!: R.Money;
+  let resultatNetDesBrevets10__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let casePvLongTerme15!: R.Money;
+  let casePvLongTerme15__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let casePvLongTerme19!: R.Money;
+  let casePvLongTerme19__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let casePvExonerees238Quindecies!: R.Money;
+  let casePvExonerees238Quindecies__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let caseAutresPv19!: R.Money;
+  let caseAutresPv19__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let casePvLongTerme0!: R.Money;
+  let casePvLongTerme0__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let entrepriseNouvelle44Sexies!: R.Money;
+  let entrepriseNouvelle44Sexies__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let jeuneEntrepriseInnovante44Sexies0A!: R.Money;
+  let jeuneEntrepriseInnovante44Sexies0A__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let franceRuralitesRevitalisation44QuindeciesA!: R.Money;
+  let franceRuralitesRevitalisation44QuindeciesA__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let zoneFrancheNouvelleGeneration44Quaterdecies!: R.Money;
+  let zoneFrancheNouvelleGeneration44Quaterdecies__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let zoneRestructurationDefense44Terdecies!: R.Money;
+  let zoneRestructurationDefense44Terdecies__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let bassinsUrbains44Sexdecies!: R.Money;
+  let bassinsUrbains44Sexdecies__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let zoneRevitalisationRurale44Quindecies!: R.Money;
+  let zoneRevitalisationRurale44Quindecies__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let zoneFrancheUrbaine44OctiesA!: R.Money;
+  let zoneFrancheUrbaine44OctiesA__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let bassinsEmploi44Duodecies!: R.Money;
+  let bassinsEmploi44Duodecies__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let zoneDeveloppementPrioritaire44Septdecies!: R.Money;
+  let zoneDeveloppementPrioritaire44Septdecies__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let societeInvestissementImmobilierCotee!: R.Money;
+  let societeInvestissementImmobilierCotee__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let beneficeOuDeficitExonere!: R.Money;
+  let beneficeOuDeficitExonere__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let plusValuesExonerees15!: R.Money;
+  let plusValuesExonerees15__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let totalAbattementsEtExonerations!: R.Money;
+  let totalAbattementsEtExonerations__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let caseOption244QuaterW!: boolean;
+  let caseOption244QuaterW__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let cesBase!: R.Money;
+  let cesBase__1!: ContributionExceptionnelleGrandesEntreprises;
+  let cesBase__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let cesChiffreDAffaires!: R.Money;
+  let cesChiffreDAffaires__1!: R.Money;
+  let cesChiffreDAffaires__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let cesTaux!: R.Decimal;
+  let cesTaux__1!: ContributionExceptionnelleGrandesEntreprises;
+  let cesTaux__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let cesContribution!: R.Money;
+  let cesContribution__1!: ContributionExceptionnelleGrandesEntreprises;
+  let cesContribution__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let ctmBase!: R.Money;
+  let ctmBase__1!: ContributionTransportMaritime;
+  let ctmBase__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let ctmTaux!: R.Decimal;
+  let ctmTaux__1!: ContributionTransportMaritime;
+  let ctmTaux__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let ctmContribution!: R.Money;
+  let ctmContribution__1!: ContributionTransportMaritime;
+  let ctmContribution__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let imputation1!: R.Money;
+  let imputation1__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let imputation2!: R.Money;
+  let imputation2__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let recettesNettesSoumisesALaContribution!: R.Money;
+  let recettesNettesSoumisesALaContribution__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let contributionSurLesRevenusLocatifs!: R.Money;
+  let contributionSurLesRevenusLocatifs__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let caseComptabiliteInformatiseeOui!: boolean;
+  let caseComptabiliteInformatiseeOui__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let caseComptabiliteInformatiseeNon!: boolean;
+  let caseComptabiliteInformatiseeNon__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let caseDateDeLExamenDeConformite!: R.Option<R.CDate>;
+  let caseDateDeLExamenDeConformite__1!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  exerciceOuvertLe = declarationIn.exerciceOuvertLeIn;
+  exerciceClosLe = declarationIn.exerciceClosLeIn;
+  dureeExercice = declarationIn.dureeExerciceIn;
+  regime = declarationIn.regimeIn;
+  resultatDEnsembleDuGroupe = declarationIn.resultatDEnsembleDuGroupeIn;
+  pmeInnovante = declarationIn.pmeInnovanteIn;
+  taxationAuTonnage = declarationIn.taxationAuTonnageIn;
+  dateDEntreeDansLeGroupe = declarationIn.dateDEntreeDansLeGroupeIn;
+  changementDActivite = declarationIn.changementDActiviteIn;
+  resultatFiscal = declarationIn.resultatFiscalIn;
+  chiffreDAffaires = declarationIn.chiffreDAffairesIn;
+  capitalEntierementLibere = declarationIn.capitalEntierementLibereIn;
+  detentionPersonnesPhysiques = declarationIn.detentionPersonnesPhysiquesIn;
+  resultatNetDesBrevets = declarationIn.resultatNetDesBrevetsIn;
+  pvLongTerme15 = declarationIn.pvLongTerme15In;
+  pvLongTerme19 = declarationIn.pvLongTerme19In;
+  pvExonerees238Quindecies = declarationIn.pvExonerees238QuindeciesIn;
+  autresPv19 = declarationIn.autresPv19In;
+  pvLongTerme0 = declarationIn.pvLongTerme0In;
+  abattements = declarationIn.abattementsIn;
+  option244QuaterW = declarationIn.option244QuaterWIn;
+  cesChiffreDAffairesExercicePrecedent = declarationIn.cesChiffreDAffairesExercicePrecedentIn;
+  cesImpotExercice = declarationIn.cesImpotExerciceIn;
+  cesImpotExercicePrecedent = declarationIn.cesImpotExercicePrecedentIn;
+  ctmResultatExploitationExercice = declarationIn.ctmResultatExploitationExerciceIn;
+  ctmResultatExploitationExercicePrecedent = declarationIn.ctmResultatExploitationExercicePrecedentIn;
+  imputationRevenusMobiliers = declarationIn.imputationRevenusMobiliersIn;
+  imputationCreditDImpotConventionnel = declarationIn.imputationCreditDImpotConventionnelIn;
+  recettesNettesLocatives = declarationIn.recettesNettesLocativesIn;
+  comptabiliteInformatisee = declarationIn.comptabiliteInformatiseeIn;
+  dateDeLExamenDeConformite = declarationIn.dateDeLExamenDeConformiteIn;
+  result = cgi219.texteApplicable({ dateAppreciationIn: exerciceClosLe });
+  result1 = { texte: result.texte };
+  texte219 = R.present([result1.texte, loc[83]] as const);
+  if ((resultatFiscal > BigInt(0))) {
+    benefice__1 = R.roundMoney(resultatFiscal);
+  } else {
+     benefice__1 = BigInt(0);
+  }
+  benefice = R.present([benefice__1, loc[84]] as const);
+  abattement = (dispositif: Dispositif): R.Money => {
+                 let abattement__1!: ((a0: AbattementOuExoneration) => R.Money);
+                 let abattement__2!: ((a0: AbattementOuExoneration) => boolean);
+                 let abattement__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
+                 let arg!: readonly [R.Money, R.SourcePosition];
+                 abattement__1 = (a: AbattementOuExoneration): R.Money => {
+                                   return a.montant;
+                 };
+                 abattement__2 = (a__1: AbattementOuExoneration): boolean => {
+                                   return R.eq(loc[99], a__1.dispositif, dispositif);
+                 };
+                 abattement__3 = R.present([R.roundMoney(moneyFr.somme(R.map(abattement__1, R.filter(abattement__2, abattements)))), loc[98]] as const);
+                 if (abattement__3.tag === "Absent") {
+                   R.error("NoValue", loc[26]);
+                 }
+                 else if (abattement__3.tag === "Present") {
+                   arg = abattement__3.value;
+                   return arg[0];
+                 }
+  };
+  result__1 = contributionExceptionnelleGrandesEntreprises({ chiffreDAffairesExerciceIn: chiffreDAffaires, chiffreDAffairesExercicePrecedentIn: cesChiffreDAffairesExercicePrecedent, impotExerciceIn: cesImpotExercice, impotExercicePrecedentIn: cesImpotExercicePrecedent });
+  result1__1 = { redevable: result__1.redevable, taux: result__1.taux, base: result__1.base, contribution: result__1.contribution };
+  ces = R.present([result1__1, loc[115]] as const);
+  result__2 = contributionTransportMaritime({ chiffreDAffairesIn: chiffreDAffaires, resultatExploitationExerciceIn: ctmResultatExploitationExercice, resultatExploitationExercicePrecedentIn: ctmResultatExploitationExercicePrecedent });
+  result1__2 = { redevable: result__2.redevable, taux: result__2.taux, base: result__2.base, contribution: result__2.contribution };
+  ctm = R.present([result1__2, loc[123]] as const);
+  caseExerciceOuvertLe__1 = R.present([exerciceOuvertLe, loc[74]] as const);
+  if (caseExerciceOuvertLe__1.tag === "Absent") {
+    R.error("NoValue", loc[27]);
+  }
+  else if (caseExerciceOuvertLe__1.tag === "Present") {
+    arg = caseExerciceOuvertLe__1.value;
+    caseExerciceOuvertLe = arg[0];
+  }
+  caseExerciceClosLe__1 = R.present([exerciceClosLe, loc[75]] as const);
+  if (caseExerciceClosLe__1.tag === "Absent") {
+    R.error("NoValue", loc[28]);
+  }
+  else if (caseExerciceClosLe__1.tag === "Present") {
+    arg = caseExerciceClosLe__1.value;
+    caseExerciceClosLe = arg[0];
+  }
+  caseRegimeSimplifie__1 = R.present([R.eq(loc[76], regime, R.inj("RegimeSimplifieDImposition", R.UNIT, 0)), loc[76]] as const);
+  if (caseRegimeSimplifie__1.tag === "Absent") {
+    R.error("NoValue", loc[29]);
+  }
+  else if (caseRegimeSimplifie__1.tag === "Present") {
+    arg = caseRegimeSimplifie__1.value;
+    caseRegimeSimplifie = arg[0];
+  }
+  caseRegimeReelNormal__1 = R.present([R.eq(loc[77], regime, R.inj("RegimeReelNormal", R.UNIT, 1)), loc[77]] as const);
+  if (caseRegimeReelNormal__1.tag === "Absent") {
+    R.error("NoValue", loc[30]);
+  }
+  else if (caseRegimeReelNormal__1.tag === "Present") {
+    arg = caseRegimeReelNormal__1.value;
+    caseRegimeReelNormal = arg[0];
+  }
+  caseResultatDEnsembleDuGroupe__1 = R.present([resultatDEnsembleDuGroupe, loc[78]] as const);
+  if (caseResultatDEnsembleDuGroupe__1.tag === "Absent") {
+    R.error("NoValue", loc[31]);
+  }
+  else if (caseResultatDEnsembleDuGroupe__1.tag === "Present") {
+    arg = caseResultatDEnsembleDuGroupe__1.value;
+    caseResultatDEnsembleDuGroupe = arg[0];
+  }
+  casePmeInnovantes__1 = R.present([pmeInnovante, loc[79]] as const);
+  if (casePmeInnovantes__1.tag === "Absent") {
+    R.error("NoValue", loc[32]);
+  }
+  else if (casePmeInnovantes__1.tag === "Present") {
+    arg = casePmeInnovantes__1.value;
+    casePmeInnovantes = arg[0];
+  }
+  caseTaxationAuTonnage__1 = R.present([taxationAuTonnage, loc[80]] as const);
+  if (caseTaxationAuTonnage__1.tag === "Absent") {
+    R.error("NoValue", loc[33]);
+  }
+  else if (caseTaxationAuTonnage__1.tag === "Present") {
+    arg = caseTaxationAuTonnage__1.value;
+    caseTaxationAuTonnage = arg[0];
+  }
+  caseDateDEntreeDansLeGroupe__1 = R.present([dateDEntreeDansLeGroupe, loc[81]] as const);
+  if (caseDateDEntreeDansLeGroupe__1.tag === "Absent") {
+    R.error("NoValue", loc[34]);
+  }
+  else if (caseDateDEntreeDansLeGroupe__1.tag === "Present") {
+    arg = caseDateDEntreeDansLeGroupe__1.value;
+    caseDateDEntreeDansLeGroupe = arg[0];
+  }
+  caseChangementDActivite__1 = R.present([changementDActivite, loc[82]] as const);
+  if (caseChangementDActivite__1.tag === "Absent") {
+    R.error("NoValue", loc[35]);
+  }
+  else if (caseChangementDActivite__1.tag === "Present") {
+    arg = caseChangementDActivite__1.value;
+    caseChangementDActivite = arg[0];
+  }
+  if ((resultatFiscal < BigInt(0))) {
+    deficit__1 = R.roundMoney((BigInt(0) - resultatFiscal));
+  } else {
+     deficit__1 = BigInt(0);
+  }
+  deficit__2 = R.present([deficit__1, loc[91]] as const);
+  if (deficit__2.tag === "Absent") {
+    R.error("NoValue", loc[37]);
+  }
+  else if (deficit__2.tag === "Present") {
+    arg = deficit__2.value;
+    deficit = arg[0];
+  }
+  if (texte219.tag === "Absent") {
+    R.error("NoValue", loc[86]);
+  }
+  else if (texte219.tag === "Present") {
+    arg = texte219.value;
+    beneficeImposableA151 = arg[0];
+  }
+  if (R.eq(loc[87], beneficeImposableA151, R.inj("AucunTexte", R.UNIT, 0))) {
+    beneficeImposableA15__1 = BigInt(0);
+  } else {
+     if (benefice.tag === "Absent") {
+       R.error("NoValue", loc[88]);
+     }
+     else if (benefice.tag === "Present") {
+       arg = benefice.value;
+       result3 = arg[0];
+     }
+     result__3 = cgi219.impotSurLesSocietes({ dateAppreciationIn: exerciceClosLe, beneficeImposableIn: result3, chiffreAffairesIn: chiffreDAffaires, dureeExerciceIn: dureeExercice, capitalEntierementLibereIn: capitalEntierementLibere, detentionPersonnesPhysiquesIn: detentionPersonnesPhysiques });
+     result1__3 = { tauxNormal: result__3.tauxNormal, tauxReduit: result__3.tauxReduit, plafondBeneficeDouzeMois: result__3.plafondBeneficeDouzeMois, plafondChiffreAffaires: result__3.plafondChiffreAffaires, beneficeArrondi: result__3.beneficeArrondi, chiffreAffairesDouzeMois: result__3.chiffreAffairesDouzeMois, tauxReduitApplicable: result__3.tauxReduitApplicable, plafondTauxReduit: result__3.plafondTauxReduit, baseTauxReduit: result__3.baseTauxReduit, baseTauxNormal: result__3.baseTauxNormal, impotTauxReduit: result__3.impotTauxReduit, impotTauxNormal: result__3.impotTauxNormal, impot: result__3.impot };
+     beneficeImposableA15__1 = result1__3.baseTauxReduit;
+  }
+  beneficeImposableA15__2 = R.present([beneficeImposableA15__1, loc[85]] as const);
+  if (beneficeImposableA15__2.tag === "Absent") {
+    R.error("NoValue", loc[38]);
+  }
+  else if (beneficeImposableA15__2.tag === "Present") {
+    arg = beneficeImposableA15__2.value;
+    beneficeImposableA15 = arg[0];
+  }
+  if (benefice.tag === "Absent") {
+    R.error("NoValue", loc[89]);
+  }
+  else if (benefice.tag === "Present") {
+    arg = benefice.value;
+    beneficeImposableAuTauxNormal__1 = arg[0];
+  }
+  beneficeImposableAuTauxNormal__2 = R.present([(beneficeImposableAuTauxNormal__1 - beneficeImposableA15), loc[90]] as const);
+  if (beneficeImposableAuTauxNormal__2.tag === "Absent") {
+    R.error("NoValue", loc[36]);
+  }
+  else if (beneficeImposableAuTauxNormal__2.tag === "Present") {
+    arg = beneficeImposableAuTauxNormal__2.value;
+    beneficeImposableAuTauxNormal = arg[0];
+  }
+  resultatNetDesBrevets10__1 = R.present([R.roundMoney(resultatNetDesBrevets), loc[92]] as const);
+  if (resultatNetDesBrevets10__1.tag === "Absent") {
+    R.error("NoValue", loc[39]);
+  }
+  else if (resultatNetDesBrevets10__1.tag === "Present") {
+    arg = resultatNetDesBrevets10__1.value;
+    resultatNetDesBrevets10 = arg[0];
+  }
+  casePvLongTerme15__1 = R.present([R.roundMoney(pvLongTerme15), loc[93]] as const);
+  if (casePvLongTerme15__1.tag === "Absent") {
+    R.error("NoValue", loc[40]);
+  }
+  else if (casePvLongTerme15__1.tag === "Present") {
+    arg = casePvLongTerme15__1.value;
+    casePvLongTerme15 = arg[0];
+  }
+  casePvLongTerme19__1 = R.present([R.roundMoney(pvLongTerme19), loc[94]] as const);
+  if (casePvLongTerme19__1.tag === "Absent") {
+    R.error("NoValue", loc[41]);
+  }
+  else if (casePvLongTerme19__1.tag === "Present") {
+    arg = casePvLongTerme19__1.value;
+    casePvLongTerme19 = arg[0];
+  }
+  casePvExonerees238Quindecies__1 = R.present([R.roundMoney(pvExonerees238Quindecies), loc[95]] as const);
+  if (casePvExonerees238Quindecies__1.tag === "Absent") {
+    R.error("NoValue", loc[42]);
+  }
+  else if (casePvExonerees238Quindecies__1.tag === "Present") {
+    arg = casePvExonerees238Quindecies__1.value;
+    casePvExonerees238Quindecies = arg[0];
+  }
+  caseAutresPv19__1 = R.present([R.roundMoney(autresPv19), loc[96]] as const);
+  if (caseAutresPv19__1.tag === "Absent") {
+    R.error("NoValue", loc[43]);
+  }
+  else if (caseAutresPv19__1.tag === "Present") {
+    arg = caseAutresPv19__1.value;
+    caseAutresPv19 = arg[0];
+  }
+  casePvLongTerme0__1 = R.present([R.roundMoney(pvLongTerme0), loc[97]] as const);
+  if (casePvLongTerme0__1.tag === "Absent") {
+    R.error("NoValue", loc[44]);
+  }
+  else if (casePvLongTerme0__1.tag === "Present") {
+    arg = casePvLongTerme0__1.value;
+    casePvLongTerme0 = arg[0];
+  }
+  entrepriseNouvelle44Sexies__1 = R.present([abattement(R.inj("EntrepriseNouvelle", R.UNIT, 0)), loc[100]] as const);
+  if (entrepriseNouvelle44Sexies__1.tag === "Absent") {
+    R.error("NoValue", loc[45]);
+  }
+  else if (entrepriseNouvelle44Sexies__1.tag === "Present") {
+    arg = entrepriseNouvelle44Sexies__1.value;
+    entrepriseNouvelle44Sexies = arg[0];
+  }
+  jeuneEntrepriseInnovante44Sexies0A__1 = R.present([abattement(R.inj("JeuneEntrepriseInnovante", R.UNIT, 1)), loc[101]] as const);
+  if (jeuneEntrepriseInnovante44Sexies0A__1.tag === "Absent") {
+    R.error("NoValue", loc[46]);
+  }
+  else if (jeuneEntrepriseInnovante44Sexies0A__1.tag === "Present") {
+    arg = jeuneEntrepriseInnovante44Sexies0A__1.value;
+    jeuneEntrepriseInnovante44Sexies0A = arg[0];
+  }
+  franceRuralitesRevitalisation44QuindeciesA__1 = R.present([abattement(R.inj("FranceRuralitesRevitalisation", R.UNIT, 2)), loc[102]] as const);
+  if (franceRuralitesRevitalisation44QuindeciesA__1.tag === "Absent") {
+    R.error("NoValue", loc[47]);
+  }
+  else if (franceRuralitesRevitalisation44QuindeciesA__1.tag === "Present") {
+    arg = franceRuralitesRevitalisation44QuindeciesA__1.value;
+    franceRuralitesRevitalisation44QuindeciesA = arg[0];
+  }
+  zoneFrancheNouvelleGeneration44Quaterdecies__1 = R.present([abattement(R.inj("ZoneFrancheNouvelleGeneration", R.UNIT, 3)), loc[103]] as const);
+  if (zoneFrancheNouvelleGeneration44Quaterdecies__1.tag === "Absent") {
+    R.error("NoValue", loc[48]);
+  }
+  else if (zoneFrancheNouvelleGeneration44Quaterdecies__1.tag === "Present") {
+    arg = zoneFrancheNouvelleGeneration44Quaterdecies__1.value;
+    zoneFrancheNouvelleGeneration44Quaterdecies = arg[0];
+  }
+  zoneRestructurationDefense44Terdecies__1 = R.present([abattement(R.inj("ZoneDeRestructurationDeLaDefense", R.UNIT, 4)), loc[104]] as const);
+  if (zoneRestructurationDefense44Terdecies__1.tag === "Absent") {
+    R.error("NoValue", loc[49]);
+  }
+  else if (zoneRestructurationDefense44Terdecies__1.tag === "Present") {
+    arg = zoneRestructurationDefense44Terdecies__1.value;
+    zoneRestructurationDefense44Terdecies = arg[0];
+  }
+  bassinsUrbains44Sexdecies__1 = R.present([abattement(R.inj("BassinsUrbainsADynamiser", R.UNIT, 5)), loc[105]] as const);
+  if (bassinsUrbains44Sexdecies__1.tag === "Absent") {
+    R.error("NoValue", loc[50]);
+  }
+  else if (bassinsUrbains44Sexdecies__1.tag === "Present") {
+    arg = bassinsUrbains44Sexdecies__1.value;
+    bassinsUrbains44Sexdecies = arg[0];
+  }
+  zoneRevitalisationRurale44Quindecies__1 = R.present([abattement(R.inj("ZoneDeRevitalisationRurale", R.UNIT, 6)), loc[106]] as const);
+  if (zoneRevitalisationRurale44Quindecies__1.tag === "Absent") {
+    R.error("NoValue", loc[51]);
+  }
+  else if (zoneRevitalisationRurale44Quindecies__1.tag === "Present") {
+    arg = zoneRevitalisationRurale44Quindecies__1.value;
+    zoneRevitalisationRurale44Quindecies = arg[0];
+  }
+  zoneFrancheUrbaine44OctiesA__1 = R.present([abattement(R.inj("ZoneFrancheUrbaine", R.UNIT, 7)), loc[107]] as const);
+  if (zoneFrancheUrbaine44OctiesA__1.tag === "Absent") {
+    R.error("NoValue", loc[52]);
+  }
+  else if (zoneFrancheUrbaine44OctiesA__1.tag === "Present") {
+    arg = zoneFrancheUrbaine44OctiesA__1.value;
+    zoneFrancheUrbaine44OctiesA = arg[0];
+  }
+  bassinsEmploi44Duodecies__1 = R.present([abattement(R.inj("BassinsDEmploiARedynamiser", R.UNIT, 8)), loc[108]] as const);
+  if (bassinsEmploi44Duodecies__1.tag === "Absent") {
+    R.error("NoValue", loc[53]);
+  }
+  else if (bassinsEmploi44Duodecies__1.tag === "Present") {
+    arg = bassinsEmploi44Duodecies__1.value;
+    bassinsEmploi44Duodecies = arg[0];
+  }
+  zoneDeveloppementPrioritaire44Septdecies__1 = R.present([abattement(R.inj("ZoneDeDeveloppementPrioritaire", R.UNIT, 9)), loc[109]] as const);
+  if (zoneDeveloppementPrioritaire44Septdecies__1.tag === "Absent") {
+    R.error("NoValue", loc[54]);
+  }
+  else if (zoneDeveloppementPrioritaire44Septdecies__1.tag === "Present") {
+    arg = zoneDeveloppementPrioritaire44Septdecies__1.value;
+    zoneDeveloppementPrioritaire44Septdecies = arg[0];
+  }
+  societeInvestissementImmobilierCotee__1 = R.present([abattement(R.inj("SocieteDInvestissementImmobilierCotee", R.UNIT, 10)), loc[110]] as const);
+  if (societeInvestissementImmobilierCotee__1.tag === "Absent") {
+    R.error("NoValue", loc[55]);
+  }
+  else if (societeInvestissementImmobilierCotee__1.tag === "Present") {
+    arg = societeInvestissementImmobilierCotee__1.value;
+    societeInvestissementImmobilierCotee = arg[0];
+  }
+  beneficeOuDeficitExonere__1 = R.present([abattement(R.inj("BeneficeOuDeficitExonere", R.UNIT, 11)), loc[111]] as const);
+  if (beneficeOuDeficitExonere__1.tag === "Absent") {
+    R.error("NoValue", loc[56]);
+  }
+  else if (beneficeOuDeficitExonere__1.tag === "Present") {
+    arg = beneficeOuDeficitExonere__1.value;
+    beneficeOuDeficitExonere = arg[0];
+  }
+  plusValuesExonerees15__1 = R.present([abattement(R.inj("PlusValuesExonereesA15", R.UNIT, 12)), loc[112]] as const);
+  if (plusValuesExonerees15__1.tag === "Absent") {
+    R.error("NoValue", loc[57]);
+  }
+  else if (plusValuesExonerees15__1.tag === "Present") {
+    arg = plusValuesExonerees15__1.value;
+    plusValuesExonerees15 = arg[0];
+  }
+  totalAbattementsEtExonerations__1 = R.present([((((((((((((entrepriseNouvelle44Sexies + jeuneEntrepriseInnovante44Sexies0A) + franceRuralitesRevitalisation44QuindeciesA) + zoneFrancheNouvelleGeneration44Quaterdecies) + zoneRestructurationDefense44Terdecies) + bassinsUrbains44Sexdecies) + zoneRevitalisationRurale44Quindecies) + zoneFrancheUrbaine44OctiesA) + bassinsEmploi44Duodecies) + zoneDeveloppementPrioritaire44Septdecies) + societeInvestissementImmobilierCotee) + beneficeOuDeficitExonere) + plusValuesExonerees15), loc[113]] as const);
+  if (totalAbattementsEtExonerations__1.tag === "Absent") {
+    R.error("NoValue", loc[58]);
+  }
+  else if (totalAbattementsEtExonerations__1.tag === "Present") {
+    arg = totalAbattementsEtExonerations__1.value;
+    totalAbattementsEtExonerations = arg[0];
+  }
+  caseOption244QuaterW__1 = R.present([option244QuaterW, loc[114]] as const);
+  if (caseOption244QuaterW__1.tag === "Absent") {
+    R.error("NoValue", loc[59]);
+  }
+  else if (caseOption244QuaterW__1.tag === "Present") {
+    arg = caseOption244QuaterW__1.value;
+    caseOption244QuaterW = arg[0];
+  }
+  if (ces.tag === "Absent") {
+    R.error("NoValue", loc[116]);
+  }
+  else if (ces.tag === "Present") {
+    arg = ces.value;
+    cesBase__1 = arg[0];
+  }
+  cesBase__2 = R.present([cesBase__1.base, loc[117]] as const);
+  if (cesBase__2.tag === "Absent") {
+    R.error("NoValue", loc[60]);
+  }
+  else if (cesBase__2.tag === "Present") {
+    arg = cesBase__2.value;
+    cesBase = arg[0];
+  }
+  if ((chiffreDAffaires >= cesChiffreDAffairesExercicePrecedent)) {
+    cesChiffreDAffaires__1 = chiffreDAffaires;
+  } else {
+     cesChiffreDAffaires__1 = cesChiffreDAffairesExercicePrecedent;
+  }
+  cesChiffreDAffaires__2 = R.present([R.roundMoney(cesChiffreDAffaires__1), loc[118]] as const);
+  if (cesChiffreDAffaires__2.tag === "Absent") {
+    R.error("NoValue", loc[61]);
+  }
+  else if (cesChiffreDAffaires__2.tag === "Present") {
+    arg = cesChiffreDAffaires__2.value;
+    cesChiffreDAffaires = arg[0];
+  }
+  if (ces.tag === "Absent") {
+    R.error("NoValue", loc[119]);
+  }
+  else if (ces.tag === "Present") {
+    arg = ces.value;
+    cesTaux__1 = arg[0];
+  }
+  cesTaux__2 = R.present([cesTaux__1.taux, loc[120]] as const);
+  if (cesTaux__2.tag === "Absent") {
+    R.error("NoValue", loc[62]);
+  }
+  else if (cesTaux__2.tag === "Present") {
+    arg = cesTaux__2.value;
+    cesTaux = arg[0];
+  }
+  if (ces.tag === "Absent") {
+    R.error("NoValue", loc[121]);
+  }
+  else if (ces.tag === "Present") {
+    arg = ces.value;
+    cesContribution__1 = arg[0];
+  }
+  cesContribution__2 = R.present([cesContribution__1.contribution, loc[122]] as const);
+  if (cesContribution__2.tag === "Absent") {
+    R.error("NoValue", loc[63]);
+  }
+  else if (cesContribution__2.tag === "Present") {
+    arg = cesContribution__2.value;
+    cesContribution = arg[0];
+  }
+  if (ctm.tag === "Absent") {
+    R.error("NoValue", loc[124]);
+  }
+  else if (ctm.tag === "Present") {
+    arg = ctm.value;
+    ctmBase__1 = arg[0];
+  }
+  ctmBase__2 = R.present([ctmBase__1.base, loc[125]] as const);
+  if (ctmBase__2.tag === "Absent") {
+    R.error("NoValue", loc[64]);
+  }
+  else if (ctmBase__2.tag === "Present") {
+    arg = ctmBase__2.value;
+    ctmBase = arg[0];
+  }
+  if (ctm.tag === "Absent") {
+    R.error("NoValue", loc[126]);
+  }
+  else if (ctm.tag === "Present") {
+    arg = ctm.value;
+    ctmTaux__1 = arg[0];
+  }
+  ctmTaux__2 = R.present([ctmTaux__1.taux, loc[127]] as const);
+  if (ctmTaux__2.tag === "Absent") {
+    R.error("NoValue", loc[65]);
+  }
+  else if (ctmTaux__2.tag === "Present") {
+    arg = ctmTaux__2.value;
+    ctmTaux = arg[0];
+  }
+  if (ctm.tag === "Absent") {
+    R.error("NoValue", loc[128]);
+  }
+  else if (ctm.tag === "Present") {
+    arg = ctm.value;
+    ctmContribution__1 = arg[0];
+  }
+  ctmContribution__2 = R.present([ctmContribution__1.contribution, loc[129]] as const);
+  if (ctmContribution__2.tag === "Absent") {
+    R.error("NoValue", loc[66]);
+  }
+  else if (ctmContribution__2.tag === "Present") {
+    arg = ctmContribution__2.value;
+    ctmContribution = arg[0];
+  }
+  imputation1__1 = R.present([R.roundMoney(imputationRevenusMobiliers), loc[130]] as const);
+  if (imputation1__1.tag === "Absent") {
+    R.error("NoValue", loc[67]);
+  }
+  else if (imputation1__1.tag === "Present") {
+    arg = imputation1__1.value;
+    imputation1 = arg[0];
+  }
+  imputation2__1 = R.present([R.roundMoney(imputationCreditDImpotConventionnel), loc[131]] as const);
+  if (imputation2__1.tag === "Absent") {
+    R.error("NoValue", loc[68]);
+  }
+  else if (imputation2__1.tag === "Present") {
+    arg = imputation2__1.value;
+    imputation2 = arg[0];
+  }
+  recettesNettesSoumisesALaContribution__1 = R.present([R.roundMoney(recettesNettesLocatives), loc[132]] as const);
+  if (recettesNettesSoumisesALaContribution__1.tag === "Absent") {
+    R.error("NoValue", loc[69]);
+  }
+  else if (recettesNettesSoumisesALaContribution__1.tag === "Present") {
+    arg = recettesNettesSoumisesALaContribution__1.value;
+    recettesNettesSoumisesALaContribution = arg[0];
+  }
+  result__3 = cgi234Quindecies.contribution({ dateAppreciationIn: exerciceClosLe, baseIn: recettesNettesSoumisesALaContribution });
+  result1__3 = { applicable: result__3.applicable, taux: result__3.taux, contribution: result__3.contribution };
+  contributionSurLesRevenusLocatifs__1 = R.present([R.roundMoney(result1__3.contribution), loc[133]] as const);
+  if (contributionSurLesRevenusLocatifs__1.tag === "Absent") {
+    R.error("NoValue", loc[70]);
+  }
+  else if (contributionSurLesRevenusLocatifs__1.tag === "Present") {
+    arg = contributionSurLesRevenusLocatifs__1.value;
+    contributionSurLesRevenusLocatifs = arg[0];
+  }
+  caseComptabiliteInformatiseeOui__1 = R.present([comptabiliteInformatisee, loc[134]] as const);
+  if (caseComptabiliteInformatiseeOui__1.tag === "Absent") {
+    R.error("NoValue", loc[71]);
+  }
+  else if (caseComptabiliteInformatiseeOui__1.tag === "Present") {
+    arg = caseComptabiliteInformatiseeOui__1.value;
+    caseComptabiliteInformatiseeOui = arg[0];
+  }
+  caseComptabiliteInformatiseeNon__1 = R.present([(!comptabiliteInformatisee), loc[135]] as const);
+  if (caseComptabiliteInformatiseeNon__1.tag === "Absent") {
+    R.error("NoValue", loc[72]);
+  }
+  else if (caseComptabiliteInformatiseeNon__1.tag === "Present") {
+    arg = caseComptabiliteInformatiseeNon__1.value;
+    caseComptabiliteInformatiseeNon = arg[0];
+  }
+  caseDateDeLExamenDeConformite__1 = R.present([dateDeLExamenDeConformite, loc[136]] as const);
+  if (caseDateDeLExamenDeConformite__1.tag === "Absent") {
+    R.error("NoValue", loc[73]);
+  }
+  else if (caseDateDeLExamenDeConformite__1.tag === "Present") {
+    arg = caseDateDeLExamenDeConformite__1.value;
+    caseDateDeLExamenDeConformite = arg[0];
+  }
+  return { caseExerciceOuvertLe: caseExerciceOuvertLe, caseExerciceClosLe: caseExerciceClosLe, caseRegimeSimplifie: caseRegimeSimplifie, caseRegimeReelNormal: caseRegimeReelNormal, caseResultatDEnsembleDuGroupe: caseResultatDEnsembleDuGroupe, casePmeInnovantes: casePmeInnovantes, caseTaxationAuTonnage: caseTaxationAuTonnage, caseDateDEntreeDansLeGroupe: caseDateDEntreeDansLeGroupe, caseChangementDActivite: caseChangementDActivite, beneficeImposableAuTauxNormal: beneficeImposableAuTauxNormal, deficit: deficit, beneficeImposableA15: beneficeImposableA15, resultatNetDesBrevets10: resultatNetDesBrevets10, casePvLongTerme15: casePvLongTerme15, casePvLongTerme19: casePvLongTerme19, casePvExonerees238Quindecies: casePvExonerees238Quindecies, caseAutresPv19: caseAutresPv19, casePvLongTerme0: casePvLongTerme0, entrepriseNouvelle44Sexies: entrepriseNouvelle44Sexies, jeuneEntrepriseInnovante44Sexies0A: jeuneEntrepriseInnovante44Sexies0A, franceRuralitesRevitalisation44QuindeciesA: franceRuralitesRevitalisation44QuindeciesA, zoneFrancheNouvelleGeneration44Quaterdecies: zoneFrancheNouvelleGeneration44Quaterdecies, zoneRestructurationDefense44Terdecies: zoneRestructurationDefense44Terdecies, bassinsUrbains44Sexdecies: bassinsUrbains44Sexdecies, zoneRevitalisationRurale44Quindecies: zoneRevitalisationRurale44Quindecies, zoneFrancheUrbaine44OctiesA: zoneFrancheUrbaine44OctiesA, bassinsEmploi44Duodecies: bassinsEmploi44Duodecies, zoneDeveloppementPrioritaire44Septdecies: zoneDeveloppementPrioritaire44Septdecies, societeInvestissementImmobilierCotee: societeInvestissementImmobilierCotee, beneficeOuDeficitExonere: beneficeOuDeficitExonere, plusValuesExonerees15: plusValuesExonerees15, totalAbattementsEtExonerations: totalAbattementsEtExonerations, caseOption244QuaterW: caseOption244QuaterW, cesBase: cesBase, cesChiffreDAffaires: cesChiffreDAffaires, cesTaux: cesTaux, cesContribution: cesContribution, ctmBase: ctmBase, ctmTaux: ctmTaux, ctmContribution: ctmContribution, imputation1: imputation1, imputation2: imputation2, recettesNettesSoumisesALaContribution: recettesNettesSoumisesALaContribution, contributionSurLesRevenusLocatifs: contributionSurLesRevenusLocatifs, caseComptabiliteInformatiseeOui: caseComptabiliteInformatiseeOui, caseComptabiliteInformatiseeNon: caseComptabiliteInformatiseeNon, caseDateDeLExamenDeConformite: caseDateDeLExamenDeConformite };
+}
+
+export function testDeclaration(testDeclarationIn: TestDeclarationIn): TestDeclaration {
+  let sasu!: Declaration;
+  let result!: Declaration;
+  let result1!: Declaration;
+  let sasu__1!: R.Option<readonly [Declaration, R.SourcePosition]>;
+  let arg!: readonly [Declaration, R.SourcePosition];
+  let grande!: Declaration;
+  let result__1!: Declaration;
+  let result1__1!: Declaration;
+  let grande__1!: R.Option<readonly [Declaration, R.SourcePosition]>;
+  let deficitaire!: Declaration;
+  let result__2!: Declaration;
+  let result1__2!: Declaration;
+  let deficitaire__1!: R.Option<readonly [Declaration, R.SourcePosition]>;
+  let avant!: Declaration;
+  let result__3!: Declaration;
+  let result1__3!: Declaration;
+  let avant__1!: R.Option<readonly [Declaration, R.SourcePosition]>;
+  result = declaration({ exerciceOuvertLeIn: R.date(2026, 1, 1), exerciceClosLeIn: R.date(2026, 12, 31), dureeExerciceIn: R.inj("MoisEntiers", BigInt(12), 0), regimeIn: R.inj("RegimeSimplifieDImposition", R.UNIT, 0), resultatDEnsembleDuGroupeIn: false, pmeInnovanteIn: false, taxationAuTonnageIn: false, dateDEntreeDansLeGroupeIn: R.present(R.date(2025, 1, 1)), changementDActiviteIn: false, resultatFiscalIn: BigInt(8000040), chiffreDAffairesIn: BigInt(50000000), capitalEntierementLibereIn: true, detentionPersonnesPhysiquesIn: true, resultatNetDesBrevetsIn: BigInt(0), pvLongTerme15In: BigInt(123450), pvLongTerme19In: BigInt(0), pvExonerees238QuindeciesIn: BigInt(0), autresPv19In: BigInt(0), pvLongTerme0In: BigInt(0), abattementsIn: [{ dispositif: R.inj("EntrepriseNouvelle", R.UNIT, 0), montant: BigInt(100000) }, { dispositif: R.inj("BeneficeOuDeficitExonere", R.UNIT, 11), montant: BigInt(-30000) }], option244QuaterWIn: false, cesChiffreDAffairesExercicePrecedentIn: BigInt(0), cesImpotExerciceIn: BigInt(0), cesImpotExercicePrecedentIn: BigInt(0), ctmResultatExploitationExerciceIn: BigInt(0), ctmResultatExploitationExercicePrecedentIn: BigInt(0), imputationRevenusMobiliersIn: BigInt(0), imputationCreditDImpotConventionnelIn: BigInt(0), recettesNettesLocativesIn: BigInt(1000000), comptabiliteInformatiseeIn: true, dateDeLExamenDeConformiteIn: R.absent });
+  result1 = { caseExerciceOuvertLe: result.caseExerciceOuvertLe, caseExerciceClosLe: result.caseExerciceClosLe, caseRegimeSimplifie: result.caseRegimeSimplifie, caseRegimeReelNormal: result.caseRegimeReelNormal, caseResultatDEnsembleDuGroupe: result.caseResultatDEnsembleDuGroupe, casePmeInnovantes: result.casePmeInnovantes, caseTaxationAuTonnage: result.caseTaxationAuTonnage, caseDateDEntreeDansLeGroupe: result.caseDateDEntreeDansLeGroupe, caseChangementDActivite: result.caseChangementDActivite, beneficeImposableAuTauxNormal: result.beneficeImposableAuTauxNormal, deficit: result.deficit, beneficeImposableA15: result.beneficeImposableA15, resultatNetDesBrevets10: result.resultatNetDesBrevets10, casePvLongTerme15: result.casePvLongTerme15, casePvLongTerme19: result.casePvLongTerme19, casePvExonerees238Quindecies: result.casePvExonerees238Quindecies, caseAutresPv19: result.caseAutresPv19, casePvLongTerme0: result.casePvLongTerme0, entrepriseNouvelle44Sexies: result.entrepriseNouvelle44Sexies, jeuneEntrepriseInnovante44Sexies0A: result.jeuneEntrepriseInnovante44Sexies0A, franceRuralitesRevitalisation44QuindeciesA: result.franceRuralitesRevitalisation44QuindeciesA, zoneFrancheNouvelleGeneration44Quaterdecies: result.zoneFrancheNouvelleGeneration44Quaterdecies, zoneRestructurationDefense44Terdecies: result.zoneRestructurationDefense44Terdecies, bassinsUrbains44Sexdecies: result.bassinsUrbains44Sexdecies, zoneRevitalisationRurale44Quindecies: result.zoneRevitalisationRurale44Quindecies, zoneFrancheUrbaine44OctiesA: result.zoneFrancheUrbaine44OctiesA, bassinsEmploi44Duodecies: result.bassinsEmploi44Duodecies, zoneDeveloppementPrioritaire44Septdecies: result.zoneDeveloppementPrioritaire44Septdecies, societeInvestissementImmobilierCotee: result.societeInvestissementImmobilierCotee, beneficeOuDeficitExonere: result.beneficeOuDeficitExonere, plusValuesExonerees15: result.plusValuesExonerees15, totalAbattementsEtExonerations: result.totalAbattementsEtExonerations, caseOption244QuaterW: result.caseOption244QuaterW, cesBase: result.cesBase, cesChiffreDAffaires: result.cesChiffreDAffaires, cesTaux: result.cesTaux, cesContribution: result.cesContribution, ctmBase: result.ctmBase, ctmTaux: result.ctmTaux, ctmContribution: result.ctmContribution, imputation1: result.imputation1, imputation2: result.imputation2, recettesNettesSoumisesALaContribution: result.recettesNettesSoumisesALaContribution, contributionSurLesRevenusLocatifs: result.contributionSurLesRevenusLocatifs, caseComptabiliteInformatiseeOui: result.caseComptabiliteInformatiseeOui, caseComptabiliteInformatiseeNon: result.caseComptabiliteInformatiseeNon, caseDateDeLExamenDeConformite: result.caseDateDeLExamenDeConformite };
+  sasu__1 = R.present([result1, loc[141]] as const);
+  if (sasu__1.tag === "Absent") {
+    R.error("NoValue", loc[137]);
+  }
+  else if (sasu__1.tag === "Present") {
+    arg = sasu__1.value;
+    sasu = arg[0];
+  }
+  result__1 = declaration({ exerciceOuvertLeIn: R.date(2026, 1, 1), exerciceClosLeIn: R.date(2026, 12, 31), dureeExerciceIn: R.inj("MoisEntiers", BigInt(12), 0), regimeIn: R.inj("RegimeReelNormal", R.UNIT, 1), resultatDEnsembleDuGroupeIn: false, pmeInnovanteIn: false, taxationAuTonnageIn: false, dateDEntreeDansLeGroupeIn: R.absent, changementDActiviteIn: false, resultatFiscalIn: BigInt(3000000000), chiffreDAffairesIn: BigInt(120000000000), capitalEntierementLibereIn: true, detentionPersonnesPhysiquesIn: true, resultatNetDesBrevetsIn: BigInt(0), pvLongTerme15In: BigInt(0), pvLongTerme19In: BigInt(0), pvExonerees238QuindeciesIn: BigInt(0), autresPv19In: BigInt(0), pvLongTerme0In: BigInt(0), abattementsIn: [], option244QuaterWIn: false, cesChiffreDAffairesExercicePrecedentIn: BigInt(100000000000), cesImpotExerciceIn: BigInt(750000000), cesImpotExercicePrecedentIn: BigInt(650000000), ctmResultatExploitationExerciceIn: BigInt(0), ctmResultatExploitationExercicePrecedentIn: BigInt(0), imputationRevenusMobiliersIn: BigInt(0), imputationCreditDImpotConventionnelIn: BigInt(0), recettesNettesLocativesIn: BigInt(0), comptabiliteInformatiseeIn: true, dateDeLExamenDeConformiteIn: R.absent });
+  result1__1 = { caseExerciceOuvertLe: result__1.caseExerciceOuvertLe, caseExerciceClosLe: result__1.caseExerciceClosLe, caseRegimeSimplifie: result__1.caseRegimeSimplifie, caseRegimeReelNormal: result__1.caseRegimeReelNormal, caseResultatDEnsembleDuGroupe: result__1.caseResultatDEnsembleDuGroupe, casePmeInnovantes: result__1.casePmeInnovantes, caseTaxationAuTonnage: result__1.caseTaxationAuTonnage, caseDateDEntreeDansLeGroupe: result__1.caseDateDEntreeDansLeGroupe, caseChangementDActivite: result__1.caseChangementDActivite, beneficeImposableAuTauxNormal: result__1.beneficeImposableAuTauxNormal, deficit: result__1.deficit, beneficeImposableA15: result__1.beneficeImposableA15, resultatNetDesBrevets10: result__1.resultatNetDesBrevets10, casePvLongTerme15: result__1.casePvLongTerme15, casePvLongTerme19: result__1.casePvLongTerme19, casePvExonerees238Quindecies: result__1.casePvExonerees238Quindecies, caseAutresPv19: result__1.caseAutresPv19, casePvLongTerme0: result__1.casePvLongTerme0, entrepriseNouvelle44Sexies: result__1.entrepriseNouvelle44Sexies, jeuneEntrepriseInnovante44Sexies0A: result__1.jeuneEntrepriseInnovante44Sexies0A, franceRuralitesRevitalisation44QuindeciesA: result__1.franceRuralitesRevitalisation44QuindeciesA, zoneFrancheNouvelleGeneration44Quaterdecies: result__1.zoneFrancheNouvelleGeneration44Quaterdecies, zoneRestructurationDefense44Terdecies: result__1.zoneRestructurationDefense44Terdecies, bassinsUrbains44Sexdecies: result__1.bassinsUrbains44Sexdecies, zoneRevitalisationRurale44Quindecies: result__1.zoneRevitalisationRurale44Quindecies, zoneFrancheUrbaine44OctiesA: result__1.zoneFrancheUrbaine44OctiesA, bassinsEmploi44Duodecies: result__1.bassinsEmploi44Duodecies, zoneDeveloppementPrioritaire44Septdecies: result__1.zoneDeveloppementPrioritaire44Septdecies, societeInvestissementImmobilierCotee: result__1.societeInvestissementImmobilierCotee, beneficeOuDeficitExonere: result__1.beneficeOuDeficitExonere, plusValuesExonerees15: result__1.plusValuesExonerees15, totalAbattementsEtExonerations: result__1.totalAbattementsEtExonerations, caseOption244QuaterW: result__1.caseOption244QuaterW, cesBase: result__1.cesBase, cesChiffreDAffaires: result__1.cesChiffreDAffaires, cesTaux: result__1.cesTaux, cesContribution: result__1.cesContribution, ctmBase: result__1.ctmBase, ctmTaux: result__1.ctmTaux, ctmContribution: result__1.ctmContribution, imputation1: result__1.imputation1, imputation2: result__1.imputation2, recettesNettesSoumisesALaContribution: result__1.recettesNettesSoumisesALaContribution, contributionSurLesRevenusLocatifs: result__1.contributionSurLesRevenusLocatifs, caseComptabiliteInformatiseeOui: result__1.caseComptabiliteInformatiseeOui, caseComptabiliteInformatiseeNon: result__1.caseComptabiliteInformatiseeNon, caseDateDeLExamenDeConformite: result__1.caseDateDeLExamenDeConformite };
+  grande__1 = R.present([result1__1, loc[153]] as const);
+  if (grande__1.tag === "Absent") {
+    R.error("NoValue", loc[138]);
+  }
+  else if (grande__1.tag === "Present") {
+    arg = grande__1.value;
+    grande = arg[0];
+  }
+  result__2 = declaration({ exerciceOuvertLeIn: R.date(2026, 1, 1), exerciceClosLeIn: R.date(2026, 12, 31), dureeExerciceIn: R.inj("MoisEntiers", BigInt(12), 0), regimeIn: R.inj("RegimeSimplifieDImposition", R.UNIT, 0), resultatDEnsembleDuGroupeIn: false, pmeInnovanteIn: false, taxationAuTonnageIn: false, dateDEntreeDansLeGroupeIn: R.absent, changementDActiviteIn: false, resultatFiscalIn: BigInt(-1234560), chiffreDAffairesIn: BigInt(10000000), capitalEntierementLibereIn: true, detentionPersonnesPhysiquesIn: true, resultatNetDesBrevetsIn: BigInt(0), pvLongTerme15In: BigInt(0), pvLongTerme19In: BigInt(0), pvExonerees238QuindeciesIn: BigInt(0), autresPv19In: BigInt(0), pvLongTerme0In: BigInt(0), abattementsIn: [], option244QuaterWIn: false, cesChiffreDAffairesExercicePrecedentIn: BigInt(0), cesImpotExerciceIn: BigInt(0), cesImpotExercicePrecedentIn: BigInt(0), ctmResultatExploitationExerciceIn: BigInt(0), ctmResultatExploitationExercicePrecedentIn: BigInt(0), imputationRevenusMobiliersIn: BigInt(0), imputationCreditDImpotConventionnelIn: BigInt(0), recettesNettesLocativesIn: BigInt(0), comptabiliteInformatiseeIn: true, dateDeLExamenDeConformiteIn: R.absent });
+  result1__2 = { caseExerciceOuvertLe: result__2.caseExerciceOuvertLe, caseExerciceClosLe: result__2.caseExerciceClosLe, caseRegimeSimplifie: result__2.caseRegimeSimplifie, caseRegimeReelNormal: result__2.caseRegimeReelNormal, caseResultatDEnsembleDuGroupe: result__2.caseResultatDEnsembleDuGroupe, casePmeInnovantes: result__2.casePmeInnovantes, caseTaxationAuTonnage: result__2.caseTaxationAuTonnage, caseDateDEntreeDansLeGroupe: result__2.caseDateDEntreeDansLeGroupe, caseChangementDActivite: result__2.caseChangementDActivite, beneficeImposableAuTauxNormal: result__2.beneficeImposableAuTauxNormal, deficit: result__2.deficit, beneficeImposableA15: result__2.beneficeImposableA15, resultatNetDesBrevets10: result__2.resultatNetDesBrevets10, casePvLongTerme15: result__2.casePvLongTerme15, casePvLongTerme19: result__2.casePvLongTerme19, casePvExonerees238Quindecies: result__2.casePvExonerees238Quindecies, caseAutresPv19: result__2.caseAutresPv19, casePvLongTerme0: result__2.casePvLongTerme0, entrepriseNouvelle44Sexies: result__2.entrepriseNouvelle44Sexies, jeuneEntrepriseInnovante44Sexies0A: result__2.jeuneEntrepriseInnovante44Sexies0A, franceRuralitesRevitalisation44QuindeciesA: result__2.franceRuralitesRevitalisation44QuindeciesA, zoneFrancheNouvelleGeneration44Quaterdecies: result__2.zoneFrancheNouvelleGeneration44Quaterdecies, zoneRestructurationDefense44Terdecies: result__2.zoneRestructurationDefense44Terdecies, bassinsUrbains44Sexdecies: result__2.bassinsUrbains44Sexdecies, zoneRevitalisationRurale44Quindecies: result__2.zoneRevitalisationRurale44Quindecies, zoneFrancheUrbaine44OctiesA: result__2.zoneFrancheUrbaine44OctiesA, bassinsEmploi44Duodecies: result__2.bassinsEmploi44Duodecies, zoneDeveloppementPrioritaire44Septdecies: result__2.zoneDeveloppementPrioritaire44Septdecies, societeInvestissementImmobilierCotee: result__2.societeInvestissementImmobilierCotee, beneficeOuDeficitExonere: result__2.beneficeOuDeficitExonere, plusValuesExonerees15: result__2.plusValuesExonerees15, totalAbattementsEtExonerations: result__2.totalAbattementsEtExonerations, caseOption244QuaterW: result__2.caseOption244QuaterW, cesBase: result__2.cesBase, cesChiffreDAffaires: result__2.cesChiffreDAffaires, cesTaux: result__2.cesTaux, cesContribution: result__2.cesContribution, ctmBase: result__2.ctmBase, ctmTaux: result__2.ctmTaux, ctmContribution: result__2.ctmContribution, imputation1: result__2.imputation1, imputation2: result__2.imputation2, recettesNettesSoumisesALaContribution: result__2.recettesNettesSoumisesALaContribution, contributionSurLesRevenusLocatifs: result__2.contributionSurLesRevenusLocatifs, caseComptabiliteInformatiseeOui: result__2.caseComptabiliteInformatiseeOui, caseComptabiliteInformatiseeNon: result__2.caseComptabiliteInformatiseeNon, caseDateDeLExamenDeConformite: result__2.caseDateDeLExamenDeConformite };
+  deficitaire__1 = R.present([result1__2, loc[161]] as const);
+  if (deficitaire__1.tag === "Absent") {
+    R.error("NoValue", loc[139]);
+  }
+  else if (deficitaire__1.tag === "Present") {
+    arg = deficitaire__1.value;
+    deficitaire = arg[0];
+  }
+  result__3 = declaration({ exerciceOuvertLeIn: R.date(2022, 1, 1), exerciceClosLeIn: R.date(2022, 12, 31), dureeExerciceIn: R.inj("MoisEntiers", BigInt(12), 0), regimeIn: R.inj("RegimeSimplifieDImposition", R.UNIT, 0), resultatDEnsembleDuGroupeIn: false, pmeInnovanteIn: false, taxationAuTonnageIn: false, dateDEntreeDansLeGroupeIn: R.absent, changementDActiviteIn: false, resultatFiscalIn: BigInt(1000000), chiffreDAffairesIn: BigInt(10000000), capitalEntierementLibereIn: true, detentionPersonnesPhysiquesIn: true, resultatNetDesBrevetsIn: BigInt(0), pvLongTerme15In: BigInt(0), pvLongTerme19In: BigInt(0), pvExonerees238QuindeciesIn: BigInt(0), autresPv19In: BigInt(0), pvLongTerme0In: BigInt(0), abattementsIn: [], option244QuaterWIn: false, cesChiffreDAffairesExercicePrecedentIn: BigInt(0), cesImpotExerciceIn: BigInt(0), cesImpotExercicePrecedentIn: BigInt(0), ctmResultatExploitationExerciceIn: BigInt(0), ctmResultatExploitationExercicePrecedentIn: BigInt(0), imputationRevenusMobiliersIn: BigInt(0), imputationCreditDImpotConventionnelIn: BigInt(0), recettesNettesLocativesIn: BigInt(0), comptabiliteInformatiseeIn: true, dateDeLExamenDeConformiteIn: R.absent });
+  result1__3 = { caseExerciceOuvertLe: result__3.caseExerciceOuvertLe, caseExerciceClosLe: result__3.caseExerciceClosLe, caseRegimeSimplifie: result__3.caseRegimeSimplifie, caseRegimeReelNormal: result__3.caseRegimeReelNormal, caseResultatDEnsembleDuGroupe: result__3.caseResultatDEnsembleDuGroupe, casePmeInnovantes: result__3.casePmeInnovantes, caseTaxationAuTonnage: result__3.caseTaxationAuTonnage, caseDateDEntreeDansLeGroupe: result__3.caseDateDEntreeDansLeGroupe, caseChangementDActivite: result__3.caseChangementDActivite, beneficeImposableAuTauxNormal: result__3.beneficeImposableAuTauxNormal, deficit: result__3.deficit, beneficeImposableA15: result__3.beneficeImposableA15, resultatNetDesBrevets10: result__3.resultatNetDesBrevets10, casePvLongTerme15: result__3.casePvLongTerme15, casePvLongTerme19: result__3.casePvLongTerme19, casePvExonerees238Quindecies: result__3.casePvExonerees238Quindecies, caseAutresPv19: result__3.caseAutresPv19, casePvLongTerme0: result__3.casePvLongTerme0, entrepriseNouvelle44Sexies: result__3.entrepriseNouvelle44Sexies, jeuneEntrepriseInnovante44Sexies0A: result__3.jeuneEntrepriseInnovante44Sexies0A, franceRuralitesRevitalisation44QuindeciesA: result__3.franceRuralitesRevitalisation44QuindeciesA, zoneFrancheNouvelleGeneration44Quaterdecies: result__3.zoneFrancheNouvelleGeneration44Quaterdecies, zoneRestructurationDefense44Terdecies: result__3.zoneRestructurationDefense44Terdecies, bassinsUrbains44Sexdecies: result__3.bassinsUrbains44Sexdecies, zoneRevitalisationRurale44Quindecies: result__3.zoneRevitalisationRurale44Quindecies, zoneFrancheUrbaine44OctiesA: result__3.zoneFrancheUrbaine44OctiesA, bassinsEmploi44Duodecies: result__3.bassinsEmploi44Duodecies, zoneDeveloppementPrioritaire44Septdecies: result__3.zoneDeveloppementPrioritaire44Septdecies, societeInvestissementImmobilierCotee: result__3.societeInvestissementImmobilierCotee, beneficeOuDeficitExonere: result__3.beneficeOuDeficitExonere, plusValuesExonerees15: result__3.plusValuesExonerees15, totalAbattementsEtExonerations: result__3.totalAbattementsEtExonerations, caseOption244QuaterW: result__3.caseOption244QuaterW, cesBase: result__3.cesBase, cesChiffreDAffaires: result__3.cesChiffreDAffaires, cesTaux: result__3.cesTaux, cesContribution: result__3.cesContribution, ctmBase: result__3.ctmBase, ctmTaux: result__3.ctmTaux, ctmContribution: result__3.ctmContribution, imputation1: result__3.imputation1, imputation2: result__3.imputation2, recettesNettesSoumisesALaContribution: result__3.recettesNettesSoumisesALaContribution, contributionSurLesRevenusLocatifs: result__3.contributionSurLesRevenusLocatifs, caseComptabiliteInformatiseeOui: result__3.caseComptabiliteInformatiseeOui, caseComptabiliteInformatiseeNon: result__3.caseComptabiliteInformatiseeNon, caseDateDeLExamenDeConformite: result__3.caseDateDeLExamenDeConformite };
+  avant__1 = R.present([result1__3, loc[164]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[140]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!(sasu.beneficeImposableA15 === BigInt(4250000)))) {
+    sasu;
+    R.error("AssertionFailed", loc[142]);
+  }
+  if ((!(sasu.beneficeImposableAuTauxNormal === BigInt(3750000)))) {
+    sasu;
+    R.error("AssertionFailed", loc[143]);
+  }
+  if ((!((sasu.deficit === BigInt(0)) && (sasu.casePvLongTerme15 === BigInt(123500))))) {
+    sasu;
+    R.error("AssertionFailed", loc[144]);
+  }
+  if ((!(sasu.entrepriseNouvelle44Sexies === BigInt(100000)))) {
+    sasu;
+    R.error("AssertionFailed", loc[145]);
+  }
+  if ((!(sasu.beneficeOuDeficitExonere === BigInt(-30000)))) {
+    sasu;
+    R.error("AssertionFailed", loc[146]);
+  }
+  if ((!(sasu.totalAbattementsEtExonerations === BigInt(70000)))) {
+    sasu;
+    R.error("AssertionFailed", loc[147]);
+  }
+  if ((!(sasu.contributionSurLesRevenusLocatifs === BigInt(25000)))) {
+    sasu;
+    R.error("AssertionFailed", loc[148]);
+  }
+  if ((!(sasu.caseRegimeSimplifie && (!sasu.caseRegimeReelNormal)))) {
+    sasu;
+    R.error("AssertionFailed", loc[149]);
+  }
+  if ((!sasu.caseComptabiliteInformatiseeOui)) {
+    sasu;
+    R.error("AssertionFailed", loc[150]);
+  }
+  if ((!R.eq(loc[152], sasu.caseDateDEntreeDansLeGroupe, R.present(R.date(2025, 1, 1))))) {
+    sasu;
+    R.error("AssertionFailed", loc[151]);
+  }
+  if ((!(grande.beneficeImposableA15 === BigInt(0)))) {
+    grande;
+    R.error("AssertionFailed", loc[154]);
+  }
+  if ((!(grande.beneficeImposableAuTauxNormal === BigInt(3000000000)))) {
+    grande;
+    R.error("AssertionFailed", loc[155]);
+  }
+  if ((!grande.caseRegimeReelNormal)) {
+    grande;
+    R.error("AssertionFailed", loc[156]);
+  }
+  if ((!((grande.cesBase === BigInt(700000000)) && (R.compareRat(grande.cesTaux, R.Decimal.of("103/500")) === 0)))) {
+    grande;
+    R.error("AssertionFailed", loc[157]);
+  }
+  if ((!(grande.cesChiffreDAffaires === BigInt(120000000000)))) {
+    grande;
+    R.error("AssertionFailed", loc[158]);
+  }
+  if ((!(grande.cesContribution === BigInt(144200000)))) {
+    grande;
+    R.error("AssertionFailed", loc[159]);
+  }
+  if ((!((R.compareRat(grande.ctmTaux, R.Decimal.of("3/25")) === 0) && (grande.ctmContribution === BigInt(0))))) {
+    grande;
+    R.error("AssertionFailed", loc[160]);
+  }
+  if ((!((deficitaire.deficit === BigInt(1234600)) && (deficitaire.beneficeImposableA15 === BigInt(0))))) {
+    deficitaire;
+    R.error("AssertionFailed", loc[162]);
+  }
+  if ((!(deficitaire.beneficeImposableAuTauxNormal === BigInt(0)))) {
+    deficitaire;
+    R.error("AssertionFailed", loc[163]);
+  }
+  if ((!(avant.beneficeImposableA15 === BigInt(0)))) {
+    avant;
+    R.error("AssertionFailed", loc[165]);
+  }
+  if ((!(avant.beneficeImposableAuTauxNormal === BigInt(1000000)))) {
+    avant;
+    R.error("AssertionFailed", loc[166]);
+  }
+  return { sasu: sasu, grande: grande, deficitaire: deficitaire, avant: avant };
+}
+
 export function testSousLeSeuil(testSousLeSeuilIn: TestSousLeSeuilIn): TestSousLeSeuil {
   let r!: ContributionExceptionnelleGrandesEntreprises;
   let result!: ContributionExceptionnelleGrandesEntreprises;
@@ -361,9 +1511,9 @@ export function testSousLeSeuil(testSousLeSeuilIn: TestSousLeSeuilIn): TestSousL
   let arg!: readonly [ContributionExceptionnelleGrandesEntreprises, R.SourcePosition];
   result = contributionExceptionnelleGrandesEntreprises({ chiffreDAffairesExerciceIn: BigInt(100000000000), chiffreDAffairesExercicePrecedentIn: BigInt(90000000000), impotExerciceIn: BigInt(1000000000), impotExercicePrecedentIn: BigInt(1000000000) });
   result1 = { redevable: result.redevable, taux: result.taux, base: result.base, contribution: result.contribution };
-  r__1 = R.present([result1, loc[27]] as const);
+  r__1 = R.present([result1, loc[168]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[26]);
+    R.error("NoValue", loc[167]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -371,15 +1521,15 @@ export function testSousLeSeuil(testSousLeSeuilIn: TestSousLeSeuilIn): TestSousL
   }
   if ((!(!r.redevable))) {
     r;
-    R.error("AssertionFailed", loc[28]);
+    R.error("AssertionFailed", loc[169]);
   }
   if ((!(R.compareRat(r.taux, R.Decimal.of("0")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[170]);
   }
   if ((!(r.contribution === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[171]);
   }
   return { r: r };
 }
@@ -392,9 +1542,9 @@ export function testLissageBas(testLissageBasIn: TestLissageBasIn): TestLissageB
   let arg!: readonly [ContributionExceptionnelleGrandesEntreprises, R.SourcePosition];
   result = contributionExceptionnelleGrandesEntreprises({ chiffreDAffairesExerciceIn: BigInt(99000000000), chiffreDAffairesExercicePrecedentIn: BigInt(105000000000), impotExerciceIn: BigInt(3000000000), impotExercicePrecedentIn: BigInt(5000000000) });
   result1 = { redevable: result.redevable, taux: result.taux, base: result.base, contribution: result.contribution };
-  r__1 = R.present([result1, loc[32]] as const);
+  r__1 = R.present([result1, loc[173]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[31]);
+    R.error("NoValue", loc[172]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -402,19 +1552,19 @@ export function testLissageBas(testLissageBasIn: TestLissageBasIn): TestLissageB
   }
   if ((!r.redevable)) {
     r;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[174]);
   }
   if ((!(R.compareRat(r.taux, R.Decimal.of("103/1000")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[175]);
   }
   if ((!(r.base === BigInt(4000000000)))) {
     r;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[176]);
   }
   if ((!(r.contribution === BigInt(412000000)))) {
     r;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[177]);
   }
   return { r: r };
 }
@@ -427,9 +1577,9 @@ export function testTauxPlein(testTauxPleinIn: TestTauxPleinIn): TestTauxPlein {
   let arg!: readonly [ContributionExceptionnelleGrandesEntreprises, R.SourcePosition];
   result = contributionExceptionnelleGrandesEntreprises({ chiffreDAffairesExerciceIn: BigInt(110000000000), chiffreDAffairesExercicePrecedentIn: BigInt(0), impotExerciceIn: BigInt(10000000100), impotExercicePrecedentIn: BigInt(0) });
   result1 = { redevable: result.redevable, taux: result.taux, base: result.base, contribution: result.contribution };
-  r__1 = R.present([result1, loc[38]] as const);
+  r__1 = R.present([result1, loc[179]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[37]);
+    R.error("NoValue", loc[178]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -437,15 +1587,15 @@ export function testTauxPlein(testTauxPleinIn: TestTauxPleinIn): TestTauxPlein {
   }
   if ((!(R.compareRat(r.taux, R.Decimal.of("103/500")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[39]);
+    R.error("AssertionFailed", loc[180]);
   }
   if ((!(r.base === BigInt(5000000100)))) {
     r;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[181]);
   }
   if ((!(r.contribution === BigInt(1030000000)))) {
     r;
-    R.error("AssertionFailed", loc[41]);
+    R.error("AssertionFailed", loc[182]);
   }
   return { r: r };
 }
@@ -458,9 +1608,9 @@ export function testLissageHaut(testLissageHautIn: TestLissageHautIn): TestLissa
   let arg!: readonly [ContributionExceptionnelleGrandesEntreprises, R.SourcePosition];
   result = contributionExceptionnelleGrandesEntreprises({ chiffreDAffairesExerciceIn: BigInt(305000000000), chiffreDAffairesExercicePrecedentIn: BigInt(300000000000), impotExerciceIn: BigInt(20000000000), impotExercicePrecedentIn: BigInt(20000000000) });
   result1 = { redevable: result.redevable, taux: result.taux, base: result.base, contribution: result.contribution };
-  r__1 = R.present([result1, loc[43]] as const);
+  r__1 = R.present([result1, loc[184]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[42]);
+    R.error("NoValue", loc[183]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -468,11 +1618,11 @@ export function testLissageHaut(testLissageHautIn: TestLissageHautIn): TestLissa
   }
   if ((!(R.compareRat(r.taux, R.Decimal.of("309/1000")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[44]);
+    R.error("AssertionFailed", loc[185]);
   }
   if ((!(r.contribution === BigInt(6180000000)))) {
     r;
-    R.error("AssertionFailed", loc[45]);
+    R.error("AssertionFailed", loc[186]);
   }
   return { r: r };
 }
@@ -485,9 +1635,9 @@ export function testTauxDouble(testTauxDoubleIn: TestTauxDoubleIn): TestTauxDoub
   let arg!: readonly [ContributionExceptionnelleGrandesEntreprises, R.SourcePosition];
   result = contributionExceptionnelleGrandesEntreprises({ chiffreDAffairesExerciceIn: BigInt(310000000000), chiffreDAffairesExercicePrecedentIn: BigInt(300000000000), impotExerciceIn: BigInt(20000000000), impotExercicePrecedentIn: BigInt(20000000000) });
   result1 = { redevable: result.redevable, taux: result.taux, base: result.base, contribution: result.contribution };
-  r__1 = R.present([result1, loc[47]] as const);
+  r__1 = R.present([result1, loc[188]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[46]);
+    R.error("NoValue", loc[187]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -495,11 +1645,11 @@ export function testTauxDouble(testTauxDoubleIn: TestTauxDoubleIn): TestTauxDoub
   }
   if ((!(R.compareRat(r.taux, R.Decimal.of("103/250")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[48]);
+    R.error("AssertionFailed", loc[189]);
   }
   if ((!(r.contribution === BigInt(8240000000)))) {
     r;
-    R.error("AssertionFailed", loc[49]);
+    R.error("AssertionFailed", loc[190]);
   }
   return { r: r };
 }
@@ -512,9 +1662,9 @@ export function testTransportMaritime(testTransportMaritimeIn: TestTransportMari
   let arg!: readonly [ContributionTransportMaritime, R.SourcePosition];
   result = contributionTransportMaritime({ chiffreDAffairesIn: BigInt(100000000000), resultatExploitationExerciceIn: BigInt(30000000000), resultatExploitationExercicePrecedentIn: BigInt(10000000000) });
   result1 = { redevable: result.redevable, taux: result.taux, base: result.base, contribution: result.contribution };
-  r__1 = R.present([result1, loc[51]] as const);
+  r__1 = R.present([result1, loc[192]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[50]);
+    R.error("NoValue", loc[191]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -522,15 +1672,15 @@ export function testTransportMaritime(testTransportMaritimeIn: TestTransportMari
   }
   if ((!r.redevable)) {
     r;
-    R.error("AssertionFailed", loc[52]);
+    R.error("AssertionFailed", loc[193]);
   }
   if ((!(r.base === BigInt(20000000000)))) {
     r;
-    R.error("AssertionFailed", loc[53]);
+    R.error("AssertionFailed", loc[194]);
   }
   if ((!(r.contribution === BigInt(2400000000)))) {
     r;
-    R.error("AssertionFailed", loc[54]);
+    R.error("AssertionFailed", loc[195]);
   }
   return { r: r };
 }
@@ -543,9 +1693,9 @@ export function testTransportMaritimeSousLeSeuil(testTransportMaritimeSousLeSeui
   let arg!: readonly [ContributionTransportMaritime, R.SourcePosition];
   result = contributionTransportMaritime({ chiffreDAffairesIn: BigInt(99999999999), resultatExploitationExerciceIn: BigInt(30000000000), resultatExploitationExercicePrecedentIn: BigInt(10000000000) });
   result1 = { redevable: result.redevable, taux: result.taux, base: result.base, contribution: result.contribution };
-  r__1 = R.present([result1, loc[56]] as const);
+  r__1 = R.present([result1, loc[197]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[55]);
+    R.error("NoValue", loc[196]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -553,17 +1703,776 @@ export function testTransportMaritimeSousLeSeuil(testTransportMaritimeSousLeSeui
   }
   if ((!(!r.redevable))) {
     r;
-    R.error("AssertionFailed", loc[57]);
+    R.error("AssertionFailed", loc[198]);
   }
   if ((!(r.contribution === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[58]);
+    R.error("AssertionFailed", loc[199]);
   }
   return { r: r };
 }
 
 /** Test scopes: each returns the scope's output. */
 export const __tests: Record<string, () => unknown> = {
+  "TestDéclaration": () => {
+    let testDeclaration1!: TestDeclaration;
+    let testDeclarationTest!: TestDeclaration;
+    testDeclaration1 = testDeclaration({  });
+    if ((!(R.compareDate(testDeclaration1.sasu.caseExerciceOuvertLe, R.date(2026, 1, 1)) === 0))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[27], "Automatic test for case_exercice_ouvert_le: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testDeclaration1.sasu.caseExerciceClosLe, R.date(2026, 12, 31)) === 0))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[28], "Automatic test for case_exercice_clos_le: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.caseRegimeSimplifie === true))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[29], "Automatic test for case_régime_simplifié: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.caseRegimeReelNormal === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[30], "Automatic test for case_régime_réel_normal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.caseResultatDEnsembleDuGroupe === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[31], "Automatic test for case_résultat_d_ensemble_du_groupe: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.casePmeInnovantes === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[32], "Automatic test for case_pme_innovantes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.caseTaxationAuTonnage === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[33], "Automatic test for case_taxation_au_tonnage: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[34], testDeclaration1.sasu.caseDateDEntreeDansLeGroupe, R.present(R.date(2025, 1, 1))))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[34], "Automatic test for case_date_d_entrée_dans_le_groupe: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.caseChangementDActivite === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[35], "Automatic test for case_changement_d_activité: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.beneficeImposableAuTauxNormal === BigInt(3750000)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[36], "Automatic test for bénéfice_imposable_au_taux_normal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.deficit === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[37], "Automatic test for déficit: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.beneficeImposableA15 === BigInt(4250000)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[38], "Automatic test for bénéfice_imposable_à_15: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.resultatNetDesBrevets10 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[39], "Automatic test for résultat_net_des_brevets_10: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.casePvLongTerme15 === BigInt(123500)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[40], "Automatic test for case_pv_long_terme_15: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.casePvLongTerme19 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[41], "Automatic test for case_pv_long_terme_19: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.casePvExonerees238Quindecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[42], "Automatic test for case_pv_exonérées_238_quindecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.caseAutresPv19 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[43], "Automatic test for case_autres_pv_19: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.casePvLongTerme0 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[44], "Automatic test for case_pv_long_terme_0: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.entrepriseNouvelle44Sexies === BigInt(100000)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[45], "Automatic test for entreprise_nouvelle_44_sexies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.jeuneEntrepriseInnovante44Sexies0A === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[46], "Automatic test for jeune_entreprise_innovante_44_sexies_0_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.franceRuralitesRevitalisation44QuindeciesA === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[47], "Automatic test for france_ruralités_revitalisation_44_quindecies_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.zoneFrancheNouvelleGeneration44Quaterdecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[48], "Automatic test for zone_franche_nouvelle_génération_44_quaterdecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.zoneRestructurationDefense44Terdecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[49], "Automatic test for zone_restructuration_défense_44_terdecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.bassinsUrbains44Sexdecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[50], "Automatic test for bassins_urbains_44_sexdecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.zoneRevitalisationRurale44Quindecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[51], "Automatic test for zone_revitalisation_rurale_44_quindecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.zoneFrancheUrbaine44OctiesA === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[52], "Automatic test for zone_franche_urbaine_44_octies_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.bassinsEmploi44Duodecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[53], "Automatic test for bassins_emploi_44_duodecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.zoneDeveloppementPrioritaire44Septdecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[54], "Automatic test for zone_développement_prioritaire_44_septdecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.societeInvestissementImmobilierCotee === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[55], "Automatic test for société_investissement_immobilier_cotée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.beneficeOuDeficitExonere === BigInt(-30000)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[56], "Automatic test for bénéfice_ou_déficit_exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.plusValuesExonerees15 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[57], "Automatic test for plus_values_exonérées_15: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.totalAbattementsEtExonerations === BigInt(70000)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[58], "Automatic test for total_abattements_et_exonérations: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.caseOption244QuaterW === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[59], "Automatic test for case_option_244_quater_w: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.cesBase === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[60], "Automatic test for ces_base: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.cesChiffreDAffaires === BigInt(50000000)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[61], "Automatic test for ces_chiffre_d_affaires: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDeclaration1.sasu.cesTaux, R.Decimal.of("0")) === 0))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[62], "Automatic test for ces_taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.cesContribution === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[63], "Automatic test for ces_contribution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.ctmBase === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[64], "Automatic test for ctm_base: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDeclaration1.sasu.ctmTaux, R.Decimal.of("3/25")) === 0))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[65], "Automatic test for ctm_taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.ctmContribution === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[66], "Automatic test for ctm_contribution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.imputation1 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[67], "Automatic test for imputation_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.imputation2 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[68], "Automatic test for imputation_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.recettesNettesSoumisesALaContribution === BigInt(1000000)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[69], "Automatic test for recettes_nettes_soumises_à_la_contribution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.contributionSurLesRevenusLocatifs === BigInt(25000)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[70], "Automatic test for contribution_sur_les_revenus_locatifs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.caseComptabiliteInformatiseeOui === true))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[71], "Automatic test for case_comptabilité_informatisée_oui: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.sasu.caseComptabiliteInformatiseeNon === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[72], "Automatic test for case_comptabilité_informatisée_non: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[73], testDeclaration1.sasu.caseDateDeLExamenDeConformite, R.absent))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[73], "Automatic test for case_date_de_l_examen_de_conformité: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testDeclaration1.grande.caseExerciceOuvertLe, R.date(2026, 1, 1)) === 0))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[27], "Automatic test for case_exercice_ouvert_le: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testDeclaration1.grande.caseExerciceClosLe, R.date(2026, 12, 31)) === 0))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[28], "Automatic test for case_exercice_clos_le: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.caseRegimeSimplifie === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[29], "Automatic test for case_régime_simplifié: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.caseRegimeReelNormal === true))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[30], "Automatic test for case_régime_réel_normal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.caseResultatDEnsembleDuGroupe === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[31], "Automatic test for case_résultat_d_ensemble_du_groupe: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.casePmeInnovantes === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[32], "Automatic test for case_pme_innovantes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.caseTaxationAuTonnage === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[33], "Automatic test for case_taxation_au_tonnage: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[34], testDeclaration1.grande.caseDateDEntreeDansLeGroupe, R.absent))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[34], "Automatic test for case_date_d_entrée_dans_le_groupe: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.caseChangementDActivite === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[35], "Automatic test for case_changement_d_activité: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.beneficeImposableAuTauxNormal === BigInt(3000000000)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[36], "Automatic test for bénéfice_imposable_au_taux_normal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.deficit === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[37], "Automatic test for déficit: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.beneficeImposableA15 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[38], "Automatic test for bénéfice_imposable_à_15: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.resultatNetDesBrevets10 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[39], "Automatic test for résultat_net_des_brevets_10: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.casePvLongTerme15 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[40], "Automatic test for case_pv_long_terme_15: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.casePvLongTerme19 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[41], "Automatic test for case_pv_long_terme_19: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.casePvExonerees238Quindecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[42], "Automatic test for case_pv_exonérées_238_quindecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.caseAutresPv19 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[43], "Automatic test for case_autres_pv_19: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.casePvLongTerme0 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[44], "Automatic test for case_pv_long_terme_0: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.entrepriseNouvelle44Sexies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[45], "Automatic test for entreprise_nouvelle_44_sexies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.jeuneEntrepriseInnovante44Sexies0A === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[46], "Automatic test for jeune_entreprise_innovante_44_sexies_0_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.franceRuralitesRevitalisation44QuindeciesA === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[47], "Automatic test for france_ruralités_revitalisation_44_quindecies_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.zoneFrancheNouvelleGeneration44Quaterdecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[48], "Automatic test for zone_franche_nouvelle_génération_44_quaterdecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.zoneRestructurationDefense44Terdecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[49], "Automatic test for zone_restructuration_défense_44_terdecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.bassinsUrbains44Sexdecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[50], "Automatic test for bassins_urbains_44_sexdecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.zoneRevitalisationRurale44Quindecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[51], "Automatic test for zone_revitalisation_rurale_44_quindecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.zoneFrancheUrbaine44OctiesA === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[52], "Automatic test for zone_franche_urbaine_44_octies_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.bassinsEmploi44Duodecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[53], "Automatic test for bassins_emploi_44_duodecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.zoneDeveloppementPrioritaire44Septdecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[54], "Automatic test for zone_développement_prioritaire_44_septdecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.societeInvestissementImmobilierCotee === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[55], "Automatic test for société_investissement_immobilier_cotée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.beneficeOuDeficitExonere === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[56], "Automatic test for bénéfice_ou_déficit_exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.plusValuesExonerees15 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[57], "Automatic test for plus_values_exonérées_15: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.totalAbattementsEtExonerations === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[58], "Automatic test for total_abattements_et_exonérations: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.caseOption244QuaterW === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[59], "Automatic test for case_option_244_quater_w: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.cesBase === BigInt(700000000)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[60], "Automatic test for ces_base: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.cesChiffreDAffaires === BigInt(120000000000)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[61], "Automatic test for ces_chiffre_d_affaires: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDeclaration1.grande.cesTaux, R.Decimal.of("103/500")) === 0))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[62], "Automatic test for ces_taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.cesContribution === BigInt(144200000)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[63], "Automatic test for ces_contribution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.ctmBase === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[64], "Automatic test for ctm_base: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDeclaration1.grande.ctmTaux, R.Decimal.of("3/25")) === 0))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[65], "Automatic test for ctm_taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.ctmContribution === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[66], "Automatic test for ctm_contribution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.imputation1 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[67], "Automatic test for imputation_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.imputation2 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[68], "Automatic test for imputation_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.recettesNettesSoumisesALaContribution === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[69], "Automatic test for recettes_nettes_soumises_à_la_contribution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.contributionSurLesRevenusLocatifs === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[70], "Automatic test for contribution_sur_les_revenus_locatifs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.caseComptabiliteInformatiseeOui === true))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[71], "Automatic test for case_comptabilité_informatisée_oui: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.grande.caseComptabiliteInformatiseeNon === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[72], "Automatic test for case_comptabilité_informatisée_non: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[73], testDeclaration1.grande.caseDateDeLExamenDeConformite, R.absent))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[73], "Automatic test for case_date_de_l_examen_de_conformité: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testDeclaration1.deficitaire.caseExerciceOuvertLe, R.date(2026, 1, 1)) === 0))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[27], "Automatic test for case_exercice_ouvert_le: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testDeclaration1.deficitaire.caseExerciceClosLe, R.date(2026, 12, 31)) === 0))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[28], "Automatic test for case_exercice_clos_le: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.caseRegimeSimplifie === true))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[29], "Automatic test for case_régime_simplifié: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.caseRegimeReelNormal === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[30], "Automatic test for case_régime_réel_normal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.caseResultatDEnsembleDuGroupe === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[31], "Automatic test for case_résultat_d_ensemble_du_groupe: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.casePmeInnovantes === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[32], "Automatic test for case_pme_innovantes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.caseTaxationAuTonnage === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[33], "Automatic test for case_taxation_au_tonnage: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[34], testDeclaration1.deficitaire.caseDateDEntreeDansLeGroupe, R.absent))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[34], "Automatic test for case_date_d_entrée_dans_le_groupe: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.caseChangementDActivite === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[35], "Automatic test for case_changement_d_activité: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.beneficeImposableAuTauxNormal === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[36], "Automatic test for bénéfice_imposable_au_taux_normal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.deficit === BigInt(1234600)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[37], "Automatic test for déficit: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.beneficeImposableA15 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[38], "Automatic test for bénéfice_imposable_à_15: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.resultatNetDesBrevets10 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[39], "Automatic test for résultat_net_des_brevets_10: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.casePvLongTerme15 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[40], "Automatic test for case_pv_long_terme_15: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.casePvLongTerme19 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[41], "Automatic test for case_pv_long_terme_19: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.casePvExonerees238Quindecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[42], "Automatic test for case_pv_exonérées_238_quindecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.caseAutresPv19 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[43], "Automatic test for case_autres_pv_19: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.casePvLongTerme0 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[44], "Automatic test for case_pv_long_terme_0: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.entrepriseNouvelle44Sexies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[45], "Automatic test for entreprise_nouvelle_44_sexies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.jeuneEntrepriseInnovante44Sexies0A === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[46], "Automatic test for jeune_entreprise_innovante_44_sexies_0_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.franceRuralitesRevitalisation44QuindeciesA === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[47], "Automatic test for france_ruralités_revitalisation_44_quindecies_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.zoneFrancheNouvelleGeneration44Quaterdecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[48], "Automatic test for zone_franche_nouvelle_génération_44_quaterdecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.zoneRestructurationDefense44Terdecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[49], "Automatic test for zone_restructuration_défense_44_terdecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.bassinsUrbains44Sexdecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[50], "Automatic test for bassins_urbains_44_sexdecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.zoneRevitalisationRurale44Quindecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[51], "Automatic test for zone_revitalisation_rurale_44_quindecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.zoneFrancheUrbaine44OctiesA === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[52], "Automatic test for zone_franche_urbaine_44_octies_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.bassinsEmploi44Duodecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[53], "Automatic test for bassins_emploi_44_duodecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.zoneDeveloppementPrioritaire44Septdecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[54], "Automatic test for zone_développement_prioritaire_44_septdecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.societeInvestissementImmobilierCotee === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[55], "Automatic test for société_investissement_immobilier_cotée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.beneficeOuDeficitExonere === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[56], "Automatic test for bénéfice_ou_déficit_exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.plusValuesExonerees15 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[57], "Automatic test for plus_values_exonérées_15: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.totalAbattementsEtExonerations === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[58], "Automatic test for total_abattements_et_exonérations: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.caseOption244QuaterW === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[59], "Automatic test for case_option_244_quater_w: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.cesBase === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[60], "Automatic test for ces_base: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.cesChiffreDAffaires === BigInt(10000000)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[61], "Automatic test for ces_chiffre_d_affaires: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDeclaration1.deficitaire.cesTaux, R.Decimal.of("0")) === 0))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[62], "Automatic test for ces_taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.cesContribution === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[63], "Automatic test for ces_contribution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.ctmBase === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[64], "Automatic test for ctm_base: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDeclaration1.deficitaire.ctmTaux, R.Decimal.of("3/25")) === 0))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[65], "Automatic test for ctm_taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.ctmContribution === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[66], "Automatic test for ctm_contribution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.imputation1 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[67], "Automatic test for imputation_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.imputation2 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[68], "Automatic test for imputation_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.recettesNettesSoumisesALaContribution === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[69], "Automatic test for recettes_nettes_soumises_à_la_contribution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.contributionSurLesRevenusLocatifs === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[70], "Automatic test for contribution_sur_les_revenus_locatifs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.caseComptabiliteInformatiseeOui === true))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[71], "Automatic test for case_comptabilité_informatisée_oui: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.deficitaire.caseComptabiliteInformatiseeNon === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[72], "Automatic test for case_comptabilité_informatisée_non: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[73], testDeclaration1.deficitaire.caseDateDeLExamenDeConformite, R.absent))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[73], "Automatic test for case_date_de_l_examen_de_conformité: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testDeclaration1.avant.caseExerciceOuvertLe, R.date(2022, 1, 1)) === 0))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[27], "Automatic test for case_exercice_ouvert_le: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testDeclaration1.avant.caseExerciceClosLe, R.date(2022, 12, 31)) === 0))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[28], "Automatic test for case_exercice_clos_le: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.caseRegimeSimplifie === true))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[29], "Automatic test for case_régime_simplifié: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.caseRegimeReelNormal === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[30], "Automatic test for case_régime_réel_normal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.caseResultatDEnsembleDuGroupe === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[31], "Automatic test for case_résultat_d_ensemble_du_groupe: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.casePmeInnovantes === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[32], "Automatic test for case_pme_innovantes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.caseTaxationAuTonnage === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[33], "Automatic test for case_taxation_au_tonnage: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[34], testDeclaration1.avant.caseDateDEntreeDansLeGroupe, R.absent))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[34], "Automatic test for case_date_d_entrée_dans_le_groupe: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.caseChangementDActivite === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[35], "Automatic test for case_changement_d_activité: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.beneficeImposableAuTauxNormal === BigInt(1000000)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[36], "Automatic test for bénéfice_imposable_au_taux_normal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.deficit === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[37], "Automatic test for déficit: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.beneficeImposableA15 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[38], "Automatic test for bénéfice_imposable_à_15: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.resultatNetDesBrevets10 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[39], "Automatic test for résultat_net_des_brevets_10: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.casePvLongTerme15 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[40], "Automatic test for case_pv_long_terme_15: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.casePvLongTerme19 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[41], "Automatic test for case_pv_long_terme_19: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.casePvExonerees238Quindecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[42], "Automatic test for case_pv_exonérées_238_quindecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.caseAutresPv19 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[43], "Automatic test for case_autres_pv_19: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.casePvLongTerme0 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[44], "Automatic test for case_pv_long_terme_0: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.entrepriseNouvelle44Sexies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[45], "Automatic test for entreprise_nouvelle_44_sexies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.jeuneEntrepriseInnovante44Sexies0A === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[46], "Automatic test for jeune_entreprise_innovante_44_sexies_0_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.franceRuralitesRevitalisation44QuindeciesA === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[47], "Automatic test for france_ruralités_revitalisation_44_quindecies_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.zoneFrancheNouvelleGeneration44Quaterdecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[48], "Automatic test for zone_franche_nouvelle_génération_44_quaterdecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.zoneRestructurationDefense44Terdecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[49], "Automatic test for zone_restructuration_défense_44_terdecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.bassinsUrbains44Sexdecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[50], "Automatic test for bassins_urbains_44_sexdecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.zoneRevitalisationRurale44Quindecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[51], "Automatic test for zone_revitalisation_rurale_44_quindecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.zoneFrancheUrbaine44OctiesA === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[52], "Automatic test for zone_franche_urbaine_44_octies_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.bassinsEmploi44Duodecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[53], "Automatic test for bassins_emploi_44_duodecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.zoneDeveloppementPrioritaire44Septdecies === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[54], "Automatic test for zone_développement_prioritaire_44_septdecies: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.societeInvestissementImmobilierCotee === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[55], "Automatic test for société_investissement_immobilier_cotée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.beneficeOuDeficitExonere === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[56], "Automatic test for bénéfice_ou_déficit_exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.plusValuesExonerees15 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[57], "Automatic test for plus_values_exonérées_15: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.totalAbattementsEtExonerations === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[58], "Automatic test for total_abattements_et_exonérations: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.caseOption244QuaterW === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[59], "Automatic test for case_option_244_quater_w: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.cesBase === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[60], "Automatic test for ces_base: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.cesChiffreDAffaires === BigInt(10000000)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[61], "Automatic test for ces_chiffre_d_affaires: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDeclaration1.avant.cesTaux, R.Decimal.of("0")) === 0))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[62], "Automatic test for ces_taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.cesContribution === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[63], "Automatic test for ces_contribution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.ctmBase === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[64], "Automatic test for ctm_base: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDeclaration1.avant.ctmTaux, R.Decimal.of("3/25")) === 0))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[65], "Automatic test for ctm_taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.ctmContribution === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[66], "Automatic test for ctm_contribution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.imputation1 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[67], "Automatic test for imputation_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.imputation2 === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[68], "Automatic test for imputation_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.recettesNettesSoumisesALaContribution === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[69], "Automatic test for recettes_nettes_soumises_à_la_contribution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.contributionSurLesRevenusLocatifs === BigInt(0)))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[70], "Automatic test for contribution_sur_les_revenus_locatifs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.caseComptabiliteInformatiseeOui === true))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[71], "Automatic test for case_comptabilité_informatisée_oui: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeclaration1.avant.caseComptabiliteInformatiseeNon === false))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[72], "Automatic test for case_comptabilité_informatisée_non: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[73], testDeclaration1.avant.caseDateDeLExamenDeConformite, R.absent))) {
+      testDeclaration1;
+      R.error("AssertionFailed", loc[73], "Automatic test for case_date_de_l_examen_de_conformité: inconsistency between interpreter and runtime detected");
+    }
+    testDeclarationTest = testDeclaration1;
+    return testDeclarationTest;
+  },
   "TestSousLeSeuil": () => {
     let testSousLeSeuil1!: TestSousLeSeuil;
     let testSousLeSeuilTest!: TestSousLeSeuil;

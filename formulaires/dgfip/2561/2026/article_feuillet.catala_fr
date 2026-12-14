@@ -30,9 +30,8 @@ Ce que le feuillet laisse au déclarant est une entrée : pour chaque
 paiement, sa nature (l'éligibilité à l'abattement de 40 % est celle du 2°
 du 3 de l'article 158 du CGI, module Cgi_158), son montant brut, le
 prélèvement opéré et la façon dont les prélèvements sociaux ont été
-appliqués. Non écrits : les autres zones (identification, cessions,
-assurance vie, PEA, bénéficiaires non résidents, jetons de présence...),
-le feuillet n° 2561 bis et le feuillet n° 2561 ter remis au bénéficiaire
+appliqués. Les autres zones sont celles du champ Feuillet ci-dessous. Non
+écrits : le feuillet n° 2561 bis et le feuillet n° 2561 ter remis au bénéficiaire
 (article 49 I de l'annexe III, module Cgian3_49_i). Le dépôt se fait par
 procédé informatique « au plus tard le 15 février de l'année suivant celle
 des revenus concernés » (article 49 D de l'annexe III, module Cgian3_49_d).
@@ -99,6 +98,436 @@ champ d'application ZonesDuBénéficiaire:
       (liste de p parmi paiements tel que
         p.prélèvements_sociaux = SeulPrélèvementDeSolidarité)
       en p.montant_brut))
+```
+
+
+**Champ Feuillet.** Toutes les zones du feuillet n° 2561. Les zones de
+montant sont celles du champ ZonesDuBénéficiaire, auxquelles s'ajoutent les
+montants que le déclarant porte zone par zone (`montants`), arrondis à
+l'euro ; les zones d'identification sont des mentions à recopier, celles
+qui sont codées sont calculées :
+
+- AB : « T » si le bénéficiaire agit pour compte de tiers sans en donner
+  l'identité, « B » s'il opère pour son propre compte ;
+- AH (« 1 » compte bancaire, « 2 » contrat d'assurance, « 3 » autre) et BR
+  (« 1 » compte simple à « 6 » autres), informations facultatives ;
+- AO : rien pour une personne morale ; la case 1 pour un compte joint (BR
+  vaut alors 2) ; sinon la case 1 pour les hommes et la case 2 pour les
+  femmes ;
+- AF : le code 99 pour une personne née à l'étranger, sinon le code du
+  département de naissance ;
+- AQ, AC, BE, BF et BL : les dates, quand elles sont connues ; CY, la case
+  « Exercice ne coïncidant pas avec l'année civile ».
+
+```catala-metadata
+déclaration énumération ZoneDeMontant:
+  # « Avances, prêts ou acomptes » (2TS).
+  -- ZoneAW
+  # « Distributions non éligibles à l'abattement de 40 % » (2TS).
+  -- ZoneAZ
+  # « Dont valeurs étrangères ».
+  -- ZoneBA
+  # « Jetons de présence » (2TS).
+  -- ZoneBW
+  # « Revenus distribués éligibles à l'abattement de 40 % » (2DC).
+  -- ZoneAY
+  # « Produits attachés aux retraits en capital des PER » (2TZ).
+  -- ZoneBJ
+  # « Revenus exonérés ».
+  -- ZoneBB
+  # « Revenus soumis à prélèvement libératoire : base du prélèvement » (2EE).
+  -- ZoneBN
+  # « Montant du prélèvement ».
+  -- ZoneBP
+  # « Établissement financier européen : base de la retenue à la source ».
+  -- ZoneBV
+  # « Produits n'ouvrant pas droit à CSG déductible » (2CG).
+  -- ZoneBS
+  # « Produits susceptibles d'ouvrir droit à CSG déductible en cas d'option pour le barème progressif » (2BH).
+  -- ZoneDQ
+  # « Produits ouvrant toujours droit à CSG déductible » (2DF).
+  -- ZoneBU
+  # « Dispositions « de Ruyter » : produits déjà soumis au seul prélèvement de solidarité » (2DG).
+  -- ZoneBX
+  # « Produits à imposer à la CSG/CRDS » (2DI).
+  -- ZoneBZ
+  # « Contrats de moins de huit ans : produits des versements effectués avant le 27/09/17 soumis au barème » (2YY).
+  -- ZoneAV
+  # « Produits des versements effectués avant le 27/09/17 soumis à PFL » (2XX).
+  -- ZoneAX
+  # « Montant du PFL appliqué aux produits des versements effectués avant le 27/09/17 ».
+  -- ZoneAT
+  # « Produits des versements effectués à compter du 27/09/17 » (2ZZ).
+  -- ZoneAP
+  # « Contrats de plus de huit ans : produits des versements effectués avant le 27/09/17 avec abattement soumis au barème » (2CH).
+  -- ZoneBG
+  # « Produits des versements effectués avant le 27/09/17 avec abattement soumis à PFL » (2DH).
+  -- ZoneAM
+  # « Produits des versements effectués à compter du 27/09/17 » (2UU).
+  -- ZoneAL
+  # « DAC 1 : produits et gains versés à des résidents de l'UE ».
+  -- ZoneKB
+  # « Retenue à la source appliquée à des résidents de l'UE ».
+  -- ZoneKC
+  # « Jetons de présence versés à des résidents de l'UE ».
+  -- ZoneKA
+  # « Produits de placement à revenu fixe : gains » (2TR).
+  -- ZoneAR
+  # « Pertes ».
+  -- ZoneAS
+  # « Minibons et prêts dans le cadre du financement participatif : produits » (2TT).
+  -- ZoneKR
+  # « Pertes » (2TY).
+  -- ZoneKS
+  # « Cessions de valeurs mobilières : montant total des cessions ».
+  -- ZoneAN
+  # « Soultes reçues lors d'opérations d'échange ou d'apport de titres ».
+  -- ZoneAK
+  # « PEA : produits éligibles à l'abattement de 40 % des titres non cotés » (2FU).
+  -- ZoneBC
+  # « Produits non éligibles à l'abattement de 40 % des titres non cotés » (2TS).
+  -- ZoneBQ
+  # « Crédit d'impôt sur titres non cotés étrangers » (8VL).
+  -- ZoneBT
+  # « En cas de retrait ou clôture avant 5 ans ou PEA en perte : cumul des versements ».
+  -- ZoneBI
+  # « Valeur liquidative ».
+  -- ZoneBH
+  # « Retraits autorisés sur PEA de moins de 5 ans ».
+  -- ZoneBM
+  # « Épargne retraite : cotisations PERP et assimilées » (6RS).
+  -- ZoneCV
+  # « Cotisations des contrats « Madelin » » (6QS).
+  -- ZoneCX
+  # « Cotisations plan d'épargne retraite (PER) » (6NS).
+  -- ZoneJA
+  # « Retraits en capital des PER » (1AI).
+  -- ZoneJB
+  # « Crédit d'impôt restituable » (2CK).
+  -- ZoneAJ
+  # « Crédit d'impôt non restituable » (2AB).
+  -- ZoneAA
+  # « Crédit d'impôt prélèvement » (2CK).
+  -- ZoneAD
+  # « Frais : montant des frais » (2CA).
+  -- ZoneKF
+
+déclaration structure MontantDeZone:
+  donnée zone contenu ZoneDeMontant
+  donnée montant contenu argent
+
+# Les zones de texte du feuillet, que le déclarant recopie : Catala n'a pas
+# de type texte, elles ne sont que nommées ici.
+déclaration énumération MentionÀRecopier:
+  # Désignation du payeur : « Raison sociale » (ZM), « Complément d'adresse »
+  # (ZN), « N° de la voie » et « Bis, ter, quater » (ZO), « Nature et nom de
+  # la voie » (ZP), « Commune (libellé) » (ZQ), « Code postal » (ZR),
+  # « Bureau distributeur » (CR), « N° SIRET au 31-12-2026 » (ZS), « N°
+  # SIRET au 31-12-2025 » (ZT).
+  -- ZM
+  -- ZN
+  -- ZO
+  -- ZP
+  -- ZQ
+  -- ZR
+  -- CR
+  -- ZS
+  -- ZT
+  # Correspondant : « Nom » (ZX), « Prénom » (ZW), « Tél. » (ZZ),
+  # « Courriel » (ZY).
+  -- ZX
+  -- ZW
+  -- ZZ
+  -- ZY
+  # Compte : « Code établissement » (BO), « Code guichet » (AG),
+  # « Référence du compte » (AI).
+  -- BO
+  -- AG
+  -- AI
+  # Désignation du bénéficiaire : « Nom de famille » (ZC), « Prénoms » (ZD),
+  # « ou raison sociale » (ZE), « Complément d'adresse » (ZF), « N° de la
+  # voie » (ZG), « Nature et nom de la voie » (ZH), « Commune (libellé) »
+  # (ZI), « Nom d'usage » (CT), « Code postal » (ZJ), « Commune de
+  # naissance (libellé) » (AE, le nom du pays pour une personne née à
+  # l'étranger), « Ou n° SIRET » (CU).
+  -- ZC
+  -- ZD
+  -- ZE
+  -- ZF
+  -- ZG
+  -- ZH
+  -- ZI
+  -- CT
+  -- ZJ
+  -- AE
+  -- CU
+  # « Références du plan » (BD, PEA) et « Référence du PEP » (BK).
+  -- BD
+  -- BK
+
+déclaration énumération CodeBénéficiaire:
+  # « B » : opérations pour son propre compte.
+  -- B
+  # « T » : pour compte de tiers sans donner l'identité de ce dernier.
+  -- T
+
+déclaration énumération NatureDuCompte:
+  -- NonIndiquée
+  -- CompteBancaire
+  -- ContratDAssurance
+  -- AutreNature
+
+déclaration énumération TypeDeCompte:
+  -- NonIndiqué
+  -- CompteSimple
+  -- CompteJointEntreÉpouxOuPartenairesDePacs
+  -- CompteCollectif
+  -- Indivision
+  -- Succession
+  -- AutreType
+
+déclaration énumération Bénéficiaire:
+  -- PersonnePhysiqueHomme
+  -- PersonnePhysiqueFemme
+  -- PersonneMorale
+
+déclaration énumération CodeSexe:
+  -- AucunCode
+  -- Case1
+  -- Case2
+
+déclaration énumération DépartementDeNaissance:
+  -- SansObjet
+  # Le code du département, à recopier.
+  -- CodeDuDépartement
+  -- Code99
+
+déclaration champ d'application Feuillet:
+  entrée paiements contenu liste de Paiement
+  entrée montants contenu liste de MontantDeZone
+  entrée pour_compte_de_tiers contenu booléen
+  entrée bénéficiaire contenu Bénéficiaire
+  entrée né_à_l_étranger contenu booléen
+  entrée nature_du_compte contenu NatureDuCompte
+  entrée type_de_compte contenu TypeDeCompte
+  entrée période_de_référence contenu optionnel de date
+  entrée date_de_naissance contenu optionnel de date
+  entrée date_d_ouverture_du_plan contenu optionnel de date
+  entrée date_du_premier_retrait contenu optionnel de date
+  entrée date_d_ouverture_du_pep contenu optionnel de date
+  entrée exercice_décalé contenu booléen
+  interne zones contenu ZonesDuBénéficiaire
+  interne montant_porté contenu argent dépend de zone contenu ZoneDeMontant
+  interne montant_des_paiements contenu argent dépend de zone contenu ZoneDeMontant
+  interne montant contenu argent dépend de zone contenu ZoneDeMontant
+  résultat zone_aw contenu argent
+  résultat zone_az contenu argent
+  résultat zone_ba contenu argent
+  résultat zone_bw contenu argent
+  résultat zone_ay contenu argent
+  résultat zone_bj contenu argent
+  résultat zone_bb contenu argent
+  résultat zone_bn contenu argent
+  résultat zone_bp contenu argent
+  résultat zone_bv contenu argent
+  résultat zone_bs contenu argent
+  résultat zone_dq contenu argent
+  résultat zone_bu contenu argent
+  résultat zone_bx contenu argent
+  résultat zone_bz contenu argent
+  résultat zone_av contenu argent
+  résultat zone_ax contenu argent
+  résultat zone_at contenu argent
+  résultat zone_ap contenu argent
+  résultat zone_bg contenu argent
+  résultat zone_am contenu argent
+  résultat zone_al contenu argent
+  résultat zone_kb contenu argent
+  résultat zone_kc contenu argent
+  résultat zone_ka contenu argent
+  résultat zone_ar contenu argent
+  résultat zone_as contenu argent
+  résultat zone_kr contenu argent
+  résultat zone_ks contenu argent
+  résultat zone_an contenu argent
+  résultat zone_ak contenu argent
+  résultat zone_bc contenu argent
+  résultat zone_bq contenu argent
+  résultat zone_bt contenu argent
+  résultat zone_bi contenu argent
+  résultat zone_bh contenu argent
+  résultat zone_bm contenu argent
+  résultat zone_cv contenu argent
+  résultat zone_cx contenu argent
+  résultat zone_ja contenu argent
+  résultat zone_jb contenu argent
+  résultat zone_aj contenu argent
+  résultat zone_aa contenu argent
+  résultat zone_ad contenu argent
+  résultat zone_kf contenu argent
+  résultat zone_ab contenu CodeBénéficiaire
+  résultat zone_ah contenu NatureDuCompte
+  résultat zone_br contenu TypeDeCompte
+  résultat zone_ao contenu CodeSexe
+  résultat zone_af contenu DépartementDeNaissance
+  résultat zone_aq contenu optionnel de date
+  résultat zone_ac contenu optionnel de date
+  résultat zone_be contenu optionnel de date
+  résultat zone_bf contenu optionnel de date
+  résultat zone_bl contenu optionnel de date
+  résultat zone_cy contenu booléen
+```
+
+```catala
+champ d'application Feuillet:
+  définition zones égal à résultat de ZonesDuBénéficiaire avec {
+    -- paiements: paiements }
+  définition montant_porté de zone égal à
+    Argent.somme de (transforme chaque m parmi
+      (liste de m parmi montants tel que m.zone = zone) en m.montant)
+  # Les zones que le champ ZonesDuBénéficiaire tire des paiements.
+  définition montant_des_paiements de zone égal à
+    selon zone sous forme
+    -- ZoneAY: zones.ay
+    -- ZoneAZ: zones.az
+    -- ZoneAR: zones.ar
+    -- ZoneAD: zones.ad
+    -- ZoneDQ: zones.dq
+    -- ZoneBX: zones.bx
+    -- n'importe quel : 0 €
+  # « arrondissez la base imposable et l'impôt à l'euro le plus proche ».
+  définition montant de zone égal à
+    montant_des_paiements de zone + arrondi de (montant_porté de zone)
+  définition zone_aw égal à montant de ZoneAW
+  définition zone_az égal à montant de ZoneAZ
+  définition zone_ba égal à montant de ZoneBA
+  définition zone_bw égal à montant de ZoneBW
+  définition zone_ay égal à montant de ZoneAY
+  définition zone_bj égal à montant de ZoneBJ
+  définition zone_bb égal à montant de ZoneBB
+  définition zone_bn égal à montant de ZoneBN
+  définition zone_bp égal à montant de ZoneBP
+  définition zone_bv égal à montant de ZoneBV
+  définition zone_bs égal à montant de ZoneBS
+  définition zone_dq égal à montant de ZoneDQ
+  définition zone_bu égal à montant de ZoneBU
+  définition zone_bx égal à montant de ZoneBX
+  définition zone_bz égal à montant de ZoneBZ
+  définition zone_av égal à montant de ZoneAV
+  définition zone_ax égal à montant de ZoneAX
+  définition zone_at égal à montant de ZoneAT
+  définition zone_ap égal à montant de ZoneAP
+  définition zone_bg égal à montant de ZoneBG
+  définition zone_am égal à montant de ZoneAM
+  définition zone_al égal à montant de ZoneAL
+  définition zone_kb égal à montant de ZoneKB
+  définition zone_kc égal à montant de ZoneKC
+  définition zone_ka égal à montant de ZoneKA
+  définition zone_ar égal à montant de ZoneAR
+  définition zone_as égal à montant de ZoneAS
+  définition zone_kr égal à montant de ZoneKR
+  définition zone_ks égal à montant de ZoneKS
+  définition zone_an égal à montant de ZoneAN
+  définition zone_ak égal à montant de ZoneAK
+  définition zone_bc égal à montant de ZoneBC
+  définition zone_bq égal à montant de ZoneBQ
+  définition zone_bt égal à montant de ZoneBT
+  définition zone_bi égal à montant de ZoneBI
+  définition zone_bh égal à montant de ZoneBH
+  définition zone_bm égal à montant de ZoneBM
+  définition zone_cv égal à montant de ZoneCV
+  définition zone_cx égal à montant de ZoneCX
+  définition zone_ja égal à montant de ZoneJA
+  définition zone_jb égal à montant de ZoneJB
+  définition zone_aj égal à montant de ZoneAJ
+  définition zone_aa égal à montant de ZoneAA
+  définition zone_ad égal à montant de ZoneAD
+  définition zone_kf égal à montant de ZoneKF
+
+  définition zone_ab égal à si pour_compte_de_tiers alors T sinon B
+  définition zone_ah égal à nature_du_compte
+  définition zone_br égal à type_de_compte
+  # « Cochez également pour toute personne physique la case 1 pour les
+  # hommes et la case 2 pour les femmes » ; « Dans le cas des comptes joints
+  # cochez la case 1 » ; « Ne rien indiquer dans la zone « code sexe » si le
+  # bénéficiaire est une personne morale. »
+  définition zone_ao égal à
+    selon bénéficiaire sous forme
+    -- PersonneMorale: AucunCode
+    -- PersonnePhysiqueHomme: Case1
+    -- PersonnePhysiqueFemme:
+      si type_de_compte = CompteJointEntreÉpouxOuPartenairesDePacs
+      alors Case1 sinon Case2
+  # « S'il s'agit d'une personne née à l'étranger, indiquez [...] le code 99
+  # dans la zone département. »
+  définition zone_af égal à
+    si bénéficiaire = PersonneMorale alors SansObjet
+    sinon si né_à_l_étranger alors Code99
+    sinon CodeDuDépartement
+  définition zone_aq égal à période_de_référence
+  définition zone_ac égal à date_de_naissance
+  définition zone_be égal à date_d_ouverture_du_plan
+  définition zone_bf égal à date_du_premier_retrait
+  définition zone_bl égal à date_d_ouverture_du_pep
+  définition zone_cy égal à exercice_décalé
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFeuillet:
+  résultat r contenu Feuillet
+  résultat joint contenu Feuillet
+  résultat société contenu Feuillet
+
+champ d'application TestFeuillet:
+  # Un dividende de 1 000,40 € avec prélèvements sociaux et 12,8 %, des
+  # jetons de présence de 99,50 € et des frais de 10,49 €.
+  définition r égal à résultat de Feuillet avec {
+    -- paiements: [ Paiement {
+      -- nature: RevenusDistribuésÉligibles -- montant_brut: 1 000,40 €
+      -- prélèvement: 128,05 € -- prélèvements_sociaux: Appliqués } ]
+    -- montants: [
+      MontantDeZone { -- zone: ZoneBW -- montant: 99,50 € };
+      MontantDeZone { -- zone: ZoneKF -- montant: 10,49 € };
+      MontantDeZone { -- zone: ZoneAY -- montant: 100 € };
+      MontantDeZone { -- zone: ZoneAN -- montant: 30 000 000 € } ]
+    -- pour_compte_de_tiers: faux
+    -- bénéficiaire: PersonnePhysiqueFemme -- né_à_l_étranger: vrai
+    -- nature_du_compte: CompteBancaire -- type_de_compte: CompteSimple
+    -- période_de_référence: Absent
+    -- date_de_naissance: Présent contenu |1980-02-29|
+    -- date_d_ouverture_du_plan: Absent -- date_du_premier_retrait: Absent
+    -- date_d_ouverture_du_pep: Absent -- exercice_décalé: faux }
+  assertion r.zone_ay = 1 100 € et r.zone_ad = 128 € et r.zone_dq = 1 000 €
+  assertion r.zone_bw = 100 € et r.zone_kf = 10 € et r.zone_bx = 0 €
+  assertion r.zone_an = 30 000 000 € et r.zone_aw = 0 €
+  assertion r.zone_ab = B et r.zone_ao = Case2 et r.zone_af = Code99
+  assertion r.zone_ac = Présent contenu |1980-02-29| et non r.zone_cy
+  définition joint égal à résultat de Feuillet avec {
+    -- paiements: [] -- montants: [] -- pour_compte_de_tiers: vrai
+    -- bénéficiaire: PersonnePhysiqueFemme -- né_à_l_étranger: faux
+    -- nature_du_compte: NonIndiquée
+    -- type_de_compte: CompteJointEntreÉpouxOuPartenairesDePacs
+    -- période_de_référence: Absent -- date_de_naissance: Absent
+    -- date_d_ouverture_du_plan: Absent -- date_du_premier_retrait: Absent
+    -- date_d_ouverture_du_pep: Absent -- exercice_décalé: faux }
+  assertion joint.zone_ab = T et joint.zone_ao = Case1
+  assertion joint.zone_af = CodeDuDépartement
+  définition société égal à résultat de Feuillet avec {
+    -- paiements: [] -- montants: [
+      MontantDeZone { -- zone: ZoneBN -- montant: 100 € };
+      MontantDeZone { -- zone: ZoneBP -- montant: 12,80 € } ]
+    -- pour_compte_de_tiers: faux
+    -- bénéficiaire: PersonneMorale -- né_à_l_étranger: faux
+    -- nature_du_compte: NonIndiquée -- type_de_compte: NonIndiqué
+    -- période_de_référence: Présent contenu |2026-06-30|
+    -- date_de_naissance: Absent
+    -- date_d_ouverture_du_plan: Absent -- date_du_premier_retrait: Absent
+    -- date_d_ouverture_du_pep: Absent -- exercice_décalé: vrai }
+  # Notice : « reporter 100 dans la zone BN et 13 dans la zone BP ».
+  assertion société.zone_bn = 100 € et société.zone_bp = 13 €
+  assertion société.zone_ao = AucunCode et société.zone_af = SansObjet
+  assertion société.zone_cy et société.zone_aq = Présent contenu |2026-06-30|
 ```
 
 ### Formulaire

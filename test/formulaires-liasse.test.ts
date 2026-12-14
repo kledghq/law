@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import type { FormHeld, ForMillesime } from '../src/api/formulaires.js'
 import {
+  form2065Boxes,
+  form2065BisBoxes,
   form2033ABalanceSheet,
   form2033BAccountingResult,
   form2033BTaxResult,
@@ -562,5 +564,55 @@ describe('2065-SD and 2065 bis-SD', () => {
     expect(() => form2065BisDistributions({ millesime: m, boxes: { i: 100 } as never })).toThrow(/takes no box i/)
     expect(held(form2065BisLongTermLosses({ millesime: m, openingCents: 1_000_000, imputedCents: 400_000, realisedCents: 150_000 }))).toMatchObject({ carriedForward: 7_500, excessImputation: false })
     expect(held(form2065BisLongTermLosses({ millesime: m, openingCents: 100_000, imputedCents: 150_000, realisedCents: 0 })).excessImputation).toBe(true)
+  })
+})
+
+describe('2065-SD and 2065 bis-SD: every box', () => {
+  const sasu = { openedOn: '2026-01-01', closedOn: '2026-12-31', length: { months: 12 }, regime: 'simplified' as const, taxResultCents: 8_000_040, turnoverCents: 50_000_000 }
+  it('splits the profit between 15 % and the normal rate by CGI 219', () => {
+    const r = held(form2065Boxes({ millesime: 2026, ...sasu, longTermGains15Cents: 123_450, reliefs: { '44_sexies': 100_000, exempt_profit_or_loss: -30_000 }, rentalReceiptsCents: 1_000_000, joinedGroupOn: '2025-01-01' }))
+    expect(r).toMatchObject({ profit15: 42_500, profitNormalRate: 37_500, loss: 0, longTermGains15: 1_235, reliefsTotal: 700, rentalReceipts: 10_000, rentalContribution: 250, simplifiedRegimeBox: true, normalRegimeBox: false, joinedGroupOn: '2025-01-01', computerisedAccountingYes: true, computerisedAccountingNo: false, ogaOmgaBox: false })
+    expect(r.reliefs).toMatchObject({ '44_sexies': 1_000, exempt_profit_or_loss: -300, siic: 0 })
+    expect(r.ces).toMatchObject({ base: 0, ratePercent: 0, contribution: 0 })
+  })
+  it('prorates the ceiling of the 15 % rate to a six-month exercice, and takes all at the normal rate above 10 M€', () => {
+    expect(held(form2065Boxes({ millesime: 2026, ...sasu, length: { months: 6 }, openedOn: '2026-07-01' }))).toMatchObject({ profit15: 21_250, profitNormalRate: 58_750 })
+    expect(held(form2065Boxes({ millesime: 2026, ...sasu, taxResultCents: 3_000_000_000, turnoverCents: 120_000_000_000, regime: 'normal', ces: { previousTurnoverCents: 100_000_000_000, corporateTaxCents: 750_000_000, previousCorporateTaxCents: 650_000_000 } }))).toMatchObject({
+      profit15: 0,
+      profitNormalRate: 30_000_000,
+      normalRegimeBox: true,
+      ces: { base: 7_000_000, turnover: 1_200_000_000, ratePercent: 20.6, contribution: 1_442_000 },
+      ctm: { ratePercent: 12, contribution: 0 },
+    })
+  })
+  it('reports a loss, and all at the normal rate before CGI 219 is written (2023)', () => {
+    expect(held(form2065Boxes({ millesime: 2026, ...sasu, taxResultCents: -1_234_560 }))).toMatchObject({ loss: 12_346, profit15: 0, profitNormalRate: 0 })
+    expect(held(form2065Boxes({ millesime: 2026, ...sasu, openedOn: '2022-01-01', closedOn: '2022-12-31', taxResultCents: 1_000_000 }))).toMatchObject({ profit15: 0, profitNormalRate: 10_000 })
+  })
+  it('has the OGA box in 2025 and no CES or CTM', () => {
+    const r = held(form2065Boxes({ millesime: 2025, ...sasu, openedOn: '2025-01-01', closedOn: '2025-12-31', approvedBody: 'oga_omga', computerisedAccounting: false }))
+    expect(r).toMatchObject({ profit15: 42_500, ces: null, ctm: null, ogaOmgaBox: true, viseurBox: false, computerisedAccountingNo: true, ecfDate: null })
+    expect(r.sources[0].url).toContain('2065-sd_4994.pdf')
+    expect(form2065Boxes({ millesime: 2024, ...sasu })).toEqual({ available: false, millesime: 2024 })
+    expect(held(form2065Boxes({ millesime: 2026, ...sasu, ecfDate: '2027-03-01' })).ecfDate).toBe('2027-03-01')
+  })
+  it('fills every box of the annexe', () => {
+    for (const millesime of [2025, 2026]) {
+      const r = held(form2065BisBoxes({
+        millesime,
+        distributions: { a: 2_500_000_000, d: 100_049, i: 2_500_000_000 },
+        members: [{ shares: 100, year: 2025, salaryCents: 4_000_050, representationRefundsCents: 12_020 }],
+        salariesCents: 1_200_060,
+        longTermLosses: { '15': { openingCents: 1_000_000, imputedCents: 400_000, realisedCents: 150_000 } },
+        giftsCents: 50_050,
+        receipts: 3,
+      }))
+      expect(r.distributions).toMatchObject({ a: 25_000_000, d: 1_000, i: 25_000_000, j: 0 })
+      expect(r.total).toBe(25_001_000)
+      expect(r.members).toEqual([{ shares: 100, year: 2025, salary: 40_001, representationAllowances: 0, representationRefunds: 120, professionalAllowances: 0, professionalRefunds: 0 }])
+      expect(r).toMatchObject({ salaries: 12_001, retrocessions: 0, gifts: 501, receipts: 3 })
+      expect(r.longTermLosses['15']).toEqual({ opening: 10_000, imputed: 4_000, realised: 1_500, carriedForward: 7_500, excessImputation: false })
+      expect(r.longTermLosses['0'].carriedForward).toBe(0)
+    }
   })
 })

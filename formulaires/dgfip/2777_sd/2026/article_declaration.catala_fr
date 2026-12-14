@@ -1,43 +1,77 @@
 > Module Rcm2777_2026_declaration
 
+> Usage de Cgi_117_quater
+
+> Usage de Cgi_125_a
+
+> Usage de Cgi_187
+
+> Usage de Cgi_235_ter
+
+> Usage de Cgi_1678_quater
+
+> Usage de Securite_sociale_l136_8
+
+> Usage de Ordonnance_96_50_19
+
 ## Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions
 
 _Cerfa n° 10024*35, notice n° 50302#26, impots.gouv.fr, retrieved 2026-12-13: 2777-sd_5335.pdf, pages 1 à 4; 2777-sd_5087.pdf, pages 1 à 18._
 
-**Déclaration n° 2777-SD (millésime 2026) d'un mois de paiements de
-dividendes et d'intérêts à des personnes physiques domiciliées en France.**
-Le champ DéclarationMensuelle fait, pour les paiements d'un mois, les
-opérations que la déclaration mensuelle (cadre « Paiement », A) imprime à
-côté de ses lignes, chaque base et chaque montant arrondi à l'euro le plus
-proche (« les fractions d'euro inférieures à 0,50 sont négligées, celles
+**Déclaration n° 2777-SD (millésime 2026) des prélèvements et retenues à
+la source sur les revenus de capitaux mobiliers, et des contributions et
+prélèvements sociaux.** Le champ Déclaration fait chaque case de la
+déclaration, chaque base et chaque montant arrondi à l'euro le plus proche
+(« les fractions d'euro inférieures à 0,50 sont négligées, celles
 supérieures ou égales à 0,50 sont comptées pour 1 », notice) :
 
-- cadre 1, ligne AB : intérêts soumis au prélèvement de l'article 125 A,
-  12,8 % ; cadre 3, ligne EA : revenus distribués soumis au prélèvement de
-  l'article 117 quater, 12,8 % ; cadre 8, ligne IL, et cadre 9, ligne OP
-  (sans régularisation) : leur total ;
-- cadre 10 : contribution sociale généralisée au taux applicable depuis le
-  01-01-2019, 9,2 % (ligne QG), ou depuis le 01-01-2026, 10,6 % (ligne QI),
-  selon la date du paiement, total PQ ; prélèvement de solidarité, 7,5 %
-  (ligne QH), total PG ; contribution pour le remboursement de la dette
-  sociale, 0,5 %, revenus distribués de l'article 117 quater (ligne AAC) et
-  autres produits (ligne AAI, où sont portés ici les intérêts de comptes
-  courants d'associés), total PU ;
-- total à payer QR : OP + PQ + PS + PR + PG + PU, les lignes PS et PR
-  (prélèvement social et contribution additionnelle, jusqu'en 2018) étant
-  nulles.
+- les lignes à taux (cadres 1 à 4, 6, 7 et 10) : la base, puis l'impôt,
+  base × taux. Le taux est celui de l'article que la ligne applique quand il
+  est écrit en Catala : article 125 A (AB), article 117 quater (EA), article
+  187 (GI, HA, HF, HK, HE ; HK par le taux normal de l'article 219), CSS
+  L136-8 (QG au 1er janvier 2019, QI au 1er janvier 2026), article 235 ter
+  (QH), ordonnance n° 96-50, article 19 (AAA à AAI). Sinon c'est le taux
+  imprimé (CO, DC, cadre 2, GH, HD, taux historiques du cadre 10) ou celui
+  de la notice (CL, 40 %). Les dividendes et intérêts payés à des personnes
+  physiques domiciliées en France (`paiements`) alimentent AB, EA, QG ou QI
+  (selon la date du paiement), QH, AAC et AAI ; les autres bases sont
+  données ligne par ligne (`bases`) ;
+- cadre 5 : la base (A + B) – (C + D) et la retenue de chaque ligne (CQ au
+  taux de l'article 187 pour les personnes morales, CC à celui des
+  personnes physiques, CZ et CY au taux conventionnel indiqué) ;
+- cadre 7 : les lignes conventionnelles, HG (personnes physiques), HH
+  (personnes morales), HI = HG + HH, HL et HJ ;
+- cadre 8 : IL ; cadre 9 : JK, la colonne C des lignes A à E, KY, KX, LM =
+  KY + KX, MM, NP, NQ et OP = IL – (JK + LM + MM + NP) + NQ ;
+- cadre 10 : PQ, PS, PG et PU ;
+- cadre 11 : RY = base × 90 % (article 1678 quater, II, module
+  Cgi_1678_quater) ; ABA et ABB = base × 17,2 % × 90 %, ABC et ABD = base ×
+  18,6 % × 90 %, les taux globaux étant la somme des taux de CSG, de
+  prélèvement de solidarité et de CRDS des modules cités ;
+- cadres 12 et 13 : SE, SI, TJ, TC, SF et TG ;
+- cadre « Paiement » : QR, selon la ligne servie (A, B ou C) ; le crédit, le
+  report QT (impossible sur la déclaration de février) et le remboursement
+  QS.
+
+Lectures. La ligne IL est le total des impôts des cadres 1 à 6 et de la
+ligne HI. La ligne TC est portée en montant positif et retranchée. Le
+formulaire n'impute pas l'acompte ABD (janvier, 18,6 %) aux lignes TJ et TG :
+ce champ l'impute comme ABC l'est en janvier (11,1 / 18,6 et 7,5 / 18,6), la
+notice imputant « le versement déjà effectué le 15 octobre ». Les taux de 90 %
+des acomptes sur prélèvements sociaux (article L. 138-21 du code de la
+sécurité sociale, non écrit ici) sont ceux du formulaire.
 
 Ce que la déclaration laisse au déclarant est une entrée : pour chaque
 paiement, sa nature, sa date, la base du prélèvement (le montant brut, nul
 quand le bénéficiaire en est dispensé ou n'y est pas assujetti : modules
 Cgi_117_quater et Cgi_125_a) et la base des contributions sociales (nulle
-quand elles ne sont pas dues : module Securite_sociale_l136_7). Un paiement
-d'avant 2019 n'a pas de ligne de CSG ici (le taux de 9,9 % de 2018, ligne
-QE, n'est pas écrit). Non écrits : les autres cadres (assurance vie,
-retenues à la source des non-résidents, régularisations du cadre 9,
-acomptes et imputations des cadres 11 à 13), la déclaration d'acompte (B)
-et celle de régularisation (C). La déclaration se dépose dans les quinze
-jours qui suivent le mois du paiement (articles 1671 C et 1678 quater).
+quand elles ne sont pas dues : module Securite_sociale_l136_7) ; les autres
+bases, les lignes du cadre 5, les taux conventionnels, les régularisations
+et les acomptes versés. Les zones de texte (identification, coordonnées
+bancaires, signature) sont nommées par l'énumération MentionÀRecopier ; le
+cadre réservé à l'administration n'est pas servi par le déclarant. La
+déclaration se dépose dans les quinze jours qui suivent le mois du paiement
+(articles 1671 C et 1678 quater).
 
 ```catala-metadata
 déclaration énumération NatureDuPaiement:
@@ -54,13 +88,880 @@ déclaration structure Paiement:
   # Montant brut soumis aux contributions sociales (0 € si non dues).
   donnée base_contributions contenu argent
 
-déclaration champ d'application DéclarationMensuelle:
+# Les lignes « BASE IMPOSABLE | TAUX | CODE | IMPÔT » dont l'impôt est la
+# base multipliée par un taux : celui que la ligne imprime ou celui de
+# l'article qu'elle applique.
+déclaration énumération LigneÀTaux:
+  # Cadre 1 : « Intérêts, arrérages et produits de toute nature » 12,8 %.
+  -- AB
+  # « Produits versés dans un État ou territoire non coopératif » 75 %.
+  -- CO
+  # « Produits d'épargne solidaire de partage » 5 %.
+  -- DC
+  # Cadre 2, primes versées avant le 27-09-17, bons émis à compter du 01-01-90 « de moins de 4 ans » 35 %.
+  -- DE
+  # « de 4 à moins de 8 ans » 15 %.
+  -- DF
+  # « de 8 ans et plus » 7,5 %.
+  -- DK
+  # bons émis entre le 01-01-83 et le 31-12-89 « de moins de 2 ans » 45 %.
+  -- DG
+  # « de 2 à moins de 4 ans » 25 %.
+  -- DH
+  # « de 4 à moins de 6 ans » 15 %.
+  -- DI
+  # « de 6 ans et plus » 7,5 %.
+  -- DL
+  # primes versées à compter du 27-09-17, bons de 6 ou 8 ans et plus, 7,5 %.
+  -- DP
+  # primes versées à compter du 27-09-17, « autres cas » 12,8 %.
+  -- DQ
+  # « Primes versées à compter du 10-10-19 pour les bons émis avant le 01-01-83 » 7,5 %.
+  -- DD
+  # Produits bénéficiant à des personnes d'un État ou territoire non coopératif, 75 %.
+  -- DO
+  # Cadre 3 : « Revenus distribués » 12,8 %.
+  -- EA
+  # Cadre 4 : « Autres produits soumis à prélèvements » ….. %.
+  -- CL
+  # Cadre 6 : bons de caisse, « bénéficiaires personnes morales » 15 %.
+  -- GH
+  # « bénéficiaires personnes physiques » 12,8 %.
+  -- GI
+  # Cadre 7 : « Personnes morales » 75 %.
+  -- HA
+  # « Personnes physiques » 75 %.
+  -- HF
+  # « Personnes morales » 25 %.
+  -- HK
+  # « Dividendes et autres revenus distribués (taux légaux en France) – Personnes morales » 15 %.
+  -- HD
+  # « – Personnes physiques » 12,8 %.
+  -- HE
+  # Cadre 10, CSG : « entre le 01-01-1997 et le 31-12-1997 » 3,4 %.
+  -- PP
+  # « entre le 01-01-1998 et le 31-12-2004 » 7,5 %.
+  -- PW
+  # « entre le 01-01-2005 et le 31-12-2017 » 8,2 %.
+  -- PN
+  # « entre le 01-01-2018 et le 31-12-2018 » 9,9 %.
+  -- QE
+  # « depuis le 01-01-2019 » 9,2 %.
+  -- QG
+  # « depuis le 01-01-2026 » 10,6 %.
+  -- QI
+  # Prélèvement social : « avant le 01-01-2011 » 2 %.
+  -- PY
+  # « entre le 01-01-2011 et le 30-09-2011 » 2,2 %.
+  -- QA
+  # « entre le 01-10-2011 et le 30-06-2012 » 3,4 %.
+  -- QB
+  # « entre le 01-07-2012 et le 31-12-2012 » 5,4 %.
+  -- QC
+  # « entre le 01-01-2013 et le 31-12-2018 » 4,5 %.
+  -- QD
+  # Contribution additionnelle : « entre le 01-07-2004 et le 31-12-2018 » 0,3 %.
+  -- PR
+  # Contribution additionnelle 1,1 % : « entre le 01-01-2009 et le 31-12-2012 ».
+  -- PF
+  # Prélèvement de solidarité « entre le 01-01-2013 et le 31-12-2018 » 2 %.
+  -- QF
+  # Prélèvement de solidarité « depuis le 01-01-2019 » 7,5 %.
+  -- QH
+  # CRDS 0,5 % : « Intérêts sur livrets ».
+  -- AAA
+  # « Revenus obligataires ».
+  -- AAB
+  # « Revenus distribués entrant dans le champ de l'article 117 quater du CGI ».
+  -- AAC
+  # « Produits des plans et comptes épargne logement (PEL et CEL) ».
+  -- AAD
+  # « Gains sur plans d'épargne en actions (PEA et PEA-PME) ».
+  -- AAE
+  # « Produits de la participation ou de l'épargne salariale (PEE, PEI, Perco) ».
+  -- AAF
+  # « Produits des contrats de capitalisation ou assimilés multi-supports ou en UC ».
+  -- AAG
+  # « Produits des contrats de capitalisation ou assimilés en euros ».
+  -- AAH
+  # « Autres produits ».
+  -- AAI
+
+# Une base portée par le déclarant sur une ligne à taux (elle s'ajoute, pour
+# AB, EA, QG, QI, QH, AAC et AAI, aux bases tirées des paiements).
+déclaration structure BaseDeLigne:
+  donnée ligne contenu LigneÀTaux
+  donnée base contenu argent
+
+# Cadre 5 : les quatre lignes de la retenue sur les bénéfices des sociétés
+# étrangères, CQ (25 %), CZ (taux conventionnel), CC (12,8 %), CY (taux
+# conventionnel).
+déclaration énumération LigneDuCadre5:
+  -- CQ
+  -- CZ
+  -- CC
+  -- CY
+
+déclaration structure BénéficesDeSociétéÉtrangère:
+  donnée ligne contenu LigneDuCadre5
+  # « Bénéfices et plus-values retenus pour l'assiette de l'IS (A) »
+  donnée a contenu argent
+  # « Bénéfices et plus-values de l'exercice, non compris dans la base de
+  # l'IS (B) »
+  donnée b contenu argent
+  # « IS dû pour l'exercice (C) »
+  donnée c contenu argent
+  # « Bénéfices ou plus-values antérieurs, compris dans la base de l'IS (D) »
+  donnée d contenu argent
+  # Le taux conventionnel des lignes CZ et CY (ignoré pour CQ et CC).
+  donnée taux_conventionnel contenu décimal
+
+# Cadre 7 : une ligne « Dividendes et autres revenus distribués supportant
+# une retenue à la source inférieure au taux légal en application des
+# conventions internationales » (5 %, 10 %, 12 %, 12,5 %, 15 %, 20 % ou un
+# taux à indiquer).
+déclaration structure RetenueConventionnelle:
+  donnée personne_physique contenu booléen
+  donnée taux contenu décimal
+  donnée base contenu argent
+
+# Cadre 9 B : une ligne A à E du tableau des régularisations au titre des
+# formulaires 5000 et 5001.
+déclaration structure RégularisationAuTitreDesFormulaires5000:
+  # « Déclaration n° 2777 du mois de versement » (Mois, Année).
+  donnée mois_de_versement contenu date
+  # « A- RÉGULARISATION HORS PFU »
+  donnée hors_pfu contenu argent
+  # « B- RÉGULARISATION PFU »
+  donnée pfu contenu argent
+
+# Cadre « Paiement » : la ligne A, B ou C servie.
+déclaration énumération Déclaration2777:
+  # « A – Déclaration mensuelle (cadres 11, 12 et 13 non servis) »
+  -- Mensuelle
+  # « B – Déclaration d'acompte (cadre 11 servi) », celle de septembre,
+  # déposée au 15 octobre.
+  -- DéclarationDAcompte
+  # « C – Déclaration de régularisation », « Déclaration n° 2777 de janvier
+  # N (au titre de décembre N – 1) ».
+  -- RégularisationDeJanvier
+  # « Déclaration n° 2777 de février N (au titre de janvier N) ».
+  -- RégularisationDeFévrier
+
+# Cadre « Demande de report ou de remboursement ».
+déclaration énumération DemandeSurCrédit:
+  -- AucuneDemande
+  # « demande le report du crédit » (QT).
+  -- Report
+  # « demande le remboursement de la somme de [...] € » (QS).
+  -- Remboursement
+
+# Les zones de texte de la déclaration, que le déclarant recopie : Catala
+# n'a pas de type texte, elles ne sont que nommées ici.
+déclaration énumération MentionÀRecopier:
+  # Identification du redevable : « DÉNOMINATION ».
+  -- Dénomination
+  # « ADRESSE DU SIÈGE SOCIAL ».
+  -- AdresseDuSiègeSocial
+  # « ADRESSE DU PRINCIPAL ÉTABLISSEMENT ».
+  -- AdresseDuPrincipalÉtablissement
+  # « NOM DU DESTINATAIRE ET ADRESSE DE CORRESPONDANCE ».
+  -- NomDuDestinataireEtAdresseDeCorrespondance
+  # « Indiquez votre numéro de téléphone ».
+  -- Téléphone
+  # « N° SIREN DU PRINCIPAL ÉTABLISSEMENT ».
+  -- Siren
+  # « ADRESSE COURRIEL DE CONTACT ».
+  -- AdresseCourriel
+  # Demande de report ou de remboursement : « Nom ou dénomination ou personne
+  # ayant qualité pour agir ».
+  -- NomDuDemandeur
+  # « Compte : BIC », « IBAN », « Titulaire du compte », « Date »,
+  # « Signature ».
+  -- Bic
+  -- Iban
+  -- TitulaireDuCompte
+  -- DateDeLaDemande
+  -- Signature
+
+déclaration champ d'application Déclaration:
+  # « Déclaration relative au mois de » : un jour du mois au cours duquel
+  # les revenus ont été payés (les taux des articles appliqués sont ceux de
+  # ce jour).
+  entrée mois_déclaré contenu date
+  # La ligne du cadre « Paiement » servie, et « Versement de l'acompte dû au
+  # 15 octobre » coché pour l'acompte.
+  entrée ligne_servie contenu Déclaration2777
   entrée paiements contenu liste de Paiement
+  entrée bases contenu liste de BaseDeLigne
+  entrée cadre_5 contenu liste de BénéficesDeSociétéÉtrangère
+  entrée retenues_conventionnelles contenu liste de RetenueConventionnelle
+  # HL : « Dont montant des sommes visées au 1 de l'article 119 bis A du CGI
+  # et retenues y afférentes ».
+  entrée montant_hl contenu argent
+  # HJ : « Montant des produits visés aux articles 108 à 117 bis du CGI ayant
+  # bénéficié de l'exonération de retenue à la source sur le fondement du 2
+  # de l'article 119 bis du CGI ».
+  entrée montant_hj contenu argent
+  # JK : crédit des déclarations précédentes non remboursé.
+  entrée montant_jk contenu argent
+  entrée régularisations_5000 contenu liste de RégularisationAuTitreDesFormulaires5000
+  # MM, NP, NQ : régularisations PFU, hors PFU, personnes morales.
+  entrée montant_mm contenu argent
+  entrée montant_np contenu argent
+  entrée montant_nq contenu argent
+  # Cadre 11 : bases des acomptes (RY : prélèvements et retenues de
+  # décembre de l'année précédente ; ABA, ABB à 17,2 % et ABC, ABD à 18,6 % :
+  # assiettes de décembre de l'année précédente et de janvier).
+  entrée base_ry contenu argent
+  entrée base_aba contenu argent
+  entrée base_abb contenu argent
+  entrée base_abc contenu argent
+  entrée base_abd contenu argent
+  # Cadre 12 : les acomptes RY, ABA, ABB, ABC et ABD versés au 15 octobre de
+  # l'année précédente, et TC, le crédit (montant positif) de la déclaration
+  # de janvier reporté sur celle de février.
+  entrée versé_ry contenu argent
+  entrée versé_aba contenu argent
+  entrée versé_abb contenu argent
+  entrée versé_abc contenu argent
+  entrée versé_abd contenu argent
+  entrée crédit_tc contenu argent
+  entrée demande contenu DemandeSurCrédit
   interne somme_prélèvement contenu argent
     dépend de nature contenu NatureDuPaiement
   interne somme_contributions contenu argent
     dépend de nature contenu NatureDuPaiement
   interne somme_csg contenu argent dépend de depuis_2026 contenu booléen
+  interne somme_solidarité contenu argent
+  interne base_déclarée contenu argent dépend de ligne contenu LigneÀTaux
+  interne taux contenu décimal dépend de ligne contenu LigneÀTaux
+  interne taux_125_a contenu décimal
+  interne taux_117_quater contenu décimal
+  interne retenue_personnes_physiques contenu décimal
+  interne retenue_personnes_morales contenu décimal
+  interne retenue_état_non_coopératif contenu décimal
+  interne taux_csg_2019 contenu décimal
+  interne taux_csg_2026 contenu décimal
+  interne taux_solidarité contenu décimal
+  interne taux_crds contenu décimal
+  interne taux_acompte_prélèvements contenu décimal
+  interne base_du_cadre_5 contenu argent dépend de ligne contenu LigneDuCadre5
+  interne taux_du_cadre_5 contenu décimal dépend de ligne contenu LigneDuCadre5
+  interne retenues_conventionnelles_de contenu argent
+    dépend de personne_physique contenu booléen
+  interne avant_imputation contenu argent
+  # « Versement de l'acompte dû au 15 octobre » (case cochée).
+  résultat acompte_au_15_octobre contenu booléen
+  résultat base_ab contenu argent
+  résultat ligne_ab contenu argent
+  résultat base_co contenu argent
+  résultat ligne_co contenu argent
+  résultat base_dc contenu argent
+  résultat ligne_dc contenu argent
+  résultat base_de contenu argent
+  résultat ligne_de contenu argent
+  résultat base_df contenu argent
+  résultat ligne_df contenu argent
+  résultat base_dk contenu argent
+  résultat ligne_dk contenu argent
+  résultat base_dg contenu argent
+  résultat ligne_dg contenu argent
+  résultat base_dh contenu argent
+  résultat ligne_dh contenu argent
+  résultat base_di contenu argent
+  résultat ligne_di contenu argent
+  résultat base_dl contenu argent
+  résultat ligne_dl contenu argent
+  résultat base_dp contenu argent
+  résultat ligne_dp contenu argent
+  résultat base_dq contenu argent
+  résultat ligne_dq contenu argent
+  résultat base_dd contenu argent
+  résultat ligne_dd contenu argent
+  résultat base_do contenu argent
+  résultat ligne_do contenu argent
+  résultat base_ea contenu argent
+  résultat ligne_ea contenu argent
+  résultat base_cl contenu argent
+  résultat ligne_cl contenu argent
+  résultat base_gh contenu argent
+  résultat ligne_gh contenu argent
+  résultat base_gi contenu argent
+  résultat ligne_gi contenu argent
+  résultat base_ha contenu argent
+  résultat ligne_ha contenu argent
+  résultat base_hf contenu argent
+  résultat ligne_hf contenu argent
+  résultat base_hk contenu argent
+  résultat ligne_hk contenu argent
+  résultat base_hd contenu argent
+  résultat ligne_hd contenu argent
+  résultat base_he contenu argent
+  résultat ligne_he contenu argent
+  résultat base_pp contenu argent
+  résultat ligne_pp contenu argent
+  résultat base_pw contenu argent
+  résultat ligne_pw contenu argent
+  résultat base_pn contenu argent
+  résultat ligne_pn contenu argent
+  résultat base_qe contenu argent
+  résultat ligne_qe contenu argent
+  résultat base_qg contenu argent
+  résultat ligne_qg contenu argent
+  résultat base_qi contenu argent
+  résultat ligne_qi contenu argent
+  résultat base_py contenu argent
+  résultat ligne_py contenu argent
+  résultat base_qa contenu argent
+  résultat ligne_qa contenu argent
+  résultat base_qb contenu argent
+  résultat ligne_qb contenu argent
+  résultat base_qc contenu argent
+  résultat ligne_qc contenu argent
+  résultat base_qd contenu argent
+  résultat ligne_qd contenu argent
+  résultat base_pr contenu argent
+  résultat ligne_pr contenu argent
+  résultat base_pf contenu argent
+  résultat ligne_pf contenu argent
+  résultat base_qf contenu argent
+  résultat ligne_qf contenu argent
+  résultat base_qh contenu argent
+  résultat ligne_qh contenu argent
+  résultat base_aaa contenu argent
+  résultat ligne_aaa contenu argent
+  résultat base_aab contenu argent
+  résultat ligne_aab contenu argent
+  résultat base_aac contenu argent
+  résultat ligne_aac contenu argent
+  résultat base_aad contenu argent
+  résultat ligne_aad contenu argent
+  résultat base_aae contenu argent
+  résultat ligne_aae contenu argent
+  résultat base_aaf contenu argent
+  résultat ligne_aaf contenu argent
+  résultat base_aag contenu argent
+  résultat ligne_aag contenu argent
+  résultat base_aah contenu argent
+  résultat ligne_aah contenu argent
+  résultat base_aai contenu argent
+  résultat ligne_aai contenu argent
+  résultat base_cq contenu argent
+  résultat ligne_cq contenu argent
+  résultat base_cz contenu argent
+  résultat ligne_cz contenu argent
+  résultat base_cc contenu argent
+  résultat ligne_cc contenu argent
+  résultat base_cy contenu argent
+  résultat ligne_cy contenu argent
+  # Les retenues des lignes conventionnelles du cadre 7, dans l'ordre.
+  résultat retenues_conventionnelles_calculées contenu liste de argent
+  résultat ligne_hg contenu argent
+  résultat ligne_hh contenu argent
+  résultat ligne_hi contenu argent
+  résultat ligne_hl contenu argent
+  résultat ligne_hj contenu argent
+  résultat ligne_il contenu argent
+  résultat ligne_jk contenu argent
+  # Colonne C de chaque ligne A à E du cadre 9 B.
+  résultat régularisations_5000_c contenu liste de argent
+  résultat ligne_ky contenu argent
+  résultat ligne_kx contenu argent
+  résultat ligne_lm contenu argent
+  résultat ligne_mm contenu argent
+  résultat ligne_np contenu argent
+  résultat ligne_nq contenu argent
+  résultat ligne_op contenu argent
+  résultat ligne_pq contenu argent
+  résultat ligne_ps contenu argent
+  résultat ligne_pg contenu argent
+  résultat ligne_pu contenu argent
+  résultat taux_global_ancien contenu décimal
+  résultat taux_global_nouveau contenu décimal
+  résultat base_ry_arrondie contenu argent
+  résultat ligne_ry contenu argent
+  résultat base_aba_arrondie contenu argent
+  résultat ligne_aba contenu argent
+  résultat base_abb_arrondie contenu argent
+  résultat ligne_abb contenu argent
+  résultat base_abc_arrondie contenu argent
+  résultat ligne_abc contenu argent
+  résultat base_abd_arrondie contenu argent
+  résultat ligne_abd contenu argent
+  résultat ligne_se contenu argent
+  résultat ligne_si contenu argent
+  résultat ligne_tj contenu argent
+  résultat ligne_tc contenu argent
+  résultat ligne_sf contenu argent
+  résultat ligne_tg contenu argent
+  résultat ligne_qr contenu argent
+  # Le crédit de la déclaration (OP + PS + PR + PG négatif, ou QR négatif
+  # pour une déclaration de régularisation), en montant positif.
+  résultat crédit contenu argent
+  résultat report_possible contenu booléen
+  résultat ligne_qt contenu argent
+  résultat ligne_qs contenu argent
+```
+
+```catala
+champ d'application Déclaration:
+  définition acompte_au_15_octobre égal à
+    ligne_servie sous forme DéclarationDAcompte
+
+  # Les taux des articles, au jour de la déclaration (ou à la date que la
+  # ligne imprime).
+  définition taux_125_a égal à
+    (résultat de Cgi_125_a.PrélèvementIntérêts avec {
+      -- date_appréciation: mois_déclaré -- domicilié_en_france: vrai
+      -- payeur_établi_en_france: vrai -- exonéré_article_157: faux
+      -- revenu_fiscal_de_référence: 0 € -- imposition_commune: faux
+      -- dispense_demandée: faux -- montant_brut: 0 € }).taux
+  définition taux_117_quater égal à
+    (résultat de Cgi_117_quater.PrélèvementRevenusDistribués avec {
+      -- date_appréciation: mois_déclaré -- domicilié_en_france: vrai
+      -- payeur_établi_en_france: vrai
+      -- compris_dans_un_bénéfice_professionnel: faux
+      -- titres_d_un_pea: faux -- exonéré_163_quinquies: faux
+      -- revenu_fiscal_de_référence: 0 € -- imposition_commune: faux
+      -- dispense_demandée: faux -- montant_brut: 0 € }).taux
+  définition retenue_personnes_physiques égal à
+    (résultat de Cgi_187.TauxDeLaRetenue avec {
+      -- date_appréciation: mois_déclaré
+      -- bénéficiaire: Cgi_187.Bénéficiaire.PersonnePhysique
+      -- produit: Cgi_187.Produit.AutresRevenus
+      -- payé_dans_un_état_non_coopératif: faux
+      -- preuve_du_débiteur: faux }).taux
+  définition retenue_personnes_morales égal à
+    (résultat de Cgi_187.TauxDeLaRetenue avec {
+      -- date_appréciation: mois_déclaré
+      -- bénéficiaire: Cgi_187.Bénéficiaire.PersonneMorale
+      -- produit: Cgi_187.Produit.AutresRevenus
+      -- payé_dans_un_état_non_coopératif: faux
+      -- preuve_du_débiteur: faux }).taux
+  définition retenue_état_non_coopératif égal à
+    (résultat de Cgi_187.TauxDeLaRetenue avec {
+      -- date_appréciation: mois_déclaré
+      -- bénéficiaire: Cgi_187.Bénéficiaire.PersonneMorale
+      -- produit: Cgi_187.Produit.AutresRevenus
+      -- payé_dans_un_état_non_coopératif: vrai
+      -- preuve_du_débiteur: faux }).taux
+  définition taux_csg_2019 égal à
+    (résultat de Securite_sociale_l136_8.TauxContribution avec {
+      -- date_appréciation: |2019-01-01|
+      -- nature: Securite_sociale_l136_8.NatureRevenu.ProduitPlacement }).taux
+  définition taux_csg_2026 égal à
+    (résultat de Securite_sociale_l136_8.TauxContribution avec {
+      -- date_appréciation: |2026-01-01|
+      -- nature: Securite_sociale_l136_8.NatureRevenu.ProduitPlacement }).taux
+  définition taux_solidarité égal à
+    (résultat de Cgi_235_ter.PrélèvementDeSolidarité avec {
+      -- date_appréciation: |2019-01-01|
+      -- revenus: Cgi_235_ter.Revenus.ProduitsDePlacement
+      -- assiette: 0 € }).taux
+  définition taux_crds égal à
+    (résultat de Ordonnance_96_50_19.ContributionRemboursementDetteSociale avec {
+      -- date_appréciation: mois_déclaré -- assiette: 0 € }).taux
+  # Article 1678 quater, II, 1 : « un acompte égal à 90 % ».
+  définition taux_acompte_prélèvements égal à
+    (résultat de Cgi_1678_quater.Versement avec {
+      -- date_appréciation: mois_déclaré
+      -- compte_courant_d_associé: faux }).taux_acompte
+
+  définition taux de ligne égal à
+    selon ligne sous forme
+    # AB : article 125 A, III bis (module Cgi_125_a).
+    -- AB: taux_125_a
+    # CO : taux imprimé (article 125 A, III, non écrit ici).
+    -- CO: 75 %
+    # DC : taux imprimé (article 125 A, II, non écrit ici).
+    -- DC: 5 %
+    # DE : taux imprimé (article 125-0 A, non écrit ici).
+    -- DE: 35 %
+    # DF : taux imprimé.
+    -- DF: 15 %
+    # DK : taux imprimé.
+    -- DK: 7,5 %
+    # DG : taux imprimé.
+    -- DG: 45 %
+    # DH : taux imprimé.
+    -- DH: 25 %
+    # DI : taux imprimé.
+    -- DI: 15 %
+    # DL : taux imprimé.
+    -- DL: 7,5 %
+    # DP : taux imprimé.
+    -- DP: 7,5 %
+    # DQ : taux imprimé.
+    -- DQ: 12,8 %
+    # DD : taux imprimé.
+    -- DD: 7,5 %
+    # DO : taux imprimé.
+    -- DO: 75 %
+    # EA : article 117 quater, I (module Cgi_117_quater).
+    -- EA: taux_117_quater
+    # CL : notice : « un taux de 40 % sur la base imposable » (article 163 quinvicies, III, non écrit ici).
+    -- CL: 40 %
+    # GH : taux imprimé.
+    -- GH: 15 %
+    # GI : article 187, 1, 2° (module Cgi_187).
+    -- GI: retenue_personnes_physiques
+    # HA : article 187, 2 (module Cgi_187).
+    -- HA: retenue_état_non_coopératif
+    # HF : article 187, 2 (module Cgi_187).
+    -- HF: retenue_état_non_coopératif
+    # HK : article 187, 1, 1°, taux de l'article 219 (modules Cgi_187, Cgi_219).
+    -- HK: retenue_personnes_morales
+    # HD : taux imprimé (article 119 bis, 2, taux du 2° de l'article 219 bis, non écrit ici).
+    -- HD: 15 %
+    # HE : article 187, 1, 2° (module Cgi_187).
+    -- HE: retenue_personnes_physiques
+    # PP : taux imprimé.
+    -- PP: 3,4 %
+    # PW : taux imprimé.
+    -- PW: 7,5 %
+    # PN : taux imprimé.
+    -- PN: 8,2 %
+    # QE : taux imprimé.
+    -- QE: 9,9 %
+    # QG : CSS L136-8, au 1er janvier 2019 (module Securite_sociale_l136_8).
+    -- QG: taux_csg_2019
+    # QI : CSS L136-8, I, 2°, au 1er janvier 2026 (module Securite_sociale_l136_8).
+    -- QI: taux_csg_2026
+    # PY : taux imprimé.
+    -- PY: 2 %
+    # QA : taux imprimé.
+    -- QA: 2,2 %
+    # QB : taux imprimé.
+    -- QB: 3,4 %
+    # QC : taux imprimé.
+    -- QC: 5,4 %
+    # QD : taux imprimé.
+    -- QD: 4,5 %
+    # PR : taux imprimé.
+    -- PR: 0,3 %
+    # PF : taux imprimé.
+    -- PF: 1,1 %
+    # QF : taux imprimé.
+    -- QF: 2 %
+    # QH : article 235 ter, au 1er janvier 2019 (module Cgi_235_ter).
+    -- QH: taux_solidarité
+    # AAA : ordonnance n° 96-50, article 19 (module Ordonnance_96_50_19).
+    -- AAA: taux_crds
+    # AAB : idem.
+    -- AAB: taux_crds
+    # AAC : idem.
+    -- AAC: taux_crds
+    # AAD : idem.
+    -- AAD: taux_crds
+    # AAE : idem.
+    -- AAE: taux_crds
+    # AAF : idem.
+    -- AAF: taux_crds
+    # AAG : idem.
+    -- AAG: taux_crds
+    # AAH : idem.
+    -- AAH: taux_crds
+    # AAI : idem.
+    -- AAI: taux_crds
+
+  définition somme_prélèvement de nature égal à
+    Argent.somme de (transforme chaque p parmi
+      (liste de p parmi paiements tel que p.nature = nature)
+      en p.base_prélèvement)
+  définition somme_contributions de nature égal à
+    Argent.somme de (transforme chaque p parmi
+      (liste de p parmi paiements tel que p.nature = nature)
+      en p.base_contributions)
+  # Lignes QG (« depuis le 01-01-2019 ») et QI (« depuis le 01-01-2026 »).
+  définition somme_csg de depuis_2026 égal à
+    Argent.somme de (transforme chaque p parmi
+      (liste de p parmi paiements tel que
+        p.date_paiement >= |2019-01-01| et
+        (p.date_paiement >= |2026-01-01|) = depuis_2026)
+      en p.base_contributions)
+  définition somme_solidarité égal à
+    Argent.somme de (transforme chaque p parmi
+      (liste de p parmi paiements tel que p.date_paiement >= |2019-01-01|)
+      en p.base_contributions)
+  définition base_déclarée de ligne égal à
+    Argent.somme de (transforme chaque b parmi
+      (liste de b parmi bases tel que b.ligne = ligne) en b.base)
+
+  # Chaque ligne à taux : la base, arrondie à l'euro (« ne portez pas de
+  # centime d'euro »), puis l'impôt, base × taux arrondi à l'euro.
+  définition base_ab égal à arrondi de (base_déclarée de AB + somme_prélèvement de Intérêts)
+  définition ligne_ab égal à arrondi de (base_ab * taux de AB)
+  définition base_co égal à arrondi de (base_déclarée de CO)
+  définition ligne_co égal à arrondi de (base_co * taux de CO)
+  définition base_dc égal à arrondi de (base_déclarée de DC)
+  définition ligne_dc égal à arrondi de (base_dc * taux de DC)
+  définition base_de égal à arrondi de (base_déclarée de DE)
+  définition ligne_de égal à arrondi de (base_de * taux de DE)
+  définition base_df égal à arrondi de (base_déclarée de DF)
+  définition ligne_df égal à arrondi de (base_df * taux de DF)
+  définition base_dk égal à arrondi de (base_déclarée de DK)
+  définition ligne_dk égal à arrondi de (base_dk * taux de DK)
+  définition base_dg égal à arrondi de (base_déclarée de DG)
+  définition ligne_dg égal à arrondi de (base_dg * taux de DG)
+  définition base_dh égal à arrondi de (base_déclarée de DH)
+  définition ligne_dh égal à arrondi de (base_dh * taux de DH)
+  définition base_di égal à arrondi de (base_déclarée de DI)
+  définition ligne_di égal à arrondi de (base_di * taux de DI)
+  définition base_dl égal à arrondi de (base_déclarée de DL)
+  définition ligne_dl égal à arrondi de (base_dl * taux de DL)
+  définition base_dp égal à arrondi de (base_déclarée de DP)
+  définition ligne_dp égal à arrondi de (base_dp * taux de DP)
+  définition base_dq égal à arrondi de (base_déclarée de DQ)
+  définition ligne_dq égal à arrondi de (base_dq * taux de DQ)
+  définition base_dd égal à arrondi de (base_déclarée de DD)
+  définition ligne_dd égal à arrondi de (base_dd * taux de DD)
+  définition base_do égal à arrondi de (base_déclarée de DO)
+  définition ligne_do égal à arrondi de (base_do * taux de DO)
+  définition base_ea égal à arrondi de (base_déclarée de EA + somme_prélèvement de RevenusDistribués)
+  définition ligne_ea égal à arrondi de (base_ea * taux de EA)
+  définition base_cl égal à arrondi de (base_déclarée de CL)
+  définition ligne_cl égal à arrondi de (base_cl * taux de CL)
+  définition base_gh égal à arrondi de (base_déclarée de GH)
+  définition ligne_gh égal à arrondi de (base_gh * taux de GH)
+  définition base_gi égal à arrondi de (base_déclarée de GI)
+  définition ligne_gi égal à arrondi de (base_gi * taux de GI)
+  définition base_ha égal à arrondi de (base_déclarée de HA)
+  définition ligne_ha égal à arrondi de (base_ha * taux de HA)
+  définition base_hf égal à arrondi de (base_déclarée de HF)
+  définition ligne_hf égal à arrondi de (base_hf * taux de HF)
+  définition base_hk égal à arrondi de (base_déclarée de HK)
+  définition ligne_hk égal à arrondi de (base_hk * taux de HK)
+  définition base_hd égal à arrondi de (base_déclarée de HD)
+  définition ligne_hd égal à arrondi de (base_hd * taux de HD)
+  définition base_he égal à arrondi de (base_déclarée de HE)
+  définition ligne_he égal à arrondi de (base_he * taux de HE)
+  définition base_pp égal à arrondi de (base_déclarée de PP)
+  définition ligne_pp égal à arrondi de (base_pp * taux de PP)
+  définition base_pw égal à arrondi de (base_déclarée de PW)
+  définition ligne_pw égal à arrondi de (base_pw * taux de PW)
+  définition base_pn égal à arrondi de (base_déclarée de PN)
+  définition ligne_pn égal à arrondi de (base_pn * taux de PN)
+  définition base_qe égal à arrondi de (base_déclarée de QE)
+  définition ligne_qe égal à arrondi de (base_qe * taux de QE)
+  définition base_qg égal à arrondi de (base_déclarée de QG + somme_csg de faux)
+  définition ligne_qg égal à arrondi de (base_qg * taux de QG)
+  définition base_qi égal à arrondi de (base_déclarée de QI + somme_csg de vrai)
+  définition ligne_qi égal à arrondi de (base_qi * taux de QI)
+  définition base_py égal à arrondi de (base_déclarée de PY)
+  définition ligne_py égal à arrondi de (base_py * taux de PY)
+  définition base_qa égal à arrondi de (base_déclarée de QA)
+  définition ligne_qa égal à arrondi de (base_qa * taux de QA)
+  définition base_qb égal à arrondi de (base_déclarée de QB)
+  définition ligne_qb égal à arrondi de (base_qb * taux de QB)
+  définition base_qc égal à arrondi de (base_déclarée de QC)
+  définition ligne_qc égal à arrondi de (base_qc * taux de QC)
+  définition base_qd égal à arrondi de (base_déclarée de QD)
+  définition ligne_qd égal à arrondi de (base_qd * taux de QD)
+  définition base_pr égal à arrondi de (base_déclarée de PR)
+  définition ligne_pr égal à arrondi de (base_pr * taux de PR)
+  définition base_pf égal à arrondi de (base_déclarée de PF)
+  définition ligne_pf égal à arrondi de (base_pf * taux de PF)
+  définition base_qf égal à arrondi de (base_déclarée de QF)
+  définition ligne_qf égal à arrondi de (base_qf * taux de QF)
+  définition base_qh égal à arrondi de (base_déclarée de QH + somme_solidarité)
+  définition ligne_qh égal à arrondi de (base_qh * taux de QH)
+  définition base_aaa égal à arrondi de (base_déclarée de AAA)
+  définition ligne_aaa égal à arrondi de (base_aaa * taux de AAA)
+  définition base_aab égal à arrondi de (base_déclarée de AAB)
+  définition ligne_aab égal à arrondi de (base_aab * taux de AAB)
+  définition base_aac égal à arrondi de (base_déclarée de AAC + somme_contributions de RevenusDistribués)
+  définition ligne_aac égal à arrondi de (base_aac * taux de AAC)
+  définition base_aad égal à arrondi de (base_déclarée de AAD)
+  définition ligne_aad égal à arrondi de (base_aad * taux de AAD)
+  définition base_aae égal à arrondi de (base_déclarée de AAE)
+  définition ligne_aae égal à arrondi de (base_aae * taux de AAE)
+  définition base_aaf égal à arrondi de (base_déclarée de AAF)
+  définition ligne_aaf égal à arrondi de (base_aaf * taux de AAF)
+  définition base_aag égal à arrondi de (base_déclarée de AAG)
+  définition ligne_aag égal à arrondi de (base_aag * taux de AAG)
+  définition base_aah égal à arrondi de (base_déclarée de AAH)
+  définition ligne_aah égal à arrondi de (base_aah * taux de AAH)
+  définition base_aai égal à arrondi de (base_déclarée de AAI + somme_contributions de Intérêts)
+  définition ligne_aai égal à arrondi de (base_aai * taux de AAI)
+
+  # Cadre 5 : « BASE IMPOSABLE DE LA RETENUE À LA SOURCE (A + B) – (C + D) ».
+  définition base_du_cadre_5 de ligne égal à
+    Argent.somme de (transforme chaque l parmi
+      (liste de l parmi cadre_5 tel que l.ligne = ligne)
+      en (arrondi de l.a + arrondi de l.b) - (arrondi de l.c + arrondi de l.d))
+  # CQ : 25 %, le taux de l'article 187, 1, 1° pour les personnes morales
+  # (taux normal de l'article 219) ; CC : 12,8 %, celui du 2° ; CZ et CY :
+  # le taux conventionnel que le déclarant indique (notice : « Il appartient
+  # au déclarant d'indiquer le taux conventionnel applicable »).
+  définition taux_du_cadre_5 de ligne égal à
+    selon ligne sous forme
+    -- CQ: retenue_personnes_morales
+    -- CC: retenue_personnes_physiques
+    -- n'importe quel :
+      (maximum de (transforme chaque l parmi
+        (liste de l parmi cadre_5 tel que l.ligne = ligne)
+        en l.taux_conventionnel) ou si liste vide alors 0,0)
+  définition base_cq égal à base_du_cadre_5 de CQ
+  définition ligne_cq égal à arrondi de (base_cq * taux_du_cadre_5 de CQ)
+  définition base_cz égal à base_du_cadre_5 de CZ
+  définition ligne_cz égal à arrondi de (base_cz * taux_du_cadre_5 de CZ)
+  définition base_cc égal à base_du_cadre_5 de CC
+  définition ligne_cc égal à arrondi de (base_cc * taux_du_cadre_5 de CC)
+  définition base_cy égal à base_du_cadre_5 de CY
+  définition ligne_cy égal à arrondi de (base_cy * taux_du_cadre_5 de CY)
+
+  # Cadre 7, lignes conventionnelles : base × taux indiqué, arrondi.
+  définition retenues_conventionnelles_calculées égal à
+    transforme chaque r parmi retenues_conventionnelles
+    en arrondi de (arrondi de r.base * r.taux)
+  définition retenues_conventionnelles_de de personne_physique égal à
+    Argent.somme de (transforme chaque r parmi
+      (liste de r parmi retenues_conventionnelles
+        tel que r.personne_physique = personne_physique)
+      en arrondi de (arrondi de r.base * r.taux))
+  # HG : « somme des lignes HF et HE et des retenues concernant des
+  # personnes physiques pour lesquelles un taux conventionnel s'applique » ;
+  # HH : « lignes HA, HK, HD et retenues concernant des personnes morales
+  # pour lesquelles un taux conventionnel s'applique » ; « La ligne HI
+  # correspond désormais au total des lignes HG + HH. »
+  définition ligne_hg égal à ligne_hf + ligne_he + retenues_conventionnelles_de de vrai
+  définition ligne_hh égal à ligne_ha + ligne_hk + ligne_hd + retenues_conventionnelles_de de faux
+  définition ligne_hi égal à ligne_hg + ligne_hh
+  # HL et HJ : montants portés par le déclarant (HL « fait déjà partie des
+  # sous-totaux HG et/ou HH »).
+  définition ligne_hl égal à arrondi de montant_hl
+  définition ligne_hj égal à arrondi de montant_hj
+
+  # Cadre 8, IL : « Total des sommes inscrites aux cadres 1 à 6 + ligne HI
+  # du cadre 7 ».
+  définition ligne_il égal à
+    ligne_ab + ligne_co + ligne_dc
+    + ligne_de + ligne_df + ligne_dk + ligne_dg + ligne_dh + ligne_di + ligne_dl + ligne_dp + ligne_dq + ligne_dd + ligne_do
+    + ligne_ea + ligne_cl + ligne_cq + ligne_cz + ligne_cc + ligne_cy + ligne_gh + ligne_gi + ligne_hi
+
+  # Cadre 9.
+  définition ligne_jk égal à arrondi de montant_jk
+  définition régularisations_5000_c égal à
+    transforme chaque r parmi régularisations_5000
+    en arrondi de r.hors_pfu + arrondi de r.pfu
+  # « Le montant total des régularisations pour cette colonne figure en
+  # ligne KY » ; « La ligne LM correspond toujours au total des lignes KY et
+  # KX. »
+  définition ligne_ky égal à
+    Argent.somme de (transforme chaque r parmi régularisations_5000
+      en arrondi de r.hors_pfu)
+  définition ligne_kx égal à
+    Argent.somme de (transforme chaque r parmi régularisations_5000
+      en arrondi de r.pfu)
+  définition ligne_lm égal à ligne_ky + ligne_kx
+  définition ligne_mm égal à arrondi de montant_mm
+  définition ligne_np égal à arrondi de montant_np
+  définition ligne_nq égal à arrondi de montant_nq
+  # OP : « TOTAL lignes IL – (JK + LM + MM + NP) + NQ ».
+  définition ligne_op égal à ligne_il - (ligne_jk + ligne_lm + ligne_mm + ligne_np) + ligne_nq
+
+  # Cadre 10 : « Total PP + PW + PN + QE + QG + QI » (PQ), « Total PY + QA +
+  # QB + QC + QD » (PS), « Total PF + QF + QH » (PG), « Total AAA à AAI »
+  # (PU).
+  définition ligne_pq égal à ligne_pp + ligne_pw + ligne_pn + ligne_qe + ligne_qg + ligne_qi
+  définition ligne_ps égal à ligne_py + ligne_qa + ligne_qb + ligne_qc + ligne_qd
+  définition ligne_pg égal à ligne_pf + ligne_qf + ligne_qh
+  définition ligne_pu égal à ligne_aaa + ligne_aab + ligne_aac + ligne_aad + ligne_aae + ligne_aaf + ligne_aag + ligne_aah + ligne_aai
+
+  # Cadre 11. « taux global de 17,2 % correspondant au cumul des taux de CSG
+  # (9,2 %), de prélèvement de solidarité (7,5 %) et de CRDS (0,5 %) » ;
+  # 18,6 % avec la CSG de 10,6 %.
+  définition taux_global_ancien égal à taux_csg_2019 + taux_solidarité + taux_crds
+  définition taux_global_nouveau égal à taux_csg_2026 + taux_solidarité + taux_crds
+  # RY : « IMPÔT (BASE X 90 %) » ; ABA à ABD : « IMPÔT (BASE X TAUX X 90 %) ».
+  définition base_ry_arrondie égal à arrondi de base_ry
+  définition ligne_ry égal à arrondi de (base_ry_arrondie * taux_acompte_prélèvements)
+  définition base_aba_arrondie égal à arrondi de base_aba
+  définition ligne_aba égal à arrondi de (base_aba_arrondie * taux_global_ancien * 90 %)
+  définition base_abb_arrondie égal à arrondi de base_abb
+  définition ligne_abb égal à arrondi de (base_abb_arrondie * taux_global_ancien * 90 %)
+  définition base_abc_arrondie égal à arrondi de base_abc
+  définition ligne_abc égal à arrondi de (base_abc_arrondie * taux_global_nouveau * 90 %)
+  définition base_abd_arrondie égal à arrondi de base_abd
+  définition ligne_abd égal à arrondi de (base_abd_arrondie * taux_global_nouveau * 90 %)
+
+  # Cadre 12 A, SE : « Ligne OP + PS + PR + PG – ligne RY – (7,5 / 17,2 X
+  # ABA + 7,5 / 18,6 X ABC) » ; SI : « Lignes PQ + PU –(9,7 / 17,2 X ABA +
+  # 11,1 / 18,6 X ABC) ». Les fractions sont les parts du prélèvement de
+  # solidarité (7,5) et de la CSG et de la CRDS (9,7 ; 11,1) dans les taux
+  # globaux.
+  définition ligne_se égal à
+    ligne_op + ligne_ps + ligne_pr + ligne_pg - arrondi de versé_ry
+    - arrondi de (arrondi de versé_aba * (taux_solidarité / taux_global_ancien)
+                  + arrondi de versé_abc * (taux_solidarité / taux_global_nouveau))
+  définition ligne_si égal à
+    ligne_pq + ligne_pu
+    - arrondi de (arrondi de versé_aba
+                    * ((taux_csg_2019 + taux_crds) / taux_global_ancien)
+                  + arrondi de versé_abc
+                    * ((taux_csg_2026 + taux_crds) / taux_global_nouveau))
+  # Cadre 12 B, TJ : « Lignes PQ + PU –(9,7 / 17,2 X ABB) » ; la ligne ABD
+  # (janvier, 18,6 %) y est imputée de même (11,1 / 18,6), le formulaire ne
+  # l'imprimant pas.
+  définition ligne_tj égal à
+    ligne_pq + ligne_pu
+    - arrondi de (arrondi de versé_abb
+                    * ((taux_csg_2019 + taux_crds) / taux_global_ancien)
+                  + arrondi de versé_abd
+                    * ((taux_csg_2026 + taux_crds) / taux_global_nouveau))
+  définition ligne_tc égal à arrondi de crédit_tc
+  # Cadre 13 : SF « Ligne SE + Ligne SI » ; TG « Ligne OP (cadre 9) + PS +
+  # PR + PG + TJ –ligne TC – (7,5 / 17,2 X ABB) » (et 7,5 / 18,6 × ABD).
+  définition ligne_sf égal à ligne_se + ligne_si
+  définition ligne_tg égal à
+    ligne_op + ligne_ps + ligne_pr + ligne_pg + ligne_tj - ligne_tc
+    - arrondi de (arrondi de versé_abb * (taux_solidarité / taux_global_ancien)
+                  + arrondi de versé_abd * (taux_solidarité / taux_global_nouveau))
+
+  # Paiement, A : « Si OP + PS + PR + PG positif ou nul : OP + PQ + PS + PR
+  # + PG + PU » ; « Si OP + PS + PR + PG négatif : PQ + PU ».
+  définition avant_imputation égal à
+    si ligne_op + ligne_ps + ligne_pr + ligne_pg >= 0 €
+    alors ligne_op + ligne_pq + ligne_ps + ligne_pr + ligne_pg + ligne_pu
+    sinon ligne_pq + ligne_pu
+  # B : la même somme « + Lignes RY + ABA + ABB + ABC + ABD » ; C : « Report
+  # de la ligne SF » (janvier) ou « Report de la ligne TG » (février).
+  définition ligne_qr égal à
+    selon ligne_servie sous forme
+    -- Mensuelle: avant_imputation
+    -- DéclarationDAcompte: avant_imputation + ligne_ry + ligne_aba + ligne_abb + ligne_abc + ligne_abd
+    -- RégularisationDeJanvier: ligne_sf
+    -- RégularisationDeFévrier: ligne_tg
+
+  # Demande de report ou de remboursement : « Si le total des lignes OP + PS
+  # + PR + PG [...] est négatif (vous êtes en situation de crédit) » ; pour
+  # les déclarations de régularisation, la ligne QR négative. « Lorsque la
+  # situation créditrice est constatée sur la déclaration déposée en février
+  # [...], le report du crédit n'est pas possible : seule une demande de
+  # remboursement est admise. »
+  définition crédit égal à
+    selon ligne_servie sous forme
+    -- RégularisationDeJanvier: Argent.positif de (0 € - ligne_qr)
+    -- RégularisationDeFévrier: Argent.positif de (0 € - ligne_qr)
+    -- n'importe quel : Argent.positif de (0 € - (ligne_op + ligne_ps + ligne_pr + ligne_pg))
+  définition report_possible égal à
+    non (ligne_servie sous forme RégularisationDeFévrier)
+  définition ligne_qt égal à
+    si demande sous forme Report et report_possible alors crédit sinon 0 €
+  définition ligne_qs égal à
+    si demande sous forme Remboursement alors crédit sinon 0 €
+```
+
+**Champ DéclarationMensuelle.** Les lignes de la déclaration mensuelle (A)
+pour les seuls paiements de dividendes et d'intérêts : le champ Déclaration,
+toutes les autres lignes nulles, au jour du dernier paiement (le 1er janvier
+2026 sans paiement).
+
+```catala-metadata
+déclaration champ d'application DéclarationMensuelle:
+  entrée paiements contenu liste de Paiement
+  interne d contenu Déclaration
   résultat base_ab contenu argent
   résultat ab contenu argent
   résultat base_ea contenu argent
@@ -87,63 +988,40 @@ déclaration champ d'application DéclarationMensuelle:
 
 ```catala
 champ d'application DéclarationMensuelle:
-  définition somme_prélèvement de nature égal à
-    Argent.somme de (transforme chaque p parmi
-      (liste de p parmi paiements tel que p.nature = nature)
-      en p.base_prélèvement)
-  définition somme_contributions de nature égal à
-    Argent.somme de (transforme chaque p parmi
-      (liste de p parmi paiements tel que p.nature = nature)
-      en p.base_contributions)
-  # Lignes QG (« depuis le 01-01-2019 ») et QI (« depuis le 01-01-2026 »).
-  définition somme_csg de depuis_2026 égal à
-    Argent.somme de (transforme chaque p parmi
-      (liste de p parmi paiements tel que
-        p.date_paiement >= |2019-01-01| et
-        (p.date_paiement >= |2026-01-01|) = depuis_2026)
-      en p.base_contributions)
-  # Cadre 1, AB : « Intérêts, arrérages et produits de toute nature » 12,8 %.
-  définition base_ab égal à arrondi de (somme_prélèvement de Intérêts)
-  définition ab égal à arrondi de (base_ab * 12,8 %)
-  # Cadre 3, EA : « Revenus distribués » 12,8 %.
-  définition base_ea égal à arrondi de (somme_prélèvement de RevenusDistribués)
-  définition ea égal à arrondi de (base_ea * 12,8 %)
-  # Cadre 8, IL : « Total des sommes inscrites aux cadres 1 à 6 + ligne HI
-  # du cadre 7 » ; cadre 9, OP : « TOTAL lignes IL – (JK + LM + MM + NP) +
-  # NQ », sans régularisation.
-  définition il égal à ab + ea
-  définition op égal à il
-  # Cadre 10 : CSG 9,2 % (QG) et 10,6 % (QI), « Total PP + PW + PN + QE +
-  # QG + QI » (PQ).
-  définition base_qg égal à arrondi de (somme_csg de faux)
-  définition qg égal à arrondi de (base_qg * 9,2 %)
-  définition base_qi égal à arrondi de (somme_csg de vrai)
-  définition qi égal à arrondi de (base_qi * 10,6 %)
-  définition pq égal à qg + qi
-  # Prélèvement de solidarité 7,5 % (QH), « Total PF + QF + QH » (PG).
-  définition base_qh égal à
-    arrondi de (Argent.somme de (transforme chaque p parmi
-      (liste de p parmi paiements tel que p.date_paiement >= |2019-01-01|)
-      en p.base_contributions))
-  définition qh égal à arrondi de (base_qh * 7,5 %)
-  définition pg égal à qh
-  # CRDS 0,5 % : AAC « Revenus distribués entrant dans le champ de
-  # l'article 117 quater du CGI », AAI « Autres produits », « Total AAA à
-  # AAI » (PU).
-  définition base_aac égal à
-    arrondi de (somme_contributions de RevenusDistribués)
-  définition aac égal à arrondi de (base_aac * 0,5 %)
-  définition base_aai égal à arrondi de (somme_contributions de Intérêts)
-  définition aai égal à arrondi de (base_aai * 0,5 %)
-  définition pu égal à aac + aai
-  définition ps égal à 0 €
-  définition pr égal à 0 €
-  # Paiement, A : « Si OP + PS + PR + PG positif ou nul : OP + PQ + PS + PR
-  # + PG + PU » ; « Si OP + PS + PR + PG négatif : PQ + PU ».
-  définition qr égal à
-    si op + ps + pr + pg >= 0 €
-    alors op + pq + ps + pr + pg + pu
-    sinon pq + pu
+  définition d égal à résultat de Déclaration avec {
+    -- mois_déclaré:
+      maximum de (transforme chaque p parmi paiements en p.date_paiement)
+      ou si liste vide alors |2026-01-01|
+    -- ligne_servie: Mensuelle -- paiements: paiements -- bases: []
+    -- cadre_5: [] -- retenues_conventionnelles: []
+    -- montant_hl: 0 € -- montant_hj: 0 € -- montant_jk: 0 €
+    -- régularisations_5000: [] -- montant_mm: 0 € -- montant_np: 0 €
+    -- montant_nq: 0 € -- base_ry: 0 € -- base_aba: 0 € -- base_abb: 0 €
+    -- base_abc: 0 € -- base_abd: 0 € -- versé_ry: 0 € -- versé_aba: 0 €
+    -- versé_abb: 0 € -- versé_abc: 0 € -- versé_abd: 0 € -- crédit_tc: 0 €
+    -- demande: AucuneDemande }
+  définition base_ab égal à d.base_ab
+  définition ab égal à d.ligne_ab
+  définition base_ea égal à d.base_ea
+  définition ea égal à d.ligne_ea
+  définition il égal à d.ligne_il
+  définition op égal à d.ligne_op
+  définition base_qg égal à d.base_qg
+  définition qg égal à d.ligne_qg
+  définition base_qi égal à d.base_qi
+  définition qi égal à d.ligne_qi
+  définition pq égal à d.ligne_pq
+  définition base_qh égal à d.base_qh
+  définition qh égal à d.ligne_qh
+  définition pg égal à d.ligne_pg
+  définition base_aac égal à d.base_aac
+  définition aac égal à d.ligne_aac
+  définition base_aai égal à d.base_aai
+  définition aai égal à d.ligne_aai
+  définition pu égal à d.ligne_pu
+  définition ps égal à d.ligne_ps
+  définition pr égal à d.ligne_pr
+  définition qr égal à d.ligne_qr
 ```
 
 ### Formulaire
@@ -2291,4 +3169,402 @@ champ d'application TestAvant2019EtGrosMontants:
   assertion gros.ea = 3 840 000 € et gros.qi = 3 180 000 €
   assertion gros.qh = 2 250 000 € et gros.aac = 150 000 €
   assertion gros.qr = 9 420 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestToutesLesLignes:
+  résultat r contenu Déclaration
+
+champ d'application TestToutesLesLignes:
+  # Une base de 1 000 € sur chaque ligne à taux, en juin 2026 : l'impôt de
+  # chaque ligne est son taux appliqué à 1 000 €.
+  définition r égal à résultat de Déclaration avec {
+    -- mois_déclaré: |2026-06-15|
+    -- ligne_servie: Mensuelle
+    -- paiements: []
+    -- bases: [
+      BaseDeLigne { -- ligne: AB -- base: 1 000 € };
+      BaseDeLigne { -- ligne: CO -- base: 1 000 € };
+      BaseDeLigne { -- ligne: DC -- base: 1 000 € };
+      BaseDeLigne { -- ligne: DE -- base: 1 000 € };
+      BaseDeLigne { -- ligne: DF -- base: 1 000 € };
+      BaseDeLigne { -- ligne: DK -- base: 1 000 € };
+      BaseDeLigne { -- ligne: DG -- base: 1 000 € };
+      BaseDeLigne { -- ligne: DH -- base: 1 000 € };
+      BaseDeLigne { -- ligne: DI -- base: 1 000 € };
+      BaseDeLigne { -- ligne: DL -- base: 1 000 € };
+      BaseDeLigne { -- ligne: DP -- base: 1 000 € };
+      BaseDeLigne { -- ligne: DQ -- base: 1 000 € };
+      BaseDeLigne { -- ligne: DD -- base: 1 000 € };
+      BaseDeLigne { -- ligne: DO -- base: 1 000 € };
+      BaseDeLigne { -- ligne: EA -- base: 1 000 € };
+      BaseDeLigne { -- ligne: CL -- base: 1 000 € };
+      BaseDeLigne { -- ligne: GH -- base: 1 000 € };
+      BaseDeLigne { -- ligne: GI -- base: 1 000 € };
+      BaseDeLigne { -- ligne: HA -- base: 1 000 € };
+      BaseDeLigne { -- ligne: HF -- base: 1 000 € };
+      BaseDeLigne { -- ligne: HK -- base: 1 000 € };
+      BaseDeLigne { -- ligne: HD -- base: 1 000 € };
+      BaseDeLigne { -- ligne: HE -- base: 1 000 € };
+      BaseDeLigne { -- ligne: PP -- base: 1 000 € };
+      BaseDeLigne { -- ligne: PW -- base: 1 000 € };
+      BaseDeLigne { -- ligne: PN -- base: 1 000 € };
+      BaseDeLigne { -- ligne: QE -- base: 1 000 € };
+      BaseDeLigne { -- ligne: QG -- base: 1 000 € };
+      BaseDeLigne { -- ligne: QI -- base: 1 000 € };
+      BaseDeLigne { -- ligne: PY -- base: 1 000 € };
+      BaseDeLigne { -- ligne: QA -- base: 1 000 € };
+      BaseDeLigne { -- ligne: QB -- base: 1 000 € };
+      BaseDeLigne { -- ligne: QC -- base: 1 000 € };
+      BaseDeLigne { -- ligne: QD -- base: 1 000 € };
+      BaseDeLigne { -- ligne: PR -- base: 1 000 € };
+      BaseDeLigne { -- ligne: PF -- base: 1 000 € };
+      BaseDeLigne { -- ligne: QF -- base: 1 000 € };
+      BaseDeLigne { -- ligne: QH -- base: 1 000 € };
+      BaseDeLigne { -- ligne: AAA -- base: 1 000 € };
+      BaseDeLigne { -- ligne: AAB -- base: 1 000 € };
+      BaseDeLigne { -- ligne: AAC -- base: 1 000 € };
+      BaseDeLigne { -- ligne: AAD -- base: 1 000 € };
+      BaseDeLigne { -- ligne: AAE -- base: 1 000 € };
+      BaseDeLigne { -- ligne: AAF -- base: 1 000 € };
+      BaseDeLigne { -- ligne: AAG -- base: 1 000 € };
+      BaseDeLigne { -- ligne: AAH -- base: 1 000 € };
+      BaseDeLigne { -- ligne: AAI -- base: 1 000 € } ]
+    -- cadre_5: []
+    -- retenues_conventionnelles: []
+    -- montant_hl: 0 €
+    -- montant_hj: 0 €
+    -- montant_jk: 0 €
+    -- régularisations_5000: []
+    -- montant_mm: 0 €
+    -- montant_np: 0 €
+    -- montant_nq: 0 €
+    -- base_ry: 0 €
+    -- base_aba: 0 €
+    -- base_abb: 0 €
+    -- base_abc: 0 €
+    -- base_abd: 0 €
+    -- versé_ry: 0 €
+    -- versé_aba: 0 €
+    -- versé_abb: 0 €
+    -- versé_abc: 0 €
+    -- versé_abd: 0 €
+    -- crédit_tc: 0 €
+    -- demande: AucuneDemande }
+  assertion r.ligne_ab = 128 € et r.ligne_co = 750 € et r.ligne_dc = 50 € et r.ligne_de = 350 €
+  assertion r.ligne_df = 150 € et r.ligne_dk = 75 € et r.ligne_dg = 450 € et r.ligne_dh = 250 €
+  assertion r.ligne_di = 150 € et r.ligne_dl = 75 € et r.ligne_dp = 75 € et r.ligne_dq = 128 €
+  assertion r.ligne_dd = 75 € et r.ligne_do = 750 € et r.ligne_ea = 128 € et r.ligne_cl = 400 €
+  assertion r.ligne_gh = 150 € et r.ligne_gi = 128 € et r.ligne_ha = 750 € et r.ligne_hf = 750 €
+  assertion r.ligne_hk = 250 € et r.ligne_hd = 150 € et r.ligne_he = 128 € et r.ligne_pp = 34 €
+  assertion r.ligne_pw = 75 € et r.ligne_pn = 82 € et r.ligne_qe = 99 € et r.ligne_qg = 92 €
+  assertion r.ligne_qi = 106 € et r.ligne_py = 20 € et r.ligne_qa = 22 € et r.ligne_qb = 34 €
+  assertion r.ligne_qc = 54 € et r.ligne_qd = 45 € et r.ligne_pr = 3 € et r.ligne_pf = 11 €
+  assertion r.ligne_qf = 20 € et r.ligne_qh = 75 € et r.ligne_aaa = 5 € et r.ligne_aab = 5 €
+  assertion r.ligne_aac = 5 € et r.ligne_aad = 5 € et r.ligne_aae = 5 € et r.ligne_aaf = 5 €
+  assertion r.ligne_aag = 5 € et r.ligne_aah = 5 € et r.ligne_aai = 5 €
+  assertion r.ligne_hg = 878 € et r.ligne_hh = 1 150 € et r.ligne_hi = 2 028 €
+  assertion r.ligne_il = 6 290 € et r.ligne_op = 6 290 €
+  assertion r.ligne_pq = 488 € et r.ligne_ps = 175 € et r.ligne_pg = 106 € et r.ligne_pu = 45 €
+  assertion r.ligne_qr = 7 107 € et r.crédit = 0 € et non r.acompte_au_15_octobre
+
+#[test]
+déclaration champ d'application TestCadres5Et7Et9:
+  résultat r contenu Déclaration
+
+champ d'application TestCadres5Et7Et9:
+  # Cadre 5 : (100 000 + 0) – (25 000 + 0) à 25 % ; (10 000 + 2 000) –
+  # (1 000 + 1 000) à 5 % ; cadre 7 : deux lignes conventionnelles ; cadre 9.
+  définition r égal à résultat de Déclaration avec {
+    -- mois_déclaré: |2026-06-15|
+    -- ligne_servie: Mensuelle
+    -- paiements: []
+    -- bases: [ BaseDeLigne { -- ligne: HE -- base: 1 000 € } ]
+    -- cadre_5: [
+      BénéficesDeSociétéÉtrangère { -- ligne: CQ -- a: 100 000 € -- b: 0 € -- c: 25 000 € -- d: 0 € -- taux_conventionnel: 0 % };
+      BénéficesDeSociétéÉtrangère { -- ligne: CZ -- a: 10 000 € -- b: 2 000 € -- c: 1 000 € -- d: 1 000 € -- taux_conventionnel: 5 % };
+      BénéficesDeSociétéÉtrangère { -- ligne: CC -- a: 1 000 € -- b: 0 € -- c: 0 € -- d: 0 € -- taux_conventionnel: 0 % } ]
+    -- retenues_conventionnelles: [
+      RetenueConventionnelle { -- personne_physique: vrai -- taux: 15 % -- base: 1 000 € };
+      RetenueConventionnelle { -- personne_physique: faux -- taux: 5 % -- base: 2 000 € } ]
+    -- montant_hl: 49,50 €
+    -- montant_hj: 1 000 €
+    -- montant_jk: 10 €
+    -- régularisations_5000: [
+      RégularisationAuTitreDesFormulaires5000 { -- mois_de_versement: |2026-03-01| -- hors_pfu: 100,40 € -- pfu: 50 € };
+      RégularisationAuTitreDesFormulaires5000 { -- mois_de_versement: |2026-04-01| -- hors_pfu: 0 € -- pfu: 20,50 € } ]
+    -- montant_mm: 5 €
+    -- montant_np: 4 €
+    -- montant_nq: 3 €
+    -- base_ry: 0 €
+    -- base_aba: 0 €
+    -- base_abb: 0 €
+    -- base_abc: 0 €
+    -- base_abd: 0 €
+    -- versé_ry: 0 €
+    -- versé_aba: 0 €
+    -- versé_abb: 0 €
+    -- versé_abc: 0 €
+    -- versé_abd: 0 €
+    -- crédit_tc: 0 €
+    -- demande: AucuneDemande }
+  assertion r.base_cq = 75 000 € et r.ligne_cq = 18 750 €
+  assertion r.base_cz = 10 000 € et r.ligne_cz = 500 €
+  assertion r.ligne_cc = 128 € et r.base_cy = 0 € et r.ligne_cy = 0 €
+  assertion r.retenues_conventionnelles_calculées = [150 €; 100 €]
+  assertion r.ligne_hg = 278 € et r.ligne_hh = 100 € et r.ligne_hi = 378 €
+  assertion r.ligne_hl = 50 € et r.ligne_hj = 1 000 €
+  assertion r.régularisations_5000_c = [150 €; 21 €]
+  assertion r.ligne_ky = 100 € et r.ligne_kx = 71 € et r.ligne_lm = 171 €
+  assertion r.ligne_il = 19 756 € et r.ligne_op = 19 569 €
+
+#[test]
+déclaration champ d'application TestAcompte:
+  résultat r contenu Déclaration
+
+champ d'application TestAcompte:
+  # Déclaration de septembre 2026, avec l'acompte du 15 octobre : 90 % de
+  # la base pour RY, base × 17,2 % × 90 % (ABA, ABB), × 18,6 % × 90 % (ABC).
+  définition r égal à résultat de Déclaration avec {
+    -- mois_déclaré: |2026-09-30|
+    -- ligne_servie: DéclarationDAcompte
+    -- paiements: [ Paiement { -- nature: RevenusDistribués -- date_paiement: |2026-09-15| -- base_prélèvement: 1 000 € -- base_contributions: 1 000 € } ]
+    -- bases: []
+    -- cadre_5: []
+    -- retenues_conventionnelles: []
+    -- montant_hl: 0 €
+    -- montant_hj: 0 €
+    -- montant_jk: 0 €
+    -- régularisations_5000: []
+    -- montant_mm: 0 €
+    -- montant_np: 0 €
+    -- montant_nq: 0 €
+    -- base_ry: 10 000 €
+    -- base_aba: 10 000 €
+    -- base_abb: 10 000 €
+    -- base_abc: 10 000 €
+    -- base_abd: 0 €
+    -- versé_ry: 0 €
+    -- versé_aba: 0 €
+    -- versé_abb: 0 €
+    -- versé_abc: 0 €
+    -- versé_abd: 0 €
+    -- crédit_tc: 0 €
+    -- demande: AucuneDemande }
+  assertion r.acompte_au_15_octobre
+  assertion r.taux_global_ancien = 17,2 % et r.taux_global_nouveau = 18,6 %
+  assertion r.ligne_ry = 9 000 € et r.ligne_aba = 1 548 € et r.ligne_abb = 1 548 €
+  assertion r.ligne_abc = 1 674 € et r.ligne_abd = 0 €
+  assertion r.ligne_qr = 314 € + 9 000 € + 1 548 € + 1 548 € + 1 674 €
+
+#[test]
+déclaration champ d'application TestRégularisationDeJanvier:
+  résultat r contenu Déclaration
+
+champ d'application TestRégularisationDeJanvier:
+  # Déclaration déposée en janvier 2027 pour décembre 2026 : imputation de
+  # l'acompte versé le 15 octobre 2026 (ABA 1 548 €, ABC 1 674 €, soit 675 € de
+  # prélèvement de solidarité chacun).
+  définition r égal à résultat de Déclaration avec {
+    -- mois_déclaré: |2026-12-15|
+    -- ligne_servie: RégularisationDeJanvier
+    -- paiements: [ Paiement { -- nature: RevenusDistribués -- date_paiement: |2026-12-15| -- base_prélèvement: 10 000 € -- base_contributions: 10 000 € } ]
+    -- bases: []
+    -- cadre_5: []
+    -- retenues_conventionnelles: []
+    -- montant_hl: 0 €
+    -- montant_hj: 0 €
+    -- montant_jk: 0 €
+    -- régularisations_5000: []
+    -- montant_mm: 0 €
+    -- montant_np: 0 €
+    -- montant_nq: 0 €
+    -- base_ry: 0 €
+    -- base_aba: 0 €
+    -- base_abb: 0 €
+    -- base_abc: 0 €
+    -- base_abd: 0 €
+    -- versé_ry: 900 €
+    -- versé_aba: 1 548 €
+    -- versé_abb: 0 €
+    -- versé_abc: 1 674 €
+    -- versé_abd: 0 €
+    -- crédit_tc: 0 €
+    -- demande: Report }
+  assertion r.ligne_op = 1 280 € et r.ligne_pg = 750 € et r.ligne_pq = 1 060 € et r.ligne_pu = 50 €
+  assertion r.ligne_se = 2 030 € - 900 € - 1 350 €
+  assertion r.ligne_si = 1 110 € - 1 872 €
+  assertion r.ligne_sf = -982 € et r.ligne_qr = -982 €
+  assertion r.crédit = 982 € et r.report_possible et r.ligne_qt = 982 € et r.ligne_qs = 0 €
+
+#[test]
+déclaration champ d'application TestRégularisationDeFévrier:
+  résultat report contenu Déclaration
+  résultat remboursement contenu Déclaration
+
+champ d'application TestRégularisationDeFévrier:
+  # Février : le crédit ne peut qu'être remboursé.
+  définition report égal à résultat de Déclaration avec {
+    -- mois_déclaré: |2027-01-15|
+    -- ligne_servie: RégularisationDeFévrier
+    -- paiements: []
+    -- bases: []
+    -- cadre_5: []
+    -- retenues_conventionnelles: []
+    -- montant_hl: 0 €
+    -- montant_hj: 0 €
+    -- montant_jk: 0 €
+    -- régularisations_5000: []
+    -- montant_mm: 0 €
+    -- montant_np: 0 €
+    -- montant_nq: 0 €
+    -- base_ry: 0 €
+    -- base_aba: 0 €
+    -- base_abb: 0 €
+    -- base_abc: 0 €
+    -- base_abd: 0 €
+    -- versé_ry: 0 €
+    -- versé_aba: 0 €
+    -- versé_abb: 1 548 €
+    -- versé_abc: 0 €
+    -- versé_abd: 1 674 €
+    -- crédit_tc: 982 €
+    -- demande: Report }
+  définition remboursement égal à résultat de Déclaration avec {
+    -- mois_déclaré: |2027-01-15|
+    -- ligne_servie: RégularisationDeFévrier
+    -- paiements: []
+    -- bases: []
+    -- cadre_5: []
+    -- retenues_conventionnelles: []
+    -- montant_hl: 0 €
+    -- montant_hj: 0 €
+    -- montant_jk: 0 €
+    -- régularisations_5000: []
+    -- montant_mm: 0 €
+    -- montant_np: 0 €
+    -- montant_nq: 0 €
+    -- base_ry: 0 €
+    -- base_aba: 0 €
+    -- base_abb: 0 €
+    -- base_abc: 0 €
+    -- base_abd: 0 €
+    -- versé_ry: 0 €
+    -- versé_aba: 0 €
+    -- versé_abb: 1 548 €
+    -- versé_abc: 0 €
+    -- versé_abd: 1 674 €
+    -- crédit_tc: 982 €
+    -- demande: Remboursement }
+  assertion report.ligne_tj = -1 872 € et report.ligne_tc = 982 €
+  assertion report.ligne_tg = -1 872 € - 982 € - 1 350 € et report.ligne_qr = report.ligne_tg
+  assertion non report.report_possible et report.ligne_qt = 0 € et report.ligne_qs = 0 €
+  assertion remboursement.ligne_qs = 4 204 €
+
+#[test]
+déclaration champ d'application TestCréditMensuel:
+  résultat r contenu Déclaration
+
+champ d'application TestCréditMensuel:
+  # JK plus grand que IL : OP négatif, QR = PQ + PU.
+  définition r égal à résultat de Déclaration avec {
+    -- mois_déclaré: |2026-06-15|
+    -- ligne_servie: Mensuelle
+    -- paiements: []
+    -- bases: [ BaseDeLigne { -- ligne: EA -- base: 1 000 € } ]
+    -- cadre_5: []
+    -- retenues_conventionnelles: []
+    -- montant_hl: 0 €
+    -- montant_hj: 0 €
+    -- montant_jk: 500 €
+    -- régularisations_5000: []
+    -- montant_mm: 0 €
+    -- montant_np: 0 €
+    -- montant_nq: 0 €
+    -- base_ry: 0 €
+    -- base_aba: 0 €
+    -- base_abb: 0 €
+    -- base_abc: 0 €
+    -- base_abd: 0 €
+    -- versé_ry: 0 €
+    -- versé_aba: 0 €
+    -- versé_abb: 0 €
+    -- versé_abc: 0 €
+    -- versé_abd: 0 €
+    -- crédit_tc: 0 €
+    -- demande: Remboursement }
+  assertion r.ligne_op = -372 € et r.ligne_qr = 0 €
+  assertion r.crédit = 372 € et r.ligne_qs = 372 € et r.ligne_qt = 0 €
+
+#[test]
+déclaration champ d'application TestAvantLesArticles:
+  résultat r contenu Déclaration
+
+champ d'application TestAvantLesArticles:
+  # Décembre 2017 : les articles 117 quater, 125 A et 187 ne sont pas écrits
+  # avant 2018 (taux nul) ; la CRDS l'est (ordonnance n° 96-50, article 19).
+  définition r égal à résultat de Déclaration avec {
+    -- mois_déclaré: |2017-12-31|
+    -- ligne_servie: Mensuelle
+    -- paiements: []
+    -- bases: [ BaseDeLigne { -- ligne: AB -- base: 1 000 € }; BaseDeLigne { -- ligne: EA -- base: 1 000 € }; BaseDeLigne { -- ligne: HE -- base: 1 000 € }; BaseDeLigne { -- ligne: HK -- base: 1 000 € }; BaseDeLigne { -- ligne: AAA -- base: 1 000 € } ]
+    -- cadre_5: []
+    -- retenues_conventionnelles: []
+    -- montant_hl: 0 €
+    -- montant_hj: 0 €
+    -- montant_jk: 0 €
+    -- régularisations_5000: []
+    -- montant_mm: 0 €
+    -- montant_np: 0 €
+    -- montant_nq: 0 €
+    -- base_ry: 0 €
+    -- base_aba: 0 €
+    -- base_abb: 0 €
+    -- base_abc: 0 €
+    -- base_abd: 0 €
+    -- versé_ry: 0 €
+    -- versé_aba: 0 €
+    -- versé_abb: 0 €
+    -- versé_abc: 0 €
+    -- versé_abd: 0 €
+    -- crédit_tc: 0 €
+    -- demande: AucuneDemande }
+  assertion r.ligne_ab = 0 € et r.ligne_ea = 0 € et r.ligne_he = 0 € et r.ligne_hk = 0 €
+  assertion r.ligne_aaa = 5 €
+
+#[test]
+déclaration champ d'application TestGrosMontants:
+  résultat r contenu Déclaration
+
+champ d'application TestGrosMontants:
+  définition r égal à résultat de Déclaration avec {
+    -- mois_déclaré: |2026-06-15|
+    -- ligne_servie: Mensuelle
+    -- paiements: []
+    -- bases: [ BaseDeLigne { -- ligne: EA -- base: 30 000 000 € }; BaseDeLigne { -- ligne: HK -- base: 30 000 000 € }; BaseDeLigne { -- ligne: QI -- base: 30 000 000 € } ]
+    -- cadre_5: []
+    -- retenues_conventionnelles: []
+    -- montant_hl: 0 €
+    -- montant_hj: 0 €
+    -- montant_jk: 0 €
+    -- régularisations_5000: []
+    -- montant_mm: 0 €
+    -- montant_np: 0 €
+    -- montant_nq: 0 €
+    -- base_ry: 0 €
+    -- base_aba: 0 €
+    -- base_abb: 0 €
+    -- base_abc: 0 €
+    -- base_abd: 0 €
+    -- versé_ry: 0 €
+    -- versé_aba: 0 €
+    -- versé_abb: 0 €
+    -- versé_abc: 0 €
+    -- versé_abd: 0 €
+    -- crédit_tc: 0 €
+    -- demande: AucuneDemande }
+  assertion r.ligne_ea = 3 840 000 € et r.ligne_hk = 7 500 000 €
+  assertion r.ligne_qi = 3 180 000 € et r.ligne_il = 11 340 000 €
+  assertion r.ligne_qr = 14 520 000 €
 ```

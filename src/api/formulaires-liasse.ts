@@ -72,6 +72,8 @@ import * as E59_25 from '../generated/F2050_2025_2059_e.js'
 import * as F59_25 from '../generated/F2050_2025_2059_f.js'
 import * as G59_25 from '../generated/F2050_2025_2059_g.js'
 import * as Bis2065_25 from '../generated/F2065_2025_2065_bis.js'
+import * as D2065_25 from '../generated/F2065_2025_2065.js'
+import * as Cgi219 from '../generated/Cgi_219.js'
 
 const DGFIP = 'https://www.impots.gouv.fr/sites/default/files/formulaires/'
 
@@ -2524,6 +2526,354 @@ export function form2065BisLongTermLosses(input: {
       realiseeIn: money(input.realisedCents, 'realisedCents'),
     })
     return { carriedForward: euros(r.restantAReporter), excessImputation: r.imputationExcessive }
+  })
+}
+
+/** Cadre C, 3 of the 2065-SD: « Abattements sur le bénéfice et exonérations », in the order of the form. */
+export const FORM_2065_RELIEFS = {
+  '44_sexies': 'EntrepriseNouvelle',
+  '44_sexies_0_a': 'JeuneEntrepriseInnovante',
+  '44_quindecies_a': 'FranceRuralitesRevitalisation',
+  '44_quaterdecies': 'ZoneFrancheNouvelleGeneration',
+  '44_terdecies': 'ZoneDeRestructurationDeLaDefense',
+  '44_sexdecies': 'BassinsUrbainsADynamiser',
+  '44_quindecies': 'ZoneDeRevitalisationRurale',
+  '44_octies_a': 'ZoneFrancheUrbaine',
+  '44_duodecies': 'BassinsDEmploiARedynamiser',
+  '44_septdecies': 'ZoneDeDeveloppementPrioritaire',
+  siic: 'SocieteDInvestissementImmobilierCotee',
+  exempt_profit_or_loss: 'BeneficeOuDeficitExonere',
+  exempt_gains_15: 'PlusValuesExonereesA15',
+} as const
+export type Form2065Relief = keyof typeof FORM_2065_RELIEFS
+
+export interface Form2065Input {
+  millesime: number
+  /** Exercice ouvert le, clos le (yyyy-mm-dd). */
+  openedOn: string
+  closedOn: string
+  /** Length of the exercice, for the 42 500 € ceiling of the 15 % rate (CGI 219, I, b): whole months or days. */
+  length: { months: number } | { days: number }
+  regime: 'simplified' | 'normal'
+  groupResult?: boolean
+  innovativeSme?: boolean
+  tonnageTax?: boolean
+  /** Date d'entrée dans le groupe (yyyy-mm-dd). */
+  joinedGroupOn?: string | null
+  changedActivity?: boolean
+  /** Résultat fiscal, cents, negative for a loss, without the 10 % patent result and the gains. */
+  taxResultCents: number
+  /** Chiffre d'affaires HT of the exercice (sum of the members for a group parent), cents. */
+  turnoverCents: number
+  /** Capital fully paid up, and held for 75 % at least by natural persons (CGI 219, I, b). Default true. */
+  capitalFullyPaid?: boolean
+  heldByNaturalPersons?: boolean
+  patentResultCents?: number
+  /** C2, cents. */
+  longTermGains15Cents?: number
+  longTermGains19Cents?: number
+  exemptGains238QuindeciesCents?: number
+  otherGains19Cents?: number
+  longTermGains0Cents?: number
+  /** C3, cents by relief (the exempt profit or loss may be negative). */
+  reliefs?: Partial<Record<Form2065Relief, number>>
+  /** C4: option for the overseas tax credit (244 quater W). */
+  overseasCreditOption?: boolean
+  /** Millésime 2026, cadres F (CES) and I (CTM), cents. */
+  ces?: { previousTurnoverCents: number; corporateTaxCents: number; previousCorporateTaxCents: number }
+  ctm?: { operatingResultCents: number; previousOperatingResultCents: number }
+  /** Cadre D, imputations 1 and 2, cents. */
+  imputationSecuritiesCents?: number
+  imputationTreatyCreditCents?: number
+  /** Cadre E: net rental receipts subject to the 2,5 % contribution, cents. */
+  rentalReceiptsCents?: number
+  /** Cadre F: computerised accounting (default true). */
+  computerisedAccounting?: boolean
+  /** Millésime 2026: date of the examen de conformité fiscale. */
+  ecfDate?: string | null
+  /** Millésime 2025: the OGA/OMGA or viseur conventionné box. */
+  approvedBody?: 'none' | 'oga_omga' | 'viseur'
+}
+
+export interface Form2065 {
+  openedOn: string
+  closedOn: string
+  simplifiedRegimeBox: boolean
+  normalRegimeBox: boolean
+  groupResultBox: boolean
+  innovativeSmeBox: boolean
+  tonnageTaxBox: boolean
+  joinedGroupOn: string | null
+  changedActivityBox: boolean
+  /** C1, whole euros: the profit at the normal rate and at 15 % (CGI 219), the loss, the 10 % patent result. */
+  profitNormalRate: number
+  profit15: number
+  loss: number
+  patentResult10: number
+  /** C2, whole euros. */
+  longTermGains15: number
+  longTermGains19: number
+  exemptGains238Quindecies: number
+  otherGains19: number
+  longTermGains0: number
+  /** C3, whole euros, and their total (2058-A-SD XF or 2033-B-SD 342). */
+  reliefs: Record<Form2065Relief, number>
+  reliefsTotal: number
+  overseasCreditOptionBox: boolean
+  /** Cadre F (CES) and I (CTM), millésime 2026 only: whole euros, rates in percent. */
+  ces: { base: number; turnover: number; ratePercent: number; contribution: number } | null
+  ctm: { base: number; ratePercent: number; contribution: number } | null
+  /** Cadre D, whole euros. */
+  imputation1: number
+  imputation2: number
+  /** Cadre E: receipts and the 2,5 % contribution (CGI 234 quindecies), whole euros. */
+  rentalReceipts: number
+  rentalContribution: number
+  computerisedAccountingYes: boolean
+  computerisedAccountingNo: boolean
+  /** 2026: date of the ECF; 2025: OGA/OMGA and viseur boxes. */
+  ecfDate: string | null
+  ogaOmgaBox: boolean
+  viseurBox: boolean
+}
+
+const optDay = (d: string | null | undefined): R.Option<R.CDate> => (d == null ? R.absent : R.present(day(d)))
+const optIso = (o: R.Option<R.CDate>): string | null => (o.tag === 'Absent' ? null : iso(o.value))
+const wholeCount = (n: number, name: string): bigint => {
+  if (!Number.isSafeInteger(n) || n <= 0) throw new RangeError(`${name} must be a positive whole number, got ${n}`)
+  return BigInt(n)
+}
+
+/**
+ * Every box of the declaration n° 2065-SD (millésimes 2025 and 2026). C1 is
+ * computed: the profit split between the 15 % rate and the normal rate by
+ * CGI 219 (Cgi_219.ImpôtSurLesSociétés: chiffre d'affaires threshold, capital
+ * conditions, ceiling prorated to the length of the exercice; before 2023,
+ * when 219 is not in Catala, all at the normal rate), the loss. Cadre E gives
+ * the contribution of CGI 234 quindecies; cadres F and I (2026) the CES and
+ * CTM. The other boxes are the inputs rounded to the nearest euro.
+ */
+export function form2065Boxes(input: Form2065Input): ForMillesime<Form2065> {
+  return held(input.millesime, SOURCES_2065, () => {
+    const opt = (c: number | undefined, name: string) => money(c ?? 0, name)
+    const dispositifs = D2065.Dispositif
+    const reliefs = Object.entries(input.reliefs ?? {}).map(([k, v]) => {
+      if (!(k in FORM_2065_RELIEFS)) throw new RangeError(`reliefs: no relief ${k}`)
+      return { dispositif: dispositifs[FORM_2065_RELIEFS[k as Form2065Relief]](null), montant: money(v ?? 0, `reliefs.${k}`) }
+    })
+    const common = {
+      exerciceOuvertLeIn: day(input.openedOn),
+      exerciceClosLeIn: day(input.closedOn),
+      dureeExerciceIn:
+        'months' in input.length
+          ? Cgi219.DureeExercice.MoisEntiers(wholeCount(input.length.months, 'length.months'))
+          : Cgi219.DureeExercice.Jours(wholeCount(input.length.days, 'length.days')),
+      regimeIn: input.regime === 'simplified' ? D2065.RegimeDImposition.RegimeSimplifieDImposition(null) : D2065.RegimeDImposition.RegimeReelNormal(null),
+      resultatDEnsembleDuGroupeIn: input.groupResult ?? false,
+      pmeInnovanteIn: input.innovativeSme ?? false,
+      taxationAuTonnageIn: input.tonnageTax ?? false,
+      dateDEntreeDansLeGroupeIn: optDay(input.joinedGroupOn),
+      changementDActiviteIn: input.changedActivity ?? false,
+      resultatFiscalIn: money(input.taxResultCents, 'taxResultCents'),
+      chiffreDAffairesIn: money(input.turnoverCents, 'turnoverCents'),
+      capitalEntierementLibereIn: input.capitalFullyPaid ?? true,
+      detentionPersonnesPhysiquesIn: input.heldByNaturalPersons ?? true,
+      resultatNetDesBrevetsIn: opt(input.patentResultCents, 'patentResultCents'),
+      pvLongTerme15In: opt(input.longTermGains15Cents, 'longTermGains15Cents'),
+      pvLongTerme19In: opt(input.longTermGains19Cents, 'longTermGains19Cents'),
+      pvExonerees238QuindeciesIn: opt(input.exemptGains238QuindeciesCents, 'exemptGains238QuindeciesCents'),
+      autresPv19In: opt(input.otherGains19Cents, 'otherGains19Cents'),
+      pvLongTerme0In: opt(input.longTermGains0Cents, 'longTermGains0Cents'),
+      abattementsIn: reliefs,
+      option244QuaterWIn: input.overseasCreditOption ?? false,
+      imputationRevenusMobiliersIn: opt(input.imputationSecuritiesCents, 'imputationSecuritiesCents'),
+      imputationCreditDImpotConventionnelIn: opt(input.imputationTreatyCreditCents, 'imputationTreatyCreditCents'),
+      recettesNettesLocativesIn: opt(input.rentalReceiptsCents, 'rentalReceiptsCents'),
+      comptabiliteInformatiseeIn: input.computerisedAccounting ?? true,
+    }
+    const visas = { none: D2065_25.Visa.AucunVisa, oga_omga: D2065_25.Visa.OgaOmga, viseur: D2065_25.Visa.ViseurConventionne }
+    const r25 = input.millesime === 2025 ? D2065_25.declaration({ ...common, visaIn: visas[input.approvedBody ?? 'none'](null) } as D2065_25.DeclarationIn) : null
+    const r26 =
+      input.millesime === 2025
+        ? null
+        : D2065.declaration({
+            ...common,
+            cesChiffreDAffairesExercicePrecedentIn: opt(input.ces?.previousTurnoverCents, 'ces.previousTurnoverCents'),
+            cesImpotExerciceIn: opt(input.ces?.corporateTaxCents, 'ces.corporateTaxCents'),
+            cesImpotExercicePrecedentIn: opt(input.ces?.previousCorporateTaxCents, 'ces.previousCorporateTaxCents'),
+            ctmResultatExploitationExerciceIn: opt(input.ctm?.operatingResultCents, 'ctm.operatingResultCents'),
+            ctmResultatExploitationExercicePrecedentIn: opt(input.ctm?.previousOperatingResultCents, 'ctm.previousOperatingResultCents'),
+            dateDeLExamenDeConformiteIn: optDay(input.ecfDate),
+          })
+    const r = (r25 ?? r26)!
+    const reliefBoxes: Record<Form2065Relief, bigint> = {
+      '44_sexies': r.entrepriseNouvelle44Sexies,
+      '44_sexies_0_a': r.jeuneEntrepriseInnovante44Sexies0A,
+      '44_quindecies_a': r.franceRuralitesRevitalisation44QuindeciesA,
+      '44_quaterdecies': r.zoneFrancheNouvelleGeneration44Quaterdecies,
+      '44_terdecies': r.zoneRestructurationDefense44Terdecies,
+      '44_sexdecies': r.bassinsUrbains44Sexdecies,
+      '44_quindecies': r.zoneRevitalisationRurale44Quindecies,
+      '44_octies_a': r.zoneFrancheUrbaine44OctiesA,
+      '44_duodecies': r.bassinsEmploi44Duodecies,
+      '44_septdecies': r.zoneDeveloppementPrioritaire44Septdecies,
+      siic: r.societeInvestissementImmobilierCotee,
+      exempt_profit_or_loss: r.beneficeOuDeficitExonere,
+      exempt_gains_15: r.plusValuesExonerees15,
+    }
+    return {
+      openedOn: iso(r.caseExerciceOuvertLe),
+      closedOn: iso(r.caseExerciceClosLe),
+      simplifiedRegimeBox: r.caseRegimeSimplifie,
+      normalRegimeBox: r.caseRegimeReelNormal,
+      groupResultBox: r.caseResultatDEnsembleDuGroupe,
+      innovativeSmeBox: r.casePmeInnovantes,
+      tonnageTaxBox: r.caseTaxationAuTonnage,
+      joinedGroupOn: optIso(r.caseDateDEntreeDansLeGroupe),
+      changedActivityBox: r.caseChangementDActivite,
+      profitNormalRate: euros(r.beneficeImposableAuTauxNormal),
+      profit15: euros(r.beneficeImposableA15),
+      loss: euros(r.deficit),
+      patentResult10: euros(r.resultatNetDesBrevets10),
+      longTermGains15: euros(r.casePvLongTerme15),
+      longTermGains19: euros(r.casePvLongTerme19),
+      exemptGains238Quindecies: euros(r.casePvExonerees238Quindecies),
+      otherGains19: euros(r.caseAutresPv19),
+      longTermGains0: euros(r.casePvLongTerme0),
+      reliefs: Object.fromEntries(Object.entries(reliefBoxes).map(([k, v]) => [k, euros(v)])) as Record<Form2065Relief, number>,
+      reliefsTotal: euros(r.totalAbattementsEtExonerations),
+      overseasCreditOptionBox: r.caseOption244QuaterW,
+      ces: r26 ? { base: euros(r26.cesBase), turnover: euros(r26.cesChiffreDAffaires), ratePercent: percent(r26.cesTaux), contribution: euros(r26.cesContribution) } : null,
+      ctm: r26 ? { base: euros(r26.ctmBase), ratePercent: percent(r26.ctmTaux), contribution: euros(r26.ctmContribution) } : null,
+      imputation1: euros(r.imputation1),
+      imputation2: euros(r.imputation2),
+      rentalReceipts: euros(r.recettesNettesSoumisesALaContribution),
+      rentalContribution: euros(r.contributionSurLesRevenusLocatifs),
+      computerisedAccountingYes: r.caseComptabiliteInformatiseeOui,
+      computerisedAccountingNo: r.caseComptabiliteInformatiseeNon,
+      ecfDate: r26 ? optIso(r26.caseDateDeLExamenDeConformite) : null,
+      ogaOmgaBox: r25 ? r25.caseOgaOmga : false,
+      viseurBox: r25 ? r25.caseViseurConventionne : false,
+    }
+  })
+}
+
+export interface Form2065BisMember {
+  /** Columns 2 and 3: shares held, year of the payment. */
+  shares: number
+  year: number
+  /** Columns 4 to 8, cents. */
+  salaryCents: number
+  representationAllowancesCents?: number
+  representationRefundsCents?: number
+  professionalAllowancesCents?: number
+  professionalRefundsCents?: number
+}
+
+export interface Form2065Bis {
+  /** Cadre G, lines a to j and total (a à h), whole euros. */
+  distributions: Record<'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'i' | 'j', number>
+  total: number
+  /** Cadre H, columns 2 to 8 of each line, amounts in whole euros. */
+  members: { shares: number; year: number; salary: number; representationAllowances: number; representationRefunds: number; professionalAllowances: number; professionalRefunds: number }[]
+  /** Cadre J: salaries (a), rétrocessions (b), and the four lines of the long-term losses for each rate, whole euros. */
+  salaries: number
+  retrocessions: number
+  longTermLosses: Record<'0' | '15' | '19', { opening: number; imputed: number; realised: number; carriedForward: number; excessImputation: boolean }>
+  /** Cadre K: gifts (whole euros) and number of receipts. */
+  gifts: number
+  receipts: number
+}
+
+/** Every box of the annexe n° 2065 bis-SD (millésimes 2025 and 2026), rounded to the nearest euro; the total of cadre G and the long-term losses carried forward are computed. */
+export function form2065BisBoxes(input: {
+  millesime: number
+  /** Cadre G, lines a to j, cents. */
+  distributions?: Partial<Record<'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'i' | 'j', number>>
+  members?: Form2065BisMember[]
+  salariesCents?: number
+  retrocessionsCents?: number
+  longTermLosses?: Partial<Record<'0' | '15' | '19', { openingCents: number; imputedCents: number; realisedCents: number }>>
+  giftsCents?: number
+  receipts?: number
+}): ForMillesime<Form2065Bis> {
+  return held(input.millesime, SOURCES_2065, () => {
+    const d = (k: 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'i' | 'j') => money(input.distributions?.[k] ?? 0, `distributions.${k}`)
+    const losses = (rate: '0' | '15' | '19') => {
+      const l = input.longTermLosses?.[rate]
+      return {
+        aLOuverture: money(l?.openingCents ?? 0, `longTermLosses.${rate}.openingCents`),
+        imputee: money(l?.imputedCents ?? 0, `longTermLosses.${rate}.imputedCents`),
+        realisee: money(l?.realisedCents ?? 0, `longTermLosses.${rate}.realisedCents`),
+      }
+    }
+    const r = pick(input.millesime, Bis2065_25, Bis2065).annexe({
+      ligneAIn: d('a'),
+      ligneBIn: d('b'),
+      ligneCIn: d('c'),
+      ligneDIn: d('d'),
+      ligneEIn: d('e'),
+      ligneFIn: d('f'),
+      ligneGIn: d('g'),
+      ligneHIn: d('h'),
+      ligneIIn: d('i'),
+      ligneJIn: d('j'),
+      remunerationsIn: (input.members ?? []).map((m, i) => ({
+        nombreDeParts: shares(m.shares, `members[${i}].shares`),
+        annee: shares(m.year, `members[${i}].year`),
+        traitements: money(m.salaryCents, `members[${i}].salaryCents`),
+        fraisDeRepresentationIndemnites: money(m.representationAllowancesCents ?? 0, `members[${i}].representationAllowancesCents`),
+        fraisDeRepresentationRemboursements: money(m.representationRefundsCents ?? 0, `members[${i}].representationRefundsCents`),
+        fraisProfessionnelsIndemnites: money(m.professionalAllowancesCents ?? 0, `members[${i}].professionalAllowancesCents`),
+        fraisProfessionnelsRemboursements: money(m.professionalRefundsCents ?? 0, `members[${i}].professionalRefundsCents`),
+      })),
+      salairesIn: money(input.salariesCents ?? 0, 'salariesCents'),
+      retrocessionsIn: money(input.retrocessionsCents ?? 0, 'retrocessionsCents'),
+      moinsValues0In: losses('0'),
+      moinsValues15In: losses('15'),
+      moinsValues19In: losses('19'),
+      donsIn: money(input.giftsCents ?? 0, 'giftsCents'),
+      nombreDeRecusIn: shares(input.receipts, 'receipts'),
+    })
+    const loss = (rate: '0' | '15' | '19', m: { restantAReporter: bigint; imputationExcessive: boolean }) => {
+      const l = losses(rate)
+      return {
+        opening: Math.round(cents(l.aLOuverture) / 100),
+        imputed: Math.round(cents(l.imputee) / 100),
+        realised: Math.round(cents(l.realisee) / 100),
+        carriedForward: euros(m.restantAReporter),
+        excessImputation: m.imputationExcessive,
+      }
+    }
+    return {
+      distributions: {
+        a: euros(r.caseA),
+        b: euros(r.caseB),
+        c: euros(r.caseC),
+        d: euros(r.caseD),
+        e: euros(r.caseE),
+        f: euros(r.caseF),
+        g: euros(r.caseG),
+        h: euros(r.caseH),
+        i: euros(r.caseI),
+        j: euros(r.caseJ),
+      },
+      total: euros(r.totalAAH),
+      members: r.lignesH.map((m) => ({
+        shares: Number(m.nombreDeParts),
+        year: Number(m.annee),
+        salary: euros(m.traitements),
+        representationAllowances: euros(m.fraisDeRepresentationIndemnites),
+        representationRefunds: euros(m.fraisDeRepresentationRemboursements),
+        professionalAllowances: euros(m.fraisProfessionnelsIndemnites),
+        professionalRefunds: euros(m.fraisProfessionnelsRemboursements),
+      })),
+      salaries: euros(r.caseSalairesA),
+      retrocessions: euros(r.caseRetrocessionsB),
+      longTermLosses: { '0': loss('0', r.mvlt0), '15': loss('15', r.mvlt15), '19': loss('19', r.mvlt19) },
+      gifts: euros(r.caseDons),
+      receipts: Number(r.caseNombreDeRecus),
+    }
   })
 }
 

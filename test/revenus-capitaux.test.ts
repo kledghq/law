@@ -8,7 +8,10 @@ import {
   ifuObligation,
   interestWithholding,
   investmentIncomeSocialLevies,
+  nonResidentWithholdingRate,
   withholdingExemptionDeadline,
+  FORM_2777_RATE_LINES,
+  IFU_AMOUNT_ZONES,
 } from '../src/index.js'
 
 const president = { residentInFrance: true, referenceIncomeCents: 8_000_000, jointTaxation: false }
@@ -154,6 +157,77 @@ describe('form2777Lines and form2777DueDate (2777-SD 2026)', () => {
   })
 })
 
+describe('nonResidentWithholdingRate (CGI 119 bis, 187)', () => {
+  it('takes the normal rate of 219 for a legal person, 12,8 % for a natural person, 75 % in a non-cooperative State', () => {
+    expect(nonResidentWithholdingRate({ asOf: '2026-06-15', beneficiary: 'legal_person' })).toMatchObject({ applicable: true, ratePercent: 25, version: 'Cgi187_2025_02_16' })
+    expect(nonResidentWithholdingRate({ asOf: '2018-06-15', beneficiary: 'natural_person' })).toMatchObject({ ratePercent: 12.8, version: 'Cgi187_2018_01_01' })
+    expect(nonResidentWithholdingRate({ asOf: '2026-06-15', beneficiary: 'legal_person', nonCooperativeState: true })).toMatchObject({ ratePercent: 75 })
+    expect(nonResidentWithholdingRate({ asOf: '2026-06-15', beneficiary: 'legal_person', nonCooperativeState: true, payerProof: true })).toMatchObject({ ratePercent: 25 })
+    expect(nonResidentWithholdingRate({ asOf: '2026-06-15', beneficiary: 'legal_person', income: 'negotiable_bond_interest' })).toMatchObject({ ratePercent: 17 })
+    expect(nonResidentWithholdingRate({ asOf: '2026-06-15', beneficiary: 'legal_person', income: 'securities_issued_since_1965' })).toMatchObject({ ratePercent: 15 })
+    expect(nonResidentWithholdingRate({ asOf: '2026-06-15', beneficiary: 'natural_person', income: 'negotiable_bond_interest' })).toMatchObject({ ratePercent: 12.8 })
+  })
+  it('has no rule before 2018, for a legal person before 219 is written (2023), nor for 219 bis', () => {
+    expect(nonResidentWithholdingRate({ asOf: '2017-12-31', beneficiary: 'natural_person' }).applicable).toBe(false)
+    expect(nonResidentWithholdingRate({ asOf: '2022-12-31', beneficiary: 'legal_person' }).applicable).toBe(false)
+    expect(nonResidentWithholdingRate({ asOf: '2019-06-15', beneficiary: 'legal_person' })).toMatchObject({ ratePercent: 30 })
+    expect(nonResidentWithholdingRate({ asOf: '2026-06-15', beneficiary: 'legal_person', income: 'non_profit_dividends' }).applicable).toBe(false)
+  })
+})
+
+describe('form2777Lines: every box of the 2777-SD 2026', () => {
+  const held = <T>(r: T) => r as Extract<T, { available: true }>
+  it('applies the rate of each line to a base of 1 000 €', () => {
+    const r = held(form2777Lines({ millesime: 2026, month: '2026-06-15', payments: [], bases: FORM_2777_RATE_LINES.map((line) => ({ line, baseCents: 100_000 })) }))
+    const rates: Record<string, number> = { AB: 128, CO: 750, DC: 50, DE: 350, DF: 150, DK: 75, DG: 450, DH: 250, DI: 150, DL: 75, DP: 75, DQ: 128, DD: 75, DO: 750, EA: 128, CL: 400, GH: 150, GI: 128, HA: 750, HF: 750, HK: 250, HD: 150, HE: 128, PP: 34, PW: 75, PN: 82, QE: 99, QG: 92, QI: 106, PY: 20, QA: 22, QB: 34, QC: 54, QD: 45, PR: 3, PF: 11, QF: 20, QH: 75 }
+    for (const line of FORM_2777_RATE_LINES) expect(r.rateLines[line], line).toEqual({ baseCents: 100_000, amountCents: (rates[line] ?? 5) * 100 })
+    expect(r.totals).toMatchObject({ HG: 87_800, HH: 115_000, HI: 202_800, IL: 629_000, OP: 629_000, PQ: 48_800, PS: 17_500, PG: 10_600, PU: 4_500, QR: 710_700 })
+    expect(r.advanceBoxTicked).toBe(false)
+  })
+  it('fills cadres 5, 7 and 9', () => {
+    const r = held(form2777Lines({
+      millesime: 2026,
+      month: '2026-06-15',
+      payments: [],
+      cadre5: [
+        { line: 'CQ', aCents: 10_000_000, bCents: 0, cCents: 2_500_000, dCents: 0 },
+        { line: 'CZ', aCents: 1_000_000, bCents: 200_000, cCents: 100_000, dCents: 100_000, rateBasisPoints: 500 },
+      ],
+      conventionalWithholdings: [{ naturalPerson: true, rateBasisPoints: 1_500, baseCents: 100_000 }, { naturalPerson: false, rateBasisPoints: 500, baseCents: 200_000 }],
+      bases: [{ line: 'HE', baseCents: 100_000 }],
+      hlCents: 4_950,
+      jkCents: 1_000,
+      regularisations5000: [{ month: '2026-03-01', outsidePfuCents: 10_040, pfuCents: 5_000 }],
+      mmCents: 500,
+    }))
+    expect(r.cadre5).toMatchObject({ CQ: { baseCents: 7_500_000, amountCents: 1_875_000 }, CZ: { baseCents: 1_000_000, amountCents: 50_000 }, CY: { baseCents: 0, amountCents: 0 } })
+    expect(r.conventionalWithholdingsCents).toEqual([15_000, 10_000])
+    expect(r.totals).toMatchObject({ HG: 27_800, HH: 10_000, HI: 37_800, HL: 5_000, JK: 1_000, KY: 10_000, KX: 5_000, LM: 15_000, MM: 500, IL: 1_962_800, OP: 1_946_300 })
+    expect(r.regularisations5000Cents).toEqual([15_000])
+  })
+  it('lays out the advance return of September and the regularisations of January and February', () => {
+    const advance = held(form2777Lines({ millesime: 2026, filing: 'advance', payments: [{ income: 'dividends', paidOn: '2026-09-15', withholdingBaseCents: 100_000, socialLeviesBaseCents: 100_000 }], advanceBases: { RY: 1_000_000, ABA: 1_000_000, ABB: 1_000_000, ABC: 1_000_000 } }))
+    expect(advance).toMatchObject({ advanceBoxTicked: true, filing: 'advance', month: '2026-09-15' })
+    expect(advance.totals).toMatchObject({ RY: 900_000, ABA: 154_800, ABB: 154_800, ABC: 167_400, ABD: 0, QR: 31_400 + 900_000 + 154_800 + 154_800 + 167_400 })
+    const january = held(form2777Lines({ millesime: 2026, filing: 'january_regularisation', month: '2026-12-15', payments: [{ income: 'dividends', paidOn: '2026-12-15', withholdingBaseCents: 1_000_000, socialLeviesBaseCents: 1_000_000 }], advancesPaid: { RY: 90_000, ABA: 154_800, ABC: 167_400 }, creditRequest: 'carry_forward' }))
+    expect(january.totals).toMatchObject({ SE: 203_000 - 90_000 - 135_000, SI: 111_000 - 187_200, SF: -98_200, QR: -98_200, QT: 98_200, QS: 0 })
+    expect(january).toMatchObject({ creditCents: 98_200, carryForwardAllowed: true })
+    const february = held(form2777Lines({ millesime: 2026, filing: 'february_regularisation', month: '2027-01-15', payments: [], advancesPaid: { ABB: 154_800, ABD: 167_400 }, carriedCreditCents: 98_200, creditRequest: 'carry_forward' }))
+    expect(february.totals).toMatchObject({ TJ: -187_200, TC: 98_200, TG: -187_200 - 98_200 - 135_000, QT: 0 })
+    expect(february.carryForwardAllowed).toBe(false)
+  })
+  it('keeps the monthly lines of a dividend unchanged, and handles amounts above 2^31 cents', () => {
+    const r = held(form2777Lines({ millesime: 2026, payments: [{ income: 'dividends', paidOn: '2026-06-15', withholdingBaseCents: 3_000_000_000, socialLeviesBaseCents: 3_000_000_000 }] }))
+    expect(r).toMatchObject({ lineEACents: 384_000_000, lineQICents: 318_000_000, filing: 'monthly', month: '2026-06-15' })
+    expect(r.rateLines.EA.amountCents).toBe(r.lineEACents)
+    expect(() => form2777Lines({ millesime: 2026, payments: [], bases: [{ line: 'ZZ' as never, baseCents: 1 }] })).toThrow(/no rate line ZZ/)
+  })
+  it('takes no rate from an article before it is written', () => {
+    const r = held(form2777Lines({ millesime: 2026, month: '2017-12-31', payments: [], bases: [{ line: 'EA', baseCents: 100_000 }, { line: 'HK', baseCents: 100_000 }, { line: 'AAA', baseCents: 100_000 }] }))
+    expect(r.rateLines).toMatchObject({ EA: { amountCents: 0 }, HK: { amountCents: 0 }, AAA: { amountCents: 500 } })
+  })
+})
+
 describe('ifuObligation and ifuBoxes (CGI 242 ter; ann. III 49 D; 2561)', () => {
   it('files by 15 February with a copy to the beneficiary', () => {
     expect(ifuObligation({ asOf: '2026-06-15', paidInvestmentIncome: true })).toMatchObject({
@@ -202,5 +276,31 @@ describe('generalExpensesStatement (CGI ann. IV 4 J)', () => {
     expect(generalExpensesStatement({ asOf: '2021-06-11', employees: 1, payCents: [], giftsCents: 300_001 })).toMatchObject({ required: true, advertisingObjectUnitValueCents: 6_900 })
     expect(generalExpensesStatement({ asOf: '2026-12-31', employees: 1, payCents: [3_000_000_000] })).toMatchObject({ bestPaidTotalCents: 3_000_000_000, required: true })
     expect(generalExpensesStatement({ asOf: '2016-06-12', employees: 1, payCents: [] }).applicable).toBe(false)
+  })
+})
+
+describe('ifuBoxes: every zone of the 2561 2026', () => {
+  const held = <T>(r: T) => r as Extract<T, { available: true }>
+  it('adds the amounts given zone by zone and fills the coded zones', () => {
+    const r = held(ifuBoxes({
+      millesime: 2026,
+      payments: [{ income: 'eligible_dividends', grossCents: 100_040, withholdingCents: 12_805, socialLevies: 'withheld' }],
+      amounts: [{ zone: 'BW', cents: 9_950 }, { zone: 'KF', cents: 1_049 }, { zone: 'AY', cents: 10_000 }, { zone: 'AN', cents: 3_000_000_000 }],
+      beneficiary: 'woman',
+      bornAbroad: true,
+      accountNature: 'bank_account',
+      accountType: 'simple',
+      birthDate: '1980-02-29',
+    }))
+    expect(r.zones).toMatchObject({ AY: 110_000, AD: 12_800, DQ: 100_000, BW: 10_000, KF: 1_000, AN: 3_000_000_000, AW: 0 })
+    expect(r.zoneAYCents).toBe(110_000)
+    expect(Object.keys(r.zones)).toEqual([...IFU_AMOUNT_ZONES])
+    expect(r).toMatchObject({ zoneAB: 'B', zoneAO: 2, zoneAF: '99', zoneAH: 1, zoneBR: 1, zoneAC: '1980-02-29', zoneAQ: null, zoneCY: false })
+  })
+  it('ticks box 1 for a joint account, nothing for a legal person', () => {
+    expect(held(ifuBoxes({ millesime: 2026, payments: [], beneficiary: 'woman', accountType: 'joint', forThirdParty: true }))).toMatchObject({ zoneAO: 1, zoneBR: 2, zoneAB: 'T', zoneAF: 'department' })
+    const company = held(ifuBoxes({ millesime: 2026, payments: [], beneficiary: 'legal_person', amounts: [{ zone: 'BN', cents: 10_000 }, { zone: 'BP', cents: 1_280 }], referencePeriod: '2026-06-30', offCalendarYear: true }))
+    expect(company).toMatchObject({ zoneAO: null, zoneAF: null, zoneAH: null, zoneAQ: '2026-06-30', zoneCY: true })
+    expect(company.zones).toMatchObject({ BN: 10_000, BP: 1_300 })
   })
 })
