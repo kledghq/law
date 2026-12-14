@@ -53,6 +53,184 @@ champ d'application MoinsValuesÀLongTerme:
     arrondi de à_l_ouverture - arrondi de imputée + arrondi de réalisée
 ```
 
+
+**Champ Annexe.** Toutes les cases de l'annexe : les lignes a à j et le
+total (a à h) du cadre G, chaque ligne du cadre H (colonnes 2 à 8 ; la
+colonne 1 est une mention à recopier), les mentions du cadre I, le cadre J
+(salaires (a), rétrocessions (b) et, pour chaque taux, les quatre lignes des
+moins-values à long terme, par le champ MoinsValuesÀLongTerme) et le cadre K
+(dons et nombre de reçus). Les montants sont arrondis à l'euro le plus
+proche ; la répartition des lignes i et j entre revenus éligibles ou non à
+l'abattement de 40 % (2° du 3 de l'article 158 du CGI) est laissée au
+déclarant.
+
+```catala-metadata
+# Cadre H : une ligne par associé ou membre.
+déclaration structure RémunérationDUnMembre:
+  # Colonne 2 : « Nombre de parts sociales appartenant à chaque associé en
+  # toute propriété ou en usufruit ».
+  donnée nombre_de_parts contenu entier
+  # Colonne 3 : « Année au cours de laquelle le versement a été effectué ».
+  donnée année contenu entier
+  # Colonne 4 : « à titre de traitements, émoluments et indemnités
+  # proprement dits ».
+  donnée traitements contenu argent
+  # Colonnes 5 et 6 : frais de représentation, de mission et de
+  # déplacement, « Indemnités forfaitaires » et « Remboursements ».
+  donnée frais_de_représentation_indemnités contenu argent
+  donnée frais_de_représentation_remboursements contenu argent
+  # Colonnes 7 et 8 : frais professionnels autres, « Indemnités
+  # forfaitaires » et « Remboursements ».
+  donnée frais_professionnels_indemnités contenu argent
+  donnée frais_professionnels_remboursements contenu argent
+
+# Les zones de texte de l'annexe, que le déclarant recopie : Catala n'a
+# pas de type texte, elles ne sont que nommées ici.
+déclaration énumération MentionÀRecopier:
+  # H, colonne 1 : « Nom, prénoms, domicile et qualité ».
+  -- NomPrénomsDomicileEtQualité
+  # I : « NOM ET ADRESSE DU PROPRIETAIRE DU FONDS ( en cas de gérance
+  # libre) », « ADRESSES DES AUTRES ETABLISSEMENTS ».
+  -- PropriétaireDuFonds
+  -- AdressesDesAutresÉtablissements
+
+déclaration structure MoinsValuesDUnTaux:
+  donnée à_l_ouverture contenu argent
+  donnée imputée contenu argent
+  donnée réalisée contenu argent
+
+déclaration champ d'application Annexe:
+  # Cadre G, lignes a à h et i, j.
+  entrée ligne_a contenu argent
+  entrée ligne_b contenu argent
+  entrée ligne_c contenu argent
+  entrée ligne_d contenu argent
+  entrée ligne_e contenu argent
+  entrée ligne_f contenu argent
+  entrée ligne_g contenu argent
+  entrée ligne_h contenu argent
+  entrée ligne_i contenu argent
+  entrée ligne_j contenu argent
+  entrée rémunérations contenu liste de RémunérationDUnMembre
+  # Cadre J (régime simplifié).
+  entrée salaires contenu argent
+  entrée rétrocessions contenu argent
+  entrée moins_values_0 contenu MoinsValuesDUnTaux
+  entrée moins_values_15 contenu MoinsValuesDUnTaux
+  entrée moins_values_19 contenu MoinsValuesDUnTaux
+  # Cadre K (organismes bénéficiaires de dons, article 222 bis du CGI).
+  entrée dons contenu argent
+  entrée nombre_de_reçus contenu entier
+  interne répartition contenu RépartitionDesDistributions
+  résultat case_a contenu argent
+  résultat case_b contenu argent
+  résultat case_c contenu argent
+  résultat case_d contenu argent
+  résultat case_e contenu argent
+  résultat case_f contenu argent
+  résultat case_g contenu argent
+  résultat case_h contenu argent
+  résultat case_i contenu argent
+  résultat case_j contenu argent
+  résultat total_a_à_h contenu argent
+  résultat lignes_h contenu liste de RémunérationDUnMembre
+  résultat case_salaires_a contenu argent
+  résultat case_rétrocessions_b contenu argent
+  résultat mvlt_0 contenu MoinsValuesÀLongTerme
+  résultat mvlt_15 contenu MoinsValuesÀLongTerme
+  résultat mvlt_19 contenu MoinsValuesÀLongTerme
+  résultat case_dons contenu argent
+  résultat case_nombre_de_reçus contenu entier
+```
+
+```catala
+champ d'application Annexe:
+  # Cadre G : « Montant global brut des distributions » (a à h), les
+  # revenus éligibles (i) ou non (j) à l'abattement de 40 %, « Total (a à
+  # h) ».
+  définition case_a égal à arrondi de ligne_a
+  définition case_b égal à arrondi de ligne_b
+  définition case_c égal à arrondi de ligne_c
+  définition case_d égal à arrondi de ligne_d
+  définition case_e égal à arrondi de ligne_e
+  définition case_f égal à arrondi de ligne_f
+  définition case_g égal à arrondi de ligne_g
+  définition case_h égal à arrondi de ligne_h
+  définition case_i égal à arrondi de ligne_i
+  définition case_j égal à arrondi de ligne_j
+  définition répartition égal à résultat de RépartitionDesDistributions avec {
+    -- distributions: [ligne_a; ligne_b; ligne_c; ligne_d; ligne_e; ligne_f;
+                       ligne_g; ligne_h] }
+  définition total_a_à_h égal à répartition.total_a_à_h
+  # Cadre H : chaque montant arrondi.
+  définition lignes_h égal à
+    transforme chaque r parmi rémunérations en RémunérationDUnMembre {
+      -- nombre_de_parts: r.nombre_de_parts
+      -- année: r.année
+      -- traitements: arrondi de r.traitements
+      -- frais_de_représentation_indemnités:
+        arrondi de r.frais_de_représentation_indemnités
+      -- frais_de_représentation_remboursements:
+        arrondi de r.frais_de_représentation_remboursements
+      -- frais_professionnels_indemnités:
+        arrondi de r.frais_professionnels_indemnités
+      -- frais_professionnels_remboursements:
+        arrondi de r.frais_professionnels_remboursements }
+  # Cadre J : « Montant brut des salaires » (a), « Rétrocessions
+  # d'honoraires, de commissions et de courtages » (b) ; « MOINS-VALUES A
+  # LONG TERME IMPOSÉES À 0 %,15% ou 19 % ».
+  définition case_salaires_a égal à arrondi de salaires
+  définition case_rétrocessions_b égal à arrondi de rétrocessions
+  définition mvlt_0 égal à résultat de MoinsValuesÀLongTerme avec {
+    -- à_l_ouverture: moins_values_0.à_l_ouverture
+    -- imputée: moins_values_0.imputée
+    -- réalisée: moins_values_0.réalisée }
+  définition mvlt_15 égal à résultat de MoinsValuesÀLongTerme avec {
+    -- à_l_ouverture: moins_values_15.à_l_ouverture
+    -- imputée: moins_values_15.imputée
+    -- réalisée: moins_values_15.réalisée }
+  définition mvlt_19 égal à résultat de MoinsValuesÀLongTerme avec {
+    -- à_l_ouverture: moins_values_19.à_l_ouverture
+    -- imputée: moins_values_19.imputée
+    -- réalisée: moins_values_19.réalisée }
+  # Cadre K : « Montant cumulé des dons et versements », « Nombre de reçus ».
+  définition case_dons égal à arrondi de dons
+  définition case_nombre_de_reçus égal à nombre_de_reçus
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAnnexe:
+  résultat r contenu Annexe
+
+champ d'application TestAnnexe:
+  définition r égal à résultat de Annexe avec {
+    -- ligne_a: 25 000 000 € -- ligne_b: 0 € -- ligne_c: 0 €
+    -- ligne_d: 1 000,49 € -- ligne_e: 0 € -- ligne_f: 0 € -- ligne_g: 0 €
+    -- ligne_h: 0 € -- ligne_i: 25 000 000 € -- ligne_j: 0 €
+    -- rémunérations: [ RémunérationDUnMembre {
+      -- nombre_de_parts: 100 -- année: 2025 -- traitements: 40 000,50 €
+      -- frais_de_représentation_indemnités: 0 €
+      -- frais_de_représentation_remboursements: 120,20 €
+      -- frais_professionnels_indemnités: 0 €
+      -- frais_professionnels_remboursements: 0 € } ]
+    -- salaires: 12 000,60 € -- rétrocessions: 0 €
+    -- moins_values_0: MoinsValuesDUnTaux {
+      -- à_l_ouverture: 0 € -- imputée: 0 € -- réalisée: 0 € }
+    -- moins_values_15: MoinsValuesDUnTaux {
+      -- à_l_ouverture: 10 000 € -- imputée: 4 000 € -- réalisée: 1 500 € }
+    -- moins_values_19: MoinsValuesDUnTaux {
+      -- à_l_ouverture: 0 € -- imputée: 0 € -- réalisée: 0 € }
+    -- dons: 0 € -- nombre_de_reçus: 0 }
+  assertion r.case_a = 25 000 000 € et r.case_d = 1 000 €
+  assertion r.total_a_à_h = 25 001 000 € et r.case_i = 25 000 000 €
+  assertion r.case_salaires_a = 12 001 €
+  assertion r.mvlt_15.restant_à_reporter = 7 500 €
+  assertion r.mvlt_0.restant_à_reporter = 0 €
+  assertion Argent.somme de (transforme chaque l parmi r.lignes_h
+    en l.traitements + l.frais_de_représentation_remboursements) = 40 121 €
+```
+
 ### Formulaire
 
 IMPOT SUR LES SOCIETES | N° 2065 bis-SD
