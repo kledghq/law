@@ -1,0 +1,137 @@
+> Module Cgi_1729_d
+
+## Code général des impôts, article 1729 D
+
+_Livre II : Recouvrement de l'impôt ; Chapitre II : Pénalités ; Section I : Dispositions communes ; B : Sanctions fiscales ; 2 bis : Infraction à l'obligation de présenter la comptabilité sous forme dématérialisée, une comptabilité analytique ou des comptes consolidés_
+
+**Amendes du fichier des écritures comptables.** Le champ Amende donne
+l'amende du défaut de présentation de la comptabilité selon les modalités du
+I de l'article L. 47 A du livre des procédures fiscales (fichier des
+écritures non remis ou non conforme) : 5 000 €, ou, en cas de rectification
+et si elle est plus élevée, une majoration de 10 % des droits mis à la
+charge du contribuable (I) ; et celle du défaut de transmission du fichier
+dans les délais et selon les modalités du 1 de l'article L. 47 AA (examen de
+comptabilité) : 5 000 € (II). L'appelant donne le manquement, s'il y a
+rectification et les droits mis à la charge. Lecture retenue : la majoration
+de 10 % est arrondie au centime. Rédaction en vigueur depuis le 1er janvier
+2017 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1729d_2017_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Manquement:
+  # I : défaut de présentation selon le I de l'article L. 47 A.
+  -- DéfautDePrésentation
+  # II : défaut de transmission selon le 1 de l'article L. 47 AA.
+  -- DéfautDeTransmission
+
+déclaration champ d'application Amende:
+  entrée date_appréciation contenu date
+  entrée manquement contenu Manquement
+  entrée rectification contenu booléen
+  # Droits mis à la charge du contribuable par la rectification.
+  entrée droits contenu argent
+  interne texte contenu Texte
+  résultat amende contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2017-01-01|
+  conséquence égal à Cgi1729d_2017_01_01
+```
+
+### Version à compter du 2017-01-01 | LEGIARTI000033815103
+
+I. – Le défaut de présentation de la comptabilité selon les modalités prévues
+au I de l'article L. 47 A du livre des procédures fiscales entraîne
+l'application d'une amende égale à 5 000 € ou, en cas de rectification et si
+le montant est plus élevé, d'une majoration de 10 % des droits mis à la charge
+du contribuable.
+
+II. – Le défaut de transmission de la comptabilité dans les délais et selon
+les modalités prévus au 1 de l'article L. 47 AA du même livre entraîne
+l'application d'une amende de 5 000 €.
+
+```catala
+champ d'application Amende:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition amende égal à
+    si texte sous forme AucunTexte alors 0 €
+    sinon selon manquement sous forme
+    # I. « une amende égale à 5 000 € ou, en cas de rectification et si le
+    # montant est plus élevé, d'une majoration de 10 % des droits mis à la
+    # charge du contribuable »
+    -- DéfautDePrésentation:
+      si rectification alors Argent.max de 5 000 €, (droits * 10 %)
+      sinon 5 000 €
+    # II. « une amende de 5 000 € »
+    -- DéfautDeTransmission: 5 000 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAmende:
+  résultat forfait contenu Amende
+  résultat majoration contenu Amende
+  résultat sans_rectification contenu Amende
+  résultat transmission contenu Amende
+  résultat grand contenu Amende
+  résultat veille contenu Amende
+
+champ d'application TestAmende:
+  définition forfait égal à résultat de Amende avec {
+    -- date_appréciation: |2017-01-01| -- manquement: DéfautDePrésentation
+    -- rectification: vrai -- droits: 30 000 € }
+  définition majoration égal à résultat de Amende avec {
+    -- date_appréciation: |2026-12-14| -- manquement: DéfautDePrésentation
+    -- rectification: vrai -- droits: 80 000 € }
+  définition sans_rectification égal à résultat de Amende avec {
+    -- date_appréciation: |2026-12-14| -- manquement: DéfautDePrésentation
+    -- rectification: faux -- droits: 80 000 € }
+  définition transmission égal à résultat de Amende avec {
+    -- date_appréciation: |2026-12-14| -- manquement: DéfautDeTransmission
+    -- rectification: vrai -- droits: 80 000 € }
+  # 2^31 centimes dépassés.
+  définition grand égal à résultat de Amende avec {
+    -- date_appréciation: |2026-12-14| -- manquement: DéfautDePrésentation
+    -- rectification: vrai -- droits: 300 000 000 € }
+  définition veille égal à résultat de Amende avec {
+    -- date_appréciation: |2016-12-31| -- manquement: DéfautDeTransmission
+    -- rectification: faux -- droits: 0 € }
+  assertion forfait.amende = 5 000 €
+  assertion majoration.amende = 8 000 €
+  assertion sans_rectification.amende = 5 000 €
+  assertion transmission.amende = 5 000 €
+  assertion grand.amende = 30 000 000 €
+  assertion veille.amende = 0 €
+```
