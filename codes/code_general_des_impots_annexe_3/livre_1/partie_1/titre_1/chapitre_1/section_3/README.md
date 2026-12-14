@@ -2,7 +2,7 @@
 
 [Code général des impôts, annexe III](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Première partie : Impôts d'État](../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../README.md) › [Chapitre Ier : Impôt sur le revenu](../README.md)
 
-66 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+66 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -10,7 +10,7 @@
 - [2° : Réduction d'impôt pour certains investissements dans des résidences de tourisme](2/README.md): 9 articles
 - [2° bis : Réduction d'impôt accordée au titre de certains investissements forestiers](2_bis/README.md): 4 articles
 - [2° ter : Réduction d'impôt accordée au titre des investissements dans des résidences hôtelières à vocation sociale](2_ter/README.md): 1 article
-- [5° : Réduction d'impôt au titre des souscriptions en numéraire au capital de sociétés non cotées](5/README.md): 3 articles
+- [5° : Réduction d'impôt au titre des souscriptions en numéraire au capital de sociétés non cotées](5/README.md): 3 articles, 1 in Catala
 - [6° : Réduction d'impôt au titre des souscriptions de parts de fonds communs de placement dans l'innovation](6/README.md): 2 articles
 - [6° bis : Réduction d'impôt au titre de souscriptions de parts de fonds d'investissement de proximité](6_bis/README.md): 1 article
 - [6° bis A : Réduction d'impôt au titre de la souscription en numéraire au capital des entreprises d'utilité sociale.](6_bis_a/README.md): 1 article

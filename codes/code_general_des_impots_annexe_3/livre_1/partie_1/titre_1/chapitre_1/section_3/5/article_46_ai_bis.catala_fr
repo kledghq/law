@@ -1,0 +1,589 @@
+> Module Cgian3_46_ai_bis
+
+## Code général des impôts, annexe III, article 46 AI bis
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre Ier : Impôt sur le revenu ; Section III : Calcul de l'impôt ; 5° : Réduction d'impôt au titre des souscriptions en numéraire au capital de sociétés non cotées_
+
+**État individuel de la société au souscripteur (I).** Le champ
+ÉtatIndividuel dit si une société au capital de laquelle un contribuable a
+souscrit, pour la réduction d'impôt sur le revenu de l'article 199
+terdecies-0 A du code général des impôts, lui délivre un état individuel :
+quand ses titres ne sont admis aux négociations sur aucun marché
+d'instruments financiers, français ou étranger, et que la souscription
+relève des A et C du I de cet article (1, premier alinéa), ou que la société
+est une société du premier alinéa du D du I (2) ; quand ses titres sont
+admis sur un système multilatéral de négociation et qu'elle n'a pas publié
+de prospectus comportant son engagement (3), ou qu'elle est une société du
+premier alinéa du D du I et que le contribuable l'en informe (4). Il dit
+aussi ce que l'état mentionne : l'objet (application de l'article 199
+terdecies-0 A), la raison sociale, l'objet social et le siège de la
+société, l'identité et l'adresse du souscripteur, le nombre de titres
+souscrits, le montant et la date de la souscription, la date et le montant
+des versements (1, a à e) ; pour chacune des conditions des A et C du I,
+si elle est satisfaite ou non (1, second alinéa) ; et, pour une société du D,
+ses propres souscriptions dans l'exercice (2, a à c). Aucun texte ne fixe de
+date de délivrance. La liste des conditions des A et C, et leur
+numérotation sur les formulaires, relèvent de l'article 199 terdecies-0 A
+et des imprimés, non écrits ici ; les justificatifs que le contribuable
+produit (II, III) ne sont pas des obligations de la société, sauf
+l'attestation de cession du III, 2, non écrite. Rédactions en vigueur
+depuis le 23 juillet 2016, le 6 décembre 2024 (renvoi aux A, B, C et D au
+lieu des 1°, 2° et 3°) et le 19 juin 2025, identiques sur ces règles ; avant
+le 23 juillet 2016, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian346aibis_2016_07_23
+  -- Cgian346aibis_2024_12_06
+  -- Cgian346aibis_2025_06_19
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Admission:
+  # Titres admis aux négociations sur aucun marché d'instruments financiers.
+  -- AucuneAdmission
+  -- SystèmeMultilatéralDeNégociation
+  -- AutreMarché
+
+déclaration champ d'application ÉtatIndividuel:
+  entrée date_appréciation contenu date
+  entrée admission contenu Admission
+  # Souscription dans les conditions des A et C du I de l'article 199
+  # terdecies-0 A (1° et 2° avant le 6 décembre 2024).
+  entrée souscription_éligible contenu booléen
+  # Société mentionnée au premier alinéa du D du I (3° avant le 6 décembre
+  # 2024).
+  entrée société_du_d contenu booléen
+  # Prospectus comportant l'engagement de satisfaire aux conditions (3).
+  entrée prospectus_avec_engagement contenu booléen
+  # Le contribuable a informé la société (4).
+  entrée souscripteur_a_informé contenu booléen
+  interne texte contenu Texte
+  résultat état_requis contenu booléen
+  # a à e du 1.
+  résultat mentions_de_la_souscription contenu booléen
+  # Second alinéa du 1 : chaque condition des A et C, satisfaite ou non.
+  résultat conditions_précisées contenu booléen
+  # a à c du 2 : les souscriptions de la société du D dans l'exercice.
+  résultat souscriptions_de_la_société_du_d contenu booléen
+  résultat délai_fixé_par_le_texte contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2016-07-23|
+  conséquence égal à Cgian346aibis_2016_07_23
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2024-12-06|
+  conséquence égal à Cgian346aibis_2024_12_06
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-06-19|
+  conséquence égal à Cgian346aibis_2025_06_19
+```
+
+### Version du 2016-07-23 au 2024-12-06 | LEGIARTI000032924542
+
+I. – 1. Lorsqu'un contribuable souscrit au capital d'une société dans les
+conditions prévues aux 1° et 2° du I de l'article 199 terdecies-0 A du code
+général des impôts et dont les titres ne sont pas admis aux négociations sur
+un marché d'instruments financiers français ou étranger, cette société lui
+délivre un état individuel qui mentionne :
+
+a) L'objet pour lequel il est établi : application de l'article 199
+terdecies-0 A du code général des impôts ;
+
+b) La raison sociale, l'objet social et le siège social de la société ;
+
+c) L'identité et l'adresse du souscripteur ;
+
+d) Le nombre des titres souscrits, le montant et la date de leur souscription
+;
+
+e) La date et le montant des versements effectués au titre de la souscription
+au capital initial ou aux augmentations de capital.
+
+Cet état précise, pour chacune des conditions mentionnées aux 1° et 2° du I de
+l'article 199 terdecies-0 A précité si elles sont ou non satisfaites.
+
+2. Les dispositions du premier alinéa du 1 s'appliquent également en cas de
+souscription au capital d'une société mentionnée au premier alinéa du 3° du I
+de l'article 199 terdecies-0 A précité et dont les titres ne sont pas admis
+aux négociations sur un marché d'instruments financiers français ou étranger.
+
+Dans ce cas, outre les informations prévues au 1, cette société mentionne
+également sur l'état individuel précité, pour chacun des versements effectués
+avant la date de clôture de son exercice au titre de ses souscriptions au
+capital de sociétés mentionnées au 1 et correspondant aux capitaux qu'elle a
+reçus au cours de ce même exercice à raison de la constitution de son capital
+initial ou de l'augmentation de son capital :
+
+a. La raison sociale, l'objet social et le siège social de la société
+bénéficiaire de la souscription ;
+
+b. Le nombre de titres souscrits, le montant et la date de leur souscription ;
+
+c. La date et le montant des versements effectués au titre de la souscription
+au capital initial ou aux augmentations de capital.
+
+3. Afin de permettre au contribuable de bénéficier de la réduction d'impôt sur
+le revenu prévue aux 1° et 3° du I de l'article 199 terdecies-0 A du code
+général des impôts, la société au capital de laquelle il a souscrit et dont
+les titres sont admis, dans les conditions prévues au 2° du I du même article,
+sur un système multilatéral de négociation s'engage, dans le prospectus prévu
+par la directive 2003/71/CE du Parlement européen et du Conseil du 4 novembre
+2003, à satisfaire, selon le cas, aux conditions prévues aux 1° et 2° ou au 3°
+du I de l'article 199 terdecies-0 A précité. A défaut de prospectus, elle
+délivre au contribuable l'état individuel mentionné au premier alinéa du 1.
+
+4. Lorsqu'un contribuable souscrit au capital d'une société remplissant les
+conditions prévues au premier alinéa du 3° du I de l'article 199 terdecies-0 A
+du code général des impôts et dont les titres sont admis sur un système
+multilatéral de négociation mentionné au 3, il informe la société afin qu'elle
+lui délivre un état individuel qui mentionne les informations prévues au 2.
+
+II. – 1. En cas de souscription au capital d'une société dont les titres ne
+sont pas admis sur un système multilatéral de négociation mentionné au 3 du I,
+le contribuable produit, à la demande de l'administration fiscale, les
+documents qui lui ont été remis conformément au I.
+
+2. En cas de souscription au capital d'une société dont les titres sont admis
+sur un système multilatéral de négociation mentionné au 3 du I, le
+contribuable produit, à la demande de l'administration fiscale, les documents
+suivants :
+
+a. L'avis d'opéré remis par l'établissement financier teneur de son compte sur
+lequel sont inscrits les titres souscrits ;
+
+b. La copie de l'information publique publiée par un prestataire de services
+d'investissement ou l'entreprise de marché concernés ou tout autre organisme
+similaire étranger, indiquant le ratio de titres de capital correspondant à
+des titres nouvellement émis ;
+
+c. Et, le cas échéant, les états individuels prévus au 3 et au 4 du I.
+
+Le contribuable précise par ailleurs le nombre de titres mentionnés sur l'avis
+d'opéré pour lesquels il entend bénéficier de la réduction d'impôt sur le
+revenu prévue au I de l'article 199 terdecies-0 A du code général des impôts.
+
+Le contribuable justifie de l'éligibilité de son investissement à la réduction
+d'impôt sur le revenu par la production, sur demande de l'administration
+fiscale, du prospectus prévu au 3 du I.
+
+III. – 1. Le contribuable produit, à la demande de l'administration fiscale,
+tout document de nature à justifier :
+
+a) La durée de détention des titres reçus en contrepartie des souscriptions
+dont les versements ont ouvert droit à l'avantage fiscal prévu au 1° du I de
+l'article 199 terdecies-0 A du code général des impôts ;
+
+b) La durée de détention par la société mentionnée au premier alinéa du 3° du
+I de l'article 199 terdecies-0 A précité des titres reçus en contrepartie des
+souscriptions qu'elle a effectuées au capital de sociétés vérifiant l'ensemble
+des conditions prévues au 2° du I du même article 199 terdecies-0 A et dont
+les versements ont ouvert droit à l'avantage fiscal prévu au 3° du I de ce
+même article.
+
+2. En cas de cession mentionnée au IV de l'article 199 terdecies-0 A précité,
+le contribuable produit, à la demande de l'administration fiscale, une
+attestation de la société dont il a cédé les titres indiquant :
+
+a) Le nombre de titres cédés ;
+
+b) Le montant et la date de la cession.
+
+Cette attestation précise le caractère obligatoire de la cession, au sens du
+IV de l'article 199 terdecies-0 A précité.
+
+Le contribuable produit également, à la demande de l'administration fiscale,
+une attestation de la société dont il a souscrit les titres en remploi du prix
+de cession des titres dont la souscription avait ouvert droit à la réduction
+d'impôt sur le revenu prévue au I de l'article 199 terdecies-0 A précité.
+
+Cette attestation comporte les mentions prévues au 1 du I.
+
+Le contribuable produit, à la demande de l'administration fiscale, tout
+document de nature à justifier la durée de détention des titres souscrits en
+remploi du prix de cession des titres dont la souscription avait ouvert droit
+à la réduction d'impôt sur le revenu prévue au I de l'article 199 terdecies-0
+A précité.
+
+IV. – (Abrogé)
+
+### Version du 2024-12-06 au 2025-06-19 | LEGIARTI000050743566
+
+I. – 1. Lorsqu'un contribuable souscrit au capital d'une société dans les
+conditions prévues aux A et C du I de l'article 199 terdecies-0 A du code
+général des impôts et dont les titres ne sont pas admis aux négociations sur
+un marché d'instruments financiers français ou étranger, cette société lui
+délivre un état individuel qui mentionne :
+
+a) L'objet pour lequel il est établi : application de l'article 199
+terdecies-0 A du code général des impôts ;
+
+b) La raison sociale, l'objet social et le siège social de la société ;
+
+c) L'identité et l'adresse du souscripteur ;
+
+d) Le nombre des titres souscrits, le montant et la date de leur souscription
+;
+
+e) La date et le montant des versements effectués au titre de la souscription
+au capital initial ou aux augmentations de capital.
+
+Cet état précise, pour chacune des conditions mentionnées aux A et C du I de
+l'article 199 terdecies-0 A précité si elles sont ou non satisfaites.
+
+2. Les dispositions du premier alinéa du 1 s'appliquent également en cas de
+souscription au capital d'une société mentionnée au premier alinéa du D du I
+de l'article 199 terdecies-0 A précité et dont les titres ne sont pas admis
+aux négociations sur un marché d'instruments financiers français ou étranger.
+
+Dans ce cas, outre les informations prévues au 1, cette société mentionne
+également sur l'état individuel précité, pour chacun des versements effectués
+avant la date de clôture de son exercice au titre de ses souscriptions au
+capital de sociétés mentionnées au 1 et correspondant aux capitaux qu'elle a
+reçus au cours de ce même exercice à raison de la constitution de son capital
+initial ou de l'augmentation de son capital :
+
+a. La raison sociale, l'objet social et le siège social de la société
+bénéficiaire de la souscription ;
+
+b. Le nombre de titres souscrits, le montant et la date de leur souscription ;
+
+c. La date et le montant des versements effectués au titre de la souscription
+au capital initial ou aux augmentations de capital.
+
+3. Afin de permettre au contribuable de bénéficier de la réduction d'impôt sur
+le revenu prévue aux A, B et D du I de l'article 199 terdecies-0 A du code
+général des impôts, la société au capital de laquelle il a souscrit et dont
+les titres sont admis, dans les conditions prévues au C du I du même article,
+sur un système multilatéral de négociation s'engage, dans le prospectus prévu
+par la directive 2003/71/CE du Parlement européen et du Conseil du 4 novembre
+2003, à satisfaire, selon le cas, aux conditions prévues aux A, B et C ou au D
+du I de l'article 199 terdecies-0 A précité. A défaut de prospectus, elle
+délivre au contribuable l'état individuel mentionné au premier alinéa du 1.
+
+4. Lorsqu'un contribuable souscrit au capital d'une société remplissant les
+conditions prévues au premier alinéa du D du I de l'article 199 terdecies-0 A
+du code général des impôts et dont les titres sont admis sur un système
+multilatéral de négociation mentionné au 3, il informe la société afin qu'elle
+lui délivre un état individuel qui mentionne les informations prévues au 2.
+
+II. – 1. En cas de souscription au capital d'une société dont les titres ne
+sont pas admis sur un système multilatéral de négociation mentionné au 3 du I,
+le contribuable produit, à la demande de l'administration fiscale, les
+documents qui lui ont été remis conformément au I.
+
+2. En cas de souscription au capital d'une société dont les titres sont admis
+sur un système multilatéral de négociation mentionné au 3 du I, le
+contribuable produit, à la demande de l'administration fiscale, les documents
+suivants :
+
+a. L'avis d'opéré remis par l'établissement financier teneur de son compte sur
+lequel sont inscrits les titres souscrits ;
+
+b. La copie de l'information publique publiée par un prestataire de services
+d'investissement ou l'entreprise de marché concernés ou tout autre organisme
+similaire étranger, indiquant le ratio de titres de capital correspondant à
+des titres nouvellement émis ;
+
+c. Et, le cas échéant, les états individuels prévus au 3 et au 4 du I.
+
+Le contribuable précise par ailleurs le nombre de titres mentionnés sur l'avis
+d'opéré pour lesquels il entend bénéficier de la réduction d'impôt sur le
+revenu prévue au I de l'article 199 terdecies-0 A du code général des impôts.
+
+Le contribuable justifie de l'éligibilité de son investissement à la réduction
+d'impôt sur le revenu par la production, sur demande de l'administration
+fiscale, du prospectus prévu au 3 du I.
+
+III. – 1. Le contribuable produit, à la demande de l'administration fiscale,
+tout document de nature à justifier :
+
+a) La durée de détention des titres reçus en contrepartie des souscriptions
+dont les versements ont ouvert droit à l'avantage fiscal prévu au A et B du I
+de l'article 199 terdecies-0 A du code général des impôts ;
+
+b) La durée de détention par la société mentionnée au premier alinéa du D du I
+de l'article 199 terdecies-0 A précité des titres reçus en contrepartie des
+souscriptions qu'elle a effectuées au capital de sociétés vérifiant l'ensemble
+des conditions prévues au C du I du même article 199 terdecies-0 A et dont les
+versements ont ouvert droit à l'avantage fiscal prévu au D du I de ce même
+article.
+
+2. En cas de cession mentionnée au IV de l'article 199 terdecies-0 A précité,
+le contribuable produit, à la demande de l'administration fiscale, une
+attestation de la société dont il a cédé les titres indiquant :
+
+a) Le nombre de titres cédés ;
+
+b) Le montant et la date de la cession.
+
+Cette attestation précise le caractère obligatoire de la cession, au sens du
+IV de l'article 199 terdecies-0 A précité.
+
+Le contribuable produit également, à la demande de l'administration fiscale,
+une attestation de la société dont il a souscrit les titres en remploi du prix
+de cession des titres dont la souscription avait ouvert droit à la réduction
+d'impôt sur le revenu prévue au I de l'article 199 terdecies-0 A précité.
+
+Cette attestation comporte les mentions prévues au 1 du I.
+
+Le contribuable produit, à la demande de l'administration fiscale, tout
+document de nature à justifier la durée de détention des titres souscrits en
+remploi du prix de cession des titres dont la souscription avait ouvert droit
+à la réduction d'impôt sur le revenu prévue au I de l'article 199 terdecies-0
+A précité.
+
+IV. – (Abrogé)
+
+### Version à compter du 2025-06-19 | LEGIARTI000051762587
+
+I. – 1. Lorsqu'un contribuable souscrit au capital d'une société dans les
+conditions prévues aux A et C du I de l'article 199 terdecies-0 A du code
+général des impôts et dont les titres ne sont pas admis aux négociations sur
+un marché d'instruments financiers français ou étranger, cette société lui
+délivre un état individuel qui mentionne :
+
+a) L'objet pour lequel il est établi : application de l'article 199
+terdecies-0 A du code général des impôts ;
+
+b) La raison sociale, l'objet social et le siège social de la société ;
+
+c) L'identité et l'adresse du souscripteur ;
+
+d) Le nombre des titres souscrits, le montant et la date de leur souscription
+;
+
+e) La date et le montant des versements effectués au titre de la souscription
+au capital initial ou aux augmentations de capital.
+
+Cet état précise, pour chacune des conditions mentionnées aux A et C du I de
+l'article 199 terdecies-0 A précité si elles sont ou non satisfaites.
+
+2. Les dispositions du premier alinéa du 1 s'appliquent également en cas de
+souscription au capital d'une société mentionnée au premier alinéa du D du I
+de l'article 199 terdecies-0 A précité et dont les titres ne sont pas admis
+aux négociations sur un marché d'instruments financiers français ou étranger.
+
+Dans ce cas, outre les informations prévues au 1, cette société mentionne
+également sur l'état individuel précité, pour chacun des versements effectués
+avant la date de clôture de son exercice au titre de ses souscriptions au
+capital de sociétés mentionnées au 1 et correspondant aux capitaux qu'elle a
+reçus au cours de ce même exercice à raison de la constitution de son capital
+initial ou de l'augmentation de son capital :
+
+a. La raison sociale, l'objet social et le siège social de la société
+bénéficiaire de la souscription ;
+
+b. Le nombre de titres souscrits, le montant et la date de leur souscription ;
+
+c. La date et le montant des versements effectués au titre de la souscription
+au capital initial ou aux augmentations de capital.
+
+3. Afin de permettre au contribuable de bénéficier de la réduction d'impôt sur
+le revenu prévue aux A, B et D du I de l'article 199 terdecies-0 A du code
+général des impôts, la société au capital de laquelle il a souscrit et dont
+les titres sont admis, dans les conditions prévues au C du I du même article,
+sur un système multilatéral de négociation s'engage, dans le prospectus prévu
+par la directive 2003/71/CE du Parlement européen et du Conseil du 4 novembre
+2003, à satisfaire, selon le cas, aux conditions prévues aux A, B et C ou au D
+du I de l'article 199 terdecies-0 A précité. A défaut de prospectus, elle
+délivre au contribuable l'état individuel mentionné au premier alinéa du 1.
+
+4. Lorsqu'un contribuable souscrit au capital d'une société remplissant les
+conditions prévues au premier alinéa du D du I de l'article 199 terdecies-0 A
+du code général des impôts et dont les titres sont admis sur un système
+multilatéral de négociation mentionné au 3, il informe la société afin qu'elle
+lui délivre un état individuel qui mentionne les informations prévues au 2.
+
+II. – 1. En cas de souscription au capital d'une société dont les titres ne
+sont pas admis sur un système multilatéral de négociation mentionné au 3 du I,
+le contribuable produit, à la demande de l'administration fiscale, les
+documents qui lui ont été remis conformément au I.
+
+2. En cas de souscription au capital d'une société dont les titres sont admis
+sur un système multilatéral de négociation mentionné au 3 du I, le
+contribuable produit, à la demande de l'administration fiscale, les documents
+suivants :
+
+a. L'avis d'opéré remis par l'établissement financier teneur de son compte sur
+lequel sont inscrits les titres souscrits ;
+
+b. La copie de l'information publique publiée par un prestataire de services
+d'investissement ou l'entreprise de marché concernés ou tout autre organisme
+similaire étranger, indiquant le ratio de titres de capital correspondant à
+des titres nouvellement émis ;
+
+c. Et, le cas échéant, les états individuels prévus au 3 et au 4 du I.
+
+Le contribuable précise par ailleurs le nombre de titres mentionnés sur l'avis
+d'opéré pour lesquels il entend bénéficier de la réduction d'impôt sur le
+revenu prévue au I de l'article 199 terdecies-0 A du code général des impôts.
+
+Le contribuable justifie de l'éligibilité de son investissement à la réduction
+d'impôt sur le revenu par la production, sur demande de l'administration
+fiscale, du prospectus prévu au 3 du I.
+
+III. – 1. Le contribuable produit, à la demande de l'administration fiscale,
+tout document de nature à justifier :
+
+a) La durée de détention des titres reçus en contrepartie des souscriptions
+dont les versements ont ouvert droit à l'avantage fiscal prévu aux A et B du I
+de l'article 199 terdecies-0 A du code général des impôts ;
+
+b) La durée de détention par la société mentionnée au premier alinéa du D du I
+de l'article 199 terdecies-0 A précité des titres reçus en contrepartie des
+souscriptions qu'elle a effectuées au capital de sociétés vérifiant l'ensemble
+des conditions prévues au C du I du même article 199 terdecies-0 A et dont les
+versements ont ouvert droit à l'avantage fiscal prévu au D du I de ce même
+article.
+
+2. En cas de cession mentionnée au IV de l'article 199 terdecies-0 A précité,
+le contribuable produit, à la demande de l'administration fiscale, une
+attestation de la société dont il a cédé les titres indiquant :
+
+a) Le nombre de titres cédés ;
+
+b) Le montant et la date de la cession.
+
+Cette attestation précise le caractère obligatoire de la cession, au sens du
+IV de l'article 199 terdecies-0 A précité.
+
+Le contribuable produit également, à la demande de l'administration fiscale,
+une attestation de la société dont il a souscrit les titres en remploi du prix
+de cession des titres dont la souscription avait ouvert droit à la réduction
+d'impôt sur le revenu prévue au I de l'article 199 terdecies-0 A précité.
+
+Cette attestation comporte les mentions prévues au 1 du I.
+
+Le contribuable produit, à la demande de l'administration fiscale, tout
+document de nature à justifier la durée de détention des titres souscrits en
+remploi du prix de cession des titres dont la souscription avait ouvert droit
+à la réduction d'impôt sur le revenu prévue au I de l'article 199 terdecies-0
+A précité.
+
+IV. – (Abrogé)
+
+```catala
+champ d'application ÉtatIndividuel:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition état_requis égal à
+    non (texte sous forme AucunTexte) et
+    (selon admission sous forme
+     # 1. « Lorsqu'un contribuable souscrit au capital d'une société dans
+     # les conditions prévues aux A et C du I [...] et dont les titres ne
+     # sont pas admis aux négociations sur un marché d'instruments
+     # financiers français ou étranger, cette société lui délivre un état
+     # individuel » ; 2. « Les dispositions du premier alinéa du 1
+     # s'appliquent également en cas de souscription au capital d'une
+     # société mentionnée au premier alinéa du D du I »
+     -- AucuneAdmission: souscription_éligible ou société_du_d
+     # 3. « A défaut de prospectus, elle délivre au contribuable l'état
+     # individuel mentionné au premier alinéa du 1. » ; 4. « il informe la
+     # société afin qu'elle lui délivre un état individuel »
+     -- SystèmeMultilatéralDeNégociation:
+       (souscription_éligible et non prospectus_avec_engagement)
+       ou (société_du_d et souscripteur_a_informé)
+     -- AutreMarché: faux)
+  # a) à e) du 1 ; au 4, l'état mentionne les informations prévues au 2,
+  # qui comprennent celles du 1.
+  définition mentions_de_la_souscription égal à état_requis
+  # « Cet état précise, pour chacune des conditions mentionnées aux A et C
+  # du I de l'article 199 terdecies-0 A précité si elles sont ou non
+  # satisfaites. »
+  définition conditions_précisées égal à état_requis
+  # 2. « outre les informations prévues au 1, cette société mentionne
+  # également sur l'état individuel précité, pour chacun des versements
+  # effectués avant la date de clôture de son exercice »
+  définition souscriptions_de_la_société_du_d égal à
+    état_requis et société_du_d
+  définition délai_fixé_par_le_texte égal à faux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-07-22| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestÉtat:
+  résultat non_cotée contenu ÉtatIndividuel
+  résultat non_éligible contenu ÉtatIndividuel
+  résultat holding contenu ÉtatIndividuel
+  résultat mtf_prospectus contenu ÉtatIndividuel
+  résultat mtf_sans_prospectus contenu ÉtatIndividuel
+  résultat cotée contenu ÉtatIndividuel
+  résultat version_2024 contenu ÉtatIndividuel
+  résultat veille contenu ÉtatIndividuel
+
+champ d'application TestÉtat:
+  définition non_cotée égal à résultat de ÉtatIndividuel avec {
+    -- date_appréciation: |2026-12-14| -- admission: AucuneAdmission
+    -- souscription_éligible: vrai -- société_du_d: faux
+    -- prospectus_avec_engagement: faux -- souscripteur_a_informé: faux }
+  définition non_éligible égal à résultat de ÉtatIndividuel avec {
+    -- date_appréciation: |2026-12-14| -- admission: AucuneAdmission
+    -- souscription_éligible: faux -- société_du_d: faux
+    -- prospectus_avec_engagement: faux -- souscripteur_a_informé: faux }
+  définition holding égal à résultat de ÉtatIndividuel avec {
+    -- date_appréciation: |2025-06-19| -- admission: AucuneAdmission
+    -- souscription_éligible: faux -- société_du_d: vrai
+    -- prospectus_avec_engagement: faux -- souscripteur_a_informé: faux }
+  définition mtf_prospectus égal à résultat de ÉtatIndividuel avec {
+    -- date_appréciation: |2026-12-14| -- admission: SystèmeMultilatéralDeNégociation
+    -- souscription_éligible: vrai -- société_du_d: faux
+    -- prospectus_avec_engagement: vrai -- souscripteur_a_informé: faux }
+  définition mtf_sans_prospectus égal à résultat de ÉtatIndividuel avec {
+    -- date_appréciation: |2026-12-14| -- admission: SystèmeMultilatéralDeNégociation
+    -- souscription_éligible: vrai -- société_du_d: faux
+    -- prospectus_avec_engagement: faux -- souscripteur_a_informé: faux }
+  définition cotée égal à résultat de ÉtatIndividuel avec {
+    -- date_appréciation: |2026-12-14| -- admission: AutreMarché
+    -- souscription_éligible: vrai -- société_du_d: faux
+    -- prospectus_avec_engagement: faux -- souscripteur_a_informé: faux }
+  définition version_2024 égal à résultat de ÉtatIndividuel avec {
+    -- date_appréciation: |2016-07-23| -- admission: AucuneAdmission
+    -- souscription_éligible: vrai -- société_du_d: faux
+    -- prospectus_avec_engagement: faux -- souscripteur_a_informé: faux }
+  définition veille égal à résultat de ÉtatIndividuel avec {
+    -- date_appréciation: |2016-07-22| -- admission: AucuneAdmission
+    -- souscription_éligible: vrai -- société_du_d: faux
+    -- prospectus_avec_engagement: faux -- souscripteur_a_informé: faux }
+  assertion non_cotée.état_requis et non_cotée.conditions_précisées
+  assertion non non_cotée.souscriptions_de_la_société_du_d
+  assertion non non_cotée.délai_fixé_par_le_texte
+  assertion non non_éligible.état_requis
+  assertion holding.état_requis et holding.souscriptions_de_la_société_du_d
+  assertion non mtf_prospectus.état_requis
+  assertion mtf_sans_prospectus.état_requis
+  assertion non cotée.état_requis
+  assertion version_2024.état_requis
+  assertion non veille.état_requis
+```
