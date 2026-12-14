@@ -1209,7 +1209,17 @@ export interface CvaeLiquidation1329Def {
   boxO: number
   line27: number
   line28: number
+  /**
+   * The numbered lines 01 to 26 of the declaration, whole euros (line 04 is box B, in percent): 01 A1, 02 A2 (0 when the
+   * period is twelve months), 03 A3 (0 outside a group), 05 C, 06 D, 07 E, 08 F, 09 G, 10 H, 11 to 14 I1 to I4, 15 to 18 J1
+   * to J4, 19 K (reserved, 0), 20 to 23 L1 to L4, 24 M, 25 N, 26 O.
+   */
+  lines: Record<Lines1329Def, number>
+  /** K0: reserved box, never ticked. */
+  boxK0: boolean
 }
+
+type Lines1329Def = '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09' | '10' | '11' | '12' | '13' | '14' | '15' | '16' | '17' | '18' | '19' | '20' | '21' | '22' | '23' | '24' | '25' | '26'
 
 /**
  * 1329-DEF (millésime: the year of the CVAE, 2024 or 2025): the scale of the year, relief (188 € in 2024, 125 € in 2025),
@@ -1219,7 +1229,7 @@ export interface CvaeLiquidation1329Def {
 export function cvaeLiquidation1329Def(input: CvaeLiquidation1329DefInput): ForMillesime<CvaeLiquidation1329Def> {
   const sources = sourcesOf('cvae1329def', input.millesime)
   if (!sources) return { available: false, millesime: input.millesime }
-  const r = (input.millesime === 2024 ? Cvae1329def_2024 : Cvae1329def).liquidation({
+  const args = {
     chiffreDAffairesA1In: money(input.turnoverCents, 'turnoverCents'),
     periodeDifferenteDeDouzeMoisIn: input.actualTurnoverCents !== undefined,
     chiffreDAffairesReelA2In: m0(input.actualTurnoverCents, 'actualTurnoverCents'),
@@ -1233,7 +1243,14 @@ export function cvaeLiquidation1329Def(input: CvaeLiquidation1329DefInput): ForM
     acomptesTaxeAdditionnelleIn: m0(input.additionalTaxInstalmentsCents, 'additionalTaxInstalmentsCents'),
     acompteContributionComplementaireIn: m0(input.complementaryContributionInstalmentCents, 'complementaryContributionInstalmentCents'),
     caseJ0In: input.exemptFromAdditionalTax ?? false,
-  })
+  }
+  const mod = input.millesime === 2024 ? Cvae1329def_2024 : Cvae1329def
+  const r = mod.liquidation(args)
+  const l = mod.lignesDeLaDeclaration(args)
+  const lines = Object.fromEntries(
+    (['01', '02', '03', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26'] as const)
+      .map((k) => [k, euros(l[`ligne${k}` as const])]),
+  ) as Record<Exclude<Lines1329Def, '04'>, number>
   return {
     available: true,
     millesime: input.millesime,
@@ -1260,6 +1277,8 @@ export function cvaeLiquidation1329Def(input: CvaeLiquidation1329DefInput): ForM
     boxO: euros(r.cadreO),
     line27: euros(r.ligne27),
     line28: euros(r.ligne28),
+    lines: { ...lines, '04': hundredths(l.ligne04) },
+    boxK0: l.caseK0,
   }
 }
 
