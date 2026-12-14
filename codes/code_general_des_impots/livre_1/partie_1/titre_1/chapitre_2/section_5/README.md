@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Première Partie : Impôts d'État](../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../README.md) › [Chapitre II : Impôt sur les bénéfices des sociétés et autres personnes morales](../README.md)
 
-41 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+41 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -30,7 +30,7 @@
 - [Article 220 B bis](article_220_b_bis.md)
 - [Article 220 C](article_220_c.md)
 - [Article 220 D](article_220_d.md)
-- [Article 220 E](article_220_e.md)
+- [Article 220 E](article_220_e.catala_fr): in Catala, module Cgi_220_e
 - [Article 220 F](article_220_f.md)
 - [Article 220 G](article_220_g.md)
 - [Article 220 K](article_220_k.md)
