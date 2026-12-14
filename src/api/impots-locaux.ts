@@ -30,6 +30,7 @@ import * as VehAmount from '../generated/Cibs_l421_107.js'
 import * as Cvae2025 from '../generated/Loi_2025_127_62.js'
 import * as VehWeighted from '../generated/Cibs_l421_108.js'
 import * as VehPeriod from '../generated/Cibs_d421_48.js'
+import * as VehDue from '../generated/Cibs_a421_49.js'
 import * as FilingPeriod from '../generated/Cibs_d161_27.js'
 import * as Rounding from '../generated/Cgi_1724.js'
 import * as CibsRounding from '../generated/Cibs_l171_3.js'
@@ -723,14 +724,25 @@ export type CibsFilingRegime = 'monthly' | 'quarterly' | 'agricultural' | 'simpl
  * calendar year for the monthly and quarterly regimes (CIBS D421-48, by
  * derogation to D161-27, 1° and 2°), else the period of D161-27 (the
  * exercice under the simplified regime, the calendar year under the
- * agricultural and annual ones). Its due date is that of CIBS A161-28
- * (`vatReturnDueDate`): for a calendar year under the monthly or quarterly
- * regime, the filing day of April of the next year, not January. `form` is
+ * agricultural and annual ones). Its due date: under the monthly, quarterly
+ * and annual regimes, in the month of January of the year after the end of
+ * the period (CIBS A421-49, by derogation to A161-28; BOI-AIS-MOB-10-30-10,
+ * § 360, agrees), given as `dueFrom` and `dueBy` when `periodEnd` is given;
+ * under the agricultural and simplified regimes, that of A161-28
+ * (`vatReturnDueDate`), `januaryDue` false and no days given. `form` is
  * the return that regime files, where notices 3310-A-SD (lines 117, 118)
  * and 3517-S-NOT-SD (lines 70B, 70C) put the taxes: the annex 3310-A of the
  * CA3, or the CA12; null for the other regimes. Since 2025-01-01.
  */
-export function vehicleTaxFilingPeriod(input: { asOf: string; regime: CibsFilingRegime }): Dated<{ period: 'calendar_month' | 'calendar_quarter' | 'calendar_year' | 'exercice'; form: '3310-A' | '3517-S' | null }> {
+export function vehicleTaxFilingPeriod(input: { asOf: string; regime: CibsFilingRegime; periodEnd?: string }): Dated<{
+  period: 'calendar_month' | 'calendar_quarter' | 'calendar_year' | 'exercice'
+  form: '3310-A' | '3517-S' | null
+  /** CIBS A421-49: the return is due in January of the year after the period. */
+  januaryDue: boolean
+  /** First and last day of that January, when `periodEnd` (last day of the period) is given; null otherwise or under A161-28. */
+  dueFrom: string | null
+  dueBy: string | null
+}> {
   const asOf = day(input.asOf)
   const { texte } = VehPeriod.texteApplicable({ dateAppreciationIn: asOf })
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
@@ -744,7 +756,25 @@ export function vehicleTaxFilingPeriod(input: { asOf: string; regime: CibsFiling
   const sources = [art('CIBS, art. D421-48', 'LEGIARTI000049804000')]
   if (input.regime !== 'monthly' && input.regime !== 'quarterly') sources.push(art('CIBS, art. D161-27', 'LEGIARTI000049803714'))
   const form = input.regime === 'monthly' || input.regime === 'quarterly' ? '3310-A' : input.regime === 'simplified' ? '3517-S' : null
-  return { applicable: true, asOf: input.asOf, version: texte.tag, sources, period: kinds[tag], form }
+  const R = VehDue.Regime
+  const due = VehDue.echeanceDeclarative({
+    dateAppreciationIn: asOf,
+    regimeIn: { monthly: R.Mensuel, quarterly: R.Trimestriel, agricultural: R.Agricole, simplified: R.Simplifie, annual: R.Annuel }[input.regime](null),
+    finPeriodeIn: day(input.periodEnd ?? input.asOf),
+  })
+  if (due.derogation) sources.push(art('CIBS, art. A421-49', 'LEGIARTI000049804002'))
+  const dated = due.derogation && input.periodEnd !== undefined
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources,
+    period: kinds[tag],
+    form,
+    januaryDue: due.derogation,
+    dueFrom: dated ? iso(due.premierJourDeLEcheance) : null,
+    dueBy: dated ? iso(due.dernierJourDeLEcheance) : null,
+  }
 }
 
 /**

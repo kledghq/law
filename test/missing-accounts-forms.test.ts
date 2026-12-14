@@ -83,6 +83,12 @@ describe('taxes sur les véhicules (CIBS L421-108, D421-48)', () => {
     expect(vehicleTaxFilingPeriod({ asOf: TODAY, regime: 'simplified' })).toMatchObject({ applicable: true, period: 'exercice' })
     expect(vehicleTaxFilingPeriod({ asOf: '2024-12-31', regime: 'monthly' }).applicable).toBe(false)
   })
+  it('is due in January of the next year under the monthly, quarterly and annual regimes (CIBS A421-49)', () => {
+    expect(vehicleTaxFilingPeriod({ asOf: '2026-01-15', regime: 'quarterly', periodEnd: '2025-12-31' })).toMatchObject({ januaryDue: true, dueFrom: '2026-01-01', dueBy: '2026-01-31' })
+    expect(vehicleTaxFilingPeriod({ asOf: '2026-01-15', regime: 'annual', periodEnd: '2025-12-31' })).toMatchObject({ januaryDue: true, dueBy: '2026-01-31' })
+    expect(vehicleTaxFilingPeriod({ asOf: '2026-01-15', regime: 'monthly' })).toMatchObject({ januaryDue: true, dueFrom: null, dueBy: null })
+    expect(vehicleTaxFilingPeriod({ asOf: '2026-05-05', regime: 'simplified', periodEnd: '2025-12-31' })).toMatchObject({ januaryDue: false, dueFrom: null })
+  })
 })
 
 describe('FEC (LPF art. A47 A-1)', () => {
