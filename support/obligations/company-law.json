@@ -707,9 +707,13 @@
       "cases": [],
       "frequency": "permanent, on every document addressed to third parties",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg issues no commercial document of its own: invoices are created in Qonto (lib/invoices/create-in-qonto.service.ts) with the late-payment mentions, the identity mentions come from the Qonto organisation; docs/factures-et-tiers.md says the mentions belong to the invoicing tool."
+        "status": "supported",
+        "where": [
+          "lib/legal-mentions/",
+          "app/(company)/[companyId]/mentions-legales/page.tsx",
+          "lib/e-invoicing/facturx-pdf.ts"
+        ],
+        "note": "Kledg builds the company's identity mentions (name, form, capital, SIREN with RCS and greffe city, seat, VAT number) from one source (lib/legal-mentions/mentions.ts), lists what is missing with its article, prints them on every document it issues to third parties (Factur-X, CII, UBL invoices and credit notes, annual accounts PDFs) and gives the text to copy for the website, letters and order forms on the Mentions légales page (mentions.test.ts, legal-mentions.db.test.ts). Limits: Qonto-created invoices carry Qonto's settings (the page reminds the user); the form wordings of R123-237/238 are provisional in lib/legal-mentions/law-missing.ts; the LCEN publisher and host identification is only pointed to."
       },
       "law": []
     },

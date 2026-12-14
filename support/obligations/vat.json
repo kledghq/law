@@ -391,15 +391,13 @@
       "cases": [],
       "frequency": "each sale",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/invoices/numbering/series.ts",
-          "lib/invoices/amounts.ts",
-          "lib/invoices/status.ts",
-          "lib/invoices/create-in-qonto.service.ts",
-          "lib/management-fees/bill-management-fees.service.ts"
+          "lib/e-invoicing/build-document.ts",
+          "lib/invoices/manage-invoices.service.ts"
         ],
-        "note": "series.ts numbers invoices in a continuous series with invoiceNumbering, amounts.ts calls invoiceVatTotals, status.ts paymentTerm and maxPaymentDueDate, and create-in-qonto.service.ts sends latePaymentMentions to Qonto, which issues the document (tests numbering.db.test.ts, create-in-qonto.db.test.ts). Missing: Kledg issues no invoice document itself, management-fee invoices included (they are invoice records without a PDF); an invoice PDF or Factur-X with every mention of CGI ann. II art. 242 nonies A and C. com. L441-9, and the reference of the invoice a credit note corrects. Simple case: invoices to French businesses at the mainland rates; not the mentions of intra-EU supplies, exports, reverse charge or margin schemes."
+        "note": "Simple case: continuous numbering through invoiceNumbering from @kledg/law, the mentions of CGI ann. II 242 nonies A and C. com. L441-9 on the Factur-X, the company identity, credit notes naming the invoice they correct (CGI 289, I, 5; credit-note-reference.db.test.ts), and a Facture PDF download for each sale numbered by Kledg. Invoices created in Qonto are Qonto's documents."
       },
       "law": [
         "invoiceNumbering",

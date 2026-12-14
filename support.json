@@ -284,7 +284,9 @@
      "ACC-FEC",
      "CO-APPROVAL-SASU",
      "CO-CONFIDENTIALITY",
-     "CO-LEGAL-RESERVE"
+     "CO-LEGAL-RESERVE",
+     "CO-MENTIONS",
+     "VAT-INVOICES"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -333,12 +335,10 @@
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
-     "VAT-3310-A",
-     "VAT-INVOICES"
+     "VAT-3310-A"
     ],
     "missing": [
      "CO-CHANGES",
-     "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
      "LOC-DECLOYER",
      "OTH-2062",
@@ -613,7 +613,9 @@
      "ACC-FEC",
      "CO-APPROVAL-SASU",
      "CO-CONFIDENTIALITY",
-     "CO-LEGAL-RESERVE"
+     "CO-LEGAL-RESERVE",
+     "CO-MENTIONS",
+     "VAT-INVOICES"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -686,12 +688,10 @@
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
-     "VAT-REGULARISATION",
-     "VAT-INVOICES"
+     "VAT-REGULARISATION"
     ],
     "missing": [
      "CO-CHANGES",
-     "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
      "CO-DISSOLUTION",
      "IS-EXCEPTIONAL",
@@ -1018,7 +1018,9 @@
      "CO-APPROVAL-SASU",
      "CO-APPROVAL-SAS",
      "CO-CONFIDENTIALITY",
-     "CO-LEGAL-RESERVE"
+     "CO-LEGAL-RESERVE",
+     "CO-MENTIONS",
+     "VAT-INVOICES"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -1091,12 +1093,10 @@
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
-     "VAT-REGULARISATION",
-     "VAT-INVOICES"
+     "VAT-REGULARISATION"
     ],
     "missing": [
      "CO-CHANGES",
-     "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
      "CO-DISSOLUTION",
      "IS-EXCEPTIONAL",
@@ -1425,7 +1425,9 @@
      "ACC-FEC",
      "CO-APPROVAL-SARL",
      "CO-CONFIDENTIALITY",
-     "CO-LEGAL-RESERVE"
+     "CO-LEGAL-RESERVE",
+     "CO-MENTIONS",
+     "VAT-INVOICES"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -1499,12 +1501,10 @@
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
-     "VAT-REGULARISATION",
-     "VAT-INVOICES"
+     "VAT-REGULARISATION"
     ],
     "missing": [
      "CO-CHANGES",
-     "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
      "CO-DISSOLUTION",
      "IS-EXCEPTIONAL",
@@ -1835,7 +1835,9 @@
      "ACC-FEC",
      "CO-APPROVAL-EURL",
      "CO-CONFIDENTIALITY",
-     "CO-LEGAL-RESERVE"
+     "CO-LEGAL-RESERVE",
+     "CO-MENTIONS",
+     "VAT-INVOICES"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -1909,12 +1911,10 @@
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
-     "VAT-REGULARISATION",
-     "VAT-INVOICES"
+     "VAT-REGULARISATION"
     ],
     "missing": [
      "CO-CHANGES",
-     "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
      "CO-DISSOLUTION",
      "IS-EXCEPTIONAL",
@@ -2236,7 +2236,9 @@
      "ACC-FEC",
      "CO-APPROVAL-EURL",
      "CO-CONFIDENTIALITY",
-     "CO-LEGAL-RESERVE"
+     "CO-LEGAL-RESERVE",
+     "CO-MENTIONS",
+     "VAT-INVOICES"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -2298,12 +2300,10 @@
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
-     "VAT-REGULARISATION",
-     "VAT-INVOICES"
+     "VAT-REGULARISATION"
     ],
     "missing": [
      "CO-CHANGES",
-     "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
      "CO-DISSOLUTION",
      "IR-2031",
@@ -2636,7 +2636,9 @@
      "ACC-FEC",
      "CO-APPROVAL-SA",
      "CO-CONFIDENTIALITY",
-     "CO-LEGAL-RESERVE"
+     "CO-LEGAL-RESERVE",
+     "CO-MENTIONS",
+     "VAT-INVOICES"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -2710,13 +2712,11 @@
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
-     "VAT-REGULARISATION",
-     "VAT-INVOICES"
+     "VAT-REGULARISATION"
     ],
     "missing": [
      "CO-SA-FIVE-YEARS",
      "CO-CHANGES",
-     "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
      "CO-DISSOLUTION",
      "IS-EXCEPTIONAL",
@@ -3045,7 +3045,9 @@
      "ACC-FEC",
      "CO-APPROVAL-SARL",
      "CO-CONFIDENTIALITY",
-     "CO-LEGAL-RESERVE"
+     "CO-LEGAL-RESERVE",
+     "CO-MENTIONS",
+     "VAT-INVOICES"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -3119,12 +3121,10 @@
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
-     "VAT-REGULARISATION",
-     "VAT-INVOICES"
+     "VAT-REGULARISATION"
     ],
     "missing": [
      "CO-CHANGES",
-     "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
      "CO-DISSOLUTION",
      "IS-EXCEPTIONAL",
@@ -3455,7 +3455,9 @@
      "CO-APPROVAL-SASU",
      "CO-APPROVAL-SAS",
      "CO-CONFIDENTIALITY",
-     "CO-LEGAL-RESERVE"
+     "CO-LEGAL-RESERVE",
+     "CO-MENTIONS",
+     "VAT-INVOICES"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -3528,12 +3530,10 @@
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
-     "VAT-REGULARISATION",
-     "VAT-INVOICES"
+     "VAT-REGULARISATION"
     ],
     "missing": [
      "CO-CHANGES",
-     "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
      "CO-DISSOLUTION",
      "IS-EXCEPTIONAL",
@@ -3848,7 +3848,9 @@
     "supported": [
      "ACC-BOOKS",
      "ACC-FEC",
-     "CO-APPROVAL-SCI"
+     "CO-APPROVAL-SCI",
+     "CO-MENTIONS",
+     "VAT-INVOICES"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -3900,12 +3902,10 @@
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
-     "VAT-REGULARISATION",
-     "VAT-INVOICES"
+     "VAT-REGULARISATION"
     ],
     "missing": [
      "CO-CHANGES",
-     "CO-MENTIONS",
      "IR-PARTNERS",
      "IR-2072",
      "IR-SCI-46B",
@@ -4227,7 +4227,9 @@
     "supported": [
      "ACC-BOOKS",
      "ACC-FEC",
-     "CO-APPROVAL-SCI"
+     "CO-APPROVAL-SCI",
+     "CO-MENTIONS",
+     "VAT-INVOICES"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -4292,12 +4294,10 @@
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
-     "VAT-REGULARISATION",
-     "VAT-INVOICES"
+     "VAT-REGULARISATION"
     ],
     "missing": [
      "CO-CHANGES",
-     "CO-MENTIONS",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
      "IS-2257",
@@ -4609,7 +4609,9 @@
    "obligations": {
     "supported": [
      "ACC-BOOKS",
-     "ACC-FEC"
+     "ACC-FEC",
+     "CO-MENTIONS",
+     "VAT-INVOICES"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -4664,12 +4666,10 @@
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
-     "VAT-REGULARISATION",
-     "VAT-INVOICES"
+     "VAT-REGULARISATION"
     ],
     "missing": [
      "CO-CHANGES",
-     "CO-MENTIONS",
      "CO-DISSOLUTION",
      "IR-2031",
      "IR-2033",
@@ -4984,7 +4984,9 @@
    "obligations": {
     "supported": [
      "ACC-BOOKS",
-     "ACC-FEC"
+     "ACC-FEC",
+     "CO-MENTIONS",
+     "VAT-INVOICES"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -5039,12 +5041,10 @@
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
-     "VAT-REGULARISATION",
-     "VAT-INVOICES"
+     "VAT-REGULARISATION"
     ],
     "missing": [
      "CO-CHANGES",
-     "CO-MENTIONS",
      "CO-DISSOLUTION",
      "IR-2031",
      "IR-2033",
@@ -5374,7 +5374,9 @@
      "ACC-BOOKS",
      "ACC-FEC",
      "CO-CONFIDENTIALITY",
-     "CO-LEGAL-RESERVE"
+     "CO-LEGAL-RESERVE",
+     "CO-MENTIONS",
+     "VAT-INVOICES"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -5447,14 +5449,12 @@
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
-     "VAT-REGULARISATION",
-     "VAT-INVOICES"
+     "VAT-REGULARISATION"
     ],
     "missing": [
      "CO-APPROVAL-SCA",
      "CO-SA-FIVE-YEARS",
      "CO-CHANGES",
-     "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
      "CO-DISSOLUTION",
      "IS-EXCEPTIONAL",
@@ -5771,7 +5771,8 @@
    "obligations": {
     "supported": [
      "ACC-BOOKS",
-     "ACC-FEC"
+     "ACC-FEC",
+     "VAT-INVOICES"
     ],
     "partial": [
      "ACC-PERIOD-CLOSING",
@@ -5825,8 +5826,7 @@
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
-     "VAT-REGULARISATION",
-     "VAT-INVOICES"
+     "VAT-REGULARISATION"
     ],
     "missing": [
      "IR-2031",
