@@ -19,62 +19,185 @@ import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 import * as securiteSocialeR243_6 from "./Securite_sociale_r243_6.js"
 import * as travailL3133_1 from "./Travail_l3133_1.js"
+import * as arrete2013_07_02_683422_1 from "./Arrete_2013_07_02_683422_1.js"
 
-const $P0 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 36, 12, 36, 17, ["Code de la sécurité sociale, article R133-14"])
-const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 47, 11, 47, 16, ["Code de la sécurité sociale, article R133-14"])
-const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 49, 12, 49, 22, ["Code de la sécurité sociale, article R133-14"])
-const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 51, 12, 51, 27, ["Code de la sécurité sociale, article R133-14"])
-const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 52, 12, 52, 23, ["Code de la sécurité sociale, article R133-14"])
-const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 60, 27, 60, 37, ["Texte applicable", "Code de la sécurité sociale, article R133-14"])
-const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 65, 22, 65, 54, ["Texte applicable", "Code de la sécurité sociale, article R133-14"])
-const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 70, 22, 70, 54, ["Texte applicable", "Code de la sécurité sociale, article R133-14"])
-const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 460, 5, 461, 57, ["Règles", "Code de la sécurité sociale, article R133-14"])
-const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 462, 32, 462, 65, ["Règles", "Code de la sécurité sociale, article R133-14"])
-const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 462, 37, 462, 42, ["Règles", "Code de la sécurité sociale, article R133-14"])
-const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 466, 5, 470, 6, ["Règles", "Code de la sécurité sociale, article R133-14"])
-const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 473, 37, 473, 43, ["Règles", "Code de la sécurité sociale, article R133-14"])
-const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 476, 22, 476, 31, ["Règles", "Code de la sécurité sociale, article R133-14"])
-const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 476, 22, 476, 40, ["Règles", "Code de la sécurité sociale, article R133-14"])
-const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 479, 5, 486, 68, ["Règles", "Code de la sécurité sociale, article R133-14"])
-const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 492, 5, 501, 28, ["Règles", "Code de la sécurité sociale, article R133-14"])
-const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 497, 12, 497, 35, ["Règles", "Code de la sécurité sociale, article R133-14"])
-const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 501, 18, 501, 28, ["Règles", "Code de la sécurité sociale, article R133-14"])
-const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 509, 12, 509, 17, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 513, 5, 514, 52, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 515, 3, 515, 40, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 521, 12, 521, 17, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 522, 12, 522, 17, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 523, 12, 523, 18, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 524, 12, 524, 20, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 525, 12, 525, 17, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P27 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 526, 12, 526, 21, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P28 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 527, 12, 527, 26, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P29 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 530, 27, 534, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P30 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 536, 27, 540, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P31 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 542, 28, 546, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P32 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 549, 30, 553, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P33 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 556, 27, 560, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P34 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 563, 31, 567, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P35 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 570, 36, 574, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P36 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 575, 3, 575, 33, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P37 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 576, 3, 576, 39, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P38 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 576, 13, 576, 39, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P39 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 577, 3, 577, 61, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P40 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 577, 13, 577, 61, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P41 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 578, 3, 578, 66, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P42 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 578, 13, 578, 66, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P43 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 579, 3, 579, 62, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P44 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 579, 13, 579, 62, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P45 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 580, 3, 580, 64, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P46 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 580, 13, 580, 64, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P47 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 581, 3, 581, 65, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P48 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 581, 13, 581, 65, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P49 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 582, 3, 582, 61, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P50 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 582, 13, 582, 61, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P51 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 583, 3, 583, 65, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P52 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 583, 13, 583, 65, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P53 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 584, 3, 584, 70, ["Tests", "Code de la sécurité sociale, article R133-14"])
-const $P54 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 584, 13, 584, 70, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P0 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 66, 12, 66, 17, ["Code de la sécurité sociale, article R133-14"])
+const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 77, 11, 77, 16, ["Code de la sécurité sociale, article R133-14"])
+const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 79, 12, 79, 22, ["Code de la sécurité sociale, article R133-14"])
+const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 81, 12, 81, 27, ["Code de la sécurité sociale, article R133-14"])
+const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 82, 12, 82, 23, ["Code de la sécurité sociale, article R133-14"])
+const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 96, 11, 96, 16, ["Code de la sécurité sociale, article R133-14"])
+const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 97, 12, 97, 22, ["Code de la sécurité sociale, article R133-14"])
+const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 99, 12, 99, 35, ["Code de la sécurité sociale, article R133-14"])
+const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 101, 12, 101, 37, ["Code de la sécurité sociale, article R133-14"])
+const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 103, 12, 103, 23, ["Code de la sécurité sociale, article R133-14"])
+const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 106, 12, 106, 42, ["Code de la sécurité sociale, article R133-14"])
+const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 121, 12, 121, 22, ["Code de la sécurité sociale, article R133-14"])
+const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 122, 12, 122, 23, ["Code de la sécurité sociale, article R133-14"])
+const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 123, 12, 123, 23, ["Code de la sécurité sociale, article R133-14"])
+const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 124, 12, 124, 37, ["Code de la sécurité sociale, article R133-14"])
+const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 125, 12, 125, 42, ["Code de la sécurité sociale, article R133-14"])
+const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 138, 12, 138, 22, ["Code de la sécurité sociale, article R133-14"])
+const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 139, 12, 139, 23, ["Code de la sécurité sociale, article R133-14"])
+const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 140, 12, 140, 23, ["Code de la sécurité sociale, article R133-14"])
+const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 141, 12, 141, 37, ["Code de la sécurité sociale, article R133-14"])
+const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 142, 12, 142, 42, ["Code de la sécurité sociale, article R133-14"])
+const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 150, 27, 150, 37, ["Texte applicable", "Code de la sécurité sociale, article R133-14"])
+const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 155, 22, 155, 54, ["Texte applicable", "Code de la sécurité sociale, article R133-14"])
+const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 160, 22, 160, 54, ["Texte applicable", "Code de la sécurité sociale, article R133-14"])
+const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 550, 5, 551, 57, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 552, 32, 552, 65, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 552, 37, 552, 42, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P27 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 556, 5, 560, 6, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P28 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 563, 37, 563, 43, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P29 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 566, 22, 566, 31, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P30 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 566, 22, 566, 40, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P31 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 569, 5, 576, 68, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P32 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 582, 5, 591, 28, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P33 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 587, 12, 587, 35, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P34 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 591, 18, 591, 28, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P35 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 600, 5, 601, 54, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P36 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 603, 5, 604, 47, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P37 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 606, 5, 606, 58, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P38 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 606, 10, 606, 15, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P39 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 606, 42, 606, 47, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P40 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 609, 5, 616, 68, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P41 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 621, 45, 621, 51, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P42 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 625, 5, 632, 26, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P43 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 628, 10, 628, 39, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P44 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 630, 43, 630, 48, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P45 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 632, 16, 632, 26, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P46 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 636, 33, 640, 4, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P47 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 641, 47, 641, 58, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P48 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 641, 47, 641, 70, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P49 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 644, 33, 644, 58, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P50 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 647, 22, 647, 45, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P51 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 652, 5, 652, 58, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P52 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 653, 40, 657, 4, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P53 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 654, 27, 654, 79, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P54 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 659, 5, 667, 19, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P55 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 662, 27, 662, 33, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P56 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 662, 46, 662, 52, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P57 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 663, 16, 663, 34, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P58 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 674, 5, 674, 54, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P59 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 675, 30, 680, 4, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P60 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 681, 32, 681, 40, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P61 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 681, 32, 681, 51, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P62 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 682, 33, 682, 41, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P63 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 682, 33, 682, 53, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P64 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 683, 47, 683, 55, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P65 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 683, 47, 683, 81, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P66 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 685, 5, 685, 13, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P67 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 685, 5, 685, 44, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P68 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 692, 5, 692, 64, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P69 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 693, 30, 698, 4, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P70 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 699, 32, 699, 40, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P71 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 699, 32, 699, 51, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P72 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 700, 33, 700, 41, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P73 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 700, 33, 700, 53, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P74 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 701, 47, 701, 55, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P75 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 701, 47, 701, 81, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P76 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 703, 5, 703, 13, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P77 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 703, 5, 703, 44, ["Règles", "Code de la sécurité sociale, article R133-14"])
+const $P78 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 711, 12, 711, 17, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P79 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 715, 5, 716, 52, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P80 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 717, 3, 717, 40, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P81 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 723, 12, 723, 17, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P82 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 724, 12, 724, 17, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P83 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 725, 12, 725, 18, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P84 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 726, 12, 726, 20, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P85 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 727, 12, 727, 17, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P86 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 728, 12, 728, 21, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P87 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 729, 12, 729, 26, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P88 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 732, 27, 736, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P89 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 738, 27, 742, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P90 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 744, 28, 748, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P91 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 751, 30, 755, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P92 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 758, 27, 762, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P93 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 765, 31, 769, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P94 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 772, 36, 776, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P95 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 777, 3, 777, 33, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P96 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 778, 3, 778, 39, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P97 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 778, 13, 778, 39, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P98 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 779, 3, 779, 61, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P99 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 779, 13, 779, 61, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P100 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 780, 3, 780, 66, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P101 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 780, 13, 780, 66, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P102 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 781, 3, 781, 62, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P103 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 781, 13, 781, 62, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P104 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 782, 3, 782, 64, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P105 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 782, 13, 782, 64, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P106 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 783, 3, 783, 65, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P107 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 783, 13, 783, 65, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P108 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 784, 3, 784, 61, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P109 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 784, 13, 784, 61, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P110 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 785, 3, 785, 65, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P111 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 785, 13, 785, 65, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P112 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 786, 3, 786, 70, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P113 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 786, 13, 786, 70, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P114 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 792, 12, 792, 17, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P115 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 793, 12, 793, 17, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P116 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 794, 12, 794, 16, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P117 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 795, 12, 795, 15, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P118 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 796, 12, 796, 19, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P119 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 797, 12, 797, 24, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P120 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 798, 12, 798, 22, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P121 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 799, 12, 799, 32, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P122 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 800, 12, 800, 19, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P123 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 801, 12, 801, 23, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P124 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 802, 12, 802, 19, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P125 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 803, 12, 803, 27, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P126 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 806, 27, 812, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P127 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 814, 27, 820, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P128 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 822, 26, 828, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P129 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 830, 25, 836, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P130 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 839, 29, 845, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P131 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 846, 34, 852, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P132 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 855, 32, 861, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P133 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 864, 42, 870, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P134 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 872, 29, 878, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P135 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 879, 33, 885, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P136 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 888, 29, 894, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P137 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 895, 37, 901, 4, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P138 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 902, 3, 902, 33, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P139 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 903, 3, 903, 39, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P140 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 903, 13, 903, 39, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P141 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 904, 3, 904, 29, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P142 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 905, 3, 905, 30, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P143 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 906, 3, 906, 61, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P144 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 906, 13, 906, 61, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P145 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 907, 3, 907, 75, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P146 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 907, 13, 907, 75, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P147 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 908, 3, 908, 60, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P148 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 908, 13, 908, 60, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P149 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 909, 3, 909, 59, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P150 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 909, 13, 909, 59, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P151 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 910, 3, 910, 36, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P152 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 911, 3, 911, 63, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P153 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 911, 13, 911, 63, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P154 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 912, 3, 912, 60, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P155 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 912, 13, 912, 60, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P156 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 913, 3, 913, 41, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P157 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 914, 3, 914, 68, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P158 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 914, 13, 914, 68, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P159 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 915, 3, 915, 66, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P160 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 915, 13, 915, 66, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P161 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 916, 3, 917, 33, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P162 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 916, 13, 917, 33, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P163 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 918, 3, 919, 33, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P164 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 918, 13, 919, 33, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P165 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 920, 3, 920, 63, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P166 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 920, 13, 920, 63, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P167 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 921, 3, 921, 60, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P168 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 921, 13, 921, 60, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P169 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 922, 3, 922, 36, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P170 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 923, 3, 923, 67, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P171 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 923, 13, 923, 67, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P172 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 924, 3, 924, 36, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P173 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 925, 3, 925, 63, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P174 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 925, 13, 925, 63, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P175 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 926, 3, 926, 71, ["Tests", "Code de la sécurité sociale, article R133-14"])
+const $P176 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_1/titre_3/chapitre_3_bis/section_1/sous_section_1/paragraphe_2/article_r133_14.catala_fr", 926, 13, 926, 71, ["Tests", "Code de la sécurité sociale, article R133-14"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -96,6 +219,30 @@ export interface EcheanceDsn {
   readonly dateLimite: R.Option<R.CDate>;
 }
 
+export interface EcheanceEvenement {
+  readonly applicable: boolean;
+  readonly dateLimiteDelaiCourt: R.Option<R.CDate>;
+  readonly dateLimiteDsnMensuelle: R.Option<R.CDate>;
+  readonly dateLimite: R.Option<R.CDate>;
+  readonly dateLimiteDsnMoisPrecedent: R.Option<R.CDate>;
+}
+
+export interface SignalementArret {
+  readonly applicable: boolean;
+  readonly delaiCourt: boolean;
+  readonly dateLimite: R.Option<R.CDate>;
+  readonly dateLimiteDsnMensuelle: R.Option<R.CDate>;
+  readonly dateLimiteDsnMoisPrecedent: R.Option<R.CDate>;
+}
+
+export interface SignalementFinContrat {
+  readonly applicable: boolean;
+  readonly delaiCourt: boolean;
+  readonly dateLimite: R.Option<R.CDate>;
+  readonly dateLimiteDsnMensuelle: R.Option<R.CDate>;
+  readonly dateLimiteDsnMoisPrecedent: R.Option<R.CDate>;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -110,6 +257,21 @@ export interface TestEcheanceDsn {
   readonly anneeSuivante: EcheanceDsn;
 }
 
+export interface TestSignalements {
+  readonly avant: SignalementArret;
+  readonly lundi: SignalementArret;
+  readonly noel: SignalementArret;
+  readonly mai: SignalementArret;
+  readonly subroge: SignalementArret;
+  readonly sansRetenue: SignalementArret;
+  readonly debutMois: SignalementArret;
+  readonly debutMoisCinquante: SignalementArret;
+  readonly miMois: SignalementArret;
+  readonly finContrat: SignalementFinContrat;
+  readonly interim: SignalementFinContrat;
+  readonly interimDemande: SignalementFinContrat;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -120,13 +282,39 @@ export interface EcheanceDsnIn {
   readonly paieMemeMoisIn: boolean;
 }
 
+export interface EcheanceEvenementIn {
+  readonly dateEvenementIn: R.CDate;
+  readonly delaiCourtIn: boolean;
+  readonly effectifIn: R.Integer;
+  readonly paieMemeMoisIn: boolean;
+}
+
+export interface SignalementArretIn {
+  readonly dateEvenementIn: R.CDate;
+  readonly employeurSubrogeIn: boolean;
+  readonly retenueMoisDebutArretIn: boolean;
+  readonly effectifIn: R.Integer;
+  readonly paieMemeMoisIn: boolean;
+}
+
+export interface SignalementFinContratIn {
+  readonly dateFinIn: R.CDate;
+  readonly missionInterimOuUsageIn: boolean;
+  readonly salarieDemandeDelaiCourtIn: boolean;
+  readonly effectifIn: R.Integer;
+  readonly paieMemeMoisIn: boolean;
+}
+
 export interface TestAvantIn {
 }
 
 export interface TestEcheanceDsnIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54];
+export interface TestSignalementsIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -138,13 +326,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2026, 7, 1)) >= 0)) {
-    texte1__1 = R.present([R.inj("Securitesocialer13314_2026_07_01", R.UNIT, 2), loc[7]] as const);
+    texte1__1 = R.present([R.inj("Securitesocialer13314_2026_07_01", R.UNIT, 2), loc[23]] as const);
   } else {
      texte1__1 = R.absent;
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2024, 1, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Securitesocialer13314_2024_01_01", R.UNIT, 1), loc[6]] as const);
+      texte1 = R.present([R.inj("Securitesocialer13314_2024_01_01", R.UNIT, 1), loc[22]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -154,7 +342,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[5]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[21]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -206,10 +394,10 @@ export function echeanceDsn(echeanceDsnIn: EcheanceDsnIn): EcheanceDsn {
   paieMemeMois = echeanceDsnIn.paieMemeMoisIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[8]] as const);
+  texte = R.present([result1.texte, loc[24]] as const);
   result__1 = securiteSocialeR243_6.echeanceVersement({ dateAppreciationIn: dateAppreciation, effectifIn: effectif, paieMemeMoisIn: paieMemeMois });
   result1__1 = { applicable: result__1.applicable, jourDuMois: result__1.jourDuMois, echeance: result__1.echeance };
-  versement = R.present([result1__1, loc[11]] as const);
+  versement = R.present([result1__1, loc[27]] as const);
   ouvre = (jourExamine: R.CDate): boolean => {
             let feries!: readonly (R.CDate)[];
             let result__2!: travailL3133_1.JoursFeries;
@@ -247,7 +435,7 @@ export function echeanceDsn(echeanceDsnIn: EcheanceDsnIn): EcheanceDsn {
             ouvre__2 = (ferie: R.CDate): boolean => {
                          return (R.compareDate(ferie, jourExamine) === 0);
             };
-            ouvre__3 = R.present([(ouvre__1 && (!(R.find(ouvre__2, feries).tag === "Present"))), loc[15]] as const);
+            ouvre__3 = R.present([(ouvre__1 && (!(R.find(ouvre__2, feries).tag === "Present"))), loc[31]] as const);
             if (ouvre__3.tag === "Absent") {
               R.error("NoValue", loc[1]);
             }
@@ -257,7 +445,7 @@ export function echeanceDsn(echeanceDsnIn: EcheanceDsnIn): EcheanceDsn {
             }
   };
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[26]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -272,7 +460,7 @@ export function echeanceDsn(echeanceDsnIn: EcheanceDsnIn): EcheanceDsn {
   else if (applicable1.tag === "Securitesocialer13314_2026_07_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[9]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[25]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -282,18 +470,18 @@ export function echeanceDsn(echeanceDsnIn: EcheanceDsnIn): EcheanceDsn {
   }
   if (applicable) {
     if (versement.tag === "Absent") {
-      R.error("NoValue", loc[13]);
+      R.error("NoValue", loc[29]);
     }
     else if (versement.tag === "Present") {
       arg = versement.value;
       echeanceR243_61__1 = arg[0];
     }
-    echeanceR243_61 = R.present([echeanceR243_61__1.echeance, loc[14]] as const);
+    echeanceR243_61 = R.present([echeanceR243_61__1.echeance, loc[30]] as const);
   } else {
      echeanceR243_61 = R.absent;
   }
   if (echeanceR243_61.tag === "Absent") {
-    echeanceR243_6__1 = R.present([R.absent, loc[12]] as const);
+    echeanceR243_6__1 = R.present([R.absent, loc[28]] as const);
   }
   else if (echeanceR243_61.tag === "Present") {
     x = echeanceR243_61.value;
@@ -312,7 +500,7 @@ export function echeanceDsn(echeanceDsnIn: EcheanceDsnIn): EcheanceDsn {
   else if (echeanceR243_6.tag === "Present") {
     echeance = echeanceR243_6.value;
     candidats__1 = (n: R.Integer): R.CDate => {
-                     return R.addDatDur(R.DateRounding.AbortOnRound, loc[17], echeance, R.multDurInt(R.duration(0, 0, 1), n));
+                     return R.addDatDur(R.DateRounding.AbortOnRound, loc[33], echeance, R.multDurInt(R.duration(0, 0, 1), n));
     };
     candidats = R.map(candidats__1, [BigInt(0), BigInt(1), BigInt(2), BigInt(3), BigInt(4), BigInt(5), BigInt(6), BigInt(7), BigInt(8), BigInt(9)]);
     ouvres__1 = (j: R.CDate): boolean => {
@@ -321,14 +509,14 @@ export function echeanceDsn(echeanceDsnIn: EcheanceDsnIn): EcheanceDsn {
     ouvres = R.filter(ouvres__1, candidats);
     dateLimite1 = listFr.niemeElement(ouvres, BigInt(1));
     if (dateLimite1.tag === "Absent") {
-      R.error("Impossible", loc[18]);
+      R.error("Impossible", loc[34]);
     }
     else if (dateLimite1.tag === "Present") {
       j__1 = dateLimite1.value;
       dateLimite__1 = R.present(j__1);
     }
   }
-  dateLimite__2 = R.present([dateLimite__1, loc[16]] as const);
+  dateLimite__2 = R.present([dateLimite__1, loc[32]] as const);
   if (dateLimite__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -337,6 +525,490 @@ export function echeanceDsn(echeanceDsnIn: EcheanceDsnIn): EcheanceDsn {
     dateLimite = arg[0];
   }
   return { applicable: applicable, echeanceR243_6: echeanceR243_6, dateLimite: dateLimite };
+}
+
+export function echeanceEvenement(echeanceEvenementIn: EcheanceEvenementIn): EcheanceEvenement {
+  let dateEvenement!: R.CDate;
+  let delaiCourt!: boolean;
+  let effectif!: R.Integer;
+  let paieMemeMois!: boolean;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let delai!: R.Option<readonly [arrete2013_07_02_683422_1.DelaiEvenements, R.SourcePosition]>;
+  let result__1!: arrete2013_07_02_683422_1.DelaiEvenements;
+  let result1__1!: arrete2013_07_02_683422_1.DelaiEvenements;
+  let dsnDuMois!: R.Option<readonly [EcheanceDsn, R.SourcePosition]>;
+  let result__2!: EcheanceDsn;
+  let result1__2!: EcheanceDsn;
+  let dsnMoisPrecedent!: R.Option<readonly [EcheanceDsn, R.SourcePosition]>;
+  let result__3!: EcheanceDsn;
+  let result1__3!: EcheanceDsn;
+  let quinze!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let ouvre!: ((a0: R.CDate) => boolean);
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable1!: Texte;
+  let arg!: any;
+  let applicable__2!: arrete2013_07_02_683422_1.DelaiEvenements;
+  let applicable__3!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let dateLimiteDelaiCourt!: R.Option<R.CDate>;
+  let dateLimiteDelaiCourt__1!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  let dateLimiteDelaiCourt1!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  let candidats!: readonly (R.CDate)[];
+  let candidats__1!: ((a0: R.Integer) => R.CDate);
+  let ouvres!: readonly (R.CDate)[];
+  let ouvres__1!: ((a0: R.CDate) => boolean);
+  let dateLimiteDelaiCourt1__1!: R.Option<R.CDate>;
+  let dateLimiteDelaiCourt11!: arrete2013_07_02_683422_1.DelaiEvenements;
+  let dateLimiteDelaiCourt11__1!: R.Option<R.CDate>;
+  let j__1!: R.CDate;
+  let x!: readonly [R.Option<R.CDate>, R.SourcePosition];
+  let dateLimiteDsnMensuelle!: R.Option<R.CDate>;
+  let dateLimiteDsnMensuelle__1!: EcheanceDsn;
+  let dateLimiteDsnMensuelle__2!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  let dateLimite!: R.Option<R.CDate>;
+  let dateLimite__1!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  let dateLimite1!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  let dateLimiteDsnMoisPrecedent!: R.Option<R.CDate>;
+  let dateLimiteDsnMoisPrecedent__1!: R.Option<R.CDate>;
+  let limite!: R.CDate;
+  let dateLimiteDsnMoisPrecedent1!: R.CDate;
+  let dateLimiteDsnMoisPrecedent1__1!: R.CDate;
+  let dateLimiteDsnMoisPrecedent1__2!: EcheanceDsn;
+  let dateLimiteDsnMoisPrecedent1__3!: R.Option<R.CDate>;
+  let normale!: R.CDate;
+  let dateLimiteDsnMoisPrecedent1__4!: R.CDate;
+  let dateLimiteDsnMoisPrecedent__2!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  dateEvenement = echeanceEvenementIn.dateEvenementIn;
+  delaiCourt = echeanceEvenementIn.delaiCourtIn;
+  effectif = echeanceEvenementIn.effectifIn;
+  paieMemeMois = echeanceEvenementIn.paieMemeMoisIn;
+  result = texteApplicable({ dateAppreciationIn: dateEvenement });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[35]] as const);
+  result__1 = arrete2013_07_02_683422_1.delaiEvenements({ dateAppreciationIn: dateEvenement });
+  result1__1 = { applicable: result__1.applicable, joursOuvres: result__1.joursOuvres };
+  delai = R.present([result1__1, loc[36]] as const);
+  result__2 = echeanceDsn({ dateAppreciationIn: dateEvenement, effectifIn: effectif, paieMemeMoisIn: paieMemeMois });
+  result1__2 = { applicable: result__2.applicable, echeanceR243_6: result__2.echeanceR243_6, dateLimite: result__2.dateLimite };
+  dsnDuMois = R.present([result1__2, loc[46]] as const);
+  result__3 = echeanceDsn({ dateAppreciationIn: R.subDatDur(R.DateRounding.AbortOnRound, loc[53], dateFr.premierJourDuMois(dateEvenement), R.duration(0, 0, 1)), effectifIn: effectif, paieMemeMoisIn: paieMemeMois });
+  result1__3 = { applicable: result__3.applicable, echeanceR243_6: result__3.echeanceR243_6, dateLimite: result__3.dateLimite };
+  dsnMoisPrecedent = R.present([result1__3, loc[52]] as const);
+  quinze = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[51], dateFr.premierJourDuMois(dateEvenement), R.duration(0, 0, 14)), loc[51]] as const);
+  ouvre = (jourExamine: R.CDate): boolean => {
+            let feries!: readonly (R.CDate)[];
+            let result__4!: travailL3133_1.JoursFeries;
+            let result1__4!: travailL3133_1.JoursFeries;
+            let ouvre__1!: boolean;
+            let ouvre1!: dateFr.JourDeLaSemaine;
+            let ouvre__2!: ((a0: R.CDate) => boolean);
+            let ouvre__3!: R.Option<readonly [boolean, R.SourcePosition]>;
+            let arg!: readonly [boolean, R.SourcePosition];
+            result__4 = travailL3133_1.joursFeries({ dateAppreciationIn: jourExamine });
+            result1__4 = { annee: result__4.annee, paques: result__4.paques, jours: result__4.jours };
+            feries = result1__4.jours;
+            ouvre1 = dateFr.jourDeLaSemaine(jourExamine);
+            if (ouvre1.tag === "Lundi") {
+              ouvre__1 = true;
+            }
+            else if (ouvre1.tag === "Mardi") {
+              ouvre__1 = true;
+            }
+            else if (ouvre1.tag === "Mercredi") {
+              ouvre__1 = true;
+            }
+            else if (ouvre1.tag === "Jeudi") {
+              ouvre__1 = true;
+            }
+            else if (ouvre1.tag === "Vendredi") {
+              ouvre__1 = true;
+            }
+            else if (ouvre1.tag === "Samedi") {
+              ouvre__1 = false;
+            }
+            else if (ouvre1.tag === "Dimanche") {
+              ouvre__1 = false;
+            }
+            ouvre__2 = (ferie: R.CDate): boolean => {
+                         return (R.compareDate(ferie, jourExamine) === 0);
+            };
+            ouvre__3 = R.present([(ouvre__1 && (!(R.find(ouvre__2, feries).tag === "Present"))), loc[40]] as const);
+            if (ouvre__3.tag === "Absent") {
+              R.error("NoValue", loc[5]);
+            }
+            else if (ouvre__3.tag === "Present") {
+              arg = ouvre__3.value;
+              return arg[0];
+            }
+  };
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[38]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    applicable1 = arg[0];
+  }
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Securitesocialer13314_2024_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Securitesocialer13314_2026_07_01") {
+    applicable__1 = false;
+  }
+  if (delai.tag === "Absent") {
+    R.error("NoValue", loc[39]);
+  }
+  else if (delai.tag === "Present") {
+    arg = delai.value;
+    applicable__2 = arg[0];
+  }
+  applicable__3 = R.present([((!applicable__1) && applicable__2.applicable), loc[37]] as const);
+  if (applicable__3.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (applicable__3.tag === "Present") {
+    arg = applicable__3.value;
+    applicable = arg[0];
+  }
+  if ((applicable && delaiCourt)) {
+    candidats__1 = (n: R.Integer): R.CDate => {
+                     return R.addDatDur(R.DateRounding.AbortOnRound, loc[43], dateEvenement, R.multDurInt(R.duration(0, 0, 1), n));
+    };
+    candidats = R.map(candidats__1, [BigInt(1), BigInt(2), BigInt(3), BigInt(4), BigInt(5), BigInt(6), BigInt(7), BigInt(8), BigInt(9), BigInt(10), BigInt(11), BigInt(12), BigInt(13), BigInt(14), BigInt(15)]);
+    ouvres__1 = (j: R.CDate): boolean => {
+                  return ouvre(j);
+    };
+    ouvres = R.filter(ouvres__1, candidats);
+    if (delai.tag === "Absent") {
+      R.error("NoValue", loc[44]);
+    }
+    else if (delai.tag === "Present") {
+      arg = delai.value;
+      dateLimiteDelaiCourt11 = arg[0];
+    }
+    dateLimiteDelaiCourt11__1 = listFr.niemeElement(ouvres, dateLimiteDelaiCourt11.joursOuvres);
+    if (dateLimiteDelaiCourt11__1.tag === "Absent") {
+      R.error("Impossible", loc[45]);
+    }
+    else if (dateLimiteDelaiCourt11__1.tag === "Present") {
+      j__1 = dateLimiteDelaiCourt11__1.value;
+      dateLimiteDelaiCourt1__1 = R.present(j__1);
+    }
+    dateLimiteDelaiCourt1 = R.present([dateLimiteDelaiCourt1__1, loc[42]] as const);
+  } else {
+     dateLimiteDelaiCourt1 = R.absent;
+  }
+  if (dateLimiteDelaiCourt1.tag === "Absent") {
+    dateLimiteDelaiCourt__1 = R.present([R.absent, loc[41]] as const);
+  }
+  else if (dateLimiteDelaiCourt1.tag === "Present") {
+    x = dateLimiteDelaiCourt1.value;
+    dateLimiteDelaiCourt__1 = R.present(x);
+  }
+  if (dateLimiteDelaiCourt__1.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (dateLimiteDelaiCourt__1.tag === "Present") {
+    arg = dateLimiteDelaiCourt__1.value;
+    dateLimiteDelaiCourt = arg[0];
+  }
+  if (dsnDuMois.tag === "Absent") {
+    R.error("NoValue", loc[47]);
+  }
+  else if (dsnDuMois.tag === "Present") {
+    arg = dsnDuMois.value;
+    dateLimiteDsnMensuelle__1 = arg[0];
+  }
+  dateLimiteDsnMensuelle__2 = R.present([dateLimiteDsnMensuelle__1.dateLimite, loc[48]] as const);
+  if (dateLimiteDsnMensuelle__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (dateLimiteDsnMensuelle__2.tag === "Present") {
+    arg = dateLimiteDsnMensuelle__2.value;
+    dateLimiteDsnMensuelle = arg[0];
+  }
+  if (delaiCourt) {
+    dateLimite1 = R.present([dateLimiteDelaiCourt, loc[50]] as const);
+  } else {
+     dateLimite1 = R.absent;
+  }
+  if (dateLimite1.tag === "Absent") {
+    dateLimite__1 = R.present([dateLimiteDsnMensuelle, loc[49]] as const);
+  }
+  else if (dateLimite1.tag === "Present") {
+    x = dateLimite1.value;
+    dateLimite__1 = R.present(x);
+  }
+  if (dateLimite__1.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (dateLimite__1.tag === "Present") {
+    arg = dateLimite__1.value;
+    dateLimite = arg[0];
+  }
+  if (dateLimiteDelaiCourt.tag === "Absent") {
+    dateLimiteDsnMoisPrecedent__1 = R.absent;
+  }
+  else if (dateLimiteDelaiCourt.tag === "Present") {
+    limite = dateLimiteDelaiCourt.value;
+    if (quinze.tag === "Absent") {
+      R.error("NoValue", loc[55]);
+    }
+    else if (quinze.tag === "Present") {
+      arg = quinze.value;
+      dateLimiteDsnMoisPrecedent1 = arg[0];
+    }
+    if (quinze.tag === "Absent") {
+      R.error("NoValue", loc[56]);
+    }
+    else if (quinze.tag === "Present") {
+      arg = quinze.value;
+      dateLimiteDsnMoisPrecedent1__1 = arg[0];
+    }
+    if (((R.compareDate(dateEvenement, dateLimiteDsnMoisPrecedent1) < 0) && (R.compareDate(limite, dateLimiteDsnMoisPrecedent1__1) < 0))) {
+      if (dsnMoisPrecedent.tag === "Absent") {
+        R.error("NoValue", loc[57]);
+      }
+      else if (dsnMoisPrecedent.tag === "Present") {
+        arg = dsnMoisPrecedent.value;
+        dateLimiteDsnMoisPrecedent1__2 = arg[0];
+      }
+      dateLimiteDsnMoisPrecedent1__3 = dateLimiteDsnMoisPrecedent1__2.dateLimite;
+      if (dateLimiteDsnMoisPrecedent1__3.tag === "Absent") {
+        dateLimiteDsnMoisPrecedent__1 = R.present(limite);
+      }
+      else if (dateLimiteDsnMoisPrecedent1__3.tag === "Present") {
+        normale = dateLimiteDsnMoisPrecedent1__3.value;
+        if ((R.compareDate(normale, limite) < 0)) {
+          dateLimiteDsnMoisPrecedent1__4 = normale;
+        } else {
+           dateLimiteDsnMoisPrecedent1__4 = limite;
+        }
+        dateLimiteDsnMoisPrecedent__1 = R.present(dateLimiteDsnMoisPrecedent1__4);
+      }
+    } else {
+       dateLimiteDsnMoisPrecedent__1 = R.absent;
+    }
+  }
+  dateLimiteDsnMoisPrecedent__2 = R.present([dateLimiteDsnMoisPrecedent__1, loc[54]] as const);
+  if (dateLimiteDsnMoisPrecedent__2.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (dateLimiteDsnMoisPrecedent__2.tag === "Present") {
+    arg = dateLimiteDsnMoisPrecedent__2.value;
+    dateLimiteDsnMoisPrecedent = arg[0];
+  }
+  return { applicable: applicable, dateLimiteDelaiCourt: dateLimiteDelaiCourt, dateLimiteDsnMensuelle: dateLimiteDsnMensuelle, dateLimite: dateLimite, dateLimiteDsnMoisPrecedent: dateLimiteDsnMoisPrecedent };
+}
+
+export function signalementArret(signalementArretIn: SignalementArretIn): SignalementArret {
+  let dateEvenement!: R.CDate;
+  let employeurSubroge!: boolean;
+  let retenueMoisDebutArret!: boolean;
+  let effectif!: R.Integer;
+  let paieMemeMois!: boolean;
+  let delaiCourt!: boolean;
+  let delaiCourt__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let arg!: any;
+  let echeance!: R.Option<readonly [EcheanceEvenement, R.SourcePosition]>;
+  let result!: EcheanceEvenement;
+  let result1!: EcheanceEvenement;
+  let applicable!: boolean;
+  let applicable__1!: EcheanceEvenement;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let dateLimite!: R.Option<R.CDate>;
+  let dateLimite__1!: EcheanceEvenement;
+  let dateLimite__2!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  let dateLimiteDsnMensuelle!: R.Option<R.CDate>;
+  let dateLimiteDsnMensuelle__1!: EcheanceEvenement;
+  let dateLimiteDsnMensuelle__2!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  let dateLimiteDsnMoisPrecedent!: R.Option<R.CDate>;
+  let dateLimiteDsnMoisPrecedent__1!: EcheanceEvenement;
+  let dateLimiteDsnMoisPrecedent__2!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  dateEvenement = signalementArretIn.dateEvenementIn;
+  employeurSubroge = signalementArretIn.employeurSubrogeIn;
+  retenueMoisDebutArret = signalementArretIn.retenueMoisDebutArretIn;
+  effectif = signalementArretIn.effectifIn;
+  paieMemeMois = signalementArretIn.paieMemeMoisIn;
+  delaiCourt__1 = R.present([((!employeurSubroge) && retenueMoisDebutArret), loc[58]] as const);
+  if (delaiCourt__1.tag === "Absent") {
+    R.error("NoValue", loc[12]);
+  }
+  else if (delaiCourt__1.tag === "Present") {
+    arg = delaiCourt__1.value;
+    delaiCourt = arg[0];
+  }
+  result = echeanceEvenement({ dateEvenementIn: dateEvenement, delaiCourtIn: delaiCourt, effectifIn: effectif, paieMemeMoisIn: paieMemeMois });
+  result1 = { applicable: result.applicable, dateLimiteDelaiCourt: result.dateLimiteDelaiCourt, dateLimiteDsnMensuelle: result.dateLimiteDsnMensuelle, dateLimite: result.dateLimite, dateLimiteDsnMoisPrecedent: result.dateLimiteDsnMoisPrecedent };
+  echeance = R.present([result1, loc[59]] as const);
+  if (echeance.tag === "Absent") {
+    R.error("NoValue", loc[60]);
+  }
+  else if (echeance.tag === "Present") {
+    arg = echeance.value;
+    applicable__1 = arg[0];
+  }
+  applicable__2 = R.present([applicable__1.applicable, loc[61]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[11]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if (echeance.tag === "Absent") {
+    R.error("NoValue", loc[62]);
+  }
+  else if (echeance.tag === "Present") {
+    arg = echeance.value;
+    dateLimite__1 = arg[0];
+  }
+  dateLimite__2 = R.present([dateLimite__1.dateLimite, loc[63]] as const);
+  if (dateLimite__2.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (dateLimite__2.tag === "Present") {
+    arg = dateLimite__2.value;
+    dateLimite = arg[0];
+  }
+  if (echeance.tag === "Absent") {
+    R.error("NoValue", loc[64]);
+  }
+  else if (echeance.tag === "Present") {
+    arg = echeance.value;
+    dateLimiteDsnMensuelle__1 = arg[0];
+  }
+  dateLimiteDsnMensuelle__2 = R.present([dateLimiteDsnMensuelle__1.dateLimiteDsnMensuelle, loc[65]] as const);
+  if (dateLimiteDsnMensuelle__2.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (dateLimiteDsnMensuelle__2.tag === "Present") {
+    arg = dateLimiteDsnMensuelle__2.value;
+    dateLimiteDsnMensuelle = arg[0];
+  }
+  if (echeance.tag === "Absent") {
+    R.error("NoValue", loc[66]);
+  }
+  else if (echeance.tag === "Present") {
+    arg = echeance.value;
+    dateLimiteDsnMoisPrecedent__1 = arg[0];
+  }
+  dateLimiteDsnMoisPrecedent__2 = R.present([dateLimiteDsnMoisPrecedent__1.dateLimiteDsnMoisPrecedent, loc[67]] as const);
+  if (dateLimiteDsnMoisPrecedent__2.tag === "Absent") {
+    R.error("NoValue", loc[15]);
+  }
+  else if (dateLimiteDsnMoisPrecedent__2.tag === "Present") {
+    arg = dateLimiteDsnMoisPrecedent__2.value;
+    dateLimiteDsnMoisPrecedent = arg[0];
+  }
+  return { applicable: applicable, delaiCourt: delaiCourt, dateLimite: dateLimite, dateLimiteDsnMensuelle: dateLimiteDsnMensuelle, dateLimiteDsnMoisPrecedent: dateLimiteDsnMoisPrecedent };
+}
+
+export function signalementFinContrat(signalementFinContratIn: SignalementFinContratIn): SignalementFinContrat {
+  let dateFin!: R.CDate;
+  let missionInterimOuUsage!: boolean;
+  let salarieDemandeDelaiCourt!: boolean;
+  let effectif!: R.Integer;
+  let paieMemeMois!: boolean;
+  let delaiCourt!: boolean;
+  let delaiCourt__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let arg!: any;
+  let echeance!: R.Option<readonly [EcheanceEvenement, R.SourcePosition]>;
+  let result!: EcheanceEvenement;
+  let result1!: EcheanceEvenement;
+  let applicable!: boolean;
+  let applicable__1!: EcheanceEvenement;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let dateLimite!: R.Option<R.CDate>;
+  let dateLimite__1!: EcheanceEvenement;
+  let dateLimite__2!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  let dateLimiteDsnMensuelle!: R.Option<R.CDate>;
+  let dateLimiteDsnMensuelle__1!: EcheanceEvenement;
+  let dateLimiteDsnMensuelle__2!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  let dateLimiteDsnMoisPrecedent!: R.Option<R.CDate>;
+  let dateLimiteDsnMoisPrecedent__1!: EcheanceEvenement;
+  let dateLimiteDsnMoisPrecedent__2!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  dateFin = signalementFinContratIn.dateFinIn;
+  missionInterimOuUsage = signalementFinContratIn.missionInterimOuUsageIn;
+  salarieDemandeDelaiCourt = signalementFinContratIn.salarieDemandeDelaiCourtIn;
+  effectif = signalementFinContratIn.effectifIn;
+  paieMemeMois = signalementFinContratIn.paieMemeMoisIn;
+  delaiCourt__1 = R.present([((!missionInterimOuUsage) || salarieDemandeDelaiCourt), loc[68]] as const);
+  if (delaiCourt__1.tag === "Absent") {
+    R.error("NoValue", loc[17]);
+  }
+  else if (delaiCourt__1.tag === "Present") {
+    arg = delaiCourt__1.value;
+    delaiCourt = arg[0];
+  }
+  result = echeanceEvenement({ dateEvenementIn: dateFin, delaiCourtIn: delaiCourt, effectifIn: effectif, paieMemeMoisIn: paieMemeMois });
+  result1 = { applicable: result.applicable, dateLimiteDelaiCourt: result.dateLimiteDelaiCourt, dateLimiteDsnMensuelle: result.dateLimiteDsnMensuelle, dateLimite: result.dateLimite, dateLimiteDsnMoisPrecedent: result.dateLimiteDsnMoisPrecedent };
+  echeance = R.present([result1, loc[69]] as const);
+  if (echeance.tag === "Absent") {
+    R.error("NoValue", loc[70]);
+  }
+  else if (echeance.tag === "Present") {
+    arg = echeance.value;
+    applicable__1 = arg[0];
+  }
+  applicable__2 = R.present([applicable__1.applicable, loc[71]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[16]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if (echeance.tag === "Absent") {
+    R.error("NoValue", loc[72]);
+  }
+  else if (echeance.tag === "Present") {
+    arg = echeance.value;
+    dateLimite__1 = arg[0];
+  }
+  dateLimite__2 = R.present([dateLimite__1.dateLimite, loc[73]] as const);
+  if (dateLimite__2.tag === "Absent") {
+    R.error("NoValue", loc[18]);
+  }
+  else if (dateLimite__2.tag === "Present") {
+    arg = dateLimite__2.value;
+    dateLimite = arg[0];
+  }
+  if (echeance.tag === "Absent") {
+    R.error("NoValue", loc[74]);
+  }
+  else if (echeance.tag === "Present") {
+    arg = echeance.value;
+    dateLimiteDsnMensuelle__1 = arg[0];
+  }
+  dateLimiteDsnMensuelle__2 = R.present([dateLimiteDsnMensuelle__1.dateLimiteDsnMensuelle, loc[75]] as const);
+  if (dateLimiteDsnMensuelle__2.tag === "Absent") {
+    R.error("NoValue", loc[19]);
+  }
+  else if (dateLimiteDsnMensuelle__2.tag === "Present") {
+    arg = dateLimiteDsnMensuelle__2.value;
+    dateLimiteDsnMensuelle = arg[0];
+  }
+  if (echeance.tag === "Absent") {
+    R.error("NoValue", loc[76]);
+  }
+  else if (echeance.tag === "Present") {
+    arg = echeance.value;
+    dateLimiteDsnMoisPrecedent__1 = arg[0];
+  }
+  dateLimiteDsnMoisPrecedent__2 = R.present([dateLimiteDsnMoisPrecedent__1.dateLimiteDsnMoisPrecedent, loc[77]] as const);
+  if (dateLimiteDsnMoisPrecedent__2.tag === "Absent") {
+    R.error("NoValue", loc[20]);
+  }
+  else if (dateLimiteDsnMoisPrecedent__2.tag === "Present") {
+    arg = dateLimiteDsnMoisPrecedent__2.value;
+    dateLimiteDsnMoisPrecedent = arg[0];
+  }
+  return { applicable: applicable, delaiCourt: delaiCourt, dateLimite: dateLimite, dateLimiteDsnMensuelle: dateLimiteDsnMensuelle, dateLimiteDsnMoisPrecedent: dateLimiteDsnMoisPrecedent };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -348,9 +1020,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2023, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[20]] as const);
+  texte__1 = R.present([result1.texte, loc[79]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[78]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -367,7 +1039,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[21]);
+    R.error("AssertionFailed", loc[80]);
   }
   return { texte: texte };
 }
@@ -404,9 +1076,9 @@ export function testEcheanceDsn(testEcheanceDsnIn: TestEcheanceDsnIn): TestEchea
   let anneeSuivante__1!: R.Option<readonly [EcheanceDsn, R.SourcePosition]>;
   result = echeanceDsn({ dateAppreciationIn: R.date(2023, 12, 31), effectifIn: BigInt(10), paieMemeMoisIn: true });
   result1 = { applicable: result.applicable, echeanceR243_6: result.echeanceR243_6, dateLimite: result.dateLimite };
-  avant__1 = R.present([result1, loc[29]] as const);
+  avant__1 = R.present([result1, loc[88]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[81]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -414,9 +1086,9 @@ export function testEcheanceDsn(testEcheanceDsnIn: TestEcheanceDsnIn): TestEchea
   }
   result__1 = echeanceDsn({ dateAppreciationIn: R.date(2024, 3, 31), effectifIn: BigInt(10), paieMemeMoisIn: true });
   result1__1 = { applicable: result__1.applicable, echeanceR243_6: result__1.echeanceR243_6, dateLimite: result__1.dateLimite };
-  lundi__1 = R.present([result1__1, loc[30]] as const);
+  lundi__1 = R.present([result1__1, loc[89]] as const);
   if (lundi__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[82]);
   }
   else if (lundi__1.tag === "Present") {
     arg = lundi__1.value;
@@ -424,9 +1096,9 @@ export function testEcheanceDsn(testEcheanceDsnIn: TestEcheanceDsnIn): TestEchea
   }
   result__2 = echeanceDsn({ dateAppreciationIn: R.date(2025, 2, 28), effectifIn: BigInt(10), paieMemeMoisIn: true });
   result1__2 = { applicable: result__2.applicable, echeanceR243_6: result__2.echeanceR243_6, dateLimite: result__2.dateLimite };
-  samedi__1 = R.present([result1__2, loc[31]] as const);
+  samedi__1 = R.present([result1__2, loc[90]] as const);
   if (samedi__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[83]);
   }
   else if (samedi__1.tag === "Present") {
     arg = samedi__1.value;
@@ -434,9 +1106,9 @@ export function testEcheanceDsn(testEcheanceDsnIn: TestEcheanceDsnIn): TestEchea
   }
   result__3 = echeanceDsn({ dateAppreciationIn: R.date(2026, 10, 31), effectifIn: BigInt(10), paieMemeMoisIn: true });
   result1__3 = { applicable: result__3.applicable, echeanceR243_6: result__3.echeanceR243_6, dateLimite: result__3.dateLimite };
-  dimanche__1 = R.present([result1__3, loc[32]] as const);
+  dimanche__1 = R.present([result1__3, loc[91]] as const);
   if (dimanche__1.tag === "Absent") {
-    R.error("NoValue", loc[25]);
+    R.error("NoValue", loc[84]);
   }
   else if (dimanche__1.tag === "Present") {
     arg = dimanche__1.value;
@@ -444,9 +1116,9 @@ export function testEcheanceDsn(testEcheanceDsnIn: TestEcheanceDsnIn): TestEchea
   }
   result__4 = echeanceDsn({ dateAppreciationIn: R.date(2024, 7, 31), effectifIn: BigInt(10), paieMemeMoisIn: true });
   result1__4 = { applicable: result__4.applicable, echeanceR243_6: result__4.echeanceR243_6, dateLimite: result__4.dateLimite };
-  ferie__1 = R.present([result1__4, loc[33]] as const);
+  ferie__1 = R.present([result1__4, loc[92]] as const);
   if (ferie__1.tag === "Absent") {
-    R.error("NoValue", loc[26]);
+    R.error("NoValue", loc[85]);
   }
   else if (ferie__1.tag === "Present") {
     arg = ferie__1.value;
@@ -454,9 +1126,9 @@ export function testEcheanceDsn(testEcheanceDsnIn: TestEcheanceDsnIn): TestEchea
   }
   result__5 = echeanceDsn({ dateAppreciationIn: R.date(2026, 7, 1), effectifIn: BigInt(60), paieMemeMoisIn: true });
   result1__5 = { applicable: result__5.applicable, echeanceR243_6: result__5.echeanceR243_6, dateLimite: result__5.dateLimite };
-  cinquante__1 = R.present([result1__5, loc[34]] as const);
+  cinquante__1 = R.present([result1__5, loc[93]] as const);
   if (cinquante__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[86]);
   }
   else if (cinquante__1.tag === "Present") {
     arg = cinquante__1.value;
@@ -464,9 +1136,9 @@ export function testEcheanceDsn(testEcheanceDsnIn: TestEcheanceDsnIn): TestEchea
   }
   result__6 = echeanceDsn({ dateAppreciationIn: R.date(2027, 12, 31), effectifIn: BigInt(60), paieMemeMoisIn: false });
   result1__6 = { applicable: result__6.applicable, echeanceR243_6: result__6.echeanceR243_6, dateLimite: result__6.dateLimite };
-  anneeSuivante__1 = R.present([result1__6, loc[35]] as const);
+  anneeSuivante__1 = R.present([result1__6, loc[94]] as const);
   if (anneeSuivante__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[87]);
   }
   else if (anneeSuivante__1.tag === "Present") {
     arg = anneeSuivante__1.value;
@@ -474,45 +1146,310 @@ export function testEcheanceDsn(testEcheanceDsnIn: TestEcheanceDsnIn): TestEchea
   }
   if ((!(!avant.applicable))) {
     avant;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[95]);
   }
-  if ((!R.eq(loc[38], avant.dateLimite, R.absent))) {
+  if ((!R.eq(loc[97], avant.dateLimite, R.absent))) {
     avant;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[96]);
   }
-  if ((!R.eq(loc[40], lundi.dateLimite, R.present(R.date(2024, 4, 15))))) {
+  if ((!R.eq(loc[99], lundi.dateLimite, R.present(R.date(2024, 4, 15))))) {
     lundi;
-    R.error("AssertionFailed", loc[39]);
+    R.error("AssertionFailed", loc[98]);
   }
-  if ((!R.eq(loc[42], samedi.echeanceR243_6, R.present(R.date(2025, 3, 15))))) {
+  if ((!R.eq(loc[101], samedi.echeanceR243_6, R.present(R.date(2025, 3, 15))))) {
     samedi;
-    R.error("AssertionFailed", loc[41]);
+    R.error("AssertionFailed", loc[100]);
   }
-  if ((!R.eq(loc[44], samedi.dateLimite, R.present(R.date(2025, 3, 17))))) {
+  if ((!R.eq(loc[103], samedi.dateLimite, R.present(R.date(2025, 3, 17))))) {
     samedi;
-    R.error("AssertionFailed", loc[43]);
+    R.error("AssertionFailed", loc[102]);
   }
-  if ((!R.eq(loc[46], dimanche.dateLimite, R.present(R.date(2026, 11, 16))))) {
+  if ((!R.eq(loc[105], dimanche.dateLimite, R.present(R.date(2026, 11, 16))))) {
     dimanche;
-    R.error("AssertionFailed", loc[45]);
+    R.error("AssertionFailed", loc[104]);
   }
-  if ((!R.eq(loc[48], ferie.echeanceR243_6, R.present(R.date(2024, 8, 15))))) {
+  if ((!R.eq(loc[107], ferie.echeanceR243_6, R.present(R.date(2024, 8, 15))))) {
     ferie;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[106]);
   }
-  if ((!R.eq(loc[50], ferie.dateLimite, R.present(R.date(2024, 8, 16))))) {
+  if ((!R.eq(loc[109], ferie.dateLimite, R.present(R.date(2024, 8, 16))))) {
     ferie;
-    R.error("AssertionFailed", loc[49]);
+    R.error("AssertionFailed", loc[108]);
   }
-  if ((!R.eq(loc[52], cinquante.dateLimite, R.present(R.date(2026, 8, 5))))) {
+  if ((!R.eq(loc[111], cinquante.dateLimite, R.present(R.date(2026, 8, 5))))) {
     cinquante;
-    R.error("AssertionFailed", loc[51]);
+    R.error("AssertionFailed", loc[110]);
   }
-  if ((!R.eq(loc[54], anneeSuivante.dateLimite, R.present(R.date(2028, 1, 17))))) {
+  if ((!R.eq(loc[113], anneeSuivante.dateLimite, R.present(R.date(2028, 1, 17))))) {
     anneeSuivante;
-    R.error("AssertionFailed", loc[53]);
+    R.error("AssertionFailed", loc[112]);
   }
   return { avant: avant, lundi: lundi, samedi: samedi, dimanche: dimanche, ferie: ferie, cinquante: cinquante, anneeSuivante: anneeSuivante };
+}
+
+export function testSignalements(testSignalementsIn: TestSignalementsIn): TestSignalements {
+  let avant!: SignalementArret;
+  let result!: SignalementArret;
+  let result1!: SignalementArret;
+  let avant__1!: R.Option<readonly [SignalementArret, R.SourcePosition]>;
+  let arg!: any;
+  let lundi!: SignalementArret;
+  let result__1!: SignalementArret;
+  let result1__1!: SignalementArret;
+  let lundi__1!: R.Option<readonly [SignalementArret, R.SourcePosition]>;
+  let noel!: SignalementArret;
+  let result__2!: SignalementArret;
+  let result1__2!: SignalementArret;
+  let noel__1!: R.Option<readonly [SignalementArret, R.SourcePosition]>;
+  let mai!: SignalementArret;
+  let result__3!: SignalementArret;
+  let result1__3!: SignalementArret;
+  let mai__1!: R.Option<readonly [SignalementArret, R.SourcePosition]>;
+  let subroge!: SignalementArret;
+  let result__4!: SignalementArret;
+  let result1__4!: SignalementArret;
+  let subroge__1!: R.Option<readonly [SignalementArret, R.SourcePosition]>;
+  let sansRetenue!: SignalementArret;
+  let result__5!: SignalementArret;
+  let result1__5!: SignalementArret;
+  let sansRetenue__1!: R.Option<readonly [SignalementArret, R.SourcePosition]>;
+  let debutMois!: SignalementArret;
+  let result__6!: SignalementArret;
+  let result1__6!: SignalementArret;
+  let debutMois__1!: R.Option<readonly [SignalementArret, R.SourcePosition]>;
+  let debutMoisCinquante!: SignalementArret;
+  let result__7!: SignalementArret;
+  let result1__7!: SignalementArret;
+  let debutMoisCinquante__1!: R.Option<readonly [SignalementArret, R.SourcePosition]>;
+  let miMois!: SignalementArret;
+  let result__8!: SignalementArret;
+  let result1__8!: SignalementArret;
+  let miMois__1!: R.Option<readonly [SignalementArret, R.SourcePosition]>;
+  let finContrat!: SignalementFinContrat;
+  let result__9!: SignalementFinContrat;
+  let result1__9!: SignalementFinContrat;
+  let finContrat__1!: R.Option<readonly [SignalementFinContrat, R.SourcePosition]>;
+  let interim!: SignalementFinContrat;
+  let result__10!: SignalementFinContrat;
+  let result1__10!: SignalementFinContrat;
+  let interim__1!: R.Option<readonly [SignalementFinContrat, R.SourcePosition]>;
+  let interimDemande!: SignalementFinContrat;
+  let result__11!: SignalementFinContrat;
+  let result1__11!: SignalementFinContrat;
+  let interimDemande__1!: R.Option<readonly [SignalementFinContrat, R.SourcePosition]>;
+  result = signalementArret({ dateEvenementIn: R.date(2023, 12, 1), employeurSubrogeIn: false, retenueMoisDebutArretIn: true, effectifIn: BigInt(10), paieMemeMoisIn: true });
+  result1 = { applicable: result.applicable, delaiCourt: result.delaiCourt, dateLimite: result.dateLimite, dateLimiteDsnMensuelle: result.dateLimiteDsnMensuelle, dateLimiteDsnMoisPrecedent: result.dateLimiteDsnMoisPrecedent };
+  avant__1 = R.present([result1, loc[126]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[114]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  result__1 = signalementArret({ dateEvenementIn: R.date(2026, 12, 14), employeurSubrogeIn: false, retenueMoisDebutArretIn: true, effectifIn: BigInt(10), paieMemeMoisIn: true });
+  result1__1 = { applicable: result__1.applicable, delaiCourt: result__1.delaiCourt, dateLimite: result__1.dateLimite, dateLimiteDsnMensuelle: result__1.dateLimiteDsnMensuelle, dateLimiteDsnMoisPrecedent: result__1.dateLimiteDsnMoisPrecedent };
+  lundi__1 = R.present([result1__1, loc[127]] as const);
+  if (lundi__1.tag === "Absent") {
+    R.error("NoValue", loc[115]);
+  }
+  else if (lundi__1.tag === "Present") {
+    arg = lundi__1.value;
+    lundi = arg[0];
+  }
+  result__2 = signalementArret({ dateEvenementIn: R.date(2026, 12, 22), employeurSubrogeIn: false, retenueMoisDebutArretIn: true, effectifIn: BigInt(10), paieMemeMoisIn: true });
+  result1__2 = { applicable: result__2.applicable, delaiCourt: result__2.delaiCourt, dateLimite: result__2.dateLimite, dateLimiteDsnMensuelle: result__2.dateLimiteDsnMensuelle, dateLimiteDsnMoisPrecedent: result__2.dateLimiteDsnMoisPrecedent };
+  noel__1 = R.present([result1__2, loc[128]] as const);
+  if (noel__1.tag === "Absent") {
+    R.error("NoValue", loc[116]);
+  }
+  else if (noel__1.tag === "Present") {
+    arg = noel__1.value;
+    noel = arg[0];
+  }
+  result__3 = signalementArret({ dateEvenementIn: R.date(2025, 4, 30), employeurSubrogeIn: false, retenueMoisDebutArretIn: true, effectifIn: BigInt(10), paieMemeMoisIn: true });
+  result1__3 = { applicable: result__3.applicable, delaiCourt: result__3.delaiCourt, dateLimite: result__3.dateLimite, dateLimiteDsnMensuelle: result__3.dateLimiteDsnMensuelle, dateLimiteDsnMoisPrecedent: result__3.dateLimiteDsnMoisPrecedent };
+  mai__1 = R.present([result1__3, loc[129]] as const);
+  if (mai__1.tag === "Absent") {
+    R.error("NoValue", loc[117]);
+  }
+  else if (mai__1.tag === "Present") {
+    arg = mai__1.value;
+    mai = arg[0];
+  }
+  result__4 = signalementArret({ dateEvenementIn: R.date(2026, 3, 10), employeurSubrogeIn: true, retenueMoisDebutArretIn: true, effectifIn: BigInt(10), paieMemeMoisIn: true });
+  result1__4 = { applicable: result__4.applicable, delaiCourt: result__4.delaiCourt, dateLimite: result__4.dateLimite, dateLimiteDsnMensuelle: result__4.dateLimiteDsnMensuelle, dateLimiteDsnMoisPrecedent: result__4.dateLimiteDsnMoisPrecedent };
+  subroge__1 = R.present([result1__4, loc[130]] as const);
+  if (subroge__1.tag === "Absent") {
+    R.error("NoValue", loc[118]);
+  }
+  else if (subroge__1.tag === "Present") {
+    arg = subroge__1.value;
+    subroge = arg[0];
+  }
+  result__5 = signalementArret({ dateEvenementIn: R.date(2026, 3, 10), employeurSubrogeIn: false, retenueMoisDebutArretIn: false, effectifIn: BigInt(10), paieMemeMoisIn: true });
+  result1__5 = { applicable: result__5.applicable, delaiCourt: result__5.delaiCourt, dateLimite: result__5.dateLimite, dateLimiteDsnMensuelle: result__5.dateLimiteDsnMensuelle, dateLimiteDsnMoisPrecedent: result__5.dateLimiteDsnMoisPrecedent };
+  sansRetenue__1 = R.present([result1__5, loc[131]] as const);
+  if (sansRetenue__1.tag === "Absent") {
+    R.error("NoValue", loc[119]);
+  }
+  else if (sansRetenue__1.tag === "Present") {
+    arg = sansRetenue__1.value;
+    sansRetenue = arg[0];
+  }
+  result__6 = signalementArret({ dateEvenementIn: R.date(2026, 3, 2), employeurSubrogeIn: false, retenueMoisDebutArretIn: true, effectifIn: BigInt(10), paieMemeMoisIn: true });
+  result1__6 = { applicable: result__6.applicable, delaiCourt: result__6.delaiCourt, dateLimite: result__6.dateLimite, dateLimiteDsnMensuelle: result__6.dateLimiteDsnMensuelle, dateLimiteDsnMoisPrecedent: result__6.dateLimiteDsnMoisPrecedent };
+  debutMois__1 = R.present([result1__6, loc[132]] as const);
+  if (debutMois__1.tag === "Absent") {
+    R.error("NoValue", loc[120]);
+  }
+  else if (debutMois__1.tag === "Present") {
+    arg = debutMois__1.value;
+    debutMois = arg[0];
+  }
+  result__7 = signalementArret({ dateEvenementIn: R.date(2026, 3, 2), employeurSubrogeIn: false, retenueMoisDebutArretIn: true, effectifIn: BigInt(60), paieMemeMoisIn: true });
+  result1__7 = { applicable: result__7.applicable, delaiCourt: result__7.delaiCourt, dateLimite: result__7.dateLimite, dateLimiteDsnMensuelle: result__7.dateLimiteDsnMensuelle, dateLimiteDsnMoisPrecedent: result__7.dateLimiteDsnMoisPrecedent };
+  debutMoisCinquante__1 = R.present([result1__7, loc[133]] as const);
+  if (debutMoisCinquante__1.tag === "Absent") {
+    R.error("NoValue", loc[121]);
+  }
+  else if (debutMoisCinquante__1.tag === "Present") {
+    arg = debutMoisCinquante__1.value;
+    debutMoisCinquante = arg[0];
+  }
+  result__8 = signalementArret({ dateEvenementIn: R.date(2026, 3, 10), employeurSubrogeIn: false, retenueMoisDebutArretIn: true, effectifIn: BigInt(10), paieMemeMoisIn: true });
+  result1__8 = { applicable: result__8.applicable, delaiCourt: result__8.delaiCourt, dateLimite: result__8.dateLimite, dateLimiteDsnMensuelle: result__8.dateLimiteDsnMensuelle, dateLimiteDsnMoisPrecedent: result__8.dateLimiteDsnMoisPrecedent };
+  miMois__1 = R.present([result1__8, loc[134]] as const);
+  if (miMois__1.tag === "Absent") {
+    R.error("NoValue", loc[122]);
+  }
+  else if (miMois__1.tag === "Present") {
+    arg = miMois__1.value;
+    miMois = arg[0];
+  }
+  result__9 = signalementFinContrat({ dateFinIn: R.date(2026, 12, 14), missionInterimOuUsageIn: false, salarieDemandeDelaiCourtIn: false, effectifIn: BigInt(10), paieMemeMoisIn: true });
+  result1__9 = { applicable: result__9.applicable, delaiCourt: result__9.delaiCourt, dateLimite: result__9.dateLimite, dateLimiteDsnMensuelle: result__9.dateLimiteDsnMensuelle, dateLimiteDsnMoisPrecedent: result__9.dateLimiteDsnMoisPrecedent };
+  finContrat__1 = R.present([result1__9, loc[135]] as const);
+  if (finContrat__1.tag === "Absent") {
+    R.error("NoValue", loc[123]);
+  }
+  else if (finContrat__1.tag === "Present") {
+    arg = finContrat__1.value;
+    finContrat = arg[0];
+  }
+  result__10 = signalementFinContrat({ dateFinIn: R.date(2026, 12, 14), missionInterimOuUsageIn: true, salarieDemandeDelaiCourtIn: false, effectifIn: BigInt(10), paieMemeMoisIn: true });
+  result1__10 = { applicable: result__10.applicable, delaiCourt: result__10.delaiCourt, dateLimite: result__10.dateLimite, dateLimiteDsnMensuelle: result__10.dateLimiteDsnMensuelle, dateLimiteDsnMoisPrecedent: result__10.dateLimiteDsnMoisPrecedent };
+  interim__1 = R.present([result1__10, loc[136]] as const);
+  if (interim__1.tag === "Absent") {
+    R.error("NoValue", loc[124]);
+  }
+  else if (interim__1.tag === "Present") {
+    arg = interim__1.value;
+    interim = arg[0];
+  }
+  result__11 = signalementFinContrat({ dateFinIn: R.date(2026, 12, 14), missionInterimOuUsageIn: true, salarieDemandeDelaiCourtIn: true, effectifIn: BigInt(10), paieMemeMoisIn: true });
+  result1__11 = { applicable: result__11.applicable, delaiCourt: result__11.delaiCourt, dateLimite: result__11.dateLimite, dateLimiteDsnMensuelle: result__11.dateLimiteDsnMensuelle, dateLimiteDsnMoisPrecedent: result__11.dateLimiteDsnMoisPrecedent };
+  interimDemande__1 = R.present([result1__11, loc[137]] as const);
+  if (interimDemande__1.tag === "Absent") {
+    R.error("NoValue", loc[125]);
+  }
+  else if (interimDemande__1.tag === "Present") {
+    arg = interimDemande__1.value;
+    interimDemande = arg[0];
+  }
+  if ((!(!avant.applicable))) {
+    avant;
+    R.error("AssertionFailed", loc[138]);
+  }
+  if ((!R.eq(loc[140], avant.dateLimite, R.absent))) {
+    avant;
+    R.error("AssertionFailed", loc[139]);
+  }
+  if ((!lundi.applicable)) {
+    lundi;
+    R.error("AssertionFailed", loc[141]);
+  }
+  if ((!lundi.delaiCourt)) {
+    lundi;
+    R.error("AssertionFailed", loc[142]);
+  }
+  if ((!R.eq(loc[144], lundi.dateLimite, R.present(R.date(2026, 12, 21))))) {
+    lundi;
+    R.error("AssertionFailed", loc[143]);
+  }
+  if ((!R.eq(loc[146], lundi.dateLimiteDsnMensuelle, R.present(R.date(2027, 1, 15))))) {
+    lundi;
+    R.error("AssertionFailed", loc[145]);
+  }
+  if ((!R.eq(loc[148], noel.dateLimite, R.present(R.date(2026, 12, 30))))) {
+    noel;
+    R.error("AssertionFailed", loc[147]);
+  }
+  if ((!R.eq(loc[150], mai.dateLimite, R.present(R.date(2025, 5, 9))))) {
+    mai;
+    R.error("AssertionFailed", loc[149]);
+  }
+  if ((!(!subroge.delaiCourt))) {
+    subroge;
+    R.error("AssertionFailed", loc[151]);
+  }
+  if ((!R.eq(loc[153], subroge.dateLimite, R.present(R.date(2026, 4, 15))))) {
+    subroge;
+    R.error("AssertionFailed", loc[152]);
+  }
+  if ((!R.eq(loc[155], subroge.dateLimiteDsnMoisPrecedent, R.absent))) {
+    subroge;
+    R.error("AssertionFailed", loc[154]);
+  }
+  if ((!(!sansRetenue.delaiCourt))) {
+    sansRetenue;
+    R.error("AssertionFailed", loc[156]);
+  }
+  if ((!R.eq(loc[158], sansRetenue.dateLimite, R.present(R.date(2026, 4, 15))))) {
+    sansRetenue;
+    R.error("AssertionFailed", loc[157]);
+  }
+  if ((!R.eq(loc[160], debutMois.dateLimite, R.present(R.date(2026, 3, 9))))) {
+    debutMois;
+    R.error("AssertionFailed", loc[159]);
+  }
+  if ((!R.eq(loc[162], debutMois.dateLimiteDsnMoisPrecedent, R.present(R.date(2026, 3, 9))))) {
+    debutMois;
+    R.error("AssertionFailed", loc[161]);
+  }
+  if ((!R.eq(loc[164], debutMoisCinquante.dateLimiteDsnMoisPrecedent, R.present(R.date(2026, 3, 5))))) {
+    debutMoisCinquante;
+    R.error("AssertionFailed", loc[163]);
+  }
+  if ((!R.eq(loc[166], miMois.dateLimite, R.present(R.date(2026, 3, 17))))) {
+    miMois;
+    R.error("AssertionFailed", loc[165]);
+  }
+  if ((!R.eq(loc[168], miMois.dateLimiteDsnMoisPrecedent, R.absent))) {
+    miMois;
+    R.error("AssertionFailed", loc[167]);
+  }
+  if ((!finContrat.delaiCourt)) {
+    finContrat;
+    R.error("AssertionFailed", loc[169]);
+  }
+  if ((!R.eq(loc[171], finContrat.dateLimite, R.present(R.date(2026, 12, 21))))) {
+    finContrat;
+    R.error("AssertionFailed", loc[170]);
+  }
+  if ((!(!interim.delaiCourt))) {
+    interim;
+    R.error("AssertionFailed", loc[172]);
+  }
+  if ((!R.eq(loc[174], interim.dateLimite, R.present(R.date(2027, 1, 15))))) {
+    interim;
+    R.error("AssertionFailed", loc[173]);
+  }
+  if ((!R.eq(loc[176], interimDemande.dateLimite, R.present(R.date(2026, 12, 21))))) {
+    interimDemande;
+    R.error("AssertionFailed", loc[175]);
+  }
+  return { avant: avant, lundi: lundi, noel: noel, mai: mai, subroge: subroge, sansRetenue: sansRetenue, debutMois: debutMois, debutMoisCinquante: debutMoisCinquante, miMois: miMois, finContrat: finContrat, interim: interim, interimDemande: interimDemande };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -521,9 +1458,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[19], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[78], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[19], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[78], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -618,6 +1555,253 @@ export const __tests: Record<string, () => unknown> = {
     }
     testEcheanceDsnTest = testEcheanceDsn1;
     return testEcheanceDsnTest;
+  },
+  "TestSignalements": () => {
+    let testSignalements1!: TestSignalements;
+    let testSignalementsTest!: TestSignalements;
+    testSignalements1 = testSignalements({  });
+    if ((!(testSignalements1.avant.applicable === false))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[11], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.avant.delaiCourt === true))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[12], "Automatic test for délai_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[13], testSignalements1.avant.dateLimite, R.absent))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[13], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[14], testSignalements1.avant.dateLimiteDsnMensuelle, R.absent))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[14], "Automatic test for date_limite_dsn_mensuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[15], testSignalements1.avant.dateLimiteDsnMoisPrecedent, R.absent))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[15], "Automatic test for date_limite_dsn_mois_précédent: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.lundi.applicable === true))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[11], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.lundi.delaiCourt === true))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[12], "Automatic test for délai_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[13], testSignalements1.lundi.dateLimite, R.present(R.date(2026, 12, 21))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[13], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[14], testSignalements1.lundi.dateLimiteDsnMensuelle, R.present(R.date(2027, 1, 15))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[14], "Automatic test for date_limite_dsn_mensuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[15], testSignalements1.lundi.dateLimiteDsnMoisPrecedent, R.absent))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[15], "Automatic test for date_limite_dsn_mois_précédent: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.noel.applicable === true))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[11], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.noel.delaiCourt === true))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[12], "Automatic test for délai_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[13], testSignalements1.noel.dateLimite, R.present(R.date(2026, 12, 30))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[13], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[14], testSignalements1.noel.dateLimiteDsnMensuelle, R.present(R.date(2027, 1, 15))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[14], "Automatic test for date_limite_dsn_mensuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[15], testSignalements1.noel.dateLimiteDsnMoisPrecedent, R.absent))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[15], "Automatic test for date_limite_dsn_mois_précédent: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.mai.applicable === true))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[11], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.mai.delaiCourt === true))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[12], "Automatic test for délai_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[13], testSignalements1.mai.dateLimite, R.present(R.date(2025, 5, 9))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[13], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[14], testSignalements1.mai.dateLimiteDsnMensuelle, R.present(R.date(2025, 5, 15))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[14], "Automatic test for date_limite_dsn_mensuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[15], testSignalements1.mai.dateLimiteDsnMoisPrecedent, R.absent))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[15], "Automatic test for date_limite_dsn_mois_précédent: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.subroge.applicable === true))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[11], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.subroge.delaiCourt === false))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[12], "Automatic test for délai_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[13], testSignalements1.subroge.dateLimite, R.present(R.date(2026, 4, 15))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[13], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[14], testSignalements1.subroge.dateLimiteDsnMensuelle, R.present(R.date(2026, 4, 15))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[14], "Automatic test for date_limite_dsn_mensuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[15], testSignalements1.subroge.dateLimiteDsnMoisPrecedent, R.absent))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[15], "Automatic test for date_limite_dsn_mois_précédent: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.sansRetenue.applicable === true))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[11], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.sansRetenue.delaiCourt === false))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[12], "Automatic test for délai_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[13], testSignalements1.sansRetenue.dateLimite, R.present(R.date(2026, 4, 15))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[13], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[14], testSignalements1.sansRetenue.dateLimiteDsnMensuelle, R.present(R.date(2026, 4, 15))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[14], "Automatic test for date_limite_dsn_mensuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[15], testSignalements1.sansRetenue.dateLimiteDsnMoisPrecedent, R.absent))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[15], "Automatic test for date_limite_dsn_mois_précédent: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.debutMois.applicable === true))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[11], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.debutMois.delaiCourt === true))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[12], "Automatic test for délai_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[13], testSignalements1.debutMois.dateLimite, R.present(R.date(2026, 3, 9))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[13], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[14], testSignalements1.debutMois.dateLimiteDsnMensuelle, R.present(R.date(2026, 4, 15))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[14], "Automatic test for date_limite_dsn_mensuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[15], testSignalements1.debutMois.dateLimiteDsnMoisPrecedent, R.present(R.date(2026, 3, 9))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[15], "Automatic test for date_limite_dsn_mois_précédent: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.debutMoisCinquante.applicable === true))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[11], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.debutMoisCinquante.delaiCourt === true))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[12], "Automatic test for délai_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[13], testSignalements1.debutMoisCinquante.dateLimite, R.present(R.date(2026, 3, 9))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[13], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[14], testSignalements1.debutMoisCinquante.dateLimiteDsnMensuelle, R.present(R.date(2026, 4, 7))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[14], "Automatic test for date_limite_dsn_mensuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[15], testSignalements1.debutMoisCinquante.dateLimiteDsnMoisPrecedent, R.present(R.date(2026, 3, 5))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[15], "Automatic test for date_limite_dsn_mois_précédent: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.miMois.applicable === true))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[11], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.miMois.delaiCourt === true))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[12], "Automatic test for délai_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[13], testSignalements1.miMois.dateLimite, R.present(R.date(2026, 3, 17))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[13], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[14], testSignalements1.miMois.dateLimiteDsnMensuelle, R.present(R.date(2026, 4, 15))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[14], "Automatic test for date_limite_dsn_mensuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[15], testSignalements1.miMois.dateLimiteDsnMoisPrecedent, R.absent))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[15], "Automatic test for date_limite_dsn_mois_précédent: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.finContrat.applicable === true))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[16], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.finContrat.delaiCourt === true))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[17], "Automatic test for délai_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[18], testSignalements1.finContrat.dateLimite, R.present(R.date(2026, 12, 21))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[18], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[19], testSignalements1.finContrat.dateLimiteDsnMensuelle, R.present(R.date(2027, 1, 15))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[19], "Automatic test for date_limite_dsn_mensuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[20], testSignalements1.finContrat.dateLimiteDsnMoisPrecedent, R.absent))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[20], "Automatic test for date_limite_dsn_mois_précédent: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.interim.applicable === true))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[16], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.interim.delaiCourt === false))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[17], "Automatic test for délai_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[18], testSignalements1.interim.dateLimite, R.present(R.date(2027, 1, 15))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[18], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[19], testSignalements1.interim.dateLimiteDsnMensuelle, R.present(R.date(2027, 1, 15))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[19], "Automatic test for date_limite_dsn_mensuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[20], testSignalements1.interim.dateLimiteDsnMoisPrecedent, R.absent))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[20], "Automatic test for date_limite_dsn_mois_précédent: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.interimDemande.applicable === true))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[16], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSignalements1.interimDemande.delaiCourt === true))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[17], "Automatic test for délai_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[18], testSignalements1.interimDemande.dateLimite, R.present(R.date(2026, 12, 21))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[18], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[19], testSignalements1.interimDemande.dateLimiteDsnMensuelle, R.present(R.date(2027, 1, 15))))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[19], "Automatic test for date_limite_dsn_mensuelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[20], testSignalements1.interimDemande.dateLimiteDsnMoisPrecedent, R.absent))) {
+      testSignalements1;
+      R.error("AssertionFailed", loc[20], "Automatic test for date_limite_dsn_mois_précédent: inconsistency between interpreter and runtime detected");
+    }
+    testSignalementsTest = testSignalements1;
+    return testSignalementsTest;
   },
 }
 

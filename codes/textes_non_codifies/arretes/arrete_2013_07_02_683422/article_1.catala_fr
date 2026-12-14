@@ -1,0 +1,98 @@
+> Module Arrete_2013_07_02_683422_1
+
+## Arrêté du 2 juillet 2013 fixant le délai de transmission des événements dans le cadre de la déclaration sociale nominative, article 1
+
+__
+
+**Délai de transmission des événements.** DélaiÉvénements donne le délai, en
+jours ouvrés, dans lequel sont déclarés en déclaration sociale nominative les
+événements du deuxième alinéa du II de l'article R. 133-14 du code de la
+sécurité sociale : la fin du contrat de travail et, lorsque l'employeur n'est
+pas subrogé dans les droits de l'assuré aux indemnités journalières, le début
+et la fin de l'arrêt de travail (cinq jours ouvrés). Le décompte des jours et
+les cas où ce délai ne s'applique pas sont dans le module
+Securite_sociale_r133_14. Avant le 2013-07-11, pas de règle : TexteApplicable
+donne AucunTexte et applicable est faux.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Arrete201307026834221_2013_07_11
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DélaiÉvénements:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  # Nombre de jours ouvrés du délai ; 0 sans texte.
+  résultat jours_ouvrés contenu entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2013-07-11|
+  conséquence égal à Arrete201307026834221_2013_07_11
+```
+
+### Version à compter du 2013-07-11 | LEGIARTI000027684779
+
+Le délai prévu par le II de l'article R. 133-14 du code de la sécurité sociale
+est fixé à cinq jours ouvrés.
+
+### Règles
+
+```catala
+champ d'application DélaiÉvénements:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  étiquette sans_texte
+  définition jours_ouvrés égal à 0
+  # « fixé à cinq jours ouvrés ».
+  exception sans_texte
+  définition jours_ouvrés sous condition applicable conséquence égal à 5
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-07-10| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDélai:
+  résultat avant contenu DélaiÉvénements
+  résultat après contenu DélaiÉvénements
+
+champ d'application TestDélai:
+  définition avant égal à résultat de DélaiÉvénements avec
+    { -- date_appréciation: |2013-07-10| }
+  définition après égal à résultat de DélaiÉvénements avec
+    { -- date_appréciation: |2026-12-14| }
+  assertion non avant.applicable
+  assertion avant.jours_ouvrés = 0
+  assertion après.applicable
+  assertion après.jours_ouvrés = 5
+```

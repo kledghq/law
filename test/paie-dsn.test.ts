@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Applicable, Dated } from '../src/api/common.js'
-import { contributionDueDate, dsnDeadline, exemptOvertimeNet, socialNetAmount } from '../src/api/paie-dsn.js'
+import { contributionDueDate, dsnDeadline, earlyReturnReportDeadline, endOfContractReportDeadline, exemptOvertimeNet, socialNetAmount, workStoppageReportDeadline } from '../src/api/paie-dsn.js'
 import { familyContributionSplit, healthContributionSplit } from '../src/api/paie-cotisations.js'
 import { dialogueSocialContribution, healthCoverEmployerShare, unemploymentInsurance, unemploymentInsuranceRates } from '../src/api/paie-autres.js'
 
@@ -92,5 +92,49 @@ describe('healthCoverEmployerShare (CSS L911-7, III)', () => {
     expect(applied(healthCoverEmployerShare({ asOf: '2026-12-31', totalCents: eur(100), employerCents: eur(50) }))).toMatchObject({ minimumShareBp: 5_000, minimumEmployerCents: eur(50), compliant: true })
     expect(applied(healthCoverEmployerShare({ asOf: '2026-12-31', totalCents: eur(100), employerCents: eur(49.99) })).compliant).toBe(false)
     expect(healthCoverEmployerShare({ asOf: '2015-12-31', totalCents: eur(100), employerCents: 0 }).applicable).toBe(false)
+  })
+})
+
+describe('event DSN deadlines (CSS R133-14, II; arrêté du 2 juillet 2013)', () => {
+  const small = { headcount: 10, paidInSameMonth: true }
+
+  it('work stoppage: 5 jours ouvrés when the employer is not subrogated', () => {
+    const r = applied(workStoppageReportDeadline({ knownOn: '2026-12-14', employerSubrogated: false, ...small }))
+    expect(r).toMatchObject({ shortDeadline: true, workingDays: 5, deadline: '2026-12-21', monthlyDsnDeadline: '2027-01-15', previousMonthDsnDeadline: null })
+    expect(r.sources.map((s) => s.url).join(' ')).toContain('LEGIARTI000027684779')
+    // 25 December is a public holiday; 1 and 8 May too.
+    expect(applied(workStoppageReportDeadline({ knownOn: '2026-12-22', employerSubrogated: false, ...small })).deadline).toBe('2026-12-30')
+    expect(applied(workStoppageReportDeadline({ knownOn: '2025-04-30', employerSubrogated: false, ...small })).deadline).toBe('2025-05-09')
+  })
+
+  it('work stoppage: with the monthly DSN when subrogated or without deduction', () => {
+    expect(applied(workStoppageReportDeadline({ knownOn: '2026-03-10', employerSubrogated: true, ...small }))).toMatchObject({ shortDeadline: false, workingDays: null, deadline: '2026-04-15' })
+    expect(applied(workStoppageReportDeadline({ knownOn: '2026-03-10', employerSubrogated: false, salaryWithheldInStartMonth: false, ...small }))).toMatchObject({ shortDeadline: false, deadline: '2026-04-15' })
+  })
+
+  it('brings the previous monthly DSN forward (R133-14, I, second paragraph)', () => {
+    expect(applied(workStoppageReportDeadline({ knownOn: '2026-03-02', employerSubrogated: false, ...small })).previousMonthDsnDeadline).toBe('2026-03-09')
+    expect(applied(workStoppageReportDeadline({ knownOn: '2026-03-02', employerSubrogated: false, headcount: 60, paidInSameMonth: true })).previousMonthDsnDeadline).toBe('2026-03-05')
+    expect(applied(workStoppageReportDeadline({ knownOn: '2026-03-10', employerSubrogated: false, ...small })).previousMonthDsnDeadline).toBeNull()
+  })
+
+  it('early return: reported only before the expected end', () => {
+    const early = applied(earlyReturnReportDeadline({ returnedOn: '2026-12-14', expectedEndOn: '2026-12-18', employerSubrogated: false, ...small }))
+    expect(early.early).toBe(true)
+    expect(early.report).toMatchObject({ shortDeadline: true, deadline: '2026-12-21' })
+    const onTime = applied(earlyReturnReportDeadline({ returnedOn: '2026-12-19', expectedEndOn: '2026-12-18', employerSubrogated: false, ...small }))
+    expect(onTime).toMatchObject({ early: false, report: null })
+  })
+
+  it('end of contract: 5 jours ouvrés, temporary work with the monthly DSN', () => {
+    const r = applied(endOfContractReportDeadline({ endedOn: '2026-12-14', ...small }))
+    expect(r).toMatchObject({ shortDeadline: true, deadline: '2026-12-21' })
+    expect(r.sources.map((s) => s.url).join(' ')).toContain('LEGIARTI000049816309')
+    expect(applied(endOfContractReportDeadline({ endedOn: '2026-12-14', temporaryOrUsageContract: true, ...small }))).toMatchObject({ shortDeadline: false, deadline: '2027-01-15' })
+    expect(applied(endOfContractReportDeadline({ endedOn: '2026-12-14', temporaryOrUsageContract: true, employeeAskedShortDeadline: true, ...small })).deadline).toBe('2026-12-21')
+  })
+
+  it('no rule before 2024', () => {
+    expect(endOfContractReportDeadline({ endedOn: '2023-12-01', ...small }).applicable).toBe(false)
   })
 })
