@@ -133,7 +133,7 @@
         "where": [],
         "note": "Not in Kledg, though a SASU paying its president more than 50 000 € a year must file it. Supporting it would take the pay of each director and best-paid employee (accounts 641 by person) and the categories of costs by person; the law package has highestPaidHeadcount (5 or 10 persons)."
       },
-      "law": ["highestPaidHeadcount"]
+      "law": ["generalExpensesStatement", "highestPaidHeadcount"]
     },
     {
       "id": "IS-ASSETS-TAX",

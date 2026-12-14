@@ -26,7 +26,7 @@
         "where": [],
         "note": "Not in Kledg (the 2065 only mentions it). Supporting it would take the dividends and interest paid per beneficiary (payments matched on 457 and 455, with the associé's identity, held as Person and Shareholder) and the IFU file; the law package has dividendFlatTax for the amounts withheld."
       },
-      "law": ["dividendFlatTax"]
+      "law": ["ifuObligation", "ifuBoxes", "dividendAbatementEligibility", "dividendWithholding", "interestWithholding", "dividendFlatTax"]
     },
     {
       "id": "OTH-2777",
@@ -40,7 +40,7 @@
         "where": [],
         "note": "Not in Kledg: the remuneration simulator gives the flat tax of a planned dividend, nothing follows the payment. This is the main gap of a SASU paying a dividend to its president. Supporting it would take the payment of the dividend (date, beneficiary, gross amount), the 12,8 % instalment and the social levies withheld, laid out as the 2777 (the law package has dividendFlatTax and the rates)."
       },
-      "law": ["dividendFlatTax", "solidarityLevy", "csgRate"]
+      "law": ["dividendWithholding", "interestWithholding", "withholdingExemptionDeadline", "investmentIncomeSocialLevies", "form2777Lines", "form2777DueDate", "dividendFlatTax", "solidarityLevy", "csgRate"]
     },
     {
       "id": "OTH-WITHHOLDING-NON-RESIDENT",
