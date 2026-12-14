@@ -796,13 +796,19 @@ export function payrollTaxAssociationAbatementAmount(input: { year: number }): D
  * Exemption of the pay paid by a member of a VAT group (assujetti unique)
  * that would not be liable on its own, when at least 90 % of the group's
  * taxable turnover of the reference year opens a right to deduct (CGI art.
- * 231 A, from 16 February 2025).
+ * 231 A, from 16 February 2025). `inForceFrom` is the first day of the
+ * article (its first version); the 90 % of 2° is payrollTaxVatGroupShare.
  */
-export function payrollTaxVatGroupExemption(input: { asOf: string; liableOnItsOwn: boolean; deductibleTurnoverCents: number; taxableTurnoverCents: number }): Dated<{ exempt: boolean; deductibleSharePercent: number }> {
+export function payrollTaxVatGroupExemption(input: { asOf: string; liableOnItsOwn: boolean; deductibleTurnoverCents: number; taxableTurnoverCents: number }): Dated<{
+  exempt: boolean
+  deductibleSharePercent: number
+  /** First day of CGI art. 231 A (yyyy-mm-dd): 2025-02-16. */
+  inForceFrom: string
+}> {
   const asOf = day(input.asOf)
   const r = TsMembre.exonerationMembre({ dateAppreciationIn: asOf, redevableHorsAssujettiUniqueIn: input.liableOnItsOwn, chiffreAffairesOuvrantDroitADeductionIn: money(input.deductibleTurnoverCents, 'deductibleTurnoverCents'), chiffreAffairesImposableIn: money(input.taxableTurnoverCents, 'taxableTurnoverCents') })
   if (r.texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
-  return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource('cgi_231_a', 'CGI, art. 231 A', r.texte.tag)], exempt: r.exoneration, deductibleSharePercent: percent(r.partOuvrantDroit) }
+  return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource('cgi_231_a', 'CGI, art. 231 A', r.texte.tag)], exempt: r.exoneration, deductibleSharePercent: percent(r.partOuvrantDroit), inForceFrom: iso(r.premierJour) }
 }
 
 export interface PayrollTaxRates {

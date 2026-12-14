@@ -47,48 +47,80 @@ const $P24 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 
 const $P25 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 103, 5, 104, 33, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
 const $P26 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 106, 5, 107, 50, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
 const $P27 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 109, 5, 110, 19, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P28 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 431, 12, 431, 18, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P29 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 439, 12, 439, 18, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P30 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 444, 28, 512, 4, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P31 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 515, 29, 515, 56, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P32 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 520, 5, 526, 49, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P33 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 520, 22, 520, 29, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P34 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 534, 12, 534, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P35 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 539, 23, 542, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P36 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 543, 3, 543, 118, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P37 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 543, 13, 543, 118, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P38 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 544, 3, 544, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P39 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 545, 3, 545, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P40 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 546, 3, 546, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P41 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 547, 3, 547, 49, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P42 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 548, 3, 548, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P43 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 552, 12, 552, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P44 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 555, 23, 558, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P45 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 559, 3, 559, 40, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P46 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 559, 13, 559, 40, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P47 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 560, 3, 560, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P48 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 564, 12, 564, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P49 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 569, 23, 573, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P50 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 574, 3, 574, 130, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P51 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 574, 13, 574, 130, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P52 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 575, 3, 575, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P53 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 576, 3, 576, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P54 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 577, 3, 577, 70, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P55 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 578, 3, 578, 54, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P56 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 579, 3, 581, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P57 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 582, 3, 582, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P58 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 586, 12, 586, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P59 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 589, 23, 593, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P60 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 594, 3, 594, 46, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P61 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 594, 13, 594, 46, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P62 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 595, 3, 595, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P63 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 601, 12, 601, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P64 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 602, 12, 602, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P65 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 605, 23, 605, 50, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P66 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 606, 3, 606, 36, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P67 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 607, 23, 607, 116, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P68 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 608, 3, 608, 91, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
-const $P69 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 608, 45, 608, 91, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P28 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 487, 12, 487, 18, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P29 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 522, 12, 522, 19, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P30 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 530, 12, 530, 18, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P31 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 535, 28, 603, 4, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P32 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 606, 29, 619, 4, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P33 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 622, 29, 622, 56, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P34 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 627, 5, 633, 49, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P35 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 627, 22, 627, 29, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P36 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 641, 12, 641, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P37 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 646, 23, 649, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P38 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 650, 3, 650, 118, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P39 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 650, 13, 650, 118, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P40 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 651, 3, 651, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P41 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 652, 3, 652, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P42 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 653, 3, 653, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P43 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 654, 3, 654, 49, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P44 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 655, 3, 655, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P45 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 659, 12, 659, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P46 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 662, 23, 665, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P47 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 666, 3, 666, 40, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P48 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 666, 13, 666, 40, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P49 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 667, 3, 667, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P50 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 671, 12, 671, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P51 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 676, 23, 680, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P52 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 681, 3, 681, 130, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P53 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 681, 13, 681, 130, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P54 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 682, 3, 682, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P55 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 683, 3, 683, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P56 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 684, 3, 684, 70, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P57 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 685, 3, 685, 54, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P58 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 686, 3, 688, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P59 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 689, 3, 689, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P60 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 693, 12, 693, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P61 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 696, 23, 700, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P62 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 701, 3, 701, 46, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P63 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 701, 13, 701, 46, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P64 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 702, 3, 702, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P65 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 708, 12, 708, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P66 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 709, 12, 709, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P67 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 712, 23, 712, 50, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P68 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 713, 3, 713, 36, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P69 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 714, 23, 714, 116, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P70 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 715, 3, 715, 91, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P71 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 715, 45, 715, 91, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P72 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 721, 12, 721, 17, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P73 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 722, 12, 722, 26, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P74 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 723, 12, 723, 27, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P75 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 724, 12, 724, 32, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P76 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 725, 12, 725, 28, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P77 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 726, 12, 726, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P78 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 727, 12, 727, 30, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P79 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 728, 12, 728, 19, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P80 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 731, 27, 731, 126, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P81 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 732, 3, 732, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P82 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 733, 36, 733, 135, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P83 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 734, 3, 734, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P84 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 735, 37, 735, 136, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P85 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 736, 3, 736, 49, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P86 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 737, 42, 737, 141, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P87 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 738, 3, 739, 83, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P88 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 739, 60, 739, 82, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P89 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 740, 38, 740, 131, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P90 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 741, 3, 742, 88, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P91 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 742, 56, 742, 87, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P92 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 743, 43, 743, 142, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P93 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 744, 3, 745, 104, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P94 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 746, 40, 746, 146, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P95 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 747, 3, 747, 77, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P96 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 747, 62, 747, 77, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P97 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 748, 29, 748, 57, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P98 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 749, 3, 749, 42, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P99 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 750, 3, 752, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P100 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 751, 5, 751, 26, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
+const $P101 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr", 752, 8, 752, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice"])
 
 export type CaseDuFormulaire =
   | R.Enum<"UL", R.Unit>
@@ -284,6 +316,32 @@ export const SoldeRetenu = {
   SoldeCrediteur: (v: R.Unit): SoldeRetenu => R.inj("SoldeCrediteur", v, 2),
 } as const
 
+export type CaseDeRenvoi =
+  | R.Enum<"VD", R.Unit>
+  | R.Enum<"VE", R.Unit>
+  | R.Enum<"VF", R.Unit>
+  | R.Enum<"VJ", R.Unit>
+  | R.Enum<"VK", R.Unit>
+  | R.Enum<"VL", R.Unit>;
+export const CaseDeRenvoi = {
+  VD: (v: R.Unit): CaseDeRenvoi => R.inj("VD", v, 0),
+  VE: (v: R.Unit): CaseDeRenvoi => R.inj("VE", v, 1),
+  VF: (v: R.Unit): CaseDeRenvoi => R.inj("VF", v, 2),
+  VJ: (v: R.Unit): CaseDeRenvoi => R.inj("VJ", v, 3),
+  VK: (v: R.Unit): CaseDeRenvoi => R.inj("VK", v, 4),
+  VL: (v: R.Unit): CaseDeRenvoi => R.inj("VL", v, 5),
+} as const
+
+export type MontantDuRenvoi =
+  | R.Enum<"AccordesOuSouscrits", R.Unit>
+  | R.Enum<"Rembourses", R.Unit>
+  | R.Enum<"MontantALaCloture", R.Unit>;
+export const MontantDuRenvoi = {
+  AccordesOuSouscrits: (v: R.Unit): MontantDuRenvoi => R.inj("AccordesOuSouscrits", v, 0),
+  Rembourses: (v: R.Unit): MontantDuRenvoi => R.inj("Rembourses", v, 1),
+  MontantALaCloture: (v: R.Unit): MontantDuRenvoi => R.inj("MontantALaCloture", v, 2),
+} as const
+
 export interface EtatDesCreances {
   readonly aPlusDUnAn: readonly (R.Money)[];
   readonly echeanceExcessive: boolean;
@@ -310,10 +368,22 @@ export interface Ligne {
   readonly sauf: readonly (R.Integer)[];
   readonly solde: SoldeRetenu;
   readonly sousCondition: boolean;
+  readonly selonCeQuIlsConcernent: readonly (R.Integer)[];
 }
 
 export interface LignesDuTableau {
   readonly lignes: readonly (Ligne)[];
+}
+
+export interface Renvoi {
+  readonly caseDuRenvoi: CaseDeRenvoi;
+  readonly lignes: readonly (LigneDuTableau)[];
+  readonly montant: MontantDuRenvoi;
+  readonly associesPersonnesPhysiques: boolean;
+}
+
+export interface RenvoisDuTableau {
+  readonly renvois: readonly (Renvoi)[];
 }
 
 export interface LignesDuCompte {
@@ -341,6 +411,17 @@ export interface TestLignesDuTableau {
   readonly c: LignesDuCompte;
 }
 
+export interface TestComptesHorsLignes {
+  readonly fonds: LignesDuCompte;
+  readonly avancesRecues: LignesDuCompte;
+  readonly interetsCourus: LignesDuCompte;
+  readonly fournisseurDebiteur: LignesDuCompte;
+  readonly clientCrediteur: LignesDuCompte;
+  readonly interetsFournisseurs: LignesDuCompte;
+  readonly interetsDesPrets: LignesDuCompte;
+  readonly renvois: RenvoisDuTableau;
+}
+
 export interface EtatDesCreancesIn {
   readonly brutIn: readonly (R.Money)[];
   readonly aUnAnAuPlusIn: readonly (R.Money)[];
@@ -353,6 +434,9 @@ export interface EtatDesDettesIn {
 }
 
 export interface LignesDuTableauIn {
+}
+
+export interface RenvoisDuTableauIn {
 }
 
 export interface LignesDuCompteIn {
@@ -375,7 +459,10 @@ export interface TestDetteExcessiveIn {
 export interface TestLignesDuTableauIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69];
+export interface TestComptesHorsLignesIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101];
 
 export function etatDesCreances(etatDesCreancesIn: EtatDesCreancesIn): EtatDesCreances {
   let brut!: readonly (R.Money)[];
@@ -601,7 +688,7 @@ export function lignesDuTableau(lignesDuTableauIn: LignesDuTableauIn): LignesDuT
   let lignes!: readonly (Ligne)[];
   let lignes__1!: R.Option<readonly [readonly (Ligne)[], R.SourcePosition]>;
   let arg!: readonly [readonly (Ligne)[], R.SourcePosition];
-  lignes__1 = R.present([[{ ligne: R.inj("CreancesRattacheesADesParticipations", R.UNIT, 0), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UL", R.UNIT, 0), R.inj("UM", R.UNIT, 1), R.inj("UN", R.UNIT, 2)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(267), BigInt(268)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("Prets", R.UNIT, 1), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UP", R.UNIT, 3), R.inj("UR", R.UNIT, 4), R.inj("US", R.UNIT, 5)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(274), BigInt(27684)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("AutresImmobilisationsFinancieres", R.UNIT, 2), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UT", R.UNIT, 6), R.inj("UV", R.UNIT, 7), R.inj("UW", R.UNIT, 8)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(275), BigInt(2761), BigInt(27685), BigInt(27688)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("ClientsDouteux", R.UNIT, 3), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VA", R.UNIT, 9)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(416)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("AutresCreancesClients", R.UNIT, 4), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UX", R.UNIT, 10)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(411), BigInt(413), BigInt(418)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("CreanceRepresentativeDeTitresPretes", R.UNIT, 5), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("Z1", R.UNIT, 11)], role: R.inj("Montant", R.UNIT, 0), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("ProvisionsSurTitresPretes", R.UNIT, 6), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UO", R.UNIT, 12)], role: R.inj("Dont", R.inj("CreanceRepresentativeDeTitresPretes", R.UNIT, 5), 2), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("Personnel", R.UNIT, 7), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UY", R.UNIT, 13)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(42)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("SecuriteSociale", R.UNIT, 8), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UZ", R.UNIT, 14)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(43)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("ImpotsSurLesBenefices", R.UNIT, 9), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VM", R.UNIT, 15)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(444)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("TaxeSurLaValeurAjoutee", R.UNIT, 10), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VB", R.UNIT, 16)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(445)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("AutresImpots", R.UNIT, 11), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VN", R.UNIT, 17)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(447)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("EtatDivers", R.UNIT, 12), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VP", R.UNIT, 18)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(44)], sauf: [BigInt(444), BigInt(445), BigInt(447)], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("GroupeEtAssocies", R.UNIT, 13), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VC", R.UNIT, 19)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(45)], sauf: [BigInt(4562)], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("DebiteursDivers", R.UNIT, 14), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VR", R.UNIT, 20)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(46), BigInt(4096), BigInt(4097), BigInt(4098)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("ChargesConstateesDAvance", R.UNIT, 15), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VS", R.UNIT, 21)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(486)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("TotalDesCreances", R.UNIT, 16), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VT", R.UNIT, 22), R.inj("VU", R.UNIT, 23), R.inj("VV", R.UNIT, 24)], role: R.inj("Total", R.UNIT, 1), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("EmpruntsObligatairesConvertibles", R.UNIT, 17), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case7Y", R.UNIT, 25)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(161)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("AutresEmpruntsObligataires", R.UNIT, 18), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case7Z", R.UNIT, 26)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(163)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("EmpruntsAUnAnAuPlusALOrigine", R.UNIT, 19), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VG", R.UNIT, 27)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(164), BigInt(51)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: true }, { ligne: R.inj("EmpruntsAPlusDUnAnALOrigine", R.UNIT, 20), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VH", R.UNIT, 28)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(164)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: true }, { ligne: R.inj("EmpruntsEtDettesFinancieresDivers", R.UNIT, 21), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8A", R.UNIT, 29)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(165), BigInt(166), BigInt(168), BigInt(17)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("Fournisseurs", R.UNIT, 22), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8B", R.UNIT, 30)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(401), BigInt(403), BigInt(4081), BigInt(4088)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("PersonnelDettes", R.UNIT, 23), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8C", R.UNIT, 31)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(42)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("SecuriteSocialeDettes", R.UNIT, 24), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8D", R.UNIT, 32)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(43)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("ImpotsSurLesBeneficesDettes", R.UNIT, 25), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8E", R.UNIT, 33)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(444)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("TaxeSurLaValeurAjouteeDettes", R.UNIT, 26), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VW", R.UNIT, 34)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(445)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("ObligationsCautionnees", R.UNIT, 27), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VX", R.UNIT, 35)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(446)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("AutresImpotsDettes", R.UNIT, 28), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VQ", R.UNIT, 36)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(44)], sauf: [BigInt(444), BigInt(445), BigInt(446)], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("DettesSurImmobilisations", R.UNIT, 29), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8J", R.UNIT, 37)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(269), BigInt(279), BigInt(404), BigInt(405), BigInt(4084), BigInt(4088)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("GroupeEtAssociesDettes", R.UNIT, 30), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VI", R.UNIT, 38)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(45)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("AutresDettes", R.UNIT, 31), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8K", R.UNIT, 39)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(4196), BigInt(4197), BigInt(4198), BigInt(46), BigInt(509)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("DetteRepresentativeDeTitresEmpruntes", R.UNIT, 32), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Z2", R.UNIT, 40)], role: R.inj("Montant", R.UNIT, 0), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("ProduitsConstatesDAvance", R.UNIT, 33), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8L", R.UNIT, 41)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(487)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("TotalDesDettes", R.UNIT, 34), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VY", R.UNIT, 42), R.inj("VZ", R.UNIT, 43)], role: R.inj("Total", R.UNIT, 1), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }], loc[30]] as const);
+  lignes__1 = R.present([[{ ligne: R.inj("CreancesRattacheesADesParticipations", R.UNIT, 0), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UL", R.UNIT, 0), R.inj("UM", R.UNIT, 1), R.inj("UN", R.UNIT, 2)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(267), BigInt(268)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("Prets", R.UNIT, 1), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UP", R.UNIT, 3), R.inj("UR", R.UNIT, 4), R.inj("US", R.UNIT, 5)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(274), BigInt(27684)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("AutresImmobilisationsFinancieres", R.UNIT, 2), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UT", R.UNIT, 6), R.inj("UV", R.UNIT, 7), R.inj("UW", R.UNIT, 8)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(275), BigInt(2761), BigInt(27685), BigInt(27688)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("ClientsDouteux", R.UNIT, 3), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VA", R.UNIT, 9)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(416)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("AutresCreancesClients", R.UNIT, 4), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UX", R.UNIT, 10)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(411), BigInt(413), BigInt(418)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("CreanceRepresentativeDeTitresPretes", R.UNIT, 5), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("Z1", R.UNIT, 11)], role: R.inj("Montant", R.UNIT, 0), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("ProvisionsSurTitresPretes", R.UNIT, 6), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UO", R.UNIT, 12)], role: R.inj("Dont", R.inj("CreanceRepresentativeDeTitresPretes", R.UNIT, 5), 2), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("Personnel", R.UNIT, 7), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UY", R.UNIT, 13)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(42)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("SecuriteSociale", R.UNIT, 8), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UZ", R.UNIT, 14)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(43)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("ImpotsSurLesBenefices", R.UNIT, 9), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VM", R.UNIT, 15)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(444)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("TaxeSurLaValeurAjoutee", R.UNIT, 10), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VB", R.UNIT, 16)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(445)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("AutresImpots", R.UNIT, 11), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VN", R.UNIT, 17)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(447)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("EtatDivers", R.UNIT, 12), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VP", R.UNIT, 18)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(44)], sauf: [BigInt(444), BigInt(445), BigInt(447)], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("GroupeEtAssocies", R.UNIT, 13), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VC", R.UNIT, 19)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(45)], sauf: [BigInt(4562)], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("DebiteursDivers", R.UNIT, 14), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VR", R.UNIT, 20)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(46), BigInt(4096), BigInt(4097), BigInt(4098)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("ChargesConstateesDAvance", R.UNIT, 15), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VS", R.UNIT, 21)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(486)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("TotalDesCreances", R.UNIT, 16), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VT", R.UNIT, 22), R.inj("VU", R.UNIT, 23), R.inj("VV", R.UNIT, 24)], role: R.inj("Total", R.UNIT, 1), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("EmpruntsObligatairesConvertibles", R.UNIT, 17), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case7Y", R.UNIT, 25)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(161)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("AutresEmpruntsObligataires", R.UNIT, 18), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case7Z", R.UNIT, 26)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(163)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("EmpruntsAUnAnAuPlusALOrigine", R.UNIT, 19), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VG", R.UNIT, 27)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(164), BigInt(51)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: true, selonCeQuIlsConcernent: [] }, { ligne: R.inj("EmpruntsAPlusDUnAnALOrigine", R.UNIT, 20), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VH", R.UNIT, 28)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(164)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: true, selonCeQuIlsConcernent: [] }, { ligne: R.inj("EmpruntsEtDettesFinancieresDivers", R.UNIT, 21), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8A", R.UNIT, 29)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(165), BigInt(166), BigInt(168), BigInt(17)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("Fournisseurs", R.UNIT, 22), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8B", R.UNIT, 30)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(401), BigInt(403), BigInt(4081), BigInt(4088)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [BigInt(4088)] }, { ligne: R.inj("PersonnelDettes", R.UNIT, 23), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8C", R.UNIT, 31)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(42)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("SecuriteSocialeDettes", R.UNIT, 24), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8D", R.UNIT, 32)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(43)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("ImpotsSurLesBeneficesDettes", R.UNIT, 25), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8E", R.UNIT, 33)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(444)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("TaxeSurLaValeurAjouteeDettes", R.UNIT, 26), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VW", R.UNIT, 34)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(445)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("ObligationsCautionnees", R.UNIT, 27), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VX", R.UNIT, 35)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(446)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("AutresImpotsDettes", R.UNIT, 28), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VQ", R.UNIT, 36)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(44)], sauf: [BigInt(444), BigInt(445), BigInt(446)], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("DettesSurImmobilisations", R.UNIT, 29), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8J", R.UNIT, 37)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(269), BigInt(279), BigInt(404), BigInt(405), BigInt(4084), BigInt(4088)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [BigInt(4088)] }, { ligne: R.inj("GroupeEtAssociesDettes", R.UNIT, 30), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VI", R.UNIT, 38)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(45)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("AutresDettes", R.UNIT, 31), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8K", R.UNIT, 39)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(4196), BigInt(4197), BigInt(4198), BigInt(46), BigInt(509)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("DetteRepresentativeDeTitresEmpruntes", R.UNIT, 32), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Z2", R.UNIT, 40)], role: R.inj("Montant", R.UNIT, 0), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("ProduitsConstatesDAvance", R.UNIT, 33), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8L", R.UNIT, 41)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(487)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("TotalDesDettes", R.UNIT, 34), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VY", R.UNIT, 42), R.inj("VZ", R.UNIT, 43)], role: R.inj("Total", R.UNIT, 1), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }], loc[31]] as const);
   if (lignes__1.tag === "Absent") {
     R.error("NoValue", loc[28]);
   }
@@ -610,6 +697,21 @@ export function lignesDuTableau(lignesDuTableauIn: LignesDuTableauIn): LignesDuT
     lignes = arg[0];
   }
   return { lignes: lignes };
+}
+
+export function renvoisDuTableau(renvoisDuTableauIn: RenvoisDuTableauIn): RenvoisDuTableau {
+  let renvois!: readonly (Renvoi)[];
+  let renvois__1!: R.Option<readonly [readonly (Renvoi)[], R.SourcePosition]>;
+  let arg!: readonly [readonly (Renvoi)[], R.SourcePosition];
+  renvois__1 = R.present([[{ caseDuRenvoi: R.inj("VD", R.UNIT, 0), lignes: [R.inj("Prets", R.UNIT, 1)], montant: R.inj("AccordesOuSouscrits", R.UNIT, 0), associesPersonnesPhysiques: false }, { caseDuRenvoi: R.inj("VE", R.UNIT, 1), lignes: [R.inj("Prets", R.UNIT, 1)], montant: R.inj("Rembourses", R.UNIT, 1), associesPersonnesPhysiques: false }, { caseDuRenvoi: R.inj("VF", R.UNIT, 2), lignes: [R.inj("Prets", R.UNIT, 1), R.inj("GroupeEtAssocies", R.UNIT, 13)], montant: R.inj("MontantALaCloture", R.UNIT, 2), associesPersonnesPhysiques: true }, { caseDuRenvoi: R.inj("VJ", R.UNIT, 3), lignes: [R.inj("EmpruntsObligatairesConvertibles", R.UNIT, 17), R.inj("AutresEmpruntsObligataires", R.UNIT, 18), R.inj("EmpruntsAUnAnAuPlusALOrigine", R.UNIT, 19), R.inj("EmpruntsAPlusDUnAnALOrigine", R.UNIT, 20), R.inj("EmpruntsEtDettesFinancieresDivers", R.UNIT, 21)], montant: R.inj("AccordesOuSouscrits", R.UNIT, 0), associesPersonnesPhysiques: false }, { caseDuRenvoi: R.inj("VK", R.UNIT, 4), lignes: [R.inj("EmpruntsObligatairesConvertibles", R.UNIT, 17), R.inj("AutresEmpruntsObligataires", R.UNIT, 18), R.inj("EmpruntsAUnAnAuPlusALOrigine", R.UNIT, 19), R.inj("EmpruntsAPlusDUnAnALOrigine", R.UNIT, 20), R.inj("EmpruntsEtDettesFinancieresDivers", R.UNIT, 21)], montant: R.inj("Rembourses", R.UNIT, 1), associesPersonnesPhysiques: false }, { caseDuRenvoi: R.inj("VL", R.UNIT, 5), lignes: [R.inj("EmpruntsEtDettesFinancieresDivers", R.UNIT, 21), R.inj("GroupeEtAssociesDettes", R.UNIT, 30)], montant: R.inj("MontantALaCloture", R.UNIT, 2), associesPersonnesPhysiques: true }], loc[32]] as const);
+  if (renvois__1.tag === "Absent") {
+    R.error("NoValue", loc[29]);
+  }
+  else if (renvois__1.tag === "Present") {
+    arg = renvois__1.value;
+    renvois = arg[0];
+  }
+  return { renvois: renvois };
 }
 
 export function lignesDuCompte(lignesDuCompteIn: LignesDuCompteIn): LignesDuCompte {
@@ -627,7 +729,7 @@ export function lignesDuCompte(lignesDuCompteIn: LignesDuCompteIn): LignesDuComp
   soldeDebiteur = lignesDuCompteIn.soldeDebiteurIn;
   result = lignesDuTableau({  });
   result1 = { lignes: result.lignes };
-  tableau = R.present([result1, loc[31]] as const);
+  tableau = R.present([result1, loc[33]] as const);
   lignes__1 = (l: Ligne): boolean => {
                 let lignes1!: ((a0: R.Integer) => boolean);
                 let lignes1__2!: ((a0: R.Integer) => boolean);
@@ -660,15 +762,15 @@ export function lignesDuCompte(lignesDuCompteIn: LignesDuCompteIn): LignesDuComp
                 return ((R.find(lignes1, l.comptes).tag === "Present") && ((!(R.find(lignes1__2, l.sauf).tag === "Present")) && lignes1__3));
   };
   if (tableau.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[35]);
   }
   else if (tableau.tag === "Present") {
     arg = tableau.value;
     lignes__2 = arg[0];
   }
-  lignes__3 = R.present([R.filter(lignes__1, lignes__2.lignes), loc[32]] as const);
+  lignes__3 = R.present([R.filter(lignes__1, lignes__2.lignes), loc[34]] as const);
   if (lignes__3.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[30]);
   }
   else if (lignes__3.tag === "Present") {
     arg = lignes__3.value;
@@ -685,37 +787,37 @@ export function testCreances(testCreancesIn: TestCreancesIn): TestCreances {
   let arg!: readonly [EtatDesCreances, R.SourcePosition];
   result = etatDesCreances({ brutIn: [BigInt(0), BigInt(3000000000), BigInt(0), BigInt(0), BigInt(12000050), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(800000), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(150000)], aUnAnAuPlusIn: [BigInt(0), BigInt(200000000), BigInt(0), BigInt(0), BigInt(12000050), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(800000), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(100000)] });
   result1 = { aPlusDUnAn: result.aPlusDUnAn, echeanceExcessive: result.echeanceExcessive, ligneVt: result.ligneVt, ligneVu: result.ligneVu, ligneVv: result.ligneVv };
-  r__1 = R.present([result1, loc[35]] as const);
+  r__1 = R.present([result1, loc[37]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[34]);
+    R.error("NoValue", loc[36]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[37], r.aPlusDUnAn, [BigInt(0), BigInt(2800000000), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(50000)]))) {
-    r;
-    R.error("AssertionFailed", loc[36]);
-  }
-  if ((!(r.ligneVt === BigInt(3012950100)))) {
+  if ((!R.eq(loc[39], r.aPlusDUnAn, [BigInt(0), BigInt(2800000000), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(50000)]))) {
     r;
     R.error("AssertionFailed", loc[38]);
   }
-  if ((!(r.ligneVu === BigInt(212900100)))) {
-    r;
-    R.error("AssertionFailed", loc[39]);
-  }
-  if ((!(r.ligneVv === BigInt(2800050000)))) {
+  if ((!(r.ligneVt === BigInt(3012950100)))) {
     r;
     R.error("AssertionFailed", loc[40]);
   }
-  if ((!(r.ligneVt === (r.ligneVu + r.ligneVv)))) {
+  if ((!(r.ligneVu === BigInt(212900100)))) {
     r;
     R.error("AssertionFailed", loc[41]);
   }
-  if ((!(!r.echeanceExcessive))) {
+  if ((!(r.ligneVv === BigInt(2800050000)))) {
     r;
     R.error("AssertionFailed", loc[42]);
+  }
+  if ((!(r.ligneVt === (r.ligneVu + r.ligneVv)))) {
+    r;
+    R.error("AssertionFailed", loc[43]);
+  }
+  if ((!(!r.echeanceExcessive))) {
+    r;
+    R.error("AssertionFailed", loc[44]);
   }
   return { r: r };
 }
@@ -728,21 +830,21 @@ export function testCreanceExcessive(testCreanceExcessiveIn: TestCreanceExcessiv
   let arg!: readonly [EtatDesCreances, R.SourcePosition];
   result = etatDesCreances({ brutIn: [BigInt(100000)], aUnAnAuPlusIn: [BigInt(120000)] });
   result1 = { aPlusDUnAn: result.aPlusDUnAn, echeanceExcessive: result.echeanceExcessive, ligneVt: result.ligneVt, ligneVu: result.ligneVu, ligneVv: result.ligneVv };
-  r__1 = R.present([result1, loc[44]] as const);
+  r__1 = R.present([result1, loc[46]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[43]);
+    R.error("NoValue", loc[45]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[46], r.aPlusDUnAn, [BigInt(-20000)]))) {
+  if ((!R.eq(loc[48], r.aPlusDUnAn, [BigInt(-20000)]))) {
     r;
-    R.error("AssertionFailed", loc[45]);
+    R.error("AssertionFailed", loc[47]);
   }
   if ((!r.echeanceExcessive)) {
     r;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[49]);
   }
   return { r: r };
 }
@@ -755,41 +857,41 @@ export function testDettes(testDettesIn: TestDettesIn): TestDettes {
   let arg!: readonly [EtatDesDettes, R.SourcePosition];
   result = etatDesDettes({ brutIn: [BigInt(0), BigInt(0), BigInt(0), BigInt(5000000000), BigInt(0), BigInt(9000049), BigInt(0), BigInt(0), BigInt(0), BigInt(1200000), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0)], aUnAnAuPlusIn: [BigInt(0), BigInt(0), BigInt(0), BigInt(500000000), BigInt(0), BigInt(9000049), BigInt(0), BigInt(0), BigInt(0), BigInt(1200000), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0)], aPlusDUnAnEtCinqAnsAuPlusIn: [BigInt(0), BigInt(0), BigInt(0), BigInt(2000000000), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0)] });
   result1 = { aPlusDeCinqAns: result.aPlusDeCinqAns, echeanceExcessive: result.echeanceExcessive, ligneVy: result.ligneVy, ligneVz: result.ligneVz, totalAPlusDUnAnEtCinqAnsAuPlus: result.totalAPlusDUnAnEtCinqAnsAuPlus, totalAPlusDeCinqAns: result.totalAPlusDeCinqAns };
-  r__1 = R.present([result1, loc[49]] as const);
+  r__1 = R.present([result1, loc[51]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[48]);
+    R.error("NoValue", loc[50]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[51], r.aPlusDeCinqAns, [BigInt(0), BigInt(0), BigInt(0), BigInt(2500000000), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0)]))) {
-    r;
-    R.error("AssertionFailed", loc[50]);
-  }
-  if ((!(r.ligneVy === BigInt(5010200000)))) {
+  if ((!R.eq(loc[53], r.aPlusDeCinqAns, [BigInt(0), BigInt(0), BigInt(0), BigInt(2500000000), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0)]))) {
     r;
     R.error("AssertionFailed", loc[52]);
   }
-  if ((!(r.ligneVz === BigInt(510200000)))) {
-    r;
-    R.error("AssertionFailed", loc[53]);
-  }
-  if ((!(r.totalAPlusDUnAnEtCinqAnsAuPlus === BigInt(2000000000)))) {
+  if ((!(r.ligneVy === BigInt(5010200000)))) {
     r;
     R.error("AssertionFailed", loc[54]);
   }
-  if ((!(r.totalAPlusDeCinqAns === BigInt(2500000000)))) {
+  if ((!(r.ligneVz === BigInt(510200000)))) {
     r;
     R.error("AssertionFailed", loc[55]);
   }
-  if ((!(r.ligneVy === ((r.ligneVz + r.totalAPlusDUnAnEtCinqAnsAuPlus) + r.totalAPlusDeCinqAns)))) {
+  if ((!(r.totalAPlusDUnAnEtCinqAnsAuPlus === BigInt(2000000000)))) {
     r;
     R.error("AssertionFailed", loc[56]);
   }
-  if ((!(!r.echeanceExcessive))) {
+  if ((!(r.totalAPlusDeCinqAns === BigInt(2500000000)))) {
     r;
     R.error("AssertionFailed", loc[57]);
+  }
+  if ((!(r.ligneVy === ((r.ligneVz + r.totalAPlusDUnAnEtCinqAnsAuPlus) + r.totalAPlusDeCinqAns)))) {
+    r;
+    R.error("AssertionFailed", loc[58]);
+  }
+  if ((!(!r.echeanceExcessive))) {
+    r;
+    R.error("AssertionFailed", loc[59]);
   }
   return { r: r };
 }
@@ -802,21 +904,21 @@ export function testDetteExcessive(testDetteExcessiveIn: TestDetteExcessiveIn): 
   let arg!: readonly [EtatDesDettes, R.SourcePosition];
   result = etatDesDettes({ brutIn: [BigInt(1000000)], aUnAnAuPlusIn: [BigInt(600000)], aPlusDUnAnEtCinqAnsAuPlusIn: [BigInt(500000)] });
   result1 = { aPlusDeCinqAns: result.aPlusDeCinqAns, echeanceExcessive: result.echeanceExcessive, ligneVy: result.ligneVy, ligneVz: result.ligneVz, totalAPlusDUnAnEtCinqAnsAuPlus: result.totalAPlusDUnAnEtCinqAnsAuPlus, totalAPlusDeCinqAns: result.totalAPlusDeCinqAns };
-  r__1 = R.present([result1, loc[59]] as const);
+  r__1 = R.present([result1, loc[61]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[58]);
+    R.error("NoValue", loc[60]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[61], r.aPlusDeCinqAns, [BigInt(-100000)]))) {
+  if ((!R.eq(loc[63], r.aPlusDeCinqAns, [BigInt(-100000)]))) {
     r;
-    R.error("AssertionFailed", loc[60]);
+    R.error("AssertionFailed", loc[62]);
   }
   if ((!r.echeanceExcessive)) {
     r;
-    R.error("AssertionFailed", loc[62]);
+    R.error("AssertionFailed", loc[64]);
   }
   return { r: r };
 }
@@ -834,9 +936,9 @@ export function testLignesDuTableau(testLignesDuTableauIn: TestLignesDuTableauIn
   let testLignesDuTableau__1!: ((a0: Ligne) => boolean);
   result = lignesDuTableau({  });
   result1 = { lignes: result.lignes };
-  r__1 = R.present([result1, loc[65]] as const);
+  r__1 = R.present([result1, loc[67]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[63]);
+    R.error("NoValue", loc[65]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -844,9 +946,9 @@ export function testLignesDuTableau(testLignesDuTableauIn: TestLignesDuTableauIn
   }
   result__1 = lignesDuCompte({ debutsDuNumeroIn: [BigInt(2), BigInt(26), BigInt(267)], soldeDebiteurIn: true });
   result1__1 = { lignes: result__1.lignes };
-  c__1 = R.present([result1__1, loc[67]] as const);
+  c__1 = R.present([result1__1, loc[69]] as const);
   if (c__1.tag === "Absent") {
-    R.error("NoValue", loc[64]);
+    R.error("NoValue", loc[66]);
   }
   else if (c__1.tag === "Present") {
     arg = c__1.value;
@@ -854,16 +956,199 @@ export function testLignesDuTableau(testLignesDuTableauIn: TestLignesDuTableauIn
   }
   if ((!(R.length(r.lignes) === BigInt(35)))) {
     r;
-    R.error("AssertionFailed", loc[66]);
+    R.error("AssertionFailed", loc[68]);
   }
   testLignesDuTableau__1 = (l: Ligne): boolean => {
-                             return R.eq(loc[69], l.ligne, R.inj("CreancesRattacheesADesParticipations", R.UNIT, 0));
+                             return R.eq(loc[71], l.ligne, R.inj("CreancesRattacheesADesParticipations", R.UNIT, 0));
   };
   if ((!(R.find(testLignesDuTableau__1, c.lignes).tag === "Present"))) {
     c;
-    R.error("AssertionFailed", loc[68]);
+    R.error("AssertionFailed", loc[70]);
   }
   return { r: r, c: c };
+}
+
+export function testComptesHorsLignes(testComptesHorsLignesIn: TestComptesHorsLignesIn): TestComptesHorsLignes {
+  let fonds!: LignesDuCompte;
+  let result!: LignesDuCompte;
+  let result1!: LignesDuCompte;
+  let fonds__1!: R.Option<readonly [LignesDuCompte, R.SourcePosition]>;
+  let arg!: any;
+  let avancesRecues!: LignesDuCompte;
+  let result__1!: LignesDuCompte;
+  let result1__1!: LignesDuCompte;
+  let avancesRecues__1!: R.Option<readonly [LignesDuCompte, R.SourcePosition]>;
+  let interetsCourus!: LignesDuCompte;
+  let result__2!: LignesDuCompte;
+  let result1__2!: LignesDuCompte;
+  let interetsCourus__1!: R.Option<readonly [LignesDuCompte, R.SourcePosition]>;
+  let fournisseurDebiteur!: LignesDuCompte;
+  let result__3!: LignesDuCompte;
+  let result1__3!: LignesDuCompte;
+  let fournisseurDebiteur__1!: R.Option<readonly [LignesDuCompte, R.SourcePosition]>;
+  let clientCrediteur!: LignesDuCompte;
+  let result__4!: LignesDuCompte;
+  let result1__4!: LignesDuCompte;
+  let clientCrediteur__1!: R.Option<readonly [LignesDuCompte, R.SourcePosition]>;
+  let interetsFournisseurs!: LignesDuCompte;
+  let result__5!: LignesDuCompte;
+  let result1__5!: LignesDuCompte;
+  let interetsFournisseurs__1!: R.Option<readonly [LignesDuCompte, R.SourcePosition]>;
+  let interetsDesPrets!: LignesDuCompte;
+  let result__6!: LignesDuCompte;
+  let result1__6!: LignesDuCompte;
+  let interetsDesPrets__1!: R.Option<readonly [LignesDuCompte, R.SourcePosition]>;
+  let renvois!: RenvoisDuTableau;
+  let result__7!: RenvoisDuTableau;
+  let result1__7!: RenvoisDuTableau;
+  let renvois__1!: R.Option<readonly [RenvoisDuTableau, R.SourcePosition]>;
+  let testComptesHorsLignes__1!: ((a0: Ligne) => boolean);
+  let testComptesHorsLignes__2!: ((a0: Ligne) => boolean);
+  let testComptesHorsLignes__3!: ((a0: Ligne) => boolean);
+  let testComptesHorsLignes__4!: ((a0: Ligne) => boolean);
+  let testComptesHorsLignes__5!: ((a0: Renvoi) => boolean);
+  result = lignesDuCompte({ debutsDuNumeroIn: [BigInt(1), BigInt(16), BigInt(167), BigInt(1673)], soldeDebiteurIn: false });
+  result1 = { lignes: result.lignes };
+  fonds__1 = R.present([result1, loc[80]] as const);
+  if (fonds__1.tag === "Absent") {
+    R.error("NoValue", loc[72]);
+  }
+  else if (fonds__1.tag === "Present") {
+    arg = fonds__1.value;
+    fonds = arg[0];
+  }
+  result__1 = lignesDuCompte({ debutsDuNumeroIn: [BigInt(4), BigInt(41), BigInt(419), BigInt(4191)], soldeDebiteurIn: false });
+  result1__1 = { lignes: result__1.lignes };
+  avancesRecues__1 = R.present([result1__1, loc[82]] as const);
+  if (avancesRecues__1.tag === "Absent") {
+    R.error("NoValue", loc[73]);
+  }
+  else if (avancesRecues__1.tag === "Present") {
+    arg = avancesRecues__1.value;
+    avancesRecues = arg[0];
+  }
+  result__2 = lignesDuCompte({ debutsDuNumeroIn: [BigInt(2), BigInt(27), BigInt(276), BigInt(2768)], soldeDebiteurIn: true });
+  result1__2 = { lignes: result__2.lignes };
+  interetsCourus__1 = R.present([result1__2, loc[84]] as const);
+  if (interetsCourus__1.tag === "Absent") {
+    R.error("NoValue", loc[74]);
+  }
+  else if (interetsCourus__1.tag === "Present") {
+    arg = interetsCourus__1.value;
+    interetsCourus = arg[0];
+  }
+  result__3 = lignesDuCompte({ debutsDuNumeroIn: [BigInt(4), BigInt(40), BigInt(401), BigInt(4011)], soldeDebiteurIn: true });
+  result1__3 = { lignes: result__3.lignes };
+  fournisseurDebiteur__1 = R.present([result1__3, loc[86]] as const);
+  if (fournisseurDebiteur__1.tag === "Absent") {
+    R.error("NoValue", loc[75]);
+  }
+  else if (fournisseurDebiteur__1.tag === "Present") {
+    arg = fournisseurDebiteur__1.value;
+    fournisseurDebiteur = arg[0];
+  }
+  result__4 = lignesDuCompte({ debutsDuNumeroIn: [BigInt(4), BigInt(41), BigInt(411)], soldeDebiteurIn: false });
+  result1__4 = { lignes: result__4.lignes };
+  clientCrediteur__1 = R.present([result1__4, loc[89]] as const);
+  if (clientCrediteur__1.tag === "Absent") {
+    R.error("NoValue", loc[76]);
+  }
+  else if (clientCrediteur__1.tag === "Present") {
+    arg = clientCrediteur__1.value;
+    clientCrediteur = arg[0];
+  }
+  result__5 = lignesDuCompte({ debutsDuNumeroIn: [BigInt(4), BigInt(40), BigInt(408), BigInt(4088)], soldeDebiteurIn: false });
+  result1__5 = { lignes: result__5.lignes };
+  interetsFournisseurs__1 = R.present([result1__5, loc[92]] as const);
+  if (interetsFournisseurs__1.tag === "Absent") {
+    R.error("NoValue", loc[77]);
+  }
+  else if (interetsFournisseurs__1.tag === "Present") {
+    arg = interetsFournisseurs__1.value;
+    interetsFournisseurs = arg[0];
+  }
+  result__6 = lignesDuCompte({ debutsDuNumeroIn: [BigInt(2), BigInt(27), BigInt(276), BigInt(2768), BigInt(27684)], soldeDebiteurIn: true });
+  result1__6 = { lignes: result__6.lignes };
+  interetsDesPrets__1 = R.present([result1__6, loc[94]] as const);
+  if (interetsDesPrets__1.tag === "Absent") {
+    R.error("NoValue", loc[78]);
+  }
+  else if (interetsDesPrets__1.tag === "Present") {
+    arg = interetsDesPrets__1.value;
+    interetsDesPrets = arg[0];
+  }
+  result__7 = renvoisDuTableau({  });
+  result1__7 = { renvois: result__7.renvois };
+  renvois__1 = R.present([result1__7, loc[97]] as const);
+  if (renvois__1.tag === "Absent") {
+    R.error("NoValue", loc[79]);
+  }
+  else if (renvois__1.tag === "Present") {
+    arg = renvois__1.value;
+    renvois = arg[0];
+  }
+  if ((!(R.length(fonds.lignes) === BigInt(0)))) {
+    fonds;
+    R.error("AssertionFailed", loc[81]);
+  }
+  if ((!(R.length(avancesRecues.lignes) === BigInt(0)))) {
+    avancesRecues;
+    R.error("AssertionFailed", loc[83]);
+  }
+  if ((!(R.length(interetsCourus.lignes) === BigInt(0)))) {
+    interetsCourus;
+    R.error("AssertionFailed", loc[85]);
+  }
+  testComptesHorsLignes__1 = (l: Ligne): boolean => {
+                               return R.eq(loc[88], l.ligne, R.inj("Fournisseurs", R.UNIT, 22));
+  };
+  if ((!((R.length(fournisseurDebiteur.lignes) === BigInt(1)) && (R.find(testComptesHorsLignes__1, fournisseurDebiteur.lignes).tag === "Present")))) {
+    fournisseurDebiteur;
+    R.error("AssertionFailed", loc[87]);
+  }
+  testComptesHorsLignes__2 = (l__1: Ligne): boolean => {
+                               return R.eq(loc[91], l__1.ligne, R.inj("AutresCreancesClients", R.UNIT, 4));
+  };
+  if ((!((R.length(clientCrediteur.lignes) === BigInt(1)) && (R.find(testComptesHorsLignes__2, clientCrediteur.lignes).tag === "Present")))) {
+    clientCrediteur;
+    R.error("AssertionFailed", loc[90]);
+  }
+  testComptesHorsLignes__3 = (x: Ligne): boolean => {
+                               let l__2!: Ligne;
+                               let testComptesHorsLignes3!: ((a0: R.Integer) => boolean);
+                               l__2 = x;
+                               testComptesHorsLignes3 = (x1: R.Integer): boolean => {
+                                                          return (BigInt(4088) === x1);
+                               };
+                               return (!(R.find(testComptesHorsLignes3, l__2.selonCeQuIlsConcernent).tag === "Present"));
+  };
+  if ((!((R.length(interetsFournisseurs.lignes) === BigInt(2)) && (R.find(testComptesHorsLignes__3, interetsFournisseurs.lignes).tag === "Absent")))) {
+    interetsFournisseurs;
+    R.error("AssertionFailed", loc[93]);
+  }
+  testComptesHorsLignes__4 = (l__3: Ligne): boolean => {
+                               return R.eq(loc[96], l__3.ligne, R.inj("Prets", R.UNIT, 1));
+  };
+  if ((!(R.find(testComptesHorsLignes__4, interetsDesPrets.lignes).tag === "Present"))) {
+    interetsDesPrets;
+    R.error("AssertionFailed", loc[95]);
+  }
+  if ((!(R.length(renvois.renvois) === BigInt(6)))) {
+    renvois;
+    R.error("AssertionFailed", loc[98]);
+  }
+  testComptesHorsLignes__5 = (r: Renvoi): boolean => {
+                               let testComptesHorsLignes5!: ((a0: LigneDuTableau) => boolean);
+                               testComptesHorsLignes5 = (x__1: LigneDuTableau): boolean => {
+                                                          return R.eq(loc[101], R.inj("GroupeEtAssociesDettes", R.UNIT, 30), x__1);
+                               };
+                               return (R.eq(loc[100], r.caseDuRenvoi, R.inj("VL", R.UNIT, 5)) && (r.associesPersonnesPhysiques && (R.find(testComptesHorsLignes5, r.lignes).tag === "Present")));
+  };
+  if ((!(R.find(testComptesHorsLignes__5, renvois.renvois).tag === "Present"))) {
+    renvois;
+    R.error("AssertionFailed", loc[99]);
+  }
+  return { fonds: fonds, avancesRecues: avancesRecues, interetsCourus: interetsCourus, fournisseurDebiteur: fournisseurDebiteur, clientCrediteur: clientCrediteur, interetsFournisseurs: interetsFournisseurs, interetsDesPrets: interetsDesPrets, renvois: renvois };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -988,16 +1273,55 @@ export const __tests: Record<string, () => unknown> = {
     let testLignesDuTableau1!: TestLignesDuTableau;
     let testLignesDuTableauTest!: TestLignesDuTableau;
     testLignesDuTableau1 = testLignesDuTableau({  });
-    if ((!R.eq(loc[28], testLignesDuTableau1.r.lignes, [{ ligne: R.inj("CreancesRattacheesADesParticipations", R.UNIT, 0), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UL", R.UNIT, 0), R.inj("UM", R.UNIT, 1), R.inj("UN", R.UNIT, 2)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(267), BigInt(268)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("Prets", R.UNIT, 1), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UP", R.UNIT, 3), R.inj("UR", R.UNIT, 4), R.inj("US", R.UNIT, 5)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(274), BigInt(27684)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("AutresImmobilisationsFinancieres", R.UNIT, 2), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UT", R.UNIT, 6), R.inj("UV", R.UNIT, 7), R.inj("UW", R.UNIT, 8)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(275), BigInt(2761), BigInt(27685), BigInt(27688)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("ClientsDouteux", R.UNIT, 3), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VA", R.UNIT, 9)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(416)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("AutresCreancesClients", R.UNIT, 4), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UX", R.UNIT, 10)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(411), BigInt(413), BigInt(418)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("CreanceRepresentativeDeTitresPretes", R.UNIT, 5), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("Z1", R.UNIT, 11)], role: R.inj("Montant", R.UNIT, 0), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("ProvisionsSurTitresPretes", R.UNIT, 6), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UO", R.UNIT, 12)], role: R.inj("Dont", R.inj("CreanceRepresentativeDeTitresPretes", R.UNIT, 5), 2), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("Personnel", R.UNIT, 7), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UY", R.UNIT, 13)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(42)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("SecuriteSociale", R.UNIT, 8), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UZ", R.UNIT, 14)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(43)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("ImpotsSurLesBenefices", R.UNIT, 9), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VM", R.UNIT, 15)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(444)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("TaxeSurLaValeurAjoutee", R.UNIT, 10), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VB", R.UNIT, 16)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(445)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("AutresImpots", R.UNIT, 11), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VN", R.UNIT, 17)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(447)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("EtatDivers", R.UNIT, 12), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VP", R.UNIT, 18)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(44)], sauf: [BigInt(444), BigInt(445), BigInt(447)], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("GroupeEtAssocies", R.UNIT, 13), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VC", R.UNIT, 19)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(45)], sauf: [BigInt(4562)], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("DebiteursDivers", R.UNIT, 14), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VR", R.UNIT, 20)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(46), BigInt(4096), BigInt(4097), BigInt(4098)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("ChargesConstateesDAvance", R.UNIT, 15), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VS", R.UNIT, 21)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(486)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { ligne: R.inj("TotalDesCreances", R.UNIT, 16), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VT", R.UNIT, 22), R.inj("VU", R.UNIT, 23), R.inj("VV", R.UNIT, 24)], role: R.inj("Total", R.UNIT, 1), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("EmpruntsObligatairesConvertibles", R.UNIT, 17), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case7Y", R.UNIT, 25)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(161)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("AutresEmpruntsObligataires", R.UNIT, 18), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case7Z", R.UNIT, 26)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(163)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("EmpruntsAUnAnAuPlusALOrigine", R.UNIT, 19), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VG", R.UNIT, 27)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(164), BigInt(51)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: true }, { ligne: R.inj("EmpruntsAPlusDUnAnALOrigine", R.UNIT, 20), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VH", R.UNIT, 28)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(164)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: true }, { ligne: R.inj("EmpruntsEtDettesFinancieresDivers", R.UNIT, 21), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8A", R.UNIT, 29)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(165), BigInt(166), BigInt(168), BigInt(17)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("Fournisseurs", R.UNIT, 22), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8B", R.UNIT, 30)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(401), BigInt(403), BigInt(4081), BigInt(4088)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("PersonnelDettes", R.UNIT, 23), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8C", R.UNIT, 31)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(42)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("SecuriteSocialeDettes", R.UNIT, 24), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8D", R.UNIT, 32)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(43)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("ImpotsSurLesBeneficesDettes", R.UNIT, 25), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8E", R.UNIT, 33)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(444)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("TaxeSurLaValeurAjouteeDettes", R.UNIT, 26), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VW", R.UNIT, 34)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(445)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("ObligationsCautionnees", R.UNIT, 27), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VX", R.UNIT, 35)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(446)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("AutresImpotsDettes", R.UNIT, 28), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VQ", R.UNIT, 36)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(44)], sauf: [BigInt(444), BigInt(445), BigInt(446)], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("DettesSurImmobilisations", R.UNIT, 29), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8J", R.UNIT, 37)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(269), BigInt(279), BigInt(404), BigInt(405), BigInt(4084), BigInt(4088)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("GroupeEtAssociesDettes", R.UNIT, 30), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VI", R.UNIT, 38)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(45)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("AutresDettes", R.UNIT, 31), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8K", R.UNIT, 39)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(4196), BigInt(4197), BigInt(4198), BigInt(46), BigInt(509)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("DetteRepresentativeDeTitresEmpruntes", R.UNIT, 32), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Z2", R.UNIT, 40)], role: R.inj("Montant", R.UNIT, 0), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("ProduitsConstatesDAvance", R.UNIT, 33), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8L", R.UNIT, 41)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(487)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { ligne: R.inj("TotalDesDettes", R.UNIT, 34), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VY", R.UNIT, 42), R.inj("VZ", R.UNIT, 43)], role: R.inj("Total", R.UNIT, 1), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }]))) {
+    if ((!R.eq(loc[28], testLignesDuTableau1.r.lignes, [{ ligne: R.inj("CreancesRattacheesADesParticipations", R.UNIT, 0), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UL", R.UNIT, 0), R.inj("UM", R.UNIT, 1), R.inj("UN", R.UNIT, 2)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(267), BigInt(268)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("Prets", R.UNIT, 1), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UP", R.UNIT, 3), R.inj("UR", R.UNIT, 4), R.inj("US", R.UNIT, 5)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(274), BigInt(27684)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("AutresImmobilisationsFinancieres", R.UNIT, 2), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UT", R.UNIT, 6), R.inj("UV", R.UNIT, 7), R.inj("UW", R.UNIT, 8)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(275), BigInt(2761), BigInt(27685), BigInt(27688)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("ClientsDouteux", R.UNIT, 3), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VA", R.UNIT, 9)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(416)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("AutresCreancesClients", R.UNIT, 4), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UX", R.UNIT, 10)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(411), BigInt(413), BigInt(418)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("CreanceRepresentativeDeTitresPretes", R.UNIT, 5), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("Z1", R.UNIT, 11)], role: R.inj("Montant", R.UNIT, 0), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("ProvisionsSurTitresPretes", R.UNIT, 6), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UO", R.UNIT, 12)], role: R.inj("Dont", R.inj("CreanceRepresentativeDeTitresPretes", R.UNIT, 5), 2), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("Personnel", R.UNIT, 7), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UY", R.UNIT, 13)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(42)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("SecuriteSociale", R.UNIT, 8), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UZ", R.UNIT, 14)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(43)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("ImpotsSurLesBenefices", R.UNIT, 9), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VM", R.UNIT, 15)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(444)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("TaxeSurLaValeurAjoutee", R.UNIT, 10), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VB", R.UNIT, 16)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(445)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("AutresImpots", R.UNIT, 11), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VN", R.UNIT, 17)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(447)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("EtatDivers", R.UNIT, 12), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VP", R.UNIT, 18)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(44)], sauf: [BigInt(444), BigInt(445), BigInt(447)], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("GroupeEtAssocies", R.UNIT, 13), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VC", R.UNIT, 19)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(45)], sauf: [BigInt(4562)], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("DebiteursDivers", R.UNIT, 14), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VR", R.UNIT, 20)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(46), BigInt(4096), BigInt(4097), BigInt(4098)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("ChargesConstateesDAvance", R.UNIT, 15), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VS", R.UNIT, 21)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(486)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("TotalDesCreances", R.UNIT, 16), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("VT", R.UNIT, 22), R.inj("VU", R.UNIT, 23), R.inj("VV", R.UNIT, 24)], role: R.inj("Total", R.UNIT, 1), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("EmpruntsObligatairesConvertibles", R.UNIT, 17), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case7Y", R.UNIT, 25)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(161)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("AutresEmpruntsObligataires", R.UNIT, 18), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case7Z", R.UNIT, 26)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(163)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("EmpruntsAUnAnAuPlusALOrigine", R.UNIT, 19), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VG", R.UNIT, 27)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(164), BigInt(51)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: true, selonCeQuIlsConcernent: [] }, { ligne: R.inj("EmpruntsAPlusDUnAnALOrigine", R.UNIT, 20), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VH", R.UNIT, 28)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(164)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: true, selonCeQuIlsConcernent: [] }, { ligne: R.inj("EmpruntsEtDettesFinancieresDivers", R.UNIT, 21), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8A", R.UNIT, 29)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(165), BigInt(166), BigInt(168), BigInt(17)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("Fournisseurs", R.UNIT, 22), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8B", R.UNIT, 30)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(401), BigInt(403), BigInt(4081), BigInt(4088)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [BigInt(4088)] }, { ligne: R.inj("PersonnelDettes", R.UNIT, 23), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8C", R.UNIT, 31)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(42)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("SecuriteSocialeDettes", R.UNIT, 24), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8D", R.UNIT, 32)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(43)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("ImpotsSurLesBeneficesDettes", R.UNIT, 25), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8E", R.UNIT, 33)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(444)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("TaxeSurLaValeurAjouteeDettes", R.UNIT, 26), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VW", R.UNIT, 34)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(445)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("ObligationsCautionnees", R.UNIT, 27), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VX", R.UNIT, 35)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(446)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("AutresImpotsDettes", R.UNIT, 28), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VQ", R.UNIT, 36)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(44)], sauf: [BigInt(444), BigInt(445), BigInt(446)], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("DettesSurImmobilisations", R.UNIT, 29), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8J", R.UNIT, 37)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(269), BigInt(279), BigInt(404), BigInt(405), BigInt(4084), BigInt(4088)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [BigInt(4088)] }, { ligne: R.inj("GroupeEtAssociesDettes", R.UNIT, 30), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VI", R.UNIT, 38)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(45)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("AutresDettes", R.UNIT, 31), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8K", R.UNIT, 39)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(4196), BigInt(4197), BigInt(4198), BigInt(46), BigInt(509)], sauf: [], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("DetteRepresentativeDeTitresEmpruntes", R.UNIT, 32), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Z2", R.UNIT, 40)], role: R.inj("Montant", R.UNIT, 0), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("ProduitsConstatesDAvance", R.UNIT, 33), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8L", R.UNIT, 41)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(487)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }, { ligne: R.inj("TotalDesDettes", R.UNIT, 34), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("VY", R.UNIT, 42), R.inj("VZ", R.UNIT, 43)], role: R.inj("Total", R.UNIT, 1), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }]))) {
       testLignesDuTableau1;
       R.error("AssertionFailed", loc[28], "Automatic test for lignes: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[29], testLignesDuTableau1.c.lignes, [{ ligne: R.inj("CreancesRattacheesADesParticipations", R.UNIT, 0), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UL", R.UNIT, 0), R.inj("UM", R.UNIT, 1), R.inj("UN", R.UNIT, 2)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(267), BigInt(268)], sauf: [], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }]))) {
+    if ((!R.eq(loc[30], testLignesDuTableau1.c.lignes, [{ ligne: R.inj("CreancesRattacheesADesParticipations", R.UNIT, 0), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UL", R.UNIT, 0), R.inj("UM", R.UNIT, 1), R.inj("UN", R.UNIT, 2)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(267), BigInt(268)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }]))) {
       testLignesDuTableau1;
-      R.error("AssertionFailed", loc[29], "Automatic test for lignes: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[30], "Automatic test for lignes: inconsistency between interpreter and runtime detected");
     }
     testLignesDuTableauTest = testLignesDuTableau1;
     return testLignesDuTableauTest;
+  },
+  "TestComptesHorsLignes": () => {
+    let testComptesHorsLignes1!: TestComptesHorsLignes;
+    let testComptesHorsLignesTest!: TestComptesHorsLignes;
+    testComptesHorsLignes1 = testComptesHorsLignes({  });
+    if ((!R.eq(loc[30], testComptesHorsLignes1.fonds.lignes, []))) {
+      testComptesHorsLignes1;
+      R.error("AssertionFailed", loc[30], "Automatic test for lignes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[30], testComptesHorsLignes1.avancesRecues.lignes, []))) {
+      testComptesHorsLignes1;
+      R.error("AssertionFailed", loc[30], "Automatic test for lignes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[30], testComptesHorsLignes1.interetsCourus.lignes, []))) {
+      testComptesHorsLignes1;
+      R.error("AssertionFailed", loc[30], "Automatic test for lignes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[30], testComptesHorsLignes1.fournisseurDebiteur.lignes, [{ ligne: R.inj("Fournisseurs", R.UNIT, 22), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8B", R.UNIT, 30)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(401), BigInt(403), BigInt(4081), BigInt(4088)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [BigInt(4088)] }]))) {
+      testComptesHorsLignes1;
+      R.error("AssertionFailed", loc[30], "Automatic test for lignes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[30], testComptesHorsLignes1.clientCrediteur.lignes, [{ ligne: R.inj("AutresCreancesClients", R.UNIT, 4), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UX", R.UNIT, 10)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(411), BigInt(413), BigInt(418)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }]))) {
+      testComptesHorsLignes1;
+      R.error("AssertionFailed", loc[30], "Automatic test for lignes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[30], testComptesHorsLignes1.interetsFournisseurs.lignes, [{ ligne: R.inj("Fournisseurs", R.UNIT, 22), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8B", R.UNIT, 30)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(401), BigInt(403), BigInt(4081), BigInt(4088)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [BigInt(4088)] }, { ligne: R.inj("DettesSurImmobilisations", R.UNIT, 29), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case8J", R.UNIT, 37)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(269), BigInt(279), BigInt(404), BigInt(405), BigInt(4084), BigInt(4088)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [BigInt(4088)] }]))) {
+      testComptesHorsLignes1;
+      R.error("AssertionFailed", loc[30], "Automatic test for lignes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[30], testComptesHorsLignes1.interetsDesPrets.lignes, [{ ligne: R.inj("Prets", R.UNIT, 1), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("UP", R.UNIT, 3), R.inj("UR", R.UNIT, 4), R.inj("US", R.UNIT, 5)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(274), BigInt(27684)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false, selonCeQuIlsConcernent: [] }]))) {
+      testComptesHorsLignes1;
+      R.error("AssertionFailed", loc[30], "Automatic test for lignes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[29], testComptesHorsLignes1.renvois.renvois, [{ caseDuRenvoi: R.inj("VD", R.UNIT, 0), lignes: [R.inj("Prets", R.UNIT, 1)], montant: R.inj("AccordesOuSouscrits", R.UNIT, 0), associesPersonnesPhysiques: false }, { caseDuRenvoi: R.inj("VE", R.UNIT, 1), lignes: [R.inj("Prets", R.UNIT, 1)], montant: R.inj("Rembourses", R.UNIT, 1), associesPersonnesPhysiques: false }, { caseDuRenvoi: R.inj("VF", R.UNIT, 2), lignes: [R.inj("Prets", R.UNIT, 1), R.inj("GroupeEtAssocies", R.UNIT, 13)], montant: R.inj("MontantALaCloture", R.UNIT, 2), associesPersonnesPhysiques: true }, { caseDuRenvoi: R.inj("VJ", R.UNIT, 3), lignes: [R.inj("EmpruntsObligatairesConvertibles", R.UNIT, 17), R.inj("AutresEmpruntsObligataires", R.UNIT, 18), R.inj("EmpruntsAUnAnAuPlusALOrigine", R.UNIT, 19), R.inj("EmpruntsAPlusDUnAnALOrigine", R.UNIT, 20), R.inj("EmpruntsEtDettesFinancieresDivers", R.UNIT, 21)], montant: R.inj("AccordesOuSouscrits", R.UNIT, 0), associesPersonnesPhysiques: false }, { caseDuRenvoi: R.inj("VK", R.UNIT, 4), lignes: [R.inj("EmpruntsObligatairesConvertibles", R.UNIT, 17), R.inj("AutresEmpruntsObligataires", R.UNIT, 18), R.inj("EmpruntsAUnAnAuPlusALOrigine", R.UNIT, 19), R.inj("EmpruntsAPlusDUnAnALOrigine", R.UNIT, 20), R.inj("EmpruntsEtDettesFinancieresDivers", R.UNIT, 21)], montant: R.inj("Rembourses", R.UNIT, 1), associesPersonnesPhysiques: false }, { caseDuRenvoi: R.inj("VL", R.UNIT, 5), lignes: [R.inj("EmpruntsEtDettesFinancieresDivers", R.UNIT, 21), R.inj("GroupeEtAssociesDettes", R.UNIT, 30)], montant: R.inj("MontantALaCloture", R.UNIT, 2), associesPersonnesPhysiques: true }]))) {
+      testComptesHorsLignes1;
+      R.error("AssertionFailed", loc[29], "Automatic test for renvois: inconsistency between interpreter and runtime detected");
+    }
+    testComptesHorsLignesTest = testComptesHorsLignes1;
+    return testComptesHorsLignesTest;
   },
 }
 

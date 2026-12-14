@@ -390,6 +390,8 @@ export interface SelfEmployedCsgBaseInput {
 export interface SelfEmployedCsgBase {
   /** The 26 % abatement applies (periods from 2025-01-01). */
   abatementApplies: boolean
+  /** Rate of the abatement (L136-3, III: 0,26 when it applies, else 0). */
+  abatementRate: number
   abatementCents: number
   /** Floor and cap of the abatement (D136-5: 1,76 % and 130 % of the ceiling), else null. */
   abatementFloorCents: number | null
@@ -414,6 +416,7 @@ export function selfEmployedCsgBase(input: SelfEmployedCsgBaseInput): Dated<Self
   return {
     ...applicable(input.asOf, texte.tag, [src, bounds.applicable ? source('d136_5', boundsTexte) : null]),
     abatementApplies: r.abattementApplicable,
+    abatementRate: fraction(r.tauxAbattement),
     abatementCents: cents(r.abattement),
     abatementFloorCents: bounds.applicable ? cents(bounds.plancher) : null,
     abatementCapCents: bounds.applicable ? cents(bounds.plafondAbattement) : null,
@@ -575,6 +578,8 @@ export interface HealthContribution {
   rateAboveThreshold: number
   /** Five ceilings, then three from 2025, cents. */
   thresholdCents: number
+  /** The threshold in annual ceilings: 5, then 3 for periods from 2025 (décret n° 2024-688). */
+  thresholdCeilings: number
   /** 40 % of the ceiling until 2024, then 0, cents. */
   minimumBaseCents: number
   /** Base kept (at least the minimum), cents. */
@@ -604,6 +609,7 @@ export function selfEmployedHealthContribution(input: SelfEmployedInput): Dated<
     reducedRateApplies: reduced.reductionApplicable,
     rateAboveThreshold: fraction(r.tauxAuDela),
     thresholdCents: cents(r.seuil),
+    thresholdCeilings: fraction(r.nombreDePlafonds),
     minimumBaseCents: cents(r.assietteMinimale),
     baseKeptCents: cents(r.assietteRetenue),
     contributionCents: cents(r.cotisation),

@@ -154,11 +154,11 @@ describe('lines, boxes and accounts of 2033-D-SD, 2056-SD and 2057-SD', () => {
   it('gives the boxes of cadre I of the 2033-D-SD', () => {
     for (const millesime of [2025, 2026]) {
       const lines = linesOf('2033-D', millesime)
-      expect(lines.map((l) => l.boxes[0])).toEqual(['600', '601', '610', '620', '630', '640', '650', '660', '680'])
-      expect(lines[0]).toEqual({ line: 'AmortissementsDerogatoires', label: 'Amortissements dérogatoires', section: 'A', boxes: ['600', '602', '604', '606'], role: 'amount', of: null, accounts: ['145'], excluded: [], balance: 'any', conditional: false })
+      expect(lines.filter((l) => l.section === 'A').map((l) => l.boxes[0])).toEqual(['600', '601', '610', '620', '630', '640', '650', '660', '680'])
+      expect(lines[0]).toEqual({ line: 'AmortissementsDerogatoires', label: 'Amortissements dérogatoires', section: 'A', boxes: ['600', '602', '604', '606'], role: 'amount', of: null, accounts: ['145'], excluded: [], balance: 'any', conditional: false, byWhatItRelatesTo: [] })
       expect(lines[1]).toMatchObject({ role: 'of', of: 'AmortissementsDerogatoires' })
     }
-    expect(of('2033-D', '1451')).toEqual([['AmortissementsDerogatoires', '600']])
+    expect(of('2033-D', '1451')[0]).toEqual(['AmortissementsDerogatoires', '600'])
     expect(of('2033-D', '143')).toEqual([['AutresProvisionsReglementees', '610']])
     expect(of('2033-D', '4911', 'debit')).toEqual([['DepreciationSurComptesClients', '650']])
     expect(of('2033-D', '1511')).toEqual([['ProvisionsPourRisquesEtCharges', '620']])
@@ -172,7 +172,7 @@ describe('lines, boxes and accounts of 2033-D-SD, 2056-SD and 2057-SD', () => {
     expect(of('2056', '2974')).toEqual([['AutresImmobilisationsFinancieres', '06']])
     expect(linesOf('2056', 2025).map((l) => l.boxes[0])).toContain('4J')
     expect(linesOf('2056', 2026).map((l) => l.boxes[0])).not.toContain('4J')
-    expect(linesOf('2056').at(-1)).toMatchObject({ line: 'TotalGeneral', boxes: ['7C', 'UB', 'UC', 'UD'], role: 'total' })
+    expect(linesOf('2056').find((l) => l.role === 'total' && l.line === 'TotalGeneral')).toMatchObject({ boxes: ['7C', 'UB', 'UC', 'UD'] })
   })
   it('places receivables and debts on the 2057-SD by the sense of their balance', () => {
     expect(of('2057', '4456', 'debit')).toEqual([['TaxeSurLaValeurAjoutee', 'VB']])

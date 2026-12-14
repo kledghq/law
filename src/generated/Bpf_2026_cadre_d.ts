@@ -18,17 +18,39 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 24, 12, 24, 29, ["Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
-const $P1 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 25, 12, 25, 40, ["Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
-const $P2 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 26, 12, 26, 37, ["Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
-const $P3 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 31, 39, 31, 70, ["Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
-const $P4 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 33, 5, 33, 44, ["Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
-const $P5 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 35, 5, 35, 72, ["Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
-const $P6 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 66, 12, 66, 21, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
-const $P7 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 69, 31, 73, 50, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
-const $P8 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 74, 3, 74, 55, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
-const $P9 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 75, 3, 75, 62, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
-const $P10 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 76, 3, 76, 58, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P0 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 31, 12, 31, 29, ["Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P1 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 32, 12, 32, 40, ["Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P2 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 33, 12, 33, 37, ["Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P3 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 38, 12, 38, 35, ["Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P4 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 41, 12, 41, 31, ["Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P5 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 42, 12, 42, 35, ["Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P6 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 43, 12, 43, 41, ["Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P7 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 48, 39, 48, 70, ["Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P8 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 50, 5, 50, 44, ["Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P9 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 52, 5, 52, 72, ["Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P10 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 82, 45, 82, 51, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P11 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 85, 41, 85, 46, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P12 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 86, 45, 86, 51, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P13 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 89, 51, 89, 76, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P14 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 97, 12, 97, 21, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P15 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 100, 31, 104, 50, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P16 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 105, 3, 105, 55, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P17 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 106, 3, 106, 62, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P18 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 107, 3, 107, 58, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P19 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 113, 12, 113, 17, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P20 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 114, 12, 114, 18, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P21 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 117, 27, 118, 41, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P22 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 119, 28, 120, 41, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P23 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 121, 3, 121, 51, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P24 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 121, 13, 121, 51, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P25 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 122, 3, 122, 46, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P26 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 122, 13, 122, 46, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P27 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 123, 3, 123, 51, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P28 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 123, 13, 123, 51, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P29 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 124, 3, 124, 52, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P30 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 125, 3, 125, 49, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P31 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 126, 3, 126, 52, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
+const $P32 = R.pos("formulaires/dgefp/10443/2026/article_cadre_d.catala_fr", 126, 13, 126, 52, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre D : Bilan financier hors taxes : charges de l'organisme"])
 
 export interface CadreD {
   readonly totalDesCharges: R.Money;
@@ -36,8 +58,20 @@ export interface CadreD {
   readonly dontAchatsEtHonoraires: R.Money;
 }
 
+export interface ComptesDuCadreD {
+  readonly salairesDesFormateurs: readonly (R.Integer)[];
+  readonly achatsDeFormation: readonly (R.Integer)[];
+  readonly honorairesDeFormation: readonly (R.Integer)[];
+  readonly correspondanceParLeLibelle: boolean;
+}
+
 export interface TestCadreD {
   readonly organisme: CadreD;
+}
+
+export interface TestComptesDuCadreD {
+  readonly prive: ComptesDuCadreD;
+  readonly public__1: ComptesDuCadreD;
 }
 
 export interface CadreDIn {
@@ -47,10 +81,17 @@ export interface CadreDIn {
   readonly honorairesDeFormation6226In: R.Money;
 }
 
+export interface ComptesDuCadreDIn {
+  readonly organismeDeDroitPublicIn: boolean;
+}
+
 export interface TestCadreDIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10];
+export interface TestComptesDuCadreDIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32];
 
 export function cadreD(cadreDIn: CadreDIn): CadreD {
   let chargesDeFormation!: R.Money;
@@ -68,7 +109,7 @@ export function cadreD(cadreDIn: CadreDIn): CadreD {
   salairesDesFormateurs6411 = cadreDIn.salairesDesFormateurs6411In;
   achatsDeFormation604 = cadreDIn.achatsDeFormation604In;
   honorairesDeFormation6226 = cadreDIn.honorairesDeFormation6226In;
-  totalDesCharges__1 = R.present([R.roundMoney(chargesDeFormation), loc[3]] as const);
+  totalDesCharges__1 = R.present([R.roundMoney(chargesDeFormation), loc[7]] as const);
   if (totalDesCharges__1.tag === "Absent") {
     R.error("NoValue", loc[0]);
   }
@@ -76,7 +117,7 @@ export function cadreD(cadreDIn: CadreDIn): CadreD {
     arg = totalDesCharges__1.value;
     totalDesCharges = arg[0];
   }
-  dontSalairesDesFormateurs__1 = R.present([R.roundMoney(salairesDesFormateurs6411), loc[4]] as const);
+  dontSalairesDesFormateurs__1 = R.present([R.roundMoney(salairesDesFormateurs6411), loc[8]] as const);
   if (dontSalairesDesFormateurs__1.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -84,7 +125,7 @@ export function cadreD(cadreDIn: CadreDIn): CadreD {
     arg = dontSalairesDesFormateurs__1.value;
     dontSalairesDesFormateurs = arg[0];
   }
-  dontAchatsEtHonoraires__1 = R.present([R.roundMoney((achatsDeFormation604 + honorairesDeFormation6226)), loc[5]] as const);
+  dontAchatsEtHonoraires__1 = R.present([R.roundMoney((achatsDeFormation604 + honorairesDeFormation6226)), loc[9]] as const);
   if (dontAchatsEtHonoraires__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -95,6 +136,53 @@ export function cadreD(cadreDIn: CadreDIn): CadreD {
   return { totalDesCharges: totalDesCharges, dontSalairesDesFormateurs: dontSalairesDesFormateurs, dontAchatsEtHonoraires: dontAchatsEtHonoraires };
 }
 
+export function comptesDuCadreD(comptesDuCadreDIn: ComptesDuCadreDIn): ComptesDuCadreD {
+  let organismeDeDroitPublic!: boolean;
+  let salairesDesFormateurs!: readonly (R.Integer)[];
+  let salairesDesFormateurs__1!: R.Option<readonly [readonly (R.Integer)[], R.SourcePosition]>;
+  let arg!: any;
+  let achatsDeFormation!: readonly (R.Integer)[];
+  let achatsDeFormation__1!: R.Option<readonly [readonly (R.Integer)[], R.SourcePosition]>;
+  let honorairesDeFormation!: readonly (R.Integer)[];
+  let honorairesDeFormation__1!: R.Option<readonly [readonly (R.Integer)[], R.SourcePosition]>;
+  let correspondanceParLeLibelle!: boolean;
+  let correspondanceParLeLibelle__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  organismeDeDroitPublic = comptesDuCadreDIn.organismeDeDroitPublicIn;
+  salairesDesFormateurs__1 = R.present([[BigInt(6411)], loc[10]] as const);
+  if (salairesDesFormateurs__1.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (salairesDesFormateurs__1.tag === "Present") {
+    arg = salairesDesFormateurs__1.value;
+    salairesDesFormateurs = arg[0];
+  }
+  achatsDeFormation__1 = R.present([[BigInt(604)], loc[11]] as const);
+  if (achatsDeFormation__1.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (achatsDeFormation__1.tag === "Present") {
+    arg = achatsDeFormation__1.value;
+    achatsDeFormation = arg[0];
+  }
+  honorairesDeFormation__1 = R.present([[BigInt(6226)], loc[12]] as const);
+  if (honorairesDeFormation__1.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (honorairesDeFormation__1.tag === "Present") {
+    arg = honorairesDeFormation__1.value;
+    honorairesDeFormation = arg[0];
+  }
+  correspondanceParLeLibelle__1 = R.present([organismeDeDroitPublic, loc[13]] as const);
+  if (correspondanceParLeLibelle__1.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (correspondanceParLeLibelle__1.tag === "Present") {
+    arg = correspondanceParLeLibelle__1.value;
+    correspondanceParLeLibelle = arg[0];
+  }
+  return { salairesDesFormateurs: salairesDesFormateurs, achatsDeFormation: achatsDeFormation, honorairesDeFormation: honorairesDeFormation, correspondanceParLeLibelle: correspondanceParLeLibelle };
+}
+
 export function testCadreD(testCadreDIn: TestCadreDIn): TestCadreD {
   let organisme!: CadreD;
   let result!: CadreD;
@@ -103,9 +191,9 @@ export function testCadreD(testCadreDIn: TestCadreDIn): TestCadreD {
   let arg!: readonly [CadreD, R.SourcePosition];
   result = cadreD({ chargesDeFormationIn: BigInt(3000000049), salairesDesFormateurs6411In: BigInt(2000050), achatsDeFormation604In: BigInt(100030), honorairesDeFormation6226In: BigInt(200030) });
   result1 = { totalDesCharges: result.totalDesCharges, dontSalairesDesFormateurs: result.dontSalairesDesFormateurs, dontAchatsEtHonoraires: result.dontAchatsEtHonoraires };
-  organisme__1 = R.present([result1, loc[7]] as const);
+  organisme__1 = R.present([result1, loc[15]] as const);
   if (organisme__1.tag === "Absent") {
-    R.error("NoValue", loc[6]);
+    R.error("NoValue", loc[14]);
   }
   else if (organisme__1.tag === "Present") {
     arg = organisme__1.value;
@@ -113,17 +201,74 @@ export function testCadreD(testCadreDIn: TestCadreDIn): TestCadreD {
   }
   if ((!(organisme.totalDesCharges === BigInt(3000000000)))) {
     organisme;
-    R.error("AssertionFailed", loc[8]);
+    R.error("AssertionFailed", loc[16]);
   }
   if ((!(organisme.dontSalairesDesFormateurs === BigInt(2000100)))) {
     organisme;
-    R.error("AssertionFailed", loc[9]);
+    R.error("AssertionFailed", loc[17]);
   }
   if ((!(organisme.dontAchatsEtHonoraires === BigInt(300100)))) {
     organisme;
-    R.error("AssertionFailed", loc[10]);
+    R.error("AssertionFailed", loc[18]);
   }
   return { organisme: organisme };
+}
+
+export function testComptesDuCadreD(testComptesDuCadreDIn: TestComptesDuCadreDIn): TestComptesDuCadreD {
+  let prive!: ComptesDuCadreD;
+  let result!: ComptesDuCadreD;
+  let result1!: ComptesDuCadreD;
+  let prive__1!: R.Option<readonly [ComptesDuCadreD, R.SourcePosition]>;
+  let arg!: readonly [ComptesDuCadreD, R.SourcePosition];
+  let public1!: ComptesDuCadreD;
+  let result__1!: ComptesDuCadreD;
+  let result1__1!: ComptesDuCadreD;
+  let public1__1!: R.Option<readonly [ComptesDuCadreD, R.SourcePosition]>;
+  result = comptesDuCadreD({ organismeDeDroitPublicIn: false });
+  result1 = { salairesDesFormateurs: result.salairesDesFormateurs, achatsDeFormation: result.achatsDeFormation, honorairesDeFormation: result.honorairesDeFormation, correspondanceParLeLibelle: result.correspondanceParLeLibelle };
+  prive__1 = R.present([result1, loc[21]] as const);
+  if (prive__1.tag === "Absent") {
+    R.error("NoValue", loc[19]);
+  }
+  else if (prive__1.tag === "Present") {
+    arg = prive__1.value;
+    prive = arg[0];
+  }
+  result__1 = comptesDuCadreD({ organismeDeDroitPublicIn: true });
+  result1__1 = { salairesDesFormateurs: result__1.salairesDesFormateurs, achatsDeFormation: result__1.achatsDeFormation, honorairesDeFormation: result__1.honorairesDeFormation, correspondanceParLeLibelle: result__1.correspondanceParLeLibelle };
+  public1__1 = R.present([result1__1, loc[22]] as const);
+  if (public1__1.tag === "Absent") {
+    R.error("NoValue", loc[20]);
+  }
+  else if (public1__1.tag === "Present") {
+    arg = public1__1.value;
+    public1 = arg[0];
+  }
+  if ((!R.eq(loc[24], prive.salairesDesFormateurs, [BigInt(6411)]))) {
+    prive;
+    R.error("AssertionFailed", loc[23]);
+  }
+  if ((!R.eq(loc[26], prive.achatsDeFormation, [BigInt(604)]))) {
+    prive;
+    R.error("AssertionFailed", loc[25]);
+  }
+  if ((!R.eq(loc[28], prive.honorairesDeFormation, [BigInt(6226)]))) {
+    prive;
+    R.error("AssertionFailed", loc[27]);
+  }
+  if ((!(!prive.correspondanceParLeLibelle))) {
+    prive;
+    R.error("AssertionFailed", loc[29]);
+  }
+  if ((!public1.correspondanceParLeLibelle)) {
+    public1;
+    R.error("AssertionFailed", loc[30]);
+  }
+  if ((!R.eq(loc[32], public1.salairesDesFormateurs, [BigInt(6411)]))) {
+    public1;
+    R.error("AssertionFailed", loc[31]);
+  }
+  return { prive: prive, public__1: public1 };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -146,6 +291,45 @@ export const __tests: Record<string, () => unknown> = {
     }
     testCadreDTest = testCadreD1;
     return testCadreDTest;
+  },
+  "TestComptesDuCadreD": () => {
+    let testComptesDuCadreD1!: TestComptesDuCadreD;
+    let testComptesDuCadreDTest!: TestComptesDuCadreD;
+    testComptesDuCadreD1 = testComptesDuCadreD({  });
+    if ((!R.eq(loc[3], testComptesDuCadreD1.prive.salairesDesFormateurs, [BigInt(6411)]))) {
+      testComptesDuCadreD1;
+      R.error("AssertionFailed", loc[3], "Automatic test for salaires_des_formateurs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testComptesDuCadreD1.prive.achatsDeFormation, [BigInt(604)]))) {
+      testComptesDuCadreD1;
+      R.error("AssertionFailed", loc[4], "Automatic test for achats_de_formation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testComptesDuCadreD1.prive.honorairesDeFormation, [BigInt(6226)]))) {
+      testComptesDuCadreD1;
+      R.error("AssertionFailed", loc[5], "Automatic test for honoraires_de_formation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testComptesDuCadreD1.prive.correspondanceParLeLibelle === false))) {
+      testComptesDuCadreD1;
+      R.error("AssertionFailed", loc[6], "Automatic test for correspondance_par_le_libellé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testComptesDuCadreD1.public__1.salairesDesFormateurs, [BigInt(6411)]))) {
+      testComptesDuCadreD1;
+      R.error("AssertionFailed", loc[3], "Automatic test for salaires_des_formateurs: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testComptesDuCadreD1.public__1.achatsDeFormation, [BigInt(604)]))) {
+      testComptesDuCadreD1;
+      R.error("AssertionFailed", loc[4], "Automatic test for achats_de_formation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testComptesDuCadreD1.public__1.honorairesDeFormation, [BigInt(6226)]))) {
+      testComptesDuCadreD1;
+      R.error("AssertionFailed", loc[5], "Automatic test for honoraires_de_formation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testComptesDuCadreD1.public__1.correspondanceParLeLibelle === true))) {
+      testComptesDuCadreD1;
+      R.error("AssertionFailed", loc[6], "Automatic test for correspondance_par_le_libellé: inconsistency between interpreter and runtime detected");
+    }
+    testComptesDuCadreDTest = testComptesDuCadreD1;
+    return testComptesDuCadreDTest;
   },
 }
 

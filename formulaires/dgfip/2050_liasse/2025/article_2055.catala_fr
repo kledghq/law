@@ -25,6 +25,12 @@ _Cerfa n° 15949*07, notice n° 50446#27, impots.gouv.fr, retrieved 2026-12-13: 
   et NZ (« NW – NY »). `concorde_avec_le_2056` dit si NZ est la dotation de
   l'exercice moins la reprise de l'exercice aux amortissements dérogatoires
   du tableau n° 2056-SD (cases TM et TN).
+- Champ ColonnesDuCadreB : pour chacune des colonnes 1 à 6 du cadre B, si
+  elle reçoit des dotations (1 à 3) ou des reprises (4 à 6) et leur origine
+  (« Différentiel de durée et autres », « Mode dégressif », « Amortissement
+  fiscal exceptionnel ») ; la ligne des frais d'acquisition de titres de
+  participations, servie « dans les colonnes 1 et 4 » (notice), porte sa
+  dotation en NL, sa reprise en NM et son mouvement net en NO.
 - Champ ChargesRéparties (cadre C) : le montant net à la fin de l'exercice
   des frais d'émission d'emprunt à étaler (Z8) et des primes de
   remboursement des obligations (SR), « col.1 + col.2 - col.3 = col.4 ».
@@ -141,6 +147,33 @@ déclaration champ d'application ChargesRéparties:
   interne arrondi_de contenu argent dépend de montant contenu argent
   résultat ligne_z8 contenu argent
   résultat ligne_sr contenu argent
+
+déclaration énumération Mouvement:
+  -- Dotation
+  -- Reprise
+
+déclaration énumération Origine:
+  # « Différentiel de durée et autres ».
+  -- DifférentielDeDuréeEtAutres
+  -- ModeDégressif
+  -- AmortissementFiscalExceptionnel
+
+déclaration énumération CaseDesFraisDAcquisition:
+  -- CaseNL
+  -- CaseNM
+  -- CaseNO
+
+déclaration champ d'application ColonnesDuCadreB:
+  # Une colonne de 1 à 6.
+  entrée colonne contenu entier
+  résultat mouvement contenu Mouvement
+  résultat origine contenu Origine
+  # Frais d'acquisition de titres de participations (total III).
+  résultat colonne_de_la_dotation_des_frais contenu entier
+  résultat colonne_de_la_reprise_des_frais contenu entier
+  résultat case_de_la_dotation_des_frais contenu CaseDesFraisDAcquisition
+  résultat case_de_la_reprise_des_frais contenu CaseDesFraisDAcquisition
+  résultat case_du_mouvement_net_des_frais contenu CaseDesFraisDAcquisition
 ```
 
 ```catala
@@ -568,6 +601,31 @@ celui des primes de remboursement des obligations (tableau n° 2055-SD, ligne
 SP) sont imputés directement aux comptes d'actif correspondants (col.1 + col.2
 - col.3 = col.4).
 
+```catala
+champ d'application ColonnesDuCadreB:
+  # « DOTATIONS | REPRISES », colonnes 1 à 3 puis 4 à 6 ; « Les colonnes 1 et
+  # 4 sont servies lorsque la dotation [...] ou sa reprise résulte de toute
+  # différence entre les règles comptables et fiscales, autre que
+  # l'application du mode dégressif ou d'un dispositif d'amortissement
+  # fiscal exceptionnel » ; « Les colonnes 2 et 5 [...] du mode
+  # d'amortissement dégressif » ; « Les colonnes 3 et 6 [...] d'un dispositif
+  # fiscal particulier prévoyant un régime d'amortissement exceptionnel ».
+  définition mouvement égal à si colonne <= 3 alors Dotation sinon Reprise
+  définition origine égal à
+    si colonne = 1 ou colonne = 4 alors DifférentielDeDuréeEtAutres
+    sinon si colonne = 2 ou colonne = 5 alors ModeDégressif
+    sinon AmortissementFiscalExceptionnel
+  # « le montant des dotations et reprises d'amortissement des frais
+  # d'acquisition de titres de participation (article 209 VII du CGI) est
+  # mentionné dans les colonnes 1 et 4 » ; « Frais d'acquisition de titres |
+  # NL | NM | NO ».
+  définition colonne_de_la_dotation_des_frais égal à 1
+  définition colonne_de_la_reprise_des_frais égal à 4
+  définition case_de_la_dotation_des_frais égal à CaseNL
+  définition case_de_la_reprise_des_frais égal à CaseNM
+  définition case_du_mouvement_net_des_frais égal à CaseNO
+```
+
 ### Lignes du tableau et comptes
 
 Le champ d'application LignesDuTableau donne les lignes du tableau (cadre C, charges réparties sur plusieurs exercices : dotations de l'exercice et montant net à la fin, les seules colonnes qui ont une case),
@@ -970,6 +1028,33 @@ champ d'application TestChargesRéparties:
   }
   assertion r.ligne_z8 = 45 000 000 €
   assertion r.ligne_sr = 6 001 €
+
+#[test]
+déclaration champ d'application TestColonnesDuCadreB:
+  résultat c1 contenu ColonnesDuCadreB
+  résultat c2 contenu ColonnesDuCadreB
+  résultat c3 contenu ColonnesDuCadreB
+  résultat c4 contenu ColonnesDuCadreB
+  résultat c6 contenu ColonnesDuCadreB
+
+champ d'application TestColonnesDuCadreB:
+  définition c1 égal à résultat de ColonnesDuCadreB avec { -- colonne: 1 }
+  assertion c1.mouvement = Dotation
+  assertion c1.origine = DifférentielDeDuréeEtAutres
+  assertion c1.case_de_la_dotation_des_frais = CaseNL
+  assertion c1.case_de_la_reprise_des_frais = CaseNM
+  assertion c1.colonne_de_la_reprise_des_frais = 4
+  définition c2 égal à résultat de ColonnesDuCadreB avec { -- colonne: 2 }
+  assertion c2.origine = ModeDégressif
+  définition c3 égal à résultat de ColonnesDuCadreB avec { -- colonne: 3 }
+  assertion c3.mouvement = Dotation
+  assertion c3.origine = AmortissementFiscalExceptionnel
+  définition c4 égal à résultat de ColonnesDuCadreB avec { -- colonne: 4 }
+  assertion c4.mouvement = Reprise
+  assertion c4.origine = DifférentielDeDuréeEtAutres
+  définition c6 égal à résultat de ColonnesDuCadreB avec { -- colonne: 6 }
+  assertion c6.mouvement = Reprise
+  assertion c6.origine = AmortissementFiscalExceptionnel
 ```
 
 ```catala

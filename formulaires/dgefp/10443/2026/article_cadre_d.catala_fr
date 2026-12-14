@@ -12,6 +12,13 @@ charges liées à l'activité de formation, dont les salaires des formateurs
 des comptes 6411, 604 et 6226 qui se rapporte aux formateurs et à la
 formation restent au déclarant.
 
+Le champ ComptesDuCadreD donne les comptes que la notice nomme pour chaque
+ligne « dont » : 6411 pour les salaires des formateurs, 604 pour les achats
+de formation et 6226 pour les honoraires de formation. Pour un organisme de
+droit public, la notice admet la correspondance « au travers du libellé des
+comptes » : `correspondance_par_le_libellé` le dit, les numéros restant ceux
+de la notice.
+
 ```catala-metadata
 déclaration champ d'application CadreD:
   # Total des charges de l'organisme liées à l'activité de formation.
@@ -24,6 +31,16 @@ déclaration champ d'application CadreD:
   résultat total_des_charges contenu argent
   résultat dont_salaires_des_formateurs contenu argent
   résultat dont_achats_et_honoraires contenu argent
+
+déclaration champ d'application ComptesDuCadreD:
+  entrée organisme_de_droit_public contenu booléen
+  # Ligne « dont Salaires des formateurs ».
+  résultat salaires_des_formateurs contenu liste de entier
+  # Ligne « dont Achats de prestation de formation et honoraires de
+  # formation » : les achats, puis les honoraires.
+  résultat achats_de_formation contenu liste de entier
+  résultat honoraires_de_formation contenu liste de entier
+  résultat correspondance_par_le_libellé contenu booléen
 ```
 
 ```catala
@@ -58,6 +75,20 @@ respectivement dans les comptes 604 et 6226 dans la comptabilité. Pour les
 organismes de droit public, la correspondance pourra être établie avec la
 comptabilité au travers du libellé des comptes.
 
+```catala
+champ d'application ComptesDuCadreD:
+  # « le montant des salaires des formateurs comptabilisés dans les comptes
+  # 6411 en comptabilité »
+  définition salaires_des_formateurs égal à [6411]
+  # « le montant des achats de formation et des honoraires de formation
+  # comptabilisés respectivement dans les comptes 604 et 6226 »
+  définition achats_de_formation égal à [604]
+  définition honoraires_de_formation égal à [6226]
+  # « Pour les organismes de droit public, la correspondance pourra être
+  # établie avec la comptabilité au travers du libellé des comptes. »
+  définition correspondance_par_le_libellé égal à organisme_de_droit_public
+```
+
 ### Tests
 
 ```catala
@@ -74,4 +105,23 @@ champ d'application TestCadreD:
   assertion organisme.total_des_charges = 30 000 000 €
   assertion organisme.dont_salaires_des_formateurs = 20 001 €
   assertion organisme.dont_achats_et_honoraires = 3 001 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestComptesDuCadreD:
+  résultat privé contenu ComptesDuCadreD
+  résultat public contenu ComptesDuCadreD
+
+champ d'application TestComptesDuCadreD:
+  définition privé égal à résultat de ComptesDuCadreD avec {
+    -- organisme_de_droit_public: faux }
+  définition public égal à résultat de ComptesDuCadreD avec {
+    -- organisme_de_droit_public: vrai }
+  assertion privé.salaires_des_formateurs = [6411]
+  assertion privé.achats_de_formation = [604]
+  assertion privé.honoraires_de_formation = [6226]
+  assertion non privé.correspondance_par_le_libellé
+  assertion public.correspondance_par_le_libellé
+  assertion public.salaires_des_formateurs = [6411]
 ```

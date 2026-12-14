@@ -421,6 +421,16 @@ de passage du PCG (art. 821-1, commentaire IR4) met au poste du même nom ;
 une ligne sans tel compte n'en a pas. LignesDuCompte donne les lignes d'un
 compte.
 
+La ligne « dont cotisations versées aux organisations syndicales et
+professionnelles » (ES) reçoit le compte 6281 « Concours divers
+(cotisations) », le seul compte de cotisations de la liste parmi les autres
+charges externes, sous condition : seule la part versée à ces organisations
+y va, fait que le numéro ne dit pas. La case ØB, « Montant brut des salaires
+(cf. la dernière déclaration sociale nominative DSN [...]) », se lit dans la
+déclaration sociale nominative, non dans un compte (la notice : « abstraction
+faite des sommes comprises dans les DSN [...] versées aux apprentis sous
+contrat et aux handicapés ») ; elle n'est pas une ligne de ce champ.
+
 ```catala-metadata
 déclaration énumération CaseDuFormulaire:
   -- YQ
@@ -540,7 +550,8 @@ champ d'application LignesDuTableau:
     Ligne { -- ligne: Rétrocessions -- cadre: CadreC -- cases: [YV] -- rôle: Montant -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
     # les autres comptes du poste « Autres achats et charges externes » (604 à 606, 608, 609, 61, 62).
     Ligne { -- ligne: AutresComptes -- cadre: CadreC -- cases: [ST] -- rôle: Montant -- comptes: [604; 605; 606; 608; 609; 61; 62] -- sauf: [611; 613; 614; 621; 622] -- solde: TousSoldes -- sous_condition: faux };
-    Ligne { -- ligne: CotisationsSyndicales -- cadre: CadreC -- cases: [ES] -- rôle: Dont contenu AutresComptes -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    # 6281 « Concours divers (cotisations) », pour la part versée aux organisations syndicales et professionnelles.
+    Ligne { -- ligne: CotisationsSyndicales -- cadre: CadreC -- cases: [ES] -- rôle: Dont contenu AutresComptes -- comptes: [6281] -- sauf: [] -- solde: TousSoldes -- sous_condition: vrai };
     Ligne { -- ligne: TotalDesChargesExternes -- cadre: CadreC -- cases: [ZJ] -- rôle: Total -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
     # 63511 « Contribution économique territoriale ».
     Ligne { -- ligne: CfeEtCvae -- cadre: CadreC -- cases: [YW] -- rôle: Montant -- comptes: [63511] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
@@ -633,4 +644,16 @@ champ d'application TestLignesDuTableau:
   assertion nombre de r.lignes = 17
   définition c égal à résultat de LignesDuCompte avec { -- débuts_du_numéro: [8; 80; 801; 8016; 80161] -- solde_débiteur: vrai }
   assertion existe l parmi c.lignes tel que l.ligne = CréditBailMobilier
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCotisationsSyndicales:
+  résultat c contenu LignesDuCompte
+
+champ d'application TestCotisationsSyndicales:
+  définition c égal à résultat de LignesDuCompte avec { -- débuts_du_numéro: [6; 62; 628; 6281] -- solde_débiteur: vrai }
+  assertion nombre de c.lignes = 2
+  assertion existe l parmi c.lignes tel que l.ligne = CotisationsSyndicales et l.sous_condition
+  assertion existe l parmi c.lignes tel que l.ligne = AutresComptes
 ```

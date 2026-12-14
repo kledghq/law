@@ -87,6 +87,14 @@ describe('equityBelowHalfCapital (C. com. L223-42, L225-248)', () => {
     expect(odd.belowHalf).toBe(true)
   })
 
+  it('gives the four months and the two fiscal years as values', () => {
+    for (const form of ['SARL', 'SA', 'SAS'] as const) {
+      expect(applied(equityBelowHalfCapital({ asOf: '2026-12-13', form, ...base }))).toMatchObject({ monthsToDecide: 4, fiscalYearsToRestore: 2 })
+    }
+    expect(applied(equityBelowHalfCapital({ asOf: '2003-08-05', form: 'SARL', ...base, lossesNotedYearEnd: '2003-12-31' }))).toMatchObject({ monthsToDecide: 4, fiscalYearsToRestore: 2 })
+    expect(equityBelowHalfCapital({ asOf: '2003-08-04', form: 'SARL', ...base, lossesNotedYearEnd: '2003-12-31' }).applicable).toBe(false)
+  })
+
   it('gives four months after the approval, day to day, and the close of the second following year', () => {
     const r = applied(equityBelowHalfCapital({ asOf: '2026-06-30', form: 'SARL', ...base }))
     expect(r.applies).toBe(true)
@@ -280,6 +288,15 @@ describe('accountsFiling (C. com. L232-21, L232-22, L232-23)', () => {
     expect(applied(accountsFiling({ asOf: '2026-06-15', form: 'SARL', online: false })).deadline).toBe('2026-07-15')
     expect(applied(accountsFiling({ asOf: '2026-06-15', form: 'SARL', online: true })).deadline).toBe('2026-08-15')
     expect(applied(accountsFiling({ asOf: '2026-06-15', form: 'SA', online: true })).deadline).toBe('2026-08-15')
+  })
+
+  it('gives the delay in months as a value: 1, or 2 online', () => {
+    for (const form of ['SNC', 'SARL', 'SA'] as const) {
+      expect(applied(accountsFiling({ asOf: '2026-12-13', form, online: false })).monthsAfterApproval).toBe(1)
+      expect(applied(accountsFiling({ asOf: '2026-12-13', form, online: true })).monthsAfterApproval).toBe(2)
+      expect(applied(accountsFiling({ asOf: '2012-03-24', form, online: true })).monthsAfterApproval).toBe(2)
+      expect(accountsFiling({ asOf: '2012-03-23', form, online: true }).applicable).toBe(false)
+    }
   })
 
   it('counts day to day at month ends', () => {

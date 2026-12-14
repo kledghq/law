@@ -1,0 +1,393 @@
+> Module Travail_d8222_5
+
+## Code du travail, article D8222-5
+
+_Partie réglementaire ; Huitième partie : Contrôle de l'application de la législation du travail ; Livre II : Lutte contre le travail illégal ; Titre II : Travail dissimulé ; Chapitre II : Obligations et solidarité financière des donneurs d'ordre et des maîtres d'ouvrage ; Section 2 : Cocontractant établi en France_
+
+**Documents à se faire remettre par le cocontractant établi en France et
+renouvellement tous les six mois.** DocumentsÀRemettre dit, pour une personne
+qui contracte et n'est pas un particulier de l'article D. 8222-4, quels
+documents la font regarder comme ayant procédé aux vérifications de l'article
+L. 8222-1 : l'attestation de l'article L. 243-15 du code de la sécurité
+sociale (1°), et, lorsque l'immatriculation du cocontractant est obligatoire
+ou qu'il exerce une profession réglementée, l'un des justificatifs du 2°.
+ProchaineRemise donne le jour où la remise suivante est due, six mois après la
+précédente (la première a lieu à la conclusion du contrat). AttestationÀJour
+dit si l'attestation date de moins de six mois le jour où elle est remise.
+Versions tenues : 2012-01-01 et 2023-01-01 (le 2° vise le Registre national
+des entreprises et l'accusé de réception de l'article R. 123-6 du code de
+commerce au lieu du répertoire des métiers et du récépissé du centre de
+formalités). Une version datée du 2023-01-01 et close le 2022-07-21 n'a
+jamais été en vigueur. Avant le 2012-01-01, pas de règle.
+
+Lecture du texte. « tous les six mois jusqu'à la fin de son exécution » : la
+remise suivante est due au plus tard six mois après la précédente, la
+première à la conclusion ; le jour est celui de la remise précédente plus six
+mois de quantième à quantième (le dernier jour du mois quand ce quantième
+n'existe pas, 31 août plus six mois : fin février). « datant de moins de six
+mois » : l'attestation est à jour lorsque le jour de la remise est antérieur
+au jour de sa date plus six mois. La fin de l'exécution du contrat, qui
+arrête les remises, et l'authenticité de l'attestation auprès de
+l'organisme de recouvrement ne sont pas écrites ici : l'appelant les
+constate.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild82225_2012_01_01
+  -- Travaild82225_2023_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DocumentsÀRemettre:
+  # Jour de la remise (conclusion du contrat ou renouvellement).
+  entrée date_appréciation contenu date
+  # La personne qui contracte est un particulier répondant aux conditions de
+  # l'article D. 8222-4 (contrat pour son usage personnel ou celui de ses
+  # proches) : cet article ne s'applique pas à elle.
+  entrée particulier_d8222_4 contenu booléen
+  # L'immatriculation du cocontractant au registre du commerce et des
+  # sociétés ou au répertoire des métiers (au Registre national des
+  # entreprises à compter de 2023) est obligatoire, ou il exerce une
+  # profession réglementée.
+  entrée immatriculation_obligatoire_ou_profession_réglementée contenu booléen
+  interne texte contenu Texte
+  # Le texte est en vigueur et s'applique à la personne qui contracte.
+  résultat applicable contenu booléen
+  # 1° Attestation de l'article L. 243-15 du code de la sécurité sociale.
+  résultat attestation_sécurité_sociale contenu booléen
+  # 2° L'un des justificatifs d'immatriculation admis ci-dessous.
+  résultat justificatif_immatriculation contenu booléen
+  # a) Extrait K ou K bis.
+  résultat extrait_rcs_admis contenu booléen
+  # b) Carte du répertoire des métiers (2012), extrait d'immatriculation au
+  # Registre national des entreprises (2023).
+  résultat extrait_métiers_admis contenu booléen
+  # c) Devis, document publicitaire ou correspondance professionnelle
+  # portant les mentions du texte.
+  résultat devis_ou_correspondance_admis contenu booléen
+  # d) Récépissé du centre de formalités des entreprises (2012).
+  résultat récépissé_cfe_admis contenu booléen
+  # d) Accusé de réception électronique de l'article R. 123-6 du code de
+  # commerce (2023).
+  résultat accusé_réception_r123_6_admis contenu booléen
+  # « tous les six mois ».
+  résultat périodicité contenu durée
+  # L'attestation du 1° date « de moins de six mois ».
+  résultat ancienneté_maximale_attestation contenu durée
+
+déclaration champ d'application ProchaineRemise:
+  # Jour de la remise précédente (la conclusion du contrat pour la première).
+  entrée date_dernière_remise contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # Jour où la remise suivante est due au plus tard.
+  résultat date_prochaine_remise contenu date
+
+déclaration champ d'application AttestationÀJour:
+  # Jour où l'attestation est remise.
+  entrée date_remise contenu date
+  # Date de l'attestation.
+  entrée date_attestation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # Premier jour où l'attestation n'a plus moins de six mois.
+  résultat fin_de_validité contenu date
+  résultat à_jour contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2012-01-01|
+  conséquence égal à Travaild82225_2012_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Travaild82225_2023_01_01
+
+champ d'application DocumentsÀRemettre:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à
+    non (texte sous forme AucunTexte) et non particulier_d8222_4
+  définition récépissé_cfe_admis
+  sous condition texte sous forme AucunTexte conséquence égal à faux
+  définition accusé_réception_r123_6_admis
+  sous condition texte sous forme AucunTexte conséquence égal à faux
+
+champ d'application ProchaineRemise:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_dernière_remise }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+champ d'application AttestationÀJour:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_remise }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+```
+
+### Règles communes aux deux rédactions
+
+Les deux rédactions demandent les mêmes documents au 1°, un justificatif au
+2° dans les mêmes cas, et la même périodicité de six mois ; seuls les
+justificatifs admis au 2° changent.
+
+```catala
+champ d'application DocumentsÀRemettre:
+  définition attestation_sécurité_sociale égal à applicable
+  définition justificatif_immatriculation égal à
+    applicable et immatriculation_obligatoire_ou_profession_réglementée
+  définition périodicité égal à 6 mois
+  définition ancienneté_maximale_attestation égal à 6 mois
+  définition extrait_rcs_admis égal à justificatif_immatriculation
+  définition extrait_métiers_admis égal à justificatif_immatriculation
+  définition devis_ou_correspondance_admis égal à justificatif_immatriculation
+
+champ d'application ProchaineRemise:
+  # « tous les six mois » : six mois de quantième à quantième après la
+  # remise précédente, le dernier jour du mois quand ce quantième manque.
+  définition date_prochaine_remise égal à
+    Date.ajout_arrondi_inférieur de date_dernière_remise, 6 mois
+
+champ d'application AttestationÀJour:
+  # « datant de moins de six mois ».
+  définition fin_de_validité égal à
+    Date.ajout_arrondi_inférieur de date_attestation, 6 mois
+  définition à_jour égal à
+    applicable et date_attestation <= date_remise
+    et date_remise < fin_de_validité
+```
+
+### Version du 2012-01-01 au 2023-01-01 | LEGIARTI000024833491
+
+La personne qui contracte, lorsqu'elle n'est pas un particulier répondant aux
+conditions fixées par l'article D. 8222-4, est considérée comme ayant procédé
+aux vérifications imposées par l'article L. 8222-1 si elle se fait remettre
+par son cocontractant, lors de la conclusion et tous les six mois jusqu'à la
+fin de son exécution :
+
+1° Une attestation de fourniture des déclarations sociales et de paiement des
+cotisations et contributions de sécurité sociale prévue à l'article L. 243-15
+émanant de l'organisme de protection sociale chargé du recouvrement des
+cotisations et des contributions datant de moins de six mois dont elle
+s'assure de l'authenticité auprès de l'organisme de recouvrement des
+cotisations de sécurité sociale.
+
+2° Lorsque l'immatriculation du cocontractant au registre du commerce et des
+sociétés ou au répertoire des métiers est obligatoire ou lorsqu'il s'agit
+d'une profession réglementée, l'un des documents suivants :
+
+a) Un extrait de l'inscription au registre du commerce et des sociétés (K ou K
+bis) ;
+
+b) Une carte d'identification justifiant de l'inscription au répertoire des
+métiers ;
+
+c) Un devis, un document publicitaire ou une correspondance professionnelle, à
+condition qu'y soient mentionnés le nom ou la dénomination sociale, l'adresse
+complète et le numéro d'immatriculation au registre du commerce et des
+sociétés ou au répertoire des métiers ou à une liste ou un tableau d'un ordre
+professionnel, ou la référence de l'agrément délivré par l'autorité compétente
+;
+
+d) Un récépissé du dépôt de déclaration auprès d'un centre de formalités des
+entreprises pour les personnes en cours d'inscription.
+
+```catala
+champ d'application DocumentsÀRemettre:
+  définition récépissé_cfe_admis
+  sous condition texte sous forme Travaild82225_2012_01_01
+  conséquence égal à justificatif_immatriculation
+
+  définition accusé_réception_r123_6_admis
+  sous condition texte sous forme Travaild82225_2012_01_01
+  conséquence égal à faux
+```
+
+### Version du 2023-01-01 au 2022-07-21 | LEGIARTI000043292714
+
+(Version close avant d'entrer en vigueur : elle n'a jamais été applicable et
+n'a pas de code.)
+
+La personne qui contracte, lorsqu'elle n'est pas un particulier répondant aux
+conditions fixées par l'article D. 8222-4, est considérée comme ayant procédé
+aux vérifications imposées par l'article L. 8222-1 si elle se fait remettre
+par son cocontractant, lors de la conclusion et tous les six mois jusqu'à la
+fin de son exécution :
+
+1° Une attestation de fourniture des déclarations sociales et de paiement des
+cotisations et contributions de sécurité sociale prévue à l'article L. 243-15
+émanant de l'organisme de protection sociale chargé du recouvrement des
+cotisations et des contributions datant de moins de six mois dont elle
+s'assure de l'authenticité auprès de l'organisme de recouvrement des
+cotisations de sécurité sociale.
+
+2° Lorsque l'immatriculation du cocontractant au registre du commerce et des
+sociétés ou au répertoire des métiers est obligatoire ou lorsqu'il s'agit
+d'une profession réglementée, l'un des documents suivants :
+
+a) Un extrait de l'inscription au registre du commerce et des sociétés (K ou K
+bis) ;
+
+b) Une carte d'identification justifiant de l'inscription au répertoire des
+métiers ;
+
+c) Un devis, un document publicitaire ou une correspondance professionnelle, à
+condition qu'y soient mentionnés le nom ou la dénomination sociale, l'adresse
+complète et le numéro d'immatriculation au registre du commerce et des
+sociétés ou au répertoire des métiers ou à une liste ou un tableau d'un ordre
+professionnel, ou la référence de l'agrément délivré par l'autorité compétente
+;
+
+d) L'accusé de réception électronique mentionné à l'article R. 123-6 du code
+de commerce, émanant du greffier du tribunal de commerce compétent ou de la
+chambre des métiers et de l'artisanat compétente.
+
+### Version à compter du 2023-01-01 | LEGIARTI000046078939
+
+La personne qui contracte, lorsqu'elle n'est pas un particulier répondant aux
+conditions fixées par l'article D. 8222-4, est considérée comme ayant procédé
+aux vérifications imposées par l'article L. 8222-1 si elle se fait remettre
+par son cocontractant, lors de la conclusion et tous les six mois jusqu'à la
+fin de son exécution :
+
+1° Une attestation de fourniture des déclarations sociales et de paiement des
+cotisations et contributions de sécurité sociale prévue à l'article L. 243-15
+émanant de l'organisme de protection sociale chargé du recouvrement des
+cotisations et des contributions datant de moins de six mois dont elle
+s'assure de l'authenticité auprès de l'organisme de recouvrement des
+cotisations de sécurité sociale.
+
+2° Lorsque l'immatriculation du cocontractant au registre du commerce et des
+sociétés ou au Registre national des entreprises en tant qu'entreprise du
+secteur des métiers et de l'artisanat est obligatoire ou lorsqu'il s'agit
+d'une profession réglementée, l'un des documents suivants :
+
+a) Un extrait de l'inscription au registre du commerce et des sociétés (K ou K
+bis) ;
+
+b) Un extrait d'immatriculation au Registre national des entreprises en tant
+qu'entreprise du secteur des métiers et de l'artisanat ;
+
+c) Un devis, un document publicitaire ou une correspondance professionnelle, à
+condition qu'y soient mentionnés le nom ou la dénomination sociale, l'adresse
+complète et le numéro d'immatriculation au registre du commerce et des
+sociétés ou au Registre national des entreprises en tant qu'entreprise du
+secteur des métiers et de l'artisanat ou à une liste ou un tableau d'un ordre
+professionnel, ou la référence de l'agrément délivré par l'autorité compétente
+;
+
+d) L'accusé de réception électronique mentionné à l'article R. 123-6 du code
+de commerce, émanant du greffier du tribunal de commerce compétent ou de la
+chambre des métiers et de l'artisanat compétente.
+
+```catala
+champ d'application DocumentsÀRemettre:
+  définition récépissé_cfe_admis
+  sous condition texte sous forme Travaild82225_2023_01_01
+  conséquence égal à faux
+
+  définition accusé_réception_r123_6_admis
+  sous condition texte sous forme Travaild82225_2023_01_01
+  conséquence égal à justificatif_immatriculation
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2011-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestDocuments:
+  résultat veille_2023 contenu DocumentsÀRemettre
+  résultat premier_jour_2023 contenu DocumentsÀRemettre
+  résultat sans_immatriculation contenu DocumentsÀRemettre
+  résultat particulier contenu DocumentsÀRemettre
+
+champ d'application TestDocuments:
+  définition veille_2023 égal à résultat de DocumentsÀRemettre avec {
+    -- date_appréciation: |2022-12-31|
+    -- particulier_d8222_4: faux
+    -- immatriculation_obligatoire_ou_profession_réglementée: vrai }
+  définition premier_jour_2023 égal à résultat de DocumentsÀRemettre avec {
+    -- date_appréciation: |2023-01-01|
+    -- particulier_d8222_4: faux
+    -- immatriculation_obligatoire_ou_profession_réglementée: vrai }
+  définition sans_immatriculation égal à résultat de DocumentsÀRemettre avec {
+    -- date_appréciation: |2026-12-14|
+    -- particulier_d8222_4: faux
+    -- immatriculation_obligatoire_ou_profession_réglementée: faux }
+  définition particulier égal à résultat de DocumentsÀRemettre avec {
+    -- date_appréciation: |2026-12-14|
+    -- particulier_d8222_4: vrai
+    -- immatriculation_obligatoire_ou_profession_réglementée: vrai }
+  assertion veille_2023.attestation_sécurité_sociale
+  assertion veille_2023.récépissé_cfe_admis
+  assertion non veille_2023.accusé_réception_r123_6_admis
+  assertion premier_jour_2023.extrait_rcs_admis
+  assertion non premier_jour_2023.récépissé_cfe_admis
+  assertion premier_jour_2023.accusé_réception_r123_6_admis
+  assertion premier_jour_2023.périodicité = 6 mois
+  assertion sans_immatriculation.attestation_sécurité_sociale
+  assertion non sans_immatriculation.justificatif_immatriculation
+  assertion non sans_immatriculation.extrait_rcs_admis
+  assertion non particulier.applicable
+  assertion non particulier.attestation_sécurité_sociale
+
+#[test]
+déclaration champ d'application TestProchaineRemise:
+  résultat avant contenu ProchaineRemise
+  résultat ordinaire contenu ProchaineRemise
+  résultat fin_août contenu ProchaineRemise
+
+champ d'application TestProchaineRemise:
+  définition avant égal à résultat de ProchaineRemise avec {
+    -- date_dernière_remise: |2011-12-31| }
+  définition ordinaire égal à résultat de ProchaineRemise avec {
+    -- date_dernière_remise: |2026-01-15| }
+  définition fin_août égal à résultat de ProchaineRemise avec {
+    -- date_dernière_remise: |2026-08-31| }
+  assertion non avant.applicable
+  assertion ordinaire.applicable
+  assertion ordinaire.date_prochaine_remise = |2026-07-15|
+  assertion fin_août.date_prochaine_remise = |2027-02-28|
+
+#[test]
+déclaration champ d'application TestAttestation:
+  résultat veille_des_six_mois contenu AttestationÀJour
+  résultat six_mois contenu AttestationÀJour
+  résultat postérieure contenu AttestationÀJour
+
+champ d'application TestAttestation:
+  définition veille_des_six_mois égal à résultat de AttestationÀJour avec {
+    -- date_remise: |2026-07-14| -- date_attestation: |2026-01-15| }
+  définition six_mois égal à résultat de AttestationÀJour avec {
+    -- date_remise: |2026-07-15| -- date_attestation: |2026-01-15| }
+  définition postérieure égal à résultat de AttestationÀJour avec {
+    -- date_remise: |2026-07-14| -- date_attestation: |2026-07-20| }
+  assertion veille_des_six_mois.à_jour
+  assertion six_mois.fin_de_validité = |2026-07-15|
+  assertion non six_mois.à_jour
+  assertion non postérieure.à_jour
+```

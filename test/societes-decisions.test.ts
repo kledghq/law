@@ -39,6 +39,13 @@ describe('accountsApprovalDeadline', () => {
     }
   })
 
+  it('gives the six months as a value, none for an SAS with several associés', () => {
+    for (const form of forms) expect(applied(accountsApprovalDeadline({ form, closing: '2026-12-13' })).monthsAfterClosing).toBe(6)
+    expect(applied(accountsApprovalDeadline({ form: 'SARL', closing: '2012-03-24' })).monthsAfterClosing).toBe(6)
+    expect(accountsApprovalDeadline({ form: 'SARL', closing: '2012-03-23' }).applicable).toBe(false)
+    expect(applied(accountsApprovalDeadline({ form: 'SAS', closing: '2026-12-13' })).monthsAfterClosing).toBeNull()
+  })
+
   it('sets no legal deadline for an SAS with several associés', () => {
     const r = applied(accountsApprovalDeadline({ form: 'SAS', closing: '2025-12-31' }))
     expect(r.deadline).toBeNull()

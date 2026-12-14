@@ -149,7 +149,7 @@
           "lib/vat-returns/settlement.ts",
           "lib/vat-returns/record-vat-filing.service.ts"
         ],
-        "note": "Simple case: a 3519 worksheet for any CA3 with a credit on line 25: amount requested, the 760 € or 150 € minimum, admissibility, credit left for line 27, notarised mandate above 5 300 €, timing; vatRefund3519 and vatCreditAfterRefundRequest are called (annexes.test.ts). The year-end filing rule and timing text are LAW-MISSING (CGI ann. II 242-0 A, 242-0 C)."
+        "note": "Simple case: a 3519 worksheet for any CA3 with a credit on line 25: amount requested, the 760 € or 150 € minimum, admissibility, credit left for line 27, notarised mandate above 5 300 €, timing; vatRefund3519 and vatCreditAfterRefundRequest are called (annexes.test.ts). The kind of request (annual, periodic, simplified) comes from vatRefundRequestOfReturn (CGI ann. II 242-0 C with 242-0 A, lib/vat-returns/annexes.ts). The timing text and the 5 300 € mandate amount are still local (LAW-MISSING)."
       },
       "law": [
         "vatRefund3519",

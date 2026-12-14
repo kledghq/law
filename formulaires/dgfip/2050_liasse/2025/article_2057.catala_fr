@@ -278,6 +278,58 @@ de passage du PCG (art. 821-1, commentaire IR4) met au poste du même nom ;
 une ligne sans tel compte n'en a pas. LignesDuCompte donne les lignes d'un
 compte.
 
+Lectures retenues pour cet état :
+
+- un compte que le tableau de passage cite sans (D) ni (C) va à son poste
+  quel que soit le sens de son solde (lecture retenue à l'article 821-1) :
+  les lignes qui reprennent un poste du tableau (créances rattachées à des
+  participations, prêts, autres immobilisations financières, clients,
+  emprunts obligataires, emprunts et dettes financières divers,
+  fournisseurs, dettes sur immobilisations) et les comptes 486 et 487
+  retiennent tous les soldes. Un compte 401 débiteur vient en moins des
+  dettes fournisseurs, un compte 411 créditeur en moins des autres créances
+  clients. Les deux lignes des établissements de crédit gardent le solde
+  créditeur : le compte 51 n'y est cité que créditeur, « 51(C) » ;
+- les subdivisions du compte 4088 « Fournisseurs - Intérêts courus » « sont
+  à rattacher aux postes auxquels elles se rapportent » (art. 821-1, renvoi
+  (c)) : le compte est cité aux lignes « Fournisseurs et comptes rattachés »
+  et « Dettes sur immobilisations et comptes rattachés », et le champ
+  selon_ce_qu_ils_concernent de ces deux lignes le nomme ; une subdivision va
+  à l'une ou à l'autre, selon ce à quoi elle se rapporte, fait que le numéro
+  ne dit pas ;
+- ne vont à aucune ligne : le compte 167 « Fonds non remboursables et
+  avances conditionnées » (le tableau de passage met 1671, 1673 et 1674 aux
+  autres fonds propres, ni créances ni dettes) ; le compte 4191 « Clients -
+  Avances et acomptes reçus sur commandes » (poste « Avances et acomptes reçus
+  sur commandes en cours », que l'état n'a pas ; aucun texte ne le met à une
+  autre ligne) ; le compte 4091 (poste « Avances et acomptes versés sur
+  commandes ») ; le compte 169 (poste de l'actif « Primes de remboursement
+  des emprunts ») ; le compte 2768 « Intérêts courus » lui-même, dont le
+  tableau ne cite que les subdivisions 27682 (autres titres immobilisés,
+  absents de l'état), 27684 (prêts), 27685 et 27688 (autres immobilisations
+  financières).
+
+RenvoisDuTableau donne les cases des renvois et les lignes que chacune vise,
+d'après les appels de renvoi du formulaire. Le renvoi (1) du cadre A est
+appelé à la ligne « Prêts » : « Montant des - Prêts accordés en cours
+d'exercice » (VD) et « - Remboursements obtenus en cours d'exercice » (VE).
+Le renvoi (2) du cadre A est appelé aux lignes « Prêts » et « Groupe et
+associés » : « Prêts et avances consentis aux associés (personnes physiques) »
+(VF). Le renvoi (1) du cadre B est appelé aux lignes des emprunts
+obligataires, des emprunts auprès des établissements de crédit et des
+emprunts et dettes financières divers : « Emprunts souscrits en cours
+d'exercice » (VJ) et « Emprunts remboursés en cours d'exercice » (VK). Le
+renvoi (2) du cadre B est appelé aux lignes « Emprunts et dettes financières
+divers » et « Groupe et associés » : « Montant des divers emprunts et dettes
+contractés auprès des associés, personnes physiques » (VL). Les comptes sont
+ceux des lignes visées (LignesDuTableau) : VD, VE, VJ et VK portent sur les
+mouvements de l'exercice, VF et VL sur le montant à la clôture, pour la part
+qui concerne des associés personnes physiques, fait que le compte ne dit
+pas. Le compte 169 n'est à aucune des lignes visées. Ni le formulaire ni la
+notice ne disent si les intérêts courus (1688, 27684) ou les découverts
+bancaires (51 créditeur) entrent dans les prêts accordés, les emprunts
+souscrits et leurs remboursements : l'appelant en décide.
+
 ```catala-metadata
 déclaration énumération CaseDuFormulaire:
   -- UL
@@ -425,9 +477,48 @@ déclaration structure Ligne:
   donnée solde contenu SoldeRetenu
   # Le classement dépend d'un fait que le numéro du compte ne dit pas.
   donnée sous_condition contenu booléen
+  # Les comptes que le tableau de passage cite à cette ligne et à une autre :
+  # chacune de leurs subdivisions va à la ligne du poste auquel elle se
+  # rapporte (PCG, art. 821-1, renvoi (c)).
+  donnée selon_ce_qu_ils_concernent contenu liste de entier
 
 déclaration champ d'application LignesDuTableau:
   résultat lignes contenu liste de Ligne
+
+# Les cases des renvois, au pied de chaque cadre.
+déclaration énumération CaseDeRenvoi:
+  # « Prêts accordés en cours d'exercice »
+  -- VD
+  # « Remboursements obtenus en cours d'exercice »
+  -- VE
+  # « Prêts et avances consentis aux associés (personnes physiques) »
+  -- VF
+  # « Emprunts souscrits en cours d'exercice »
+  -- VJ
+  # « Emprunts remboursés en cours d'exercice »
+  -- VK
+  # « Montant des divers emprunts et dettes contractés auprès des associés, personnes physiques »
+  -- VL
+
+déclaration énumération MontantDuRenvoi:
+  # Les prêts accordés, les emprunts souscrits, au cours de l'exercice.
+  -- AccordésOuSouscrits
+  # Les remboursements obtenus ou faits au cours de l'exercice.
+  -- Remboursés
+  # Le montant à la clôture.
+  -- MontantÀLaClôture
+
+déclaration structure Renvoi:
+  donnée case_du_renvoi contenu CaseDeRenvoi
+  # Les lignes où le formulaire appelle le renvoi.
+  donnée lignes contenu liste de LigneDuTableau
+  donnée montant contenu MontantDuRenvoi
+  # Le renvoi ne retient que la part qui concerne des associés personnes
+  # physiques.
+  donnée associés_personnes_physiques contenu booléen
+
+déclaration champ d'application RenvoisDuTableau:
+  résultat renvois contenu liste de Renvoi
 
 déclaration champ d'application LignesDuCompte:
   # Les nombres formés par les premiers chiffres du numéro (4456 : [4; 44; 445; 4456]).
@@ -442,72 +533,88 @@ déclaration champ d'application LignesDuCompte:
 champ d'application LignesDuTableau:
   définition lignes égal à [
     # poste du même nom, 267 et 268.
-    Ligne { -- ligne: CréancesRattachéesÀDesParticipations -- cadre: CadreA -- cases: [UL; UM; UN] -- rôle: Montant -- comptes: [267; 268] -- sauf: [] -- solde: SoldeDébiteur -- sous_condition: faux };
+    Ligne { -- ligne: CréancesRattachéesÀDesParticipations -- cadre: CadreA -- cases: [UL; UM; UN] -- rôle: Montant -- comptes: [267; 268] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # poste du même nom, 274 et 27684.
-    Ligne { -- ligne: Prêts -- cadre: CadreA -- cases: [UP; UR; US] -- rôle: Montant -- comptes: [274; 27684] -- sauf: [] -- solde: SoldeDébiteur -- sous_condition: faux };
+    Ligne { -- ligne: Prêts -- cadre: CadreA -- cases: [UP; UR; US] -- rôle: Montant -- comptes: [274; 27684] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # poste du même nom, 275, 2761, 27685 et 27688.
-    Ligne { -- ligne: AutresImmobilisationsFinancières -- cadre: CadreA -- cases: [UT; UV; UW] -- rôle: Montant -- comptes: [275; 2761; 27685; 27688] -- sauf: [] -- solde: SoldeDébiteur -- sous_condition: faux };
+    Ligne { -- ligne: AutresImmobilisationsFinancières -- cadre: CadreA -- cases: [UT; UV; UW] -- rôle: Montant -- comptes: [275; 2761; 27685; 27688] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # 416 « Clients douteux ou litigieux ».
-    Ligne { -- ligne: ClientsDouteux -- cadre: CadreA -- cases: [VA] -- rôle: Montant -- comptes: [416] -- sauf: [] -- solde: SoldeDébiteur -- sous_condition: faux };
+    Ligne { -- ligne: ClientsDouteux -- cadre: CadreA -- cases: [VA] -- rôle: Montant -- comptes: [416] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # les autres comptes du poste « Créances clients et comptes rattachés » : 411, 413, 418.
-    Ligne { -- ligne: AutresCréancesClients -- cadre: CadreA -- cases: [UX] -- rôle: Montant -- comptes: [411; 413; 418] -- sauf: [] -- solde: SoldeDébiteur -- sous_condition: faux };
+    Ligne { -- ligne: AutresCréancesClients -- cadre: CadreA -- cases: [UX] -- rôle: Montant -- comptes: [411; 413; 418] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # aucun compte de la liste.
-    Ligne { -- ligne: CréanceReprésentativeDeTitresPrêtés -- cadre: CadreA -- cases: [Z1] -- rôle: Montant -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
-    Ligne { -- ligne: ProvisionsSurTitresPrêtés -- cadre: CadreA -- cases: [UO] -- rôle: Dont contenu CréanceReprésentativeDeTitresPrêtés -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    Ligne { -- ligne: CréanceReprésentativeDeTitresPrêtés -- cadre: CadreA -- cases: [Z1] -- rôle: Montant -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
+    Ligne { -- ligne: ProvisionsSurTitresPrêtés -- cadre: CadreA -- cases: [UO] -- rôle: Dont contenu CréanceReprésentativeDeTitresPrêtés -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # 42 « Personnel et comptes rattachés ».
-    Ligne { -- ligne: Personnel -- cadre: CadreA -- cases: [UY] -- rôle: Montant -- comptes: [42] -- sauf: [] -- solde: SoldeDébiteur -- sous_condition: faux };
+    Ligne { -- ligne: Personnel -- cadre: CadreA -- cases: [UY] -- rôle: Montant -- comptes: [42] -- sauf: [] -- solde: SoldeDébiteur -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # 43 « Sécurité sociale et autres organismes sociaux ».
-    Ligne { -- ligne: SécuritéSociale -- cadre: CadreA -- cases: [UZ] -- rôle: Montant -- comptes: [43] -- sauf: [] -- solde: SoldeDébiteur -- sous_condition: faux };
+    Ligne { -- ligne: SécuritéSociale -- cadre: CadreA -- cases: [UZ] -- rôle: Montant -- comptes: [43] -- sauf: [] -- solde: SoldeDébiteur -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # 444 « État - Impôts sur les bénéfices ».
-    Ligne { -- ligne: ImpôtsSurLesBénéfices -- cadre: CadreA -- cases: [VM] -- rôle: Montant -- comptes: [444] -- sauf: [] -- solde: SoldeDébiteur -- sous_condition: faux };
+    Ligne { -- ligne: ImpôtsSurLesBénéfices -- cadre: CadreA -- cases: [VM] -- rôle: Montant -- comptes: [444] -- sauf: [] -- solde: SoldeDébiteur -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # 445 « État - Taxes sur le chiffre d'affaires ».
-    Ligne { -- ligne: TaxeSurLaValeurAjoutée -- cadre: CadreA -- cases: [VB] -- rôle: Montant -- comptes: [445] -- sauf: [] -- solde: SoldeDébiteur -- sous_condition: faux };
+    Ligne { -- ligne: TaxeSurLaValeurAjoutée -- cadre: CadreA -- cases: [VB] -- rôle: Montant -- comptes: [445] -- sauf: [] -- solde: SoldeDébiteur -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # 447 « Autres impôts, taxes et versements assimilés ».
-    Ligne { -- ligne: AutresImpôts -- cadre: CadreA -- cases: [VN] -- rôle: Montant -- comptes: [447] -- sauf: [] -- solde: SoldeDébiteur -- sous_condition: faux };
+    Ligne { -- ligne: AutresImpôts -- cadre: CadreA -- cases: [VN] -- rôle: Montant -- comptes: [447] -- sauf: [] -- solde: SoldeDébiteur -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # les autres comptes de 44.
-    Ligne { -- ligne: ÉtatDivers -- cadre: CadreA -- cases: [VP] -- rôle: Montant -- comptes: [44] -- sauf: [444; 445; 447] -- solde: SoldeDébiteur -- sous_condition: faux };
+    Ligne { -- ligne: ÉtatDivers -- cadre: CadreA -- cases: [VP] -- rôle: Montant -- comptes: [44] -- sauf: [444; 445; 447] -- solde: SoldeDébiteur -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # 45 « Groupe et associés », hors 4562 (capital appelé non versé, poste de l'actif).
-    Ligne { -- ligne: GroupeEtAssociés -- cadre: CadreA -- cases: [VC] -- rôle: Montant -- comptes: [45] -- sauf: [4562] -- solde: SoldeDébiteur -- sous_condition: faux };
+    Ligne { -- ligne: GroupeEtAssociés -- cadre: CadreA -- cases: [VC] -- rôle: Montant -- comptes: [45] -- sauf: [4562] -- solde: SoldeDébiteur -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # 46 « Débiteurs divers et créditeurs divers », et 4096 à 4098 (fournisseurs débiteurs).
-    Ligne { -- ligne: DébiteursDivers -- cadre: CadreA -- cases: [VR] -- rôle: Montant -- comptes: [46; 4096; 4097; 4098] -- sauf: [] -- solde: SoldeDébiteur -- sous_condition: faux };
+    Ligne { -- ligne: DébiteursDivers -- cadre: CadreA -- cases: [VR] -- rôle: Montant -- comptes: [46; 4096; 4097; 4098] -- sauf: [] -- solde: SoldeDébiteur -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # 486 « Charges constatées d'avance ».
-    Ligne { -- ligne: ChargesConstatéesDAvance -- cadre: CadreA -- cases: [VS] -- rôle: Montant -- comptes: [486] -- sauf: [] -- solde: SoldeDébiteur -- sous_condition: faux };
-    Ligne { -- ligne: TotalDesCréances -- cadre: CadreA -- cases: [VT; VU; VV] -- rôle: Total -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    Ligne { -- ligne: ChargesConstatéesDAvance -- cadre: CadreA -- cases: [VS] -- rôle: Montant -- comptes: [486] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
+    Ligne { -- ligne: TotalDesCréances -- cadre: CadreA -- cases: [VT; VU; VV] -- rôle: Total -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # 161.
-    Ligne { -- ligne: EmpruntsObligatairesConvertibles -- cadre: CadreB -- cases: [Case7Y] -- rôle: Montant -- comptes: [161] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: faux };
+    Ligne { -- ligne: EmpruntsObligatairesConvertibles -- cadre: CadreB -- cases: [Case7Y] -- rôle: Montant -- comptes: [161] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # 163.
-    Ligne { -- ligne: AutresEmpruntsObligataires -- cadre: CadreB -- cases: [Case7Z] -- rôle: Montant -- comptes: [163] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: faux };
+    Ligne { -- ligne: AutresEmpruntsObligataires -- cadre: CadreB -- cases: [Case7Z] -- rôle: Montant -- comptes: [163] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # 164 et 51 créditeur, selon la durée à l'origine.
-    Ligne { -- ligne: EmpruntsÀUnAnAuPlusÀLOrigine -- cadre: CadreB -- cases: [VG] -- rôle: Montant -- comptes: [164; 51] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: vrai };
+    Ligne { -- ligne: EmpruntsÀUnAnAuPlusÀLOrigine -- cadre: CadreB -- cases: [VG] -- rôle: Montant -- comptes: [164; 51] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: vrai -- selon_ce_qu_ils_concernent: [] };
     # 164 selon la durée à l'origine.
-    Ligne { -- ligne: EmpruntsÀPlusDUnAnÀLOrigine -- cadre: CadreB -- cases: [VH] -- rôle: Montant -- comptes: [164] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: vrai };
+    Ligne { -- ligne: EmpruntsÀPlusDUnAnÀLOrigine -- cadre: CadreB -- cases: [VH] -- rôle: Montant -- comptes: [164] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: vrai -- selon_ce_qu_ils_concernent: [] };
     # poste du même nom, 165, 166, 168 et 17.
-    Ligne { -- ligne: EmpruntsEtDettesFinancièresDivers -- cadre: CadreB -- cases: [Case8A] -- rôle: Montant -- comptes: [165; 166; 168; 17] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: faux };
+    Ligne { -- ligne: EmpruntsEtDettesFinancièresDivers -- cadre: CadreB -- cases: [Case8A] -- rôle: Montant -- comptes: [165; 166; 168; 17] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # poste « Dettes fournisseurs et comptes rattachés », 401, 403, 4081 et 4088.
-    Ligne { -- ligne: Fournisseurs -- cadre: CadreB -- cases: [Case8B] -- rôle: Montant -- comptes: [401; 403; 4081; 4088] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: faux };
+    Ligne { -- ligne: Fournisseurs -- cadre: CadreB -- cases: [Case8B] -- rôle: Montant -- comptes: [401; 403; 4081; 4088] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux -- selon_ce_qu_ils_concernent: [4088] };
     # 42.
-    Ligne { -- ligne: PersonnelDettes -- cadre: CadreB -- cases: [Case8C] -- rôle: Montant -- comptes: [42] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: faux };
+    Ligne { -- ligne: PersonnelDettes -- cadre: CadreB -- cases: [Case8C] -- rôle: Montant -- comptes: [42] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # 43.
-    Ligne { -- ligne: SécuritéSocialeDettes -- cadre: CadreB -- cases: [Case8D] -- rôle: Montant -- comptes: [43] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: faux };
+    Ligne { -- ligne: SécuritéSocialeDettes -- cadre: CadreB -- cases: [Case8D] -- rôle: Montant -- comptes: [43] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # 444.
-    Ligne { -- ligne: ImpôtsSurLesBénéficesDettes -- cadre: CadreB -- cases: [Case8E] -- rôle: Montant -- comptes: [444] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: faux };
+    Ligne { -- ligne: ImpôtsSurLesBénéficesDettes -- cadre: CadreB -- cases: [Case8E] -- rôle: Montant -- comptes: [444] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # 445.
-    Ligne { -- ligne: TaxeSurLaValeurAjoutéeDettes -- cadre: CadreB -- cases: [VW] -- rôle: Montant -- comptes: [445] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: faux };
+    Ligne { -- ligne: TaxeSurLaValeurAjoutéeDettes -- cadre: CadreB -- cases: [VW] -- rôle: Montant -- comptes: [445] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # 446 « Obligations cautionnées ».
-    Ligne { -- ligne: ObligationsCautionnées -- cadre: CadreB -- cases: [VX] -- rôle: Montant -- comptes: [446] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: faux };
+    Ligne { -- ligne: ObligationsCautionnées -- cadre: CadreB -- cases: [VX] -- rôle: Montant -- comptes: [446] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # 447 et les autres comptes de 44.
-    Ligne { -- ligne: AutresImpôtsDettes -- cadre: CadreB -- cases: [VQ] -- rôle: Montant -- comptes: [44] -- sauf: [444; 445; 446] -- solde: SoldeCréditeur -- sous_condition: faux };
+    Ligne { -- ligne: AutresImpôtsDettes -- cadre: CadreB -- cases: [VQ] -- rôle: Montant -- comptes: [44] -- sauf: [444; 445; 446] -- solde: SoldeCréditeur -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # poste du même nom, 269, 279, 404, 405, 4084 et 4088.
-    Ligne { -- ligne: DettesSurImmobilisations -- cadre: CadreB -- cases: [Case8J] -- rôle: Montant -- comptes: [269; 279; 404; 405; 4084; 4088] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: faux };
+    Ligne { -- ligne: DettesSurImmobilisations -- cadre: CadreB -- cases: [Case8J] -- rôle: Montant -- comptes: [269; 279; 404; 405; 4084; 4088] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux -- selon_ce_qu_ils_concernent: [4088] };
     # 45.
-    Ligne { -- ligne: GroupeEtAssociésDettes -- cadre: CadreB -- cases: [VI] -- rôle: Montant -- comptes: [45] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: faux };
+    Ligne { -- ligne: GroupeEtAssociésDettes -- cadre: CadreB -- cases: [VI] -- rôle: Montant -- comptes: [45] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # poste « Autres dettes » hors 45 : 4196, 4197, 4198, 46 et 509.
-    Ligne { -- ligne: AutresDettes -- cadre: CadreB -- cases: [Case8K] -- rôle: Montant -- comptes: [4196; 4197; 4198; 46; 509] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: faux };
+    Ligne { -- ligne: AutresDettes -- cadre: CadreB -- cases: [Case8K] -- rôle: Montant -- comptes: [4196; 4197; 4198; 46; 509] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # aucun compte de la liste.
-    Ligne { -- ligne: DetteReprésentativeDeTitresEmpruntés -- cadre: CadreB -- cases: [Z2] -- rôle: Montant -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    Ligne { -- ligne: DetteReprésentativeDeTitresEmpruntés -- cadre: CadreB -- cases: [Z2] -- rôle: Montant -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
     # 487 « Produits constatés d'avance ».
-    Ligne { -- ligne: ProduitsConstatésDAvance -- cadre: CadreB -- cases: [Case8L] -- rôle: Montant -- comptes: [487] -- sauf: [] -- solde: SoldeCréditeur -- sous_condition: faux };
-    Ligne { -- ligne: TotalDesDettes -- cadre: CadreB -- cases: [VY; VZ] -- rôle: Total -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux }
+    Ligne { -- ligne: ProduitsConstatésDAvance -- cadre: CadreB -- cases: [Case8L] -- rôle: Montant -- comptes: [487] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] };
+    Ligne { -- ligne: TotalDesDettes -- cadre: CadreB -- cases: [VY; VZ] -- rôle: Total -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux -- selon_ce_qu_ils_concernent: [] }
+  ]
+
+champ d'application RenvoisDuTableau:
+  définition renvois égal à [
+    # (1) appelé à « Prêts ».
+    Renvoi { -- case_du_renvoi: VD -- lignes: [Prêts] -- montant: AccordésOuSouscrits -- associés_personnes_physiques: faux };
+    Renvoi { -- case_du_renvoi: VE -- lignes: [Prêts] -- montant: Remboursés -- associés_personnes_physiques: faux };
+    # (2) appelé à « Prêts » et à « Groupe et associés » (cadre A).
+    Renvoi { -- case_du_renvoi: VF -- lignes: [Prêts; GroupeEtAssociés] -- montant: MontantÀLaClôture -- associés_personnes_physiques: vrai };
+    # (1) appelé aux emprunts obligataires, aux emprunts auprès des
+    # établissements de crédit et aux emprunts et dettes financières divers.
+    Renvoi { -- case_du_renvoi: VJ -- lignes: [EmpruntsObligatairesConvertibles; AutresEmpruntsObligataires; EmpruntsÀUnAnAuPlusÀLOrigine; EmpruntsÀPlusDUnAnÀLOrigine; EmpruntsEtDettesFinancièresDivers] -- montant: AccordésOuSouscrits -- associés_personnes_physiques: faux };
+    Renvoi { -- case_du_renvoi: VK -- lignes: [EmpruntsObligatairesConvertibles; AutresEmpruntsObligataires; EmpruntsÀUnAnAuPlusÀLOrigine; EmpruntsÀPlusDUnAnÀLOrigine; EmpruntsEtDettesFinancièresDivers] -- montant: Remboursés -- associés_personnes_physiques: faux };
+    # (2) appelé à « Emprunts et dettes financières divers » et à « Groupe et
+    # associés » (cadre B).
+    Renvoi { -- case_du_renvoi: VL -- lignes: [EmpruntsEtDettesFinancièresDivers; GroupeEtAssociésDettes] -- montant: MontantÀLaClôture -- associés_personnes_physiques: vrai }
   ]
 
 champ d'application LignesDuCompte:
@@ -605,4 +712,41 @@ champ d'application TestLignesDuTableau:
   assertion nombre de r.lignes = 35
   définition c égal à résultat de LignesDuCompte avec { -- débuts_du_numéro: [2; 26; 267] -- solde_débiteur: vrai }
   assertion existe l parmi c.lignes tel que l.ligne = CréancesRattachéesÀDesParticipations
+```
+
+```catala
+#[test]
+déclaration champ d'application TestComptesHorsLignes:
+  résultat fonds contenu LignesDuCompte
+  résultat avances_reçues contenu LignesDuCompte
+  résultat intérêts_courus contenu LignesDuCompte
+  résultat fournisseur_débiteur contenu LignesDuCompte
+  résultat client_créditeur contenu LignesDuCompte
+  résultat intérêts_fournisseurs contenu LignesDuCompte
+  résultat intérêts_des_prêts contenu LignesDuCompte
+  résultat renvois contenu RenvoisDuTableau
+
+champ d'application TestComptesHorsLignes:
+  définition fonds égal à résultat de LignesDuCompte avec { -- débuts_du_numéro: [1; 16; 167; 1673] -- solde_débiteur: faux }
+  assertion nombre de fonds.lignes = 0
+  définition avances_reçues égal à résultat de LignesDuCompte avec { -- débuts_du_numéro: [4; 41; 419; 4191] -- solde_débiteur: faux }
+  assertion nombre de avances_reçues.lignes = 0
+  définition intérêts_courus égal à résultat de LignesDuCompte avec { -- débuts_du_numéro: [2; 27; 276; 2768] -- solde_débiteur: vrai }
+  assertion nombre de intérêts_courus.lignes = 0
+  définition fournisseur_débiteur égal à résultat de LignesDuCompte avec { -- débuts_du_numéro: [4; 40; 401; 4011] -- solde_débiteur: vrai }
+  assertion (nombre de fournisseur_débiteur.lignes = 1)
+    et (existe l parmi fournisseur_débiteur.lignes tel que l.ligne = Fournisseurs)
+  définition client_créditeur égal à résultat de LignesDuCompte avec { -- débuts_du_numéro: [4; 41; 411] -- solde_débiteur: faux }
+  assertion (nombre de client_créditeur.lignes = 1)
+    et (existe l parmi client_créditeur.lignes tel que l.ligne = AutresCréancesClients)
+  définition intérêts_fournisseurs égal à résultat de LignesDuCompte avec { -- débuts_du_numéro: [4; 40; 408; 4088] -- solde_débiteur: faux }
+  assertion (nombre de intérêts_fournisseurs.lignes = 2)
+    et (pour tout l parmi intérêts_fournisseurs.lignes on a l.selon_ce_qu_ils_concernent contient 4088)
+  définition intérêts_des_prêts égal à résultat de LignesDuCompte avec { -- débuts_du_numéro: [2; 27; 276; 2768; 27684] -- solde_débiteur: vrai }
+  assertion existe l parmi intérêts_des_prêts.lignes tel que l.ligne = Prêts
+  définition renvois égal à résultat de RenvoisDuTableau
+  assertion nombre de renvois.renvois = 6
+  assertion existe r parmi renvois.renvois tel que
+    r.case_du_renvoi = VL et r.associés_personnes_physiques
+    et r.lignes contient GroupeEtAssociésDettes
 ```

@@ -128,7 +128,14 @@ export interface PayrollTaxEvent {
  * year, or the sixty days or six months when they end before; null when
  * `asOf` is before that publication.
  */
-export function payrollTaxAnnualReturnDueDate(input: { asOf: string; year: number; event?: PayrollTaxEvent }): Dated<{ dueDate: string; admittedDueDate: string | null }> {
+export function payrollTaxAnnualReturnDueDate(input: { asOf: string; year: number; event?: PayrollTaxEvent }): Dated<{
+  dueDate: string
+  admittedDueDate: string | null
+  /** The delays of 369, 3 and 4 as values: the day of January of the next year (15), days after a transfer or an end of business (60), months after a death (6). */
+  januaryDay: number
+  daysAfterTransfer: number
+  monthsAfterDeath: number
+}> {
   const version = payrollTaxVersion(input.asOf)
   if (!version) return { applicable: false, asOf: input.asOf }
   if (!Number.isInteger(input.year) || input.year < 1 || input.year > 9998) throw new RangeError(`year must be a calendar year, got ${input.year}`)
@@ -141,9 +148,10 @@ export function payrollTaxAnnualReturnDueDate(input: { asOf: string; year: numbe
   }
   const r = PayrollTax.declarationAnnuelle({ dateAppreciationIn: day(input.asOf), anneeTaxeIn: BigInt(input.year), evenementIn: event })
   const t = PayrollTax.toleranceDeclarationAnnuelle({ dateAppreciationIn: day(input.asOf), anneeTaxeIn: BigInt(input.year), evenementIn: event })
+  const p = PayrollTax.parametresDeclarationAnnuelle({ dateAppreciationIn: day(input.asOf) })
   const sources = [PAYROLL_TAX_SOURCE(input.event ? '3 et 4' : '3')]
   if (t.applicable) sources.push(PAYROLL_TAX_TOLERANCE_SOURCE)
-  return { applicable: true, asOf: input.asOf, version, sources, dueDate: iso(r.dateLimite), admittedDueDate: t.applicable ? iso(t.dateAdmise) : null }
+  return { applicable: true, asOf: input.asOf, version, sources, dueDate: iso(r.dateLimite), admittedDueDate: t.applicable ? iso(t.dateAdmise) : null, januaryDay: Number(p.jourJanvier), daysAfterTransfer: Number(p.joursCession), monthsAfterDeath: Number(p.moisDeces) }
 }
 
 /** Delays of the annual payroll-tax return, form 2502 (CGI ann. III art. 369, 3 and 4): by the 15th of January of the next year, within sixty days of a transfer or end of business, within six months of the employer's death (each by 15 January at the latest). */

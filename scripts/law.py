@@ -224,14 +224,14 @@ def load_codes(db):
         if alias in CODE_NAMES:
             continue
         folder = ascii_slug(title)
-        m = re.match(r"(LOI|LOI_ORGANIQUE|ORDONNANCE|DECRET|ARRETE)_", alias)
+        m = re.match(r"(LOI|LOI_ORGANIQUE|ORDONNANCE|DECRET|ARRETE|AVIS)_", alias)
         if m:
             # An uncodified text (scripts in ~/legal-data/legi/bin/textes.py):
             # codes/textes_non_codifies/<nature>/<alias>, titled without the
             # JORF footnote mark.
             title = re.sub(r"\s*\(\d+\)\s*$", "", title).strip()
             nature = {"LOI": "lois", "LOI_ORGANIQUE": "lois", "ORDONNANCE": "ordonnances",
-                      "DECRET": "decrets", "ARRETE": "arretes"}[m.group(1)]
+                      "DECRET": "decrets", "ARRETE": "arretes", "AVIS": "avis"}[m.group(1)]
             folder = f"textes_non_codifies/{nature}/{alias.lower()}"
         if folder in folders:
             sys.exit(f"code {alias}: folder {folder} already used; name it in CODE_NAMES")

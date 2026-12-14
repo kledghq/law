@@ -32,7 +32,11 @@ describe('corporate tax figures', () => {
     for (const asOf of ['2020-01-01', TODAY]) expect(on(corporateTaxInstalmentThresholds({ asOf }))).toMatchObject({ lastInstalmentFromTurnoverCents: 250_000_000 * E, lastInstalmentSharePercent: 95, lastInstalmentHigherShareAboveTurnoverCents: 1_000_000_000 * E, lastInstalmentHigherSharePercent: 98, nonProfitExemptBelowTurnoverCents: 84_000 * E })
   })
 
-  it('deficitCarryForwardLimits: the waivers of art. 39, 1, 9° raise the limit up to 2023-12-30', () => {
+  it('deficitCarryForwardLimits: the waivers of art. 39, 1, 9° raise the limit from 2020-04-26 to 2023-12-30', () => {
+    expect(deficitCarryForwardLimits({ asOf: '2012-12-31' }).applicable).toBe(false)
+    expect(on(deficitCarryForwardLimits({ asOf: '2013-01-01' }))).toMatchObject({ procedureWaiversCount: true, article39WaiversCount: false })
+    expect(on(deficitCarryForwardLimits({ asOf: '2020-04-25' }))).toMatchObject({ procedureWaiversCount: true, article39WaiversCount: false })
+    expect(on(deficitCarryForwardLimits({ asOf: '2020-04-26' }))).toMatchObject({ procedureWaiversCount: true, article39WaiversCount: true })
     expect(on(deficitCarryForwardLimits({ asOf: '2020-12-31' }))).toMatchObject({ procedureWaiversCount: true, article39WaiversCount: true })
     expect(on(deficitCarryForwardLimits({ asOf: '2023-12-30' }))).toMatchObject({ procedureWaiversCount: true, article39WaiversCount: true })
     expect(on(deficitCarryForwardLimits({ asOf: '2023-12-31' }))).toMatchObject({ procedureWaiversCount: true, article39WaiversCount: false })

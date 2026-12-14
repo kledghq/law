@@ -245,7 +245,12 @@ describe('taxe sur les salaires', () => {
     expect(applied(payrollTaxVatGroupExemption({ asOf: '2026-06-30', liableOnItsOwn: false, deductibleTurnoverCents: eur(90), taxableTurnoverCents: eur(100) })).exempt).toBe(true)
     expect(applied(payrollTaxVatGroupExemption({ asOf: '2026-06-30', liableOnItsOwn: false, deductibleTurnoverCents: eur(89.99), taxableTurnoverCents: eur(100) })).exempt).toBe(false)
     expect(applied(payrollTaxVatGroupExemption({ asOf: '2026-06-30', liableOnItsOwn: true, deductibleTurnoverCents: eur(95), taxableTurnoverCents: eur(100) })).exempt).toBe(false)
-    expect(payrollTaxVatGroupExemption({ asOf: '2025-02-15', liableOnItsOwn: false, deductibleTurnoverCents: eur(95), taxableTurnoverCents: eur(100) }).applicable).toBe(false)
+    expect(payrollTaxVatGroupExemption({ asOf: '2025-02-15', liableOnItsOwn: false, deductibleTurnoverCents: eur(95), taxableTurnoverCents: eur(100) }).applicable).toBe(false)  })
+
+  it('gives the first day of art. 231 A', () => {
+    const on = (asOf: string) => applied(payrollTaxVatGroupExemption({ asOf, liableOnItsOwn: false, deductibleTurnoverCents: 3_000_000_000, taxableTurnoverCents: 3_000_000_000 }))
+    expect(on('2025-02-16')).toMatchObject({ inForceFrom: '2025-02-16', exempt: true })
+    expect(on('2026-12-13')).toMatchObject({ inForceFrom: '2025-02-16' })
   })
 })
 

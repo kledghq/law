@@ -50,6 +50,8 @@ import * as Pcg122169 from '../generated/Pcg_1221_69.js'
 import * as Pcg122275 from '../generated/Pcg_1222_75.js'
 import * as Pcg122278 from '../generated/Pcg_1222_78.js'
 import * as Pcg4208 from '../generated/Pcg_420_8.js'
+import * as Pcg2019_94440 from '../generated/Pcg2019_944_40.js'
+import * as Pcg2019_94441 from '../generated/Pcg2019_944_41.js'
 
 const PCG_PDF = 'https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/recueil/2026/PCG--1er-janvier-2026.pdf'
 
@@ -100,6 +102,29 @@ export interface PcgAccount {
   optional: boolean
   /** In the list and printed in normal type: an account of the minimal plan. */
   minimalPlan: boolean
+  /**
+   * For an account of 70 (or a subdivision), what its label says it sells:
+   * goods (701 to 703, 707), services (704 to 706), or nothing that tells
+   * (70, 708 and its subdivisions: by operation); 709 follows its subdivision
+   * (7091, 7092, 7097 goods; 7094 to 7096 services; 7098 by operation).
+   * null outside 70.
+   */
+  salesNature: SalesNature | null
+  /** A rebate granted (709), deducted from the sales. */
+  salesRebate: boolean
+}
+
+/** What an account of 70 sells, read in the labels of the list. */
+export type SalesNature = 'goods' | 'services' | 'byOperation'
+
+const SALES_NATURE: Record<string, SalesNature | null> = { VenteDeBiens: 'goods', PrestationDeServices: 'services', SelonLOperation: 'byOperation', HorsDuCompte70: null }
+
+/** The root (three digits) and subdivision (four digits, 0 when none) of a number, as NatureDesVentes takes them. */
+function salesDigits(number: string): { racineIn: bigint; subdivisionIn: bigint } {
+  const digits = /^\d*/.exec(number)?.[0] ?? ''
+  // 70 alone, the heading, is read as 700: of 70, by operation.
+  const racineIn = digits === '70' ? 700n : digits.length >= 3 ? BigInt(digits.slice(0, 3)) : -1n
+  return { racineIn, subdivisionIn: digits.length >= 4 ? BigInt(digits.slice(0, 4)) : 0n }
 }
 
 /**
@@ -125,6 +150,7 @@ export function pcgAccount(number: string, asOf: string): Dated<PcgAccount> {
   const r = Pcg11311.compteDivisionnaire({ dateAppreciationIn: date, numeroIn: numeric ? BigInt(number) : -1n, debutsDuNumeroIn: starts })
   if (!r.applicable) return { applicable: false, asOf }
   const plan = Pcg11211.compteDuPlan({ dateAppreciationIn: date, numeroIn: numeric ? BigInt(number) : -1n })
+  const sales = Pcg11211.natureDesVentes({ dateAppreciationIn: date, ...salesDigits(number) })
   const first = Number(number[0])
   const classLabel = PCG_CLASSES.get(first) ?? null
   return {
@@ -141,6 +167,8 @@ export function pcgAccount(number: string, asOf: string): Dated<PcgAccount> {
     subdivisionAllowed: r.subdivisionAdmise,
     optional: plan.facultatif,
     minimalPlan: plan.duPlanMinimal,
+    salesNature: SALES_NATURE[sales.nature.tag],
+    salesRebate: sales.rabaisRemisesRistournes,
   }
 }
 
@@ -201,11 +229,12 @@ export function pcgAccountListBefore2025(input: { asOf: string; system: PcgSyste
 }
 
 /** An account number under the list of art. 932-1 (fiscal years opened from 2019 to 2024): whether it is in the list and in which systems. */
-export function pcgAccountBefore2025(number: string, asOf: string): Dated<{ number: string; inList: boolean; label: string | null; abridged: boolean; base: boolean; developed: boolean }> {
+export function pcgAccountBefore2025(number: string, asOf: string): Dated<{ number: string; inList: boolean; label: string | null; abridged: boolean; base: boolean; developed: boolean; salesNature: SalesNature | null; salesRebate: boolean }> {
   const date = day(asOf)
   const numeric = /^[1-9]\d*$/.test(number)
   const r = Pcg2019_9321.compteDuPlan({ dateAppreciationIn: date, numeroIn: numeric ? BigInt(number) : -1n })
   if (!r.applicable) return { applicable: false, asOf }
+  const sales = Pcg2019_9321.natureDesVentes({ dateAppreciationIn: date, ...salesDigits(number) })
   const t = Pcg2019_9321.texteApplicable({ dateAppreciationIn: date }).texte
   return {
     applicable: true,
@@ -218,6 +247,8 @@ export function pcgAccountBefore2025(number: string, asOf: string): Dated<{ numb
     abridged: r.dansLeSystemeAbrege,
     base: r.dansLeSystemeDeBase,
     developed: r.dansLeSystemeDeveloppe,
+    salesNature: SALES_NATURE[sales.nature.tag],
+    salesRebate: sales.rabaisRemisesRistournes,
   }
 }
 
@@ -513,6 +544,8 @@ export type VatAccountKind =
   | 'reverseChargePayable'
   /** Self-assessed VAT to recover: a sub-account of 4456 to open. */
   | 'reverseChargeDeductible'
+  /** TVA transférée par d'autres entités: 4456, subdivision 44563 of the list (debit, as the VAT to deduct). */
+  | 'transferredByOtherEntities'
   /** VAT to pay for the month or quarter: 4455, subdivision 44551 of the list. */
   | 'toPay'
   /** Crédit de TVA à reporter: 44567 (list only). */
@@ -537,6 +570,7 @@ const VAT_KINDS: Record<VatAccountKind, Pcg121444.Taxe> = {
   intraCommunityDue: Pcg121444.Taxe.DueIntracommunautaire(null),
   reverseChargePayable: Pcg121444.Taxe.AutoliquideeAPayer(null),
   reverseChargeDeductible: Pcg121444.Taxe.AutoliquideeARecuperer(null),
+  transferredByOtherEntities: Pcg121444.Taxe.TransfereeParDAutresEntites(null),
   toPay: Pcg121444.Taxe.ADecaisser(null),
   creditCarriedForward: Pcg121444.Taxe.CreditAReporter(null),
   pending: Pcg121444.Taxe.ARegulariserOuEnAttente(null),
@@ -589,6 +623,18 @@ const PURCHASE_NATURES: Record<PurchaseNature, Pcg121440.NatureDeLAchat> = {
   tangibleAsset: Pcg121440.NatureDeLAchat.ImmobilisationCorporelle(null),
 }
 
+/** Debit or credit. */
+export type Side = 'debit' | 'credit'
+
+export interface PurchaseSides {
+  /** 401 or 404: credited by an invoice; 401 debited by a credit note received on goods or services; null for a credit note on a fixed asset, which the text does not cover. */
+  supplier: Side | null
+  /** The class 6 or fixed asset accounts, excluding recoverable taxes; null as for `supplier`. */
+  counterpart: Side | null
+  /** 4456, the recoverable taxes: debited by an invoice; null for a credit note (the text gives no side). */
+  recoverableTaxes: Side | null
+}
+
 export interface PurchaseInvoiceAccounts {
   /** Credited with the amount including tax: 401, or 404 for a fixed asset. */
   supplier: AccountRef
@@ -608,12 +654,52 @@ export interface PurchaseInvoiceAccounts {
   rebatesOutsideInvoices: AccountRef
   /** Debit balances of supplier accounts: 4097. */
   otherCredits: AccountRef
+  /**
+   * The side of each account on an invoice and on a credit note received
+   * (art. 1214-40; art. 944-40 of the 2019 consolidation for fiscal years
+   * opened from 2019 to 2024); null for a fiscal year opened before 2019,
+   * for which no text is held.
+   */
+  sides: { invoice: PurchaseSides; creditNote: PurchaseSides } | null
+  /** The text that gave the sides: the consolidation of 2026 (art. 1214-40) or of 2019 (art. 944-40); null when none applies. */
+  version: 'Consolidation2026' | 'Consolidation2019' | null
   sources: LawSource[]
 }
 
-/** Accounts of a purchase invoice (PCG art. 1214-40). */
-export function purchaseInvoiceAccounts(nature: PurchaseNature): PurchaseInvoiceAccounts {
+const PCG_2019_PAGE = (num: string, page: number): LawSource => ({ label: `PCG, art. ${num} (consolidation of 1 January 2019)`, url: `${PCG_2019_PDF}#page=${page}` })
+
+const SIDE = (s: { tag: 'Debit' | 'Credit' }): Side => (s.tag === 'Debit' ? 'debit' : 'credit')
+
+/** Which text gives the posting schemes of a fiscal year: 2026 from 2025 (or no date), 2019 from 2019 to 2024, none before. */
+function schemeText(fiscalYearStart: string | undefined): 'Consolidation2026' | 'Consolidation2019' | null {
+  if (fiscalYearStart === undefined) return 'Consolidation2026'
+  const d = day(fiscalYearStart)
+  if (Pcg2019_94440.texteApplicable({ dateAppreciationIn: d }).texte.tag === 'Consolidation2019') return 'Consolidation2019'
+  return fiscalYearStart >= '2025-01-01' ? 'Consolidation2026' : null
+}
+
+function purchaseSides(text: 'Consolidation2026' | 'Consolidation2019', fiscalYearStart: string | undefined, nature: PurchaseNature, creditNote: boolean): PurchaseSides {
+  if (text === 'Consolidation2019') {
+    const natures = { goodsOrServices: Pcg2019_94440.NatureDeLAchat.BiensOuServices, intangibleAsset: Pcg2019_94440.NatureDeLAchat.ImmobilisationIncorporelle, tangibleAsset: Pcg2019_94440.NatureDeLAchat.ImmobilisationCorporelle }
+    const r = Pcg2019_94440.sensDesEcritures({ dateAppreciationIn: day(fiscalYearStart as string), natureIn: natures[nature](null), pieceIn: creditNote ? Pcg2019_94440.Piece.Avoir(null) : Pcg2019_94440.Piece.Facture(null) })
+    return { supplier: optionalSide(r.sensDuCompteFournisseur), counterpart: optionalSide(r.sensDeLaContrepartie), recoverableTaxes: optionalSide(r.sensDesTaxesRecuperables) }
+  }
+  const { supplier, counterpart, recoverableTaxes } = purchaseInvoiceSides({ nature, creditNote })
+  return { supplier, counterpart, recoverableTaxes }
+}
+
+/**
+ * Accounts of a purchase invoice (PCG art. 1214-40), with the side of each
+ * on an invoice and on a credit note received. `fiscalYearStart`, the
+ * first day of the fiscal year, picks the text of the sides: art. 944-40 of
+ * the 2019 consolidation for fiscal years opened from 2019 to 2024, art.
+ * 1214-40 from 2025 (and when omitted); before 2019 `sides` is null. The
+ * accounts are those of art. 1214-40, the same numbers as art. 944-40.
+ */
+export function purchaseInvoiceAccounts(nature: PurchaseNature, options: { fiscalYearStart?: string } = {}): PurchaseInvoiceAccounts {
   const r = Pcg121440.factureDAchat({ natureIn: PURCHASE_NATURES[nature] })
+  const text = schemeText(options.fiscalYearStart)
+  const sides = text === null ? null : { invoice: purchaseSides(text, options.fiscalYearStart, nature, false), creditNote: purchaseSides(text, options.fiscalYearStart, nature, true) }
   return {
     supplier: ref(r.compteFournisseur),
     counterpart: r.contrepartieHorsTaxes.tag === 'ComptesDeLaClasse6' ? 'class6' : 'fixedAssets',
@@ -624,8 +710,19 @@ export function purchaseInvoiceAccounts(nature: PurchaseNature): PurchaseInvoice
     invoicesNotReceived: ref(r.compteDesFacturesNonParvenues),
     rebatesOutsideInvoices: ref(r.compteDesRabaisHorsFactures),
     otherCredits: ref(r.compteDesAutresAvoirs),
-    sources: [pcg('1214-40', 163), LIST],
+    sides,
+    version: text,
+    sources: text === 'Consolidation2019' ? [pcg('1214-40', 163), PCG_2019_PAGE('944-40', 207), LIST] : [pcg('1214-40', 163), LIST],
   }
+}
+
+export interface SalesSides {
+  /** 411: debited by an invoice, credited by a credit note issued. */
+  customer: Side
+  /** The subdivision of 70, excluding collected taxes. */
+  sales: Side
+  /** 4457, the collected taxes: credited by an invoice; null for a credit note (the text gives no side). */
+  collectedTaxes: Side | null
 }
 
 export interface SalesInvoiceAccounts {
@@ -643,12 +740,35 @@ export interface SalesInvoiceAccounts {
   /** Advances and deposits received on orders: 4191, cleared by 411 once invoiced. */
   advancesReceived: AccountRef
   rebatesOutsideInvoices: AccountRef
+  /**
+   * The side of each account on an invoice and on a credit note issued
+   * (art. 1214-41; art. 944-41 of the 2019 consolidation for fiscal years
+   * opened from 2019 to 2024); null for a fiscal year opened before 2019.
+   */
+  sides: { invoice: SalesSides; creditNote: SalesSides } | null
+  version: 'Consolidation2026' | 'Consolidation2019' | null
   sources: LawSource[]
 }
 
-/** Accounts of a sales invoice (PCG art. 1214-41). */
-export function salesInvoiceAccounts(): SalesInvoiceAccounts {
+function salesSides(text: 'Consolidation2026' | 'Consolidation2019', fiscalYearStart: string | undefined, creditNote: boolean): SalesSides {
+  if (text === 'Consolidation2019') {
+    const r = Pcg2019_94441.sensDesEcritures({ dateAppreciationIn: day(fiscalYearStart as string), pieceIn: creditNote ? Pcg2019_94441.Piece.Avoir(null) : Pcg2019_94441.Piece.Facture(null) })
+    return { customer: SIDE(r.sensDuCompteClient), sales: SIDE(r.sensDesVentes), collectedTaxes: optionalSide(r.sensDesTaxesCollectees) }
+  }
+  const { customer, sales, collectedTaxes } = salesInvoiceSides({ creditNote })
+  return { customer, sales, collectedTaxes }
+}
+
+/**
+ * Accounts of a sales invoice (PCG art. 1214-41), with the side of each on
+ * an invoice and on a credit note issued; `fiscalYearStart` picks the text
+ * of the sides as for `purchaseInvoiceAccounts` (art. 944-41 for fiscal
+ * years opened from 2019 to 2024).
+ */
+export function salesInvoiceAccounts(options: { fiscalYearStart?: string } = {}): SalesInvoiceAccounts {
   const r = Pcg121441.factureDeVente({})
+  const text = schemeText(options.fiscalYearStart)
+  const sides = text === null ? null : { invoice: salesSides(text, options.fiscalYearStart, false), creditNote: salesSides(text, options.fiscalYearStart, true) }
   return {
     customer: ref(r.compteClient),
     sales: ref(r.compteDesVentes),
@@ -659,11 +779,11 @@ export function salesInvoiceAccounts(): SalesInvoiceAccounts {
     notYetInvoiced: ref(r.compteDesProduitsNonFactures),
     advancesReceived: ref(r.compteDesAvancesRecues),
     rebatesOutsideInvoices: ref(r.compteDesRabaisHorsFactures),
-    sources: [pcg('1214-41', 164)],
+    sides,
+    version: text,
+    sources: text === 'Consolidation2019' ? [pcg('1214-41', 164), PCG_2019_PAGE('944-41', 208)] : [pcg('1214-41', 164)],
   }
 }
-
-export type Side = 'debit' | 'credit'
 
 const side = (o: { tag: string }): Side => (o.tag === 'Debit' ? 'debit' : 'credit')
 const optionalSide = (o: { tag: 'Present'; value: { tag: string } } | { tag: 'Absent'; value?: unknown }): Side | null => (o.tag === 'Present' ? side(o.value) : null)

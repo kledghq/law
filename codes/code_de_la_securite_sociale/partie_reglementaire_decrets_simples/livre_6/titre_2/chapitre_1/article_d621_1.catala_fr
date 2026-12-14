@@ -53,13 +53,12 @@ déclaration champ d'application CotisationMaladie:
   interne réforme_applicable contenu booléen
   résultat taux_base contenu décimal
   résultat taux_au_delà contenu décimal
-  # Nombre de plafonds au-delà duquel le taux de 6,5 % s'applique (II :
-  # cinq ; rédaction de 2024 : trois) et part du plafond de l'assiette
-  # minimale (40 %, 0 dans la rédaction de 2024), donnés en résultat pour
-  # que l'API les expose.
-  résultat nombre_de_plafonds contenu décimal
+  # Part du plafond de l'assiette minimale (40 %, 0 dans la rédaction de
+  # 2024), donnée en résultat pour que l'API l'expose.
   résultat fraction_assiette_minimale contenu décimal
   résultat seuil contenu argent
+  # Le seuil en nombre de plafonds (5, puis 3 dans la rédaction de 2024).
+  résultat nombre_de_plafonds contenu décimal
   résultat assiette_minimale contenu argent
   résultat assiette_retenue contenu argent
   résultat cotisation contenu argent
@@ -232,6 +231,7 @@ champ d'application Test2026:
   }
   assertion r.taux_base = 0,085
   assertion r.seuil = 144 180 €
+  assertion r.nombre_de_plafonds = 3,0
   assertion r.assiette_minimale = 0 €
   assertion r.cotisation = 15 883,60 €
 
@@ -249,6 +249,7 @@ champ d'application Test2024:
   }
   assertion r.taux_base = 0,072
   assertion r.seuil = 231 840 €
+  assertion r.nombre_de_plafonds = 5,0
   assertion r.cotisation = 4 320 €
 
 #[test]
@@ -292,6 +293,30 @@ champ d'application TestAuDelàDe2Puissance31:
     -- taux_sous_le_seuil: 0,085
   }
   assertion r.cotisation = 1 952 883,60 €
+
+#[test]
+déclaration champ d'application TestPremierJourDeLaRéforme:
+  résultat veille contenu CotisationMaladie
+  résultat premier contenu CotisationMaladie
+
+champ d'application TestPremierJourDeLaRéforme:
+  définition veille égal à résultat de CotisationMaladie avec {
+    -- date_appréciation: |2024-12-31|
+    -- assiette: 30 000 000 €
+    -- plafond: 46 368 €
+    -- taux_sous_le_seuil: 0,072
+  }
+  définition premier égal à résultat de CotisationMaladie avec {
+    -- date_appréciation: |2025-01-01|
+    -- assiette: 30 000 000 €
+    -- plafond: 47 100 €
+    -- taux_sous_le_seuil: 0,085
+  }
+  assertion veille.nombre_de_plafonds = 5,0
+  assertion veille.taux_base = 0,072
+  assertion premier.nombre_de_plafonds = 3,0
+  assertion premier.taux_base = 0,085
+  assertion premier.seuil = 141 300 €
 ```
 
 ```catala

@@ -13,6 +13,12 @@ pour le remboursement de la taxe sur immobilisations des assujettis placés
 sous le régime d'acomptes (III) ; aucun plancher (II bis) pour les membres
 d'un groupe de l'article 1693 ter, s'agissant des demandes du premier alinéa
 de l'article 1693 ter A. `recevable` dit si le crédit atteint le plancher.
+Le champ DemandeDeLaDéclaration dit quelle demande fait une déclaration : la
+déclaration annuelle du régime simplifié, celle du I, 2 ; une déclaration
+mensuelle ou trimestrielle du régime normal, celle du II, sauf celle dont la
+période finit en décembre, qui porte sur le crédit constaté au terme de
+l'année civile (article 242-0 A) et se dépose en janvier : la demande
+annuelle du I, 1.
 Les montants sont les mêmes dans les deux rédactions tenues (7 juin 2013 et
 1er janvier 2015).
 
@@ -20,7 +26,14 @@ Lectures retenues. Le I, 2 ne répète pas de montant : la demande du régime
 simplifié suit le plancher de 150 € du I, 1, dont elle n'aménage que le dépôt.
 Le II bis ne vise que les planchers du 1 du I et du II : celui du III reste
 dû. Un crédit nul ou négatif n'est jamais recevable. Les délais de dépôt
-(janvier, avec la déclaration) ne sont pas écrits ici.
+(janvier, avec la déclaration) ne sont pas écrits ici. Une déclaration du
+régime normal dont la période finit en décembre (mois de décembre, quatrième
+trimestre) est lue comme la demande annuelle du I, 1 : elle porte sur le
+crédit au 31 décembre et se dépose en janvier ; la notice de la déclaration
+n° 3310-CA3-SD le dit aussi (ligne 26 : « 150 euros : remboursement annuel
+formulé au titre de décembre ou du 4ème trimestre »). Le remboursement
+trimestriel du III ne se fait pas sur une déclaration de TVA mais sur un
+relevé d'acompte : l'appelant le demande à MontantMinimal directement.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -52,6 +65,21 @@ déclaration champ d'application MontantMinimal:
   interne texte contenu Texte
   résultat montant_minimal contenu argent
   résultat recevable contenu booléen
+
+déclaration énumération Déclaration:
+  # Déclaration mensuelle ou trimestrielle du régime normal (article 287, 2
+  # du CGI).
+  -- DéclarationDuRégimeNormal
+  # Déclaration annuelle du régime simplifié.
+  -- DéclarationAnnuelleDuRégimeSimplifié
+
+déclaration champ d'application DemandeDeLaDéclaration:
+  entrée date_appréciation contenu date
+  entrée déclaration_déposée contenu Déclaration
+  # Dernier jour de la période que la déclaration couvre.
+  entrée fin_de_période contenu date
+  interne texte contenu Texte
+  résultat demande contenu Demande
 ```
 
 ### Texte applicable
@@ -180,6 +208,31 @@ champ d'application MontantMinimal:
   définition recevable
   sous condition non (texte sous forme AucunTexte)
   conséquence égal à crédit > 0 € et crédit >= montant_minimal
+
+champ d'application DemandeDeLaDéclaration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I, 2 : « Pour les assujettis placés sous le régime simplifié
+  # d'imposition, le crédit de taxe déductible résulte des énonciations de
+  # leur déclaration annuelle. La demande de remboursement est déposée avec
+  # cette déclaration. »
+  # II : « les assujettis soumis de plein droit ou sur option au régime
+  # normal d'imposition peuvent demander un remboursement lorsque la
+  # déclaration mentionnée au 2 de l'article 287 du code général des impôts
+  # fait apparaître un crédit de taxe déductible ».
+  # I, 1 : « Les demandes de remboursement doivent être déposées au cours du
+  # mois de janvier » ; le crédit est celui « constaté au terme de chaque
+  # année civile » (article 242-0 A) : la déclaration de décembre ou du
+  # quatrième trimestre.
+  définition demande
+  sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    selon déclaration_déposée sous forme
+    -- DéclarationAnnuelleDuRégimeSimplifié: RégimeSimplifié
+    -- DéclarationDuRégimeNormal:
+      si Date.accès_mois de fin_de_période = 12 alors Annuelle sinon RégimeNormal
 ```
 
 ### Tests
@@ -275,4 +328,41 @@ champ d'application TestAuDelàDe2Puissance31:
     -- crédit: 85 899 345,92 €
   }
   assertion r.recevable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDemandeDeLaDéclaration:
+  résultat décembre contenu DemandeDeLaDéclaration
+  résultat quatrième_trimestre contenu DemandeDeLaDéclaration
+  résultat novembre contenu DemandeDeLaDéclaration
+  résultat simplifié contenu DemandeDeLaDéclaration
+  résultat première_version contenu DemandeDeLaDéclaration
+
+champ d'application TestDemandeDeLaDéclaration:
+  définition décembre égal à résultat de DemandeDeLaDéclaration avec {
+    -- date_appréciation: |2026-12-31|
+    -- déclaration_déposée: DéclarationDuRégimeNormal
+    -- fin_de_période: |2026-12-31| }
+  définition quatrième_trimestre égal à résultat de DemandeDeLaDéclaration avec {
+    -- date_appréciation: |2025-12-31|
+    -- déclaration_déposée: DéclarationDuRégimeNormal
+    -- fin_de_période: |2025-12-31| }
+  définition novembre égal à résultat de DemandeDeLaDéclaration avec {
+    -- date_appréciation: |2026-11-30|
+    -- déclaration_déposée: DéclarationDuRégimeNormal
+    -- fin_de_période: |2026-11-30| }
+  définition simplifié égal à résultat de DemandeDeLaDéclaration avec {
+    -- date_appréciation: |2026-06-30|
+    -- déclaration_déposée: DéclarationAnnuelleDuRégimeSimplifié
+    -- fin_de_période: |2026-06-30| }
+  définition première_version égal à résultat de DemandeDeLaDéclaration avec {
+    -- date_appréciation: |2013-06-07|
+    -- déclaration_déposée: DéclarationDuRégimeNormal
+    -- fin_de_période: |2013-06-30| }
+  assertion décembre.demande sous forme Annuelle
+  assertion quatrième_trimestre.demande sous forme Annuelle
+  assertion novembre.demande sous forme RégimeNormal
+  assertion simplifié.demande sous forme RégimeSimplifié
+  assertion première_version.demande sous forme RégimeNormal
 ```

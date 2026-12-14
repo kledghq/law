@@ -19,6 +19,11 @@ describe('corporateTaxReturnDue before 2009 (CGI art. 223, 1)', () => {
   it('switches to the second working day of May from closings of 2009', () => {
     expect(applied(corporateTaxReturnDue('2009-12-31')).version).toBe('Cgi223_2009_01_01')
   })
+  it('gives the delays as values: three months, second working day after 1 May from 2009', () => {
+    expect(applied(corporateTaxReturnDue('2008-12-31'))).toMatchObject({ monthsAfterClosing: 3, workingDayAfterMay1: 0 })
+    expect(applied(corporateTaxReturnDue('2009-01-01'))).toMatchObject({ monthsAfterClosing: 3, workingDayAfterMay1: 2 })
+    expect(applied(corporateTaxReturnDue('2026-12-13'))).toMatchObject({ monthsAfterClosing: 3, workingDayAfterMay1: 2, dueDate: '2027-03-13' })
+  })
   it('has no rule before 30 December 1983', () => {
     expect(corporateTaxReturnDue('1983-12-29')).toEqual({ applicable: false, asOf: '1983-12-29' })
     expect(applied(corporateTaxReturnDue('1983-12-30')).dueDate).toBe('1984-03-30')
