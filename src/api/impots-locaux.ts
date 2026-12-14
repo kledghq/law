@@ -25,6 +25,7 @@ import * as ChamberTax from '../generated/Cgi_1600.js'
 import * as Cap from '../generated/Cgi_1647_b_sexies.js'
 import * as Minimum from '../generated/Cgi_1647_d.js'
 import * as CfeInst from '../generated/Cgi_1679_quinquies.js'
+import * as CfeSurcharge from '../generated/Cgi_1731_b.js'
 import * as CvaeInst from '../generated/Cgi_1679_septies.js'
 import * as VehAmount from '../generated/Cibs_l421_107.js'
 import * as Cvae2025 from '../generated/Loi_2025_127_62.js'
@@ -57,6 +58,7 @@ import * as Ex143 from '../generated/Cibs_l421_143.js'
 import * as Ex144 from '../generated/Cibs_l421_144.js'
 import * as Mileage from '../generated/Cibs_l421_110.js'
 import * as Minoration from '../generated/Cibs_l421_111.js'
+import * as Fleet from '../generated/Cibs_l421_94.js'
 
 const firstOfYear = (year: number): string => {
   if (!Number.isSafeInteger(year) || year < 1 || year > 9999) throw new RangeError(`year must be a calendar year, got ${year}`)
@@ -348,13 +350,13 @@ const IDS_1586_OCTIES = {
   Cgi1586octies2021_01_01: 'LEGIARTI000042909509',
 }
 
-/** Day the declaration of value added and of employees (1330-CVAE) of a year is due: the second working day after 1 May of the next year. */
-export function cvaeDeclarationDue(input: { year: number }): Dated<{ dueOn: string }> {
+/** Day the declaration of value added and of employees (1330-CVAE) of a year is due: the second working day after 1 May of the next year. `workingDayRank`: the rank of that working day in May (2). */
+export function cvaeDeclarationDue(input: { year: number }): Dated<{ dueOn: string; workingDayRank: number }> {
   const asOf = firstOfYear(input.year)
   const { texte } = VaDecl.texteApplicable({ dateAppreciationIn: day(asOf) })
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
   const r = VaDecl.declarationValeurAjoutee({ dateAppreciationIn: day(asOf) })
-  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1586 octies, II, 1', idOf(IDS_1586_OCTIES, texte.tag))], dueOn: iso(r.dateLimite) }
+  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1586 octies, II, 1', idOf(IDS_1586_OCTIES, texte.tag))], dueOn: iso(r.dateLimite), workingDayRank: Number(r.rangJourOuvre) }
 }
 
 /** Day the declaration is due after a transfer, a cessation or the opening of insolvency proceedings on `asOf`: 60 days later. */
@@ -386,6 +388,8 @@ export interface CvaeInstalments {
   secondDueOn: string
   /** Declaration of liquidation (1329-DEF): second working day after 1 May of the next year. */
   settlementDueOn: string
+  /** Rank of the working day of May the 1329-DEF is due on (2). */
+  settlementWorkingDayRank: number
 }
 
 /** The two instalments of CVAE of a year (15 June and 15 September): due when the CVAE of the year before exceeds the threshold, each 50 % of the CVAE computed on the last value added declared (`referenceCvaeCents`). */
@@ -405,6 +409,7 @@ export function cvaeInstalments(input: { year: number; previousYearCvaeCents: nu
     firstDueOn: iso(r.datePremierAcompte),
     secondDueOn: iso(r.dateSecondAcompte),
     settlementDueOn: iso(r.dateLiquidation),
+    settlementWorkingDayRank: Number(r.rangJourOuvre),
   }
 }
 
@@ -490,13 +495,13 @@ export function cfeBase(input: { year: number; industrialRentalValueCents: numbe
 
 const IDS_1477 = { Cgi1477_2012_01_01: 'LEGIARTI000025092016', Cgi1477_2015_06_20: 'LEGIARTI000030752139' }
 
-/** Days the declarations of CFE filed in a year are due: the 1447-M of changes, second working day after 1 May; the 1447-C of a creation or a change of operator, 31 December. */
-export function cfeDeclarationsDue(input: { year: number }): Dated<{ changesDueOn: string; creationDueOn: string }> {
+/** Days the declarations of CFE filed in a year are due: the 1447-M of changes, second working day after 1 May (`changesWorkingDayRank`: 2); the 1447-C of a creation or a change of operator, 31 December. */
+export function cfeDeclarationsDue(input: { year: number }): Dated<{ changesDueOn: string; changesWorkingDayRank: number; creationDueOn: string }> {
   const asOf = firstOfYear(input.year)
   const { texte } = CfeDecl.texteApplicable({ dateAppreciationIn: day(asOf) })
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
   const r = CfeDecl.declarationsCfe({ dateAppreciationIn: day(asOf) })
-  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1477', idOf(IDS_1477, texte.tag))], changesDueOn: iso(r.dateLimiteDeclaration), creationDueOn: iso(r.dateLimiteDeclarationProvisoire) }
+  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1477', idOf(IDS_1477, texte.tag))], changesDueOn: iso(r.dateLimiteDeclaration), changesWorkingDayRank: Number(r.rangJourOuvre), creationDueOn: iso(r.dateLimiteDeclarationProvisoire) }
 }
 
 // CFE: year of creation and the next (CGI art. 1478, II)
@@ -586,6 +591,33 @@ export interface CfeInstalment {
   dueOn: string | null
   /** The balance is payable from 1 December. */
   balancePayableFrom: string
+}
+
+const SURCHARGE_SOURCES = [art('CGI, art. 1731 B', 'LEGIARTI000023376534')]
+
+/**
+ * Last day to pay the sums of a CFE roll without the 5 % surcharge (CGI art.
+ * 1731 B, 1°): the forty-fifth day after the roll is put into collection
+ * ("mise en recouvrement", the date on the notice), never before 14
+ * September for the tax of the current year. A roll put into collection on 31
+ * October gives 15 December, the day the doctrine names (BOI-IF-CFE-40). Not
+ * moved to the next working day (CGI ann. IV art. 199-0).
+ */
+export function cfeRollPaymentDeadline(input: { rollCollectionDate: string; currentYearTax: boolean }): Dated<{ lastDayWithoutSurcharge: string }> {
+  const asOf = day(input.rollCollectionDate)
+  const r = CfeSurcharge.role({ dateAppreciationIn: asOf, impotDeLAnneeEnCoursIn: input.currentYearTax })
+  if (!r.applicable) return { applicable: false, asOf: input.rollCollectionDate }
+  const { texte } = CfeSurcharge.texteApplicable({ dateAppreciationIn: asOf })
+  return { applicable: true, asOf: input.rollCollectionDate, version: texte.tag, sources: SURCHARGE_SOURCES, lastDayWithoutSurcharge: iso(r.dernierJourSansMajoration) }
+}
+
+/** Last day to pay a CFE instalment without the 5 % surcharge (CGI art. 1731 B, 2°): the 15th of the month after the one it became due in. */
+export function cfeInstalmentPaymentDeadline(input: { dueSince: string }): Dated<{ lastDayWithoutSurcharge: string }> {
+  const asOf = day(input.dueSince)
+  const r = CfeSurcharge.acompte({ dateAppreciationIn: asOf })
+  if (!r.applicable) return { applicable: false, asOf: input.dueSince }
+  const { texte } = CfeSurcharge.texteApplicable({ dateAppreciationIn: asOf })
+  return { applicable: true, asOf: input.dueSince, version: texte.tag, sources: SURCHARGE_SOURCES, lastDayWithoutSurcharge: iso(r.dernierJourSansMajoration) }
 }
 
 /** The instalment of CFE of a year, from the CFE of the year before. */
@@ -913,6 +945,32 @@ export function companyBorneVehicleMinoration(input: { asOf: string; cumulatedTa
   const r = Minoration.minoration({ dateAppreciationIn: asOf, montantCumuleIn: money(input.cumulatedTaxesCents, 'cumulatedTaxesCents') })
   if (!r.applicable) return { applicable: false, asOf: input.asOf }
   return { applicable: true, asOf: input.asOf, version: 'Cibsl421111_2022_01_01', sources: [art('CIBS, art. L421-111', 'LEGIARTI000044603007')], minorationCents: cents(r.minoration), dueCents: cents(r.montantDu) }
+}
+
+/** Amount of the minoration of the cumulated taxes on the passenger cars of a company (CIBS art. L421-111: 15 000 €; its de minimis condition is the caller's). Applying it is companyBorneVehicleMinoration. */
+export function companyBorneVehicleMinorationAmount(input: { asOf: string }): Dated<{ minorationCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Minoration.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Minoration.parametresMinoration({ dateAppreciationIn: asOf })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CIBS, art. L421-111', 'LEGIARTI000044603007')], minorationCents: cents(r.montant) }
+}
+
+const FLEET_IDS = { Cibsl42194_2022_01_01: 'LEGIARTI000044603059', Cibsl42194_2023_12_31: 'LEGIARTI000048844376', Cibsl42194_2025_03_01: 'LEGIARTI000051214931' } as const
+
+/**
+ * The annual incentive tax on the acquisition of low-emission light vehicles
+ * (CIBS art. L421-94, 1° bis, from 1 March 2025): due for a fleet of at least
+ * 100 vehicles meeting the conditions of paragraph 3 bis (counted by the
+ * caller). `thresholdVehicles` is 0 under the earlier wordings, which have no
+ * such tax. The tax itself is not written.
+ */
+export function fleetIncentiveTaxLiability(input: { asOf: string; vehicles: number }): Dated<{ thresholdVehicles: number; liable: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = Fleet.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Fleet.taxeFlotte({ dateAppreciationIn: asOf, vehiculesIn: count(input.vehicles, 'vehicles') })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CIBS, art. L421-94', FLEET_IDS[texte.tag])], thresholdVehicles: Number(r.seuilVehicules), liable: r.soumise }
 }
 
 // Figures of the rules above, read from the Catala that applies them

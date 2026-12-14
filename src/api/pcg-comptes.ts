@@ -553,12 +553,12 @@ const PURCHASE_NATURES: Record<PurchaseNature, Pcg121440.NatureDeLAchat> = {
 export type Side = 'debit' | 'credit'
 
 export interface PurchaseSides {
-  /** 401 or 404: credited by an invoice, debited by a credit note received. */
-  supplier: Side
-  /** The class 6 or fixed asset accounts, excluding recoverable taxes. */
-  counterpart: Side
-  /** 4456, the recoverable taxes. */
-  recoverableTaxes: Side
+  /** 401 or 404: credited by an invoice; 401 debited by a credit note received on goods or services; null for a credit note on a fixed asset, which the text does not cover. */
+  supplier: Side | null
+  /** The class 6 or fixed asset accounts, excluding recoverable taxes; null as for `supplier`. */
+  counterpart: Side | null
+  /** 4456, the recoverable taxes: debited by an invoice; null for a credit note (the text gives no side). */
+  recoverableTaxes: Side | null
 }
 
 export interface PurchaseInvoiceAccounts {
@@ -608,10 +608,10 @@ function purchaseSides(text: 'Consolidation2026' | 'Consolidation2019', fiscalYe
   if (text === 'Consolidation2019') {
     const natures = { goodsOrServices: Pcg2019_94440.NatureDeLAchat.BiensOuServices, intangibleAsset: Pcg2019_94440.NatureDeLAchat.ImmobilisationIncorporelle, tangibleAsset: Pcg2019_94440.NatureDeLAchat.ImmobilisationCorporelle }
     const r = Pcg2019_94440.sensDesEcritures({ dateAppreciationIn: day(fiscalYearStart as string), natureIn: natures[nature](null), pieceIn: creditNote ? Pcg2019_94440.Piece.Avoir(null) : Pcg2019_94440.Piece.Facture(null) })
-    return { supplier: SIDE(r.sensDuCompteFournisseur), counterpart: SIDE(r.sensDeLaContrepartie), recoverableTaxes: SIDE(r.sensDesTaxesRecuperables) }
+    return { supplier: optionalSide(r.sensDuCompteFournisseur), counterpart: optionalSide(r.sensDeLaContrepartie), recoverableTaxes: optionalSide(r.sensDesTaxesRecuperables) }
   }
-  const r = Pcg121440.sensDesEcritures({ pieceIn: creditNote ? Pcg121440.Piece.Avoir(null) : Pcg121440.Piece.Facture(null) })
-  return { supplier: SIDE(r.sensDuCompteFournisseur), counterpart: SIDE(r.sensDeLaContrepartie), recoverableTaxes: SIDE(r.sensDesTaxesRecuperables) }
+  const { supplier, counterpart, recoverableTaxes } = purchaseInvoiceSides({ nature, creditNote })
+  return { supplier, counterpart, recoverableTaxes }
 }
 
 /**
@@ -647,8 +647,8 @@ export interface SalesSides {
   customer: Side
   /** The subdivision of 70, excluding collected taxes. */
   sales: Side
-  /** 4457, the collected taxes. */
-  collectedTaxes: Side
+  /** 4457, the collected taxes: credited by an invoice; null for a credit note (the text gives no side). */
+  collectedTaxes: Side | null
 }
 
 export interface SalesInvoiceAccounts {
@@ -679,10 +679,10 @@ export interface SalesInvoiceAccounts {
 function salesSides(text: 'Consolidation2026' | 'Consolidation2019', fiscalYearStart: string | undefined, creditNote: boolean): SalesSides {
   if (text === 'Consolidation2019') {
     const r = Pcg2019_94441.sensDesEcritures({ dateAppreciationIn: day(fiscalYearStart as string), pieceIn: creditNote ? Pcg2019_94441.Piece.Avoir(null) : Pcg2019_94441.Piece.Facture(null) })
-    return { customer: SIDE(r.sensDuCompteClient), sales: SIDE(r.sensDesVentes), collectedTaxes: SIDE(r.sensDesTaxesCollectees) }
+    return { customer: SIDE(r.sensDuCompteClient), sales: SIDE(r.sensDesVentes), collectedTaxes: optionalSide(r.sensDesTaxesCollectees) }
   }
-  const r = Pcg121441.sensDesEcritures({ pieceIn: creditNote ? Pcg121441.Piece.Avoir(null) : Pcg121441.Piece.Facture(null) })
-  return { customer: SIDE(r.sensDuCompteClient), sales: SIDE(r.sensDesVentes), collectedTaxes: SIDE(r.sensDesTaxesCollectees) }
+  const { customer, sales, collectedTaxes } = salesInvoiceSides({ creditNote })
+  return { customer, sales, collectedTaxes }
 }
 
 /**
@@ -708,6 +708,44 @@ export function salesInvoiceAccounts(options: { fiscalYearStart?: string } = {})
     sides,
     version: text,
     sources: text === 'Consolidation2019' ? [pcg('1214-41', 164), PCG_2019_PAGE('944-41', 208)] : [pcg('1214-41', 164)],
+  }
+}
+
+export type Side = 'debit' | 'credit'
+
+const side = (o: { tag: string }): Side => (o.tag === 'Debit' ? 'debit' : 'credit')
+const optionalSide = (o: { tag: 'Present'; value: { tag: string } } | { tag: 'Absent'; value?: unknown }): Side | null => (o.tag === 'Present' ? side(o.value) : null)
+
+/**
+ * Sides of the lines of a purchase invoice, or of a credit note received
+ * (PCG art. 1214-40): 401 credited, the counterpart and the recoverable
+ * taxes debited; a credit note on goods or services debits 401 and credits
+ * the counterpart. The article gives no side for a credit note on an asset
+ * nor for the taxes of a credit note (null).
+ */
+export function purchaseInvoiceSides(input: { nature: PurchaseNature; creditNote: boolean }): { supplier: Side | null; counterpart: Side | null; recoverableTaxes: Side | null; sources: LawSource[] } {
+  const r = Pcg121440.sensDesLignes({ natureIn: PURCHASE_NATURES[input.nature], avoirIn: input.creditNote })
+  return {
+    supplier: optionalSide(r.sensDuCompteFournisseur),
+    counterpart: optionalSide(r.sensDeLaContrepartie),
+    recoverableTaxes: optionalSide(r.sensDesTaxesRecuperables),
+    sources: [pcg('1214-40', 163)],
+  }
+}
+
+/**
+ * Sides of the lines of a sales invoice, or of a credit note issued (PCG
+ * art. 1214-41): 411 debited, sales and collected taxes credited; a credit
+ * note credits 411 and debits sales. The article gives no side for the
+ * taxes of a credit note (null).
+ */
+export function salesInvoiceSides(input: { creditNote: boolean }): { customer: Side; sales: Side; collectedTaxes: Side | null; sources: LawSource[] } {
+  const r = Pcg121441.sensDesLignes({ avoirIn: input.creditNote })
+  return {
+    customer: side(r.sensDuCompteClient),
+    sales: side(r.sensDesVentes),
+    collectedTaxes: optionalSide(r.sensDesTaxesCollectees),
+    sources: [pcg('1214-41', 164)],
   }
 }
 

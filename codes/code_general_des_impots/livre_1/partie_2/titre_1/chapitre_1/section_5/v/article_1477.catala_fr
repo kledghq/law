@@ -48,6 +48,8 @@ déclaration champ d'application DéclarationsCfe:
   résultat date_limite_déclaration contenu date
   # II, a : déclaration provisoire d'une création ou d'un changement de l'année.
   résultat date_limite_déclaration_provisoire contenu date
+  # Rang du jour ouvré de la date limite après le 1er mai.
+  résultat rang_jour_ouvré contenu entier
 ```
 
 ### Texte applicable
@@ -146,6 +148,10 @@ champ d'application DéclarationsCfe:
      -- n'importe quel: vrai)
     et non (existe férié parmi fériés tel que férié = jour_examiné)
 
+  # I : « le deuxième jour ouvré suivant le 1er mai » : le rang.
+  définition rang_jour_ouvré sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 2
+
   # I : « au plus tard le deuxième jour ouvré suivant le 1er mai ».
   définition date_limite_déclaration sous condition
     non (texte sous forme AucunTexte)
@@ -156,7 +162,7 @@ champ d'application DéclarationsCfe:
       transforme chaque n parmi [1; 2; 3; 4; 5; 6; 7; 8; 9; 10]
       en premier_mai + (n * 1 jour) dans
     soit ouvrés égal à liste de j parmi suivants tel que ouvré de j dans
-    selon (Liste.nième_élément de ouvrés, 2) sous forme
+    selon (Liste.nième_élément de ouvrés, rang_jour_ouvré) sous forme
     -- Présent contenu j: j
     -- Absent: impossible
 
@@ -209,4 +215,16 @@ champ d'application TestDates:
   définition d2027 égal à résultat de DéclarationsCfe avec
     { -- date_appréciation: |2027-01-01| }
   assertion d2027.date_limite_déclaration = |2027-05-04|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRangJourOuvré:
+  résultat r contenu DéclarationsCfe
+
+champ d'application TestRangJourOuvré:
+  définition r égal à résultat de DéclarationsCfe avec
+    { -- date_appréciation: |2026-01-01| }
+  assertion r.rang_jour_ouvré = 2
+  assertion r.date_limite_déclaration = |2026-05-05|
 ```

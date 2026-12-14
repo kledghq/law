@@ -202,6 +202,7 @@ export function sireneNumberForm(input: { asOf: string; siren: string; siret?: s
     complementSeulementDesChiffresIn: complement !== null && /^\d*$/.test(complement),
     chiffresDuComplementIn: BigInt(complement?.length ?? 0),
   })
+  const p = Sirene.parametresNumero({ dateAppreciationIn: asOf })
   return {
     applicable: true,
     asOf: input.asOf,
@@ -209,10 +210,20 @@ export function sireneNumberForm(input: { asOf: string; siren: string; siret?: s
     sources: SIRENE_SOURCES[texte.tag],
     sirenConforming: r.sirenConforme,
     siretConforming: input.siret === undefined ? null : complement !== null && r.siretConforme,
-    sirenDigits: Number(r.chiffresDuSiren),
-    siretDigitsMin: Number(r.chiffresDuSiren + r.chiffresDuComplementAuMoins),
-    siretDigitsMax: Number(r.chiffresDuSiren + r.chiffresDuComplementAuPlus),
+    sirenDigits: Number(p.chiffresSiren),
+    siretDigitsMin: Number(p.chiffresSiren + p.chiffresComplementMinimum),
+    siretDigitsMax: Number(p.chiffresSiren + p.chiffresComplementMaximum),
   }
+}
+
+/** Digits of the SIREN and of the SIRET (C. com. R123-221): 9 for the legal unit; the establishment adds 2 to 5 digits until 2022, exactly 5 from 2023 (SIRET of 11 to 14 digits, then 14). */
+export function sireneNumberLengths(input: { asOf: string }): Dated<{ sirenDigits: number; siretDigitsMin: number; siretDigitsMax: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Sirene.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Sirene.parametresNumero({ dateAppreciationIn: asOf })
+  const siren = Number(r.chiffresSiren)
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: SIRENE_SOURCES[texte.tag], sirenDigits: siren, siretDigitsMin: siren + Number(r.chiffresComplementMinimum), siretDigitsMax: siren + Number(r.chiffresComplementMaximum) }
 }
 
 // Payment delays in the management report (C. com. L441-14, D441-6)

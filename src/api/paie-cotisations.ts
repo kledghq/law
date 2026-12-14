@@ -226,6 +226,74 @@ export function healthContribution(input: { asOf: string; baseCents: number; rat
   })
 }
 
+export interface ContributionSplit {
+  /** The reduction of the rate applies to this pay (the pay does not exceed its limit, and the employer is eligible). */
+  reductionApplies: boolean
+  /** Limit of pay of the reduction, cents. */
+  payLimitCents: number
+  /** Employer rate less the points of the reduction, borne on every pay, and its amount. */
+  reducedRateBp: number
+  reducedCents: number
+  /** The points of the reduction, owed on top when the reduction does not apply (0 otherwise), and their amount. */
+  complementRateBp: number
+  complementCents: number
+  /** Sum of the two parts. */
+  totalCents: number
+}
+
+/** The reduced part and the complement of a contribution whose rate the law reduces by some points, each rounded to the cent. */
+function split(applies: boolean, payLimit: R.Money, pointsBp: number, line: (reductionBp: number) => { rate: R.Decimal; amount: R.Money }): ContributionSplit {
+  const fullBp = bp(line(0).rate)
+  const reduced = line(pointsBp)
+  const complement = applies ? null : line(fullBp - pointsBp)
+  const complementCents = complement ? cents(complement.amount) : 0
+  return {
+    reductionApplies: applies,
+    payLimitCents: cents(payLimit),
+    reducedRateBp: bp(reduced.rate),
+    reducedCents: cents(reduced.amount),
+    complementRateBp: complement ? bp(complement.rate) : 0,
+    complementCents,
+    totalCents: cents(reduced.amount) + complementCents,
+  }
+}
+
+/**
+ * Employer maladie contribution in two parts, as URSSAF and the DSN declare
+ * it until 2025: the rate reduced by the 6 points of CSS art. L241-2-1 on
+ * every pay, and the complement of 6 points on the pay above the limit of
+ * the reduction (2,5 SMIC, 2,25 SMIC in 2025) or of an employer outside
+ * L241-13, II (CSS art. D242-3, L241-2-1). No rule from 2026, L241-2-1 being
+ * repealed: healthContribution gives the single rate.
+ */
+export function healthContributionSplit(input: RateReductionInput & { baseCents: number }): Dated<ContributionSplit> {
+  const asOf = day(input.asOf)
+  const health = Health.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const reduction = HealthReduction.texteApplicable({ dateAppreciationIn: asOf }).texte
+  if (health.tag === 'AucunTexte' || reduction.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = HealthReduction.reductionTauxMaladie({
+    dateAppreciationIn: asOf,
+    revenusActiviteIn: money(input.payCents, 'payCents'),
+    smicPeriodeIn: money(input.smicCents, 'smicCents'),
+    smic31Decembre2023In: money(input.smicEnd2023Cents, 'smicEnd2023Cents'),
+    smic1erJanvier2025In: money(input.smicStart2025Cents, 'smicStart2025Cents'),
+    employeurEligibleIn: input.eligibleEmployer,
+  })
+  const base = money(input.baseCents, 'baseCents')
+  const line = (reductionBp: number) => {
+    const c = Health.cotisationMaladie({ dateAppreciationIn: asOf, assietteIn: base, salarieArticleL131_9In: false, reductionTauxEmployeurIn: fromBp(reductionBp, 'reduction') })
+    return { rate: c.tauxEmployeur, amount: c.cotisationEmployeur }
+  }
+  const ids: Versions<HealthReduction.Texte> = { Securitesocialel24121_2019_01_01: 'LEGIARTI000037947559', Securitesocialel24121_2023_12_28: 'LEGIARTI000048684728', Securitesocialel24121_2025_01_01: 'LEGIARTI000051285461' }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: reduction.tag,
+    sources: [art('CSS, art. L241-2-1', ids[reduction.tag]), art('CSS, art. D242-3', 'LEGIARTI000036679615')],
+    ...split(r.reductionApplicable, r.plafondRevenus, bp(r.pointsReduction), line),
+  }
+}
+
 // Allocations familiales (CSS art. D241-3-1, L241-6-1)
 
 /** Reduction of 1,8 point of the allocations familiales rate on pay up to the limit (3,5 SMIC, 3,3 SMIC in 2025); no rule from 2026, the article being repealed (CSS art. L241-6-1, D241-3-2). */
@@ -254,6 +322,42 @@ export function familyContribution(input: { asOf: string; baseCents: number; rat
     const r = Family.cotisationAllocationsFamiliales({ dateAppreciationIn: asOf, assietteIn: money(input.baseCents, 'baseCents'), reductionTauxIn: fromBp(input.rateReductionBp ?? 0, 'rateReductionBp') })
     return { rateBp: bp(r.taux), contributionCents: cents(r.cotisation) }
   })
+}
+
+/**
+ * Employer allocations familiales contribution in two parts until 2025: the
+ * rate reduced by the 1,8 point of CSS art. L241-6-1 on every pay, and the
+ * complement of 1,8 point on the pay above the limit of the reduction (3,5
+ * SMIC, 3,3 SMIC in 2025) or of an employer outside L241-13, II (CSS art.
+ * D241-3-1, L241-6-1). No rule from 2026, L241-6-1 being repealed:
+ * familyContribution gives the single rate.
+ */
+export function familyContributionSplit(input: RateReductionInput & { baseCents: number }): Dated<ContributionSplit> {
+  const asOf = day(input.asOf)
+  const family = Family.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const reduction = FamilyReduction.texteApplicable({ dateAppreciationIn: asOf }).texte
+  if (family.tag === 'AucunTexte' || reduction.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = FamilyReduction.reductionTauxAllocationsFamiliales({
+    dateAppreciationIn: asOf,
+    revenusActiviteIn: money(input.payCents, 'payCents'),
+    smicPeriodeIn: money(input.smicCents, 'smicCents'),
+    smic31Decembre2023In: money(input.smicEnd2023Cents, 'smicEnd2023Cents'),
+    smic1erJanvier2025In: money(input.smicStart2025Cents, 'smicStart2025Cents'),
+    employeurEligibleIn: input.eligibleEmployer,
+  })
+  const base = money(input.baseCents, 'baseCents')
+  const line = (reductionBp: number) => {
+    const c = Family.cotisationAllocationsFamiliales({ dateAppreciationIn: asOf, assietteIn: base, reductionTauxIn: fromBp(reductionBp, 'reduction') })
+    return { rate: c.taux, amount: c.cotisation }
+  }
+  const ids: Versions<FamilyReduction.Texte> = { Securitesocialel24161_2019_01_01: 'LEGIARTI000037947548', Securitesocialel24161_2023_12_28: 'LEGIARTI000048684719', Securitesocialel24161_2025_01_01: 'LEGIARTI000051285453' }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: reduction.tag,
+    sources: [art('CSS, art. L241-6-1', ids[reduction.tag]), art('CSS, art. D241-3-1', 'LEGIARTI000036475197')],
+    ...split(r.reductionApplicable, r.plafondRevenus, bp(r.pointsReduction), line),
+  }
 }
 
 // Contribution solidarité autonomie (CSS art. L137-40), FNAL (CCH art. L813-5), AT/MP (CSS art. D242-6-2)

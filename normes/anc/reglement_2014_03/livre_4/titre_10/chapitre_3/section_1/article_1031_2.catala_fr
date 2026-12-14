@@ -1,0 +1,104 @@
+> Module Pcg_1031_2
+
+## PCG (règlement ANC n° 2014-03), article 1031-2
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre X : Organisation de la comptabilité ; Chapitre III : Enregistrement ; Section 1 : Principes généraux_
+
+**Enregistrement jour par jour ou par récapitulation mensuelle.** PCG,
+article 1031-2, dans la consolidation de l'ANC au 1er janvier 2026, la seule
+version que ce dépôt tient. Le champ Récapitulation dit si des opérations
+peuvent être enregistrées sur le livre-journal par un total récapitulatif
+plutôt qu'opération par opération : à la condition que soient conservés les
+documents qui permettent de les vérifier une à une, et, lecture retenue de
+« récapitulation au moins mensuelle », qu'elles tombent toutes dans un même
+mois civil (une récapitulation ne couvre pas plus d'un mois). Le texte ne
+dit ni comment grouper les opérations entre elles (par nature, par compte),
+ni la date que porte l'écriture récapitulative : ce choix revient à
+l'entité, il n'est pas écrit ici.
+
+```catala-metadata
+déclaration champ d'application Récapitulation:
+  # Dates des opérations que l'écriture récapitulerait.
+  entrée dates_des_opérations contenu liste de date
+  # Les documents permettant de vérifier les opérations une à une sont
+  # conservés.
+  entrée documents_conservés contenu booléen
+  interne mois_des_opérations contenu liste de date
+  # Premier jour du mois des opérations, quand elles tombent dans un seul.
+  résultat mois_récapitulé contenu optionnel de date
+  résultat récapitulation_permise contenu booléen
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 129
+
+Les mouvements affectant le patrimoine de l'entité sont enregistrés sur le
+livre-journal :
+
+• soit jour par jour, opération par opération,
+
+• soit par récapitulation au moins mensuelle des totaux des opérations, à la
+condition de conserver tous les documents permettant de vérifier ces
+opérations jour par jour, opération par opération.
+
+```catala
+champ d'application Récapitulation:
+  définition mois_des_opérations égal à
+    transforme chaque d parmi dates_des_opérations en
+      Date.premier_jour_du_mois de d
+  # « par récapitulation au moins mensuelle des totaux des opérations » :
+  # toutes dans un même mois (lecture).
+  définition mois_récapitulé égal à
+    si nombre de mois_des_opérations > 0
+       et non (existe m parmi mois_des_opérations tel que m != minimum de mois_des_opérations)
+    alors Présent contenu (minimum de mois_des_opérations)
+    sinon Absent
+  # « à la condition de conserver tous les documents permettant de vérifier
+  # ces opérations jour par jour, opération par opération ».
+  définition récapitulation_permise égal à
+    documents_conservés et non (mois_récapitulé sous forme Absent)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMêmeMois:
+  résultat r contenu Récapitulation
+
+champ d'application TestMêmeMois:
+  définition r égal à résultat de Récapitulation avec {
+    -- dates_des_opérations: [|2026-03-02|; |2026-03-31|; |2026-03-15|]
+    -- documents_conservés: vrai }
+  assertion r.récapitulation_permise
+  assertion r.mois_récapitulé = Présent contenu |2026-03-01|
+
+#[test]
+déclaration champ d'application TestDeuxMois:
+  résultat r contenu Récapitulation
+
+champ d'application TestDeuxMois:
+  définition r égal à résultat de Récapitulation avec {
+    -- dates_des_opérations: [|2026-03-31|; |2026-04-01|]
+    -- documents_conservés: vrai }
+  assertion non r.récapitulation_permise
+
+#[test]
+déclaration champ d'application TestSansDocuments:
+  résultat r contenu Récapitulation
+
+champ d'application TestSansDocuments:
+  définition r égal à résultat de Récapitulation avec {
+    -- dates_des_opérations: [|2026-03-02|]
+    -- documents_conservés: faux }
+  assertion non r.récapitulation_permise
+
+#[test]
+déclaration champ d'application TestAucuneOpération:
+  résultat r contenu Récapitulation
+
+champ d'application TestAucuneOpération:
+  définition r égal à résultat de Récapitulation avec {
+    -- dates_des_opérations: []
+    -- documents_conservés: vrai }
+  assertion non r.récapitulation_permise
+```

@@ -1,0 +1,1112 @@
+> Module Arrete_2016_02_25_106923_1
+> Usage de Cgi_154_quinquies
+
+## Arrêté du 25 février 2016 fixant les libellés, l'ordre et le regroupement des informations figurant sur le bulletin de paie mentionnées à l'article R. 3243-2 du code du travail, article 1
+
+__
+
+**Montant net social et montant net des heures exonérées du bulletin de
+paie.** Deux champs.
+
+MontantNetSocial (II, rédactions du 8 février 2023 et du 30 juin 2024) : la
+totalité des sommes et avantages dus en contrepartie ou à l'occasion du
+travail, et des sommes compensant une perte de revenu d'activité (1°), hors
+les indemnités journalières de l'article L. 313-1 du code de la sécurité
+sociale versées par l'employeur subrogé (article R. 323-11), le financement
+du III de l'article L. 911-7 et le versement du I de l'article L. 911-7-1 du
+même code, moins le total des cotisations et contributions sociales
+d'origine légale ou conventionnelle à la charge du salarié (2°). C'est aussi
+le montant du bloc S21.G00.58 de type 03 de la déclaration sociale
+nominative, dont le cahier technique n'est pas tenu ici. Les rédactions de
+2019 et de 2022 n'ont pas de montant net social : `applicable` est faux.
+
+MontantNetHeuresExonérées (IV, dans les quatre rédactions) : la valeur brute
+des heures complémentaires et supplémentaires exonérées (I et III de
+l'article L. 241-17 du code de la sécurité sociale) réduite de la CSG de
+l'article 154 quinquies du code général des impôts pour sa part admise en
+déduction (module Cgi_154_quinquies, 6,8 points sur les revenus
+d'activité).
+
+Lecture retenue sur la CSG des heures exonérées. Sa part déductible
+réduisant déjà le montant net des heures exonérées (IV), qui ne sont pas
+dans le montant net imposable (III), elle n'est pas déduite du montant net
+imposable : toute la CSG de ces heures, comme la CRDS, qui n'est jamais
+déductible, figure sur la ligne « CSG/CRDS non déductible de l'impôt sur le
+revenu ». `csg_non_déductible_du_net_imposable` en donne le montant pour la
+CSG.
+
+Les sommes, avantages et cotisations sont des entrées : leurs règles sont
+ailleurs. Rédactions antérieures au 1er janvier 2019 non tenues.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Arrete201602251069231_2019_01_01
+  -- Arrete201602251069231_2022_01_01
+  -- Arrete201602251069231_2023_02_08
+  -- Arrete201602251069231_2024_06_30
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application MontantNetSocial:
+  # Dernier jour de la période de paie.
+  entrée date_appréciation contenu date
+  # II, 1° : totalité des sommes, avantages et accessoires en nature ou en
+  # argent dus en contrepartie ou à l'occasion du travail, et des sommes
+  # compensant la perte de revenu d'activité, exclusions comprises.
+  entrée sommes_dues contenu argent
+  # Exclusions du 1° : indemnités journalières de l'article L. 313-1 versées
+  # par l'employeur subrogé de plein droit (article R. 323-11).
+  entrée indemnités_journalières_subrogées contenu argent
+  # Financement du III de l'article L. 911-7 et versement du I de l'article
+  # L. 911-7-1 du code de la sécurité sociale.
+  entrée financement_santé_l911_7 contenu argent
+  # II, 2° : cotisations et contributions sociales d'origine légale ou
+  # conventionnelle à la charge du salarié.
+  entrée cotisations_salariales contenu argent
+  interne texte contenu Texte
+  # L'article définit le montant net social à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat sommes_retenues contenu argent
+  résultat montant_net_social contenu argent
+
+déclaration champ d'application MontantNetHeuresExonérées:
+  entrée date_appréciation contenu date
+  # Valeur brute des éléments de rémunération des I et III de l'article
+  # L. 241-17 du code de la sécurité sociale.
+  entrée rémunération_heures contenu argent
+  # Assiette de la CSG sur ces éléments (article L. 136-2).
+  entrée assiette_csg contenu argent
+  # Taux de la CSG prélevée (article L. 136-8).
+  entrée taux_csg contenu décimal
+  interne texte contenu Texte
+  interne csg contenu Cgi_154_quinquies.CsgDéductible
+  résultat applicable contenu booléen
+  # Part de la CSG admise en déduction, retranchée des heures exonérées.
+  résultat csg_déductible contenu argent
+  résultat montant_net_heures contenu argent
+  # CSG des heures exonérées non déduite du montant net imposable.
+  résultat csg_non_déductible_du_net_imposable contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Arrete201602251069231_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Arrete201602251069231_2022_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2023-02-08|
+  conséquence égal à Arrete201602251069231_2023_02_08
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2024-06-30|
+  conséquence égal à Arrete201602251069231_2024_06_30
+```
+
+### Version du 2019-01-01 au 2022-01-01 | LEGIARTI000036902887
+
+Les informations mentionnées à l'article R. 3243-1 du code du travail sont
+présentées comme suit sur le bulletin de paie mentionné à l'article R. 3243-1
+du même code :
+
+Vous pouvez consulter l'image dans le fac-similé à l'adresse suivante :
+https://www.legifrance.gouv.fr/jo_pdf.do?id=JORFTEXT000036896997
+
+Seuls les bulletins de paie remis aux salariés affiliés au régime local
+d'assurance maladie complémentaire obligatoire des départements du Haut-Rhin,
+du Bas-Rhin et de la Moselle mentionné à l'article L. 325-1 du code de la
+sécurité sociale font apparaître les valeurs correspondant aux “Taux salarial”
+et “Part salarié” de la ligne “Sécurité Sociale - Maladie maternité Invalidité
+Décès”.
+
+Seuls les bulletins de paie remis aux salariés qui relèvent des dispositions
+de l'article 2 de l'accord national interprofessionnel relatif à la prévoyance
+des cadres du 17 novembre 2017 font apparaître la ligne “APEC”.
+
+Pour la composition de la mention “Net à payer avant impôt sur le revenu” et
+de la valeur correspondant à cette mention, il est utilisé un corps de
+caractère dont le nombre de points est au moins égal à une fois et demi le
+nombre de points du corps de caractère utilisé pour la composition des
+intitulés des autres lignes.
+
+La valeur associée à la mention “dont évolution de la rémunération liée à la
+suppression des cotisations chômage et maladie” est égale à la différence
+entre :
+
+1° D'une part, la somme des montants correspondant à :
+
+a) La part de la contribution salariale prévue à l'article L. 5422-9 du code
+du travail donnant lieu à la prise en charge prévue par les dispositions du VI
+de l'article de l'article 8 de la loi n° 2017-1836 du 30 décembre 2017 de
+financement de la sécurité sociale pour 2018 ;
+
+b) La cotisation d'assurance maladie, maternité, invalidité et décès qui
+aurait été mise à la charge du salarié, calculée en application des règles et
+taux applicables au 31 décembre 2017 ;
+
+2° D'autre part, le montant égal à l'application d'un taux de 1,7% à
+l'assiette de la contribution prévue à l'article L. 136-1 du code de la
+sécurité sociale.
+
+### Version du 2022-01-01 au 2023-02-08 | LEGIARTI000045014445
+
+Les informations mentionnées à l'article R. 3243-1 du code du travail sont
+présentées comme suit sur le bulletin de paie mentionné à l'article R. 3243-1
+du même code :
+
+Vous pouvez consulter l'image dans le fac-similé à l'adresse suivante :
+https://www.legifrance.gouv.fr/download/pdf?id=fLaL1CpQBb49BCd-7t_R1x_gj46VUHuDa2bcF6TfAxM=
+
+Les mentions " Net à payer avant impôt sur le revenu " et" Net à payer au
+salarié " ainsi que les montants associés apparaissent d'une manière qui en
+facilite la lisibilité par rapport aux autres lignes.
+
+La valeur associée à la mention “dont évolution de la rémunération liée à la
+suppression des cotisations chômage et maladie” est égale à la différence
+entre :
+
+1° D'une part, la somme des montants correspondant à :
+
+a) La part de la contribution salariale prévue à l'article L. 5422-9 du code
+du travail donnant lieu à la prise en charge prévue par les dispositions du VI
+de l'article de l'article 8 de la loi n° 2017-1836 du 30 décembre 2017 de
+financement de la sécurité sociale pour 2018 ;
+
+b) La cotisation d'assurance maladie, maternité, invalidité et décès qui
+aurait été mise à la charge du salarié, calculée en application des règles et
+taux applicables au 31 décembre 2017 ;
+
+2° D'autre part, le montant égal à l'application d'un taux de 1,7% à
+l'assiette de la contribution prévue à l'article L. 136-1 du code de la
+sécurité sociale.
+
+La valeur associée à la mention “ Montant net imposable ” correspond au
+montant visé au 7° de l'article R. 3243-1 du code du travail duquel est déduit
+les sommes payées et avantages en argent ou en nature mentionnés à l'article
+83 du code général des impôts ainsi que la contribution mentionnée à l'article
+154 quinquies du code général des impôts pour sa part admise en déduction de
+l'impôt sur le revenu et auquel sont ajoutées, le cas échéant, la part
+imposable des contributions des employeurs destinées au financement des
+prestations de protection sociale complémentaire entrant dans le champ des
+articles L. 911-1 et L. 911-2 du code de la sécurité sociale.
+
+Les valeurs associées à la mention “ Impôt sur le revenu prélevé à la source ”
+correspondent à la retenue à la source mentionnée au 9° de l'article R. 3243-1
+du code du travail.
+
+La valeur associée à la mention “ Montant net des heures compl/ suppl.
+exonérées ” est égale à la valeur brute des éléments de rémunération
+mentionnés aux I et III de l'article L. 241-17 du code de la sécurité sociale
+réduit de la contribution mentionnée à l'article 154 quinquies du code général
+des impôts pour sa part admise en déduction de l'impôt sur le revenu.
+
+Les valeurs associées à la mention “ cumul annuel ” correspondent à la somme
+des valeurs figurant sur les bulletins de paie déjà émis par l'employeur au
+titre des périodes comprises entre le 1er janvier et le 31 décembre de l'année
+à laquelle ils se rapportent.
+
+### Version du 2023-02-08 au 2024-06-30 | LEGIARTI000047098509
+
+I.-Les informations mentionnées à l'article R. 3243-1 du code du travail sont
+présentées selon le modèle suivant :
+
+MONTANT BRUT
+
+Valeur
+
+COTISATIONS ET CONTRIBUTIONS SOCIALES OBLIGATOIRES
+
+Base
+
+Taux
+
+Salarié
+
+Employeur
+
+Santé
+
+Sécurité Sociale Maladie Maternité Invalidité Décès
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Complémentaire garanties frais de santé obligatoire
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Accidents du travail & maladies professionnelles
+
+Valeur
+
+-
+
+-
+
+Valeur
+
+Retraite
+
+Sécurité Sociale Vieillesse plafonnée
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Sécurité Sociale Vieillesse déplafonnée
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Retraite complémentaire, CEG et CET T1
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Retraite complémentaire, CEG et CET T2
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Famille
+
+Valeur
+
+-
+
+-
+
+Valeur
+
+Assurance chômage
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Apec
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Autres charges dues par l'employeur
+
+-
+
+-
+
+-
+
+Valeur
+
+Cotisations statutaires ou prévues par la convention collective
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+CSG déductible de l'impôt sur le revenu
+
+Valeur
+
+Valeur
+
+Valeur
+
+-
+
+CSG/ CRDS non déductible de l'impôt sur le revenu
+
+Valeur
+
+Valeur
+
+Valeur
+
+-
+
+CSG/ CRDS sur les revenus non imposables
+
+Valeur
+
+Valeur
+
+Valeur
+
+-
+
+TOTAL DES COTISATIONS ET CONTRIBUTIONS OBLIGATOIRES
+
+Valeur
+
+Valeur
+
+EXONÉRATIONS ET ALLÈGEMENTS DE COTISATIONS
+
+Valeur
+
+Valeur
+
+COTISATIONS ET CONTRIBUTIONS SOCIALES FACULTATIVES
+
+Base
+
+Taux
+
+Salarié
+
+Employeur
+
+Prévoyance, Incapacité, Invalidité, Décès, Autres
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Retraite supplémentaire
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+MONTANT NET SOCIAL
+
+Valeur
+
+REMBOURSEMENTS ET DÉDUCTIONS DIVERSES
+
+Base
+
+Taux
+
+Salarié
+
+Employeur
+
+Frais de transports
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Titres-restaurant
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Chèques vacances
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Autres
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+MONTANT NET A PAYER AVANT IMPOT SUR LE REVENU
+
+Valeur
+
+IMPOT SUR LE REVENU
+
+Base
+
+Taux
+
+Salarié
+
+Cumul annuel
+
+Montant net imposable
+
+Valeur
+
+Valeur
+
+Montant net des HC/ HS/ RTT exonérées
+
+Valeur
+
+Valeur
+
+IMPÔT SUR LE REVENU PRÉLEVÉ À LA SOURCE
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+MONTANT NET A PAYER (en Euros)
+
+Valeur
+
+TOTAL VERSÉ PAR L'EMPLOYEUR
+
+Valeur
+
+II.-La valeur associée à la mention “ Montant net social ” est égale à la
+différence entre :
+
+1° D'une part, la totalité des montants correspondant aux sommes, ainsi qu'aux
+avantages et accessoires en nature ou en argent qui y sont associés, dus en
+contrepartie ou à l'occasion d'un travail, d'une activité ou de l'exercice
+d'un mandat ou d'une fonction élective, ainsi qu'aux sommes destinées à
+compenser la perte de revenu d'activité, versées sous quelque forme que ce
+soit et quelle qu'en soit la dénomination, à l'exception des indemnités
+prévues à l'article L. 313-1 du code de la sécurité sociale lorsque
+l'employeur est subrogé de plein droit à l'assuré dans les conditions prévues
+au R. 323-11 du même code, ainsi que du financement prévu au III de l'article
+L. 911-7 et du versement mentionné au I de l'article L. 911-7-1 du même code ;
+
+2° D'autre part, le montant total des cotisations et contributions sociales
+d'origine légale ou conventionnelle à la charge du salarié.
+
+III.-La valeur associée à la mention “ Montant net imposable ” correspond au
+montant visé au 7° de l'article R. 3243-1 du code du travail duquel sont
+déduits les sommes payées et avantages en argent ou en nature mentionnés à
+l'article 83 du code général des impôts ainsi que la contribution mentionnée à
+l'article 154 quinquies du code général des impôts pour sa part admise en
+déduction de l'impôt sur le revenu et auquel sont ajoutées, le cas échéant, la
+part imposable des contributions des employeurs destinées au financement des
+prestations de protection sociale complémentaire entrant dans le champ des
+articles L. 911-1 et L. 911-2 du code de la sécurité sociale.
+
+IV.-La valeur associée à la mention “ Montant net des heures compl/ suppl.
+exonérées ” est égale à la valeur brute des éléments de rémunération
+mentionnés aux I et III de l'article L. 241-17 du code de la sécurité sociale
+réduite de la contribution mentionnée à l'article 154 quinquies du code
+général des impôts pour sa part admise en déduction de l'impôt sur le revenu.
+
+V.-Les valeurs associées à la mention “ Impôt sur le revenu prélevé à la
+source ” correspondent à la retenue à la source mentionnée au 9° de l'article
+R. 3243-1 du code du travail.
+
+Les valeurs associées à la mention “ cumul annuel ” correspondent à la somme
+des valeurs mentionnées au III, IV et V figurant sur les bulletins de paie
+déjà émis par l'employeur au titre des périodes comprises entre le 1er janvier
+et le 31 décembre de l'année à laquelle ils se rapportent.
+
+VI.-Les mentions “ Montant Brut ” et “ Montant net à payer ” ainsi que les
+montants associés apparaissent d'une manière qui en facilite la lisibilité par
+rapport aux autres lignes.
+
+### Version à compter du 2024-06-30 | LEGIARTI000049854119
+
+I.-Les informations mentionnées à l'article R. 3243-1 du code du travail sont
+présentées selon le modèle suivant :
+
+MONTANT BRUT
+
+Valeur
+
+COTISATIONS ET CONTRIBUTIONS SOCIALES OBLIGATOIRES
+
+Base
+
+Taux
+
+Salarié
+
+Employeur
+
+Santé
+
+Sécurité Sociale Maladie Maternité Invalidité Décès
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Complémentaire garanties frais de santé obligatoire
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Accidents du travail & maladies professionnelles
+
+Valeur
+
+-
+
+-
+
+Valeur
+
+Retraite
+
+Sécurité Sociale Vieillesse plafonnée
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Sécurité Sociale Vieillesse déplafonnée
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Retraite complémentaire, CEG et CET T1
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Retraite complémentaire, CEG et CET T2
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Famille
+
+Valeur
+
+-
+
+-
+
+Valeur
+
+Assurance chômage
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Apec
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Autres charges dues par l'employeur
+
+-
+
+-
+
+-
+
+Valeur
+
+Cotisations statutaires ou prévues par la convention collective
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+CSG déductible de l'impôt sur le revenu
+
+Valeur
+
+Valeur
+
+Valeur
+
+-
+
+CSG/ CRDS non déductible de l'impôt sur le revenu
+
+Valeur
+
+Valeur
+
+Valeur
+
+-
+
+CSG/ CRDS sur les revenus non imposables
+
+Valeur
+
+Valeur
+
+Valeur
+
+-
+
+TOTAL DES COTISATIONS ET CONTRIBUTIONS OBLIGATOIRES
+
+Valeur
+
+Valeur
+
+EXONÉRATIONS ET ALLÈGEMENTS DE COTISATIONS
+
+Valeur
+
+Valeur
+
+COTISATIONS ET CONTRIBUTIONS SOCIALES FACULTATIVES
+
+Base
+
+Taux
+
+Salarié
+
+Employeur
+
+Prévoyance, Incapacité, Invalidité, Décès, Autres
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Retraite supplémentaire
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+MONTANT NET SOCIAL
+
+Valeur
+
+REMBOURSEMENTS ET DÉDUCTIONS DIVERSES
+
+Base
+
+Taux
+
+Salarié
+
+Employeur
+
+Frais de transports
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Titres-restaurant
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Chèques vacances
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+Autres
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+MONTANT NET A PAYER AVANT IMPOT SUR LE REVENU
+
+Valeur
+
+IMPOT SUR LE REVENU
+
+Base
+
+Taux
+
+Salarié
+
+Cumul annuel
+
+Montant net imposable
+
+Valeur
+
+Valeur
+
+Montant net des HC/ HS/ RTT exonérées
+
+Valeur
+
+Valeur
+
+IMPÔT SUR LE REVENU PRÉLEVÉ À LA SOURCE
+
+Valeur
+
+Valeur
+
+Valeur
+
+Valeur
+
+MONTANT NET A PAYER (en Euros)
+
+Valeur
+
+TOTAL VERSÉ PAR L'EMPLOYEUR
+
+Valeur
+
+II.-La valeur associée à la mention “ Montant net social ” correspond au
+montant visé au 9° bis de l'article R. 3243-1 du code du travail :
+
+1° D'une part, la totalité des montants correspondant aux sommes, ainsi qu'aux
+avantages et accessoires en nature ou en argent qui y sont associés, dus en
+contrepartie ou à l'occasion d'un travail, d'une activité ou de l'exercice
+d'un mandat ou d'une fonction élective, ainsi qu'aux sommes destinées à
+compenser la perte de revenu d'activité, versées sous quelque forme que ce
+soit et quelle qu'en soit la dénomination, à l'exception des indemnités
+prévues à l'article L. 313-1 du code de la sécurité sociale lorsque
+l'employeur est subrogé de plein droit à l'assuré dans les conditions prévues
+au R. 323-11 du même code, ainsi que du financement prévu au III de l'article
+L. 911-7 et du versement mentionné au I de l'article L. 911-7-1 du même code ;
+
+2° D'autre part, le montant total des cotisations et contributions sociales
+d'origine légale ou conventionnelle à la charge du salarié.
+
+III.-La valeur associée à la mention “ Montant net imposable ” correspond au
+montant visé au 7° de l'article R. 3243-1 du code du travail duquel sont
+déduits les sommes payées et avantages en argent ou en nature mentionnés à
+l'article 83 du code général des impôts ainsi que la contribution mentionnée à
+l'article 154 quinquies du code général des impôts pour sa part admise en
+déduction de l'impôt sur le revenu et auquel sont ajoutées, le cas échéant, la
+part imposable des contributions des employeurs destinées au financement des
+prestations de protection sociale complémentaire entrant dans le champ des
+articles L. 911-1 et L. 911-2 du code de la sécurité sociale.
+
+IV.-La valeur associée à la mention “ Montant net des heures compl/ suppl.
+exonérées ” est égale à la valeur brute des éléments de rémunération
+mentionnés aux I et III de l'article L. 241-17 du code de la sécurité sociale
+réduite de la contribution mentionnée à l'article 154 quinquies du code
+général des impôts pour sa part admise en déduction de l'impôt sur le revenu.
+
+V.-Les valeurs associées à la mention “ Impôt sur le revenu prélevé à la
+source ” correspondent à la retenue à la source mentionnée au 9° de l'article
+R. 3243-1 du code du travail.
+
+Les valeurs associées à la mention “ cumul annuel ” correspondent à la somme
+des valeurs mentionnées au III, IV et V figurant sur les bulletins de paie
+déjà émis par l'employeur au titre des périodes comprises entre le 1er janvier
+et le 31 décembre de l'année à laquelle ils se rapportent.
+
+VI.-Les mentions “ Montant Brut ” et “ Montant net à payer ” ainsi que les
+montants associés apparaissent d'une manière qui en facilite la lisibilité par
+rapport aux autres lignes.
+
+### Règles
+
+```catala
+champ d'application MontantNetSocial:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Le montant net social apparaît dans la rédaction du 8 février 2023 et
+  # reste celui du II dans la rédaction du 30 juin 2024.
+  définition applicable égal à
+    texte sous forme Arrete201602251069231_2023_02_08
+    ou texte sous forme Arrete201602251069231_2024_06_30
+
+  étiquette sans_texte
+  définition sommes_retenues égal à 0 €
+  # II, 1° : « à l'exception des indemnités prévues à l'article L. 313-1
+  # [...] ainsi que du financement prévu au III de l'article L. 911-7 et du
+  # versement mentionné au I de l'article L. 911-7-1 ».
+  exception sans_texte
+  définition sommes_retenues sous condition applicable
+  conséquence égal à
+    sommes_dues - indemnités_journalières_subrogées - financement_santé_l911_7
+
+  # « la différence entre » le 1° et le 2°.
+  étiquette sans_texte
+  définition montant_net_social égal à 0 €
+  exception sans_texte
+  définition montant_net_social sous condition applicable
+  conséquence égal à sommes_retenues - cotisations_salariales
+
+champ d'application MontantNetHeuresExonérées:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition csg égal à
+    résultat de Cgi_154_quinquies.CsgDéductible avec {
+      -- date_appréciation: date_appréciation
+      -- revenu_de_remplacement: faux
+      -- taux_contribution: taux_csg
+      -- assiette: assiette_csg
+    }
+
+  étiquette sans_texte
+  définition csg_déductible égal à 0 €
+  exception sans_texte
+  définition csg_déductible sous condition applicable
+  conséquence égal à csg.contribution_déductible
+
+  # IV : « la valeur brute des éléments de rémunération mentionnés aux I et
+  # III de l'article L. 241-17 [...] réduite de la contribution mentionnée à
+  # l'article 154 quinquies [...] pour sa part admise en déduction ».
+  étiquette sans_texte
+  définition montant_net_heures égal à 0 €
+  exception sans_texte
+  définition montant_net_heures sous condition applicable
+  conséquence égal à rémunération_heures - csg_déductible
+
+  # Lecture retenue (voir plus haut) : toute la CSG des heures exonérées.
+  étiquette sans_texte
+  définition csg_non_déductible_du_net_imposable égal à 0 €
+  exception sans_texte
+  définition csg_non_déductible_du_net_imposable sous condition applicable
+  conséquence égal à
+    csg.contribution_déductible + csg.contribution_non_déductible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMontantNetSocial:
+  résultat r2022 contenu MontantNetSocial
+  résultat r2023 contenu MontantNetSocial
+  résultat r2026 contenu MontantNetSocial
+  résultat grand contenu MontantNetSocial
+
+champ d'application TestMontantNetSocial:
+  # Rédaction de 2022 : pas de montant net social.
+  définition r2022 égal à résultat de MontantNetSocial avec {
+    -- date_appréciation: |2023-02-07|
+    -- sommes_dues: 3 000 €
+    -- indemnités_journalières_subrogées: 0 €
+    -- financement_santé_l911_7: 0 €
+    -- cotisations_salariales: 700 €
+  }
+  définition r2023 égal à résultat de MontantNetSocial avec {
+    -- date_appréciation: |2023-02-08|
+    -- sommes_dues: 3 000 €
+    -- indemnités_journalières_subrogées: 0 €
+    -- financement_santé_l911_7: 0 €
+    -- cotisations_salariales: 700 €
+  }
+  # 2 800 € de salaire, 50 € d'avantage en nature, 400 € d'indemnités
+  # journalières versées par l'employeur subrogé, 15 € de versement santé,
+  # 612,34 € de cotisations salariales.
+  définition r2026 égal à résultat de MontantNetSocial avec {
+    -- date_appréciation: |2026-12-31|
+    -- sommes_dues: 3 265 €
+    -- indemnités_journalières_subrogées: 400 €
+    -- financement_santé_l911_7: 15 €
+    -- cotisations_salariales: 612,34 €
+  }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de MontantNetSocial avec {
+    -- date_appréciation: |2024-06-30|
+    -- sommes_dues: 30 000 000 €
+    -- indemnités_journalières_subrogées: 0 €
+    -- financement_santé_l911_7: 0 €
+    -- cotisations_salariales: 6 000 000 €
+  }
+  assertion non r2022.applicable
+  assertion r2022.montant_net_social = 0 €
+  assertion r2023.applicable
+  assertion r2023.montant_net_social = 2 300 €
+  assertion r2026.sommes_retenues = 2 850 €
+  assertion r2026.montant_net_social = 2 237,66 €
+  assertion grand.montant_net_social = 24 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestHeuresExonérées:
+  résultat r2018 contenu MontantNetHeuresExonérées
+  résultat r2019 contenu MontantNetHeuresExonérées
+  résultat r2026 contenu MontantNetHeuresExonérées
+
+champ d'application TestHeuresExonérées:
+  définition r2018 égal à résultat de MontantNetHeuresExonérées avec {
+    -- date_appréciation: |2018-12-31|
+    -- rémunération_heures: 200 €
+    -- assiette_csg: 196,50 €
+    -- taux_csg: 9,2%
+  }
+  # 200 € d'heures supplémentaires, CSG sur 98,25 % : 196,50 €.
+  # 6,8 % * 196,50 € = 13,362 €, soit 13,36 € ; 9,2 % * 196,50 € = 18,078 €.
+  définition r2019 égal à résultat de MontantNetHeuresExonérées avec {
+    -- date_appréciation: |2019-01-31|
+    -- rémunération_heures: 200 €
+    -- assiette_csg: 196,50 €
+    -- taux_csg: 9,2%
+  }
+  définition r2026 égal à résultat de MontantNetHeuresExonérées avec {
+    -- date_appréciation: |2026-12-31|
+    -- rémunération_heures: 1 000 €
+    -- assiette_csg: 982,50 €
+    -- taux_csg: 9,2%
+  }
+  assertion non r2018.applicable
+  assertion r2018.montant_net_heures = 0 €
+  assertion r2019.csg_déductible = 13,36 €
+  assertion r2019.montant_net_heures = 186,64 €
+  assertion r2019.csg_non_déductible_du_net_imposable = 18,08 €
+  assertion r2026.csg_déductible = 66,81 €
+  assertion r2026.montant_net_heures = 933,19 €
+  assertion r2026.csg_non_déductible_du_net_imposable = 90,39 €
+```

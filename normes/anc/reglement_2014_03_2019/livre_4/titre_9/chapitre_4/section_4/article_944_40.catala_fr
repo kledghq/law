@@ -17,13 +17,10 @@ premier jour de l'exercice ; la consolidation de 2019 est tenue pour les
 exercices ouverts du 1er janvier 2019 au 31 décembre 2024. Avant 2019 aucun
 texte n'est tenu ici ; à compter de 2025, l'article 1214-40.
 
-Lectures retenues : l'article dit que 401 est « débité par le crédit [...]
-d'un compte de la classe 6 pour le montant des factures d'avoir reçues » ;
-l'avoir reçu inverse donc les sens de la facture. Il ne le dit ni pour le
-compte 404 (débité « notamment » par la trésorerie et 405), ni pour les
-taxes : l'avoir sur immobilisation et les taxes qu'un avoir comprend suivent
-le même renversement, l'avoir annulant la facture à concurrence de son
-montant.
+Lecture retenue, comme pour l'article 1214-40 : l'article dit que 401 est
+« débité par le crédit [...] d'un compte de la classe 6 pour le montant des
+factures d'avoir reçues » ; il ne dit le sens ni du compte 404 et de son
+immobilisation pour un avoir, ni des taxes d'un avoir : `Absent`.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -56,11 +53,11 @@ déclaration champ d'application SensDesÉcritures:
   résultat applicable contenu booléen
   résultat compte_fournisseur contenu entier
   résultat compte_des_taxes_récupérables contenu entier
-  résultat sens_du_compte_fournisseur contenu Sens
+  résultat sens_du_compte_fournisseur contenu optionnel de Sens
   # Comptes de la classe 6, ou comptes d'immobilisations, hors taxes
   # récupérables.
-  résultat sens_de_la_contrepartie contenu Sens
-  résultat sens_des_taxes_récupérables contenu Sens
+  résultat sens_de_la_contrepartie contenu optionnel de Sens
+  résultat sens_des_taxes_récupérables contenu optionnel de Sens
 ```
 
 ### Texte applicable
@@ -169,18 +166,24 @@ champ d'application SensDesÉcritures:
 
   # « Le compte 401 est débité par le crédit [...] d'un compte de la classe 6
   # pour le montant des factures d'avoir reçues ».
+  # Le texte ne le dit ni pour un avoir sur immobilisation (404), ni pour les
+  # taxes d'un avoir : Absent.
   définition sens_du_compte_fournisseur égal à
     selon pièce sous forme
-    -- Facture: Crédit
-    -- Avoir: Débit
+    -- Facture: Présent contenu Crédit
+    -- Avoir: (selon nature sous forme
+      -- BiensOuServices: Présent contenu Débit
+      -- n'importe quel: Absent)
   définition sens_de_la_contrepartie égal à
     selon pièce sous forme
-    -- Facture: Débit
-    -- Avoir: Crédit
+    -- Facture: Présent contenu Débit
+    -- Avoir: (selon nature sous forme
+      -- BiensOuServices: Présent contenu Crédit
+      -- n'importe quel: Absent)
   définition sens_des_taxes_récupérables égal à
     selon pièce sous forme
-    -- Facture: Débit
-    -- Avoir: Crédit
+    -- Facture: Présent contenu Débit
+    -- Avoir: Absent
 ```
 
 ### Tests
@@ -198,9 +201,9 @@ champ d'application TestFacture:
   }
   assertion r.applicable
   assertion r.compte_fournisseur = 401
-  assertion r.sens_du_compte_fournisseur = Crédit
-  assertion r.sens_de_la_contrepartie = Débit
-  assertion r.sens_des_taxes_récupérables = Débit
+  assertion r.sens_du_compte_fournisseur = Présent contenu Crédit
+  assertion r.sens_de_la_contrepartie = Présent contenu Débit
+  assertion r.sens_des_taxes_récupérables = Présent contenu Débit
 
 #[test]
 déclaration champ d'application TestAvoirSurImmobilisation:
@@ -214,9 +217,9 @@ champ d'application TestAvoirSurImmobilisation:
   }
   assertion r.applicable
   assertion r.compte_fournisseur = 404
-  assertion r.sens_du_compte_fournisseur = Débit
-  assertion r.sens_de_la_contrepartie = Crédit
-  assertion r.sens_des_taxes_récupérables = Crédit
+  assertion r.sens_du_compte_fournisseur = Absent
+  assertion r.sens_de_la_contrepartie = Absent
+  assertion r.sens_des_taxes_récupérables = Absent
 
 #[test]
 déclaration champ d'application TestDates:

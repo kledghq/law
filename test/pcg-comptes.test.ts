@@ -158,15 +158,16 @@ describe('purchaseInvoiceAccounts and salesInvoiceAccounts (PCG art. 1214-40, 12
     expect(salesInvoiceAccounts()).toMatchObject({ customer: { number: '411' }, sales: { number: '70' }, collectedTaxes: { number: '4457' }, advancesReceived: { number: '4191' }, notYetInvoiced: { number: '418' } })
   })
 
-  it('gives the sides of an invoice and their reversal on a credit note', () => {
+  it('gives the sides of an invoice and, where the text says them, of a credit note', () => {
     const invoice = { supplier: 'credit', counterpart: 'debit', recoverableTaxes: 'debit' }
-    const creditNote = { supplier: 'debit', counterpart: 'credit', recoverableTaxes: 'credit' }
-    expect(purchaseInvoiceAccounts('goodsOrServices').sides).toEqual({ invoice, creditNote })
-    expect(purchaseInvoiceAccounts('tangibleAsset', { fiscalYearStart: '2026-12-13' })).toMatchObject({ version: 'Consolidation2026', sides: { invoice, creditNote } })
+    expect(purchaseInvoiceAccounts('goodsOrServices').sides).toEqual({ invoice, creditNote: { supplier: 'debit', counterpart: 'credit', recoverableTaxes: null } })
+    expect(purchaseInvoiceAccounts('tangibleAsset', { fiscalYearStart: '2026-12-13' })).toMatchObject({ version: 'Consolidation2026', sides: { invoice, creditNote: { supplier: null, counterpart: null, recoverableTaxes: null } } })
     expect(salesInvoiceAccounts({ fiscalYearStart: '2026-12-13' }).sides).toEqual({
       invoice: { customer: 'debit', sales: 'credit', collectedTaxes: 'credit' },
-      creditNote: { customer: 'credit', sales: 'debit', collectedTaxes: 'debit' },
+      creditNote: { customer: 'credit', sales: 'debit', collectedTaxes: null },
     })
+    expect(purchaseInvoiceAccounts('tangibleAsset', { fiscalYearStart: '2024-12-31' }).sides?.creditNote).toEqual({ supplier: null, counterpart: null, recoverableTaxes: null })
+    expect(salesInvoiceAccounts({ fiscalYearStart: '2024-12-31' }).sides?.creditNote.collectedTaxes).toBeNull()
   })
 
   it('reads art. 944-40 and 944-41 for fiscal years opened from 2019 to 2024, nothing before', () => {

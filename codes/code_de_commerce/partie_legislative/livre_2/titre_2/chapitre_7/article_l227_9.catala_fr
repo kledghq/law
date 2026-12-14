@@ -21,6 +21,18 @@ unique, lui, décide seul et répertorie ses décisions dans un registre
 (troisième alinéa), sans forme statutaire. Restent à l'appréciation : la
 lecture des statuts, la liste des décisions collectives qu'ils déterminent,
 la signature des documents, la tenue du registre.
+Le champ RégimeApprobation dit qui approuve les comptes et comment :
+avec plusieurs associés, la collectivité des associés, dans les formes et
+conditions des statuts (premier et deuxième alinéas : les attributions des
+assemblées de société anonyme sur les comptes annuels et les bénéfices sont
+exercées collectivement) ; avec un associé unique, celui-ci, sur des comptes
+et un rapport de gestion arrêtés par le président, sans pouvoir déléguer ses
+pouvoirs, ses décisions répertoriées dans un registre (troisième alinéa).
+Le champ ParamètresApprobation donne le délai de l'associé unique en mois
+(six).
+Restent à l'appréciation : les formes et conditions des décisions collectives,
+que les statuts déterminent (premier et deuxième alinéas), la signature des
+documents, la tenue du registre.
 
 Lecture retenue. « Dans les six mois de la clôture » : le même jour du
 sixième mois suivant, et le dernier jour de ce mois quand l'exercice est clos
@@ -69,6 +81,30 @@ déclaration champ d'application DépôtVautApprobation:
   interne texte contenu Texte
   résultat date_limite contenu date
   résultat vaut_approbation contenu booléen
+
+déclaration énumération Organe:
+  -- AssociéUnique
+  -- CollectivitéDesAssociés
+
+déclaration champ d'application RégimeApprobation:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  entrée associé_unique contenu booléen
+  interne texte contenu Texte
+  résultat organe contenu Organe
+  # Formes et conditions de la décision prévues par les statuts.
+  résultat formes_statutaires contenu booléen
+  # Comptes annuels et rapport de gestion arrêtés par le président.
+  résultat arrêtés_par_le_président contenu booléen
+  résultat délégation_interdite contenu booléen
+  # Décisions répertoriées dans un registre.
+  résultat registre_des_décisions contenu booléen
+
+déclaration champ d'application ParamètresApprobation:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # « dans le délai de six mois à compter de la clôture »
+  résultat délai_associé_unique_mois contenu entier
 ```
 
 ### Texte applicable
@@ -196,6 +232,42 @@ champ d'application DépôtVautApprobation:
     associé_unique et associé_personne_physique et associé_président
     et date_dépôt > date_appréciation
     et date_dépôt <= date_limite
+```
+
+```catala
+champ d'application RégimeApprobation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # Premier et deuxième alinéas : les attributions « de comptes annuels et de
+  # bénéfices sont, dans les conditions prévues par les statuts, exercées
+  # collectivement par les associés » ; troisième : « L'associé unique
+  # approuve les comptes ».
+  définition organe sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    si associé_unique alors AssociéUnique sinon CollectivitéDesAssociés
+  définition formes_statutaires sous condition non (texte sous forme AucunTexte)
+  conséquence égal à non associé_unique
+  # « les comptes annuels [...] sont arrêtés par le président »
+  définition arrêtés_par_le_président
+  sous condition non (texte sous forme AucunTexte)
+  conséquence égal à associé_unique
+  # « L'associé unique ne peut déléguer ses pouvoirs. »
+  définition délégation_interdite
+  sous condition non (texte sous forme AucunTexte)
+  conséquence égal à associé_unique
+  # « Ses décisions sont répertoriées dans un registre. »
+  définition registre_des_décisions
+  sous condition non (texte sous forme AucunTexte)
+  conséquence égal à associé_unique
+
+champ d'application ParamètresApprobation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition délai_associé_unique_mois
+  sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 6
 ```
 
 ### Tests
@@ -400,6 +472,29 @@ champ d'application TestDépôtPrésidentTiers:
 ```
 
 ```catala
+#[test]
+déclaration champ d'application TestRégimeApprobation:
+  résultat sasu contenu RégimeApprobation
+  résultat sas contenu RégimeApprobation
+  résultat paramètres contenu ParamètresApprobation
+
+champ d'application TestRégimeApprobation:
+  définition sasu égal à résultat de RégimeApprobation avec {
+    -- date_appréciation: |2025-12-31| -- associé_unique: vrai }
+  définition sas égal à résultat de RégimeApprobation avec {
+    -- date_appréciation: |2009-01-01| -- associé_unique: faux }
+  définition paramètres égal à résultat de ParamètresApprobation avec {
+    -- date_appréciation: |2025-10-01| }
+  assertion sasu.organe sous forme AssociéUnique
+  assertion sasu.arrêtés_par_le_président
+  assertion sasu.délégation_interdite
+  assertion sasu.registre_des_décisions
+  assertion non sasu.formes_statutaires
+  assertion sas.organe sous forme CollectivitéDesAssociés
+  assertion sas.formes_statutaires
+  assertion non sas.registre_des_décisions
+  assertion paramètres.délai_associé_unique_mois = 6
+
 #[test]
 déclaration champ d'application TestFormeDeDécision:
   résultat premier_jour contenu FormeDeDécision

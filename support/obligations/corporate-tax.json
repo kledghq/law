@@ -4,239 +4,682 @@
       "id": "IS-2065",
       "domain": "corporate-tax",
       "label": "Corporate tax return 2065-SD with its liasse (2033-A to 2033-G at the simplified regime, 2050 to 2059-G at the normal regime), filed electronically",
-      "source": ["CGI art. 223, 1", "CGI art. 53 A", "CGI art. 302 septies A bis", "CGI ann. III art. 38", "CGI art. 1649 quater B quater"],
-      "applies": {"profitTax": ["IS"]},
+      "source": [
+        "CGI art. 223, 1",
+        "CGI art. 53 A",
+        "CGI art. 302 septies A bis",
+        "CGI ann. III art. 38",
+        "CGI art. 1649 quater B quater"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": null,
+      "cases": [],
       "frequency": "each exercice, within three months of the closing; for an exercice closed on 31 December, by the second working day after 1 May",
       "kledg": {
-        "status": "partial",
-        "where": ["lib/liasse/build-liasse.ts", "lib/liasse/form-2065.ts", "lib/liasse/export-liasse.service.ts", "lib/corporate-tax/forms.ts", "lib/deadlines/rules.ts"],
-        "note": "Kledg prepares every table of the liasse box by box from the validated entries (PDF, CSV) and names each box it cannot read in the books; docs/conformite.md says it prepares only part of the lines of the liasse to file, and it transmits nothing (the return must go by EDI-TDFC, CGI art. 1649 quater B quater). Full support would take the remaining manual boxes (fed by records Kledg does not hold yet) and an EDI-TDFC export or a partner integration."
+        "status": "supported",
+        "where": [
+          "lib/liasse/tables.ts",
+          "lib/liasse/build-liasse.ts",
+          "lib/liasse/form-2065.ts",
+          "lib/liasse/cells.ts",
+          "lib/liasse/liasse-document.ts",
+          "lib/liasse/export-liasse.service.ts",
+          "lib/corporate-tax/compute.ts",
+          "lib/reports/statements/official-boxes.ts",
+          "lib/deadlines/engine.ts",
+          "docs/liasse-fiscale.md"
+        ],
+        "note": "Simple case: every table is laid out box by box; cadre G is filled from the records (form2065BisDistributions, eligible part, loans to associés from 455), cadre E from the rents of the IS page, the 2033-E CVAE value added and headcount hinted (capital-and-cover.test.ts, simple-sasu.db.test.ts). The facts only the user knows stay typed: activity description, signatory, undisclosed distributions, cadres H, I and the DSN salaries of J, 2033-E exemptions and special headcounts."
       },
-      "law": ["corporateTaxReturnDue", "returnAttachments", "form2033ABalanceSheet", "form2033BTaxResult", "form2050Assets", "form2051Liabilities", "form2052IncomeStatement", "form2058ATaxResult", "form2058BDeficits", "form2065BisDistributions", "liasseAdjustmentLine"]
+      "law": [
+        "corporateTaxReturnDue",
+        "returnAttachments",
+        "form2033ABalanceSheet",
+        "form2033BTaxResult",
+        "form2050Assets",
+        "form2051Liabilities",
+        "form2052IncomeStatement",
+        "form2058ATaxResult",
+        "form2058BDeficits",
+        "form2065BisDistributions",
+        "liasseAdjustmentLine"
+      ]
     },
     {
       "id": "IS-2571",
       "domain": "corporate-tax",
       "label": "Quarterly corporate tax instalments with the relevé 2571-SD (social contribution and contribution on rental income included)",
-      "source": ["CGI art. 1668, 1", "CGI ann. III art. 359"],
-      "applies": {"profitTax": ["IS"]},
+      "source": [
+        "CGI art. 1668, 1",
+        "CGI ann. III art. 359",
+        "CGI art. 1681 septies, 1",
+        "CGI art. 1649 quater B quater"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "from the second exercice, when the corporate tax of reference exceeds the exemption threshold of CGI art. 1668, 1",
+      "cases": [],
       "frequency": "four instalments, by 15 March, 15 June, 15 September and 15 December, in an order set by the closing date",
       "kledg": {
         "status": "supported",
-        "where": ["lib/corporate-tax/acomptes.ts", "lib/corporate-tax/load-corporate-tax.service.ts", "lib/deadlines/rules.ts"],
-        "note": "Computes the instalments of the next exercice on the relevé 2571 and lists them in the deadline calendar; the company pays them on impots.gouv.fr."
+        "where": [
+          "lib/corporate-tax/acomptes.ts",
+          "lib/corporate-tax/load-corporate-tax.service.ts",
+          "lib/corporate-tax/export-corporate-tax.service.tsx",
+          "lib/pdf/templates/corporate-tax-pdf.tsx",
+          "components/features/corporate-tax/corporate-tax-page.tsx",
+          "lib/deadlines/engine.ts"
+        ],
+        "note": "Simple case: one 2571-SD relevé per instalment with isInstalment2571: the first on year N-2, the second recomputed on N-1 with the A05 correction, social contribution lines B03 to B05 on the same reference, B01 on the last, A17/A18 after credits; shown on the page, PDF, CSV and MCP (simple-sasu.test.ts, simple-sasu.db.test.ts)."
       },
-      "law": ["corporateTaxInstalment", "corporateTaxInstalmentDates", "corporateTaxInstalmentRates", "corporateTaxInstalmentReference", "isInstalment2571", "isInstalment2571Rates", "instalmentExemption", "lastInstalmentMinimum", "socialContributionInstalments", "rentalIncomeContributionInstalment"]
+      "law": [
+        "corporateTaxInstalment",
+        "corporateTaxInstalmentDates",
+        "corporateTaxInstalmentRates",
+        "corporateTaxInstalmentReference",
+        "isInstalment2571",
+        "isInstalment2571Rates",
+        "instalmentExemption",
+        "lastInstalmentMinimum",
+        "socialContributionInstalments",
+        "rentalIncomeContributionInstalment"
+      ]
     },
     {
       "id": "IS-2572",
       "domain": "corporate-tax",
       "label": "Balance of the corporate tax with the relevé de solde 2572-SD",
-      "source": ["CGI art. 1668, 2"],
-      "applies": {"profitTax": ["IS"]},
+      "source": [
+        "CGI art. 1668, 2",
+        "CGI art. 1681 septies, 1",
+        "CGI art. 1649 quater B quater"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": null,
+      "cases": [],
       "frequency": "each exercice, by the 15th of the fourth month after the closing (15 May for a closing on 31 December)",
       "kledg": {
         "status": "supported",
-        "where": ["lib/corporate-tax/form-2572.ts", "lib/corporate-tax/compute.ts", "lib/corporate-tax/export-corporate-tax.service.tsx", "lib/deadlines/rules.ts"],
-        "note": "Fills the relevé 2572 from the IS worksheet (tax, contributions, instalments paid, credits entered) and books the charge."
+        "where": [
+          "lib/corporate-tax/form-2572.ts",
+          "lib/corporate-tax/load-corporate-tax.service.ts",
+          "lib/corporate-tax/export-corporate-tax.service.tsx",
+          "lib/pdf/templates/corporate-tax-pdf.tsx",
+          "lib/deadlines/engine.ts"
+        ],
+        "note": "Simple case: form2572 with the tax after credits; the instalments paid come from the account 444 debits (opening and closing entries excluded, last year's balance and the 699 carry-back subtracted) when none are typed; the view says which source was used (simple-sasu.db.test.ts). Non-simple: social and rental contributions paid on boxes 03/04."
       },
-      "law": ["isBalance2572", "isBalance2572LineCode", "corporateTaxBalanceDue", "corporateTaxSettlement", "corporateTax", "corporateTaxRates", "corporateTaxLiability"]
+      "law": [
+        "isBalance2572",
+        "isBalance2572LineCode",
+        "corporateTaxBalanceDue",
+        "corporateTaxSettlement",
+        "corporateTax",
+        "corporateTaxRates",
+        "corporateTaxLiability"
+      ]
     },
     {
       "id": "IS-CSB",
       "domain": "corporate-tax",
       "label": "Contribution sociale sur l'impôt sur les sociétés (3,3 % of the tax above an abatement of 763 000 €)",
-      "source": ["CGI art. 235 ter ZC"],
-      "applies": {"profitTax": ["IS"]},
+      "source": [
+        "CGI art. 235 ter ZC"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "when the corporate tax of a twelve-month period exceeds 763 000 €",
+      "cases": [
+        "large-company"
+      ],
+      "issue": "large-companies",
       "frequency": "each exercice, with the instalments (2571) and the balance (2572)",
       "kledg": {
-        "status": "supported",
-        "where": ["lib/corporate-tax/compute.ts", "lib/corporate-tax/acomptes.ts"],
-        "note": ""
+        "status": "partial",
+        "where": [
+          "lib/corporate-tax/rules.ts",
+          "lib/corporate-tax/compute.ts",
+          "lib/corporate-tax/acomptes.ts",
+          "lib/corporate-tax/form-2572.ts"
+        ],
+        "note": "socialContribution computes the contribution (rules.ts, compute.ts), socialContributionInstalments and socialContributionAdvancePayment its instalments (line B03) (tests law-rules.test.ts). Missing: the 2572 box 03 does not deduct the instalments paid (socialContributionPaidCents is not passed); a single B03 amount serves the four instalments, so the first one, due on the previous exercice, is wrong when the base changes."
       },
-      "law": ["socialContribution", "socialContributionRates", "socialContributionInstalments", "socialContributionInstalmentRates", "socialContributionAdvancePayment"]
+      "law": [
+        "socialContribution",
+        "socialContributionRates",
+        "socialContributionInstalments",
+        "socialContributionInstalmentRates",
+        "socialContributionAdvancePayment"
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/260"
     },
     {
       "id": "IS-CRL",
       "domain": "corporate-tax",
       "label": "Contribution sur les revenus locatifs (rent of premises in buildings completed for fifteen years or more, outside VAT)",
-      "source": ["CGI art. 234 nonies"],
-      "applies": {"profitTax": ["IS"]},
+      "source": [
+        "CGI art. 234 nonies"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "if it lets premises in buildings completed for fifteen years or more, outside VAT, for more than 1 830 € a year per premises",
+      "cases": [
+        "real-estate-owned"
+      ],
+      "issue": "premises",
       "frequency": "each exercice, with the instalments and the balance of the corporate tax",
       "kledg": {
-        "status": "supported",
-        "where": ["lib/corporate-tax/form-2572.ts", "lib/corporate-tax/acomptes.ts"],
-        "note": "The rents subject to the contribution are entered on the IS worksheet; Kledg computes the contribution on the 2572 and its instalments on the 2571."
+        "status": "partial",
+        "where": [
+          "lib/corporate-tax/acomptes.ts",
+          "lib/corporate-tax/form-2572.ts",
+          "lib/liasse/form-2065.ts",
+          "components/features/corporate-tax/corporate-tax-page.tsx"
+        ],
+        "note": "From the rents typed on the IS worksheet, Kledg computes the instalment (isInstalment2571 line B01, with the last instalment) and the balance (isBalance2572 IV, rentalIncomeContribution) (tests law-rules.test.ts, vehicles-and-inputs.test.ts). Missing: rentalIncomeScope (premises of fifteen years or more, outside VAT) is never called and the rents are not read from the books; 2065 cadre E stays manual; the 2572 box 04 does not deduct the B01 instalment paid (rentalContributionPaidCents not passed)."
       },
-      "law": ["rentalIncomeContribution", "rentalIncomeContributionInstalment", "rentalIncomeScope"]
+      "law": [
+        "rentalIncomeContribution",
+        "rentalIncomeContributionInstalment",
+        "rentalIncomeScope"
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/262"
     },
     {
       "id": "IS-2573",
       "domain": "corporate-tax",
       "label": "Claim for the refund of an excess of instalments or of a refundable credit (2573-SD)",
-      "source": ["CGI art. 1668, 2", "CGI art. 220 quinquies"],
-      "applies": {"profitTax": ["IS"]},
+      "source": [
+        "CGI art. 1668, 2",
+        "CGI art. 220 quinquies"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "if the instalments paid exceed the tax, or a refundable credit (carry-back claim, tax credit) is claimed",
+      "cases": [],
       "frequency": "event-driven, with the relevé de solde or within the claim period",
       "kledg": {
-        "status": "partial",
-        "where": ["lib/corporate-tax/form-2572.ts", "lib/corporate-tax/checks.ts"],
-        "note": "Kledg shows the excess on the 2572 (box 12) and when a carry-back claim becomes refundable, and says to claim it on the 2573-SD; it does not fill the 2573. Supporting it would take laying out the 2573 from the 2572 excess and the claims recorded (the law package has carryBackClaimRefund and carryBackEarlyRefundInterest)."
+        "status": "supported",
+        "where": [
+          "lib/corporate-tax/form-2572.ts",
+          "lib/corporate-tax/checks.ts",
+          "lib/corporate-tax/forms.ts",
+          "components/features/corporate-tax/corporate-tax-page.tsx"
+        ],
+        "note": "Simple case: lib/corporate-tax/form-2573.ts prepares the claim for instalments paid above the tax after credits (corporateTaxSettlement) and the year's carry-back claim (carryBackClaimRefund, carryBackClaimUse) (simple-sasu.test.ts). Tax credits are kledghq/kledg#266."
       },
-      "law": ["carryBackClaimRefund", "carryBackEarlyRefundInterest", "corporateTaxSettlement"]
+      "law": [
+        "carryBackClaimRefund",
+        "carryBackEarlyRefundInterest",
+        "corporateTaxSettlement"
+      ]
     },
     {
       "id": "IS-2039",
       "domain": "corporate-tax",
       "label": "Option for the carry-back of a deficit (déclaration 2039-SD with the return)",
-      "source": ["CGI art. 220 quinquies"],
-      "applies": {"profitTax": ["IS"]},
+      "source": [
+        "CGI art. 220 quinquies"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "if the company opts to carry a deficit back against the profit of the previous exercice",
+      "cases": [
+        "tax-credits"
+      ],
+      "issue": "tax-credits",
       "frequency": "event-driven, with the return of the deficit exercice",
       "kledg": {
-        "status": "supported",
-        "where": ["lib/corporate-tax/forms.ts", "lib/corporate-tax/adjustments.ts", "lib/corporate-tax/checks.ts"],
-        "note": "Computes the claim within the cap and the undistributed profit and lays out the 2039 from the law package."
+        "status": "partial",
+        "where": [
+          "lib/corporate-tax/forms.ts",
+          "lib/corporate-tax/compute.ts",
+          "lib/corporate-tax/adjustments.ts",
+          "lib/corporate-tax/checks.ts",
+          "components/features/corporate-tax/corporate-tax-page.tsx",
+          "lib/mcp/corporate-tax-tools.ts"
+        ],
+        "note": "carryBackForm2039 calls form2039, carryBackClaimRefund and carryBackClaimUse, and carryBackCap and carryBackClaim feed the worksheet (tests vehicles-and-inputs.test.ts, law-rules.test.ts, corporate-tax-page.test.tsx). Missing: only nine summary figures are shown, not the boxes of the form by column (Kledg says it computes the amounts without reproducing the boxes); the distributed part is split between columns pro rata; the 2039 is not in the IS PDF or CSV (page and MCP only)."
       },
-      "law": ["form2039", "carryBack", "carryBackCap", "carryBackClaim", "carryBackClaimUse", "carryBackClaimRefund"]
+      "law": [
+        "form2039",
+        "carryBack",
+        "carryBackCap",
+        "carryBackClaim",
+        "carryBackClaimUse",
+        "carryBackClaimRefund"
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/266"
     },
     {
       "id": "IS-CREDITS",
       "domain": "corporate-tax",
       "label": "Tax credits and reductions claimed on the IS (déclarations 2069-RCI, 2069-A for the research credit)",
-      "source": ["CGI art. 244 quater B", "CGI ann. III art. 49 septies M", "CGI art. 238 bis"],
-      "applies": {"profitTax": ["IS"]},
+      "source": [
+        "CGI art. 244 quater B",
+        "CGI ann. III art. 49 septies M",
+        "CGI art. 238 bis"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "if the company claims a tax credit or reduction (research, innovation, patronage...)",
+      "cases": [
+        "tax-credits"
+      ],
+      "issue": "tax-credits",
       "frequency": "each exercice, with the balance of the tax",
       "kledg": {
         "status": "partial",
-        "where": ["lib/corporate-tax/compute.ts", "lib/corporate-tax/adjustments.ts", "lib/corporate-tax/checks.ts"],
-        "note": "Kledg computes the patronage reduction (60 %, caps) and imputes it; other credits are entered as amounts on the worksheet; neither the 2069-RCI nor the 2069-A is produced and no credit other than patronage is computed. Supporting it would take the 2069-RCI layout and the base of each credit (research expenses for the CIR)."
+        "where": [
+          "lib/corporate-tax/adjustments.ts",
+          "lib/corporate-tax/checks.ts",
+          "lib/corporate-tax/compute.ts",
+          "lib/corporate-tax/forms.ts"
+        ],
+        "note": "patronageReduction computes the patronage reduction (adjustments.ts, checks.ts; tests law-rules.test.ts); other credits are typed as amounts on the worksheet and on the credit lines of the 2571. Missing: no 2069-RCI or 2069-A; no credit other than patronage is computed (overseasInvestmentCredit is never called; research, innovation and family credits have no base)."
       },
-      "law": ["patronageReduction", "overseasInvestmentCredit"]
+      "law": [
+        "patronageReduction",
+        "overseasInvestmentCredit"
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/266"
     },
     {
       "id": "IS-2067",
       "domain": "corporate-tax",
       "label": "Relevé détaillé des frais généraux (2067-SD): pay of the 5 or 10 best-paid persons, travel, vehicles and residences, gifts",
-      "source": ["CGI art. 54 quater", "CGI ann. IV art. 4 J"],
-      "applies": {"profitTax": ["IS"]},
+      "source": [
+        "CGI art. 54 quater",
+        "CGI ann. IV art. 4 J"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "if one category exceeds its threshold: 270 000 € (540 000 € above 200 employees) for the 5 or 10 best-paid persons, or 50 000 € for one of them; 15 000 € of their travel costs; 30 000 € of vehicles and premises outside the business; 3 000 € of gifts; 6 100 € of reception costs",
+      "cases": [
+        "president-paid"
+      ],
       "frequency": "each exercice, with the return",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Not in Kledg, though a SASU paying its president more than 50 000 € a year must file it. Supporting it would take the pay of each director and best-paid employee (accounts 641 by person) and the categories of costs by person; the law package has highestPaidHeadcount (5 or 10 persons)."
+        "status": "supported",
+        "where": [
+          "lib/general-expenses/"
+        ],
+        "note": "Simple case: the trigger, thresholds and number of persons come from generalExpensesStatement (CGI ann. IV 4 J); Kledg ranks the best-paid persons from the payslips, covers the five categories, produces the worksheet and the deadline with the liasse (no online extension, BOI-BIC-DECLA-30-20-10 § 230), with tests. The category accounts and the form frames stay LAW-MISSING (presentation)."
       },
-      "law": ["highestPaidHeadcount"]
+      "law": [
+        "generalExpensesStatement",
+        "highestPaidHeadcount"
+      ]
     },
     {
       "id": "IS-ASSETS-TAX",
       "domain": "corporate-tax",
       "label": "Taxe sur les actifs non professionnels des sociétés patrimoniales (20 %)",
-      "source": ["CGI art. 235 ter C"],
-      "applies": {"profitTax": ["IS"]},
+      "source": [
+        "CGI art. 235 ter C"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "exercices closed from 31 December 2026, for a holding company controlled by natural persons whose non-professional assets reach the thresholds of the article",
+      "cases": [
+        "group"
+      ],
+      "issue": "groups-and-holdings",
       "frequency": "each exercice, paid by the balance date of the corporate tax",
       "kledg": {
         "status": "partial",
-        "where": ["lib/corporate-tax/non-professional-assets.ts", "lib/corporate-tax/adjustments.ts", "lib/deadlines/rules.ts"],
-        "note": "The IS worksheet flags companies that may owe it and the deadline names it; the tax is not computed. Supporting it would take the classification of the assets (professional or not) and their value at the closing; the law package has nonProfessionalAssetsTax."
+        "where": [
+          "lib/corporate-tax/non-professional-assets.ts",
+          "lib/corporate-tax/adjustments.ts",
+          "lib/corporate-tax/checks.ts",
+          "lib/deadlines/rules.ts"
+        ],
+        "note": "nonProfessionalAssetsTest calls nonProfessionalAssetsTax with a zero base only to flag a company that may be liable, from book values and passive income; the balance deadline names the tax. Missing: the tax itself (classification and market value of the assets at the closing, control by natural persons), its annex to the return and its entry."
       },
-      "law": ["nonProfessionalAssetsTax"]
+      "law": [
+        "nonProfessionalAssetsTax"
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/258"
     },
     {
       "id": "IS-EXCEPTIONAL",
       "domain": "corporate-tax",
       "label": "Contribution exceptionnelle sur les bénéfices des grandes entreprises",
-      "source": ["Loi n° 2025-127 du 14 février 2025, art. 48"],
-      "applies": {"profitTax": ["IS"]},
+      "source": [
+        "Loi n° 2025-127 du 14 février 2025, art. 48"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "turnover of at least 1 billion euros, first two exercices closed from 31 December 2025",
+      "cases": [
+        "large-company"
+      ],
+      "issue": "large-companies",
       "frequency": "each exercice concerned, with the balance of the tax",
       "kledg": {
         "status": "missing",
         "where": [],
         "note": "docs/conformite.md says Kledg does not compute it; no small company reaches the threshold. The law package has exceptionalContributionTurnover and form2065ExceptionalContribution."
       },
-      "law": ["exceptionalContributionTurnover", "form2065ExceptionalContribution"]
+      "law": [
+        "exceptionalContributionTurnover",
+        "form2065ExceptionalContribution"
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/260"
     },
     {
       "id": "IS-SUMPTUARY",
       "domain": "corporate-tax",
       "label": "Approval by the associés of the sumptuary and non-deductible expenses of CGI art. 39, 4",
-      "source": ["CGI art. 223 quater"],
-      "applies": {"profitTax": ["IS"]},
+      "source": [
+        "CGI art. 223 quater"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": null,
+      "cases": [],
       "frequency": "each exercice, at the approval of the accounts",
       "kledg": {
         "status": "supported",
-        "where": ["lib/approval/documents/build.ts", "lib/corporate-tax/forms.ts"],
-        "note": "The approval resolution approves the amount entered, or states that there is none."
+        "where": [
+          "lib/approval/documents/build.ts",
+          "lib/approval/pack.ts",
+          "components/features/approval/approval-form.tsx"
+        ],
+        "note": "Simple case: a manual line kind to box 322 (2033-B) or WF (2058-A); its total plus vehicle depreciation above the cap gives the global amount the approval states (sumptuaryExpensesApproval, CGI 223 quater), prefilled, with a warning when unanswered (simple-sasu.db.test.ts). The add-back line code is LAW-MISSING (liasseAdjustmentLine lacks it)."
       },
-      "law": ["sumptuaryExpensesApproval"]
+      "law": [
+        "sumptuaryExpensesApproval"
+      ]
     },
     {
       "id": "IS-243-BIS",
       "domain": "corporate-tax",
       "label": "Recall of the dividends of the last three exercices in the allocation resolution",
-      "source": ["CGI art. 243 bis"],
-      "applies": {"profitTax": ["IS"]},
+      "source": [
+        "CGI art. 243 bis"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": null,
+      "cases": [
+        "dividends"
+      ],
       "frequency": "each exercice, at the approval of the accounts",
       "kledg": {
         "status": "supported",
-        "where": ["lib/approval/documents/build.ts"],
-        "note": "The dividends of the three previous exercices are asked when Kledg does not hold them."
+        "where": [
+          "lib/approval/pack.ts",
+          "lib/approval/documents/build.ts",
+          "components/features/approval/approval-form.tsx"
+        ],
+        "note": "Simple case: priorDividendsRecall for the three exercices, prefilled from the distributions recorded in Kledg (eligible part: natural persons resident in France) when Kledg holds the three years and there is one share category (simple-sasu.db.test.ts)."
       },
-      "law": ["priorDividendsRecall"]
+      "law": [
+        "priorDividendsRecall"
+      ]
     },
     {
       "id": "IS-CESSATION",
       "domain": "corporate-tax",
       "label": "Return of the profit within sixty days of a cessation, dissolution or transfer of the business",
-      "source": ["CGI art. 201, 3", "CGI art. 221, 2"],
-      "applies": {"profitTax": ["IS"]},
+      "source": [
+        "CGI art. 201, 3",
+        "CGI art. 221, 2"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "on a cessation, a dissolution, a transfer of the seat abroad or a transformation creating a new legal person",
+      "cases": [
+        "events-rare"
+      ],
+      "issue": "rare-events",
       "frequency": "event-driven, within sixty days",
       "kledg": {
         "status": "missing",
         "where": [],
         "note": "Kledg has no cessation event. Supporting it would take a cessation date on the company, a short last exercice closed at that date (the liasse and IS worksheet already work on any exercice) and the sixty-day deadline."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/263"
     },
     {
       "id": "IS-GROUP",
       "domain": "corporate-tax",
       "label": "Tax consolidation (intégration fiscale): option, group return and results of the group",
-      "source": ["CGI art. 223 A"],
-      "applies": {"profitTax": ["IS"]},
+      "source": [
+        "CGI art. 223 A"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "if a parent company holding 95 % or more of subsidiaries opts for the regime",
+      "cases": [
+        "group"
+      ],
+      "issue": "groups-and-holdings",
       "frequency": "each exercice of the group",
       "kledg": {
         "status": "partial",
-        "where": ["lib/group/tax-integration.ts", "lib/group/get-group-tax.service.ts"],
-        "note": "The group view simulates the perimeter and the tax of an integrated group; the option and the group return (result of the group and its neutralisations) are not produced. Supporting it would take the group return tables from the results of each member."
+        "where": [
+          "lib/group/tax-integration.ts",
+          "lib/group/get-group-tax.service.ts",
+          "components/features/group/tax-view.tsx"
+        ],
+        "note": "tax-integration.ts simulates the perimeter (groupHolding, groupMemberExercice), the result of the group with groupDividendDeduction and its tax, as an indicative view (tests tax-integration.test.ts). Missing: the option, the group return (result of the group and its neutralisations, 2058-A-SD to 2058-ES), the group box of the 2065, the instalments and balance of the parent for the group; groupIndirectHolding is not called."
       },
-      "law": ["groupHolding", "groupIndirectHolding", "groupMemberExercice", "groupDividendDeduction"]
+      "law": [
+        "groupHolding",
+        "groupIndirectHolding",
+        "groupMemberExercice",
+        "groupDividendDeduction"
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/258"
     },
     {
       "id": "IS-2257",
       "domain": "corporate-tax",
       "label": "Transfer pricing documentation return (2257-SD)",
-      "source": ["CGI art. 223 quinquies B"],
-      "applies": {"profitTax": ["IS"]},
+      "source": [
+        "CGI art. 223 quinquies B"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
       "when": "turnover or gross assets of 50 million euros or more, or held by or holding such an entity",
+      "cases": [
+        "large-company"
+      ],
+      "issue": "large-companies",
       "frequency": "each exercice, within six months after the deadline of the corporate tax return",
       "kledg": {
         "status": "missing",
         "where": [],
         "note": "Outside the size of Kledg's companies; the management fees module records intra-group billing but no 2257."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/260"
+    },
+    {
+      "id": "IS-PARTNER-INTEREST",
+      "domain": "corporate-tax",
+      "label": "Deduction cap on interest paid on associés' current accounts (average rate of variable-rate loans to companies, capital fully paid up) and the add-back of the excess on the liasse",
+      "source": [
+        "CGI art. 39, 1, 3°",
+        "CGI art. 212, I"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
+      "when": "if it pays interest on sums left or lent by its associés (current accounts, loans)",
+      "cases": [
+        "loans"
+      ],
+      "frequency": "each exercice, in the return of results (2058-A line XZ, 2033-B line 330)",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/corporate-tax/partner-interest.ts",
+          "lib/corporate-tax/checks.ts",
+          "lib/corporate-tax/forms.ts"
+        ],
+        "note": "The average sums left by the associé are computed day by day from the 455 balances (averageSumsLeftCents) and the excess with partnerInterestLimit (simple-sasu.db.test.ts). Partial: the limit rate (BOI-BIC-CHG-50-50-30, CGI 39, 1, 3°) and the legal rate (C. mon. fin. L313-2) are typed by the user; they should come from @kledg/law."
+      },
+      "law": [
+        "partnerInterestLimit"
+      ]
+    },
+    {
+      "id": "IS-209B",
+      "domain": "corporate-tax",
+      "label": "Profits of a controlled foreign entity in a privileged tax regime (CFC): share taxed in France and the documents attached to the return",
+      "source": [
+        "CGI art. 209 B"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
+      "when": "if it holds more than 50 % (5 % in some cases) of an entity or exploits an enterprise established outside France and subject there to a privileged tax regime (CGI art. 238 A)",
+      "cases": [
+        "group"
+      ],
+      "issue": "groups-and-holdings",
+      "frequency": "each exercice, with the return of results",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "lib/corporate-tax/compute.ts only labels the subtotal line K7 of the liasse; Kledg holds no foreign holding, computes no share of foreign profit and produces none of the documents."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/258"
+    },
+    {
+      "id": "IS-54-SEPTIES",
+      "domain": "corporate-tax",
+      "label": "Statement of the gains in deferral (état de suivi des plus-values en sursis) and register of the deferred gains after a merger, partial contribution of assets, split or contribution of shares",
+      "source": [
+        "CGI art. 54 septies"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
+      "when": "after an operation placed under a deferral regime (CGI art. 38, 7 bis; 210 A to 210 C; 151 octies...): the company receiving or contributing the assets",
+      "cases": [
+        "events-rare"
+      ],
+      "issue": "rare-events",
+      "frequency": "the statement each exercice of the operation, with the return; the register kept until the assets leave the company",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg records no restructuring operation and no deferred gain."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/263"
+    },
+    {
+      "id": "IS-2258",
+      "domain": "corporate-tax",
+      "label": "Country-by-country report (déclaration pays par pays 2258-SD) of a group with a consolidated turnover of 750 million euros or more",
+      "source": [
+        "CGI art. 223 quinquies C"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
+      "when": "it heads such a group, or is a French entity of it designated to file or whose foreign parent files in no state exchanging the report",
+      "cases": [
+        "large-company",
+        "group"
+      ],
+      "frequency": "each exercice, within twelve months of the closing",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "Group-level reporting; Kledg holds no group data.the report is built from the group's consolidated data, beyond the books of one company. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
+      },
+      "law": []
+    },
+    {
+      "id": "IS-PILLAR2",
+      "domain": "corporate-tax",
+      "label": "Global minimum tax of large groups (Pillar 2): notification 2065-INT, information return 2259-SD and complementary tax 2272-SD",
+      "source": [
+        "CGI art. 223 VJ",
+        "CGI art. 223 VL",
+        "CGI art. 223 WW"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
+      "when": "member of a multinational or domestic group whose consolidated revenue reached 750 million euros in at least two of the four previous exercices",
+      "cases": [
+        "large-company",
+        "group"
+      ],
+      "frequency": "each exercice: 2065-INT with the return of results; 2259-SD and 2272-SD within fifteen months of the closing (eighteen for the first exercice)",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "Kledg holds no group data.computed at the level of the group from its consolidated accounts. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
       },
       "law": []
     }

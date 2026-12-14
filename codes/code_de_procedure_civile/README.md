@@ -1,10 +1,10 @@
 # Code de procédure civile
 
-2099 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2099 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Livre Ier : Dispositions communes à toutes les juridictions](livre_1/README.md): 868 articles
+- [Livre Ier : Dispositions communes à toutes les juridictions](livre_1/README.md): 868 articles, 1 in Catala
 - [Annexes](annexes/README.md): 66 articles
 - [Livre II : Dispositions particulières à chaque juridiction.](livre_2/README.md): 373 articles
 - [Livre III : Dispositions particulières à certaines matières](livre_3/README.md): 628 articles

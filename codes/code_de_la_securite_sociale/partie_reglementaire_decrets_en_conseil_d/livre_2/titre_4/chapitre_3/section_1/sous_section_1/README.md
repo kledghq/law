@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../../README.md) › [Livre II : Organisation du régime général - Action de prévention - Action sanitaire et sociale des caisses](../../../../README.md) › [Titre IV : Ressources](../../../README.md) › [Chapitre 3 : Recouvrement - Sûretés - Prescription - Contrôle](../../README.md) › [Section 1 : Recouvrement](../README.md)
 
-28 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+28 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -11,7 +11,7 @@
 - [Article R243-2](article_r243_2.md)
 - [Article R243-3](article_r243_3.md)
 - [Article R243-4](article_r243_4.md)
-- [Article R243-6](article_r243_6.md)
+- [Article R243-6](article_r243_6.catala_fr): in Catala, module Securite_sociale_r243_6
 - [Article R243-6-1](article_r243_6_1.md)
 - [Article R243-6-3](article_r243_6_3.md)
 - [Article R243-7](article_r243_7.md)

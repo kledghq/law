@@ -24,153 +24,175 @@ const $P2 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/sec
 const $P3 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 55, 12, 55, 25, ["Code général des impôts, annexe III, article 369"])
 const $P4 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 56, 12, 56, 23, ["Code général des impôts, annexe III, article 369"])
 const $P5 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 62, 12, 62, 23, ["Code général des impôts, annexe III, article 369"])
-const $P6 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 78, 12, 78, 23, ["Code général des impôts, annexe III, article 369"])
-const $P7 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 89, 12, 89, 22, ["Code général des impôts, annexe III, article 369"])
-const $P8 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 92, 12, 92, 23, ["Code général des impôts, annexe III, article 369"])
-const $P9 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 101, 12, 101, 22, ["Code général des impôts, annexe III, article 369"])
-const $P10 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 103, 12, 103, 33, ["Code général des impôts, annexe III, article 369"])
-const $P11 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 106, 12, 106, 36, ["Code général des impôts, annexe III, article 369"])
-const $P12 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 120, 12, 120, 22, ["Code général des impôts, annexe III, article 369"])
-const $P13 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 121, 12, 121, 20, ["Code général des impôts, annexe III, article 369"])
-const $P14 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 129, 27, 129, 37, ["Texte applicable", "Code général des impôts, annexe III, article 369"])
-const $P15 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 134, 22, 134, 42, ["Texte applicable", "Code général des impôts, annexe III, article 369"])
-const $P16 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 209, 5, 210, 57, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P17 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 211, 32, 211, 65, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P18 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 211, 37, 211, 42, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P19 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 212, 39, 212, 46, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P20 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 213, 35, 213, 43, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P21 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 217, 5, 219, 28, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P22 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 224, 33, 224, 54, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P23 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 230, 5, 230, 32, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P24 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 230, 5, 230, 59, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P25 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 232, 5, 238, 57, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P26 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 233, 15, 233, 29, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P27 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 235, 51, 235, 75, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P28 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 241, 5, 241, 63, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P29 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 241, 8, 241, 13, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P30 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 241, 16, 241, 30, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P31 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 241, 37, 241, 42, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P32 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 241, 49, 241, 63, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P33 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 245, 5, 246, 57, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P34 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 247, 32, 247, 65, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P35 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 247, 37, 247, 42, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P36 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 252, 5, 259, 63, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P37 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 263, 5, 264, 57, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P38 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 265, 32, 265, 65, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P39 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 265, 37, 265, 42, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P40 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 268, 5, 270, 66, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
-const $P41 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 316, 32, 316, 65, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
-const $P42 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 320, 5, 320, 32, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
-const $P43 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 320, 5, 320, 59, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
-const $P44 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 322, 5, 326, 57, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
-const $P45 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 323, 15, 323, 35, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
-const $P46 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 324, 51, 324, 75, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
-const $P47 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 328, 5, 328, 75, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
-const $P48 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 328, 8, 328, 13, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
-const $P49 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 328, 16, 328, 36, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
-const $P50 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 328, 43, 328, 48, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
-const $P51 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 328, 55, 328, 75, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
-const $P52 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 343, 5, 345, 52, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
-const $P53 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 353, 12, 353, 17, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P54 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 357, 5, 358, 52, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P55 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 359, 3, 359, 40, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P56 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 365, 12, 365, 13, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P57 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 366, 12, 366, 13, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P58 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 367, 12, 367, 13, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P59 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 368, 12, 368, 13, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P60 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 369, 12, 369, 13, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P61 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 372, 23, 373, 78, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P62 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 374, 23, 375, 75, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P63 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 376, 23, 377, 76, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P64 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 378, 23, 379, 79, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P65 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 380, 23, 382, 45, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P66 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 383, 3, 383, 46, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P67 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 384, 3, 384, 51, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P68 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 385, 3, 385, 51, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P69 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 386, 3, 386, 47, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P70 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 387, 3, 387, 47, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P71 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 391, 12, 391, 17, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P72 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 392, 12, 392, 21, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P73 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 393, 12, 393, 20, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P74 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 394, 12, 394, 21, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P75 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 395, 12, 395, 29, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P76 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 396, 12, 396, 17, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P77 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 397, 12, 397, 26, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P78 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 398, 12, 398, 24, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P79 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 401, 27, 402, 70, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P80 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 403, 31, 404, 70, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P81 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 405, 30, 407, 26, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P82 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 408, 31, 410, 60, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P83 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 411, 39, 413, 60, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P84 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 414, 27, 416, 47, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P85 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 417, 36, 419, 47, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P86 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 420, 34, 422, 47, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P87 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 423, 3, 423, 45, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P88 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 424, 3, 424, 49, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P89 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 425, 3, 425, 48, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P90 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 426, 3, 426, 49, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P91 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 427, 3, 427, 57, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P92 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 428, 3, 428, 45, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P93 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 430, 3, 430, 54, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P94 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 431, 3, 431, 52, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P95 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 435, 12, 435, 23, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P96 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 440, 5, 440, 57, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P97 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 441, 3, 441, 39, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P98 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 442, 3, 442, 80, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P99 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 443, 3, 443, 80, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P100 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 447, 12, 447, 21, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P101 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 448, 12, 448, 21, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P102 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 449, 12, 449, 23, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P103 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 450, 12, 450, 27, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P104 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 451, 12, 451, 17, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P105 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 454, 31, 457, 25, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P106 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 458, 31, 461, 25, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P107 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 462, 33, 465, 30, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P108 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 466, 37, 469, 30, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P109 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 470, 27, 473, 30, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P110 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 474, 3, 474, 31, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P111 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 475, 3, 475, 35, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P112 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 476, 3, 476, 33, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P113 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 477, 3, 477, 41, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P114 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 478, 3, 478, 31, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P115 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 484, 12, 484, 20, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P116 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 485, 12, 485, 21, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P117 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 486, 12, 486, 29, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P118 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 487, 12, 487, 17, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P119 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 490, 30, 492, 26, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P120 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 493, 31, 495, 60, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P121 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 497, 39, 499, 60, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P122 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 500, 27, 502, 26, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P123 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 503, 3, 503, 71, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P124 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 504, 3, 504, 49, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P125 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 505, 3, 505, 57, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P6 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 79, 12, 79, 23, ["Code général des impôts, annexe III, article 369"])
+const $P7 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 86, 12, 86, 24, ["Code général des impôts, annexe III, article 369"])
+const $P8 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 88, 12, 88, 25, ["Code général des impôts, annexe III, article 369"])
+const $P9 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 90, 12, 90, 22, ["Code général des impôts, annexe III, article 369"])
+const $P10 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 101, 12, 101, 22, ["Code général des impôts, annexe III, article 369"])
+const $P11 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 104, 12, 104, 23, ["Code général des impôts, annexe III, article 369"])
+const $P12 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 113, 12, 113, 22, ["Code général des impôts, annexe III, article 369"])
+const $P13 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 115, 12, 115, 33, ["Code général des impôts, annexe III, article 369"])
+const $P14 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 118, 12, 118, 36, ["Code général des impôts, annexe III, article 369"])
+const $P15 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 132, 12, 132, 22, ["Code général des impôts, annexe III, article 369"])
+const $P16 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 133, 12, 133, 20, ["Code général des impôts, annexe III, article 369"])
+const $P17 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 141, 27, 141, 37, ["Texte applicable", "Code général des impôts, annexe III, article 369"])
+const $P18 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 146, 22, 146, 42, ["Texte applicable", "Code général des impôts, annexe III, article 369"])
+const $P19 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 221, 5, 222, 57, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P20 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 223, 32, 223, 65, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P21 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 223, 37, 223, 42, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P22 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 224, 39, 224, 46, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P23 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 225, 35, 225, 43, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P24 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 229, 5, 231, 28, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P25 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 236, 33, 236, 54, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P26 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 242, 5, 243, 50, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P27 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 245, 5, 245, 32, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P28 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 245, 5, 245, 80, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P29 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 245, 57, 245, 67, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P30 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 247, 5, 255, 41, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P31 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 248, 15, 248, 29, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P32 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 251, 7, 251, 59, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P33 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 251, 34, 251, 44, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P34 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 255, 19, 255, 29, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P35 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 258, 5, 258, 63, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P36 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 258, 8, 258, 13, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P37 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 258, 16, 258, 30, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P38 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 258, 37, 258, 42, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P39 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 258, 49, 258, 63, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P40 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 262, 5, 263, 57, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P41 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 267, 5, 267, 52, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P42 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 267, 8, 267, 13, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P43 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 269, 5, 269, 52, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P44 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 269, 8, 269, 13, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P45 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 271, 5, 271, 51, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P46 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 271, 8, 271, 13, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P47 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 275, 5, 276, 57, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P48 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 277, 32, 277, 65, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P49 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 277, 37, 277, 42, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P50 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 282, 5, 289, 63, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P51 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 293, 5, 294, 57, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P52 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 295, 32, 295, 65, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P53 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 295, 37, 295, 42, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P54 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 298, 5, 300, 66, ["Version à compter du 2013-01-01", "Code général des impôts, annexe III, article 369"])
+const $P55 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 346, 32, 346, 65, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
+const $P56 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 350, 5, 350, 32, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
+const $P57 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 350, 5, 350, 59, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
+const $P58 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 352, 5, 356, 57, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
+const $P59 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 353, 15, 353, 35, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
+const $P60 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 354, 51, 354, 75, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
+const $P61 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 358, 5, 358, 75, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
+const $P62 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 358, 8, 358, 13, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
+const $P63 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 358, 16, 358, 36, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
+const $P64 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 358, 43, 358, 48, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
+const $P65 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 358, 55, 358, 75, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
+const $P66 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 373, 5, 375, 52, ["Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280", "Code général des impôts, annexe III, article 369"])
+const $P67 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 383, 12, 383, 17, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P68 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 387, 5, 388, 52, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P69 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 389, 3, 389, 40, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P70 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 395, 12, 395, 13, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P71 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 396, 12, 396, 13, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P72 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 397, 12, 397, 13, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P73 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 398, 12, 398, 13, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P74 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 399, 12, 399, 13, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P75 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 402, 23, 403, 78, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P76 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 404, 23, 405, 75, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P77 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 406, 23, 407, 76, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P78 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 408, 23, 409, 79, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P79 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 410, 23, 412, 45, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P80 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 413, 3, 413, 46, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P81 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 414, 3, 414, 51, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P82 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 415, 3, 415, 51, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P83 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 416, 3, 416, 47, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P84 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 417, 3, 417, 47, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P85 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 421, 12, 421, 17, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P86 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 422, 12, 422, 21, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P87 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 423, 12, 423, 20, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P88 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 424, 12, 424, 21, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P89 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 425, 12, 425, 29, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P90 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 426, 12, 426, 17, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P91 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 427, 12, 427, 26, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P92 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 428, 12, 428, 24, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P93 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 431, 27, 432, 70, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P94 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 433, 31, 434, 70, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P95 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 435, 30, 437, 26, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P96 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 438, 31, 440, 60, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P97 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 441, 39, 443, 60, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P98 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 444, 27, 446, 47, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P99 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 447, 36, 449, 47, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P100 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 450, 34, 452, 47, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P101 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 453, 3, 453, 45, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P102 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 454, 3, 454, 49, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P103 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 455, 3, 455, 48, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P104 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 456, 3, 456, 49, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P105 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 457, 3, 457, 57, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P106 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 458, 3, 458, 45, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P107 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 460, 3, 460, 54, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P108 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 461, 3, 461, 52, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P109 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 465, 12, 465, 23, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P110 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 470, 5, 470, 57, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P111 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 471, 3, 471, 39, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P112 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 472, 3, 472, 80, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P113 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 473, 3, 473, 80, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P114 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 477, 12, 477, 21, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P115 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 478, 12, 478, 21, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P116 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 479, 12, 479, 23, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P117 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 480, 12, 480, 27, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P118 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 481, 12, 481, 17, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P119 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 484, 31, 487, 25, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P120 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 488, 31, 491, 25, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P121 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 492, 33, 495, 30, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P122 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 496, 37, 499, 30, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P123 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 500, 27, 503, 30, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P124 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 504, 3, 504, 31, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P125 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 505, 3, 505, 35, ["Tests", "Code général des impôts, annexe III, article 369"])
 const $P126 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 506, 3, 506, 33, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P127 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 510, 12, 510, 20, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P128 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 511, 12, 511, 20, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P129 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 512, 12, 512, 31, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P130 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 513, 12, 513, 18, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P131 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 514, 12, 514, 27, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P132 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 515, 12, 515, 27, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P133 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 516, 12, 516, 26, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P134 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 517, 12, 517, 17, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P135 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 520, 30, 522, 55, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P136 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 523, 3, 523, 46, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P137 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 524, 30, 526, 55, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P138 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 527, 3, 527, 43, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P139 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 528, 3, 528, 50, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P140 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 529, 41, 531, 55, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P141 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 532, 3, 532, 61, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P142 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 533, 28, 535, 55, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P143 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 536, 3, 536, 45, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P144 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 537, 37, 540, 60, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P145 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 541, 3, 541, 54, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P146 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 542, 37, 545, 47, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P147 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 546, 3, 546, 53, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P148 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 548, 36, 550, 55, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P149 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 551, 3, 551, 52, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P150 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 552, 27, 554, 55, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P151 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 555, 3, 555, 33, ["Tests", "Code général des impôts, annexe III, article 369"])
-const $P152 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 556, 3, 556, 44, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P127 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 507, 3, 507, 41, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P128 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 508, 3, 508, 31, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P129 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 514, 12, 514, 20, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P130 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 515, 12, 515, 21, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P131 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 516, 12, 516, 29, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P132 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 517, 12, 517, 17, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P133 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 520, 30, 522, 26, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P134 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 523, 31, 525, 60, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P135 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 527, 39, 529, 60, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P136 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 530, 27, 532, 26, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P137 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 533, 3, 533, 71, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P138 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 534, 3, 534, 49, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P139 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 535, 3, 535, 57, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P140 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 536, 3, 536, 33, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P141 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 540, 12, 540, 20, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P142 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 541, 12, 541, 20, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P143 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 542, 12, 542, 31, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P144 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 543, 12, 543, 18, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P145 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 544, 12, 544, 27, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P146 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 545, 12, 545, 27, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P147 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 546, 12, 546, 26, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P148 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 547, 12, 547, 17, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P149 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 550, 30, 552, 55, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P150 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 553, 3, 553, 46, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P151 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 554, 30, 556, 55, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P152 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 557, 3, 557, 43, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P153 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 558, 3, 558, 50, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P154 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 559, 41, 561, 55, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P155 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 562, 3, 562, 61, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P156 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 563, 28, 565, 55, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P157 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 566, 3, 566, 45, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P158 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 567, 37, 570, 60, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P159 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 571, 3, 571, 54, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P160 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 572, 37, 575, 47, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P161 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 576, 3, 576, 53, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P162 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 578, 36, 580, 55, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P163 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 581, 3, 581, 52, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P164 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 582, 27, 584, 55, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P165 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 585, 3, 585, 33, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P166 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 586, 3, 586, 44, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P167 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 592, 12, 592, 13, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P168 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 593, 12, 593, 17, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P169 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 596, 23, 597, 43, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P170 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 598, 27, 599, 43, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P171 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 600, 3, 600, 32, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P172 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 601, 3, 601, 33, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P173 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 602, 3, 602, 29, ["Tests", "Code général des impôts, annexe III, article 369"])
+const $P174 = R.pos("codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr", 603, 3, 603, 36, ["Tests", "Code général des impôts, annexe III, article 369"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -217,6 +239,12 @@ export interface DateLimiteVersement {
 
 export interface DeclarationAnnuelle {
   readonly dateLimite: R.CDate;
+}
+
+export interface ParametresDeclarationAnnuelle {
+  readonly jourJanvier: R.Integer;
+  readonly joursCession: R.Integer;
+  readonly moisDeces: R.Integer;
 }
 
 export interface ToleranceDeclarationAnnuelle {
@@ -288,6 +316,11 @@ export interface TestReleves {
   readonly avant: ReleveDeVersement;
 }
 
+export interface TestParametresDeclaration {
+  readonly r: ParametresDeclarationAnnuelle;
+  readonly avant: ParametresDeclarationAnnuelle;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -306,6 +339,10 @@ export interface DeclarationAnnuelleIn {
   readonly dateAppreciationIn: R.CDate;
   readonly anneeTaxeIn: R.Integer;
   readonly evenementIn: Evenement;
+}
+
+export interface ParametresDeclarationAnnuelleIn {
+  readonly dateAppreciationIn: R.CDate;
 }
 
 export interface ToleranceDeclarationAnnuelleIn {
@@ -350,7 +387,10 @@ export interface TestToleranceIn {
 export interface TestRelevesIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152];
+export interface TestParametresDeclarationIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -361,12 +401,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2013, 1, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Cgian3369_2013_01_01", R.UNIT, 1), loc[15]] as const);
+    texte1 = R.present([R.inj("Cgian3369_2013_01_01", R.UNIT, 1), loc[18]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[14]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[17]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -404,9 +444,9 @@ export function periodiciteVersements(periodiciteVersementsIn: PeriodiciteVersem
   taxeAnneePrecedente = periodiciteVersementsIn.taxeAnneePrecedenteIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[16]] as const);
+  texte = R.present([result1.texte, loc[19]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[21]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -418,7 +458,7 @@ export function periodiciteVersements(periodiciteVersementsIn: PeriodiciteVersem
   else if (applicable1.tag === "Cgian3369_2013_01_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[17]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[20]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -426,7 +466,7 @@ export function periodiciteVersements(periodiciteVersementsIn: PeriodiciteVersem
     arg = applicable__2.value;
     applicable = arg[0];
   }
-  seuilTrimestriel__1 = R.present([BigInt(400000), loc[19]] as const);
+  seuilTrimestriel__1 = R.present([BigInt(400000), loc[22]] as const);
   if (seuilTrimestriel__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -434,7 +474,7 @@ export function periodiciteVersements(periodiciteVersementsIn: PeriodiciteVersem
     arg = seuilTrimestriel__1.value;
     seuilTrimestriel = arg[0];
   }
-  seuilMensuel__1 = R.present([BigInt(1000000), loc[20]] as const);
+  seuilMensuel__1 = R.present([BigInt(1000000), loc[23]] as const);
   if (seuilMensuel__1.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -451,7 +491,7 @@ export function periodiciteVersements(periodiciteVersementsIn: PeriodiciteVersem
         periodicite__1 = R.inj("Mensuelle", R.UNIT, 2);
      }
   }
-  periodicite__2 = R.present([periodicite__1, loc[21]] as const);
+  periodicite__2 = R.present([periodicite__1, loc[24]] as const);
   if (periodicite__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -470,7 +510,7 @@ export function dateLimiteVersement(dateLimiteVersementIn: DateLimiteVersementIn
   let arg!: readonly [R.CDate, R.SourcePosition];
   dateAppreciation = dateLimiteVersementIn.dateAppreciationIn;
   finPeriode = dateLimiteVersementIn.finPeriodeIn;
-  dateLimite__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[22], finPeriode, R.duration(0, 0, 15)), loc[22]] as const);
+  dateLimite__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[25], finPeriode, R.duration(0, 0, 15)), loc[25]] as const);
   if (dateLimite__1.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -481,15 +521,126 @@ export function dateLimiteVersement(dateLimiteVersementIn: DateLimiteVersementIn
   return { dateLimite: dateLimite };
 }
 
+export function parametresDeclarationAnnuelle(parametresDeclarationAnnuelleIn: ParametresDeclarationAnnuelleIn): ParametresDeclarationAnnuelle {
+  let dateAppreciation!: R.CDate;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let jourJanvier!: R.Integer;
+  let jourJanvier__1!: R.Integer;
+  let jourJanvier1!: boolean;
+  let jourJanvier1__1!: Texte;
+  let arg!: any;
+  let jourJanvier__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let joursCession!: R.Integer;
+  let joursCession__1!: R.Integer;
+  let joursCession1!: boolean;
+  let joursCession1__1!: Texte;
+  let joursCession__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let moisDeces!: R.Integer;
+  let moisDeces__1!: R.Integer;
+  let moisDeces1!: boolean;
+  let moisDeces1__1!: Texte;
+  let moisDeces__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  dateAppreciation = parametresDeclarationAnnuelleIn.dateAppreciationIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[40]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[42]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    jourJanvier1__1 = arg[0];
+  }
+  if (jourJanvier1__1.tag === "AucunTexte") {
+    jourJanvier1 = true;
+  }
+  else if (jourJanvier1__1.tag === "Cgian3369_2013_01_01") {
+    jourJanvier1 = false;
+  }
+  if (jourJanvier1) {
+    jourJanvier__1 = BigInt(0);
+  } else {
+     jourJanvier__1 = BigInt(15);
+  }
+  jourJanvier__2 = R.present([jourJanvier__1, loc[41]] as const);
+  if (jourJanvier__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (jourJanvier__2.tag === "Present") {
+    arg = jourJanvier__2.value;
+    jourJanvier = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[44]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    joursCession1__1 = arg[0];
+  }
+  if (joursCession1__1.tag === "AucunTexte") {
+    joursCession1 = true;
+  }
+  else if (joursCession1__1.tag === "Cgian3369_2013_01_01") {
+    joursCession1 = false;
+  }
+  if (joursCession1) {
+    joursCession__1 = BigInt(0);
+  } else {
+     joursCession__1 = BigInt(60);
+  }
+  joursCession__2 = R.present([joursCession__1, loc[43]] as const);
+  if (joursCession__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (joursCession__2.tag === "Present") {
+    arg = joursCession__2.value;
+    joursCession = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[46]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    moisDeces1__1 = arg[0];
+  }
+  if (moisDeces1__1.tag === "AucunTexte") {
+    moisDeces1 = true;
+  }
+  else if (moisDeces1__1.tag === "Cgian3369_2013_01_01") {
+    moisDeces1 = false;
+  }
+  if (moisDeces1) {
+    moisDeces__1 = BigInt(0);
+  } else {
+     moisDeces__1 = BigInt(6);
+  }
+  moisDeces__2 = R.present([moisDeces__1, loc[45]] as const);
+  if (moisDeces__2.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (moisDeces__2.tag === "Present") {
+    arg = moisDeces__2.value;
+    moisDeces = arg[0];
+  }
+  return { jourJanvier: jourJanvier, joursCession: joursCession, moisDeces: moisDeces };
+}
+
 export function declarationAnnuelle(declarationAnnuelleIn: DeclarationAnnuelleIn): DeclarationAnnuelle {
   let dateAppreciation!: R.CDate;
   let anneeTaxe!: R.Integer;
   let evenement!: Evenement;
+  let parametres!: R.Option<readonly [ParametresDeclarationAnnuelle, R.SourcePosition]>;
+  let result!: ParametresDeclarationAnnuelle;
+  let result1!: ParametresDeclarationAnnuelle;
   let quinzeJanvier!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let quinzeJanvier__1!: ParametresDeclarationAnnuelle;
+  let arg!: any;
   let delai!: R.Option<readonly [R.CDate, R.SourcePosition]>;
   let delai__1!: R.CDate;
-  let arg!: readonly [R.CDate, R.SourcePosition];
   let jourEvenement!: R.CDate;
+  let delai1!: ParametresDeclarationAnnuelle;
   let jourDeces!: R.CDate;
   let dateLimite!: R.CDate;
   let dateLimite__1!: R.CDate;
@@ -499,10 +650,20 @@ export function declarationAnnuelle(declarationAnnuelleIn: DeclarationAnnuelleIn
   dateAppreciation = declarationAnnuelleIn.dateAppreciationIn;
   anneeTaxe = declarationAnnuelleIn.anneeTaxeIn;
   evenement = declarationAnnuelleIn.evenementIn;
-  quinzeJanvier = R.present([dateFr.depuisAnneeMoisJour(loc[23], (anneeTaxe + BigInt(1)), BigInt(1), BigInt(15)), loc[24]] as const);
+  result = parametresDeclarationAnnuelle({ dateAppreciationIn: dateAppreciation });
+  result1 = { jourJanvier: result.jourJanvier, joursCession: result.joursCession, moisDeces: result.moisDeces };
+  parametres = R.present([result1, loc[26]] as const);
+  if (parametres.tag === "Absent") {
+    R.error("NoValue", loc[29]);
+  }
+  else if (parametres.tag === "Present") {
+    arg = parametres.value;
+    quinzeJanvier__1 = arg[0];
+  }
+  quinzeJanvier = R.present([dateFr.depuisAnneeMoisJour(loc[27], (anneeTaxe + BigInt(1)), BigInt(1), quinzeJanvier__1.jourJanvier), loc[28]] as const);
   if (evenement.tag === "Aucun") {
     if (quinzeJanvier.tag === "Absent") {
-      R.error("NoValue", loc[26]);
+      R.error("NoValue", loc[31]);
     }
     else if (quinzeJanvier.tag === "Present") {
       arg = quinzeJanvier.value;
@@ -511,22 +672,36 @@ export function declarationAnnuelle(declarationAnnuelleIn: DeclarationAnnuelleIn
   }
   else if (evenement.tag === "CessionOuCessation") {
     jourEvenement = evenement.value;
-    delai__1 = R.addDatDur(R.DateRounding.AbortOnRound, loc[27], jourEvenement, R.duration(0, 0, 60));
+    if (parametres.tag === "Absent") {
+      R.error("NoValue", loc[33]);
+    }
+    else if (parametres.tag === "Present") {
+      arg = parametres.value;
+      delai1 = arg[0];
+    }
+    delai__1 = R.addDatDur(R.DateRounding.AbortOnRound, loc[32], jourEvenement, R.multDurInt(R.duration(0, 0, 1), delai1.joursCession));
   }
   else if (evenement.tag === "Deces") {
     jourDeces = evenement.value;
-    delai__1 = dateFr.ajoutArrondiInferieur(jourDeces, R.duration(0, 6, 0));
+    if (parametres.tag === "Absent") {
+      R.error("NoValue", loc[34]);
+    }
+    else if (parametres.tag === "Present") {
+      arg = parametres.value;
+      delai1 = arg[0];
+    }
+    delai__1 = dateFr.ajoutArrondiInferieur(jourDeces, R.multDurInt(R.duration(0, 1, 0), delai1.moisDeces));
   }
-  delai = R.present([delai__1, loc[25]] as const);
+  delai = R.present([delai__1, loc[30]] as const);
   if (delai.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[36]);
   }
   else if (delai.tag === "Present") {
     arg = delai.value;
     dateLimite1 = arg[0];
   }
   if (quinzeJanvier.tag === "Absent") {
-    R.error("NoValue", loc[30]);
+    R.error("NoValue", loc[37]);
   }
   else if (quinzeJanvier.tag === "Present") {
     arg = quinzeJanvier.value;
@@ -534,7 +709,7 @@ export function declarationAnnuelle(declarationAnnuelleIn: DeclarationAnnuelleIn
   }
   if ((R.compareDate(dateLimite1, dateLimite1__1) < 0)) {
     if (delai.tag === "Absent") {
-      R.error("NoValue", loc[31]);
+      R.error("NoValue", loc[38]);
     }
     else if (delai.tag === "Present") {
       arg = delai.value;
@@ -542,14 +717,14 @@ export function declarationAnnuelle(declarationAnnuelleIn: DeclarationAnnuelleIn
     }
   } else {
      if (quinzeJanvier.tag === "Absent") {
-       R.error("NoValue", loc[32]);
+       R.error("NoValue", loc[39]);
      }
      else if (quinzeJanvier.tag === "Present") {
        arg = quinzeJanvier.value;
        dateLimite__1 = arg[0];
      }
   }
-  dateLimite__2 = R.present([dateLimite__1, loc[28]] as const);
+  dateLimite__2 = R.present([dateLimite__1, loc[35]] as const);
   if (dateLimite__2.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -580,10 +755,10 @@ export function toleranceDeclarationAnnuelle(toleranceDeclarationAnnuelleIn: Tol
   dateAppreciation = toleranceDeclarationAnnuelleIn.dateAppreciationIn;
   anneeTaxe = toleranceDeclarationAnnuelleIn.anneeTaxeIn;
   evenement = toleranceDeclarationAnnuelleIn.evenementIn;
-  trenteEtUnJanvier = R.present([dateFr.depuisAnneeMoisJour(loc[42], (anneeTaxe + BigInt(1)), BigInt(1), BigInt(31)), loc[43]] as const);
+  trenteEtUnJanvier = R.present([dateFr.depuisAnneeMoisJour(loc[56], (anneeTaxe + BigInt(1)), BigInt(1), BigInt(31)), loc[57]] as const);
   if (evenement.tag === "Aucun") {
     if (trenteEtUnJanvier.tag === "Absent") {
-      R.error("NoValue", loc[45]);
+      R.error("NoValue", loc[59]);
     }
     else if (trenteEtUnJanvier.tag === "Present") {
       arg = trenteEtUnJanvier.value;
@@ -592,30 +767,30 @@ export function toleranceDeclarationAnnuelle(toleranceDeclarationAnnuelleIn: Tol
   }
   else if (evenement.tag === "CessionOuCessation") {
     jourEvenement = evenement.value;
-    delai__1 = R.addDatDur(R.DateRounding.AbortOnRound, loc[46], jourEvenement, R.duration(0, 0, 60));
+    delai__1 = R.addDatDur(R.DateRounding.AbortOnRound, loc[60], jourEvenement, R.duration(0, 0, 60));
   }
   else if (evenement.tag === "Deces") {
     jourDeces = evenement.value;
     delai__1 = dateFr.ajoutArrondiInferieur(jourDeces, R.duration(0, 6, 0));
   }
-  delai = R.present([delai__1, loc[44]] as const);
-  applicable__1 = R.present([(R.compareDate(dateAppreciation, R.date(2020, 6, 24)) >= 0), loc[41]] as const);
+  delai = R.present([delai__1, loc[58]] as const);
+  applicable__1 = R.present([(R.compareDate(dateAppreciation, R.date(2020, 6, 24)) >= 0), loc[55]] as const);
   if (applicable__1.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[10]);
   }
   else if (applicable__1.tag === "Present") {
     arg = applicable__1.value;
     applicable = arg[0];
   }
   if (delai.tag === "Absent") {
-    R.error("NoValue", loc[48]);
+    R.error("NoValue", loc[62]);
   }
   else if (delai.tag === "Present") {
     arg = delai.value;
     dateAdmise1 = arg[0];
   }
   if (trenteEtUnJanvier.tag === "Absent") {
-    R.error("NoValue", loc[49]);
+    R.error("NoValue", loc[63]);
   }
   else if (trenteEtUnJanvier.tag === "Present") {
     arg = trenteEtUnJanvier.value;
@@ -623,7 +798,7 @@ export function toleranceDeclarationAnnuelle(toleranceDeclarationAnnuelleIn: Tol
   }
   if ((R.compareDate(dateAdmise1, dateAdmise1__1) < 0)) {
     if (delai.tag === "Absent") {
-      R.error("NoValue", loc[50]);
+      R.error("NoValue", loc[64]);
     }
     else if (delai.tag === "Present") {
       arg = delai.value;
@@ -631,16 +806,16 @@ export function toleranceDeclarationAnnuelle(toleranceDeclarationAnnuelleIn: Tol
     }
   } else {
      if (trenteEtUnJanvier.tag === "Absent") {
-       R.error("NoValue", loc[51]);
+       R.error("NoValue", loc[65]);
      }
      else if (trenteEtUnJanvier.tag === "Present") {
        arg = trenteEtUnJanvier.value;
        dateAdmise__1 = arg[0];
      }
   }
-  dateAdmise__2 = R.present([dateAdmise__1, loc[47]] as const);
+  dateAdmise__2 = R.present([dateAdmise__1, loc[61]] as const);
   if (dateAdmise__2.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[11]);
   }
   else if (dateAdmise__2.tag === "Present") {
     arg = dateAdmise__2.value;
@@ -676,9 +851,9 @@ export function releveDeVersement(releveDeVersementIn: ReleveDeVersementIn): Rel
   evenement = releveDeVersementIn.evenementIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[33]] as const);
+  texte = R.present([result1.texte, loc[47]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[35]);
+    R.error("NoValue", loc[49]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -690,9 +865,9 @@ export function releveDeVersement(releveDeVersementIn: ReleveDeVersementIn): Rel
   else if (applicable1.tag === "Cgian3369_2013_01_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[34]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[48]] as const);
   if (applicable__2.tag === "Absent") {
-    R.error("NoValue", loc[9]);
+    R.error("NoValue", loc[12]);
   }
   else if (applicable__2.tag === "Present") {
     arg = applicable__2.value;
@@ -718,17 +893,17 @@ export function releveDeVersement(releveDeVersementIn: ReleveDeVersementIn): Rel
     jourDeces = evenement.value;
     releveSelonLeTexte__2 = (R.compareDate(finPeriode, jourDeces) < 0);
   }
-  releveSelonLeTexte__3 = R.present([(applicable && (releveSelonLeTexte__1 && releveSelonLeTexte__2)), loc[36]] as const);
+  releveSelonLeTexte__3 = R.present([(applicable && (releveSelonLeTexte__1 && releveSelonLeTexte__2)), loc[50]] as const);
   if (releveSelonLeTexte__3.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[13]);
   }
   else if (releveSelonLeTexte__3.tag === "Present") {
     arg = releveSelonLeTexte__3.value;
     releveSelonLeTexte = arg[0];
   }
-  releveSelonLaDoctrine__1 = R.present([(releveSelonLeTexte && (!((R.compareDate(dateAppreciation, R.date(2020, 6, 24)) >= 0) && (dateFr.accesMois(finPeriode) === BigInt(12))))), loc[52]] as const);
+  releveSelonLaDoctrine__1 = R.present([(releveSelonLeTexte && (!((R.compareDate(dateAppreciation, R.date(2020, 6, 24)) >= 0) && (dateFr.accesMois(finPeriode) === BigInt(12))))), loc[66]] as const);
   if (releveSelonLaDoctrine__1.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[14]);
   }
   else if (releveSelonLaDoctrine__1.tag === "Present") {
     arg = releveSelonLaDoctrine__1.value;
@@ -760,9 +935,9 @@ export function dispenseDepot(dispenseDepotIn: DispenseDepotIn): DispenseDepot {
   abattement = dispenseDepotIn.abattementIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[37]] as const);
+  texte = R.present([result1.texte, loc[51]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[39]);
+    R.error("NoValue", loc[53]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -774,17 +949,17 @@ export function dispenseDepot(dispenseDepotIn: DispenseDepotIn): DispenseDepot {
   else if (applicable1.tag === "Cgian3369_2013_01_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[38]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[52]] as const);
   if (applicable__2.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[15]);
   }
   else if (applicable__2.tag === "Present") {
     arg = applicable__2.value;
     applicable = arg[0];
   }
-  dispense__1 = R.present([(applicable && ((taxeAnnuelle <= franchise) || (beneficieAbattement && (taxeAnnuelle <= abattement)))), loc[40]] as const);
+  dispense__1 = R.present([(applicable && ((taxeAnnuelle <= franchise) || (beneficieAbattement && (taxeAnnuelle <= abattement)))), loc[54]] as const);
   if (dispense__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[16]);
   }
   else if (dispense__1.tag === "Present") {
     arg = dispense__1.value;
@@ -802,9 +977,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2012, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[54]] as const);
+  texte__1 = R.present([result1.texte, loc[68]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[53]);
+    R.error("NoValue", loc[67]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -818,7 +993,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[55]);
+    R.error("AssertionFailed", loc[69]);
   }
   return { texte: texte };
 }
@@ -857,9 +1032,9 @@ export function testPeriodicite(testPeriodiciteIn: TestPeriodiciteIn): TestPerio
   let testPeriodicite5!: Periodicite;
   result = periodiciteVersements({ dateAppreciationIn: R.date(2026, 12, 12), taxeAnneePrecedenteIn: BigInt(399999) });
   result1 = { applicable: result.applicable, seuilTrimestriel: result.seuilTrimestriel, seuilMensuel: result.seuilMensuel, periodicite: result.periodicite };
-  a__1 = R.present([result1, loc[61]] as const);
+  a__1 = R.present([result1, loc[75]] as const);
   if (a__1.tag === "Absent") {
-    R.error("NoValue", loc[56]);
+    R.error("NoValue", loc[70]);
   }
   else if (a__1.tag === "Present") {
     arg = a__1.value;
@@ -867,9 +1042,9 @@ export function testPeriodicite(testPeriodiciteIn: TestPeriodiciteIn): TestPerio
   }
   result__1 = periodiciteVersements({ dateAppreciationIn: R.date(2026, 12, 12), taxeAnneePrecedenteIn: BigInt(400000) });
   result1__1 = { applicable: result__1.applicable, seuilTrimestriel: result__1.seuilTrimestriel, seuilMensuel: result__1.seuilMensuel, periodicite: result__1.periodicite };
-  b__1 = R.present([result1__1, loc[62]] as const);
+  b__1 = R.present([result1__1, loc[76]] as const);
   if (b__1.tag === "Absent") {
-    R.error("NoValue", loc[57]);
+    R.error("NoValue", loc[71]);
   }
   else if (b__1.tag === "Present") {
     arg = b__1.value;
@@ -877,9 +1052,9 @@ export function testPeriodicite(testPeriodiciteIn: TestPeriodiciteIn): TestPerio
   }
   result__2 = periodiciteVersements({ dateAppreciationIn: R.date(2019, 1, 1), taxeAnneePrecedenteIn: BigInt(1000000) });
   result1__2 = { applicable: result__2.applicable, seuilTrimestriel: result__2.seuilTrimestriel, seuilMensuel: result__2.seuilMensuel, periodicite: result__2.periodicite };
-  c__1 = R.present([result1__2, loc[63]] as const);
+  c__1 = R.present([result1__2, loc[77]] as const);
   if (c__1.tag === "Absent") {
-    R.error("NoValue", loc[58]);
+    R.error("NoValue", loc[72]);
   }
   else if (c__1.tag === "Present") {
     arg = c__1.value;
@@ -887,9 +1062,9 @@ export function testPeriodicite(testPeriodiciteIn: TestPeriodiciteIn): TestPerio
   }
   result__3 = periodiciteVersements({ dateAppreciationIn: R.date(2027, 1, 1), taxeAnneePrecedenteIn: BigInt(1000001) });
   result1__3 = { applicable: result__3.applicable, seuilTrimestriel: result__3.seuilTrimestriel, seuilMensuel: result__3.seuilMensuel, periodicite: result__3.periodicite };
-  d__1 = R.present([result1__3, loc[64]] as const);
+  d__1 = R.present([result1__3, loc[78]] as const);
   if (d__1.tag === "Absent") {
-    R.error("NoValue", loc[59]);
+    R.error("NoValue", loc[73]);
   }
   else if (d__1.tag === "Present") {
     arg = d__1.value;
@@ -897,9 +1072,9 @@ export function testPeriodicite(testPeriodiciteIn: TestPeriodiciteIn): TestPerio
   }
   result__4 = periodiciteVersements({ dateAppreciationIn: R.date(2026, 12, 12), taxeAnneePrecedenteIn: BigInt(3000000000) });
   result1__4 = { applicable: result__4.applicable, seuilTrimestriel: result__4.seuilTrimestriel, seuilMensuel: result__4.seuilMensuel, periodicite: result__4.periodicite };
-  e__1 = R.present([result1__4, loc[65]] as const);
+  e__1 = R.present([result1__4, loc[79]] as const);
   if (e__1.tag === "Absent") {
-    R.error("NoValue", loc[60]);
+    R.error("NoValue", loc[74]);
   }
   else if (e__1.tag === "Present") {
     arg = e__1.value;
@@ -917,7 +1092,7 @@ export function testPeriodicite(testPeriodiciteIn: TestPeriodiciteIn): TestPerio
   }
   if ((!testPeriodicite__1)) {
     a;
-    R.error("AssertionFailed", loc[66]);
+    R.error("AssertionFailed", loc[80]);
   }
   testPeriodicite2 = b.periodicite;
   if (testPeriodicite2.tag === "Annuelle") {
@@ -931,7 +1106,7 @@ export function testPeriodicite(testPeriodiciteIn: TestPeriodiciteIn): TestPerio
   }
   if ((!testPeriodicite__2)) {
     b;
-    R.error("AssertionFailed", loc[67]);
+    R.error("AssertionFailed", loc[81]);
   }
   testPeriodicite3 = c.periodicite;
   if (testPeriodicite3.tag === "Annuelle") {
@@ -945,7 +1120,7 @@ export function testPeriodicite(testPeriodiciteIn: TestPeriodiciteIn): TestPerio
   }
   if ((!testPeriodicite__3)) {
     c;
-    R.error("AssertionFailed", loc[68]);
+    R.error("AssertionFailed", loc[82]);
   }
   testPeriodicite4 = d.periodicite;
   if (testPeriodicite4.tag === "Annuelle") {
@@ -959,7 +1134,7 @@ export function testPeriodicite(testPeriodiciteIn: TestPeriodiciteIn): TestPerio
   }
   if ((!testPeriodicite__4)) {
     d;
-    R.error("AssertionFailed", loc[69]);
+    R.error("AssertionFailed", loc[83]);
   }
   testPeriodicite5 = e.periodicite;
   if (testPeriodicite5.tag === "Annuelle") {
@@ -973,7 +1148,7 @@ export function testPeriodicite(testPeriodiciteIn: TestPeriodiciteIn): TestPerio
   }
   if ((!testPeriodicite__5)) {
     e;
-    R.error("AssertionFailed", loc[70]);
+    R.error("AssertionFailed", loc[84]);
   }
   return { a: a, b: b, c: c, d: d, e: e };
 }
@@ -1014,9 +1189,9 @@ export function testDates(testDatesIn: TestDatesIn): TestDates {
   let decesTardif__1!: R.Option<readonly [DeclarationAnnuelle, R.SourcePosition]>;
   result = dateLimiteVersement({ dateAppreciationIn: R.date(2026, 12, 12), finPeriodeIn: R.date(2026, 2, 28) });
   result1 = { dateLimite: result.dateLimite };
-  mois__1 = R.present([result1, loc[79]] as const);
+  mois__1 = R.present([result1, loc[93]] as const);
   if (mois__1.tag === "Absent") {
-    R.error("NoValue", loc[71]);
+    R.error("NoValue", loc[85]);
   }
   else if (mois__1.tag === "Present") {
     arg = mois__1.value;
@@ -1024,9 +1199,9 @@ export function testDates(testDatesIn: TestDatesIn): TestDates {
   }
   result__1 = dateLimiteVersement({ dateAppreciationIn: R.date(2026, 12, 12), finPeriodeIn: R.date(2026, 9, 30) });
   result1__1 = { dateLimite: result__1.dateLimite };
-  trimestre__1 = R.present([result1__1, loc[80]] as const);
+  trimestre__1 = R.present([result1__1, loc[94]] as const);
   if (trimestre__1.tag === "Absent") {
-    R.error("NoValue", loc[72]);
+    R.error("NoValue", loc[86]);
   }
   else if (trimestre__1.tag === "Present") {
     arg = trimestre__1.value;
@@ -1034,9 +1209,9 @@ export function testDates(testDatesIn: TestDatesIn): TestDates {
   }
   result__2 = declarationAnnuelle({ dateAppreciationIn: R.date(2026, 12, 12), anneeTaxeIn: BigInt(2026), evenementIn: R.inj("Aucun", R.UNIT, 0) });
   result1__2 = { dateLimite: result__2.dateLimite };
-  annuelle__1 = R.present([result1__2, loc[81]] as const);
+  annuelle__1 = R.present([result1__2, loc[95]] as const);
   if (annuelle__1.tag === "Absent") {
-    R.error("NoValue", loc[73]);
+    R.error("NoValue", loc[87]);
   }
   else if (annuelle__1.tag === "Present") {
     arg = annuelle__1.value;
@@ -1044,9 +1219,9 @@ export function testDates(testDatesIn: TestDatesIn): TestDates {
   }
   result__3 = declarationAnnuelle({ dateAppreciationIn: R.date(2026, 12, 12), anneeTaxeIn: BigInt(2026), evenementIn: R.inj("CessionOuCessation", R.date(2026, 6, 30), 1) });
   result1__3 = { dateLimite: result__3.dateLimite };
-  cessation__1 = R.present([result1__3, loc[82]] as const);
+  cessation__1 = R.present([result1__3, loc[96]] as const);
   if (cessation__1.tag === "Absent") {
-    R.error("NoValue", loc[74]);
+    R.error("NoValue", loc[88]);
   }
   else if (cessation__1.tag === "Present") {
     arg = cessation__1.value;
@@ -1054,9 +1229,9 @@ export function testDates(testDatesIn: TestDatesIn): TestDates {
   }
   result__4 = declarationAnnuelle({ dateAppreciationIn: R.date(2026, 12, 12), anneeTaxeIn: BigInt(2026), evenementIn: R.inj("CessionOuCessation", R.date(2026, 12, 1), 1) });
   result1__4 = { dateLimite: result__4.dateLimite };
-  cessationTardive__1 = R.present([result1__4, loc[83]] as const);
+  cessationTardive__1 = R.present([result1__4, loc[97]] as const);
   if (cessationTardive__1.tag === "Absent") {
-    R.error("NoValue", loc[75]);
+    R.error("NoValue", loc[89]);
   }
   else if (cessationTardive__1.tag === "Present") {
     arg = cessationTardive__1.value;
@@ -1064,9 +1239,9 @@ export function testDates(testDatesIn: TestDatesIn): TestDates {
   }
   result__5 = declarationAnnuelle({ dateAppreciationIn: R.date(2026, 12, 12), anneeTaxeIn: BigInt(2026), evenementIn: R.inj("Deces", R.date(2026, 3, 10), 2) });
   result1__5 = { dateLimite: result__5.dateLimite };
-  deces__1 = R.present([result1__5, loc[84]] as const);
+  deces__1 = R.present([result1__5, loc[98]] as const);
   if (deces__1.tag === "Absent") {
-    R.error("NoValue", loc[76]);
+    R.error("NoValue", loc[90]);
   }
   else if (deces__1.tag === "Present") {
     arg = deces__1.value;
@@ -1074,9 +1249,9 @@ export function testDates(testDatesIn: TestDatesIn): TestDates {
   }
   result__6 = declarationAnnuelle({ dateAppreciationIn: R.date(2023, 12, 12), anneeTaxeIn: BigInt(2023), evenementIn: R.inj("Deces", R.date(2023, 8, 31), 2) });
   result1__6 = { dateLimite: result__6.dateLimite };
-  decesFinAout__1 = R.present([result1__6, loc[85]] as const);
+  decesFinAout__1 = R.present([result1__6, loc[99]] as const);
   if (decesFinAout__1.tag === "Absent") {
-    R.error("NoValue", loc[77]);
+    R.error("NoValue", loc[91]);
   }
   else if (decesFinAout__1.tag === "Present") {
     arg = decesFinAout__1.value;
@@ -1084,9 +1259,9 @@ export function testDates(testDatesIn: TestDatesIn): TestDates {
   }
   result__7 = declarationAnnuelle({ dateAppreciationIn: R.date(2026, 12, 12), anneeTaxeIn: BigInt(2026), evenementIn: R.inj("Deces", R.date(2026, 8, 31), 2) });
   result1__7 = { dateLimite: result__7.dateLimite };
-  decesTardif__1 = R.present([result1__7, loc[86]] as const);
+  decesTardif__1 = R.present([result1__7, loc[100]] as const);
   if (decesTardif__1.tag === "Absent") {
-    R.error("NoValue", loc[78]);
+    R.error("NoValue", loc[92]);
   }
   else if (decesTardif__1.tag === "Present") {
     arg = decesTardif__1.value;
@@ -1094,35 +1269,35 @@ export function testDates(testDatesIn: TestDatesIn): TestDates {
   }
   if ((!(R.compareDate(mois.dateLimite, R.date(2026, 3, 15)) === 0))) {
     mois;
-    R.error("AssertionFailed", loc[87]);
+    R.error("AssertionFailed", loc[101]);
   }
   if ((!(R.compareDate(trimestre.dateLimite, R.date(2026, 10, 15)) === 0))) {
     trimestre;
-    R.error("AssertionFailed", loc[88]);
+    R.error("AssertionFailed", loc[102]);
   }
   if ((!(R.compareDate(annuelle.dateLimite, R.date(2027, 1, 15)) === 0))) {
     annuelle;
-    R.error("AssertionFailed", loc[89]);
+    R.error("AssertionFailed", loc[103]);
   }
   if ((!(R.compareDate(cessation.dateLimite, R.date(2026, 8, 29)) === 0))) {
     cessation;
-    R.error("AssertionFailed", loc[90]);
+    R.error("AssertionFailed", loc[104]);
   }
   if ((!(R.compareDate(cessationTardive.dateLimite, R.date(2027, 1, 15)) === 0))) {
     cessationTardive;
-    R.error("AssertionFailed", loc[91]);
+    R.error("AssertionFailed", loc[105]);
   }
   if ((!(R.compareDate(deces.dateLimite, R.date(2026, 9, 10)) === 0))) {
     deces;
-    R.error("AssertionFailed", loc[92]);
+    R.error("AssertionFailed", loc[106]);
   }
   if ((!(R.compareDate(decesFinAout.dateLimite, R.date(2024, 1, 15)) === 0))) {
     decesFinAout;
-    R.error("AssertionFailed", loc[93]);
+    R.error("AssertionFailed", loc[107]);
   }
   if ((!(R.compareDate(decesTardif.dateLimite, R.date(2027, 1, 15)) === 0))) {
     decesTardif;
-    R.error("AssertionFailed", loc[94]);
+    R.error("AssertionFailed", loc[108]);
   }
   return { mois: mois, trimestre: trimestre, annuelle: annuelle, cessation: cessation, cessationTardive: cessationTardive, deces: deces, decesFinAout: decesFinAout, decesTardif: decesTardif };
 }
@@ -1131,9 +1306,9 @@ export function testSixMois(testSixMoisIn: TestSixMoisIn): TestSixMois {
   let finFevrier!: R.CDate;
   let finFevrier__1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
   let arg!: readonly [R.CDate, R.SourcePosition];
-  finFevrier__1 = R.present([dateFr.ajoutArrondiInferieur(R.date(2023, 8, 31), R.duration(0, 6, 0)), loc[96]] as const);
+  finFevrier__1 = R.present([dateFr.ajoutArrondiInferieur(R.date(2023, 8, 31), R.duration(0, 6, 0)), loc[110]] as const);
   if (finFevrier__1.tag === "Absent") {
-    R.error("NoValue", loc[95]);
+    R.error("NoValue", loc[109]);
   }
   else if (finFevrier__1.tag === "Present") {
     arg = finFevrier__1.value;
@@ -1141,13 +1316,13 @@ export function testSixMois(testSixMoisIn: TestSixMoisIn): TestSixMois {
   }
   if ((!(R.compareDate(finFevrier, R.date(2024, 2, 29)) === 0))) {
     finFevrier;
-    R.error("AssertionFailed", loc[97]);
+    R.error("AssertionFailed", loc[111]);
   }
   if ((!(R.compareDate(dateFr.ajoutArrondiInferieur(R.date(2024, 8, 31), R.duration(0, 6, 0)), R.date(2025, 2, 28)) === 0))) {
-    R.error("AssertionFailed", loc[98]);
+    R.error("AssertionFailed", loc[112]);
   }
   if ((!(R.compareDate(dateFr.ajoutArrondiInferieur(R.date(2024, 2, 29), R.duration(0, 6, 0)), R.date(2024, 8, 29)) === 0))) {
-    R.error("AssertionFailed", loc[99]);
+    R.error("AssertionFailed", loc[113]);
   }
   return { finFevrier: finFevrier };
 }
@@ -1176,9 +1351,9 @@ export function testDispense(testDispenseIn: TestDispenseIn): TestDispense {
   let grand__1!: R.Option<readonly [DispenseDepot, R.SourcePosition]>;
   result = dispenseDepot({ dateAppreciationIn: R.date(2026, 12, 12), taxeAnnuelleIn: BigInt(120000), franchiseIn: BigInt(120000), beneficieAbattementIn: false, abattementIn: BigInt(0) });
   result1 = { applicable: result.applicable, dispense: result.dispense };
-  franchise__1 = R.present([result1, loc[105]] as const);
+  franchise__1 = R.present([result1, loc[119]] as const);
   if (franchise__1.tag === "Absent") {
-    R.error("NoValue", loc[100]);
+    R.error("NoValue", loc[114]);
   }
   else if (franchise__1.tag === "Present") {
     arg = franchise__1.value;
@@ -1186,9 +1361,9 @@ export function testDispense(testDispenseIn: TestDispenseIn): TestDispense {
   }
   result__1 = dispenseDepot({ dateAppreciationIn: R.date(2026, 12, 12), taxeAnnuelleIn: BigInt(120001), franchiseIn: BigInt(120000), beneficieAbattementIn: false, abattementIn: BigInt(0) });
   result1__1 = { applicable: result__1.applicable, dispense: result__1.dispense };
-  auDessus__1 = R.present([result1__1, loc[106]] as const);
+  auDessus__1 = R.present([result1__1, loc[120]] as const);
   if (auDessus__1.tag === "Absent") {
-    R.error("NoValue", loc[101]);
+    R.error("NoValue", loc[115]);
   }
   else if (auDessus__1.tag === "Present") {
     arg = auDessus__1.value;
@@ -1196,9 +1371,9 @@ export function testDispense(testDispenseIn: TestDispenseIn): TestDispense {
   }
   result__2 = dispenseDepot({ dateAppreciationIn: R.date(2026, 12, 12), taxeAnnuelleIn: BigInt(2425600), franchiseIn: BigInt(120000), beneficieAbattementIn: true, abattementIn: BigInt(2425600) });
   result1__2 = { applicable: result__2.applicable, dispense: result__2.dispense };
-  association__1 = R.present([result1__2, loc[107]] as const);
+  association__1 = R.present([result1__2, loc[121]] as const);
   if (association__1.tag === "Absent") {
-    R.error("NoValue", loc[102]);
+    R.error("NoValue", loc[116]);
   }
   else if (association__1.tag === "Present") {
     arg = association__1.value;
@@ -1206,9 +1381,9 @@ export function testDispense(testDispenseIn: TestDispenseIn): TestDispense {
   }
   result__3 = dispenseDepot({ dateAppreciationIn: R.date(2026, 12, 12), taxeAnnuelleIn: BigInt(2425600), franchiseIn: BigInt(120000), beneficieAbattementIn: false, abattementIn: BigInt(2425600) });
   result1__3 = { applicable: result__3.applicable, dispense: result__3.dispense };
-  sansAbattement__1 = R.present([result1__3, loc[108]] as const);
+  sansAbattement__1 = R.present([result1__3, loc[122]] as const);
   if (sansAbattement__1.tag === "Absent") {
-    R.error("NoValue", loc[103]);
+    R.error("NoValue", loc[117]);
   }
   else if (sansAbattement__1.tag === "Present") {
     arg = sansAbattement__1.value;
@@ -1216,9 +1391,9 @@ export function testDispense(testDispenseIn: TestDispenseIn): TestDispense {
   }
   result__4 = dispenseDepot({ dateAppreciationIn: R.date(2026, 12, 12), taxeAnnuelleIn: BigInt(2500000000), franchiseIn: BigInt(120000), beneficieAbattementIn: true, abattementIn: BigInt(2425600) });
   result1__4 = { applicable: result__4.applicable, dispense: result__4.dispense };
-  grand__1 = R.present([result1__4, loc[109]] as const);
+  grand__1 = R.present([result1__4, loc[123]] as const);
   if (grand__1.tag === "Absent") {
-    R.error("NoValue", loc[104]);
+    R.error("NoValue", loc[118]);
   }
   else if (grand__1.tag === "Present") {
     arg = grand__1.value;
@@ -1226,23 +1401,23 @@ export function testDispense(testDispenseIn: TestDispenseIn): TestDispense {
   }
   if ((!franchise.dispense)) {
     franchise;
-    R.error("AssertionFailed", loc[110]);
+    R.error("AssertionFailed", loc[124]);
   }
   if ((!(!auDessus.dispense))) {
     auDessus;
-    R.error("AssertionFailed", loc[111]);
+    R.error("AssertionFailed", loc[125]);
   }
   if ((!association.dispense)) {
     association;
-    R.error("AssertionFailed", loc[112]);
+    R.error("AssertionFailed", loc[126]);
   }
   if ((!(!sansAbattement.dispense))) {
     sansAbattement;
-    R.error("AssertionFailed", loc[113]);
+    R.error("AssertionFailed", loc[127]);
   }
   if ((!(!grand.dispense))) {
     grand;
-    R.error("AssertionFailed", loc[114]);
+    R.error("AssertionFailed", loc[128]);
   }
   return { franchise: franchise, auDessus: auDessus, association: association, sansAbattement: sansAbattement, grand: grand };
 }
@@ -1267,9 +1442,9 @@ export function testTolerance(testToleranceIn: TestToleranceIn): TestTolerance {
   let avant__1!: R.Option<readonly [ToleranceDeclarationAnnuelle, R.SourcePosition]>;
   result = toleranceDeclarationAnnuelle({ dateAppreciationIn: R.date(2026, 12, 31), anneeTaxeIn: BigInt(2026), evenementIn: R.inj("Aucun", R.UNIT, 0) });
   result1 = { applicable: result.applicable, dateAdmise: result.dateAdmise };
-  annuelle__1 = R.present([result1, loc[119]] as const);
+  annuelle__1 = R.present([result1, loc[133]] as const);
   if (annuelle__1.tag === "Absent") {
-    R.error("NoValue", loc[115]);
+    R.error("NoValue", loc[129]);
   }
   else if (annuelle__1.tag === "Present") {
     arg = annuelle__1.value;
@@ -1277,9 +1452,9 @@ export function testTolerance(testToleranceIn: TestToleranceIn): TestTolerance {
   }
   result__1 = toleranceDeclarationAnnuelle({ dateAppreciationIn: R.date(2026, 6, 30), anneeTaxeIn: BigInt(2026), evenementIn: R.inj("CessionOuCessation", R.date(2026, 6, 30), 1) });
   result1__1 = { applicable: result__1.applicable, dateAdmise: result__1.dateAdmise };
-  cessation__1 = R.present([result1__1, loc[120]] as const);
+  cessation__1 = R.present([result1__1, loc[134]] as const);
   if (cessation__1.tag === "Absent") {
-    R.error("NoValue", loc[116]);
+    R.error("NoValue", loc[130]);
   }
   else if (cessation__1.tag === "Present") {
     arg = cessation__1.value;
@@ -1287,9 +1462,9 @@ export function testTolerance(testToleranceIn: TestToleranceIn): TestTolerance {
   }
   result__2 = toleranceDeclarationAnnuelle({ dateAppreciationIn: R.date(2026, 12, 1), anneeTaxeIn: BigInt(2026), evenementIn: R.inj("CessionOuCessation", R.date(2026, 12, 1), 1) });
   result1__2 = { applicable: result__2.applicable, dateAdmise: result__2.dateAdmise };
-  cessationTardive__1 = R.present([result1__2, loc[121]] as const);
+  cessationTardive__1 = R.present([result1__2, loc[135]] as const);
   if (cessationTardive__1.tag === "Absent") {
-    R.error("NoValue", loc[117]);
+    R.error("NoValue", loc[131]);
   }
   else if (cessationTardive__1.tag === "Present") {
     arg = cessationTardive__1.value;
@@ -1297,9 +1472,9 @@ export function testTolerance(testToleranceIn: TestToleranceIn): TestTolerance {
   }
   result__3 = toleranceDeclarationAnnuelle({ dateAppreciationIn: R.date(2020, 6, 23), anneeTaxeIn: BigInt(2019), evenementIn: R.inj("Aucun", R.UNIT, 0) });
   result1__3 = { applicable: result__3.applicable, dateAdmise: result__3.dateAdmise };
-  avant__1 = R.present([result1__3, loc[122]] as const);
+  avant__1 = R.present([result1__3, loc[136]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[118]);
+    R.error("NoValue", loc[132]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -1307,19 +1482,19 @@ export function testTolerance(testToleranceIn: TestToleranceIn): TestTolerance {
   }
   if ((!(annuelle.applicable && (R.compareDate(annuelle.dateAdmise, R.date(2027, 1, 31)) === 0)))) {
     annuelle;
-    R.error("AssertionFailed", loc[123]);
+    R.error("AssertionFailed", loc[137]);
   }
   if ((!(R.compareDate(cessation.dateAdmise, R.date(2026, 8, 29)) === 0))) {
     cessation;
-    R.error("AssertionFailed", loc[124]);
+    R.error("AssertionFailed", loc[138]);
   }
   if ((!(R.compareDate(cessationTardive.dateAdmise, R.date(2027, 1, 30)) === 0))) {
     cessationTardive;
-    R.error("AssertionFailed", loc[125]);
+    R.error("AssertionFailed", loc[139]);
   }
   if ((!(!avant.applicable))) {
     avant;
-    R.error("AssertionFailed", loc[126]);
+    R.error("AssertionFailed", loc[140]);
   }
   return { annuelle: annuelle, cessation: cessation, cessationTardive: cessationTardive, avant: avant };
 }
@@ -1360,9 +1535,9 @@ export function testReleves(testRelevesIn: TestRelevesIn): TestReleves {
   let avant__1!: R.Option<readonly [ReleveDeVersement, R.SourcePosition]>;
   result = releveDeVersement({ dateAppreciationIn: R.date(2026, 12, 13), periodiciteIn: R.inj("Mensuelle", R.UNIT, 2), finPeriodeIn: R.date(2026, 11, 30), evenementIn: R.inj("Aucun", R.UNIT, 0) });
   result1 = { applicable: result.applicable, releveSelonLeTexte: result.releveSelonLeTexte, releveSelonLaDoctrine: result.releveSelonLaDoctrine };
-  novembre__1 = R.present([result1, loc[135]] as const);
+  novembre__1 = R.present([result1, loc[149]] as const);
   if (novembre__1.tag === "Absent") {
-    R.error("NoValue", loc[127]);
+    R.error("NoValue", loc[141]);
   }
   else if (novembre__1.tag === "Present") {
     arg = novembre__1.value;
@@ -1370,9 +1545,9 @@ export function testReleves(testRelevesIn: TestRelevesIn): TestReleves {
   }
   result__1 = releveDeVersement({ dateAppreciationIn: R.date(2026, 12, 13), periodiciteIn: R.inj("Mensuelle", R.UNIT, 2), finPeriodeIn: R.date(2026, 12, 31), evenementIn: R.inj("Aucun", R.UNIT, 0) });
   result1__1 = { applicable: result__1.applicable, releveSelonLeTexte: result__1.releveSelonLeTexte, releveSelonLaDoctrine: result__1.releveSelonLaDoctrine };
-  decembre__1 = R.present([result1__1, loc[137]] as const);
+  decembre__1 = R.present([result1__1, loc[151]] as const);
   if (decembre__1.tag === "Absent") {
-    R.error("NoValue", loc[128]);
+    R.error("NoValue", loc[142]);
   }
   else if (decembre__1.tag === "Present") {
     arg = decembre__1.value;
@@ -1380,9 +1555,9 @@ export function testReleves(testRelevesIn: TestRelevesIn): TestReleves {
   }
   result__2 = releveDeVersement({ dateAppreciationIn: R.date(2020, 6, 24), periodiciteIn: R.inj("Trimestrielle", R.UNIT, 1), finPeriodeIn: R.date(2019, 12, 31), evenementIn: R.inj("Aucun", R.UNIT, 0) });
   result1__2 = { applicable: result__2.applicable, releveSelonLeTexte: result__2.releveSelonLeTexte, releveSelonLaDoctrine: result__2.releveSelonLaDoctrine };
-  quatriemeTrimestre__1 = R.present([result1__2, loc[140]] as const);
+  quatriemeTrimestre__1 = R.present([result1__2, loc[154]] as const);
   if (quatriemeTrimestre__1.tag === "Absent") {
-    R.error("NoValue", loc[129]);
+    R.error("NoValue", loc[143]);
   }
   else if (quatriemeTrimestre__1.tag === "Present") {
     arg = quatriemeTrimestre__1.value;
@@ -1390,9 +1565,9 @@ export function testReleves(testRelevesIn: TestRelevesIn): TestReleves {
   }
   result__3 = releveDeVersement({ dateAppreciationIn: R.date(2026, 12, 13), periodiciteIn: R.inj("Annuelle", R.UNIT, 0), finPeriodeIn: R.date(2026, 3, 31), evenementIn: R.inj("Aucun", R.UNIT, 0) });
   result1__3 = { applicable: result__3.applicable, releveSelonLeTexte: result__3.releveSelonLeTexte, releveSelonLaDoctrine: result__3.releveSelonLaDoctrine };
-  annuel__1 = R.present([result1__3, loc[142]] as const);
+  annuel__1 = R.present([result1__3, loc[156]] as const);
   if (annuel__1.tag === "Absent") {
-    R.error("NoValue", loc[130]);
+    R.error("NoValue", loc[144]);
   }
   else if (annuel__1.tag === "Present") {
     arg = annuel__1.value;
@@ -1400,9 +1575,9 @@ export function testReleves(testRelevesIn: TestRelevesIn): TestReleves {
   }
   result__4 = releveDeVersement({ dateAppreciationIn: R.date(2026, 12, 13), periodiciteIn: R.inj("Mensuelle", R.UNIT, 2), finPeriodeIn: R.date(2026, 6, 30), evenementIn: R.inj("CessionOuCessation", R.date(2026, 6, 15), 1) });
   result1__4 = { applicable: result__4.applicable, releveSelonLeTexte: result__4.releveSelonLeTexte, releveSelonLaDoctrine: result__4.releveSelonLaDoctrine };
-  apresCessation__1 = R.present([result1__4, loc[144]] as const);
+  apresCessation__1 = R.present([result1__4, loc[158]] as const);
   if (apresCessation__1.tag === "Absent") {
-    R.error("NoValue", loc[131]);
+    R.error("NoValue", loc[145]);
   }
   else if (apresCessation__1.tag === "Present") {
     arg = apresCessation__1.value;
@@ -1410,9 +1585,9 @@ export function testReleves(testRelevesIn: TestRelevesIn): TestReleves {
   }
   result__5 = releveDeVersement({ dateAppreciationIn: R.date(2026, 12, 13), periodiciteIn: R.inj("Mensuelle", R.UNIT, 2), finPeriodeIn: R.date(2026, 5, 31), evenementIn: R.inj("Deces", R.date(2026, 6, 15), 2) });
   result1__5 = { applicable: result__5.applicable, releveSelonLeTexte: result__5.releveSelonLeTexte, releveSelonLaDoctrine: result__5.releveSelonLaDoctrine };
-  avantCessation__1 = R.present([result1__5, loc[146]] as const);
+  avantCessation__1 = R.present([result1__5, loc[160]] as const);
   if (avantCessation__1.tag === "Absent") {
-    R.error("NoValue", loc[132]);
+    R.error("NoValue", loc[146]);
   }
   else if (avantCessation__1.tag === "Present") {
     arg = avantCessation__1.value;
@@ -1420,9 +1595,9 @@ export function testReleves(testRelevesIn: TestRelevesIn): TestReleves {
   }
   result__6 = releveDeVersement({ dateAppreciationIn: R.date(2020, 6, 23), periodiciteIn: R.inj("Mensuelle", R.UNIT, 2), finPeriodeIn: R.date(2019, 12, 31), evenementIn: R.inj("Aucun", R.UNIT, 0) });
   result1__6 = { applicable: result__6.applicable, releveSelonLeTexte: result__6.releveSelonLeTexte, releveSelonLaDoctrine: result__6.releveSelonLaDoctrine };
-  avantDoctrine__1 = R.present([result1__6, loc[148]] as const);
+  avantDoctrine__1 = R.present([result1__6, loc[162]] as const);
   if (avantDoctrine__1.tag === "Absent") {
-    R.error("NoValue", loc[133]);
+    R.error("NoValue", loc[147]);
   }
   else if (avantDoctrine__1.tag === "Present") {
     arg = avantDoctrine__1.value;
@@ -1430,9 +1605,9 @@ export function testReleves(testRelevesIn: TestRelevesIn): TestReleves {
   }
   result__7 = releveDeVersement({ dateAppreciationIn: R.date(2012, 12, 31), periodiciteIn: R.inj("Mensuelle", R.UNIT, 2), finPeriodeIn: R.date(2012, 11, 30), evenementIn: R.inj("Aucun", R.UNIT, 0) });
   result1__7 = { applicable: result__7.applicable, releveSelonLeTexte: result__7.releveSelonLeTexte, releveSelonLaDoctrine: result__7.releveSelonLaDoctrine };
-  avant__1 = R.present([result1__7, loc[150]] as const);
+  avant__1 = R.present([result1__7, loc[164]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[134]);
+    R.error("NoValue", loc[148]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -1440,45 +1615,94 @@ export function testReleves(testRelevesIn: TestRelevesIn): TestReleves {
   }
   if ((!novembre.releveSelonLaDoctrine)) {
     novembre;
-    R.error("AssertionFailed", loc[136]);
+    R.error("AssertionFailed", loc[150]);
   }
   if ((!decembre.releveSelonLeTexte)) {
     decembre;
-    R.error("AssertionFailed", loc[138]);
+    R.error("AssertionFailed", loc[152]);
   }
   if ((!(!decembre.releveSelonLaDoctrine))) {
     decembre;
-    R.error("AssertionFailed", loc[139]);
+    R.error("AssertionFailed", loc[153]);
   }
   if ((!(!quatriemeTrimestre.releveSelonLaDoctrine))) {
     quatriemeTrimestre;
-    R.error("AssertionFailed", loc[141]);
+    R.error("AssertionFailed", loc[155]);
   }
   if ((!(!annuel.releveSelonLeTexte))) {
     annuel;
-    R.error("AssertionFailed", loc[143]);
+    R.error("AssertionFailed", loc[157]);
   }
   if ((!(!apresCessation.releveSelonLeTexte))) {
     apresCessation;
-    R.error("AssertionFailed", loc[145]);
+    R.error("AssertionFailed", loc[159]);
   }
   if ((!avantCessation.releveSelonLaDoctrine)) {
     avantCessation;
-    R.error("AssertionFailed", loc[147]);
+    R.error("AssertionFailed", loc[161]);
   }
   if ((!avantDoctrine.releveSelonLaDoctrine)) {
     avantDoctrine;
-    R.error("AssertionFailed", loc[149]);
+    R.error("AssertionFailed", loc[163]);
   }
   if ((!(!avant.applicable))) {
     avant;
-    R.error("AssertionFailed", loc[151]);
+    R.error("AssertionFailed", loc[165]);
   }
   if ((!(!avant.releveSelonLeTexte))) {
     avant;
-    R.error("AssertionFailed", loc[152]);
+    R.error("AssertionFailed", loc[166]);
   }
   return { novembre: novembre, decembre: decembre, quatriemeTrimestre: quatriemeTrimestre, annuel: annuel, apresCessation: apresCessation, avantCessation: avantCessation, avantDoctrine: avantDoctrine, avant: avant };
+}
+
+export function testParametresDeclaration(testParametresDeclarationIn: TestParametresDeclarationIn): TestParametresDeclaration {
+  let r!: ParametresDeclarationAnnuelle;
+  let result!: ParametresDeclarationAnnuelle;
+  let result1!: ParametresDeclarationAnnuelle;
+  let r__1!: R.Option<readonly [ParametresDeclarationAnnuelle, R.SourcePosition]>;
+  let arg!: readonly [ParametresDeclarationAnnuelle, R.SourcePosition];
+  let avant!: ParametresDeclarationAnnuelle;
+  let result__1!: ParametresDeclarationAnnuelle;
+  let result1__1!: ParametresDeclarationAnnuelle;
+  let avant__1!: R.Option<readonly [ParametresDeclarationAnnuelle, R.SourcePosition]>;
+  result = parametresDeclarationAnnuelle({ dateAppreciationIn: R.date(2013, 1, 1) });
+  result1 = { jourJanvier: result.jourJanvier, joursCession: result.joursCession, moisDeces: result.moisDeces };
+  r__1 = R.present([result1, loc[169]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[167]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  result__1 = parametresDeclarationAnnuelle({ dateAppreciationIn: R.date(2012, 12, 31) });
+  result1__1 = { jourJanvier: result__1.jourJanvier, joursCession: result__1.joursCession, moisDeces: result__1.moisDeces };
+  avant__1 = R.present([result1__1, loc[170]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[168]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!(r.jourJanvier === BigInt(15)))) {
+    r;
+    R.error("AssertionFailed", loc[171]);
+  }
+  if ((!(r.joursCession === BigInt(60)))) {
+    r;
+    R.error("AssertionFailed", loc[172]);
+  }
+  if ((!(r.moisDeces === BigInt(6)))) {
+    r;
+    R.error("AssertionFailed", loc[173]);
+  }
+  if ((!(avant.joursCession === BigInt(0)))) {
+    avant;
+    R.error("AssertionFailed", loc[174]);
+  }
+  return { r: r, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -1487,9 +1711,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[53], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[67], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[53], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[67], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -1626,7 +1850,7 @@ export const __tests: Record<string, () => unknown> = {
     testSixMois1 = testSixMois({  });
     if ((!(R.compareDate(testSixMois1.finFevrier, R.date(2024, 2, 29)) === 0))) {
       testSixMois1;
-      R.error("AssertionFailed", loc[95], "Automatic test for fin_février: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[109], "Automatic test for fin_février: inconsistency between interpreter and runtime detected");
     }
     testSixMoisTest = testSixMois1;
     return testSixMoisTest;
@@ -1637,43 +1861,43 @@ export const __tests: Record<string, () => unknown> = {
     testDispense1 = testDispense({  });
     if ((!(testDispense1.franchise.applicable === true))) {
       testDispense1;
-      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDispense1.franchise.dispense === true))) {
       testDispense1;
-      R.error("AssertionFailed", loc[13], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDispense1.auDessus.applicable === true))) {
       testDispense1;
-      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDispense1.auDessus.dispense === false))) {
       testDispense1;
-      R.error("AssertionFailed", loc[13], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDispense1.association.applicable === true))) {
       testDispense1;
-      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDispense1.association.dispense === true))) {
       testDispense1;
-      R.error("AssertionFailed", loc[13], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDispense1.sansAbattement.applicable === true))) {
       testDispense1;
-      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDispense1.sansAbattement.dispense === false))) {
       testDispense1;
-      R.error("AssertionFailed", loc[13], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDispense1.grand.applicable === true))) {
       testDispense1;
-      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDispense1.grand.dispense === false))) {
       testDispense1;
-      R.error("AssertionFailed", loc[13], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
     }
     testDispenseTest = testDispense1;
     return testDispenseTest;
@@ -1684,35 +1908,35 @@ export const __tests: Record<string, () => unknown> = {
     testTolerance1 = testTolerance({  });
     if ((!(testTolerance1.annuelle.applicable === true))) {
       testTolerance1;
-      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testTolerance1.annuelle.dateAdmise, R.date(2027, 1, 31)) === 0))) {
       testTolerance1;
-      R.error("AssertionFailed", loc[8], "Automatic test for date_admise: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for date_admise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTolerance1.cessation.applicable === true))) {
       testTolerance1;
-      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testTolerance1.cessation.dateAdmise, R.date(2026, 8, 29)) === 0))) {
       testTolerance1;
-      R.error("AssertionFailed", loc[8], "Automatic test for date_admise: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for date_admise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTolerance1.cessationTardive.applicable === true))) {
       testTolerance1;
-      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testTolerance1.cessationTardive.dateAdmise, R.date(2027, 1, 30)) === 0))) {
       testTolerance1;
-      R.error("AssertionFailed", loc[8], "Automatic test for date_admise: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for date_admise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTolerance1.avant.applicable === false))) {
       testTolerance1;
-      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testTolerance1.avant.dateAdmise, R.date(2020, 1, 31)) === 0))) {
       testTolerance1;
-      R.error("AssertionFailed", loc[8], "Automatic test for date_admise: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for date_admise: inconsistency between interpreter and runtime detected");
     }
     testToleranceTest = testTolerance1;
     return testToleranceTest;
@@ -1723,102 +1947,133 @@ export const __tests: Record<string, () => unknown> = {
     testReleves1 = testReleves({  });
     if ((!(testReleves1.novembre.applicable === true))) {
       testReleves1;
-      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.novembre.releveSelonLeTexte === true))) {
       testReleves1;
-      R.error("AssertionFailed", loc[10], "Automatic test for relevé_selon_le_texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for relevé_selon_le_texte: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.novembre.releveSelonLaDoctrine === true))) {
       testReleves1;
-      R.error("AssertionFailed", loc[11], "Automatic test for relevé_selon_la_doctrine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for relevé_selon_la_doctrine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.decembre.applicable === true))) {
       testReleves1;
-      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.decembre.releveSelonLeTexte === true))) {
       testReleves1;
-      R.error("AssertionFailed", loc[10], "Automatic test for relevé_selon_le_texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for relevé_selon_le_texte: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.decembre.releveSelonLaDoctrine === false))) {
       testReleves1;
-      R.error("AssertionFailed", loc[11], "Automatic test for relevé_selon_la_doctrine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for relevé_selon_la_doctrine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.quatriemeTrimestre.applicable === true))) {
       testReleves1;
-      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.quatriemeTrimestre.releveSelonLeTexte === true))) {
       testReleves1;
-      R.error("AssertionFailed", loc[10], "Automatic test for relevé_selon_le_texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for relevé_selon_le_texte: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.quatriemeTrimestre.releveSelonLaDoctrine === false))) {
       testReleves1;
-      R.error("AssertionFailed", loc[11], "Automatic test for relevé_selon_la_doctrine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for relevé_selon_la_doctrine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.annuel.applicable === true))) {
       testReleves1;
-      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.annuel.releveSelonLeTexte === false))) {
       testReleves1;
-      R.error("AssertionFailed", loc[10], "Automatic test for relevé_selon_le_texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for relevé_selon_le_texte: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.annuel.releveSelonLaDoctrine === false))) {
       testReleves1;
-      R.error("AssertionFailed", loc[11], "Automatic test for relevé_selon_la_doctrine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for relevé_selon_la_doctrine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.apresCessation.applicable === true))) {
       testReleves1;
-      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.apresCessation.releveSelonLeTexte === false))) {
       testReleves1;
-      R.error("AssertionFailed", loc[10], "Automatic test for relevé_selon_le_texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for relevé_selon_le_texte: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.apresCessation.releveSelonLaDoctrine === false))) {
       testReleves1;
-      R.error("AssertionFailed", loc[11], "Automatic test for relevé_selon_la_doctrine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for relevé_selon_la_doctrine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.avantCessation.applicable === true))) {
       testReleves1;
-      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.avantCessation.releveSelonLeTexte === true))) {
       testReleves1;
-      R.error("AssertionFailed", loc[10], "Automatic test for relevé_selon_le_texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for relevé_selon_le_texte: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.avantCessation.releveSelonLaDoctrine === true))) {
       testReleves1;
-      R.error("AssertionFailed", loc[11], "Automatic test for relevé_selon_la_doctrine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for relevé_selon_la_doctrine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.avantDoctrine.applicable === true))) {
       testReleves1;
-      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.avantDoctrine.releveSelonLeTexte === true))) {
       testReleves1;
-      R.error("AssertionFailed", loc[10], "Automatic test for relevé_selon_le_texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for relevé_selon_le_texte: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.avantDoctrine.releveSelonLaDoctrine === true))) {
       testReleves1;
-      R.error("AssertionFailed", loc[11], "Automatic test for relevé_selon_la_doctrine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for relevé_selon_la_doctrine: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.avant.applicable === false))) {
       testReleves1;
-      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.avant.releveSelonLeTexte === false))) {
       testReleves1;
-      R.error("AssertionFailed", loc[10], "Automatic test for relevé_selon_le_texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for relevé_selon_le_texte: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleves1.avant.releveSelonLaDoctrine === false))) {
       testReleves1;
-      R.error("AssertionFailed", loc[11], "Automatic test for relevé_selon_la_doctrine: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for relevé_selon_la_doctrine: inconsistency between interpreter and runtime detected");
     }
     testRelevesTest = testReleves1;
     return testRelevesTest;
+  },
+  "TestParamètresDéclaration": () => {
+    let testParametresDeclaration1!: TestParametresDeclaration;
+    let testParametresDeclarationTest!: TestParametresDeclaration;
+    testParametresDeclaration1 = testParametresDeclaration({  });
+    if ((!(testParametresDeclaration1.r.jourJanvier === BigInt(15)))) {
+      testParametresDeclaration1;
+      R.error("AssertionFailed", loc[7], "Automatic test for jour_janvier: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametresDeclaration1.r.joursCession === BigInt(60)))) {
+      testParametresDeclaration1;
+      R.error("AssertionFailed", loc[8], "Automatic test for jours_cession: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametresDeclaration1.r.moisDeces === BigInt(6)))) {
+      testParametresDeclaration1;
+      R.error("AssertionFailed", loc[9], "Automatic test for mois_décès: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametresDeclaration1.avant.jourJanvier === BigInt(0)))) {
+      testParametresDeclaration1;
+      R.error("AssertionFailed", loc[7], "Automatic test for jour_janvier: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametresDeclaration1.avant.joursCession === BigInt(0)))) {
+      testParametresDeclaration1;
+      R.error("AssertionFailed", loc[8], "Automatic test for jours_cession: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametresDeclaration1.avant.moisDeces === BigInt(0)))) {
+      testParametresDeclaration1;
+      R.error("AssertionFailed", loc[9], "Automatic test for mois_décès: inconsistency between interpreter and runtime detected");
+    }
+    testParametresDeclarationTest = testParametresDeclaration1;
+    return testParametresDeclarationTest;
   },
 }
 

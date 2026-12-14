@@ -17,11 +17,10 @@ premier jour de l'exercice ; la consolidation de 2019 est tenue pour les
 exercices ouverts du 1er janvier 2019 au 31 décembre 2024. Avant 2019 aucun
 texte n'est tenu ici ; à compter de 2025, l'article 1214-41.
 
-Lecture retenue : l'article dit que 411 est « crédité par le débit [...] de
-l'une des subdivisions du compte 70 pour le montant des factures d'avoir
-établies par l'entité » ; il ne nomme pas le compte 4457 pour l'avoir : les
-taxes collectées qu'un avoir comprend suivent le même renversement, l'avoir
-annulant la facture à concurrence de son montant.
+Lecture retenue, comme pour l'article 1214-41 : l'article dit que 411 est
+« crédité par le débit [...] de l'une des subdivisions du compte 70 pour le
+montant des factures d'avoir établies par l'entité » ; il ne nomme pas le
+compte 4457 pour l'avoir : le sens des taxes d'un avoir est `Absent`.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -52,7 +51,7 @@ déclaration champ d'application SensDesÉcritures:
   résultat compte_des_taxes_collectées contenu entier
   résultat sens_du_compte_client contenu Sens
   résultat sens_des_ventes contenu Sens
-  résultat sens_des_taxes_collectées contenu Sens
+  résultat sens_des_taxes_collectées contenu optionnel de Sens
 ```
 
 ### Texte applicable
@@ -184,10 +183,11 @@ champ d'application SensDesÉcritures:
     selon pièce sous forme
     -- Facture: Crédit
     -- Avoir: Débit
+  # Le texte ne nomme pas 4457 pour un avoir : Absent.
   définition sens_des_taxes_collectées égal à
     selon pièce sous forme
-    -- Facture: Crédit
-    -- Avoir: Débit
+    -- Facture: Présent contenu Crédit
+    -- Avoir: Absent
 ```
 
 ### Tests
@@ -206,7 +206,7 @@ champ d'application TestFacture:
   assertion r.compte_client = 411
   assertion r.sens_du_compte_client = Débit
   assertion r.sens_des_ventes = Crédit
-  assertion r.sens_des_taxes_collectées = Crédit
+  assertion r.sens_des_taxes_collectées = Présent contenu Crédit
 
 #[test]
 déclaration champ d'application TestAvoir:
@@ -220,7 +220,7 @@ champ d'application TestAvoir:
   assertion r.applicable
   assertion r.sens_du_compte_client = Crédit
   assertion r.sens_des_ventes = Débit
-  assertion r.sens_des_taxes_collectées = Débit
+  assertion r.sens_des_taxes_collectées = Absent
 
 #[test]
 déclaration champ d'application TestDates:

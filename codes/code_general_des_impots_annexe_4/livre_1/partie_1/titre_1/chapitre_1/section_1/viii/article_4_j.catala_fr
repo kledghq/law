@@ -1,0 +1,369 @@
+> Module Cgian4_4_j
+
+## Code général des impôts, annexe IV, article 4 J
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section I : Bénéfices industriels et commerciaux ; VIII : Contrôle des frais généraux. Obligations des entreprises_
+
+**Relevé détaillé des frais généraux (n° 2067) : quand le fournir.** Le
+champ RelevéDesFraisGénéraux dit si une entreprise au bénéfice réel
+(industrielle ou commerciale à l'impôt sur le revenu, ou passible de
+l'impôt sur les sociétés) doit joindre à la déclaration de résultat de
+l'exercice le relevé de l'article 54 quater du code général des impôts :
+quand l'une des catégories de frais excède son chiffre. 1° les
+rémunérations directes ou indirectes des 10 ou des 5 personnes les mieux
+rémunérées (selon que l'effectif dépasse ou non 200 salariés) : 300 000 €
+ou 150 000 € pour leur ensemble jusqu'au 2025-02-01, 540 000 € ou
+270 000 € depuis le 2025-02-02, ou 50 000 € pour l'une d'elles ; 2° leurs
+frais de voyage et de déplacement : 15 000 € ; 3° véhicules et biens dont
+elles disposent hors des locaux, et immeubles non affectés à
+l'exploitation : 30 000 € ; 4° cadeaux : 3 000 €, hors objets publicitaires
+d'une valeur unitaire d'au plus 69 € (jusqu'au 2021-06-11) puis 73 € par
+bénéficiaire, exclus par l'appelant ; 5° frais de réception : 6 100 €.
+Lecture : « excèdent » veut dire strictement supérieur ; les personnes les
+mieux rémunérées sont prises parmi les rémunérations données, à égalité
+dans leur ordre. La date d'appréciation est celle de la clôture de
+l'exercice. Trois versions depuis le 2016-06-13 ; avant, pas de règle
+écrite ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian44j_2016_06_13
+  -- Cgian44j_2021_06_12
+  -- Cgian44j_2025_02_02
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration structure Rémunération:
+  # Ordre de la personne dans la liste donnée (départage les égalités).
+  donnée rang contenu entier
+  # Rémunérations directes et indirectes de l'exercice.
+  donnée montant contenu argent
+
+déclaration champ d'application RelevéDesFraisGénéraux:
+  # Clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Entreprise industrielle ou commerciale à l'impôt sur le revenu au
+  # bénéfice réel, ou entreprise passible de l'impôt sur les sociétés.
+  entrée entreprise_concernée contenu booléen
+  entrée effectif contenu entier
+  # Rémunérations de chaque personne (dirigeants et salariés).
+  entrée rémunérations contenu liste de Rémunération
+  entrée frais_de_voyage contenu argent
+  entrée véhicules_et_immeubles contenu argent
+  # Cadeaux, hors objets publicitaires sous la valeur unitaire du 4°.
+  entrée cadeaux contenu argent
+  entrée frais_de_réception contenu argent
+  interne texte contenu Texte
+  interne mieux_rémunérées contenu liste de Rémunération
+  résultat applicable contenu booléen
+  résultat nombre_de_personnes contenu entier
+  résultat seuil_ensemble contenu argent
+  résultat seuil_individuel contenu argent
+  résultat seuil_voyage contenu argent
+  résultat seuil_véhicules_et_immeubles contenu argent
+  résultat seuil_cadeaux contenu argent
+  résultat valeur_unitaire_objets_publicitaires contenu argent
+  résultat seuil_réception contenu argent
+  résultat total_mieux_rémunérées contenu argent
+  résultat dépassement_ensemble contenu booléen
+  résultat dépassement_individuel contenu booléen
+  résultat dépassement_voyage contenu booléen
+  résultat dépassement_véhicules_et_immeubles contenu booléen
+  résultat dépassement_cadeaux contenu booléen
+  résultat dépassement_réception contenu booléen
+  résultat relevé_requis contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2016-06-13|
+  conséquence égal à Cgian44j_2016_06_13
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2021-06-12|
+  conséquence égal à Cgian44j_2021_06_12
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-02-02|
+  conséquence égal à Cgian44j_2025_02_02
+```
+
+### Version du 2016-06-13 au 2021-06-12 | LEGIARTI000032694413
+
+Les entreprises exerçant une activité industrielle ou commerciale et soumises
+à l'impôt sur le revenu d'après leur bénéfice réel ainsi que les entreprises
+passibles de l'impôt sur les sociétés sont tenues de fournir, à l'appui de la
+déclaration des résultats de chaque exercice, le relevé détaillé des
+catégories de frais généraux prévu à l'article 54 quater du code général des
+impôts lorsque ces frais excèdent, pour une ou plusieurs desdites catégories,
+l'un des chiffres suivants :
+
+1° 300 000 € ou 150 000 € pour l'ensemble des rémunérations directes ou
+indirectes versées aux 10 ou 5 personnes les mieux rémunérées, suivant que
+l'effectif du personnel dépasse ou non 200 salariés, ou 50 000 € pour l'une
+d'entre elles prise individuellement ;
+
+2° 15 000 € pour les frais de voyage et de déplacement exposés par ces
+personnes ;
+
+3° 30 000 € pour le total, d'une part, des dépenses et charges afférentes aux
+véhicules et autres biens dont elles peuvent disposer en dehors des locaux
+professionnels et, d'autre part, des dépenses et charges de toute nature
+afférentes aux immeubles qui ne sont pas affectés à l'exploitation ;
+
+4° 3 000 € pour les cadeaux de toute nature, à l'exception des objets
+spécialement conçus pour la publicité et dont la valeur unitaire ne dépasse
+pas 69 €, toutes taxes comprises, par bénéficiaire ;
+
+5° 6 100 € pour les frais de réception, y compris les frais de restaurant et
+de spectacles.
+
+### Version du 2021-06-12 au 2025-02-02 | LEGIARTI000043644632
+
+Les entreprises exerçant une activité industrielle ou commerciale et soumises
+à l'impôt sur le revenu d'après leur bénéfice réel ainsi que les entreprises
+passibles de l'impôt sur les sociétés sont tenues de fournir, à l'appui de la
+déclaration des résultats de chaque exercice, le relevé détaillé des
+catégories de frais généraux prévu à l'article 54 quater du code général des
+impôts lorsque ces frais excèdent, pour une ou plusieurs desdites catégories,
+l'un des chiffres suivants :
+
+1° 300 000 € ou 150 000 € pour l'ensemble des rémunérations directes ou
+indirectes versées aux 10 ou 5 personnes les mieux rémunérées, suivant que
+l'effectif du personnel dépasse ou non 200 salariés, ou 50 000 € pour l'une
+d'entre elles prise individuellement ;
+
+2° 15 000 € pour les frais de voyage et de déplacement exposés par ces
+personnes ;
+
+3° 30 000 € pour le total, d'une part, des dépenses et charges afférentes aux
+véhicules et autres biens dont elles peuvent disposer en dehors des locaux
+professionnels et, d'autre part, des dépenses et charges de toute nature
+afférentes aux immeubles qui ne sont pas affectés à l'exploitation ;
+
+4° 3 000 € pour les cadeaux de toute nature, à l'exception des objets
+spécialement conçus pour la publicité et dont la valeur unitaire ne dépasse
+pas 73 €, toutes taxes comprises, par bénéficiaire ;
+
+5° 6 100 € pour les frais de réception, y compris les frais de restaurant et
+de spectacles.
+
+### Version à compter du 2025-02-02 | LEGIARTI000051113363
+
+Les entreprises exerçant une activité industrielle ou commerciale et soumises
+à l'impôt sur le revenu d'après leur bénéfice réel ainsi que les entreprises
+passibles de l'impôt sur les sociétés sont tenues de fournir, à l'appui de la
+déclaration des résultats de chaque exercice, le relevé détaillé des
+catégories de frais généraux prévu à l'article 54 quater du code général des
+impôts lorsque ces frais excèdent, pour une ou plusieurs desdites catégories,
+l'un des chiffres suivants :
+
+1° 540 000 € ou 270 000 € pour l'ensemble des rémunérations directes ou
+indirectes versées aux 10 ou 5 personnes les mieux rémunérées, suivant que
+l'effectif du personnel dépasse ou non 200 salariés, ou 50 000 € pour l'une
+d'entre elles prise individuellement ;
+
+2° 15 000 € pour les frais de voyage et de déplacement exposés par ces
+personnes ;
+
+3° 30 000 € pour le total, d'une part, des dépenses et charges afférentes aux
+véhicules et autres biens dont elles peuvent disposer en dehors des locaux
+professionnels et, d'autre part, des dépenses et charges de toute nature
+afférentes aux immeubles qui ne sont pas affectés à l'exploitation ;
+
+4° 3 000 € pour les cadeaux de toute nature, à l'exception des objets
+spécialement conçus pour la publicité et dont la valeur unitaire ne dépasse
+pas 73 €, toutes taxes comprises, par bénéficiaire ;
+
+5° 6 100 € pour les frais de réception, y compris les frais de restaurant et
+de spectacles.
+
+```catala
+champ d'application RelevéDesFraisGénéraux:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # 1° : « aux 10 ou 5 personnes les mieux rémunérées, suivant que
+  # l'effectif du personnel dépasse ou non 200 salariés ».
+  définition nombre_de_personnes égal à
+    si effectif > 200 alors 10 sinon 5
+  définition seuil_ensemble égal à
+    selon texte sous forme
+    -- AucunTexte: 0 €
+    -- Cgian44j_2016_06_13:
+      (si effectif > 200 alors 300 000 € sinon 150 000 €)
+    -- Cgian44j_2021_06_12:
+      (si effectif > 200 alors 300 000 € sinon 150 000 €)
+    -- Cgian44j_2025_02_02:
+      (si effectif > 200 alors 540 000 € sinon 270 000 €)
+  définition seuil_individuel égal à
+    si applicable alors 50 000 € sinon 0 €
+  définition seuil_voyage égal à si applicable alors 15 000 € sinon 0 €
+  définition seuil_véhicules_et_immeubles égal à
+    si applicable alors 30 000 € sinon 0 €
+  définition seuil_cadeaux égal à si applicable alors 3 000 € sinon 0 €
+  définition valeur_unitaire_objets_publicitaires égal à
+    selon texte sous forme
+    -- AucunTexte: 0 €
+    -- Cgian44j_2016_06_13: 69 €
+    -- Cgian44j_2021_06_12: 73 €
+    -- Cgian44j_2025_02_02: 73 €
+  définition seuil_réception égal à si applicable alors 6 100 € sinon 0 €
+  définition mieux_rémunérées égal à
+    liste de m parmi rémunérations tel que
+      nombre de (liste de n parmi rémunérations tel que
+        (n.montant > m.montant)
+        ou (n.montant = m.montant et n.rang < m.rang))
+      < nombre_de_personnes
+  définition total_mieux_rémunérées égal à
+    Argent.somme de (transforme chaque m parmi mieux_rémunérées en m.montant)
+  # « lorsque ces frais excèdent, pour une ou plusieurs desdites catégories,
+  # l'un des chiffres suivants ».
+  définition dépassement_ensemble égal à
+    applicable et total_mieux_rémunérées > seuil_ensemble
+  définition dépassement_individuel égal à
+    applicable et
+    (existe m parmi mieux_rémunérées tel que m.montant > seuil_individuel)
+  définition dépassement_voyage égal à
+    applicable et frais_de_voyage > seuil_voyage
+  définition dépassement_véhicules_et_immeubles égal à
+    applicable et véhicules_et_immeubles > seuil_véhicules_et_immeubles
+  définition dépassement_cadeaux égal à
+    applicable et cadeaux > seuil_cadeaux
+  définition dépassement_réception égal à
+    applicable et frais_de_réception > seuil_réception
+  définition relevé_requis égal à
+    entreprise_concernée et
+    (dépassement_ensemble ou dépassement_individuel ou dépassement_voyage
+     ou dépassement_véhicules_et_immeubles ou dépassement_cadeaux
+     ou dépassement_réception)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-06-12| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRelevé:
+  résultat avant contenu RelevéDesFraisGénéraux
+  résultat sasu_au_seuil contenu RelevéDesFraisGénéraux
+  résultat sasu contenu RelevéDesFraisGénéraux
+  résultat ensemble_2024 contenu RelevéDesFraisGénéraux
+  résultat ensemble_2025 contenu RelevéDesFraisGénéraux
+  résultat grande contenu RelevéDesFraisGénéraux
+  résultat cadeaux contenu RelevéDesFraisGénéraux
+  résultat ir_micro contenu RelevéDesFraisGénéraux
+  résultat gros contenu RelevéDesFraisGénéraux
+
+champ d'application TestRelevé:
+  définition avant égal à résultat de RelevéDesFraisGénéraux avec {
+    -- date_appréciation: |2016-06-12| -- entreprise_concernée: vrai
+    -- effectif: 1
+    -- rémunérations: [Rémunération { -- rang: 0 -- montant: 90 000 € }]
+    -- frais_de_voyage: 0 € -- véhicules_et_immeubles: 0 € -- cadeaux: 0 €
+    -- frais_de_réception: 0 € }
+  # SASU : le président seul, payé 50 000 € : n'excède pas.
+  définition sasu_au_seuil égal à résultat de RelevéDesFraisGénéraux avec {
+    -- date_appréciation: |2026-12-31| -- entreprise_concernée: vrai
+    -- effectif: 0
+    -- rémunérations: [Rémunération { -- rang: 0 -- montant: 50 000 € }]
+    -- frais_de_voyage: 15 000 € -- véhicules_et_immeubles: 30 000 €
+    -- cadeaux: 3 000 € -- frais_de_réception: 6 100 € }
+  définition sasu égal à résultat de RelevéDesFraisGénéraux avec {
+    -- date_appréciation: |2026-12-31| -- entreprise_concernée: vrai
+    -- effectif: 0
+    -- rémunérations: [Rémunération { -- rang: 0 -- montant: 50 000,01 € }]
+    -- frais_de_voyage: 0 € -- véhicules_et_immeubles: 0 € -- cadeaux: 0 €
+    -- frais_de_réception: 0 € }
+  # Six personnes à 45 000 € : les cinq premières font 225 000 €.
+  définition ensemble_2024 égal à résultat de RelevéDesFraisGénéraux avec {
+    -- date_appréciation: |2025-02-01| -- entreprise_concernée: vrai
+    -- effectif: 6
+    -- rémunérations: [
+      Rémunération { -- rang: 0 -- montant: 45 000 € };
+      Rémunération { -- rang: 1 -- montant: 45 000 € };
+      Rémunération { -- rang: 2 -- montant: 45 000 € };
+      Rémunération { -- rang: 3 -- montant: 45 000 € };
+      Rémunération { -- rang: 4 -- montant: 45 000 € };
+      Rémunération { -- rang: 5 -- montant: 45 000 € } ]
+    -- frais_de_voyage: 0 € -- véhicules_et_immeubles: 0 € -- cadeaux: 0 €
+    -- frais_de_réception: 0 € }
+  définition ensemble_2025 égal à résultat de RelevéDesFraisGénéraux avec {
+    -- date_appréciation: |2025-02-02| -- entreprise_concernée: vrai
+    -- effectif: 6
+    -- rémunérations: [
+      Rémunération { -- rang: 0 -- montant: 45 000 € };
+      Rémunération { -- rang: 1 -- montant: 45 000 € };
+      Rémunération { -- rang: 2 -- montant: 45 000 € };
+      Rémunération { -- rang: 3 -- montant: 45 000 € };
+      Rémunération { -- rang: 4 -- montant: 45 000 € };
+      Rémunération { -- rang: 5 -- montant: 45 000 € } ]
+    -- frais_de_voyage: 0 € -- véhicules_et_immeubles: 0 € -- cadeaux: 0 €
+    -- frais_de_réception: 0 € }
+  définition grande égal à résultat de RelevéDesFraisGénéraux avec {
+    -- date_appréciation: |2026-12-31| -- entreprise_concernée: vrai
+    -- effectif: 201
+    -- rémunérations: [] -- frais_de_voyage: 0 €
+    -- véhicules_et_immeubles: 0 € -- cadeaux: 0 €
+    -- frais_de_réception: 0 € }
+  définition cadeaux égal à résultat de RelevéDesFraisGénéraux avec {
+    -- date_appréciation: |2021-06-11| -- entreprise_concernée: vrai
+    -- effectif: 3
+    -- rémunérations: [] -- frais_de_voyage: 0 €
+    -- véhicules_et_immeubles: 0 € -- cadeaux: 3 000,01 €
+    -- frais_de_réception: 0 € }
+  définition ir_micro égal à résultat de RelevéDesFraisGénéraux avec {
+    -- date_appréciation: |2026-12-31| -- entreprise_concernée: faux
+    -- effectif: 0
+    -- rémunérations: [Rémunération { -- rang: 0 -- montant: 90 000 € }]
+    -- frais_de_voyage: 0 € -- véhicules_et_immeubles: 0 € -- cadeaux: 0 €
+    -- frais_de_réception: 0 € }
+  définition gros égal à résultat de RelevéDesFraisGénéraux avec {
+    -- date_appréciation: |2026-12-31| -- entreprise_concernée: vrai
+    -- effectif: 10
+    -- rémunérations: [
+      Rémunération { -- rang: 0 -- montant: 25 000 000 € };
+      Rémunération { -- rang: 1 -- montant: 1 € } ]
+    -- frais_de_voyage: 0 € -- véhicules_et_immeubles: 0 € -- cadeaux: 0 €
+    -- frais_de_réception: 0 € }
+  assertion non avant.applicable et non avant.relevé_requis
+  assertion non sasu_au_seuil.relevé_requis
+  assertion sasu.dépassement_individuel et sasu.relevé_requis
+  assertion non sasu.dépassement_ensemble
+  assertion ensemble_2024.total_mieux_rémunérées = 225 000 €
+  assertion ensemble_2024.seuil_ensemble = 150 000 €
+  assertion ensemble_2024.dépassement_ensemble
+  assertion ensemble_2025.seuil_ensemble = 270 000 €
+  assertion non ensemble_2025.relevé_requis
+  assertion grande.nombre_de_personnes = 10
+  assertion grande.seuil_ensemble = 540 000 €
+  assertion cadeaux.valeur_unitaire_objets_publicitaires = 69 €
+  assertion cadeaux.dépassement_cadeaux et cadeaux.relevé_requis
+  assertion non ir_micro.relevé_requis
+  assertion gros.total_mieux_rémunérées = 25 000 001 €
+  assertion gros.relevé_requis
+```

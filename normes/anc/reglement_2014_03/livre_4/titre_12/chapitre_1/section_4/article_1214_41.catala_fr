@@ -12,17 +12,13 @@ hors taxes collectées, 4457 crédité des taxes, et les comptes que l'article
 fait fonctionner autour : effets à recevoir (413), clients douteux (416),
 retenues de garantie (4117), produits non encore facturés (418, taxes
 comprises, contre-passé à l'ouverture), avances et acomptes reçus (4191),
-rabais hors factures (709). `SensDesÉcritures` donne le sens dans lequel
-s'inscrivent, sur une facture ou sur un avoir établi, le compte client, la
-subdivision du compte 70 et les taxes collectées.
+rabais hors factures (709).
 
-Lecture retenue : l'article dit que 411 est « crédité par le débit [...] de
-l'une des subdivisions du compte 70 pour le montant des factures d'avoir
-établies par l'entité » ; il ne nomme pas le compte 4457 pour l'avoir : les
-taxes collectées qu'un avoir comprend suivent le même renversement, l'avoir
-annulant la facture à concurrence de son montant. Pour les exercices ouverts
-de 2019 à 2024, l'article 944-41 de la consolidation de 2019 (module
-Pcg2019_944_41) dit la même chose.
+Le champ `SensDesLignes` donne le sens de chaque ligne : sur une facture, 411
+au débit, 70 et 4457 au crédit ; sur une facture d'avoir établie lors du
+retour de marchandises par le client, 411 au crédit par le débit d'une
+subdivision du compte 70. Le texte ne dit pas le sens des taxes sur une
+facture d'avoir : `Absent`.
 
 ```catala-metadata
 déclaration champ d'application FactureDeVente:
@@ -37,20 +33,16 @@ déclaration champ d'application FactureDeVente:
   résultat compte_des_avances_reçues contenu entier
   résultat compte_des_rabais_hors_factures contenu entier
 
-déclaration énumération Pièce:
-  -- Facture
-  -- Avoir
-
 déclaration énumération Sens:
   -- Débit
   -- Crédit
 
-déclaration champ d'application SensDesÉcritures:
-  entrée pièce contenu Pièce
+déclaration champ d'application SensDesLignes:
+  # Facture d'avoir établie par l'entité.
+  entrée avoir contenu booléen
   résultat sens_du_compte_client contenu Sens
-  # La subdivision du compte 70, hors taxes collectées.
   résultat sens_des_ventes contenu Sens
-  résultat sens_des_taxes_collectées contenu Sens
+  résultat sens_des_taxes_collectées contenu optionnel de Sens
 ```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 164
@@ -179,23 +171,17 @@ champ d'application FactureDeVente:
   définition compte_des_avances_reçues égal à 4191
   définition compte_des_rabais_hors_factures égal à 709
 
-champ d'application SensDesÉcritures:
-  # « Le compte 411 « Clients » est débité [...] par le crédit de l'une des
-  # subdivisions du compte 70 [...] du compte 4457 » ; « Le compte 411 est
-  # crédité par le débit [...] de l'une des subdivisions du compte 70 pour le
-  # montant des factures d'avoir établies par l'entité ».
-  définition sens_du_compte_client égal à
-    selon pièce sous forme
-    -- Facture: Débit
-    -- Avoir: Crédit
-  définition sens_des_ventes égal à
-    selon pièce sous forme
-    -- Facture: Crédit
-    -- Avoir: Débit
+champ d'application SensDesLignes:
+  # « Le compte 411 « Clients » est débité du montant des factures [...]
+  # par le crédit » ; « Le compte 411 est crédité par le débit [...] de
+  # l'une des subdivisions du compte 70 pour le montant des factures d'avoir
+  # établies par l'entité lors du retour de marchandises par les clients ».
+  définition sens_du_compte_client égal à si avoir alors Crédit sinon Débit
+  définition sens_des_ventes égal à si avoir alors Débit sinon Crédit
+  # « du compte 4457 « Taxes sur le chiffre d'affaires collectées » » ; rien
+  # pour un avoir.
   définition sens_des_taxes_collectées égal à
-    selon pièce sous forme
-    -- Facture: Crédit
-    -- Avoir: Débit
+    si avoir alors Absent sinon Présent contenu Crédit
 ```
 
 ### Tests
@@ -212,19 +198,21 @@ champ d'application TestVente:
   assertion r.compte_des_taxes_collectées = 4457
   assertion r.compte_des_avances_reçues = 4191
   assertion r.compte_des_produits_non_facturés = 418
+```
 
+```catala
 #[test]
-déclaration champ d'application TestSens:
-  résultat facture contenu SensDesÉcritures
-  résultat avoir contenu SensDesÉcritures
+déclaration champ d'application TestSensDesLignes:
+  résultat facture contenu SensDesLignes
+  résultat avoir contenu SensDesLignes
 
-champ d'application TestSens:
-  définition facture égal à résultat de SensDesÉcritures avec { -- pièce: Facture }
+champ d'application TestSensDesLignes:
+  définition facture égal à résultat de SensDesLignes avec { -- avoir: faux }
   assertion facture.sens_du_compte_client = Débit
   assertion facture.sens_des_ventes = Crédit
-  assertion facture.sens_des_taxes_collectées = Crédit
-  définition avoir égal à résultat de SensDesÉcritures avec { -- pièce: Avoir }
+  assertion facture.sens_des_taxes_collectées = Présent contenu Crédit
+  définition avoir égal à résultat de SensDesLignes avec { -- avoir: vrai }
   assertion avoir.sens_du_compte_client = Crédit
   assertion avoir.sens_des_ventes = Débit
-  assertion avoir.sens_des_taxes_collectées = Débit
+  assertion avoir.sens_des_taxes_collectées = Absent
 ```

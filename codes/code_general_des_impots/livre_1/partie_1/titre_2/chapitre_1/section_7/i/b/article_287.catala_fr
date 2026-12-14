@@ -189,6 +189,13 @@ déclaration champ d'application AcomptesRégimeSimplifié:
   résultat dispense contenu booléen
   # Vide en cas de dispense ou en 2027.
   résultat acomptes contenu liste de Acompte
+
+# 3 bis, rédaction de 2027 : durée minimale de l'option pour le dépôt
+# mensuel, en trimestres civils ; Absent avant.
+déclaration champ d'application OptionMensuelle:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat durée_minimale_trimestres contenu optionnel de entier
 ```
 
 ### Texte applicable
@@ -784,6 +791,18 @@ ajoutée.
 (Le code de la déclaration due, sous la rédaction de 2025, vaut aussi pour celle-ci.)
 
 ```catala
+champ d'application OptionMensuelle:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition durée_minimale_trimestres égal à Absent
+  # « L'option s'applique pour une période au moins égale à quatre
+  # trimestres civils. »
+  exception
+  définition durée_minimale_trimestres
+  sous condition texte sous forme Cgi287_2027
+  conséquence égal à Présent contenu 4
+
 champ d'application PériodicitéCA3:
   exception cgi_287_2026_taxe
   définition seuil_taxe_annuelle
@@ -1242,4 +1261,19 @@ champ d'application TestDéclarationDue:
   assertion non non_redevable.déclaration_due
   assertion franchise_2027.applicable et non franchise_2027.déclaration_due
   assertion non veille.applicable et non veille.déclaration_due
+```
+
+```catala
+#[test]
+déclaration champ d'application TestOptionMensuelle:
+  résultat option_2026 contenu OptionMensuelle
+  résultat option_2027 contenu OptionMensuelle
+
+champ d'application TestOptionMensuelle:
+  définition option_2026 égal à résultat de OptionMensuelle avec {
+    -- date_appréciation: |2026-12-31| }
+  définition option_2027 égal à résultat de OptionMensuelle avec {
+    -- date_appréciation: |2027-01-01| }
+  assertion option_2026.durée_minimale_trimestres = Absent
+  assertion option_2027.durée_minimale_trimestres = Présent contenu 4
 ```

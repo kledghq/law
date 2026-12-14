@@ -9,9 +9,12 @@ Le champ DélaiApprobation donne le dernier jour où l'associé unique peut
 approuver les comptes : six mois après la clôture de l'exercice. Le champ
 DépôtVautApprobation dit si le dépôt au registre du commerce et des sociétés
 de l'inventaire et des comptes annuels signés vaut approbation : l'associé
-unique est le seul gérant et le dépôt est fait dans le même délai. Restent à
-l'appréciation : la signature des documents, la tenue du registre des
-décisions, la nullité.
+unique est le seul gérant et le dépôt est fait dans le même délai. Le champ
+RégimeApprobation dit qui approuve et comment : l'associé unique, sur des
+documents établis par le gérant, dans un délai de six mois (délai_mois), sans
+pouvoir déléguer ses pouvoirs, ses décisions répertoriées dans un registre.
+Restent à l'appréciation : la signature des documents, la tenue du registre
+des décisions, la nullité.
 
 Lecture retenue. « Dans les six mois de la clôture » : le même jour du
 sixième mois suivant, et le dernier jour de ce mois quand l'exercice est clos
@@ -43,6 +46,20 @@ déclaration champ d'application DépôtVautApprobation:
   interne texte contenu Texte
   résultat date_limite contenu date
   résultat vaut_approbation contenu booléen
+
+déclaration champ d'application RégimeApprobation:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # « l'inventaire et les comptes annuels sont établis par le gérant »
+  résultat établis_par_le_gérant contenu booléen
+  # « dans le délai de six mois » ; 0 sans règle.
+  résultat délai_mois contenu entier
+  # « L'associé unique ne peut déléguer ses pouvoirs. »
+  résultat délégation_interdite contenu booléen
+  # « Ses décisions [...] sont répertoriées dans un registre. »
+  résultat registre_des_décisions contenu booléen
 ```
 
 ### Texte applicable
@@ -113,6 +130,16 @@ champ d'application DépôtVautApprobation:
     associé_unique_seul_gérant
     et date_dépôt > date_appréciation
     et date_dépôt <= date_limite
+
+champ d'application RégimeApprobation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition établis_par_le_gérant égal à applicable
+  définition délai_mois égal à si applicable alors 6 sinon 0
+  définition délégation_interdite égal à applicable
+  définition registre_des_décisions égal à applicable
 ```
 
 ### Tests
@@ -245,4 +272,22 @@ champ d'application TestDépôtGérantTiers:
     -- date_dépôt: |2026-03-15|
   }
   assertion non r.vaut_approbation
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRégimeApprobation:
+  résultat r contenu RégimeApprobation
+  résultat avant contenu RégimeApprobation
+
+champ d'application TestRégimeApprobation:
+  définition r égal à résultat de RégimeApprobation avec
+    { -- date_appréciation: |2008-08-06| }
+  définition avant égal à résultat de RégimeApprobation avec
+    { -- date_appréciation: |2008-08-05| }
+  assertion r.établis_par_le_gérant et r.délégation_interdite
+  assertion r.registre_des_décisions
+  assertion r.délai_mois = 6
+  assertion non avant.applicable
+  assertion non avant.délégation_interdite
 ```

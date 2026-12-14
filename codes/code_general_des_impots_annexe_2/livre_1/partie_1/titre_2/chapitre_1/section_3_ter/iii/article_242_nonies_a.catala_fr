@@ -41,6 +41,11 @@ d'une série et le choix des séries distinctes (« lorsque les conditions
 d'exercice de l'activité [...] le justifient ») ne sont pas calculés : une
 série est donnée en entrée.
 
+**Mention « Autoliquidation » (13°).** Le champ MentionAutoliquidation dit
+si la facture porte la mention « Autoliquidation » : l'acquéreur ou le
+preneur est redevable de la taxe (fait donné en entrée, article 283 du code
+général des impôts). Le 13° est le même dans les quatre rédactions.
+
 Lectures retenues. Le montant de la facture est son total hors taxe (« inférieur
 ou égal à 150 € hors taxe ») ; les natures d'opérations (5 du I de l'article
 289, a à c du II) sont des faits donnés en entrée. Les autres mentions du I
@@ -60,6 +65,15 @@ déclaration énumération Texte:
 déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
+
+déclaration champ d'application MentionAutoliquidation:
+  entrée date_appréciation contenu date
+  # L'acquéreur ou le preneur est redevable de la taxe.
+  entrée acquéreur_redevable contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # La facture porte la mention « Autoliquidation ».
+  résultat mention_autoliquidation contenu booléen
 
 déclaration champ d'application MentionsAllégées:
   # Date d'émission de la facture.
@@ -394,6 +408,19 @@ général des impôts ou à la disposition correspondante de la directive
 sur la valeur ajoutée ou à toute autre mention indiquant que l'opération
 bénéficie d'une mesure d'exonération ;
 
+13° Lorsque l'acquéreur ou le preneur est redevable de la taxe, la mention : "
+Autoliquidation " ;
+
+```catala
+champ d'application MentionAutoliquidation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # 13°, dans les quatre rédactions.
+  définition mention_autoliquidation égal à applicable et acquéreur_redevable
+```
+
 [...]
 
 II. – Les factures dont le montant est inférieur ou égal à 150 € hors taxe
@@ -703,4 +730,25 @@ champ d'application TestMentions:
   assertion non grosse.date_opération_à_mentionner
   assertion non grosse.référence_exonération_due
   assertion grosse.taxe_à_payer = 8 469 135,78 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAutoliquidation:
+  résultat redevable contenu MentionAutoliquidation
+  résultat fournisseur contenu MentionAutoliquidation
+  résultat avant contenu MentionAutoliquidation
+
+champ d'application TestAutoliquidation:
+  définition redevable égal à résultat de MentionAutoliquidation avec {
+    -- date_appréciation: |2026-03-02| -- acquéreur_redevable: vrai }
+  définition fournisseur égal à résultat de MentionAutoliquidation avec {
+    -- date_appréciation: |2013-04-26| -- acquéreur_redevable: faux }
+  définition avant égal à résultat de MentionAutoliquidation avec {
+    -- date_appréciation: |2013-04-25| -- acquéreur_redevable: vrai }
+  assertion redevable.mention_autoliquidation
+  assertion non fournisseur.mention_autoliquidation
+  assertion fournisseur.applicable
+  assertion non avant.applicable
+  assertion non avant.mention_autoliquidation
 ```

@@ -57,12 +57,22 @@ déclaration champ d'application CapitauxPropres:
   interne texte contenu Texte
   résultat inférieurs_à_la_moitié contenu booléen
   résultat article_applicable contenu booléen
+  interne paramètres contenu ParamètresCapitauxPropres
   résultat date_limite_décision contenu date
   résultat date_limite_régularisation contenu date
-  # Les délais en valeurs : mois après l'approbation (alinéa 1) et exercices
-  # après celui de la constatation (alinéa 2) ; 0 sans texte.
-  résultat mois_pour_décider contenu entier
-  résultat exercices_pour_régulariser contenu entier
+
+# Paramètres de l'article : mois après l'approbation pour décider (alinéa 1),
+# exercices après la constatation pour régulariser (alinéa 2) et, rédaction
+# de 2023, après cette échéance pour réduire le capital (alinéa 4), part du
+# total du bilan qui fixe le seuil de capital (alinéa 4 et article
+# R. 225-166-1). CapitauxPropres et RéductionDuCapital les lisent ici.
+déclaration champ d'application ParamètresCapitauxPropres:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat délai_décision_mois contenu entier
+  résultat exercices_régularisation contenu entier
+  résultat exercices_réduction contenu entier
+  résultat part_total_bilan contenu décimal
 
 déclaration champ d'application RéductionDuCapital:
   # Date d'approbation des comptes ayant fait apparaître la perte.
@@ -77,6 +87,7 @@ déclaration champ d'application RéductionDuCapital:
   # Échéance du deuxième alinéa (CapitauxPropres.date_limite_régularisation).
   entrée échéance_régularisation contenu date
   interne texte contenu Texte
+  interne paramètres contenu ParamètresCapitauxPropres
   résultat seuil_de_capital contenu argent
   résultat capital_supérieur_au_seuil contenu booléen
   résultat date_limite_réduction contenu date
@@ -208,11 +219,8 @@ champ d'application CapitauxPropres:
   définition date_limite_décision sous condition
     non (texte sous forme AucunTexte)
   conséquence égal à
-    Date.ajout_arrondi_inférieur de date_appréciation, (mois_pour_décider * 1 mois)
-  définition mois_pour_décider égal à
-    si texte sous forme AucunTexte alors 0 sinon 4
-  définition exercices_pour_régulariser égal à
-    si texte sous forme AucunTexte alors 0 sinon 2
+    Date.ajout_arrondi_inférieur de date_appréciation,
+      (1 mois * paramètres.délai_décision_mois)
 
   # Alinéa 2 : « au plus tard à la clôture du deuxième exercice suivant celui
   # au cours duquel la constatation des pertes est intervenue ».
@@ -220,7 +228,8 @@ champ d'application CapitauxPropres:
     non (texte sous forme AucunTexte)
   conséquence égal à
     soit deux_ans égal à
-      Date.ajout_arrondi_inférieur de clôture_exercice_constatation, (exercices_pour_régulariser * 1 an) dans
+      Date.ajout_arrondi_inférieur de clôture_exercice_constatation,
+        (1 an * paramètres.exercices_régularisation) dans
     si clôture_exercice_constatation =
       Date.dernier_jour_du_mois de clôture_exercice_constatation
     alors Date.dernier_jour_du_mois de deux_ans
@@ -230,6 +239,44 @@ champ d'application RéductionDuCapital:
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
+  définition paramètres égal à
+    résultat de ParamètresCapitauxPropres avec
+      { -- date_appréciation: date_appréciation }
+
+champ d'application CapitauxPropres:
+  définition paramètres égal à
+    résultat de ParamètresCapitauxPropres avec
+      { -- date_appréciation: date_appréciation }
+
+champ d'application ParamètresCapitauxPropres:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # Alinéa 1 : « dans les quatre mois qui suivent l'approbation des comptes »
+  définition délai_décision_mois sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 4
+  # Alinéa 2 : « au plus tard à la clôture du deuxième exercice suivant »
+  définition exercices_régularisation
+  sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 2
+  # Alinéa 4 (2023) : « au plus tard à la clôture du deuxième exercice
+  # suivant cette échéance »
+  définition exercices_réduction
+  sous condition texte sous forme Ccoml225248_2023_03_11
+  conséquence égal à 2
+  # Alinéa 4 (2023) et article R. 225-166-1 : 1 % du total du bilan.
+  définition part_total_bilan
+  sous condition texte sous forme Ccoml225248_2023_03_11
+  conséquence égal à 1 %
+  # Rédaction de 2000 : pas d'alinéa 4, ni seuil ni délai (0).
+  définition exercices_réduction
+  sous condition texte sous forme Ccoml225248_2000_09_21
+  conséquence égal à 0
+  définition part_total_bilan
+  sous condition texte sous forme Ccoml225248_2000_09_21
+  conséquence égal à 0 %
+
+champ d'application RéductionDuCapital:
 
   # Alinéa 4 (rédaction de 2023) et article R. 225-166-1 : 1 % du total du
   # bilan constaté lors de la dernière clôture d'exercice (a), ou la valeur
@@ -237,7 +284,8 @@ champ d'application RéductionDuCapital:
   # sociale (b).
   définition seuil_de_capital sous condition
     texte sous forme Ccoml225248_2023_03_11
-  conséquence égal à Argent.max de (total_bilan * 1 %), capital_minimal
+  conséquence égal à
+    Argent.max de (total_bilan * paramètres.part_total_bilan), capital_minimal
 
   définition capital_supérieur_au_seuil sous condition
     texte sous forme Ccoml225248_2023_03_11
@@ -249,7 +297,8 @@ champ d'application RéductionDuCapital:
     texte sous forme Ccoml225248_2023_03_11
   conséquence égal à
     soit deux_ans égal à
-      Date.ajout_arrondi_inférieur de échéance_régularisation, 2 an dans
+      Date.ajout_arrondi_inférieur de échéance_régularisation,
+        (1 an * paramètres.exercices_réduction) dans
     si échéance_régularisation =
       Date.dernier_jour_du_mois de échéance_régularisation
     alors Date.dernier_jour_du_mois de deux_ans
@@ -306,8 +355,6 @@ champ d'application TestUnCentimeSousLaMoitié:
   assertion r.inférieurs_à_la_moitié
   assertion r.article_applicable
   assertion r.date_limite_décision = |2022-10-30|
-  assertion r.mois_pour_décider = 4
-  assertion r.exercices_pour_régulariser = 2
   assertion r.date_limite_régularisation = |2024-12-31|
 
 #[test]
@@ -397,4 +444,18 @@ champ d'application TestCapitalMinimalSA:
   }
   assertion r.seuil_de_capital = 37 000 €
   assertion non r.capital_supérieur_au_seuil
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r contenu ParamètresCapitauxPropres
+
+champ d'application TestParamètres:
+  définition r égal à résultat de ParamètresCapitauxPropres avec
+    { -- date_appréciation: |2023-03-11| }
+  assertion r.délai_décision_mois = 4
+  assertion r.exercices_régularisation = 2
+  assertion r.exercices_réduction = 2
+  assertion r.part_total_bilan = 0,01
 ```
