@@ -196,8 +196,8 @@
      "rules": 188,
      "counts": {
       "calls": 146,
-      "partial": 2,
-      "api-unused": 11,
+      "partial": 5,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 18,
       "no-rule": 11
@@ -205,20 +205,20 @@
      "open": {
       "partial": [
        "VAT-109",
-       "VAT-181"
+       "VAT-180",
+       "VAT-181",
+       "VAT-189",
+       "VAT-190"
       ],
       "api-unused": [
        "VAT-106",
        "VAT-176",
        "VAT-178",
        "VAT-179",
-       "VAT-180",
        "VAT-183",
        "VAT-184",
        "VAT-187",
-       "VAT-188",
-       "VAT-189",
-       "VAT-190"
+       "VAT-188"
       ],
       "missing": []
      }
@@ -478,8 +478,8 @@
      "rules": 190,
      "counts": {
       "calls": 147,
-      "partial": 2,
-      "api-unused": 11,
+      "partial": 5,
+      "api-unused": 8,
       "missing": 1,
       "not-suited": 18,
       "no-rule": 11
@@ -487,20 +487,20 @@
      "open": {
       "partial": [
        "VAT-109",
-       "VAT-181"
+       "VAT-180",
+       "VAT-181",
+       "VAT-189",
+       "VAT-190"
       ],
       "api-unused": [
        "VAT-106",
        "VAT-176",
        "VAT-178",
        "VAT-179",
-       "VAT-180",
        "VAT-183",
        "VAT-184",
        "VAT-187",
-       "VAT-188",
-       "VAT-189",
-       "VAT-190"
+       "VAT-188"
       ],
       "missing": [
        "VAT-186"
@@ -839,8 +839,8 @@
      "rules": 190,
      "counts": {
       "calls": 147,
-      "partial": 2,
-      "api-unused": 11,
+      "partial": 5,
+      "api-unused": 8,
       "missing": 1,
       "not-suited": 18,
       "no-rule": 11
@@ -848,20 +848,20 @@
      "open": {
       "partial": [
        "VAT-109",
-       "VAT-181"
+       "VAT-180",
+       "VAT-181",
+       "VAT-189",
+       "VAT-190"
       ],
       "api-unused": [
        "VAT-106",
        "VAT-176",
        "VAT-178",
        "VAT-179",
-       "VAT-180",
        "VAT-183",
        "VAT-184",
        "VAT-187",
-       "VAT-188",
-       "VAT-189",
-       "VAT-190"
+       "VAT-188"
       ],
       "missing": [
        "VAT-186"
@@ -1205,8 +1205,8 @@
      "rules": 190,
      "counts": {
       "calls": 147,
-      "partial": 2,
-      "api-unused": 11,
+      "partial": 5,
+      "api-unused": 8,
       "missing": 1,
       "not-suited": 18,
       "no-rule": 11
@@ -1214,20 +1214,20 @@
      "open": {
       "partial": [
        "VAT-109",
-       "VAT-181"
+       "VAT-180",
+       "VAT-181",
+       "VAT-189",
+       "VAT-190"
       ],
       "api-unused": [
        "VAT-106",
        "VAT-176",
        "VAT-178",
        "VAT-179",
-       "VAT-180",
        "VAT-183",
        "VAT-184",
        "VAT-187",
-       "VAT-188",
-       "VAT-189",
-       "VAT-190"
+       "VAT-188"
       ],
       "missing": [
        "VAT-186"
@@ -1571,8 +1571,8 @@
      "rules": 190,
      "counts": {
       "calls": 147,
-      "partial": 2,
-      "api-unused": 11,
+      "partial": 5,
+      "api-unused": 8,
       "missing": 1,
       "not-suited": 18,
       "no-rule": 11
@@ -1580,20 +1580,20 @@
      "open": {
       "partial": [
        "VAT-109",
-       "VAT-181"
+       "VAT-180",
+       "VAT-181",
+       "VAT-189",
+       "VAT-190"
       ],
       "api-unused": [
        "VAT-106",
        "VAT-176",
        "VAT-178",
        "VAT-179",
-       "VAT-180",
        "VAT-183",
        "VAT-184",
        "VAT-187",
-       "VAT-188",
-       "VAT-189",
-       "VAT-190"
+       "VAT-188"
       ],
       "missing": [
        "VAT-186"
@@ -1935,8 +1935,8 @@
      "rules": 190,
      "counts": {
       "calls": 147,
-      "partial": 2,
-      "api-unused": 11,
+      "partial": 5,
+      "api-unused": 8,
       "missing": 1,
       "not-suited": 18,
       "no-rule": 11
@@ -1944,20 +1944,20 @@
      "open": {
       "partial": [
        "VAT-109",
-       "VAT-181"
+       "VAT-180",
+       "VAT-181",
+       "VAT-189",
+       "VAT-190"
       ],
       "api-unused": [
        "VAT-106",
        "VAT-176",
        "VAT-178",
        "VAT-179",
-       "VAT-180",
        "VAT-183",
        "VAT-184",
        "VAT-187",
-       "VAT-188",
-       "VAT-189",
-       "VAT-190"
+       "VAT-188"
       ],
       "missing": [
        "VAT-186"
@@ -2293,8 +2293,8 @@
      "rules": 190,
      "counts": {
       "calls": 147,
-      "partial": 2,
-      "api-unused": 11,
+      "partial": 5,
+      "api-unused": 8,
       "missing": 1,
       "not-suited": 18,
       "no-rule": 11
@@ -2302,20 +2302,20 @@
      "open": {
       "partial": [
        "VAT-109",
-       "VAT-181"
+       "VAT-180",
+       "VAT-181",
+       "VAT-189",
+       "VAT-190"
       ],
       "api-unused": [
        "VAT-106",
        "VAT-176",
        "VAT-178",
        "VAT-179",
-       "VAT-180",
        "VAT-183",
        "VAT-184",
        "VAT-187",
-       "VAT-188",
-       "VAT-189",
-       "VAT-190"
+       "VAT-188"
       ],
       "missing": [
        "VAT-186"
@@ -2660,8 +2660,8 @@
      "rules": 190,
      "counts": {
       "calls": 147,
-      "partial": 2,
-      "api-unused": 11,
+      "partial": 5,
+      "api-unused": 8,
       "missing": 1,
       "not-suited": 18,
       "no-rule": 11
@@ -2669,20 +2669,20 @@
      "open": {
       "partial": [
        "VAT-109",
-       "VAT-181"
+       "VAT-180",
+       "VAT-181",
+       "VAT-189",
+       "VAT-190"
       ],
       "api-unused": [
        "VAT-106",
        "VAT-176",
        "VAT-178",
        "VAT-179",
-       "VAT-180",
        "VAT-183",
        "VAT-184",
        "VAT-187",
-       "VAT-188",
-       "VAT-189",
-       "VAT-190"
+       "VAT-188"
       ],
       "missing": [
        "VAT-186"
@@ -3026,8 +3026,8 @@
      "rules": 190,
      "counts": {
       "calls": 147,
-      "partial": 2,
-      "api-unused": 11,
+      "partial": 5,
+      "api-unused": 8,
       "missing": 1,
       "not-suited": 18,
       "no-rule": 11
@@ -3035,20 +3035,20 @@
      "open": {
       "partial": [
        "VAT-109",
-       "VAT-181"
+       "VAT-180",
+       "VAT-181",
+       "VAT-189",
+       "VAT-190"
       ],
       "api-unused": [
        "VAT-106",
        "VAT-176",
        "VAT-178",
        "VAT-179",
-       "VAT-180",
        "VAT-183",
        "VAT-184",
        "VAT-187",
-       "VAT-188",
-       "VAT-189",
-       "VAT-190"
+       "VAT-188"
       ],
       "missing": [
        "VAT-186"
@@ -3387,8 +3387,8 @@
      "rules": 190,
      "counts": {
       "calls": 147,
-      "partial": 2,
-      "api-unused": 11,
+      "partial": 5,
+      "api-unused": 8,
       "missing": 1,
       "not-suited": 18,
       "no-rule": 11
@@ -3396,20 +3396,20 @@
      "open": {
       "partial": [
        "VAT-109",
-       "VAT-181"
+       "VAT-180",
+       "VAT-181",
+       "VAT-189",
+       "VAT-190"
       ],
       "api-unused": [
        "VAT-106",
        "VAT-176",
        "VAT-178",
        "VAT-179",
-       "VAT-180",
        "VAT-183",
        "VAT-184",
        "VAT-187",
-       "VAT-188",
-       "VAT-189",
-       "VAT-190"
+       "VAT-188"
       ],
       "missing": [
        "VAT-186"
@@ -3724,8 +3724,8 @@
      "rules": 190,
      "counts": {
       "calls": 147,
-      "partial": 2,
-      "api-unused": 11,
+      "partial": 5,
+      "api-unused": 8,
       "missing": 1,
       "not-suited": 18,
       "no-rule": 11
@@ -3733,20 +3733,20 @@
      "open": {
       "partial": [
        "VAT-109",
-       "VAT-181"
+       "VAT-180",
+       "VAT-181",
+       "VAT-189",
+       "VAT-190"
       ],
       "api-unused": [
        "VAT-106",
        "VAT-176",
        "VAT-178",
        "VAT-179",
-       "VAT-180",
        "VAT-183",
        "VAT-184",
        "VAT-187",
-       "VAT-188",
-       "VAT-189",
-       "VAT-190"
+       "VAT-188"
       ],
       "missing": [
        "VAT-186"
@@ -4074,8 +4074,8 @@
      "rules": 190,
      "counts": {
       "calls": 147,
-      "partial": 2,
-      "api-unused": 11,
+      "partial": 5,
+      "api-unused": 8,
       "missing": 1,
       "not-suited": 18,
       "no-rule": 11
@@ -4083,20 +4083,20 @@
      "open": {
       "partial": [
        "VAT-109",
-       "VAT-181"
+       "VAT-180",
+       "VAT-181",
+       "VAT-189",
+       "VAT-190"
       ],
       "api-unused": [
        "VAT-106",
        "VAT-176",
        "VAT-178",
        "VAT-179",
-       "VAT-180",
        "VAT-183",
        "VAT-184",
        "VAT-187",
-       "VAT-188",
-       "VAT-189",
-       "VAT-190"
+       "VAT-188"
       ],
       "missing": [
        "VAT-186"
@@ -4416,8 +4416,8 @@
      "rules": 190,
      "counts": {
       "calls": 147,
-      "partial": 2,
-      "api-unused": 11,
+      "partial": 5,
+      "api-unused": 8,
       "missing": 1,
       "not-suited": 18,
       "no-rule": 11
@@ -4425,20 +4425,20 @@
      "open": {
       "partial": [
        "VAT-109",
-       "VAT-181"
+       "VAT-180",
+       "VAT-181",
+       "VAT-189",
+       "VAT-190"
       ],
       "api-unused": [
        "VAT-106",
        "VAT-176",
        "VAT-178",
        "VAT-179",
-       "VAT-180",
        "VAT-183",
        "VAT-184",
        "VAT-187",
-       "VAT-188",
-       "VAT-189",
-       "VAT-190"
+       "VAT-188"
       ],
       "missing": [
        "VAT-186"
@@ -4762,8 +4762,8 @@
      "rules": 190,
      "counts": {
       "calls": 147,
-      "partial": 2,
-      "api-unused": 11,
+      "partial": 5,
+      "api-unused": 8,
       "missing": 1,
       "not-suited": 18,
       "no-rule": 11
@@ -4771,20 +4771,20 @@
      "open": {
       "partial": [
        "VAT-109",
-       "VAT-181"
+       "VAT-180",
+       "VAT-181",
+       "VAT-189",
+       "VAT-190"
       ],
       "api-unused": [
        "VAT-106",
        "VAT-176",
        "VAT-178",
        "VAT-179",
-       "VAT-180",
        "VAT-183",
        "VAT-184",
        "VAT-187",
-       "VAT-188",
-       "VAT-189",
-       "VAT-190"
+       "VAT-188"
       ],
       "missing": [
        "VAT-186"
@@ -5124,8 +5124,8 @@
      "rules": 190,
      "counts": {
       "calls": 147,
-      "partial": 2,
-      "api-unused": 11,
+      "partial": 5,
+      "api-unused": 8,
       "missing": 1,
       "not-suited": 18,
       "no-rule": 11
@@ -5133,20 +5133,20 @@
      "open": {
       "partial": [
        "VAT-109",
-       "VAT-181"
+       "VAT-180",
+       "VAT-181",
+       "VAT-189",
+       "VAT-190"
       ],
       "api-unused": [
        "VAT-106",
        "VAT-176",
        "VAT-178",
        "VAT-179",
-       "VAT-180",
        "VAT-183",
        "VAT-184",
        "VAT-187",
-       "VAT-188",
-       "VAT-189",
-       "VAT-190"
+       "VAT-188"
       ],
       "missing": [
        "VAT-186"
