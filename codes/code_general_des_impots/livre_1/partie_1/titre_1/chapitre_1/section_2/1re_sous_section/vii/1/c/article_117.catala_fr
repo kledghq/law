@@ -1,0 +1,149 @@
+> Module Cgi_117
+> Usage de Cgi_1759
+
+## Code général des impôts, article 117
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; VII : Revenus des capitaux mobiliers ; 1 : Produits des actions et parts sociales - Revenus assimilés ; c : Calcul des revenus individuels_
+
+**Désignation des bénéficiaires d'un excédent de distribution.** Le
+champ ExcédentDeDistribution s'applique quand la masse des revenus
+distribués excède le total des distributions qui résulte des déclarations
+de la personne morale (article 116) : invitée par l'administration à
+indiquer les bénéficiaires de l'excédent, elle répond dans un délai de
+trente jours ; il donne le dernier jour de ce délai à partir de la date de
+réception de l'invitation, et, en cas de refus ou de défaut de réponse dans
+ce délai, l'amende de l'article 1759 (module Cgi_1759) sur les sommes
+correspondantes. Lecture retenue : « dans un délai de trente jours », le
+trentième jour après la réception de l'invitation ; une réponse partielle
+laisse l'amende sur les sommes dont le bénéficiaire n'est pas désigné, que
+l'appelant donne. Restent à l'appréciation : l'existence de l'excédent
+(revenus réputés distribués des articles 109 à 111), la qualité de la
+réponse. Rédaction en vigueur depuis le 1er janvier 2006 ; avant, aucune
+règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi117_2006_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ExcédentDeDistribution:
+  entrée date_appréciation contenu date
+  entrée réception_de_l_invitation contenu date
+  # Date de la réponse désignant les bénéficiaires ; sans réponse, l'appelant
+  # donne une date postérieure au délai.
+  entrée date_de_réponse contenu date
+  entrée refus contenu booléen
+  # Sommes de l'excédent dont le bénéficiaire n'est pas désigné.
+  entrée sommes_non_désignées contenu argent
+  entrée déclarées_spontanément contenu booléen
+  interne texte contenu Texte
+  résultat date_limite contenu date
+  résultat pénalité_applicable contenu booléen
+  résultat amende contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2006-01-01|
+  conséquence égal à Cgi117_2006_01_01
+```
+
+### Version à compter du 2006-01-01 | LEGIARTI000006307263
+
+Au cas où la masse des revenus distribués excède le montant total des
+distributions tel qu'il résulte des déclarations de la personne morale visées
+à l'article 116, celle-ci est invitée à fournir à l'administration, dans un
+délai de trente jours, toutes indications complémentaires sur les
+bénéficiaires de l'excédent de distribution.
+
+En cas de refus ou à défaut de réponse dans ce délai, les sommes
+correspondantes donnent lieu à l'application de la pénalité prévue à l'article
+1759.
+
+```catala
+champ d'application ExcédentDeDistribution:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « celle-ci est invitée à fournir à l'administration, dans un délai de
+  # trente jours, toutes indications complémentaires sur les bénéficiaires
+  # de l'excédent de distribution »
+  définition date_limite égal à réception_de_l_invitation + 30 jour
+  # « En cas de refus ou à défaut de réponse dans ce délai, les sommes
+  # correspondantes donnent lieu à l'application de la pénalité prévue à
+  # l'article 1759. »
+  définition pénalité_applicable égal à
+    non (texte sous forme AucunTexte)
+    et sommes_non_désignées > 0 €
+    et (refus ou date_de_réponse > date_limite)
+  définition amende égal à
+    si pénalité_applicable alors
+      (résultat de Cgi_1759.Amende avec {
+        -- date_appréciation: date_appréciation
+        -- sommes: sommes_non_désignées
+        -- déclarées_spontanément: déclarées_spontanément }).amende
+    sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2005-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExcédent:
+  résultat dans_le_délai contenu ExcédentDeDistribution
+  résultat tardive contenu ExcédentDeDistribution
+  résultat refus contenu ExcédentDeDistribution
+  résultat grand contenu ExcédentDeDistribution
+  résultat veille contenu ExcédentDeDistribution
+
+champ d'application TestExcédent:
+  définition dans_le_délai égal à résultat de ExcédentDeDistribution avec {
+    -- date_appréciation: |2026-03-02| -- réception_de_l_invitation: |2026-03-02|
+    -- date_de_réponse: |2026-04-01| -- refus: faux
+    -- sommes_non_désignées: 20 000 € -- déclarées_spontanément: faux }
+  définition tardive égal à résultat de ExcédentDeDistribution avec {
+    -- date_appréciation: |2026-03-02| -- réception_de_l_invitation: |2026-03-02|
+    -- date_de_réponse: |2026-04-02| -- refus: faux
+    -- sommes_non_désignées: 20 000 € -- déclarées_spontanément: faux }
+  définition refus égal à résultat de ExcédentDeDistribution avec {
+    -- date_appréciation: |2006-01-01| -- réception_de_l_invitation: |2006-01-01|
+    -- date_de_réponse: |2006-01-05| -- refus: vrai
+    -- sommes_non_désignées: 8 000 € -- déclarées_spontanément: vrai }
+  définition grand égal à résultat de ExcédentDeDistribution avec {
+    -- date_appréciation: |2026-12-14| -- réception_de_l_invitation: |2026-12-14|
+    -- date_de_réponse: |2027-02-01| -- refus: faux
+    -- sommes_non_désignées: 25 000 000 € -- déclarées_spontanément: faux }
+  définition veille égal à résultat de ExcédentDeDistribution avec {
+    -- date_appréciation: |2005-12-31| -- réception_de_l_invitation: |2005-12-31|
+    -- date_de_réponse: |2006-03-01| -- refus: vrai
+    -- sommes_non_désignées: 8 000 € -- déclarées_spontanément: faux }
+  assertion dans_le_délai.date_limite = |2026-04-01|
+  assertion non dans_le_délai.pénalité_applicable
+  assertion tardive.pénalité_applicable et tardive.amende = 20 000 €
+  assertion refus.amende = 6 000 €
+  assertion grand.amende = 25 000 000 €
+  assertion non veille.pénalité_applicable et veille.amende = 0 €
+```
