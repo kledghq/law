@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../README.md) › [Partie réglementaire](../../../README.md) › [LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique.](../../README.md) › [TITRE II : Dispositions particulières aux diverses sociétés commerciales.](../README.md)
 
-174 articles, 5 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+174 articles, 6 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -10,7 +10,7 @@
 - [Section 3 : Des assemblées d'actionnaires.](section_3/README.md): 53 articles, 4 in Catala
 - [Section 5 : Du contrôle des sociétés anonymes.](section_5/README.md): 5 articles
 - [Section 1 : De la constitution des sociétés anonymes.](section_1/README.md): 3 articles
-- [Section 4 : Des modifications du capital social et de l'actionnariat des salariés.](section_4/README.md): 50 articles
+- [Section 4 : Des modifications du capital social et de l'actionnariat des salariés.](section_4/README.md): 50 articles, 1 in Catala
 - [Section 6 : De la transformation des sociétés anonymes.](section_6/README.md): 1 article
 - [Section 7 : De la dissolution des sociétés anonymes.](section_7/README.md): 2 articles, 1 in Catala
 - [Section 8 : De la responsabilité civile.](section_8/README.md): 4 articles

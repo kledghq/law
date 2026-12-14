@@ -24,7 +24,14 @@ auparavant selon la remarque du même paragraphe ; il dit si des sommes
 versées à un bénéficiaire sont à déclarer. La version antérieure du document
 n'est pas tenue : le seuil de 1 200 € n'est donné que par cette remarque. Laissé à l'appréciation : la nature des sommes à
 déclarer, le recours à la déclaration sociale nominative (1, troisième
-alinéa) et les cas de l'article 89 (cession, cessation, décès). L'amende pour
+alinéa) et les cas de l'article 89 (cession, cessation, décès). Le champ MontantsDistincts donne ce que la déclaration
+fait ressortir pour chaque bénéficiaire : les sommes du 1 (commissions,
+courtages, ristournes commerciales ou autres, vacations, honoraires
+occasionnels ou non, gratifications et autres rémunérations, dans l'ordre
+du texte) et, distinctement, les indemnités ou remboursements pour frais et
+la valeur réelle des avantages en nature (1 bis) ; la nature de chaque
+somme versée est donnée par l'appelant, et les colonnes du formulaire ou du
+fichier de la déclaration ne sont pas dans le texte. L'amende pour
 défaut de déclaration est à l'article 1736, I, 1. Rédaction en vigueur depuis
 le 1er février 2016.
 
@@ -58,6 +65,28 @@ déclaration champ d'application DéclarationHonoraires:
   résultat déclaration_exigée contenu booléen
   résultat date_limite_de_droit_commun contenu date
   résultat date_limite_par_dérogation contenu date
+
+# 1 : natures des sommes à déclarer, dans l'ordre du texte.
+déclaration énumération NatureDesSommes:
+  -- Commissions
+  -- Courtages
+  -- RistournesCommercialesOuAutres
+  -- Vacations
+  -- Honoraires
+  -- Gratifications
+  -- AutresRémunérations
+
+# 1 bis : montants que la déclaration fait ressortir distinctement.
+déclaration énumération MontantDistinct:
+  -- IndemnitésOuRemboursementsPourFrais
+  -- AvantagesEnNature
+
+déclaration champ d'application MontantsDistincts:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat natures_des_sommes contenu liste de NatureDesSommes
+  résultat montants_distincts contenu liste de MontantDistinct
 ```
 
 ### Texte applicable
@@ -125,6 +154,26 @@ champ d'application DéclarationHonoraires:
   # déclaration de résultats ».
   définition date_limite_par_dérogation égal à
     date_limite_déclaration_de_résultats
+```
+
+```catala
+champ d'application MontantsDistincts:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # 1 : « des commissions, courtages, ristournes commerciales ou autres,
+  # vacations, honoraires occasionnels ou non, gratifications et autres
+  # rémunérations »
+  définition natures_des_sommes égal à
+    si non applicable alors [] sinon
+    [Commissions; Courtages; RistournesCommercialesOuAutres; Vacations;
+     Honoraires; Gratifications; AutresRémunérations]
+  # 1 bis : « le montant des indemnités ou des remboursements pour frais [...]
+  # ainsi que, le cas échéant, la valeur réelle des avantages en nature »
+  définition montants_distincts égal à
+    si non applicable alors [] sinon
+    [IndemnitésOuRemboursementsPourFrais; AvantagesEnNature]
 ```
 
 ### Doctrine administrative : BOI-BIC-DECLA-30-70-20, § 140
@@ -206,4 +255,21 @@ champ d'application TestSeuilDoctrinal:
   assertion non au_seuil.à_déclarer
   assertion au_dessus.à_déclarer
   assertion en_2023.seuil = 1 200 € et en_2023.à_déclarer
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMontantsDistincts:
+  résultat avant contenu MontantsDistincts
+  résultat premier contenu MontantsDistincts
+
+champ d'application TestMontantsDistincts:
+  définition avant égal à résultat de MontantsDistincts avec
+    { -- date_appréciation: |2016-01-31| }
+  définition premier égal à résultat de MontantsDistincts avec
+    { -- date_appréciation: |2016-02-01| }
+  assertion non avant.applicable et nombre de avant.natures_des_sommes = 0
+  assertion nombre de premier.natures_des_sommes = 7
+  assertion premier.montants_distincts =
+    [IndemnitésOuRemboursementsPourFrais; AvantagesEnNature]
 ```

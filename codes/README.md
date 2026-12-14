@@ -30,7 +30,7 @@ Articles in force on 2026-12-14 or later. Written by `python3 -I scripts/law.py 
 - [Arrêté du 7 novembre 2013 portant fixation du plafond de la sécurité sociale pour 2014](textes_non_codifies/arretes/arrete_2013_11_07_214098/README.md): 2 articles, 1 in Catala
 - [Arrêté du 9 décembre 2022 portant fixation du plafond de la sécurité sociale pour 2023](textes_non_codifies/arretes/arrete_2022_12_09_745084/README.md): 2 articles, 1 in Catala
 - [Code civil](code_civil/README.md): 2900 articles, 3 in Catala
-- [Code de commerce](code_de_commerce/README.md): 7267 articles, 67 in Catala
+- [Code de commerce](code_de_commerce/README.md): 7267 articles, 81 in Catala
 - [Code de déontologie des architectes](code_de_deontologie_des_architectes/README.md): 48 articles
 - [Code de justice administrative](code_de_justice_administrative/README.md): 1280 articles
 - [Code de justice militaire (nouveau)](code_de_justice_militaire_nouveau/README.md): 735 articles
@@ -65,7 +65,7 @@ Articles in force on 2026-12-14 or later. Written by `python3 -I scripts/law.py 
 - [Code des communes](code_des_communes/README.md): 178 articles
 - [Code des communes de la Nouvelle-Calédonie](code_des_communes_de_la_nouvelle_caledonie/README.md): 819 articles
 - [Code des douanes](code_des_douanes/README.md): 1428 articles
-- [Code des impositions sur les biens et services](code_des_impositions_sur_les_biens_et_services/README.md): 2859 articles, 105 in Catala
+- [Code des impositions sur les biens et services](code_des_impositions_sur_les_biens_et_services/README.md): 2859 articles, 106 in Catala
 - [Code des instruments monétaires et des médailles](code_des_instruments_monetaires_et_des_medailles/README.md): 6 articles
 - [Code des juridictions financières](code_des_juridictions_financieres/README.md): 1310 articles
 - [Code des pensions civiles et militaires de retraite](code_des_pensions_civiles_et_militaires_de_retraite/README.md): 264 articles
@@ -94,12 +94,12 @@ Articles in force on 2026-12-14 or later. Written by `python3 -I scripts/law.py 
 - [Code général des collectivités territoriales](code_general_des_collectivites_territoriales/README.md): 6654 articles, 2 in Catala
 - [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 112 in Catala
 - [Code général des impôts, annexe I](code_general_des_impots_annexe_1/README.md): 71 articles
-- [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles, 12 in Catala
+- [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles, 15 in Catala
 - [Code général des impôts, annexe III](code_general_des_impots_annexe_3/README.md): 1108 articles, 8 in Catala
 - [Code général des impôts, annexe IV](code_general_des_impots_annexe_4/README.md): 479 articles, 5 in Catala
 - [Code minier](code_minier/README.md): 167 articles
 - [Code minier (nouveau)](code_minier_nouveau/README.md): 572 articles
-- [Code monétaire et financier](code_monetaire_et_financier/README.md): 5333 articles
+- [Code monétaire et financier](code_monetaire_et_financier/README.md): 5333 articles, 4 in Catala
 - [Code pénal](code_penal/README.md): 1302 articles, 1 in Catala
 - [Code pénitentiaire](code_penitentiaire/README.md): 1877 articles
 - [Code rural (ancien)](code_rural_ancien/README.md): 69 articles
@@ -116,7 +116,7 @@ Articles in force on 2026-12-14 or later. Written by `python3 -I scripts/law.py 
 - [Décret n° 2020-1545 du 9 décembre 2020 relatif à l'organisation et aux missions des directions régionales de l'économie, de l'emploi, du travail et des solidarités, des directions départementales de l'emploi, du travail et des solidarités et des directions départementales de l'emploi, du travail, des solidarités et de la protection des populations](textes_non_codifies/decrets/decret_2020_1545/README.md): 31 articles
 - [Décret n° 2020-1598 du 16 décembre 2020 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2020_1598/README.md): 4 articles, 1 in Catala
 - [Décret n° 2021-1741 du 22 décembre 2021 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2021_1741/README.md): 4 articles, 1 in Catala
-- [Décret n° 2022-1299 du 7 octobre 2022 relatif à la généralisation de la facturation électronique dans les transactions entre assujettis à la taxe sur la valeur ajoutée et à la transmission des données de transaction](textes_non_codifies/decrets/decret_2022_1299/README.md): 4 articles
+- [Décret n° 2022-1299 du 7 octobre 2022 relatif à la généralisation de la facturation électronique dans les transactions entre assujettis à la taxe sur la valeur ajoutée et à la transmission des données de transaction](textes_non_codifies/decrets/decret_2022_1299/README.md): 4 articles, 1 in Catala
 - [Décret n° 2022-1608 du 22 décembre 2022 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2022_1608/README.md): 4 articles, 1 in Catala
 - [Décret n° 2023-1216 du 20 décembre 2023 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2023_1216/README.md): 4 articles, 1 in Catala
 - [Décret n° 2024-152 du 28 février 2024 relatif à l'ajustement des critères de taille pour les sociétés et groupes de sociétés](textes_non_codifies/decrets/decret_2024_152/README.md): 5 articles

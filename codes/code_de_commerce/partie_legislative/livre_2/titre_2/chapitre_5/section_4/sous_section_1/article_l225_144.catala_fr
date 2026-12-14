@@ -1,0 +1,147 @@
+> Module Ccom_l225_144
+
+## Code de commerce, article L225-144
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre V : Des sociétés anonymes. ; Section 4 : Des modifications du capital social et de l'actionnariat des salariés. ; Sous-section 1 : De l'augmentation du capital._
+
+**Libération des actions de numéraire lors d'une augmentation du capital.**
+Le champ LibérationÀLAugmentation donne, pour des actions souscrites en
+numéraire lors d'une augmentation du capital : la part du nominal libérée au
+moins lors de la souscription, « d'un quart au moins de leur valeur
+nominale », avec « le cas échéant, la totalité de la prime d'émission », et
+ce montant minimal pour une valeur nominale et une prime données ; le
+dernier jour pour libérer le surplus, « cinq ans à compter du jour où
+l'augmentation du capital est devenue définitive ». Lectures retenues : le
+montant minimal est arrondi au centime supérieur (« au moins ») ; les cinq
+ans courent de quantième à quantième, le 29 février ramené au 28. Le dépôt
+des fonds (deuxième alinéa, renvoi à l'article L. 225-5) et le délai de six
+mois (troisième alinéa) ne sont pas calculés. Une rédaction depuis le
+21 septembre 2000 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml225144_2000_09_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application LibérationÀLAugmentation:
+  # Jour de la souscription.
+  entrée date_appréciation contenu date
+  # Jour où l'augmentation du capital est devenue définitive.
+  entrée date_augmentation_définitive contenu date
+  entrée valeur_nominale_souscrite contenu argent
+  entrée prime_d_émission contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat fraction_minimale contenu décimal
+  résultat prime_intégralement_libérée contenu booléen
+  résultat libération_minimale contenu argent
+  résultat date_limite_du_surplus contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2000-09-21|
+  conséquence égal à Ccoml225144_2000_09_21
+```
+
+### Version à compter du 2000-09-21 | LEGIARTI000006225207
+
+Les actions souscrites en numéraire sont obligatoirement libérées, lors de la
+souscription, d'un quart au moins de leur valeur nominale et, le cas échéant,
+de la totalité de la prime d'émission. La libération du surplus doit
+intervenir, en une ou plusieurs fois, dans le délai de cinq ans à compter du
+jour où l'augmentation du capital est devenue définitive.
+
+Les dispositions du premier alinéa de l'article L. 225-5, à l'exception de
+celles relatives à la liste des souscripteurs, sont applicables. Le retrait
+des fonds provenant des souscriptions en numéraire peut être effectué par un
+mandataire de la société après l'établissement du certificat du dépositaire.
+
+Si l'augmentation de capital n'est pas réalisée dans le délai de six mois à
+compter de l'ouverture de la souscription, il peut être fait application des
+dispositions du deuxième alinéa de l'article L. 225-11.
+
+```catala
+champ d'application LibérationÀLAugmentation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « d'un quart au moins de leur valeur nominale »
+  définition fraction_minimale égal à
+    si applicable alors 0,25 sinon 0,0
+  # « et, le cas échéant, de la totalité de la prime d'émission »
+  définition prime_intégralement_libérée égal à applicable
+  définition libération_minimale égal à
+    soit m égal à valeur_nominale_souscrite * fraction_minimale dans
+    soit nominal égal à
+      si applicable et m * 4 < valeur_nominale_souscrite alors m + 0,01 €
+      sinon m
+    dans
+    si applicable alors nominal + prime_d_émission sinon 0 €
+  # « dans le délai de cinq ans à compter du jour où l'augmentation du capital
+  # est devenue définitive »
+  définition date_limite_du_surplus égal à
+    Date.ajout_arrondi_inférieur de date_augmentation_définitive, 5 an
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2000-09-20| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAugmentation:
+  résultat avant contenu LibérationÀLAugmentation
+  résultat premier contenu LibérationÀLAugmentation
+  résultat centimes contenu LibérationÀLAugmentation
+  résultat grand contenu LibérationÀLAugmentation
+
+champ d'application TestAugmentation:
+  définition avant égal à résultat de LibérationÀLAugmentation avec
+    { -- date_appréciation: |2000-09-20|
+      -- date_augmentation_définitive: |2000-09-30|
+      -- valeur_nominale_souscrite: 1 000 € -- prime_d_émission: 100 € }
+  définition premier égal à résultat de LibérationÀLAugmentation avec
+    { -- date_appréciation: |2000-09-21|
+      -- date_augmentation_définitive: |2000-09-30|
+      -- valeur_nominale_souscrite: 1 000 € -- prime_d_émission: 100 € }
+  définition centimes égal à résultat de LibérationÀLAugmentation avec
+    { -- date_appréciation: |2026-06-01|
+      -- date_augmentation_définitive: |2028-02-29|
+      -- valeur_nominale_souscrite: 0,03 € -- prime_d_émission: 0 € }
+  # 2^31 + 3 centimes de nominal : 5 368 709,13 € au moins, plus la prime.
+  définition grand égal à résultat de LibérationÀLAugmentation avec
+    { -- date_appréciation: |2026-12-14|
+      -- date_augmentation_définitive: |2026-12-14|
+      -- valeur_nominale_souscrite: 21 474 836,51 €
+      -- prime_d_émission: 30 000 000 € }
+  assertion non avant.applicable et avant.libération_minimale = 0 €
+  assertion premier.libération_minimale = 350 €
+  assertion premier.prime_intégralement_libérée
+  assertion premier.date_limite_du_surplus = |2005-09-30|
+  assertion centimes.libération_minimale = 0,01 €
+  assertion centimes.date_limite_du_surplus = |2033-02-28|
+  assertion grand.libération_minimale = 35 368 709,13 €
+```

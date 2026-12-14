@@ -1,0 +1,195 @@
+> Module Ccom_r123_238
+
+## Code de commerce, article R123-238
+
+_Partie réglementaire ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants ; Section 3 : Dispositions diverses ; Sous-section 4 : Des mentions sur les papiers d'affaires._
+
+**Forme sociale et capital sur les actes et documents.** Le champ
+MentionDeLaForme dit, pour une forme de société, si l'article lui demande
+d'indiquer sa forme à côté de la dénomination sociale (mots ou initiales :
+1° à 4°, a) et l'énonciation du montant du capital social (3° pour la
+SARL, 4°, b pour les sociétés par actions), et donne le capital à énoncer
+pour une société par actions, qui « peut être arrondi à la valeur entière
+inférieure » (4°, b) : à l'euro inférieur. Lectures retenues : la société
+par actions simplifiée unipersonnelle est une société par actions
+simplifiée (article L. 227-1) et l'EURL une SARL (article L. 223-1) ;
+l'appelant donne la forme de la société. Les mots et initiales sont ceux du
+texte, « société par actions simplifiées » et « société en commandite par
+action » compris. Le délai de trois ans du 4°, b (augmentations par
+exercice de droits) n'est pas calculé. Une rédaction depuis le 27 mars
+2007 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr123238_2007_03_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération FormeDeSociété:
+  -- SociétéEnNomCollectif
+  -- SociétéEnCommanditeSimple
+  -- SociétéÀResponsabilitéLimitée
+  -- SociétéAnonyme
+  -- SociétéAnonymeÀDirectoire
+  -- SociétéParActionsSimplifiée
+  -- SociétéEnCommanditeParActions
+  -- SociétéEuropéenne
+  # Forme que l'article ne vise pas.
+  -- AutreForme
+
+déclaration champ d'application MentionDeLaForme:
+  entrée date_appréciation contenu date
+  entrée forme contenu FormeDeSociété
+  entrée capital_social contenu argent
+  interne texte contenu Texte
+  interne société_par_actions contenu booléen
+  résultat applicable contenu booléen
+  résultat forme_indiquée contenu booléen
+  résultat capital_énoncé contenu booléen
+  résultat arrondi_à_l_euro_inférieur_permis contenu booléen
+  résultat capital_arrondi contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2007-03-27|
+  conséquence égal à Ccomr123238_2007_03_27
+```
+
+### Version à compter du 2007-03-27 | LEGIARTI000006259054
+
+Les actes et documents émanant de la société et destinés aux tiers, notamment
+les lettres, factures, annonces et publications diverses, indiquent la
+dénomination sociale, précédée ou suivie immédiatement et lisiblement :
+
+1° Pour les sociétés en nom collectif, des mots " société en nom collectif "
+ou des initiales " SNC " ;
+
+2° Pour les sociétés en commandite simple, des mots " société en commandite
+simple " ou des initiales " SCS " ;
+
+3° Pour les sociétés à responsabilité limitée, des mots " société à
+responsabilité limitée " ou des initiales " SARL " et de l'énonciation du
+montant du capital social ;
+
+4° Pour les sociétés par action :
+
+a) Selon le cas, des mots :
+
+- " société anonyme " ou des initiales " SA ". En outre, si la société anonyme
+est dotée d'un directoire et d'un conseil de surveillance, la forme sociale
+est indiquée par les mots : " société anonyme à directoire et conseil de
+surveillance " ;
+
+- " société par actions simplifiées " ou des initiales " SAS " ;
+
+- " société en commandite par action " ou des initiales " SCA " ;
+
+- " société européenne " ou des initiales " SE " ;
+
+b) De l'énonciation du montant du capital social qui peut être arrondi à la
+valeur entière inférieure. Dans le cas d'augmentation de capital résultant de
+l'exercice, pouvant avoir lieu à tout moment, des droits attachés à des
+valeurs mobilières donnant accès au capital, de levées d'option de
+souscription d'actions possibles à tout moment ou du paiement de dividende en
+actions, et sauf si l'augmentation du capital dépasse 10 % de son montant
+antérieur, la société n'est tenue de mentionner le nouveau montant du capital
+dans les actes et documents énumérés à l'alinéa premier qu'à l'expiration d'un
+délai de trois ans à compter de la constatation de l'augmentation.
+
+```catala
+champ d'application MentionDeLaForme:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition société_par_actions égal à
+    selon forme sous forme
+    -- SociétéAnonyme: vrai
+    -- SociétéAnonymeÀDirectoire: vrai
+    -- SociétéParActionsSimplifiée: vrai
+    -- SociétéEnCommanditeParActions: vrai
+    -- SociétéEuropéenne: vrai
+    -- n'importe quel: faux
+  # 1° à 4°, a : « précédée ou suivie immédiatement et lisiblement » des mots
+  # ou des initiales de la forme.
+  définition forme_indiquée égal à
+    applicable et non (forme sous forme AutreForme)
+  # 3° « et de l'énonciation du montant du capital social » ; 4°, b.
+  définition capital_énoncé égal à
+    applicable et (société_par_actions
+      ou forme sous forme SociétéÀResponsabilitéLimitée)
+  # 4°, b : « qui peut être arrondi à la valeur entière inférieure ».
+  définition arrondi_à_l_euro_inférieur_permis égal à
+    applicable et société_par_actions
+  définition capital_arrondi égal à
+    si arrondi_à_l_euro_inférieur_permis alors
+      (si arrondi de capital_social > capital_social
+       alors arrondi de capital_social - 1 €
+       sinon arrondi de capital_social)
+    sinon capital_social
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-03-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestForme:
+  résultat avant contenu MentionDeLaForme
+  résultat sas contenu MentionDeLaForme
+  résultat sarl contenu MentionDeLaForme
+  résultat snc contenu MentionDeLaForme
+  résultat autre contenu MentionDeLaForme
+  résultat grand contenu MentionDeLaForme
+
+champ d'application TestForme:
+  définition avant égal à résultat de MentionDeLaForme avec
+    { -- date_appréciation: |2007-03-26| -- forme: SociétéParActionsSimplifiée
+      -- capital_social: 1 000 € }
+  définition sas égal à résultat de MentionDeLaForme avec
+    { -- date_appréciation: |2007-03-27| -- forme: SociétéParActionsSimplifiée
+      -- capital_social: 1 000,99 € }
+  définition sarl égal à résultat de MentionDeLaForme avec
+    { -- date_appréciation: |2026-12-14| -- forme: SociétéÀResponsabilitéLimitée
+      -- capital_social: 1 000,99 € }
+  définition snc égal à résultat de MentionDeLaForme avec
+    { -- date_appréciation: |2026-12-14| -- forme: SociétéEnNomCollectif
+      -- capital_social: 1 000 € }
+  définition autre égal à résultat de MentionDeLaForme avec
+    { -- date_appréciation: |2026-12-14| -- forme: AutreForme
+      -- capital_social: 1 000 € }
+  # 2^31 centimes et 50 centimes de plus.
+  définition grand égal à résultat de MentionDeLaForme avec
+    { -- date_appréciation: |2026-12-14| -- forme: SociétéAnonyme
+      -- capital_social: 21 474 836,98 € }
+  assertion non avant.applicable et non avant.capital_énoncé
+  assertion sas.forme_indiquée et sas.capital_énoncé
+  assertion sas.capital_arrondi = 1 000 €
+  assertion sarl.capital_énoncé et non sarl.arrondi_à_l_euro_inférieur_permis
+  assertion sarl.capital_arrondi = 1 000,99 €
+  assertion snc.forme_indiquée et non snc.capital_énoncé
+  assertion non autre.forme_indiquée et non autre.capital_énoncé
+  assertion grand.capital_arrondi = 21 474 836 €
+```

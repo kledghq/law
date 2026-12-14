@@ -1,0 +1,125 @@
+> Module Cibs_a421_49
+
+## Code des impositions sur les biens et services, article A421-49
+
+_PARTIE RÉGLEMENTAIRE ; Livre IV : DISPOSITIFS SECTORIELS ; Titre II : MOBILITÉS ; Chapitre Ier : DÉPLACEMENTS ROUTIERS ; Section 3 : Taxes sur l'affectation des véhicules à des fins économiques_
+
+**Échéance des taxes sur l'affectation des véhicules à des fins
+économiques.** Le champ ÉchéanceDéclarative dit si l'échéance de l'article
+A. 161-28 est remplacée et donne le mois de l'échéance : pour le redevable du
+régime mensuel, trimestriel ou annuel de déclaration, le mois de janvier de
+l'année qui suit l'achèvement de la période déclarative (son premier et son
+dernier jour). Pour les régimes agricole et simplifié, l'article A. 161-28
+reste applicable (dérogation fausse). Lecture : « au cours du mois de
+janvier » fixe un mois, pas un jour ; le jour de l'article A. 161-29 (du 15
+au 24) n'est pas repris par cet article et n'est pas calculé ici. Une
+rédaction, en vigueur depuis le 1er janvier 2025 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsa42149_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# Régime déclaratif du redevable (article D. 161-26).
+déclaration énumération Régime:
+  -- Mensuel
+  -- Trimestriel
+  -- Agricole
+  -- Simplifié
+  -- Annuel
+
+déclaration champ d'application ÉchéanceDéclarative:
+  entrée date_appréciation contenu date
+  entrée régime contenu Régime
+  # Dernier jour de la période déclarative.
+  entrée fin_période contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # L'échéance de l'article A. 161-28 est remplacée.
+  résultat dérogation contenu booléen
+  résultat premier_jour_de_l_échéance contenu date
+  résultat dernier_jour_de_l_échéance contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cibsa42149_2025_01_01
+```
+
+### Version à compter du 2025-01-01 | LEGIARTI000049804002
+
+Par dérogation à l'article A. 161-28, pour le redevable relevant du régime
+mensuel, trimestriel ou annuel de déclaration, l'échéance déclarative est
+fixée au cours du mois de janvier de l'année qui suit l'achèvement de la
+période déclarative.
+
+```catala
+champ d'application ÉchéanceDéclarative:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « pour le redevable relevant du régime mensuel, trimestriel ou annuel »
+  définition dérogation égal à
+    applicable et (selon régime sous forme
+      -- Mensuel: vrai
+      -- Trimestriel: vrai
+      -- Annuel: vrai
+      -- n'importe quel: faux)
+  # « au cours du mois de janvier de l'année qui suit l'achèvement de la
+  # période déclarative »
+  définition premier_jour_de_l_échéance égal à
+    Date.depuis_année_mois_jour de (Date.accès_année de fin_période + 1), 1, 1
+  définition dernier_jour_de_l_échéance égal à
+    Date.depuis_année_mois_jour de (Date.accès_année de fin_période + 1), 1, 31
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestJanvier:
+  résultat trimestriel contenu ÉchéanceDéclarative
+  résultat simplifié contenu ÉchéanceDéclarative
+  résultat avant contenu ÉchéanceDéclarative
+
+champ d'application TestJanvier:
+  définition trimestriel égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2026-01-20| -- régime: Trimestriel
+    -- fin_période: |2025-12-31| }
+  définition simplifié égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2026-01-20| -- régime: Simplifié
+    -- fin_période: |2025-12-31| }
+  définition avant égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2024-12-31| -- régime: Mensuel
+    -- fin_période: |2024-12-31| }
+  assertion trimestriel.dérogation
+  assertion trimestriel.premier_jour_de_l_échéance = |2026-01-01|
+  assertion trimestriel.dernier_jour_de_l_échéance = |2026-01-31|
+  assertion non simplifié.dérogation
+  assertion non avant.applicable et non avant.dérogation
+```
