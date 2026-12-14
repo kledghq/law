@@ -1,0 +1,717 @@
+> Module Releve2067_2026_releve
+
+> Usage de Cgian4_4_j
+
+## Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux
+
+_Cerfa n° 11093*27, notice n° 50497#10, impots.gouv.fr, retrieved 2026-12-14: 2067-sd_5360.pdf, page 1; 2067-sd_5360.pdf, page 2._
+
+**Relevé de frais généraux, formulaire n° 2067-SD (millésime 2026).** Le
+champ RelevéDeFraisGénéraux remplit le relevé à partir des frais que le
+déclarant donne pour chaque personne et pour l'entreprise, chaque montant
+arrondi à l'euro le plus proche (« Les montants sont arrondis à l'unité la
+plus proche ») avant les totaux :
+
+- cadre A, les personnes les mieux rémunérées : 10 ou 5 suivant que
+  l'effectif dépasse ou non 200 salariés (notice ①), celles dont la colonne 5
+  est la plus forte, dans l'ordre de la liste donnée ; pour chacune, les
+  colonnes 1 à 4 et 6 à 8 données, la colonne 5 (total des colonnes 1 à 4)
+  et la colonne 9 (total des colonnes 5 à 8) ; la ligne des totaux de chaque
+  colonne ;
+- cadre B, la colonne 10 : les cadeaux, les frais de réception et leur
+  total ;
+- cadre C : le total des dépenses de l'exercice (total col. 9 + total col.
+  10), les bénéfices imposables de l'exercice au sens de la notice ⑨ (le
+  résultat fiscal hors plus-values et moins-values de cession de l'actif
+  immobilisé et hors déficits antérieurs imputés), et les chiffres de
+  l'exercice précédent ajustés au prorata de la durée de l'exercice quand
+  les deux durées diffèrent (notice ⑩) ;
+- `relevé_requis` : si le relevé doit être joint à la déclaration de
+  résultat, selon les chiffres de l'article 4 J de l'annexe IV au code
+  général des impôts (module Cgian4_4_j) à la date de clôture, que la
+  notice reprend (« lorsque ces frais excèdent, pour une ou plusieurs
+  desdites catégories, l'un des chiffres suivants »).
+
+Lectures retenues. Les « rémunérations globales, directes ou indirectes, y
+compris les remboursements de frais » qui désignent les personnes les mieux
+rémunérées sont la colonne 5 (rémunérations, indemnités et allocations,
+avantages en nature, remboursements de dépenses personnelles) ; à égalité,
+l'ordre de la liste départage. L'ensemble des rémunérations comparé au
+chiffre de 540 000 € ou 270 000 € est le total de la colonne 5 ; les frais
+de voyage, véhicules et immeubles comparés à leurs chiffres sont les totaux
+des colonnes 6, 7 + 8 des personnes retenues. L'ajustement de l'exercice
+précédent multiplie ses chiffres par le rapport de la durée de l'exercice du
+relevé à la sienne, en mois.
+
+Sont laissés au déclarant : qui sont les personnes (salariés, dirigeants,
+gérants majoritaires, prestataires au concours exclusif et permanent, hors
+exploitants relevant des bénéfices industriels et commerciaux), la
+ventilation de chaque frais entre les colonnes, la valeur des avantages en
+nature (article 82 du code), la règle pratique de l'exercice précédent pour
+désigner les personnes, et le choix d'un cadeau hors objets publicitaires.
+
+```catala-metadata
+déclaration structure Personne:
+  # Ordre de la personne dans la liste donnée (départage les égalités).
+  donnée ordre contenu entier
+  # Colonne 1 : montant des rémunérations de toute nature (notice ②).
+  donnée rémunérations contenu argent
+  # Colonne 2 : montant des indemnités et allocations diverses (notice ③).
+  donnée indemnités contenu argent
+  # Colonne 3 : valeur des avantages en nature (notice ④).
+  donnée avantages_en_nature contenu argent
+  # Colonne 4 : montant des remboursements de dépenses à caractère
+  # personnel (notice ⑤).
+  donnée remboursements contenu argent
+  # Colonne 6 : frais de voyage et de déplacement (notice ⑥).
+  donnée frais_de_voyage contenu argent
+  # Colonne 7 : dépenses et charges afférentes aux véhicules et autres
+  # biens (notice ⑦).
+  donnée véhicules contenu argent
+  # Colonne 8 : dépenses et charges afférentes aux immeubles non affectés à
+  # l'exploitation (notice ⑧).
+  donnée immeubles contenu argent
+
+# Une ligne du cadre A, colonnes 1 à 9, en euros.
+déclaration structure Ligne:
+  donnée ordre contenu entier
+  donnée colonne_1 contenu argent
+  donnée colonne_2 contenu argent
+  donnée colonne_3 contenu argent
+  donnée colonne_4 contenu argent
+  donnée colonne_5 contenu argent
+  donnée colonne_6 contenu argent
+  donnée colonne_7 contenu argent
+  donnée colonne_8 contenu argent
+  donnée colonne_9 contenu argent
+
+déclaration champ d'application LigneDuRelevé:
+  entrée personne contenu Personne
+  résultat ligne contenu Ligne
+
+déclaration champ d'application RelevéDeFraisGénéraux:
+  # Clôture de l'exercice du relevé (date d'appréciation de l'article 4 J).
+  entrée date_clôture contenu date
+  # Entreprise industrielle ou commerciale à l'impôt sur le revenu au réel,
+  # ou passible de l'impôt sur les sociétés.
+  entrée entreprise_concernée contenu booléen
+  entrée effectif contenu entier
+  entrée personnes contenu liste de Personne
+  # Colonne 10, cadre B : cadeaux (hors objets publicitaires d'au plus 73 €
+  # par bénéficiaire) et frais de réception.
+  entrée cadeaux contenu argent
+  entrée frais_de_réception contenu argent
+  # Notice ⑨ : le résultat fiscal déclaré (négatif : déficit), les
+  # plus-values et moins-values de cession de l'actif immobilisé qu'il
+  # comprend, les déficits antérieurs qu'il a imputés.
+  entrée résultat_fiscal contenu argent
+  entrée plus_values_de_cession contenu argent
+  entrée moins_values_de_cession contenu argent
+  entrée déficits_antérieurs_imputés contenu argent
+  # Cadre C, exercice précédent : total des dépenses et bénéfices imposables
+  # tels qu'ils ont été déclarés, et durées des deux exercices en mois.
+  entrée dépenses_exercice_précédent contenu argent
+  entrée bénéfice_exercice_précédent contenu argent
+  entrée durée_exercice contenu entier
+  entrée durée_exercice_précédent contenu entier
+  interne rémunération_globale contenu argent dépend de p contenu Personne
+  interne retenues contenu liste de Personne
+  interne obligation contenu Cgian4_4_j.RelevéDesFraisGénéraux
+  interne prorata contenu argent dépend de montant contenu argent
+  résultat nombre_de_personnes contenu entier
+  résultat lignes contenu liste de Ligne
+  # Ligne « TOTAUX » du cadre A, colonnes 1 à 9.
+  résultat total_colonne_1 contenu argent
+  résultat total_colonne_2 contenu argent
+  résultat total_colonne_3 contenu argent
+  résultat total_colonne_4 contenu argent
+  résultat total_colonne_5 contenu argent
+  résultat total_colonne_6 contenu argent
+  résultat total_colonne_7 contenu argent
+  résultat total_colonne_8 contenu argent
+  résultat total_colonne_9 contenu argent
+  # Colonne 10 : cadeaux, frais de réception, totaux.
+  résultat cadeaux_arrondis contenu argent
+  résultat frais_de_réception_arrondis contenu argent
+  résultat colonne_10 contenu argent
+  # Cadre C.
+  résultat total_des_dépenses_de_l_exercice contenu argent
+  résultat total_des_dépenses_de_l_exercice_précédent contenu argent
+  résultat bénéfices_imposables_de_l_exercice contenu argent
+  résultat bénéfices_imposables_de_l_exercice_précédent contenu argent
+  résultat relevé_requis contenu booléen
+```
+
+```catala
+champ d'application LigneDuRelevé:
+  # « TOTAL DES COLONNES 1 à 4 » (colonne 5) et « TOTAL DES COLONNES 5 à 8 »
+  # (colonne 9) ; « Les montants sont arrondis à l'unité la plus proche. »
+  définition ligne égal à
+    soit c1 égal à arrondi de personne.rémunérations dans
+    soit c2 égal à arrondi de personne.indemnités dans
+    soit c3 égal à arrondi de personne.avantages_en_nature dans
+    soit c4 égal à arrondi de personne.remboursements dans
+    soit c6 égal à arrondi de personne.frais_de_voyage dans
+    soit c7 égal à arrondi de personne.véhicules dans
+    soit c8 égal à arrondi de personne.immeubles dans
+    soit c5 égal à c1 + c2 + c3 + c4 dans
+    Ligne {
+      -- ordre: personne.ordre
+      -- colonne_1: c1
+      -- colonne_2: c2
+      -- colonne_3: c3
+      -- colonne_4: c4
+      -- colonne_5: c5
+      -- colonne_6: c6
+      -- colonne_7: c7
+      -- colonne_8: c8
+      -- colonne_9: c5 + c6 + c7 + c8
+    }
+
+champ d'application RelevéDeFraisGénéraux:
+  # Notice ① : « suivant que l'effectif du personnel excède ou non 200
+  # salariés, des dix ou cinq personnes [...] dont les rémunérations
+  # globales, directes ou indirectes, y compris les remboursements de frais,
+  # ont été les plus importantes ».
+  définition nombre_de_personnes égal à si effectif > 200 alors 10 sinon 5
+  définition rémunération_globale de p égal à
+    (résultat de LigneDuRelevé avec { -- personne: p }).ligne.colonne_5
+  définition retenues égal à
+    liste de m parmi personnes tel que
+      nombre de (liste de n parmi personnes tel que
+        (rémunération_globale de n > rémunération_globale de m)
+        ou (rémunération_globale de n = rémunération_globale de m et n.ordre < m.ordre))
+      < nombre_de_personnes
+  # « RÉMUNÉRATIONS DIRECTES OU INDIRECTES (dans l'ordre du tableau
+  # ci-dessus) »
+  définition lignes égal à
+    transforme chaque p parmi retenues
+    en (résultat de LigneDuRelevé avec { -- personne: p }).ligne
+
+  # « ** TOTAUX » : colonne 1 à colonne 9.
+  définition total_colonne_1 égal à
+    Argent.somme de (transforme chaque l parmi lignes en l.colonne_1)
+  définition total_colonne_2 égal à
+    Argent.somme de (transforme chaque l parmi lignes en l.colonne_2)
+  définition total_colonne_3 égal à
+    Argent.somme de (transforme chaque l parmi lignes en l.colonne_3)
+  définition total_colonne_4 égal à
+    Argent.somme de (transforme chaque l parmi lignes en l.colonne_4)
+  définition total_colonne_5 égal à
+    Argent.somme de (transforme chaque l parmi lignes en l.colonne_5)
+  définition total_colonne_6 égal à
+    Argent.somme de (transforme chaque l parmi lignes en l.colonne_6)
+  définition total_colonne_7 égal à
+    Argent.somme de (transforme chaque l parmi lignes en l.colonne_7)
+  définition total_colonne_8 égal à
+    Argent.somme de (transforme chaque l parmi lignes en l.colonne_8)
+  définition total_colonne_9 égal à
+    Argent.somme de (transforme chaque l parmi lignes en l.colonne_9)
+
+  # « B – AUTRES FRAIS | 10 » : « Cadeaux de toute nature [...] », « Frais
+  # de réception [...] », « Totaux ».
+  définition cadeaux_arrondis égal à arrondi de cadeaux
+  définition frais_de_réception_arrondis égal à arrondi de frais_de_réception
+  définition colonne_10 égal à cadeaux_arrondis + frais_de_réception_arrondis
+
+  # Notice ⑩ : « Lorsque les deux exercices ont une durée différente, les
+  # chiffres afférents à l'exercice de référence sont ajustés au prorata de
+  # la durée de l'exercice pour lequel la comparaison est effectuée. »
+  définition prorata de montant égal à
+    si durée_exercice = durée_exercice_précédent
+      ou durée_exercice <= 0 ou durée_exercice_précédent <= 0
+    alors arrondi de montant
+    sinon arrondi de
+      (montant * (décimal de durée_exercice / décimal de durée_exercice_précédent))
+
+  # Cadre C : « Total des dépenses - de l'exercice (total col. 9 + total
+  # col. 10) », « - de l'exercice précédent ». Total des dépenses de
+  # l'exercice :
+  définition total_des_dépenses_de_l_exercice égal à total_colonne_9 + colonne_10
+  # Total des dépenses de l'exercice précédent, ajusté (notice ⑩) :
+  définition total_des_dépenses_de_l_exercice_précédent égal à
+    prorata de dépenses_exercice_précédent
+  # Notice ⑨ : « le résultat fiscal déclaré par l'entreprise, abstraction
+  # faite des plus-values ou moins-values provenant de la cession des
+  # éléments de l'actif immobilisé et des déficits reportables des
+  # exercices antérieurs » : bénéfices imposables de l'exercice.
+  définition bénéfices_imposables_de_l_exercice égal à
+    arrondi de résultat_fiscal - arrondi de plus_values_de_cession
+    + arrondi de moins_values_de_cession + arrondi de déficits_antérieurs_imputés
+  # Bénéfices imposables de l'exercice précédent, ajustés (notice ⑩).
+  définition bénéfices_imposables_de_l_exercice_précédent égal à
+    prorata de bénéfice_exercice_précédent
+
+  # Notice, « ENTREPRISES CONCERNÉES » ; CGI, annexe IV, art. 4 J.
+  définition obligation égal à résultat de Cgian4_4_j.RelevéDesFraisGénéraux avec {
+    -- date_appréciation: date_clôture
+    -- entreprise_concernée: entreprise_concernée
+    -- effectif: effectif
+    -- rémunérations:
+         transforme chaque p parmi personnes en
+           Cgian4_4_j.Rémunération { -- rang: p.ordre -- montant: rémunération_globale de p }
+    -- frais_de_voyage: total_colonne_6
+    -- véhicules_et_immeubles: total_colonne_7 + total_colonne_8
+    -- cadeaux: cadeaux_arrondis
+    -- frais_de_réception: frais_de_réception_arrondis
+  }
+  définition relevé_requis égal à obligation.relevé_requis
+```
+
+### Formulaire
+
+￼ | ￼ | cerfa
+
+N° 11093 *27
+
+Formulaire obligatoire (article 54 quater
+
+Du Code général des impôts)
+
+RELEVÉ DE FRAIS GÉNÉRAUX | N° 2067-SD
+
+(2026)
+
+ANNÉE | ou exercice
+
+Désignation de l' entreprise | du
+
+Adresse | au
+
+A – FRAIS ALLOUÉS DIRECTEMENT OU INDIRECTEMENT AUX PERSONNES LES MIEUX RÉMUNÉRÉES (v. notice ) : | ①
+
+NOM, PRÉNOM ET EMPLOI OCCUPÉ | ADRESSE COMPLÈTE
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10
+
+DÉPENSES ET CHARGES
+
+RÉMUNÉRATIONS DIRECTES OU INDIRECTES (dans l'ordre du tableau ci-dessus)
+
+AFFÉRENTES
+
+Montant des
+
+Montant des | Frais de
+
+Montant des | Valeur des | remboursements | TOTAL | aux immeubles | TOTAL
+
+indemnités et | voyage | aux véhicules
+
+rémunérations | avantages en | de dépenses à | DES | non affectés | DES
+
+allocations | et de | et autres biens
+
+de toute nature | nature | caractère | COLONNES | à l'exploitation | COLONNES
+
+diverses | déplacement | (v. notice ⑦)
+
+(v. notice ②) | (v. notice ④) | personnel | 1 à 4 | (v. notice ⑧) | 5 à 8
+
+(v. notice ③) | (v. notice ⑥)
+
+(v. notice ⑤)
+
+1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10
+
+**
+
+** TOTAUX
+
+B – AUTRES FRAIS | 10
+
+Cadeaux de toute nature, à l'exception des objets conçus spécialement pour la publicité, et dont la valeur unitaire ne dépasse pas 73 € par bénéficiaire (toutes taxes comprises)
+
+Frais de réception, y compris les frais de restaurant et de spectacle, qui se rattachent à la gestion de l'entreprise et dont la charge lui incombe normalement
+
+Totaux
+
+C - ÉLÉMENTS DE RÉFÉRENCE (v. notice ) :①
+
+Total des dépenses | Bénéfices imposables ⑨
+
+- de l'exercice...........................(total col. 9 + total col. 10) ⑩ | - de l'exercice.............. ⑩
+
+- de l'exercice précédent ⑩ | - de l'exercice précédent ⑩
+
+Nom et qualité du signataire | À………………………………., | Le…………………………………….
+
+Signature,
+
+Les montants sont arrondis à l'unité la plus proche.
+
+### Notice
+
+NOTICE
+
+N° 50497 * 10
+
+ENTREPRISES CONCERNÉES
+
+- 15 000 € pour les frais de voyage et de déplacement exposés par ces
+personnes ;
+
+- 6 100 € pour les frais de réception, y compris les frais de restaurant et de
+spectacle.
+
+Le présent relevé de frais concerne les sociétés, exerçant une activité
+industrielle ou commerciale et soumises à l'impôt sur le revenu d'après un
+régime réel d'imposition et les sociétés ou organismes passibles de l'impôt
+sur les sociétés lorsque ces frais excèdent, pour une ou plusieurs desdites
+catégories, l'un des chiffres suivants :
+
+- 540 000 € ou 270 000 € (ces seuils s'appliquent aux relevés déposés à
+compter du 2 février 2025 - cf. arrêté du 28 janvier 2025 portant relèvement
+des seuils applicables au relevé des frais généraux prévu à l'article 54
+quater du code général des impôts - pour rappel les seuils étaient
+antérieurement de 300 000 € et 150 000 € ) pour l'ensemble des rémunérations
+directes et indirectes versées aux dix ou cinq personnes les mieux rémunérées
+(suivant que l'effectif du personnel dépasse ou non 200 salariés) ou 50 000 €
+pour l'une d'entre elles prise individuellement (sans qu'il y ait lieu de
+distinguer le nombre de collaborateurs) ;
+
+- 30 000 € pour le total, d'une part, des dépenses et charges afférentes aux
+véhicules et autres biens dont ces mêmes personnes peuvent disposer en dehors
+des locaux professionnels et, d'autre part, des dépenses et charges afférentes
+aux immeubles qui ne sont pas affectés à l'exploitation (ces frais, pris en
+compte globalement au regard du chiffre limite applicable, doivent être
+respectivement ventilés aux colonnes 7 et 8 du cadre A du présent imprimé) ;
+
+- 3 000 € pour les cadeaux de toute nature, à l'exception des objets conçus
+spécialement pour la publicité et dont la valeur unitaire ne dépasse pas 73 €
+par bénéficiaire ;
+
+Le relevé, établi en un seul exemplaire, est destiné à être joint aux
+déclarations n° 2031-SD ou 2065-SD, suivant le cas. L'absence de production de
+ce relevé entraîne l'application des amendes prévues à l'article 1763 du Code
+général des Impôts.
+
+**① Les personnes les mieux rémunérées.**
+
+Remarque concernant les rémunérations directes ou indirectes et les
+remboursements de frais.
+
+Il s'agit, suivant que l'effectif du personnel excède ou non 200 salariés, des
+dix ou cinq personnes, à l'exclusion de celles qui relèvent de l'impôt sur le
+revenu dans la catégorie des bénéfices industriels et commerciaux à raison de
+leur activité dans l'entreprise, dont les rémunérations globales, directes ou
+indirectes, y compris les remboursements de frais, ont été les plus
+importantes au cours de la période correspondante. Les personnes n'ayant pas
+la qualité de salarié telles que gérants majoritaires de sociétés à
+responsabilité limitée, gérants de sociétés en commandite, de même que les
+personnes qui, exerçant des activités non commerciales (avocats-conseils,
+conseillers techniques, etc.), prêtent leurs concours exclusif et permanent
+aux entreprises intéressées, doivent être comprises éventuellement parmi les
+personnes les mieux rémunérées. Il est admis, à titre de règle pratique, que
+la désignation des personnes les mieux rémunérées peut, si l'entreprise le
+désire, être effectuée en fonction des dépenses exposées au cours de
+l'exercice précédent. Mention de ce choix doit être faite dans le cadre C,
+sous la forme suivante : « Relevé établi en fonction des personnes les mieux
+rémunérées de l'exercice... ». Toutefois, si l'un des cinq ou dix
+collaborateurs les mieux rémunérés au titre d'un exercice donné vient à cesser
+ses fonctions au cours de l'exercice suivant, c'est en fonction des dépenses
+exposées par son successeur ou, à défaut, par le sixième ou onzième
+collaborateur le mieux rétribué de l'exercice précédent, qu'il y a lieu, en
+principe,
+
+**d'établir le relevé. Bien entendu, les frais à déclarer restent ceux qui se rapportent à**
+
+**l'exercice pour lequel le relevé est fourni.**
+
+Le montant des sommes à déclarer sur le relevé peut différer de celui qui doit
+être mentionné sur la déclaration DADS-U ou DSN ou n° 2460 de l'employeur pour
+les 5 ou 10 personnes les mieux rémunérées. En effet, cette dernière
+déclaration ne fait état que des salaires, avantages et indemnités perçus par
+chaque bénéficiaire. Au contraire, les frais à déclarer sur le présent imprimé
+doivent correspondre aux charges effectivement déduites des bénéfices
+imposables, y compris, le cas échéant, celles restant à payer à la clôture de
+l'exercice.
+
+**⑥ Frais de voyage et déplacement.**
+
+Tous les frais de voyage et de déplacement engagés par les personnes les mieux
+rémunérées doivent figurer sous cette rubrique, qu'il s'agisse de frais
+habituels ou de frais exceptionnels, à l'exclusion des allocations
+forfaitaires attribuées pour couvrir les frais de l'espèce et qui doivent être
+mentionnées, selon le cas, colonne 1 ou 2
+
+(cf. et ci-dessus). Il n'y a pas lieu de rechercher si ces dépenses sont ① ②
+inhérentes à l'emploi ou exposées dans le cadre de la gestion de l'entreprise,
+ni de distinguer suivant que leur règlement a été assuré directement par
+l'employeur ou sous forme de remboursement de frais.
+
+**② Montant des rémunérations de toute nature.**
+
+**⑦ Dépenses et charges afférentes aux véhicules et autres biens.**
+
+Cette rubrique englobe le montant total des rémunérations de toute nature
+fixes ou proportionnelles, les commissions ou honoraires, ainsi que les
+indemnités ou allocations diverses, autres que les indemnités
+professionnelles, admis en déduction des bénéfices imposables de l'employeur.
+En particulier, aucun abattement ou déduction pour frais professionnels ne
+doit être opéré sur les sommes qui ont été allouées aux personnes dont il
+s'agit. Doivent être également compris dans la présente colonne les montants
+des indemnités, remboursements et allocations forfaitaires pour frais versés
+aux dirigeants salariés de sociétés, ainsi qu'aux personnes occupant un emploi
+salarié et dont la rémunération totale excède la plus faible des rémunérations
+allouées à ces dirigeants. En revanche, sont à exclure les indemnités versées
+à l'occasion du départ d'un collaborateur de l'entreprise sous forme
+d'indemnité de congédiement, de prime de mise à la retraite, d'indemnité de
+non-concurrence ou pour rupture de contrat.
+
+Les dépenses à prendre en considération à ce titre s'entendent des charges
+afférentes aux véhicules automobiles, avions de tourisme, bateaux ou navire de
+plaisance, mis par l'entreprise à la disposition des personnes les mieux
+rémunérées sans qu'il y ait lieu de rechercher si cette mise à la disposition
+comporte ou non une contrepartie. Mais il convient d'exclure de cette rubrique
+les dépenses qui, incombant normalement à ces personnes, ont été prises en
+charge par l'entreprise sous forme de rémunérations indirectes et comprises, à
+ce titre, dans les sommes portées dans les colonnes 2 à 4 (frais d'essence et
+de réparation d'un véhicule mis gratuitement à la disposition d'un dirigeant
+ou d'un cadre pour son usage personnel, par exemple).
+
+**③ Montant des indemnités et allocations diverses.**
+
+⑧
+
+**Dépenses et charges afférentes aux immeubles non affectés à**
+
+**l'exploitation.**
+
+Il s'agit des indemnités et allocations professionnelles allouées aux
+personnes les mieux rémunérées, à l'exclusion des sommes qui doivent être
+mentionnées colonne 1 (cf. ), ② c'est-à-dire des indemnités, remboursements et
+allocations forfaitaires pour frais versés aux dirigeants salariés de sociétés
+ainsi qu'aux personnes occupant un emploi salarié et dont la rémunération
+totale excède la plus faible des rémunérations allouées à ces dirigeants.
+
+Il s'agit des dépenses et charges de toute nature, y compris les
+amortissements, afférentes aux immeubles d'habitation, mis par l'entreprise à
+la disposition des personnes les mieux rémunérées. Le montant de ces dépenses
+et charges est diminué, le cas échéant, du montant des rémunérations
+indirectes correspondant à l'avantage en nature résultant de la mise à la
+disposition de ces immeubles en faveur desdites personnes.
+
+**④ Valeur des avantages en nature.**
+
+**⑨ Notion de bénéfice.**
+
+Les avantages fournis doivent être évalués selon les règles fixées à l'article
+82 du code général des impôts.
+
+Il s'agit du résultat fiscal déclaré par l'entreprise, abstraction faite des
+plus-values ou moins-values provenant de la cession des éléments de l'actif
+immobilisé et des déficits reportables des exercices antérieurs.
+
+**⑤ Montant des remboursements de dépenses de caractère personnel.**
+
+**⑩ Notion d'exercice.**
+
+Les remboursements à déclarer concernent les dépenses de caractère strictement
+personnel (loyer de l'immeuble d'habitation, impôts, etc.), à l'exclusion de
+tous autres remboursements.
+
+Les deux exercices à prendre en considération s'entendent d'une part, de celui
+pour lequel le relevé est fourni, d'autre part, de l'exercice immédiatement
+précédent.
+
+Lorsque les deux exercices ont une durée différente, les chiffres afférents à
+l'exercice de référence sont ajustés au prorata de la durée de l'exercice pour
+lequel la comparaison est effectuée. ￼
+
+**cerfa**
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestCinqPersonnes:
+  résultat r contenu RelevéDeFraisGénéraux
+
+champ d'application TestCinqPersonnes:
+  # Effectif de 12 : les cinq mieux rémunérées sur six ; la personne 6 (la
+  # moins rémunérée) n'est pas portée ; la personne 2 est à égalité avec la
+  # personne 5 et passe avant elle. Exercice de 12 mois, précédent de 18.
+  définition r égal à résultat de RelevéDeFraisGénéraux avec {
+    -- date_clôture: |2026-12-31|
+    -- entreprise_concernée: vrai
+    -- effectif: 12
+    -- personnes: [
+      Personne { -- ordre: 1 -- rémunérations: 80 000,40 € -- indemnités: 1 000 €
+        -- avantages_en_nature: 2 400 € -- remboursements: 0 € -- frais_de_voyage: 3 000,50 €
+        -- véhicules: 6 000 € -- immeubles: 0 € };
+      Personne { -- ordre: 2 -- rémunérations: 50 000 € -- indemnités: 0 €
+        -- avantages_en_nature: 0 € -- remboursements: 0 € -- frais_de_voyage: 0 €
+        -- véhicules: 0 € -- immeubles: 0 € };
+      Personne { -- ordre: 3 -- rémunérations: 60 000 € -- indemnités: 0 €
+        -- avantages_en_nature: 0 € -- remboursements: 500 € -- frais_de_voyage: 0 €
+        -- véhicules: 0 € -- immeubles: 12 000 € };
+      Personne { -- ordre: 4 -- rémunérations: 55 000 € -- indemnités: 0 €
+        -- avantages_en_nature: 0 € -- remboursements: 0 € -- frais_de_voyage: 0 €
+        -- véhicules: 0 € -- immeubles: 0 € };
+      Personne { -- ordre: 5 -- rémunérations: 50 000 € -- indemnités: 0 €
+        -- avantages_en_nature: 0 € -- remboursements: 0 € -- frais_de_voyage: 0 €
+        -- véhicules: 0 € -- immeubles: 0 € };
+      Personne { -- ordre: 6 -- rémunérations: 30 000 € -- indemnités: 0 €
+        -- avantages_en_nature: 0 € -- remboursements: 0 € -- frais_de_voyage: 0 €
+        -- véhicules: 0 € -- immeubles: 0 € }
+    ]
+    -- cadeaux: 2 000,49 €
+    -- frais_de_réception: 4 500 €
+    -- résultat_fiscal: 150 000 €
+    -- plus_values_de_cession: 20 000 €
+    -- moins_values_de_cession: 5 000 €
+    -- déficits_antérieurs_imputés: 10 000 €
+    -- dépenses_exercice_précédent: 450 000 €
+    -- bénéfice_exercice_précédent: 180 000 €
+    -- durée_exercice: 12
+    -- durée_exercice_précédent: 18
+  }
+  assertion r.nombre_de_personnes = 5
+  assertion (transforme chaque l parmi r.lignes en l.ordre) = [1; 2; 3; 4; 5]
+  assertion r.total_colonne_1 = 295 000 €
+  assertion r.total_colonne_5 = 298 900 €
+  assertion r.total_colonne_6 = 3 001 €
+  assertion r.total_colonne_9 = 319 901 €
+  assertion r.colonne_10 = 6 500 €
+  assertion r.total_des_dépenses_de_l_exercice = 326 401 €
+  assertion r.total_des_dépenses_de_l_exercice_précédent = 300 000 €
+  assertion r.bénéfices_imposables_de_l_exercice = 145 000 €
+  assertion r.bénéfices_imposables_de_l_exercice_précédent = 120 000 €
+  # 298 900 € > 270 000 € : le relevé est requis.
+  assertion r.relevé_requis
+
+#[test]
+déclaration champ d'application TestNonRequis:
+  résultat r contenu RelevéDeFraisGénéraux
+
+champ d'application TestNonRequis:
+  # Une société à associé unique : 48 000 € de rémunération, 5 000 € de
+  # voyages, 2 900 € de cadeaux, 6 100 € de réception (le chiffre n'est pas
+  # dépassé) : pas de relevé.
+  définition r égal à résultat de RelevéDeFraisGénéraux avec {
+    -- date_clôture: |2026-12-31|
+    -- entreprise_concernée: vrai
+    -- effectif: 0
+    -- personnes: [
+      Personne { -- ordre: 1 -- rémunérations: 48 000 € -- indemnités: 0 €
+        -- avantages_en_nature: 0 € -- remboursements: 0 € -- frais_de_voyage: 5 000 €
+        -- véhicules: 0 € -- immeubles: 0 € }
+    ]
+    -- cadeaux: 2 900 €
+    -- frais_de_réception: 6 100 €
+    -- résultat_fiscal: -10 000 €
+    -- plus_values_de_cession: 0 €
+    -- moins_values_de_cession: 0 €
+    -- déficits_antérieurs_imputés: 0 €
+    -- dépenses_exercice_précédent: 0 €
+    -- bénéfice_exercice_précédent: 0 €
+    -- durée_exercice: 12
+    -- durée_exercice_précédent: 12
+  }
+  assertion r.total_des_dépenses_de_l_exercice = 62 000 €
+  assertion r.bénéfices_imposables_de_l_exercice = -10 000 €
+  assertion non r.relevé_requis
+
+#[test]
+déclaration champ d'application TestDixPersonnesGrandsMontants:
+  résultat r contenu RelevéDeFraisGénéraux
+
+champ d'application TestDixPersonnesGrandsMontants:
+  # Effectif de 201 : dix personnes ; une rémunération de 30 000 000 € (au-
+  # delà de 2^31 centimes) et un immeuble de 25 000 000 €.
+  définition r égal à résultat de RelevéDeFraisGénéraux avec {
+    -- date_clôture: |2026-06-30|
+    -- entreprise_concernée: vrai
+    -- effectif: 201
+    -- personnes: [
+      Personne { -- ordre: 1 -- rémunérations: 30 000 000 € -- indemnités: 0 €
+        -- avantages_en_nature: 0 € -- remboursements: 0 € -- frais_de_voyage: 0 €
+        -- véhicules: 0 € -- immeubles: 25 000 000 € }
+    ]
+    -- cadeaux: 0 €
+    -- frais_de_réception: 0 €
+    -- résultat_fiscal: 50 000 000 €
+    -- plus_values_de_cession: 0 €
+    -- moins_values_de_cession: 0 €
+    -- déficits_antérieurs_imputés: 0 €
+    -- dépenses_exercice_précédent: 40 000 000 €
+    -- bénéfice_exercice_précédent: 0 €
+    -- durée_exercice: 6
+    -- durée_exercice_précédent: 12
+  }
+  assertion r.nombre_de_personnes = 10
+  assertion r.total_colonne_9 = 55 000 000 €
+  assertion r.total_des_dépenses_de_l_exercice = 55 000 000 €
+  assertion r.total_des_dépenses_de_l_exercice_précédent = 20 000 000 €
+  assertion r.relevé_requis
+
+#[test]
+déclaration champ d'application TestAvantArticle:
+  résultat r contenu RelevéDeFraisGénéraux
+
+champ d'application TestAvantArticle:
+  # Clôture avant la première version de l'article 4 J tenue (2016-06-13) :
+  # pas de chiffre écrit ici, le relevé n'est pas dit requis ; les colonnes
+  # se remplissent quand même.
+  définition r égal à résultat de RelevéDeFraisGénéraux avec {
+    -- date_clôture: |2015-12-31|
+    -- entreprise_concernée: vrai
+    -- effectif: 3
+    -- personnes: [
+      Personne { -- ordre: 1 -- rémunérations: 400 000 € -- indemnités: 0 €
+        -- avantages_en_nature: 0 € -- remboursements: 0 € -- frais_de_voyage: 0 €
+        -- véhicules: 0 € -- immeubles: 0 € }
+    ]
+    -- cadeaux: 0 €
+    -- frais_de_réception: 0 €
+    -- résultat_fiscal: 0 €
+    -- plus_values_de_cession: 0 €
+    -- moins_values_de_cession: 0 €
+    -- déficits_antérieurs_imputés: 0 €
+    -- dépenses_exercice_précédent: 0 €
+    -- bénéfice_exercice_précédent: 0 €
+    -- durée_exercice: 12
+    -- durée_exercice_précédent: 12
+  }
+  assertion r.total_colonne_5 = 400 000 €
+  assertion non r.relevé_requis
+```

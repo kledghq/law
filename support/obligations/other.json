@@ -753,12 +753,15 @@
       "frequency": "each return",
       "penalty": "0,2 % of the duties declared by another means, at least 60 €; without duties 15 € per document (60 € to 150 €); 15 € per beneficiary for a third-party return such as the DAS2 (CGI art. 1738)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/liasse/tables.ts",
-          "lib/deadlines/rules.ts"
+          "lib/declarations/electronic-means.ts",
+          "lib/declarations/mark-declaration.service.ts",
+          "components/features/deadlines/mark-declaration-dialog.tsx",
+          "components/features/deadlines/deadlines-view.tsx",
+          "lib/liasse/tables.ts"
         ],
-        "note": "Kledg prepares the liasse, VAT, 2777, IFU and DAS2 for the user to type into the espace professionnel (lib/liasse/tables.ts says so), and the DAS2 fine of CGI 1738, 2 is in lib/deadlines/rules.ts. Missing: one place that says every return must be filed online and the 1738 surcharge for the others; no EDI transmission. It goes through the company's espace professionnel on impots.gouv.fr (created once, services adhered to, bank accounts and users kept up to date), which Kledg names for filing but does not check: an onboarding checklist (espace created, services adhered to, B2B mandate of OTH-E-PAYMENT) would cover it."
+        "note": "Kledg prepares the returns for the espace professionnel. Each deadline that must be filed online says so in the record dialog; the tracker records how a return was filed (filingMethod online / edi / other), and a return filed otherwise shows the surcharge of CGI 1738 (0,2 % of the duties, 60 € at least) from electronicFilingSurcharge of @kledg/law. Also via mark_declaration and list_declarations_status (MCP). Tests: lib/declarations/__tests__/electronic-means.test.ts, declarations.db.test.ts 'records how a return was filed and a tax paid...', deadlines-view.test.tsx, local-tax-tools.test.ts. The list of deadlines filed online is LAW-MISSING (ELECTRONIC_FILING_RULES, lib/declarations/law-missing.ts). No EDI transmission; the espace professionnel onboarding checklist is not built."
       },
       "law": []
     },
@@ -778,9 +781,14 @@
       "frequency": "each payment",
       "penalty": "0,2 % of the sums paid by another means, at least 60 € (CGI art. 1738); a late payment adds interest of 0,20 % a month (CGI art. 1727) and 5 % (CGI art. 1731)",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg computes the amounts and due dates (2571, 2572, CA3, 2777, CFE) but says nothing of how they must be paid: télérèglement from the espace professionnel, a SEPA B2B mandate registered with the bank, the CFE by direct debit. Would need: the payment mode on each deadline and a checklist item for the mandate."
+        "status": "supported",
+        "where": [
+          "lib/declarations/electronic-means.ts",
+          "lib/declarations/mark-declaration.service.ts",
+          "components/features/deadlines/mark-declaration-dialog.tsx",
+          "components/features/deadlines/deadlines-view.tsx"
+        ],
+        "note": "Each payment deadline (IS, CA3, CFE, CVAE...) says it is paid by télérèglement or direct debit; the tracker records how it was paid (paymentMethod online / debit / other) and a payment made otherwise shows the CGI 1738 surcharge (electronicFilingSurcharge of @kledg/law). Tests: electronic-means.test.ts 'applies the surcharge of CGI 1738 to a tax paid otherwise', declarations.db.test.ts, deadlines-view.test.tsx 'records how a tax was paid...', local-tax-tools.test.ts. The list of deadlines paid online is LAW-MISSING (ELECTRONIC_PAYMENT_RULES). The SEPA B2B mandate checklist item is not built."
       },
       "law": []
     },
@@ -798,9 +806,13 @@
       "frequency": "on request",
       "penalty": "10 000 € per request not or partly answered, and the same fine when the documents were not kept or destroyed before the end of the retention period (CGI art. 1734)",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg keeps the books, receipts and registers and exports the FEC, ledgers and reports, which is the material of an answer. Missing: a way to answer a request (export of the documents of a period for a requested list) and the warning that refusal costs 10 000 €."
+        "status": "supported",
+        "where": [
+          "lib/tax-audit/export-audit-pack.service.ts",
+          "app/api/tax-audit/pack/route.ts",
+          "components/features/tax-audit/tax-audit-page.tsx"
+        ],
+        "note": "États, Contrôle fiscal: one download per exercice of a ZIP with the FEC, balance, grand-livre, invoice list with seals, Factur-X of sales, received invoice files, procedures PDF and a LISEZMOI with SHA-256 of each file and the 10 000 € fine of CGI 1734 for a refusal (GET /api/tax-audit/pack, reports:export, export rate limit). Tests: tax-audit.db.test.ts 'packs the documents of a fiscal year with the SHA-256 of every file' (unzipped, CRC and hashes checked) and 'serves the page, the pack, the sealing and the checks through their routes, by role'; zip.test.ts. Kledg sends nothing to the administration. Rule LAW-MISSING: communicationRefusalFine in lib/tax-audit/law-missing.ts."
       },
       "law": []
     },
@@ -888,9 +900,9 @@
       "frequency": "each registration",
       "penalty": "registration refused until paid",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Kledg books the vehicle as a fixed asset; the malus is typed into its cost. Missing: the amount computed from CO2 and weight to check the registration certificate."
+        "note": "Kledg books the vehicle as a fixed asset; the malus is typed into its cost. Missing: the amount computed from CO2 and weight to check the registration certificate. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": []
     },
@@ -1037,9 +1049,9 @@
       "frequency": "each payment",
       "penalty": "administrative fine up to 5 % of the sums paid in violation, debtor and creditor jointly liable (CMF L112-7)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Flag in the cash journal (53) and in payments outside the bank any payment or receipt above 1 000 € in cash, the président's pay included; rule cashPaymentLimit in @kledg/law."
+        "note": "Flag in the cash journal (53) and in payments outside the bank any payment or receipt above 1 000 € in cash, the président's pay included; rule cashPaymentLimit in @kledg/law. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": []
     },
@@ -1056,9 +1068,9 @@
       "frequency": "each request",
       "penalty": "administrative fine up to 75 000 € for a legal person (L441-1, IV)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Kledg prints payment terms and penalties on invoices (OTH-LATE-PENALTIES); a CGV template with the L441-1 and L441-10 mentions attached to quotes and invoices would cover it."
+        "note": "Kledg prints payment terms and penalties on invoices (OTH-LATE-PENALTIES); a CGV template with the L441-1 and L441-10 mentions attached to quotes and invoices would cover it. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": []
     },
@@ -1115,9 +1127,9 @@
       "frequency": "permanent, yearly renewal",
       "penalty": "3 750 € fine for driving or keeping on the road an uninsured vehicle, with additional penalties (C. route L324-2)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "The vehicles register (OTH-VEHICLE-TAXES) could hold the insurer and renewal date, and check that an insurance expense (616) exists for each vehicle."
+        "note": "The vehicles register (OTH-VEHICLE-TAXES) could hold the insurer and renewal date, and check that an insurance expense (616) exists for each vehicle. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": []
     },
@@ -1134,9 +1146,9 @@
       "frequency": "event-driven",
       "penalty": "liability for the damage caused; civil fine up to 5 M€ (L442-4) on the request of the minister or the public prosecutor",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Contract management, outside the books; Kledg could show the length of the relationship per third party from the invoices."
+        "note": "Contract management, outside the books; Kledg could show the length of the relationship per third party from the invoices. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": []
     },
@@ -1153,9 +1165,9 @@
       "frequency": "on selection, by the date in the survey notice",
       "penalty": "administrative fine after formal notice, higher on repeat (loi 51-711 art. 7)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Could hold the survey deadlines in the calendar; several surveys reuse accounting data Kledg has. OTH-EMEBI is one such survey."
+        "note": "Could hold the survey deadlines in the calendar; several surveys reuse accounting data Kledg has. OTH-EMEBI is one such survey. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": []
     },
@@ -1245,9 +1257,9 @@
       "frequency": "each sale",
       "penalty": "administrative fine up to 75 000 € for a legal person (L242-10, L242-13); without the withdrawal information the period runs for 12 more months",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Commercial compliance; Kledg could account for refunds after withdrawal (credit notes), already possible."
+        "note": "Commercial compliance; Kledg could account for refunds after withdrawal (credit notes), already possible. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/256"
@@ -1269,9 +1281,9 @@
       "frequency": "each renewal",
       "penalty": "the consumer may terminate at any time and be refunded; administrative fine up to 75 000 € for the termination function (L241-3-1)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Commercial compliance, outside the books."
+        "note": "Commercial compliance, outside the books. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/256"
@@ -1292,9 +1304,9 @@
       "frequency": "each sale",
       "penalty": "administrative fine up to 15 000 € for a legal person (L131-1)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Commercial compliance; out of the books like OTH-CONSUMER-MEDIATOR."
+        "note": "Commercial compliance; out of the books like OTH-CONSUMER-MEDIATOR. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/256"
@@ -1316,9 +1328,9 @@
       "frequency": "permanent",
       "penalty": "administrative fine up to 15 000 € for a legal person (L131-5); misleading reductions are deceptive practices",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Commercial compliance, outside the books."
+        "note": "Commercial compliance, outside the books. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/256"
@@ -1341,9 +1353,9 @@
       "frequency": "each sale, two years",
       "penalty": "repair, replacement, price reduction or rescission; information failure fined under L131-1",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Commercial compliance; Kledg could suggest a provision for warranty returns (PCG 1511)."
+        "note": "Commercial compliance; Kledg could suggest a provision for warranty returns (PCG 1511). Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/256"
@@ -1365,9 +1377,9 @@
       "frequency": "each contract, ten years",
       "penalty": "none specific",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Kledg keeps invoices 10 years (ACC-RETENTION); contracts themselves are outside Kledg."
+        "note": "Kledg keeps invoices 10 years (ACC-RETENTION); contracts themselves are outside Kledg. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/256"
@@ -1387,9 +1399,9 @@
       "frequency": "each sale",
       "penalty": "fine of the 2nd class (150 €)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Shop practice, outside the books."
+        "note": "Shop practice, outside the books. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/256"
@@ -1410,9 +1422,9 @@
       "frequency": "permanent",
       "penalty": "none specific for the register",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Premises compliance, outside the books."
+        "note": "Premises compliance, outside the books. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/256"
@@ -1434,9 +1446,9 @@
       "frequency": "permanent; each building project",
       "penalty": "six months and 75 000 € (L243-3)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Regulated activity; outside the books."
+        "note": "Regulated activity; outside the books. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/264"
@@ -1457,9 +1469,9 @@
       "frequency": "each year (consumption of year N declared by 30 September N+1)",
       "penalty": "formal notice, publication of failures (name and shame) and administrative fine (L174-1)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Large premises only; the premises module could hold the surface and trigger a reminder."
+        "note": "Large premises only; the premises module could hold the surface and trigger a reminder. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/262"
@@ -1479,9 +1491,9 @@
       "frequency": "permanent",
       "penalty": "AFA sanctions commission: up to 200 000 € for the dirigeants and 1 M€ for the company (art. 17, V)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Large companies only, outside Kledg's target."
+        "note": "Large companies only, outside Kledg's target. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/260"
@@ -1502,9 +1514,9 @@
       "frequency": "each exercice",
       "penalty": "court injunction under penalty payment and civil liability for the damage the plan would have prevented",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Very large groups only, outside Kledg's target. Note: since 1 January 2025 the duty is in L225-102-1 (formerly L225-102-4)."
+        "note": "Very large groups only, outside Kledg's target. Note: since 1 January 2025 the duty is in L225-102-1 (formerly L225-102-4). Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": []
     },
@@ -1523,9 +1535,9 @@
       "frequency": "every four years",
       "penalty": "administrative fine up to 50 000 €, 100 000 € on repeat (L229-25, III)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Large companies only."
+        "note": "Large companies only. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/260"
@@ -1546,9 +1558,9 @@
       "frequency": "every four years",
       "penalty": "after formal notice, fine up to 2 % of turnover, 4 % on repeat (L233-4)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Large energy consumers only."
+        "note": "Large energy consumers only. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/260"

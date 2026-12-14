@@ -49,6 +49,11 @@ déclaration champ d'application ContributionFormation:
   # Montant annuel du plafond de la sécurité sociale.
   entrée plafond contenu argent
   interne texte contenu Texte
+  # Taux des 1° et 2° (0,25 %, 0,34 % avec un conjoint collaborateur,
+  # 0,29 % pour l'artisanat), donnés en résultat pour que l'API les expose.
+  résultat taux_autres contenu décimal
+  résultat taux_conjoint_collaborateur contenu décimal
+  résultat taux_artisan contenu décimal
   résultat taux contenu décimal
   résultat contribution contenu argent
 ```
@@ -352,12 +357,18 @@ champ d'application ContributionFormation:
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
+  définition taux_autres égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 0,0025
+  définition taux_conjoint_collaborateur égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 0,0034
+  définition taux_artisan égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 0,0029
   définition taux égal à
-    si texte sous forme AucunTexte alors 0,0
-    sinon (selon catégorie sous forme
-           -- Artisan : 0,0029
-           -- AutreTravailleurIndépendant :
-             (si conjoint_collaborateur alors 0,0034 sinon 0,0025))
+    selon catégorie sous forme
+    -- Artisan : taux_artisan
+    -- AutreTravailleurIndépendant :
+      (si conjoint_collaborateur alors taux_conjoint_collaborateur
+       sinon taux_autres)
   définition contribution égal à plafond * taux
 ```
 
@@ -427,4 +438,26 @@ champ d'application TestAuDelàDe2Puissance31:
     -- plafond: 30 000 000 €
   }
   assertion r.contribution = 87 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaux:
+  résultat r contenu ContributionFormation
+  résultat avant contenu ContributionFormation
+
+champ d'application TestTaux:
+  définition r égal à résultat de ContributionFormation avec {
+    -- date_appréciation: |2018-06-14|
+    -- catégorie: Artisan
+    -- conjoint_collaborateur: faux
+    -- plafond: 0 € }
+  définition avant égal à résultat de ContributionFormation avec {
+    -- date_appréciation: |2018-06-13|
+    -- catégorie: Artisan
+    -- conjoint_collaborateur: faux
+    -- plafond: 0 € }
+  assertion r.taux_autres = 0,25 % et r.taux_conjoint_collaborateur = 0,34 %
+  assertion r.taux_artisan = 0,29 %
+  assertion avant.taux_artisan = 0,0 et avant.taux_autres = 0,0
 ```

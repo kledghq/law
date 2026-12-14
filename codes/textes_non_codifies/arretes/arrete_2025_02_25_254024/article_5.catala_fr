@@ -1,0 +1,135 @@
+> Module Arrete_2025_02_25_254024_5
+> Usage de Arrete_2025_02_25_254024_8
+
+## Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5
+
+__
+
+**Avantage outils numériques.** AvantageOutilsNtic donne l'évaluation
+annuelle de l'usage privé d'outils issus des nouvelles technologies de
+l'information et de la communication mis à la disposition permanente du
+salarié : au choix de l'employeur, les dépenses réellement engagées ou un
+forfait de 10 % du coût d'achat ou, le cas échéant, de l'abonnement, toutes
+taxes comprises, arrondi à la dizaine de centimes (article 8, module
+Arrete_2025_02_25_254024_8). Avant le 1er février 2025 (article 10), pas de
+règle ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Arrete202502252540245_2025_02_28
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application AvantageOutilsNtic:
+  entrée date_appréciation contenu date
+  # Évaluation au forfait ; faux : dépenses réelles.
+  entrée forfait contenu booléen
+  # Coût d'achat ou, le cas échéant, abonnement annuel, toutes taxes
+  # comprises.
+  entrée coût contenu argent
+  # Dépenses réellement engagées pour l'usage privé, sur l'année.
+  entrée dépenses_réelles contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat annuel contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  # Article 10 : « applicable aux cotisations et contributions dues au titre
+  # des périodes d'activité courant à compter du 1er février 2025 ».
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-02-01|
+  conséquence égal à Arrete202502252540245_2025_02_28
+```
+
+### Version à compter du 2025-02-28 | LEGIARTI000051257109
+
+Lorsque dans le cadre de l'activité professionnelle du travailleur salarié ou
+assimilé, l'employeur met à la disposition permanente de ce dernier des outils
+issus des nouvelles technologies de l'information et de la communication, dont
+l'usage est en partie privé, l'avantage en nature constitué par son
+utilisation privée est évalué, sur option de l'employeur, sur la base des
+dépenses réellement engagées ou sur la base d'un forfait annuel estimé à 10 %
+de son coût d'achat ou, le cas échéant, de l'abonnement, toutes taxes
+comprises.
+
+### Règles
+
+```catala
+champ d'application AvantageOutilsNtic:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  étiquette sans_texte
+  définition annuel égal à 0€
+  # « sur la base des dépenses réellement engagées ou sur la base d'un
+  # forfait annuel estimé à 10 % de son coût d'achat ou, le cas échéant, de
+  # l'abonnement ».
+  exception sans_texte
+  définition annuel sous condition applicable conséquence égal à
+    si forfait alors
+      (résultat de Arrete_2025_02_25_254024_8.ArrondiForfait avec {
+        -- date_appréciation: date_appréciation
+        -- forfait: coût * 10%
+      }).forfait_arrondi
+    sinon dépenses_réelles
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2025-01-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestOutils:
+  résultat avant contenu AvantageOutilsNtic
+  résultat téléphone contenu AvantageOutilsNtic
+  résultat réel contenu AvantageOutilsNtic
+
+champ d'application TestOutils:
+  définition avant égal à résultat de AvantageOutilsNtic avec {
+    -- date_appréciation: |2025-01-31|
+    -- forfait: vrai
+    -- coût: 899€
+    -- dépenses_réelles: 0€
+  }
+  # Téléphone acheté 899 € : 89,90 € par an.
+  définition téléphone égal à résultat de AvantageOutilsNtic avec {
+    -- date_appréciation: |2025-06-30|
+    -- forfait: vrai
+    -- coût: 899€
+    -- dépenses_réelles: 0€
+  }
+  définition réel égal à résultat de AvantageOutilsNtic avec {
+    -- date_appréciation: |2025-06-30|
+    -- forfait: faux
+    -- coût: 899€
+    -- dépenses_réelles: 42,37€
+  }
+  assertion non avant.applicable
+  assertion avant.annuel = 0€
+  assertion téléphone.annuel = 89,90€
+  assertion réel.annuel = 42,37€
+```

@@ -30,7 +30,7 @@ Articles in force on 2026-12-14 or later. Written by `python3 -I scripts/law.py 
 - [Arrêté du 24 juin 2015 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2015_06_24_785042/README.md): 3 articles, 1 in Catala
 - [Arrêté du 24 juin 2016 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2016_06_24_770232/README.md): 3 articles, 1 in Catala
 - [Arrêté du 25 février 2016 fixant les libellés, l'ordre et le regroupement des informations figurant sur le bulletin de paie mentionnées à l'article R. 3243-2 du code du travail](textes_non_codifies/arretes/arrete_2016_02_25_106923/README.md): 5 articles, 1 in Catala
-- [Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole](textes_non_codifies/arretes/arrete_2025_02_25_254024/README.md): 11 articles
+- [Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole](textes_non_codifies/arretes/arrete_2025_02_25_254024/README.md): 11 articles, 5 in Catala
 - [Arrêté du 26 avril 2023 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2023_04_26_495817/README.md): 4 articles, 1 in Catala
 - [Arrêté du 26 décembre 2021 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2021_12_26_571483/README.md): 3 articles, 1 in Catala
 - [Arrêté du 26 décembre 2022 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2022_12_26_829005/README.md): 3 articles, 1 in Catala
@@ -157,7 +157,7 @@ Articles in force on 2026-12-14 or later. Written by `python3 -I scripts/law.py 
 - [Code général des impôts, annexe I](code_general_des_impots_annexe_1/README.md): 71 articles
 - [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles, 15 in Catala
 - [Code général des impôts, annexe III](code_general_des_impots_annexe_3/README.md): 1108 articles, 9 in Catala
-- [Code général des impôts, annexe IV](code_general_des_impots_annexe_4/README.md): 479 articles, 10 in Catala
+- [Code général des impôts, annexe IV](code_general_des_impots_annexe_4/README.md): 479 articles, 11 in Catala
 - [Code minier](code_minier/README.md): 167 articles
 - [Code minier (nouveau)](code_minier_nouveau/README.md): 572 articles
 - [Code monétaire et financier](code_monetaire_et_financier/README.md): 5333 articles, 4 in Catala

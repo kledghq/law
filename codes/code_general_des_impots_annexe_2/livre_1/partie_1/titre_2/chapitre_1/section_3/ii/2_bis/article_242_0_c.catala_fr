@@ -19,14 +19,26 @@ mensuelle ou trimestrielle du régime normal, celle du II, sauf celle dont la
 période finit en décembre, qui porte sur le crédit constaté au terme de
 l'année civile (article 242-0 A) et se dépose en janvier : la demande
 annuelle du I, 1.
+Le champ DépôtDeLaDemande dit quand chaque demande se dépose : la demande
+annuelle « au cours du mois de janvier » (I, 1), le mois de janvier qui suit
+l'année civile au terme de laquelle le crédit est constaté (article 242-0 A),
+dont il donne le premier et le dernier jour ; celle du régime simplifié avec
+la déclaration annuelle (I, 2) ; celle du régime normal avec la déclaration
+mensuelle ou trimestrielle qui fait apparaître le crédit (II) ; celle du
+régime d'acomptes chaque trimestre dans la rédaction de 2013 (III : « un
+remboursement trimestriel »), lors du dépôt du relevé de l'acompte de
+juillet ou d'un relevé de l'article 242 septies A, 3 dans celle de 2015.
+Les dates limites de dépôt des déclarations et des relevés ne sont pas
+écrites ici.
 Les montants sont les mêmes dans les deux rédactions tenues (7 juin 2013 et
 1er janvier 2015).
 
 Lectures retenues. Le I, 2 ne répète pas de montant : la demande du régime
 simplifié suit le plancher de 150 € du I, 1, dont elle n'aménage que le dépôt.
 Le II bis ne vise que les planchers du 1 du I et du II : celui du III reste
-dû. Un crédit nul ou négatif n'est jamais recevable. Les délais de dépôt
-(janvier, avec la déclaration) ne sont pas écrits ici. Une déclaration du
+dû. Un crédit nul ou négatif n'est jamais recevable. Le mois de janvier
+du I, 1 est celui qui suit le 31 décembre où le crédit est constaté
+(article 242-0 A : « au terme de chaque année civile »). Une déclaration du
 régime normal dont la période finit en décembre (mois de décembre, quatrième
 trimestre) est lue comme la demande annuelle du I, 1 : elle porte sur le
 crédit au 31 décembre et se dépose en janvier ; la notice de la déclaration
@@ -65,6 +77,33 @@ déclaration champ d'application MontantMinimal:
   interne texte contenu Texte
   résultat montant_minimal contenu argent
   résultat recevable contenu booléen
+
+déclaration énumération MomentDuDépôt:
+  # I, 1 : « au cours du mois de janvier ».
+  -- AuCoursDuMoisDeJanvier
+  # I, 2 : « avec cette déclaration », la déclaration annuelle.
+  -- AvecLaDéclarationAnnuelle
+  # II : avec la déclaration mensuelle ou trimestrielle (article 287, 2 du
+  # CGI) qui fait apparaître le crédit.
+  -- AvecLaDéclarationFaisantApparaîtreLeCrédit
+  # III, rédaction de 2013 : « un remboursement trimestriel ».
+  -- ChaqueTrimestre
+  # III, rédaction de 2015 : lors du dépôt du relevé de l'acompte de juillet
+  # (article 242 sexies) ou d'un relevé de l'article 242 septies A, 3.
+  -- AvecLeRelevéDAcompte
+
+déclaration champ d'application DépôtDeLaDemande:
+  entrée date_appréciation contenu date
+  entrée demande contenu Demande
+  # Demande annuelle (I, 1) : un jour de l'année civile au terme de laquelle
+  # le crédit est constaté (le 31 décembre) ; lue pour elle seule.
+  entrée fin_de_période contenu date
+  interne texte contenu Texte
+  résultat moment contenu MomentDuDépôt
+  # Premier et dernier jour du mois de janvier du dépôt : demande annuelle
+  # seulement ; les autres suivent la déclaration ou le relevé.
+  résultat premier_jour contenu optionnel de date
+  résultat dernier_jour contenu optionnel de date
 
 déclaration énumération Déclaration:
   # Déclaration mensuelle ou trimestrielle du régime normal (article 287, 2
@@ -138,6 +177,17 @@ lorsque son montant est au moins égal à 760 €.
 Les remboursements s'effectuent dans les conditions prévues à l'article 242
 septies J.
 
+```catala
+champ d'application DépôtDeLaDemande:
+  # III : « peuvent demander un remboursement trimestriel ».
+  exception moment_du_dépôt
+  définition moment
+  sous condition
+    texte sous forme Cgian22420c_2013_06_07
+    et demande sous forme AcomptesImmobilisations
+  conséquence égal à ChaqueTrimestre
+```
+
 ### Version à compter du 2015-01-01 | LEGIARTI000030066036
 
 I. – 1. Les demandes de remboursement doivent être déposées au cours du mois
@@ -208,6 +258,47 @@ champ d'application MontantMinimal:
   définition recevable
   sous condition non (texte sous forme AucunTexte)
   conséquence égal à crédit > 0 € et crédit >= montant_minimal
+
+champ d'application DépôtDeLaDemande:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I, 1 : « Les demandes de remboursement doivent être déposées au cours du
+  # mois de janvier » ; I, 2 : « La demande de remboursement est déposée
+  # avec cette déclaration » ; II : « lorsque la déclaration mentionnée au 2
+  # de l'article 287 du code général des impôts fait apparaître un crédit » ;
+  # les mêmes dans les deux rédactions. III, rédaction de 2015 : « lors du
+  # dépôt du relevé mentionné au dernier alinéa de l'article 242 sexies
+  # relatif à l'acompte de juillet ou d'un relevé mentionné au 3 de
+  # l'article 242 septies A » (pour 2013, l'exception de sa section).
+  étiquette moment_du_dépôt
+  définition moment
+  sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    selon demande sous forme
+    -- Annuelle: AuCoursDuMoisDeJanvier
+    -- RégimeSimplifié: AvecLaDéclarationAnnuelle
+    -- RégimeNormal: AvecLaDéclarationFaisantApparaîtreLeCrédit
+    -- AcomptesImmobilisations: AvecLeRelevéDAcompte
+
+  # Le crédit est « constaté au terme de chaque année civile » (article
+  # 242-0 A) : le mois de janvier qui suit.
+  définition premier_jour
+  sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    selon demande sous forme
+    -- Annuelle: Présent contenu ((Date.premier_jour_de_l_année de fin_de_période) + 1 an)
+    -- n'importe quel: Absent
+  définition dernier_jour
+  sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    selon demande sous forme
+    -- Annuelle:
+      Présent contenu
+        (Date.dernier_jour_du_mois de
+          ((Date.premier_jour_de_l_année de fin_de_période) + 1 an))
+    -- n'importe quel: Absent
 
 champ d'application DemandeDeLaDéclaration:
   définition texte égal à
@@ -365,4 +456,54 @@ champ d'application TestDemandeDeLaDéclaration:
   assertion novembre.demande sous forme RégimeNormal
   assertion simplifié.demande sous forme RégimeSimplifié
   assertion première_version.demande sous forme RégimeNormal
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDépôtDeLaDemande:
+  résultat annuelle contenu DépôtDeLaDemande
+  résultat simplifié contenu DépôtDeLaDemande
+  résultat normal contenu DépôtDeLaDemande
+  résultat acomptes_2014 contenu DépôtDeLaDemande
+  résultat acomptes_2015 contenu DépôtDeLaDemande
+  résultat annuelle_2013 contenu DépôtDeLaDemande
+
+champ d'application TestDépôtDeLaDemande:
+  # Crédit au 31 décembre 2026 : demande en janvier 2027.
+  définition annuelle égal à résultat de DépôtDeLaDemande avec {
+    -- date_appréciation: |2026-12-31|
+    -- demande: Annuelle
+    -- fin_de_période: |2026-12-31| }
+  définition simplifié égal à résultat de DépôtDeLaDemande avec {
+    -- date_appréciation: |2026-12-31|
+    -- demande: RégimeSimplifié
+    -- fin_de_période: |2026-12-31| }
+  définition normal égal à résultat de DépôtDeLaDemande avec {
+    -- date_appréciation: |2026-06-30|
+    -- demande: RégimeNormal
+    -- fin_de_période: |2026-06-30| }
+  # Dernier jour de la rédaction de 2013, puis premier jour de celle de 2015.
+  définition acomptes_2014 égal à résultat de DépôtDeLaDemande avec {
+    -- date_appréciation: |2014-12-31|
+    -- demande: AcomptesImmobilisations
+    -- fin_de_période: |2014-12-31| }
+  définition acomptes_2015 égal à résultat de DépôtDeLaDemande avec {
+    -- date_appréciation: |2015-01-01|
+    -- demande: AcomptesImmobilisations
+    -- fin_de_période: |2015-01-01| }
+  # Premier jour de la rédaction de 2013.
+  définition annuelle_2013 égal à résultat de DépôtDeLaDemande avec {
+    -- date_appréciation: |2013-06-07|
+    -- demande: Annuelle
+    -- fin_de_période: |2012-12-31| }
+  assertion annuelle.moment = AuCoursDuMoisDeJanvier
+  assertion annuelle.premier_jour = Présent contenu |2027-01-01|
+  assertion annuelle.dernier_jour = Présent contenu |2027-01-31|
+  assertion simplifié.moment = AvecLaDéclarationAnnuelle
+  assertion simplifié.premier_jour = Absent
+  assertion normal.moment = AvecLaDéclarationFaisantApparaîtreLeCrédit
+  assertion normal.dernier_jour = Absent
+  assertion acomptes_2014.moment = ChaqueTrimestre
+  assertion acomptes_2015.moment = AvecLeRelevéDAcompte
+  assertion annuelle_2013.premier_jour = Présent contenu |2013-01-01|
 ```

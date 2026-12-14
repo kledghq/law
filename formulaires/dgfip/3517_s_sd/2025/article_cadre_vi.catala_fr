@@ -39,7 +39,8 @@ excédentaire de la ligne 49 (report de la ligne 35) ; le crédit à reporter
 l'euro (arrondis fiscaux de la notice) ; les totaux de l'accise sur les énergies
 (X4, reporté ligne X5 ; Y4, ligne Y5 ; Z4, ligne Z5) ; les taxes
 assimilées (55, total des lignes 36 à 94) ; la base des acomptes de
-l'exercice suivant (57).
+l'exercice suivant (57) ; les lignes du paiement : le solde dû (33, cadre
+III), la TVA nette due (54), le total à payer (56).
 
 CodeDeCase donne le code de chaque ligne du cadre (50 : 8002, 51 : 8003,
 54 : 8901, 56 : 9992...).
@@ -99,11 +100,14 @@ déclaration champ d'application CodeDeCase:
 déclaration énumération Ligne:
   # La ligne, son numéro précédé de L (L50 : ligne 50).
   -- L24
+  -- L33
   -- L35
   -- L49
   -- L50
   -- L51
+  -- L54
   -- L55
+  -- L56
   -- L57
   -- LX4
   -- LX5
@@ -135,6 +139,10 @@ déclaration champ d'application OùSeDéclarent:
   résultat ligne_de_l_accise_due contenu Ligne
   résultat ligne_des_taxes_assimilées contenu Ligne
   résultat ligne_de_la_base_des_acomptes contenu Ligne
+  # Ligne 33 (solde dû, cadre III), 54 (TVA nette due), 56 (total à payer).
+  résultat ligne_de_la_tva_due contenu Ligne
+  résultat ligne_de_la_tva_nette_due contenu Ligne
+  résultat ligne_du_total_à_payer contenu Ligne
 ```
 
 ### Formulaire
@@ -277,6 +285,12 @@ champ d'application OùSeDéclarent:
   définition ligne_des_taxes_assimilées égal à L55
   # « BASE DE CALCUL DES ACOMPTES DUS AU TITRE DE L'EXERCICE SUIVANT 57 ».
   définition ligne_de_la_base_des_acomptes égal à L57
+  # « 54 TVA nette due (ligne 33 – ligne X5) » ; « 33 SOLDE DÛ si ligne 28 –
+  # (lignes 29 + 30) ≥ 0 » (cadre III) ; « 56 TOTAL À PAYER (lignes 54 + 55
+  # + Z5) ».
+  définition ligne_de_la_tva_due égal à L33
+  définition ligne_de_la_tva_nette_due égal à L54
+  définition ligne_du_total_à_payer égal à L56
 ```
 
 ```catala
@@ -292,6 +306,42 @@ champ d'application CodeDeCase:
     -- LigneZ5: 8123
     -- LigneY5: 8113
     -- Ligne56: 9992
+```
+
+### Acomptes déduits
+
+Le champ d'application AcomptesDéduits suit la ligne 58 : « Acomptes
+(cochez les cases correspondant aux acomptes déduits l. 30). Précisez
+l'année. » Les cases de juillet et de décembre disent quels acomptes la
+ligne 30 déduit ; la ligne 30 porte un montant quand une case au moins est
+cochée.
+
+```catala-metadata
+déclaration champ d'application AcomptesDéduits:
+  # Ligne 58 : l'année précisée pour l'acompte de juillet et pour celui de
+  # décembre, quand sa case est cochée.
+  entrée année_de_juillet contenu optionnel de entier
+  entrée année_de_décembre contenu optionnel de entier
+  # Ligne 30 du cadre III : acomptes payés (Tot. 1 + Tot. 2).
+  entrée ligne_30 contenu argent
+  résultat ligne_58_juillet contenu booléen
+  résultat ligne_58_décembre contenu booléen
+  # Une case cochée au moins si et seulement si la ligne 30 porte un montant.
+  résultat ligne_58_cohérente contenu booléen
+```
+
+```catala
+champ d'application AcomptesDéduits:
+  définition ligne_58_juillet égal à
+    selon année_de_juillet sous forme
+    -- Présent contenu a: vrai
+    -- Absent: faux
+  définition ligne_58_décembre égal à
+    selon année_de_décembre sous forme
+    -- Présent contenu a: vrai
+    -- Absent: faux
+  définition ligne_58_cohérente égal à
+    (ligne_58_juillet ou ligne_58_décembre) = (arrondi de ligne_30 > 0 €)
 ```
 
 ### Tests
@@ -406,4 +456,27 @@ champ d'application TestOùSeDéclarent:
   assertion r.total_de_l_accise_due = LZ4
   assertion r.ligne_des_taxes_assimilées = L55
   assertion r.ligne_de_la_base_des_acomptes = L57
+  assertion r.ligne_de_la_tva_due = L33
+  assertion r.ligne_de_la_tva_nette_due = L54
+  assertion r.ligne_du_total_à_payer = L56
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAcomptesDéduits:
+  résultat r contenu AcomptesDéduits
+  résultat sans_case contenu AcomptesDéduits
+
+champ d'application TestAcomptesDéduits:
+  # Au-delà de 2^31 centimes.
+  définition r égal à résultat de AcomptesDéduits avec {
+    -- année_de_juillet: Présent contenu 2025
+    -- année_de_décembre: Présent contenu 2025
+    -- ligne_30: 30 000 000,50 € }
+  assertion r.ligne_58_juillet
+  assertion r.ligne_58_décembre
+  assertion r.ligne_58_cohérente
+  définition sans_case égal à résultat de AcomptesDéduits avec {
+    -- année_de_juillet: Absent -- année_de_décembre: Absent -- ligne_30: 9 500 € }
+  assertion non sans_case.ligne_58_cohérente
 ```

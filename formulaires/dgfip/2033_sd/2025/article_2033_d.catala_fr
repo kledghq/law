@@ -759,6 +759,42 @@ champ d'application LignesDuCompte:
           -- SoldeCréditeur: non solde_débiteur)
 ```
 
+### Cotisations personnelles obligatoires
+
+Le champ d'application CotisationsObligatoires donne les cases de la ligne «
+Cotisations personnelles obligatoires de l'exploitant » du cadre III : les
+cotisations personnelles obligatoires de l'exploitant, de son conjoint
+collaborateur non rémunéré ou des associés (380, notice), et le montant
+déductible des cotisations sociales obligatoires hors CSG-CRDS (326), part
+de 380. Le déclarant donne les montants ; le champ les arrondit à l'euro et
+dit si 326 tient dans 380. Le numéro du centre de gestion agréé (388, six
+chiffres attribués lors de l'agrément) est un texte que le déclarant porte.
+
+```catala-metadata
+déclaration champ d'application CotisationsObligatoires:
+  # « Cotisations personnelles obligatoires de l'exploitant * | 380 »
+  entrée cotisations_obligatoires contenu argent
+  # « dont montant déductible des cotisations sociales obligatoires hors
+  # CSG-CRDS | 326 »
+  entrée dont_déductibles contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_380 contenu argent
+  résultat ligne_326 contenu argent
+  résultat dont_compris contenu booléen
+  # « N° du centre de gestion agréé | 388 » : un texte de six chiffres, que
+  # le déclarant porte.
+```
+
+```catala
+champ d'application CotisationsObligatoires:
+  définition arrondi_de de montant égal à
+    (résultat de F2033_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  définition ligne_380 égal à arrondi_de de cotisations_obligatoires
+  définition ligne_326 égal à arrondi_de de dont_déductibles
+  définition dont_compris égal à ligne_326 <= ligne_380
+```
+
 ### Tests
 
 ```catala
@@ -897,4 +933,25 @@ champ d'application TestCadreIB:
   assertion nombre de c.lignes = 9
   assertion nombre de (liste de l parmi c.lignes tel que l.sous_condition) = 8
   assertion existe l parmi c.lignes tel que l.ligne = FondsCommercial et l.cases = [Case681; Case683]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCotisationsObligatoires:
+  résultat r contenu CotisationsObligatoires
+  résultat dépassement contenu CotisationsObligatoires
+
+champ d'application TestCotisationsObligatoires:
+  définition r égal à résultat de CotisationsObligatoires avec {
+    -- cotisations_obligatoires: 30 000 000,50 €
+    -- dont_déductibles: 30 000 000,50 €
+  }
+  assertion r.ligne_380 = 30 000 001 €
+  assertion r.ligne_326 = 30 000 001 €
+  assertion r.dont_compris
+  définition dépassement égal à résultat de CotisationsObligatoires avec {
+    -- cotisations_obligatoires: 1 000 €
+    -- dont_déductibles: 1 001 €
+  }
+  assertion non dépassement.dont_compris
 ```

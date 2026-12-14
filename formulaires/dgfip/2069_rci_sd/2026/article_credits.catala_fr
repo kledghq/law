@@ -1,0 +1,759 @@
+> Module Rci2069_2026_credits
+
+> Usage de Cgi_238_bis
+
+## Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt
+
+_Cerfa n° 15252*12, notice n° 2069-RCI-SD, page 3 du formulaire, impots.gouv.fr, retrieved 2026-12-14: 2069-rci-sd_5302.pdf, pages 1 à 2; 2069-rci-sd_5302.pdf, page 3._
+
+**Réductions et crédits d'impôt, formulaire n° 2069-RCI-SD (millésime
+2026), cadres I et II.** Une ligne par réduction ou crédit d'impôt, chacune
+classée comme le formulaire la range : cadre I (sans déclaration spéciale)
+ou II (avec déclaration spéciale distincte, renvoi 6), et créances non
+reportables et non restituables, reportables, reportables et non
+restituables, ou non reportables et restituables au titre de l'exercice ou
+de l'année.
+
+- Champ ClasseDeLaLigne : le cadre, la catégorie de la ligne, la
+  déclaration spéciale à déposer (cadre II), et si ses données sont
+  susceptibles d'être transmises à la Commission européenne au titre de la
+  transparence des aides d'État (page 3, « INFORMATIONS »).
+- Champ Récapitulatif : le montant de chaque ligne, arrondi à l'euro le
+  plus proche ; deux lignes calculées. La réduction d'impôt en faveur du
+  mécénat est celle de l'article 238 bis du code général des impôts
+  (module Cgi_238_bis, champ RéductionMécénat) à la date de clôture, et le
+  tableau III de l'annexe est requis quand les dons et versements ouvrant
+  droit à la réduction dépassent 10 000 € (renvoi 2). Le crédit d'impôt pour
+  la compétitivité et l'emploi est « (ligne 1 × 9 %) + (ligne 2 × 9 %) x
+  10/90 + ligne 3 » (le taux de 9 % du renvoi 3). Le récapitulatif donne
+  aussi le total de chaque catégorie, que le formulaire n'imprime pas.
+
+Lectures retenues. Les lignes « dont » (dons à des organismes de l'Union
+européenne ou de l'Espace économique européen, versements aux fédérations,
+montant préfinancé du crédit pour la compétitivité, part du crédit
+d'impôt recherche des exploitations des DOM) sont données et arrondies,
+sans entrer dans les totaux. Le crédit pour la compétitivité est calculé
+sur les montants non arrondis puis arrondi.
+
+Sont laissés au déclarant : le montant de chaque autre ligne (il vient de
+sa fiche d'aide au calcul ou de sa déclaration spéciale), l'éligibilité des
+dons et le choix des organismes, la qualité de PME au sens communautaire et
+le régime de l'intégration fiscale (cases à cocher).
+
+```catala-metadata
+déclaration énumération LigneDuFormulaire:
+  # I, créances non reportables et non restituables : « Réduction d'impôt
+  # pour mise à disposition d'une flotte de vélos (article 220 undecies A du
+  # CGI) ».
+  -- FlotteDeVélos
+  # I, créances reportables : « Réduction d'impôt en faveur du mécénat
+  # (article 238 bis du CGI) », calculée par le récapitulatif.
+  -- Mécénat
+  # « Crédit d'impôt pour la compétitivité et l'emploi » (article 244 quater
+  # C), calculé par le récapitulatif.
+  -- CompétitivitéEtEmploi
+  # « Réduction d'impôt au titre des investissements dans les collectivités
+  # d'outre-mer et en Nouvelle-Calédonie (article 244 quater Y du CGI) ».
+  -- OutreMerEtNouvelleCalédonie
+  # « Créance d'impôt sur les sociétés en faveur du logement locatif
+  # intermédiaire (article 220 Z septies du CGI) ».
+  -- LogementLocatifIntermédiaire
+  # I, créances non reportables et restituables au titre de l'exercice ou de
+  # l'année : « Crédit d'impôt pour le rachat du capital d'une société par
+  # ses salariés (article 220 nonies du CGI) ».
+  -- RachatDuCapital
+  # « Crédit d'impôt pour dépenses de production déléguée d'œuvres
+  # cinématographiques ou audiovisuelles (article 220 sexies du CGI) ».
+  -- ProductionDéléguée
+  # « Crédit d'impôt pour dépenses de production d'œuvres audiovisuelles
+  # (article 220 sexies du CGI) ».
+  -- ProductionAudiovisuelle
+  # « Crédit d'impôt pour dépenses de production exécutive d'œuvres
+  # cinématographiques ou audiovisuelles étrangers (article 220 quaterdecies
+  # du CGI) ».
+  -- ProductionExécutive
+  # « Crédit d'impôt pour dépenses de production de spectacles vivants
+  # (article 220 quindecies du CGI) ».
+  -- SpectaclesVivants
+  # « Crédit d'impôt en faveur des représentations théâtrales d'œuvres
+  # dramatiques ou de cirque (article 220 sexdecies du CGI) ».
+  -- ReprésentationsThéâtrales
+  # « Crédit d'impôt en faveur des PME pour rénovation énergétique des
+  # bâtiments à usage tertiaire » (dépenses engagées jusqu'au 31 décembre
+  # 2024, renvoi 5).
+  -- RénovationÉnergétique
+  # « Crédit d'impôt en faveur des entreprises agricoles disposant d'une
+  # certification d'exploitation à haute valeur environnementale « HVE » ».
+  -- HauteValeurEnvironnementale
+  # « Crédit d'impôt au titre des investissements dans l'industrie verte
+  # « C3IV » (article 244 quater I du CGI) ».
+  -- IndustrieVerte
+  # « Crédit d'impôt prêt avance mutation à taux zéro « PAM TZ » (article
+  # 244 quater T du CGI) » : le prêt avance mutation.
+  -- PrêtAvanceMutation
+  # « Crédit d'impôt au titre des dépenses d'achat de carburants d'aviation
+  # durables (article 220 decies du CGI) ».
+  -- CarburantsDAviationDurables
+  # II, créances non reportables et non restituables : « Crédits d'impôt
+  # afférents aux valeurs mobilières (article 136 du CGI) ».
+  -- ValeursMobilières
+  # II, créances reportables : « Crédit d'impôt pour investissement en
+  # Corse (article 244 quater E du CGI) » (n° 2069-D-SD).
+  -- InvestissementEnCorse
+  # « Crédit d'impôt recherche (pour dépenses de recherche, de collection
+  # et d'innovation) (article 244 quater B du CGI) » (n° 2069-A-SD).
+  -- Recherche
+  # « Crédit d'impôt en faveur de la recherche collaborative « CRC »
+  # (article 244 quater B bis du CGI) » (n° 2069-A-SD).
+  -- RechercheCollaborative
+  # II, créances reportables et non restituables : « Réduction d'impôt prêt
+  # à taux zéro mobilité » (n° 2078-G-SD).
+  -- PrêtÀTauxZéroMobilité
+  # II, créances non reportables et restituables : « Crédit d'impôt famille
+  # (article 244 quater F du CGI) » (n° 2069-FA-SD).
+  -- Famille
+  # « Crédit d'impôt en faveur de l'agriculture biologique (article 244
+  # quater L du CGI) » (n° 2079-BIO-SD).
+  -- AgricultureBiologique
+  # « Crédit d'impôt pour dépenses de production d'œuvres phonographiques
+  # (article 220 octies du CGI) » (n° 2079-DIS-SD).
+  -- ŒuvresPhonographiques
+  # « Crédit d'impôt en faveur des métiers d'art (article 244 quater O du
+  # CGI) » (n° 2079-ART-SD).
+  -- MétiersDArt
+  # « Crédit d'impôt en faveur des créateurs de jeux vidéo (article 220
+  # terdecies du CGI) » (n° 2079-VIDEO-SD).
+  -- JeuxVidéo
+  # « Crédit d'impôt pour dépenses d'édition d'œuvres musicales (article
+  # 220 septdecies du CGI) ».
+  -- ŒuvresMusicales
+  # « Crédit d'impôt au titre des avances remboursables pour travaux
+  # d'amélioration de la performance énergétique - « Éco-PTZ » (article 244
+  # quater U du CGI) » (n° 2078-B-SD).
+  -- ÉcoPtz
+  # « Crédit d'impôt prêt à taux zéro renforcé (article 244 quater V du
+  # CGI) » (n° 2078-F-SD).
+  -- PrêtÀTauxZéroRenforcé
+  # « Crédit d'impôt en faveur du remplacement temporaire de l'exploitant
+  # agricole (article 200 undecies du CGI) » (n° 2079-RTA-SD).
+  -- RemplacementAgricole
+  # « Crédit d'impôt pour investissements outre-mer dans le secteur
+  # productif (article 244 quater W du CGI) » (n° 2079-CIOP-SD).
+  -- OutreMerSecteurProductif
+  # « Crédit d'impôt pour investissements outre-mer dans le secteur du
+  # logement social (article 244 quater X du CGI) » (n° 2079-CIOL-SD).
+  -- OutreMerLogementSocial
+
+déclaration énumération Catégorie:
+  -- NonReportableNonRestituable
+  -- Reportable
+  -- ReportableNonRestituable
+  -- NonReportableRestituable
+
+déclaration champ d'application ClasseDeLaLigne:
+  entrée ligne contenu LigneDuFormulaire
+  # 1 (cadre I) ou 2 (cadre II).
+  résultat cadre contenu entier
+  résultat catégorie contenu Catégorie
+  résultat déclaration_spéciale contenu booléen
+  résultat transparence_des_aides contenu booléen
+
+déclaration structure Montant:
+  donnée ligne contenu LigneDuFormulaire
+  donnée montant contenu argent
+
+déclaration champ d'application Récapitulatif:
+  # Clôture de l'exercice (date d'appréciation de l'article 238 bis).
+  entrée date_clôture contenu date
+  # Les montants des lignes autres que le mécénat et le crédit pour la
+  # compétitivité (un montant donné pour ces deux lignes est ignoré).
+  entrée montants contenu liste de Montant
+  # Mécénat : dons et versements ouvrant droit à la réduction, versements
+  # aux organismes d'aide aux personnes en difficulté, chiffre d'affaires.
+  entrée dons_et_versements contenu argent
+  entrée versements_aide_aux_personnes contenu argent
+  entrée chiffre_d_affaires contenu argent
+  # « Dont montant des dons et versements consentis à des organismes dont
+  # le siège est situé au sein de l'Union européenne ou de l'Espace
+  # économique européen » ; « Dont montants versés aux fédérations ou unions
+  # d'organismes ayant pour objet exclusif de fédérer [...] les organismes
+  # agréés en vue du financement des PME ».
+  entrée dont_union_européenne contenu argent
+  entrée dont_fédérations contenu argent
+  # Crédit pour la compétitivité : ligne 1, « Montant total des
+  # rémunérations versées n'excédant pas 2,5 SMIC et ouvrant droit à crédit
+  # d'impôt versées à des salariés affectés à des exploitations situées à
+  # Mayotte » ; ligne 2, « Montant des rémunérations éligibles à la
+  # majoration » (professions à caisses de congés payés) ; ligne 3,
+  # « Quote-part de crédit d'impôt résultant de la participation de
+  # l'entreprise dans des sociétés de personnes ».
+  entrée cice_ligne_1 contenu argent
+  entrée cice_ligne_2 contenu argent
+  entrée cice_ligne_3 contenu argent
+  # « dont montant préfinancé » du crédit pour la compétitivité.
+  entrée dont_préfinancé contenu argent
+  # « dont montant du crédit d'impôt pour les dépenses exposées dans des
+  # exploitations situées dans les DOM » (crédit d'impôt recherche).
+  entrée dont_dom contenu argent
+  interne réduction_mécénat contenu Cgi_238_bis.RéductionMécénat
+  résultat mécénat contenu argent
+  résultat annexe_mécénat_requise contenu booléen
+  résultat compétitivité_et_emploi contenu argent
+  résultat dont_union_européenne_arrondi contenu argent
+  résultat dont_fédérations_arrondi contenu argent
+  résultat dont_préfinancé_arrondi contenu argent
+  résultat dont_dom_arrondi contenu argent
+  résultat montant_de contenu argent dépend de ligne contenu LigneDuFormulaire
+  résultat total_de contenu argent dépend de catégorie contenu Catégorie
+  résultat total contenu argent
+```
+
+```catala
+champ d'application ClasseDeLaLigne:
+  définition cadre égal à
+    selon ligne sous forme
+    -- ValeursMobilières: 2
+    -- InvestissementEnCorse: 2
+    -- Recherche: 2
+    -- RechercheCollaborative: 2
+    -- PrêtÀTauxZéroMobilité: 2
+    -- Famille: 2
+    -- AgricultureBiologique: 2
+    -- ŒuvresPhonographiques: 2
+    -- MétiersDArt: 2
+    -- JeuxVidéo: 2
+    -- ŒuvresMusicales: 2
+    -- ÉcoPtz: 2
+    -- PrêtÀTauxZéroRenforcé: 2
+    -- RemplacementAgricole: 2
+    -- OutreMerSecteurProductif: 2
+    -- OutreMerLogementSocial: 2
+    -- n'importe quel: 1
+  # Renvoi 6 : « Les crédits d'impôt figurant au II doivent faire l'objet
+  # d'une déclaration spéciale distincte du formulaire n° 2069-RCI-SD. »
+  définition déclaration_spéciale égal à cadre = 2
+  définition catégorie égal à
+    selon ligne sous forme
+    -- FlotteDeVélos: NonReportableNonRestituable
+    -- ValeursMobilières: NonReportableNonRestituable
+    -- Mécénat: Reportable
+    -- CompétitivitéEtEmploi: Reportable
+    -- OutreMerEtNouvelleCalédonie: Reportable
+    -- LogementLocatifIntermédiaire: Reportable
+    -- InvestissementEnCorse: Reportable
+    -- Recherche: Reportable
+    -- RechercheCollaborative: Reportable
+    -- PrêtÀTauxZéroMobilité: ReportableNonRestituable
+    -- n'importe quel: NonReportableRestituable
+  # Page 3, « INFORMATIONS » : « Certaines données du formulaire sont
+  # susceptibles d'être transmises à la Commission européenne dans le
+  # cadre de la transparence des aides d'État » (les cases qu'elle nomme ;
+  # la case « dont » des DOM du crédit d'impôt recherche n'a pas de ligne
+  # à elle ici).
+  définition transparence_des_aides égal à
+    selon ligne sous forme
+    -- CompétitivitéEtEmploi: vrai
+    -- IndustrieVerte: vrai
+    -- OutreMerEtNouvelleCalédonie: vrai
+    -- RachatDuCapital: vrai
+    -- ProductionDéléguée: vrai
+    -- ProductionAudiovisuelle: vrai
+    -- ProductionExécutive: vrai
+    -- SpectaclesVivants: vrai
+    -- ReprésentationsThéâtrales: vrai
+    -- InvestissementEnCorse: vrai
+    -- RechercheCollaborative: vrai
+    -- ŒuvresPhonographiques: vrai
+    -- JeuxVidéo: vrai
+    -- ŒuvresMusicales: vrai
+    -- OutreMerSecteurProductif: vrai
+    -- OutreMerLogementSocial: vrai
+    -- CarburantsDAviationDurables: vrai
+    -- n'importe quel: faux
+
+champ d'application Récapitulatif:
+  # Réduction d'impôt en faveur du mécénat : CGI, art. 238 bis, à la
+  # clôture de l'exercice.
+  définition réduction_mécénat égal à résultat de Cgi_238_bis.RéductionMécénat avec {
+    -- date_appréciation: date_clôture
+    -- versements: dons_et_versements
+    -- versements_aide_aux_personnes: versements_aide_aux_personnes
+    -- chiffre_affaires: chiffre_d_affaires
+  }
+  définition mécénat égal à arrondi de réduction_mécénat.réduction
+  # Renvoi 2 : « Si le montant des dons et versements ouvrant droit à la
+  # réduction d'impôt en faveur du mécénat est supérieur à 10 000 € au cours
+  # de l'exercice, remplir le tableau III en annexe. »
+  définition annexe_mécénat_requise égal à
+    dons_et_versements + versements_aide_aux_personnes > 10 000 €
+
+  # « Crédit d'impôt pour la compétitivité et l'emploi (Montant total
+  # (ligne 1 × 9 %) + (ligne 2 × 9 %) x 10/90 + ligne 3) » ; renvoi 3 :
+  # « Le taux est de 9 %. »
+  définition compétitivité_et_emploi égal à
+    arrondi de
+      (cice_ligne_1 * 9 % + cice_ligne_2 * 9 % * (10,0 / 90,0) + cice_ligne_3)
+
+  définition dont_union_européenne_arrondi égal à arrondi de dont_union_européenne
+  définition dont_fédérations_arrondi égal à arrondi de dont_fédérations
+  définition dont_préfinancé_arrondi égal à arrondi de dont_préfinancé
+  définition dont_dom_arrondi égal à arrondi de dont_dom
+
+  définition montant_de de ligne égal à
+    selon ligne sous forme
+    -- Mécénat: mécénat
+    -- CompétitivitéEtEmploi: compétitivité_et_emploi
+    -- n'importe quel:
+      Argent.somme de
+        (transforme chaque m parmi (liste de m parmi montants tel que m.ligne = ligne)
+         en arrondi de m.montant)
+
+  définition total_de de catégorie égal à
+    soit autres égal à
+      Argent.somme de
+        (transforme chaque m parmi
+           (liste de m parmi montants tel que
+              (résultat de ClasseDeLaLigne avec { -- ligne: m.ligne }).catégorie
+                = catégorie
+              et non (m.ligne sous forme Mécénat)
+              et non (m.ligne sous forme CompétitivitéEtEmploi))
+         en arrondi de m.montant)
+    dans
+    si catégorie sous forme Reportable
+    alors autres + mécénat + compétitivité_et_emploi
+    sinon autres
+  définition total égal à
+    total_de de NonReportableNonRestituable + total_de de Reportable
+    + total_de de ReportableNonRestituable + total_de de NonReportableRestituable
+```
+
+### Formulaire
+
+N°2069-RCI-SD
+
+(2026)
+
+cerfa
+
+N° 15252*12
+
+Formulaire obligatoire
+
+RÉDUCTIONS ET CRÉDITS D’IMPÔT
+
+Le formulaire récapitulatif des réductions et crédits d'impôt doit être transmis obligatoirement par voie électronique.
+
+Exercice du | au | ou Année :
+
+Dénomination de l’entreprise : | Néant 
+
+SIREN de l’entreprise | PME au sens communautaire (Cocher la case)
+
+Régime de l’intégration fiscale (article 223 A du CGI) : la société mère du groupe doit souscrire le formulaire n° 2069-RCI-SD
+
+pour chacune des sociétés du groupe y compris sa propre déclaration (article 49 septies Q de l’annexe III au CGI )
+
+Si vous êtes la société mère, cocher la case ci-contre
+
+Dans ce cas, indiquer la dénomination, adresse et SIREN de la société du groupe pour laquelle les réductions et crédits d’impôt
+
+sont déclarés (y compris pour les crédits et réductions d’impôt de la société mère)
+
+Dénomination et adresse
+
+SIREN
+
+I – RÉDUCTIONS ET CRÉDITS D’IMPÔT NE DONNANT PAS LIEU AU DÉPÔT D'UNE DÉCLARATION SPÉCIALE1
+
+CRÉANCES NON REPORTABLES ET NON RESTITUABLES
+
+Réduction d’impôt pour mise à disposition d’une flotte de vélos (article 220 undecies A du CGI)
+
+cf. n°2079-VLO-FC-SD
+
+CRÉANCES REPORTABLES
+
+Réduction d'impôt en faveur du mécénat2 (article 238 bis du CGI) cf. n°2069-M-FC-SD
+
+Dont montant des dons et versements consentis à des organismes dont le siège est situé au sein de
+
+l’Union européenne ou de l’Espace économique européen
+
+Dont montants versés aux fédérations ou unions d’organismes ayant pour objet exclusif de fédérer,
+
+d’organiser, de représenter et de promouvoir les organismes agréés en vue du financement des PME
+
+Crédit d’impôt pour la compétitivité et l'emploi (Montant total (ligne 1 | × | 9 %3) + (ligne 2 | × | 9 %3) x 10/90 +
+
+ligne 3) (article 244 quater C du CGI) cf. n°2079-CICE-FC-SD
+
+dont montant préfinancé
+
+Montant total des rémunérations versées n’excédant pas 2,5 SMIC et ouvrant droit à crédit d’impôt
+
+versées à des salariés affectés à des exploitations situées à Mayotte | 1
+
+Montant des rémunérations éligibles à la majoration pour les salariés affectés à des exploitations
+
+situées à Mayotte, des professions pour lesquelles le paiement des congés et des charges sur les
+
+2
+
+indemnités de congés est mutualisé entre les employeurs affiliés obligatoirement aux caisses de
+
+congés payés prévues à l’article L 3141-32 du code du travail
+
+Quote-part de crédit d'impôt résultant de la participation de l'entreprise dans des sociétés de
+
+personnes ou groupements assimilés | 3
+
+Réduction d’impôt au titre des investissements dans les collectivités d’outre-mer et en Nouvelle-Calédonie
+
+(article 244 quaterY du CGI)
+
+Créance d’impôt sur les sociétés en faveur du logement locatif intermédiaire (article 220 Z septies du CGI)
+
+CRÉANCES NON REPORTABLES ET RESTITUABLES AU TITRE DE L’EXERCICE OU DE L’ANNÉE
+
+Crédit d’impôt pour le rachat du capital d’une société par ses salariés (article 220 nonies du CGI) cf. n°2079-
+
+RS-FC-SD
+
+Crédit d’impôt pour dépenses de production déléguée d’œuvres cinématographiques ou audiovisuelles (article
+
+220 sexies du CGI) cf. n°2069-CI-FC-SD
+
+1 Les déclarations spéciales des réductions et crédits d’impôt figurants au I ont été supprimées. Le formulaire n° 2069-RCI-SD constitue
+
+le seul support déclaratif de ces réductions et crédits d’impôt.
+
+2 Si le montant des dons et versements ouvrant droit à la réduction d'impôt en faveur du mécénat est supérieur à 10 000 € au cours de
+
+l'exercice, remplir le tableau III en annexe.
+
+3 À partir du 1er janvier 2019, le CICE s'applique aux rémunérations n'excédant pas 2,5 fois le SMIC versées à des salariés affectés à des
+
+exploitations situées à Mayotte. Le taux est de 9 %.
+
+Crédit d’impôt pour dépenses de production d’œuvres audiovisuelles (article 220 sexies du CGI) cf. n°2079-
+
+AV-FC-SD4
+
+Crédit d’impôt pour dépenses de production exécutive d’œuvres cinématographiques ou audiovisuelles
+
+étrangers (article 220 quaterdecies du CGI) cf. n°2079-CINT-FC-SD
+
+Crédit d’impôt pour dépenses de production de spectacles vivants (article 220 quindecies du CGI) cf. n°2079-
+
+SV-FC-SD
+
+Crédit d’impôt en faveur des représentations théâtrales d’œuvres dramatiques ou de cirque (article 220
+
+sexdecies du CGI) cf. n°2079-RT-FC-SD
+
+Crédit d’impôt en faveur des PME pour rénovation énergétique des bâtiments à usage tertiaire (article 27 de la
+
+loi n° 2020-1721 du 29 décembre 2020 de finances pour 2021)5
+
+Crédit d’impôt en faveur des entreprises agricoles disposant d’une certification d’exploitation à haute valeur
+
+environnementale « HVE » (article 151 de la loi n° 2020-1721 du 29 décembre 2020 de finances pour 2021)
+
+Crédit d’impôt au titre des investissements dans l’industrie verte « C3IV » (article 244 quater I du CGI)
+
+Crédit d’impôt prêt avance mutation à taux zéro « PAM TZ » (article 244 quater T du CGI)
+
+Crédit d’impôt au titre des dépenses d’achat de carburants d’aviation durables (article 220 decies du CGI)
+
+II – CRÉDITS D’IMPÔT AVEC DÉPÔT OBLIGATOIRE D’UNE DÉCLARATION SPÉCIALE6
+
+CRÉANCES NON REPORTABLES ET NON RESTITUABLES
+
+Crédits d’impôt afférents aux valeurs mobilières (article 136 du CGI)
+
+CRÉANCES REPORTABLES
+
+Crédit d’impôt pour investissement en Corse (article 244 quater E du CGI) cf. n°2069-D-SD
+
+Crédit d’impôt recherche (pour dépenses de recherche, de collection et d’innovation) (article 244 quater B du
+
+CGI) cf. n°2069-A-SD
+
+dont montant du crédit d’impôt pour les dépenses exposées dans des exploitations situées dans les DOM
+
+Crédit d’impôt en faveur de la recherche collaborative « CRC » (article 244 quater B bis du CGI) cf. n°2069-
+
+A-SD
+
+CRÉANCES REPORTABLES ET NON RESTITUABLES
+
+Réduction d’impôt prêt à taux zéro mobilité (article 107 de la loi n° 2021-1104 du 22 août 2021) cf. n°2078-G-
+
+SD
+
+CRÉANCES NON REPORTABLES ET RESTITUABLES AU TITRE DE L’EXERCICE OU DE L’ANNÉE
+
+Crédit d’impôt famille (article 244 quater F du CGI) cf. n°2069-FA-SD
+
+Crédit d’impôt en faveur de l'agriculture biologique (article 244 quater L du CGI) cf. n°2079-BIO-SD
+
+Crédit d’impôt pour dépenses de production d’œuvres phonographiques (article 220 octies du CGI)
+
+cf. n° 2079-DIS-SD
+
+Crédit d’impôt en faveur des métiers d'art (article 244 quater O du CGI) cf. n°2079-ART-SD
+
+Crédit d’impôt en faveur des créateurs de jeux vidéo (article 220 terdecies du CGI) cf. n°2079-VIDEO-SD
+
+Crédit d’impôt pour dépenses d’édition d’œuvres musicales (article 220 septdecies du CGI)
+
+Crédit d’impôt au titre des avances remboursables pour travaux d’amélioration de la performance énergétique -
+
+« Éco-PTZ » (article 244 quater U du CGI) cf. n° 2078-B-SD
+
+Crédit d’impôt prêt à taux zéro renforcé (article 244 quater V du CGI) cf. n°2078-F-SD
+
+Crédit d’impôt en faveur du remplacement temporaire de l’exploitant agricole (article 200 undecies du CGI)
+
+cf. n°2079-RTA-SD
+
+Crédit d’impôt pour investissements outre-mer dans le secteur productif (article 244 quater W du CGI)
+
+cf. n°2079-CIOP-SD
+
+Crédit d’impôt pour investissements outre-mer dans le secteur du logement social (article 244 quater X du
+
+CGI) cf. n°2079-CIOL-SD
+
+4 Pour l'adaptation audiovisuelle de spectacles, les dépenses éligibles sont celles exposées jusqu'au 31 décembre 2024.
+
+5 Le crédit d’impôt s’applique aux dépenses engagées jusqu’au 31 décembre 2024.
+
+6 Les crédits d’impôt figurant au II doivent faire l'objet d’une déclaration spéciale distincte du formulaire n° 2069-RCI-SD.
+
+### Notice
+
+**NOUVEAUTÉS :**
+
+Un nouveau crédit d’impôt, créé par la loi de finances pour 2025 a été intégré
+à ce formulaire :
+
+- Le crédit d’impôt au titre des dépenses d’achat de carburants d’aviation
+durables (article 220 decies du CGI) : L’article 31 de la loi de finances pour
+2025 a instauré un crédit d’impôt au titre des dépenses d’achat de carburants
+d’aviation durables admissibles embarqués en France et engagées pour certains
+vols commerciaux en faveur des entreprises de transport aérien.
+
+Le crédit d’impôt s’applique aux entreprises soumises à l’impôt sur les
+sociétés , exerçant une activité de transport aérien commercial pour leurs
+vols internationaux depuis la France (y compris DOM ou Saint-Martin), vers des
+états tiers, autres que la Suisse ou le Royaume-Uni, qui ne sont pas parties à
+l’accord sur l’espace économique européen.
+
+Le crédit d’impôt est calculé sur la différence entre le prix d’achat des
+carburants d’aviation durables admissibles et celui des carburants d’aviation
+conventionnels dans la limite de 2 000 € par tonne. Le taux du crédit d’impôt
+est de 50 % et son montant est plafonné à 40M€ par entreprise et par exercice.
+Il est applicable aux dépenses exposées jusqu’au 31 décembre 2027. Le crédit
+d’impôt est imputé sur l’impôt sur les sociétés dû au titre de l’exercice au
+cours duquel les dépenses ont été engagées. Le montant de la créance non
+imputé au titre de l’exercice est restituable.
+
+- Par ailleurs, le crédit d’impôt en faveur du rachat des entreprises (RAC)
+(article 220 nonies) s’applique pour le rachat de tout ou partie du capital
+d'une société avant le 31 décembre 2022.
+
+**INFORMATIONS :**
+
+Certaines données du formulaire sont susceptibles d’être transmises à la
+Commission européenne dans le cadre de la transparence des aides d’État :
+
+- case « Crédit d’impôt pour la compétitivité et l'emploi (article 244 quater
+C du CGI) » ;
+
+- case « Crédit d’impôt au titre des investissements dans l’industrie verte «
+C3IV » (article 244 quater I du CGI) » ;
+
+- case « Réduction d’impôt au titre des investissements dans les collectivités
+d’outre-mer et en Nouvelle-Calédonie (article 244 quater Y du CGI) » ;
+
+- case « Crédit d’impôt pour le rachat du capital d’une société par ses
+salariés (article 220 nonies du CGI) » ;
+
+- case « Crédit d’impôt pour dépenses de production déléguée d’œuvres
+cinématographiques ou audiovisuelles (article 220 sexies du CGI) » ;
+
+- case « Crédit d’impôt pour dépenses de production d’œuvres audiovisuelles
+(article 220 sexies du CGI) » ;
+
+- case « Crédit d’impôt pour dépenses de production exécutive d’œuvres
+audiovisuelles étrangers (article 220 quaterdecies du CGI) » ;
+
+- case « Crédit d’impôt pour dépenses de production de spectacles vivants
+(article 220 quindecies du CGI) » ;
+
+- case « Crédit d’impôt en faveur des représentations théâtrales d’œuvres
+dramatiques ou de cirque (article 220 sexdecies du CGI) » ;
+
+- case « Crédit d’impôt pour investissement en Corse (article 244 quater E du
+CGI) » ;
+
+- case « dont crédit d'impôt pour les dépenses exposées dans des exploitations
+situées dans les DOM (article 244 quater B du CGI) » ;
+
+- case « Crédit d’impôt en faveur de la recherche collaborative (article 244
+quater B bis du CGI) » ;
+
+- case « Crédit d’impôt pour dépenses de production d’œuvres phonographiques
+(article 220 octies du CGI) » ;
+
+- case « Crédit d’impôt en faveur des créateurs de jeux vidéo (article 220
+terdecies du CGI) » ;
+
+- case « Crédit d’impôt pour dépenses d’édition d’œuvres musicales (article
+220 septdecies du CGI »;
+
+- case « Crédit d'impôt pour investissements outre-mer dans le secteur
+productif (article 244 quater W du CGI) » ;
+
+- case « Crédit d’impôt pour investissements outre-mer dans le secteur du
+logement social (article 244 quater X du CGI) » ;
+
+- case « Crédit d’impôt au titre des dépenses d ‘achat de carburants
+d’aviation durables (article 220 decies du CGI) ».
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMécénatEtRecherche:
+  résultat r contenu Récapitulatif
+
+champ d'application TestMécénatEtRecherche:
+  # 12 000 € de dons, chiffre d'affaires de 800 000 € : 7 200 € de réduction,
+  # annexe III requise ; un crédit d'impôt recherche de 25 000,60 € (cadre
+  # II) et un crédit famille de 1 000 € ; deux montants pour une même ligne
+  # s'additionnent.
+  définition r égal à résultat de Récapitulatif avec {
+    -- date_clôture: |2026-12-31|
+    -- montants: [
+      Montant { -- ligne: Recherche -- montant: 20 000,60 € };
+      Montant { -- ligne: Recherche -- montant: 5 000 € };
+      Montant { -- ligne: Famille -- montant: 1 000 € };
+      Montant { -- ligne: Mécénat -- montant: 99 € }
+    ]
+    -- dons_et_versements: 12 000 €
+    -- versements_aide_aux_personnes: 0 €
+    -- chiffre_d_affaires: 800 000 €
+    -- dont_union_européenne: 2 000,40 €
+    -- dont_fédérations: 0 €
+    -- cice_ligne_1: 0 €
+    -- cice_ligne_2: 0 €
+    -- cice_ligne_3: 0 €
+    -- dont_préfinancé: 0 €
+    -- dont_dom: 0 €
+  }
+  assertion r.mécénat = 7 200 €
+  assertion r.annexe_mécénat_requise
+  assertion r.montant_de de Recherche = 25 001 €
+  assertion r.montant_de de Mécénat = 7 200 €
+  assertion r.total_de de Reportable = 32 201 €
+  assertion r.total_de de NonReportableRestituable = 1 000 €
+  assertion r.total = 33 201 €
+  assertion r.dont_union_européenne_arrondi = 2 000 €
+
+#[test]
+déclaration champ d'application TestCompétitivité:
+  résultat r contenu Récapitulatif
+
+champ d'application TestCompétitivité:
+  # (1 000 000 € × 9 %) + (90 000 € × 9 %) × 10/90 + 500 € = 90 000 € +
+  # 900 € + 500 € ; 30 000 000 € de rémunérations à Mayotte (au-delà de
+  # 2^31 centimes) dans le second cas.
+  définition r égal à résultat de Récapitulatif avec {
+    -- date_clôture: |2026-12-31|
+    -- montants: []
+    -- dons_et_versements: 0 €
+    -- versements_aide_aux_personnes: 0 €
+    -- chiffre_d_affaires: 0 €
+    -- dont_union_européenne: 0 €
+    -- dont_fédérations: 0 €
+    -- cice_ligne_1: 1 000 000 €
+    -- cice_ligne_2: 90 000 €
+    -- cice_ligne_3: 500 €
+    -- dont_préfinancé: 10 000 €
+    -- dont_dom: 0 €
+  }
+  assertion r.compétitivité_et_emploi = 91 400 €
+  assertion r.mécénat = 0 €
+  assertion non r.annexe_mécénat_requise
+  assertion r.total = 91 400 €
+
+#[test]
+déclaration champ d'application TestGrandsMontants:
+  résultat r contenu Récapitulatif
+
+champ d'application TestGrandsMontants:
+  définition r égal à résultat de Récapitulatif avec {
+    -- date_clôture: |2026-12-31|
+    -- montants: [ Montant { -- ligne: ValeursMobilières -- montant: 25 000 000 € } ]
+    -- dons_et_versements: 10 000 €
+    -- versements_aide_aux_personnes: 0 €
+    -- chiffre_d_affaires: 1 000 000 €
+    -- dont_union_européenne: 0 €
+    -- dont_fédérations: 0 €
+    -- cice_ligne_1: 30 000 000 €
+    -- cice_ligne_2: 0 €
+    -- cice_ligne_3: 0 €
+    -- dont_préfinancé: 0 €
+    -- dont_dom: 0 €
+  }
+  assertion r.compétitivité_et_emploi = 2 700 000 €
+  # 10 000 € n'est pas « supérieur à 10 000 € ».
+  assertion non r.annexe_mécénat_requise
+  assertion r.mécénat = 6 000 €
+  assertion r.total_de de NonReportableNonRestituable = 25 000 000 €
+  assertion r.total = 27 706 000 €
+
+#[test]
+déclaration champ d'application TestMécénatAvantArticle:
+  résultat r contenu Récapitulatif
+
+champ d'application TestMécénatAvantArticle:
+  # Clôture avant la première version de l'article 238 bis tenue : pas de
+  # réduction calculée ici.
+  définition r égal à résultat de Récapitulatif avec {
+    -- date_clôture: |2018-06-30|
+    -- montants: []
+    -- dons_et_versements: 5 000 €
+    -- versements_aide_aux_personnes: 0 €
+    -- chiffre_d_affaires: 800 000 €
+    -- dont_union_européenne: 0 €
+    -- dont_fédérations: 0 €
+    -- cice_ligne_1: 0 €
+    -- cice_ligne_2: 0 €
+    -- cice_ligne_3: 0 €
+    -- dont_préfinancé: 0 €
+    -- dont_dom: 0 €
+  }
+  assertion r.mécénat = 0 €
+
+#[test]
+déclaration champ d'application TestClasses:
+  résultat recherche contenu ClasseDeLaLigne
+  résultat vélos contenu ClasseDeLaLigne
+  résultat mobilité contenu ClasseDeLaLigne
+
+champ d'application TestClasses:
+  définition recherche égal à résultat de ClasseDeLaLigne avec { -- ligne: Recherche }
+  définition vélos égal à résultat de ClasseDeLaLigne avec { -- ligne: FlotteDeVélos }
+  définition mobilité égal à résultat de ClasseDeLaLigne avec { -- ligne: PrêtÀTauxZéroMobilité }
+  assertion recherche.cadre = 2
+  assertion recherche.déclaration_spéciale
+  assertion recherche.catégorie = Reportable
+  assertion non recherche.transparence_des_aides
+  assertion vélos.cadre = 1
+  assertion non vélos.déclaration_spéciale
+  assertion vélos.catégorie = NonReportableNonRestituable
+  assertion mobilité.catégorie = ReportableNonRestituable
+```

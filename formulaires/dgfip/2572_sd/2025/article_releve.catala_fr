@@ -1231,6 +1231,90 @@ champ d'application CodeDeLaLigne:
     -- RIIIA03: IIIA03
     -- RIVA02: IVA02
 ```
+### Lignes complémentaires
+
+Le champ d'application LignesComplémentaires donne les lignes du relevé que
+le champ RelevéDeSolde ne donne pas : les types de créance à indiquer en
+toutes lettres, les reports de solde ou d'excédent de chaque cadre (signés :
+positif à payer, négatif en excédent), les versements, crédits d'impôt et
+chiffres d'affaires repris tels quels, arrondis à l'euro.
+
+```catala-metadata
+déclaration champ d'application LignesComplémentaires:
+  # Les entrées du champ RelevéDeSolde.
+  entrée base_taux_normal contenu argent
+  entrée base_taux_réduit contenu argent
+  entrée impôt_plus_values contenu argent
+  entrée impôt_taux_particulier contenu argent
+  entrée créances_non_reportables contenu liste de argent
+  entrée créances_reportables contenu liste de argent
+  entrée créances_restituables contenu liste de argent
+  entrée versements_is contenu argent
+  entrée base_contribution_sociale contenu argent
+  entrée crédits_étrangers_contribution_sociale contenu argent
+  entrée versements_contribution_sociale contenu argent
+  entrée recettes_revenus_locatifs contenu argent
+  entrée versements_revenus_locatifs contenu argent
+  entrée excédent_à_imputer_sur_premier_acompte contenu argent
+  entrée imputation_sur_échéance_future contenu argent
+  # II-B20 Nouvelles créances non répertoriées de N (code 50), comprise
+  # dans les créances reportables.
+  entrée nouvelle_créance_reportable contenu argent
+  # II-C23 Nouvelles créances non répertoriées ci-dessus (code 49), comprise
+  # dans les créances restituables.
+  entrée nouvelle_créance_restituable contenu argent
+  # II-E01 Montant d'impôt exclu du calcul des acomptes IS (code 38).
+  entrée montant_exclu_des_acomptes contenu argent
+  interne relevé contenu RelevéDeSolde
+  # II-B21 Type de créance portée dans la ligne II-B20 : un texte, à
+  # indiquer quand la ligne II-B20 porte un montant.
+  résultat ii_b21 contenu booléen
+  # II-C24 Type de créance portée dans la ligne II-C23 : un texte, à
+  # indiquer quand la ligne II-C23 porte un montant.
+  résultat type_de_créance_restituable_à_indiquer contenu booléen
+  # II-D02 : l'IS à payer (positif, case 01) ou l'excédent (négatif, case
+  # 06).
+  résultat ii_d02 contenu argent
+  résultat ii_e01 contenu argent
+  # III-A01 Montant de la CSB sur l'IS (code 36) ; III-A02 Crédits d'impôt
+  # étrangers, autres que sur valeurs mobilières (code 19).
+  résultat ligne_36 contenu argent
+  résultat ligne_19 contenu argent
+  # IV-A03 Versements effectués (acomptes et/ou soldes) moins remboursements
+  # déjà obtenus ; IV-A04 le solde de CRL à payer (positif, ligne 04) ou
+  # l'excédent (négatif, ligne 09).
+  résultat iv_a03 contenu argent
+  résultat iv_a04 contenu argent
+```
+
+```catala
+champ d'application LignesComplémentaires:
+  définition relevé égal à résultat de RelevéDeSolde avec {
+    -- base_taux_normal: base_taux_normal
+    -- base_taux_réduit: base_taux_réduit
+    -- impôt_plus_values: impôt_plus_values
+    -- impôt_taux_particulier: impôt_taux_particulier
+    -- créances_non_reportables: créances_non_reportables
+    -- créances_reportables: créances_reportables
+    -- créances_restituables: créances_restituables
+    -- versements_is: versements_is
+    -- base_contribution_sociale: base_contribution_sociale
+    -- crédits_étrangers_contribution_sociale: crédits_étrangers_contribution_sociale
+    -- versements_contribution_sociale: versements_contribution_sociale
+    -- recettes_revenus_locatifs: recettes_revenus_locatifs
+    -- versements_revenus_locatifs: versements_revenus_locatifs
+    -- excédent_à_imputer_sur_premier_acompte: excédent_à_imputer_sur_premier_acompte
+    -- imputation_sur_échéance_future: imputation_sur_échéance_future }
+  définition ii_b21 égal à arrondi de nouvelle_créance_reportable > 0 €
+  définition type_de_créance_restituable_à_indiquer égal à arrondi de nouvelle_créance_restituable > 0 €
+  définition ii_d02 égal à relevé.ii_c25 - relevé.ii_d01
+  définition ii_e01 égal à arrondi de montant_exclu_des_acomptes
+  définition ligne_36 égal à relevé.iii_a01
+  définition ligne_19 égal à arrondi de crédits_étrangers_contribution_sociale
+  définition iv_a03 égal à arrondi de versements_revenus_locatifs
+  définition iv_a04 égal à relevé.iv_a02 - iv_a03
+```
+
 ### Tests
 
 ```catala
@@ -1397,4 +1481,42 @@ champ d'application TestCodesImprimés:
   assertion c.code = IIC26
   définition a égal à résultat de CodeDeLaLigne avec { -- ligne: RIA01 }
   assertion a.code = IA01
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLignesComplémentaires:
+  résultat r contenu LignesComplémentaires
+
+champ d'application TestLignesComplémentaires:
+  # Au-delà de 2^31 centimes.
+  définition r égal à résultat de LignesComplémentaires avec {
+    -- base_taux_normal: 400 000 000 €
+    -- base_taux_réduit: 0 €
+    -- impôt_plus_values: 0 €
+    -- impôt_taux_particulier: 0 €
+    -- créances_non_reportables: []
+    -- créances_reportables: [1 000 000 €]
+    -- créances_restituables: []
+    -- versements_is: 120 000 000 €
+    -- base_contribution_sociale: 100 000 000 €
+    -- crédits_étrangers_contribution_sociale: 10 000,40 €
+    -- versements_contribution_sociale: 0 €
+    -- recettes_revenus_locatifs: 100 000 €
+    -- versements_revenus_locatifs: 3 000 €
+    -- excédent_à_imputer_sur_premier_acompte: 0 €
+    -- imputation_sur_échéance_future: 0 €
+    -- nouvelle_créance_reportable: 1 000 000 €
+    -- nouvelle_créance_restituable: 0 €
+    -- montant_exclu_des_acomptes: 2 500 000 000,50 € }
+  assertion r.ii_b21
+  assertion non r.type_de_créance_restituable_à_indiquer
+  # IS : 100 000 000 € - 1 000 000 € de créance = 99 000 000 € ; 120 000 000 €
+  # versés : excédent de 21 000 000 €.
+  assertion r.ii_d02 = -21 000 000 €
+  assertion r.ii_e01 = 2 500 000 001 €
+  assertion r.ligne_36 = 3 300 000 €
+  assertion r.ligne_19 = 10 000 €
+  assertion r.iv_a03 = 3 000 €
+  assertion r.iv_a04 = -500 €
 ```

@@ -64,8 +64,11 @@ Les autres champs disent où le formulaire et la notice placent un montant :
   notice arrondit chaque montant à l'euro le plus proche, module
   Ca3_2025_arrondis), les lignes de total de l'accise sur les énergies
   que le déclarant reporte (X4, reportée ligne X5 ; Y4 ; Z4, reportée ligne
-  Z5) et la ligne des taxes assimilées (29), calculées sur l'annexe
-  n° 3310 A ;
+  Z5), la ligne des taxes assimilées (29), calculées sur l'annexe
+  n° 3310 A, et les lignes du paiement : TVA due (TD), TVA nette due (28),
+  total à payer (32), et pour un membre d'un groupe de l'article 1693 ter
+  du CGI le crédit transféré à la société tête de groupe (AA) et le total
+  qu'elle acquitte (AB) ;
 - DemandeDeRemboursement : la demande de l'article 242-0 C de l'annexe II
   au CGI que fait la ligne 26 (module Cgian2_242_0_c) : la demande annuelle
   (I, 1) « au titre de décembre ou du 4ème trimestre », une demande du
@@ -267,6 +270,14 @@ déclaration champ d'application OùSeDéclarent:
   résultat ligne_de_l_accise_due contenu LigneDuCadreB
   résultat ligne_des_taxes_assimilées contenu LigneDuCadreB
   résultat annexe_des_taxes_assimilées contenu Annexe
+  # Lignes TD (TVA due), 28 (TVA nette due), 32 (total à payer) ; AA et AB,
+  # crédit transféré et total acquitté par la société tête de groupe
+  # (article 1693 ter du CGI).
+  résultat ligne_de_la_tva_due contenu LigneDuCadreB
+  résultat ligne_de_la_tva_nette_due contenu LigneDuCadreB
+  résultat ligne_du_total_à_payer contenu LigneDuCadreB
+  résultat ligne_du_crédit_transféré_au_groupe contenu LigneDuCadreB
+  résultat ligne_acquittée_par_la_tête_de_groupe contenu LigneDuCadreB
 
 déclaration champ d'application DemandeDeRemboursement:
   # Déclaration de décembre ou du quatrième trimestre.
@@ -572,6 +583,15 @@ champ d'application OùSeDéclarent:
   # « 29 Taxes assimilées calculées sur l'annexe n° 3310 A ».
   définition ligne_des_taxes_assimilées égal à Ligne29
   définition annexe_des_taxes_assimilées égal à Annexe3310A
+  # « TD TVA due (ligne 16 – ligne 23) » ; « 28 TVA nette due (ligne TD –
+  # ligne X5) » ; « 32 Total à payer (lignes 28 + 29 + Z5 – AB) » ; « AA
+  # Crédit de TVA transféré à la société tête de groupe » ; « AB Total à
+  # payer acquitté par la société tête de groupe ».
+  définition ligne_de_la_tva_due égal à LigneTD
+  définition ligne_de_la_tva_nette_due égal à Ligne28
+  définition ligne_du_total_à_payer égal à Ligne32
+  définition ligne_du_crédit_transféré_au_groupe égal à LigneAA
+  définition ligne_acquittée_par_la_tête_de_groupe égal à LigneAB
 ```
 
 ### Notice
@@ -1299,6 +1319,8 @@ champ d'application CodeDeCase:
     -- Ligne21: 59
     -- Ligne22: 8001
     -- Ligne2C: 603
+    # 24, dont TVA déductible sur importations hors produits pétroliers :
+    # case 0710.
     -- Ligne24: 710
     -- Ligne2E: 711
     -- Ligne25: 705
@@ -1608,6 +1630,11 @@ champ d'application TestOùSeDéclarent:
   assertion r.total_de_l_accise_due = LigneZ4
   assertion r.ligne_des_taxes_assimilées = Ligne29
   assertion r.annexe_des_taxes_assimilées = Annexe3310A
+  assertion r.ligne_de_la_tva_due = LigneTD
+  assertion r.ligne_de_la_tva_nette_due = Ligne28
+  assertion r.ligne_du_total_à_payer = Ligne32
+  assertion r.ligne_du_crédit_transféré_au_groupe = LigneAA
+  assertion r.ligne_acquittée_par_la_tête_de_groupe = LigneAB
 
 #[test]
 déclaration champ d'application TestDemandeDeRemboursement:

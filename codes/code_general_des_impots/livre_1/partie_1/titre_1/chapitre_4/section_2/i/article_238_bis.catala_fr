@@ -52,9 +52,19 @@ déclaration champ d'application RéductionMécénat:
   entrée versements_aide_aux_personnes contenu argent
   entrée chiffre_affaires contenu argent
   interne texte contenu Texte
-  interne plancher_du_plafond contenu argent
-  interne deux_taux contenu booléen
   interne total contenu argent
+  # Paramètres des 1 à 3 et 6, donnés en résultat pour que l'API les expose :
+  # fraction du chiffre d'affaires et montant du plafond (3), taux de la
+  # réduction (1), second taux au-delà de 2 millions d'euros (2), seuil de la
+  # déclaration (6).
+  résultat fraction_chiffre_affaires contenu décimal
+  résultat plancher_du_plafond contenu argent
+  résultat taux contenu décimal
+  résultat deux_taux contenu booléen
+  résultat taux_au_delà_du_seuil contenu décimal
+  résultat seuil_second_taux contenu argent
+  résultat déclaration_prévue contenu booléen
+  résultat seuil_déclaration contenu argent
   résultat plafond contenu argent
   résultat versements_retenus contenu argent
   résultat excédent_reportable contenu argent
@@ -3072,8 +3082,9 @@ champ d'application RéductionMécénat:
     texte sous forme Cgi238bis_2019_12_31
   conséquence égal à 10 000 €
 
+  définition fraction_chiffre_affaires égal à 0,5 %
   définition plafond égal à
-    soit cinq_pour_mille égal à chiffre_affaires * 0,5 % dans
+    soit cinq_pour_mille égal à chiffre_affaires * fraction_chiffre_affaires dans
     si cinq_pour_mille > plancher_du_plafond alors cinq_pour_mille
     sinon plancher_du_plafond
 
@@ -3082,14 +3093,22 @@ champ d'application RéductionMécénat:
     non (texte sous forme Cgi238bis_2018_12_31)
     et non (texte sous forme Cgi238bis_2019_12_31)
 
+  # 1 : « une réduction d'impôt égale à 60 % de leur montant ».
+  définition taux égal à 60 %
+  # 2, premier alinéa : 40 % pour la fraction des versements supérieure à 2
+  # millions d'euros ; un seul taux avant la version du 31 décembre 2020.
+  définition seuil_second_taux égal à 2 000 000 €
+  définition taux_au_delà_du_seuil égal à si deux_taux alors 40 % sinon taux
+
   définition réduction_avant_plafond égal à
     si texte sous forme AucunTexte alors 0 €
-    sinon si deux_taux et versements > 2 000 000 € alors
+    sinon si deux_taux et versements > seuil_second_taux alors
       # 2, premier alinéa : 60 % jusqu'à 2 millions d'euros, 40 % au-delà ;
       # les versements d'aide aux personnes à 60 %, hors du seuil.
-      2 000 000 € * 60 % + (versements - 2 000 000 €) * 40 %
-      + versements_aide_aux_personnes * 60 %
-    sinon versements * 60 % + versements_aide_aux_personnes * 60 %
+      seuil_second_taux * taux
+      + (versements - seuil_second_taux) * taux_au_delà_du_seuil
+      + versements_aide_aux_personnes * taux
+    sinon versements * taux + versements_aide_aux_personnes * taux
 
   définition versements_retenus égal à
     si total > plafond alors plafond sinon total
@@ -3102,13 +3121,15 @@ champ d'application RéductionMécénat:
     sinon réduction_avant_plafond
 
   # 6 : « plus de 10 000 € », abrogé dans la version du 1er janvier 2027.
-  étiquette seuil_de_déclaration
-  définition déclaration_requise égal à
-    non (texte sous forme AucunTexte) et total > 10 000 €
-  exception seuil_de_déclaration
-  définition déclaration_requise sous condition
+  définition seuil_déclaration égal à 10 000 €
+  étiquette déclaration_du_6
+  définition déclaration_prévue égal à non (texte sous forme AucunTexte)
+  exception déclaration_du_6
+  définition déclaration_prévue sous condition
     texte sous forme Cgi238bis_2027_01_01
   conséquence égal à faux
+  définition déclaration_requise égal à
+    déclaration_prévue et total > seuil_déclaration
 ```
 
 ### Tests
@@ -3254,4 +3275,48 @@ champ d'application TestVersion2027:
   }
   assertion r.réduction = 9 000 €
   assertion non r.déclaration_requise
+
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat v2018 contenu RéductionMécénat
+  résultat v2019 contenu RéductionMécénat
+  résultat v2020 contenu RéductionMécénat
+  résultat v2026 contenu RéductionMécénat
+  résultat v2027 contenu RéductionMécénat
+
+champ d'application TestParamètres:
+  définition v2018 égal à résultat de RéductionMécénat avec {
+    -- date_appréciation: |2018-12-31|
+    -- versements: 0 €
+    -- versements_aide_aux_personnes: 0 €
+    -- chiffre_affaires: 0 € }
+  définition v2019 égal à résultat de RéductionMécénat avec {
+    -- date_appréciation: |2019-12-31|
+    -- versements: 0 €
+    -- versements_aide_aux_personnes: 0 €
+    -- chiffre_affaires: 0 € }
+  définition v2020 égal à résultat de RéductionMécénat avec {
+    -- date_appréciation: |2020-12-31|
+    -- versements: 0 €
+    -- versements_aide_aux_personnes: 0 €
+    -- chiffre_affaires: 0 € }
+  définition v2026 égal à résultat de RéductionMécénat avec {
+    -- date_appréciation: |2026-12-31|
+    -- versements: 0 €
+    -- versements_aide_aux_personnes: 0 €
+    -- chiffre_affaires: 0 € }
+  définition v2027 égal à résultat de RéductionMécénat avec {
+    -- date_appréciation: |2027-01-01|
+    -- versements: 0 €
+    -- versements_aide_aux_personnes: 0 €
+    -- chiffre_affaires: 0 € }
+  assertion v2018.taux = 60 % et v2018.fraction_chiffre_affaires = 0,5 %
+  assertion v2018.plancher_du_plafond = 0 € et non v2018.deux_taux
+  assertion v2018.taux_au_delà_du_seuil = 60 %
+  assertion v2019.plancher_du_plafond = 10 000 € et non v2019.deux_taux
+  assertion v2020.plancher_du_plafond = 20 000 € et v2020.deux_taux
+  assertion v2020.taux_au_delà_du_seuil = 40 %
+  assertion v2020.seuil_second_taux = 2 000 000 €
+  assertion v2026.déclaration_prévue et v2026.seuil_déclaration = 10 000 €
+  assertion non v2027.déclaration_prévue
 ```

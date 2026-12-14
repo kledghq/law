@@ -80,8 +80,12 @@ déclaration champ d'application TaxeIndividuelle:
   résultat texte contenu Texte
   résultat seuils_connus contenu booléen
   résultat taux_normal contenu décimal
+  # 2 bis, second alinéa : les taux majorés ne s'appliquent pas aux
+  # rémunérations versées par les employeurs établis dans les départements
+  # d'outre-mer.
+  résultat taux_majorés_applicables contenu booléen
   # Taux majorés du 2 bis, premier alinéa, donnés en résultat pour que l'API
-  # les expose.
+  # les expose ; nuls dans les départements d'outre-mer (second alinéa).
   résultat taux_premier_majoré contenu décimal
   résultat taux_second_majoré contenu décimal
   résultat base_taux_normal contenu argent
@@ -109,6 +113,19 @@ déclaration champ d'application Assujettissement:
   # l'employeur n'est pas redevable (1, premier alinéa, « 90 % au moins »),
   # donnée en résultat pour que l'API l'expose.
   résultat part_assujettie_minimale contenu décimal
+
+# Doctrine (BOI-TPS-TS-20-30, § 80 et § 220), voir la section « Doctrine
+# administrative » : troncature du rapport et échelonnement entre 10 % et
+# 20 %.
+déclaration champ d'application RapportAdmis:
+  entrée date_appréciation contenu date
+  # Rapport exact (Assujettissement).
+  entrée rapport contenu décimal
+  résultat applicable contenu booléen
+  résultat rapport_tronqué contenu décimal
+  résultat échelonnement contenu booléen
+  # Part du total des rémunérations retenue comme base.
+  résultat part_des_rémunérations contenu décimal
 ```
 
 ### Texte applicable
@@ -1821,14 +1838,15 @@ champ d'application TaxeIndividuelle:
 
   # 2 bis, second alinéa : pas de taux majorés pour les employeurs établis
   # dans les départements d'outre-mer.
+  définition taux_majorés_applicables égal à territoire sous forme Métropole
   définition base_premier_taux_majoré égal à
-    si non (territoire sous forme Métropole)
+    si non taux_majorés_applicables
        ou rémunération_annuelle <= seuils.seuil_bas alors 0 €
     sinon si rémunération_annuelle >= seuils.seuil_haut alors
       seuils.seuil_haut - seuils.seuil_bas
     sinon rémunération_annuelle - seuils.seuil_bas
   définition base_second_taux_majoré égal à
-    si non (territoire sous forme Métropole)
+    si non taux_majorés_applicables
        ou rémunération_annuelle <= seuils.seuil_haut alors 0 €
     sinon rémunération_annuelle - seuils.seuil_haut
   définition base_taux_normal égal à
@@ -1837,8 +1855,10 @@ champ d'application TaxeIndividuelle:
 
   # 2 bis, premier alinéa : 8,50 % pour la fraction comprise entre les deux
   # limites, 13,60 % pour la fraction qui excède la seconde.
-  définition taux_premier_majoré égal à 8,50 %
-  définition taux_second_majoré égal à 13,60 %
+  définition taux_premier_majoré égal à
+    si taux_majorés_applicables alors 8,50 % sinon 0,0
+  définition taux_second_majoré égal à
+    si taux_majorés_applicables alors 13,60 % sinon 0,0
   définition taxe égal à
     base_taux_normal * taux_normal
     + base_premier_taux_majoré * taux_premier_majoré
@@ -1876,6 +1896,62 @@ champ d'application Assujettissement:
     non (texte sous forme AucunTexte)
     et non exonération_franchise
     et rapport > 1,0 - part_assujettie_minimale
+```
+
+### Doctrine administrative : BOI-TPS-TS-20-30, § 80 et § 220
+
+BOI-TPS-TS-20-30, publication en vigueur depuis le 5 février 2025
+(bofip/tps/ts/boi_tps_ts_20_30.md,
+https://bofip.impots.gouv.fr/bofip/6693-PGP.html/identifiant=BOI-TPS-TS-20-30-20250205).
+La doctrine lie l'administration (livre des procédures fiscales, article L.
+80 A), non le juge ; elle n'est pas un texte de LEGI et n'est vérifiée par
+aucun script : les passages ci-dessous sont copiés du fichier cité.
+
+I, A (§ 80, RES N° 2010/36 (FP) du 22 juin 2010) :
+
+Ce rapport d’assujettissement à la taxe sur les salaires peut faire l’objet
+d’une troncature au centième par l’employeur. En d’autres termes, lorsqu’il
+est exprimé en pourcentage, il peut être arrondi à l’unité inférieure.
+
+II, B, 2 :
+
+**220** [...] Pour remédier à cet inconvénient, il est admis que la fraction
+du total des rémunérations servant de base à la taxe sur Ies salaires soit
+déterminée selon l’échelonnement indiqué dans le tableau suivant.
+
+| Valeur du rapport (%) | Pourcentage du total des salaires versés à retenir (%) |
+|---|---|
+| 10 |  |
+| 11 | 2 |
+| 12 | 4 |
+| [...] | [...] |
+| 19 | 18 |
+| 20 | 20 |
+| Au-delà, application stricte des dispositions de l’article 231 du CGI |  |
+
+Lectures retenues. La troncature est une faculté : le champ la fait toujours
+(l'employeur qui ne la veut pas garde le rapport exact). Le tableau donne,
+pour un rapport tronqué de 11 à 19 %, deux fois l'écart à 10 % ; à 10 % et
+au-dessous, rien ; à 20 % et au-delà, le rapport lui-même. Le champ ne
+répond qu'à compter du 5 février 2025 : la publication antérieure du
+document n'est pas tenue (`applicable` faux avant).
+
+```catala
+champ d'application RapportAdmis:
+  définition applicable égal à date_appréciation >= |2025-02-05|
+  # « troncature au centième » : arrondi de (100 r - 0,5), pour r positif,
+  # est la partie entière de 100 r.
+  définition rapport_tronqué égal à
+    si applicable et rapport > 0,0
+    alors (arrondi de (rapport * 100,0 - 0,5)) / 100,0
+    sinon rapport
+  définition échelonnement égal à
+    applicable et rapport_tronqué > 0,10 et rapport_tronqué < 0,20
+  définition part_des_rémunérations égal à
+    si non applicable alors rapport
+    sinon si rapport_tronqué <= 0,10 alors 0,0
+    sinon si échelonnement alors (rapport_tronqué - 0,10) * 2,0
+    sinon rapport_tronqué
 ```
 
 ### Tests
@@ -2067,5 +2143,38 @@ champ d'application TestParamètres:
   assertion métropole.taux_premier_majoré = 8,5 %
   assertion métropole.taux_second_majoré = 13,6 %
   assertion guyane.taux_normal = 2,55 %
+  # 2 bis, second alinéa : pas de taux majorés outre-mer.
+  assertion métropole.taux_majorés_applicables
+  assertion non guyane.taux_majorés_applicables
+  assertion guyane.taux_premier_majoré = 0,0
+  assertion guyane.taux_second_majoré = 0,0
   assertion assujettissement.part_assujettie_minimale = 90 %
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRapportAdmis:
+  résultat r827 contenu RapportAdmis
+  résultat r105 contenu RapportAdmis
+  résultat r137 contenu RapportAdmis
+  résultat r20 contenu RapportAdmis
+  résultat avant contenu RapportAdmis
+
+champ d'application TestRapportAdmis:
+  définition r827 égal à résultat de RapportAdmis avec {
+    -- date_appréciation: |2026-12-31| -- rapport: 0,827 }
+  définition r105 égal à résultat de RapportAdmis avec {
+    -- date_appréciation: |2026-12-31| -- rapport: 0,105 }
+  définition r137 égal à résultat de RapportAdmis avec {
+    -- date_appréciation: |2026-12-31| -- rapport: 0,137 }
+  définition r20 égal à résultat de RapportAdmis avec {
+    -- date_appréciation: |2026-12-31| -- rapport: 0,20 }
+  définition avant égal à résultat de RapportAdmis avec {
+    -- date_appréciation: |2025-02-04| -- rapport: 0,137 }
+  # « 82,7 %, il peut être arrondi à 82 % »
+  assertion r827.rapport_tronqué = 0,82 et r827.part_des_rémunérations = 0,82
+  assertion r105.rapport_tronqué = 0,10 et r105.part_des_rémunérations = 0,0
+  assertion r137.échelonnement et r137.part_des_rémunérations = 0,06
+  assertion non r20.échelonnement et r20.part_des_rémunérations = 0,20
+  assertion non avant.applicable et avant.part_des_rémunérations = 0,137
 ```

@@ -19,8 +19,9 @@ _Cerfa n° 15949*07, notice n° 50446#27, impots.gouv.fr, retrieved 2026-12-13: 
 Les cases Ø du tableau sont des zéros barrés (ØC se lit 0C). Chaque montant
 est arrondi à l'euro le plus proche avant les totaux. Les cases « dont » (J7,
 J8, ES, ZS) ne s'ajoutent à rien. Le rattachement d'une écriture à une
-origine ou à une affectation, les engagements, la TVA et le régime de groupe
-sont laissés au déclarant.
+origine ou à une affectation et les engagements sont laissés au déclarant ;
+le champ RenseignementsDivers donne les cases du cadre « Divers » et du
+régime de groupe.
 
 **Différences avec le millésime 2026.** Les totaux ne changent pas. Le cadre
 des renseignements divers de 2025 a une ligne « Numéro de centre agréé »
@@ -469,6 +470,109 @@ champ d'application LignesDuCompte:
           -- SoldeCréditeur: non solde_débiteur)
 ```
 
+### Renseignements divers
+
+Le champ d'application RenseignementsDivers donne les cases du cadre
+« Divers » et du cadre « Régime de groupe » que les autres champs ne font
+pas. Le déclarant donne :
+
+- le taux d'intérêt le plus élevé servi aux associés à raison des sommes
+  mises à la disposition de la société (ZK, un pourcentage) ;
+- si la société a des filiales et participations à lister au tableau n°
+  2059-G-SD : la case ZR porte 1, sinon 0 ;
+- les aides perçues ayant donné droit à la réduction d'impôt du 4 de
+  l'article 238 bis (RG) et l'investissement reçu ayant donné lieu à
+  amortissement exceptionnel chez l'investisseur (article 217 octies, RH),
+  que le champ arrondit à l'euro ;
+- pour le régime de groupe, les résultats et plus-values de la société
+  comme si elle n'avait jamais été membre du groupe (JA, JK, JL, JM, JC) et
+  ceux du groupe (JD, JN, JO, JP, JF), arrondis à l'euro, et sa qualité : la
+  case JH porte 1 pour la société mère, 2 pour une filiale, rien hors du
+  régime de groupe (0 ici). Le numéro SIRET de la société mère (JJ) est un
+  texte, que le Catala ne porte pas ; l'appelant le donne.
+
+```catala-metadata
+déclaration énumération QualitéDansLeGroupe:
+  -- HorsDuRégimeDeGroupe
+  -- SociétéMère
+  -- SociétéFiliale
+
+déclaration champ d'application RenseignementsDivers:
+  # « Taux d'intérêt le plus élevé servi aux associés à raison des sommes
+  # mises à la disposition de la société * | ZK | % »
+  entrée ligne_zk contenu décimal
+  # « Filiale et participations [...] Si oui, indiquer 1, sinon 0 | ZR »
+  entrée filiales_et_participations contenu booléen
+  # « Numéro de centre agréé * | XP » : un numéro, que l'appelant donne et
+  # que le champ ne lit pas.
+  # « Aides perçues ayant donné droit à la réduction d'impôt prévue au 4 de
+  # l'article 238 bis du CGI pour l'entreprise donatrice | RG »
+  entrée aides_perçues contenu argent
+  # « Montant de l'investissement reçu qui a donné lieu à amortissement
+  # exceptionnel chez l'entreprise investisseur dans le cadre de l'article
+  # 217 octies du CGI | RH »
+  entrée investissement_reçu contenu argent
+  # Régime de groupe : la société comme si elle n'avait jamais été membre du
+  # groupe (JA résultat, JK plus-values à 15 %, JL à 0 %, JM à 19 %, JC
+  # imputations) ; le groupe (JD résultat d'ensemble, JN plus-values à 15 %,
+  # JO à 0 %, JP à 19 %, JF imputations).
+  entrée société_ja contenu argent
+  entrée société_jk contenu argent
+  entrée société_jl contenu argent
+  entrée société_jm contenu argent
+  entrée société_jc contenu argent
+  entrée groupe_jd contenu argent
+  entrée groupe_jn contenu argent
+  entrée groupe_jo contenu argent
+  entrée groupe_jp contenu argent
+  entrée groupe_jf contenu argent
+  # « indiquer 1 si société mère ou 2 si société filiale | JH » ; « n° SIRET
+  # de la société mère du groupe | JJ », un texte que l'appelant donne.
+  entrée qualité_dans_le_groupe contenu QualitéDansLeGroupe
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_zr contenu entier
+  résultat ligne_rg contenu argent
+  résultat ligne_rh contenu argent
+  résultat ligne_ja contenu argent
+  résultat ligne_jk contenu argent
+  résultat ligne_jl contenu argent
+  résultat ligne_jm contenu argent
+  résultat ligne_jc contenu argent
+  résultat ligne_jd contenu argent
+  résultat ligne_jn contenu argent
+  résultat ligne_jo contenu argent
+  résultat ligne_jp contenu argent
+  résultat ligne_jf contenu argent
+  # 1, 2, ou 0 hors du régime de groupe (la case reste vide).
+  résultat ligne_jh contenu entier
+```
+
+```catala
+champ d'application RenseignementsDivers:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+  # « Si oui, indiquer 1, sinon 0 »
+  définition ligne_zr égal à si filiales_et_participations alors 1 sinon 0
+  définition ligne_rg égal à arrondi_de de aides_perçues
+  définition ligne_rh égal à arrondi_de de investissement_reçu
+  définition ligne_ja égal à arrondi_de de société_ja
+  définition ligne_jk égal à arrondi_de de société_jk
+  définition ligne_jl égal à arrondi_de de société_jl
+  définition ligne_jm égal à arrondi_de de société_jm
+  définition ligne_jc égal à arrondi_de de société_jc
+  définition ligne_jd égal à arrondi_de de groupe_jd
+  définition ligne_jn égal à arrondi_de de groupe_jn
+  définition ligne_jo égal à arrondi_de de groupe_jo
+  définition ligne_jp égal à arrondi_de de groupe_jp
+  définition ligne_jf égal à arrondi_de de groupe_jf
+  # « indiquer 1 si société mère ou 2 si société filiale »
+  définition ligne_jh égal à
+    selon qualité_dans_le_groupe sous forme
+    -- HorsDuRégimeDeGroupe: 0
+    -- SociétéMère: 1
+    -- SociétéFiliale: 2
+```
+
 ### Tests
 
 ```catala
@@ -549,4 +653,26 @@ champ d'application TestCotisationsSyndicales:
   assertion nombre de c.lignes = 2
   assertion existe l parmi c.lignes tel que l.ligne = CotisationsSyndicales et l.sous_condition
   assertion existe l parmi c.lignes tel que l.ligne = AutresComptes
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRenseignementsDivers:
+  résultat r contenu RenseignementsDivers
+
+champ d'application TestRenseignementsDivers:
+  définition r égal à résultat de RenseignementsDivers avec {
+    -- ligne_zk: 3,5
+    -- filiales_et_participations: vrai
+    -- aides_perçues: 30 000 000,50 €
+    -- investissement_reçu: 0 €
+    -- société_ja: 100 000 € -- société_jk: 0 € -- société_jl: 0 € -- société_jm: 0 €
+    -- société_jc: 0 € -- groupe_jd: -2 500,49 € -- groupe_jn: 0 € -- groupe_jo: 0 €
+    -- groupe_jp: 0 € -- groupe_jf: 0 €
+    -- qualité_dans_le_groupe: SociétéFiliale
+  }
+  assertion r.ligne_zr = 1
+  assertion r.ligne_rg = 30 000 001 €
+  assertion r.ligne_jd = -2 500 €
+  assertion r.ligne_jh = 2
 ```

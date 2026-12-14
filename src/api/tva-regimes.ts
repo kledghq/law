@@ -1,6 +1,6 @@
 /** VAT regimes: turnover thresholds of the régime simplifié, refund of a VAT credit, amounts compared with the franchise ceilings. */
 
-import { art, cents, count, day, money, type Dated, type LawSource } from './common.js'
+import { art, cents, count, day, iso, money, type Dated, type LawSource } from './common.js'
 import * as Cgi302 from '../generated/Cgi_302_septies_a.js'
 import * as L1621 from '../generated/Cibs_l162_1.js'
 import * as Bic302 from '../generated/Cgi_302_septies_a_bis.js'
@@ -347,6 +347,55 @@ export function vatRefundRequestOfReturn(input: { asOf: string; form: 'ca3' | 'c
     version: texte.tag,
     sources: [art('CGI, ann. II, art. 242-0 C', REFUND_IDS[texte.tag]), art('CGI, ann. II, art. 242-0 A', 'LEGIARTI000006294431')],
     request: requests[r.demande.tag],
+  }
+}
+
+export interface VatRefundRequestFiling {
+  /**
+   * When the request is filed (CGI ann. II art. 242-0 C):
+   * - january: during the month of January (I, 1), the one after the
+   *   calendar year at whose end the credit stands (art. 242-0 A);
+   * - with_annual_return: with the annual return of the régime simplifié (I, 2);
+   * - with_return_showing_credit: with the monthly or quarterly return
+   *   (CGI art. 287, 2) that shows the credit (II);
+   * - quarterly: each quarter (III, version of 2013-06-07 to 2014-12-31);
+   * - with_instalment_statement: when filing the statement of the July
+   *   instalment (art. 242 sexies) or a statement of art. 242 septies A, 3
+   *   (III, from 2015).
+   */
+  when: 'january' | 'with_annual_return' | 'with_return_showing_credit' | 'quarterly' | 'with_instalment_statement'
+  /** First and last day of that January (yyyy-mm-dd) for the annual request; null for the others, which follow the return or the statement (its deadline is not written here). */
+  window: { from: string; to: string } | null
+}
+
+/**
+ * When a refund request of CGI ann. II art. 242-0 C is filed. `periodEnd`
+ * is a day of the calendar year at whose end the credit stands (its 31
+ * December) and is read for the annual request only: the request is filed
+ * in the January after it. `asOf` is the day the text is read on.
+ */
+export function vatRefundRequestFiling(input: { asOf: string; request: VatRefundRequest; periodEnd: string }): Dated<VatRefundRequestFiling> {
+  const d = day(input.asOf)
+  const { texte } = Refund.texteApplicable({ dateAppreciationIn: d })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const D = Refund.Demande
+  const request = { annual: D.Annuelle, simplified: D.RegimeSimplifie, periodic: D.RegimeNormal, instalments_fixed_assets: D.AcomptesImmobilisations }[input.request]
+  if (!request) throw new RangeError(`request must be annual, simplified, periodic or instalments_fixed_assets, got ${String(input.request)}`)
+  const r = Refund.depotDeLaDemande({ dateAppreciationIn: d, demandeIn: request(null), finDePeriodeIn: day(input.periodEnd) })
+  const when = {
+    AuCoursDuMoisDeJanvier: 'january',
+    AvecLaDeclarationAnnuelle: 'with_annual_return',
+    AvecLaDeclarationFaisantApparaitreLeCredit: 'with_return_showing_credit',
+    ChaqueTrimestre: 'quarterly',
+    AvecLeReleveDAcompte: 'with_instalment_statement',
+  } as const
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, ann. II, art. 242-0 C', REFUND_IDS[texte.tag]), art('CGI, ann. II, art. 242-0 A', 'LEGIARTI000006294431')],
+    when: when[r.moment.tag],
+    window: r.premierJour.tag === 'Present' && r.dernierJour.tag === 'Present' ? { from: iso(r.premierJour.value), to: iso(r.dernierJour.value) } : null,
   }
 }
 

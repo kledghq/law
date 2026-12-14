@@ -1463,6 +1463,129 @@ champ d'application CodeDeLaLigne:
     -- RIIIA03: IIIA03
     -- RIVA02: IVA02
 ```
+### Lignes complémentaires
+
+Le champ d'application LignesComplémentaires donne les lignes du relevé que
+le champ RelevéDeSolde ne donne pas : les types de créance à indiquer en
+toutes lettres, les reports de solde ou d'excédent de chaque cadre (signés :
+positif à payer, négatif en excédent), les versements, crédits d'impôt et
+chiffres d'affaires repris tels quels, arrondis à l'euro.
+
+```catala-metadata
+déclaration champ d'application LignesComplémentaires:
+  # Les entrées du champ RelevéDeSolde.
+  entrée base_taux_normal contenu argent
+  entrée base_taux_réduit contenu argent
+  entrée impôt_plus_values contenu argent
+  entrée impôt_taux_particulier contenu argent
+  entrée créances_non_reportables contenu liste de argent
+  entrée créances_reportables contenu liste de argent
+  entrée créances_restituables contenu liste de argent
+  entrée versements_is contenu argent
+  entrée base_contribution_sociale contenu argent
+  entrée crédits_étrangers_contribution_sociale contenu argent
+  entrée versements_contribution_sociale contenu argent
+  entrée recettes_revenus_locatifs contenu argent
+  entrée versements_revenus_locatifs contenu argent
+  entrée assiette_ces contenu argent
+  entrée taux_ces contenu décimal
+  entrée crédits_étrangers_ces contenu argent
+  entrée versement_anticipé_ces contenu argent
+  entrée assiette_ctm contenu argent
+  entrée versement_anticipé_ctm contenu argent
+  entrée excédent_à_imputer_sur_premier_acompte contenu argent
+  entrée imputation_sur_échéance_future contenu argent
+  # II-B20 Nouvelles créances non répertoriées de N (code 50), comprise
+  # dans les créances reportables.
+  entrée nouvelle_créance_reportable contenu argent
+  # II-C22 Nouvelles créances non répertoriées ci-dessus (code 49), comprise
+  # dans les créances restituables.
+  entrée nouvelle_créance_restituable contenu argent
+  # II-E01 Montant d'impôt exclu du calcul des acomptes IS (code 38).
+  entrée montant_exclu_des_acomptes contenu argent
+  # V-A01 et VI-A01 : chiffre d'affaires, pour la contribution
+  # exceptionnelle sur les bénéfices des grandes entreprises et pour celle
+  # sur les entreprises de transport maritime.
+  entrée chiffre_d_affaires_ces contenu argent
+  entrée chiffre_d_affaires_ctm contenu argent
+  interne relevé contenu RelevéDeSolde
+  # II-B21 Type de créance portée dans la ligne II-B20 : un texte, à
+  # indiquer quand la ligne II-B20 porte un montant.
+  résultat ii_b21 contenu booléen
+  # II-C23 Type de créance portée dans la ligne II-C22 : un texte, à
+  # indiquer quand la ligne II-C22 porte un montant.
+  résultat ii_c23 contenu booléen
+  # II-D02 : l'IS à payer (positif, case 01) ou l'excédent (négatif, case
+  # 06).
+  résultat ii_d02 contenu argent
+  résultat ii_e01 contenu argent
+  # III-A01 Montant de la CSB sur l'IS (code 36) ; III-A02 Crédits d'impôt
+  # étrangers, autres que sur valeurs mobilières (code 19).
+  résultat ligne_36 contenu argent
+  résultat ligne_19 contenu argent
+  # IV-A03 Versements effectués (acomptes et/ou soldes) moins remboursements
+  # déjà obtenus ; IV-A04 le solde de CRL à payer (positif, ligne 04) ou
+  # l'excédent (négatif, ligne 09).
+  résultat iv_a03 contenu argent
+  résultat iv_a04 contenu argent
+  résultat v_a01 contenu argent
+  # V-A04 Montant dû de la contribution exceptionnelle (code A6) ; V-A05
+  # Crédits d'impôt étrangers (code A7) ; V-A07 Versement anticipé ; V-A08
+  # le solde de CES à payer (positif, ligne A0) ou l'excédent (négatif,
+  # ligne A3).
+  résultat ligne_a6 contenu argent
+  résultat ligne_a7 contenu argent
+  résultat v_a07 contenu argent
+  résultat v_a08 contenu argent
+  # VI-A01 Chiffre d'affaires ; VI-A05 Versement anticipé ; VI-A06 le solde
+  # de CTM à payer (positif, ligne A2) ou l'excédent (négatif, ligne A4).
+  résultat vi_a01 contenu argent
+  résultat vi_a05 contenu argent
+  résultat vi_a06 contenu argent
+```
+
+```catala
+champ d'application LignesComplémentaires:
+  définition relevé égal à résultat de RelevéDeSolde avec {
+    -- base_taux_normal: base_taux_normal
+    -- base_taux_réduit: base_taux_réduit
+    -- impôt_plus_values: impôt_plus_values
+    -- impôt_taux_particulier: impôt_taux_particulier
+    -- créances_non_reportables: créances_non_reportables
+    -- créances_reportables: créances_reportables
+    -- créances_restituables: créances_restituables
+    -- versements_is: versements_is
+    -- base_contribution_sociale: base_contribution_sociale
+    -- crédits_étrangers_contribution_sociale: crédits_étrangers_contribution_sociale
+    -- versements_contribution_sociale: versements_contribution_sociale
+    -- recettes_revenus_locatifs: recettes_revenus_locatifs
+    -- versements_revenus_locatifs: versements_revenus_locatifs
+    -- assiette_ces: assiette_ces
+    -- taux_ces: taux_ces
+    -- crédits_étrangers_ces: crédits_étrangers_ces
+    -- versement_anticipé_ces: versement_anticipé_ces
+    -- assiette_ctm: assiette_ctm
+    -- versement_anticipé_ctm: versement_anticipé_ctm
+    -- excédent_à_imputer_sur_premier_acompte: excédent_à_imputer_sur_premier_acompte
+    -- imputation_sur_échéance_future: imputation_sur_échéance_future }
+  définition ii_b21 égal à arrondi de nouvelle_créance_reportable > 0 €
+  définition ii_c23 égal à arrondi de nouvelle_créance_restituable > 0 €
+  définition ii_d02 égal à relevé.ii_c25 - relevé.ii_d01
+  définition ii_e01 égal à arrondi de montant_exclu_des_acomptes
+  définition ligne_36 égal à relevé.iii_a01
+  définition ligne_19 égal à arrondi de crédits_étrangers_contribution_sociale
+  définition iv_a03 égal à arrondi de versements_revenus_locatifs
+  définition iv_a04 égal à relevé.iv_a02 - iv_a03
+  définition v_a01 égal à arrondi de chiffre_d_affaires_ces
+  définition ligne_a6 égal à relevé.v_a04
+  définition ligne_a7 égal à arrondi de crédits_étrangers_ces
+  définition v_a07 égal à arrondi de versement_anticipé_ces
+  définition v_a08 égal à relevé.v_a06 - v_a07
+  définition vi_a01 égal à arrondi de chiffre_d_affaires_ctm
+  définition vi_a05 égal à arrondi de versement_anticipé_ctm
+  définition vi_a06 égal à relevé.vi_a04 - vi_a05
+```
+
 ### Tests
 
 ```catala
@@ -1605,4 +1728,58 @@ champ d'application TestCodesImprimés:
   assertion c.code = IIC25
   définition a égal à résultat de CodeDeLaLigne avec { -- ligne: RIA01 }
   assertion a.code = IA01
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLignesComplémentaires:
+  résultat r contenu LignesComplémentaires
+
+champ d'application TestLignesComplémentaires:
+  # Au-delà de 2^31 centimes.
+  définition r égal à résultat de LignesComplémentaires avec {
+    -- base_taux_normal: 400 000 000 €
+    -- base_taux_réduit: 0 €
+    -- impôt_plus_values: 0 €
+    -- impôt_taux_particulier: 0 €
+    -- créances_non_reportables: []
+    -- créances_reportables: [1 000 000 €]
+    -- créances_restituables: []
+    -- versements_is: 120 000 000 €
+    -- base_contribution_sociale: 100 000 000 €
+    -- crédits_étrangers_contribution_sociale: 10 000,40 €
+    -- versements_contribution_sociale: 0 €
+    -- recettes_revenus_locatifs: 100 000 €
+    -- versements_revenus_locatifs: 3 000 €
+    -- assiette_ces: 0 €
+    -- taux_ces: 0,0
+    -- crédits_étrangers_ces: 0 €
+    -- versement_anticipé_ces: 5 000 000 €
+    -- assiette_ctm: 10 000 000 €
+    -- versement_anticipé_ctm: 0 €
+    -- excédent_à_imputer_sur_premier_acompte: 0 €
+    -- imputation_sur_échéance_future: 0 €
+    -- nouvelle_créance_reportable: 1 000 000 €
+    -- nouvelle_créance_restituable: 0 €
+    -- montant_exclu_des_acomptes: 2 500 000 000,50 €
+    -- chiffre_d_affaires_ces: 3 000 000 000 €
+    -- chiffre_d_affaires_ctm: 1 500 000 000 € }
+  assertion r.ii_b21
+  assertion non r.ii_c23
+  # IS : 100 000 000 € - 1 000 000 € de créance = 99 000 000 € ; 120 000 000 €
+  # versés : excédent de 21 000 000 €.
+  assertion r.ii_d02 = -21 000 000 €
+  assertion r.ii_e01 = 2 500 000 001 €
+  assertion r.ligne_36 = 3 300 000 €
+  assertion r.ligne_19 = 10 000 €
+  assertion r.iv_a03 = 3 000 €
+  assertion r.iv_a04 = -500 €
+  assertion r.v_a01 = 3 000 000 000 €
+  assertion r.ligne_a6 = 0 €
+  assertion r.ligne_a7 = 0 €
+  assertion r.v_a07 = 5 000 000 €
+  assertion r.v_a08 = -5 000 000 €
+  assertion r.vi_a01 = 1 500 000 000 €
+  assertion r.vi_a05 = 0 €
+  assertion r.vi_a06 = 1 200 000 €
 ```

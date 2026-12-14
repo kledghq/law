@@ -2,7 +2,7 @@
 
 [Code général des impôts, annexe IV](../../README.md) › [Livre II : Recouvrement de l'impôt](../README.md)
 
-27 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+27 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -13,4 +13,4 @@
 - [Section II : Taxes sur le chiffre d'affaires et taxes assimilées](section_2/README.md): 4 articles
 - [Section III : Contributions indirectes](section_3/README.md): 1 article
 - [Section IV : Enregistrement, publicité foncière et timbre](section_4/README.md): 4 articles
-- [Section V : Dispositions communes](section_5/README.md): 6 articles
+- [Section V : Dispositions communes](section_5/README.md): 6 articles, 1 in Catala

@@ -97,6 +97,8 @@
  *   n° 2022-1157 art. 26, décret n° 2022-1299 art. 3, CGI ann. II 242
  *   nonies A, M, O and P, CGI ann. IV 41 septies C, D, G, M and P;
  * - feesReturnAmounts (ir-regimes.ts): CGI 240, 1 and 1 bis;
+ * - das2Columns, das2AmountToDeclare, das2BeneficiaryListed
+ *   (formulaires-das2.ts): form DAS2-T-SD 2025 and 2026 and its remarks;
  *   apprenticeshipTax gives the rates of C. trav. L6241-2 (paie-autres.ts).
  */
 
@@ -122,12 +124,15 @@ export * from './api/paie-travail.js'
 export * from './api/societes-comptes.js'
 export * from './api/paie-reductions.js'
 export * from './api/paie-cotisations.js'
+export * from './api/paie-avantages.js'
 export * from './api/paie-dsn.js'
 export * from './api/impots-locaux.js'
 export * from './api/is-resultat.js'
 export * from './api/ir-regimes.js'
 export * from './api/formulaires-liasse.js'
 export * from './api/formulaires-tva-is.js'
+export * from './api/formulaires-is-annexes.js'
+export * from './api/formulaires-das2.js'
 export * from './api/pcg.js'
 export * from './api/pcg-comptes.js'
 export * from './api/pcg-plan-de-comptes.js'

@@ -732,6 +732,31 @@ export function payrollTaxLiability(input: { asOf: string; totalReceiptsCents: n
 }
 
 /**
+ * The rapport d'assujettissement as the administration admits it
+ * (BOI-TPS-TS-20-30, doctrine, from its publication of 5 February 2025):
+ * truncated to the whole percent (§ 80, a faculty of the employer), then,
+ * between 10 % and 20 %, the share of the total pay taken as the base is
+ * twice the excess over 10 % (§ 220 table); nothing at 10 % or below, the
+ * rapport itself from 20 %. Not applicable before 5 February 2025.
+ * The exact rapport is computed from the receipts, as payrollTaxLiability does.
+ */
+export function payrollTaxAdmittedRatio(input: { asOf: string; totalReceiptsCents: number; nonDeductibleReceiptsCents: number }): Dated<{ truncatedPercent: number; scaleApplies: boolean; payShareKeptPercent: number }> {
+  const asOf = day(input.asOf)
+  const exact = Ts.assujettissement({ dateAppreciationIn: asOf, recettesTotalesIn: money(input.totalReceiptsCents, 'totalReceiptsCents'), recettesSansDroitADeductionIn: money(input.nonDeductibleReceiptsCents, 'nonDeductibleReceiptsCents'), dansLimitesFranchiseIn: false })
+  const r = Ts.rapportAdmis({ dateAppreciationIn: asOf, rapportIn: exact.rapport })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: 'BOI-TPS-TS-20-30-20250205',
+    sources: [{ label: 'BOI-TPS-TS-20-30, § 80 et § 220 (doctrine)', url: 'https://bofip.impots.gouv.fr/bofip/6693-PGP.html/identifiant=BOI-TPS-TS-20-30-20250205' }],
+    truncatedPercent: percent(r.rapportTronque),
+    scaleApplies: r.echelonnement,
+    payShareKeptPercent: percent(r.partDesRemunerations),
+  }
+}
+
+/**
  * Franchise and décote of the taxe sur les salaires (CGI art. 1679): nothing
  * due up to 1 200 € a year; up to 2 040 €, a décote of three quarters of the
  * difference between 2 040 € and the tax. Cents, the décote rounded to the
@@ -759,6 +784,14 @@ export function payrollTaxAssociationAbatement(input: { year: number; taxCents: 
   return { applicable: true, asOf, version: r.texte.tag, sources: [versionSource('cgi_1679_a', 'CGI, art. 1679 A', r.texte.tag)], abatementCents: cents(r.abattement), dueCents: cents(r.taxeExigible) }
 }
 
+/** Abatement of the taxe sur les salaires of associations, foundations, unions and mutuelles for the pay of `year` (CGI art. 1679 A), as payrollTaxAssociationAbatement applies it; not applicable for a year whose amount is not published yet. */
+export function payrollTaxAssociationAbatementAmount(input: { year: number }): Dated<{ abatementCents: number }> {
+  const asOf = `${input.year}-12-31`
+  const r = TsAbattement.abattement({ millesimeIn: year(input.year), taxeIn: 0n })
+  if (!r.montantConnu) return { applicable: false, asOf }
+  return { applicable: true, asOf, version: r.texte.tag, sources: [versionSource('cgi_1679_a', 'CGI, art. 1679 A', r.texte.tag)], abatementCents: cents(r.abattement) }
+}
+
 /**
  * Exemption of the pay paid by a member of a VAT group (assujetti unique)
  * that would not be liable on its own, when at least 90 % of the group's
@@ -779,8 +812,10 @@ export function payrollTaxVatGroupExemption(input: { asOf: string; liableOnItsOw
 }
 
 export interface PayrollTaxRates {
-  /** Rates of art. 231, 1 (4,25 %; overseas 2,95 % or 2,55 %, art. 231, 5) and of 2 bis (8,50 % and 13,60 %), in percent. */
+  /** Rates of art. 231, 1 (4,25 %; overseas 2,95 % or 2,55 %, art. 231, 5) and of 2 bis (8,50 % and 13,60 %; 0 overseas, 2 bis, second alinéa), in percent. */
   normalRatePercent: number
+  /** Whether the higher rates of art. 231, 2 bis apply: not to employers established in the overseas departments (2 bis, second alinéa). */
+  higherRatesApply: boolean
   firstHigherRatePercent: number
   secondHigherRatePercent: number
   /** Annual pay limits of the higher rates (art. 231, 2 bis). */
@@ -788,7 +823,7 @@ export interface PayrollTaxRates {
   upperCents: number
 }
 
-/** Rates and pay limits of the taxe sur les salaires for the pay of `year` (CGI art. 231, 1, 2 bis and 5); not applicable for a year whose limits are not published yet. */
+/** Rates and pay limits of the taxe sur les salaires for the pay of `year` and the employer's territory (CGI art. 231, 1, 2 bis and 5: no higher rates overseas); not applicable for a year whose limits are not published yet. */
 export function payrollTaxRates(input: { year: number; territory?: PayrollTaxTerritory }): Dated<PayrollTaxRates> {
   const asOf = `${input.year}-12-31`
   const r = Ts.taxeIndividuelle({ millesimeIn: year(input.year), territoireIn: TERRITORY[input.territory ?? 'mainland'](null), remunerationAnnuelleIn: 0n })
@@ -800,6 +835,7 @@ export function payrollTaxRates(input: { year: number; territory?: PayrollTaxTer
     version: r.texte.tag,
     sources: [versionSource('cgi_231', 'CGI, art. 231', r.texte.tag)],
     normalRatePercent: percent(r.tauxNormal),
+    higherRatesApply: r.tauxMajoresApplicables,
     firstHigherRatePercent: percent(r.tauxPremierMajore),
     secondHigherRatePercent: percent(r.tauxSecondMajore),
     lowerCents: cents(limits.seuilBas),
@@ -826,12 +862,12 @@ export function payrollTaxReliefRules(input: { asOf: string }): Dated<{ franchis
   return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource('cgi_1679', 'CGI, art. 1679', r.texte.tag)], franchiseUpToCents: cents(r.seuilFranchise), decoteUpToCents: cents(r.seuilDecote), decoteSharePercent: percent(r.fractionDecote) }
 }
 
-/** Least share of the group's taxable turnover opening a right to deduct for the exemption of a member of a VAT group (CGI art. 231 A: 90 %). */
-export function payrollTaxVatGroupShare(input: { asOf: string }): Dated<{ deductibleShareMinPercent: number }> {
+/** Least share of the group's taxable turnover opening a right to deduct for the exemption of a member of a VAT group (CGI art. 231 A: 90 %), and the first day of the article (`inForceFrom`, 16 February 2025). */
+export function payrollTaxVatGroupShare(input: { asOf: string }): Dated<{ deductibleShareMinPercent: number; inForceFrom: string }> {
   const asOf = day(input.asOf)
   const r = TsMembre.exonerationMembre({ dateAppreciationIn: asOf, redevableHorsAssujettiUniqueIn: false, chiffreAffairesOuvrantDroitADeductionIn: 100n, chiffreAffairesImposableIn: 100n })
   if (r.texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
-  return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource('cgi_231_a', 'CGI, art. 231 A', r.texte.tag)], deductibleShareMinPercent: percent(r.partMinimale) }
+  return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource('cgi_231_a', 'CGI, art. 231 A', r.texte.tag)], deductibleShareMinPercent: percent(r.partMinimale), inForceFrom: iso(r.premierJour) }
 }
 
 // Withholding of income tax at the default rate (CGI art. 204 H, III)

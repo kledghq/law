@@ -1601,6 +1601,133 @@ champ d'application Liquidation:
   définition ligne_28 égal à positif de (cadre_o - cadre_n)
 ```
 
+### Lignes de la déclaration
+
+Le champ d'application LignesDeLaDéclaration donne chaque ligne numérotée
+de la déclaration (01 à 26) avec le montant de son cadre, tel que le champ
+Liquidation le calcule ou que le déclarant le reporte arrondi à l'euro ;
+les lignes 27 et 28 sont celles du champ Liquidation.
+
+```catala-metadata
+déclaration champ d'application LignesDeLaDéclaration:
+  entrée chiffre_d_affaires_a1 contenu argent
+  entrée période_différente_de_douze_mois contenu booléen
+  entrée chiffre_d_affaires_réel_a2 contenu argent
+  entrée membre_d_un_groupe contenu booléen
+  entrée chiffre_d_affaires_groupe_a3 contenu argent
+  # C : la valeur ajoutée des imprimés 2059-E (ligne SA), 2033-E (ligne
+  # 117), 2035-E (ligne JU) et 2072-E (ligne D 12).
+  entrée valeur_ajoutée contenu argent
+  entrée case_d0 contenu booléen
+  entrée exonérations contenu argent
+  entrée réduction_supplémentaire contenu argent
+  entrée acomptes_cvae contenu argent
+  entrée acomptes_taxe_additionnelle contenu argent
+  entrée acompte_contribution_complémentaire contenu argent
+  entrée case_j0 contenu booléen
+  interne liquidation contenu Liquidation
+  # 04 | B : taux en pourcentage, arrondi au centième.
+  résultat ligne_04 contenu décimal
+  # 01 | A1 : Montant du CA de la période de référence.
+  résultat ligne_01 contenu argent
+  # 02 | A2 : Montant du CA réel si la période de référence est différente de 12 mois (0 € sinon).
+  résultat ligne_02 contenu argent
+  # 03 | A3 : Montant du CA de référence du groupe (0 € hors d'un groupe).
+  résultat ligne_03 contenu argent
+  # 05 | C : valeur ajoutée produite.
+  résultat ligne_05 contenu argent
+  # 06 | D : limitation de la valeur ajoutée (0 € quand la case D0 est cochée).
+  résultat ligne_06 contenu argent
+  # 07 | E : CVAE brute.
+  résultat ligne_07 contenu argent
+  # 08 | F : Cotisation avant réduction.
+  résultat ligne_08 contenu argent
+  # 09 | G : Exonérations.
+  résultat ligne_09 contenu argent
+  # 10 | H : Réduction supplémentaire.
+  résultat ligne_10 contenu argent
+  # 11 | I1 : CVAE due (F - G – H).
+  résultat ligne_11 contenu argent
+  # 12 | I2 : Acomptes de CVAE versés.
+  résultat ligne_12 contenu argent
+  # 13 | I3 : Solde de CVAE à payer (I1 - I2).
+  résultat ligne_13 contenu argent
+  # 14 | I4 : Excédent de CVAE constaté (I2 - I1).
+  résultat ligne_14 contenu argent
+  # 15 | J1 : Taxe additionnelle due.
+  résultat ligne_15 contenu argent
+  # 16 | J2 : Acomptes de taxe additionnelle versés.
+  résultat ligne_16 contenu argent
+  # 17 | J3 : Solde de taxe additionnelle à payer (J1 - J2).
+  résultat ligne_17 contenu argent
+  # 18 | J4 : Excédent de taxe additionnelle constaté (J2 - J1).
+  résultat ligne_18 contenu argent
+  # KO (K0) et 19 | K : cadres réservés : « Ne saisir aucune donnée dans ces
+  # rubriques. »
+  résultat case_k0 contenu booléen
+  résultat ligne_19 contenu argent
+  # 20 | L1 : Contribution complémentaire due (I1 x 47,4 %).
+  résultat ligne_20 contenu argent
+  # 21 | L2 : Acompte de contribution complémentaire versé.
+  résultat ligne_21 contenu argent
+  # 22 | L3 : Solde de contribution complémentaire à payer (L1 – L2).
+  résultat ligne_22 contenu argent
+  # 23 | L4 : Excédent de contribution complémentaire constaté (L2 - L1).
+  résultat ligne_23 contenu argent
+  # 24 | M : Total des acomptes versés (I2 + J2 + L2).
+  résultat ligne_24 contenu argent
+  # 25 | N : TOTAL À PAYER (I3 + J3 + L3).
+  résultat ligne_25 contenu argent
+  # 26 | O : TOTAL DES EXCÉDENTS (I4 + J4 + L4).
+  résultat ligne_26 contenu argent
+```
+
+```catala
+champ d'application LignesDeLaDéclaration:
+  définition liquidation égal à résultat de Liquidation avec {
+      -- chiffre_d_affaires_a1: chiffre_d_affaires_a1
+      -- période_différente_de_douze_mois: période_différente_de_douze_mois
+      -- chiffre_d_affaires_réel_a2: chiffre_d_affaires_réel_a2
+      -- membre_d_un_groupe: membre_d_un_groupe
+      -- chiffre_d_affaires_groupe_a3: chiffre_d_affaires_groupe_a3
+      -- valeur_ajoutée: valeur_ajoutée
+      -- case_d0: case_d0
+      -- exonérations: exonérations
+      -- réduction_supplémentaire: réduction_supplémentaire
+      -- acomptes_cvae: acomptes_cvae
+      -- acomptes_taxe_additionnelle: acomptes_taxe_additionnelle
+      -- acompte_contribution_complémentaire: acompte_contribution_complémentaire
+      -- case_j0: case_j0
+    }
+  définition ligne_04 égal à liquidation.cadre_b
+  définition ligne_01 égal à arrondi de chiffre_d_affaires_a1
+  définition ligne_02 égal à si période_différente_de_douze_mois alors arrondi de chiffre_d_affaires_réel_a2 sinon 0 €
+  définition ligne_03 égal à si membre_d_un_groupe alors arrondi de chiffre_d_affaires_groupe_a3 sinon 0 €
+  définition ligne_05 égal à liquidation.cadre_c
+  définition ligne_06 égal à liquidation.cadre_d
+  définition ligne_07 égal à liquidation.cadre_e
+  définition ligne_08 égal à liquidation.cadre_f
+  définition ligne_09 égal à arrondi de exonérations
+  définition ligne_10 égal à arrondi de réduction_supplémentaire
+  définition ligne_11 égal à liquidation.cadre_i1
+  définition ligne_12 égal à liquidation.cadre_i2
+  définition ligne_13 égal à liquidation.cadre_i3
+  définition ligne_14 égal à liquidation.cadre_i4
+  définition ligne_15 égal à liquidation.cadre_j1
+  définition ligne_16 égal à liquidation.cadre_j2
+  définition ligne_17 égal à liquidation.cadre_j3
+  définition ligne_18 égal à liquidation.cadre_j4
+  définition case_k0 égal à faux
+  définition ligne_19 égal à 0 €
+  définition ligne_20 égal à liquidation.cadre_l1
+  définition ligne_21 égal à liquidation.cadre_l2
+  définition ligne_22 égal à liquidation.cadre_l3
+  définition ligne_23 égal à liquidation.cadre_l4
+  définition ligne_24 égal à liquidation.cadre_m
+  définition ligne_25 égal à liquidation.cadre_n
+  définition ligne_26 égal à liquidation.cadre_o
+```
+
 ### Tests
 
 ```catala
@@ -1725,4 +1852,59 @@ champ d'application TestPlafondDeValeurAjoutée:
   assertion r.cadre_n = 4 266 €
   assertion r.cadre_o = 1 000 €
   assertion r.ligne_27 = 3 266 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLignesDeLaDéclaration:
+  résultat r contenu LignesDeLaDéclaration
+  résultat grand contenu LignesDeLaDéclaration
+
+champ d'application TestLignesDeLaDéclaration:
+  définition r égal à résultat de LignesDeLaDéclaration avec {
+    -- chiffre_d_affaires_a1: 1 000 000,40 €
+    -- période_différente_de_douze_mois: vrai
+    -- chiffre_d_affaires_réel_a2: 750 000 €
+    -- membre_d_un_groupe: vrai
+    -- chiffre_d_affaires_groupe_a3: 8 000 000 €
+    -- valeur_ajoutée: 500 000 €
+    -- case_d0: faux
+    -- exonérations: 31 €
+    -- réduction_supplémentaire: 0 €
+    -- acomptes_cvae: 100 €
+    -- acomptes_taxe_additionnelle: 0 €
+    -- acompte_contribution_complémentaire: 0 €
+    -- case_j0: faux
+  }
+  assertion r.ligne_01 = 1 000 000 €
+  assertion r.ligne_02 = 750 000 €
+  assertion r.ligne_03 = 8 000 000 €
+  assertion r.ligne_06 = 600 000 €
+  assertion r.ligne_09 = 31 €
+  assertion r.ligne_12 = 100 €
+  assertion r.ligne_19 = 0 €
+  assertion non r.case_k0
+  assertion r.ligne_24 = r.ligne_12 + r.ligne_16 + r.ligne_21
+  assertion r.ligne_25 = r.ligne_13 + r.ligne_17 + r.ligne_22
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de LignesDeLaDéclaration avec {
+    -- chiffre_d_affaires_a1: 60 000 000 €
+    -- période_différente_de_douze_mois: faux
+    -- chiffre_d_affaires_réel_a2: 0 €
+    -- membre_d_un_groupe: faux
+    -- chiffre_d_affaires_groupe_a3: 0 €
+    -- valeur_ajoutée: 30 000 000,60 €
+    -- case_d0: faux
+    -- exonérations: 0 €
+    -- réduction_supplémentaire: 0 €
+    -- acomptes_cvae: 0 €
+    -- acomptes_taxe_additionnelle: 0 €
+    -- acompte_contribution_complémentaire: 0 €
+    -- case_j0: faux
+  }
+  assertion grand.ligne_01 = 60 000 000 €
+  assertion grand.ligne_02 = 0 €
+  assertion grand.ligne_03 = 0 €
+  assertion grand.ligne_05 = 30 000 001 €
+  assertion grand.ligne_06 = 51 000 000 €
 ```

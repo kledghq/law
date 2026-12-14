@@ -18,8 +18,9 @@ rubrique, avant arrondi :
 
 Chaque montant est arrondi à l'euro le plus proche (module
 F2050_2025_arrondis) avant les totaux. Le classement d'un compte dans une
-rubrique et les renvois (droit au bail, CP, CR, clause de réserve de
-propriété) sont laissés au déclarant.
+rubrique est laissé au déclarant ; le champ Renvois dit si les renvois CP et
+CR tiennent dans leurs postes (le droit au bail et la clause de réserve de
+propriété n'ont pas de case).
 
 **Différences avec le millésime 2026.** Le tableau de 2025 a deux lignes
 d'immobilisations corporelles là où celui de 2026 n'en a qu'une :
@@ -545,6 +546,102 @@ champ d'application CasesDuTableau:
   définition résultat_de_l_exercice égal à Absent
 ```
 
+### Renvois
+
+Le champ d'application Renvois donne les cases des renvois en pied de
+tableau : la part à moins d'un an des immobilisations financières nettes
+(renvoi (2), CP) et la part à plus d'un an des créances (renvoi (3), CR). Le
+déclarant donne chaque montant ; le champ l'arrondit à l'euro et dit si la
+part tient dans le net (colonne 1 moins colonne 2) des postes qui portent le
+renvoi. La clause de réserve de propriété n'a pas de case.
+
+```catala-metadata
+déclaration énumération CaseDeRenvoi:
+  # (2) Part à moins d'1 an des immobilisations financières nettes | CP
+  -- CP
+  # (3) Part à plus d'1 an des créances | CR
+  -- CR
+
+déclaration structure PartDUneCase:
+  donnée case_du_renvoi contenu CaseDeRenvoi
+  # Le montant de la case, arrondi à l'euro.
+  donnée montant contenu argent
+  # Le montant de la case dont elle fait partie, arrondi à l'euro (la somme
+  # des cases quand le renvoi en appelle plusieurs).
+  donnée montant_de_la_case contenu argent
+  # La part tient dans la case : son montant ne dépasse pas celui de la case.
+  donnée comprise contenu booléen
+
+déclaration champ d'application Renvois:
+  # Les cases « dont », que le déclarant donne, et la case dont chacune fait
+  # partie.
+  # CP : (2) Part à moins d'1 an des immobilisations financières nettes ;
+  # part de CS - CT + CU - CV + BB - BC + BD - BE + BF - BG + BH - BI.
+  entrée ligne_cp contenu argent
+  # CR : (3) Part à plus d'1 an des créances ; part de BX - BY + BZ - CA +
+  # CH - CI.
+  entrée ligne_cr contenu argent
+  # Les cases dont elles font partie.
+  # CS : participations, colonne 1.
+  entrée ligne_cs contenu argent
+  # CT : participations, colonne 2.
+  entrée ligne_ct contenu argent
+  # CU : autres participations, colonnes 1 et 2.
+  entrée ligne_cu contenu argent
+  entrée ligne_cv contenu argent
+  # BB : créances rattachées à des participations, colonnes 1 et 2.
+  entrée ligne_bb contenu argent
+  entrée ligne_bc contenu argent
+  # BD : autres titres immobilisés, colonnes 1 et 2.
+  entrée ligne_bd contenu argent
+  entrée ligne_be contenu argent
+  # BF : prêts, colonnes 1 et 2.
+  entrée ligne_bf contenu argent
+  entrée ligne_bg contenu argent
+  # BH : autres immobilisations financières, colonnes 1 et 2.
+  entrée ligne_bh contenu argent
+  entrée ligne_bi contenu argent
+  # BX : clients et comptes rattachés, colonnes 1 et 2.
+  entrée ligne_bx contenu argent
+  entrée ligne_by contenu argent
+  # BZ : autres créances, colonnes 1 et 2.
+  entrée ligne_bz contenu argent
+  entrée ligne_ca contenu argent
+  # CH : charges constatées d'avance, colonnes 1 et 2.
+  entrée ligne_ch contenu argent
+  entrée ligne_ci contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  interne part contenu PartDUneCase
+    dépend de case_du_renvoi contenu CaseDeRenvoi,
+              montant contenu argent,
+              montant_de_la_case contenu argent
+  résultat renvois contenu liste de PartDUneCase
+  # Chaque part tient dans sa case.
+  résultat renvois_compris contenu booléen
+```
+
+```catala
+champ d'application Renvois:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  définition part de case_du_renvoi, montant, montant_de_la_case égal à
+    PartDUneCase {
+      -- case_du_renvoi: case_du_renvoi
+      -- montant: arrondi_de de montant
+      -- montant_de_la_case: montant_de_la_case
+      -- comprise: arrondi_de de montant <= montant_de_la_case
+    }
+
+  définition renvois égal à [
+    part de CP, ligne_cp, (arrondi_de de ligne_cs - arrondi_de de ligne_ct + arrondi_de de ligne_cu - arrondi_de de ligne_cv + arrondi_de de ligne_bb - arrondi_de de ligne_bc + arrondi_de de ligne_bd - arrondi_de de ligne_be + arrondi_de de ligne_bf - arrondi_de de ligne_bg + arrondi_de de ligne_bh - arrondi_de de ligne_bi);
+    part de CR, ligne_cr, (arrondi_de de ligne_bx - arrondi_de de ligne_by + arrondi_de de ligne_bz - arrondi_de de ligne_ca + arrondi_de de ligne_ch - arrondi_de de ligne_ci)
+  ]
+
+  définition renvois_compris égal à
+    non (existe r parmi renvois tel que non r.comprise)
+```
+
 ### Tests
 
 ```catala
@@ -611,4 +708,69 @@ champ d'application TestCasesDuTableau:
   assertion existe c parmi r.cases tel que c.case_du_tableau = AA
   assertion r.résultat_de_l_exercice = Absent
   assertion nombre de r.formules = 0
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRenvoisDépassement:
+  résultat r contenu Renvois
+
+champ d'application TestRenvoisDépassement:
+  définition r égal à résultat de Renvois avec {
+    -- ligne_cp: 0 €
+    -- ligne_cr: 1 000 €
+    -- ligne_cs: 0 €
+    -- ligne_ct: 0 €
+    -- ligne_cu: 0 €
+    -- ligne_cv: 0 €
+    -- ligne_bb: 0 €
+    -- ligne_bc: 0 €
+    -- ligne_bd: 0 €
+    -- ligne_be: 0 €
+    -- ligne_bf: 0 €
+    -- ligne_bg: 0 €
+    -- ligne_bh: 0 €
+    -- ligne_bi: 0 €
+    -- ligne_bx: 400 €
+    -- ligne_by: 0 €
+    -- ligne_bz: 0 €
+    -- ligne_ca: 0 €
+    -- ligne_ch: 0 €
+    -- ligne_ci: 0 €
+  }
+  assertion nombre de r.renvois = 2
+  assertion existe p parmi r.renvois tel que
+    p.case_du_renvoi = CR et p.montant = 1 000 € et non p.comprise
+  assertion non r.renvois_compris
+
+#[test]
+déclaration champ d'application TestRenvoisAuDelàDe2Puissance31:
+  résultat r contenu Renvois
+
+champ d'application TestRenvoisAuDelàDe2Puissance31:
+  définition r égal à résultat de Renvois avec {
+    -- ligne_cp: 30 000 000,50 €
+    -- ligne_cr: 0 €
+    -- ligne_cs: 30 000 001 €
+    -- ligne_ct: 0 €
+    -- ligne_cu: 30 000 001 €
+    -- ligne_cv: 0 €
+    -- ligne_bb: 30 000 001 €
+    -- ligne_bc: 0 €
+    -- ligne_bd: 30 000 001 €
+    -- ligne_be: 0 €
+    -- ligne_bf: 30 000 001 €
+    -- ligne_bg: 0 €
+    -- ligne_bh: 30 000 001 €
+    -- ligne_bi: 0 €
+    -- ligne_bx: 0 €
+    -- ligne_by: 0 €
+    -- ligne_bz: 0 €
+    -- ligne_ca: 0 €
+    -- ligne_ch: 0 €
+    -- ligne_ci: 0 €
+  }
+  assertion existe p parmi r.renvois tel que
+    p.case_du_renvoi = CP et p.montant = 30 000 001 € et p.comprise
+  assertion r.renvois_compris
 ```

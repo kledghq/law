@@ -793,6 +793,41 @@ export function selfEmployedTrainingContribution(input: TrainingContributionInpu
   return { ...applicable(input.asOf, texte.tag, [src]), rate: fraction(r.taux), contributionCents: cents(r.contribution) }
 }
 
+// Figures of the self-employed contributions (CSS D621-1, L136-3, D136-5; C. trav. L6331-48)
+
+export interface SelfEmployedContributionRules {
+  /** Health and maternity contribution (D621-1): rate up to the threshold (7,20 %, 8,50 % from 2025), rate above it (6,5 %), threshold in annual ceilings (five, three from 2025), minimum base in % of the ceiling (40, 0 from 2025). Null before 2018. */
+  health: { baseRatePercent: number; rateAboveThresholdPercent: number; thresholdCeilings: number; minimumBaseCeilingPercent: number } | null
+  /** Abatement of the single base (L136-3, III; D136-5): 26 %, at least 1,76 % and at most 130 % of the ceiling; null for periods before 2025. */
+  csgAbatement: { ratePercent: number; floorCeilingPercent: number; capCeilingPercent: number } | null
+  /** Training contribution (L6331-48), in % of the ceiling: 0,25, 0,34 with a conjoint collaborateur, 0,29 for crafts. Null before 14 June 2018. */
+  training: { otherPercent: number; collaboratingSpousePercent: number; craftPercent: number } | null
+}
+
+/** The rates, thresholds and shares of the ceiling of the self-employed contributions for the period of `asOf`; not applicable when none of the three is. */
+export function selfEmployedContributionRules(input: { asOf: string }): Dated<SelfEmployedContributionRules> {
+  const asOf = day(input.asOf)
+  const hTexte = D6211.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const cTexte = L1363.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const bTexte = D1365.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const tTexte = L633148.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const hSrc = source('d621_1', hTexte)
+  const tSrc = source('l6331_48', tTexte)
+  const h = D6211.cotisationMaladie({ dateAppreciationIn: asOf, assietteIn: 0n, plafondIn: 0n, tauxSousLeSeuilIn: new R.Decimal(0n) })
+  const c = L1363.assietteContribution({ dateAppreciationIn: asOf, montantIn: 0n, plancherIn: 0n, plafondAbattementIn: 0n })
+  const b = D1365.bornesAbattement({ dateAppreciationIn: asOf, plafondIn: 0n })
+  const t = L633148.contributionFormation({ dateAppreciationIn: asOf, categorieIn: L633148.Categorie.Artisan(unit), conjointCollaborateurIn: false, plafondIn: 0n })
+  const abatement = c.abattementApplicable && b.applicable
+  if (hSrc === null && tSrc === null && !abatement) return { applicable: false, asOf: input.asOf }
+  const version = [hTexte.tag, abatement ? cTexte.tag : null, abatement ? bTexte.tag : null, tTexte.tag].filter((x) => x !== null && x !== 'AucunTexte').join('+')
+  return {
+    ...applicable(input.asOf, version, [hSrc, abatement ? source('l136_3', cTexte) : null, abatement ? source('d136_5', bTexte) : null, tSrc]),
+    health: hSrc === null ? null : { baseRatePercent: percentOf(h.tauxBase), rateAboveThresholdPercent: percentOf(h.tauxAuDela), thresholdCeilings: fraction(h.nombreDePlafonds), minimumBaseCeilingPercent: percentOf(h.fractionAssietteMinimale) },
+    csgAbatement: abatement ? { ratePercent: percentOf(c.tauxAbattement), floorCeilingPercent: percentOf(b.fractionPlancher), capCeilingPercent: percentOf(b.fractionPlafond) } : null,
+    training: tSrc === null ? null : { otherPercent: percentOf(t.tauxAutres), collaboratingSpousePercent: percentOf(t.tauxConjointCollaborateur), craftPercent: percentOf(t.tauxArtisan) },
+  }
+}
+
 // Income tax of the simulator (CGI 83, 158, 197, 200 A)
 
 export interface ExpenseDeduction {
@@ -896,6 +931,16 @@ export function dividendFlatTax(input: { asOf: string; grossCents: number }): Da
   if (src === null) return { applicable: false, asOf: input.asOf }
   const r = Cgi200A.impositionForfaitaire({ dateAppreciationIn: asOf, revenusBrutsIn: money(input.grossCents, 'grossCents') })
   return { ...applicable(input.asOf, texte.tag, [src]), rate: fraction(r.taux), taxCents: cents(r.impot), scaleOptionIrrevocable: r.optionBaremeIrrevocable }
+}
+
+/** Rate of the income tax at the flat rate on dividends (CGI 200 A, 1, B, 1°: 12,8 %), as dividendFlatTax applies it, and whether the option for the scale is irrevocable. */
+export function dividendFlatTaxRate(input: { asOf: string }): Dated<{ ratePercent: number; scaleOptionIrrevocable: boolean }> {
+  const asOf = day(input.asOf)
+  const texte = Cgi200A.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const src = source('200_a', texte)
+  if (src === null) return { applicable: false, asOf: input.asOf }
+  const r = Cgi200A.impositionForfaitaire({ dateAppreciationIn: asOf, revenusBrutsIn: 0n })
+  return { ...applicable(input.asOf, texte.tag, [src]), ratePercent: percentOf(r.taux), scaleOptionIrrevocable: r.optionBaremeIrrevocable }
 }
 
 /**
