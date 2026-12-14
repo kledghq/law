@@ -19,14 +19,20 @@ printed on the form and whether the Catala of the part computes or describes the
   `08 ... | 0207`) or its 2-digit case (2572: `I-A05 ... | 15`) is not counted
   again. Some forms have their own rule (`BOXES` in `scripts/formulaires.py`): 2039
   numbers its lines 1 to 20 at the end of the row, the BPF letters and numbers its
-  lines, 2059-A has lines 13 to 20 under a grid without codes. A form whose fields
-  carry no code (2065, 2059-B to D, 3519) has no box in this count.
+  lines, 2059-A has lines 13 to 20 under a grid without codes. Forms that print
+  no codes (2067, 2573, 2069-RCI) list their boxes by their printed label: the
+  columns of 2067 (`colonne 1` to `colonne 10`) and its cadre C, the columns of each
+  cadre of 2573 (`I – montant du remboursement demandé`), the lines of 2069-RCI
+  (`flotte de vélos`, `crédit d'impôt recherche`). Other forms whose fields carry
+  no code (2065, 2059-B to D, 3519) have no box in this count.
 - **In Catala** when the code of the part (its `catala` and `catala-metadata`
   blocks, before `### Tests`) names the box: as an identifier (`ligne_fa`,
   `case_08`, `i_a01`, `base_ab`, a constructor `Ligne316`), or in a comment (`#
   Cases FS, FT et FU.`, `# « Total ... | 232 »`), a range `lignes 08 à 5B` naming
-  every box between. A box a comment names as an input the declarant gives counts:
-  the part then says what goes in it.
+  every box between. A box named by its label is covered when a comment holds the
+  label, whatever the case (the longest labels first, so that `I – nature de la
+  créance` does not count inside a longer label). A box a comment names as an input
+  the declarant gives counts: the part then says what goes in it.
 
 ## Forms
 
@@ -51,6 +57,9 @@ printed on the form and whether the Catala of the part computes or describes the
 - [Formulaire n° 1447-C-SD, millésime 2026](dgfip/1447_c_sd/2026/README.md)
 - [Formulaire n° 1447-M-SD, millésime 2026](dgfip/1447_m_sd/2026/README.md)
 - [Formulaire n° 2502-SD, millésime 2026](dgfip/2502_sd/2026/README.md)
+- [Formulaire n° 2067-SD, millésime 2026](dgfip/2067_sd/2026/README.md)
+- [Formulaire n° 2573-SD, millésime 2026](dgfip/2573_sd/2026/README.md)
+- [Formulaire n° 2069-RCI-SD, millésime 2026](dgfip/2069_rci_sd/2026/README.md)
 - [Formulaire n° 3310-CA3-SD, millésime 2025](dgfip/3310_ca3_sd/2025/README.md)
 - [Formulaire n° 3310-A-SD, millésime 2025](dgfip/3310_a_sd/2025/README.md)
 - [Formulaire n° 3517-S-SD, millésime 2025](dgfip/3517_s_sd/2025/README.md)

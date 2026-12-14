@@ -557,6 +557,76 @@ SOURCES = [
 ]
 
 
+# Forms of the IS a company files beside its return; each PDF prints its own notice.
+SOURCES += [
+    {
+        # Relevé des frais généraux (CGI 54 quater; CGI ann. IV 4 J): the form
+        # (page 1) and its notice n° 50497#10 (page 2) are one PDF.
+        "dir": "dgfip/2067_sd/2026",
+        "module": "Releve2067_2026",
+        "name": "2067-SD",
+        "title": "Relevé de frais généraux",
+        "year": 2026,
+        "cerfa": "11093*27",
+        "retrieved": "2026-12-14",
+        "notice_no": "50497#10",
+        "form": "2067-sd_5360",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2067-sd/2026/2067-sd_5360.pdf",
+        "notice": "2067-sd_5360",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2067-sd/2026/2067-sd_5360.pdf",
+        "parts": [
+            {"num": "releve", "label": "relevé", "title": "Relevé de frais généraux",
+             "form_pages": (1, 1), "notice_pages": (2, 2)},
+        ],
+    },
+    {
+        # Demande de remboursement, transfert et reversement de crédits
+        # d'impôt, de créances et de réductions d'impôt: cadres I to V (pages 1
+        # and 2), the precisions of the cadres (page 3), one PDF.
+        "dir": "dgfip/2573_sd/2026",
+        "module": "Remb2573_2026",
+        "name": "2573-SD",
+        "title": "Impôt sur les sociétés et contributions assimilées, demande de remboursement, transfert et reversement de crédits d'impôt, de créances et de réductions d'impôt",
+        "year": 2026,
+        "cerfa": "12486*18",
+        "retrieved": "2026-12-14",
+        "notice_no": "2573-SD, page 3 du formulaire",
+        "form": "2573-sd_5287",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2573-sd/2026/2573-sd_5287.pdf",
+        "notice": "2573-sd_5287",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2573-sd/2026/2573-sd_5287.pdf",
+        "parts": [
+            # The lines of the PDF do not come in reading order: one part for the whole form.
+            {"num": "demande", "label": "demande", "title": "Demande de remboursement, transfert et reversement de créances",
+             "form_pages": (1, 2), "notice_pages": (3, 3)},
+        ],
+    },
+    {
+        # Réductions et crédits d'impôt (CGI ann. III 49 septies Q): the form
+        # (pages 1 and 2), its news and information (page 3), the annexe III
+        # of the mécénat (page 4).
+        "dir": "dgfip/2069_rci_sd/2026",
+        "module": "Rci2069_2026",
+        "name": "2069-RCI-SD",
+        "title": "Réductions et crédits d'impôt",
+        "year": 2026,
+        "cerfa": "15252*12",
+        "retrieved": "2026-12-14",
+        "notice_no": "2069-RCI-SD, page 3 du formulaire",
+        "form": "2069-rci-sd_5302",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2069-rci-sd/2026/2069-rci-sd_5302.pdf",
+        "notice": "2069-rci-sd_5302",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2069-rci-sd/2026/2069-rci-sd_5302.pdf",
+        "parts": [
+            {"num": "credits", "label": "cadres I et II", "title": "Réductions et crédits d'impôt",
+             "form_pages": (1, 2), "notice_pages": (3, 3)},
+            {"num": "mecenat", "label": "annexe, cadre III", "title": "Mécénat, liste des bénéficiaires finaux",
+             "form_pages": (4, 4)},
+        ],
+    },
+]
+
+
 def _millesime(of, notice_ends=None, **changes):
     """Another millésime of the form of SOURCES held in `of`: its entry, with what differs
     (notice_ends: {part: first line after its notice}, where the notice goes on otherwise)."""
@@ -735,14 +805,20 @@ def plan():
            "  `08 ... | 0207`) or its 2-digit case (2572: `I-A05 ... | 15`) is not counted",
            "  again. Some forms have their own rule (`BOXES` in `scripts/formulaires.py`): 2039",
            "  numbers its lines 1 to 20 at the end of the row, the BPF letters and numbers its",
-           "  lines, 2059-A has lines 13 to 20 under a grid without codes. A form whose fields",
-           "  carry no code (2065, 2059-B to D, 3519) has no box in this count.",
+           "  lines, 2059-A has lines 13 to 20 under a grid without codes. Forms that print",
+           "  no codes (2067, 2573, 2069-RCI) list their boxes by their printed label: the",
+           "  columns of 2067 (`colonne 1` to `colonne 10`) and its cadre C, the columns of each",
+           "  cadre of 2573 (`I – montant du remboursement demandé`), the lines of 2069-RCI",
+           "  (`flotte de vélos`, `crédit d'impôt recherche`). Other forms whose fields carry",
+           "  no code (2065, 2059-B to D, 3519) have no box in this count.",
            "- **In Catala** when the code of the part (its `catala` and `catala-metadata`",
            "  blocks, before `### Tests`) names the box: as an identifier (`ligne_fa`,",
            "  `case_08`, `i_a01`, `base_ab`, a constructor `Ligne316`), or in a comment (`#",
            "  Cases FS, FT et FU.`, `# « Total ... | 232 »`), a range `lignes 08 à 5B` naming",
-           "  every box between. A box a comment names as an input the declarant gives counts:",
-           "  the part then says what goes in it.",
+           "  every box between. A box named by its label is covered when a comment holds the",
+           "  label, whatever the case (the longest labels first, so that `I – nature de la",
+           "  créance` does not count inside a longer label). A box a comment names as an input",
+           "  the declarant gives counts: the part then says what goes in it.",
            "", "## Forms", ""]
     for src in SOURCES:
         form = read_lines(src["form"])
@@ -812,6 +888,43 @@ BOXES = {
     "dgefp/10443": {"cell": re.compile(r"^([a-z]|\d{1,2}) *└"), "lead": None},
     # A grid of rows 1 to 12 and columns 1 to 11 without codes; lines 13 to 20 below it.
     "dgfip/2050_liasse:2059_a": {"codes": ["13", "14", "15", "16", "17", "18", "19", "20"]},
+    # Forms that print no codes: their boxes, named by their printed label.
+    "dgfip/2067_sd": {"codes": [f"colonne {i}" for i in range(1, 11)] + [
+        "total des dépenses de l'exercice", "total des dépenses de l'exercice précédent",
+        "bénéfices imposables de l'exercice", "bénéfices imposables de l'exercice précédent"]},
+    "dgfip/2573_sd": {"codes": [
+        "I – nature de la créance", "I – année d'origine de la créance", "I – nature de la procédure",
+        "I – date d'ouverture de la procédure", "I – montant de l'intérêt légal",
+        "I – montant du remboursement demandé", "I – motif de la demande", "I – typologie d'impôt ou taxe",
+        "I – montant à utiliser", "I – date de l'échéance",
+        "II – SIREN de la société tête de groupe",
+        "II – date de clôture de l'exercice de détermination de la créance", "II – date de cession de la créance",
+        "II – SIREN de la société à l'origine de la créance", "II – montant de la cession",
+        "III – SIREN de la société absorbante", "III – nature du crédit", "III – date de clôture de l'exercice",
+        "III – date du transfert de la créance", "III – SIREN de la société à l'origine de la créance",
+        "III – montant du transfert",
+        "IV – nature du crédit", "IV – date de clôture de l'exercice", "IV – date du transfert de la créance",
+        "IV – montant du reversement", "IV – intérêt de retard"]},
+    "dgfip/2069_rci_sd:credits": {"codes": [
+        "flotte de vélos", "mécénat", "consentis à des organismes dont le siège est situé au sein de l'Union européenne",
+        "versés aux fédérations ou unions d'organismes", "compétitivité et l'emploi", "dont montant préfinancé",
+        "rémunérations versées n'excédant pas 2,5 SMIC", "rémunérations éligibles à la majoration",
+        "quote-part de crédit d'impôt résultant de la participation",
+        "collectivités d'outre-mer et en Nouvelle-Calédonie",
+        "logement locatif intermédiaire", "rachat du capital d'une société par ses salariés", "production déléguée",
+        "production d'œuvres audiovisuelles", "production exécutive", "spectacles vivants",
+        "représentations théâtrales", "rénovation énergétique des bâtiments à usage tertiaire",
+        "haute valeur environnementale", "industrie verte", "prêt avance mutation",
+        "carburants d'aviation durables", "valeurs mobilières", "investissement en Corse",
+        "crédit d'impôt recherche", "dépenses exposées dans des exploitations situées dans les DOM",
+        "recherche collaborative", "prêt à taux zéro mobilité", "crédit d'impôt famille", "agriculture biologique",
+        "œuvres phonographiques", "métiers d'art", "jeux vidéo", "œuvres musicales", "Éco-PTZ",
+        "prêt à taux zéro renforcé", "remplacement temporaire de l'exploitant agricole",
+        "outre-mer dans le secteur productif", "outre-mer dans le secteur du logement social"]},
+    "dgfip/2069_rci_sd:mecenat": {"codes": [
+        "nom du bénéficiaire", "adresse du bénéficiaire", "identification du bénéficiaire", "montant des dons",
+        "date de versement", "nom de l'intermédiaire", "adresse de l'intermédiaire",
+        "identification de l'intermédiaire", "valeur de la contrepartie"]},
     # The declaration prints its boxes without codes.
     "dgfip/2065_sd": {"codes": []},
     # The page number printed before the title.
@@ -876,6 +989,18 @@ def covered_boxes(code, boxes):
     found = set()
     idents = {t.lower() for t in re.findall(r"[A-Za-zÀ-ÿœ0-9_]+", re.sub(r"#.*", "", code))}
     comments = "\n".join(re.findall(r"#(.*)", code))
+    # Boxes named by their printed label (forms without codes, BOXES "codes"): the label
+    # in a comment, whatever the case, the longest labels first so that a label inside
+    # a longer one is not counted for it.
+    labels = [b for b in boxes if re.search(r"[a-zà-ÿ ]", b)]
+    if labels:
+        flat = " ".join(c.strip() for c in comments.split("\n")).replace("’", "'").lower()
+        for b in sorted(labels, key=len, reverse=True):
+            pat = re.compile(rf"(?<![\w–-]){re.escape(b.replace('’', chr(39)).lower())}(?![\w])")
+            if pat.search(flat):
+                found.add(b)
+                flat = pat.sub(lambda m: " " * len(m.group(0)), flat)
+        boxes = [b for b in boxes if b not in labels]
     norm = {b: b.lower().replace("-", "_") for b in boxes}
     for b, n in norm.items():
         pat = re.compile(rf"(^|_){BOX_WORDS}_{re.escape(n)}(_|$)")
