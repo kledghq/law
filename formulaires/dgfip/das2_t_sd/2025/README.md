@@ -4,4 +4,4 @@
 
 - [Formulaire (cerfa n° 10144*30)](https://www.impots.gouv.fr/sites/default/files/formulaires/das2/2025/das2_5236.pdf)
 
-- [État des sommes versées et remarques](article_etat.md)
+- [État des sommes versées et remarques](article_etat.catala_fr): in Catala, module Das2_2025_etat
