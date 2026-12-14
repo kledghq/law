@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Première Partie : Impôts d'État](../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../README.md) › [Chapitre IV : Dispositions communes aux impôts et taxes, revenus et bénéfices visés aux chapitres I à III](../README.md)
 
-143 articles, 5 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+143 articles, 7 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -41,10 +41,10 @@
 - [XIII : Régime fiscal des sociétés civiles ayant pour objet la construction d'immeubles en vue de la vente](xiii/README.md): 1 article
 - [XVIII : Déclaration des commissions, courtages, ristournes, honoraires, des droits d'auteur, des rémunérations d'associés et des parts de bénéfices](xviii/README.md): 3 articles, 1 in Catala
 - [XVIII bis : Information de leurs utilisateurs par les plates-formes de mise en relation par voie électronique](xviii_bis/README.md): 1 article
-- [XX : Attribution de l'avoir fiscal aux non-résidents](xx/README.md): 1 article
+- [XX : Attribution de l'avoir fiscal aux non-résidents](xx/README.md): 1 article, 1 in Catala
 - [XX bis : Déclaration des sociétés de gestion de fonds communs de placement à risques, de fonds professionnels de capital investissement et des sociétés de capital-risque](xx_bis/README.md): 1 article
 - [XX ter : Déclaration des investissements réalisés outre-mer](xx_ter/README.md): 2 articles
-- [XIX : Déclaration des revenus de capitaux mobiliers (IFU)](xix/README.md): 5 articles
+- [XIX : Déclaration des revenus de capitaux mobiliers (IFU)](xix/README.md): 5 articles, 1 in Catala
 - [XXI : Mesures de publicité](xxi/README.md): 2 articles, 1 in Catala
 - [XXIII : Prélèvement de 50 % sur certains profits immobiliers réalisés par les personnes physiques ou sociétés n'ayant pas d'établissement en France.](xxiii/README.md): 1 article
 - [XXIII bis : Imposition des plus-values réalisées par les personnes physiques ou sociétés qui ne sont pas fiscalement domiciliées en France](xxiii_bis/README.md): 3 articles

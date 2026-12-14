@@ -1,0 +1,188 @@
+> Module Cgi_242_quater
+
+## Code général des impôts, article 242 quater
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre IV : Dispositions communes aux impôts et taxes, revenus et bénéfices visés aux chapitres I à III ; Section II : Impôt sur le revenu et impôt sur les sociétés ; XX : Attribution de l'avoir fiscal aux non-résidents_
+
+**Délai de la demande de dispense du prélèvement sur les dividendes et les
+intérêts.** Le champ DemandeDeDispense donne, pour des revenus payés à la
+date d'appréciation, la date limite de la demande de dispense des
+prélèvements du I de l'article 117 quater (revenus distribués) et du I de
+l'article 125 A (produits de placement à revenu fixe) : le 30 novembre de
+l'année précédant celle du paiement ; l'année du revenu fiscal de référence
+de l'attestation (l'avant-dernière année précédant le paiement) ; et si une
+demande faite à une date donnée est dans le délai. Les seuils du revenu
+fiscal de référence sont ceux des articles 117 quater et 125 A (modules
+Cgi_117_quater et Cgi_125_a). La dérogation pour les produits des contrats
+de capitalisation (125-0 A, 158) n'est pas écrite. Deux versions, de même
+règle pour ce qui est écrit ici : du 2018-01-01 au 2020-12-31 et depuis le
+2020-12-31. Avant 2018, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi242quater_2018_01_01
+  -- Cgi242quater_2020_12_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DemandeDeDispense:
+  # Date du paiement des revenus.
+  entrée date_appréciation contenu date
+  # Date à laquelle le bénéficiaire produit son attestation au payeur.
+  entrée date_demande contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # « au plus tard le 30 novembre de l'année précédant celle du paiement ».
+  résultat date_limite contenu date
+  # Année des revenus dont le revenu fiscal de référence est attesté.
+  résultat année_revenu_fiscal_de_référence contenu entier
+  résultat dans_le_délai contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi242quater_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-12-31|
+  conséquence égal à Cgi242quater_2020_12_31
+```
+
+### Version du 2018-01-01 au 2020-12-31 | LEGIARTI000036427348
+
+Les personnes physiques mentionnées au dernier alinéa du 1 du I de l'article
+117 quater et au dernier alinéa du I de l'article 125 A formulent, sous leur
+responsabilité, leur demande de dispense des prélèvements prévus aux mêmes I
+au plus tard le 30 novembre de l'année précédant celle du paiement des revenus
+mentionnés auxdits I, en produisant, auprès des personnes qui en assurent le
+paiement, une attestation sur l'honneur indiquant que leur revenu fiscal de
+référence figurant sur l'avis d'imposition établi au titre des revenus de
+l'avant-dernière année précédant le paiement des revenus mentionnés aux mêmes
+I est inférieur aux montants mentionnés au dernier alinéa du 1 du I de
+l'article 117 quater et au dernier alinéa du I de l'article 125 A. Par
+dérogation, les contribuables formulent leur demande de dispense de
+prélèvement prévu au 2 du II de l'article 125-0 A au plus tard lors de
+l'encaissement des revenus.
+
+Les personnes qui assurent le paiement des revenus mentionnés au premier
+alinéa sont tenues de produire cette attestation sur demande de
+l'administration.
+
+### Version à compter du 2020-12-31 | LEGIARTI000042909872
+
+Les personnes physiques mentionnées au dernier alinéa du 1 du I de l'article
+117 quater et au dernier alinéa du I de l'article 125 A formulent, sous leur
+responsabilité, leur demande de dispense des prélèvements prévus aux mêmes I
+au plus tard le 30 novembre de l'année précédant celle du paiement des revenus
+mentionnés auxdits I, en produisant, auprès des personnes qui en assurent le
+paiement, une attestation sur l'honneur indiquant que leur revenu fiscal de
+référence figurant sur l'avis d'imposition établi au titre des revenus de
+l'avant-dernière année précédant le paiement des revenus mentionnés aux mêmes
+I est inférieur aux montants mentionnés au dernier alinéa du 1 du I de
+l'article 117 quater et au dernier alinéa du I de l'article 125 A. Par
+dérogation, les contribuables formulent leur demande de dispense de
+prélèvement prévu au 2 du II de l'article 125-0 A et au 2° du b quinquies du 5
+de l'article 158 au plus tard lors de l'encaissement des revenus.
+
+Les personnes qui assurent le paiement des revenus mentionnés au premier
+alinéa sont tenues de produire cette attestation sur demande de
+l'administration.
+
+```catala
+champ d'application DemandeDeDispense:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « au plus tard le 30 novembre de l'année précédant celle du paiement des
+  # revenus »
+  définition date_limite égal à
+    Date.depuis_année_mois_jour de
+      (Date.accès_année de date_appréciation - 1), 11, 30
+  # « l'avis d'imposition établi au titre des revenus de l'avant-dernière
+  # année précédant le paiement »
+  définition année_revenu_fiscal_de_référence égal à
+    Date.accès_année de date_appréciation - 2
+  définition dans_le_délai égal à
+    applicable et date_demande <= date_limite
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvantDispense:
+  résultat r contenu DemandeDeDispense
+
+champ d'application TestAvantDispense:
+  définition r égal à résultat de DemandeDeDispense avec {
+    -- date_appréciation: |2017-12-31| -- date_demande: |2016-11-30| }
+  assertion non r.applicable et non r.dans_le_délai
+
+#[test]
+déclaration champ d'application TestDélai:
+  résultat le_jour contenu DemandeDeDispense
+  résultat le_lendemain contenu DemandeDeDispense
+  résultat version_2018 contenu DemandeDeDispense
+  résultat bascule contenu DemandeDeDispense
+
+champ d'application TestDélai:
+  # Dividende payé le 15 juin 2026 : demande au plus tard le 30 novembre 2025,
+  # revenu fiscal de référence des revenus de 2024.
+  définition le_jour égal à résultat de DemandeDeDispense avec {
+    -- date_appréciation: |2026-06-15| -- date_demande: |2025-11-30| }
+  définition le_lendemain égal à résultat de DemandeDeDispense avec {
+    -- date_appréciation: |2026-06-15| -- date_demande: |2025-12-01| }
+  # Première version : paiement du 2 janvier 2018.
+  définition version_2018 égal à résultat de DemandeDeDispense avec {
+    -- date_appréciation: |2018-01-02| -- date_demande: |2017-11-30| }
+  # De part et d'autre du 2020-12-31.
+  définition bascule égal à résultat de DemandeDeDispense avec {
+    -- date_appréciation: |2020-12-30| -- date_demande: |2019-12-01| }
+  assertion le_jour.date_limite = |2025-11-30|
+  assertion le_jour.année_revenu_fiscal_de_référence = 2024
+  assertion le_jour.dans_le_délai
+  assertion non le_lendemain.dans_le_délai
+  assertion version_2018.dans_le_délai
+  assertion version_2018.année_revenu_fiscal_de_référence = 2016
+  assertion bascule.date_limite = |2019-11-30| et non bascule.dans_le_délai
+
+#[test]
+déclaration champ d'application TestVersions:
+  résultat avant contenu Texte
+  résultat après contenu Texte
+
+champ d'application TestVersions:
+  définition avant égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2020-12-30| }).texte
+  définition après égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2020-12-31| }).texte
+  assertion avant sous forme Cgi242quater_2018_01_01
+  assertion après sous forme Cgi242quater_2020_12_31
+```

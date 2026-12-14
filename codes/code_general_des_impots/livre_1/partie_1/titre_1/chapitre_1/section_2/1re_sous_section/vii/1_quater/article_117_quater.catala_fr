@@ -1,0 +1,298 @@
+> Module Cgi_117_quater
+
+## Code général des impôts, article 117 quater
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; VII : Revenus des capitaux mobiliers ; 1 quater : Prélèvement sur les dividendes_
+
+**Prélèvement sur les revenus distribués (dividendes), 2018 et après.** Le
+champ PrélèvementRevenusDistribués dit si une personne physique domiciliée
+en France qui reçoit des revenus distribués (articles 108 à 117 bis et 120
+à 123 bis) est assujettie au prélèvement de 12,8 % du I, 1, sur leur
+montant brut ; si elle peut en être dispensée (revenu fiscal de référence
+de l'avant-dernière année inférieur à 50 000 €, ou 75 000 € en imposition
+commune ; délai : article 242 quater, module Cgi_242_quater) ; les
+exclusions du I, 2 (revenus compris dans un bénéfice professionnel, titres
+d'un PEA, revenus exonérés des articles 163 quinquies B à C bis) ; qui
+déclare et acquitte le prélèvement : le payeur établi en France (II), dans
+le délai de l'article 1671 C (module Cgi_1671_c) ; avec un payeur établi
+hors de France, seuls les foyers au-dessus des seuils y sont assujettis et
+le contribuable ou son mandataire l'acquitte (III, 1). Le prélèvement est
+au centime le plus proche (la déclaration n° 2777 arrondit à l'euro). Une
+version depuis le 2018-01-01 ; avant, pas de règle (le taux était de 21 %).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi117quater_2018_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PrélèvementRevenusDistribués:
+  # Date du paiement des revenus.
+  entrée date_appréciation contenu date
+  # Domicile fiscal en France au sens de l'article 4 B.
+  entrée domicilié_en_france contenu booléen
+  # La personne qui assure le paiement est établie en France.
+  entrée payeur_établi_en_france contenu booléen
+  # I, 2, a : revenus pris en compte pour le bénéfice imposable d'une entreprise.
+  entrée compris_dans_un_bénéfice_professionnel contenu booléen
+  # I, 2, b : titres détenus dans un plan d'épargne en actions.
+  entrée titres_d_un_pea contenu booléen
+  # I, 2, c : revenus exonérés des articles 163 quinquies B à 163 quinquies C bis.
+  entrée exonéré_163_quinquies contenu booléen
+  # Revenu fiscal de référence de l'avant-dernière année du foyer.
+  entrée revenu_fiscal_de_référence contenu argent
+  entrée imposition_commune contenu booléen
+  # Le bénéficiaire a demandé la dispense dans le délai de l'article 242 quater.
+  entrée dispense_demandée contenu booléen
+  entrée montant_brut contenu argent
+  interne texte contenu Texte
+  interne dans_le_champ contenu booléen
+  résultat applicable contenu booléen
+  résultat seuil_dispense contenu argent
+  résultat dispense_possible contenu booléen
+  résultat dispensé contenu booléen
+  résultat assujetti contenu booléen
+  # II : déclaré, opéré et acquitté par le payeur établi en France.
+  résultat opéré_par_le_payeur contenu booléen
+  résultat taux contenu décimal
+  résultat prélèvement contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi117quater_2018_01_01
+```
+
+### Version à compter du 2018-01-01 | LEGIARTI000036428175
+
+I.-1. Les personnes physiques fiscalement domiciliées en France au sens de
+l'article 4 B qui bénéficient de revenus distribués mentionnés aux articles
+108 à 117 bis et 120 à 123 bis sont assujetties à un prélèvement au taux de
+12,8 % .
+
+Pour le calcul de ce prélèvement, les revenus mentionnés au premier alinéa du
+présent 1 sont retenus pour leur montant brut.
+
+Toutefois, les personnes physiques appartenant à un foyer fiscal dont le
+revenu fiscal de référence de l'avant-dernière année, tel que défini au 1° du
+IV de l'article 1417, est inférieur à 50 000 € pour les contribuables
+célibataires, divorcés ou veufs et à 75 000 € pour les contribuables soumis à
+une imposition commune peuvent demander à être dispensées de ce prélèvement
+dans les conditions prévues à l'article 242 quater.
+
+2. Le prélèvement prévu au 1 ne s'applique pas :
+
+a) Aux revenus qui sont pris en compte pour la détermination du bénéfice
+imposable d'une entreprise industrielle, commerciale, artisanale ou agricole,
+ou d'une profession non commerciale ;
+
+b) Aux revenus afférents à des titres détenus dans un plan d'épargne en
+actions défini à l'article 163 quinquies D ;
+
+c) Aux revenus mentionnés aux articles 163 quinquies B à 163 quinquies C bis
+exonérés d'impôt sur le revenu dans les conditions prévues aux articles 163
+quinquies B à 163 quinquies C bis.
+
+II. ― Lorsque la personne qui assure le paiement des revenus pour lesquels le
+contribuable est soumis au prélèvement prévu au I est établie en France, les
+revenus sont déclarés et le prélèvement correspondant est opéré et acquitté
+par ladite personne dans les délais prévus à l'article 1671 C.
+
+III. ― 1. Lorsque la personne qui assure le paiement des revenus mentionnés au
+premier alinéa du 1 du I est établie hors de France, seules les personnes
+physiques appartenant à un foyer fiscal dont le revenu fiscal de référence de
+l'avant-dernière année, tel que défini au 1° du IV de l'article 1417, est égal
+ou supérieur aux montants mentionnés au troisième alinéa du 1 du I du présent
+article sont assujetties au prélèvement prévu au même I. Les revenus sont
+déclarés et le prélèvement correspondant est acquitté dans les délais prévus à
+l'article 1671 C :
+
+a) soit par le contribuable lui-même ;
+
+b) soit par la personne qui assure le paiement des revenus, lorsqu'elle est
+établie dans un Etat membre de l'Union européenne, ou dans un autre Etat
+partie à l'accord sur l'Espace économique européen ayant conclu avec la France
+une convention d'assistance administrative en vue de lutter contre la fraude
+et l'évasion fiscales, et qu'elle a été mandatée à cet effet par le
+contribuable.
+
+[...]
+
+```catala
+champ d'application PrélèvementRevenusDistribués:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # I, 1, premier alinéa, et I, 2, a à c.
+  définition dans_le_champ égal à
+    applicable et domicilié_en_france
+    et non compris_dans_un_bénéfice_professionnel
+    et non titres_d_un_pea et non exonéré_163_quinquies
+  # I, 1, troisième alinéa : « inférieur à 50 000 € pour les contribuables
+  # célibataires, divorcés ou veufs et à 75 000 € pour les contribuables
+  # soumis à une imposition commune ».
+  définition seuil_dispense égal à
+    si non applicable alors 0 €
+    sinon si imposition_commune alors 75 000 € sinon 50 000 €
+  # Payeur en France : la dispense se demande (I, 1) ; payeur hors de
+  # France : les foyers sous le seuil ne sont pas assujettis (III, 1).
+  définition dispense_possible égal à
+    dans_le_champ et payeur_établi_en_france
+    et revenu_fiscal_de_référence < seuil_dispense
+  définition dispensé égal à dispense_possible et dispense_demandée
+  définition assujetti égal à
+    dans_le_champ et
+    (si payeur_établi_en_france alors non dispensé
+     sinon revenu_fiscal_de_référence >= seuil_dispense)
+  définition opéré_par_le_payeur égal à
+    assujetti et payeur_établi_en_france
+  # « un prélèvement au taux de 12,8 % » ; « retenus pour leur montant brut ».
+  définition taux égal à si applicable alors 0,128 sinon 0,0
+  définition prélèvement égal à
+    si assujetti alors montant_brut * taux sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRevenusDistribués:
+  résultat avant contenu PrélèvementRevenusDistribués
+  résultat sasu contenu PrélèvementRevenusDistribués
+  résultat dispensé contenu PrélèvementRevenusDistribués
+  résultat sans_demande contenu PrélèvementRevenusDistribués
+  résultat au_seuil contenu PrélèvementRevenusDistribués
+  résultat commune contenu PrélèvementRevenusDistribués
+  résultat pea contenu PrélèvementRevenusDistribués
+  résultat professionnel contenu PrélèvementRevenusDistribués
+  résultat payeur_étranger_sous_seuil contenu PrélèvementRevenusDistribués
+  résultat payeur_étranger contenu PrélèvementRevenusDistribués
+  résultat non_résident contenu PrélèvementRevenusDistribués
+  résultat gros contenu PrélèvementRevenusDistribués
+
+champ d'application TestRevenusDistribués:
+  définition avant égal à résultat de PrélèvementRevenusDistribués avec {
+    -- date_appréciation: |2017-12-31| -- domicilié_en_france: vrai
+    -- payeur_établi_en_france: vrai
+    -- compris_dans_un_bénéfice_professionnel: faux -- titres_d_un_pea: faux
+    -- exonéré_163_quinquies: faux -- revenu_fiscal_de_référence: 80 000 €
+    -- imposition_commune: faux -- dispense_demandée: faux
+    -- montant_brut: 10 000 € }
+  # Dividende d'une SASU à son président, le 2018-01-01.
+  définition sasu égal à résultat de PrélèvementRevenusDistribués avec {
+    -- date_appréciation: |2018-01-01| -- domicilié_en_france: vrai
+    -- payeur_établi_en_france: vrai
+    -- compris_dans_un_bénéfice_professionnel: faux -- titres_d_un_pea: faux
+    -- exonéré_163_quinquies: faux -- revenu_fiscal_de_référence: 80 000 €
+    -- imposition_commune: faux -- dispense_demandée: faux
+    -- montant_brut: 10 000 € }
+  définition dispensé égal à résultat de PrélèvementRevenusDistribués avec {
+    -- date_appréciation: |2026-06-15| -- domicilié_en_france: vrai
+    -- payeur_établi_en_france: vrai
+    -- compris_dans_un_bénéfice_professionnel: faux -- titres_d_un_pea: faux
+    -- exonéré_163_quinquies: faux -- revenu_fiscal_de_référence: 49 999,99 €
+    -- imposition_commune: faux -- dispense_demandée: vrai
+    -- montant_brut: 10 000 € }
+  définition sans_demande égal à résultat de PrélèvementRevenusDistribués avec {
+    -- date_appréciation: |2026-06-15| -- domicilié_en_france: vrai
+    -- payeur_établi_en_france: vrai
+    -- compris_dans_un_bénéfice_professionnel: faux -- titres_d_un_pea: faux
+    -- exonéré_163_quinquies: faux -- revenu_fiscal_de_référence: 10 000 €
+    -- imposition_commune: faux -- dispense_demandée: faux
+    -- montant_brut: 1 234,56 € }
+  définition au_seuil égal à résultat de PrélèvementRevenusDistribués avec {
+    -- date_appréciation: |2026-06-15| -- domicilié_en_france: vrai
+    -- payeur_établi_en_france: vrai
+    -- compris_dans_un_bénéfice_professionnel: faux -- titres_d_un_pea: faux
+    -- exonéré_163_quinquies: faux -- revenu_fiscal_de_référence: 50 000 €
+    -- imposition_commune: faux -- dispense_demandée: vrai
+    -- montant_brut: 10 000 € }
+  définition commune égal à résultat de PrélèvementRevenusDistribués avec {
+    -- date_appréciation: |2026-06-15| -- domicilié_en_france: vrai
+    -- payeur_établi_en_france: vrai
+    -- compris_dans_un_bénéfice_professionnel: faux -- titres_d_un_pea: faux
+    -- exonéré_163_quinquies: faux -- revenu_fiscal_de_référence: 74 999 €
+    -- imposition_commune: vrai -- dispense_demandée: vrai
+    -- montant_brut: 10 000 € }
+  définition pea égal à résultat de PrélèvementRevenusDistribués avec {
+    -- date_appréciation: |2026-06-15| -- domicilié_en_france: vrai
+    -- payeur_établi_en_france: vrai
+    -- compris_dans_un_bénéfice_professionnel: faux -- titres_d_un_pea: vrai
+    -- exonéré_163_quinquies: faux -- revenu_fiscal_de_référence: 80 000 €
+    -- imposition_commune: faux -- dispense_demandée: faux
+    -- montant_brut: 10 000 € }
+  définition professionnel égal à résultat de PrélèvementRevenusDistribués avec {
+    -- date_appréciation: |2026-06-15| -- domicilié_en_france: vrai
+    -- payeur_établi_en_france: vrai
+    -- compris_dans_un_bénéfice_professionnel: vrai -- titres_d_un_pea: faux
+    -- exonéré_163_quinquies: faux -- revenu_fiscal_de_référence: 80 000 €
+    -- imposition_commune: faux -- dispense_demandée: faux
+    -- montant_brut: 10 000 € }
+  définition payeur_étranger_sous_seuil égal à
+    résultat de PrélèvementRevenusDistribués avec {
+    -- date_appréciation: |2026-06-15| -- domicilié_en_france: vrai
+    -- payeur_établi_en_france: faux
+    -- compris_dans_un_bénéfice_professionnel: faux -- titres_d_un_pea: faux
+    -- exonéré_163_quinquies: faux -- revenu_fiscal_de_référence: 49 000 €
+    -- imposition_commune: faux -- dispense_demandée: faux
+    -- montant_brut: 10 000 € }
+  définition payeur_étranger égal à résultat de PrélèvementRevenusDistribués avec {
+    -- date_appréciation: |2026-06-15| -- domicilié_en_france: vrai
+    -- payeur_établi_en_france: faux
+    -- compris_dans_un_bénéfice_professionnel: faux -- titres_d_un_pea: faux
+    -- exonéré_163_quinquies: faux -- revenu_fiscal_de_référence: 50 000 €
+    -- imposition_commune: faux -- dispense_demandée: faux
+    -- montant_brut: 10 000 € }
+  définition non_résident égal à résultat de PrélèvementRevenusDistribués avec {
+    -- date_appréciation: |2026-06-15| -- domicilié_en_france: faux
+    -- payeur_établi_en_france: vrai
+    -- compris_dans_un_bénéfice_professionnel: faux -- titres_d_un_pea: faux
+    -- exonéré_163_quinquies: faux -- revenu_fiscal_de_référence: 0 €
+    -- imposition_commune: faux -- dispense_demandée: faux
+    -- montant_brut: 10 000 € }
+  définition gros égal à résultat de PrélèvementRevenusDistribués avec {
+    -- date_appréciation: |2026-06-15| -- domicilié_en_france: vrai
+    -- payeur_établi_en_france: vrai
+    -- compris_dans_un_bénéfice_professionnel: faux -- titres_d_un_pea: faux
+    -- exonéré_163_quinquies: faux -- revenu_fiscal_de_référence: 0 €
+    -- imposition_commune: faux -- dispense_demandée: faux
+    -- montant_brut: 30 000 000 € }
+  assertion non avant.applicable et non avant.assujetti
+  assertion sasu.assujetti et sasu.opéré_par_le_payeur
+  assertion sasu.prélèvement = 1 280 € et sasu.seuil_dispense = 50 000 €
+  assertion dispensé.dispensé et non dispensé.assujetti
+  assertion dispensé.prélèvement = 0 €
+  assertion sans_demande.dispense_possible et sans_demande.assujetti
+  assertion sans_demande.prélèvement = 158,02 €
+  assertion non au_seuil.dispense_possible et au_seuil.prélèvement = 1 280 €
+  assertion commune.seuil_dispense = 75 000 € et commune.dispensé
+  assertion non pea.assujetti et non professionnel.assujetti
+  assertion non payeur_étranger_sous_seuil.assujetti
+  assertion payeur_étranger.assujetti et non payeur_étranger.opéré_par_le_payeur
+  assertion non non_résident.assujetti
+  assertion gros.prélèvement = 3 840 000 €
+```

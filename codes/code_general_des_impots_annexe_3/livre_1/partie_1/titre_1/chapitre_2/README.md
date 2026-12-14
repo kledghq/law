@@ -2,7 +2,7 @@
 
 [Code général des impôts, annexe III](../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../README.md) › [Première partie : Impôts d'État](../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../README.md)
 
-166 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+166 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -15,7 +15,7 @@
 - [Section 0I : Sociétés de personnes et assimilées](section_0i/README.md): 9 articles
 - [Section I : Déclarations des commissions, courtages, ristournes, honoraires et droits d'auteur](section_1/README.md): 3 articles
 - [Section II : Déclaration de certaines rémunérations d'associés et parts de bénéfices](section_2/README.md): 1 article
-- [Section II bis : Déclarations concernant les revenus de capitaux mobiliers](section_2_bis/README.md): 7 articles
+- [Section II bis : Déclarations concernant les revenus de capitaux mobiliers](section_2_bis/README.md): 7 articles, 2 in Catala
 - [Section II ter : Déclaration à produire par les entreprises nouvelles bénéficiant des dispositions de l'article 44 sexies du code général des impôts](section_2_ter/README.md): 1 article
 - [Section II quater : Entreprises implantées dans les zones franches urbaines- territoires entrepreneurs](section_2_quater/README.md): 5 articles
 - [Section II quinquies : Entreprises implantées en Corse](section_2_quinquies/README.md): 1 article

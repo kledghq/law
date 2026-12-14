@@ -11,6 +11,8 @@ part (cadre). Written by `python3 -I scripts/formulaires.py sync`: do not edit.
 - [Formulaire n° 3517-S-SD, millésime 2026](dgfip/3517_s_sd/2026/README.md)
 - [Formulaire n° 3514-SD, millésime 2015](dgfip/3514_sd/2015/README.md)
 - [Formulaire n° 3519-SD, millésime 2017](dgfip/3519_sd/2017/README.md)
+- [Formulaire n° 2777-SD, millésime 2026](dgfip/2777_sd/2026/README.md)
+- [Formulaire n° 2561, millésime 2026](dgfip/2561/2026/README.md)
 - [Formulaire n° 2572-SD, millésime 2026](dgfip/2572_sd/2026/README.md)
 - [Formulaire n° 10443 (BPF), millésime 2026](dgefp/10443/2026/README.md)
 - [Formulaire n° 2571-SD, millésime 2026](dgfip/2571_sd/2026/README.md)

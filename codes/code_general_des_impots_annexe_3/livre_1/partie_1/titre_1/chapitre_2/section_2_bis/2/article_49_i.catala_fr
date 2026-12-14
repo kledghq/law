@@ -1,0 +1,89 @@
+> Module Cgian3_49_i
+
+## Code général des impôts, annexe III, article 49 I
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre II : Dispositions communes à l'impôt sur le revenu et à l'impôt sur les sociétés ; Section II bis : Déclarations concernant les revenus de capitaux mobiliers ; 2° : Paiement de revenus de valeurs mobilières_
+
+**Remise de l'état au bénéficiaire des revenus.** Le champ RemiseAuClient
+dit que le déclarant de l'article 49 D (IFU) remet « dans tous les cas » à
+son client un état sur le modèle normalisé (le feuillet n° 2561 ter), qui
+tient lieu de certificat de crédit d'impôt. Une version depuis le
+2005-01-01 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian349i_2005_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application RemiseAuClient:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat état_remis_au_client contenu booléen
+  résultat tient_lieu_de_certificat_de_crédit_d_impôt contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2005-01-01|
+  conséquence égal à Cgian349i_2005_01_01
+```
+
+### Version à compter du 2005-01-01 | LEGIARTI000006298449
+
+Le déclarant remet à son client, dans tous les cas, un état rédigé sur le
+modèle de formulaire normalisé visé à l'article 49 H. Ce document tient lieu,
+le cas échéant, du certificat de crédit d'impôt visé aux articles 77 et 78 de
+l'annexe II au code général des impôts.
+
+```catala
+champ d'application RemiseAuClient:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « Le déclarant remet à son client, dans tous les cas, un état ».
+  définition état_remis_au_client égal à applicable
+  définition tient_lieu_de_certificat_de_crédit_d_impôt égal à applicable
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2004-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRemise:
+  résultat avant contenu RemiseAuClient
+  résultat après contenu RemiseAuClient
+
+champ d'application TestRemise:
+  définition avant égal à résultat de RemiseAuClient avec
+    { -- date_appréciation: |2004-12-31| }
+  définition après égal à résultat de RemiseAuClient avec
+    { -- date_appréciation: |2005-01-01| }
+  assertion non avant.état_remis_au_client
+  assertion après.état_remis_au_client
+  assertion après.tient_lieu_de_certificat_de_crédit_d_impôt
+```

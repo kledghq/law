@@ -1,0 +1,634 @@
+> Module Securite_sociale_l136_7
+
+## Code de la sécurité sociale, article L136-7
+
+_Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 6 : Contribution sociale généralisée ; Section 3 : De la contribution sociale sur les produits de placement_
+
+**Contribution sociale généralisée sur les dividendes et les intérêts
+payés à des particuliers, prélevée à la source.** Le champ
+ContributionÀLaSource dit si des revenus distribués (I, 1°) ou des
+intérêts (produits de placement à revenu fixe de l'article 125 A, I,
+premier alinéa) payés par une personne établie en France à une personne
+physique domiciliée en France sont assujettis à la contribution sur les
+produits de placement : sauf revenus d'un plan d'épargne en actions et
+revenus ayant déjà supporté la contribution sur les revenus d'activité
+(L136-3, L136-4) ; si la personne en est redevable (I ter, depuis 2019 :
+pas les personnes relevant d'un régime de sécurité sociale d'un autre État
+de l'Union au sens du règlement 883/2004) ; si le payeur la prélève (I ter,
+deuxième alinéa : pas quand la personne en justifie) ; si elle est
+recouvrée comme le prélèvement de l'article 117 quater (dividendes, V,
+second alinéa, versé dans le délai de l'article 1671 C) ou comme celui de
+l'article 125 A (intérêts, V, premier alinéa, délai de l'article 1678
+quater) ; et si elle entre dans l'acompte du 15 octobre du IV, 1 (pas les
+revenus du 1° du I). Le taux est à l'article L136-8 (module
+Securite_sociale_l136_8). Seuls ces alinéas sont cités ; les autres
+produits (épargne logement, assurance vie, plus-values...) ne sont pas
+écrits. Six versions depuis le 2018-01-01, de même règle pour ce qui est
+écrit ici, sauf le I ter, depuis le 2019-01-01. Avant 2018, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialel1367_2018_01_01
+  -- Securitesocialel1367_2019_01_01
+  -- Securitesocialel1367_2019_10_01
+  -- Securitesocialel1367_2022_01_01
+  -- Securitesocialel1367_2023_03_11
+  -- Securitesocialel1367_2026_02_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération NatureDuRevenu:
+  # Revenus distribués (I, 1°) : dividendes.
+  -- RevenusDistribués
+  # Produits de placement à revenu fixe de l'article 125 A, I (intérêts,
+  # comptes courants d'associés).
+  -- ProduitsDePlacementÀRevenuFixe
+
+déclaration champ d'application ContributionÀLaSource:
+  # Date du paiement des revenus.
+  entrée date_appréciation contenu date
+  entrée nature contenu NatureDuRevenu
+  # Domicile fiscal en France au sens de l'article 4 B du CGI.
+  entrée domicilié_en_france contenu booléen
+  # La personne qui assure le paiement est établie en France.
+  entrée payeur_établi_en_france contenu booléen
+  # Revenus perçus dans un plan d'épargne en actions.
+  entrée plan_d_épargne_en_actions contenu booléen
+  # Revenus ayant déjà supporté la contribution au titre des articles
+  # L136-3 ou L136-4.
+  entrée déjà_soumis_comme_revenus_d_activité contenu booléen
+  # I ter : relève, pour l'assurance maladie, d'une législation d'un autre
+  # État au sens du règlement (CE) n° 883/2004, sans être à la charge d'un
+  # régime obligatoire français.
+  entrée régime_de_sécurité_sociale_étranger contenu booléen
+  # I ter, deuxième alinéa : la personne en a justifié auprès du payeur.
+  entrée justifié_auprès_du_payeur contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat assujetti contenu booléen
+  résultat redevable contenu booléen
+  résultat prélevée_par_le_payeur contenu booléen
+  résultat recouvrée_comme_117_quater contenu booléen
+  résultat dans_l_acompte_d_octobre contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Securitesocialel1367_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Securitesocialel1367_2019_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2019-10-01|
+  conséquence égal à Securitesocialel1367_2019_10_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Securitesocialel1367_2022_01_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2023-03-11|
+  conséquence égal à Securitesocialel1367_2023_03_11
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2026-02-21|
+  conséquence égal à Securitesocialel1367_2026_02_21
+```
+
+### Version du 2018-01-01 au 2019-01-01 | LEGIARTI000036427038
+
+I.-Lorsqu'ils sont payés à des personnes physiques fiscalement domiciliées en
+France au sens de l'article 4 B du code général des impôts, les produits de
+placements sur lesquels sont opérés les prélèvements prévus aux 1 ou 2 du II
+de l'article 125-0 A, aux II et III de l'article 125 A et au I de l'article
+125 D du même code, ainsi que les produits de placements mentionnés au I des
+articles 125 A et 125-0 A du même code retenus pour l'établissement de l'impôt
+sur le revenu lorsque la personne qui en assure le paiement est établie en
+France, sont assujettis à une contribution à l'exception de ceux ayant déjà
+supporté la contribution au titre des articles L. 136-3 et L. 136-4 du présent
+code ou des 3° et 4° du II du présent article.
+
+Sont également assujettis à cette contribution :
+
+1° Lorsqu'ils sont payés à des personnes physiques fiscalement domiciliées en
+France au sens de l'article 4 B du code général des impôts, les revenus
+distribués sur lesquels est opéré le prélèvement prévu à l'article 117 quater
+du même code, ainsi que les revenus distribués mentionnés au 1° du 3 de
+l'article 158 du même code dont le paiement est assuré par une personne
+établie en France et retenus pour l'établissement de l'impôt sur le revenu, à
+l'exception de ceux ayant déjà supporté la contribution au titre des articles
+L. 136-3 et L. 136-4 du présent code. Le présent 1° ne s'applique pas aux
+revenus perçus dans un plan d'épargne en actions défini au 5° du II du présent
+article ;
+
+[...]
+
+IV.-1. La contribution sociale généralisée due par les établissements payeurs
+au titre des mois de décembre et janvier sur les revenus de placement
+mentionnés au présent article, à l'exception de celle due sur les revenus et
+plus-values mentionnés aux 1° et 2° du I et au 8° ter du II, fait l'objet d'un
+versement déterminé sur la base du montant des revenus de placement soumis
+l'année précédente à la contribution sociale généralisée au titre des mois de
+décembre et janvier.
+
+[...]
+
+V.-La contribution visée au premier alinéa du I et aux II et IV ci-dessus est
+assise, contrôlée et recouvrée selon les mêmes règles et sous les mêmes
+sûretés, privilèges et sanctions que le prélèvement mentionné à l'article 125
+A du code général des impôts. Toutefois, la contribution mentionnée au 8° ter
+du II est versée au Trésor dans les quinze premiers jours du mois qui suit la
+date mentionnée à la première phrase du même 8° ter.
+
+La contribution visée au 1° du I est assise, contrôlée et recouvrée selon les
+mêmes règles et sous les mêmes sûretés, privilèges et sanctions que le
+prélèvement mentionné à l'article 117 quater du code général des impôts.
+
+[...]
+
+### Version du 2019-01-01 au 2019-10-01 | LEGIARTI000038055988
+
+I.-Lorsqu'ils sont payés à des personnes physiques fiscalement domiciliées en
+France au sens de l'article 4 B du code général des impôts, les produits de
+placements sur lesquels sont opérés les prélèvements prévus aux 1 ou 2 du II
+de l'article 125-0 A, aux II et III de l'article 125 A et au I de l'article
+125 D du même code, ainsi que les produits de placements mentionnés au I des
+articles 125 A et 125-0 A du même code retenus pour l'établissement de l'impôt
+sur le revenu lorsque la personne qui en assure le paiement est établie en
+France, sont assujettis à une contribution à l'exception de ceux ayant déjà
+supporté la contribution au titre des articles L. 136-3 et L. 136-4 du présent
+code ou des 3° et 4° du II du présent article.
+
+Sont également assujettis à cette contribution :
+
+1° Lorsqu'ils sont payés à des personnes physiques fiscalement domiciliées en
+France au sens de l'article 4 B du code général des impôts, les revenus
+distribués sur lesquels est opéré le prélèvement prévu à l'article 117 quater
+du même code, ainsi que les revenus distribués mentionnés au 1° du 3 de
+l'article 158 du même code dont le paiement est assuré par une personne
+établie en France et retenus pour l'établissement de l'impôt sur le revenu, à
+l'exception de ceux ayant déjà supporté la contribution au titre des articles
+L. 136-3 et L. 136-4 du présent code. Le présent 1° ne s'applique pas aux
+revenus perçus dans un plan d'épargne en actions défini au 5° du II du présent
+article ;
+
+[...]
+
+I ter. - Par dérogation aux I et I bis, ne sont pas redevables de la
+contribution les personnes qui, par application des dispositions du règlement
+(CE) n° 883/2004 du Parlement européen et du Conseil du 29 avril 2004 sur la
+coordination des systèmes de sécurité sociale, relèvent en matière d'assurance
+maladie d'une législation soumise à ces dispositions et qui ne sont pas à la
+charge d'un régime obligatoire de sécurité sociale français.
+
+L'établissement payeur mentionné au 1 du IV ne prélève pas la contribution
+assise sur les revenus de placement dès lors que les personnes titulaires de
+ces revenus justifient, selon des modalités définies par décret, des
+conditions définies au premier alinéa du présent I ter.
+
+[...]
+
+IV.-1. La contribution sociale généralisée due par les établissements payeurs
+au titre des mois de décembre et janvier sur les revenus de placement
+mentionnés au présent article, à l'exception de celle due sur les revenus et
+plus-values mentionnés aux 1° et 2° du I et au 8° ter du II, fait l'objet d'un
+versement déterminé sur la base du montant des revenus de placement soumis
+l'année précédente à la contribution sociale généralisée au titre des mois de
+décembre et janvier.
+
+[...]
+
+V.1-La contribution visée au premier alinéa du I et aux II et IV ci-dessus est
+assise, contrôlée et recouvrée selon les mêmes règles et sous les mêmes
+sûretés, privilèges et sanctions que le prélèvement mentionné à l'article 125
+A du code général des impôts. Toutefois, la contribution mentionnée au 8° ter
+du II est versée au Trésor dans les quinze premiers jours du mois qui suit la
+date mentionnée à la première phrase du même 8° ter.
+
+La contribution visée au 1° du I est assise, contrôlée et recouvrée selon les
+mêmes règles et sous les mêmes sûretés, privilèges et sanctions que le
+prélèvement mentionné à l'article 117 quater du code général des impôts.
+
+[...]
+
+### Version du 2019-10-01 au 2022-01-01 | LEGIARTI000038836925
+
+I.-Lorsqu'ils sont payés à des personnes physiques fiscalement domiciliées en
+France au sens de l'article 4 B du code général des impôts, les produits de
+placements sur lesquels sont opérés les prélèvements prévus aux 1 ou 2 du II
+de l'article 125-0 A, aux II et III de l'article 125 A et au I de l'article
+125 D du même code, ainsi que les produits de placements mentionnés au I des
+articles 125 A et 125-0 A du même code retenus pour l'établissement de l'impôt
+sur le revenu lorsque la personne qui en assure le paiement est établie en
+France, sont assujettis à une contribution à l'exception de ceux ayant déjà
+supporté la contribution au titre des articles L. 136-3 et L. 136-4 du présent
+code ou des 3° et 4° du II du présent article.
+
+Sont également assujettis à cette contribution :
+
+1° Lorsqu'ils sont payés à des personnes physiques fiscalement domiciliées en
+France au sens de l'article 4 B du code général des impôts, les revenus
+distribués sur lesquels est opéré le prélèvement prévu à l'article 117 quater
+du même code, ainsi que les revenus distribués mentionnés au 1° du 3 de
+l'article 158 du même code dont le paiement est assuré par une personne
+établie en France et retenus pour l'établissement de l'impôt sur le revenu, à
+l'exception de ceux ayant déjà supporté la contribution au titre des articles
+L. 136-3 et L. 136-4 du présent code. Le présent 1° ne s'applique pas aux
+revenus perçus dans un plan d'épargne en actions défini au 5° du II du présent
+article ;
+
+[...]
+
+I ter.-Par dérogation aux I et I bis, ne sont pas redevables de la
+contribution les personnes qui, par application des dispositions du règlement
+(CE) n° 883/2004 du Parlement européen et du Conseil du 29 avril 2004 sur la
+coordination des systèmes de sécurité sociale, relèvent en matière d'assurance
+maladie d'une législation soumise à ces dispositions et qui ne sont pas à la
+charge d'un régime obligatoire de sécurité sociale français.
+
+L'établissement payeur mentionné au 1 du IV ne prélève pas la contribution
+assise sur les revenus de placement dès lors que les personnes titulaires de
+ces revenus justifient, selon des modalités définies par décret, des
+conditions définies au premier alinéa du présent I ter.
+
+[...]
+
+IV.-1. La contribution sociale généralisée due par les établissements payeurs
+au titre des mois de décembre et janvier sur les revenus de placement
+mentionnés au présent article, à l'exception de celle due sur les revenus et
+plus-values mentionnés aux 1° et 2° du I et au 8° ter du II, fait l'objet d'un
+versement déterminé sur la base du montant des revenus de placement soumis
+l'année précédente à la contribution sociale généralisée au titre des mois de
+décembre et janvier.
+
+[...]
+
+V.-La contribution visée au premier alinéa du I et aux II et IV ci-dessus est
+assise, contrôlée et recouvrée selon les mêmes règles et sous les mêmes
+sûretés, privilèges et sanctions que le prélèvement mentionné à l'article 125
+A du code général des impôts. Toutefois, la contribution mentionnée au 8° ter
+du II est versée au Trésor dans les quinze premiers jours du mois qui suit la
+date mentionnée à la première phrase du même 8° ter.
+
+La contribution visée au 1° du I est assise, contrôlée et recouvrée selon les
+mêmes règles et sous les mêmes sûretés, privilèges et sanctions que le
+prélèvement mentionné à l'article 117 quater du code général des impôts.
+
+[...]
+
+### Version du 2022-01-01 au 2023-03-11 | LEGIARTI000044990028
+
+I.-Lorsqu'ils sont payés à des personnes physiques fiscalement domiciliées en
+France au sens de l'article 4 B du code général des impôts, les produits de
+placements sur lesquels sont opérés les prélèvements prévus aux 1 ou 2 du II
+de l'article 125-0 A, aux II et III de l'article 125 A et au I de l'article
+125 D du même code, ainsi que les produits de placements mentionnés au I des
+articles 125 A et 125-0 A du même code retenus pour l'établissement de l'impôt
+sur le revenu lorsque la personne qui en assure le paiement est établie en
+France, sont assujettis à une contribution à l'exception de ceux ayant déjà
+supporté la contribution au titre des articles L. 136-3 et L. 136-4 du présent
+code ou des 3° et 4° du II du présent article.
+
+Sont également assujettis à cette contribution :
+
+1° Lorsqu'ils sont payés à des personnes physiques fiscalement domiciliées en
+France au sens de l'article 4 B du code général des impôts, les revenus
+distribués sur lesquels est opéré le prélèvement prévu à l'article 117 quater
+du même code, ainsi que les revenus distribués mentionnés au 1° du 3 de
+l'article 158 du même code dont le paiement est assuré par une personne
+établie en France et retenus pour l'établissement de l'impôt sur le revenu, à
+l'exception de ceux ayant déjà supporté la contribution au titre des articles
+L. 136-3 et L. 136-4 du présent code. Le présent 1° ne s'applique pas aux
+revenus perçus dans un plan d'épargne en actions défini au 5° du II du présent
+article ;
+
+[...]
+
+I ter.-Par dérogation aux I et I bis, ne sont pas redevables de la
+contribution les personnes qui, par application des dispositions du règlement
+(CE) n° 883/2004 du Parlement européen et du Conseil du 29 avril 2004 sur la
+coordination des systèmes de sécurité sociale, relèvent en matière d'assurance
+maladie d'une législation soumise à ces dispositions et qui ne sont pas à la
+charge d'un régime obligatoire de sécurité sociale français.
+
+L'établissement payeur mentionné au 1 du IV ne prélève pas la contribution
+assise sur les revenus de placement dès lors que les personnes titulaires de
+ces revenus justifient, selon des modalités définies par décret, des
+conditions définies au premier alinéa du présent I ter.
+
+[...]
+
+IV.-1. La contribution sociale généralisée due par les établissements payeurs
+au titre des mois de décembre et janvier sur les revenus de placement
+mentionnés au présent article, à l'exception de celle due sur les revenus et
+plus-values mentionnés aux 1° et 2° du I et au 8° ter du II, fait l'objet d'un
+versement déterminé sur la base du montant des revenus de placement soumis
+l'année précédente à la contribution sociale généralisée au titre des mois de
+décembre et janvier.
+
+[...]
+
+V.-La contribution visée au premier alinéa du I et aux II et IV ci-dessus est
+assise, contrôlée et recouvrée selon les mêmes règles et sous les mêmes
+sûretés, privilèges et sanctions que le prélèvement mentionné à l'article 125
+A du code général des impôts. Toutefois, la contribution mentionnée au 8° ter
+du II est versée au Trésor dans les quinze premiers jours du mois qui suit la
+date mentionnée à la première phrase du même 8° ter.
+
+La contribution visée au 1° du I est assise, contrôlée et recouvrée selon les
+mêmes règles et sous les mêmes sûretés, privilèges et sanctions que le
+prélèvement mentionné à l'article 117 quater du code général des impôts.
+
+[...]
+
+### Version du 2023-03-11 au 2026-02-21 | LEGIARTI000047288474
+
+I.-Lorsqu'ils sont payés à des personnes physiques fiscalement domiciliées en
+France au sens de l'article 4 B du code général des impôts, les produits de
+placements sur lesquels sont opérés les prélèvements prévus aux 1 ou 2 du II
+de l'article 125-0 A, aux II et III de l'article 125 A et au I de l'article
+125 D du même code, ainsi que les produits de placements mentionnés au I des
+articles 125 A et 125-0 A du même code retenus pour l'établissement de l'impôt
+sur le revenu lorsque la personne qui en assure le paiement est établie en
+France, sont assujettis à une contribution à l'exception de ceux ayant déjà
+supporté la contribution au titre des articles L. 136-3 et L. 136-4 du présent
+code ou des 3° et 4° du II du présent article.
+
+Sont également assujettis à cette contribution :
+
+1° Lorsqu'ils sont payés à des personnes physiques fiscalement domiciliées en
+France au sens de l'article 4 B du code général des impôts, les revenus
+distribués sur lesquels est opéré le prélèvement prévu à l'article 117 quater
+du même code, ainsi que les revenus distribués mentionnés au 1° du 3 de
+l'article 158 du même code dont le paiement est assuré par une personne
+établie en France et retenus pour l'établissement de l'impôt sur le revenu, à
+l'exception de ceux ayant déjà supporté la contribution au titre des articles
+L. 136-3 et L. 136-4 du présent code. Le présent 1° ne s'applique pas aux
+revenus perçus dans un plan d'épargne en actions défini au 5° du II du présent
+article ;
+
+[...]
+
+I ter.-Par dérogation aux I et I bis, ne sont pas redevables de la
+contribution les personnes qui, par application des dispositions du règlement
+(CE) n° 883/2004 du Parlement européen et du Conseil du 29 avril 2004 sur la
+coordination des systèmes de sécurité sociale, relèvent en matière d'assurance
+maladie d'une législation soumise à ces dispositions et qui ne sont pas à la
+charge d'un régime obligatoire de sécurité sociale français.
+
+L'établissement payeur mentionné au 1 du IV ne prélève pas la contribution
+assise sur les revenus de placement dès lors que les personnes titulaires de
+ces revenus justifient, selon des modalités définies par décret, des
+conditions définies au premier alinéa du présent I ter.
+
+[...]
+
+IV.-1. La contribution sociale généralisée due par les établissements payeurs
+au titre des mois de décembre et janvier sur les revenus de placement
+mentionnés au présent article, à l'exception de celle due sur les revenus et
+plus-values mentionnés aux 1° et 2° du I et au 8° ter du II, fait l'objet d'un
+versement déterminé sur la base du montant des revenus de placement soumis
+l'année précédente à la contribution sociale généralisée au titre des mois de
+décembre et janvier.
+
+[...]
+
+V.-La contribution visée au premier alinéa du I et aux II et IV ci-dessus est
+assise, contrôlée et recouvrée selon les mêmes règles et sous les mêmes
+sûretés, privilèges et sanctions que le prélèvement mentionné à l'article 125
+A du code général des impôts. Toutefois, la contribution mentionnée au 8° ter
+du II est versée au Trésor dans les quinze premiers jours du mois qui suit la
+date mentionnée à la première phrase du même 8° ter.
+
+La contribution visée au 1° du I est assise, contrôlée et recouvrée selon les
+mêmes règles et sous les mêmes sûretés, privilèges et sanctions que le
+prélèvement mentionné à l'article 117 quater du code général des impôts.
+
+[...]
+
+### Version à compter du 2026-02-21 | LEGIARTI000053584839
+
+I.-Lorsqu'ils sont payés à des personnes physiques fiscalement domiciliées en
+France au sens de l'article 4 B du code général des impôts, les produits de
+placements sur lesquels sont opérés les prélèvements prévus aux 1 ou 2 du II
+de l'article 125-0 A, aux II et III de l'article 125 A et au I de l'article
+125 D du même code, ainsi que les produits de placements mentionnés au I des
+articles 125 A et 125-0 A du même code retenus pour l'établissement de l'impôt
+sur le revenu lorsque la personne qui en assure le paiement est établie en
+France, sont assujettis à une contribution à l'exception de ceux ayant déjà
+supporté la contribution au titre des articles L. 136-3 et L. 136-4 du présent
+code ou des 3° et 4° du II du présent article.
+
+Sont également assujettis à cette contribution :
+
+1° Lorsqu'ils sont payés à des personnes physiques fiscalement domiciliées en
+France au sens de l'article 4 B du code général des impôts, les revenus
+distribués sur lesquels est opéré le prélèvement prévu à l'article 117 quater
+du même code, ainsi que les revenus distribués mentionnés au 1° du 3 de
+l'article 158 du même code dont le paiement est assuré par une personne
+établie en France et retenus pour l'établissement de l'impôt sur le revenu, à
+l'exception de ceux ayant déjà supporté la contribution au titre des articles
+L. 136-3 et L. 136-4 du présent code. Le présent 1° ne s'applique pas aux
+revenus perçus dans un plan d'épargne en actions défini au 5° du II du présent
+article ;
+
+[...]
+
+I ter.-Par dérogation aux I et I bis, ne sont pas redevables de la
+contribution les personnes qui, par application des dispositions du règlement
+(CE) n° 883/2004 du Parlement européen et du Conseil du 29 avril 2004 sur la
+coordination des systèmes de sécurité sociale, relèvent en matière d'assurance
+maladie d'une législation soumise à ces dispositions et qui ne sont pas à la
+charge d'un régime obligatoire de sécurité sociale français.
+
+L'établissement payeur mentionné au 1 du IV ne prélève pas la contribution
+assise sur les revenus de placement dès lors que les personnes titulaires de
+ces revenus justifient, selon des modalités définies par décret, des
+conditions définies au premier alinéa du présent I ter.
+
+[...]
+
+IV.-1. La contribution sociale généralisée due par les établissements payeurs
+au titre des mois de décembre et janvier sur les revenus de placement
+mentionnés au présent article, à l'exception de celle due sur les revenus et
+plus-values mentionnés aux 1° et 2° du I et au 8° ter du II, fait l'objet d'un
+versement déterminé sur la base du montant des revenus de placement soumis
+l'année précédente à la contribution sociale généralisée au titre des mois de
+décembre et janvier.
+
+[...]
+
+V.-La contribution visée au premier alinéa du I et aux II et IV ci-dessus est
+assise, contrôlée et recouvrée selon les mêmes règles et sous les mêmes
+sûretés, privilèges et sanctions que le prélèvement mentionné à l'article 125
+A du code général des impôts. Toutefois, la contribution mentionnée au 8° ter
+du II est versée au Trésor dans les quinze premiers jours du mois qui suit la
+date mentionnée à la première phrase du même 8° ter.
+
+La contribution visée au 1° du I est assise, contrôlée et recouvrée selon les
+mêmes règles et sous les mêmes sûretés, privilèges et sanctions que le
+prélèvement mentionné à l'article 117 quater du code général des impôts.
+
+[...]
+
+```catala
+champ d'application ContributionÀLaSource:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # I, premier alinéa (intérêts) et 1° (revenus distribués) : payés à des
+  # personnes physiques domiciliées en France, payeur établi en France,
+  # « à l'exception de ceux ayant déjà supporté la contribution au titre
+  # des articles L. 136-3 et L. 136-4 » ; le 1° « ne s'applique pas aux
+  # revenus perçus dans un plan d'épargne en actions ».
+  définition assujetti égal à
+    applicable et domicilié_en_france et payeur_établi_en_france
+    et non déjà_soumis_comme_revenus_d_activité
+    et non plan_d_épargne_en_actions
+  # I ter, depuis 2019 : « ne sont pas redevables de la contribution ».
+  définition redevable égal à
+    assujetti et
+    (texte sous forme Securitesocialel1367_2018_01_01
+     ou non régime_de_sécurité_sociale_étranger)
+  # I ter, deuxième alinéa : le payeur « ne prélève pas la contribution »
+  # quand la personne justifie de ces conditions.
+  définition prélevée_par_le_payeur égal à
+    assujetti et
+    (redevable ou non justifié_auprès_du_payeur)
+  # V : le 1° du I comme le prélèvement de l'article 117 quater, le premier
+  # alinéa du I comme celui de l'article 125 A.
+  définition recouvrée_comme_117_quater égal à
+    assujetti et nature = RevenusDistribués
+  # IV, 1 : l'acompte porte sur les revenus de placement « à l'exception de
+  # celle due sur les revenus et plus-values mentionnés aux 1° et 2° du I ».
+  définition dans_l_acompte_d_octobre égal à
+    assujetti et nature = ProduitsDePlacementÀRevenuFixe
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestContribution:
+  résultat avant contenu ContributionÀLaSource
+  résultat dividende contenu ContributionÀLaSource
+  résultat intérêts contenu ContributionÀLaSource
+  résultat pea contenu ContributionÀLaSource
+  résultat tns contenu ContributionÀLaSource
+  résultat payeur_étranger contenu ContributionÀLaSource
+  résultat étranger_2018 contenu ContributionÀLaSource
+  résultat étranger_2019 contenu ContributionÀLaSource
+  résultat étranger_non_justifié contenu ContributionÀLaSource
+
+champ d'application TestContribution:
+  définition avant égal à résultat de ContributionÀLaSource avec {
+    -- date_appréciation: |2017-12-31| -- nature: RevenusDistribués
+    -- domicilié_en_france: vrai -- payeur_établi_en_france: vrai
+    -- plan_d_épargne_en_actions: faux
+    -- déjà_soumis_comme_revenus_d_activité: faux
+    -- régime_de_sécurité_sociale_étranger: faux
+    -- justifié_auprès_du_payeur: faux }
+  définition dividende égal à résultat de ContributionÀLaSource avec {
+    -- date_appréciation: |2026-06-15| -- nature: RevenusDistribués
+    -- domicilié_en_france: vrai -- payeur_établi_en_france: vrai
+    -- plan_d_épargne_en_actions: faux
+    -- déjà_soumis_comme_revenus_d_activité: faux
+    -- régime_de_sécurité_sociale_étranger: faux
+    -- justifié_auprès_du_payeur: faux }
+  définition intérêts égal à résultat de ContributionÀLaSource avec {
+    -- date_appréciation: |2026-02-21|
+    -- nature: ProduitsDePlacementÀRevenuFixe
+    -- domicilié_en_france: vrai -- payeur_établi_en_france: vrai
+    -- plan_d_épargne_en_actions: faux
+    -- déjà_soumis_comme_revenus_d_activité: faux
+    -- régime_de_sécurité_sociale_étranger: faux
+    -- justifié_auprès_du_payeur: faux }
+  définition pea égal à résultat de ContributionÀLaSource avec {
+    -- date_appréciation: |2026-06-15| -- nature: RevenusDistribués
+    -- domicilié_en_france: vrai -- payeur_établi_en_france: vrai
+    -- plan_d_épargne_en_actions: vrai
+    -- déjà_soumis_comme_revenus_d_activité: faux
+    -- régime_de_sécurité_sociale_étranger: faux
+    -- justifié_auprès_du_payeur: faux }
+  définition tns égal à résultat de ContributionÀLaSource avec {
+    -- date_appréciation: |2026-06-15| -- nature: RevenusDistribués
+    -- domicilié_en_france: vrai -- payeur_établi_en_france: vrai
+    -- plan_d_épargne_en_actions: faux
+    -- déjà_soumis_comme_revenus_d_activité: vrai
+    -- régime_de_sécurité_sociale_étranger: faux
+    -- justifié_auprès_du_payeur: faux }
+  définition payeur_étranger égal à résultat de ContributionÀLaSource avec {
+    -- date_appréciation: |2026-06-15| -- nature: RevenusDistribués
+    -- domicilié_en_france: vrai -- payeur_établi_en_france: faux
+    -- plan_d_épargne_en_actions: faux
+    -- déjà_soumis_comme_revenus_d_activité: faux
+    -- régime_de_sécurité_sociale_étranger: faux
+    -- justifié_auprès_du_payeur: faux }
+  définition étranger_2018 égal à résultat de ContributionÀLaSource avec {
+    -- date_appréciation: |2018-12-31| -- nature: RevenusDistribués
+    -- domicilié_en_france: vrai -- payeur_établi_en_france: vrai
+    -- plan_d_épargne_en_actions: faux
+    -- déjà_soumis_comme_revenus_d_activité: faux
+    -- régime_de_sécurité_sociale_étranger: vrai
+    -- justifié_auprès_du_payeur: vrai }
+  définition étranger_2019 égal à résultat de ContributionÀLaSource avec {
+    -- date_appréciation: |2019-01-01| -- nature: RevenusDistribués
+    -- domicilié_en_france: vrai -- payeur_établi_en_france: vrai
+    -- plan_d_épargne_en_actions: faux
+    -- déjà_soumis_comme_revenus_d_activité: faux
+    -- régime_de_sécurité_sociale_étranger: vrai
+    -- justifié_auprès_du_payeur: vrai }
+  définition étranger_non_justifié égal à résultat de ContributionÀLaSource avec {
+    -- date_appréciation: |2023-03-11| -- nature: RevenusDistribués
+    -- domicilié_en_france: vrai -- payeur_établi_en_france: vrai
+    -- plan_d_épargne_en_actions: faux
+    -- déjà_soumis_comme_revenus_d_activité: faux
+    -- régime_de_sécurité_sociale_étranger: vrai
+    -- justifié_auprès_du_payeur: faux }
+  assertion non avant.applicable et non avant.assujetti
+  assertion dividende.assujetti et dividende.redevable
+  assertion dividende.prélevée_par_le_payeur
+  assertion dividende.recouvrée_comme_117_quater
+  assertion non dividende.dans_l_acompte_d_octobre
+  assertion intérêts.prélevée_par_le_payeur
+  assertion non intérêts.recouvrée_comme_117_quater
+  assertion intérêts.dans_l_acompte_d_octobre
+  assertion non pea.assujetti et non tns.assujetti
+  assertion non payeur_étranger.assujetti
+  assertion étranger_2018.redevable et étranger_2018.prélevée_par_le_payeur
+  assertion étranger_2019.assujetti et non étranger_2019.redevable
+  assertion non étranger_2019.prélevée_par_le_payeur
+  assertion non étranger_non_justifié.redevable
+  assertion étranger_non_justifié.prélevée_par_le_payeur
+```

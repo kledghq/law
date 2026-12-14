@@ -1,0 +1,126 @@
+> Module Cgian3_49_d
+
+## Code général des impôts, annexe III, article 49 D
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre II : Dispositions communes à l'impôt sur le revenu et à l'impôt sur les sociétés ; Section II bis : Déclarations concernant les revenus de capitaux mobiliers ; 2° : Paiement de revenus de valeurs mobilières_
+
+**Date limite de l'IFU (déclaration n° 2561).** Le champ Dépôt donne la
+date limite de la déclaration de l'article 242 ter du code général des
+impôts (module Cgi_242_ter) des sommes payées au cours d'une année :
+« avant le 16 février » de l'année suivante, soit le 15 février au plus
+tard. Le report au premier jour ouvré suivant n'est pas dans le texte et
+n'est pas appliqué. Deux versions, de même délai : jusqu'au 2018-06-22 et
+depuis le 2018-06-23 (la seconde ne vise plus les bons de l'article 990 A).
+Avant 1985-07-15, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian349d_1985_07_15
+  -- Cgian349d_2018_06_23
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Dépôt:
+  # Jour où l'obligation est appréciée (le dépôt).
+  entrée date_appréciation contenu date
+  # Année au cours de laquelle les sommes ont été payées.
+  entrée année_des_paiements contenu entier
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat date_limite contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |1985-07-15|
+  conséquence égal à Cgian349d_1985_07_15
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-06-23|
+  conséquence égal à Cgian349d_2018_06_23
+```
+
+### Version du 1985-07-15 au 2018-06-23 | LEGIARTI000006298441
+
+Les personnes visées à l'article 242 ter du code général des impôts ainsi que
+les établissements payeurs visés à l'article 990 C du même code doivent
+produire, avant le 16 février de chaque année, la déclaration des sommes
+payées ou des caractéristiques des contrats de prêt ayant fait l'objet
+d'opérations au cours de l'année précédente.
+
+Cette déclaration ne concerne pas les bons et titres soumis d'office au
+prélèvement prévu à l'article 990 A du code précité.
+
+### Version à compter du 2018-06-23 | LEGIARTI000037100804
+
+Les personnes visées à l'article 242 ter du code général des impôts ainsi que
+les établissements payeurs visés à l'article 990 C du même code (1) doivent
+produire, avant le 16 février de chaque année, la déclaration des sommes
+payées ou des caractéristiques des contrats de prêt ayant fait l'objet
+d'opérations au cours de l'année précédente.
+
+```catala
+champ d'application Dépôt:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « avant le 16 février de chaque année, la déclaration des sommes payées
+  # [...] au cours de l'année précédente » : le 15 février au plus tard.
+  définition date_limite égal à
+    Date.depuis_année_mois_jour de (année_des_paiements + 1), 2, 15
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |1985-07-14| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDépôt:
+  résultat avant contenu Dépôt
+  résultat ancien contenu Dépôt
+  résultat récent contenu Dépôt
+  résultat v1 contenu Texte
+  résultat v2 contenu Texte
+
+champ d'application TestDépôt:
+  définition avant égal à résultat de Dépôt avec
+    { -- date_appréciation: |1985-07-14| -- année_des_paiements: 1984 }
+  définition ancien égal à résultat de Dépôt avec
+    { -- date_appréciation: |2018-02-01| -- année_des_paiements: 2017 }
+  définition récent égal à résultat de Dépôt avec
+    { -- date_appréciation: |2027-01-15| -- année_des_paiements: 2026 }
+  définition v1 égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-06-22| }).texte
+  définition v2 égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-06-23| }).texte
+  assertion non avant.applicable
+  assertion ancien.applicable et ancien.date_limite = |2018-02-15|
+  assertion récent.date_limite = |2027-02-15|
+  assertion v1 sous forme Cgian349d_1985_07_15
+  assertion v2 sous forme Cgian349d_2018_06_23
+```

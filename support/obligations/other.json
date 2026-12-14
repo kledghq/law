@@ -54,6 +54,11 @@
         "note": "Kledg builds the yearly IFU per beneficiary from the payments recorded (dividendFlatTax, dividendAbatementEligibility), with a beneficiary copy in PDF and a deadline (tests dividends.test.ts, dividends.db.test.ts). Missing: the due date and the boxes are provisional constants of lib/dividends/law-missing.ts, not @kledg/law; no boxes for legal-person or non-resident beneficiaries; interest (current accounts of associés) is not covered; no TD-RCM file. Simple case: dividends to the sole associé, a natural person resident in France, and interest on his current account; not legal-person or non-resident beneficiaries."
       },
       "law": [
+        "ifuObligation",
+        "ifuBoxes",
+        "dividendAbatementEligibility",
+        "dividendWithholding",
+        "interestWithholding",
         "dividendFlatTax"
       ]
     },
@@ -83,6 +88,12 @@
         "note": "The withholding and social levies of each payment come from dividendFlatTax, csgRate, crdsContribution and solidarityLevy; Kledg drafts the entries 457/4422/4423/512, the monthly 2777 worksheet (PDF), its payment entry and a deadline (tests dividends.test.ts, dividends.db.test.ts). Missing: the due date, the lines of the 2777 (without line numbers) and the dispense thresholds are provisional constants of lib/dividends/law-missing.ts, so the user matches each amount to a line by its label; interest is not covered."
       },
       "law": [
+        "dividendWithholding",
+        "interestWithholding",
+        "withholdingExemptionDeadline",
+        "investmentIncomeSocialLevies",
+        "form2777Lines",
+        "form2777DueDate",
         "dividendFlatTax",
         "solidarityLevy",
         "csgRate"

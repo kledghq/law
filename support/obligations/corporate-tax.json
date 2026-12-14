@@ -336,6 +336,7 @@
         "note": "Kledg says per exercice whether the relevé is required and why, ranks the 5 or 10 best-paid persons from the payslips, covers the five categories of CGI ann. IV art. 4 J with the previous exercice, produces a PDF worksheet, puts the deadline on the 2065 date and links it from the liasse page (general-expenses.test.ts, general-expenses.db.test.ts). Missing: the thresholds, accounts per category and frames are provisional in lib/general-expenses/law-missing.ts, not from @kledg/law; travel costs per person and vehicle costs are entered by hand."
       },
       "law": [
+        "generalExpensesStatement",
         "highestPaidHeadcount"
       ]
     },
