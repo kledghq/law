@@ -18,139 +18,138 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 60, 12, 60, 17, ["Code général des impôts, article 302 septies A bis"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 71, 12, 71, 38, ["Code général des impôts, article 302 septies A bis"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 72, 12, 72, 24, ["Code général des impôts, article 302 septies A bis"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 73, 12, 73, 24, ["Code général des impôts, article 302 septies A bis"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 83, 12, 83, 26, ["Code général des impôts, article 302 septies A bis"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 84, 12, 84, 38, ["Code général des impôts, article 302 septies A bis"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 85, 12, 85, 25, ["Code général des impôts, article 302 septies A bis"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 99, 12, 99, 28, ["Code général des impôts, article 302 septies A bis"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 100, 12, 100, 22, ["Code général des impôts, article 302 septies A bis"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 101, 12, 101, 24, ["Code général des impôts, article 302 septies A bis"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 111, 12, 111, 17, ["Code général des impôts, article 302 septies A bis"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 112, 12, 112, 20, ["Code général des impôts, article 302 septies A bis"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 120, 27, 120, 37, ["Texte applicable", "Code général des impôts, article 302 septies A bis"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 125, 22, 125, 50, ["Texte applicable", "Code général des impôts, article 302 septies A bis"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 130, 22, 130, 50, ["Texte applicable", "Code général des impôts, article 302 septies A bis"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 135, 22, 135, 50, ["Texte applicable", "Code général des impôts, article 302 septies A bis"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 140, 22, 140, 50, ["Texte applicable", "Code général des impôts, article 302 septies A bis"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 147, 22, 147, 50, ["Texte applicable", "Code général des impôts, article 302 septies A bis"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 152, 22, 152, 50, ["Texte applicable", "Code général des impôts, article 302 septies A bis"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 157, 22, 157, 50, ["Texte applicable", "Code général des impôts, article 302 septies A bis"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 537, 5, 538, 57, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 540, 5, 540, 10, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 540, 5, 540, 50, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 542, 34, 542, 61, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 542, 34, 542, 76, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 543, 34, 543, 61, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 543, 34, 543, 78, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 545, 5, 546, 23, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 545, 29, 545, 41, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 546, 11, 546, 23, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 548, 5, 549, 23, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 548, 27, 548, 39, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 549, 11, 549, 23, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 551, 32, 551, 35, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 556, 25, 556, 36, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 556, 40, 556, 52, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 558, 5, 559, 45, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 558, 6, 558, 17, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 558, 20, 558, 32, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 559, 8, 559, 20, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 559, 23, 559, 35, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 562, 25, 562, 36, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 562, 39, 562, 51, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 563, 22, 563, 25, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 565, 34, 565, 52, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 596, 5, 597, 57, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 601, 5, 601, 10, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 601, 5, 601, 50, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 603, 5, 603, 60, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 605, 5, 605, 60, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 609, 5, 610, 57, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 614, 5, 615, 50, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 614, 10, 614, 15, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 619, 5, 622, 33, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 619, 10, 619, 15, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 624, 35, 624, 79, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 628, 5, 629, 57, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 632, 27, 632, 30, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 636, 5, 636, 10, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 638, 5, 640, 31, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 644, 6, 644, 11, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 645, 9, 645, 14, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 647, 5, 649, 31, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 653, 6, 653, 11, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 654, 9, 654, 14, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P65 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 656, 5, 658, 31, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 662, 6, 662, 11, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 663, 9, 663, 14, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 665, 5, 667, 31, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 670, 5, 672, 50, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 670, 10, 670, 15, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
-const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 680, 12, 680, 17, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 684, 5, 685, 52, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 686, 3, 686, 40, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 692, 12, 692, 19, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 693, 12, 693, 19, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 697, 5, 697, 82, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 699, 5, 699, 82, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 700, 3, 700, 51, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 701, 3, 701, 47, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 702, 3, 702, 45, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 703, 3, 703, 45, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 707, 12, 707, 20, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P83 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 708, 12, 708, 31, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P84 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 709, 12, 709, 30, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P85 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 710, 12, 710, 22, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P86 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 713, 30, 719, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P87 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 721, 41, 727, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P88 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 729, 40, 735, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P89 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 736, 32, 742, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P90 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 743, 3, 743, 62, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P91 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 744, 3, 744, 51, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P92 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 745, 3, 745, 59, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P93 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 746, 3, 746, 46, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P94 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 747, 3, 747, 49, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P95 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 748, 3, 748, 41, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P96 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 752, 12, 752, 19, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P97 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 753, 12, 753, 19, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P98 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 754, 12, 754, 19, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P99 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 755, 12, 755, 23, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P100 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 756, 12, 756, 19, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P101 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 757, 12, 757, 19, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P102 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 758, 12, 758, 19, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P103 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 759, 12, 759, 19, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P104 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 760, 12, 760, 26, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P105 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 763, 29, 768, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P106 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 769, 29, 774, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P107 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 775, 29, 780, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P108 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 781, 33, 786, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P109 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 787, 29, 792, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P110 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 793, 29, 798, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P111 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 799, 29, 804, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P112 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 805, 29, 810, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P113 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 811, 36, 816, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P114 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 817, 3, 817, 58, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P115 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 818, 3, 818, 61, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P116 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 819, 3, 819, 58, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P117 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 820, 3, 820, 69, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P118 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 821, 3, 821, 57, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P119 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 822, 3, 822, 58, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P120 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 823, 3, 823, 58, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P121 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 824, 3, 824, 57, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P122 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 825, 3, 825, 40, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P123 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 831, 12, 831, 20, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P124 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 832, 12, 832, 25, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P125 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 833, 12, 833, 17, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P126 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 837, 30, 840, 26, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P127 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 841, 35, 844, 33, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P128 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 846, 27, 849, 26, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P129 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 850, 3, 850, 38, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P130 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 851, 3, 851, 49, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P131 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 852, 3, 852, 58, ["Tests", "Code général des impôts, article 302 septies A bis"])
-const $P132 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 853, 3, 853, 73, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 62, 12, 62, 17, ["Code général des impôts, article 302 septies A bis"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 73, 12, 73, 38, ["Code général des impôts, article 302 septies A bis"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 74, 12, 74, 24, ["Code général des impôts, article 302 septies A bis"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 75, 12, 75, 24, ["Code général des impôts, article 302 septies A bis"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 85, 12, 85, 26, ["Code général des impôts, article 302 septies A bis"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 86, 12, 86, 38, ["Code général des impôts, article 302 septies A bis"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 87, 12, 87, 25, ["Code général des impôts, article 302 septies A bis"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 102, 12, 102, 22, ["Code général des impôts, article 302 septies A bis"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 103, 12, 103, 22, ["Code général des impôts, article 302 septies A bis"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 104, 12, 104, 24, ["Code général des impôts, article 302 septies A bis"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 114, 12, 114, 17, ["Code général des impôts, article 302 septies A bis"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 115, 12, 115, 20, ["Code général des impôts, article 302 septies A bis"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 123, 27, 123, 37, ["Texte applicable", "Code général des impôts, article 302 septies A bis"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 128, 22, 128, 50, ["Texte applicable", "Code général des impôts, article 302 septies A bis"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 133, 22, 133, 50, ["Texte applicable", "Code général des impôts, article 302 septies A bis"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 138, 22, 138, 50, ["Texte applicable", "Code général des impôts, article 302 septies A bis"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 143, 22, 143, 50, ["Texte applicable", "Code général des impôts, article 302 septies A bis"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 150, 22, 150, 50, ["Texte applicable", "Code général des impôts, article 302 septies A bis"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 155, 22, 155, 50, ["Texte applicable", "Code général des impôts, article 302 septies A bis"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 160, 22, 160, 50, ["Texte applicable", "Code général des impôts, article 302 septies A bis"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 540, 5, 541, 57, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 542, 32, 542, 37, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 542, 32, 542, 77, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 544, 34, 544, 61, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 544, 34, 544, 76, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 545, 34, 545, 61, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 545, 34, 545, 78, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 547, 5, 548, 23, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 547, 29, 547, 41, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 548, 11, 548, 23, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 550, 5, 551, 23, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 550, 27, 550, 39, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 551, 11, 551, 23, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 556, 5, 559, 47, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 557, 14, 557, 25, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 557, 28, 557, 40, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 558, 11, 559, 47, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 558, 12, 558, 23, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 558, 26, 558, 38, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 559, 10, 559, 22, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 559, 25, 559, 37, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 561, 34, 561, 52, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 592, 5, 593, 57, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 597, 5, 597, 10, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 597, 5, 597, 50, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 599, 5, 599, 60, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 601, 5, 601, 60, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 605, 5, 606, 57, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 610, 5, 611, 50, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 610, 10, 610, 15, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 615, 5, 618, 33, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 615, 10, 615, 15, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 620, 35, 620, 79, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 624, 5, 625, 57, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 628, 27, 628, 30, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 632, 5, 632, 10, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 634, 5, 636, 31, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 640, 6, 640, 11, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 641, 9, 641, 14, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 643, 5, 645, 31, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 649, 6, 649, 11, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 650, 9, 650, 14, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 652, 5, 654, 31, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 658, 6, 658, 11, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 659, 9, 659, 14, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P65 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 661, 5, 663, 31, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 666, 5, 668, 50, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 666, 10, 666, 15, ["Version à compter du 2027-01-01", "Code général des impôts, article 302 septies A bis"])
+const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 676, 12, 676, 17, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 680, 5, 681, 52, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 682, 3, 682, 40, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 688, 12, 688, 19, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 689, 12, 689, 19, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 693, 5, 693, 82, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 695, 5, 695, 82, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 696, 3, 696, 51, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 697, 3, 697, 47, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 698, 3, 698, 45, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 699, 3, 699, 45, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 703, 12, 703, 20, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 704, 12, 704, 31, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 705, 12, 705, 30, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 706, 12, 706, 22, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P83 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 709, 30, 715, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P84 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 717, 41, 723, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P85 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 725, 40, 731, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P86 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 732, 32, 738, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P87 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 739, 3, 739, 62, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P88 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 740, 3, 740, 51, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P89 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 741, 3, 741, 59, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P90 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 742, 3, 742, 46, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P91 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 743, 3, 743, 49, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P92 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 744, 3, 744, 41, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P93 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 748, 12, 748, 19, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P94 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 749, 12, 749, 19, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P95 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 750, 12, 750, 19, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P96 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 751, 12, 751, 23, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P97 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 752, 12, 752, 19, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P98 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 753, 12, 753, 19, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P99 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 754, 12, 754, 19, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P100 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 755, 12, 755, 19, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P101 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 756, 12, 756, 26, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P102 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 759, 29, 764, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P103 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 765, 29, 770, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P104 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 771, 29, 776, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P105 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 777, 33, 782, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P106 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 783, 29, 788, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P107 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 789, 29, 794, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P108 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 795, 29, 800, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P109 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 801, 29, 806, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P110 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 807, 36, 812, 4, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P111 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 813, 3, 813, 58, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P112 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 814, 3, 814, 61, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P113 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 815, 3, 815, 58, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P114 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 816, 3, 816, 69, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P115 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 817, 3, 817, 57, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P116 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 818, 3, 818, 58, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P117 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 819, 3, 819, 58, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P118 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 820, 3, 820, 57, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P119 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 821, 3, 821, 40, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P120 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 827, 12, 827, 25, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P121 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 828, 12, 828, 20, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P122 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 829, 12, 829, 22, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P123 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 830, 12, 830, 18, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P124 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 833, 35, 836, 26, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P125 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 838, 30, 841, 26, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P126 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 842, 32, 845, 29, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P127 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 846, 28, 849, 26, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P128 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 850, 3, 850, 51, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P129 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 851, 3, 851, 49, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P130 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 852, 3, 852, 54, ["Tests", "Code général des impôts, article 302 septies A bis"])
+const $P131 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.catala_fr", 853, 3, 853, 34, ["Tests", "Code général des impôts, article 302 septies A bis"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -197,7 +196,7 @@ export interface RegimeSimplifie {
 }
 
 export interface SeuilAjuste {
-  readonly ajustementPrevu: boolean;
+  readonly applicable: boolean;
   readonly proportion: R.Decimal;
   readonly seuilAjuste: R.Money;
 }
@@ -236,9 +235,10 @@ export interface TestDispenseDeBilan {
 }
 
 export interface TestSeuilAjuste {
-  readonly creation: SeuilAjuste;
   readonly anneeEntiere: SeuilAjuste;
-  readonly avant: SeuilAjuste;
+  readonly creation: SeuilAjuste;
+  readonly grosSeuil: SeuilAjuste;
+  readonly veille: SeuilAjuste;
 }
 
 export interface TexteApplicableIn {
@@ -287,7 +287,7 @@ export interface TestDispenseDeBilanIn {
 export interface TestSeuilAjusteIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -410,9 +410,9 @@ export function seuilsRegimeSimplifie(seuilsRegimeSimplifieIn: SeuilsRegimeSimpl
   dateAppreciation = seuilsRegimeSimplifieIn.dateAppreciationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[45]] as const);
+  texte = R.present([result1.texte, loc[42]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[46]);
+    R.error("NoValue", loc[43]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -442,7 +442,7 @@ export function seuilsRegimeSimplifie(seuilsRegimeSimplifieIn: SeuilsRegimeSimpl
   else if (seuilsFixesParLArticle1.tag === "Cgi302septiesabis2027_01_01") {
     seuilsFixesParLArticle__1 = true;
   }
-  seuilsFixesParLArticle__2 = R.present([seuilsFixesParLArticle__1, loc[47]] as const);
+  seuilsFixesParLArticle__2 = R.present([seuilsFixesParLArticle__1, loc[44]] as const);
   if (seuilsFixesParLArticle__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -455,7 +455,7 @@ export function seuilsRegimeSimplifie(seuilsRegimeSimplifieIn: SeuilsRegimeSimpl
   } else {
      seuilVentes__1 = BigInt(0);
   }
-  seuilVentes__2 = R.present([seuilVentes__1, loc[48]] as const);
+  seuilVentes__2 = R.present([seuilVentes__1, loc[45]] as const);
   if (seuilVentes__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -468,7 +468,7 @@ export function seuilsRegimeSimplifie(seuilsRegimeSimplifieIn: SeuilsRegimeSimpl
   } else {
      seuilAutres__1 = BigInt(0);
   }
-  seuilAutres__2 = R.present([seuilAutres__1, loc[49]] as const);
+  seuilAutres__2 = R.present([seuilAutres__1, loc[46]] as const);
   if (seuilAutres__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -506,9 +506,9 @@ export function regimeSimplifie(regimeSimplifieIn: RegimeSimplifieIn): RegimeSim
   changementDActivite = regimeSimplifieIn.changementDActiviteIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[50]] as const);
+  texte = R.present([result1.texte, loc[47]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[52]);
+    R.error("NoValue", loc[49]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -538,7 +538,7 @@ export function regimeSimplifie(regimeSimplifieIn: RegimeSimplifieIn): RegimeSim
   else if (seuilRespecte1.tag === "Cgi302septiesabis2027_01_01") {
     seuilRespecte__1 = false;
   }
-  seuilRespecte__2 = R.present([((!seuilRespecte__1) && (chiffreAffairesAnneePrecedente <= seuil)), loc[51]] as const);
+  seuilRespecte__2 = R.present([((!seuilRespecte__1) && (chiffreAffairesAnneePrecedente <= seuil)), loc[48]] as const);
   if (seuilRespecte__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -547,7 +547,7 @@ export function regimeSimplifie(regimeSimplifieIn: RegimeSimplifieIn): RegimeSim
     seuilRespecte = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[54]);
+    R.error("NoValue", loc[51]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -577,7 +577,7 @@ export function regimeSimplifie(regimeSimplifieIn: RegimeSimplifieIn): RegimeSim
   else if (maintienApresDepassement1.tag === "Cgi302septiesabis2027_01_01") {
     maintienApresDepassement__1 = false;
   }
-  maintienApresDepassement__2 = R.present([((!maintienApresDepassement__1) && ((chiffreAffairesAnneePrecedente > seuil) && ((chiffreAffairesPenultiemeAnnee <= seuil) && (!changementDActivite)))), loc[53]] as const);
+  maintienApresDepassement__2 = R.present([((!maintienApresDepassement__1) && ((chiffreAffairesAnneePrecedente > seuil) && ((chiffreAffairesPenultiemeAnnee <= seuil) && (!changementDActivite)))), loc[50]] as const);
   if (maintienApresDepassement__2.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -585,7 +585,7 @@ export function regimeSimplifie(regimeSimplifieIn: RegimeSimplifieIn): RegimeSim
     arg = maintienApresDepassement__2.value;
     maintienApresDepassement = arg[0];
   }
-  regimeOuvert__1 = R.present([(seuilRespecte || maintienApresDepassement), loc[55]] as const);
+  regimeOuvert__1 = R.present([(seuilRespecte || maintienApresDepassement), loc[52]] as const);
   if (regimeOuvert__1.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -614,22 +614,19 @@ export function seuilAjuste(seuilAjusteIn: SeuilAjusteIn): SeuilAjuste {
   let finRetenue!: R.Option<readonly [R.CDate, R.SourcePosition]>;
   let finRetenue__1!: R.CDate;
   let finRetenue1!: R.CDate;
-  let ajustementPrevu!: boolean;
-  let ajustementPrevu__1!: boolean;
-  let ajustementPrevu1!: Texte;
-  let ajustementPrevu__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable1!: Texte;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
   let proportion!: R.Decimal;
-  let proportion__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
-  let proportion1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let proportion__1!: R.Decimal;
+  let proportion1!: R.CDate;
   let proportion1__1!: R.CDate;
   let proportion1__2!: R.CDate;
-  let proportion1__3!: any;
-  let proportion1__4!: any;
+  let proportion1__3!: R.CDate;
+  let proportion1__4!: R.CDate;
   let proportion1__5!: R.CDate;
-  let proportion1__6!: R.CDate;
-  let proportion13!: R.CDate;
-  let proportion13__1!: R.CDate;
-  let x!: readonly [R.Decimal, R.SourcePosition];
+  let proportion__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
   let seuilAjuste1!: R.Money;
   let seuilAjuste1__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   dateAppreciation = seuilAjusteIn.dateAppreciationIn;
@@ -685,122 +682,100 @@ export function seuilAjuste(seuilAjusteIn: SeuilAjusteIn): SeuilAjuste {
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
-    ajustementPrevu1 = arg[0];
+    applicable1 = arg[0];
   }
-  if (ajustementPrevu1.tag === "AucunTexte") {
-    ajustementPrevu__1 = false;
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = false;
   }
-  else if (ajustementPrevu1.tag === "Cgi302septiesabis2017_05_05") {
-    ajustementPrevu__1 = false;
+  else if (applicable1.tag === "Cgi302septiesabis2017_05_05") {
+    applicable__1 = false;
   }
-  else if (ajustementPrevu1.tag === "Cgi302septiesabis2020_07_25") {
-    ajustementPrevu__1 = false;
+  else if (applicable1.tag === "Cgi302septiesabis2020_07_25") {
+    applicable__1 = false;
   }
-  else if (ajustementPrevu1.tag === "Cgi302septiesabis2022_01_01") {
-    ajustementPrevu__1 = false;
+  else if (applicable1.tag === "Cgi302septiesabis2022_01_01") {
+    applicable__1 = false;
   }
-  else if (ajustementPrevu1.tag === "Cgi302septiesabis2023_06_03") {
-    ajustementPrevu__1 = false;
+  else if (applicable1.tag === "Cgi302septiesabis2023_06_03") {
+    applicable__1 = false;
   }
-  else if (ajustementPrevu1.tag === "Cgi302septiesabis2024_09_01") {
-    ajustementPrevu__1 = false;
+  else if (applicable1.tag === "Cgi302septiesabis2024_09_01") {
+    applicable__1 = false;
   }
-  else if (ajustementPrevu1.tag === "Cgi302septiesabis2026_07_01") {
-    ajustementPrevu__1 = false;
+  else if (applicable1.tag === "Cgi302septiesabis2026_07_01") {
+    applicable__1 = false;
   }
-  else if (ajustementPrevu1.tag === "Cgi302septiesabis2027_01_01") {
-    ajustementPrevu__1 = true;
+  else if (applicable1.tag === "Cgi302septiesabis2027_01_01") {
+    applicable__1 = true;
   }
-  ajustementPrevu__2 = R.present([ajustementPrevu__1, loc[22]] as const);
-  if (ajustementPrevu__2.tag === "Absent") {
+  applicable__2 = R.present([applicable__1, loc[22]] as const);
+  if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[7]);
   }
-  else if (ajustementPrevu__2.tag === "Present") {
-    arg = ajustementPrevu__2.value;
-    ajustementPrevu = arg[0];
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
   }
-  if (finRetenue.tag === "Absent") {
-    R.error("NoValue", loc[34]);
-  }
-  else if (finRetenue.tag === "Present") {
-    arg = finRetenue.value;
-    proportion1__1 = arg[0];
-  }
-  if (debutRetenu.tag === "Absent") {
-    R.error("NoValue", loc[35]);
-  }
-  else if (debutRetenu.tag === "Present") {
-    arg = debutRetenu.value;
-    proportion1__2 = arg[0];
-  }
-  if ((ajustementPrevu && (R.compareDate(proportion1__1, proportion1__2) >= 0))) {
-    if (finRetenue.tag === "Absent") {
-      R.error("NoValue", loc[37]);
-    }
-    else if (finRetenue.tag === "Present") {
-      arg = finRetenue.value;
-      proportion1__3 = arg[0];
-    }
-    if (debutRetenu.tag === "Absent") {
-      R.error("NoValue", loc[38]);
-    }
-    else if (debutRetenu.tag === "Present") {
-      arg = debutRetenu.value;
-      proportion1__4 = arg[0];
-    }
-    if (dernierJour.tag === "Absent") {
-      R.error("NoValue", loc[39]);
-    }
-    else if (dernierJour.tag === "Present") {
-      arg = dernierJour.value;
-      proportion1__5 = arg[0];
-    }
-    if (premierJour.tag === "Absent") {
-      R.error("NoValue", loc[40]);
-    }
-    else if (premierJour.tag === "Present") {
-      arg = premierJour.value;
-      proportion1__6 = arg[0];
-    }
-    proportion1 = R.present([R.divDurDur(loc[36], R.addDurDur(R.subDatDat(proportion1__3, proportion1__4), R.duration(0, 0, 1)), R.addDurDur(R.subDatDat(proportion1__5, proportion1__6), R.duration(0, 0, 1))), loc[36]] as const);
+  if ((!applicable)) {
+    proportion__1 = R.Decimal.of("0");
   } else {
-     proportion1 = R.absent;
+     if (finRetenue.tag === "Absent") {
+       R.error("NoValue", loc[34]);
+     }
+     else if (finRetenue.tag === "Present") {
+       arg = finRetenue.value;
+       proportion1 = arg[0];
+     }
+     if (debutRetenu.tag === "Absent") {
+       R.error("NoValue", loc[35]);
+     }
+     else if (debutRetenu.tag === "Present") {
+       arg = debutRetenu.value;
+       proportion1__1 = arg[0];
+     }
+     if ((R.compareDate(proportion1, proportion1__1) < 0)) {
+       proportion__1 = R.Decimal.of("0");
+     } else {
+        if (finRetenue.tag === "Absent") {
+          R.error("NoValue", loc[37]);
+        }
+        else if (finRetenue.tag === "Present") {
+          arg = finRetenue.value;
+          proportion1__2 = arg[0];
+        }
+        if (debutRetenu.tag === "Absent") {
+          R.error("NoValue", loc[38]);
+        }
+        else if (debutRetenu.tag === "Present") {
+          arg = debutRetenu.value;
+          proportion1__3 = arg[0];
+        }
+        if (dernierJour.tag === "Absent") {
+          R.error("NoValue", loc[39]);
+        }
+        else if (dernierJour.tag === "Present") {
+          arg = dernierJour.value;
+          proportion1__4 = arg[0];
+        }
+        if (premierJour.tag === "Absent") {
+          R.error("NoValue", loc[40]);
+        }
+        else if (premierJour.tag === "Present") {
+          arg = premierJour.value;
+          proportion1__5 = arg[0];
+        }
+        proportion__1 = R.divDurDur(loc[36], R.addDurDur(R.subDatDat(proportion1__2, proportion1__3), R.duration(0, 0, 1)), R.addDurDur(R.subDatDat(proportion1__4, proportion1__5), R.duration(0, 0, 1)));
+     }
   }
-  if (finRetenue.tag === "Absent") {
-    R.error("NoValue", loc[41]);
-  }
-  else if (finRetenue.tag === "Present") {
-    arg = finRetenue.value;
-    proportion13 = arg[0];
-  }
-  if (debutRetenu.tag === "Absent") {
-    R.error("NoValue", loc[42]);
-  }
-  else if (debutRetenu.tag === "Present") {
-    arg = debutRetenu.value;
-    proportion13__1 = arg[0];
-  }
-  if ((ajustementPrevu && (R.compareDate(proportion13, proportion13__1) < 0))) {
-    proportion1__3 = R.present([R.Decimal.of("0"), loc[43]] as const);
-  } else {
-     proportion1__3 = R.absent;
-  }
-  proportion1__4 = R.handleExceptions([proportion1, proportion1__3]);
-  if (proportion1__4.tag === "Absent") {
-    proportion__1 = R.present([R.Decimal.of("1"), loc[33]] as const);
-  }
-  else if (proportion1__4.tag === "Present") {
-    x = proportion1__4.value;
-    proportion__1 = R.present(x);
-  }
-  if (proportion__1.tag === "Absent") {
+  proportion__2 = R.present([proportion__1, loc[33]] as const);
+  if (proportion__2.tag === "Absent") {
     R.error("NoValue", loc[8]);
   }
-  else if (proportion__1.tag === "Present") {
-    arg = proportion__1.value;
+  else if (proportion__2.tag === "Present") {
+    arg = proportion__2.value;
     proportion = arg[0];
   }
-  seuilAjuste1__1 = R.present([R.multMonRat(seuil, proportion), loc[44]] as const);
+  seuilAjuste1__1 = R.present([R.multMonRat(seuil, proportion), loc[41]] as const);
   if (seuilAjuste1__1.tag === "Absent") {
     R.error("NoValue", loc[9]);
   }
@@ -808,7 +783,7 @@ export function seuilAjuste(seuilAjusteIn: SeuilAjusteIn): SeuilAjuste {
     arg = seuilAjuste1__1.value;
     seuilAjuste1 = arg[0];
   }
-  return { ajustementPrevu: ajustementPrevu, proportion: proportion, seuilAjuste: seuilAjuste1 };
+  return { applicable: applicable, proportion: proportion, seuilAjuste: seuilAjuste1 };
 }
 
 export function dispenseDeBilan(dispenseDeBilanIn: DispenseDeBilanIn): DispenseDeBilan {
@@ -855,9 +830,9 @@ export function dispenseDeBilan(dispenseDeBilanIn: DispenseDeBilanIn): DispenseD
   chiffreAffairesAnneePrecedente = dispenseDeBilanIn.chiffreAffairesAnneePrecedenteIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[56]] as const);
+  texte = R.present([result1.texte, loc[53]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[58]);
+    R.error("NoValue", loc[55]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -894,12 +869,12 @@ export function dispenseDeBilan(dispenseDeBilanIn: DispenseDeBilanIn): DispenseD
     else if (activite.tag === "AutreActivite") {
       seuil1__2 = BigInt(5500000);
     }
-    seuil1 = R.present([seuil1__2, loc[59]] as const);
+    seuil1 = R.present([seuil1__2, loc[56]] as const);
   } else {
      seuil1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[60]);
+    R.error("NoValue", loc[57]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -930,7 +905,7 @@ export function dispenseDeBilan(dispenseDeBilanIn: DispenseDeBilanIn): DispenseD
     seuil12 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[61]);
+    R.error("NoValue", loc[58]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -967,12 +942,12 @@ export function dispenseDeBilan(dispenseDeBilanIn: DispenseDeBilanIn): DispenseD
     else if (activite.tag === "AutreActivite") {
       seuil12__3 = BigInt(5700000);
     }
-    seuil1__2 = R.present([seuil12__3, loc[62]] as const);
+    seuil1__2 = R.present([seuil12__3, loc[59]] as const);
   } else {
      seuil1__2 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[63]);
+    R.error("NoValue", loc[60]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1003,7 +978,7 @@ export function dispenseDeBilan(dispenseDeBilanIn: DispenseDeBilanIn): DispenseD
     seuil13 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[64]);
+    R.error("NoValue", loc[61]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1040,12 +1015,12 @@ export function dispenseDeBilan(dispenseDeBilanIn: DispenseDeBilanIn): DispenseD
     else if (activite.tag === "AutreActivite") {
       seuil13__3 = BigInt(6100000);
     }
-    seuil1__3 = R.present([seuil13__3, loc[65]] as const);
+    seuil1__3 = R.present([seuil13__3, loc[62]] as const);
   } else {
      seuil1__3 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[66]);
+    R.error("NoValue", loc[63]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1076,7 +1051,7 @@ export function dispenseDeBilan(dispenseDeBilanIn: DispenseDeBilanIn): DispenseD
     seuil14 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[67]);
+    R.error("NoValue", loc[64]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1113,13 +1088,13 @@ export function dispenseDeBilan(dispenseDeBilanIn: DispenseDeBilanIn): DispenseD
     else if (activite.tag === "AutreActivite") {
       seuil14__3 = BigInt(6600000);
     }
-    seuil1__4 = R.present([seuil14__3, loc[68]] as const);
+    seuil1__4 = R.present([seuil14__3, loc[65]] as const);
   } else {
      seuil1__4 = R.absent;
   }
   seuil1__5 = R.handleExceptions([seuil1, seuil1__2, seuil1__3, seuil1__4]);
   if (seuil1__5.tag === "Absent") {
-    seuil__1 = R.present([BigInt(0), loc[57]] as const);
+    seuil__1 = R.present([BigInt(0), loc[54]] as const);
   }
   else if (seuil1__5.tag === "Present") {
     x = seuil1__5.value;
@@ -1133,7 +1108,7 @@ export function dispenseDeBilan(dispenseDeBilanIn: DispenseDeBilanIn): DispenseD
     seuil = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[70]);
+    R.error("NoValue", loc[67]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1163,7 +1138,7 @@ export function dispenseDeBilan(dispenseDeBilanIn: DispenseDeBilanIn): DispenseD
   else if (dispense1.tag === "Cgi302septiesabis2027_01_01") {
     dispense__1 = false;
   }
-  dispense__2 = R.present([((!dispense__1) && (exploitantALImpotSurLeRevenu && (chiffreAffairesAnneePrecedente <= seuil))), loc[69]] as const);
+  dispense__2 = R.present([((!dispense__1) && (exploitantALImpotSurLeRevenu && (chiffreAffairesAnneePrecedente <= seuil))), loc[66]] as const);
   if (dispense__2.tag === "Absent") {
     R.error("NoValue", loc[11]);
   }
@@ -1183,9 +1158,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2017, 5, 4) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[72]] as const);
+  texte__1 = R.present([result1.texte, loc[69]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[71]);
+    R.error("NoValue", loc[68]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -1217,7 +1192,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[73]);
+    R.error("AssertionFailed", loc[70]);
   }
   return { texte: texte };
 }
@@ -1234,9 +1209,9 @@ export function testSeuils(testSeuilsIn: TestSeuilsIn): TestSeuils {
   let en2027__1!: R.Option<readonly [SeuilsRegimeSimplifie, R.SourcePosition]>;
   result = seuilsRegimeSimplifie({ dateAppreciationIn: R.date(2026, 12, 31) });
   result1 = { seuilsFixesParLArticle: result.seuilsFixesParLArticle, seuilVentes: result.seuilVentes, seuilAutres: result.seuilAutres };
-  en2026__1 = R.present([result1, loc[76]] as const);
+  en2026__1 = R.present([result1, loc[73]] as const);
   if (en2026__1.tag === "Absent") {
-    R.error("NoValue", loc[74]);
+    R.error("NoValue", loc[71]);
   }
   else if (en2026__1.tag === "Present") {
     arg = en2026__1.value;
@@ -1244,9 +1219,9 @@ export function testSeuils(testSeuilsIn: TestSeuilsIn): TestSeuils {
   }
   result__1 = seuilsRegimeSimplifie({ dateAppreciationIn: R.date(2027, 1, 1) });
   result1__1 = { seuilsFixesParLArticle: result__1.seuilsFixesParLArticle, seuilVentes: result__1.seuilVentes, seuilAutres: result__1.seuilAutres };
-  en2027__1 = R.present([result1__1, loc[77]] as const);
+  en2027__1 = R.present([result1__1, loc[74]] as const);
   if (en2027__1.tag === "Absent") {
-    R.error("NoValue", loc[75]);
+    R.error("NoValue", loc[72]);
   }
   else if (en2027__1.tag === "Present") {
     arg = en2027__1.value;
@@ -1254,19 +1229,19 @@ export function testSeuils(testSeuilsIn: TestSeuilsIn): TestSeuils {
   }
   if ((!(!en2026.seuilsFixesParLArticle))) {
     en2026;
-    R.error("AssertionFailed", loc[78]);
+    R.error("AssertionFailed", loc[75]);
   }
   if ((!en2027.seuilsFixesParLArticle)) {
     en2027;
-    R.error("AssertionFailed", loc[79]);
+    R.error("AssertionFailed", loc[76]);
   }
   if ((!(en2027.seuilVentes === BigInt(84000000)))) {
     en2027;
-    R.error("AssertionFailed", loc[80]);
+    R.error("AssertionFailed", loc[77]);
   }
   if ((!(en2027.seuilAutres === BigInt(25400000)))) {
     en2027;
-    R.error("AssertionFailed", loc[81]);
+    R.error("AssertionFailed", loc[78]);
   }
   return { en2026: en2026, en2027: en2027 };
 }
@@ -1291,9 +1266,9 @@ export function testRegime(testRegimeIn: TestRegimeIn): TestRegime {
   let changement__1!: R.Option<readonly [RegimeSimplifie, R.SourcePosition]>;
   result = regimeSimplifie({ dateAppreciationIn: R.date(2027, 12, 31), seuilIn: BigInt(25400000), chiffreAffairesAnneePrecedenteIn: BigInt(25400000), chiffreAffairesPenultiemeAnneeIn: BigInt(30000000), changementDActiviteIn: false });
   result1 = { seuilRespecte: result.seuilRespecte, maintienApresDepassement: result.maintienApresDepassement, regimeOuvert: result.regimeOuvert };
-  auSeuil__1 = R.present([result1, loc[86]] as const);
+  auSeuil__1 = R.present([result1, loc[83]] as const);
   if (auSeuil__1.tag === "Absent") {
-    R.error("NoValue", loc[82]);
+    R.error("NoValue", loc[79]);
   }
   else if (auSeuil__1.tag === "Present") {
     arg = auSeuil__1.value;
@@ -1301,9 +1276,9 @@ export function testRegime(testRegimeIn: TestRegimeIn): TestRegime {
   }
   result__1 = regimeSimplifie({ dateAppreciationIn: R.date(2026, 12, 31), seuilIn: BigInt(84000000), chiffreAffairesAnneePrecedenteIn: BigInt(84000001), chiffreAffairesPenultiemeAnneeIn: BigInt(80000000), changementDActiviteIn: false });
   result1__1 = { seuilRespecte: result__1.seuilRespecte, maintienApresDepassement: result__1.maintienApresDepassement, regimeOuvert: result__1.regimeOuvert };
-  premierDepassement__1 = R.present([result1__1, loc[87]] as const);
+  premierDepassement__1 = R.present([result1__1, loc[84]] as const);
   if (premierDepassement__1.tag === "Absent") {
-    R.error("NoValue", loc[83]);
+    R.error("NoValue", loc[80]);
   }
   else if (premierDepassement__1.tag === "Present") {
     arg = premierDepassement__1.value;
@@ -1311,9 +1286,9 @@ export function testRegime(testRegimeIn: TestRegimeIn): TestRegime {
   }
   result__2 = regimeSimplifie({ dateAppreciationIn: R.date(2026, 12, 31), seuilIn: BigInt(84000000), chiffreAffairesAnneePrecedenteIn: BigInt(2500000000), chiffreAffairesPenultiemeAnneeIn: BigInt(2200000000), changementDActiviteIn: false });
   result1__2 = { seuilRespecte: result__2.seuilRespecte, maintienApresDepassement: result__2.maintienApresDepassement, regimeOuvert: result__2.regimeOuvert };
-  secondDepassement__1 = R.present([result1__2, loc[88]] as const);
+  secondDepassement__1 = R.present([result1__2, loc[85]] as const);
   if (secondDepassement__1.tag === "Absent") {
-    R.error("NoValue", loc[84]);
+    R.error("NoValue", loc[81]);
   }
   else if (secondDepassement__1.tag === "Present") {
     arg = secondDepassement__1.value;
@@ -1321,9 +1296,9 @@ export function testRegime(testRegimeIn: TestRegimeIn): TestRegime {
   }
   result__3 = regimeSimplifie({ dateAppreciationIn: R.date(2019, 1, 1), seuilIn: BigInt(23800000), chiffreAffairesAnneePrecedenteIn: BigInt(24000000), chiffreAffairesPenultiemeAnneeIn: BigInt(20000000), changementDActiviteIn: true });
   result1__3 = { seuilRespecte: result__3.seuilRespecte, maintienApresDepassement: result__3.maintienApresDepassement, regimeOuvert: result__3.regimeOuvert };
-  changement__1 = R.present([result1__3, loc[89]] as const);
+  changement__1 = R.present([result1__3, loc[86]] as const);
   if (changement__1.tag === "Absent") {
-    R.error("NoValue", loc[85]);
+    R.error("NoValue", loc[82]);
   }
   else if (changement__1.tag === "Present") {
     arg = changement__1.value;
@@ -1331,27 +1306,27 @@ export function testRegime(testRegimeIn: TestRegimeIn): TestRegime {
   }
   if ((!(auSeuil.seuilRespecte && auSeuil.regimeOuvert))) {
     auSeuil;
-    R.error("AssertionFailed", loc[90]);
+    R.error("AssertionFailed", loc[87]);
   }
   if ((!(!premierDepassement.seuilRespecte))) {
     premierDepassement;
-    R.error("AssertionFailed", loc[91]);
+    R.error("AssertionFailed", loc[88]);
   }
   if ((!premierDepassement.maintienApresDepassement)) {
     premierDepassement;
-    R.error("AssertionFailed", loc[92]);
+    R.error("AssertionFailed", loc[89]);
   }
   if ((!premierDepassement.regimeOuvert)) {
     premierDepassement;
-    R.error("AssertionFailed", loc[93]);
+    R.error("AssertionFailed", loc[90]);
   }
   if ((!(!secondDepassement.regimeOuvert))) {
     secondDepassement;
-    R.error("AssertionFailed", loc[94]);
+    R.error("AssertionFailed", loc[91]);
   }
   if ((!(!changement.regimeOuvert))) {
     changement;
-    R.error("AssertionFailed", loc[95]);
+    R.error("AssertionFailed", loc[92]);
   }
   return { auSeuil: auSeuil, premierDepassement: premierDepassement, secondDepassement: secondDepassement, changement: changement };
 }
@@ -1396,9 +1371,9 @@ export function testDispenseDeBilan(testDispenseDeBilanIn: TestDispenseDeBilanIn
   let societeALIs__1!: R.Option<readonly [DispenseDeBilan, R.SourcePosition]>;
   result = dispenseDeBilan({ dateAppreciationIn: R.date(2019, 12, 31), activiteIn: R.inj("VenteOuLogement", R.UNIT, 0), exploitantALImpotSurLeRevenuIn: true, chiffreAffairesAnneePrecedenteIn: BigInt(15800000) });
   result1 = { seuil: result.seuil, dispense: result.dispense };
-  en2019__1 = R.present([result1, loc[105]] as const);
+  en2019__1 = R.present([result1, loc[102]] as const);
   if (en2019__1.tag === "Absent") {
-    R.error("NoValue", loc[96]);
+    R.error("NoValue", loc[93]);
   }
   else if (en2019__1.tag === "Present") {
     arg = en2019__1.value;
@@ -1406,9 +1381,9 @@ export function testDispenseDeBilan(testDispenseDeBilanIn: TestDispenseDeBilanIn
   }
   result__1 = dispenseDeBilan({ dateAppreciationIn: R.date(2020, 12, 31), activiteIn: R.inj("AutreActivite", R.UNIT, 1), exploitantALImpotSurLeRevenuIn: true, chiffreAffairesAnneePrecedenteIn: BigInt(5700001) });
   result1__1 = { seuil: result__1.seuil, dispense: result__1.dispense };
-  en2020__1 = R.present([result1__1, loc[106]] as const);
+  en2020__1 = R.present([result1__1, loc[103]] as const);
   if (en2020__1.tag === "Absent") {
-    R.error("NoValue", loc[97]);
+    R.error("NoValue", loc[94]);
   }
   else if (en2020__1.tag === "Present") {
     arg = en2020__1.value;
@@ -1416,9 +1391,9 @@ export function testDispenseDeBilan(testDispenseDeBilanIn: TestDispenseDeBilanIn
   }
   result__2 = dispenseDeBilan({ dateAppreciationIn: R.date(2022, 12, 31), activiteIn: R.inj("VenteOuLogement", R.UNIT, 0), exploitantALImpotSurLeRevenuIn: true, chiffreAffairesAnneePrecedenteIn: BigInt(16400000) });
   result1__2 = { seuil: result__2.seuil, dispense: result__2.dispense };
-  en2022__1 = R.present([result1__2, loc[107]] as const);
+  en2022__1 = R.present([result1__2, loc[104]] as const);
   if (en2022__1.tag === "Absent") {
-    R.error("NoValue", loc[98]);
+    R.error("NoValue", loc[95]);
   }
   else if (en2022__1.tag === "Present") {
     arg = en2022__1.value;
@@ -1426,9 +1401,9 @@ export function testDispenseDeBilan(testDispenseDeBilanIn: TestDispenseDeBilanIn
   }
   result__3 = dispenseDeBilan({ dateAppreciationIn: R.date(2023, 6, 2), activiteIn: R.inj("AutreActivite", R.UNIT, 1), exploitantALImpotSurLeRevenuIn: true, chiffreAffairesAnneePrecedenteIn: BigInt(6000000) });
   result1__3 = { seuil: result__3.seuil, dispense: result__3.dispense };
-  veille2023__1 = R.present([result1__3, loc[108]] as const);
+  veille2023__1 = R.present([result1__3, loc[105]] as const);
   if (veille2023__1.tag === "Absent") {
-    R.error("NoValue", loc[99]);
+    R.error("NoValue", loc[96]);
   }
   else if (veille2023__1.tag === "Present") {
     arg = veille2023__1.value;
@@ -1436,9 +1411,9 @@ export function testDispenseDeBilan(testDispenseDeBilanIn: TestDispenseDeBilanIn
   }
   result__4 = dispenseDeBilan({ dateAppreciationIn: R.date(2023, 12, 31), activiteIn: R.inj("AutreActivite", R.UNIT, 1), exploitantALImpotSurLeRevenuIn: true, chiffreAffairesAnneePrecedenteIn: BigInt(6000000) });
   result1__4 = { seuil: result__4.seuil, dispense: result__4.dispense };
-  en2023__1 = R.present([result1__4, loc[109]] as const);
+  en2023__1 = R.present([result1__4, loc[106]] as const);
   if (en2023__1.tag === "Absent") {
-    R.error("NoValue", loc[100]);
+    R.error("NoValue", loc[97]);
   }
   else if (en2023__1.tag === "Present") {
     arg = en2023__1.value;
@@ -1446,9 +1421,9 @@ export function testDispenseDeBilan(testDispenseDeBilanIn: TestDispenseDeBilanIn
   }
   result__5 = dispenseDeBilan({ dateAppreciationIn: R.date(2025, 12, 31), activiteIn: R.inj("VenteOuLogement", R.UNIT, 0), exploitantALImpotSurLeRevenuIn: true, chiffreAffairesAnneePrecedenteIn: BigInt(17600000) });
   result1__5 = { seuil: result__5.seuil, dispense: result__5.dispense };
-  en2025__1 = R.present([result1__5, loc[110]] as const);
+  en2025__1 = R.present([result1__5, loc[107]] as const);
   if (en2025__1.tag === "Absent") {
-    R.error("NoValue", loc[101]);
+    R.error("NoValue", loc[98]);
   }
   else if (en2025__1.tag === "Present") {
     arg = en2025__1.value;
@@ -1456,9 +1431,9 @@ export function testDispenseDeBilan(testDispenseDeBilanIn: TestDispenseDeBilanIn
   }
   result__6 = dispenseDeBilan({ dateAppreciationIn: R.date(2026, 12, 31), activiteIn: R.inj("VenteOuLogement", R.UNIT, 0), exploitantALImpotSurLeRevenuIn: true, chiffreAffairesAnneePrecedenteIn: BigInt(18900000) });
   result1__6 = { seuil: result__6.seuil, dispense: result__6.dispense };
-  en2026__1 = R.present([result1__6, loc[111]] as const);
+  en2026__1 = R.present([result1__6, loc[108]] as const);
   if (en2026__1.tag === "Absent") {
-    R.error("NoValue", loc[102]);
+    R.error("NoValue", loc[99]);
   }
   else if (en2026__1.tag === "Present") {
     arg = en2026__1.value;
@@ -1466,9 +1441,9 @@ export function testDispenseDeBilan(testDispenseDeBilanIn: TestDispenseDeBilanIn
   }
   result__7 = dispenseDeBilan({ dateAppreciationIn: R.date(2027, 12, 31), activiteIn: R.inj("AutreActivite", R.UNIT, 1), exploitantALImpotSurLeRevenuIn: true, chiffreAffairesAnneePrecedenteIn: BigInt(6600000) });
   result1__7 = { seuil: result__7.seuil, dispense: result__7.dispense };
-  en2027__1 = R.present([result1__7, loc[112]] as const);
+  en2027__1 = R.present([result1__7, loc[109]] as const);
   if (en2027__1.tag === "Absent") {
-    R.error("NoValue", loc[103]);
+    R.error("NoValue", loc[100]);
   }
   else if (en2027__1.tag === "Present") {
     arg = en2027__1.value;
@@ -1476,9 +1451,9 @@ export function testDispenseDeBilan(testDispenseDeBilanIn: TestDispenseDeBilanIn
   }
   result__8 = dispenseDeBilan({ dateAppreciationIn: R.date(2026, 12, 31), activiteIn: R.inj("VenteOuLogement", R.UNIT, 0), exploitantALImpotSurLeRevenuIn: false, chiffreAffairesAnneePrecedenteIn: BigInt(1000000) });
   result1__8 = { seuil: result__8.seuil, dispense: result__8.dispense };
-  societeALIs__1 = R.present([result1__8, loc[113]] as const);
+  societeALIs__1 = R.present([result1__8, loc[110]] as const);
   if (societeALIs__1.tag === "Absent") {
-    R.error("NoValue", loc[104]);
+    R.error("NoValue", loc[101]);
   }
   else if (societeALIs__1.tag === "Present") {
     arg = societeALIs__1.value;
@@ -1486,104 +1461,118 @@ export function testDispenseDeBilan(testDispenseDeBilanIn: TestDispenseDeBilanIn
   }
   if ((!((en2019.seuil === BigInt(15800000)) && en2019.dispense))) {
     en2019;
-    R.error("AssertionFailed", loc[114]);
+    R.error("AssertionFailed", loc[111]);
   }
   if ((!((en2020.seuil === BigInt(5700000)) && (!en2020.dispense)))) {
     en2020;
-    R.error("AssertionFailed", loc[115]);
+    R.error("AssertionFailed", loc[112]);
   }
   if ((!((en2022.seuil === BigInt(16400000)) && en2022.dispense))) {
     en2022;
-    R.error("AssertionFailed", loc[116]);
+    R.error("AssertionFailed", loc[113]);
   }
   if ((!((veille2023.seuil === BigInt(5700000)) && (!veille2023.dispense)))) {
     veille2023;
-    R.error("AssertionFailed", loc[117]);
+    R.error("AssertionFailed", loc[114]);
   }
   if ((!((en2023.seuil === BigInt(6100000)) && en2023.dispense))) {
     en2023;
-    R.error("AssertionFailed", loc[118]);
+    R.error("AssertionFailed", loc[115]);
   }
   if ((!((en2025.seuil === BigInt(17600000)) && en2025.dispense))) {
     en2025;
-    R.error("AssertionFailed", loc[119]);
+    R.error("AssertionFailed", loc[116]);
   }
   if ((!((en2026.seuil === BigInt(18900000)) && en2026.dispense))) {
     en2026;
-    R.error("AssertionFailed", loc[120]);
+    R.error("AssertionFailed", loc[117]);
   }
   if ((!((en2027.seuil === BigInt(6600000)) && en2027.dispense))) {
     en2027;
-    R.error("AssertionFailed", loc[121]);
+    R.error("AssertionFailed", loc[118]);
   }
   if ((!(!societeALIs.dispense))) {
     societeALIs;
-    R.error("AssertionFailed", loc[122]);
+    R.error("AssertionFailed", loc[119]);
   }
   return { en2019: en2019, en2020: en2020, en2022: en2022, veille2023: veille2023, en2023: en2023, en2025: en2025, en2026: en2026, en2027: en2027, societeALIs: societeALIs };
 }
 
 export function testSeuilAjuste(testSeuilAjusteIn: TestSeuilAjusteIn): TestSeuilAjuste {
-  let creation!: SeuilAjuste;
+  let anneeEntiere!: SeuilAjuste;
   let result!: SeuilAjuste;
   let result1!: SeuilAjuste;
-  let creation__1!: R.Option<readonly [SeuilAjuste, R.SourcePosition]>;
+  let anneeEntiere__1!: R.Option<readonly [SeuilAjuste, R.SourcePosition]>;
   let arg!: readonly [SeuilAjuste, R.SourcePosition];
-  let anneeEntiere!: SeuilAjuste;
+  let creation!: SeuilAjuste;
   let result__1!: SeuilAjuste;
   let result1__1!: SeuilAjuste;
-  let anneeEntiere__1!: R.Option<readonly [SeuilAjuste, R.SourcePosition]>;
-  let avant!: SeuilAjuste;
+  let creation__1!: R.Option<readonly [SeuilAjuste, R.SourcePosition]>;
+  let grosSeuil!: SeuilAjuste;
   let result__2!: SeuilAjuste;
   let result1__2!: SeuilAjuste;
-  let avant__1!: R.Option<readonly [SeuilAjuste, R.SourcePosition]>;
-  result = seuilAjuste({ dateAppreciationIn: R.date(2028, 1, 1), anneeIn: BigInt(2027), debutExploitationIn: R.date(2027, 7, 1), finExploitationIn: R.date(2099, 12, 31), seuilIn: BigInt(25400000) });
-  result1 = { ajustementPrevu: result.ajustementPrevu, proportion: result.proportion, seuilAjuste: result.seuilAjuste };
-  creation__1 = R.present([result1, loc[126]] as const);
-  if (creation__1.tag === "Absent") {
-    R.error("NoValue", loc[123]);
-  }
-  else if (creation__1.tag === "Present") {
-    arg = creation__1.value;
-    creation = arg[0];
-  }
-  result__1 = seuilAjuste({ dateAppreciationIn: R.date(2028, 1, 1), anneeIn: BigInt(2027), debutExploitationIn: R.date(2020, 1, 1), finExploitationIn: R.date(2099, 12, 31), seuilIn: BigInt(3000000000000) });
-  result1__1 = { ajustementPrevu: result__1.ajustementPrevu, proportion: result__1.proportion, seuilAjuste: result__1.seuilAjuste };
-  anneeEntiere__1 = R.present([result1__1, loc[127]] as const);
+  let grosSeuil__1!: R.Option<readonly [SeuilAjuste, R.SourcePosition]>;
+  let veille!: SeuilAjuste;
+  let result__3!: SeuilAjuste;
+  let result1__3!: SeuilAjuste;
+  let veille__1!: R.Option<readonly [SeuilAjuste, R.SourcePosition]>;
+  result = seuilAjuste({ dateAppreciationIn: R.date(2027, 1, 1), anneeIn: BigInt(2026), debutExploitationIn: R.date(2020, 3, 1), finExploitationIn: R.date(2030, 12, 31), seuilIn: BigInt(84000000) });
+  result1 = { applicable: result.applicable, proportion: result.proportion, seuilAjuste: result.seuilAjuste };
+  anneeEntiere__1 = R.present([result1, loc[124]] as const);
   if (anneeEntiere__1.tag === "Absent") {
-    R.error("NoValue", loc[124]);
+    R.error("NoValue", loc[120]);
   }
   else if (anneeEntiere__1.tag === "Present") {
     arg = anneeEntiere__1.value;
     anneeEntiere = arg[0];
   }
-  result__2 = seuilAjuste({ dateAppreciationIn: R.date(2026, 12, 31), anneeIn: BigInt(2026), debutExploitationIn: R.date(2026, 7, 1), finExploitationIn: R.date(2099, 12, 31), seuilIn: BigInt(25400000) });
-  result1__2 = { ajustementPrevu: result__2.ajustementPrevu, proportion: result__2.proportion, seuilAjuste: result__2.seuilAjuste };
-  avant__1 = R.present([result1__2, loc[128]] as const);
-  if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[125]);
+  result__1 = seuilAjuste({ dateAppreciationIn: R.date(2027, 1, 1), anneeIn: BigInt(2026), debutExploitationIn: R.date(2026, 7, 2), finExploitationIn: R.date(2030, 12, 31), seuilIn: BigInt(25400000) });
+  result1__1 = { applicable: result__1.applicable, proportion: result__1.proportion, seuilAjuste: result__1.seuilAjuste };
+  creation__1 = R.present([result1__1, loc[125]] as const);
+  if (creation__1.tag === "Absent") {
+    R.error("NoValue", loc[121]);
   }
-  else if (avant__1.tag === "Present") {
-    arg = avant__1.value;
-    avant = arg[0];
+  else if (creation__1.tag === "Present") {
+    arg = creation__1.value;
+    creation = arg[0];
   }
-  if ((!creation.ajustementPrevu)) {
+  result__2 = seuilAjuste({ dateAppreciationIn: R.date(2027, 1, 1), anneeIn: BigInt(2026), debutExploitationIn: R.date(2026, 7, 2), finExploitationIn: R.date(2030, 12, 31), seuilIn: BigInt(5000000000) });
+  result1__2 = { applicable: result__2.applicable, proportion: result__2.proportion, seuilAjuste: result__2.seuilAjuste };
+  grosSeuil__1 = R.present([result1__2, loc[126]] as const);
+  if (grosSeuil__1.tag === "Absent") {
+    R.error("NoValue", loc[122]);
+  }
+  else if (grosSeuil__1.tag === "Present") {
+    arg = grosSeuil__1.value;
+    grosSeuil = arg[0];
+  }
+  result__3 = seuilAjuste({ dateAppreciationIn: R.date(2026, 12, 31), anneeIn: BigInt(2026), debutExploitationIn: R.date(2026, 7, 2), finExploitationIn: R.date(2030, 12, 31), seuilIn: BigInt(25400000) });
+  result1__3 = { applicable: result__3.applicable, proportion: result__3.proportion, seuilAjuste: result__3.seuilAjuste };
+  veille__1 = R.present([result1__3, loc[127]] as const);
+  if (veille__1.tag === "Absent") {
+    R.error("NoValue", loc[123]);
+  }
+  else if (veille__1.tag === "Present") {
+    arg = veille__1.value;
+    veille = arg[0];
+  }
+  if ((!(anneeEntiere.seuilAjuste === BigInt(84000000)))) {
+    anneeEntiere;
+    R.error("AssertionFailed", loc[128]);
+  }
+  if ((!(creation.seuilAjuste === BigInt(12734795)))) {
     creation;
     R.error("AssertionFailed", loc[129]);
   }
-  if ((!(creation.seuilAjuste === BigInt(12804384)))) {
-    creation;
+  if ((!(grosSeuil.seuilAjuste === BigInt(2506849315)))) {
+    grosSeuil;
     R.error("AssertionFailed", loc[130]);
   }
-  if ((!(anneeEntiere.seuilAjuste === BigInt(3000000000000)))) {
-    anneeEntiere;
+  if ((!(!veille.applicable))) {
+    veille;
     R.error("AssertionFailed", loc[131]);
   }
-  if ((!((!avant.ajustementPrevu) && (avant.seuilAjuste === BigInt(25400000))))) {
-    avant;
-    R.error("AssertionFailed", loc[132]);
-  }
-  return { creation: creation, anneeEntiere: anneeEntiere, avant: avant };
+  return { anneeEntiere: anneeEntiere, creation: creation, grosSeuil: grosSeuil, veille: veille };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -1592,9 +1581,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[71], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[68], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[71], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[68], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -1768,39 +1757,51 @@ export const __tests: Record<string, () => unknown> = {
     let testSeuilAjuste1!: TestSeuilAjuste;
     let testSeuilAjusteTest!: TestSeuilAjuste;
     testSeuilAjuste1 = testSeuilAjuste({  });
-    if ((!(testSeuilAjuste1.creation.ajustementPrevu === true))) {
+    if ((!(testSeuilAjuste1.anneeEntiere.applicable === true))) {
       testSeuilAjuste1;
-      R.error("AssertionFailed", loc[7], "Automatic test for ajustement_prévu: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(R.compareRat(testSeuilAjuste1.creation.proportion, R.Decimal.of("184/365")) === 0))) {
-      testSeuilAjuste1;
-      R.error("AssertionFailed", loc[8], "Automatic test for proportion: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testSeuilAjuste1.creation.seuilAjuste === BigInt(12804384)))) {
-      testSeuilAjuste1;
-      R.error("AssertionFailed", loc[9], "Automatic test for seuil_ajusté: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testSeuilAjuste1.anneeEntiere.ajustementPrevu === true))) {
-      testSeuilAjuste1;
-      R.error("AssertionFailed", loc[7], "Automatic test for ajustement_prévu: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testSeuilAjuste1.anneeEntiere.proportion, R.Decimal.of("1")) === 0))) {
       testSeuilAjuste1;
       R.error("AssertionFailed", loc[8], "Automatic test for proportion: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testSeuilAjuste1.anneeEntiere.seuilAjuste === BigInt(3000000000000)))) {
+    if ((!(testSeuilAjuste1.anneeEntiere.seuilAjuste === BigInt(84000000)))) {
       testSeuilAjuste1;
       R.error("AssertionFailed", loc[9], "Automatic test for seuil_ajusté: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testSeuilAjuste1.avant.ajustementPrevu === false))) {
+    if ((!(testSeuilAjuste1.creation.applicable === true))) {
       testSeuilAjuste1;
-      R.error("AssertionFailed", loc[7], "Automatic test for ajustement_prévu: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
-    if ((!(R.compareRat(testSeuilAjuste1.avant.proportion, R.Decimal.of("1")) === 0))) {
+    if ((!(R.compareRat(testSeuilAjuste1.creation.proportion, R.Decimal.of("183/365")) === 0))) {
       testSeuilAjuste1;
       R.error("AssertionFailed", loc[8], "Automatic test for proportion: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testSeuilAjuste1.avant.seuilAjuste === BigInt(25400000)))) {
+    if ((!(testSeuilAjuste1.creation.seuilAjuste === BigInt(12734795)))) {
+      testSeuilAjuste1;
+      R.error("AssertionFailed", loc[9], "Automatic test for seuil_ajusté: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSeuilAjuste1.grosSeuil.applicable === true))) {
+      testSeuilAjuste1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testSeuilAjuste1.grosSeuil.proportion, R.Decimal.of("183/365")) === 0))) {
+      testSeuilAjuste1;
+      R.error("AssertionFailed", loc[8], "Automatic test for proportion: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSeuilAjuste1.grosSeuil.seuilAjuste === BigInt(2506849315)))) {
+      testSeuilAjuste1;
+      R.error("AssertionFailed", loc[9], "Automatic test for seuil_ajusté: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSeuilAjuste1.veille.applicable === false))) {
+      testSeuilAjuste1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testSeuilAjuste1.veille.proportion, R.Decimal.of("0")) === 0))) {
+      testSeuilAjuste1;
+      R.error("AssertionFailed", loc[8], "Automatic test for proportion: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSeuilAjuste1.veille.seuilAjuste === BigInt(0)))) {
       testSeuilAjuste1;
       R.error("AssertionFailed", loc[9], "Automatic test for seuil_ajusté: inconsistency between interpreter and runtime detected");
     }

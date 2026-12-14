@@ -4,18 +4,22 @@
 
 _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre II : Comptes de gestion ; Section 1 : Comptes de charges (Classe 6)_
 
-**Participation des salariés et impôts sur les bénéfices.** PCG, article
-1221-69, dans la consolidation de l'ANC au 1er janvier 2026, la seule
-version que ce dépôt tient. `ImpôtsSurLesBénéfices` donne les comptes que
-l'article fait fonctionner : 695 « Impôts sur les bénéfices », débité de
-l'impôt dû sur les bénéfices imposables en France et à l'étranger (des
-subdivisions peuvent isoler les rappels et dégrèvements des exercices
-antérieurs) ; 696 pour le supplément d'impôt sur les sociétés dû en raison
-des distributions ; 6981 et 6989 pour les charges et produits de
-l'intégration fiscale ; 699 pour le produit du report en arrière des
-déficits. `Participation` donne ceux de la participation des salariés : 691
-débité par le crédit de 4284 à la clôture, puis une subdivision de 424 une
-fois le montant approuvé.
+**Participation des salariés, impôts sur les bénéfices, intégration
+fiscale.** PCG, article 1221-69, dans la consolidation de l'ANC au 1er
+janvier 2026, la seule version que ce dépôt tient. `IntégrationFiscale`
+donne le compte 698 « Intégration fiscale », qui enregistre les charges ou
+produits afférents au régime d'intégration fiscale, et ses subdivisions :
+6981 pour les charges, 6989 pour les produits. `ImpôtsSurLesBénéfices`
+donne les autres comptes que l'article fait fonctionner : 695 « Impôts sur
+les bénéfices », débité de l'impôt dû sur les bénéfices imposables en France
+et à l'étranger (des subdivisions peuvent isoler les rappels et dégrèvements
+des exercices antérieurs) ; 696 pour le supplément d'impôt sur les sociétés
+dû en raison des distributions ; 698, 6981 et 6989 ; 699 pour le produit du
+report en arrière des déficits. `Participation` donne ceux de la
+participation des salariés : 691 débité par le crédit de 4284 à la clôture,
+puis une subdivision de 424 une fois le montant approuvé. L'écriture de
+l'impôt sur les bénéfices (débit de 695 par le crédit de 444) est à
+l'article 1214-44 (module Pcg_1214_44).
 
 Lectures retenues : l'impôt dû à l'étranger sur des bénéfices va au compte
 695 comme l'impôt français (« en France et à l'étranger ») ; l'article ne
@@ -23,6 +27,16 @@ crée pas de compte propre pour lui. Les subdivisions sont au choix de
 l'entité : elles ne sont pas nommées ici.
 
 ```catala-metadata
+déclaration énumération Nature:
+  -- Charge
+  -- Produit
+
+déclaration champ d'application IntégrationFiscale:
+  # Une charge ou un produit afférent au régime d'intégration fiscale.
+  entrée nature contenu Nature
+  résultat compte contenu entier
+  résultat subdivision contenu entier
+
 déclaration champ d'application ImpôtsSurLesBénéfices:
   # Impôt dû sur les bénéfices imposables en France et à l'étranger.
   résultat compte_impôt contenu entier
@@ -40,6 +54,13 @@ déclaration champ d'application Participation:
 ```
 
 ```catala
+champ d'application IntégrationFiscale:
+  définition compte égal à 698
+  définition subdivision égal à
+    selon nature sous forme
+    -- Charge: 6981
+    -- Produit: 6989
+
 champ d'application Participation:
   # « inscrite au crédit du compte 4284 [...] par le débit du compte 691 »
   définition compte_charge égal à 691
@@ -136,4 +157,24 @@ champ d'application TestParticipation:
   définition r égal à résultat de Participation
   assertion r.compte_charge = 691 et r.compte_dette_provisionnée = 4284
   assertion r.compte_réserve_spéciale = 424
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCharge:
+  résultat r contenu IntégrationFiscale
+
+champ d'application TestCharge:
+  définition r égal à résultat de IntégrationFiscale avec { -- nature: Charge }
+  assertion r.compte = 698
+  assertion r.subdivision = 6981
+
+#[test]
+déclaration champ d'application TestProduit:
+  résultat r contenu IntégrationFiscale
+
+champ d'application TestProduit:
+  définition r égal à résultat de IntégrationFiscale avec { -- nature: Produit }
+  assertion r.compte = 698
+  assertion r.subdivision = 6989
 ```

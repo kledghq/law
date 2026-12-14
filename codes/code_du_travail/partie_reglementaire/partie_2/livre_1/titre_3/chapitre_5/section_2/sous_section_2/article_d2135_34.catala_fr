@@ -1,0 +1,142 @@
+> Module Travail_d2135_34
+
+## Code du travail, article D2135-34
+
+_Partie réglementaire ; Deuxième partie : Les relations collectives de travail ; Livre Ier : Les syndicats professionnels ; Titre III : Statut juridique ; Chapitre V : Ressources et moyens ; Section 2 : Financement des organisations syndicales de salariés et des organisations professionnelles d'employeurs ; Sous-section 2 : Répartition des crédits du fonds paritaire_
+
+**What this article computes.** ContributionDialogueSocial donne le taux de
+la contribution des employeurs au financement des organisations syndicales
+et professionnelles, 0,016 %, et la contribution sur l'assiette donnée : les
+rémunérations comprises dans l'assiette des cotisations de sécurité sociale
+de l'article L. 242-1 du code de la sécurité sociale (article L. 2135-10, II,
+jusqu'au 15 février 2025, puis article L. 2135-15-1, I, du code du travail).
+Avant le 1er janvier 2015, pas de règle.
+
+Lecture retenue. Depuis le 16 février 2025, la contribution est celle du I de
+l'article L. 2135-15-1, dont le taux est fixé par un accord national
+interprofessionnel agréé ou, à défaut, par décret, entre 0,014 % et 0,02 % ;
+le II de l'article L. 2135-10, auquel cet article renvoie, est abrogé. Aucun
+autre texte ne fixe le taux : celui de cet article, toujours en vigueur, est
+retenu. Le champ des employeurs (article L. 2111-1) n'est pas vérifié ici.
+
+Le texte ne fixe pas d'arrondi : la contribution est au centime le plus
+proche.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild213534_2015_01_01
+  -- Travaild213534_2015_02_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ContributionDialogueSocial:
+  entrée date_appréciation contenu date
+  # Rémunérations de l'assiette de l'article L. 242-1 du code de la
+  # sécurité sociale.
+  entrée assiette contenu argent
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat taux contenu décimal
+  résultat contribution contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à Travaild213534_2015_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2015-02-01|
+  conséquence égal à Travaild213534_2015_02_01
+```
+
+### Version du 2015-01-01 au 2015-02-01 | LEGIARTI000030045816
+
+Le taux de la contribution prévue au II de l'article L. 2135-10 est fixé à
+0,016 %.
+
+### Version à compter du 2015-02-01 | LEGIARTI000030190792
+
+Le taux de la contribution prévue au II de l'article L. 2135-10 est fixé à
+0,016 %.
+
+### Règles
+
+```catala
+champ d'application ContributionDialogueSocial:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  étiquette sans_texte
+  définition taux égal à 0,0
+
+  # « est fixé à 0,016 % », dans les deux rédactions.
+  exception sans_texte
+  définition taux sous condition applicable
+  conséquence égal à 0,016%
+
+  définition contribution égal à assiette * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestContribution:
+  résultat avant contenu ContributionDialogueSocial
+  résultat r2015 contenu ContributionDialogueSocial
+  résultat r2026 contenu ContributionDialogueSocial
+  résultat grand contenu ContributionDialogueSocial
+
+champ d'application TestContribution:
+  définition avant égal à résultat de ContributionDialogueSocial avec {
+    -- date_appréciation: |2014-12-31|
+    -- assiette: 3 000 €
+  }
+  définition r2015 égal à résultat de ContributionDialogueSocial avec {
+    -- date_appréciation: |2015-01-01|
+    -- assiette: 3 000 €
+  }
+  # 2 500 € * 0,016 % = 0,40 €.
+  définition r2026 égal à résultat de ContributionDialogueSocial avec {
+    -- date_appréciation: |2026-12-31|
+    -- assiette: 2 500 €
+  }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de ContributionDialogueSocial avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 30 000 000 €
+  }
+  assertion non avant.applicable
+  assertion avant.contribution = 0 €
+  assertion r2015.taux = 0,016%
+  assertion r2015.contribution = 0,48 €
+  assertion r2026.contribution = 0,40 €
+  assertion grand.contribution = 4 800 €
+```

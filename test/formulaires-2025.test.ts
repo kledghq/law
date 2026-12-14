@@ -163,6 +163,11 @@ describe('liasse 2025', () => {
     const r = held(form2051Liabilities({ millesime: 2025, boxes: { DA: 2 * TWO_POW_31, DS: 100 * E }, netAssetsCents: 2 * TWO_POW_31 + 100 * E }))
     expect(r).toMatchObject({ lines: { DL: 42_949_673, EC: 100 }, balanced: true })
     expect(held(form2051Liabilities({ millesime: 2026, boxes: { D1: 100 * E }, netAssetsCents: 100 * E })).lines.EC).toBe(100)
+    // The poste « RÉSULTAT DE L'EXERCICE » is box DI on 2051-SD and line 136 on 2033-A-SD, both millésimes.
+    for (const millesime of [2025, 2026]) {
+      expect(held(form2051Liabilities({ millesime, boxes: {}, netAssetsCents: 0 })).resultBox).toBe('DI')
+      expect(held(form2033ABalanceSheet({ millesime, boxes: {} })).resultLine).toBe('136')
+    }
   })
 
   it('2052: no F1, G1, G2, G3 in 2025', () => {

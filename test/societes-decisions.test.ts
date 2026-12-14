@@ -14,6 +14,8 @@ import {
   sarlWrittenConsultationAllowed,
   writtenConsultationEarliestDeadline,
   writtenConsultationLatestReceipt,
+  sasDecisionFormAllowed,
+  approvalRecords,
 } from '../src/api/societes-decisions.js'
 
 function applied<T>(r: Dated<T>): Applicable & T {
@@ -311,5 +313,35 @@ describe('saExtraordinaryMeetingVote (C. com. L225-96)', () => {
   it('counts above 2^31 shares', () => {
     const r = applied(saExtraordinaryMeetingVote({ asOf: '2026-06-30', votingShares: 10_000_000_000, presentShares: 2_500_000_000, votesFor: 1_666_666_667, votesAgainst: 833_333_333 }))
     expect(r).toMatchObject({ quorumMet: true, adopted: true })
+  })
+})
+
+describe('sasDecisionFormAllowed (C. com. L227-9, al. 1 and 3)', () => {
+  it('allows a form of decision only when the statuts provide it', () => {
+    expect(applied(sasDecisionFormAllowed({ asOf: '2009-01-01', soleAssociate: false, statutesProvideForm: true })).allowed).toBe(true)
+    expect(applied(sasDecisionFormAllowed({ asOf: '2026-12-13', soleAssociate: false, statutesProvideForm: false }))).toMatchObject({ allowed: false, soleAssociateRegister: false, version: 'Ccoml2279_2025_10_01' })
+  })
+  it('lets the associé unique decide alone, recorded in a register', () => {
+    expect(applied(sasDecisionFormAllowed({ asOf: '2026-12-13', soleAssociate: true, statutesProvideForm: false }))).toMatchObject({ allowed: true, soleAssociateRegister: true })
+  })
+  it('has no rule before 2009', () => {
+    expect(sasDecisionFormAllowed({ asOf: '2008-12-31', soleAssociate: false, statutesProvideForm: true }).applicable).toBe(false)
+  })
+})
+
+describe('approvalRecords (C. com. R221-3, R223-24, R223-26, R225-95, R225-106)', () => {
+  it('records a SARL decision in the special register, answers annexed after a written consultation', () => {
+    expect(applied(approvalRecords({ asOf: '2020-01-01', form: 'SARL' }))).toMatchObject({ register: 'minutes', numberedAndInitialled: true, looseLeavesAllowed: true, electronicAllowed: true, signedBy: 'managers', writtenAnswersAnnexed: false })
+    expect(applied(approvalRecords({ asOf: '2026-12-13', form: 'SARL', writtenConsultation: true })).writtenAnswersAnnexed).toBe(true)
+    expect(approvalRecords({ asOf: '2019-12-31', form: 'SARL' }).applicable).toBe(false)
+  })
+  it('records an EURL decision in the register of the associé unique', () => {
+    expect(applied(approvalRecords({ asOf: '2026-12-13', form: 'EURL' }))).toMatchObject({ register: 'soleAssociate', numberedAndInitialled: true, agreementsInRegister: true, signedBy: 'soleAssociate' })
+    expect(approvalRecords({ asOf: '2019-12-31', form: 'EURL' }).applicable).toBe(false)
+  })
+  it('asks an SA for an attendance sheet, signed unless the assembly is held only remotely', () => {
+    expect(applied(approvalRecords({ asOf: '2019-11-04', form: 'SA' }))).toMatchObject({ signedBy: 'bureau', attendanceSheet: true, attendanceSignatures: true })
+    expect(applied(approvalRecords({ asOf: '2026-12-13', form: 'SA', remoteOnly: true }))).toMatchObject({ attendanceSheet: true, attendanceSignatures: false })
+    expect(approvalRecords({ asOf: '2019-11-03', form: 'SA' }).applicable).toBe(false)
   })
 })

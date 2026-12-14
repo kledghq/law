@@ -81,6 +81,10 @@ export interface Ca3Totals {
   refundThresholdReached: boolean
   lineAA: number
   line27: number
+  /** Line X4: total of the energy excise credits found, carried to X5. */
+  lineX4: number
+  /** Line Z4: total of the energy excise due, carried to Z5. */
+  lineZ4: number
   lineX5: number
   lineY4: number
   line28: number
@@ -123,6 +127,8 @@ export function ca3Totals(input: Ca3TotalsInput): ForMillesime<Ca3Totals> {
     refundThresholdReached: r.seuilRemboursementAtteint,
     lineAA: euros(r.ligneAa),
     line27: euros(r.ligne27),
+    lineX4: euros(r.ligneX4),
+    lineZ4: euros(r.ligneZ4),
     lineX5: euros(r.ligneX5),
     lineY4: euros(r.ligneY4),
     line28: euros(r.ligne28),

@@ -1,0 +1,240 @@
+{
+  "obligations": [
+    {
+      "id": "ACC-BOOKS",
+      "domain": "accounting",
+      "label": "Bookkeeping: livre-journal and grand-livre, entries recorded one by one with their supporting piece, chronologically",
+      "source": [
+        "C. com. art. L123-12",
+        "C. com. art. R123-173",
+        "C. com. art. R123-174"
+      ],
+      "when": null,
+      "cases": [],
+      "frequency": "continuous",
+      "kledg": {
+        "status": "supported",
+        "where": [
+          "lib/reports/journal/get-journal-report.service.ts",
+          "lib/reports/ledger/grand-livre.ts",
+          "lib/accounting/entry-guards.ts",
+          "lib/accounting/entry-balance.ts",
+          "lib/accounting/services/entry-lifecycle.service.ts",
+          "lib/accounting/integrity",
+          "lib/fec/validator.ts"
+        ],
+        "note": "Each entry is recorded with its piece and checked with entryMentions, entryIsBalanced and entryRecordingDate; validated entries are final (entryCanChange, database guards, SHA-256 fingerprints and seals) and the chronology is checked with recordingChronology; the journal and the grand-livre are built from validated entries and exported (tests entry-lifecycle.db.test.ts, validated-insert-guard.db.test.ts, ledger-integrity.db.test.ts, lib/reports/ledger/__tests__/query.test.ts, grand-livre-page.test.tsx). booksKept, ledgerMatchesJournal, centralisationPeriods and summaryPieceAllowed are not called (Kledg writes no centralisation nor summary entries)."
+      },
+      "law": [
+        "booksKept",
+        "entryMentions",
+        "entryIsBalanced",
+        "entryCanChange",
+        "recordingChronology",
+        "ledgerMatchesJournal",
+        "centralisationPeriods",
+        "summaryPieceAllowed"
+      ]
+    },
+    {
+      "id": "ACC-PERIOD-CLOSING",
+      "domain": "accounting",
+      "label": "Closing of the accounting periods, at the latest before the end of the following period",
+      "source": [
+        "PCG art. 1031-4"
+      ],
+      "when": null,
+      "cases": [],
+      "frequency": "each period (month or quarter)",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/accounting/period-lock/lock-period.service.ts",
+          "lib/accounting/period-lock/auto-lock.service.ts",
+          "lib/deadlines/settings.ts",
+          "components/features/accounting/period-lock-card.tsx"
+        ],
+        "note": "periodClosingDeadline is called by the manual lock and by the automatic lock (monthly or after each VAT return) (tests period-lock.db.test.ts, period-lock-race.db.test.ts, booking-day.test.ts, settings.test.ts). Missing: the automatic lock is off by default and, when it is off, nothing tells the user that a period is still open after the end of the following period: no deadline or alert from the books."
+      },
+      "law": [
+        "periodClosingDeadline",
+        "entryRecordingDate"
+      ]
+    },
+    {
+      "id": "ACC-ANNUAL-ACCOUNTS",
+      "domain": "accounting",
+      "label": "Annual accounts at the closing: balance sheet, income statement and notes (annexe), giving a true and fair view",
+      "source": [
+        "C. com. art. L123-12",
+        "C. com. art. L123-13",
+        "C. com. art. L123-14",
+        "C. com. art. L123-16-1"
+      ],
+      "when": "a micro company may omit the notes (L123-16-1)",
+      "cases": [],
+      "frequency": "each exercice",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/reports/statements/law-placement.ts",
+          "lib/reports/statements/income-statement.ts",
+          "lib/reports/export-reports.service.tsx",
+          "lib/annexe/build-annexe.ts",
+          "lib/annexe/export-annexe.service.ts",
+          "lib/approval/size.ts",
+          "docs/annexe-et-2054.md"
+        ],
+        "note": "The balance sheet and income statement are placed with balanceSheetPlacement, abridgedBalanceSheetPlacement and incomeStatementPlacement on the 2050-2053 and 2033-A/B layouts and exported as PDF; the notes follow annexRequirements by size category and export as PDF (tests year-end-accounts.test.ts, official-models.test.ts, statement-exports.db.test.ts, build-annexe.test.ts, annexe-routes.db.test.ts). Missing: notes the books could give are typed: receivables over one year (PCG 832-9), debts over one and five years (832-15), tax credits (833-2), average headcount (837-1); the notes are not produced until those answers are given. Simple case: a micro or small company: the abridged balance sheet and income statement (2033-A/B), notes omitted by a micro company or reduced for a small one."
+      },
+      "law": [
+        "balanceSheetPlacement",
+        "incomeStatementPlacement",
+        "abridgedBalanceSheetPlacement",
+        "abridgedIncomeStatementPlacement",
+        "annexRequirements",
+        "companySize",
+        "accountsPresentation",
+        "resultOfTheYear"
+      ]
+    },
+    {
+      "id": "ACC-INVENTORY",
+      "domain": "accounting",
+      "label": "Year-end inventory: existence and value of every asset and liability at the closing (stocks, provisions, impairments, accruals)",
+      "source": [
+        "C. com. art. L123-12",
+        "C. com. art. R123-177"
+      ],
+      "when": null,
+      "cases": [],
+      "frequency": "each closing",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/year-end/inventory.ts",
+          "lib/year-end/prepare-year-end-entries.service.ts",
+          "lib/provisions/rules.ts",
+          "lib/year-end/foreign-currency.ts",
+          "lib/fixed-assets/depreciation-entries.ts"
+        ],
+        "note": "Kledg drafts the year-end entries for depreciation, provisions and impairments (lib/provisions), grants and foreign currency (foreignCurrencyClosing), and checks inventoryDeadline at the closing (tests inventory.test.ts, year-end.db.test.ts, foreign-currency.test.ts). Missing: the stock count per item and its value (closingInventory, inventoryValue, commercialAcquisitionCost, commercialProductionCost are not called) and the accruals (charges à payer, produits constatés d'avance) from the invoices with liabilityToRecognise and closingLiability; the user enters them."
+      },
+      "law": [
+        "closingInventory",
+        "inventoryValue",
+        "inventoryDeadline",
+        "commercialAcquisitionCost",
+        "commercialProductionCost",
+        "durableImpairment",
+        "provisionRequired",
+        "liabilityToRecognise",
+        "closingLiability",
+        "foreignCurrencyClosing"
+      ]
+    },
+    {
+      "id": "ACC-PROCEDURES",
+      "domain": "accounting",
+      "label": "Document describing the accounting procedures and organisation",
+      "source": [
+        "C. com. art. R123-172"
+      ],
+      "when": "when needed to understand the processing system and to audit it",
+      "cases": [],
+      "frequency": "kept up to date",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "docs/conformite.md"
+        ],
+        "note": "docs/conformite.md points to a template on Kledg's website that the company completes; nothing is generated and no law function exists. Missing: the document filled from the company's settings (automatic closing, roles and members, journals, sources of entries, storage of receipts), with tests."
+      },
+      "law": []
+    },
+    {
+      "id": "ACC-FEC",
+      "domain": "accounting",
+      "label": "Fichier des écritures comptables (FEC), given on request at a tax audit",
+      "source": [
+        "LPF art. L47 A",
+        "LPF art. A47 A-1"
+      ],
+      "when": "at a tax audit (the file must be producible for each exercice)",
+      "cases": [],
+      "frequency": "each exercice, on request",
+      "kledg": {
+        "status": "supported",
+        "where": [
+          "lib/fec/export.ts",
+          "lib/fec/format.ts",
+          "lib/fec/validator.ts",
+          "lib/fec/export-fec.service.ts"
+        ],
+        "note": "Fields and order from fecFieldSpec, separators from fecSeparators, entries and order from fecEntryOrder (opening entries first, closing entry left out), characters from fecCharacterSet and the file name SirenFECAAAAMMJJ.txt from fecFileName; lettering, currency and validation-date fields are filled; validator.ts checks the file with fecHeaderErrors, fecLineErrors, fecEntryOrder and recordingChronology (tests export.test.ts, validator.test.ts, round-trip.db.test.ts)."
+      },
+      "law": [
+        "fecFieldSpec",
+        "fecHeaderErrors",
+        "fecLineErrors",
+        "fecFileName",
+        "fecEntryOrder",
+        "fecSeparators",
+        "fecCharacterSet"
+      ]
+    },
+    {
+      "id": "ACC-RETENTION",
+      "domain": "accounting",
+      "label": "Retention of the books and supporting documents for ten years, in euros and in French (tax right of communication: six years, ten years from 2027)",
+      "source": [
+        "C. com. art. L123-22",
+        "LPF art. L102 B",
+        "LPF art. L102 B (version from 1 January 2027)"
+      ],
+      "when": null,
+      "cases": [],
+      "frequency": "continuous",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/accounting/errors.ts",
+          "lib/accounting/database-guard.ts",
+          "docs/conformite.md"
+        ],
+        "note": "accountingRecordsRetention is called (errors.ts): a company with validated entries cannot be deleted, only archived, and the audit log is kept ten years. Missing: taxRecordsRetention is not called; the archiving of receipts and electronic invoices with probative value (time-stamped, sealed) stays outside Kledg (docs/conformite.md)."
+      },
+      "law": [
+        "accountingRecordsRetention",
+        "taxRecordsRetention"
+      ]
+    },
+    {
+      "id": "ACC-ANTI-FRAUD",
+      "domain": "accounting",
+      "label": "Accounting or cash software meeting the conditions of inalterability, security, retention and archiving, with a certificate or attestation",
+      "source": [
+        "CGI art. 286, I, 3° bis"
+      ],
+      "when": "if the company records in software sales or services to customers not invoiced (consumers)",
+      "cases": [
+        "consumer-sales"
+      ],
+      "issue": "consumer-sales",
+      "frequency": "continuous",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/accounting/integrity/ledger-integrity.service.ts",
+          "lib/accounting/entry-guards.ts",
+          "docs/conformite.md"
+        ],
+        "note": "Validated entries cannot change (entryCanChange, database triggers), are fingerprinted and sealed, and the FEC compliance report recomputes the seals (tests ledger-integrity.db.test.ts). Missing: the publisher's individual attestation or a certification (NF 203 or other, docs/conformite.md), and the archiving of period data that CGI 286, I, 3° bis requires."
+      },
+      "law": [
+        "entryCanChange"
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/256"
+    }
+  ]
+}

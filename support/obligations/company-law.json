@@ -1,0 +1,802 @@
+{
+  "obligations": [
+    {
+      "id": "CO-APPROVAL-SASU",
+      "domain": "company-law",
+      "label": "Approval of the accounts and allocation of the result by the sole associé of an SAS, within six months, recorded in the register of decisions",
+      "source": [
+        "C. com. art. L227-9",
+        "C. com. art. L232-23"
+      ],
+      "applies": {
+        "form": [
+          "@sas"
+        ]
+      },
+      "when": "single associé (SASU, or an SAS or SELAS left with one associé); when the sole associé, a natural person, is the president, filing the signed accounts within six months is worth approval, the allocation decision is still filed",
+      "cases": [],
+      "frequency": "each exercice, within six months of the closing",
+      "kledg": {
+        "status": "supported",
+        "where": [
+          "lib/approval/legal-regime.ts",
+          "lib/approval/pack.ts",
+          "lib/approval/documents/build.ts",
+          "lib/approval/export-approval-document.service.tsx",
+          "lib/deadlines/engine.ts",
+          "lib/registers/record-decision.service.ts"
+        ],
+        "note": "soleAssociate and sasDecisionFormAllowed decide that the sole associé decides alone, in the register; accountsApprovalDeadline gives the six-month deadline from the closing in the calendar and the pack; the decision (approval, allocation, legal reserve, CGI 223 quater, 243 bis recall) is written as PDF and recorded in the register of decisions (tests pack.test.ts, legal-regime.test.ts, engine.test.ts, approval-routes.db.test.ts, registers.db.test.ts). No electronic signature; the sumptuary amount and the prior dividends are typed (see IS-SUMPTUARY and IS-243-BIS)."
+      },
+      "law": [
+        "accountsApprovalDeadline",
+        "soleAssociate",
+        "filingWorthApproval",
+        "approvalRecords"
+      ]
+    },
+    {
+      "id": "CO-APPROVAL-SAS",
+      "domain": "company-law",
+      "label": "Approval of the accounts by the associés of an SAS in the forms of the statutes",
+      "source": [
+        "C. com. art. L227-9"
+      ],
+      "applies": {
+        "form": [
+          "SAS",
+          "SELAS"
+        ]
+      },
+      "when": "several associés; the delay and majority are those of the statutes",
+      "frequency": "each exercice",
+      "kledg": {
+        "status": "supported",
+        "where": [
+          "lib/approval/legal-regime.ts",
+          "lib/approval/votes.ts",
+          "lib/approval/documents/build.ts"
+        ],
+        "note": "The majority and quorum of the statutes are entered."
+      },
+      "law": [
+        "sasDecisionFormAllowed",
+        "approvalRecords"
+      ]
+    },
+    {
+      "id": "CO-APPROVAL-SARL",
+      "domain": "company-law",
+      "label": "Approval of the accounts by the meeting (or written consultation) of the associés of a SARL within six months",
+      "source": [
+        "C. com. art. L223-26",
+        "C. com. art. L223-27",
+        "C. com. art. R223-24"
+      ],
+      "applies": {
+        "form": [
+          "@sarl-plural"
+        ]
+      },
+      "when": null,
+      "frequency": "each exercice, within six months of the closing, convening fifteen days before",
+      "kledg": {
+        "status": "supported",
+        "where": [
+          "lib/approval/legal-regime.ts",
+          "lib/approval/votes.ts",
+          "lib/approval/documents/build.ts",
+          "lib/deadlines/rules.ts"
+        ],
+        "note": "Convocation or consultation letter, attendance sheet, minutes and votes by the SARL rules."
+      },
+      "law": [
+        "accountsApprovalDeadline",
+        "sarlOrdinaryVote",
+        "sarlWrittenConsultationAllowed",
+        "sarlRemoteParticipantsCounted",
+        "sarlMeetingDocuments",
+        "conveningDelay",
+        "writtenConsultationEarliestDeadline",
+        "writtenConsultationLatestReceipt"
+      ]
+    },
+    {
+      "id": "CO-APPROVAL-EURL",
+      "domain": "company-law",
+      "label": "Approval of the accounts by the sole associé of an EURL within six months, recorded in the register of decisions",
+      "source": [
+        "C. com. art. L223-31",
+        "C. com. art. R223-26"
+      ],
+      "applies": {
+        "form": [
+          "EURL"
+        ]
+      },
+      "when": "when the sole associé is the only gérant, filing the signed accounts within six months is worth approval",
+      "frequency": "each exercice, within six months of the closing",
+      "kledg": {
+        "status": "supported",
+        "where": [
+          "lib/approval/legal-regime.ts",
+          "lib/approval/documents/build.ts",
+          "lib/deadlines/rules.ts"
+        ],
+        "note": ""
+      },
+      "law": [
+        "accountsApprovalDeadline",
+        "soleAssociate",
+        "filingWorthApproval"
+      ]
+    },
+    {
+      "id": "CO-APPROVAL-SA",
+      "domain": "company-law",
+      "label": "Ordinary general meeting of an SA approving the accounts within six months",
+      "source": [
+        "C. com. art. L225-100",
+        "C. com. art. L225-98",
+        "C. com. art. R225-106"
+      ],
+      "applies": {
+        "form": [
+          "SA"
+        ]
+      },
+      "when": null,
+      "frequency": "each exercice, within six months of the closing",
+      "kledg": {
+        "status": "supported",
+        "where": [
+          "lib/approval/legal-regime.ts",
+          "lib/approval/votes.ts",
+          "lib/approval/documents/build.ts",
+          "lib/deadlines/rules.ts"
+        ],
+        "note": "SA with a board of directors only: an SA with a directoire is not handled."
+      },
+      "law": [
+        "accountsApprovalDeadline",
+        "saOrdinaryMeetingVote",
+        "saMeetingTellers",
+        "conveningDelay"
+      ]
+    },
+    {
+      "id": "CO-APPROVAL-SCA",
+      "domain": "company-law",
+      "label": "Approval of the accounts of an SCA by the ordinary meeting, with the report of the supervisory board",
+      "source": [
+        "C. com. art. L226-1",
+        "C. com. art. L226-9",
+        "C. com. art. L225-100"
+      ],
+      "applies": {
+        "form": [
+          "SCA"
+        ]
+      },
+      "when": null,
+      "frequency": "each exercice, within six months of the closing",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "The approval page says SCA is not handled (docs/approbation-des-comptes.md). Supporting it would take the SA regime with the commandités' agreement and the supervisory board report."
+      },
+      "law": [
+        "saOrdinaryMeetingVote"
+      ]
+    },
+    {
+      "id": "CO-APPROVAL-SCI",
+      "domain": "company-law",
+      "label": "Yearly account of the gérance to the associés of an SCI, with a written report on the activity, and approval of the accounts",
+      "source": [
+        "C. civ. art. 1856",
+        "Décret n° 78-704 du 3 juillet 1978, art. 41"
+      ],
+      "applies": {
+        "form": [
+          "SCI"
+        ]
+      },
+      "when": null,
+      "frequency": "at least once a year",
+      "kledg": {
+        "status": "supported",
+        "where": [
+          "lib/approval/legal-regime.ts",
+          "lib/approval/documents/build.ts"
+        ],
+        "note": "Unanimity by head when the statutes say nothing; an SCI files no accounts."
+      },
+      "law": [
+        "civilCompanyDecision",
+        "civilCompanyWrittenConsultation",
+        "civilCompanyAccountsDocuments",
+        "civilCompanyManagementReport"
+      ]
+    },
+    {
+      "id": "CO-MANAGEMENT-REPORT",
+      "domain": "company-law",
+      "label": "Management report (rapport de gestion) presented with the accounts",
+      "source": [
+        "C. com. art. L232-1",
+        "C. com. art. L233-6"
+      ],
+      "applies": {
+        "form": [
+          "@commercial"
+        ]
+      },
+      "when": "unless the company is a micro or small company (L232-1, IV), except holding companies managing securities and the entities of L123-16-2",
+      "cases": [
+        "large-company"
+      ],
+      "issue": "large-companies",
+      "frequency": "each exercice",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/approval/pack.ts",
+          "lib/approval/size.ts",
+          "lib/approval/documents/build.ts",
+          "components/features/approval/approval-form.tsx"
+        ],
+        "note": "managementReport decides the exemption of C. com. L232-1, IV for a micro or small company from the category companySize proposes from the books, and when the report is required managementReportDocument writes it as PDF with the turnover, result, allocation, stakes taken and CGI 39, 4 expenses (tests pack.test.ts, size.test.ts, stakes.test.ts, approval-routes.db.test.ts). Missing: the payment delays table (pack.ts says Kledg does not generate it yet); the average headcount is typed and the category confirmed by the user before the exemption is decided."
+      },
+      "law": [
+        "managementReport",
+        "companySize"
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/260"
+    },
+    {
+      "id": "CO-SA-GOVERNANCE",
+      "domain": "company-law",
+      "label": "Report on corporate governance (rapport sur le gouvernement d'entreprise) of the board of an SA",
+      "source": [
+        "C. com. art. L225-37"
+      ],
+      "applies": {
+        "form": [
+          "SA"
+        ]
+      },
+      "when": null,
+      "frequency": "each exercice, with the management report",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/approval/pack.ts"
+        ],
+        "note": "The approval page reminds it but does not write it. Supporting it would take the list of directors' mandates and agreements, entered on the approval page (the law package has corporateGovernanceReport)."
+      },
+      "law": [
+        "corporateGovernanceReport"
+      ]
+    },
+    {
+      "id": "CO-SA-FIVE-YEARS",
+      "domain": "company-law",
+      "label": "Table of the results of the last five exercices joined to the management report of an SA",
+      "source": [
+        "C. com. art. R225-102"
+      ],
+      "applies": {
+        "form": [
+          "@sa"
+        ]
+      },
+      "when": null,
+      "frequency": "each exercice",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg. Supporting it would take the capital, shares, result and dividends of the five exercices, which Kledg holds when the books go back that far."
+      },
+      "law": []
+    },
+    {
+      "id": "CO-FILING",
+      "domain": "company-law",
+      "label": "Filing of the annual accounts, the allocation decision and the auditor's report at the registry (greffe)",
+      "source": [
+        "C. com. art. L232-22",
+        "C. com. art. L232-23",
+        "C. com. art. R247-3"
+      ],
+      "applies": {
+        "form": [
+          "@capital"
+        ]
+      },
+      "when": null,
+      "cases": [],
+      "frequency": "each exercice, within one month of the approval (two months when filed electronically)",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/approval/pack.ts",
+          "lib/approval/documents/build.ts",
+          "lib/deadlines/engine.ts",
+          "lib/approval/legal-regime.ts"
+        ],
+        "note": "accountsFiling gives the deadline from the approval day (or the approval deadline until it is recorded) and accountsFilingSanction the penalty; the filing checklist (PDF) lists the accounts, the allocation decision, the confidentiality declaration and the auditor's report when there is one, each produced by Kledg (tests pack.test.ts, engine.test.ts, approval-routes.db.test.ts, deadlines-routes.db.test.ts). Missing: the notes filed with the accounts need figures typed by hand that the books hold (see ACC-ANNUAL-ACCOUNTS); with them the filing would be supported, as the filing itself on the guichet unique is not Kledg's."
+      },
+      "law": [
+        "accountsFiling",
+        "accountsFilingSanction"
+      ]
+    },
+    {
+      "id": "CO-CONFIDENTIALITY",
+      "domain": "company-law",
+      "label": "Declaration of confidentiality of the accounts (micro, small) or of simplified publication (medium) at the filing",
+      "source": [
+        "C. com. art. L232-25"
+      ],
+      "applies": {
+        "form": [
+          "@capital"
+        ]
+      },
+      "when": "on option, according to the size category",
+      "cases": [],
+      "frequency": "each filing",
+      "kledg": {
+        "status": "supported",
+        "where": [
+          "lib/approval/pack.ts",
+          "lib/approval/documents/build.ts"
+        ],
+        "note": "accountsConfidentiality opens each option by size category (and closes it for L123-16-2 entities, holdings and groups, saying why); accountsConfidentialityDeclaration words the declaration on the A123-61-1 model, rendered as PDF and listed in the filing checklist (tests pack.test.ts, approval-routes.db.test.ts)."
+      },
+      "law": [
+        "accountsConfidentiality",
+        "accountsConfidentialityDeclaration"
+      ]
+    },
+    {
+      "id": "CO-REGISTER",
+      "domain": "company-law",
+      "label": "Register of the decisions of the associés (minutes, decisions of the sole associé), numbered and initialled",
+      "source": [
+        "C. com. art. R221-3",
+        "C. com. art. R223-24",
+        "C. com. art. R223-26",
+        "C. com. art. L227-9",
+        "C. com. art. R225-106"
+      ],
+      "applies": {
+        "form": [
+          "@company"
+        ]
+      },
+      "when": null,
+      "cases": [],
+      "frequency": "each decision",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/registers/record-decision.service.ts",
+          "lib/registers/decision-text.ts",
+          "lib/registers/decision-kinds.ts",
+          "lib/registers/documents.ts",
+          "lib/registers/export-registers.service.ts",
+          "lib/registers/law-missing.ts",
+          "lib/approval/legal-regime.ts",
+          "docs/registres.md"
+        ],
+        "note": "Kledg keeps a register of the decisions of an SAS or SASU: each decision (approval, dividends, capital, president, agreements, seat, share transfers, other) is numbered in order, worded by decision-text.ts with soleAssociate and sasDecisionFormAllowed, and the register exports as a PDF with numbered pages (tests registers-rules.test.ts, registers.db.test.ts). Missing: the form rules of the register (R227-1-1) and the mention of agreements are provisional constants of lib/registers/law-missing.ts, not @kledg/law; no signature or time-stamp for an electronic register."
+      },
+      "law": [
+        "approvalRecords"
+      ]
+    },
+    {
+      "id": "CO-AGREEMENTS",
+      "domain": "company-law",
+      "label": "Report and vote on the regulated agreements (conventions réglementées) between the company and its directors or associés",
+      "source": [
+        "C. com. art. L223-19",
+        "C. com. art. L227-10",
+        "C. com. art. L225-38",
+        "C. com. art. L225-40"
+      ],
+      "applies": {
+        "form": [
+          "@capital"
+        ]
+      },
+      "when": "if an agreement was entered into with a director or a significant associé (for a sole associé, only mentioned in the register)",
+      "cases": [],
+      "frequency": "each exercice, at the approval of the accounts",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/approval/documents/build.ts",
+          "lib/approval/votes.ts",
+          "lib/registers/decision-text.ts",
+          "lib/registers/law-missing.ts"
+        ],
+        "note": "For a SASU the approval decision mentions the agreements recorded in the register, whose 'regulated agreement' kind writes the mention of C. com. L227-10 (tests registers-rules.test.ts); with several associés the interested ones are excluded from the vote (tests votes.test.ts). Missing: agreements are not found from the books (associé current account 455, management fees, remuneration of the president); the SASU rule is a provisional constant of lib/registers/law-missing.ts; the president's report is not written."
+      },
+      "law": []
+    },
+    {
+      "id": "CO-LEGAL-RESERVE",
+      "domain": "company-law",
+      "label": "Legal reserve: one twentieth of the profit until it reaches one tenth of the capital",
+      "source": [
+        "C. com. art. L232-10"
+      ],
+      "applies": {
+        "form": [
+          "@capital"
+        ]
+      },
+      "when": "when there is a profit",
+      "cases": [],
+      "frequency": "each exercice, at the allocation of the result",
+      "kledg": {
+        "status": "supported",
+        "where": [
+          "lib/accounting/result-allocation/compute.ts",
+          "lib/accounting/result-allocation/allocate-result.service.ts",
+          "lib/approval/pack.ts",
+          "lib/approval/documents/build.ts"
+        ],
+        "note": "legalReserveRequired and legalReserve give the twentieth of the profit less prior losses, up to a tenth of the capital, at each allocation; the pack proposes it, the decision words it and allocate-result.service.ts books 1061 with resultAllocationAccounts (tests result-allocation compute.test.ts, pack.test.ts, approval-routes.db.test.ts)."
+      },
+      "law": [
+        "legalReserve",
+        "legalReserveRequired",
+        "legalReserveRates",
+        "resultAllocationAccounts"
+      ]
+    },
+    {
+      "id": "CO-DIVIDENDS",
+      "domain": "company-law",
+      "label": "Distribution of dividends within the distributable profit, paid within nine months of the closing",
+      "source": [
+        "C. com. art. L232-11",
+        "C. com. art. L232-12",
+        "C. com. art. L232-13"
+      ],
+      "applies": {
+        "form": [
+          "@capital"
+        ]
+      },
+      "when": "if the associés vote a dividend",
+      "cases": [
+        "dividends"
+      ],
+      "frequency": "event-driven, payment within nine months of the closing unless extended by the court",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/accounting/result-allocation/compute.ts",
+          "lib/dividends/rules.ts",
+          "lib/dividends/save-distribution.service.ts",
+          "lib/dividends/record-dividend-payment.service.ts",
+          "lib/deadlines/engine.ts",
+          "components/features/dividends/dividends-page.tsx"
+        ],
+        "note": "The allocation calls distributableProfit and distributionLimit and refuses a distribution above the distributable profit (tests result-allocation compute.test.ts); the nine-month deadline comes from dividendPaymentDeadline and payments per associé are bounded by what was voted (tests dividends.test.ts, dividends.db.test.ts). Missing: interim dividends (C. com. L232-12, said not covered on the page); save-distribution.service.ts does not stop a distribution above the 457 credit of the allocation (a warning only); the court extension of the nine months."
+      },
+      "law": [
+        "distributableProfit",
+        "distributionLimit",
+        "dividendPaymentDeadline",
+        "dividendsPayableAccounts"
+      ]
+    },
+    {
+      "id": "CO-EQUITY-HALF",
+      "domain": "company-law",
+      "label": "Equity below half of the capital: decision on early dissolution within four months, publication, then rebuilding of the equity or reduction of the capital",
+      "source": [
+        "C. com. art. L223-42",
+        "C. com. art. L225-248",
+        "C. com. art. R223-37",
+        "C. com. art. R225-166-1"
+      ],
+      "applies": {
+        "form": [
+          "@capital"
+        ]
+      },
+      "when": "if the approved accounts show equity below half of the capital",
+      "cases": [],
+      "frequency": "event-driven: four months after the approval, then by the closing of the second following exercice",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/approval/equity.ts",
+          "lib/approval/pack.ts",
+          "lib/approval/documents/build.ts",
+          "lib/deadlines/engine.ts",
+          "lib/deadlines/load-deadlines.service.ts"
+        ],
+        "note": "equityBelowHalfCapital is detected from the balances and gives the four-month decision deadline, the rebuilding date and the capital-reduction threshold in the pack and the calendar; equityBelowHalfPublicity lists the formalities in the filing checklist and the continuation resolution goes into the decision (tests equity.test.ts, dissolution-resolution.test.ts, engine.test.ts). Missing: the decision can only say 'no early dissolution'; the legal notice text is not produced; nothing is produced at the rebuilding date for the reduction of the capital."
+      },
+      "law": [
+        "equityBelowHalfCapital",
+        "equityBelowHalfPublicity",
+        "sarlStatutesAmendment",
+        "saExtraordinaryMeetingVote"
+      ]
+    },
+    {
+      "id": "CO-AUDITOR",
+      "domain": "company-law",
+      "label": "Appointment of a statutory auditor (commissaire aux comptes) above the size thresholds",
+      "source": [
+        "C. com. art. L223-35",
+        "C. com. art. L227-9-1",
+        "C. com. art. L225-218"
+      ],
+      "applies": {
+        "form": [
+          "@capital"
+        ]
+      },
+      "when": "above two of the three thresholds (balance sheet, turnover, average headcount) set by decree, or as the head of a group above them",
+      "cases": [
+        "large-company"
+      ],
+      "issue": "large-companies",
+      "frequency": "event-driven, for six exercices",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/approval/pack.ts",
+          "lib/approval/size.ts"
+        ],
+        "note": "The approval page asks whether the company has an auditor and adds the auditor's report to the decision and the filing checklist. Missing: the thresholds of C. com. L227-9-1 and D221-5 (balance sheet, turnover, headcount, two exercices) and the case of a group head are not checked, though size.ts reads the same figures; no law function exists; no trigger, mandate or tests."
+      },
+      "law": [
+        "companySize"
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/260"
+    },
+    {
+      "id": "CO-PAYMENT-DELAYS",
+      "domain": "company-law",
+      "label": "Payment delays of suppliers and customers in the management report",
+      "source": [
+        "C. com. art. L441-14",
+        "C. com. art. D441-6"
+      ],
+      "applies": {
+        "form": [
+          "@commercial"
+        ]
+      },
+      "when": "if the accounts are certified by an auditor",
+      "cases": [
+        "large-company"
+      ],
+      "issue": "large-companies",
+      "frequency": "each exercice",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/approval/pack.ts"
+        ],
+        "note": "paymentDelaysReport is called (pack.ts) and only produces a warning that Kledg does not generate the table yet; no test. Missing: the tables of C. com. D441-6 (invoices received and issued unpaid at the closing, by delay band, number, amount and share of purchases or turnover) from the invoices Kledg holds, inserted in the management report, with tests."
+      },
+      "law": [
+        "paymentDelaysReport"
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/260"
+    },
+    {
+      "id": "CO-BENEFICIAL-OWNERS",
+      "domain": "company-law",
+      "label": "Declaration of the beneficial owners to the registry, and its update within thirty days of a change",
+      "source": [
+        "CMF art. L561-46",
+        "CMF art. R561-55"
+      ],
+      "applies": {
+        "form": [
+          "@company"
+        ]
+      },
+      "when": "on any change of the beneficial owners (holding of more than 25 % of the capital or votes, or control)",
+      "cases": [],
+      "frequency": "event-driven, within thirty days",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/registers/beneficial-owners.ts",
+          "lib/registers/save-beneficial-owners.service.ts",
+          "lib/registers/documents.ts",
+          "lib/registers/law-missing.ts",
+          "lib/deadlines/engine.ts",
+          "lib/deadlines/load-deadlines.service.ts"
+        ],
+        "note": "Kledg derives the beneficial owners from the share register (holdings above 25 %, the persons entered behind a legal holder, votes and control by other means, the président as fallback), keeps their history, puts the 30-day update in the calendar until the filing is recorded, and exports the list as PDF (tests beneficial-owners.test.ts, registers-rules.test.ts, registers.db.test.ts). Missing: the threshold, the 30-day delay, the fallback owners and the contents of the declaration (CMF R561-1, R561-55, R561-56) are provisional in lib/registers/law-missing.ts, and control from @kledg/law is not called; the document is a list, not the declaration laid out as the guichet unique asks it."
+      },
+      "law": [
+        "control"
+      ]
+    },
+    {
+      "id": "CO-SHARE-REGISTER",
+      "domain": "company-law",
+      "label": "Register of registered shares and their movements (comptes-titres held by the issuer)",
+      "source": [
+        "CMF art. L211-3",
+        "C. com. art. R228-8"
+      ],
+      "applies": {
+        "form": [
+          "SASU",
+          "SAS",
+          "SELAS",
+          "SA",
+          "SCA"
+        ]
+      },
+      "when": null,
+      "cases": [],
+      "frequency": "each transfer, issue or cancellation of shares",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/registers/share-ledger.ts",
+          "lib/registers/record-share-movement.service.ts",
+          "lib/registers/documents.ts",
+          "lib/registers/export-registers.service.ts",
+          "lib/registers/load-registers.service.ts",
+          "lib/registers/law-missing.ts",
+          "docs/registres.md"
+        ],
+        "note": "Kledg keeps the register of the shares of an SAS or SASU: holder accounts and dated movements (subscription, transfer, pledge and release), checked so that no movement is backdated or gives more shares than an account holds, with the capital table following the register; it exports the movements register, the holder accounts and the ordre de mouvement as PDF (tests share-ledger.test.ts, registers-rules.test.ts, registers.db.test.ts). Missing: the rules (which forms keep it, chronological register, ownership at the inscription of C. com. L228-1, R228-8 and CMF L211-17) are provisional in lib/registers/law-missing.ts (shareRegisterRules), not called from @kledg/law, which has no function for them."
+      },
+      "law": []
+    },
+    {
+      "id": "CO-CHANGES",
+      "domain": "company-law",
+      "label": "Formalities after a change (director, seat, capital, statutes): legal notice, filing of the decision and amending registration within one month",
+      "source": [
+        "C. com. art. R123-66",
+        "C. com. art. R123-105",
+        "C. com. art. R210-9"
+      ],
+      "applies": {
+        "form": [
+          "@company"
+        ]
+      },
+      "when": "on a change of director, seat, capital, name, purpose or statutes",
+      "cases": [
+        "common-events"
+      ],
+      "frequency": "event-driven, within one month",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg writes no decision other than the approval of the accounts. Supporting it would take a decision template per event (minutes, updated statutes) and the deadline; the filing goes through the guichet unique. Simple case: a change of seat or of président, a capital increase or reduction in cash; not a transformation, merger or contribution in kind (OTH-REGISTRATION-ACTS, CO-DISSOLUTION)."
+      },
+      "law": []
+    },
+    {
+      "id": "CO-MENTIONS",
+      "domain": "company-law",
+      "label": "Mandatory mentions on invoices, order forms, letters, price lists, advertising and the website: name, form and capital, seat, SIREN with « RCS » and the city of the registry",
+      "source": [
+        "C. com. art. R123-237",
+        "C. com. art. R123-238"
+      ],
+      "applies": {
+        "form": [
+          "@company"
+        ]
+      },
+      "when": null,
+      "cases": [],
+      "frequency": "permanent, on every document addressed to third parties",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg issues no commercial document of its own: invoices are created in Qonto (lib/invoices/create-in-qonto.service.ts) with the late-payment mentions, the identity mentions come from the Qonto organisation; docs/factures-et-tiers.md says the mentions belong to the invoicing tool."
+      },
+      "law": []
+    },
+    {
+      "id": "CO-CAPITAL-PAYUP",
+      "domain": "company-law",
+      "label": "Paying up the subscribed cash capital: the share required at the subscription, the rest on call within five years",
+      "source": [
+        "C. com. art. L227-1",
+        "C. com. art. L225-144",
+        "C. com. art. L223-7"
+      ],
+      "applies": {
+        "form": [
+          "@capital"
+        ]
+      },
+      "when": "if part of the cash capital was not paid up at the incorporation or the capital increase",
+      "cases": [
+        "common-events"
+      ],
+      "frequency": "calls decided by the president (gérant); the balance within five years of the registration or of the increase",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg reads the uncalled capital accounts for the reduced corporate tax rate condition (capital fully paid up) but tracks neither the calls nor the five-year deadline."
+      },
+      "law": []
+    },
+    {
+      "id": "CO-DISSOLUTION",
+      "domain": "company-law",
+      "label": "Dissolution and liquidation: decision and its publication, liquidator, yearly and final accounts of liquidation filed at the registry, deregistration (or universal transfer of assets to a sole associé that is a legal person)",
+      "source": [
+        "C. com. art. L237-2",
+        "C. com. art. L237-3",
+        "C. com. art. L237-25",
+        "C. com. art. R237-7",
+        "C. com. art. R237-9",
+        "C. com. art. R123-75",
+        "C. civ. art. 1844-5"
+      ],
+      "applies": {
+        "form": [
+          "@commercial"
+        ]
+      },
+      "when": "on a dissolution (decision of the associé, term, court decision)",
+      "cases": [
+        "events-rare"
+      ],
+      "issue": "rare-events",
+      "frequency": "event-driven: publication of the liquidator within one month; accounts within three months of each closing of the liquidation; final accounts filed, then deregistration",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg has no liquidation flow (dissolution appears only as an option of the equity-below-half decision in lib/approval). The tax side is IS-CESSATION."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/263"
+    },
+    {
+      "id": "CO-SUSTAINABILITY",
+      "domain": "company-law",
+      "label": "Sustainability information (CSRD) in the management report, certified, and filed at the registry",
+      "source": [
+        "C. com. art. L232-6-3",
+        "C. com. art. L230-1"
+      ],
+      "applies": {
+        "form": [
+          "@commercial"
+        ]
+      },
+      "when": "a large undertaking in the sense of L230-1 (or a listed one), from the exercices the article sets",
+      "cases": [
+        "large-company"
+      ],
+      "frequency": "each exercice, in the management report",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "sustainabilityInformation exists in @kledg/law and Kledg does not call it; lib/approval/pack.ts only names the filing of the report by such companies.non-financial reporting, outside the accounts. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
+      },
+      "law": [
+        "sustainabilityInformation"
+      ]
+    }
+  ]
+}

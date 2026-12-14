@@ -15,6 +15,14 @@ describe('class 8 accounts (PCG art. 1231-80, 1231-88, 1231-89)', () => {
     expect(r.openingBalance?.number).toBe('890')
     expect(r.closingBalance).toEqual({ number: '891', label: 'Bilan de clôture' })
   })
+  it('names class 8 and account 89 (art. 1111-1, 1231-89) on the first day, and today', () => {
+    for (const asOf of ['2025-01-01', '2026-12-13']) {
+      const r = applied(pcgSpecialAccounts(asOf))
+      expect(r.specialClass).toEqual({ number: '8', label: 'Comptes spéciaux' })
+      expect(r.balanceSheet).toEqual({ number: '89', label: 'Bilan' })
+      expect(r.sources.map((s) => s.label)).toContain('PCG, art. 1111-1')
+    }
+  })
   it('gives the counterpart of a commitment and the accounts of a discounted bill', () => {
     expect(applied(commitmentAccounts({ asOf: '2026-01-01', commitment: 'given' }))).toMatchObject({ account: { number: '801' }, counterpart: { number: '8091' } })
     expect(applied(commitmentAccounts({ asOf: '2026-01-01', commitment: 'received' })).counterpart.number).toBe('8092')

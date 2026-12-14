@@ -13,9 +13,14 @@ statuts). Le champ DépôtVautApprobation dit si le dépôt au registre du
 commerce et des sociétés de l'inventaire et des comptes annuels signés vaut
 approbation : l'associé unique est une personne physique qui assume
 personnellement la présidence, et le dépôt est fait dans le même délai.
-Restent à l'appréciation : les formes et conditions des décisions collectives,
-que les statuts déterminent (premier et deuxième alinéas), la signature des
-documents, la tenue du registre.
+Le champ FormeDeDécision applique le premier alinéa : une décision
+collective des associés ne peut être prise dans une forme (assemblée,
+consultation écrite, acte signé de tous, téléconférence) que si les statuts
+la prévoient (« dans les formes et conditions qu'ils prévoient ») ; l'associé
+unique, lui, décide seul et répertorie ses décisions dans un registre
+(troisième alinéa), sans forme statutaire. Restent à l'appréciation : la
+lecture des statuts, la liste des décisions collectives qu'ils déterminent,
+la signature des documents, la tenue du registre.
 
 Lecture retenue. « Dans les six mois de la clôture » : le même jour du
 sixième mois suivant, et le dernier jour de ce mois quand l'exercice est clos
@@ -41,6 +46,16 @@ déclaration champ d'application DélaiApprobation:
   résultat délai_légal contenu booléen
   # Six mois après la clôture : le délai de l'associé unique.
   résultat date_limite contenu date
+
+déclaration champ d'application FormeDeDécision:
+  entrée date_appréciation contenu date
+  entrée associé_unique contenu booléen
+  # Les statuts prévoient cette forme (consultation écrite, acte, etc.) pour
+  # la décision.
+  entrée forme_prévue_par_les_statuts contenu booléen
+  interne texte contenu Texte
+  résultat forme_permise contenu booléen
+  résultat registre_de_l_associé_unique contenu booléen
 
 déclaration champ d'application DépôtVautApprobation:
   # Date de clôture de l'exercice.
@@ -140,6 +155,21 @@ champ d'application DélaiApprobation:
     si date_appréciation = Date.dernier_jour_du_mois de date_appréciation
     alors Date.dernier_jour_du_mois de six_mois
     sinon six_mois
+
+champ d'application FormeDeDécision:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Premier alinéa : « Les statuts déterminent les décisions qui doivent être
+  # prises collectivement par les associés dans les formes et conditions
+  # qu'ils prévoient. » Troisième alinéa : « Ses décisions sont répertoriées
+  # dans un registre. »
+  définition forme_permise égal à
+    non (texte sous forme AucunTexte)
+    et (associé_unique ou forme_prévue_par_les_statuts)
+  définition registre_de_l_associé_unique égal à
+    non (texte sous forme AucunTexte) et associé_unique
 
 champ d'application DépôtVautApprobation:
   définition texte égal à
@@ -361,4 +391,32 @@ champ d'application TestDépôtPrésidentTiers:
     -- date_dépôt: |2026-03-15|
   }
   assertion non r.vaut_approbation
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFormeDeDécision:
+  résultat premier_jour contenu FormeDeDécision
+  résultat sans_clause contenu FormeDeDécision
+  résultat associé_unique contenu FormeDeDécision
+  résultat veille contenu FormeDeDécision
+
+champ d'application TestFormeDeDécision:
+  définition premier_jour égal à résultat de FormeDeDécision avec {
+    -- date_appréciation: |2009-01-01| -- associé_unique: faux
+    -- forme_prévue_par_les_statuts: vrai }
+  définition sans_clause égal à résultat de FormeDeDécision avec {
+    -- date_appréciation: |2026-12-13| -- associé_unique: faux
+    -- forme_prévue_par_les_statuts: faux }
+  définition associé_unique égal à résultat de FormeDeDécision avec {
+    -- date_appréciation: |2026-12-13| -- associé_unique: vrai
+    -- forme_prévue_par_les_statuts: faux }
+  définition veille égal à résultat de FormeDeDécision avec {
+    -- date_appréciation: |2008-12-31| -- associé_unique: faux
+    -- forme_prévue_par_les_statuts: vrai }
+  assertion premier_jour.forme_permise
+  assertion non sans_clause.forme_permise
+  assertion associé_unique.forme_permise
+    et associé_unique.registre_de_l_associé_unique
+  assertion non veille.forme_permise
 ```

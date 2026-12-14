@@ -63,6 +63,37 @@ describe('vatExemption', () => {
   it('has no rule before the texts held', () => {
     expect(vatExemption({ asOf: '2019-12-31', operation: { kind: 'insurance' } }).applicable).toBe(false)
   })
+
+  it('lets an exempt bank operation be taxed on option: CGI 260 B until 2026, CIBS L213-134 from 2027', () => {
+    for (const asOf of ['2022-01-01', '2026-12-13', '2026-12-31']) {
+      const r = applied(vatExemption({ asOf, operation: { kind: 'money_transfer' } }))
+      expect(r).toMatchObject({ exempt: true, optionPossible: true, optionProvision: 'article 260 B du CGI' })
+      expect(r.sources.map((s) => s.label)).toContain('CGI, art. 260 B')
+    }
+    expect(applied(vatExemption({ asOf: '2026-12-13', operation: { kind: 'credit' } }))).toMatchObject({ optionPossible: true, optionProvision: 'article 260 B du CGI' })
+    expect(applied(vatExemption({ asOf: '2027-01-01', operation: { kind: 'money_transfer' } }))).toMatchObject({ optionPossible: true, optionProvision: 'article L. 213-134 du CIBS' })
+    expect(applied(vatExemption({ asOf: '2027-01-01', operation: { kind: 'credit' } })).optionProvision).toBe('article L. 213-134 du CIBS')
+    // Not exempt: no option to tax it
+    expect(applied(vatExemption({ asOf: '2026-12-13', operation: { kind: 'money_transfer', debtCollection: true } }))).toMatchObject({ exempt: false, optionPossible: false, optionProvision: null })
+    expect(applied(vatExemption({ asOf: '2026-12-13', operation: { kind: 'insurance' } }))).toMatchObject({ exempt: true, optionPossible: false, optionProvision: null })
+  })
+
+  it("names the lessor's option: CGI 260, 2° until 2026, CIBS L231-27 from 2027", () => {
+    expect(applied(vatExemption({ asOf: '2026-12-13', operation: { kind: 'bare_rental' } }))).toMatchObject({ optionPossible: true, optionProvision: 'article 260, 2° du CGI' })
+    expect(applied(vatExemption({ asOf: '2026-12-31', operation: { kind: 'bare_rental', tenantLiable: false } })).optionPossible).toBe(false)
+    expect(applied(vatExemption({ asOf: '2026-12-31', operation: { kind: 'bare_rental', tenantLiable: false, leaseMentionsOption: true } })).optionPossible).toBe(true)
+    expect(applied(vatExemption({ asOf: '2026-12-31', operation: { kind: 'bare_rental', tenantLiable: false, leaseMentionsOption: true, leaseFrom1991: false } })).optionPossible).toBe(false)
+    expect(applied(vatExemption({ asOf: '2026-12-31', operation: { kind: 'bare_rental', housing: true } })).optionPossible).toBe(false)
+    expect(applied(vatExemption({ asOf: '2026-12-31', operation: { kind: 'bare_rental', land: true } })).optionPossible).toBe(false)
+    expect(applied(vatExemption({ asOf: '2027-01-01', operation: { kind: 'bare_rental' } }))).toMatchObject({ optionPossible: true, optionProvision: 'article L. 231-27 du CIBS' })
+  })
+
+  it('exempts stamps sold at their official value: CGI 261 C, 3° until 2026, CIBS L213-123 from 2027', () => {
+    expect(applied(vatExemption({ asOf: '2026-12-13', operation: { kind: 'stamps' } }))).toMatchObject({ exempt: true, provision: 'article 261 C, 3° du CGI' })
+    expect(applied(vatExemption({ asOf: '2026-12-31', operation: { kind: 'stamps', atOfficialValue: false } })).exempt).toBe(false)
+    expect(applied(vatExemption({ asOf: '2027-01-01', operation: { kind: 'stamps' } }))).toMatchObject({ exempt: true, provision: 'article L. 213-123 du CIBS', version: 'Cibsl213123_2027_01_01' })
+    expect(vatExemption({ asOf: '2019-12-31', operation: { kind: 'stamps' } }).applicable).toBe(false)
+  })
 })
 
 describe('vatTerritory', () => {

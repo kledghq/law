@@ -70,11 +70,11 @@ déclaration champ d'application ImputationMécénat:
 
 ```catala
 champ d'application TexteApplicable:
-  étiquette avant_kledg
+  étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
   étiquette version_1
-  exception avant_kledg
+  exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2003-08-31|
   conséquence égal à Cgi220e_2003_08_31
 ```

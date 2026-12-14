@@ -1,0 +1,705 @@
+{
+  "obligations": [
+    {
+      "id": "OTH-DAS2",
+      "domain": "other",
+      "label": "Declaration of fees, commissions and royalties paid to third parties (DAS2)",
+      "source": [
+        "CGI art. 240",
+        "CGI art. 241",
+        "CGI ann. III art. 47",
+        "CGI art. 1736, I, 1"
+      ],
+      "when": "if it paid a beneficiary fees, commissions, brokerage, rebates or royalties above the threshold admitted by the doctrine (2 400 € a year from the payments of 2024)",
+      "cases": [
+        "freelancers"
+      ],
+      "frequency": "each year; for a company at IS with the return of results, otherwise by the second working day after 1 May",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/fees-return/"
+        ],
+        "note": "Kledg reads the amounts paid per supplier in the calendar year (VAT included, invoices matched to payments), splits them by category, shows SIRET, address and profession, lists fees paid without a supplier account, applies the threshold, due date and fines from @kledg/law, and produces a PDF and a CSV of the online form's fields (fees-return.test.ts, fees-return.db.test.ts). Missing: the categories and their accounts are provisional in lib/fees-return/law-missing.ts; no TD-bilatéral file (needed above 50 beneficiaries, not in the simple case); benefits in kind and allowances are not read. Simple case: a SASU paying a few freelancers files online from the CSV."
+      },
+      "law": [
+        "feesReturnDue",
+        "feesReturnThreshold",
+        "undeclaredSumsFine",
+        "thirdPartyReturnPaperFine"
+      ]
+    },
+    {
+      "id": "OTH-IFU",
+      "domain": "other",
+      "label": "Déclaration des revenus de capitaux mobiliers (IFU, 2561), with a copy to each beneficiary",
+      "source": [
+        "CGI art. 242 ter, 1",
+        "CGI ann. III art. 49 D"
+      ],
+      "when": "if it paid dividends or interest (associates' current accounts, loans) during the year",
+      "cases": [
+        "dividends"
+      ],
+      "frequency": "each year, before 16 February of the following year",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/dividends/rules.ts",
+          "lib/dividends/law-missing.ts",
+          "lib/dividends/export-dividends.service.tsx",
+          "lib/pdf/templates/dividends-pdf.tsx",
+          "lib/deadlines/engine.ts"
+        ],
+        "note": "Kledg builds the yearly IFU per beneficiary from the payments recorded (dividendFlatTax, dividendAbatementEligibility), with a beneficiary copy in PDF and a deadline (tests dividends.test.ts, dividends.db.test.ts). Missing: the due date and the boxes are provisional constants of lib/dividends/law-missing.ts, not @kledg/law; no boxes for legal-person or non-resident beneficiaries; interest (current accounts of associés) is not covered; no TD-RCM file. Simple case: dividends to the sole associé, a natural person resident in France, and interest on his current account; not legal-person or non-resident beneficiaries."
+      },
+      "law": [
+        "dividendFlatTax"
+      ]
+    },
+    {
+      "id": "OTH-2777",
+      "domain": "other",
+      "label": "Withholding of the income tax instalment and social levies on dividends and interest paid to resident individuals, declared and paid on the 2777-SD",
+      "source": [
+        "CGI art. 117 quater",
+        "CGI art. 125 A",
+        "CGI art. 1678 quater"
+      ],
+      "when": "if it pays dividends or interest to an associé who is a natural person resident in France (unless the associé asked for the exemption from the instalment)",
+      "cases": [
+        "dividends"
+      ],
+      "frequency": "each payment, within the first fifteen days of the following month",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/dividends/rules.ts",
+          "lib/dividends/law-missing.ts",
+          "lib/dividends/prepare-2777-entry.service.ts",
+          "lib/dividends/export-dividends.service.tsx",
+          "app/(company)/[companyId]/dividendes"
+        ],
+        "note": "The withholding and social levies of each payment come from dividendFlatTax, csgRate, crdsContribution and solidarityLevy; Kledg drafts the entries 457/4422/4423/512, the monthly 2777 worksheet (PDF), its payment entry and a deadline (tests dividends.test.ts, dividends.db.test.ts). Missing: the due date, the lines of the 2777 (without line numbers) and the dispense thresholds are provisional constants of lib/dividends/law-missing.ts, so the user matches each amount to a line by its label; interest is not covered."
+      },
+      "law": [
+        "dividendFlatTax",
+        "solidarityLevy",
+        "csgRate"
+      ]
+    },
+    {
+      "id": "OTH-WITHHOLDING-NON-RESIDENT",
+      "domain": "other",
+      "label": "Withholding tax on dividends paid to non-resident associés",
+      "source": [
+        "CGI art. 119 bis, 2",
+        "CGI art. 187",
+        "CGI art. 1672"
+      ],
+      "when": "if it pays dividends to an associé whose tax residence or seat is outside France",
+      "cases": [
+        "non-resident-payments"
+      ],
+      "issue": "non-residents",
+      "frequency": "each payment",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/dividends/rules.ts",
+          "lib/dividends/law-missing.ts"
+        ],
+        "note": "Payments to non-residents are withheld at a provisional rate of lib/dividends/law-missing.ts or at a treaty rate typed by the user and carried to the 2777 (tests dividends.test.ts). Missing: the CGI 187 rates from @kledg/law, the 75 % rate for non-cooperative States, forms 5000 and 5001, IFU boxes for non-residents."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/261"
+    },
+    {
+      "id": "OTH-2062",
+      "domain": "other",
+      "label": "Declaration of loan contracts (2062), filed by the borrower with its return of results",
+      "source": [
+        "CGI art. 242 ter, 3",
+        "CGI ann. III art. 49 B"
+      ],
+      "when": "if the company borrowed under a loan contract during the year (for instance from an associé) above the amount set by arrêté",
+      "cases": [
+        "loans"
+      ],
+      "frequency": "each year, with the return of results",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg. Supporting it would take the loans received (accounts 16 and 455 with their lender, date, amount, rate and term) and the 2062 layout."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-E-INVOICE-RECEPTION",
+      "domain": "other",
+      "label": "Receive the electronic invoices of French suppliers through an approved platform (plateforme agréée)",
+      "source": [
+        "CGI art. 289 bis",
+        "Décret n° 2022-1299 du 7 octobre 2022, art. 3"
+      ],
+      "when": "from 1 September 2026, every taxable person established in France, VAT franchise included",
+      "cases": [],
+      "frequency": "continuous",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/invoices/e-invoice/parse-e-invoice.ts",
+          "lib/invoices/import-e-invoice.service.ts"
+        ],
+        "note": "Kledg imports Factur-X, CII and UBL files received elsewhere, checks them against EN 16931 and keeps them as received (tests parse-e-invoice.test.ts, import-e-invoice.db.test.ts); no @kledg/law function exists for it. Missing: Kledg is not an approved platform and connects to none (docs/conformite.md), so received invoices are not fetched from the company's platform; that would take a connection to the API of one or more approved platforms."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-E-INVOICE-ISSUE",
+      "domain": "other",
+      "label": "Issue electronic invoices to French taxable customers through an approved platform",
+      "source": [
+        "CGI art. 289 bis",
+        "CGI ann. II art. 242 nonies A",
+        "Décret n° 2022-1299 du 7 octobre 2022, art. 3"
+      ],
+      "when": "from 1 September 2026 for large companies and intermediate-sized companies, from 1 September 2027 for SMEs and micro companies",
+      "cases": [],
+      "frequency": "each sale to a French taxable person",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/e-invoicing/build-document.ts",
+          "lib/e-invoicing/cii.ts",
+          "lib/e-invoicing/ubl.ts",
+          "lib/e-invoicing/facturx-pdf.ts",
+          "lib/e-invoicing/validate.ts"
+        ],
+        "note": "Kledg builds each sale as Factur-X (PDF/A-3b with the EN 16931 XML), CII or UBL, with the four reform mentions, and checks the EN 16931 rules it can check locally (document.test.ts, e-invoicing.db.test.ts; merged in feat/catala-tax-rules fb40f362). Missing: sending through an approved platform (interface and test double only), validation by veraPDF and the official schematron, and the legal values (dates, size categories, mentions, frame codes) are provisional in lib/e-invoicing/law-missing.ts, not from @kledg/law. Simple case: a small domestic SASU issues from 1 September 2027."
+      },
+      "law": [
+        "invoiceNumbering",
+        "invoiceVatTotals"
+      ]
+    },
+    {
+      "id": "OTH-E-REPORTING",
+      "domain": "other",
+      "label": "E-reporting: transmission of the data of sales to consumers and of international operations, and of payment data, through an approved platform",
+      "source": [
+        "CGI art. 290",
+        "CGI art. 290 A",
+        "Décret n° 2022-1299 du 7 octobre 2022, art. 3"
+      ],
+      "when": "same dates as the issue of electronic invoices; sales to consumers, intra-EU and export operations, purchases from abroad, payments of services",
+      "cases": [],
+      "frequency": "periodic, by the platform",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/e-invoicing/e-reporting.ts"
+        ],
+        "note": "Kledg builds the transaction data (sales to consumers, international) and payment data by period following the VAT regime and exports them as JSON (kledg-e-reporting/1, laid out on the DGFiP flow 10 blocks) or CSV, with tests (merged fb40f362). Missing: transmission through a platform, the DGFiP XML, purchases from foreign suppliers, Stripe sales without an invoice; periodicity and category codes are provisional in lib/e-invoicing/law-missing.ts."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-VEHICLE-TAXES",
+      "domain": "other",
+      "label": "Annual taxes on passenger vehicles used for the business (CO2 and pollutant emissions) and the yearly statement of the vehicles",
+      "source": [
+        "CIBS art. L421-94",
+        "CIBS art. L421-95",
+        "CIBS art. L421-164",
+        "CIBS art. D421-48",
+        "CIBS art. A161-28",
+        "CIBS art. A161-29"
+      ],
+      "when": "if it uses passenger vehicles for its business, including vehicles of employees or directors whose costs it reimburses",
+      "cases": [
+        "vehicles"
+      ],
+      "frequency": "each calendar year: at the normal regime on the annex 3310-A of the return filed between 15 and 24 April of the following year (CIBS A161-28, the declarative period being the calendar year, D421-48); at the simplified regime on the CA12 of the exercice",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/corporate-tax/vehicle-taxes.ts",
+          "lib/corporate-tax/vehicle-register.service.ts",
+          "components/features/corporate-tax/vehicles-page.tsx",
+          "app/api/companies/[id]/corporate-tax/vehicles/route.ts"
+        ],
+        "note": "From the vehicle register, vehicleTaxes calls vehicleCo2TariffWltp, vehicleCo2TariffNedc, vehicleCo2TariffPower, vehiclePollutantTariff, vehicleTaxWeightedTariff, vehicleTaxAmount, vehicleTaxExemption and vehicleE85Allowance per vehicle, and names the lines and month of filing (touristVehicleTaxLine, vehicleTaxFilingPeriod) (tests vehicles-and-inputs.test.ts). Missing: no deadline in the calendar; the amounts are not carried to the 3310-A or the CA12, and the yearly statement has no PDF or CSV; vehicles of employees or directors reimbursed by the company (L421-95, 2°; companyBorneVehicleShare and companyBorneVehicleMinoration not called), immobilised vehicles and the exemptions for part of the period are not covered. Simple case: a few passenger cars owned or leased by the company, or the président's own car when the company reimburses its costs."
+      },
+      "law": [
+        "vehicleCo2TariffWltp",
+        "vehicleCo2TariffNedc",
+        "vehicleCo2TariffPower",
+        "vehiclePollutantTariff",
+        "vehicleTaxAmount",
+        "vehicleTaxWeightedTariff",
+        "vehicleTaxExemption",
+        "vehicleTaxFilingPeriod",
+        "vehicleE85Allowance",
+        "touristVehicleTaxLine",
+        "companyBorneVehicleShare",
+        "companyBorneVehicleMinoration"
+      ]
+    },
+    {
+      "id": "OTH-2746",
+      "domain": "other",
+      "label": "Taxe de 3 % on the market value of French real estate held by legal entities, or the annual 2746 declaration that exempts from it",
+      "source": [
+        "CGI art. 990 D",
+        "CGI art. 990 E",
+        "CGI art. 990 F"
+      ],
+      "when": "if it owns real estate in France on 1 January, unless an exemption of CGI art. 990 E applies, for a company with its seat in France notably the yearly declaration of the property and of the associés holding more than 1 %",
+      "cases": [
+        "real-estate-owned"
+      ],
+      "issue": "premises",
+      "frequency": "each year, by 15 May",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg; concerns an SCI or a company owning premises. Supporting it would take the property owned (value at 1 January) and the associés above 1 %, which Kledg holds."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/262"
+    },
+    {
+      "id": "OTH-C3S",
+      "domain": "other",
+      "label": "Contribution sociale de solidarité des sociétés (C3S)",
+      "source": [
+        "CSS art. L137-30",
+        "CSS art. L137-32"
+      ],
+      "when": "sociétés anonymes, SAS, SARL, sociétés en commandite and the other entities of the article, with a turnover of 19 million euros or more",
+      "cases": [
+        "large-company"
+      ],
+      "issue": "large-companies",
+      "frequency": "each year",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Above the size of Kledg's companies."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/260"
+    },
+    {
+      "id": "OTH-VIGILANCE",
+      "domain": "other",
+      "label": "Obligation of vigilance: obtain from subcontractors their attestation of registration and of payment of social contributions",
+      "source": [
+        "C. trav. art. L8222-1"
+      ],
+      "when": "for a contract of work or services above the amount set by decree, at the signature and every six months",
+      "cases": [
+        "freelancers"
+      ],
+      "frequency": "event-driven, then every six months",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg. Supporting it would take a document slot on the Tiers record with its date and a reminder every six months while invoices keep coming."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-BPF",
+      "domain": "other",
+      "label": "Bilan pédagogique et financier of a declared training provider",
+      "source": [
+        "C. trav. art. R6352-23"
+      ],
+      "applies": {
+        "trainingProvider": [
+          "yes"
+        ]
+      },
+      "when": null,
+      "cases": [
+        "regulated-activity"
+      ],
+      "issue": "regulated-activities",
+      "frequency": "each year, for the last exercice closed",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/training-report/compute.ts",
+          "lib/training-report/deadline.ts",
+          "lib/training-report/load-training-report.service.ts",
+          "lib/training-report/export-training-report.service.ts",
+          "lib/training-report/origins.ts",
+          "lib/deadlines/engine.ts",
+          "components/features/training-report/training-report-page.tsx"
+        ],
+        "note": "Frame C comes from trainingReportFrameC and TRAINING_REPORT_C_LINES with the revenue assigned by customer or account, frame D from trainingReportFrameD, and the deadline from trainingReportDeadline for establishments with a declaration number (tests compute.test.ts, deadline.test.ts, training-organisation.db.test.ts). Missing: frames E, F-1 to F-4 and G (trainers, trainees, hours) are typed; frame D takes every class 6 charge unless typed; the output is a CSV worksheet, no filled form; the millésime is fixed at 2026."
+      },
+      "law": [
+        "trainingReportFrameC",
+        "trainingReportFrameD",
+        "trainingReportDeadline",
+        "TRAINING_REPORT_C_LINES"
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/264"
+    },
+    {
+      "id": "OTH-PAYMENT-TERMS",
+      "domain": "other",
+      "label": "Payment terms between businesses capped at 60 days from the invoice (or 45 days end of month), 30 days by default, under an administrative fine",
+      "source": [
+        "C. com. art. L441-10, I",
+        "C. com. art. L441-11",
+        "C. com. art. L441-16"
+      ],
+      "when": "sales to and purchases from businesses",
+      "cases": [],
+      "frequency": "each invoice",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/invoices/status.ts",
+          "lib/reports/third-parties/payment-terms.ts",
+          "lib/mcp/tools.ts"
+        ],
+        "note": "Kledg warns when a sales invoice's due date passes the cap and reports the terms by third party (paymentTerm, maxPaymentDueDate); it does not flag supplier invoices paid late or sector caps it cannot read from the invoice."
+      },
+      "law": [
+        "paymentTerm",
+        "maxPaymentDueDate",
+        "sectorPaymentDueDate"
+      ]
+    },
+    {
+      "id": "OTH-LATE-PENALTIES",
+      "domain": "other",
+      "label": "Late-payment penalties and the 40 € fixed recovery indemnity, due without reminder on every B2B invoice paid late, and their mention on invoices and terms of sale",
+      "source": [
+        "C. com. art. L441-10, II",
+        "C. com. art. D441-5",
+        "C. com. art. L441-9"
+      ],
+      "when": "if a business customer pays after the due date",
+      "cases": [],
+      "frequency": "each invoice paid late",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/invoices/create-in-qonto.service.ts"
+        ],
+        "note": "The mentions are written on the invoices Kledg creates in Qonto (latePaymentMentions); Kledg neither computes the penalties and the indemnity due on overdue receivables nor invoices or books them."
+      },
+      "law": [
+        "latePaymentMentions"
+      ]
+    },
+    {
+      "id": "OTH-REGISTRATION-SHARES",
+      "domain": "other",
+      "label": "Registration duty on a transfer of shares not made by deed: déclaration 2759 within one month (0,1 % for shares of an SAS)",
+      "source": [
+        "CGI art. 635, 2, 7°",
+        "CGI art. 726"
+      ],
+      "when": "if the company buys or sells shares of a company without a deed (and on a transfer of its own shares, a duty of the transferee)",
+      "cases": [
+        "events-rare"
+      ],
+      "issue": "rare-events",
+      "frequency": "event-driven, within one month of the transfer",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/registers/documents.ts"
+        ],
+        "note": "The share register notes on a transfer that the 2759 is due within the month; Kledg computes no duty and produces no 2759."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/263"
+    },
+    {
+      "id": "OTH-REGISTRATION-ACTS",
+      "domain": "other",
+      "label": "Registration of corporate acts within one month: transformation, capital increase by contribution in kind, reduction, dissolution (fixed or proportional duties)",
+      "source": [
+        "CGI art. 635, 1, 5°",
+        "CGI art. 810",
+        "CGI art. 811"
+      ],
+      "when": "on a transformation, a capital increase other than in cash or by incorporation of reserves, an amortisation or reduction of capital, or a dissolution",
+      "cases": [
+        "events-rare"
+      ],
+      "issue": "rare-events",
+      "frequency": "event-driven, within one month of the act",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg holds the capital changes only as accounting entries."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/263"
+    },
+    {
+      "id": "OTH-182B",
+      "domain": "other",
+      "label": "Withholding tax on fees, royalties and services paid to a non-resident without a permanent establishment (CGI 182 B), declared and paid on the 2494-SD",
+      "source": [
+        "CGI art. 182 B",
+        "CGI art. 1671 A"
+      ],
+      "when": "if it pays a person or company without a permanent establishment in France for non-commercial services, royalties or services used in France (unless a tax treaty sets the withholding aside)",
+      "cases": [
+        "non-resident-payments"
+      ],
+      "issue": "non-residents",
+      "frequency": "each payment, declared and paid by the 15th of the following month",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg records the supplier's country but neither computes the withholding nor produces the 2494."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/261"
+    },
+    {
+      "id": "OTH-DAC6",
+      "domain": "other",
+      "label": "Declaration of a reportable cross-border tax arrangement (DAC 6)",
+      "source": [
+        "CGI art. 1649 AD",
+        "CGI art. 1649 AE",
+        "CGI art. 1649 AH"
+      ],
+      "when": "if it takes part in a cross-border arrangement bearing a hallmark of CGI 1649 AH and no intermediary declares it (none, outside the EU, or bound by professional secrecy)",
+      "cases": [
+        "non-resident-payments"
+      ],
+      "frequency": "event-driven, within thirty days",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "a legal assessment of arrangements, not drawn from the books. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-PRINTED-ADVERTISING",
+      "domain": "other",
+      "label": "Taxe sur la publicité diffusée au moyen de documents imprimés (1 % of the expenses), declared on the 3310-A or the CA12",
+      "source": [
+        "CIBS art. L454-29"
+      ],
+      "when": "if its turnover exceeds 763 000 € and it pays for printed advertising (prospectuses, catalogues, free newspapers) distributed in France",
+      "cases": [
+        "large-company"
+      ],
+      "issue": "large-companies",
+      "frequency": "each year: 3310-A of the April return (normal regime), or the CA12",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "annex3310A of @kledg/law computes line 47; Kledg does not call it and does not fill the 3310-A except for the vehicle taxes."
+      },
+      "law": [
+        "annex3310A"
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/260"
+    },
+    {
+      "id": "OTH-FLEET-TAX",
+      "domain": "other",
+      "label": "Annual incentive tax on the acquisition of low-emission light vehicles, for fleets of at least 100 vehicles",
+      "source": [
+        "CIBS art. L421-94, 1° bis",
+        "CIBS art. L421-132-4"
+      ],
+      "when": "if it uses a fleet of at least 100 light vehicles (cars and vans) and the share of low-emission vehicles it acquired in the year is below the target",
+      "cases": [
+        "large-company"
+      ],
+      "issue": "large-companies",
+      "frequency": "each year, on the 3310-A of January (line 119) or the CA12",
+      "kledg": {
+        "status": "missing",
+        "where": [
+          "lib/corporate-tax/forms.ts"
+        ],
+        "note": "The vehicle register computes the CO2 and pollutant taxes only; the fleet tax is listed as not computed (docs/impot-societes.md)."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/260"
+    },
+    {
+      "id": "OTH-TSN",
+      "domain": "other",
+      "label": "Taxe sur certains services numériques (TSN): 3 % of French digital services revenue, instalments and balance on the 3310-A or CA12",
+      "source": [
+        "CIBS art. L453-45",
+        "CIBS art. L453-82"
+      ],
+      "when": "if it supplies taxable digital services (targeted advertising, intermediation platforms) and, with its group, exceeds 750 million euros worldwide and 25 million euros in France",
+      "cases": [
+        "large-company"
+      ],
+      "frequency": "balance in April of the following year, instalments in April and October",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "applies only to very large groups. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-TGAP",
+      "domain": "other",
+      "label": "Taxe générale sur les activités polluantes (TGAP) and the taxes on waste that replace it: declaration 2020-TGAP, balance and instalment",
+      "source": [
+        "C. douanes art. 266 sexies (until February 2026)",
+        "CIBS art. L433-1 (taxes on waste, from March 2026)"
+      ],
+      "when": "if it carries on an activity subject to it (waste storage or incineration, polluting emissions, lubricants, washing products, extraction materials)",
+      "cases": [
+        "regulated-activity"
+      ],
+      "issue": "regulated-activities",
+      "frequency": "each year: balance by April or May (according to the VAT regime), instalment in October",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not tracked."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/264"
+    },
+    {
+      "id": "OTH-TSCA",
+      "domain": "other",
+      "label": "Taxe spéciale sur les conventions d'assurances owed by the insured when the insurer is not established in France and has no tax representative (2787-SD)",
+      "source": [
+        "CGI art. 991",
+        "CGI art. 1004",
+        "CGI art. 1708"
+      ],
+      "when": "if it insures risks located in France with an insurer established abroad that collects no TSCA in France",
+      "cases": [
+        "non-resident-payments"
+      ],
+      "issue": "non-residents",
+      "frequency": "each month, 2787-SD by the 15th of the following month for the premiums paid",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg books insurance premiums (616) without the insurer's establishment."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/261"
+    },
+    {
+      "id": "OTH-EMEBI",
+      "domain": "other",
+      "label": "Monthly statistical survey of intra-EU trade in goods (EMEBI), for the companies selected by the customs",
+      "source": [
+        "Règlement (UE) 2019/2152, art. 3",
+        "Loi n° 51-711 du 7 juin 1951, art. 3"
+      ],
+      "when": "if it introduces or dispatches goods within the EU and the customs selected it in the sample (notified by letter), a nil month included",
+      "cases": [
+        "eu-trade"
+      ],
+      "frequency": "each month, by the tenth working day of the following month",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "statistical survey of the customs, not a tax or accounting return (the fiscal part is VAT-RECAP-GOODS). Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-CUSTOMS",
+      "domain": "other",
+      "label": "Customs declarations of imports and exports outside the EU, with an EORI number, and the proof of exportation that justifies the VAT exemption",
+      "source": [
+        "Règlement (UE) n° 952/2013, art. 9",
+        "Règlement (UE) n° 952/2013, art. 158",
+        "CGI art. 262, I"
+      ],
+      "when": "if it imports goods from or exports goods to outside the EU",
+      "cases": [
+        "imports"
+      ],
+      "frequency": "each operation",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "customs formalities, usually done by a broker; the VAT side is VAT-IMPORT. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-CONSUMER-MEDIATOR",
+      "domain": "other",
+      "label": "Consumer mediator: join a consumer mediation scheme and give its contact details to consumers (website, terms, contracts)",
+      "source": [
+        "C. consom. art. L612-1",
+        "C. consom. art. L616-1"
+      ],
+      "when": "if it sells goods or services to consumers",
+      "cases": [
+        "consumer-sales"
+      ],
+      "frequency": "permanent",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "commercial compliance, not drawn from the books. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-WEBSITE-NOTICE",
+      "domain": "other",
+      "label": "Legal notice of the company's website (identity of the publisher: name, form, capital, seat, RCS number, director of publication, host) and e-commerce information",
+      "source": [
+        "Loi n° 2004-575 du 21 juin 2004, art. 1-1",
+        "Loi n° 2004-575 du 21 juin 2004, art. 19"
+      ],
+      "when": "if it publishes a website or sells online",
+      "cases": [],
+      "frequency": "permanent",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "website content, outside the books. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-ACCESSIBILITY",
+      "domain": "other",
+      "label": "Accessibility of products and services to persons with disabilities (European Accessibility Act: e-commerce, banking and other services to consumers; digital accessibility statement)",
+      "source": [
+        "C. consom. art. L412-13",
+        "C. consom. art. D412-57",
+        "Loi n° 2005-102 du 11 février 2005, art. 47"
+      ],
+      "when": "from 28 June 2025, if it supplies covered services or products to consumers (micro-enterprises supplying services exempt); art. 47 for companies with a turnover above 250 million euros",
+      "cases": [
+        "consumer-sales"
+      ],
+      "frequency": "permanent",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "product and website design, outside the books. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
+      },
+      "law": []
+    }
+  ]
+}

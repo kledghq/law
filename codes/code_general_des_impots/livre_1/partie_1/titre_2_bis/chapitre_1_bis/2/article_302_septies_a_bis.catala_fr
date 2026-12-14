@@ -31,14 +31,16 @@ janvier du triennat, LEGI ne les porte qu'à la date du décret de codification
 date_appréciation est le 31 décembre de cette année. Les chiffres d'affaires
 sont donnés hors taxes et ajustés au prorata du temps d'exploitation.
 
-SeuilAjusté applique la dernière phrase du c du III (à compter du 1er
-janvier 2027) : le seuil est ajusté au prorata du temps d'exploitation au
-cours de l'année de référence. Lecture retenue, comme pour l'article L162-6
-du code des impositions sur les biens et services qui le disait jusqu'en
-2026 : le temps se compte en jours de l'année civile de référence, premier
-et dernier jour compris ; un début antérieur vaut 1er janvier, une fin
-postérieure 31 décembre ; le seuil ajusté est arrondi au centime le plus
-proche. Avant 2027, la proportion est 1 (le prorata est celui de L162-6).
+SeuilAjusté applique le second alinéa du c du III de la rédaction du 1er
+janvier 2027 : les seuils « sont ajustés s'il y a lieu au prorata du temps
+d'exploitation au cours de l'année de référence ». Lecture retenue : le temps
+d'exploitation est compté en jours, le premier et le dernier compris, dans
+l'année civile de référence (comme le second alinéa de l'article L. 162-6 du
+code des impositions sur les biens et services, abrogé à la même date) ; une
+date de début antérieure à l'année vaut 1er janvier, une date de fin
+postérieure vaut 31 décembre ; le seuil ajusté est arrondi au centime le plus
+proche. Avant 2027, le seuil se corrige selon l'article L. 162-6 (module
+Cibs_l162_6) : pas de règle ici.
 
 Laissé à l'appréciation : l'activité principale, l'option des entreprises du
 régime micro (a du III), la renonciation au régime (V), les sociétés civiles
@@ -86,8 +88,9 @@ déclaration champ d'application RégimeSimplifié:
 
 déclaration champ d'application SeuilAjusté:
   entrée date_appréciation contenu date
-  # Année civile de référence (celle dont le chiffre d'affaires est comparé).
+  # Année civile de référence.
   entrée année contenu entier
+  # Premier et dernier jour d'exploitation.
   entrée début_exploitation contenu date
   entrée fin_exploitation contenu date
   entrée seuil contenu argent
@@ -96,7 +99,7 @@ déclaration champ d'application SeuilAjusté:
   interne dernier_jour contenu date
   interne début_retenu contenu date
   interne fin_retenue contenu date
-  résultat ajustement_prévu contenu booléen
+  résultat applicable contenu booléen
   résultat proportion contenu décimal
   résultat seuil_ajusté contenu argent
 
@@ -536,8 +539,7 @@ champ d'application SeuilAjusté:
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
-  définition ajustement_prévu égal à
-    texte sous forme Cgi302septiesabis_2027_01_01
+  définition applicable égal à texte sous forme Cgi302septiesabis_2027_01_01
 
   définition premier_jour égal à Date.depuis_année_mois_jour de année, 1, 1
   définition dernier_jour égal à Date.depuis_année_mois_jour de année, 12, 31
@@ -548,19 +550,13 @@ champ d'application SeuilAjusté:
     si fin_exploitation < dernier_jour alors fin_exploitation
     sinon dernier_jour
 
-  définition proportion égal à 1,0
   # « ajustés s'il y a lieu au prorata du temps d'exploitation au cours de
   # l'année de référence »
-  exception
-  définition proportion sous condition
-    ajustement_prévu et fin_retenue >= début_retenu
-  conséquence égal à
-    (fin_retenue - début_retenu + 1 jour)
-    / (dernier_jour - premier_jour + 1 jour)
-  exception
-  définition proportion sous condition
-    ajustement_prévu et fin_retenue < début_retenu
-  conséquence égal à 0,0
+  définition proportion égal à
+    si non applicable alors 0,0
+    sinon si fin_retenue < début_retenu alors 0,0
+    sinon (fin_retenue - début_retenu + 1 jour)
+      / (dernier_jour - premier_jour + 1 jour)
 
   définition seuil_ajusté égal à seuil * proportion
 ```
@@ -828,27 +824,31 @@ champ d'application TestDispenseDeBilan:
 ```catala
 #[test]
 déclaration champ d'application TestSeuilAjusté:
-  résultat création contenu SeuilAjusté
   résultat année_entière contenu SeuilAjusté
-  résultat avant contenu SeuilAjusté
+  résultat création contenu SeuilAjusté
+  résultat gros_seuil contenu SeuilAjusté
+  résultat veille contenu SeuilAjusté
 
 champ d'application TestSeuilAjusté:
-  # Création le 1er juillet 2027 : 184 jours sur 365.
-  définition création égal à résultat de SeuilAjusté avec {
-    -- date_appréciation: |2028-01-01| -- année: 2027
-    -- début_exploitation: |2027-07-01| -- fin_exploitation: |2099-12-31|
-    -- seuil: 254 000 € }
   définition année_entière égal à résultat de SeuilAjusté avec {
-    -- date_appréciation: |2028-01-01| -- année: 2027
-    -- début_exploitation: |2020-01-01| -- fin_exploitation: |2099-12-31|
-    -- seuil: 30 000 000 000 € }
-  # Avant 2027 : L162-6 du CIBS, pas d'ajustement ici.
-  définition avant égal à résultat de SeuilAjusté avec {
-    -- date_appréciation: |2026-12-31| -- année: 2026
-    -- début_exploitation: |2026-07-01| -- fin_exploitation: |2099-12-31|
+    -- date_appréciation: |2027-01-01| -- année: 2026
+    -- début_exploitation: |2020-03-01| -- fin_exploitation: |2030-12-31|
+    -- seuil: 840 000 € }
+  # Création le 2 juillet 2026 : 183 jours sur 365.
+  définition création égal à résultat de SeuilAjusté avec {
+    -- date_appréciation: |2027-01-01| -- année: 2026
+    -- début_exploitation: |2026-07-02| -- fin_exploitation: |2030-12-31|
     -- seuil: 254 000 € }
-  assertion création.ajustement_prévu
-  assertion création.seuil_ajusté = 128 043,84 €
-  assertion année_entière.seuil_ajusté = 30 000 000 000 €
-  assertion non avant.ajustement_prévu et avant.seuil_ajusté = 254 000 €
+  définition gros_seuil égal à résultat de SeuilAjusté avec {
+    -- date_appréciation: |2027-01-01| -- année: 2026
+    -- début_exploitation: |2026-07-02| -- fin_exploitation: |2030-12-31|
+    -- seuil: 50 000 000 € }
+  définition veille égal à résultat de SeuilAjusté avec {
+    -- date_appréciation: |2026-12-31| -- année: 2026
+    -- début_exploitation: |2026-07-02| -- fin_exploitation: |2030-12-31|
+    -- seuil: 254 000 € }
+  assertion année_entière.seuil_ajusté = 840 000 €
+  assertion création.seuil_ajusté = 127 347,95 €
+  assertion gros_seuil.seuil_ajusté = 25 068 493,15 €
+  assertion non veille.applicable
 ```

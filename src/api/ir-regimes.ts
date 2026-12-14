@@ -770,29 +770,6 @@ export function simplifiedRegimeCeilings(input: { asOf: string }): Dated<{ sales
   return { applicable: true, asOf: input.asOf, ...v, salesCeilingCents: set ? cents(r.seuilVentes) : null, otherCeilingCents: set ? cents(r.seuilAutres) : null }
 }
 
-/**
- * A ceiling of the régime simplifié adjusted to the time the business ran in
- * the reference year (CGI art. 302 septies A bis, III, c, from 2027-01-01):
- * in proportion of the days of activity in that calendar year, first and
- * last day included, rounded to the nearest cent. Leave `start` or `end` out
- * when the activity neither started nor ceased in the year. Before 2027 the
- * article sets no adjustment (`adjustmentProvided` false, ceiling unchanged):
- * the prorata is CIBS art. L162-6, simplifiedRegimeProratedThreshold.
- */
-export function simplifiedRegimeAdjustedCeiling(input: { asOf: string; year: number; start?: string; end?: string; ceilingCents: number }): Dated<{ adjustmentProvided: boolean; ceilingCents: number }> {
-  const v = simplifiedVersion(input.asOf, 'III, c')
-  if (!v) return { applicable: false, asOf: input.asOf }
-  const y = String(count(input.year, 'year')).padStart(4, '0')
-  const r = Simplified.seuilAjuste({
-    dateAppreciationIn: day(input.asOf),
-    anneeIn: count(input.year, 'year'),
-    debutExploitationIn: day(input.start ?? `${y}-01-01`),
-    finExploitationIn: day(input.end ?? `${y}-12-31`),
-    seuilIn: money(input.ceilingCents, 'ceilingCents'),
-  })
-  return { applicable: true, asOf: input.asOf, ...v, adjustmentProvided: r.ajustementPrevu, ceilingCents: cents(r.seuilAjuste) }
-}
-
 export interface SimplifiedRegimeInput {
   asOf: string
   /** Ceiling of III, b for the main activity (simplifiedRegimeCeilings from 2027, CIBS art. L162-4 before). */

@@ -18,38 +18,63 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 28, 12, 28, 24, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P1 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 29, 12, 29, 45, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P2 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 30, 12, 30, 43, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P3 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 31, 12, 31, 38, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P4 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 32, 12, 32, 46, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P5 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 33, 12, 33, 47, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P6 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 34, 12, 34, 36, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P7 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 37, 12, 37, 25, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P8 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 38, 12, 38, 37, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P9 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 39, 12, 39, 35, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P10 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 45, 35, 45, 38, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P11 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 46, 47, 46, 51, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P12 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 48, 45, 48, 48, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P13 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 54, 34, 54, 37, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P14 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 55, 55, 55, 59, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P15 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 58, 53, 58, 56, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P16 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 61, 48, 61, 51, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P17 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 62, 56, 62, 60, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P18 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 63, 57, 63, 61, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P19 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 66, 46, 66, 49, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P20 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 120, 12, 120, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P21 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 123, 23, 123, 56, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P22 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 124, 3, 124, 72, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P23 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 125, 3, 125, 52, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P24 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 126, 3, 126, 47, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P25 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 127, 3, 127, 56, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P26 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 128, 3, 128, 57, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P27 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 129, 3, 129, 45, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P28 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 133, 12, 133, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P29 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 136, 23, 136, 48, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P30 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 137, 3, 137, 72, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
-const $P31 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 138, 3, 138, 44, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P0 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 37, 12, 37, 18, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P1 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 38, 12, 38, 23, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P2 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 42, 12, 42, 24, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P3 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 43, 12, 43, 45, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P4 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 44, 12, 44, 43, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P5 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 45, 12, 45, 38, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P6 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 46, 12, 46, 46, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P7 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 47, 12, 47, 47, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P8 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 48, 12, 48, 36, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P9 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 51, 12, 51, 25, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P10 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 52, 12, 52, 37, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P11 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 53, 12, 53, 35, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P12 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 58, 28, 58, 31, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P13 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 60, 5, 62, 21, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P14 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 66, 35, 66, 38, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P15 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 67, 47, 67, 51, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P16 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 69, 45, 69, 48, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P17 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 75, 34, 75, 37, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P18 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 76, 55, 76, 59, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P19 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 79, 53, 79, 56, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P20 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 82, 48, 82, 51, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P21 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 83, 56, 83, 60, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P22 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 84, 57, 84, 61, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P23 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 87, 46, 87, 49, ["PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P24 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 141, 12, 141, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P25 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 144, 23, 144, 56, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P26 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 145, 3, 145, 72, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P27 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 146, 3, 146, 52, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P28 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 147, 3, 147, 47, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P29 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 148, 3, 148, 56, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P30 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 149, 3, 149, 57, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P31 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 150, 3, 150, 45, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P32 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 154, 12, 154, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P33 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 157, 23, 157, 48, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P34 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 158, 3, 158, 72, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P35 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 159, 3, 159, 44, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P36 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 165, 12, 165, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P37 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 168, 23, 168, 80, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P38 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 169, 3, 169, 27, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P39 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 170, 3, 170, 33, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P40 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 174, 12, 174, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P41 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 177, 23, 177, 81, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P42 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 178, 3, 178, 27, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
+const $P43 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_12/chapitre_2/section_1/article_1221_69.catala_fr", 179, 3, 179, 33, ["Tests", "PCG (règlement ANC n° 2014-03), article 1221-69"])
+
+export type Nature =
+  | R.Enum<"Charge", R.Unit>
+  | R.Enum<"Produit", R.Unit>;
+export const Nature = {
+  Charge: (v: R.Unit): Nature => R.inj("Charge", v, 0),
+  Produit: (v: R.Unit): Nature => R.inj("Produit", v, 1),
+} as const
+
+export interface IntegrationFiscale {
+  readonly compte: R.Integer;
+  readonly subdivision: R.Integer;
+}
 
 export interface ImpotsSurLesBenefices {
   readonly compteImpot: R.Integer;
@@ -75,6 +100,18 @@ export interface TestParticipation {
   readonly r: Participation;
 }
 
+export interface TestCharge {
+  readonly r: IntegrationFiscale;
+}
+
+export interface TestProduit {
+  readonly r: IntegrationFiscale;
+}
+
+export interface IntegrationFiscaleIn {
+  readonly natureIn: Nature;
+}
+
 export interface ImpotsSurLesBeneficesIn {
 }
 
@@ -87,7 +124,47 @@ export interface TestImpotsIn {
 export interface TestParticipationIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31];
+export interface TestChargeIn {
+}
+
+export interface TestProduitIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43];
+
+export function integrationFiscale(integrationFiscaleIn: IntegrationFiscaleIn): IntegrationFiscale {
+  let nature!: Nature;
+  let compte!: R.Integer;
+  let compte__1!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let arg!: readonly [R.Integer, R.SourcePosition];
+  let subdivision!: R.Integer;
+  let subdivision__1!: R.Integer;
+  let subdivision__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  nature = integrationFiscaleIn.natureIn;
+  compte__1 = R.present([BigInt(698), loc[12]] as const);
+  if (compte__1.tag === "Absent") {
+    R.error("NoValue", loc[0]);
+  }
+  else if (compte__1.tag === "Present") {
+    arg = compte__1.value;
+    compte = arg[0];
+  }
+  if (nature.tag === "Charge") {
+    subdivision__1 = BigInt(6981);
+  }
+  else if (nature.tag === "Produit") {
+    subdivision__1 = BigInt(6989);
+  }
+  subdivision__2 = R.present([subdivision__1, loc[13]] as const);
+  if (subdivision__2.tag === "Absent") {
+    R.error("NoValue", loc[1]);
+  }
+  else if (subdivision__2.tag === "Present") {
+    arg = subdivision__2.value;
+    subdivision = arg[0];
+  }
+  return { compte: compte, subdivision: subdivision };
+}
 
 export function impotsSurLesBenefices(impotsSurLesBeneficesIn: ImpotsSurLesBeneficesIn): ImpotsSurLesBenefices {
   let compteImpot!: R.Integer;
@@ -105,57 +182,57 @@ export function impotsSurLesBenefices(impotsSurLesBeneficesIn: ImpotsSurLesBenef
   let compteIntegrationFiscaleProduits__1!: R.Option<readonly [R.Integer, R.SourcePosition]>;
   let compteReportEnArriere!: R.Integer;
   let compteReportEnArriere__1!: R.Option<readonly [R.Integer, R.SourcePosition]>;
-  compteImpot__1 = R.present([BigInt(695), loc[13]] as const);
+  compteImpot__1 = R.present([BigInt(695), loc[17]] as const);
   if (compteImpot__1.tag === "Absent") {
-    R.error("NoValue", loc[0]);
+    R.error("NoValue", loc[2]);
   }
   else if (compteImpot__1.tag === "Present") {
     arg = compteImpot__1.value;
     compteImpot = arg[0];
   }
-  subdivisionsExercicesAnterieurs__1 = R.present([true, loc[14]] as const);
+  subdivisionsExercicesAnterieurs__1 = R.present([true, loc[18]] as const);
   if (subdivisionsExercicesAnterieurs__1.tag === "Absent") {
-    R.error("NoValue", loc[1]);
+    R.error("NoValue", loc[3]);
   }
   else if (subdivisionsExercicesAnterieurs__1.tag === "Present") {
     arg = subdivisionsExercicesAnterieurs__1.value;
     subdivisionsExercicesAnterieurs = arg[0];
   }
-  compteSupplementDistributions__1 = R.present([BigInt(696), loc[15]] as const);
+  compteSupplementDistributions__1 = R.present([BigInt(696), loc[19]] as const);
   if (compteSupplementDistributions__1.tag === "Absent") {
-    R.error("NoValue", loc[2]);
+    R.error("NoValue", loc[4]);
   }
   else if (compteSupplementDistributions__1.tag === "Present") {
     arg = compteSupplementDistributions__1.value;
     compteSupplementDistributions = arg[0];
   }
-  compteIntegrationFiscale__1 = R.present([BigInt(698), loc[16]] as const);
+  compteIntegrationFiscale__1 = R.present([BigInt(698), loc[20]] as const);
   if (compteIntegrationFiscale__1.tag === "Absent") {
-    R.error("NoValue", loc[3]);
+    R.error("NoValue", loc[5]);
   }
   else if (compteIntegrationFiscale__1.tag === "Present") {
     arg = compteIntegrationFiscale__1.value;
     compteIntegrationFiscale = arg[0];
   }
-  compteIntegrationFiscaleCharges__1 = R.present([BigInt(6981), loc[17]] as const);
+  compteIntegrationFiscaleCharges__1 = R.present([BigInt(6981), loc[21]] as const);
   if (compteIntegrationFiscaleCharges__1.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[6]);
   }
   else if (compteIntegrationFiscaleCharges__1.tag === "Present") {
     arg = compteIntegrationFiscaleCharges__1.value;
     compteIntegrationFiscaleCharges = arg[0];
   }
-  compteIntegrationFiscaleProduits__1 = R.present([BigInt(6989), loc[18]] as const);
+  compteIntegrationFiscaleProduits__1 = R.present([BigInt(6989), loc[22]] as const);
   if (compteIntegrationFiscaleProduits__1.tag === "Absent") {
-    R.error("NoValue", loc[5]);
+    R.error("NoValue", loc[7]);
   }
   else if (compteIntegrationFiscaleProduits__1.tag === "Present") {
     arg = compteIntegrationFiscaleProduits__1.value;
     compteIntegrationFiscaleProduits = arg[0];
   }
-  compteReportEnArriere__1 = R.present([BigInt(699), loc[19]] as const);
+  compteReportEnArriere__1 = R.present([BigInt(699), loc[23]] as const);
   if (compteReportEnArriere__1.tag === "Absent") {
-    R.error("NoValue", loc[6]);
+    R.error("NoValue", loc[8]);
   }
   else if (compteReportEnArriere__1.tag === "Present") {
     arg = compteReportEnArriere__1.value;
@@ -172,25 +249,25 @@ export function participation(participationIn: ParticipationIn): Participation {
   let compteDetteProvisionnee__1!: R.Option<readonly [R.Integer, R.SourcePosition]>;
   let compteReserveSpeciale!: R.Integer;
   let compteReserveSpeciale__1!: R.Option<readonly [R.Integer, R.SourcePosition]>;
-  compteCharge__1 = R.present([BigInt(691), loc[10]] as const);
+  compteCharge__1 = R.present([BigInt(691), loc[14]] as const);
   if (compteCharge__1.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[9]);
   }
   else if (compteCharge__1.tag === "Present") {
     arg = compteCharge__1.value;
     compteCharge = arg[0];
   }
-  compteDetteProvisionnee__1 = R.present([BigInt(4284), loc[11]] as const);
+  compteDetteProvisionnee__1 = R.present([BigInt(4284), loc[15]] as const);
   if (compteDetteProvisionnee__1.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[10]);
   }
   else if (compteDetteProvisionnee__1.tag === "Present") {
     arg = compteDetteProvisionnee__1.value;
     compteDetteProvisionnee = arg[0];
   }
-  compteReserveSpeciale__1 = R.present([BigInt(424), loc[12]] as const);
+  compteReserveSpeciale__1 = R.present([BigInt(424), loc[16]] as const);
   if (compteReserveSpeciale__1.tag === "Absent") {
-    R.error("NoValue", loc[9]);
+    R.error("NoValue", loc[11]);
   }
   else if (compteReserveSpeciale__1.tag === "Present") {
     arg = compteReserveSpeciale__1.value;
@@ -207,9 +284,9 @@ export function testImpots(testImpotsIn: TestImpotsIn): TestImpots {
   let arg!: readonly [ImpotsSurLesBenefices, R.SourcePosition];
   result = impotsSurLesBenefices({  });
   result1 = { compteImpot: result.compteImpot, subdivisionsExercicesAnterieurs: result.subdivisionsExercicesAnterieurs, compteSupplementDistributions: result.compteSupplementDistributions, compteIntegrationFiscale: result.compteIntegrationFiscale, compteIntegrationFiscaleCharges: result.compteIntegrationFiscaleCharges, compteIntegrationFiscaleProduits: result.compteIntegrationFiscaleProduits, compteReportEnArriere: result.compteReportEnArriere };
-  r__1 = R.present([result1, loc[21]] as const);
+  r__1 = R.present([result1, loc[25]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[24]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -217,27 +294,27 @@ export function testImpots(testImpotsIn: TestImpotsIn): TestImpots {
   }
   if ((!((r.compteImpot === BigInt(695)) && r.subdivisionsExercicesAnterieurs))) {
     r;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[26]);
   }
   if ((!(r.compteSupplementDistributions === BigInt(696)))) {
     r;
-    R.error("AssertionFailed", loc[23]);
+    R.error("AssertionFailed", loc[27]);
   }
   if ((!(r.compteIntegrationFiscale === BigInt(698)))) {
     r;
-    R.error("AssertionFailed", loc[24]);
+    R.error("AssertionFailed", loc[28]);
   }
   if ((!(r.compteIntegrationFiscaleCharges === BigInt(6981)))) {
     r;
-    R.error("AssertionFailed", loc[25]);
+    R.error("AssertionFailed", loc[29]);
   }
   if ((!(r.compteIntegrationFiscaleProduits === BigInt(6989)))) {
     r;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[30]);
   }
   if ((!(r.compteReportEnArriere === BigInt(699)))) {
     r;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[31]);
   }
   return { r: r };
 }
@@ -250,9 +327,9 @@ export function testParticipation(testParticipationIn: TestParticipationIn): Tes
   let arg!: readonly [Participation, R.SourcePosition];
   result = participation({  });
   result1 = { compteCharge: result.compteCharge, compteDetteProvisionnee: result.compteDetteProvisionnee, compteReserveSpeciale: result.compteReserveSpeciale };
-  r__1 = R.present([result1, loc[29]] as const);
+  r__1 = R.present([result1, loc[33]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[32]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -260,11 +337,65 @@ export function testParticipation(testParticipationIn: TestParticipationIn): Tes
   }
   if ((!((r.compteCharge === BigInt(691)) && (r.compteDetteProvisionnee === BigInt(4284))))) {
     r;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[34]);
   }
   if ((!(r.compteReserveSpeciale === BigInt(424)))) {
     r;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[35]);
+  }
+  return { r: r };
+}
+
+export function testCharge(testChargeIn: TestChargeIn): TestCharge {
+  let r!: IntegrationFiscale;
+  let result!: IntegrationFiscale;
+  let result1!: IntegrationFiscale;
+  let r__1!: R.Option<readonly [IntegrationFiscale, R.SourcePosition]>;
+  let arg!: readonly [IntegrationFiscale, R.SourcePosition];
+  result = integrationFiscale({ natureIn: R.inj("Charge", R.UNIT, 0) });
+  result1 = { compte: result.compte, subdivision: result.subdivision };
+  r__1 = R.present([result1, loc[37]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[36]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(r.compte === BigInt(698)))) {
+    r;
+    R.error("AssertionFailed", loc[38]);
+  }
+  if ((!(r.subdivision === BigInt(6981)))) {
+    r;
+    R.error("AssertionFailed", loc[39]);
+  }
+  return { r: r };
+}
+
+export function testProduit(testProduitIn: TestProduitIn): TestProduit {
+  let r!: IntegrationFiscale;
+  let result!: IntegrationFiscale;
+  let result1!: IntegrationFiscale;
+  let r__1!: R.Option<readonly [IntegrationFiscale, R.SourcePosition]>;
+  let arg!: readonly [IntegrationFiscale, R.SourcePosition];
+  result = integrationFiscale({ natureIn: R.inj("Produit", R.UNIT, 1) });
+  result1 = { compte: result.compte, subdivision: result.subdivision };
+  r__1 = R.present([result1, loc[41]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[40]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(r.compte === BigInt(698)))) {
+    r;
+    R.error("AssertionFailed", loc[42]);
+  }
+  if ((!(r.subdivision === BigInt(6989)))) {
+    r;
+    R.error("AssertionFailed", loc[43]);
   }
   return { r: r };
 }
@@ -277,31 +408,31 @@ export const __tests: Record<string, () => unknown> = {
     testImpots1 = testImpots({  });
     if ((!(testImpots1.r.compteImpot === BigInt(695)))) {
       testImpots1;
-      R.error("AssertionFailed", loc[0], "Automatic test for compte_impôt: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[2], "Automatic test for compte_impôt: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpots1.r.subdivisionsExercicesAnterieurs === true))) {
       testImpots1;
-      R.error("AssertionFailed", loc[1], "Automatic test for subdivisions_exercices_antérieurs: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for subdivisions_exercices_antérieurs: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpots1.r.compteSupplementDistributions === BigInt(696)))) {
       testImpots1;
-      R.error("AssertionFailed", loc[2], "Automatic test for compte_supplément_distributions: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for compte_supplément_distributions: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpots1.r.compteIntegrationFiscale === BigInt(698)))) {
       testImpots1;
-      R.error("AssertionFailed", loc[3], "Automatic test for compte_intégration_fiscale: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for compte_intégration_fiscale: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpots1.r.compteIntegrationFiscaleCharges === BigInt(6981)))) {
       testImpots1;
-      R.error("AssertionFailed", loc[4], "Automatic test for compte_intégration_fiscale_charges: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for compte_intégration_fiscale_charges: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpots1.r.compteIntegrationFiscaleProduits === BigInt(6989)))) {
       testImpots1;
-      R.error("AssertionFailed", loc[5], "Automatic test for compte_intégration_fiscale_produits: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for compte_intégration_fiscale_produits: inconsistency between interpreter and runtime detected");
     }
     if ((!(testImpots1.r.compteReportEnArriere === BigInt(699)))) {
       testImpots1;
-      R.error("AssertionFailed", loc[6], "Automatic test for compte_report_en_arrière: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for compte_report_en_arrière: inconsistency between interpreter and runtime detected");
     }
     testImpotsTest = testImpots1;
     return testImpotsTest;
@@ -312,18 +443,48 @@ export const __tests: Record<string, () => unknown> = {
     testParticipation1 = testParticipation({  });
     if ((!(testParticipation1.r.compteCharge === BigInt(691)))) {
       testParticipation1;
-      R.error("AssertionFailed", loc[7], "Automatic test for compte_charge: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for compte_charge: inconsistency between interpreter and runtime detected");
     }
     if ((!(testParticipation1.r.compteDetteProvisionnee === BigInt(4284)))) {
       testParticipation1;
-      R.error("AssertionFailed", loc[8], "Automatic test for compte_dette_provisionnée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for compte_dette_provisionnée: inconsistency between interpreter and runtime detected");
     }
     if ((!(testParticipation1.r.compteReserveSpeciale === BigInt(424)))) {
       testParticipation1;
-      R.error("AssertionFailed", loc[9], "Automatic test for compte_réserve_spéciale: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for compte_réserve_spéciale: inconsistency between interpreter and runtime detected");
     }
     testParticipationTest = testParticipation1;
     return testParticipationTest;
+  },
+  "TestCharge": () => {
+    let testCharge1!: TestCharge;
+    let testChargeTest!: TestCharge;
+    testCharge1 = testCharge({  });
+    if ((!(testCharge1.r.compte === BigInt(698)))) {
+      testCharge1;
+      R.error("AssertionFailed", loc[0], "Automatic test for compte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCharge1.r.subdivision === BigInt(6981)))) {
+      testCharge1;
+      R.error("AssertionFailed", loc[1], "Automatic test for subdivision: inconsistency between interpreter and runtime detected");
+    }
+    testChargeTest = testCharge1;
+    return testChargeTest;
+  },
+  "TestProduit": () => {
+    let testProduit1!: TestProduit;
+    let testProduitTest!: TestProduit;
+    testProduit1 = testProduit({  });
+    if ((!(testProduit1.r.compte === BigInt(698)))) {
+      testProduit1;
+      R.error("AssertionFailed", loc[0], "Automatic test for compte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testProduit1.r.subdivision === BigInt(6989)))) {
+      testProduit1;
+      R.error("AssertionFailed", loc[1], "Automatic test for subdivision: inconsistency between interpreter and runtime detected");
+    }
+    testProduitTest = testProduit1;
+    return testProduitTest;
   },
 }
 

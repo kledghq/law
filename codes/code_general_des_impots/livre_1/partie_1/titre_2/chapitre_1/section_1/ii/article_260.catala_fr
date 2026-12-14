@@ -1,0 +1,188 @@
+> Module Cgi_260
+
+## Code général des impôts, article 260
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section I : Champ d'application ; II : Opérations imposables sur option_
+
+**Option du bailleur de locaux nus pour la TVA (2°).** Code général des
+impôts, article 260, dans sa rédaction en vigueur du 24 mars 2012 au 31
+décembre 2026, vérifiée le 13 décembre 2026 dans la base LEGI de la DILA. Le
+champ LocationDeLocauxNus dit si le bailleur de locaux nus peut acquitter la
+TVA sur option : les locaux sont loués pour l'activité d'un preneur
+assujetti, ou d'un preneur non assujetti quand le bail est conclu à compter du
+1er janvier 1991 et fait mention de l'option ; jamais pour des locaux destinés
+à l'habitation ou à un usage agricole (a). Les autres options de l'article
+(5°, 5° bis, 6°) ne sont pas écrites.
+
+Lectures retenues. Le b (« sauf lorsque le bail fait mention de l'option par
+le bailleur ») s'ajoute à la condition du 2° pour un preneur non assujetti :
+bail conclu à compter du 1er janvier 1991 et mention de l'option. Le décret
+des conditions et modalités de l'option n'est pas tenu. À compter du 1er
+janvier 2027, l'option est à l'article L. 231-27 du code des impositions sur
+les biens et services (module Cibs_l231_27). Avant le 24 mars 2012, pas de
+règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi260_2012_03_24
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application LocationDeLocauxNus:
+  # Jour de la location.
+  entrée date_appréciation contenu date
+  # Le preneur est assujetti à la taxe sur la valeur ajoutée.
+  entrée preneur_assujetti contenu booléen
+  # Le bail est conclu à compter du 1er janvier 1991.
+  entrée bail_conclu_depuis_1991 contenu booléen
+  # Le bail fait mention de l'option par le bailleur.
+  entrée bail_mentionne_l_option contenu booléen
+  # Les locaux sont destinés à l'habitation ou à un usage agricole.
+  entrée habitation_ou_usage_agricole contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat option_possible contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2012-03-24|
+  conséquence égal à Cgi260_2012_03_24
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2012-03-24 au 2027-01-01 | LEGIARTI000025576729
+
+Peuvent sur leur demande acquitter la taxe sur la valeur ajoutée :
+
+1° (Disposition devenue sans objet).
+
+2° Les personnes qui donnent en location des locaux nus pour les besoins de
+l'activité d'un preneur assujetti à la taxe sur la valeur ajoutée ou, si le
+bail est conclu à compter du 1er janvier 1991, pour les besoins de l'activité
+d'un preneur non assujetti.
+
+L'option ne peut pas être exercée :
+
+a. Si les locaux nus donnés en location sont destinés à l'habitation ou à un
+usage agricole ;
+
+b. Si le preneur est non assujetti, sauf lorsque le bail fait mention de
+l'option par le bailleur (1).
+
+3° (Abrogé) ;
+
+4° (Abrogé) ;
+
+5° Les personnes qui consentent un bail visé au 1° bis de l'article 261 D ;
+
+5° bis Les personnes qui réalisent une opération visée au 5 de l'article 261 ;
+
+6° A compter du 1er octobre 1988, les personnes qui donnent en location des
+terres et bâtiments d'exploitation à usage agricole. L'option ne peut être
+exercée que si le preneur est redevable de la taxe sur la valeur ajoutée et
+elle s'applique à tous les baux conclus par un même bailleur avec des
+agriculteurs répondant à cette condition (2).
+
+Les conditions et modalités de l'option notamment, pour l'application du 6°,
+les modalités d'évaluation des bâtiments d'habitation lorsqu'ils ne font pas
+l'objet d'une location distincte, sont fixées par décret en Conseil d'Etat.
+
+```catala
+champ d'application LocationDeLocauxNus:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition option_possible égal à
+    texte sous forme Cgi260_2012_03_24 et
+    # a. « destinés à l'habitation ou à un usage agricole »
+    non habitation_ou_usage_agricole et
+    (preneur_assujetti ou
+     # 2° « si le bail est conclu à compter du 1er janvier 1991 » ; b. « sauf
+     # lorsque le bail fait mention de l'option par le bailleur »
+     (bail_conclu_depuis_1991 et bail_mentionne_l_option))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2012-03-23| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLocauxNus:
+  résultat premier_jour contenu LocationDeLocauxNus
+  résultat aujourd_hui contenu LocationDeLocauxNus
+  résultat non_assujetti_sans_mention contenu LocationDeLocauxNus
+  résultat non_assujetti_avec_mention contenu LocationDeLocauxNus
+  résultat bail_ancien contenu LocationDeLocauxNus
+  résultat habitation contenu LocationDeLocauxNus
+  résultat veille contenu LocationDeLocauxNus
+  résultat en_2027 contenu LocationDeLocauxNus
+
+champ d'application TestLocauxNus:
+  définition premier_jour égal à résultat de LocationDeLocauxNus avec {
+    -- date_appréciation: |2012-03-24| -- preneur_assujetti: vrai
+    -- bail_conclu_depuis_1991: vrai -- bail_mentionne_l_option: faux
+    -- habitation_ou_usage_agricole: faux }
+  définition aujourd_hui égal à résultat de LocationDeLocauxNus avec {
+    -- date_appréciation: |2026-12-13| -- preneur_assujetti: vrai
+    -- bail_conclu_depuis_1991: vrai -- bail_mentionne_l_option: faux
+    -- habitation_ou_usage_agricole: faux }
+  définition non_assujetti_sans_mention égal à résultat de LocationDeLocauxNus avec {
+    -- date_appréciation: |2026-12-13| -- preneur_assujetti: faux
+    -- bail_conclu_depuis_1991: vrai -- bail_mentionne_l_option: faux
+    -- habitation_ou_usage_agricole: faux }
+  définition non_assujetti_avec_mention égal à résultat de LocationDeLocauxNus avec {
+    -- date_appréciation: |2026-12-13| -- preneur_assujetti: faux
+    -- bail_conclu_depuis_1991: vrai -- bail_mentionne_l_option: vrai
+    -- habitation_ou_usage_agricole: faux }
+  définition bail_ancien égal à résultat de LocationDeLocauxNus avec {
+    -- date_appréciation: |2026-12-13| -- preneur_assujetti: faux
+    -- bail_conclu_depuis_1991: faux -- bail_mentionne_l_option: vrai
+    -- habitation_ou_usage_agricole: faux }
+  définition habitation égal à résultat de LocationDeLocauxNus avec {
+    -- date_appréciation: |2026-12-13| -- preneur_assujetti: vrai
+    -- bail_conclu_depuis_1991: vrai -- bail_mentionne_l_option: vrai
+    -- habitation_ou_usage_agricole: vrai }
+  définition veille égal à résultat de LocationDeLocauxNus avec {
+    -- date_appréciation: |2012-03-23| -- preneur_assujetti: vrai
+    -- bail_conclu_depuis_1991: vrai -- bail_mentionne_l_option: faux
+    -- habitation_ou_usage_agricole: faux }
+  définition en_2027 égal à résultat de LocationDeLocauxNus avec {
+    -- date_appréciation: |2027-01-01| -- preneur_assujetti: vrai
+    -- bail_conclu_depuis_1991: vrai -- bail_mentionne_l_option: faux
+    -- habitation_ou_usage_agricole: faux }
+  assertion premier_jour.option_possible
+  assertion aujourd_hui.option_possible
+  assertion non non_assujetti_sans_mention.option_possible
+  assertion non_assujetti_avec_mention.option_possible
+  assertion non bail_ancien.option_possible
+  assertion non habitation.option_possible
+  assertion non veille.applicable et non veille.option_possible
+  assertion non en_2027.applicable
+```

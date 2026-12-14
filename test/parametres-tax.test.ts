@@ -13,9 +13,7 @@ import { incomeTaxChargeAccounts, payAccount } from '../src/api/pcg-comptes.js'
 import { cfePaymentDeadlines, companyBorneVehicleMinorationAmount, paymentDeadline, vehicleShortRental } from '../src/api/impots-locaux.js'
 import { payrollTaxPaymentRules } from '../src/api/derniers.js'
 import { payrollTaxAdmittedRatio, payrollTaxAssociationAbatementAmount, payrollTaxVatGroupShare } from '../src/api/paie-autres.js'
-import { liasseAdjustmentLine } from '../src/api/formulaires-liasse.js'
 import { salesAccountHeading } from '../src/api/formulaires.js'
-import { simplifiedRegimeAdjustedCeiling } from '../src/api/ir-regimes.js'
 import { selfEmployedContributionRules } from '../src/api/paie-dirigeants.js'
 import { csgReductionRules } from '../src/api/paie-cotisations.js'
 import { dividendFlatTaxRate } from '../src/api/paie-dirigeants.js'
@@ -235,14 +233,6 @@ describe('vehicle figures', () => {
   })
 })
 
-describe('régime simplifié', () => {
-  it('simplifiedRegimeAdjustedCeiling: days of activity in the reference year, from 2027', () => {
-    expect(on(simplifiedRegimeAdjustedCeiling({ asOf: '2028-01-01', year: 2027, start: '2027-07-01', ceilingCents: 254_000 * E }))).toMatchObject({ adjustmentProvided: true, ceilingCents: 12_804_384 })
-    expect(on(simplifiedRegimeAdjustedCeiling({ asOf: '2028-01-01', year: 2027, ceilingCents: 30_000_000_000 * E })).ceilingCents).toBe(30_000_000_000 * E)
-    expect(on(simplifiedRegimeAdjustedCeiling({ asOf: '2026-12-31', year: 2026, start: '2026-07-01', ceilingCents: 254_000 * E }))).toMatchObject({ adjustmentProvided: false, ceilingCents: 254_000 * E })
-  })
-})
-
 describe('mécénat imputation', () => {
   it('patronageReductionImputation: within the tax, excess carried five exercices, oldest first', () => {
     expect(on(patronageReductionImputation({ asOf: '2026-12-31', taxCents: 3_000 * E, reductionCents: 5_000 * E }))).toMatchObject({ carryForwardExercices: 5, imputedCents: 3_000 * E, taxLeftCents: 0, excessCents: 2_000 * E, lostCents: 0 })
@@ -250,19 +240,6 @@ describe('mécénat imputation', () => {
     expect(r.imputedCarriedForwardCents).toEqual([3_000 * E, 0, 1_000 * E, 0, 0])
     expect(on(patronageReductionImputation({ asOf: '2026-12-31', taxCents: 30_000_000_000 * E, reductionCents: 25_000_000_000 * E, carriedForwardCents: [10_000_000_000 * E] })).lostCents).toBe(5_000_000_000 * E)
     expect(patronageReductionImputation({ asOf: '2003-08-30', taxCents: 0, reductionCents: 0 }).applicable).toBe(false)
-  })
-})
-
-describe('liasse long-term gains', () => {
-  it('liasseAdjustmentLine: 0 % long-term gains, losses and their 12 % share', () => {
-    for (const millesime of [2025, 2026]) {
-      expect(liasseAdjustmentLine({ millesime, regime: 'simplified', adjustment: 'longTermGainZeroRate' })).toMatchObject({ line: '350', dont: null, addBack: false })
-      expect(liasseAdjustmentLine({ millesime, regime: 'simplified', adjustment: 'longTermLossZeroRate' })).toMatchObject({ line: '330', addBack: true })
-      expect(liasseAdjustmentLine({ millesime, regime: 'simplified', adjustment: 'longTermGainCostShare' })).toMatchObject({ line: '330', dont: null, addBack: true })
-      expect(liasseAdjustmentLine({ millesime, regime: 'normal', adjustment: 'longTermGainZeroRate' })).toMatchObject({ line: 'WH', dont: null, addBack: false })
-      expect(liasseAdjustmentLine({ millesime, regime: 'normal', adjustment: 'longTermLossZeroRate' })).toMatchObject({ line: 'ZN', addBack: true })
-      expect(liasseAdjustmentLine({ millesime, regime: 'normal', adjustment: 'longTermGainCostShare' })).toMatchObject({ line: 'WQ', dont: 'M8', addBack: true })
-    }
   })
 })
 
