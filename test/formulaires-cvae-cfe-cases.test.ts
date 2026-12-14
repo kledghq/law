@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { FormHeld, ForMillesime } from '../src/api/formulaires.js'
-import { cvaeInstalment1329Ac, cvaeLiquidation1329Def, cvaeReference1330 } from '../src/index.js'
+import { cfeDeclaration1447, cvaeInstalment1329Ac, cvaeLiquidation1329Def, cvaeReference1330, type Cfe1447CCadresInput } from '../src/index.js'
 
 const E = 100
 function held<T>(r: ForMillesime<T>): FormHeld & T {
@@ -81,4 +81,42 @@ describe('1329-DEF: numbered lines 01 to 26 and K0', () => {
       expect([r.lines['01'], r.lines['05'], r.lines['06']]).toEqual([60_000_000, 30_000_001, 51_000_000])
     })
   }
+})
+
+describe('1447-C-SD: cadres A1 to D3', () => {
+  const cadres: Cfe1447CCadresInput = {
+    origin: 'creation',
+    b1: { created: true, creationDate: '2026-03-01', employees: 3, apprentices: 1, turnoverCents: 30_000_000_50, bareRentalCents: 100_000 * E },
+    b2: { principal: true, employees: 3, operatingWeeks: 40, seasonalWeeks: 20, hydraulicPercent: 12.34 },
+    properties: [{ occupiedFrom: '2026-03-01', totalArea: 120, professional: 100, dwelling: 20, shop: 60, offices: 40, occupation: 'tenant', parkingPlaces: 2, reductionPercent: 75 }],
+    exemption: { kind: 'priorityDistrict', percent: 50 },
+  }
+  for (const millesime of [2025, 2026]) {
+    it(`millésime ${millesime}: consistent declaration, amounts above 2^31 cents`, () => {
+      const r = held(cfeDeclaration1447({ millesime, form: 'C', receiptsCents: 0, cadres1447C: cadres }))
+      expect(r.cadres1447C).toEqual({
+        b1EmployeesConsistent: true, exemptFromMinimumContribution: false, bareRentalTaxable: true, seasonal: true,
+        hydraulicPercentValid: true, b2Due: true, propertiesConsistent: true, exemptionValid: true,
+      })
+    })
+    it(`millésime ${millesime}: inconsistent declaration`, () => {
+      const r = held(cfeDeclaration1447({
+        millesime, form: 'C', receiptsCents: 0,
+        cadres1447C: {
+          ...cadres, homeArea: 15,
+          b1: { created: false, creationDate: '2010-01-01', employees: 1, apprentices: 2, turnoverCents: 5_000 * E, bareRentalCents: 99_999 * E },
+          b2: { seasonalWeeks: 42, hydraulicPercent: 100.01 },
+          properties: [{ occupiedFrom: '2026-03-01', totalArea: 120, professional: 100, shop: 60, offices: 40, occupation: 'owner', reductionPercent: 30 }],
+          exemption: { kind: 'priorityDistrict', percent: 120 },
+        },
+      }))
+      expect(r.cadres1447C).toEqual({
+        b1EmployeesConsistent: false, exemptFromMinimumContribution: true, bareRentalTaxable: false, seasonal: false,
+        hydraulicPercentValid: false, b2Due: false, propertiesConsistent: false, exemptionValid: false,
+      })
+    })
+  }
+  it('form M takes no cadres1447C', () => {
+    expect(held(cfeDeclaration1447({ millesime: 2026, form: 'M', receiptsCents: 0, cadres1447C: cadres })).cadres1447C).toBeUndefined()
+  })
 })

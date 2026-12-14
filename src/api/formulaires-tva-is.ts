@@ -1418,6 +1418,166 @@ export interface CfeDeclaration1447Input {
   openWeeks?: number
   /** Omissions or inaccuracies found in the declaration. */
   omissions?: number
+  /** Form C only: the cadres A1 to D3 of the 1447-C-SD; when given, `cadres1447C` is returned. */
+  cadres1447C?: Cfe1447CCadresInput
+}
+
+/** A number of m², employees or percent, with at most two decimals. */
+const dec2 = (n: number, name: string): R.Decimal => {
+  const h = Math.round(n * 100)
+  if (!Number.isFinite(n) || Math.abs(n * 100 - h) > 1e-6) throw new RangeError(`${name} must have at most two decimals, got ${n}`)
+  return new R.Decimal(BigInt(h), 100n)
+}
+
+/** One property of cadre C of the 1447-C-SD (lines 6 to 27; the text lines 1 to 5 and 21 are not taken). */
+export interface Cfe1447CProperty {
+  /** 6: start of occupation, yyyy-mm-dd. */
+  occupiedFrom: string
+  /** 7: total area, m². */
+  totalArea: number
+  /** 8 to 11: professional, industrial, commercial, dwelling areas. */
+  professional?: number
+  industrial?: number
+  commercial?: number
+  dwelling?: number
+  /** 12 to 15: use of the professional area: shop, warehouse, offices, other. */
+  shop?: number
+  warehouse?: number
+  offices?: number
+  other?: number
+  /** 16 to 20. */
+  occupation: 'owner' | 'tenant' | 'subtenant' | 'commercialDomiciliation' | 'freeDomiciliation'
+  /** 22: parking places. */
+  parkingPlaces?: number
+  /** 23: private area of a SCM, SCP or SEL member, m². */
+  scmPrivateArea?: number
+  /** 24 to 26: furnished letting. */
+  furnished?: 'tourism' | 'ownDwelling' | 'otherPremises'
+  /** 27: reduction of CGI art. 1518 A bis, percent (100, 75, 50 or 25). */
+  reductionPercent?: number
+}
+
+export interface Cfe1447CCadresInput {
+  /** A1 line 7: registered as a craft business. */
+  craftRegistered?: boolean
+  /** A2: activity at home or with clients, no other premises: the area used, m². */
+  homeArea?: number
+  /** A3. */
+  origin: 'creation' | 'start' | 'transfer' | 'acquisition' | 'contribution' | 'split' | 'merger'
+  /** B1: column « entreprise créée » (lines 1 to 7) when true, else « entreprise existante » (8 to 14). */
+  b1: {
+    created: boolean
+    /** 1 / 8, yyyy-mm-dd. */
+    creationDate: string
+    /** 2 / 9 employees; 3 / 10 apprentices, 4 / 11 disabled, 5 / 12 craft (of which). */
+    employees: number
+    apprentices?: number
+    disabled?: number
+    craft?: number
+    /** 6 / 13 turnover; 7 / 14 bare rental receipts, cents. */
+    turnoverCents: number
+    bareRentalCents?: number
+  }
+  /** B2, lines 1 to 9 (not due when A2 is ticked). */
+  b2?: {
+    principal?: boolean
+    employees?: number
+    operatingWeeks?: number
+    seasonalWeeks?: number
+    microEntrepreneurFrom?: string
+    partTime?: boolean
+    windTurbine?: boolean
+    gridConnection?: string
+    hydraulicPercent?: number
+  }
+  /** C: one entry per property. */
+  properties?: Cfe1447CProperty[]
+  /** D1 to D3: the one exemption asked (lines 1, 2, 3, 4 with line 6 percent, 8, 9, 10, 11). */
+  exemption?:
+    | { kind: 'newCompany' | 'ruralRevitalisation' | 'establishmentCreation' | 'furnishedClassified' | 'furnishedOwnDwelling' | 'regionalAid' | 'smeInvestmentAid' }
+    | { kind: 'priorityDistrict'; percent: number }
+}
+
+export interface Cfe1447CCadres {
+  /** B1: apprentices, disabled and craft employees within the employees. */
+  b1EmployeesConsistent: boolean
+  /** B1 lines 6 / 13 and 7 / 14 over twelve months: 5 000 € and 100 000 € thresholds. */
+  exemptFromMinimumContribution: boolean
+  bareRentalTaxable: boolean
+  /** B2 line 4: seasonal (12 to 41 weeks). */
+  seasonal: boolean
+  /** B2 line 9 between 0 and 100 %. */
+  hydraulicPercentValid: boolean
+  /** B2 is due unless A2 is ticked. */
+  b2Due: boolean
+  /** C: 8 + 9 + 10 + 11 = 7, 12 + 13 + 14 + 15 = 8, line 27 among 100, 75, 50, 25, for each property. */
+  propertiesConsistent: boolean
+  /** D2 line 6 between 0 and 100 %. */
+  exemptionValid: boolean
+}
+
+function cfe1447CCadres(millesime: number, c: Cfe1447CCadresInput): Cfe1447CCadres {
+  const unit = R.UNIT
+  const opt = <T>(v: T | undefined, f: (v: T) => unknown) => (v === undefined ? R.absent : R.present(f(v) as never))
+  const origins = {
+    creation: Cfe1447c.OrigineDeLEtablissement.CreationDEtablissement, start: Cfe1447c.OrigineDeLEtablissement.DebutDActivite,
+    transfer: Cfe1447c.OrigineDeLEtablissement.TransfertDActivite, acquisition: Cfe1447c.OrigineDeLEtablissement.AcquisitionDEtablissement,
+    contribution: Cfe1447c.OrigineDeLEtablissement.Apport, split: Cfe1447c.OrigineDeLEtablissement.Scission, merger: Cfe1447c.OrigineDeLEtablissement.Fusion,
+  }
+  const occupations = {
+    owner: Cfe1447c.Occupation.Proprietaire, tenant: Cfe1447c.Occupation.Locataire, subtenant: Cfe1447c.Occupation.SousLocataire,
+    commercialDomiciliation: Cfe1447c.Occupation.DomiciliationCommerciale, freeDomiciliation: Cfe1447c.Occupation.DomiciliationGratuite,
+  }
+  const furnished = { tourism: Cfe1447c.MeubleLoue.MeubleDeTourisme, ownDwelling: Cfe1447c.MeubleLoue.HabitationPersonnelle, otherPremises: Cfe1447c.MeubleLoue.AutreLocal }
+  const X = Cfe1447c.ExonerationDuCadreD
+  const exemption = (e: NonNullable<Cfe1447CCadresInput['exemption']>) => {
+    switch (e.kind) {
+      case 'priorityDistrict': return X.QuartierPrioritaire(dec2(e.percent, 'exemption.percent'))
+      case 'newCompany': return X.EntreprisesNouvelles(unit)
+      case 'ruralRevitalisation': return X.FranceRuralitesRevitalisation(unit)
+      case 'establishmentCreation': return X.CreationsDEtablissement(unit)
+      case 'furnishedClassified': return X.MeubleClasse(unit)
+      case 'furnishedOwnDwelling': return X.MeubleHabitationPersonnelle(unit)
+      case 'regionalAid': return X.AideAFinaliteRegionale(unit)
+      case 'smeInvestmentAid': return X.AideALInvestissementDesPME(unit)
+    }
+  }
+  const b2 = c.b2 ?? {}
+  const args: Cfe1447c.CasesDeLaDeclarationIn = {
+    inscriteAuRegistreDeLArtisanatIn: c.craftRegistered ?? false,
+    surfaceAuDomicileIn: opt(c.homeArea, (v) => dec2(v, 'homeArea')),
+    origineIn: origins[c.origin](unit),
+    cadreB1In: {
+      entrepriseCreee: c.b1.created, dateDeCreation: day(c.b1.creationDate),
+      salaries: dec2(c.b1.employees, 'b1.employees'), apprentis: dec2(c.b1.apprentices ?? 0, 'b1.apprentices'),
+      handicapes: dec2(c.b1.disabled ?? 0, 'b1.disabled'), affectesALArtisanat: dec2(c.b1.craft ?? 0, 'b1.craft'),
+      chiffreDAffaires: money(c.b1.turnoverCents, 'b1.turnoverCents'), recettesDeLocationNue: money(c.b1.bareRentalCents ?? 0, 'b1.bareRentalCents'),
+    },
+    cadreB2In: {
+      etablissementPrincipal: b2.principal ?? false, salaries: dec2(b2.employees ?? 0, 'b2.employees'),
+      dureeDExploitationEnSemaines: whole(b2.operatingWeeks ?? 0, 'b2.operatingWeeks'),
+      dureeSaisonniereEnSemaines: opt(b2.seasonalWeeks, (v) => whole(v, 'b2.seasonalWeeks')),
+      entreeMicroEntrepreneur: opt(b2.microEntrepreneurFrom, day), tempsPartiel: b2.partTime ?? false, eolienne: b2.windTurbine ?? false,
+      dateDeRaccordement: opt(b2.gridConnection, day), prorataHydraulique: opt(b2.hydraulicPercent, (v) => dec2(v, 'b2.hydraulicPercent')),
+    },
+    biensIn: (c.properties ?? []).map((p, i) => ({
+      debutDOccupation: day(p.occupiedFrom), superficieTotale: dec2(p.totalArea, `properties[${i}].totalArea`),
+      professionnel: dec2(p.professional ?? 0, 'professional'), industriel: dec2(p.industrial ?? 0, 'industrial'),
+      commercial: dec2(p.commercial ?? 0, 'commercial'), habitation: dec2(p.dwelling ?? 0, 'dwelling'),
+      magasin: dec2(p.shop ?? 0, 'shop'), entrepot: dec2(p.warehouse ?? 0, 'warehouse'), bureaux: dec2(p.offices ?? 0, 'offices'), autres: dec2(p.other ?? 0, 'other'),
+      occupation: occupations[p.occupation](unit), placesDeParking: whole(p.parkingPlaces ?? 0, 'parkingPlaces'),
+      surfacePrivativeScm: opt(p.scmPrivateArea, (v) => dec2(v, 'scmPrivateArea')),
+      meuble: opt(p.furnished, (v) => furnished[v](unit)),
+      pourcentageDeReduction: opt(p.reductionPercent, (v) => whole(v, 'reductionPercent')),
+    })),
+    exonerationIn: opt(c.exemption, exemption),
+  }
+  const r = (millesime === 2025 ? Cfe1447c_2025 : Cfe1447c).casesDeLaDeclaration(args)
+  return {
+    b1EmployeesConsistent: r.b1SalariesCoherents, exemptFromMinimumContribution: r.exonereDeCotisationMinimum, bareRentalTaxable: r.locationNueSoumise,
+    seasonal: r.activiteSaisonniere, hydraulicPercentValid: r.prorataHydrauliqueValide, b2Due: r.cadreB2Du,
+    propertiesConsistent: r.biensCoherents, exemptionValid: r.exonerationValide,
+  }
 }
 
 export interface CfeDeclaration1447 {
@@ -1431,6 +1591,8 @@ export interface CfeDeclaration1447 {
   seasonal: boolean | null
   /** 15 € per omission, at least 60 €, at most 10 000 € (CGI art. 1729 B, 2). */
   omissionsFine: number
+  /** Form C, when `cadres1447C` is given. */
+  cadres1447C?: Cfe1447CCadres
 }
 
 /** 1447-C-SD and 1447-M-SD: the declarations compute no tax; receipts over twelve months, the 5 000 € and 100 000 € thresholds, the seasonal test and the fine they print. */
@@ -1452,6 +1614,7 @@ export function cfeDeclaration1447(input: CfeDeclaration1447Input): ForMillesime
     bareRentalTaxable: r.locationNueSoumise,
     seasonal: input.openWeeks === undefined ? null : mod.activiteSaisonniere({ semainesDOuvertureIn: whole(input.openWeeks, 'openWeeks') }).saisonniere,
     omissionsFine: euros(mod.amendeOmissions({ omissionsOuInexactitudesIn: whole(input.omissions ?? 0, 'omissions') }).amende),
+    ...(input.form === 'C' && input.cadres1447C ? { cadres1447C: cfe1447CCadres(input.millesime, input.cadres1447C) } : {}),
   }
 }
 
