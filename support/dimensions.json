@@ -72,7 +72,13 @@
       "group": "Belongs to a group, holds subsidiaries or foreign entities, or is a holding company",
       "regulated-activity": "Carries on a regulated or specially taxed activity (construction, waste, insurance, energy networks, training provider)",
       "non-resident-payments": "Pays non-residents or takes part in cross-border arrangements (withholding taxes, DAC 6, foreign insurer)",
-      "events-rare": "Rare corporate events: dissolution, transformation, merger, contribution in kind, transfer of shares, free shares"
+      "events-rare": "Rare corporate events: dissolution, transformation, merger, contribution in kind, transfer of shares, free shares",
+      "interns": "Hosts interns (stagiaires) under an internship agreement",
+      "posted-workers": "Has a foreign provider post its workers in France for the company (SIPSI checks)",
+      "crypto-assets": "Holds crypto-assets, in wallets with providers established abroad",
+      "platform-operator": "Runs an online platform or marketplace that puts sellers or providers in touch with users",
+      "large-scale-personal-data": "Processes personal data on a large scale (systematic monitoring or sensitive data as a core activity)",
+      "financial-difficulty": "In financial difficulty: cessation des paiements, alert or insolvency proceedings"
     }
   }
 }
