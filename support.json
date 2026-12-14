@@ -30,22 +30,20 @@
    ],
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 194,
      "counts": {
-      "calls": 144,
+      "calls": 145,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-191"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -157,9 +155,9 @@
      "tagged": true,
      "rules": 25,
      "counts": {
-      "calls": 11,
+      "calls": 12,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 8,
       "no-rule": 4
@@ -168,9 +166,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-008"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -179,8 +175,8 @@
      "tagged": true,
      "rules": 68,
      "counts": {
-      "calls": 58,
-      "partial": 2,
+      "calls": 59,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
@@ -188,8 +184,7 @@
      },
      "open": {
       "partial": [
-       "PAY-026",
-       "PAY-041"
+       "PAY-026"
       ],
       "api-unused": [],
       "missing": []
@@ -311,22 +306,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 194,
      "counts": {
-      "calls": 144,
+      "calls": 145,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-191"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -446,9 +439,9 @@
      "tagged": true,
      "rules": 25,
      "counts": {
-      "calls": 11,
+      "calls": 12,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 8,
       "no-rule": 4
@@ -457,9 +450,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-008"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -468,8 +459,8 @@
      "tagged": true,
      "rules": 68,
      "counts": {
-      "calls": 58,
-      "partial": 2,
+      "calls": 59,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
@@ -477,8 +468,7 @@
      },
      "open": {
       "partial": [
-       "PAY-026",
-       "PAY-041"
+       "PAY-026"
       ],
       "api-unused": [],
       "missing": []
@@ -489,9 +479,9 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 146,
+      "calls": 147,
       "partial": 5,
-      "api-unused": 3,
+      "api-unused": 2,
       "missing": 7,
       "not-suited": 18,
       "no-rule": 11
@@ -505,7 +495,6 @@
        "VAT-190"
       ],
       "api-unused": [
-       "VAT-098",
        "VAT-106",
        "VAT-176"
       ],
@@ -678,22 +667,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 194,
      "counts": {
-      "calls": 144,
+      "calls": 145,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-191"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -813,9 +800,9 @@
      "tagged": true,
      "rules": 25,
      "counts": {
-      "calls": 11,
+      "calls": 12,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 8,
       "no-rule": 4
@@ -824,9 +811,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-008"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -835,8 +820,8 @@
      "tagged": true,
      "rules": 68,
      "counts": {
-      "calls": 58,
-      "partial": 2,
+      "calls": 59,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
@@ -844,8 +829,7 @@
      },
      "open": {
       "partial": [
-       "PAY-026",
-       "PAY-041"
+       "PAY-026"
       ],
       "api-unused": [],
       "missing": []
@@ -856,9 +840,9 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 146,
+      "calls": 147,
       "partial": 5,
-      "api-unused": 3,
+      "api-unused": 2,
       "missing": 7,
       "not-suited": 18,
       "no-rule": 11
@@ -872,7 +856,6 @@
        "VAT-190"
       ],
       "api-unused": [
-       "VAT-098",
        "VAT-106",
        "VAT-176"
       ],
@@ -1046,22 +1029,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 194,
      "counts": {
-      "calls": 144,
+      "calls": 145,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-191"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1185,9 +1166,9 @@
      "tagged": true,
      "rules": 25,
      "counts": {
-      "calls": 11,
+      "calls": 12,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 8,
       "no-rule": 4
@@ -1196,9 +1177,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-008"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1207,8 +1186,8 @@
      "tagged": true,
      "rules": 82,
      "counts": {
-      "calls": 72,
-      "partial": 2,
+      "calls": 73,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
@@ -1216,8 +1195,7 @@
      },
      "open": {
       "partial": [
-       "PAY-026",
-       "PAY-041"
+       "PAY-026"
       ],
       "api-unused": [],
       "missing": []
@@ -1228,9 +1206,9 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 146,
+      "calls": 147,
       "partial": 5,
-      "api-unused": 3,
+      "api-unused": 2,
       "missing": 7,
       "not-suited": 18,
       "no-rule": 11
@@ -1244,7 +1222,6 @@
        "VAT-190"
       ],
       "api-unused": [
-       "VAT-098",
        "VAT-106",
        "VAT-176"
       ],
@@ -1422,22 +1399,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 194,
      "counts": {
-      "calls": 144,
+      "calls": 145,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-191"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1557,9 +1532,9 @@
      "tagged": true,
      "rules": 25,
      "counts": {
-      "calls": 11,
+      "calls": 12,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 8,
       "no-rule": 4
@@ -1568,9 +1543,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-008"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1579,8 +1552,8 @@
      "tagged": true,
      "rules": 82,
      "counts": {
-      "calls": 72,
-      "partial": 2,
+      "calls": 73,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
@@ -1588,8 +1561,7 @@
      },
      "open": {
       "partial": [
-       "PAY-026",
-       "PAY-041"
+       "PAY-026"
       ],
       "api-unused": [],
       "missing": []
@@ -1600,9 +1572,9 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 146,
+      "calls": 147,
       "partial": 5,
-      "api-unused": 3,
+      "api-unused": 2,
       "missing": 7,
       "not-suited": 18,
       "no-rule": 11
@@ -1616,7 +1588,6 @@
        "VAT-190"
       ],
       "api-unused": [
-       "VAT-098",
        "VAT-106",
        "VAT-176"
       ],
@@ -1794,22 +1765,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 192,
      "counts": {
-      "calls": 142,
+      "calls": 143,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-191"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1927,9 +1896,9 @@
      "tagged": true,
      "rules": 25,
      "counts": {
-      "calls": 11,
+      "calls": 12,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 8,
       "no-rule": 4
@@ -1938,9 +1907,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-008"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1949,8 +1916,8 @@
      "tagged": true,
      "rules": 82,
      "counts": {
-      "calls": 72,
-      "partial": 2,
+      "calls": 73,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
@@ -1958,8 +1925,7 @@
      },
      "open": {
       "partial": [
-       "PAY-026",
-       "PAY-041"
+       "PAY-026"
       ],
       "api-unused": [],
       "missing": []
@@ -1970,9 +1936,9 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 146,
+      "calls": 147,
       "partial": 5,
-      "api-unused": 3,
+      "api-unused": 2,
       "missing": 7,
       "not-suited": 18,
       "no-rule": 11
@@ -1986,7 +1952,6 @@
        "VAT-190"
       ],
       "api-unused": [
-       "VAT-098",
        "VAT-106",
        "VAT-176"
       ],
@@ -2154,22 +2119,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 194,
      "counts": {
-      "calls": 144,
+      "calls": 145,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-191"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2291,9 +2254,9 @@
      "tagged": true,
      "rules": 25,
      "counts": {
-      "calls": 11,
+      "calls": 12,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 8,
       "no-rule": 4
@@ -2302,9 +2265,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-008"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2313,8 +2274,8 @@
      "tagged": true,
      "rules": 68,
      "counts": {
-      "calls": 58,
-      "partial": 2,
+      "calls": 59,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
@@ -2322,8 +2283,7 @@
      },
      "open": {
       "partial": [
-       "PAY-026",
-       "PAY-041"
+       "PAY-026"
       ],
       "api-unused": [],
       "missing": []
@@ -2334,9 +2294,9 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 146,
+      "calls": 147,
       "partial": 5,
-      "api-unused": 3,
+      "api-unused": 2,
       "missing": 7,
       "not-suited": 18,
       "no-rule": 11
@@ -2350,7 +2310,6 @@
        "VAT-190"
       ],
       "api-unused": [
-       "VAT-098",
        "VAT-106",
        "VAT-176"
       ],
@@ -2525,22 +2484,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 194,
      "counts": {
-      "calls": 144,
+      "calls": 145,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-191"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2664,9 +2621,9 @@
      "tagged": true,
      "rules": 25,
      "counts": {
-      "calls": 11,
+      "calls": 12,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 8,
       "no-rule": 4
@@ -2675,9 +2632,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-008"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2686,8 +2641,8 @@
      "tagged": true,
      "rules": 82,
      "counts": {
-      "calls": 72,
-      "partial": 2,
+      "calls": 73,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
@@ -2695,8 +2650,7 @@
      },
      "open": {
       "partial": [
-       "PAY-026",
-       "PAY-041"
+       "PAY-026"
       ],
       "api-unused": [],
       "missing": []
@@ -2707,9 +2661,9 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 146,
+      "calls": 147,
       "partial": 5,
-      "api-unused": 3,
+      "api-unused": 2,
       "missing": 7,
       "not-suited": 18,
       "no-rule": 11
@@ -2723,7 +2677,6 @@
        "VAT-190"
       ],
       "api-unused": [
-       "VAT-098",
        "VAT-106",
        "VAT-176"
       ],
@@ -2901,22 +2854,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 194,
      "counts": {
-      "calls": 144,
+      "calls": 145,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-191"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3036,9 +2987,9 @@
      "tagged": true,
      "rules": 25,
      "counts": {
-      "calls": 11,
+      "calls": 12,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 8,
       "no-rule": 4
@@ -3047,9 +2998,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-008"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3058,8 +3007,8 @@
      "tagged": true,
      "rules": 68,
      "counts": {
-      "calls": 58,
-      "partial": 2,
+      "calls": 59,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
@@ -3067,8 +3016,7 @@
      },
      "open": {
       "partial": [
-       "PAY-026",
-       "PAY-041"
+       "PAY-026"
       ],
       "api-unused": [],
       "missing": []
@@ -3079,9 +3027,9 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 146,
+      "calls": 147,
       "partial": 5,
-      "api-unused": 3,
+      "api-unused": 2,
       "missing": 7,
       "not-suited": 18,
       "no-rule": 11
@@ -3095,7 +3043,6 @@
        "VAT-190"
       ],
       "api-unused": [
-       "VAT-098",
        "VAT-106",
        "VAT-176"
       ],
@@ -3270,22 +3217,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 192,
      "counts": {
-      "calls": 142,
+      "calls": 143,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-191"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3403,9 +3348,9 @@
      "tagged": true,
      "rules": 25,
      "counts": {
-      "calls": 11,
+      "calls": 12,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 8,
       "no-rule": 4
@@ -3414,9 +3359,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-008"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3425,8 +3368,8 @@
      "tagged": true,
      "rules": 82,
      "counts": {
-      "calls": 72,
-      "partial": 2,
+      "calls": 73,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
@@ -3434,8 +3377,7 @@
      },
      "open": {
       "partial": [
-       "PAY-026",
-       "PAY-041"
+       "PAY-026"
       ],
       "api-unused": [],
       "missing": []
@@ -3446,9 +3388,9 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 146,
+      "calls": 147,
       "partial": 5,
-      "api-unused": 3,
+      "api-unused": 2,
       "missing": 7,
       "not-suited": 18,
       "no-rule": 11
@@ -3462,7 +3404,6 @@
        "VAT-190"
       ],
       "api-unused": [
-       "VAT-098",
        "VAT-106",
        "VAT-176"
       ],
@@ -3611,22 +3552,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 194,
      "counts": {
-      "calls": 144,
+      "calls": 145,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-191"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3746,9 +3685,9 @@
      "tagged": true,
      "rules": 25,
      "counts": {
-      "calls": 11,
+      "calls": 12,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 8,
       "no-rule": 4
@@ -3757,9 +3696,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-008"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3768,8 +3705,8 @@
      "tagged": true,
      "rules": 82,
      "counts": {
-      "calls": 72,
-      "partial": 2,
+      "calls": 73,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
@@ -3777,8 +3714,7 @@
      },
      "open": {
       "partial": [
-       "PAY-026",
-       "PAY-041"
+       "PAY-026"
       ],
       "api-unused": [],
       "missing": []
@@ -3789,9 +3725,9 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 146,
+      "calls": 147,
       "partial": 5,
-      "api-unused": 3,
+      "api-unused": 2,
       "missing": 7,
       "not-suited": 18,
       "no-rule": 11
@@ -3805,7 +3741,6 @@
        "VAT-190"
       ],
       "api-unused": [
-       "VAT-098",
        "VAT-106",
        "VAT-176"
       ],
@@ -3969,22 +3904,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 192,
      "counts": {
-      "calls": 142,
+      "calls": 143,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-191"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4102,9 +4035,9 @@
      "tagged": true,
      "rules": 25,
      "counts": {
-      "calls": 11,
+      "calls": 12,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 8,
       "no-rule": 4
@@ -4113,9 +4046,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-008"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4124,8 +4055,8 @@
      "tagged": true,
      "rules": 82,
      "counts": {
-      "calls": 72,
-      "partial": 2,
+      "calls": 73,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
@@ -4133,8 +4064,7 @@
      },
      "open": {
       "partial": [
-       "PAY-026",
-       "PAY-041"
+       "PAY-026"
       ],
       "api-unused": [],
       "missing": []
@@ -4145,9 +4075,9 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 146,
+      "calls": 147,
       "partial": 5,
-      "api-unused": 3,
+      "api-unused": 2,
       "missing": 7,
       "not-suited": 18,
       "no-rule": 11
@@ -4161,7 +4091,6 @@
        "VAT-190"
       ],
       "api-unused": [
-       "VAT-098",
        "VAT-106",
        "VAT-176"
       ],
@@ -4317,22 +4246,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 192,
      "counts": {
-      "calls": 142,
+      "calls": 143,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-191"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4450,9 +4377,9 @@
      "tagged": true,
      "rules": 25,
      "counts": {
-      "calls": 11,
+      "calls": 12,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 8,
       "no-rule": 4
@@ -4461,9 +4388,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-008"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4472,8 +4397,8 @@
      "tagged": true,
      "rules": 82,
      "counts": {
-      "calls": 72,
-      "partial": 2,
+      "calls": 73,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
@@ -4481,8 +4406,7 @@
      },
      "open": {
       "partial": [
-       "PAY-026",
-       "PAY-041"
+       "PAY-026"
       ],
       "api-unused": [],
       "missing": []
@@ -4493,9 +4417,9 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 146,
+      "calls": 147,
       "partial": 5,
-      "api-unused": 3,
+      "api-unused": 2,
       "missing": 7,
       "not-suited": 18,
       "no-rule": 11
@@ -4509,7 +4433,6 @@
        "VAT-190"
       ],
       "api-unused": [
-       "VAT-098",
        "VAT-106",
        "VAT-176"
       ],
@@ -4665,22 +4588,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 194,
      "counts": {
-      "calls": 144,
+      "calls": 145,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-191"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4802,9 +4723,9 @@
      "tagged": true,
      "rules": 25,
      "counts": {
-      "calls": 11,
+      "calls": 12,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 8,
       "no-rule": 4
@@ -4813,9 +4734,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-008"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4824,8 +4743,8 @@
      "tagged": true,
      "rules": 82,
      "counts": {
-      "calls": 72,
-      "partial": 2,
+      "calls": 73,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
@@ -4833,8 +4752,7 @@
      },
      "open": {
       "partial": [
-       "PAY-026",
-       "PAY-041"
+       "PAY-026"
       ],
       "api-unused": [],
       "missing": []
@@ -4845,9 +4763,9 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 146,
+      "calls": 147,
       "partial": 5,
-      "api-unused": 3,
+      "api-unused": 2,
       "missing": 7,
       "not-suited": 18,
       "no-rule": 11
@@ -4861,7 +4779,6 @@
        "VAT-190"
       ],
       "api-unused": [
-       "VAT-098",
        "VAT-106",
        "VAT-176"
       ],
@@ -5039,22 +4956,20 @@
    },
    "domains": {
     "accounting": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 192,
      "counts": {
-      "calls": 142,
+      "calls": 143,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "ACC-191"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5148,22 +5063,20 @@
      }
     },
     "local-taxes": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 43,
      "counts": {
-      "calls": 36,
+      "calls": 37,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "LOC-001"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5172,9 +5085,9 @@
      "tagged": true,
      "rules": 25,
      "counts": {
-      "calls": 11,
+      "calls": 12,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 8,
       "no-rule": 4
@@ -5183,9 +5096,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-008"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5194,8 +5105,8 @@
      "tagged": true,
      "rules": 82,
      "counts": {
-      "calls": 72,
-      "partial": 2,
+      "calls": 73,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 5,
@@ -5203,8 +5114,7 @@
      },
      "open": {
       "partial": [
-       "PAY-026",
-       "PAY-041"
+       "PAY-026"
       ],
       "api-unused": [],
       "missing": []
@@ -5215,9 +5125,9 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 146,
+      "calls": 147,
       "partial": 5,
-      "api-unused": 3,
+      "api-unused": 2,
       "missing": 7,
       "not-suited": 18,
       "no-rule": 11
@@ -5231,7 +5141,6 @@
        "VAT-190"
       ],
       "api-unused": [
-       "VAT-098",
        "VAT-106",
        "VAT-176"
       ],
