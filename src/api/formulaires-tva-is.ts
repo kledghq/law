@@ -633,6 +633,13 @@ export interface VatRefund3519 {
   admissible: boolean
   /** Above 5 300 €, the mandate of a representative must be an acte authentique. */
   notarisedMandateRequired: boolean
+  /**
+   * The sum (whole euros) above which a refund made in the name of the
+   * representative needs a mandate in the form of an acte authentique,
+   * as page 2 of the form prints it (5 300 €). No article of the CGI or
+   * of the LPF states it.
+   */
+  notarisedMandateAbove: number
 }
 
 const DEPOT = {
@@ -660,6 +667,7 @@ export function vatRefund3519(input: VatRefund3519Input): ForMillesime<VatRefund
     threshold: euros(r.seuil),
     admissible: r.recevable,
     notarisedMandateRequired: r.acteAuthentiqueExige,
+    notarisedMandateAbove: euros(r.seuilDeLActeAuthentique),
   }
 }
 
@@ -1499,6 +1507,13 @@ export function ca3BoxCodes(millesime: number): ForMillesime<{ codes: Record<str
     },
     assimilatedTaxes: { line: lineName(w.ligneDesTaxesAssimilees.tag), annex: w.annexeDesTaxesAssimilees.tag === 'Annexe3310A' ? '3310 A' : null },
     instalmentBaseLine: null,
+    payment: {
+      dueLine: lineName(w.ligneDeLaTvaDue.tag),
+      netDueLine: lineName(w.ligneDeLaTvaNetteDue.tag),
+      totalLine: lineName(w.ligneDuTotalAPayer.tag),
+      groupCreditTransferLine: lineName(w.ligneDuCreditTransfereAuGroupe.tag),
+      groupPaidLine: lineName(w.ligneAcquitteeParLaTeteDeGroupe.tag),
+    },
     labels: millesime === 2025 ? CA3_LABELS_2025 : CA3_LABELS_2026,
   }
 }
@@ -1533,6 +1548,17 @@ export interface VatReturnLines {
   assimilatedTaxes: { line: string; annex: '3310 A' | null }
   /** CA12: the line of the base of the next year's instalments (57); null on the CA3. */
   instalmentBaseLine: string | null
+  /**
+   * The lines of the payment. dueLine: the VAT due before the energy excise
+   * credit (CA3 TD, 16 – 23; CA12 33, solde dû of cadre III, after the
+   * instalments); netDueLine: the VAT due after it (CA3 28, TD – X5; CA12
+   * 54, 33 – X5); totalLine: the total to pay with the assimilated taxes
+   * and the excise (CA3 32; CA12 56). groupCreditTransferLine and
+   * groupPaidLine: on the CA3 of a member of a VAT group (CGI art. 1693
+   * ter), the credit transferred to the head of the group (AA) and the total
+   * it pays (AB); null on the CA12, which has no such line.
+   */
+  payment: { dueLine: string; netDueLine: string; totalLine: string; groupCreditTransferLine: string | null; groupPaidLine: string | null }
   /** The label printed next to each line of the statement and of the refund, by line, as the form prints it. */
   labels: Readonly<Record<string, string>>
 }
@@ -1686,6 +1712,13 @@ export function ca12BoxCodes(millesime: number): ForMillesime<{ codes: Record<st
     },
     assimilatedTaxes: { line: l(w.ligneDesTaxesAssimilees), annex: null },
     instalmentBaseLine: l(w.ligneDeLaBaseDesAcomptes),
+    payment: {
+      dueLine: l(w.ligneDeLaTvaDue),
+      netDueLine: l(w.ligneDeLaTvaNetteDue),
+      totalLine: l(w.ligneDuTotalAPayer),
+      groupCreditTransferLine: null,
+      groupPaidLine: null,
+    },
     labels: CA12_LABELS,
     available: true,
     millesime,

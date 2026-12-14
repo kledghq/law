@@ -40,6 +40,8 @@ déclaration champ d'application DemandeDeRemboursement:
   résultat recevable contenu booléen
   # Remboursement au nom du représentant : acte authentique exigé.
   résultat acte_authentique_exigé contenu booléen
+  # La somme au-delà de laquelle l'acte authentique est exigé (5 300 €).
+  résultat seuil_de_l_acte_authentique contenu argent
 ```
 
 ### Formulaire
@@ -234,7 +236,8 @@ champ d'application DemandeDeRemboursement:
   # « sous forme d'un acte authentique dans les cas de remboursement au nom
   # du représentant qualifié de l'entreprise bénéficiaire pour toute somme
   # excédant 5 300 € ; en deçà, un acte sous seing privé est admis »
-  définition acte_authentique_exigé égal à case_r > 5 300 €
+  définition seuil_de_l_acte_authentique égal à 5 300 €
+  définition acte_authentique_exigé égal à case_r > seuil_de_l_acte_authentique
 ```
 
 ### Tests
@@ -262,6 +265,7 @@ champ d'application TestSeuils:
   assertion au_seuil.case_r = 760 €
   assertion au_seuil.recevable
   assertion non au_seuil.acte_authentique_exigé
+  assertion au_seuil.seuil_de_l_acte_authentique = 5 300 €
   définition décembre égal à résultat de DemandeDeRemboursement avec {
     -- dépôt: FinDAnnée
     -- remboursement_demandé: 150 €
@@ -280,8 +284,23 @@ champ d'application TestSeuils:
 déclaration champ d'application TestPlafondEtMandat:
   résultat trop contenu DemandeDeRemboursement
   résultat gros contenu DemandeDeRemboursement
+  résultat cinq_mille_trois_cents contenu DemandeDeRemboursement
+  résultat un_euro_de_plus contenu DemandeDeRemboursement
 
 champ d'application TestPlafondEtMandat:
+  # « pour toute somme excédant 5 300 € » : 5 300 € exactement n'excède pas.
+  définition cinq_mille_trois_cents égal à résultat de DemandeDeRemboursement avec {
+    -- dépôt: EnCoursDAnnée
+    -- remboursement_demandé: 5 300 €
+    -- crédit: 10 000 €
+  }
+  définition un_euro_de_plus égal à résultat de DemandeDeRemboursement avec {
+    -- dépôt: EnCoursDAnnée
+    -- remboursement_demandé: 5 301 €
+    -- crédit: 10 000 €
+  }
+  assertion non cinq_mille_trois_cents.acte_authentique_exigé
+  assertion un_euro_de_plus.acte_authentique_exigé
   # On ne demande pas plus que le crédit de la ligne 25.
   définition trop égal à résultat de DemandeDeRemboursement avec {
     -- dépôt: EnCoursDAnnée
