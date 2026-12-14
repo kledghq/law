@@ -1,0 +1,264 @@
+> Module Ccom_l442_1
+
+## Code de commerce, article L442-1
+
+_Partie législative ; LIVRE IV : De la liberté des prix et de la concurrence. ; TITRE IV : De la transparence, des pratiques restrictives de concurrence et d'autres pratiques prohibées. ; Chapitre II : Des pratiques restrictives de concurrence. ; Section 1 : Des pratiques restrictives de concurrence_
+
+**Rupture brutale d'une relation commerciale établie (II).** Le champ
+PréavisDeRupture dit, pour la rupture totale ou partielle d'une relation
+commerciale établie par une personne exerçant des activités de production,
+de distribution ou de services, si un préavis écrit est requis (il ne l'est
+pas en cas d'inexécution par l'autre partie de ses obligations ou de force
+majeure, quatrième alinéa du II dans la rédaction de 2023, cinquième dans
+celle de 2026) ; et si le préavis donné met l'auteur à l'abri d'une
+responsabilité pour durée insuffisante : un préavis écrit de dix-huit mois
+au moins (troisième alinéa, quatrième en 2026). En deçà, la durée suffisante
+tient compte de la durée de la relation, des usages et des accords
+interprofessionnels, ce qui relève du juge : le champ ne dit pas qu'un
+préavis plus court est insuffisant. Non écrits ici : le I, le III et la
+réduction substantielle des volumes de commandes (II, deuxième alinéa, à
+compter du 20 août 2026). Rédactions en vigueur depuis le 1er avril 2023 et
+le 20 août 2026, identiques sur ces règles ; avant le 1er avril 2023, aucune
+règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml4421_2023_04_01
+  -- Ccoml4421_2026_08_20
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PréavisDeRupture:
+  entrée date_appréciation contenu date
+  # Inexécution par l'autre partie de ses obligations, ou force majeure.
+  entrée inexécution_ou_force_majeure contenu booléen
+  entrée préavis_écrit contenu booléen
+  # Durée du préavis donné, en mois.
+  entrée préavis_mois contenu entier
+  interne texte contenu Texte
+  résultat préavis_requis contenu booléen
+  # Préavis qui écarte toute responsabilité pour durée insuffisante.
+  résultat préavis_suffisant_en_tout_cas_mois contenu entier
+  résultat responsabilité_pour_durée_exclue contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2023-04-01|
+  conséquence égal à Ccoml4421_2023_04_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2026-08-20|
+  conséquence égal à Ccoml4421_2026_08_20
+```
+
+### Version du 2023-04-01 au 2026-08-20 | LEGIARTI000047381704
+
+I.-Engage la responsabilité de son auteur et l'oblige à réparer le préjudice
+causé le fait, dans le cadre de la négociation commerciale, de la conclusion
+ou de l'exécution d'un contrat, par toute personne exerçant des activités de
+production, de distribution ou de services :
+
+1° D'obtenir ou de tenter d'obtenir de l'autre partie un avantage ne
+correspondant à aucune contrepartie ou manifestement disproportionné au regard
+de la valeur de la contrepartie consentie ;
+
+2° De soumettre ou de tenter de soumettre l'autre partie à des obligations
+créant un déséquilibre significatif dans les droits et obligations des parties
+;
+
+3° D'imposer des pénalités logistiques ne respectant pas l'article L. 441-17 ;
+
+4° De pratiquer, à l'égard de l'autre partie, ou d'obtenir d'elle des prix,
+des délais de paiement, des conditions de vente ou des modalités de vente ou
+d'achat discriminatoires et non justifiés par des contreparties réelles
+prévues par la convention mentionnée à l'article L. 441-4 en créant, de ce
+fait, pour ce partenaire, un désavantage ou un avantage dans la concurrence ;
+
+5° De ne pas avoir mené de bonne foi les négociations commerciales
+conformément à l'article L. 441-4, ayant eu pour conséquence de ne pas aboutir
+à la conclusion d'un contrat dans le respect de la date butoir prévue à
+l'article L. 441-3.
+
+II.-Engage la responsabilité de son auteur et l'oblige à réparer le préjudice
+causé le fait, par toute personne exerçant des activités de production, de
+distribution ou de services de rompre brutalement, même partiellement, une
+relation commerciale établie, en l'absence d'un préavis écrit qui tienne
+compte notamment de la durée de la relation commerciale, en référence aux
+usages du commerce ou aux accords interprofessionnels, et, pour la
+détermination du prix applicable durant sa durée, des conditions économiques
+du marché sur lequel opèrent les parties.
+
+En cas de litige entre les parties sur la durée du préavis, la responsabilité
+de l'auteur de la rupture ne peut être engagée du chef d'une durée
+insuffisante dès lors qu'il a respecté un préavis de dix-huit mois.
+
+Les dispositions du présent II ne font pas obstacle à la faculté de
+résiliation sans préavis, en cas d'inexécution par l'autre partie de ses
+obligations ou en cas de force majeure.
+
+III.-Engage la responsabilité de son auteur et l'oblige à réparer le préjudice
+causé le fait, par toute personne proposant un service d'intermédiation en
+ligne au sens du règlement (UE) 2019/1150 du Parlement européen et du Conseil
+du 20 juin 2019 promouvant l'équité et la transparence pour les entreprises
+utilisatrices de services d'intermédiation en ligne, de ne pas respecter les
+obligations expressément prévues par le même règlement.
+
+Toute clause ou pratique non expressément visée par ledit règlement est régie
+par les autres dispositions du présent titre.
+
+### Version à compter du 2026-08-20 | LEGIARTI000054716237
+
+I. - Engage la responsabilité de son auteur et l'oblige à réparer le préjudice
+causé le fait, dans le cadre de la négociation commerciale, de la conclusion
+ou de l'exécution d'un contrat, par toute personne exerçant des activités de
+production, de distribution ou de services :
+
+1° D'obtenir ou de tenter d'obtenir de l'autre partie un avantage ne
+correspondant à aucune contrepartie ou manifestement disproportionné au regard
+de la valeur de la contrepartie consentie ;
+
+2° De soumettre ou de tenter de soumettre l'autre partie à des obligations
+créant un déséquilibre significatif dans les droits et obligations des parties
+;
+
+3° D'imposer des pénalités logistiques ne respectant pas l'article L. 441-17 ;
+
+4° De pratiquer, à l'égard de l'autre partie, ou d'obtenir d'elle des prix,
+des délais de paiement, des conditions de vente ou des modalités de vente ou
+d'achat discriminatoires et non justifiés par des contreparties réelles
+prévues par la convention mentionnée à l'article L. 441-4 en créant, de ce
+fait, pour ce partenaire, un désavantage ou un avantage dans la concurrence ;
+
+5° De ne pas avoir mené de bonne foi les négociations commerciales
+conformément à l'article L. 441-4, ayant eu pour conséquence de ne pas aboutir
+à la conclusion d'un contrat dans le respect de la date butoir prévue à
+l'article L. 441-3 ;
+
+6° De soumettre un partenaire commercial à des procédures de mise en
+concurrence ou à des appels d'offres répétés dont la fréquence ou les
+modalités sont de nature à créer un déséquilibre significatif dans les droits
+et obligations des parties.
+
+II. - Engage la responsabilité de son auteur et l'oblige à réparer le
+préjudice causé le fait, par toute personne exerçant des activités de
+production, de distribution ou de services de rompre brutalement, même
+partiellement, une relation commerciale établie, en l'absence d'un préavis
+écrit qui tienne compte notamment de la durée de la relation commerciale, en
+référence aux usages du commerce ou aux accords interprofessionnels, et, pour
+la détermination du prix applicable durant sa durée, des conditions
+économiques du marché sur lequel opèrent les parties.
+
+Peut également engager la responsabilité de son auteur le fait de mettre en
+œuvre une réduction substantielle, dans le cadre de la négociation d'un
+contrat, des volumes de commandes adressés à un partenaire commercial, y
+compris lorsqu'elle présente un caractère temporaire, si elle est de nature,
+par son ampleur, son caractère inhabituel ou les conditions dans lesquelles
+elle intervient, à compromettre l'équilibre de la relation commerciale
+établie.
+
+En cas de litige entre les parties sur la durée du préavis, la responsabilité
+de l'auteur de la rupture ne peut être engagée du chef d'une durée
+insuffisante dès lors qu'il a respecté un préavis de dix-huit mois.
+
+Les dispositions du présent II ne font pas obstacle à la faculté de
+résiliation sans préavis, en cas d'inexécution par l'autre partie de ses
+obligations ou en cas de force majeure.
+
+III. - Engage la responsabilité de son auteur et l'oblige à réparer le
+préjudice causé le fait, par toute personne proposant un service
+d'intermédiation en ligne au sens du règlement (UE) 2019/1150 du Parlement
+européen et du Conseil du 20 juin 2019 promouvant l'équité et la transparence
+pour les entreprises utilisatrices de services d'intermédiation en ligne, de
+ne pas respecter les obligations expressément prévues par le même règlement.
+
+Toute clause ou pratique non expressément visée par ledit règlement est régie
+par les autres dispositions du présent titre.
+
+```catala
+champ d'application PréavisDeRupture:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « de rompre brutalement, même partiellement, une relation commerciale
+  # établie, en l'absence d'un préavis écrit » ; « Les dispositions du
+  # présent II ne font pas obstacle à la faculté de résiliation sans
+  # préavis, en cas d'inexécution par l'autre partie de ses obligations ou
+  # en cas de force majeure. »
+  définition préavis_requis égal à
+    non (texte sous forme AucunTexte) et non inexécution_ou_force_majeure
+  # « la responsabilité de l'auteur de la rupture ne peut être engagée du
+  # chef d'une durée insuffisante dès lors qu'il a respecté un préavis de
+  # dix-huit mois »
+  définition préavis_suffisant_en_tout_cas_mois égal à
+    si texte sous forme AucunTexte alors 0 sinon 18
+  définition responsabilité_pour_durée_exclue égal à
+    non (texte sous forme AucunTexte)
+    et (non préavis_requis
+        ou (préavis_écrit
+            et préavis_mois >= préavis_suffisant_en_tout_cas_mois))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2023-03-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPréavis:
+  résultat dix_huit contenu PréavisDeRupture
+  résultat dix_sept contenu PréavisDeRupture
+  résultat oral contenu PréavisDeRupture
+  résultat faute contenu PréavisDeRupture
+  résultat version_2026 contenu PréavisDeRupture
+  résultat veille contenu PréavisDeRupture
+
+champ d'application TestPréavis:
+  définition dix_huit égal à résultat de PréavisDeRupture avec {
+    -- date_appréciation: |2023-04-01| -- inexécution_ou_force_majeure: faux
+    -- préavis_écrit: vrai -- préavis_mois: 18 }
+  définition dix_sept égal à résultat de PréavisDeRupture avec {
+    -- date_appréciation: |2026-08-19| -- inexécution_ou_force_majeure: faux
+    -- préavis_écrit: vrai -- préavis_mois: 17 }
+  définition oral égal à résultat de PréavisDeRupture avec {
+    -- date_appréciation: |2026-12-14| -- inexécution_ou_force_majeure: faux
+    -- préavis_écrit: faux -- préavis_mois: 24 }
+  définition faute égal à résultat de PréavisDeRupture avec {
+    -- date_appréciation: |2026-12-14| -- inexécution_ou_force_majeure: vrai
+    -- préavis_écrit: faux -- préavis_mois: 0 }
+  définition version_2026 égal à résultat de PréavisDeRupture avec {
+    -- date_appréciation: |2026-08-20| -- inexécution_ou_force_majeure: faux
+    -- préavis_écrit: vrai -- préavis_mois: 18 }
+  définition veille égal à résultat de PréavisDeRupture avec {
+    -- date_appréciation: |2023-03-31| -- inexécution_ou_force_majeure: faux
+    -- préavis_écrit: vrai -- préavis_mois: 18 }
+  assertion dix_huit.préavis_requis et dix_huit.responsabilité_pour_durée_exclue
+  assertion dix_huit.préavis_suffisant_en_tout_cas_mois = 18
+  assertion non dix_sept.responsabilité_pour_durée_exclue
+  assertion non oral.responsabilité_pour_durée_exclue
+  assertion non faute.préavis_requis et faute.responsabilité_pour_durée_exclue
+  assertion version_2026.responsabilité_pour_durée_exclue
+  assertion non veille.préavis_requis
+  assertion veille.préavis_suffisant_en_tout_cas_mois = 0
+```
