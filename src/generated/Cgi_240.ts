@@ -18,43 +18,59 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 38, 12, 38, 17, ["Code général des impôts, article 240"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 46, 12, 46, 17, ["Code général des impôts, article 240"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 47, 12, 47, 22, ["Code général des impôts, article 240"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 58, 12, 58, 30, ["Code général des impôts, article 240"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 59, 12, 59, 39, ["Code général des impôts, article 240"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 60, 12, 60, 38, ["Code général des impôts, article 240"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 68, 27, 68, 37, ["Texte applicable", "Code général des impôts, article 240"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 73, 22, 73, 39, ["Texte applicable", "Code général des impôts, article 240"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 113, 5, 114, 57, ["Version à compter du 2016-02-01", "Code général des impôts, article 240"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 117, 40, 117, 73, ["Version à compter du 2016-02-01", "Code général des impôts, article 240"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 117, 45, 117, 50, ["Version à compter du 2016-02-01", "Code général des impôts, article 240"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 122, 5, 122, 32, ["Version à compter du 2016-02-01", "Code général des impôts, article 240"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 122, 5, 122, 58, ["Version à compter du 2016-02-01", "Code général des impôts, article 240"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 127, 5, 127, 41, ["Version à compter du 2016-02-01", "Code général des impôts, article 240"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 149, 5, 149, 62, ["Doctrine administrative : BOI-BIC-DECLA-30-70-20, § 140", "Code général des impôts, article 240"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 151, 32, 151, 54, ["Doctrine administrative : BOI-BIC-DECLA-30-70-20, § 140", "Code général des impôts, article 240"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 159, 12, 159, 17, ["Tests", "Code général des impôts, article 240"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 163, 5, 164, 52, ["Tests", "Code général des impôts, article 240"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 165, 3, 165, 40, ["Tests", "Code général des impôts, article 240"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 171, 12, 171, 27, ["Tests", "Code général des impôts, article 240"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 172, 12, 172, 27, ["Tests", "Code général des impôts, article 240"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 175, 37, 179, 4, ["Tests", "Code général des impôts, article 240"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 180, 37, 184, 4, ["Tests", "Code général des impôts, article 240"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 185, 3, 185, 47, ["Tests", "Code général des impôts, article 240"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 186, 3, 186, 71, ["Tests", "Code général des impôts, article 240"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 187, 3, 187, 70, ["Tests", "Code général des impôts, article 240"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 188, 3, 188, 71, ["Tests", "Code général des impôts, article 240"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 189, 3, 189, 70, ["Tests", "Code général des impôts, article 240"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 195, 12, 195, 20, ["Tests", "Code général des impôts, article 240"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 196, 12, 196, 21, ["Tests", "Code général des impôts, article 240"])
-const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 197, 12, 197, 19, ["Tests", "Code général des impôts, article 240"])
-const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 200, 30, 201, 61, ["Tests", "Code général des impôts, article 240"])
-const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 202, 31, 203, 64, ["Tests", "Code général des impôts, article 240"])
-const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 204, 29, 205, 61, ["Tests", "Code général des impôts, article 240"])
-const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 206, 3, 206, 36, ["Tests", "Code général des impôts, article 240"])
-const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 207, 3, 207, 33, ["Tests", "Code général des impôts, article 240"])
-const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 208, 3, 208, 58, ["Tests", "Code général des impôts, article 240"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 45, 12, 45, 17, ["Code général des impôts, article 240"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 53, 12, 53, 17, ["Code général des impôts, article 240"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 54, 12, 54, 22, ["Code général des impôts, article 240"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 65, 12, 65, 30, ["Code général des impôts, article 240"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 66, 12, 66, 39, ["Code général des impôts, article 240"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 67, 12, 67, 38, ["Code général des impôts, article 240"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 87, 12, 87, 22, ["Code général des impôts, article 240"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 88, 12, 88, 30, ["Code général des impôts, article 240"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 89, 12, 89, 30, ["Code général des impôts, article 240"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 97, 27, 97, 37, ["Texte applicable", "Code général des impôts, article 240"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 102, 22, 102, 39, ["Texte applicable", "Code général des impôts, article 240"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 142, 5, 143, 57, ["Version à compter du 2016-02-01", "Code général des impôts, article 240"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 146, 40, 146, 73, ["Version à compter du 2016-02-01", "Code général des impôts, article 240"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 146, 45, 146, 50, ["Version à compter du 2016-02-01", "Code général des impôts, article 240"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 151, 5, 151, 32, ["Version à compter du 2016-02-01", "Code général des impôts, article 240"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 151, 5, 151, 58, ["Version à compter du 2016-02-01", "Code général des impôts, article 240"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 156, 5, 156, 41, ["Version à compter du 2016-02-01", "Code général des impôts, article 240"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 162, 5, 163, 57, ["Version à compter du 2016-02-01", "Code général des impôts, article 240"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 164, 32, 164, 65, ["Version à compter du 2016-02-01", "Code général des impôts, article 240"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 164, 37, 164, 42, ["Version à compter du 2016-02-01", "Code général des impôts, article 240"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 169, 5, 171, 54, ["Version à compter du 2016-02-01", "Code général des impôts, article 240"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 175, 5, 176, 61, ["Version à compter du 2016-02-01", "Code général des impôts, article 240"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 198, 5, 198, 62, ["Doctrine administrative : BOI-BIC-DECLA-30-70-20, § 140", "Code général des impôts, article 240"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 200, 32, 200, 54, ["Doctrine administrative : BOI-BIC-DECLA-30-70-20, § 140", "Code général des impôts, article 240"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 208, 12, 208, 17, ["Tests", "Code général des impôts, article 240"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 212, 5, 213, 52, ["Tests", "Code général des impôts, article 240"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 214, 3, 214, 40, ["Tests", "Code général des impôts, article 240"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 220, 12, 220, 27, ["Tests", "Code général des impôts, article 240"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 221, 12, 221, 27, ["Tests", "Code général des impôts, article 240"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 224, 37, 228, 4, ["Tests", "Code général des impôts, article 240"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 229, 37, 233, 4, ["Tests", "Code général des impôts, article 240"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 234, 3, 234, 47, ["Tests", "Code général des impôts, article 240"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 235, 3, 235, 71, ["Tests", "Code général des impôts, article 240"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 236, 3, 236, 70, ["Tests", "Code général des impôts, article 240"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 237, 3, 237, 71, ["Tests", "Code général des impôts, article 240"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 238, 3, 238, 70, ["Tests", "Code général des impôts, article 240"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 244, 12, 244, 20, ["Tests", "Code général des impôts, article 240"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 245, 12, 245, 21, ["Tests", "Code général des impôts, article 240"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 246, 12, 246, 19, ["Tests", "Code général des impôts, article 240"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 249, 30, 250, 61, ["Tests", "Code général des impôts, article 240"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 251, 31, 252, 64, ["Tests", "Code général des impôts, article 240"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 253, 29, 254, 61, ["Tests", "Code général des impôts, article 240"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 255, 3, 255, 36, ["Tests", "Code général des impôts, article 240"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 256, 3, 256, 33, ["Tests", "Code général des impôts, article 240"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 257, 3, 257, 58, ["Tests", "Code général des impôts, article 240"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 263, 12, 263, 17, ["Tests", "Code général des impôts, article 240"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 264, 12, 264, 19, ["Tests", "Code général des impôts, article 240"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 267, 27, 268, 43, ["Tests", "Code général des impôts, article 240"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 269, 29, 270, 43, ["Tests", "Code général des impôts, article 240"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 271, 3, 271, 75, ["Tests", "Code général des impôts, article 240"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 272, 3, 272, 53, ["Tests", "Code général des impôts, article 240"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 273, 3, 274, 61, ["Tests", "Code général des impôts, article 240"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/xviii/article_240.catala_fr", 273, 13, 274, 61, ["Tests", "Code général des impôts, article 240"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -62,6 +78,32 @@ export type Texte =
 export const Texte = {
   AucunTexte: (v: R.Unit): Texte => R.inj("AucunTexte", v, 0),
   Cgi240_2016_02_01: (v: R.Unit): Texte => R.inj("Cgi240_2016_02_01", v, 1),
+} as const
+
+export type NatureDesSommes =
+  | R.Enum<"Commissions", R.Unit>
+  | R.Enum<"Courtages", R.Unit>
+  | R.Enum<"RistournesCommercialesOuAutres", R.Unit>
+  | R.Enum<"Vacations", R.Unit>
+  | R.Enum<"Honoraires", R.Unit>
+  | R.Enum<"Gratifications", R.Unit>
+  | R.Enum<"AutresRemunerations", R.Unit>;
+export const NatureDesSommes = {
+  Commissions: (v: R.Unit): NatureDesSommes => R.inj("Commissions", v, 0),
+  Courtages: (v: R.Unit): NatureDesSommes => R.inj("Courtages", v, 1),
+  RistournesCommercialesOuAutres: (v: R.Unit): NatureDesSommes => R.inj("RistournesCommercialesOuAutres", v, 2),
+  Vacations: (v: R.Unit): NatureDesSommes => R.inj("Vacations", v, 3),
+  Honoraires: (v: R.Unit): NatureDesSommes => R.inj("Honoraires", v, 4),
+  Gratifications: (v: R.Unit): NatureDesSommes => R.inj("Gratifications", v, 5),
+  AutresRemunerations: (v: R.Unit): NatureDesSommes => R.inj("AutresRemunerations", v, 6),
+} as const
+
+export type MontantDistinct =
+  | R.Enum<"IndemnitesOuRemboursementsPourFrais", R.Unit>
+  | R.Enum<"AvantagesEnNature", R.Unit>;
+export const MontantDistinct = {
+  IndemnitesOuRemboursementsPourFrais: (v: R.Unit): MontantDistinct => R.inj("IndemnitesOuRemboursementsPourFrais", v, 0),
+  AvantagesEnNature: (v: R.Unit): MontantDistinct => R.inj("AvantagesEnNature", v, 1),
 } as const
 
 export interface TexteApplicable {
@@ -79,6 +121,12 @@ export interface DeclarationHonoraires {
   readonly dateLimiteParDerogation: R.CDate;
 }
 
+export interface MontantsDistincts {
+  readonly applicable: boolean;
+  readonly naturesDesSommes: readonly (NatureDesSommes)[];
+  readonly montantsDistincts: readonly (MontantDistinct)[];
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -92,6 +140,11 @@ export interface TestSeuilDoctrinal {
   readonly auSeuil: SeuilDoctrinal;
   readonly auDessus: SeuilDoctrinal;
   readonly en2023: SeuilDoctrinal;
+}
+
+export interface TestMontantsDistincts {
+  readonly avant: MontantsDistincts;
+  readonly premier: MontantsDistincts;
 }
 
 export interface TexteApplicableIn {
@@ -109,6 +162,10 @@ export interface DeclarationHonorairesIn {
   readonly dateLimiteDeclarationDeResultatsIn: R.CDate;
 }
 
+export interface MontantsDistinctsIn {
+  readonly dateAppreciationIn: R.CDate;
+}
+
 export interface TestAvantIn {
 }
 
@@ -118,7 +175,10 @@ export interface TestDatesIn {
 export interface TestSeuilDoctrinalIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36];
+export interface TestMontantsDistinctsIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -129,12 +189,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2016, 2, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Cgi240_2016_02_01", R.UNIT, 1), loc[7]] as const);
+    texte1 = R.present([R.inj("Cgi240_2016_02_01", R.UNIT, 1), loc[10]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[6]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[9]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -166,7 +226,7 @@ export function seuilDoctrinal(seuilDoctrinalIn: SeuilDoctrinalIn): SeuilDoctrin
   } else {
      seuil__1 = BigInt(120000);
   }
-  seuil__2 = R.present([seuil__1, loc[14]] as const);
+  seuil__2 = R.present([seuil__1, loc[22]] as const);
   if (seuil__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -174,7 +234,7 @@ export function seuilDoctrinal(seuilDoctrinalIn: SeuilDoctrinalIn): SeuilDoctrin
     arg = seuil__2.value;
     seuil = arg[0];
   }
-  aDeclarer__1 = R.present([(sommesVersees > seuil), loc[15]] as const);
+  aDeclarer__1 = R.present([(sommesVersees > seuil), loc[23]] as const);
   if (aDeclarer__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -206,9 +266,9 @@ export function declarationHonoraires(declarationHonorairesIn: DeclarationHonora
   dateLimiteDeclarationDeResultats = declarationHonorairesIn.dateLimiteDeclarationDeResultatsIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[8]] as const);
+  texte = R.present([result1.texte, loc[11]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[13]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -220,7 +280,7 @@ export function declarationHonoraires(declarationHonorairesIn: DeclarationHonora
   else if (declarationExigee1.tag === "Cgi240_2016_02_01") {
     declarationExigee__1 = false;
   }
-  declarationExigee__2 = R.present([(!declarationExigee__1), loc[9]] as const);
+  declarationExigee__2 = R.present([(!declarationExigee__1), loc[12]] as const);
   if (declarationExigee__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -228,7 +288,7 @@ export function declarationHonoraires(declarationHonorairesIn: DeclarationHonora
     arg = declarationExigee__2.value;
     declarationExigee = arg[0];
   }
-  dateLimiteDeDroitCommun__1 = R.present([dateFr.depuisAnneeMoisJour(loc[11], (millesime + BigInt(1)), BigInt(1), BigInt(31)), loc[12]] as const);
+  dateLimiteDeDroitCommun__1 = R.present([dateFr.depuisAnneeMoisJour(loc[14], (millesime + BigInt(1)), BigInt(1), BigInt(31)), loc[15]] as const);
   if (dateLimiteDeDroitCommun__1.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -236,7 +296,7 @@ export function declarationHonoraires(declarationHonorairesIn: DeclarationHonora
     arg = dateLimiteDeDroitCommun__1.value;
     dateLimiteDeDroitCommun = arg[0];
   }
-  dateLimiteParDerogation__1 = R.present([dateLimiteDeclarationDeResultats, loc[13]] as const);
+  dateLimiteParDerogation__1 = R.present([dateLimiteDeclarationDeResultats, loc[16]] as const);
   if (dateLimiteParDerogation__1.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -245,6 +305,76 @@ export function declarationHonoraires(declarationHonorairesIn: DeclarationHonora
     dateLimiteParDerogation = arg[0];
   }
   return { declarationExigee: declarationExigee, dateLimiteDeDroitCommun: dateLimiteDeDroitCommun, dateLimiteParDerogation: dateLimiteParDerogation };
+}
+
+export function montantsDistincts(montantsDistinctsIn: MontantsDistinctsIn): MontantsDistincts {
+  let dateAppreciation!: R.CDate;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable1!: Texte;
+  let arg!: any;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let naturesDesSommes!: readonly (NatureDesSommes)[];
+  let naturesDesSommes__1!: readonly (NatureDesSommes)[];
+  let naturesDesSommes__2!: R.Option<readonly [readonly (NatureDesSommes)[], R.SourcePosition]>;
+  let montantsDistincts1!: readonly (MontantDistinct)[];
+  let montantsDistincts1__1!: readonly (MontantDistinct)[];
+  let montantsDistincts1__2!: R.Option<readonly [readonly (MontantDistinct)[], R.SourcePosition]>;
+  dateAppreciation = montantsDistinctsIn.dateAppreciationIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[17]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[19]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    applicable1 = arg[0];
+  }
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Cgi240_2016_02_01") {
+    applicable__1 = false;
+  }
+  applicable__2 = R.present([(!applicable__1), loc[18]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if ((!applicable)) {
+    naturesDesSommes__1 = [];
+  } else {
+     naturesDesSommes__1 = [R.inj("Commissions", R.UNIT, 0), R.inj("Courtages", R.UNIT, 1), R.inj("RistournesCommercialesOuAutres", R.UNIT, 2), R.inj("Vacations", R.UNIT, 3), R.inj("Honoraires", R.UNIT, 4), R.inj("Gratifications", R.UNIT, 5), R.inj("AutresRemunerations", R.UNIT, 6)];
+  }
+  naturesDesSommes__2 = R.present([naturesDesSommes__1, loc[20]] as const);
+  if (naturesDesSommes__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (naturesDesSommes__2.tag === "Present") {
+    arg = naturesDesSommes__2.value;
+    naturesDesSommes = arg[0];
+  }
+  if ((!applicable)) {
+    montantsDistincts1__1 = [];
+  } else {
+     montantsDistincts1__1 = [R.inj("IndemnitesOuRemboursementsPourFrais", R.UNIT, 0), R.inj("AvantagesEnNature", R.UNIT, 1)];
+  }
+  montantsDistincts1__2 = R.present([montantsDistincts1__1, loc[21]] as const);
+  if (montantsDistincts1__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (montantsDistincts1__2.tag === "Present") {
+    arg = montantsDistincts1__2.value;
+    montantsDistincts1 = arg[0];
+  }
+  return { applicable: applicable, naturesDesSommes: naturesDesSommes, montantsDistincts: montantsDistincts1 };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -256,9 +386,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2016, 1, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[17]] as const);
+  texte__1 = R.present([result1.texte, loc[25]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[24]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -272,7 +402,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[18]);
+    R.error("AssertionFailed", loc[26]);
   }
   return { texte: texte };
 }
@@ -289,9 +419,9 @@ export function testDates(testDatesIn: TestDatesIn): TestDates {
   let versements2026__1!: R.Option<readonly [DeclarationHonoraires, R.SourcePosition]>;
   result = declarationHonoraires({ dateAppreciationIn: R.date(2026, 1, 31), millesimeIn: BigInt(2025), dateLimiteDeclarationDeResultatsIn: R.date(2026, 5, 5) });
   result1 = { declarationExigee: result.declarationExigee, dateLimiteDeDroitCommun: result.dateLimiteDeDroitCommun, dateLimiteParDerogation: result.dateLimiteParDerogation };
-  versements2025__1 = R.present([result1, loc[21]] as const);
+  versements2025__1 = R.present([result1, loc[29]] as const);
   if (versements2025__1.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[27]);
   }
   else if (versements2025__1.tag === "Present") {
     arg = versements2025__1.value;
@@ -299,9 +429,9 @@ export function testDates(testDatesIn: TestDatesIn): TestDates {
   }
   result__1 = declarationHonoraires({ dateAppreciationIn: R.date(2026, 12, 31), millesimeIn: BigInt(2026), dateLimiteDeclarationDeResultatsIn: R.date(2027, 5, 4) });
   result1__1 = { declarationExigee: result__1.declarationExigee, dateLimiteDeDroitCommun: result__1.dateLimiteDeDroitCommun, dateLimiteParDerogation: result__1.dateLimiteParDerogation };
-  versements2026__1 = R.present([result1__1, loc[22]] as const);
+  versements2026__1 = R.present([result1__1, loc[30]] as const);
   if (versements2026__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[28]);
   }
   else if (versements2026__1.tag === "Present") {
     arg = versements2026__1.value;
@@ -309,23 +439,23 @@ export function testDates(testDatesIn: TestDatesIn): TestDates {
   }
   if ((!versements2025.declarationExigee)) {
     versements2025;
-    R.error("AssertionFailed", loc[23]);
+    R.error("AssertionFailed", loc[31]);
   }
   if ((!(R.compareDate(versements2025.dateLimiteDeDroitCommun, R.date(2026, 1, 31)) === 0))) {
     versements2025;
-    R.error("AssertionFailed", loc[24]);
+    R.error("AssertionFailed", loc[32]);
   }
   if ((!(R.compareDate(versements2025.dateLimiteParDerogation, R.date(2026, 5, 5)) === 0))) {
     versements2025;
-    R.error("AssertionFailed", loc[25]);
+    R.error("AssertionFailed", loc[33]);
   }
   if ((!(R.compareDate(versements2026.dateLimiteDeDroitCommun, R.date(2027, 1, 31)) === 0))) {
     versements2026;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[34]);
   }
   if ((!(R.compareDate(versements2026.dateLimiteParDerogation, R.date(2027, 5, 4)) === 0))) {
     versements2026;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[35]);
   }
   return { versements2025: versements2025, versements2026: versements2026 };
 }
@@ -346,9 +476,9 @@ export function testSeuilDoctrinal(testSeuilDoctrinalIn: TestSeuilDoctrinalIn): 
   let en2023__1!: R.Option<readonly [SeuilDoctrinal, R.SourcePosition]>;
   result = seuilDoctrinal({ anneeDeVersementIn: BigInt(2026), sommesVerseesIn: BigInt(240000) });
   result1 = { seuil: result.seuil, aDeclarer: result.aDeclarer };
-  auSeuil__1 = R.present([result1, loc[31]] as const);
+  auSeuil__1 = R.present([result1, loc[39]] as const);
   if (auSeuil__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[36]);
   }
   else if (auSeuil__1.tag === "Present") {
     arg = auSeuil__1.value;
@@ -356,9 +486,9 @@ export function testSeuilDoctrinal(testSeuilDoctrinalIn: TestSeuilDoctrinalIn): 
   }
   result__1 = seuilDoctrinal({ anneeDeVersementIn: BigInt(2026), sommesVerseesIn: BigInt(240001) });
   result1__1 = { seuil: result__1.seuil, aDeclarer: result__1.aDeclarer };
-  auDessus__1 = R.present([result1__1, loc[32]] as const);
+  auDessus__1 = R.present([result1__1, loc[40]] as const);
   if (auDessus__1.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[37]);
   }
   else if (auDessus__1.tag === "Present") {
     arg = auDessus__1.value;
@@ -366,9 +496,9 @@ export function testSeuilDoctrinal(testSeuilDoctrinalIn: TestSeuilDoctrinalIn): 
   }
   result__2 = seuilDoctrinal({ anneeDeVersementIn: BigInt(2023), sommesVerseesIn: BigInt(200000) });
   result1__2 = { seuil: result__2.seuil, aDeclarer: result__2.aDeclarer };
-  en2023__1 = R.present([result1__2, loc[33]] as const);
+  en2023__1 = R.present([result1__2, loc[41]] as const);
   if (en2023__1.tag === "Absent") {
-    R.error("NoValue", loc[30]);
+    R.error("NoValue", loc[38]);
   }
   else if (en2023__1.tag === "Present") {
     arg = en2023__1.value;
@@ -376,17 +506,62 @@ export function testSeuilDoctrinal(testSeuilDoctrinalIn: TestSeuilDoctrinalIn): 
   }
   if ((!(!auSeuil.aDeclarer))) {
     auSeuil;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[42]);
   }
   if ((!auDessus.aDeclarer)) {
     auDessus;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[43]);
   }
   if ((!((en2023.seuil === BigInt(120000)) && en2023.aDeclarer))) {
     en2023;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[44]);
   }
   return { auSeuil: auSeuil, auDessus: auDessus, en2023: en2023 };
+}
+
+export function testMontantsDistincts(testMontantsDistinctsIn: TestMontantsDistinctsIn): TestMontantsDistincts {
+  let avant!: MontantsDistincts;
+  let result!: MontantsDistincts;
+  let result1!: MontantsDistincts;
+  let avant__1!: R.Option<readonly [MontantsDistincts, R.SourcePosition]>;
+  let arg!: readonly [MontantsDistincts, R.SourcePosition];
+  let premier!: MontantsDistincts;
+  let result__1!: MontantsDistincts;
+  let result1__1!: MontantsDistincts;
+  let premier__1!: R.Option<readonly [MontantsDistincts, R.SourcePosition]>;
+  result = montantsDistincts({ dateAppreciationIn: R.date(2016, 1, 31) });
+  result1 = { applicable: result.applicable, naturesDesSommes: result.naturesDesSommes, montantsDistincts: result.montantsDistincts };
+  avant__1 = R.present([result1, loc[47]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[45]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  result__1 = montantsDistincts({ dateAppreciationIn: R.date(2016, 2, 1) });
+  result1__1 = { applicable: result__1.applicable, naturesDesSommes: result__1.naturesDesSommes, montantsDistincts: result__1.montantsDistincts };
+  premier__1 = R.present([result1__1, loc[48]] as const);
+  if (premier__1.tag === "Absent") {
+    R.error("NoValue", loc[46]);
+  }
+  else if (premier__1.tag === "Present") {
+    arg = premier__1.value;
+    premier = arg[0];
+  }
+  if ((!((!avant.applicable) && (R.length(avant.naturesDesSommes) === BigInt(0))))) {
+    avant;
+    R.error("AssertionFailed", loc[49]);
+  }
+  if ((!(R.length(premier.naturesDesSommes) === BigInt(7)))) {
+    premier;
+    R.error("AssertionFailed", loc[50]);
+  }
+  if ((!R.eq(loc[52], premier.montantsDistincts, [R.inj("IndemnitesOuRemboursementsPourFrais", R.UNIT, 0), R.inj("AvantagesEnNature", R.UNIT, 1)]))) {
+    premier;
+    R.error("AssertionFailed", loc[51]);
+  }
+  return { avant: avant, premier: premier };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -395,9 +570,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[16], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[24], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[16], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[24], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -463,6 +638,37 @@ export const __tests: Record<string, () => unknown> = {
     }
     testSeuilDoctrinalTest = testSeuilDoctrinal1;
     return testSeuilDoctrinalTest;
+  },
+  "TestMontantsDistincts": () => {
+    let testMontantsDistincts1!: TestMontantsDistincts;
+    let testMontantsDistinctsTest!: TestMontantsDistincts;
+    testMontantsDistincts1 = testMontantsDistincts({  });
+    if ((!(testMontantsDistincts1.avant.applicable === false))) {
+      testMontantsDistincts1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testMontantsDistincts1.avant.naturesDesSommes, []))) {
+      testMontantsDistincts1;
+      R.error("AssertionFailed", loc[7], "Automatic test for natures_des_sommes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testMontantsDistincts1.avant.montantsDistincts, []))) {
+      testMontantsDistincts1;
+      R.error("AssertionFailed", loc[8], "Automatic test for montants_distincts: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMontantsDistincts1.premier.applicable === true))) {
+      testMontantsDistincts1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testMontantsDistincts1.premier.naturesDesSommes, [R.inj("Commissions", R.UNIT, 0), R.inj("Courtages", R.UNIT, 1), R.inj("RistournesCommercialesOuAutres", R.UNIT, 2), R.inj("Vacations", R.UNIT, 3), R.inj("Honoraires", R.UNIT, 4), R.inj("Gratifications", R.UNIT, 5), R.inj("AutresRemunerations", R.UNIT, 6)]))) {
+      testMontantsDistincts1;
+      R.error("AssertionFailed", loc[7], "Automatic test for natures_des_sommes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testMontantsDistincts1.premier.montantsDistincts, [R.inj("IndemnitesOuRemboursementsPourFrais", R.UNIT, 0), R.inj("AvantagesEnNature", R.UNIT, 1)]))) {
+      testMontantsDistincts1;
+      R.error("AssertionFailed", loc[8], "Automatic test for montants_distincts: inconsistency between interpreter and runtime detected");
+    }
+    testMontantsDistinctsTest = testMontantsDistincts1;
+    return testMontantsDistinctsTest;
   },
 }
 
