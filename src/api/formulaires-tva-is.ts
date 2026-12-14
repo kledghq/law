@@ -6,7 +6,7 @@
  */
 
 import * as R from '@kledg/catala-runtime'
-import { art, cents, day, money, type LawSource } from './common.js'
+import { art, cents, day, iso, money, type LawSource } from './common.js'
 import { percentOf } from './decimals.js'
 import type { ForMillesime } from './formulaires.js'
 import * as Arrondis from '../generated/Ca3_2026_arrondis.js'
@@ -919,7 +919,40 @@ export interface CvaeReference1330Input {
   turnoverCents: number
   /** Length of the reference period in months (12 by default). */
   months?: number
+  /** The other boxes of the declaration; when given, `boxes` is returned. */
+  boxes?: Cvae1330BoxesInput
 }
+
+export interface Cvae1330BoxesInput {
+  /** WW: date of the cessation (or sale, universal transfer, opening of a collective procedure), yyyy-mm-dd. */
+  cessationDate?: string
+  /** A2: value added of the E table of the liasse (2059-E SA, 2033-E 117, 2035-E JU, 2072-E D12), in cents. */
+  valueAddedCents?: number
+  /** B6: the turnover of each company of the economic group (CGI art. 223 A, I), the declarant included, in cents. */
+  groupTurnoversCents?: number[]
+  /** Cadre III A: one entry per establishment, its employees (A8); A4 to A7 are texts the declarant writes. */
+  establishmentEmployees?: number[]
+  /** Cadre III B: one entry per place of work outside the company for more than three months, its employees (B4); B1 to B3 are texts. */
+  outsideEmployees?: number[]
+}
+
+export interface Cvae1330Boxes {
+  /** WW: the cessation date given. */
+  boxWW: string | null
+  /** Filing deadline after a cessation: 60 days after the event. */
+  cessationFilingDeadline: string | null
+  /** A2: value added, whole euros. */
+  boxA2: number
+  /** B6: group turnover, whole euros; null outside a group or when the sum is below 7 630 000 € (no consolidation). */
+  boxB6: number | null
+  /** A8 per establishment and B4 per outside place. */
+  boxA8: number[]
+  boxB4: number[]
+  totalEmployees: number
+  /** False for a single establishment without employees working outside more than three months (dispensed). */
+  employeeSplitRequired: boolean
+}
+
 
 export interface CvaeReference1330 {
   /** Box A3: turnover brought to a full year, to carry to box A1 of the 1329-DEF. */
@@ -928,6 +961,30 @@ export interface CvaeReference1330 {
   declarationRequired: boolean
   /** Millésime 2025 only: reference turnover of 500 000 € at most, the CVAE is relieved in full (notice 2025, généralités). */
   automaticFullRelief?: boolean
+  /** The other boxes, when `boxes` is given. */
+  boxes?: Cvae1330Boxes
+}
+
+function cvae1330Boxes(millesime: number, b: Cvae1330BoxesInput): Cvae1330Boxes {
+  const place = (n: number, name: string) => ({ nombreDeSalaries: whole(n, name) })
+  const args = {
+    dateDeCessationIn: b.cessationDate === undefined ? R.absent : R.present(day(b.cessationDate)),
+    valeurAjouteeIn: money(b.valueAddedCents ?? 0, 'valueAddedCents'),
+    chiffresDAffairesDuGroupeIn: (b.groupTurnoversCents ?? []).map((c, i) => money(c, `groupTurnoversCents[${i}]`)),
+    etablissementsIn: (b.establishmentEmployees ?? []).map((n, i) => place(n, `establishmentEmployees[${i}]`)),
+    lieuxHorsDeLEntrepriseIn: (b.outsideEmployees ?? []).map((n, i) => place(n, `outsideEmployees[${i}]`)),
+  }
+  const r = millesime === 2025 ? Cvae1330_2025.casesDeLaDeclaration(args) : Cvae1330.casesDeLaDeclaration(args)
+  return {
+    boxWW: r.caseWw.tag === 'Present' ? iso(r.caseWw.value) : null,
+    cessationFilingDeadline: r.dateLimiteDeDepotApresCessation.tag === 'Present' ? iso(r.dateLimiteDeDepotApresCessation.value) : null,
+    boxA2: euros(r.caseA2),
+    boxB6: r.caseB6.tag === 'Present' ? euros(r.caseB6.value) : null,
+    boxA8: r.caseA8.map(Number),
+    boxB4: r.caseB4.map(Number),
+    totalEmployees: Number(r.nombreTotalDeSalaries),
+    employeeSplitRequired: r.repartitionDesSalariesDue,
+  }
 }
 
 /** 1330-CVAE-SD: the reference turnover brought to twelve months and the 152 500 € threshold. */
@@ -944,10 +1001,14 @@ export function cvaeReference1330(input: CvaeReference1330Input): ForMillesime<C
       boxA3: euros(r.caseA3),
       declarationRequired: r.declarationObligatoire,
       automaticFullRelief: r.degrevementAutomatiqueTotal,
+      ...(input.boxes ? { boxes: cvae1330Boxes(2025, input.boxes) } : {}),
     }
   }
   const r = Cvae1330.chiffreDAffairesDeReference(args)
-  return { available: true, millesime: input.millesime, sources, boxA3: euros(r.caseA3), declarationRequired: r.declarationObligatoire }
+  return {
+    available: true, millesime: input.millesime, sources, boxA3: euros(r.caseA3), declarationRequired: r.declarationObligatoire,
+    ...(input.boxes ? { boxes: cvae1330Boxes(input.millesime, input.boxes) } : {}),
+  }
 }
 
 interface CvaeBaseInput {
