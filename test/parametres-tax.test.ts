@@ -16,7 +16,7 @@ import { payrollTaxAdmittedRatio, payrollTaxAssociationAbatementAmount, payrollT
 import { salesAccountHeading } from '../src/api/formulaires.js'
 import { selfEmployedContributionRules } from '../src/api/paie-dirigeants.js'
 import { dividendFlatTaxRate } from '../src/api/paie-dirigeants.js'
-import { dividendCostShareRates, groupDividendDeductionRate, groupRules, nonProfessionalAssetsTaxRules, patronageReductionImputation, patronageReductionRules, vehicleDepreciationCaps } from '../src/api/is-resultat.js'
+import { dividendCostShareRates, groupDividendDeductionRate, groupRules, nonProfessionalAssetsTaxRules, patronageReductionRules, vehicleDepreciationCaps } from '../src/api/is-resultat.js'
 import { participationThresholds } from '../src/api/societes-comptes.js'
 
 const TODAY = '2026-12-13'
@@ -217,16 +217,6 @@ describe('vehicle figures', () => {
   it('companyBorneVehicleMinorationAmount: 15 000 € from 2022', () => {
     expect(on(companyBorneVehicleMinorationAmount({ asOf: TODAY })).minorationCents).toBe(15_000 * E)
     expect(companyBorneVehicleMinorationAmount({ asOf: '2021-12-31' }).applicable).toBe(false)
-  })
-})
-
-describe('mécénat imputation', () => {
-  it('patronageReductionImputation: within the tax, excess carried five exercices, oldest first', () => {
-    expect(on(patronageReductionImputation({ asOf: '2026-12-31', taxCents: 3_000 * E, reductionCents: 5_000 * E }))).toMatchObject({ carryForwardExercices: 5, imputedCents: 3_000 * E, taxLeftCents: 0, excessCents: 2_000 * E, lostCents: 0 })
-    const r = on(patronageReductionImputation({ asOf: '2026-12-31', taxCents: 10_000 * E, reductionCents: 6_000 * E, carriedForwardCents: [3_000 * E, 0, 2_000 * E, 0, 1_000 * E] }))
-    expect(r.imputedCarriedForwardCents).toEqual([3_000 * E, 0, 1_000 * E, 0, 0])
-    expect(on(patronageReductionImputation({ asOf: '2026-12-31', taxCents: 30_000_000_000 * E, reductionCents: 25_000_000_000 * E, carriedForwardCents: [10_000_000_000 * E] })).lostCents).toBe(5_000_000_000 * E)
-    expect(patronageReductionImputation({ asOf: '2003-08-30', taxCents: 0, reductionCents: 0 }).applicable).toBe(false)
   })
 })
 

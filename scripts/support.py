@@ -19,7 +19,9 @@ vocabulary `cases` of support/dimensions.json; empty when every such company
 has it). A profile that lists `cases` (the simple SASU) gets only the
 obligations whose cases are all among its own. `issue` names the draft of
 support/issues/ (or the GitHub issue number) that covers an obligation left
-out of the simple case.
+out of the simple case. A rule of inventory.json may name `cases` the same
+way: a profile with `cases` counts only the rules whose cases are all among
+its own.
 """
 import json
 import os
@@ -65,6 +67,9 @@ def validate(rows, dims, profiles, vocabulary):
                 ok = v[1:] in groups if v.startswith("@") else v in dims[dim]["values"]
                 if not ok:
                     errors.append(f"{r['id']}: {dim} has no value or group {v!r}")
+        for c in r.get("cases", []):
+            if c not in vocabulary:
+                errors.append(f"{r['id']}: case {c!r} unknown")
     ids = set()
     for p in profiles["profiles"]:
         if p["id"] in ids:
@@ -134,7 +139,7 @@ def matrix():
     for p in prof["profiles"]:
         cells = {}
         for d in domains:
-            mine = [r for r in rows if r["domain"] == d and applies(r, p["facts"], dims)]
+            mine = [r for r in rows if r["domain"] == d and applies(r, p["facts"], dims, p.get("cases"))]
             counts = {s: sum(r["status"] == s for r in mine) for s in ("calls", *OPEN, "not-suited", "no-rule")}
             open_ids = {s: [r["id"] for r in mine if r["status"] == s] for s in OPEN}
             state = "supported" if all(r["status"] in SETTLED for r in mine) else "gaps" if counts["missing"] else "partial"

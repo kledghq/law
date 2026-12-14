@@ -29,6 +29,7 @@ import * as R123178 from '../generated/Ccom_r123_178.js'
 import * as R123179 from '../generated/Ccom_r123_179.js'
 import * as Pcg1122 from '../generated/Pcg_112_2.js'
 import * as Pcg10311 from '../generated/Pcg_1031_1.js'
+import * as Pcg10312 from '../generated/Pcg_1031_2.js'
 import * as Pcg10313 from '../generated/Pcg_1031_3.js'
 import * as Pcg11311 from '../generated/Pcg_1131_1.js'
 import * as Pcg121112 from '../generated/Pcg_1211_12.js'
@@ -549,4 +550,20 @@ export function resultAllocationAccount(input: { entity: 'company' | 'solePropri
     comptes110Et119OuvertsIn: input.subAccountsOpen ?? true,
   })
   return { account: String(r.compte) as '110' | '119' | '11' | '101', sources: [pcg('1211-12', 154)] }
+}
+
+/**
+ * Whether operations may be entered in the livre-journal as one summary of
+ * their totals rather than one by one (PCG art. 1031-2): the documents to
+ * check them one by one are kept and, reading of « récapitulation au moins
+ * mensuelle », they all fall in one calendar month (`month`: its first day,
+ * null otherwise). How to group them and the date of the summary entry are
+ * the entity's choice; the article sets neither.
+ */
+export function monthlySummaryEntry(input: { operationDates: string[]; documentsKept: boolean }): { allowed: boolean; month: string | null; sources: LawSource[] } {
+  const r = Pcg10312.recapitulation({
+    datesDesOperationsIn: input.operationDates.map((d) => day(d)),
+    documentsConservesIn: input.documentsKept,
+  })
+  return { allowed: r.recapitulationPermise, month: r.moisRecapitule.tag === 'Present' ? iso(r.moisRecapitule.value) : null, sources: [pcg('1031-2', 129)] }
 }

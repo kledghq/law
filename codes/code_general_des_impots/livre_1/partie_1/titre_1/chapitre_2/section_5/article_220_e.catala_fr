@@ -4,24 +4,25 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre II : Impôt sur les bénéfices des sociétés et autres personnes morales ; Section V : Calcul de l'impôt_
 
-**Imputation de la réduction d'impôt mécénat.** Le champ ImputationMécénat
-impute sur l'impôt sur les sociétés d'un exercice la réduction de l'article
-238 bis constatée au titre de cet exercice, puis les excédents des cinq
-exercices précédents encore disponibles ; il donne ce qui reste de chacun
-et ce qui ne pourra plus servir. Il n'y a pas de restitution : la réduction
-ne s'impute que dans la limite de l'impôt.
+**Imputation de la réduction d'impôt mécénat sur l'impôt sur les
+sociétés.** Une seule rédaction depuis le 31 août 2003 (LEGIARTI000006303551).
+Le champ Imputation impute sur l'impôt sur les sociétés de l'exercice d'abord
+la réduction de l'article 238 bis constatée au titre de cet exercice (« est
+imputée sur l'impôt sur les sociétés dû au titre de l'exercice au cours
+duquel les dépenses ont été réalisées »), puis les excédents des cinq
+exercices précédents ; il donne ce qui reste de chaque excédent, ce qui est
+reporté et ce qui est perdu à l'expiration du délai.
 
-Lectures retenues :
-- la réduction de l'exercice s'impute d'abord (« est imputée sur l'impôt
-  [...] dû au titre de l'exercice au cours duquel les dépenses ont été
-  réalisées ») ; les excédents antérieurs ensuite, du plus ancien au plus
-  récent, l'article ne fixant pas d'ordre entre eux (le décret qu'il
-  annonce n'est pas dans ce dépôt) ;
-- « des cinq exercices suivant celui au titre duquel elle est constatée » :
-  l'excédent de l'exercice N sert de N+1 à N+5 ; ce qui reste de l'excédent
-  de N-5 après cet exercice est perdu ;
-- les montants sont des entrées ; l'impôt dû est celui de l'exercice avant
-  toute réduction ou crédit.
+Lectures retenues : l'impôt est celui de l'exercice avant cette imputation
+(l'appelant dit sur quel impôt, après quelles autres imputations) ; parmi les
+excédents antérieurs, le plus ancien est utilisé le premier, le texte ne
+fixant pas d'ordre ; un excédent est donné par le nombre d'exercices écoulés
+depuis celui au titre duquel il a été constaté (1 pour l'exercice suivant),
+un seul par exercice ; il ne sert plus au-delà du cinquième. La réduction
+n'est pas restituée : ce qui reste après le cinquième exercice est perdu.
+Les autres crédits et réductions, et leur restitution, relèvent de leurs
+propres articles et ne sont pas écrits ici. Avant le 31 août 2003, aucun
+texte : TexteApplicable donne AucunTexte.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -32,38 +33,43 @@ déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
 
-déclaration champ d'application ImputationMécénat:
-  # Jour de clôture de l'exercice.
+déclaration structure Excédent:
+  # Exercices écoulés depuis celui au titre duquel l'excédent est constaté.
+  donnée exercices_écoulés contenu entier
+  donnée montant contenu argent
+
+déclaration structure ExcédentImputé:
+  donnée exercices_écoulés contenu entier
+  donnée imputé contenu argent
+  donnée reste contenu argent
+
+déclaration champ d'application Imputation:
+  # Date de clôture de l'exercice.
   entrée date_appréciation contenu date
-  entrée impôt_dû contenu argent
+  # Impôt sur les sociétés dû au titre de l'exercice, avant cette imputation.
+  entrée impôt contenu argent
+  # Réduction de l'article 238 bis constatée au titre de l'exercice.
   entrée réduction_de_l_exercice contenu argent
-  # Excédents encore disponibles des exercices N-5 à N-1.
-  entrée excédent_n_moins_5 contenu argent
-  entrée excédent_n_moins_4 contenu argent
-  entrée excédent_n_moins_3 contenu argent
-  entrée excédent_n_moins_2 contenu argent
-  entrée excédent_n_moins_1 contenu argent
+  # Excédents des exercices précédents non encore utilisés.
+  entrée excédents_antérieurs contenu liste de Excédent
   interne texte contenu Texte
-  interne après_exercice contenu argent
-  interne après_5 contenu argent
-  interne après_4 contenu argent
-  interne après_3 contenu argent
-  interne après_2 contenu argent
+  interne utilisables contenu liste de Excédent
+  interne impôt_après_réduction contenu argent
   résultat applicable contenu booléen
-  # « cinq exercices », donné en résultat pour que l'API l'expose.
-  résultat exercices_de_report contenu entier
-  résultat imputé_de_l_exercice contenu argent
-  résultat imputé_n_moins_5 contenu argent
-  résultat imputé_n_moins_4 contenu argent
-  résultat imputé_n_moins_3 contenu argent
-  résultat imputé_n_moins_2 contenu argent
-  résultat imputé_n_moins_1 contenu argent
-  résultat imputé contenu argent
+  # Délai : exercices suivant celui de la constatation.
+  résultat exercices_d_utilisation contenu entier
+  résultat réduction_imputée contenu argent
+  # Partie de la réduction de l'exercice qui excède l'impôt.
+  résultat excédent_de_l_exercice contenu argent
+  résultat excédents_imputés contenu liste de ExcédentImputé
+  résultat total_imputé contenu argent
   résultat impôt_restant contenu argent
-  # Excédent de l'exercice, reportable sur les cinq suivants.
-  résultat excédent_reportable contenu argent
-  # Reste de l'excédent de N-5, qui ne peut plus servir.
-  résultat excédent_perdu contenu argent
+  # Reporté sur l'exercice suivant : l'excédent de l'exercice et les restes
+  # dont le délai n'expire pas avec cet exercice.
+  résultat reporté contenu argent
+  # Restes dont le délai expire avec cet exercice, et excédents déjà hors
+  # délai.
+  résultat perdu contenu argent
 ```
 
 ### Texte applicable
@@ -91,51 +97,70 @@ Un décret fixe les obligations déclaratives et les modalités d'imputation des
 dispositions du présent article.
 
 ```catala
-champ d'application ImputationMécénat:
+champ d'application Imputation:
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
   définition applicable égal à non (texte sous forme AucunTexte)
-  définition exercices_de_report égal à si applicable alors 5 sinon 0
 
-  définition imputé_de_l_exercice égal à
-    si non applicable alors 0 €
-    sinon si réduction_de_l_exercice < impôt_dû alors réduction_de_l_exercice
-    sinon impôt_dû
-  définition après_exercice égal à impôt_dû - imputé_de_l_exercice
+  # « des cinq exercices suivant celui au titre duquel elle est constatée »
+  définition exercices_d_utilisation sous condition texte sous forme Cgi220e_2003_08_31
+  conséquence égal à 5
 
-  définition imputé_n_moins_5 égal à
-    si non applicable alors 0 €
-    sinon si excédent_n_moins_5 < après_exercice alors excédent_n_moins_5
-    sinon après_exercice
-  définition après_5 égal à après_exercice - imputé_n_moins_5
-  définition imputé_n_moins_4 égal à
-    si non applicable alors 0 €
-    sinon si excédent_n_moins_4 < après_5 alors excédent_n_moins_4
-    sinon après_5
-  définition après_4 égal à après_5 - imputé_n_moins_4
-  définition imputé_n_moins_3 égal à
-    si non applicable alors 0 €
-    sinon si excédent_n_moins_3 < après_4 alors excédent_n_moins_3
-    sinon après_4
-  définition après_3 égal à après_4 - imputé_n_moins_3
-  définition imputé_n_moins_2 égal à
-    si non applicable alors 0 €
-    sinon si excédent_n_moins_2 < après_3 alors excédent_n_moins_2
-    sinon après_3
-  définition après_2 égal à après_3 - imputé_n_moins_2
-  définition imputé_n_moins_1 égal à
-    si non applicable alors 0 €
-    sinon si excédent_n_moins_1 < après_2 alors excédent_n_moins_1
-    sinon après_2
+  # « est imputée sur l'impôt sur les sociétés dû au titre de l'exercice au
+  # cours duquel les dépenses ont été réalisées »
+  définition réduction_imputée égal à
+    Argent.min de (Argent.positif de impôt), (Argent.positif de réduction_de_l_exercice)
+  définition excédent_de_l_exercice égal à
+    Argent.positif de réduction_de_l_exercice - réduction_imputée
+  définition impôt_après_réduction égal à
+    Argent.positif de impôt - réduction_imputée
 
-  définition imputé égal à
-    imputé_de_l_exercice + imputé_n_moins_5 + imputé_n_moins_4
-    + imputé_n_moins_3 + imputé_n_moins_2 + imputé_n_moins_1
-  définition impôt_restant égal à impôt_dû - imputé
-  définition excédent_reportable égal à
-    réduction_de_l_exercice - imputé_de_l_exercice
-  définition excédent_perdu égal à excédent_n_moins_5 - imputé_n_moins_5
+  # « L'excédent éventuel est utilisé pour le paiement de l'impôt [...] des
+  # cinq exercices suivant » : les excédents dans le délai, le plus ancien
+  # d'abord (lecture).
+  définition utilisables égal à
+    liste de e parmi excédents_antérieurs tel que
+      e.exercices_écoulés >= 1 et e.exercices_écoulés <= exercices_d_utilisation
+  définition excédents_imputés égal à
+    transforme chaque e parmi utilisables en
+      (soit avant égal à
+         somme argent de
+           (transforme chaque a parmi
+              (liste de a parmi utilisables tel que
+                 a.exercices_écoulés > e.exercices_écoulés)
+            en Argent.positif de a.montant)
+       dans
+       soit imputé égal à
+         Argent.min de (Argent.positif de e.montant),
+           (Argent.positif de (impôt_après_réduction - avant))
+       dans
+       ExcédentImputé {
+         -- exercices_écoulés: e.exercices_écoulés
+         -- imputé: imputé
+         -- reste: Argent.positif de e.montant - imputé })
+  définition total_imputé égal à
+    réduction_imputée
+    + somme argent de (transforme chaque e parmi excédents_imputés en e.imputé)
+  définition impôt_restant égal à Argent.positif de impôt - total_imputé
+  définition reporté égal à
+    excédent_de_l_exercice
+    + somme argent de
+      (transforme chaque e parmi
+         (liste de e parmi excédents_imputés tel que
+            e.exercices_écoulés < exercices_d_utilisation)
+       en e.reste)
+  définition perdu égal à
+    somme argent de
+      (transforme chaque e parmi
+         (liste de e parmi excédents_imputés tel que
+            e.exercices_écoulés >= exercices_d_utilisation)
+       en e.reste)
+    + somme argent de
+      (transforme chaque e parmi
+         (liste de e parmi excédents_antérieurs tel que
+            e.exercices_écoulés > exercices_d_utilisation)
+       en Argent.positif de e.montant)
 ```
 
 ### Tests
@@ -155,66 +180,59 @@ champ d'application TestAvant:
 ```catala
 #[test]
 déclaration champ d'application TestImputation:
-  résultat dans_l_impôt contenu ImputationMécénat
-  résultat excédent contenu ImputationMécénat
-  résultat reports contenu ImputationMécénat
-  résultat grands_montants contenu ImputationMécénat
+  résultat r contenu Imputation
 
 champ d'application TestImputation:
-  définition dans_l_impôt égal à résultat de ImputationMécénat avec {
-    -- date_appréciation: |2026-12-31| -- impôt_dû: 10 000 €
+  # Impôt 10 000 €, réduction de l'exercice 4 000 €, excédents de 3 000 €
+  # (cinquième exercice), 5 000 € (deuxième) et 1 000 € (sixième, hors
+  # délai) : 4 000 € puis 3 000 € puis 3 000 € des 5 000 €.
+  définition r égal à résultat de Imputation avec {
+    -- date_appréciation: |2026-12-31|
+    -- impôt: 10 000 €
     -- réduction_de_l_exercice: 4 000 €
-    -- excédent_n_moins_5: 0 € -- excédent_n_moins_4: 0 €
-    -- excédent_n_moins_3: 0 € -- excédent_n_moins_2: 0 €
-    -- excédent_n_moins_1: 0 € }
-  assertion dans_l_impôt.imputé = 4 000 € et dans_l_impôt.impôt_restant = 6 000 €
-  assertion dans_l_impôt.excédent_reportable = 0 €
-  assertion dans_l_impôt.exercices_de_report = 5
-
-  # Réduction supérieure à l'impôt : pas de restitution, l'excédent est
-  # reportable.
-  définition excédent égal à résultat de ImputationMécénat avec {
-    -- date_appréciation: |2026-12-31| -- impôt_dû: 3 000 €
-    -- réduction_de_l_exercice: 5 000 €
-    -- excédent_n_moins_5: 0 € -- excédent_n_moins_4: 0 €
-    -- excédent_n_moins_3: 0 € -- excédent_n_moins_2: 0 €
-    -- excédent_n_moins_1: 0 € }
-  assertion excédent.imputé = 3 000 € et excédent.impôt_restant = 0 €
-  assertion excédent.excédent_reportable = 2 000 €
-
-  # Excédents antérieurs : le plus ancien d'abord ; le reste de N-5 est
-  # perdu.
-  définition reports égal à résultat de ImputationMécénat avec {
-    -- date_appréciation: |2026-12-31| -- impôt_dû: 10 000 €
-    -- réduction_de_l_exercice: 6 000 €
-    -- excédent_n_moins_5: 3 000 € -- excédent_n_moins_4: 0 €
-    -- excédent_n_moins_3: 2 000 € -- excédent_n_moins_2: 0 €
-    -- excédent_n_moins_1: 1 000 € }
-  assertion reports.imputé_de_l_exercice = 6 000 €
-  assertion reports.imputé_n_moins_5 = 3 000 €
-  assertion reports.imputé_n_moins_3 = 1 000 €
-  assertion reports.imputé_n_moins_1 = 0 €
-  assertion reports.excédent_perdu = 0 € et reports.impôt_restant = 0 €
-
-  définition grands_montants égal à résultat de ImputationMécénat avec {
-    -- date_appréciation: |2026-12-31| -- impôt_dû: 30 000 000 000 €
-    -- réduction_de_l_exercice: 25 000 000 000 €
-    -- excédent_n_moins_5: 10 000 000 000 € -- excédent_n_moins_4: 0 €
-    -- excédent_n_moins_3: 0 € -- excédent_n_moins_2: 0 €
-    -- excédent_n_moins_1: 0 € }
-  assertion grands_montants.imputé_n_moins_5 = 5 000 000 000 €
-  assertion grands_montants.excédent_perdu = 5 000 000 000 €
+    -- excédents_antérieurs: [
+         Excédent { -- exercices_écoulés: 2 -- montant: 5 000 € };
+         Excédent { -- exercices_écoulés: 5 -- montant: 3 000 € };
+         Excédent { -- exercices_écoulés: 6 -- montant: 1 000 € } ] }
+  assertion r.applicable
+  assertion r.réduction_imputée = 4 000 €
+  assertion r.excédent_de_l_exercice = 0 €
+  assertion r.total_imputé = 10 000 €
+  assertion r.impôt_restant = 0 €
+  assertion r.reporté = 2 000 €
+  assertion r.perdu = 1 000 €
 
 #[test]
-déclaration champ d'application TestAvantImputation:
-  résultat r contenu ImputationMécénat
+déclaration champ d'application TestImputationExcédent:
+  résultat r contenu Imputation
 
-champ d'application TestAvantImputation:
-  définition r égal à résultat de ImputationMécénat avec {
-    -- date_appréciation: |2003-08-30| -- impôt_dû: 10 000 €
-    -- réduction_de_l_exercice: 4 000 €
-    -- excédent_n_moins_5: 0 € -- excédent_n_moins_4: 0 €
-    -- excédent_n_moins_3: 0 € -- excédent_n_moins_2: 0 €
-    -- excédent_n_moins_1: 0 € }
-  assertion non r.applicable et r.imputé = 0 €
+champ d'application TestImputationExcédent:
+  # Impôt 1 000 €, réduction 2 500 €, excédent de 500 € au cinquième
+  # exercice : 1 500 € reportés, 500 € perdus.
+  définition r égal à résultat de Imputation avec {
+    -- date_appréciation: |2003-08-31|
+    -- impôt: 1 000 €
+    -- réduction_de_l_exercice: 2 500 €
+    -- excédents_antérieurs: [
+         Excédent { -- exercices_écoulés: 5 -- montant: 500 € } ] }
+  assertion r.exercices_d_utilisation = 5
+  assertion r.réduction_imputée = 1 000 €
+  assertion r.excédent_de_l_exercice = 1 500 €
+  assertion r.reporté = 1 500 €
+  assertion r.perdu = 500 €
+
+#[test]
+déclaration champ d'application TestImputationGrandsMontants:
+  résultat r contenu Imputation
+
+champ d'application TestImputationGrandsMontants:
+  # Au-delà de 2^31 centimes.
+  définition r égal à résultat de Imputation avec {
+    -- date_appréciation: |2026-12-31|
+    -- impôt: 30 000 000 €
+    -- réduction_de_l_exercice: 25 000 000 €
+    -- excédents_antérieurs: [
+         Excédent { -- exercices_écoulés: 1 -- montant: 10 000 000 € } ] }
+  assertion r.total_imputé = 30 000 000 €
+  assertion r.reporté = 5 000 000 €
 ```

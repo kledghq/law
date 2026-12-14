@@ -19,7 +19,6 @@ import * as A223A from '../generated/Cgi_223_a.js'
 import * as A46ZF from '../generated/Cgian3_46_quater_0_zf.js'
 import * as A235TerC from '../generated/Cgi_235_ter_c.js'
 import * as A238Bis from '../generated/Cgi_238_bis.js'
-import * as A220E from '../generated/Cgi_220_e.js'
 import * as A239BisAA from '../generated/Cgi_239_bis_aa.js'
 import * as A244QuaterW from '../generated/Cgi_244_quater_w.js'
 import * as A1668D from '../generated/Cgi_1668_d.js'
@@ -1669,55 +1668,3 @@ export function returnAttachments(input: ReturnAttachmentsInput): Dated<{ docume
   }
 }
 
-export interface PatronageReductionImputation {
-  /** Exercices after the one of the reduction over which its excess is used (5). */
-  carryForwardExercices: number
-  /** Imputed: the reduction of the exercice, then the excesses of N-5 to N-1 (oldest first). */
-  imputedCurrentCents: number
-  imputedCarriedForwardCents: number[]
-  imputedCents: number
-  taxLeftCents: number
-  /** The excess of the exercice, usable over the five next ones; never refunded. */
-  excessCents: number
-  /** What is left of the excess of N-5, which can no longer be used. */
-  lostCents: number
-}
-
-/**
- * Imputation of the mécénat reduction (CGI art. 238 bis) on the IS of the
- * exercice closed on `asOf` (CGI art. 220 E): the reduction of the exercice
- * first, within the tax, then the excesses of the five exercices before,
- * oldest first (the article sets no order between them); the excess is
- * carried forward over five exercices, never refunded. `carriedForwardCents`
- * holds the excesses still available, N-5 first (at most five; missing ones
- * count 0). `taxCents`: the IS of the exercice before any reduction or credit.
- */
-export function patronageReductionImputation(input: { asOf: string; taxCents: number; reductionCents: number; carriedForwardCents?: number[] }): Dated<PatronageReductionImputation> {
-  const fwd = input.carriedForwardCents ?? []
-  if (fwd.length > 5) throw new RangeError(`carriedForwardCents holds at most five exercices, got ${fwd.length}`)
-  const at = (i: number): bigint => money(fwd[i] ?? 0, 'carriedForwardCents')
-  const r = A220E.imputationMecenat({
-    dateAppreciationIn: day(input.asOf),
-    impotDuIn: money(input.taxCents, 'taxCents'),
-    reductionDeLExerciceIn: money(input.reductionCents, 'reductionCents'),
-    excedentNMoins5In: at(0),
-    excedentNMoins4In: at(1),
-    excedentNMoins3In: at(2),
-    excedentNMoins2In: at(3),
-    excedentNMoins1In: at(4),
-  })
-  if (!r.applicable) return { applicable: false, asOf: input.asOf }
-  return {
-    applicable: true,
-    asOf: input.asOf,
-    version: 'Cgi220e_2003_08_31',
-    sources: [art('CGI, art. 220 E', 'LEGIARTI000006303551')],
-    carryForwardExercices: Number(r.exercicesDeReport),
-    imputedCurrentCents: cents(r.imputeDeLExercice),
-    imputedCarriedForwardCents: [r.imputeNMoins5, r.imputeNMoins4, r.imputeNMoins3, r.imputeNMoins2, r.imputeNMoins1].map(cents),
-    imputedCents: cents(r.impute),
-    taxLeftCents: cents(r.impotRestant),
-    excessCents: cents(r.excedentReportable),
-    lostCents: cents(r.excedentPerdu),
-  }
-}

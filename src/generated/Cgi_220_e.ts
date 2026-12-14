@@ -18,80 +18,58 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 33, 12, 33, 17, ["Code général des impôts, article 220 E"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 52, 12, 52, 22, ["Code général des impôts, article 220 E"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 54, 12, 54, 31, ["Code général des impôts, article 220 E"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 55, 12, 55, 32, ["Code général des impôts, article 220 E"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 56, 12, 56, 28, ["Code général des impôts, article 220 E"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 57, 12, 57, 28, ["Code général des impôts, article 220 E"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 58, 12, 58, 28, ["Code général des impôts, article 220 E"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 59, 12, 59, 28, ["Code général des impôts, article 220 E"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 60, 12, 60, 28, ["Code général des impôts, article 220 E"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 61, 12, 61, 18, ["Code général des impôts, article 220 E"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 62, 12, 62, 25, ["Code général des impôts, article 220 E"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 64, 12, 64, 31, ["Code général des impôts, article 220 E"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 66, 12, 66, 26, ["Code général des impôts, article 220 E"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 74, 27, 74, 37, ["Texte applicable", "Code général des impôts, article 220 E"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 79, 22, 79, 40, ["Texte applicable", "Code général des impôts, article 220 E"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 96, 5, 97, 57, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 98, 32, 98, 65, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 98, 37, 98, 42, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 99, 41, 99, 70, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 102, 5, 104, 19, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 105, 36, 105, 67, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 108, 5, 110, 25, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 109, 35, 109, 49, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 110, 11, 110, 25, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 111, 29, 111, 43, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 111, 29, 111, 62, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 113, 5, 115, 18, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 114, 35, 114, 42, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 115, 11, 115, 18, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 116, 29, 116, 36, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 116, 29, 116, 55, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 118, 5, 120, 18, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 119, 35, 119, 42, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 120, 11, 120, 18, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 121, 29, 121, 36, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 121, 29, 121, 55, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 123, 5, 125, 18, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 124, 35, 124, 42, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 125, 11, 125, 18, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 126, 29, 126, 36, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 126, 29, 126, 55, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 128, 5, 130, 18, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 129, 35, 129, 42, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 130, 11, 130, 18, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 133, 5, 134, 61, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 135, 35, 135, 52, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 137, 5, 137, 51, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 138, 36, 138, 73, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
-const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 146, 12, 146, 17, ["Tests", "Code général des impôts, article 220 E"])
-const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 150, 5, 151, 52, ["Tests", "Code général des impôts, article 220 E"])
-const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 152, 3, 152, 40, ["Tests", "Code général des impôts, article 220 E"])
-const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 158, 12, 158, 24, ["Tests", "Code général des impôts, article 220 E"])
-const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 159, 12, 159, 20, ["Tests", "Code général des impôts, article 220 E"])
-const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 160, 12, 160, 19, ["Tests", "Code général des impôts, article 220 E"])
-const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 161, 12, 161, 27, ["Tests", "Code général des impôts, article 220 E"])
-const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 164, 34, 169, 33, ["Tests", "Code général des impôts, article 220 E"])
-const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 170, 3, 170, 82, ["Tests", "Code général des impôts, article 220 E"])
-const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 171, 3, 171, 51, ["Tests", "Code général des impôts, article 220 E"])
-const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 172, 3, 172, 49, ["Tests", "Code général des impôts, article 220 E"])
-const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 176, 30, 181, 33, ["Tests", "Code général des impôts, article 220 E"])
-const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 182, 3, 182, 70, ["Tests", "Code général des impôts, article 220 E"])
-const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 183, 3, 183, 51, ["Tests", "Code général des impôts, article 220 E"])
-const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 187, 29, 192, 37, ["Tests", "Code général des impôts, article 220 E"])
-const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 193, 3, 193, 51, ["Tests", "Code général des impôts, article 220 E"])
-const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 194, 3, 194, 47, ["Tests", "Code général des impôts, article 220 E"])
-const $P65 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 195, 3, 195, 47, ["Tests", "Code général des impôts, article 220 E"])
-const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 196, 3, 196, 43, ["Tests", "Code général des impôts, article 220 E"])
-const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 197, 3, 197, 72, ["Tests", "Code général des impôts, article 220 E"])
-const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 199, 37, 204, 33, ["Tests", "Code général des impôts, article 220 E"])
-const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 205, 3, 205, 63, ["Tests", "Code général des impôts, article 220 E"])
-const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 206, 3, 206, 61, ["Tests", "Code général des impôts, article 220 E"])
-const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 210, 12, 210, 13, ["Tests", "Code général des impôts, article 220 E"])
-const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 213, 23, 218, 33, ["Tests", "Code général des impôts, article 220 E"])
-const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 219, 3, 219, 47, ["Tests", "Code général des impôts, article 220 E"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 34, 12, 34, 17, ["Code général des impôts, article 220 E"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 58, 12, 58, 22, ["Code général des impôts, article 220 E"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 60, 12, 60, 35, ["Code général des impôts, article 220 E"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 61, 12, 61, 29, ["Code général des impôts, article 220 E"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 63, 12, 63, 34, ["Code général des impôts, article 220 E"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 64, 12, 64, 29, ["Code général des impôts, article 220 E"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 65, 12, 65, 24, ["Code général des impôts, article 220 E"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 66, 12, 66, 25, ["Code général des impôts, article 220 E"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 69, 12, 69, 19, ["Code général des impôts, article 220 E"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 72, 12, 72, 17, ["Code général des impôts, article 220 E"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 80, 27, 80, 37, ["Texte applicable", "Code général des impôts, article 220 E"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 85, 22, 85, 40, ["Texte applicable", "Code général des impôts, article 220 E"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 102, 5, 103, 57, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 104, 32, 104, 65, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 104, 37, 104, 42, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 107, 53, 107, 58, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 108, 22, 108, 23, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 113, 5, 113, 89, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 115, 5, 115, 66, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 117, 5, 117, 48, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 123, 5, 124, 81, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 126, 5, 141, 59, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 126, 31, 126, 42, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 130, 33, 130, 44, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 136, 32, 136, 53, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 143, 5, 144, 80, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 145, 35, 145, 73, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 147, 5, 152, 19, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 154, 5, 163, 39, ["Version à compter du 2003-08-31", "Code général des impôts, article 220 E"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 171, 12, 171, 17, ["Tests", "Code général des impôts, article 220 E"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 175, 5, 176, 52, ["Tests", "Code général des impôts, article 220 E"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 177, 3, 177, 40, ["Tests", "Code général des impôts, article 220 E"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 183, 12, 183, 13, ["Tests", "Code général des impôts, article 220 E"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 189, 23, 196, 70, ["Tests", "Code général des impôts, article 220 E"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 197, 3, 197, 25, ["Tests", "Code général des impôts, article 220 E"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 198, 3, 198, 42, ["Tests", "Code général des impôts, article 220 E"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 199, 3, 199, 43, ["Tests", "Code général des impôts, article 220 E"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 200, 3, 200, 38, ["Tests", "Code général des impôts, article 220 E"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 201, 3, 201, 34, ["Tests", "Code général des impôts, article 220 E"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 202, 3, 202, 32, ["Tests", "Code général des impôts, article 220 E"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 203, 3, 203, 30, ["Tests", "Code général des impôts, article 220 E"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 207, 12, 207, 13, ["Tests", "Code général des impôts, article 220 E"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 212, 23, 217, 68, ["Tests", "Code général des impôts, article 220 E"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 218, 3, 218, 42, ["Tests", "Code général des impôts, article 220 E"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 219, 3, 219, 42, ["Tests", "Code général des impôts, article 220 E"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 220, 3, 220, 47, ["Tests", "Code général des impôts, article 220 E"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 221, 3, 221, 32, ["Tests", "Code général des impôts, article 220 E"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 222, 3, 222, 28, ["Tests", "Code général des impôts, article 220 E"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 226, 12, 226, 13, ["Tests", "Code général des impôts, article 220 E"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 230, 23, 235, 75, ["Tests", "Code général des impôts, article 220 E"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 236, 3, 236, 42, ["Tests", "Code général des impôts, article 220 E"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr", 237, 3, 237, 36, ["Tests", "Code général des impôts, article 220 E"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -105,19 +83,27 @@ export interface TexteApplicable {
   readonly texte: Texte;
 }
 
-export interface ImputationMecenat {
-  readonly applicable: boolean;
-  readonly exercicesDeReport: R.Integer;
-  readonly imputeDeLExercice: R.Money;
-  readonly imputeNMoins5: R.Money;
-  readonly imputeNMoins4: R.Money;
-  readonly imputeNMoins3: R.Money;
-  readonly imputeNMoins2: R.Money;
-  readonly imputeNMoins1: R.Money;
+export interface Excedent {
+  readonly exercicesEcoules: R.Integer;
+  readonly montant: R.Money;
+}
+
+export interface ExcedentImpute {
+  readonly exercicesEcoules: R.Integer;
   readonly impute: R.Money;
+  readonly reste: R.Money;
+}
+
+export interface Imputation {
+  readonly applicable: boolean;
+  readonly exercicesDUtilisation: R.Integer;
+  readonly reductionImputee: R.Money;
+  readonly excedentDeLExercice: R.Money;
+  readonly excedentsImputes: readonly (ExcedentImpute)[];
+  readonly totalImpute: R.Money;
   readonly impotRestant: R.Money;
-  readonly excedentReportable: R.Money;
-  readonly excedentPerdu: R.Money;
+  readonly reporte: R.Money;
+  readonly perdu: R.Money;
 }
 
 export interface TestAvant {
@@ -125,29 +111,26 @@ export interface TestAvant {
 }
 
 export interface TestImputation {
-  readonly dansLImpot: ImputationMecenat;
-  readonly excedent: ImputationMecenat;
-  readonly reports: ImputationMecenat;
-  readonly grandsMontants: ImputationMecenat;
+  readonly r: Imputation;
 }
 
-export interface TestAvantImputation {
-  readonly r: ImputationMecenat;
+export interface TestImputationExcedent {
+  readonly r: Imputation;
+}
+
+export interface TestImputationGrandsMontants {
+  readonly r: Imputation;
 }
 
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
 
-export interface ImputationMecenatIn {
+export interface ImputationIn {
   readonly dateAppreciationIn: R.CDate;
-  readonly impotDuIn: R.Money;
+  readonly impotIn: R.Money;
   readonly reductionDeLExerciceIn: R.Money;
-  readonly excedentNMoins5In: R.Money;
-  readonly excedentNMoins4In: R.Money;
-  readonly excedentNMoins3In: R.Money;
-  readonly excedentNMoins2In: R.Money;
-  readonly excedentNMoins1In: R.Money;
+  readonly excedentsAnterieursIn: readonly (Excedent)[];
 }
 
 export interface TestAvantIn {
@@ -156,10 +139,13 @@ export interface TestAvantIn {
 export interface TestImputationIn {
 }
 
-export interface TestAvantImputationIn {
+export interface TestImputationExcedentIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73];
+export interface TestImputationGrandsMontantsIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -170,12 +156,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2003, 8, 31)) >= 0)) {
-    texte1 = R.present([R.inj("Cgi220e2003_08_31", R.UNIT, 1), loc[14]] as const);
+    texte1 = R.present([R.inj("Cgi220e2003_08_31", R.UNIT, 1), loc[11]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[13]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[10]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -191,15 +177,11 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   return { texte: texte };
 }
 
-export function imputationMecenat(imputationMecenatIn: ImputationMecenatIn): ImputationMecenat {
+export function imputation(imputationIn: ImputationIn): Imputation {
   let dateAppreciation!: R.CDate;
-  let impotDu!: R.Money;
+  let impot!: R.Money;
   let reductionDeLExercice!: R.Money;
-  let excedentNMoins5!: R.Money;
-  let excedentNMoins4!: R.Money;
-  let excedentNMoins3!: R.Money;
-  let excedentNMoins2!: R.Money;
-  let excedentNMoins1!: R.Money;
+  let excedentsAnterieurs!: readonly (Excedent)[];
   let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
   let result!: TexteApplicable;
   let result1!: TexteApplicable;
@@ -208,62 +190,58 @@ export function imputationMecenat(imputationMecenatIn: ImputationMecenatIn): Imp
   let applicable1!: Texte;
   let arg!: any;
   let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
-  let exercicesDeReport!: R.Integer;
-  let exercicesDeReport__1!: R.Integer;
-  let exercicesDeReport__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
-  let imputeDeLExercice!: R.Money;
-  let imputeDeLExercice__1!: R.Money;
-  let imputeDeLExercice__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let apresExercice!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let imputeNMoins5!: R.Money;
-  let imputeNMoins5__1!: R.Money;
-  let imputeNMoins51!: R.Money;
-  let imputeNMoins5__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let apres5!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let apres5__1!: R.Money;
-  let imputeNMoins4!: R.Money;
-  let imputeNMoins4__1!: R.Money;
-  let imputeNMoins41!: R.Money;
-  let imputeNMoins4__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let apres4!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let apres4__1!: R.Money;
-  let imputeNMoins3!: R.Money;
-  let imputeNMoins3__1!: R.Money;
-  let imputeNMoins31!: R.Money;
-  let imputeNMoins3__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let apres3!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let apres3__1!: R.Money;
-  let imputeNMoins2!: R.Money;
-  let imputeNMoins2__1!: R.Money;
-  let imputeNMoins21!: R.Money;
-  let imputeNMoins2__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let apres2!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let apres2__1!: R.Money;
-  let imputeNMoins1!: R.Money;
-  let imputeNMoins1__1!: R.Money;
-  let imputeNMoins11!: R.Money;
-  let imputeNMoins1__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let impute!: R.Money;
-  let impute__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let exercicesDUtilisation!: R.Integer;
+  let exercicesDUtilisation__1!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let exercicesDUtilisation1!: boolean;
+  let exercicesDUtilisation1__1!: Texte;
+  let utilisables!: R.Option<readonly [readonly (Excedent)[], R.SourcePosition]>;
+  let utilisables__1!: ((a0: Excedent) => boolean);
+  let reductionImputee!: R.Money;
+  let reductionImputee__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let impotApresReduction!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let excedentDeLExercice!: R.Money;
+  let excedentDeLExercice__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let excedentsImputes!: readonly (ExcedentImpute)[];
+  let excedentsImputes__1!: ((a0: Excedent) => ExcedentImpute);
+  let excedentsImputes__2!: readonly (Excedent)[];
+  let excedentsImputes__3!: R.Option<readonly [readonly (ExcedentImpute)[], R.SourcePosition]>;
+  let totalImpute!: R.Money;
+  let totalImpute__1!: R.Money;
+  let totalImpute1!: ((a0: R.Money, a1: R.Money) => R.Money);
+  let totalImpute1__1!: ((a0: ExcedentImpute) => R.Money);
+  let totalImpute1__2!: R.Option<R.Money>;
+  let x!: R.Money;
+  let totalImpute__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let impotRestant!: R.Money;
   let impotRestant__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let excedentReportable!: R.Money;
-  let excedentReportable__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let excedentPerdu!: R.Money;
-  let excedentPerdu__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  dateAppreciation = imputationMecenatIn.dateAppreciationIn;
-  impotDu = imputationMecenatIn.impotDuIn;
-  reductionDeLExercice = imputationMecenatIn.reductionDeLExerciceIn;
-  excedentNMoins5 = imputationMecenatIn.excedentNMoins5In;
-  excedentNMoins4 = imputationMecenatIn.excedentNMoins4In;
-  excedentNMoins3 = imputationMecenatIn.excedentNMoins3In;
-  excedentNMoins2 = imputationMecenatIn.excedentNMoins2In;
-  excedentNMoins1 = imputationMecenatIn.excedentNMoins1In;
+  let reporte!: R.Money;
+  let reporte__1!: R.Money;
+  let reporte1!: ((a0: R.Money, a1: R.Money) => R.Money);
+  let reporte1__1!: ((a0: ExcedentImpute) => R.Money);
+  let reporte1__2!: ((a0: ExcedentImpute) => boolean);
+  let reporte1__3!: R.Option<R.Money>;
+  let reporte__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let perdu!: R.Money;
+  let perdu__1!: R.Money;
+  let perdu1!: ((a0: R.Money, a1: R.Money) => R.Money);
+  let perdu1__1!: ((a0: ExcedentImpute) => R.Money);
+  let perdu1__2!: ((a0: ExcedentImpute) => boolean);
+  let perdu1__3!: R.Option<R.Money>;
+  let perdu__2!: R.Money;
+  let perdu2!: ((a0: R.Money, a1: R.Money) => R.Money);
+  let perdu2__1!: ((a0: Excedent) => R.Money);
+  let perdu2__2!: ((a0: Excedent) => boolean);
+  let perdu2__3!: R.Option<R.Money>;
+  let perdu__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  dateAppreciation = imputationIn.dateAppreciationIn;
+  impot = imputationIn.impotIn;
+  reductionDeLExercice = imputationIn.reductionDeLExerciceIn;
+  excedentsAnterieurs = imputationIn.excedentsAnterieursIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[15]] as const);
+  texte = R.present([result1.texte, loc[12]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[14]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -275,7 +253,7 @@ export function imputationMecenat(imputationMecenatIn: ImputationMecenatIn): Imp
   else if (applicable1.tag === "Cgi220e2003_08_31") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[16]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[13]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -283,252 +261,210 @@ export function imputationMecenat(imputationMecenatIn: ImputationMecenatIn): Imp
     arg = applicable__2.value;
     applicable = arg[0];
   }
-  if (applicable) {
-    exercicesDeReport__1 = BigInt(5);
-  } else {
-     exercicesDeReport__1 = BigInt(0);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[15]);
   }
-  exercicesDeReport__2 = R.present([exercicesDeReport__1, loc[18]] as const);
-  if (exercicesDeReport__2.tag === "Absent") {
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    exercicesDUtilisation1__1 = arg[0];
+  }
+  if (exercicesDUtilisation1__1.tag === "AucunTexte") {
+    exercicesDUtilisation1 = false;
+  }
+  else if (exercicesDUtilisation1__1.tag === "Cgi220e2003_08_31") {
+    exercicesDUtilisation1 = true;
+  }
+  if (exercicesDUtilisation1) {
+    exercicesDUtilisation__1 = R.present([BigInt(5), loc[16]] as const);
+  } else {
+     exercicesDUtilisation__1 = R.absent;
+  }
+  if (exercicesDUtilisation__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
-  else if (exercicesDeReport__2.tag === "Present") {
-    arg = exercicesDeReport__2.value;
-    exercicesDeReport = arg[0];
+  else if (exercicesDUtilisation__1.tag === "Present") {
+    arg = exercicesDUtilisation__1.value;
+    exercicesDUtilisation = arg[0];
   }
-  if ((!applicable)) {
-    imputeDeLExercice__1 = BigInt(0);
-  } else {
-     if ((reductionDeLExercice < impotDu)) {
-       imputeDeLExercice__1 = reductionDeLExercice;
-     } else {
-        imputeDeLExercice__1 = impotDu;
-     }
-  }
-  imputeDeLExercice__2 = R.present([imputeDeLExercice__1, loc[19]] as const);
-  if (imputeDeLExercice__2.tag === "Absent") {
+  utilisables__1 = (e: Excedent): boolean => {
+                     return ((e.exercicesEcoules >= BigInt(1)) && (e.exercicesEcoules <= exercicesDUtilisation));
+  };
+  utilisables = R.present([R.filter(utilisables__1, excedentsAnterieurs), loc[20]] as const);
+  reductionImputee__1 = R.present([moneyFr.min(moneyFr.positif(impot), moneyFr.positif(reductionDeLExercice)), loc[17]] as const);
+  if (reductionImputee__1.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
-  else if (imputeDeLExercice__2.tag === "Present") {
-    arg = imputeDeLExercice__2.value;
-    imputeDeLExercice = arg[0];
+  else if (reductionImputee__1.tag === "Present") {
+    arg = reductionImputee__1.value;
+    reductionImputee = arg[0];
   }
-  apresExercice = R.present([(impotDu - imputeDeLExercice), loc[20]] as const);
-  if ((!applicable)) {
-    imputeNMoins5__1 = BigInt(0);
-  } else {
-     if (apresExercice.tag === "Absent") {
-       R.error("NoValue", loc[22]);
-     }
-     else if (apresExercice.tag === "Present") {
-       arg = apresExercice.value;
-       imputeNMoins51 = arg[0];
-     }
-     if ((excedentNMoins5 < imputeNMoins51)) {
-       imputeNMoins5__1 = excedentNMoins5;
-     } else {
-        if (apresExercice.tag === "Absent") {
-          R.error("NoValue", loc[23]);
-        }
-        else if (apresExercice.tag === "Present") {
-          arg = apresExercice.value;
-          imputeNMoins5__1 = arg[0];
-        }
-     }
-  }
-  imputeNMoins5__2 = R.present([imputeNMoins5__1, loc[21]] as const);
-  if (imputeNMoins5__2.tag === "Absent") {
+  impotApresReduction = R.present([(moneyFr.positif(impot) - reductionImputee), loc[19]] as const);
+  excedentDeLExercice__1 = R.present([(moneyFr.positif(reductionDeLExercice) - reductionImputee), loc[18]] as const);
+  if (excedentDeLExercice__1.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
-  else if (imputeNMoins5__2.tag === "Present") {
-    arg = imputeNMoins5__2.value;
-    imputeNMoins5 = arg[0];
+  else if (excedentDeLExercice__1.tag === "Present") {
+    arg = excedentDeLExercice__1.value;
+    excedentDeLExercice = arg[0];
   }
-  if (apresExercice.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+  excedentsImputes__1 = (e__1: Excedent): ExcedentImpute => {
+                          let avant!: R.Money;
+                          let avant__1!: ((a0: R.Money, a1: R.Money) => R.Money);
+                          let avant__2!: ((a0: Excedent) => R.Money);
+                          let avant__3!: ((a0: Excedent) => boolean);
+                          let avant__4!: readonly (Excedent)[];
+                          let arg!: any;
+                          let avant__5!: R.Option<R.Money>;
+                          let x!: R.Money;
+                          let impute!: R.Money;
+                          let impute__1!: R.Money;
+                          avant__1 = (sum1: R.Money, sum2: R.Money): R.Money => {
+                                       return (sum1 + sum2);
+                          };
+                          avant__2 = (a: Excedent): R.Money => {
+                                       return moneyFr.positif(a.montant);
+                          };
+                          avant__3 = (a__1: Excedent): boolean => {
+                                       return (a__1.exercicesEcoules > e__1.exercicesEcoules);
+                          };
+                          if (utilisables.tag === "Absent") {
+                            R.error("NoValue", loc[23]);
+                          }
+                          else if (utilisables.tag === "Present") {
+                            arg = utilisables.value;
+                            avant__4 = arg[0];
+                          }
+                          avant__5 = R.reduce(avant__1, R.map(avant__2, R.filter(avant__3, avant__4)));
+                          if (avant__5.tag === "Absent") {
+                            avant = BigInt(0);
+                          }
+                          else if (avant__5.tag === "Present") {
+                            x = avant__5.value;
+                            avant = x;
+                          }
+                          if (impotApresReduction.tag === "Absent") {
+                            R.error("NoValue", loc[24]);
+                          }
+                          else if (impotApresReduction.tag === "Present") {
+                            arg = impotApresReduction.value;
+                            impute__1 = arg[0];
+                          }
+                          impute = moneyFr.min(moneyFr.positif(e__1.montant), moneyFr.positif((impute__1 - avant)));
+                          return { exercicesEcoules: e__1.exercicesEcoules, impute: impute, reste: (moneyFr.positif(e__1.montant) - impute) };
+  };
+  if (utilisables.tag === "Absent") {
+    R.error("NoValue", loc[22]);
   }
-  else if (apresExercice.tag === "Present") {
-    arg = apresExercice.value;
-    apres5__1 = arg[0];
+  else if (utilisables.tag === "Present") {
+    arg = utilisables.value;
+    excedentsImputes__2 = arg[0];
   }
-  apres5 = R.present([(apres5__1 - imputeNMoins5), loc[25]] as const);
-  if ((!applicable)) {
-    imputeNMoins4__1 = BigInt(0);
-  } else {
-     if (apres5.tag === "Absent") {
-       R.error("NoValue", loc[27]);
-     }
-     else if (apres5.tag === "Present") {
-       arg = apres5.value;
-       imputeNMoins41 = arg[0];
-     }
-     if ((excedentNMoins4 < imputeNMoins41)) {
-       imputeNMoins4__1 = excedentNMoins4;
-     } else {
-        if (apres5.tag === "Absent") {
-          R.error("NoValue", loc[28]);
-        }
-        else if (apres5.tag === "Present") {
-          arg = apres5.value;
-          imputeNMoins4__1 = arg[0];
-        }
-     }
-  }
-  imputeNMoins4__2 = R.present([imputeNMoins4__1, loc[26]] as const);
-  if (imputeNMoins4__2.tag === "Absent") {
+  excedentsImputes__3 = R.present([R.map(excedentsImputes__1, excedentsImputes__2), loc[21]] as const);
+  if (excedentsImputes__3.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
-  else if (imputeNMoins4__2.tag === "Present") {
-    arg = imputeNMoins4__2.value;
-    imputeNMoins4 = arg[0];
+  else if (excedentsImputes__3.tag === "Present") {
+    arg = excedentsImputes__3.value;
+    excedentsImputes = arg[0];
   }
-  if (apres5.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+  totalImpute1 = (sum1__1: R.Money, sum2__1: R.Money): R.Money => {
+                   return (sum1__1 + sum2__1);
+  };
+  totalImpute1__1 = (e__2: ExcedentImpute): R.Money => {
+                      return e__2.impute;
+  };
+  totalImpute1__2 = R.reduce(totalImpute1, R.map(totalImpute1__1, excedentsImputes));
+  if (totalImpute1__2.tag === "Absent") {
+    totalImpute__1 = BigInt(0);
   }
-  else if (apres5.tag === "Present") {
-    arg = apres5.value;
-    apres4__1 = arg[0];
+  else if (totalImpute1__2.tag === "Present") {
+    x = totalImpute1__2.value;
+    totalImpute__1 = x;
   }
-  apres4 = R.present([(apres4__1 - imputeNMoins4), loc[30]] as const);
-  if ((!applicable)) {
-    imputeNMoins3__1 = BigInt(0);
-  } else {
-     if (apres4.tag === "Absent") {
-       R.error("NoValue", loc[32]);
-     }
-     else if (apres4.tag === "Present") {
-       arg = apres4.value;
-       imputeNMoins31 = arg[0];
-     }
-     if ((excedentNMoins3 < imputeNMoins31)) {
-       imputeNMoins3__1 = excedentNMoins3;
-     } else {
-        if (apres4.tag === "Absent") {
-          R.error("NoValue", loc[33]);
-        }
-        else if (apres4.tag === "Present") {
-          arg = apres4.value;
-          imputeNMoins3__1 = arg[0];
-        }
-     }
-  }
-  imputeNMoins3__2 = R.present([imputeNMoins3__1, loc[31]] as const);
-  if (imputeNMoins3__2.tag === "Absent") {
+  totalImpute__2 = R.present([(reductionImputee + totalImpute__1), loc[25]] as const);
+  if (totalImpute__2.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
-  else if (imputeNMoins3__2.tag === "Present") {
-    arg = imputeNMoins3__2.value;
-    imputeNMoins3 = arg[0];
+  else if (totalImpute__2.tag === "Present") {
+    arg = totalImpute__2.value;
+    totalImpute = arg[0];
   }
-  if (apres4.tag === "Absent") {
-    R.error("NoValue", loc[34]);
-  }
-  else if (apres4.tag === "Present") {
-    arg = apres4.value;
-    apres3__1 = arg[0];
-  }
-  apres3 = R.present([(apres3__1 - imputeNMoins3), loc[35]] as const);
-  if ((!applicable)) {
-    imputeNMoins2__1 = BigInt(0);
-  } else {
-     if (apres3.tag === "Absent") {
-       R.error("NoValue", loc[37]);
-     }
-     else if (apres3.tag === "Present") {
-       arg = apres3.value;
-       imputeNMoins21 = arg[0];
-     }
-     if ((excedentNMoins2 < imputeNMoins21)) {
-       imputeNMoins2__1 = excedentNMoins2;
-     } else {
-        if (apres3.tag === "Absent") {
-          R.error("NoValue", loc[38]);
-        }
-        else if (apres3.tag === "Present") {
-          arg = apres3.value;
-          imputeNMoins2__1 = arg[0];
-        }
-     }
-  }
-  imputeNMoins2__2 = R.present([imputeNMoins2__1, loc[36]] as const);
-  if (imputeNMoins2__2.tag === "Absent") {
-    R.error("NoValue", loc[7]);
-  }
-  else if (imputeNMoins2__2.tag === "Present") {
-    arg = imputeNMoins2__2.value;
-    imputeNMoins2 = arg[0];
-  }
-  if (apres3.tag === "Absent") {
-    R.error("NoValue", loc[39]);
-  }
-  else if (apres3.tag === "Present") {
-    arg = apres3.value;
-    apres2__1 = arg[0];
-  }
-  apres2 = R.present([(apres2__1 - imputeNMoins2), loc[40]] as const);
-  if ((!applicable)) {
-    imputeNMoins1__1 = BigInt(0);
-  } else {
-     if (apres2.tag === "Absent") {
-       R.error("NoValue", loc[42]);
-     }
-     else if (apres2.tag === "Present") {
-       arg = apres2.value;
-       imputeNMoins11 = arg[0];
-     }
-     if ((excedentNMoins1 < imputeNMoins11)) {
-       imputeNMoins1__1 = excedentNMoins1;
-     } else {
-        if (apres2.tag === "Absent") {
-          R.error("NoValue", loc[43]);
-        }
-        else if (apres2.tag === "Present") {
-          arg = apres2.value;
-          imputeNMoins1__1 = arg[0];
-        }
-     }
-  }
-  imputeNMoins1__2 = R.present([imputeNMoins1__1, loc[41]] as const);
-  if (imputeNMoins1__2.tag === "Absent") {
-    R.error("NoValue", loc[8]);
-  }
-  else if (imputeNMoins1__2.tag === "Present") {
-    arg = imputeNMoins1__2.value;
-    imputeNMoins1 = arg[0];
-  }
-  impute__1 = R.present([(((((imputeDeLExercice + imputeNMoins5) + imputeNMoins4) + imputeNMoins3) + imputeNMoins2) + imputeNMoins1), loc[44]] as const);
-  if (impute__1.tag === "Absent") {
-    R.error("NoValue", loc[9]);
-  }
-  else if (impute__1.tag === "Present") {
-    arg = impute__1.value;
-    impute = arg[0];
-  }
-  impotRestant__1 = R.present([(impotDu - impute), loc[45]] as const);
+  impotRestant__1 = R.present([(moneyFr.positif(impot) - totalImpute), loc[26]] as const);
   if (impotRestant__1.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[7]);
   }
   else if (impotRestant__1.tag === "Present") {
     arg = impotRestant__1.value;
     impotRestant = arg[0];
   }
-  excedentReportable__1 = R.present([(reductionDeLExercice - imputeDeLExercice), loc[46]] as const);
-  if (excedentReportable__1.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+  reporte1 = (sum1__2: R.Money, sum2__2: R.Money): R.Money => {
+               return (sum1__2 + sum2__2);
+  };
+  reporte1__1 = (e__3: ExcedentImpute): R.Money => {
+                  return e__3.reste;
+  };
+  reporte1__2 = (e__4: ExcedentImpute): boolean => {
+                  return (e__4.exercicesEcoules < exercicesDUtilisation);
+  };
+  reporte1__3 = R.reduce(reporte1, R.map(reporte1__1, R.filter(reporte1__2, excedentsImputes)));
+  if (reporte1__3.tag === "Absent") {
+    reporte__1 = BigInt(0);
   }
-  else if (excedentReportable__1.tag === "Present") {
-    arg = excedentReportable__1.value;
-    excedentReportable = arg[0];
+  else if (reporte1__3.tag === "Present") {
+    x = reporte1__3.value;
+    reporte__1 = x;
   }
-  excedentPerdu__1 = R.present([(excedentNMoins5 - imputeNMoins5), loc[47]] as const);
-  if (excedentPerdu__1.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+  reporte__2 = R.present([(excedentDeLExercice + reporte__1), loc[27]] as const);
+  if (reporte__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
   }
-  else if (excedentPerdu__1.tag === "Present") {
-    arg = excedentPerdu__1.value;
-    excedentPerdu = arg[0];
+  else if (reporte__2.tag === "Present") {
+    arg = reporte__2.value;
+    reporte = arg[0];
   }
-  return { applicable: applicable, exercicesDeReport: exercicesDeReport, imputeDeLExercice: imputeDeLExercice, imputeNMoins5: imputeNMoins5, imputeNMoins4: imputeNMoins4, imputeNMoins3: imputeNMoins3, imputeNMoins2: imputeNMoins2, imputeNMoins1: imputeNMoins1, impute: impute, impotRestant: impotRestant, excedentReportable: excedentReportable, excedentPerdu: excedentPerdu };
+  perdu1 = (sum1__3: R.Money, sum2__3: R.Money): R.Money => {
+             return (sum1__3 + sum2__3);
+  };
+  perdu1__1 = (e__5: ExcedentImpute): R.Money => {
+                return e__5.reste;
+  };
+  perdu1__2 = (e__6: ExcedentImpute): boolean => {
+                return (e__6.exercicesEcoules >= exercicesDUtilisation);
+  };
+  perdu1__3 = R.reduce(perdu1, R.map(perdu1__1, R.filter(perdu1__2, excedentsImputes)));
+  if (perdu1__3.tag === "Absent") {
+    perdu__1 = BigInt(0);
+  }
+  else if (perdu1__3.tag === "Present") {
+    x = perdu1__3.value;
+    perdu__1 = x;
+  }
+  perdu2 = (sum1__4: R.Money, sum2__4: R.Money): R.Money => {
+             return (sum1__4 + sum2__4);
+  };
+  perdu2__1 = (e__7: Excedent): R.Money => {
+                return moneyFr.positif(e__7.montant);
+  };
+  perdu2__2 = (e__8: Excedent): boolean => {
+                return (e__8.exercicesEcoules > exercicesDUtilisation);
+  };
+  perdu2__3 = R.reduce(perdu2, R.map(perdu2__1, R.filter(perdu2__2, excedentsAnterieurs)));
+  if (perdu2__3.tag === "Absent") {
+    perdu__2 = BigInt(0);
+  }
+  else if (perdu2__3.tag === "Present") {
+    x = perdu2__3.value;
+    perdu__2 = x;
+  }
+  perdu__3 = R.present([(perdu__1 + perdu__2), loc[28]] as const);
+  if (perdu__3.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (perdu__3.tag === "Present") {
+    arg = perdu__3.value;
+    perdu = arg[0];
+  }
+  return { applicable: applicable, exercicesDUtilisation: exercicesDUtilisation, reductionImputee: reductionImputee, excedentDeLExercice: excedentDeLExercice, excedentsImputes: excedentsImputes, totalImpute: totalImpute, impotRestant: impotRestant, reporte: reporte, perdu: perdu };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -540,9 +476,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2003, 8, 30) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[49]] as const);
+  texte__1 = R.present([result1.texte, loc[30]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[48]);
+    R.error("NoValue", loc[29]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -556,139 +492,120 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[31]);
   }
   return { texte: texte };
 }
 
 export function testImputation(testImputationIn: TestImputationIn): TestImputation {
-  let dansLImpot!: ImputationMecenat;
-  let result!: ImputationMecenat;
-  let result1!: ImputationMecenat;
-  let dansLImpot__1!: R.Option<readonly [ImputationMecenat, R.SourcePosition]>;
-  let arg!: readonly [ImputationMecenat, R.SourcePosition];
-  let excedent!: ImputationMecenat;
-  let result__1!: ImputationMecenat;
-  let result1__1!: ImputationMecenat;
-  let excedent__1!: R.Option<readonly [ImputationMecenat, R.SourcePosition]>;
-  let reports!: ImputationMecenat;
-  let result__2!: ImputationMecenat;
-  let result1__2!: ImputationMecenat;
-  let reports__1!: R.Option<readonly [ImputationMecenat, R.SourcePosition]>;
-  let grandsMontants!: ImputationMecenat;
-  let result__3!: ImputationMecenat;
-  let result1__3!: ImputationMecenat;
-  let grandsMontants__1!: R.Option<readonly [ImputationMecenat, R.SourcePosition]>;
-  result = imputationMecenat({ dateAppreciationIn: R.date(2026, 12, 31), impotDuIn: BigInt(1000000), reductionDeLExerciceIn: BigInt(400000), excedentNMoins5In: BigInt(0), excedentNMoins4In: BigInt(0), excedentNMoins3In: BigInt(0), excedentNMoins2In: BigInt(0), excedentNMoins1In: BigInt(0) });
-  result1 = { applicable: result.applicable, exercicesDeReport: result.exercicesDeReport, imputeDeLExercice: result.imputeDeLExercice, imputeNMoins5: result.imputeNMoins5, imputeNMoins4: result.imputeNMoins4, imputeNMoins3: result.imputeNMoins3, imputeNMoins2: result.imputeNMoins2, imputeNMoins1: result.imputeNMoins1, impute: result.impute, impotRestant: result.impotRestant, excedentReportable: result.excedentReportable, excedentPerdu: result.excedentPerdu };
-  dansLImpot__1 = R.present([result1, loc[55]] as const);
-  if (dansLImpot__1.tag === "Absent") {
-    R.error("NoValue", loc[51]);
-  }
-  else if (dansLImpot__1.tag === "Present") {
-    arg = dansLImpot__1.value;
-    dansLImpot = arg[0];
-  }
-  result__1 = imputationMecenat({ dateAppreciationIn: R.date(2026, 12, 31), impotDuIn: BigInt(300000), reductionDeLExerciceIn: BigInt(500000), excedentNMoins5In: BigInt(0), excedentNMoins4In: BigInt(0), excedentNMoins3In: BigInt(0), excedentNMoins2In: BigInt(0), excedentNMoins1In: BigInt(0) });
-  result1__1 = { applicable: result__1.applicable, exercicesDeReport: result__1.exercicesDeReport, imputeDeLExercice: result__1.imputeDeLExercice, imputeNMoins5: result__1.imputeNMoins5, imputeNMoins4: result__1.imputeNMoins4, imputeNMoins3: result__1.imputeNMoins3, imputeNMoins2: result__1.imputeNMoins2, imputeNMoins1: result__1.imputeNMoins1, impute: result__1.impute, impotRestant: result__1.impotRestant, excedentReportable: result__1.excedentReportable, excedentPerdu: result__1.excedentPerdu };
-  excedent__1 = R.present([result1__1, loc[59]] as const);
-  if (excedent__1.tag === "Absent") {
-    R.error("NoValue", loc[52]);
-  }
-  else if (excedent__1.tag === "Present") {
-    arg = excedent__1.value;
-    excedent = arg[0];
-  }
-  result__2 = imputationMecenat({ dateAppreciationIn: R.date(2026, 12, 31), impotDuIn: BigInt(1000000), reductionDeLExerciceIn: BigInt(600000), excedentNMoins5In: BigInt(300000), excedentNMoins4In: BigInt(0), excedentNMoins3In: BigInt(200000), excedentNMoins2In: BigInt(0), excedentNMoins1In: BigInt(100000) });
-  result1__2 = { applicable: result__2.applicable, exercicesDeReport: result__2.exercicesDeReport, imputeDeLExercice: result__2.imputeDeLExercice, imputeNMoins5: result__2.imputeNMoins5, imputeNMoins4: result__2.imputeNMoins4, imputeNMoins3: result__2.imputeNMoins3, imputeNMoins2: result__2.imputeNMoins2, imputeNMoins1: result__2.imputeNMoins1, impute: result__2.impute, impotRestant: result__2.impotRestant, excedentReportable: result__2.excedentReportable, excedentPerdu: result__2.excedentPerdu };
-  reports__1 = R.present([result1__2, loc[62]] as const);
-  if (reports__1.tag === "Absent") {
-    R.error("NoValue", loc[53]);
-  }
-  else if (reports__1.tag === "Present") {
-    arg = reports__1.value;
-    reports = arg[0];
-  }
-  result__3 = imputationMecenat({ dateAppreciationIn: R.date(2026, 12, 31), impotDuIn: BigInt(3000000000000), reductionDeLExerciceIn: BigInt(2500000000000), excedentNMoins5In: BigInt(1000000000000), excedentNMoins4In: BigInt(0), excedentNMoins3In: BigInt(0), excedentNMoins2In: BigInt(0), excedentNMoins1In: BigInt(0) });
-  result1__3 = { applicable: result__3.applicable, exercicesDeReport: result__3.exercicesDeReport, imputeDeLExercice: result__3.imputeDeLExercice, imputeNMoins5: result__3.imputeNMoins5, imputeNMoins4: result__3.imputeNMoins4, imputeNMoins3: result__3.imputeNMoins3, imputeNMoins2: result__3.imputeNMoins2, imputeNMoins1: result__3.imputeNMoins1, impute: result__3.impute, impotRestant: result__3.impotRestant, excedentReportable: result__3.excedentReportable, excedentPerdu: result__3.excedentPerdu };
-  grandsMontants__1 = R.present([result1__3, loc[68]] as const);
-  if (grandsMontants__1.tag === "Absent") {
-    R.error("NoValue", loc[54]);
-  }
-  else if (grandsMontants__1.tag === "Present") {
-    arg = grandsMontants__1.value;
-    grandsMontants = arg[0];
-  }
-  if ((!((dansLImpot.impute === BigInt(400000)) && (dansLImpot.impotRestant === BigInt(600000))))) {
-    dansLImpot;
-    R.error("AssertionFailed", loc[56]);
-  }
-  if ((!(dansLImpot.excedentReportable === BigInt(0)))) {
-    dansLImpot;
-    R.error("AssertionFailed", loc[57]);
-  }
-  if ((!(dansLImpot.exercicesDeReport === BigInt(5)))) {
-    dansLImpot;
-    R.error("AssertionFailed", loc[58]);
-  }
-  if ((!((excedent.impute === BigInt(300000)) && (excedent.impotRestant === BigInt(0))))) {
-    excedent;
-    R.error("AssertionFailed", loc[60]);
-  }
-  if ((!(excedent.excedentReportable === BigInt(200000)))) {
-    excedent;
-    R.error("AssertionFailed", loc[61]);
-  }
-  if ((!(reports.imputeDeLExercice === BigInt(600000)))) {
-    reports;
-    R.error("AssertionFailed", loc[63]);
-  }
-  if ((!(reports.imputeNMoins5 === BigInt(300000)))) {
-    reports;
-    R.error("AssertionFailed", loc[64]);
-  }
-  if ((!(reports.imputeNMoins3 === BigInt(100000)))) {
-    reports;
-    R.error("AssertionFailed", loc[65]);
-  }
-  if ((!(reports.imputeNMoins1 === BigInt(0)))) {
-    reports;
-    R.error("AssertionFailed", loc[66]);
-  }
-  if ((!((reports.excedentPerdu === BigInt(0)) && (reports.impotRestant === BigInt(0))))) {
-    reports;
-    R.error("AssertionFailed", loc[67]);
-  }
-  if ((!(grandsMontants.imputeNMoins5 === BigInt(500000000000)))) {
-    grandsMontants;
-    R.error("AssertionFailed", loc[69]);
-  }
-  if ((!(grandsMontants.excedentPerdu === BigInt(500000000000)))) {
-    grandsMontants;
-    R.error("AssertionFailed", loc[70]);
-  }
-  return { dansLImpot: dansLImpot, excedent: excedent, reports: reports, grandsMontants: grandsMontants };
-}
-
-export function testAvantImputation(testAvantImputationIn: TestAvantImputationIn): TestAvantImputation {
-  let r!: ImputationMecenat;
-  let result!: ImputationMecenat;
-  let result1!: ImputationMecenat;
-  let r__1!: R.Option<readonly [ImputationMecenat, R.SourcePosition]>;
-  let arg!: readonly [ImputationMecenat, R.SourcePosition];
-  result = imputationMecenat({ dateAppreciationIn: R.date(2003, 8, 30), impotDuIn: BigInt(1000000), reductionDeLExerciceIn: BigInt(400000), excedentNMoins5In: BigInt(0), excedentNMoins4In: BigInt(0), excedentNMoins3In: BigInt(0), excedentNMoins2In: BigInt(0), excedentNMoins1In: BigInt(0) });
-  result1 = { applicable: result.applicable, exercicesDeReport: result.exercicesDeReport, imputeDeLExercice: result.imputeDeLExercice, imputeNMoins5: result.imputeNMoins5, imputeNMoins4: result.imputeNMoins4, imputeNMoins3: result.imputeNMoins3, imputeNMoins2: result.imputeNMoins2, imputeNMoins1: result.imputeNMoins1, impute: result.impute, impotRestant: result.impotRestant, excedentReportable: result.excedentReportable, excedentPerdu: result.excedentPerdu };
-  r__1 = R.present([result1, loc[72]] as const);
+  let r!: Imputation;
+  let result!: Imputation;
+  let result1!: Imputation;
+  let r__1!: R.Option<readonly [Imputation, R.SourcePosition]>;
+  let arg!: readonly [Imputation, R.SourcePosition];
+  result = imputation({ dateAppreciationIn: R.date(2026, 12, 31), impotIn: BigInt(1000000), reductionDeLExerciceIn: BigInt(400000), excedentsAnterieursIn: [{ exercicesEcoules: BigInt(2), montant: BigInt(500000) }, { exercicesEcoules: BigInt(5), montant: BigInt(300000) }, { exercicesEcoules: BigInt(6), montant: BigInt(100000) }] });
+  result1 = { applicable: result.applicable, exercicesDUtilisation: result.exercicesDUtilisation, reductionImputee: result.reductionImputee, excedentDeLExercice: result.excedentDeLExercice, excedentsImputes: result.excedentsImputes, totalImpute: result.totalImpute, impotRestant: result.impotRestant, reporte: result.reporte, perdu: result.perdu };
+  r__1 = R.present([result1, loc[33]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[71]);
+    R.error("NoValue", loc[32]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!((!r.applicable) && (r.impute === BigInt(0))))) {
+  if ((!r.applicable)) {
     r;
-    R.error("AssertionFailed", loc[73]);
+    R.error("AssertionFailed", loc[34]);
+  }
+  if ((!(r.reductionImputee === BigInt(400000)))) {
+    r;
+    R.error("AssertionFailed", loc[35]);
+  }
+  if ((!(r.excedentDeLExercice === BigInt(0)))) {
+    r;
+    R.error("AssertionFailed", loc[36]);
+  }
+  if ((!(r.totalImpute === BigInt(1000000)))) {
+    r;
+    R.error("AssertionFailed", loc[37]);
+  }
+  if ((!(r.impotRestant === BigInt(0)))) {
+    r;
+    R.error("AssertionFailed", loc[38]);
+  }
+  if ((!(r.reporte === BigInt(200000)))) {
+    r;
+    R.error("AssertionFailed", loc[39]);
+  }
+  if ((!(r.perdu === BigInt(100000)))) {
+    r;
+    R.error("AssertionFailed", loc[40]);
+  }
+  return { r: r };
+}
+
+export function testImputationExcedent(testImputationExcedentIn: TestImputationExcedentIn): TestImputationExcedent {
+  let r!: Imputation;
+  let result!: Imputation;
+  let result1!: Imputation;
+  let r__1!: R.Option<readonly [Imputation, R.SourcePosition]>;
+  let arg!: readonly [Imputation, R.SourcePosition];
+  result = imputation({ dateAppreciationIn: R.date(2003, 8, 31), impotIn: BigInt(100000), reductionDeLExerciceIn: BigInt(250000), excedentsAnterieursIn: [{ exercicesEcoules: BigInt(5), montant: BigInt(50000) }] });
+  result1 = { applicable: result.applicable, exercicesDUtilisation: result.exercicesDUtilisation, reductionImputee: result.reductionImputee, excedentDeLExercice: result.excedentDeLExercice, excedentsImputes: result.excedentsImputes, totalImpute: result.totalImpute, impotRestant: result.impotRestant, reporte: result.reporte, perdu: result.perdu };
+  r__1 = R.present([result1, loc[42]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[41]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(r.exercicesDUtilisation === BigInt(5)))) {
+    r;
+    R.error("AssertionFailed", loc[43]);
+  }
+  if ((!(r.reductionImputee === BigInt(100000)))) {
+    r;
+    R.error("AssertionFailed", loc[44]);
+  }
+  if ((!(r.excedentDeLExercice === BigInt(150000)))) {
+    r;
+    R.error("AssertionFailed", loc[45]);
+  }
+  if ((!(r.reporte === BigInt(150000)))) {
+    r;
+    R.error("AssertionFailed", loc[46]);
+  }
+  if ((!(r.perdu === BigInt(50000)))) {
+    r;
+    R.error("AssertionFailed", loc[47]);
+  }
+  return { r: r };
+}
+
+export function testImputationGrandsMontants(testImputationGrandsMontantsIn: TestImputationGrandsMontantsIn): TestImputationGrandsMontants {
+  let r!: Imputation;
+  let result!: Imputation;
+  let result1!: Imputation;
+  let r__1!: R.Option<readonly [Imputation, R.SourcePosition]>;
+  let arg!: readonly [Imputation, R.SourcePosition];
+  result = imputation({ dateAppreciationIn: R.date(2026, 12, 31), impotIn: BigInt(3000000000), reductionDeLExerciceIn: BigInt(2500000000), excedentsAnterieursIn: [{ exercicesEcoules: BigInt(1), montant: BigInt(1000000000) }] });
+  result1 = { applicable: result.applicable, exercicesDUtilisation: result.exercicesDUtilisation, reductionImputee: result.reductionImputee, excedentDeLExercice: result.excedentDeLExercice, excedentsImputes: result.excedentsImputes, totalImpute: result.totalImpute, impotRestant: result.impotRestant, reporte: result.reporte, perdu: result.perdu };
+  r__1 = R.present([result1, loc[49]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[48]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(r.totalImpute === BigInt(3000000000)))) {
+    r;
+    R.error("AssertionFailed", loc[50]);
+  }
+  if ((!(r.reporte === BigInt(500000000)))) {
+    r;
+    R.error("AssertionFailed", loc[51]);
   }
   return { r: r };
 }
@@ -699,9 +616,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[48], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[29], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[48], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[29], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -710,255 +627,130 @@ export const __tests: Record<string, () => unknown> = {
     let testImputation1!: TestImputation;
     let testImputationTest!: TestImputation;
     testImputation1 = testImputation({  });
-    if ((!(testImputation1.dansLImpot.applicable === true))) {
+    if ((!(testImputation1.r.applicable === true))) {
       testImputation1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testImputation1.dansLImpot.exercicesDeReport === BigInt(5)))) {
+    if ((!(testImputation1.r.exercicesDUtilisation === BigInt(5)))) {
       testImputation1;
-      R.error("AssertionFailed", loc[2], "Automatic test for exercices_de_report: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[2], "Automatic test for exercices_d_utilisation: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testImputation1.dansLImpot.imputeDeLExercice === BigInt(400000)))) {
+    if ((!(testImputation1.r.reductionImputee === BigInt(400000)))) {
       testImputation1;
-      R.error("AssertionFailed", loc[3], "Automatic test for imputé_de_l_exercice: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for réduction_imputée: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testImputation1.dansLImpot.imputeNMoins5 === BigInt(0)))) {
+    if ((!(testImputation1.r.excedentDeLExercice === BigInt(0)))) {
       testImputation1;
-      R.error("AssertionFailed", loc[4], "Automatic test for imputé_n_moins_5: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for excédent_de_l_exercice: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testImputation1.dansLImpot.imputeNMoins4 === BigInt(0)))) {
+    if ((!R.eq(loc[5], testImputation1.r.excedentsImputes, [{ exercicesEcoules: BigInt(2), impute: BigInt(300000), reste: BigInt(200000) }, { exercicesEcoules: BigInt(5), impute: BigInt(300000), reste: BigInt(0) }]))) {
       testImputation1;
-      R.error("AssertionFailed", loc[5], "Automatic test for imputé_n_moins_4: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for excédents_imputés: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testImputation1.dansLImpot.imputeNMoins3 === BigInt(0)))) {
+    if ((!(testImputation1.r.totalImpute === BigInt(1000000)))) {
       testImputation1;
-      R.error("AssertionFailed", loc[6], "Automatic test for imputé_n_moins_3: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for total_imputé: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testImputation1.dansLImpot.imputeNMoins2 === BigInt(0)))) {
+    if ((!(testImputation1.r.impotRestant === BigInt(0)))) {
       testImputation1;
-      R.error("AssertionFailed", loc[7], "Automatic test for imputé_n_moins_2: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for impôt_restant: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testImputation1.dansLImpot.imputeNMoins1 === BigInt(0)))) {
+    if ((!(testImputation1.r.reporte === BigInt(200000)))) {
       testImputation1;
-      R.error("AssertionFailed", loc[8], "Automatic test for imputé_n_moins_1: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for reporté: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testImputation1.dansLImpot.impute === BigInt(400000)))) {
+    if ((!(testImputation1.r.perdu === BigInt(100000)))) {
       testImputation1;
-      R.error("AssertionFailed", loc[9], "Automatic test for imputé: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.dansLImpot.impotRestant === BigInt(600000)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[10], "Automatic test for impôt_restant: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.dansLImpot.excedentReportable === BigInt(0)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[11], "Automatic test for excédent_reportable: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.dansLImpot.excedentPerdu === BigInt(0)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[12], "Automatic test for excédent_perdu: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.excedent.applicable === true))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.excedent.exercicesDeReport === BigInt(5)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[2], "Automatic test for exercices_de_report: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.excedent.imputeDeLExercice === BigInt(300000)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[3], "Automatic test for imputé_de_l_exercice: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.excedent.imputeNMoins5 === BigInt(0)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[4], "Automatic test for imputé_n_moins_5: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.excedent.imputeNMoins4 === BigInt(0)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[5], "Automatic test for imputé_n_moins_4: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.excedent.imputeNMoins3 === BigInt(0)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[6], "Automatic test for imputé_n_moins_3: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.excedent.imputeNMoins2 === BigInt(0)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[7], "Automatic test for imputé_n_moins_2: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.excedent.imputeNMoins1 === BigInt(0)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[8], "Automatic test for imputé_n_moins_1: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.excedent.impute === BigInt(300000)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[9], "Automatic test for imputé: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.excedent.impotRestant === BigInt(0)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[10], "Automatic test for impôt_restant: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.excedent.excedentReportable === BigInt(200000)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[11], "Automatic test for excédent_reportable: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.excedent.excedentPerdu === BigInt(0)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[12], "Automatic test for excédent_perdu: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.reports.applicable === true))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.reports.exercicesDeReport === BigInt(5)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[2], "Automatic test for exercices_de_report: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.reports.imputeDeLExercice === BigInt(600000)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[3], "Automatic test for imputé_de_l_exercice: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.reports.imputeNMoins5 === BigInt(300000)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[4], "Automatic test for imputé_n_moins_5: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.reports.imputeNMoins4 === BigInt(0)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[5], "Automatic test for imputé_n_moins_4: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.reports.imputeNMoins3 === BigInt(100000)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[6], "Automatic test for imputé_n_moins_3: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.reports.imputeNMoins2 === BigInt(0)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[7], "Automatic test for imputé_n_moins_2: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.reports.imputeNMoins1 === BigInt(0)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[8], "Automatic test for imputé_n_moins_1: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.reports.impute === BigInt(1000000)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[9], "Automatic test for imputé: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.reports.impotRestant === BigInt(0)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[10], "Automatic test for impôt_restant: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.reports.excedentReportable === BigInt(0)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[11], "Automatic test for excédent_reportable: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.reports.excedentPerdu === BigInt(0)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[12], "Automatic test for excédent_perdu: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.grandsMontants.applicable === true))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.grandsMontants.exercicesDeReport === BigInt(5)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[2], "Automatic test for exercices_de_report: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.grandsMontants.imputeDeLExercice === BigInt(2500000000000)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[3], "Automatic test for imputé_de_l_exercice: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.grandsMontants.imputeNMoins5 === BigInt(500000000000)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[4], "Automatic test for imputé_n_moins_5: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.grandsMontants.imputeNMoins4 === BigInt(0)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[5], "Automatic test for imputé_n_moins_4: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.grandsMontants.imputeNMoins3 === BigInt(0)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[6], "Automatic test for imputé_n_moins_3: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.grandsMontants.imputeNMoins2 === BigInt(0)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[7], "Automatic test for imputé_n_moins_2: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.grandsMontants.imputeNMoins1 === BigInt(0)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[8], "Automatic test for imputé_n_moins_1: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.grandsMontants.impute === BigInt(3000000000000)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[9], "Automatic test for imputé: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.grandsMontants.impotRestant === BigInt(0)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[10], "Automatic test for impôt_restant: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.grandsMontants.excedentReportable === BigInt(0)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[11], "Automatic test for excédent_reportable: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testImputation1.grandsMontants.excedentPerdu === BigInt(500000000000)))) {
-      testImputation1;
-      R.error("AssertionFailed", loc[12], "Automatic test for excédent_perdu: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for perdu: inconsistency between interpreter and runtime detected");
     }
     testImputationTest = testImputation1;
     return testImputationTest;
   },
-  "TestAvantImputation": () => {
-    let testAvantImputation1!: TestAvantImputation;
-    let testAvantImputationTest!: TestAvantImputation;
-    testAvantImputation1 = testAvantImputation({  });
-    if ((!(testAvantImputation1.r.applicable === false))) {
-      testAvantImputation1;
+  "TestImputationExcédent": () => {
+    let testImputationExcedent1!: TestImputationExcedent;
+    let testImputationExcedentTest!: TestImputationExcedent;
+    testImputationExcedent1 = testImputationExcedent({  });
+    if ((!(testImputationExcedent1.r.applicable === true))) {
+      testImputationExcedent1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testAvantImputation1.r.exercicesDeReport === BigInt(0)))) {
-      testAvantImputation1;
-      R.error("AssertionFailed", loc[2], "Automatic test for exercices_de_report: inconsistency between interpreter and runtime detected");
+    if ((!(testImputationExcedent1.r.exercicesDUtilisation === BigInt(5)))) {
+      testImputationExcedent1;
+      R.error("AssertionFailed", loc[2], "Automatic test for exercices_d_utilisation: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testAvantImputation1.r.imputeDeLExercice === BigInt(0)))) {
-      testAvantImputation1;
-      R.error("AssertionFailed", loc[3], "Automatic test for imputé_de_l_exercice: inconsistency between interpreter and runtime detected");
+    if ((!(testImputationExcedent1.r.reductionImputee === BigInt(100000)))) {
+      testImputationExcedent1;
+      R.error("AssertionFailed", loc[3], "Automatic test for réduction_imputée: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testAvantImputation1.r.imputeNMoins5 === BigInt(0)))) {
-      testAvantImputation1;
-      R.error("AssertionFailed", loc[4], "Automatic test for imputé_n_moins_5: inconsistency between interpreter and runtime detected");
+    if ((!(testImputationExcedent1.r.excedentDeLExercice === BigInt(150000)))) {
+      testImputationExcedent1;
+      R.error("AssertionFailed", loc[4], "Automatic test for excédent_de_l_exercice: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testAvantImputation1.r.imputeNMoins4 === BigInt(0)))) {
-      testAvantImputation1;
-      R.error("AssertionFailed", loc[5], "Automatic test for imputé_n_moins_4: inconsistency between interpreter and runtime detected");
+    if ((!R.eq(loc[5], testImputationExcedent1.r.excedentsImputes, [{ exercicesEcoules: BigInt(5), impute: BigInt(0), reste: BigInt(50000) }]))) {
+      testImputationExcedent1;
+      R.error("AssertionFailed", loc[5], "Automatic test for excédents_imputés: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testAvantImputation1.r.imputeNMoins3 === BigInt(0)))) {
-      testAvantImputation1;
-      R.error("AssertionFailed", loc[6], "Automatic test for imputé_n_moins_3: inconsistency between interpreter and runtime detected");
+    if ((!(testImputationExcedent1.r.totalImpute === BigInt(100000)))) {
+      testImputationExcedent1;
+      R.error("AssertionFailed", loc[6], "Automatic test for total_imputé: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testAvantImputation1.r.imputeNMoins2 === BigInt(0)))) {
-      testAvantImputation1;
-      R.error("AssertionFailed", loc[7], "Automatic test for imputé_n_moins_2: inconsistency between interpreter and runtime detected");
+    if ((!(testImputationExcedent1.r.impotRestant === BigInt(0)))) {
+      testImputationExcedent1;
+      R.error("AssertionFailed", loc[7], "Automatic test for impôt_restant: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testAvantImputation1.r.imputeNMoins1 === BigInt(0)))) {
-      testAvantImputation1;
-      R.error("AssertionFailed", loc[8], "Automatic test for imputé_n_moins_1: inconsistency between interpreter and runtime detected");
+    if ((!(testImputationExcedent1.r.reporte === BigInt(150000)))) {
+      testImputationExcedent1;
+      R.error("AssertionFailed", loc[8], "Automatic test for reporté: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testAvantImputation1.r.impute === BigInt(0)))) {
-      testAvantImputation1;
-      R.error("AssertionFailed", loc[9], "Automatic test for imputé: inconsistency between interpreter and runtime detected");
+    if ((!(testImputationExcedent1.r.perdu === BigInt(50000)))) {
+      testImputationExcedent1;
+      R.error("AssertionFailed", loc[9], "Automatic test for perdu: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testAvantImputation1.r.impotRestant === BigInt(1000000)))) {
-      testAvantImputation1;
-      R.error("AssertionFailed", loc[10], "Automatic test for impôt_restant: inconsistency between interpreter and runtime detected");
+    testImputationExcedentTest = testImputationExcedent1;
+    return testImputationExcedentTest;
+  },
+  "TestImputationGrandsMontants": () => {
+    let testImputationGrandsMontants1!: TestImputationGrandsMontants;
+    let testImputationGrandsMontantsTest!: TestImputationGrandsMontants;
+    testImputationGrandsMontants1 = testImputationGrandsMontants({  });
+    if ((!(testImputationGrandsMontants1.r.applicable === true))) {
+      testImputationGrandsMontants1;
+      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testAvantImputation1.r.excedentReportable === BigInt(400000)))) {
-      testAvantImputation1;
-      R.error("AssertionFailed", loc[11], "Automatic test for excédent_reportable: inconsistency between interpreter and runtime detected");
+    if ((!(testImputationGrandsMontants1.r.exercicesDUtilisation === BigInt(5)))) {
+      testImputationGrandsMontants1;
+      R.error("AssertionFailed", loc[2], "Automatic test for exercices_d_utilisation: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testAvantImputation1.r.excedentPerdu === BigInt(0)))) {
-      testAvantImputation1;
-      R.error("AssertionFailed", loc[12], "Automatic test for excédent_perdu: inconsistency between interpreter and runtime detected");
+    if ((!(testImputationGrandsMontants1.r.reductionImputee === BigInt(2500000000)))) {
+      testImputationGrandsMontants1;
+      R.error("AssertionFailed", loc[3], "Automatic test for réduction_imputée: inconsistency between interpreter and runtime detected");
     }
-    testAvantImputationTest = testAvantImputation1;
-    return testAvantImputationTest;
+    if ((!(testImputationGrandsMontants1.r.excedentDeLExercice === BigInt(0)))) {
+      testImputationGrandsMontants1;
+      R.error("AssertionFailed", loc[4], "Automatic test for excédent_de_l_exercice: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testImputationGrandsMontants1.r.excedentsImputes, [{ exercicesEcoules: BigInt(1), impute: BigInt(500000000), reste: BigInt(500000000) }]))) {
+      testImputationGrandsMontants1;
+      R.error("AssertionFailed", loc[5], "Automatic test for excédents_imputés: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testImputationGrandsMontants1.r.totalImpute === BigInt(3000000000)))) {
+      testImputationGrandsMontants1;
+      R.error("AssertionFailed", loc[6], "Automatic test for total_imputé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testImputationGrandsMontants1.r.impotRestant === BigInt(0)))) {
+      testImputationGrandsMontants1;
+      R.error("AssertionFailed", loc[7], "Automatic test for impôt_restant: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testImputationGrandsMontants1.r.reporte === BigInt(500000000)))) {
+      testImputationGrandsMontants1;
+      R.error("AssertionFailed", loc[8], "Automatic test for reporté: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testImputationGrandsMontants1.r.perdu === BigInt(0)))) {
+      testImputationGrandsMontants1;
+      R.error("AssertionFailed", loc[9], "Automatic test for perdu: inconsistency between interpreter and runtime detected");
+    }
+    testImputationGrandsMontantsTest = testImputationGrandsMontants1;
+    return testImputationGrandsMontantsTest;
   },
 }
 

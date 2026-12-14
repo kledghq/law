@@ -228,14 +228,14 @@
       ],
       "frequency": "each calendar year, declared in January of the following year: on the annex 3310-A of the December or fourth-quarter CA3 at the normal regime, on the CA12 at the simplified regime (CIBS A421-49)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/corporate-tax/vehicle-taxes.ts",
           "lib/corporate-tax/vehicle-register.service.ts",
           "components/features/corporate-tax/vehicles-page.tsx",
           "app/api/companies/[id]/corporate-tax/vehicles/route.ts"
         ],
-        "note": "Tax amounts from the vehicle register (vehicleTaxes and the CO2, pollutant and weight tariffs), the 3310-A and CA12 lines and the January deadline are done (annexes.test.ts). Missing: the yearly vehicle statement has no PDF or CSV of its own; the président's own car reimbursed by the company (companyBorneVehicleShare, companyBorneVehicleMinoration) is not covered. Vehicle taxes of year N are declared in January N+1 (CIBS A421-49, overriding A161-28; BOI-AIS-MOB-10-30-10-20260225 § 360)."
+        "note": "Simple case: the vehicle register computes the CO2 and pollutant taxes per vehicle and day of use with @kledg/law; the yearly statement (each vehicle, days of use, CO2 or fiscal power, both taxes) exports as PDF and CSV through the route, export_report and the vehicle page; the président's own car reimbursed with mileage allowances uses companyBorneVehicleShare and companyBorneVehicleMinoration from the kilometres of the validated expense reports; the 3310-A and CA12 lines and the January deadline (CIBS A421-49) are done (reimbursed-vehicles tests, annexes.test.ts). LAW-MISSING: the minoration split between the two taxes, the statement's columns after 2025-03-01 (CIBS L421-164 leaves them to a decree)."
       },
       "law": [
         "vehicleCo2TariffWltp",
@@ -370,13 +370,13 @@
       "cases": [],
       "frequency": "each invoice",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/invoices/status.ts",
           "lib/reports/third-parties/payment-terms.ts",
           "lib/mcp/tools.ts"
         ],
-        "note": "Kledg warns when a sales invoice's due date passes the cap and reports the terms by third party (paymentTerm, maxPaymentDueDate); it does not flag supplier invoices paid late or sector caps it cannot read from the invoice."
+        "note": "Simple case: maxPaymentDueDate and paymentDelaysReport from @kledg/law; sales invoices past the cap warned, supplier invoices paid late or past the cap flagged, terms reported by third party (lib/late-payments, database test). The L441-16 fine amounts are LAW-MISSING."
       },
       "law": [
         "paymentTerm",
@@ -401,7 +401,7 @@
         "where": [
           "lib/invoices/create-in-qonto.service.ts"
         ],
-        "note": "The mentions are written on the invoices Kledg creates in Qonto (latePaymentMentions); Kledg neither computes the penalties and the indemnity due on overdue receivables nor invoices or books them."
+        "note": "Kledg computes the penalties of a professional customer's late invoice per period and semester (the agreed rate floored at three times the legal interest rate), the 40 € indemnity from latePaymentMentions, and drafts the reminder as PDF or Markdown (lib/late-payments, 10 unit and 5 database tests). Partial: the ECB rate and the legal interest rate by semester are provisional in lib/late-payments/law-missing.ts (C. com. L441-10, II; CMF L313-2); no screen yet (API and MCP only); penalties are not booked."
       },
       "law": [
         "latePaymentMentions"

@@ -367,13 +367,13 @@ const IDS_1586_OCTIES = {
   Cgi1586octies2021_01_01: 'LEGIARTI000042909509',
 }
 
-/** Day the declaration of value added and of employees (1330-CVAE) of a year is due: the second working day after 1 May of the next year. */
-export function cvaeDeclarationDue(input: { year: number }): Dated<{ dueOn: string }> {
+/** Day the declaration of value added and of employees (1330-CVAE) of a year is due: the second working day after 1 May of the next year. `workingDayRank`: the rank of that working day in May (2). */
+export function cvaeDeclarationDue(input: { year: number }): Dated<{ dueOn: string; workingDayRank: number }> {
   const asOf = firstOfYear(input.year)
   const { texte } = VaDecl.texteApplicable({ dateAppreciationIn: day(asOf) })
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
   const r = VaDecl.declarationValeurAjoutee({ dateAppreciationIn: day(asOf) })
-  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1586 octies, II, 1', idOf(IDS_1586_OCTIES, texte.tag))], dueOn: iso(r.dateLimite) }
+  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1586 octies, II, 1', idOf(IDS_1586_OCTIES, texte.tag))], dueOn: iso(r.dateLimite), workingDayRank: Number(r.rangJourOuvre) }
 }
 
 /** Day the declaration is due after a transfer, a cessation or the opening of insolvency proceedings on `asOf`: 60 days later. */
@@ -405,6 +405,8 @@ export interface CvaeInstalments {
   secondDueOn: string
   /** Declaration of liquidation (1329-DEF): second working day after 1 May of the next year. */
   settlementDueOn: string
+  /** Rank of the working day of May the 1329-DEF is due on (2). */
+  settlementWorkingDayRank: number
 }
 
 /** The two instalments of CVAE of a year (15 June and 15 September): due when the CVAE of the year before exceeds the threshold, each 50 % of the CVAE computed on the last value added declared (`referenceCvaeCents`). */
@@ -424,6 +426,7 @@ export function cvaeInstalments(input: { year: number; previousYearCvaeCents: nu
     firstDueOn: iso(r.datePremierAcompte),
     secondDueOn: iso(r.dateSecondAcompte),
     settlementDueOn: iso(r.dateLiquidation),
+    settlementWorkingDayRank: Number(r.rangJourOuvre),
   }
 }
 
@@ -540,13 +543,13 @@ export function cfeBase(input: { year: number; industrialRentalValueCents: numbe
 
 const IDS_1477 = { Cgi1477_2012_01_01: 'LEGIARTI000025092016', Cgi1477_2015_06_20: 'LEGIARTI000030752139' }
 
-/** Days the declarations of CFE filed in a year are due: the 1447-M of changes, second working day after 1 May; the 1447-C of a creation or a change of operator, 31 December. */
-export function cfeDeclarationsDue(input: { year: number }): Dated<{ changesDueOn: string; creationDueOn: string }> {
+/** Days the declarations of CFE filed in a year are due: the 1447-M of changes, second working day after 1 May (`changesWorkingDayRank`: 2); the 1447-C of a creation or a change of operator, 31 December. */
+export function cfeDeclarationsDue(input: { year: number }): Dated<{ changesDueOn: string; changesWorkingDayRank: number; creationDueOn: string }> {
   const asOf = firstOfYear(input.year)
   const { texte } = CfeDecl.texteApplicable({ dateAppreciationIn: day(asOf) })
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
   const r = CfeDecl.declarationsCfe({ dateAppreciationIn: day(asOf) })
-  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1477', idOf(IDS_1477, texte.tag))], changesDueOn: iso(r.dateLimiteDeclaration), creationDueOn: iso(r.dateLimiteDeclarationProvisoire) }
+  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1477', idOf(IDS_1477, texte.tag))], changesDueOn: iso(r.dateLimiteDeclaration), changesWorkingDayRank: Number(r.rangJourOuvre), creationDueOn: iso(r.dateLimiteDeclarationProvisoire) }
 }
 
 // CFE: year of creation and the next (CGI art. 1478, II)

@@ -590,6 +590,44 @@ export function salesInvoiceAccounts(): SalesInvoiceAccounts {
   }
 }
 
+export type Side = 'debit' | 'credit'
+
+const side = (o: { tag: string }): Side => (o.tag === 'Debit' ? 'debit' : 'credit')
+const optionalSide = (o: { tag: 'Present'; value: { tag: string } } | { tag: 'Absent'; value?: unknown }): Side | null => (o.tag === 'Present' ? side(o.value) : null)
+
+/**
+ * Sides of the lines of a purchase invoice, or of a credit note received
+ * (PCG art. 1214-40): 401 credited, the counterpart and the recoverable
+ * taxes debited; a credit note on goods or services debits 401 and credits
+ * the counterpart. The article gives no side for a credit note on an asset
+ * nor for the taxes of a credit note (null).
+ */
+export function purchaseInvoiceSides(input: { nature: PurchaseNature; creditNote: boolean }): { supplier: Side | null; counterpart: Side | null; recoverableTaxes: Side | null; sources: LawSource[] } {
+  const r = Pcg121440.sensDesLignes({ natureIn: PURCHASE_NATURES[input.nature], avoirIn: input.creditNote })
+  return {
+    supplier: optionalSide(r.sensDuCompteFournisseur),
+    counterpart: optionalSide(r.sensDeLaContrepartie),
+    recoverableTaxes: optionalSide(r.sensDesTaxesRecuperables),
+    sources: [pcg('1214-40', 163)],
+  }
+}
+
+/**
+ * Sides of the lines of a sales invoice, or of a credit note issued (PCG
+ * art. 1214-41): 411 debited, sales and collected taxes credited; a credit
+ * note credits 411 and debits sales. The article gives no side for the
+ * taxes of a credit note (null).
+ */
+export function salesInvoiceSides(input: { creditNote: boolean }): { customer: Side; sales: Side; collectedTaxes: Side | null; sources: LawSource[] } {
+  const r = Pcg121441.sensDesLignes({ avoirIn: input.creditNote })
+  return {
+    customer: side(r.sensDuCompteClient),
+    sales: side(r.sensDesVentes),
+    collectedTaxes: optionalSide(r.sensDesTaxesCollectees),
+    sources: [pcg('1214-41', 164)],
+  }
+}
+
 // Disposal (PCG art. 1214-46, 1221-65, 1222-75)
 
 export type DisposedAsset = 'intangibleOrTangible' | 'financial' | 'portfolioSecurities' | 'marketableSecurities'
