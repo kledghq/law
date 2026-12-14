@@ -1,0 +1,100 @@
+> Module Ccom_r225_152
+
+## Code de commerce, article R225-152
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre V : Des sociétés anonymes. ; Section 4 : Des modifications du capital social et de l'actionnariat des salariés. ; Sous-section 4 : De la réduction du capital._
+
+**Délai d'opposition des créanciers à une réduction du capital.** Le champ
+DélaiDOpposition donne le délai du premier alinéa de l'article L. 225-205,
+« vingt jours à compter de la date du dépôt au greffe du procès-verbal de
+délibération », et son dernier jour. Lecture retenue : le jour du dépôt ne
+compte pas, le délai expire à la fin du vingtième jour qui suit ; il n'est
+pas reporté au premier jour ouvré, ce que le texte ne dit pas (le code de
+procédure civile, articles 641 et 642, le ferait pour un délai de
+procédure : à l'appréciation de l'appelant). Le second alinéa (tribunal de
+commerce) n'est pas calculé. Une rédaction depuis le 27 mars 2007 ; avant,
+pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr225152_2007_03_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DélaiDOpposition:
+  # Date du dépôt au greffe du procès-verbal de délibération.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat jours contenu entier
+  résultat dernier_jour contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2007-03-27|
+  conséquence égal à Ccomr225152_2007_03_27
+```
+
+### Version à compter du 2007-03-27 | LEGIARTI000006261604
+
+Pour l'application du premier alinéa de l'article L. 225-205, le délai
+d'opposition des créanciers à la réduction du capital est de vingt jours à
+compter de la date du dépôt au greffe du procès-verbal de délibération de
+l'assemblée générale qui a décidé ou autorisé la réduction.
+
+L'opposition est portée devant le tribunal de commerce.
+
+```catala
+champ d'application DélaiDOpposition:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « est de vingt jours à compter de la date du dépôt au greffe »
+  définition jours égal à si applicable alors 20 sinon 0
+  définition dernier_jour égal à date_appréciation + 20 jour
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-03-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDélai:
+  résultat avant contenu DélaiDOpposition
+  résultat premier contenu DélaiDOpposition
+  résultat fin_février contenu DélaiDOpposition
+
+champ d'application TestDélai:
+  définition avant égal à résultat de DélaiDOpposition avec
+    { -- date_appréciation: |2007-03-26| }
+  définition premier égal à résultat de DélaiDOpposition avec
+    { -- date_appréciation: |2007-03-27| }
+  définition fin_février égal à résultat de DélaiDOpposition avec
+    { -- date_appréciation: |2028-02-15| }
+  assertion non avant.applicable et avant.jours = 0
+  assertion premier.jours = 20 et premier.dernier_jour = |2007-04-16|
+  assertion fin_février.dernier_jour = |2028-03-06|
+```

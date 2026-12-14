@@ -235,6 +235,88 @@ cotisations facultatives relatives aux nouveaux plans d’épargne retraite.
 
 **IMMOBILISATIONS**
 
+### Cases du tableau
+
+Le champ d'application CasesDuTableau donne les cases du corps du tableau,
+dans l'ordre du formulaire ci-dessus, avec ce que chacune porte : un montant,
+un total, un résultat, le résultat de l'exercice, ou une part (« dont ») du
+montant d'une autre case ; et, pour chaque case « RÉSULTAT », les cases dont
+son libellé la fait. Les renvois en pied de tableau n'y sont pas.
+
+```catala-metadata
+# Les cases du corps du tableau, dans l'ordre du formulaire (les renvois en
+# pied de tableau n'y sont pas).
+déclaration énumération CaseDuFormulaire:
+  -- HD
+  -- HH
+  -- HI
+  -- HJ
+  -- HK
+  -- HL
+  -- HM
+  -- HN
+
+déclaration énumération RôleDeLaCase:
+  # Un montant reporté par le déclarant.
+  -- Montant
+  # Un total imprimé, que le tableau fait.
+  -- Total
+  # Un résultat intermédiaire, qu'une ligne « RÉSULTAT » du tableau fait.
+  -- Résultat
+  # Le résultat de l'exercice (bénéfice ou perte).
+  -- RésultatDeLExercice
+  # Une case « dont » : une part du montant d'une autre case, qui n'entre
+  # dans aucun total.
+  -- Dont contenu CaseDuFormulaire
+
+déclaration énumération ColonneDeLaCase:
+  # La seule colonne du tableau.
+  -- ColonneUnique
+
+déclaration structure CaseDuTableau:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée rôle contenu RôleDeLaCase
+  donnée colonne contenu ColonneDeLaCase
+
+# Un terme d'une formule : la case et son signe.
+déclaration structure Terme:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée retranché contenu booléen
+
+déclaration structure Formule:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée termes contenu liste de Terme
+
+déclaration champ d'application CasesDuTableau:
+  résultat cases contenu liste de CaseDuTableau
+  # Les cases « RÉSULTAT » du tableau et les cases dont elles se font,
+  # comme le libellé de la ligne les donne.
+  résultat formules contenu liste de Formule
+  # La case du résultat de l'exercice, quand le tableau en a une.
+  résultat résultat_de_l_exercice contenu optionnel de CaseDuFormulaire
+```
+
+```catala
+champ d'application CasesDuTableau:
+  définition cases égal à [
+    CaseDuTableau { -- case_du_tableau: HD -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: HH -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: HI -- rôle: Résultat -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: HJ -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: HK -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: HL -- rôle: Total -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: HM -- rôle: Total -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: HN -- rôle: RésultatDeLExercice -- colonne: ColonneUnique }
+  ]
+  définition formules égal à [
+    # « 4 – RÉSULTAT EXCEPTIONNEL (VII – VIII) | HI »
+    Formule { -- case_du_tableau: HI -- termes: [Terme { -- case_du_tableau: HD -- retranché: faux }; Terme { -- case_du_tableau: HH -- retranché: vrai }] };
+    # « 5 – BÉNÉFICE OU PERTE (Total des produits – Total des charges) | HN »
+    Formule { -- case_du_tableau: HN -- termes: [Terme { -- case_du_tableau: HL -- retranché: faux }; Terme { -- case_du_tableau: HM -- retranché: vrai }] }
+  ]
+  définition résultat_de_l_exercice égal à Présent contenu HN
+```
+
 ### Tests
 
 ```catala
@@ -278,4 +360,17 @@ champ d'application TestPerte:
     -- ligne_hk: 0 €
   }
   assertion r.ligne_hn = -40 501 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDuTableau:
+  résultat r contenu CasesDuTableau
+
+champ d'application TestCasesDuTableau:
+  définition r égal à résultat de CasesDuTableau
+  assertion nombre de r.cases = 8
+  assertion existe c parmi r.cases tel que c.case_du_tableau = HD
+  assertion r.résultat_de_l_exercice = Présent contenu HN
+  assertion nombre de r.formules = 2
 ```

@@ -1,0 +1,111 @@
+> Module Ccom_l225_131
+
+## Code de commerce, article L225-131
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre V : Des sociétés anonymes. ; Section 4 : Des modifications du capital social et de l'actionnariat des salariés. ; Sous-section 1 : De l'augmentation du capital._
+
+**Capital libéré avant une émission en numéraire.** Le champ
+ÉmissionEnNuméraire dit si des actions nouvelles à libérer en numéraire
+peuvent être émises : « Le capital doit être intégralement libéré avant
+toute émission » (premier alinéa), donc seulement lorsque rien du capital
+souscrit ne reste à libérer. La part non libérée du capital est donnée par
+l'appelant. Les deuxième et troisième alinéas (offre au public) ne sont pas
+écrits. Une rédaction tenue, en vigueur depuis le 23 octobre 2019 (le
+premier alinéa est le même dans les rédactions antérieures, non tenues) ;
+avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml225131_2019_10_23
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ÉmissionEnNuméraire:
+  # Jour de l'émission.
+  entrée date_appréciation contenu date
+  # Capital souscrit restant à libérer.
+  entrée capital_non_libéré contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat émission_permise contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-10-23|
+  conséquence égal à Ccoml225131_2019_10_23
+```
+
+### Version à compter du 2019-10-23 | LEGIARTI000039260253
+
+Le capital doit être intégralement libéré avant toute émission d'actions
+nouvelles à libérer en numéraire.
+
+En outre, l'augmentation du capital par offre au public, réalisée moins de
+deux ans après la constitution d'une société selon les articles L. 225-12 à L.
+225-16, doit être précédée, dans les conditions visées aux articles L. 225-8 à
+L. 225-10, d'une vérification de l'actif et du passif ainsi que, le cas
+échéant, des avantages particuliers consentis.
+
+Les dispositions de l'alinéa précédent ne sont pas applicables aux offres au
+public mentionnées au 1° ou au 2° de l'article L. 411-2 du code monétaire et
+financier ou à l'article L. 411-2-1 du même code.
+
+```catala
+champ d'application ÉmissionEnNuméraire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « Le capital doit être intégralement libéré avant toute émission d'actions
+  # nouvelles à libérer en numéraire. »
+  définition émission_permise égal à applicable et capital_non_libéré <= 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-10-22| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestÉmission:
+  résultat avant contenu ÉmissionEnNuméraire
+  résultat libéré contenu ÉmissionEnNuméraire
+  résultat un_centime contenu ÉmissionEnNuméraire
+  résultat grand contenu ÉmissionEnNuméraire
+
+champ d'application TestÉmission:
+  définition avant égal à résultat de ÉmissionEnNuméraire avec
+    { -- date_appréciation: |2019-10-22| -- capital_non_libéré: 0 € }
+  définition libéré égal à résultat de ÉmissionEnNuméraire avec
+    { -- date_appréciation: |2019-10-23| -- capital_non_libéré: 0 € }
+  définition un_centime égal à résultat de ÉmissionEnNuméraire avec
+    { -- date_appréciation: |2026-12-14| -- capital_non_libéré: 0,01 € }
+  définition grand égal à résultat de ÉmissionEnNuméraire avec
+    { -- date_appréciation: |2026-12-14|
+      -- capital_non_libéré: 21 474 836,48 € }
+  assertion non avant.applicable et non avant.émission_permise
+  assertion libéré.émission_permise
+  assertion non un_centime.émission_permise
+  assertion non grand.émission_permise
+```

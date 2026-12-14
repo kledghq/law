@@ -6,7 +6,7 @@ _Partie législative ; LIVRE II : Des sociétés commerciales et des groupements
 
 **Règles des sociétés anonymes applicables à la société par actions
 simplifiée.** Le champ RègleDesSociétésAnonymes dit si une règle des
-sociétés anonymes que Kledg applique vaut aussi pour la société par actions
+sociétés anonymes tenue ici vaut aussi pour la société par actions
 simplifiée, la SASU comprise, au troisième alinéa : elles sont applicables
 « dans la mesure où elles sont compatibles avec les dispositions
 particulières prévues par le présent chapitre », sauf celles que l'alinéa
@@ -21,6 +21,17 @@ particulières prévues par le présent chapitre », sauf celles que l'alinéa
   écartées (« L. 225-17 à L. 225-126 », puis « L. 225-17 à L. 225-102-2,
   L. 225-103 à L. 225-126 », puis « L. 225-17 à L. 225-102, L. 225-103 à
   L. 225-126 ») : les statuts de la SAS en décident (article L227-9) ;
+- l'article L225-36 (déplacement du siège par le conseil d'administration,
+  sous réserve de ratification) est dans ces mêmes plages : il ne
+  s'applique pas à la SAS, dont les statuts disent qui décide du transfert
+  du siège ;
+- les articles L225-3 (libération des actions de numéraire à la
+  constitution), L225-131 (capital libéré avant une émission en
+  numéraire), L225-144 (libération lors d'une augmentation du capital) et
+  L225-205 (opposition des créanciers à une réduction du capital) ne sont
+  écartés par aucune rédaction : ils s'appliquent à la SAS, les
+  attributions du conseil d'administration étant exercées par son
+  président ou les dirigeants que les statuts désignent ;
 - l'article L225-248 (capitaux propres inférieurs à la moitié du capital)
   n'est écarté par aucune rédaction : il s'applique à la SAS.
 
@@ -44,12 +55,17 @@ déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
 
-# Règles des sociétés anonymes que Kledg applique.
+# Règles des sociétés anonymes tenues ici.
 déclaration énumération RègleSociétéAnonyme:
   -- ArticleL224_2
+  -- ArticleL225_3
+  -- ArticleL225_36
   -- ArticleL225_96
   -- ArticleL225_98
   -- ArticleL225_100
+  -- ArticleL225_131
+  -- ArticleL225_144
+  -- ArticleL225_205
   -- ArticleL225_248
 
 déclaration champ d'application RègleDesSociétésAnonymes:
@@ -170,6 +186,10 @@ champ d'application RègleDesSociétésAnonymes:
   définition applicable sous condition texte sous forme Ccoml2271_2009_01_01
   conséquence égal à
     selon disposition sous forme
+    -- ArticleL225_3: vrai
+    -- ArticleL225_131: vrai
+    -- ArticleL225_144: vrai
+    -- ArticleL225_205: vrai
     -- ArticleL225_248: vrai
     -- n'importe quel: faux
 ```
@@ -212,6 +232,10 @@ champ d'application RègleDesSociétésAnonymes:
   définition applicable sous condition texte sous forme Ccoml2271_2015_01_01
   conséquence égal à
     selon disposition sous forme
+    -- ArticleL225_3: vrai
+    -- ArticleL225_131: vrai
+    -- ArticleL225_144: vrai
+    -- ArticleL225_205: vrai
     -- ArticleL225_248: vrai
     -- n'importe quel: faux
 ```
@@ -274,6 +298,10 @@ champ d'application RègleDesSociétésAnonymes:
   définition applicable sous condition texte sous forme Ccoml2271_2016_12_11
   conséquence égal à
     selon disposition sous forme
+    -- ArticleL225_3: vrai
+    -- ArticleL225_131: vrai
+    -- ArticleL225_144: vrai
+    -- ArticleL225_205: vrai
     -- ArticleL225_248: vrai
     -- n'importe quel: faux
 ```
@@ -337,6 +365,10 @@ champ d'application RègleDesSociétésAnonymes:
   définition applicable sous condition texte sous forme Ccoml2271_2019_05_24
   conséquence égal à
     selon disposition sous forme
+    -- ArticleL225_3: vrai
+    -- ArticleL225_131: vrai
+    -- ArticleL225_144: vrai
+    -- ArticleL225_205: vrai
     -- ArticleL225_248: vrai
     -- n'importe quel: faux
 ```
@@ -398,6 +430,10 @@ champ d'application RègleDesSociétésAnonymes:
   définition applicable sous condition texte sous forme Ccoml2271_2019_07_21
   conséquence égal à
     selon disposition sous forme
+    -- ArticleL225_3: vrai
+    -- ArticleL225_131: vrai
+    -- ArticleL225_144: vrai
+    -- ArticleL225_205: vrai
     -- ArticleL225_248: vrai
     -- n'importe quel: faux
 ```
@@ -460,6 +496,10 @@ champ d'application RègleDesSociétésAnonymes:
   définition applicable sous condition texte sous forme Ccoml2271_2023_05_26
   conséquence égal à
     selon disposition sous forme
+    -- ArticleL225_3: vrai
+    -- ArticleL225_131: vrai
+    -- ArticleL225_144: vrai
+    -- ArticleL225_205: vrai
     -- ArticleL225_248: vrai
     -- n'importe quel: faux
 ```
@@ -523,6 +563,10 @@ champ d'application RègleDesSociétésAnonymes:
   définition applicable sous condition texte sous forme Ccoml2271_2025_01_01
   conséquence égal à
     selon disposition sous forme
+    -- ArticleL225_3: vrai
+    -- ArticleL225_131: vrai
+    -- ArticleL225_144: vrai
+    -- ArticleL225_205: vrai
     -- ArticleL225_248: vrai
     -- n'importe quel: faux
 ```
@@ -603,4 +647,31 @@ champ d'application TestAssociéUnique:
   assertion premier_jour.pouvoirs_exercés_par_l_associé_unique
   assertion non veille.applicable et non veille.associé_unique
   assertion deux.applicable et non deux.associé_unique
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCapitalEtSiège:
+  résultat constitution_2009 contenu booléen
+  résultat augmentation contenu booléen
+  résultat libéré contenu booléen
+  résultat réduction contenu booléen
+  résultat siège_2009 contenu booléen
+  résultat siège_2025 contenu booléen
+
+champ d'application TestCapitalEtSiège:
+  définition constitution_2009 égal à (résultat de RègleDesSociétésAnonymes avec
+    { -- date_appréciation: |2009-01-01| -- disposition: ArticleL225_3 }).applicable
+  définition augmentation égal à (résultat de RègleDesSociétésAnonymes avec
+    { -- date_appréciation: |2026-12-14| -- disposition: ArticleL225_144 }).applicable
+  définition libéré égal à (résultat de RègleDesSociétésAnonymes avec
+    { -- date_appréciation: |2019-07-21| -- disposition: ArticleL225_131 }).applicable
+  définition réduction égal à (résultat de RègleDesSociétésAnonymes avec
+    { -- date_appréciation: |2023-05-26| -- disposition: ArticleL225_205 }).applicable
+  définition siège_2009 égal à (résultat de RègleDesSociétésAnonymes avec
+    { -- date_appréciation: |2009-01-01| -- disposition: ArticleL225_36 }).applicable
+  définition siège_2025 égal à (résultat de RègleDesSociétésAnonymes avec
+    { -- date_appréciation: |2025-01-01| -- disposition: ArticleL225_36 }).applicable
+  assertion constitution_2009 et augmentation et libéré et réduction
+  assertion non siège_2009 et non siège_2025
 ```

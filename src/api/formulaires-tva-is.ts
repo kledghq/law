@@ -179,6 +179,8 @@ const SOURCES = {
 const sourcesOf = (form: keyof typeof SOURCES, millesime: number): LawSource[] | undefined =>
   (SOURCES[form] as Record<number, LawSource[]>)[millesime]
 
+/** The latest millésime held for a form. */
+const latestMillesime = (form: keyof typeof SOURCES): number => Math.max(...Object.keys(SOURCES[form]).map(Number))
 const euros = (m: R.Money) => cents(m) / 100
 const m0 = (c: number | undefined, name: string) => money(c ?? 0, name)
 const list = (cs: number[] | undefined, name: string) => (cs ?? []).map((c, i) => money(c, `${name}[${i}]`))
@@ -541,6 +543,13 @@ export interface VatInstalment3514 {
   latePenalty: number
 }
 
+/**
+ * Millésime of the 3514-SD form held (formulaires/dgfip/3514_sd/2015, the
+ * latest one the DGFiP published): pass it as `millesime` to
+ * vatInstalment3514.
+ */
+export const VAT_INSTALMENT_3514_MILLESIME: number = latestMillesime('avis3514')
+
 /** Avis d'acompte 3514-SD of the simplified VAT regime: lines 03 and 07, the 1 000 € exemption, the 760 € refund threshold. */
 export function vatInstalment3514(input: VatInstalment3514Input): ForMillesime<VatInstalment3514> {
   const sources = sourcesOf('avis3514', input.millesime)
@@ -570,6 +579,12 @@ export function vatInstalment3514(input: VatInstalment3514Input): ForMillesime<V
 }
 
 // --- 3519-SD ------------------------------------------------------------------
+
+/**
+ * Millésime of the 3519-SD form held (formulaires/dgfip/3519_sd/2017, the
+ * latest one the DGFiP published): pass it as `millesime` to vatRefund3519.
+ */
+export const VAT_REFUND_3519_MILLESIME: number = latestMillesime('demande3519')
 
 export interface VatRefund3519Input {
   /** 2017: the latest form published. */

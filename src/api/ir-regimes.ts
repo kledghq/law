@@ -762,6 +762,50 @@ export function feesReturnThreshold(input: { paymentYear: number; paidCents: num
   }
 }
 
+/** The natures of the sums of CGI art. 240, 1, in the order of the text. */
+export type FeeNatureOfText = 'commissions' | 'brokerage' | 'rebates' | 'attendanceFees' | 'fees' | 'bonuses' | 'other'
+/** What the return shows apart for each beneficiary (CGI art. 240, 1 bis). */
+export type FeeSeparateAmount = 'allowances' | 'benefitsInKind'
+
+const FEE_NATURES: Record<Fees.NatureDesSommes['tag'], { id: FeeNatureOfText; label: string }> = {
+  Commissions: { id: 'commissions', label: 'Commissions' },
+  Courtages: { id: 'brokerage', label: 'Courtages' },
+  RistournesCommercialesOuAutres: { id: 'rebates', label: 'Ristournes commerciales ou autres' },
+  Vacations: { id: 'attendanceFees', label: 'Vacations' },
+  Honoraires: { id: 'fees', label: 'Honoraires occasionnels ou non' },
+  Gratifications: { id: 'bonuses', label: 'Gratifications' },
+  AutresRemunerations: { id: 'other', label: 'Autres rémunérations' },
+}
+const FEE_SEPARATE: Record<Fees.MontantDistinct['tag'], { id: FeeSeparateAmount; label: string }> = {
+  IndemnitesOuRemboursementsPourFrais: { id: 'allowances', label: 'Indemnités ou remboursements pour frais' },
+  AvantagesEnNature: { id: 'benefitsInKind', label: 'Valeur réelle des avantages en nature' },
+}
+
+/**
+ * What the fees return (DAS2) declares for each beneficiary (CGI art. 240,
+ * from 2016-02-01): the sums of 1 by nature, in the order of the text, and
+ * apart the allowances or reimbursements of costs and the real value of
+ * the benefits in kind (1 bis). The columns of the DGFiP form and file
+ * (jetons de présence, droits d'auteur and d'inventeur...) are not in the
+ * text; art. 241 concerns the bodies that collect and pay author or
+ * inventor rights, not a company that pays them. Replaces the text part of
+ * Kledg's feeNatureLabels (lib/fees-return/law-missing.ts).
+ */
+export function feesReturnAmounts(input: { asOf: string }): Dated<{ natures: Array<{ id: FeeNatureOfText; label: string }>; separate: Array<{ id: FeeSeparateAmount; label: string }> }> {
+  const asOf = day(input.asOf)
+  const r = Fees.montantsDistincts({ dateAppreciationIn: asOf })
+  const { texte } = Fees.texteApplicable({ dateAppreciationIn: asOf })
+  if (!r.applicable || texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 240, 1 et 1 bis', 'LEGIARTI000030751913')],
+    natures: r.naturesDesSommes.map((n) => FEE_NATURES[n.tag]),
+    separate: r.montantsDistincts.map((n) => FEE_SEPARATE[n.tag]),
+  }
+}
+
 const FINE_IDS: Versions<Fine.Texte> = {
   Cgi1736_2019_01_01: 'LEGIARTI000037526138',
   Cgi1736_2019_06_08: 'LEGIARTI000038686385',
