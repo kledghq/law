@@ -684,9 +684,12 @@
       ],
       "frequency": "event-driven, within one month",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg writes no decision other than the approval of the accounts. Supporting it would take a decision template per event (minutes, updated statutes) and the deadline; the filing goes through the guichet unique. Simple case: a change of seat or of président, a capital increase or reduction in cash; not a transformation, merger or contribution in kind (OTH-REGISTRATION-ACTS, CO-DISSOLUTION)."
+        "status": "partial",
+        "where": [
+          "lib/company-changes/",
+          "app/(company)/[companyId]/modifications/page.tsx"
+        ],
+        "note": "Kledg records a change of président, seat, capital, name, purpose or statutes as a decision in the register, produces the legal notice text, the checklist of documents to file and the one-month deadline, updates the company data on the effective date and tracks the formalities, with a PDF dossier (rules.test.ts, company-changes.db.test.ts). Missing: the updated statutes text is not generated (only the amended articles are named); the legal values are provisional in lib/company-changes/law-missing.ts. Kledg never files."
       },
       "law": []
     },
@@ -737,9 +740,11 @@
       ],
       "frequency": "calls decided by the president (gérant); the balance within five years of the registration or of the increase",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg reads the uncalled capital accounts for the reduced corporate tax rate condition (capital fully paid up) but tracks neither the calls nor the five-year deadline."
+        "status": "supported",
+        "where": [
+          "lib/company-changes/"
+        ],
+        "note": "Simple case: the unpaid amount comes from the subscriptions (half paid at incorporation, a quarter plus the premium at an increase) and is checked against the 109/4562 balances; the call dates and the five-year limit appear in the calendar; the président's call decision is written in the register; draft entries for the call and the payment (company-changes.db.test.ts). The legal values are provisional in lib/company-changes/law-missing.ts (C. com. L225-3, L225-144, L227-1, L225-131)."
       },
       "law": []
     },

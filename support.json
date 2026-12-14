@@ -286,6 +286,7 @@
      "CO-CONFIDENTIALITY",
      "CO-LEGAL-RESERVE",
      "CO-MENTIONS",
+     "CO-CAPITAL-PAYUP",
      "VAT-INVOICES"
     ],
     "partial": [
@@ -301,6 +302,7 @@
      "CO-EQUITY-HALF",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
+     "CO-CHANGES",
      "IS-2065",
      "IS-2571",
      "IS-2572",
@@ -338,8 +340,6 @@
      "VAT-3310-A"
     ],
     "missing": [
-     "CO-CHANGES",
-     "CO-CAPITAL-PAYUP",
      "LOC-DECLOYER",
      "OTH-2062",
      "OTH-VIGILANCE"
@@ -615,6 +615,7 @@
      "CO-CONFIDENTIALITY",
      "CO-LEGAL-RESERVE",
      "CO-MENTIONS",
+     "CO-CAPITAL-PAYUP",
      "VAT-INVOICES"
     ],
     "partial": [
@@ -634,6 +635,7 @@
      "CO-PAYMENT-DELAYS",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
+     "CO-CHANGES",
      "IS-2065",
      "IS-2571",
      "IS-2572",
@@ -691,8 +693,6 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-CHANGES",
-     "CO-CAPITAL-PAYUP",
      "CO-DISSOLUTION",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
@@ -1020,6 +1020,7 @@
      "CO-CONFIDENTIALITY",
      "CO-LEGAL-RESERVE",
      "CO-MENTIONS",
+     "CO-CAPITAL-PAYUP",
      "VAT-INVOICES"
     ],
     "partial": [
@@ -1039,6 +1040,7 @@
      "CO-PAYMENT-DELAYS",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
+     "CO-CHANGES",
      "IS-2065",
      "IS-2571",
      "IS-2572",
@@ -1096,8 +1098,6 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-CHANGES",
-     "CO-CAPITAL-PAYUP",
      "CO-DISSOLUTION",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
@@ -1427,6 +1427,7 @@
      "CO-CONFIDENTIALITY",
      "CO-LEGAL-RESERVE",
      "CO-MENTIONS",
+     "CO-CAPITAL-PAYUP",
      "VAT-INVOICES"
     ],
     "partial": [
@@ -1445,6 +1446,7 @@
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
      "CO-BENEFICIAL-OWNERS",
+     "CO-CHANGES",
      "IS-2065",
      "IS-2571",
      "IS-2572",
@@ -1504,8 +1506,6 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-CHANGES",
-     "CO-CAPITAL-PAYUP",
      "CO-DISSOLUTION",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
@@ -1837,6 +1837,7 @@
      "CO-CONFIDENTIALITY",
      "CO-LEGAL-RESERVE",
      "CO-MENTIONS",
+     "CO-CAPITAL-PAYUP",
      "VAT-INVOICES"
     ],
     "partial": [
@@ -1855,6 +1856,7 @@
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
      "CO-BENEFICIAL-OWNERS",
+     "CO-CHANGES",
      "IS-2065",
      "IS-2571",
      "IS-2572",
@@ -1914,8 +1916,6 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-CHANGES",
-     "CO-CAPITAL-PAYUP",
      "CO-DISSOLUTION",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
@@ -2238,6 +2238,7 @@
      "CO-CONFIDENTIALITY",
      "CO-LEGAL-RESERVE",
      "CO-MENTIONS",
+     "CO-CAPITAL-PAYUP",
      "VAT-INVOICES"
     ],
     "partial": [
@@ -2256,6 +2257,7 @@
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
      "CO-BENEFICIAL-OWNERS",
+     "CO-CHANGES",
      "IR-BNC-BOOKS",
      "IR-FEC-BNC",
      "IR-MICRO-BOOKS",
@@ -2303,8 +2305,6 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-CHANGES",
-     "CO-CAPITAL-PAYUP",
      "CO-DISSOLUTION",
      "IR-2031",
      "IR-2033",
@@ -2638,6 +2638,7 @@
      "CO-CONFIDENTIALITY",
      "CO-LEGAL-RESERVE",
      "CO-MENTIONS",
+     "CO-CAPITAL-PAYUP",
      "VAT-INVOICES"
     ],
     "partial": [
@@ -2658,6 +2659,7 @@
      "CO-PAYMENT-DELAYS",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
+     "CO-CHANGES",
      "IS-2065",
      "IS-2571",
      "IS-2572",
@@ -2716,8 +2718,6 @@
     ],
     "missing": [
      "CO-SA-FIVE-YEARS",
-     "CO-CHANGES",
-     "CO-CAPITAL-PAYUP",
      "CO-DISSOLUTION",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
@@ -3047,6 +3047,7 @@
      "CO-CONFIDENTIALITY",
      "CO-LEGAL-RESERVE",
      "CO-MENTIONS",
+     "CO-CAPITAL-PAYUP",
      "VAT-INVOICES"
     ],
     "partial": [
@@ -3065,6 +3066,7 @@
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
      "CO-BENEFICIAL-OWNERS",
+     "CO-CHANGES",
      "IS-2065",
      "IS-2571",
      "IS-2572",
@@ -3124,8 +3126,6 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-CHANGES",
-     "CO-CAPITAL-PAYUP",
      "CO-DISSOLUTION",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
@@ -3457,6 +3457,7 @@
      "CO-CONFIDENTIALITY",
      "CO-LEGAL-RESERVE",
      "CO-MENTIONS",
+     "CO-CAPITAL-PAYUP",
      "VAT-INVOICES"
     ],
     "partial": [
@@ -3476,6 +3477,7 @@
      "CO-PAYMENT-DELAYS",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
+     "CO-CHANGES",
      "IS-2065",
      "IS-2571",
      "IS-2572",
@@ -3533,8 +3535,6 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-CHANGES",
-     "CO-CAPITAL-PAYUP",
      "CO-DISSOLUTION",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
@@ -3861,6 +3861,7 @@
      "ACC-ANTI-FRAUD",
      "CO-REGISTER",
      "CO-BENEFICIAL-OWNERS",
+     "CO-CHANGES",
      "IR-CFE-SCI",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
@@ -3905,7 +3906,6 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-CHANGES",
      "IR-PARTNERS",
      "IR-2072",
      "IR-SCI-46B",
@@ -4240,6 +4240,7 @@
      "ACC-ANTI-FRAUD",
      "CO-REGISTER",
      "CO-BENEFICIAL-OWNERS",
+     "CO-CHANGES",
      "IS-2065",
      "IS-2571",
      "IS-2572",
@@ -4297,7 +4298,6 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-CHANGES",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
      "IS-2257",
@@ -4624,6 +4624,7 @@
      "CO-REGISTER",
      "CO-PAYMENT-DELAYS",
      "CO-BENEFICIAL-OWNERS",
+     "CO-CHANGES",
      "IR-BNC-BOOKS",
      "IR-FEC-BNC",
      "LOC-CFE",
@@ -4669,7 +4670,6 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-CHANGES",
      "CO-DISSOLUTION",
      "IR-2031",
      "IR-2033",
@@ -4999,6 +4999,7 @@
      "CO-REGISTER",
      "CO-PAYMENT-DELAYS",
      "CO-BENEFICIAL-OWNERS",
+     "CO-CHANGES",
      "IR-BNC-BOOKS",
      "IR-FEC-BNC",
      "LOC-CFE",
@@ -5044,7 +5045,6 @@
      "VAT-REGULARISATION"
     ],
     "missing": [
-     "CO-CHANGES",
      "CO-DISSOLUTION",
      "IR-2031",
      "IR-2033",
@@ -5376,6 +5376,7 @@
      "CO-CONFIDENTIALITY",
      "CO-LEGAL-RESERVE",
      "CO-MENTIONS",
+     "CO-CAPITAL-PAYUP",
      "VAT-INVOICES"
     ],
     "partial": [
@@ -5395,6 +5396,7 @@
      "CO-PAYMENT-DELAYS",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
+     "CO-CHANGES",
      "IS-2065",
      "IS-2571",
      "IS-2572",
@@ -5454,8 +5456,6 @@
     "missing": [
      "CO-APPROVAL-SCA",
      "CO-SA-FIVE-YEARS",
-     "CO-CHANGES",
-     "CO-CAPITAL-PAYUP",
      "CO-DISSOLUTION",
      "IS-EXCEPTIONAL",
      "IS-CESSATION",
