@@ -1,6 +1,78 @@
+> Module Lpf_l47_a
+
 ## Livre des procédures fiscales, article L47 A
 
 _Partie législative ; Première partie : Partie législative ; Titre II : Le contrôle de l'impôt ; Chapitre premier : Le droit de contrôle de l'administration ; Section III : Modalités d'exercice du droit de contrôle ; 1° : Garanties accordées au contribuable en matière de vérification_
+
+**Comptabilité informatisée en vérification : remise du fichier des
+écritures (I) et délai de quinze jours des copies (II).** Le champ
+RemiseDesFichiers dit que le contribuable vérifié dont la comptabilité est
+tenue au moyen de systèmes informatisés remet, au début des opérations de
+contrôle, une copie des fichiers des écritures comptables sous forme
+dématérialisée (I). Le champ DélaiDesCopies applique le II, quand les agents
+envisagent des traitements informatiques : le contribuable choisit par écrit
+l'une des options a, b ou c ; avec l'option b, il met à disposition les
+copies des documents, données et traitements dans les quinze jours suivant
+la demande de l'administration ; avec l'option c, dans les quinze jours
+suivant la formalisation écrite de son choix ; avec l'option a, aucun délai
+de remise. Lecture retenue : « dans les quinze jours suivant » une date, le
+quinzième jour après elle. Non écrits ici : les normes des fichiers (arrêté)
+et le III (contrôle inopiné). Rédactions en vigueur depuis le 25 octobre 2018
+et le 1er janvier 2027, identiques sur ces règles ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Lpfl47a_2018_10_25
+  -- Lpfl47a_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Option:
+  # a) Vérification sur le matériel du contribuable.
+  -- SurLeMatériel
+  # b) Traitements effectués par le contribuable.
+  -- ParLeContribuable
+  # c) Contrôle hors du matériel de l'entreprise, sur copies.
+  -- HorsDuMatériel
+
+déclaration champ d'application RemiseDesFichiers:
+  entrée date_appréciation contenu date
+  entrée comptabilité_informatisée contenu booléen
+  interne texte contenu Texte
+  résultat fichier_des_écritures_au_début_du_contrôle contenu booléen
+
+déclaration champ d'application DélaiDesCopies:
+  entrée date_appréciation contenu date
+  entrée option contenu Option
+  # Option b : date de la demande de l'administration ; option c : date de
+  # la formalisation écrite du choix.
+  entrée date_départ contenu date
+  interne texte contenu Texte
+  résultat copies_à_remettre contenu booléen
+  résultat délai_jours contenu entier
+  résultat date_limite contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-10-25|
+  conséquence égal à Lpfl47a_2018_10_25
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Lpfl47a_2027_01_01
+```
 
 ### Version du 2018-10-25 au 2027-01-01 | LEGIARTI000037526053
 
@@ -222,3 +294,78 @@ non, au choix de ce dernier, le résultat des traitements informatiques qui
 donnent lieu à des rehaussements au plus tard lors de l'envoi de la
 proposition de rectification mentionnée à l'article L. 57. L'administration
 détruit, avant la mise en recouvrement, la copie des fichiers mentionnée au a.
+
+```catala
+champ d'application RemiseDesFichiers:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « en remettant au début des opérations de contrôle, sous forme
+  # dématérialisée [...] une copie des fichiers des écritures comptables »
+  définition fichier_des_écritures_au_début_du_contrôle égal à
+    non (texte sous forme AucunTexte) et comptabilité_informatisée
+
+champ d'application DélaiDesCopies:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # b) « le contribuable met à sa disposition, dans les quinze jours suivant
+  # cette demande, les copies » ; c) « Il met alors à la disposition de
+  # l'administration, dans les quinze jours suivant la formalisation par
+  # écrit de son choix, les copies »
+  définition copies_à_remettre égal à
+    non (texte sous forme AucunTexte)
+    et non (option sous forme SurLeMatériel)
+  définition délai_jours égal à si copies_à_remettre alors 15 sinon 0
+  définition date_limite égal à date_départ + (délai_jours * 1 jour)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-10-24| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDélais:
+  résultat b contenu DélaiDesCopies
+  résultat c contenu DélaiDesCopies
+  résultat a contenu DélaiDesCopies
+  résultat version_2027 contenu DélaiDesCopies
+  résultat veille contenu DélaiDesCopies
+  résultat fichier contenu RemiseDesFichiers
+
+champ d'application TestDélais:
+  définition b égal à résultat de DélaiDesCopies avec {
+    -- date_appréciation: |2018-10-25| -- option: ParLeContribuable
+    -- date_départ: |2018-10-25| }
+  définition c égal à résultat de DélaiDesCopies avec {
+    -- date_appréciation: |2026-12-20| -- option: HorsDuMatériel
+    -- date_départ: |2026-12-20| }
+  définition a égal à résultat de DélaiDesCopies avec {
+    -- date_appréciation: |2026-12-14| -- option: SurLeMatériel
+    -- date_départ: |2026-12-14| }
+  définition version_2027 égal à résultat de DélaiDesCopies avec {
+    -- date_appréciation: |2027-01-01| -- option: HorsDuMatériel
+    -- date_départ: |2027-01-01| }
+  définition veille égal à résultat de DélaiDesCopies avec {
+    -- date_appréciation: |2018-10-24| -- option: HorsDuMatériel
+    -- date_départ: |2018-10-24| }
+  définition fichier égal à résultat de RemiseDesFichiers avec {
+    -- date_appréciation: |2026-12-14| -- comptabilité_informatisée: vrai }
+  assertion b.copies_à_remettre et b.date_limite = |2018-11-09|
+  assertion c.date_limite = |2027-01-04|
+  assertion non a.copies_à_remettre
+  assertion version_2027.délai_jours = 15
+  assertion non veille.copies_à_remettre
+  assertion fichier.fichier_des_écritures_au_début_du_contrôle
+```
