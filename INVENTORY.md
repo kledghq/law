@@ -24,14 +24,14 @@ fails when a `calls` row's file no longer imports the function named.
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [Accounting (PCG)](#accounting-pcg) | 146 | 0 | 0 | 0 | 32 | 18 | 196 |
 | [Bookkeeping and FEC](#bookkeeping-and-fec) | 50 | 0 | 0 | 0 | 8 | 5 | 63 |
-| [VAT](#vat) | 147 | 2 | 10 | 2 | 18 | 11 | 190 |
+| [VAT](#vat) | 147 | 2 | 11 | 1 | 18 | 11 | 190 |
 | [Corporate tax](#corporate-tax) | 113 | 1 | 0 | 0 | 17 | 3 | 134 |
 | [Local taxes](#local-taxes) | 37 | 0 | 0 | 0 | 5 | 1 | 43 |
 | [Forms](#forms) | 71 | 7 | 4 | 3 | 10 | 4 | 99 |
 | [Company law](#company-law) | 102 | 3 | 1 | 0 | 5 | 3 | 114 |
 | [Remuneration and payroll](#remuneration-and-payroll) | 73 | 1 | 0 | 0 | 5 | 3 | 82 |
 | [Other](#other) | 16 | 1 | 0 | 0 | 10 | 4 | 31 |
-| **Total** | **755** | **15** | **15** | **5** | **110** | **52** | **952** |
+| **Total** | **755** | **15** | **16** | **4** | **110** | **52** | **952** |
 
 ## Differences from the text
 
@@ -510,7 +510,7 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | VAT-181 | `lib/e-invoicing/law-missing.ts:169` `reformMentions` | Mentions added by the reform | CGI ann. II 242 nonies A, I, 1°, 7° bis, 8° bis, 11° bis | partial | `reformMentions`, `eInvoiceData` | mentions from reformMentions; the data of an e-invoice from eInvoiceData (CGI ann. IV 41 septies D, the arrêté of the formats as codified); the business terms BT-47, BG-15, BT-23, BT-8 are in no text (EN 16931 and the DGFiP external specifications) |
 | VAT-182 | `lib/e-invoicing/law-missing.ts:183` `DEBITS_OPTION_MENTION` | Wording of the debits option mention | CGI ann. II 242 nonies A, I, 11° bis | calls | `reformMentions` | label of reformMentions debitsOption, word for word |
 | VAT-183 | `lib/e-invoicing/law-missing.ts:192` `billingFrameworkCode` | BT-23 cadre de facturation codes | arrêté of 7 October 2022; DGFiP external specifications | api-unused | `eInvoiceOperationCategory`, `eInvoiceData` | the text (CGI ann. IV 41 septies D, the arrêté of 7 October 2022 as amended on 27 July 2026, codified) gives the category codes LB / PS / LBPS; B1 / S1 / M1 and the deposit codes B4 / S4 / M4 of BT-23 are the DGFiP external specifications, in no text |
-| VAT-184 | `lib/e-invoicing/law-missing.ts:205` `LATE_PAYMENT_PENALTY_MENTION` | Default late payment rate: ECB rate plus 10 points | C. com. L441-10, II | missing |  | C. com. L441-10, II (ECB rate plus 10 points, the ECB rate as input) is written on branch catala/rates-vigilance as latePaymentPenaltyRate (basis 'default'); not duplicated here, to point this row at it once merged |
+| VAT-184 | `lib/e-invoicing/law-missing.ts:205` `LATE_PAYMENT_PENALTY_MENTION` | Default late payment rate: ECB rate plus 10 points | C. com. L441-10, II | api-unused | `latePaymentPenaltyRate` | C. com. L441-10, II written (catala/rates-vigilance, merged): latePaymentPenaltyRate takes the ECB rate as input and gives the default rate, ECB rate plus 10 points (basis 'default'), and the reference day (1 January or 1 July); the ECB rate values are given by the caller |
 | VAT-185 | `lib/e-invoicing/law-missing.ts:210` `NO_DISCOUNT_MENTION` | No early payment discount | C. com. L441-9, I | not-suited |  | wording is the seller's choice; L441-9 only requires the discount terms |
 | VAT-186 | `lib/e-invoicing/law-missing.ts:222` `zeroRateMention` | Mentions of exempt intra-Community supply, export, service abroad | CGI ann. II 242 nonies A, I, 12° | missing |  | CGI ann. II 242 nonies A, I, 12° (held) asks for the reference of the exempting provision or any mention of the exemption, its wording is free; Kledg's mentions concern only intra-Community supplies, exports and services located abroad: international operations, out of the simple case |
 | VAT-187 | `lib/e-invoicing/law-missing.ts:241` `eInvoiceFormats` | Base formats of an e-invoice | arrêté of 7 October 2022 as amended | api-unused | `eInvoiceFormats` | CGI ann. IV 41 septies C (versions 2022-10-10 and 2026-07-29): from 2026-07-29 EN16931 and EXTENDED-CTC-FR profiles in CII and UBL, and the mixed CII + PDF/A3; Kledg's specificationId urn:cen.eu:en16931:2017 is from the standard, not the text |

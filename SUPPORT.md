@@ -12,7 +12,7 @@ overstates what the profile needs.
 
 | Profile | Status | accounting | company-law | corporate-tax | fec | forms | local-taxes | other | payroll | vat |
 |---|---|---|---|---|---|---|---|---|---|---|
-| SASU at IS, simple | target | ✅ 194/194 | 🟡 88/89 | ✅ 126/126 | ✅ 63/63 | 🔴 85/93 | ✅ 42/42 | 🟡 30/31 | 🟡 67/68 | 🔴 175/188 |
+| SASU at IS, simple | target | ✅ 194/194 | 🟡 88/89 | ✅ 126/126 | ✅ 63/63 | 🔴 85/93 | ✅ 42/42 | 🟡 30/31 | 🟡 67/68 | 🟡 175/188 |
 | SASU at IS | next | ✅ 194/194 | 🟡 88/89 | 🟡 129/130 | ✅ 63/63 | 🔴 85/99 | ✅ 42/42 | 🟡 30/31 | 🟡 67/68 | 🔴 176/190 |
 | SAS at IS | next | ✅ 194/194 | 🟡 88/89 | 🟡 129/130 | ✅ 63/63 | 🔴 85/99 | ✅ 42/42 | 🟡 30/31 | 🟡 67/68 | 🔴 176/190 |
 | SARL at IS | next | ✅ 194/194 | 🟡 89/93 | 🟡 129/130 | ✅ 63/63 | 🔴 85/99 | ✅ 42/42 | 🟡 30/31 | 🟡 81/82 | 🔴 176/190 |
@@ -2035,7 +2035,7 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - forms: partial: FRM-051, FRM-052, FRM-054, FRM-059; api-unused: FRM-010, FRM-071, FRM-082; missing: FRM-060
 - other: partial: OTH-023
 - payroll: partial: PAY-026
-- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-184
+- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-184, VAT-187, VAT-188, VAT-189, VAT-190
 
 ### SASU at IS
 
@@ -2044,7 +2044,7 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - forms: partial: FRM-009, FRM-048, FRM-051, FRM-052, FRM-054, FRM-059, FRM-065; api-unused: FRM-010, FRM-011, FRM-071, FRM-082; missing: FRM-006, FRM-007, FRM-060
 - other: partial: OTH-023
 - payroll: partial: PAY-026
-- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-184, VAT-186
+- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-184, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-186
 
 ### SAS at IS
 
@@ -2053,7 +2053,7 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - forms: partial: FRM-009, FRM-048, FRM-051, FRM-052, FRM-054, FRM-059, FRM-065; api-unused: FRM-010, FRM-011, FRM-071, FRM-082; missing: FRM-006, FRM-007, FRM-060
 - other: partial: OTH-023
 - payroll: partial: PAY-026
-- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-184, VAT-186
+- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-184, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-186
 
 ### SARL at IS
 
@@ -2062,7 +2062,7 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - forms: partial: FRM-009, FRM-048, FRM-051, FRM-052, FRM-054, FRM-059, FRM-065; api-unused: FRM-010, FRM-011, FRM-071, FRM-082; missing: FRM-006, FRM-007, FRM-060
 - other: partial: OTH-023
 - payroll: partial: PAY-026
-- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-184, VAT-186
+- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-184, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-186
 
 ### EURL at IS (option, or a legal-person associé)
 
@@ -2071,7 +2071,7 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - forms: partial: FRM-009, FRM-048, FRM-051, FRM-052, FRM-054, FRM-059, FRM-065; api-unused: FRM-010, FRM-011, FRM-071, FRM-082; missing: FRM-006, FRM-007, FRM-060
 - other: partial: OTH-023
 - payroll: partial: PAY-026
-- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-184, VAT-186
+- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-184, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-186
 
 ### EURL at IR (sole natural-person associé, CGI 8, 4°)
 
@@ -2079,7 +2079,7 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - forms: partial: FRM-009, FRM-048, FRM-051, FRM-052, FRM-054, FRM-059, FRM-065; api-unused: FRM-010, FRM-011, FRM-071, FRM-082; missing: FRM-006, FRM-007, FRM-060
 - other: partial: OTH-023
 - payroll: partial: PAY-026
-- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-184, VAT-186
+- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-184, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-186
 
 ### SA at IS
 
@@ -2088,7 +2088,7 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - forms: partial: FRM-009, FRM-048, FRM-051, FRM-052, FRM-054, FRM-059, FRM-065; api-unused: FRM-010, FRM-011, FRM-071, FRM-082; missing: FRM-006, FRM-007, FRM-060
 - other: partial: OTH-023
 - payroll: partial: PAY-026
-- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-184, VAT-186
+- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-184, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-186
 
 ### SELARL at IS
 
@@ -2097,7 +2097,7 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - forms: partial: FRM-009, FRM-048, FRM-051, FRM-052, FRM-054, FRM-059, FRM-065; api-unused: FRM-010, FRM-011, FRM-071, FRM-082; missing: FRM-006, FRM-007, FRM-060
 - other: partial: OTH-023
 - payroll: partial: PAY-026
-- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-184, VAT-186
+- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-184, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-186
 
 ### SELAS at IS
 
@@ -2106,7 +2106,7 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - forms: partial: FRM-009, FRM-048, FRM-051, FRM-052, FRM-054, FRM-059, FRM-065; api-unused: FRM-010, FRM-011, FRM-071, FRM-082; missing: FRM-006, FRM-007, FRM-060
 - other: partial: OTH-023
 - payroll: partial: PAY-026
-- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-184, VAT-186
+- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-184, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-186
 
 ### SCI at IR
 
@@ -2114,7 +2114,7 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - forms: partial: FRM-009, FRM-048, FRM-051, FRM-052, FRM-054, FRM-059, FRM-065; api-unused: FRM-010, FRM-011, FRM-071, FRM-082; missing: FRM-006, FRM-007, FRM-060
 - other: partial: OTH-023
 - payroll: partial: PAY-026
-- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-184, VAT-186
+- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-184, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-186
 
 ### SCI at IS (option)
 
@@ -2123,7 +2123,7 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - forms: partial: FRM-009, FRM-048, FRM-051, FRM-052, FRM-054, FRM-059, FRM-065; api-unused: FRM-010, FRM-011, FRM-071, FRM-082; missing: FRM-006, FRM-007, FRM-060
 - other: partial: OTH-023
 - payroll: partial: PAY-026
-- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-184, VAT-186
+- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-184, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-186
 
 ### SNC at IR
 
@@ -2131,7 +2131,7 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - forms: partial: FRM-009, FRM-048, FRM-051, FRM-052, FRM-054, FRM-059, FRM-065; api-unused: FRM-010, FRM-011, FRM-071, FRM-082; missing: FRM-006, FRM-007, FRM-060
 - other: partial: OTH-023
 - payroll: partial: PAY-026
-- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-184, VAT-186
+- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-184, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-186
 
 ### SCS at IR
 
@@ -2139,7 +2139,7 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - forms: partial: FRM-009, FRM-048, FRM-051, FRM-052, FRM-054, FRM-059, FRM-065; api-unused: FRM-010, FRM-011, FRM-071, FRM-082; missing: FRM-006, FRM-007, FRM-060
 - other: partial: OTH-023
 - payroll: partial: PAY-026
-- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-184, VAT-186
+- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-184, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-186
 
 ### SCA at IS
 
@@ -2148,11 +2148,11 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 - forms: partial: FRM-009, FRM-048, FRM-051, FRM-052, FRM-054, FRM-059, FRM-065; api-unused: FRM-010, FRM-011, FRM-071, FRM-082; missing: FRM-006, FRM-007, FRM-060
 - other: partial: OTH-023
 - payroll: partial: PAY-026
-- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-184, VAT-186
+- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-184, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-186
 
 ### Individual entrepreneur at IR
 
 - forms: partial: FRM-009, FRM-048, FRM-051, FRM-052, FRM-054, FRM-059, FRM-065; api-unused: FRM-010, FRM-011, FRM-071, FRM-082; missing: FRM-006, FRM-007, FRM-060
 - other: partial: OTH-023
 - payroll: partial: PAY-026
-- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-184, VAT-186
+- vat: partial: VAT-109, VAT-181; api-unused: VAT-106, VAT-176, VAT-178, VAT-179, VAT-180, VAT-183, VAT-184, VAT-187, VAT-188, VAT-189, VAT-190; missing: VAT-186
