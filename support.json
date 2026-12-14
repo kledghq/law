@@ -48,23 +48,23 @@
      }
     },
     "company-law": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 89,
      "counts": {
       "calls": 80,
       "partial": 0,
-      "api-unused": 0,
-      "missing": 1,
+      "api-unused": 1,
+      "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "CO-107"
-      ]
+      ],
+      "missing": []
      }
     },
     "corporate-tax": {
@@ -178,14 +178,14 @@
      }
     },
     "vat": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
-     "rules": 189,
+     "rules": 188,
      "counts": {
       "calls": 149,
       "partial": 4,
-      "api-unused": 0,
-      "missing": 6,
+      "api-unused": 5,
+      "missing": 0,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -196,15 +196,14 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-186",
        "VAT-187",
        "VAT-188"
-      ]
+      ],
+      "missing": []
      }
     }
    },
@@ -306,23 +305,23 @@
      }
     },
     "company-law": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 89,
      "counts": {
       "calls": 80,
       "partial": 0,
-      "api-unused": 0,
-      "missing": 1,
+      "api-unused": 1,
+      "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "CO-107"
-      ]
+      ],
+      "missing": []
      }
     },
     "corporate-tax": {
@@ -451,8 +450,8 @@
      "counts": {
       "calls": 150,
       "partial": 4,
-      "api-unused": 0,
-      "missing": 6,
+      "api-unused": 5,
+      "missing": 1,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -463,14 +462,15 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-186",
        "VAT-187",
        "VAT-188"
+      ],
+      "missing": [
+       "VAT-186"
       ]
      }
     }
@@ -650,23 +650,23 @@
      }
     },
     "company-law": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 89,
      "counts": {
       "calls": 80,
       "partial": 0,
-      "api-unused": 0,
-      "missing": 1,
+      "api-unused": 1,
+      "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "CO-107"
-      ]
+      ],
+      "missing": []
      }
     },
     "corporate-tax": {
@@ -795,8 +795,8 @@
      "counts": {
       "calls": 150,
       "partial": 4,
-      "api-unused": 0,
-      "missing": 6,
+      "api-unused": 5,
+      "missing": 1,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -807,14 +807,15 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-186",
        "VAT-187",
        "VAT-188"
+      ],
+      "missing": [
+       "VAT-186"
       ]
      }
     }
@@ -995,14 +996,14 @@
      }
     },
     "company-law": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 93,
      "counts": {
       "calls": 84,
       "partial": 3,
-      "api-unused": 0,
-      "missing": 1,
+      "api-unused": 1,
+      "missing": 0,
       "not-suited": 4,
       "no-rule": 1
      },
@@ -1012,10 +1013,10 @@
        "CO-058",
        "CO-063"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "CO-107"
-      ]
+      ],
+      "missing": []
      }
     },
     "corporate-tax": {
@@ -1144,8 +1145,8 @@
      "counts": {
       "calls": 150,
       "partial": 4,
-      "api-unused": 0,
-      "missing": 6,
+      "api-unused": 5,
+      "missing": 1,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -1156,14 +1157,15 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-186",
        "VAT-187",
        "VAT-188"
+      ],
+      "missing": [
+       "VAT-186"
       ]
      }
     }
@@ -1348,23 +1350,23 @@
      }
     },
     "company-law": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 77,
      "counts": {
       "calls": 71,
       "partial": 0,
-      "api-unused": 0,
-      "missing": 1,
+      "api-unused": 1,
+      "missing": 0,
       "not-suited": 4,
       "no-rule": 1
      },
      "open": {
       "partial": [],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "CO-107"
-      ]
+      ],
+      "missing": []
      }
     },
     "corporate-tax": {
@@ -1493,8 +1495,8 @@
      "counts": {
       "calls": 150,
       "partial": 4,
-      "api-unused": 0,
-      "missing": 6,
+      "api-unused": 5,
+      "missing": 1,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -1505,14 +1507,15 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-186",
        "VAT-187",
        "VAT-188"
+      ],
+      "missing": [
+       "VAT-186"
       ]
      }
     }
@@ -1697,23 +1700,23 @@
      }
     },
     "company-law": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 77,
      "counts": {
       "calls": 71,
       "partial": 0,
-      "api-unused": 0,
-      "missing": 1,
+      "api-unused": 1,
+      "missing": 0,
       "not-suited": 4,
       "no-rule": 1
      },
      "open": {
       "partial": [],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "CO-107"
-      ]
+      ],
+      "missing": []
      }
     },
     "corporate-tax": {
@@ -1840,8 +1843,8 @@
      "counts": {
       "calls": 150,
       "partial": 4,
-      "api-unused": 0,
-      "missing": 6,
+      "api-unused": 5,
+      "missing": 1,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -1852,14 +1855,15 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-186",
        "VAT-187",
        "VAT-188"
+      ],
+      "missing": [
+       "VAT-186"
       ]
      }
     }
@@ -2034,14 +2038,14 @@
      }
     },
     "company-law": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 87,
      "counts": {
       "calls": 80,
       "partial": 1,
-      "api-unused": 0,
-      "missing": 1,
+      "api-unused": 1,
+      "missing": 0,
       "not-suited": 4,
       "no-rule": 1
      },
@@ -2049,10 +2053,10 @@
       "partial": [
        "CO-058"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "CO-107"
-      ]
+      ],
+      "missing": []
      }
     },
     "corporate-tax": {
@@ -2181,8 +2185,8 @@
      "counts": {
       "calls": 150,
       "partial": 4,
-      "api-unused": 0,
-      "missing": 6,
+      "api-unused": 5,
+      "missing": 1,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -2193,14 +2197,15 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-186",
        "VAT-187",
        "VAT-188"
+      ],
+      "missing": [
+       "VAT-186"
       ]
      }
     }
@@ -2382,14 +2387,14 @@
      }
     },
     "company-law": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 93,
      "counts": {
       "calls": 84,
       "partial": 3,
-      "api-unused": 0,
-      "missing": 1,
+      "api-unused": 1,
+      "missing": 0,
       "not-suited": 4,
       "no-rule": 1
      },
@@ -2399,10 +2404,10 @@
        "CO-058",
        "CO-063"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "CO-107"
-      ]
+      ],
+      "missing": []
      }
     },
     "corporate-tax": {
@@ -2531,8 +2536,8 @@
      "counts": {
       "calls": 150,
       "partial": 4,
-      "api-unused": 0,
-      "missing": 6,
+      "api-unused": 5,
+      "missing": 1,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -2543,14 +2548,15 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-186",
        "VAT-187",
        "VAT-188"
+      ],
+      "missing": [
+       "VAT-186"
       ]
      }
     }
@@ -2735,23 +2741,23 @@
      }
     },
     "company-law": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 89,
      "counts": {
       "calls": 80,
       "partial": 0,
-      "api-unused": 0,
-      "missing": 1,
+      "api-unused": 1,
+      "missing": 0,
       "not-suited": 5,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "CO-107"
-      ]
+      ],
+      "missing": []
      }
     },
     "corporate-tax": {
@@ -2880,8 +2886,8 @@
      "counts": {
       "calls": 150,
       "partial": 4,
-      "api-unused": 0,
-      "missing": 6,
+      "api-unused": 5,
+      "missing": 1,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -2892,14 +2898,15 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-186",
        "VAT-187",
        "VAT-188"
+      ],
+      "missing": [
+       "VAT-186"
       ]
      }
     }
@@ -3224,8 +3231,8 @@
      "counts": {
       "calls": 150,
       "partial": 4,
-      "api-unused": 0,
-      "missing": 6,
+      "api-unused": 5,
+      "missing": 1,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -3236,14 +3243,15 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-186",
        "VAT-187",
        "VAT-188"
+      ],
+      "missing": [
+       "VAT-186"
       ]
      }
     }
@@ -3544,8 +3552,8 @@
      "counts": {
       "calls": 150,
       "partial": 4,
-      "api-unused": 0,
-      "missing": 6,
+      "api-unused": 5,
+      "missing": 1,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -3556,14 +3564,15 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-186",
        "VAT-187",
        "VAT-188"
+      ],
+      "missing": [
+       "VAT-186"
       ]
      }
     }
@@ -3734,23 +3743,23 @@
      }
     },
     "company-law": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 60,
      "counts": {
       "calls": 54,
       "partial": 0,
-      "api-unused": 0,
-      "missing": 1,
+      "api-unused": 1,
+      "missing": 0,
       "not-suited": 4,
       "no-rule": 1
      },
      "open": {
       "partial": [],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "CO-107"
-      ]
+      ],
+      "missing": []
      }
     },
     "corporate-tax": {
@@ -3877,8 +3886,8 @@
      "counts": {
       "calls": 150,
       "partial": 4,
-      "api-unused": 0,
-      "missing": 6,
+      "api-unused": 5,
+      "missing": 1,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -3889,14 +3898,15 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-186",
        "VAT-187",
        "VAT-188"
+      ],
+      "missing": [
+       "VAT-186"
       ]
      }
     }
@@ -4059,23 +4069,23 @@
      }
     },
     "company-law": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 60,
      "counts": {
       "calls": 54,
       "partial": 0,
-      "api-unused": 0,
-      "missing": 1,
+      "api-unused": 1,
+      "missing": 0,
       "not-suited": 4,
       "no-rule": 1
      },
      "open": {
       "partial": [],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "CO-107"
-      ]
+      ],
+      "missing": []
      }
     },
     "corporate-tax": {
@@ -4202,8 +4212,8 @@
      "counts": {
       "calls": 150,
       "partial": 4,
-      "api-unused": 0,
-      "missing": 6,
+      "api-unused": 5,
+      "missing": 1,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -4214,14 +4224,15 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-186",
        "VAT-187",
        "VAT-188"
+      ],
+      "missing": [
+       "VAT-186"
       ]
      }
     }
@@ -4384,14 +4395,14 @@
      }
     },
     "company-law": {
-     "state": "gaps",
+     "state": "partial",
      "tagged": true,
      "rules": 87,
      "counts": {
       "calls": 80,
       "partial": 1,
-      "api-unused": 0,
-      "missing": 1,
+      "api-unused": 1,
+      "missing": 0,
       "not-suited": 4,
       "no-rule": 1
      },
@@ -4399,10 +4410,10 @@
       "partial": [
        "CO-058"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "CO-107"
-      ]
+      ],
+      "missing": []
      }
     },
     "corporate-tax": {
@@ -4531,8 +4542,8 @@
      "counts": {
       "calls": 150,
       "partial": 4,
-      "api-unused": 0,
-      "missing": 6,
+      "api-unused": 5,
+      "missing": 1,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -4543,14 +4554,15 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-186",
        "VAT-187",
        "VAT-188"
+      ],
+      "missing": [
+       "VAT-186"
       ]
      }
     }
@@ -4876,8 +4888,8 @@
      "counts": {
       "calls": 150,
       "partial": 4,
-      "api-unused": 0,
-      "missing": 6,
+      "api-unused": 5,
+      "missing": 1,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -4888,14 +4900,15 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [],
-      "missing": [
+      "api-unused": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-186",
        "VAT-187",
        "VAT-188"
+      ],
+      "missing": [
+       "VAT-186"
       ]
      }
     }

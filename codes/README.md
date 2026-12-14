@@ -38,6 +38,7 @@ Articles in force on 2026-12-14 or later. Written by `python3 -I scripts/law.py 
 - [Arrêté du 26 juin 2024 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2024_06_26_797659/README.md): 1 article, 1 in Catala
 - [Arrêté du 26 juin 2026 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2026_06_26_341315/README.md): 3 articles, 1 in Catala
 - [Arrêté du 26 novembre 2014 portant fixation du plafond de la sécurité sociale pour 2015](textes_non_codifies/arretes/arrete_2014_11_26_862934/README.md): 2 articles, 1 in Catala
+- [Arrêté du 27 juillet 2026 relatif à la généralisation de la facturation électronique](textes_non_codifies/arretes/arrete_2026_07_27_499535/README.md): 2 articles
 - [Arrêté du 27 juin 2018 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2018_06_27_111972/README.md): 3 articles, 1 in Catala
 - [Arrêté du 27 juin 2022 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2022_06_27_003556/README.md): 2 articles, 1 in Catala
 - [Arrêté du 27 juin 2023 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2023_06_27_752803/README.md): 3 articles, 1 in Catala
@@ -53,6 +54,7 @@ Articles in force on 2026-12-14 or later. Written by `python3 -I scripts/law.py 
 - [Arrêté du 5 décembre 2016 portant fixation du plafond de la sécurité sociale pour 2017](textes_non_codifies/arretes/arrete_2016_12_05_578230/README.md): 2 articles, 1 in Catala
 - [Arrêté du 5 décembre 2017 portant fixation du plafond de la sécurité sociale pour 2018](textes_non_codifies/arretes/arrete_2017_12_05_171732/README.md): 2 articles, 1 in Catala
 - [Arrêté du 7 novembre 2013 portant fixation du plafond de la sécurité sociale pour 2014](textes_non_codifies/arretes/arrete_2013_11_07_214098/README.md): 2 articles, 1 in Catala
+- [Arrêté du 7 octobre 2022 relatif à la généralisation de la facturation électronique dans les transactions entre assujettis à la taxe sur la valeur ajoutée et à la transmission des données de transaction](textes_non_codifies/arretes/arrete_2022_10_07_383471/README.md): 4 articles
 - [Arrêté du 9 décembre 2022 portant fixation du plafond de la sécurité sociale pour 2023](textes_non_codifies/arretes/arrete_2022_12_09_745084/README.md): 2 articles, 1 in Catala
 - [Avis du 22 décembre 2025 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2025_12_22_160376/README.md): 1 article, 1 in Catala
 - [Avis du 23 décembre 2024 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2024_12_23_842814/README.md): 1 article, 1 in Catala
@@ -152,7 +154,7 @@ Articles in force on 2026-12-14 or later. Written by `python3 -I scripts/law.py 
 - [Code général des impôts, annexe I](code_general_des_impots_annexe_1/README.md): 71 articles
 - [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles, 15 in Catala
 - [Code général des impôts, annexe III](code_general_des_impots_annexe_3/README.md): 1108 articles, 8 in Catala
-- [Code général des impôts, annexe IV](code_general_des_impots_annexe_4/README.md): 479 articles, 5 in Catala
+- [Code général des impôts, annexe IV](code_general_des_impots_annexe_4/README.md): 479 articles, 10 in Catala
 - [Code minier](code_minier/README.md): 167 articles
 - [Code minier (nouveau)](code_minier_nouveau/README.md): 572 articles
 - [Code monétaire et financier](code_monetaire_et_financier/README.md): 5333 articles, 4 in Catala
@@ -162,6 +164,7 @@ Articles in force on 2026-12-14 or later. Written by `python3 -I scripts/law.py 
 - [Code rural et de la pêche maritime](code_rural_et_de_la_peche_maritime/README.md): 9862 articles
 - [Décret n°2007-566 du 16 avril 2007 relatif aux modalités de déduction de la taxe sur la valeur ajoutée et modifiant l'annexe II au code général des impôts.](textes_non_codifies/decrets/decret_2007_566/README.md): 4 articles
 - [Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil](textes_non_codifies/decrets/decret_78_704/README.md): 62 articles, 2 in Catala
+- [Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique](textes_non_codifies/decrets/decret_2008_1354/README.md): 5 articles, 1 in Catala
 - [Décret n° 2013-1190 du 19 décembre 2013 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2013_1190/README.md): 4 articles, 1 in Catala
 - [Décret n° 2014-1569 du 22 décembre 2014 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2014_1569/README.md): 4 articles, 1 in Catala
 - [Décret n° 2015-1688 du 17 décembre 2015 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2015_1688/README.md): 4 articles, 1 in Catala
@@ -180,10 +183,14 @@ Articles in force on 2026-12-14 or later. Written by `python3 -I scripts/law.py 
 - [Décret n° 2024-951 du 23 octobre 2024 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2024_951/README.md): 3 articles, 1 in Catala
 - [Décret n° 2025-1228 du 17 décembre 2025 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2025_1228/README.md): 4 articles, 1 in Catala
 - [Décret n° 2026-1082 du 25 novembre 2026 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2026_1082/README.md): 3 articles, 1 in Catala
+- [Décret n° 2026-677 du 27 juillet 2026 relatif à la généralisation de la facturation électronique](textes_non_codifies/decrets/decret_2026_677/README.md): 19 articles
 - [Livre des procédures fiscales](livre_des_procedures_fiscales/README.md): 925 articles, 2 in Catala
 - [Loi n°90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales.](textes_non_codifies/lois/loi_90_1258/README.md): 10 articles
+- [Loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (1).](textes_non_codifies/lois/loi_2004_575/README.md): 86 articles, 1 in Catala
 - [Loi n° 2005-882 du 2 août 2005 en faveur des petites et moyennes entreprises.](textes_non_codifies/lois/loi_2005_882/README.md): 100 articles
 - [LOI n° 2008-1443 du 30 décembre 2008 de finances rectificative pour 2008](textes_non_codifies/lois/loi_2008_1443/README.md): 154 articles, 1 in Catala
+- [LOI n° 2008-776 du 4 août 2008 de modernisation de l'économie](textes_non_codifies/lois/loi_2008_776/README.md): 176 articles
+- [LOI n° 2022-1157 du 16 août 2022 de finances rectificative pour 2022](textes_non_codifies/lois/loi_2022_1157/README.md): 48 articles, 1 in Catala
 - [LOI n° 2023-1250 du 26 décembre 2023 de financement de la sécurité sociale pour 2024](textes_non_codifies/lois/loi_2023_1250/README.md): 117 articles
 - [LOI n° 2025-127 du 14 février 2025 de finances pour 2025](textes_non_codifies/lois/loi_2025_127/README.md): 199 articles, 3 in Catala
 - [LOI n° 2025-1403 du 30 décembre 2025 de financement de la sécurité sociale pour 2026](textes_non_codifies/lois/loi_2025_1403/README.md): 116 articles

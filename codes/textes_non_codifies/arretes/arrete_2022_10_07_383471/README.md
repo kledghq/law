@@ -1,0 +1,10 @@
+# Arrêté du 7 octobre 2022 relatif à la généralisation de la facturation électronique dans les transactions entre assujettis à la taxe sur la valeur ajoutée et à la transmission des données de transaction
+
+4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article 1](article_1.md)
+- [Article 2](article_2.md)
+- [Article 3](article_3.md)
+- [Article 4](article_4.md)

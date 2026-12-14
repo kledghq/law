@@ -1,0 +1,189 @@
+> Module Decret_2008_1354_3
+
+## Décret n° 2008-1354 du 18 décembre 2008 relatif aux critères permettant de déterminer la catégorie d'appartenance d'une entreprise pour les besoins de l'analyse statistique et économique, article 3
+
+__
+
+**Catégorie d'une entreprise.** Le champ CatégorieDEntreprise classe une
+entreprise parmi les quatre catégories de l'article 51 de la loi n° 2008-776
+du 4 août 2008 : microentreprise, petite et moyenne entreprise (PME),
+entreprise de taille intermédiaire (ETI), grande entreprise (GE), d'après
+son effectif (en unités de travail par année, article 2), son chiffre
+d'affaires annuel hors taxes et son total de bilan, ceux du dernier exercice
+clôturé (article 2). L'appelant donne ces données pour l'entreprise au sens
+de l'article 1er (la plus petite combinaison d'unités légales autonome, qui
+peut réunir plusieurs sociétés d'un groupe) : leur agrégation n'est pas
+écrite ici.
+
+Lectures retenues : « occupent moins de 10 personnes » est un effectif
+strictement inférieur ; « n'excédant pas » admet l'égalité ; pour la
+microentreprise, « un chiffre d'affaires annuel ou un total de bilan
+n'excédant pas 2 millions d'euros » suffit que l'un des deux n'excède pas
+ce montant, comme pour les autres catégories. Une seule rédaction, en
+vigueur depuis le 21 décembre 2008 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Decret200813543_2008_12_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Catégorie:
+  -- Microentreprise
+  -- PetiteEtMoyenneEntreprise
+  -- EntrepriseDeTailleIntermédiaire
+  -- GrandeEntreprise
+
+déclaration champ d'application CatégorieDEntreprise:
+  entrée date_appréciation contenu date
+  # Effectif en unités de travail par année (article 2).
+  entrée effectif contenu décimal
+  # Chiffre d'affaires annuel hors taxes (article 2).
+  entrée chiffre_d_affaires contenu argent
+  entrée total_de_bilan contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat microentreprise contenu booléen
+  résultat petite_et_moyenne_entreprise contenu booléen
+  résultat entreprise_de_taille_intermédiaire contenu booléen
+  résultat catégorie contenu Catégorie
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2008-12-21|
+  conséquence égal à Decret200813543_2008_12_21
+```
+
+### Version à compter du 2008-12-21 | LEGIARTI000019970722
+
+La catégorie des microentreprises est constituée des entreprises qui :
+
+― d'une part occupent moins de 10 personnes ;
+
+― d'autre part ont un chiffre d'affaires annuel ou un total de bilan
+n'excédant pas 2 millions d'euros.
+
+La catégorie des petites et moyennes entreprises (PME) est constituée des
+entreprises qui :
+
+― d'une part occupent moins de 250 personnes ;
+
+― d'autre part ont un chiffre d'affaires annuel n'excédant pas 50 millions
+d'euros ou un total de bilan n'excédant pas 43 millions d'euros.
+
+La catégorie des entreprises de taille intermédiaire (ETI) est constituée des
+entreprises qui n'appartiennent pas à la catégorie des petites et moyennes
+entreprises, et qui :
+
+― d'une part occupent moins de 5 000 personnes ;
+
+― d'autre part ont un chiffre d'affaires annuel n'excédant pas 1 500 millions
+d'euros ou un total de bilan n'excédant pas 2 000 millions d'euros.
+
+La catégorie des grandes entreprises (GE) est constituée des entreprises qui
+ne sont pas classées dans les catégories précédentes.
+
+```catala
+champ d'application CatégorieDEntreprise:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition microentreprise égal à
+    effectif < 10,0
+    et (chiffre_d_affaires <= 2 000 000 € ou total_de_bilan <= 2 000 000 €)
+  définition petite_et_moyenne_entreprise égal à
+    effectif < 250,0
+    et (chiffre_d_affaires <= 50 000 000 € ou total_de_bilan <= 43 000 000 €)
+  définition entreprise_de_taille_intermédiaire égal à
+    non petite_et_moyenne_entreprise
+    et effectif < 5000,0
+    et (chiffre_d_affaires <= 1 500 000 000 €
+        ou total_de_bilan <= 2 000 000 000 €)
+  définition catégorie égal à
+    si microentreprise alors Microentreprise
+    sinon si petite_et_moyenne_entreprise alors PetiteEtMoyenneEntreprise
+    sinon si entreprise_de_taille_intermédiaire
+    alors EntrepriseDeTailleIntermédiaire
+    sinon GrandeEntreprise
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-12-20| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCatégories:
+  résultat micro contenu CatégorieDEntreprise
+  résultat micro_bilan contenu CatégorieDEntreprise
+  résultat pme_dix contenu CatégorieDEntreprise
+  résultat pme_bilan contenu CatégorieDEntreprise
+  résultat eti contenu CatégorieDEntreprise
+  résultat ge_effectif contenu CatégorieDEntreprise
+  résultat ge_montants contenu CatégorieDEntreprise
+
+champ d'application TestCatégories:
+  définition micro égal à résultat de CatégorieDEntreprise avec
+    { -- date_appréciation: |2025-01-01| -- effectif: 9,5
+      -- chiffre_d_affaires: 2 000 000 € -- total_de_bilan: 3 000 000 € }
+  définition micro_bilan égal à résultat de CatégorieDEntreprise avec
+    { -- date_appréciation: |2025-01-01| -- effectif: 0,0
+      -- chiffre_d_affaires: 2 000 000,01 € -- total_de_bilan: 2 000 000 € }
+  définition pme_dix égal à résultat de CatégorieDEntreprise avec
+    { -- date_appréciation: |2025-01-01| -- effectif: 10,0
+      -- chiffre_d_affaires: 100 000 € -- total_de_bilan: 100 000 € }
+  définition pme_bilan égal à résultat de CatégorieDEntreprise avec
+    { -- date_appréciation: |2025-01-01| -- effectif: 249,9
+      -- chiffre_d_affaires: 80 000 000 € -- total_de_bilan: 43 000 000 € }
+  définition eti égal à résultat de CatégorieDEntreprise avec
+    { -- date_appréciation: |2025-01-01| -- effectif: 250,0
+      -- chiffre_d_affaires: 1 500 000 000 € -- total_de_bilan: 3 000 000 000 € }
+  définition ge_effectif égal à résultat de CatégorieDEntreprise avec
+    { -- date_appréciation: |2025-01-01| -- effectif: 5000,0
+      -- chiffre_d_affaires: 1 000 000 € -- total_de_bilan: 1 000 000 € }
+  définition ge_montants égal à résultat de CatégorieDEntreprise avec
+    { -- date_appréciation: |2025-01-01| -- effectif: 100,0
+      -- chiffre_d_affaires: 1 500 000 000,01 € -- total_de_bilan: 2 000 000 000,01 € }
+  assertion micro.catégorie = Microentreprise
+  assertion micro_bilan.catégorie = Microentreprise
+  assertion pme_dix.catégorie = PetiteEtMoyenneEntreprise
+  assertion pme_bilan.catégorie = PetiteEtMoyenneEntreprise
+  assertion eti.catégorie = EntrepriseDeTailleIntermédiaire
+  assertion ge_effectif.catégorie = GrandeEntreprise
+  assertion ge_montants.catégorie = GrandeEntreprise
+  assertion micro.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvantRègle:
+  résultat r contenu CatégorieDEntreprise
+
+champ d'application TestAvantRègle:
+  définition r égal à résultat de CatégorieDEntreprise avec
+    { -- date_appréciation: |2008-12-20| -- effectif: 1,0
+      -- chiffre_d_affaires: 1 € -- total_de_bilan: 1 € }
+  assertion non r.applicable
+```

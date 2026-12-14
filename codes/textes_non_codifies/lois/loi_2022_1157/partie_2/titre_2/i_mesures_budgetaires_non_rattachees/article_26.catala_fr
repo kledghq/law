@@ -1,0 +1,399 @@
+> Module Loi_2022_1157_26
+
+> Usage de Decret_2008_1354_3
+
+## LOI n° 2022-1157 du 16 août 2022 de finances rectificative pour 2022, article 26
+
+_SECONDE PARTIE : MOYENS DES POLITIQUES PUBLIQUES ET DISPOSITIONS SPÉCIALES ; Titre II : DISPOSITIONS PERMANENTES ; I. - Mesures budgétaires non rattachées_
+
+**Dates de la facturation électronique et catégorie de l'entreprise.** Le
+III de l'article, dans les rédactions issues de la loi n° 2023-1322 du 29
+décembre 2023 de finances pour 2024 (à compter du 31 décembre 2023) puis de
+la loi n° 2025-127 du 14 février 2025 de finances pour 2025 (à compter du
+21 février 2026), fixe à partir de quand s'appliquent les modifications des
+articles 289, 289 bis, 290 et 290 A du code général des impôts faites par
+les I et II.
+
+Le champ CalendrierDeLaRéforme donne, pour un assujetti :
+- le premier jour où les factures qu'il émet relèvent du 2° et du 4° du I
+  et du II (émission, transmission et réception sous forme électronique,
+  article 289 bis) : le 1er septembre 2026, ou le 1er septembre 2027 pour
+  une microentreprise ou une petite et moyenne entreprise qui n'est pas
+  membre d'un assujetti unique (A) ;
+- le premier jour où il transmet les données de transaction et de paiement
+  (3° et 5° du I, articles 290 et 290 A) : les mêmes dates (B) ;
+- le premier jour où il reçoit des factures sous forme électronique : le
+  1er septembre 2026 quelle que soit sa catégorie.
+
+Le champ ExerciceDeRéférence donne l'exercice sur lequel s'apprécie la
+catégorie : au 1er janvier 2025, le dernier exercice clos avant cette date
+ou, à défaut, le premier exercice clos à compter de cette date. La
+catégorie elle-même suit les critères du décret n° 2008-1354 (article 3),
+pris pour l'article 51 de la loi n° 2008-776.
+
+Lectures retenues :
+- réception : le report du deuxième alinéa du A ne vise que « les factures
+  émises par » les microentreprises et les PME ; une facture émise à
+  compter du 1er septembre 2026 par un autre assujetti est reçue sous forme
+  électronique par son destinataire, quelle que soit la catégorie de
+  celui-ci. Le destinataire reçoit donc dès le 1er septembre 2026 ;
+- « Un décret peut fixer une date ultérieure » : le décret n° 2022-1299
+  (article 3) a retenu les mêmes dates ; aucune date ultérieure n'est
+  écrite ici ;
+- l'autorisation de l'article 395 de la directive 2006/112/CE, condition
+  du premier alinéa du A dans la rédaction de 2023, est tenue pour obtenue
+  (décision d'exécution du Conseil de 2024) ; la rédaction de 2026 ne la
+  mentionne plus ;
+- « au niveau de chaque personne juridique » : la catégorie est celle de la
+  société elle-même ; les données à retenir (article 2 du décret
+  n° 2008-1354 : effectif, chiffre d'affaires et bilan de l'entreprise au
+  sens de son article 1er) sont données par l'appelant.
+
+Avant le 31 décembre 2023, pas de règle (la rédaction de 2022, aux dates de
+2024 à 2026, n'est pas tenue).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Loi2022115726_2023_12_31
+  -- Loi2022115726_2026_02_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application CalendrierDeLaRéforme:
+  # Date d'émission de la facture ou, à défaut, de l'opération.
+  entrée date_appréciation contenu date
+  entrée catégorie contenu Decret_2008_1354_3.Catégorie
+  entrée membre_d_un_assujetti_unique contenu booléen
+  interne texte contenu Texte
+  interne report contenu booléen
+  résultat applicable contenu booléen
+  # A : factures émises par l'assujetti (2° et 4° du I et II).
+  résultat factures_émises_à_compter_du contenu date
+  # B : données de transaction et de paiement (3° et 5° du I).
+  résultat données_à_compter_du contenu date
+  # A, premier alinéa : factures reçues des autres assujettis.
+  résultat factures_reçues_à_compter_du contenu date
+  résultat émission_électronique_applicable contenu booléen
+  résultat transmission_des_données_applicable contenu booléen
+  résultat réception_électronique_applicable contenu booléen
+
+déclaration champ d'application ExerciceDeRéférence:
+  entrée date_appréciation contenu date
+  # Dates de clôture des exercices de la personne juridique.
+  entrée dates_de_clôture contenu liste de date
+  interne texte contenu Texte
+  interne clos_avant contenu liste de date
+  interne clos_à_compter contenu liste de date
+  résultat applicable contenu booléen
+  # « au 1er janvier 2025 ».
+  résultat date_d_appréciation_de_la_catégorie contenu date
+  # Clôture de l'exercice de référence, absente s'il n'y en a pas encore.
+  résultat clôture_de_l_exercice_de_référence contenu optionnel de date
+  # L'exercice de référence est le premier clos à compter du 1er janvier
+  # 2025 (aucun exercice clos avant).
+  résultat premier_exercice_clos_après contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2023-12-31|
+  conséquence égal à Loi2022115726_2023_12_31
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2026-02-21|
+  conséquence égal à Loi2022115726_2026_02_21
+```
+
+### Le III, commun aux deux rédactions
+
+Les deux rédactions tenues fixent les mêmes dates et la même appréciation de
+la catégorie ; celle de 2023 subordonne en outre le premier alinéa du A à
+l'autorisation de l'article 395 de la directive 2006/112/CE.
+
+```catala
+champ d'application CalendrierDeLaRéforme:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # A, deuxième alinéa : « les factures émises par les assujettis relevant
+  # des catégories des microentreprises et des petites et moyennes
+  # entreprises qui ne sont pas membres d'un assujetti unique ».
+  définition report égal à
+    (catégorie sous forme Decret_2008_1354_3.Catégorie.Microentreprise
+     ou catégorie sous forme Decret_2008_1354_3.Catégorie.PetiteEtMoyenneEntreprise)
+    et non membre_d_un_assujetti_unique
+  définition factures_émises_à_compter_du égal à
+    si report alors |2027-09-01| sinon |2026-09-01|
+  # B, second alinéa : « aux factures émises par les entreprises mentionnées
+  # au deuxième alinéa du A ».
+  définition données_à_compter_du égal à
+    si report alors |2027-09-01| sinon |2026-09-01|
+  # A, premier alinéa : les factures émises à compter du 1er septembre 2026
+  # par les assujettis non reportés sont reçues sous forme électronique.
+  définition factures_reçues_à_compter_du égal à |2026-09-01|
+  définition émission_électronique_applicable égal à
+    applicable et date_appréciation >= factures_émises_à_compter_du
+  définition transmission_des_données_applicable égal à
+    applicable et date_appréciation >= données_à_compter_du
+  définition réception_électronique_applicable égal à
+    applicable et date_appréciation >= factures_reçues_à_compter_du
+
+champ d'application ExerciceDeRéférence:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition date_d_appréciation_de_la_catégorie égal à |2025-01-01|
+  définition clos_avant égal à
+    liste de d parmi dates_de_clôture
+      tel que d < date_d_appréciation_de_la_catégorie
+  définition clos_à_compter égal à
+    liste de d parmi dates_de_clôture
+      tel que d >= date_d_appréciation_de_la_catégorie
+  # « sur la base du dernier exercice clos avant cette date ou, en l'absence
+  # d'un tel exercice, sur celle du premier exercice clos à compter de cette
+  # date ».
+  définition premier_exercice_clos_après égal à nombre de clos_avant = 0
+  définition clôture_de_l_exercice_de_référence égal à
+    si nombre de clos_avant > 0
+    alors Présent contenu (maximum de clos_avant
+      ou si liste vide alors date_d_appréciation_de_la_catégorie)
+    sinon si nombre de clos_à_compter > 0
+    alors Présent contenu (minimum de clos_à_compter
+      ou si liste vide alors date_d_appréciation_de_la_catégorie)
+    sinon Absent
+```
+
+### Version du 2023-12-31 au 2026-02-21 | LEGIARTI000048827361
+
+I-, II.- A modifié les dispositions suivantes :
+
+- Code général des impôts, CGI.
+
+Art. 289, Art. 289 bis, Sct. II : Obligations particulières de transmission
+d'informations, Art. 290, Art. 290 A, Sct. II bis : Plateformes de
+dématérialisation partenaires, Art. 290 B, Art. 1737, Art. 1788 D, Art. 1788 E
+
+- Code de la commande publique
+
+Art. L2192-1, Art. L2192-2, Art. L2192-5, Art. L2392-5, Art. L3133-1, Art.
+L3133-2, Art. L3133-6
+
+III.-A.-Les 2° et 4° du I et le II s'appliquent aux factures émises à compter
+du 1er septembre 2026. Un décret peut fixer une date ultérieure, qui ne peut
+être postérieure au 1er décembre 2026.
+
+Toutefois, pour les factures émises par les assujettis relevant des catégories
+des microentreprises et des petites et moyennes entreprises qui ne sont pas
+membres d'un assujetti unique mentionné à l'article 256 C du code général des
+impôts, les 2° et 4° du I et le II du présent article s'appliquent à compter
+du 1er septembre 2027. Un décret peut fixer une date ultérieure, qui ne peut
+être postérieure au 1er décembre 2027.
+
+Les catégories mentionnées au deuxième alinéa du présent A sont celles
+mentionnées à l'article 51 de la loi n° 2008-776 du 4 août 2008 de
+modernisation de l'économie. L'appartenance à une catégorie s'apprécie au
+niveau de chaque personne juridique au 1er janvier 2025, sur la base du
+dernier exercice clos avant cette date ou, en l'absence d'un tel exercice, sur
+celle du premier exercice clos à compter de cette date.
+
+Le premier alinéa du présent A s'applique après l'obtention de l'autorisation
+prévue au 1 de l'article 395 de la directive 2006/112/ CE du Conseil du 28
+novembre 2006 relative au système commun de taxe sur la valeur ajoutée.
+
+B.-A l'exception de l'article 290 B du code général des impôts, les 3° et 5°
+du I du présent article s'appliquent aux factures émises ou, à défaut, aux
+opérations réalisées à compter du 1er septembre 2026. Un décret peut fixer une
+date ultérieure, qui ne peut être postérieure au 1er décembre 2026.
+
+Toutefois, les mêmes 3° et 5° ne s'appliquent qu'à compter du 1er septembre
+2027 aux factures émises par les entreprises mentionnées au deuxième alinéa du
+A du présent III ou, à défaut, aux opérations réalisées par ces mêmes
+entreprises. Un décret peut fixer une date ultérieure, qui ne peut être
+postérieure au 1er décembre 2027.
+
+IV.-A modifié les dispositions suivantes :
+
+- LOI n° 2019-1479 du 28 décembre 2019
+
+Art. 153
+
+### Version à compter du 2026-02-21 | LEGIARTI000053546715
+
+I-, II. - A modifié les dispositions suivantes :
+
+- Code général des impôts, CGI.
+
+Art. 289, Art. 289 bis, Sct. II : Obligations particulières de transmission
+d'informations, Art. 290, Art. 290 A, Sct. II bis : Plateformes de
+dématérialisation partenaires, Art. 290 B, Art. 1737, Art. 1788 D, Art. 1788 E
+
+- Code de la commande publique
+
+Art. L2192-1, Art. L2192-2, Art. L2192-5, Art. L2392-5, Art. L3133-1, Art.
+L3133-2, Art. L3133-6
+
+III. - A. - Les 2° et 4° du I et le II s'appliquent aux factures émises à
+compter du 1er septembre 2026. Un décret peut fixer une date ultérieure, qui
+ne peut être postérieure au 1er décembre 2026.
+
+Toutefois, pour les factures émises par les assujettis relevant des catégories
+des microentreprises et des petites et moyennes entreprises qui ne sont pas
+membres d'un assujetti unique mentionné à l'article 256 C du code général des
+impôts, les 2° et 4° du I et le II du présent article s'appliquent à compter
+du 1er septembre 2027. Un décret peut fixer une date ultérieure, qui ne peut
+être postérieure au 1er décembre 2027.
+
+Les catégories mentionnées au deuxième alinéa du présent A sont celles
+mentionnées à l'article 51 de la loi n° 2008-776 du 4 août 2008 de
+modernisation de l'économie. L'appartenance à une catégorie s'apprécie au
+niveau de chaque personne juridique au 1er janvier 2025, sur la base du
+dernier exercice clos avant cette date ou, en l'absence d'un tel exercice, sur
+celle du premier exercice clos à compter de cette date.
+
+B. - A l'exception de l'article 290 B du code général des impôts, les 3° et 5°
+du I du présent article s'appliquent aux factures émises ou, à défaut, aux
+opérations réalisées à compter du 1er septembre 2026. Un décret peut fixer une
+date ultérieure, qui ne peut être postérieure au 1er décembre 2026.
+
+Toutefois, les mêmes 3° et 5° ne s'appliquent qu'à compter du 1er septembre
+2027 aux factures émises par les entreprises mentionnées au deuxième alinéa du
+A du présent III ou, à défaut, aux opérations réalisées par ces mêmes
+entreprises. Un décret peut fixer une date ultérieure, qui ne peut être
+postérieure au 1er décembre 2027.
+
+IV. - A modifié les dispositions suivantes :
+
+- LOI n° 2019-1479 du 28 décembre 2019
+
+Art. 153
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2023-12-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCalendrier:
+  résultat avant contenu CalendrierDeLaRéforme
+  résultat micro contenu CalendrierDeLaRéforme
+  résultat micro_2027 contenu CalendrierDeLaRéforme
+  résultat pme_groupe contenu CalendrierDeLaRéforme
+  résultat eti_2023 contenu CalendrierDeLaRéforme
+  résultat ge contenu CalendrierDeLaRéforme
+
+champ d'application TestCalendrier:
+  définition avant égal à résultat de CalendrierDeLaRéforme avec
+    { -- date_appréciation: |2023-12-30|
+      -- catégorie: Decret_2008_1354_3.Catégorie.GrandeEntreprise
+      -- membre_d_un_assujetti_unique: faux }
+  définition micro égal à résultat de CalendrierDeLaRéforme avec
+    { -- date_appréciation: |2026-09-01|
+      -- catégorie: Decret_2008_1354_3.Catégorie.Microentreprise
+      -- membre_d_un_assujetti_unique: faux }
+  définition micro_2027 égal à résultat de CalendrierDeLaRéforme avec
+    { -- date_appréciation: |2027-09-01|
+      -- catégorie: Decret_2008_1354_3.Catégorie.Microentreprise
+      -- membre_d_un_assujetti_unique: faux }
+  définition pme_groupe égal à résultat de CalendrierDeLaRéforme avec
+    { -- date_appréciation: |2026-09-01|
+      -- catégorie: Decret_2008_1354_3.Catégorie.PetiteEtMoyenneEntreprise
+      -- membre_d_un_assujetti_unique: vrai }
+  définition eti_2023 égal à résultat de CalendrierDeLaRéforme avec
+    { -- date_appréciation: |2023-12-31|
+      -- catégorie: Decret_2008_1354_3.Catégorie.EntrepriseDeTailleIntermédiaire
+      -- membre_d_un_assujetti_unique: faux }
+  définition ge égal à résultat de CalendrierDeLaRéforme avec
+    { -- date_appréciation: |2026-08-31|
+      -- catégorie: Decret_2008_1354_3.Catégorie.GrandeEntreprise
+      -- membre_d_un_assujetti_unique: faux }
+  assertion non avant.applicable
+  assertion non avant.réception_électronique_applicable
+  assertion micro.factures_émises_à_compter_du = |2027-09-01|
+  assertion micro.données_à_compter_du = |2027-09-01|
+  assertion micro.factures_reçues_à_compter_du = |2026-09-01|
+  assertion micro.réception_électronique_applicable
+  assertion non micro.émission_électronique_applicable
+  assertion non micro.transmission_des_données_applicable
+  assertion micro_2027.émission_électronique_applicable
+  assertion micro_2027.transmission_des_données_applicable
+  assertion pme_groupe.factures_émises_à_compter_du = |2026-09-01|
+  assertion pme_groupe.émission_électronique_applicable
+  assertion eti_2023.applicable
+  assertion eti_2023.factures_émises_à_compter_du = |2026-09-01|
+  assertion non eti_2023.émission_électronique_applicable
+  assertion non ge.réception_électronique_applicable
+  assertion ge.données_à_compter_du = |2026-09-01|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat v1 contenu Texte
+  résultat v2_veille contenu Texte
+  résultat v2 contenu Texte
+
+champ d'application TestVersions:
+  définition v1 égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2023-12-31| }).texte
+  définition v2_veille égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-02-20| }).texte
+  définition v2 égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-02-21| }).texte
+  assertion v1 sous forme Loi2022115726_2023_12_31
+  assertion v2_veille sous forme Loi2022115726_2023_12_31
+  assertion v2 sous forme Loi2022115726_2026_02_21
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExercice:
+  résultat civil contenu ExerciceDeRéférence
+  résultat décalé contenu ExerciceDeRéférence
+  résultat création contenu ExerciceDeRéférence
+  résultat aucun contenu ExerciceDeRéférence
+
+champ d'application TestExercice:
+  définition civil égal à résultat de ExerciceDeRéférence avec
+    { -- date_appréciation: |2026-12-14|
+      -- dates_de_clôture: [|2023-12-31|; |2024-12-31|; |2025-12-31|] }
+  définition décalé égal à résultat de ExerciceDeRéférence avec
+    { -- date_appréciation: |2026-12-14|
+      -- dates_de_clôture: [|2024-06-30|; |2025-01-01|] }
+  définition création égal à résultat de ExerciceDeRéférence avec
+    { -- date_appréciation: |2026-12-14|
+      -- dates_de_clôture: [|2026-03-31|; |2025-12-31|] }
+  définition aucun égal à résultat de ExerciceDeRéférence avec
+    { -- date_appréciation: |2025-06-01| -- dates_de_clôture: [] }
+  assertion civil.clôture_de_l_exercice_de_référence = Présent contenu |2024-12-31|
+  assertion non civil.premier_exercice_clos_après
+  assertion décalé.clôture_de_l_exercice_de_référence = Présent contenu |2024-06-30|
+  assertion création.clôture_de_l_exercice_de_référence = Présent contenu |2025-12-31|
+  assertion création.premier_exercice_clos_après
+  assertion aucun.clôture_de_l_exercice_de_référence = Absent
+```

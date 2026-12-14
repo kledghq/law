@@ -1,0 +1,276 @@
+> Module Cgian4_41_septies_m
+
+> Usage de Cgian2_242_nonies_o
+
+## Code général des impôts, annexe IV, article 41 septies M
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section V : Obligations des redevables ; I : Obligations générales ; D bis : Factures électroniques et obligations particulières de transmission d'informations ; 3. Transmission des données de transaction_
+
+**Échéances des données de transaction.** Le champ
+ÉchéanceDeTransmission donne, pour une opération réalisée un jour donné, la
+période de transmission dont elle relève et les jours entre lesquels les
+données de l'article 242 nonies M de l'annexe II doivent parvenir à
+l'administration (au portail public de facturation dans la rédaction de
+2022), selon le régime d'imposition de l'assujetti, avec la périodicité de
+l'article 242 nonies O de la même annexe :
+- réel normal mensuel : trois périodes par mois (du 1er au 10, du 11 au 20,
+  du 21 à la fin du mois), dans les dix jours suivant la fin de la période ;
+- réel normal trimestriel : le mois, dans les dix jours suivant son dernier
+  jour ;
+- régimes simplifiés : le mois, entre le 25 et le 30 du mois suivant ;
+- franchise en base et remboursement forfaitaire : le bimestre civil, entre
+  le 25 et le 30 du mois suivant.
+
+Lectures retenues : le 1° vise les opérations « réalisées après le 21 du
+mois » ; une opération du 21 est rattachée à la troisième période (le texte
+ne la rattache à aucune autre) ; « dans un délai de dix jours suivant » un
+jour se lit au plus tard le dixième jour qui le suit et au plus tôt le
+lendemain ; en février, « le 30 du mois » se lit le dernier jour du mois ;
+les deux mois de la franchise sont le bimestre civil (janvier et février,
+mars et avril...) de l'article 242 nonies O. La date à partir de laquelle
+l'assujetti transmet (décret n° 2022-1299, article 3 ; loi n° 2022-1157,
+article 26) n'est pas dans cet article. Deux rédactions, au même calendrier :
+du 10 octobre 2022 au 28 juillet 2026, puis à compter du 29 juillet 2026 ;
+avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian441septiesm_2022_10_10
+  -- Cgian441septiesm_2026_07_29
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ÉchéanceDeTransmission:
+  # Jour de l'opération (ou de l'encaissement).
+  entrée date_appréciation contenu date
+  entrée régime contenu Cgian2_242_nonies_o.RégimeDImposition
+  interne texte contenu Texte
+  interne quantième contenu entier
+  interne premier_jour_du_mois contenu date
+  interne mois_suivant contenu date
+  résultat applicable contenu booléen
+  résultat début_de_la_période contenu date
+  résultat fin_de_la_période contenu date
+  # Premier et dernier jours où les données peuvent être transmises.
+  résultat au_plus_tôt contenu date
+  résultat au_plus_tard contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-10-10|
+  conséquence égal à Cgian441septiesm_2022_10_10
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2026-07-29|
+  conséquence égal à Cgian441septiesm_2026_07_29
+```
+
+### Le calendrier, commun aux deux rédactions
+
+```catala
+champ d'application ÉchéanceDeTransmission:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition quantième égal à Date.accès_jour de date_appréciation
+  définition premier_jour_du_mois égal à
+    Date.premier_jour_du_mois de date_appréciation
+  définition début_de_la_période égal à
+    selon régime sous forme
+    -- RéelNormalMensuel:
+      si quantième <= 10 alors premier_jour_du_mois
+      sinon si quantième <= 20 alors premier_jour_du_mois + 10 jour
+      sinon premier_jour_du_mois + 20 jour
+    -- RéelNormalTrimestriel: premier_jour_du_mois
+    -- RégimeSimplifié: premier_jour_du_mois
+    # Bimestre civil : janvier et février, mars et avril...
+    -- FranchiseEnBase:
+      si [1; 3; 5; 7; 9; 11] contient (Date.accès_mois de date_appréciation)
+      alors premier_jour_du_mois sinon premier_jour_du_mois - 1 mois
+    -- RemboursementForfaitaire:
+      si [1; 3; 5; 7; 9; 11] contient (Date.accès_mois de date_appréciation)
+      alors premier_jour_du_mois sinon premier_jour_du_mois - 1 mois
+  définition fin_de_la_période égal à
+    selon régime sous forme
+    -- RéelNormalMensuel:
+      si quantième <= 10 alors premier_jour_du_mois + 9 jour
+      sinon si quantième <= 20 alors premier_jour_du_mois + 19 jour
+      sinon Date.dernier_jour_du_mois de date_appréciation
+    -- RéelNormalTrimestriel: Date.dernier_jour_du_mois de date_appréciation
+    -- RégimeSimplifié: Date.dernier_jour_du_mois de date_appréciation
+    -- FranchiseEnBase:
+      Date.dernier_jour_du_mois de (début_de_la_période + 1 mois)
+    -- RemboursementForfaitaire:
+      Date.dernier_jour_du_mois de (début_de_la_période + 1 mois)
+  # Premier jour du mois qui suit la période.
+  définition mois_suivant égal à fin_de_la_période + 1 jour
+  # « dans un délai de dix jours suivant » ; « entre le 25 et le 30 du mois
+  # suivant ».
+  définition au_plus_tôt égal à
+    selon régime sous forme
+    -- RéelNormalMensuel: fin_de_la_période + 1 jour
+    -- RéelNormalTrimestriel: fin_de_la_période + 1 jour
+    -- RégimeSimplifié: mois_suivant + 24 jour
+    -- FranchiseEnBase: mois_suivant + 24 jour
+    -- RemboursementForfaitaire: mois_suivant + 24 jour
+  définition au_plus_tard égal à
+    selon régime sous forme
+    -- RéelNormalMensuel: fin_de_la_période + 10 jour
+    -- RéelNormalTrimestriel: fin_de_la_période + 10 jour
+    -- RégimeSimplifié:
+      Date.min de (mois_suivant + 29 jour), (Date.dernier_jour_du_mois de mois_suivant)
+    -- FranchiseEnBase:
+      Date.min de (mois_suivant + 29 jour), (Date.dernier_jour_du_mois de mois_suivant)
+    -- RemboursementForfaitaire:
+      Date.min de (mois_suivant + 29 jour), (Date.dernier_jour_du_mois de mois_suivant)
+```
+
+### Version du 2022-10-10 au 2026-07-29 | LEGIARTI000046386263
+
+I.-Pour l'application de l'article 242 nonies O de l'annexe II au code général
+des impôts, les données mentionnées à l'article 242 nonies M de la même annexe
+doivent parvenir au portail public de facturation :
+
+1° Pour les assujettis soumis à un régime réel normal mensuel d'imposition
+mentionné au 2 de l'article 287 du code général des impôts, dans un délai de
+dix jours suivant :
+
+-le 10 du mois, pour les opérations réalisées entre le 1er et le 10 du mois ;
+
+-le 20 du mois, pour les opérations réalisées entre le 11 et le 20 du mois ;
+
+-le dernier jour du mois, pour les opérations réalisées après le 21 du mois ;
+
+2° Pour les assujettis soumis à un régime réel normal trimestriel d'imposition
+mentionné au 2 de l'article 287 du même code, dans un délai de dix jours
+suivant le dernier jour du mois faisant l'objet de la transmission ;
+
+3° Pour les assujettis soumis aux régimes réels simplifiés d'imposition prévus
+au 1° du I de l'article 298 bis et à l'article 302 septies A du même code,
+entre le 25 et le 30 du mois suivant le mois faisant l'objet de la
+transmission ;
+
+4° Pour les assujettis qui bénéficient de la franchise en base prévue à
+l'article 293 B et du régime de remboursement forfaitaire prévu aux articles
+298 quater et 298 quinquies du même code, entre le 25 et le 30 du mois suivant
+les deux mois faisant l'objet de la transmission.
+
+II.-Les transmissions des informations mentionnées au I sous forme
+dématérialisée au portail public de facturation s'effectuent au choix, selon
+l'un des trois modes précisés à l'article 41 septies I.
+
+### Version à compter du 2026-07-29 | LEGIARTI000054606222
+
+I. - Pour l'application de l'article 242 nonies O de l'annexe II au code
+général des impôts, les données mentionnées à l'article 242 nonies M de la
+même annexe doivent parvenir à l'administration :
+
+1° Pour les assujettis soumis à un régime réel normal mensuel d'imposition
+mentionné au 2 de l'article 287 du code général des impôts, dans un délai de
+dix jours suivant :
+
+- le 10 du mois, pour les opérations réalisées entre le 1er et le 10 du mois ;
+
+- le 20 du mois, pour les opérations réalisées entre le 11 et le 20 du mois ;
+
+- le dernier jour du mois, pour les opérations réalisées après le 21 du mois ;
+
+2° Pour les assujettis soumis à un régime réel normal trimestriel d'imposition
+mentionné au 2 de l'article 287 du même code, dans un délai de dix jours
+suivant le dernier jour du mois faisant l'objet de la transmission ;
+
+3° Pour les assujettis soumis aux régimes réels simplifiés d'imposition prévus
+au 1° du I de l'article 298 bis et à l'article 302 septies A du même code,
+entre le 25 et le 30 du mois suivant le mois faisant l'objet de la
+transmission ;
+
+4° Pour les assujettis qui bénéficient de la franchise en base prévue à
+l'article 293 B et du régime de remboursement forfaitaire prévu aux articles
+298 quater et 298 quinquies du même code, entre le 25 et le 30 du mois suivant
+les deux mois faisant l'objet de la transmission.
+
+II. - Les transmissions des informations mentionnées au I sous forme
+dématérialisée à l'administration s'effectuent par l'intermédiaire d'une
+plateforme agréée dans les conditions prévues à l'article 41 septies I.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2022-10-09| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestÉchéances:
+  résultat d1 contenu ÉchéanceDeTransmission
+  résultat d2 contenu ÉchéanceDeTransmission
+  résultat d21 contenu ÉchéanceDeTransmission
+  résultat tri contenu ÉchéanceDeTransmission
+  résultat simple contenu ÉchéanceDeTransmission
+  résultat fevrier contenu ÉchéanceDeTransmission
+  résultat franchise contenu ÉchéanceDeTransmission
+  résultat forfait contenu ÉchéanceDeTransmission
+  résultat avant contenu ÉchéanceDeTransmission
+
+champ d'application TestÉchéances:
+  définition d1 égal à résultat de ÉchéanceDeTransmission avec
+    { -- date_appréciation: |2026-09-05| -- régime: Cgian2_242_nonies_o.RégimeDImposition.RéelNormalMensuel }
+  définition d2 égal à résultat de ÉchéanceDeTransmission avec
+    { -- date_appréciation: |2026-09-20| -- régime: Cgian2_242_nonies_o.RégimeDImposition.RéelNormalMensuel }
+  définition d21 égal à résultat de ÉchéanceDeTransmission avec
+    { -- date_appréciation: |2026-09-21| -- régime: Cgian2_242_nonies_o.RégimeDImposition.RéelNormalMensuel }
+  définition tri égal à résultat de ÉchéanceDeTransmission avec
+    { -- date_appréciation: |2026-09-30| -- régime: Cgian2_242_nonies_o.RégimeDImposition.RéelNormalTrimestriel }
+  définition simple égal à résultat de ÉchéanceDeTransmission avec
+    { -- date_appréciation: |2027-01-15| -- régime: Cgian2_242_nonies_o.RégimeDImposition.RégimeSimplifié }
+  définition fevrier égal à résultat de ÉchéanceDeTransmission avec
+    { -- date_appréciation: |2027-01-31| -- régime: Cgian2_242_nonies_o.RégimeDImposition.RégimeSimplifié }
+  définition franchise égal à résultat de ÉchéanceDeTransmission avec
+    { -- date_appréciation: |2027-10-01| -- régime: Cgian2_242_nonies_o.RégimeDImposition.FranchiseEnBase }
+  définition forfait égal à résultat de ÉchéanceDeTransmission avec
+    { -- date_appréciation: |2027-12-31| -- régime: Cgian2_242_nonies_o.RégimeDImposition.RemboursementForfaitaire }
+  définition avant égal à résultat de ÉchéanceDeTransmission avec
+    { -- date_appréciation: |2022-10-09| -- régime: Cgian2_242_nonies_o.RégimeDImposition.RéelNormalMensuel }
+  assertion d1.fin_de_la_période = |2026-09-10|
+  assertion d1.au_plus_tard = |2026-09-20|
+  assertion d2.début_de_la_période = |2026-09-11|
+  assertion d2.au_plus_tard = |2026-09-30|
+  assertion d21.début_de_la_période = |2026-09-21|
+  assertion d21.fin_de_la_période = |2026-09-30|
+  assertion d21.au_plus_tôt = |2026-10-01|
+  assertion d21.au_plus_tard = |2026-10-10|
+  assertion tri.au_plus_tard = |2026-10-10|
+  assertion simple.au_plus_tôt = |2027-02-25|
+  assertion simple.au_plus_tard = |2027-02-28|
+  assertion fevrier.début_de_la_période = |2027-01-01|
+  assertion franchise.début_de_la_période = |2027-09-01|
+  assertion franchise.fin_de_la_période = |2027-10-31|
+  assertion franchise.au_plus_tôt = |2027-11-25|
+  assertion franchise.au_plus_tard = |2027-11-30|
+  assertion forfait.début_de_la_période = |2027-11-01|
+  assertion forfait.au_plus_tôt = |2028-01-25|
+  assertion forfait.au_plus_tard = |2028-01-30|
+  assertion d1.applicable
+  assertion non avant.applicable
+```

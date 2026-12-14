@@ -27,6 +27,7 @@ import * as R225152 from '../generated/Ccom_r225_152.js'
 import * as R123237 from '../generated/Ccom_r123_237.js'
 import * as R123238 from '../generated/Ccom_r123_238.js'
 import * as L2271 from '../generated/Ccom_l227_1.js'
+import * as Lcen11 from '../generated/Loi_2004_575_1_1.js'
 
 const unit: R.Unit = null
 
@@ -43,6 +44,7 @@ const VERSIONS = {
   r225_152: { label: 'C. com., art. R225-152', ids: { '2007_03_27': 'LEGIARTI000006261604' } },
   r123_237: { label: 'C. com., art. R123-237', ids: { '2022_05_15': 'LEGIARTI000045710304' } },
   r123_238: { label: 'C. com., art. R123-238', ids: { '2007_03_27': 'LEGIARTI000006259054' } },
+  lcen_1_1: { label: 'Loi n° 2004-575 du 21 juin 2004 (LCEN), art. 1-1', ids: { '2024_05_23': 'LEGIARTI000049568614' } },
   l227_1: {
     label: 'C. com., art. L227-1, al. 3',
     ids: {
@@ -535,4 +537,77 @@ export function businessPapersMentions(input: {
     capitalRoundingDownAllowed: f.arrondiALEuroInferieurPermis,
     capitalStatedCents: f.capitalEnonce && input.capitalCents !== undefined ? cents(f.capitalArrondi) : null,
   }
+}
+
+// --- Publisher notice of a website (LCEN, art. 1-1) -------------------------
+
+export type PublisherNoticeItem =
+  | 'lastName'
+  | 'firstNames'
+  | 'home'
+  | 'name'
+  | 'seatAddress'
+  | 'phone'
+  | 'registrationNumber'
+  | 'shareCapital'
+  | 'publicationDirector'
+  | 'editorInChief'
+  | 'hostName'
+  | 'hostAddress'
+  | 'hostPhone'
+  | 'storageProviderName'
+  | 'storageProviderAddress'
+
+const PUBLISHER_ITEMS: Record<Lcen11.Mention['tag'], PublisherNoticeItem> = {
+  Nom: 'lastName',
+  Prenoms: 'firstNames',
+  Domicile: 'home',
+  DenominationOuRaisonSociale: 'name',
+  AdresseDuSiegeSocial: 'seatAddress',
+  NumeroDeTelephone: 'phone',
+  NumeroDInscription: 'registrationNumber',
+  CapitalSocial: 'shareCapital',
+  DirecteurDeLaPublication: 'publicationDirector',
+  ResponsableDeLaRedaction: 'editorInChief',
+  HebergeurNomOuDenomination: 'hostName',
+  HebergeurAdresse: 'hostAddress',
+  HebergeurTelephone: 'hostPhone',
+  StockageNomOuDenomination: 'storageProviderName',
+  StockageAdresse: 'storageProviderAddress',
+}
+
+/**
+ * What the publisher of a website shows the public, in an open standard
+ * (loi n° 2004-575, LCEN, art. 1-1, I, from 2024-05-23; before, art. 6, III,
+ * not held): a legal person its name, the address of its seat, its phone
+ * number and, when registered at the RCS or the RNE (crafts), its
+ * registration number and share capital (2°); a natural person its names,
+ * home and phone, with the registration number (1°); the director of the
+ * publication and, if any, the editor in chief (3°); the name, address and
+ * phone of the host (4°); if any, those who store data they process for the
+ * site (5°). A non-professional publisher may keep only the host's name and
+ * address (II). Replaces Kledg's WEBSITE_PUBLISHER_NOTICE
+ * (lib/legal-mentions/law-missing.ts); the values (the director's name...)
+ * are the company's.
+ */
+export function websitePublisherNotice(input: {
+  asOf: string
+  legalPerson: boolean
+  registered: boolean
+  editorInChief?: boolean
+  thirdPartyStorage?: boolean
+  nonProfessionalAnonymous?: boolean
+}): Dated<{ openStandard: boolean; items: PublisherNoticeItem[] }> {
+  const asOf = day(input.asOf)
+  const r = Lcen11.mentionsDeLEditeur({
+    dateAppreciationIn: asOf,
+    personneMoraleIn: input.legalPerson,
+    inscriptionAuRegistreIn: input.registered,
+    responsableDeLaRedactionIn: input.editorInChief ?? false,
+    stockageParDesTiersIn: input.thirdPartyStorage ?? false,
+    anonymatNonProfessionnelIn: input.nonProfessionalAnonymous ?? false,
+  })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  const tag = Lcen11.texteApplicable({ dateAppreciationIn: asOf }).texte.tag
+  return { applicable: true, asOf: input.asOf, version: tag, sources: sources(source('lcen_1_1', tag)), openStandard: r.standardOuvert, items: r.mentions.map((m) => PUBLISHER_ITEMS[m.tag]) }
 }

@@ -1,0 +1,221 @@
+> Module Cgian4_41_septies_p
+
+> Usage de Cgian2_242_nonies_p
+
+## Code général des impôts, annexe IV, article 41 septies P
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section V : Obligations des redevables ; I : Obligations générales ; D bis : Factures électroniques et obligations particulières de transmission d'informations ; 4. Transmission des données de paiement_
+
+**Échéances des données de paiement.** Le champ
+ÉchéanceDeTransmission donne, pour un encaissement réalisé un jour donné,
+la période de transmission dont il relève et les jours entre lesquels les
+données de paiement (III de l'article 242 nonies P de l'annexe II) doivent
+être transmises à l'administration (au portail public de facturation dans
+la rédaction de 2022), selon le régime d'imposition de l'assujetti :
+- réel normal mensuel ou trimestriel : le mois, dans les dix jours suivant
+  sa fin ;
+- régimes simplifiés : le mois, entre le 25 et le 30 du mois suivant ;
+- franchise en base et remboursement forfaitaire : les deux mois (le
+  bimestre civil), entre le 25 et le 30 du mois suivant.
+
+Lectures retenues : « dans un délai de dix jours suivant » la fin du mois se
+lit au plus tard le dixième jour qui suit son dernier jour et au plus tôt
+le lendemain ; en février, « le 30 du mois » se lit le dernier jour du
+mois ; les deux mois sont le bimestre civil (janvier et février, mars et
+avril...), comme à l'article 242 nonies O. La transmission par le statut
+« encaissée » d'une facture électronique (article 41 septies O, III) n'est
+pas écrite ici. Deux rédactions, au même calendrier : du 10 octobre 2022 au
+28 juillet 2026, puis à compter du 29 juillet 2026 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian441septiesp_2022_10_10
+  -- Cgian441septiesp_2026_07_29
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ÉchéanceDeTransmission:
+  # Jour de l'opération (ou de l'encaissement).
+  entrée date_appréciation contenu date
+  entrée régime contenu Cgian2_242_nonies_p.RégimeDImposition
+  interne texte contenu Texte
+  interne premier_jour_du_mois contenu date
+  interne mois_suivant contenu date
+  résultat applicable contenu booléen
+  résultat début_de_la_période contenu date
+  résultat fin_de_la_période contenu date
+  # Premier et dernier jours où les données peuvent être transmises.
+  résultat au_plus_tôt contenu date
+  résultat au_plus_tard contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-10-10|
+  conséquence égal à Cgian441septiesp_2022_10_10
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2026-07-29|
+  conséquence égal à Cgian441septiesp_2026_07_29
+```
+
+### Le calendrier, commun aux deux rédactions
+
+```catala
+champ d'application ÉchéanceDeTransmission:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition premier_jour_du_mois égal à
+    Date.premier_jour_du_mois de date_appréciation
+  définition début_de_la_période égal à
+    selon régime sous forme
+    -- RéelNormalMensuel: premier_jour_du_mois
+    -- RéelNormalTrimestriel: premier_jour_du_mois
+    -- RégimeSimplifié: premier_jour_du_mois
+    # Bimestre civil : janvier et février, mars et avril...
+    -- FranchiseEnBase:
+      si [1; 3; 5; 7; 9; 11] contient (Date.accès_mois de date_appréciation)
+      alors premier_jour_du_mois sinon premier_jour_du_mois - 1 mois
+    -- RemboursementForfaitaire:
+      si [1; 3; 5; 7; 9; 11] contient (Date.accès_mois de date_appréciation)
+      alors premier_jour_du_mois sinon premier_jour_du_mois - 1 mois
+  définition fin_de_la_période égal à
+    selon régime sous forme
+    -- RéelNormalMensuel: Date.dernier_jour_du_mois de date_appréciation
+    -- RéelNormalTrimestriel: Date.dernier_jour_du_mois de date_appréciation
+    -- RégimeSimplifié: Date.dernier_jour_du_mois de date_appréciation
+    -- FranchiseEnBase:
+      Date.dernier_jour_du_mois de (début_de_la_période + 1 mois)
+    -- RemboursementForfaitaire:
+      Date.dernier_jour_du_mois de (début_de_la_période + 1 mois)
+  # Premier jour du mois qui suit la période.
+  définition mois_suivant égal à fin_de_la_période + 1 jour
+  # « dans un délai de dix jours suivant » ; « entre le 25 et le 30 du mois
+  # suivant ».
+  définition au_plus_tôt égal à
+    selon régime sous forme
+    -- RéelNormalMensuel: fin_de_la_période + 1 jour
+    -- RéelNormalTrimestriel: fin_de_la_période + 1 jour
+    -- RégimeSimplifié: mois_suivant + 24 jour
+    -- FranchiseEnBase: mois_suivant + 24 jour
+    -- RemboursementForfaitaire: mois_suivant + 24 jour
+  définition au_plus_tard égal à
+    selon régime sous forme
+    -- RéelNormalMensuel: fin_de_la_période + 10 jour
+    -- RéelNormalTrimestriel: fin_de_la_période + 10 jour
+    -- RégimeSimplifié:
+      Date.min de (mois_suivant + 29 jour), (Date.dernier_jour_du_mois de mois_suivant)
+    -- FranchiseEnBase:
+      Date.min de (mois_suivant + 29 jour), (Date.dernier_jour_du_mois de mois_suivant)
+    -- RemboursementForfaitaire:
+      Date.min de (mois_suivant + 29 jour), (Date.dernier_jour_du_mois de mois_suivant)
+```
+
+### Version du 2022-10-10 au 2026-07-29 | LEGIARTI000046386269
+
+I.-Pour l'application du III de l'article 242 nonies P de l'annexe II au code
+général des impôts, les données concernées sont transmises au portail public
+de facturation :
+
+1° Pour les assujettis soumis au régime réel normal mensuel ou trimestriel
+prévu au 2 de l'article 287 du code général des impôts, dans un délai de dix
+jours suivant la fin du mois faisant l'objet de la transmission ;
+
+2° Pour les assujettis soumis aux régimes réels simplifiés d'imposition prévus
+au 1° du I de l'article 298 bis et à l'article 302 septies A du même code,
+entre le 25 et le 30 du mois suivant le mois faisant l'objet de la
+transmission ;
+
+3° Pour les assujettis qui bénéficient de la franchise en base prévue à
+l'article 293 B et du régime de remboursement forfaitaire prévu aux articles
+298 quater et 298 quinquies du même code, entre le 25 et le 30 du mois suivant
+les deux mois faisant l'objet de la transmission.
+
+II.-Les transmissions sous forme dématérialisée des informations mentionnées
+au I au portail public de facturation s'effectuent au choix, selon l'un des
+trois modes précisés à l'article 41 septies I.
+
+### Version à compter du 2026-07-29 | LEGIARTI000054606241
+
+I. - Pour l'application du III de l'article 242 nonies P de l'annexe II au
+code général des impôts, les données concernées sont transmises à
+l'administration :
+
+1° Pour les assujettis soumis au régime réel normal mensuel ou trimestriel
+prévu au 2 de l'article 287 du code général des impôts, dans un délai de dix
+jours suivant la fin du mois faisant l'objet de la transmission ;
+
+2° Pour les assujettis soumis aux régimes réels simplifiés d'imposition prévus
+au 1° du I de l'article 298 bis et à l'article 302 septies A du même code,
+entre le 25 et le 30 du mois suivant le mois faisant l'objet de la
+transmission ;
+
+3° Pour les assujettis qui bénéficient de la franchise en base prévue à
+l'article 293 B et du régime de remboursement forfaitaire prévu aux articles
+298 quater et 298 quinquies du même code, entre le 25 et le 30 du mois suivant
+les deux mois faisant l'objet de la transmission.
+
+II. - Les transmissions sous forme dématérialisée des informations mentionnées
+au I à l'administration s'effectuent par l'intermédiaire d'une plateforme
+agréée dans les conditions prévues à l'article 41 septies I.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2022-10-09| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestÉchéances:
+  résultat mensuel contenu ÉchéanceDeTransmission
+  résultat tri contenu ÉchéanceDeTransmission
+  résultat simple contenu ÉchéanceDeTransmission
+  résultat franchise contenu ÉchéanceDeTransmission
+  résultat avant contenu ÉchéanceDeTransmission
+
+champ d'application TestÉchéances:
+  définition mensuel égal à résultat de ÉchéanceDeTransmission avec
+    { -- date_appréciation: |2026-09-05| -- régime: Cgian2_242_nonies_p.RégimeDImposition.RéelNormalMensuel }
+  définition tri égal à résultat de ÉchéanceDeTransmission avec
+    { -- date_appréciation: |2026-12-31| -- régime: Cgian2_242_nonies_p.RégimeDImposition.RéelNormalTrimestriel }
+  définition simple égal à résultat de ÉchéanceDeTransmission avec
+    { -- date_appréciation: |2027-03-01| -- régime: Cgian2_242_nonies_p.RégimeDImposition.RégimeSimplifié }
+  définition franchise égal à résultat de ÉchéanceDeTransmission avec
+    { -- date_appréciation: |2027-02-10| -- régime: Cgian2_242_nonies_p.RégimeDImposition.FranchiseEnBase }
+  définition avant égal à résultat de ÉchéanceDeTransmission avec
+    { -- date_appréciation: |2022-10-09| -- régime: Cgian2_242_nonies_p.RégimeDImposition.RégimeSimplifié }
+  assertion mensuel.début_de_la_période = |2026-09-01|
+  assertion mensuel.au_plus_tôt = |2026-10-01|
+  assertion mensuel.au_plus_tard = |2026-10-10|
+  assertion tri.au_plus_tard = |2027-01-10|
+  assertion simple.au_plus_tôt = |2027-04-25|
+  assertion simple.au_plus_tard = |2027-04-30|
+  assertion franchise.début_de_la_période = |2027-01-01|
+  assertion franchise.fin_de_la_période = |2027-02-28|
+  assertion franchise.au_plus_tôt = |2027-03-25|
+  assertion franchise.au_plus_tard = |2027-03-30|
+  assertion mensuel.applicable
+  assertion non avant.applicable
+```
