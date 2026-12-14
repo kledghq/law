@@ -1,0 +1,197 @@
+> Module Ccom_l225_43
+
+## Code de commerce, article L225-43
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre V : Des sociétés anonymes. ; Section 2 : De la direction et de l'administration des sociétés anonymes. ; Sous-section 1 : Du conseil d'administration de la direction générale._
+
+**Emprunts, découverts et cautions interdits aux administrateurs et
+directeurs généraux de société anonyme.** Le champ OpérationInterdite dit si
+une opération entre la société et une personne est interdite à peine de
+nullité du contrat : un emprunt auprès de la société, un découvert consenti
+par elle, en compte courant ou autrement, ou le cautionnement ou l'aval par
+elle d'un engagement envers les tiers ; quand la personne est un
+administrateur personne physique, le directeur général, un directeur général
+délégué ou le représentant permanent d'une personne morale administrateur
+(premier et troisième alinéas), ou le conjoint, un ascendant ou un descendant
+de l'une de ces personnes, ou une personne interposée (troisième alinéa).
+L'administrateur personne morale lui-même n'est pas visé. Exception (deuxième
+alinéa) : dans une société qui exploite un établissement bancaire ou
+financier, les opérations courantes de ce commerce conclues à des conditions
+normales. Restent à l'appréciation : la qualification de l'opération (un
+compte courant d'associé débiteur est un découvert), celle de personne
+interposée et celle des conditions normales, que l'appelant donne. Rédaction
+en vigueur depuis le 28 mars 2009.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml22543_2009_03_28
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Qualité:
+  -- Administrateur
+  -- DirecteurGénéral
+  -- DirecteurGénéralDélégué
+  -- ReprésentantPermanent
+
+déclaration énumération Lien:
+  # La personne visée elle-même.
+  -- LuiMême
+  -- Conjoint
+  -- Ascendant
+  -- Descendant
+  -- PersonneInterposée
+
+déclaration énumération Opération:
+  -- Emprunt
+  # Découvert, en compte courant ou autrement.
+  -- Découvert
+  # Cautionnement ou aval par la société d'engagements envers les tiers.
+  -- CautionOuAval
+  -- AutreOpération
+
+déclaration champ d'application OpérationInterdite:
+  entrée date_appréciation contenu date
+  entrée qualité contenu Qualité
+  # L'administrateur est une personne morale (ne joue que pour Administrateur).
+  entrée personne_morale contenu booléen
+  entrée lien contenu Lien
+  entrée opération contenu Opération
+  # La société exploite un établissement bancaire ou financier et l'opération
+  # est une opération courante de ce commerce conclue à des conditions
+  # normales.
+  entrée opération_courante_bancaire contenu booléen
+  interne texte contenu Texte
+  interne personne_visée contenu booléen
+  résultat interdite contenu booléen
+  # « A peine de nullité du contrat »
+  résultat nullité_du_contrat contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2009-03-28|
+  conséquence égal à Ccoml22543_2009_03_28
+```
+
+### Version à compter du 2009-03-28 | LEGIARTI000020465599
+
+A peine de nullité du contrat, il est interdit aux administrateurs autres que
+les personnes morales de contracter, sous quelque forme que ce soit, des
+emprunts auprès de la société, de se faire consentir par elle un découvert, en
+compte courant ou autrement, ainsi que de faire cautionner ou avaliser par
+elle leurs engagements envers les tiers.
+
+Toutefois, si la société exploite un établissement bancaire ou financier,
+cette interdiction ne s'applique pas aux opérations courantes de ce commerce
+conclues à des conditions normales.
+
+La même interdiction s'applique au directeur général, aux directeurs généraux
+délégués et aux représentants permanents des personnes morales
+administrateurs. Elle s'applique également aux conjoint, ascendants et
+descendants des personnes visées au présent article ainsi qu'à toute personne
+interposée.
+
+```catala
+champ d'application OpérationInterdite:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « il est interdit aux administrateurs autres que les personnes morales »
+  # ; « La même interdiction s'applique au directeur général, aux directeurs
+  # généraux délégués et aux représentants permanents des personnes morales
+  # administrateurs. »
+  définition personne_visée égal à
+    selon qualité sous forme
+    -- Administrateur: non personne_morale
+    -- DirecteurGénéral: vrai
+    -- DirecteurGénéralDélégué: vrai
+    -- ReprésentantPermanent: vrai
+  # « de contracter, sous quelque forme que ce soit, des emprunts auprès de
+  # la société, de se faire consentir par elle un découvert, en compte
+  # courant ou autrement, ainsi que de faire cautionner ou avaliser par elle
+  # leurs engagements envers les tiers » ; « Elle s'applique également aux
+  # conjoint, ascendants et descendants des personnes visées au présent
+  # article ainsi qu'à toute personne interposée. » ; deuxième alinéa :
+  # « cette interdiction ne s'applique pas aux opérations courantes de ce
+  # commerce conclues à des conditions normales ».
+  définition interdite égal à
+    non (texte sous forme AucunTexte)
+    et personne_visée
+    et non (opération sous forme AutreOpération)
+    et non opération_courante_bancaire
+  définition nullité_du_contrat égal à interdite
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2009-03-27| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestInterdictions:
+  résultat emprunt contenu OpérationInterdite
+  résultat découvert_conjoint contenu OpérationInterdite
+  résultat personne_morale contenu OpérationInterdite
+  résultat représentant contenu OpérationInterdite
+  résultat banque contenu OpérationInterdite
+  résultat autre contenu OpérationInterdite
+  résultat veille contenu OpérationInterdite
+
+champ d'application TestInterdictions:
+  définition emprunt égal à résultat de OpérationInterdite avec {
+    -- date_appréciation: |2009-03-28| -- qualité: Administrateur
+    -- personne_morale: faux -- lien: LuiMême -- opération: Emprunt
+    -- opération_courante_bancaire: faux }
+  définition découvert_conjoint égal à résultat de OpérationInterdite avec {
+    -- date_appréciation: |2026-12-14| -- qualité: DirecteurGénéral
+    -- personne_morale: faux -- lien: Conjoint -- opération: Découvert
+    -- opération_courante_bancaire: faux }
+  définition personne_morale égal à résultat de OpérationInterdite avec {
+    -- date_appréciation: |2026-12-14| -- qualité: Administrateur
+    -- personne_morale: vrai -- lien: LuiMême -- opération: Emprunt
+    -- opération_courante_bancaire: faux }
+  définition représentant égal à résultat de OpérationInterdite avec {
+    -- date_appréciation: |2026-12-14| -- qualité: ReprésentantPermanent
+    -- personne_morale: faux -- lien: PersonneInterposée
+    -- opération: CautionOuAval -- opération_courante_bancaire: faux }
+  définition banque égal à résultat de OpérationInterdite avec {
+    -- date_appréciation: |2026-12-14| -- qualité: Administrateur
+    -- personne_morale: faux -- lien: LuiMême -- opération: Emprunt
+    -- opération_courante_bancaire: vrai }
+  définition autre égal à résultat de OpérationInterdite avec {
+    -- date_appréciation: |2026-12-14| -- qualité: DirecteurGénéral
+    -- personne_morale: faux -- lien: LuiMême -- opération: AutreOpération
+    -- opération_courante_bancaire: faux }
+  définition veille égal à résultat de OpérationInterdite avec {
+    -- date_appréciation: |2009-03-27| -- qualité: Administrateur
+    -- personne_morale: faux -- lien: LuiMême -- opération: Emprunt
+    -- opération_courante_bancaire: faux }
+  assertion emprunt.interdite et emprunt.nullité_du_contrat
+  assertion découvert_conjoint.interdite
+  assertion non personne_morale.interdite
+  assertion représentant.interdite
+  assertion non banque.interdite
+  assertion non autre.interdite
+  assertion non veille.interdite
+```
