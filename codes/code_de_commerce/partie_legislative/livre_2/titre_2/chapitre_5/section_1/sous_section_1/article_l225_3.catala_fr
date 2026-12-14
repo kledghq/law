@@ -1,0 +1,148 @@
+> Module Ccom_l225_3
+
+## Code de commerce, article L225-3
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre V : Des sociétés anonymes. ; Section 1 : De la constitution des sociétés anonymes. ; Sous-section 1 : De la constitution avec appel public à l'épargne._
+
+**Libération des actions de numéraire à la constitution.** Le champ
+LibérationÀLaConstitution donne, pour des actions de numéraire souscrites à
+la constitution : la part du nominal libérée au moins lors de la
+souscription, « la moitié au moins de leur valeur nominale » (deuxième
+alinéa), et son montant pour une valeur nominale souscrite donnée ; le
+dernier jour pour libérer le surplus, « cinq ans à compter de
+l'immatriculation de la société » ; et rappelle que le surplus est appelé
+sur décision du conseil d'administration ou du directoire (pour une société
+par actions simplifiée, son président : article L. 227-1, module
+Ccom_l227_1) et que les actions d'apport sont intégralement libérées dès
+leur émission (troisième alinéa). Lectures retenues : le montant minimal est
+arrondi au centime supérieur (« au moins ») ; les cinq ans courent de
+quantième à quantième, le 29 février ramené au 28. La souscription
+intégrale du capital (premier alinéa) et l'interdiction des apports en
+industrie (quatrième alinéa) ne sont pas calculées. Une rédaction depuis le
+21 septembre 2000 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml2253_2000_09_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application LibérationÀLaConstitution:
+  # Jour de la souscription.
+  entrée date_appréciation contenu date
+  # Jour de l'immatriculation de la société au registre du commerce et des
+  # sociétés.
+  entrée date_d_immatriculation contenu date
+  # Valeur nominale des actions de numéraire souscrites.
+  entrée valeur_nominale_souscrite contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat fraction_minimale contenu décimal
+  résultat libération_minimale contenu argent
+  résultat date_limite_du_surplus contenu date
+  résultat surplus_appelé_par_le_conseil contenu booléen
+  résultat actions_d_apport_intégralement_libérées contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2000-09-21|
+  conséquence égal à Ccoml2253_2000_09_21
+```
+
+### Version à compter du 2000-09-21 | LEGIARTI000006223427
+
+Le capital doit être intégralement souscrit.
+
+Les actions de numéraire sont libérées, lors de la souscription, de la moitié
+au moins de leur valeur nominale. La libération du surplus intervient en une
+ou plusieurs fois sur décision du conseil d'administration ou du directoire
+selon le cas, dans un délai qui ne peut excéder cinq ans à compter de
+l'immatriculation de la société au registre du commerce et des sociétés.
+
+Les actions d'apport sont intégralement libérées dès leur émission.
+
+Les actions ne peuvent représenter des apports en industrie.
+
+```catala
+champ d'application LibérationÀLaConstitution:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « libérées, lors de la souscription, de la moitié au moins de leur valeur
+  # nominale »
+  définition fraction_minimale égal à
+    si applicable alors 0,5 sinon 0,0
+  définition libération_minimale égal à
+    soit m égal à valeur_nominale_souscrite * fraction_minimale dans
+    si applicable et m * 2 < valeur_nominale_souscrite alors m + 0,01 €
+    sinon m
+  # « dans un délai qui ne peut excéder cinq ans à compter de
+  # l'immatriculation de la société »
+  définition date_limite_du_surplus égal à
+    Date.ajout_arrondi_inférieur de date_d_immatriculation, 5 an
+  # « sur décision du conseil d'administration ou du directoire »
+  définition surplus_appelé_par_le_conseil égal à applicable
+  # « Les actions d'apport sont intégralement libérées dès leur émission. »
+  définition actions_d_apport_intégralement_libérées égal à applicable
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2000-09-20| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestConstitution:
+  résultat avant contenu LibérationÀLaConstitution
+  résultat premier contenu LibérationÀLaConstitution
+  résultat impair contenu LibérationÀLaConstitution
+  résultat bissextile contenu LibérationÀLaConstitution
+  résultat grand contenu LibérationÀLaConstitution
+
+champ d'application TestConstitution:
+  définition avant égal à résultat de LibérationÀLaConstitution avec
+    { -- date_appréciation: |2000-09-20| -- date_d_immatriculation: |2000-10-02|
+      -- valeur_nominale_souscrite: 1 000 € }
+  définition premier égal à résultat de LibérationÀLaConstitution avec
+    { -- date_appréciation: |2000-09-21| -- date_d_immatriculation: |2000-10-02|
+      -- valeur_nominale_souscrite: 1 000 € }
+  définition impair égal à résultat de LibérationÀLaConstitution avec
+    { -- date_appréciation: |2026-03-02| -- date_d_immatriculation: |2026-03-16|
+      -- valeur_nominale_souscrite: 0,01 € }
+  définition bissextile égal à résultat de LibérationÀLaConstitution avec
+    { -- date_appréciation: |2024-02-20| -- date_d_immatriculation: |2024-02-29|
+      -- valeur_nominale_souscrite: 1 € }
+  # 2^31 + 1 centimes : 21 474 836,49 €.
+  définition grand égal à résultat de LibérationÀLaConstitution avec
+    { -- date_appréciation: |2026-12-14| -- date_d_immatriculation: |2026-12-28|
+      -- valeur_nominale_souscrite: 21 474 836,49 € }
+  assertion non avant.applicable et avant.libération_minimale = 0 €
+  assertion premier.libération_minimale = 500 €
+  assertion premier.date_limite_du_surplus = |2005-10-02|
+  assertion impair.libération_minimale = 0,01 €
+  assertion bissextile.date_limite_du_surplus = |2029-02-28|
+  assertion grand.libération_minimale = 10 737 418,25 €
+  assertion grand.surplus_appelé_par_le_conseil
+```
