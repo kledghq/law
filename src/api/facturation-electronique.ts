@@ -389,7 +389,7 @@ export function eReportingPaymentData(input: { asOf: string; eInvoice: boolean; 
 
 export type EInvoiceFormat = 'cii' | 'ubl' | 'mixed-cii16b-pdfa3' | 'cii-en16931' | 'cii-extended-ctc-fr' | 'ubl-en16931' | 'ubl-extended-ctc-fr' | 'mixed-cii-pdfa3'
 
-const FORMATS: Record<C4.Format['tag'], { id: EInvoiceFormat; label: string }> = {
+const FORMATS: Record<C4.FormatDeFacture['tag'], { id: EInvoiceFormat; label: string }> = {
   Cii: { id: 'cii', label: '« Cross Industry Invoice » CII (UN/CEFACT)' },
   Ubl: { id: 'ubl', label: '« Universal Business Language » (UBL)' },
   MixteCii16bEtPdfA3: { id: 'mixed-cii16b-pdfa3', label: 'Format mixte : XML CII16b et PDF/A3' },

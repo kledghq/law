@@ -32,7 +32,7 @@ déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
 
-déclaration énumération Format:
+déclaration énumération FormatDeFacture:
   # Rédaction de 2022, I, 1°, a à c.
   -- Cii
   -- Ubl
@@ -48,7 +48,7 @@ déclaration champ d'application FormatsDeFacture:
   entrée date_appréciation contenu date
   interne texte contenu Texte
   résultat applicable contenu booléen
-  résultat formats contenu liste de Format
+  résultat formats contenu liste de FormatDeFacture
   # Rédaction de 2022, II : à compter du 1er janvier 2028, formats
   # structurés ou mixtes seulement ; avant, la plateforme convertit une
   # facture déposée dans un autre format.
