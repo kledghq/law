@@ -35,6 +35,8 @@ déclaration champ d'application DélaiApprobation:
   entrée date_appréciation contenu date
   interne texte contenu Texte
   résultat date_limite contenu date
+  # Le délai en mois après la clôture (0 sans texte).
+  résultat mois_après_la_clôture contenu entier
 
 déclaration champ d'application DépôtVautApprobation:
   # Date de clôture de l'exercice.
@@ -101,9 +103,12 @@ champ d'application DélaiApprobation:
       { -- date_appréciation: date_appréciation }).texte
 
   # « dans le délai de six mois à compter de la clôture »
+  définition mois_après_la_clôture égal à
+    si texte sous forme AucunTexte alors 0 sinon 6
+  # « dans le délai de six mois à compter de la clôture »
   définition date_limite sous condition non (texte sous forme AucunTexte)
   conséquence égal à
-    soit six_mois égal à Date.ajout_arrondi_inférieur de date_appréciation, 6 mois dans
+    soit six_mois égal à Date.ajout_arrondi_inférieur de date_appréciation, (mois_après_la_clôture * 1 mois) dans
     si date_appréciation = Date.dernier_jour_du_mois de date_appréciation
     alors Date.dernier_jour_du_mois de six_mois
     sinon six_mois
@@ -159,6 +164,7 @@ champ d'application TestClôtureDécembre:
     -- date_appréciation: |2025-12-31|
   }
   assertion r.date_limite = |2026-06-30|
+  assertion r.mois_après_la_clôture = 6
 
 #[test]
 déclaration champ d'application TestClôtureAoût:

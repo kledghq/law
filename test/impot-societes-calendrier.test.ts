@@ -85,7 +85,8 @@ describe('firstCorporateTaxPeriod (CGI art. 209, I, second paragraph)', () => {
     expect(firstCorporateTaxPeriod({ created: '2026-03-01', firstClosing: '2027-06-30' })).toMatchObject({ firstPeriodEnd: '2027-06-30', twoPeriods: false })
     expect(firstCorporateTaxPeriod({ created: '2026-03-01', firstClosing: '2026-12-31', balanceSheetInFirstYear: true })).toMatchObject({ ruleApplies: false, twoPeriods: false })
   })
-  it('has no rule held for closings before 31 December 2020', () => {
-    expect(firstCorporateTaxPeriod({ created: '2019-03-01', firstClosing: '2020-12-30' }).applicable).toBe(false)
+  it('has no rule held for closings before 1 January 2013', () => {
+    expect(firstCorporateTaxPeriod({ created: '2011-03-01', firstClosing: '2012-12-31' }).applicable).toBe(false)
+    expect(firstCorporateTaxPeriod({ created: '2012-03-01', firstClosing: '2013-06-30' })).toMatchObject({ ruleApplies: true, firstPeriodEnd: '2013-06-30', twoPeriods: false })
   })
 })

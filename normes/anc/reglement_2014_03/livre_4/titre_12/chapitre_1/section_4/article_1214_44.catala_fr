@@ -10,7 +10,10 @@ tient. Le champ d'application `CompteDeTaxe` donne, pour une taxe sur le
 chiffre d'affaires, le compte que l'article nomme, le côté où elle s'inscrit
 et la subdivision qu'il nomme ; la subdivision que seule la liste des comptes
 (article 1121-1) donne est marquée comme telle (TVA collectée 44571, crédit
-de TVA à reporter 44567, comptes de 4458 « à régulariser ou en attente »).
+de TVA à reporter 44567, TVA transférée par d'autres entités 44563, comptes
+de 4458 « à régulariser ou en attente »). Lecture retenue pour 44563, que
+seule la liste nomme, sous 4456 : c'est une TVA à déduire, inscrite au débit
+comme la TVA déductible de l'article.
 L'article ne nomme aucun compte de TVA « en attente » d'encaissement ou de
 paiement : la liste n'a que 4458 et ses subdivisions 44581 à 44587, dont
 aucune n'est la TVA sur encaissements ; l'entité en ouvre une (article
@@ -41,6 +44,8 @@ déclaration énumération Taxe:
   -- DueIntracommunautaire
   -- AutoliquidéeÀPayer
   -- AutoliquidéeÀRécupérer
+  # TVA transférée par d'autres entités : 44563, de la liste seule.
+  -- TransféréeParDAutresEntités
   -- ÀDécaisser
   -- CréditÀReporter
   -- ÀRégulariserOuEnAttente
@@ -207,7 +212,7 @@ champ d'application CompteDeTaxe:
   # « constatée au crédit du compte 4455 ».
   # Autoliquidation : « une TVA à payer dans un sous-compte du compte 4457 ;
   # et une TVA à récupérer dans un sous-compte du compte 4456 ».
-  # Liste des comptes seule : 44567, 4458, 44581, 44583.
+  # Liste des comptes seule : 44563, 44567, 4458, 44581, 44583.
   définition compte égal à
     selon taxe sous forme
     -- Collectée: 4457
@@ -217,6 +222,7 @@ champ d'application CompteDeTaxe:
     -- DéductibleSurAutresBiensEtServices: 4456
     -- AssimiléeDéductible: 4456
     -- AutoliquidéeÀRécupérer: 4456
+    -- TransféréeParDAutresEntités: 4456
     -- CréditÀReporter: 4456
     -- DueIntracommunautaire: 4452
     -- ÀDécaisser: 4455
@@ -235,6 +241,7 @@ champ d'application CompteDeTaxe:
     -- DéductibleSurAutresBiensEtServices: Débit
     -- AssimiléeDéductible: Débit
     -- AutoliquidéeÀRécupérer: Débit
+    -- TransféréeParDAutresEntités: Débit
     -- CréditÀReporter: NonPrécisé
     -- ÀRégulariserOuEnAttente: NonPrécisé
     -- AcomptesRégimeSimplifié: NonPrécisé
@@ -249,6 +256,7 @@ champ d'application CompteDeTaxe:
     -- AssimiléeDéductible: Présent contenu 44568
     -- ÀDécaisser: Présent contenu 44551
     -- CréditÀReporter: Présent contenu 44567
+    -- TransféréeParDAutresEntités: Présent contenu 44563
     -- AcomptesRégimeSimplifié: Présent contenu 44581
     -- RemboursementDemandé: Présent contenu 44583
     -- n'importe quel: Absent
@@ -259,6 +267,7 @@ champ d'application CompteDeTaxe:
     -- AssimiléeCollectée: vrai
     -- ÀDécaisser: vrai
     -- CréditÀReporter: vrai
+    -- TransféréeParDAutresEntités: vrai
     -- AcomptesRégimeSimplifié: vrai
     -- RemboursementDemandé: vrai
     -- n'importe quel: faux
@@ -397,6 +406,20 @@ champ d'application TestCréditÀReporter:
   }
   assertion r.subdivision = Présent contenu 44567
   assertion r.subdivision_de_la_liste
+
+#[test]
+déclaration champ d'application TestTransférée:
+  résultat r contenu CompteDeTaxe
+
+champ d'application TestTransférée:
+  définition r égal à résultat de CompteDeTaxe avec {
+    -- taxe: TransféréeParDAutresEntités
+  }
+  assertion r.compte = 4456
+  assertion r.sens = Débit
+  assertion r.subdivision = Présent contenu 44563
+  assertion r.subdivision_de_la_liste
+  assertion non r.sous_compte_à_ouvrir
 
 #[test]
 déclaration champ d'application TestLiquidation:

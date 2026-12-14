@@ -1,0 +1,164 @@
+> Module Travail_l8222_1
+
+> Usage de Travail_r8222_1
+
+## Code du travail, article L8222-1
+
+_Partie législative ; Huitième partie : Contrôle de l'application de la législation du travail ; Livre II : Lutte contre le travail illégal ; Titre II : Travail dissimulé ; Chapitre II : Obligations et solidarité financière des donneurs d'ordre et des maîtres d'ouvrage._
+
+**Obligation de vigilance du donneur d'ordre.** Vérifications donne, pour un
+contrat conclu à une date, si les vérifications sont dues (montant de
+l'opération au moins égal au seuil de l'article R. 8222-1, module
+Travail_r8222_1) et combien des formalités des articles L. 8221-3 et L. 8221-5
+le cocontractant doit justifier : les deux (1°), ou une seule pour un
+particulier contractant pour son usage personnel ou celui de ses proches
+(2°). Elles sont dues à la conclusion puis « périodiquement jusqu'à la fin de
+l'exécution du contrat » ; l'article D. 8222-5 en fixe le rythme (six mois,
+module Travail_d8222_5). Une version tenue, à compter du 2011-06-18 ; avant,
+pas de règle.
+
+Le montant est celui de l'obligation qui fait l'objet du contrat : un
+contrat, pris en entier, quel que soit le nombre de factures qui le règlent.
+L'appelant donne ce montant ; le texte n'additionne ni des contrats distincts
+ni des factures sur une période.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill82221_2011_06_18
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Vérifications:
+  # Date de conclusion du contrat.
+  entrée date_appréciation contenu date
+  # Montant de l'obligation qui fait l'objet du contrat.
+  entrée montant_contrat contenu argent
+  # Contrat conclu par un particulier pour son usage personnel, celui de son
+  # conjoint, partenaire, concubin, ascendants ou descendants (2°).
+  entrée particulier_usage_personnel contenu booléen
+  interne texte contenu Texte
+  interne seuil contenu Travail_r8222_1.SeuilVérifications
+  résultat applicable contenu booléen
+  # Le montant du contrat atteint le seuil de l'article R. 8222-1.
+  résultat vérifications_dues contenu booléen
+  # Nombre de formalités, parmi celles des articles L. 8221-3 et L. 8221-5,
+  # dont le cocontractant doit s'acquitter : 2 (1°) ou 1 (2°) ; 0 sans
+  # vérification due.
+  résultat nombre_formalités contenu entier
+  # Vérification à la conclusion puis périodiquement jusqu'à la fin de
+  # l'exécution.
+  résultat vérification_périodique contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2011-06-18|
+  conséquence égal à Travaill82221_2011_06_18
+
+champ d'application Vérifications:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+```
+
+### Version à compter du 2011-06-18 | LEGIARTI000024197683
+
+Toute personne vérifie lors de la conclusion d'un contrat dont l'objet porte
+sur une obligation d'un montant minimum en vue de l'exécution d'un travail, de
+la fourniture d'une prestation de services ou de l'accomplissement d'un acte
+de commerce, et périodiquement jusqu'à la fin de l'exécution du contrat, que
+son cocontractant s'acquitte :
+
+1° des formalités mentionnées aux articles L. 8221-3 et L. 8221-5 ;
+
+2° de l'une seulement des formalités mentionnées au 1°, dans le cas d'un
+contrat conclu par un particulier pour son usage personnel, celui de son
+conjoint, partenaire lié par un pacte civil de solidarité, concubin, de ses
+ascendants ou descendants.
+
+Les modalités selon lesquelles sont opérées les vérifications imposées par le
+présent article sont précisées par décret.
+
+```catala
+champ d'application Vérifications:
+  # « Les modalités [...] sont précisées par décret » : le montant minimum
+  # est celui de l'article R. 8222-1.
+  définition seuil égal à
+    résultat de Travail_r8222_1.SeuilVérifications avec {
+      -- date_appréciation: date_appréciation
+      -- montant_opération: montant_contrat }
+
+  définition vérifications_dues
+  sous condition texte sous forme Travaill82221_2011_06_18
+  conséquence égal à seuil.vérifications_obligatoires
+
+  définition nombre_formalités
+  sous condition texte sous forme Travaill82221_2011_06_18
+  conséquence égal à
+    si non vérifications_dues alors 0
+    sinon si particulier_usage_personnel alors 1
+    sinon 2
+
+  définition vérification_périodique
+  sous condition texte sous forme Travaill82221_2011_06_18
+  conséquence égal à vérifications_dues
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2011-06-17| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestVérifications:
+  résultat entreprise contenu Vérifications
+  résultat sous_le_seuil contenu Vérifications
+  résultat particulier contenu Vérifications
+  résultat seuil_2012 contenu Vérifications
+  résultat gros_contrat contenu Vérifications
+
+champ d'application TestVérifications:
+  définition entreprise égal à résultat de Vérifications avec {
+    -- date_appréciation: |2026-12-14| -- montant_contrat: 5 000 €
+    -- particulier_usage_personnel: faux }
+  définition sous_le_seuil égal à résultat de Vérifications avec {
+    -- date_appréciation: |2026-12-14| -- montant_contrat: 4 999,99 €
+    -- particulier_usage_personnel: faux }
+  définition particulier égal à résultat de Vérifications avec {
+    -- date_appréciation: |2026-12-14| -- montant_contrat: 12 000 €
+    -- particulier_usage_personnel: vrai }
+  définition seuil_2012 égal à résultat de Vérifications avec {
+    -- date_appréciation: |2012-03-01| -- montant_contrat: 3 000 €
+    -- particulier_usage_personnel: faux }
+  # Plus de 2^31 centimes.
+  définition gros_contrat égal à résultat de Vérifications avec {
+    -- date_appréciation: |2026-12-14| -- montant_contrat: 25 000 000 €
+    -- particulier_usage_personnel: faux }
+  assertion entreprise.vérifications_dues
+  assertion entreprise.nombre_formalités = 2
+  assertion entreprise.vérification_périodique
+  assertion non sous_le_seuil.vérifications_dues
+  assertion sous_le_seuil.nombre_formalités = 0
+  assertion particulier.nombre_formalités = 1
+  assertion seuil_2012.vérifications_dues
+  assertion gros_contrat.nombre_formalités = 2
+```

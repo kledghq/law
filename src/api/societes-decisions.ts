@@ -120,6 +120,8 @@ export interface ApprovalDeadline {
    * the statuts do.
    */
   deadline: string | null
+  /** The delay in months after the closing (6); null when the article sets none (SAS with several associés). */
+  monthsAfterClosing: number | null
   /** The article reserves an extension by a court decision (SA; SARL from 3 August 2014), which this rule does not know. */
   extendableByCourt: boolean
 }
@@ -132,42 +134,46 @@ export interface ApprovalDeadline {
 export function accountsApprovalDeadline(input: { form: ApprovalDeadlineForm; closing: string }): Dated<ApprovalDeadline> {
   const asOf = day(input.closing)
   const none = { applicable: false as const, asOf: input.closing }
-  const found = <V extends string>(version: V, sources: Record<V, LawSource[]>, deadline: R.CDate | null, extendableByCourt: boolean): Dated<ApprovalDeadline> => ({
+  const found = <V extends string>(version: V, sources: Record<V, LawSource[]>, deadline: R.CDate | null, extendableByCourt: boolean, months: bigint): Dated<ApprovalDeadline> => ({
     applicable: true,
     asOf: input.closing,
     version,
     sources: sources[version],
     deadline: deadline ? iso(deadline) : null,
+    monthsAfterClosing: deadline ? Number(months) : null,
     extendableByCourt,
   })
   switch (input.form) {
     case 'SNC': {
       const { texte } = Snc.texteApplicable({ dateAppreciationIn: asOf })
       if (texte.tag === 'AucunTexte') return none
-      return found(texte.tag, SNC_SOURCES, Snc.delaiApprobation({ dateAppreciationIn: asOf }).dateLimite, false)
+      const r = Snc.delaiApprobation({ dateAppreciationIn: asOf })
+      return found(texte.tag, SNC_SOURCES, r.dateLimite, false, r.moisApresLaCloture)
     }
     case 'SARL': {
       const { texte } = Sarl.texteApplicable({ dateAppreciationIn: asOf })
       if (texte.tag === 'AucunTexte') return none
       const r = Sarl.delaiApprobation({ dateAppreciationIn: asOf })
-      return found(texte.tag, SARL_SOURCES, r.dateLimite, r.prolongeableParJustice)
+      return found(texte.tag, SARL_SOURCES, r.dateLimite, r.prolongeableParJustice, r.moisApresLaCloture)
     }
     case 'EURL': {
       const { texte } = Eurl.texteApplicable({ dateAppreciationIn: asOf })
       if (texte.tag === 'AucunTexte') return none
-      return found(texte.tag, EURL_SOURCES, Eurl.delaiApprobation({ dateAppreciationIn: asOf }).dateLimite, false)
+      const r = Eurl.delaiApprobation({ dateAppreciationIn: asOf })
+      return found(texte.tag, EURL_SOURCES, r.dateLimite, false, r.moisApresLaCloture)
     }
     case 'SA': {
       const { texte } = Sa.texteApplicable({ dateAppreciationIn: asOf })
       if (texte.tag === 'AucunTexte') return none
-      return found(texte.tag, SA_SOURCES, Sa.delaiApprobation({ dateAppreciationIn: asOf }).dateLimite, true)
+      const r = Sa.delaiApprobation({ dateAppreciationIn: asOf })
+      return found(texte.tag, SA_SOURCES, r.dateLimite, true, r.moisApresLaCloture)
     }
     case 'SAS':
     case 'SASU': {
       const { texte } = Sas.texteApplicable({ dateAppreciationIn: asOf })
       if (texte.tag === 'AucunTexte') return none
       const r = Sas.delaiApprobation({ dateAppreciationIn: asOf, associeUniqueIn: input.form === 'SASU' })
-      return found(texte.tag, SAS_SOURCES, r.delaiLegal ? r.dateLimite : null, false)
+      return found(texte.tag, SAS_SOURCES, r.delaiLegal ? r.dateLimite : null, false, r.moisApresLaCloture)
     }
   }
 }

@@ -118,6 +118,20 @@ function held<T>(millesime: number, held: Record<number, LawSource[]>, compute: 
   return { available: true, millesime, sources, ...compute() }
 }
 
+/**
+ * A result of a table: the box that holds it and the boxes it adds and
+ * subtracts, as the formula printed next to the box says (« 1 – RÉSULTAT
+ * D'EXPLOITATION (I – II) | GG »).
+ */
+export interface ResultBox<K extends string = string> {
+  box: K
+  plus: readonly string[]
+  minus: readonly string[]
+}
+
+/** Every box of a table on the millésime: those it takes, then those it computes, in the order of the form. */
+const boxList = (...groups: readonly (readonly string[])[]): string[] => [...new Set(groups.flat())]
+
 /** Checks the codes given against those the table takes, and reads them in the order of the form. */
 function reader<K extends string>(table: string, boxes: Boxes<K> | undefined, taken: readonly (readonly K[])[]) {
   const all = new Set<string>(taken.flat())
@@ -162,6 +176,8 @@ export interface Form2033A {
   balanced: boolean
   /** The line of the poste « Résultat de l'exercice » among the equity boxes: 136. */
   resultLine: (typeof A33_EQUITY)[number]
+  /** Every box of the table on the millésime (taken and computed), in the order of the form; the "dont" boxes of the renvois are not listed. */
+  boxes: string[]
 }
 
 /** 2033-A-SD, bilan simplifié: totals 044, 048, 096, 098, 110, 112 (assets), 142, 176, 180 (liabilities); `resultLine`: the line of the poste « Résultat de l'exercice » (136). */
@@ -187,6 +203,7 @@ export function form2033ABalanceSheet(input: { millesime: number; boxes: Boxes<A
       netTotal: euros(r.netTotalGeneral),
       balanced: r.equilibre,
       resultLine: pick(input.millesime, A33_25, A33).resultatDeLExercice({}).ligne.tag.replace(/^Ligne/, '') as (typeof A33_EQUITY)[number],
+      boxes: boxList(A33_FIXED_GROSS, ['044'], A33_FIXED_DEPRECIATION, ['048'], A33_CURRENT_GROSS, ['096'], A33_CURRENT_DEPRECIATION, ['098', '110', '112'], A33_EQUITY, ['142', '154', '156'], A33_DEBTS, ['176', '180']),
     }
   })
 }
@@ -199,7 +216,13 @@ const B33_OTHER = ['280', '290', '294', '300', '306'] as const
 type B33AIn = (typeof B33_OPERATING_INCOME | typeof B33_OPERATING_CHARGES | typeof B33_OTHER)[number]
 
 /** 2033-B-SD, cadre A: totals 232, 264, operating result 270 and profit or loss 310 (signed). */
-export function form2033BAccountingResult(input: { millesime: number; boxes: Boxes<B33AIn> }): ForMillesime<{ lines: Euros<'232' | '264' | '270' | '310'> }> {
+export function form2033BAccountingResult(input: { millesime: number; boxes: Boxes<B33AIn> }): ForMillesime<{
+  lines: Euros<'232' | '264' | '270' | '310'>
+  /** « 1 – RÉSULTAT D'EXPLOITATION (I – II) | 270 » and « 2 – BÉNÉFICES OU PERTES : Produits (I + III + IV) – Charges (II + V + VI + VII) | 310 ». */
+  results: { operating: ResultBox<'270'>; profitOrLoss: ResultBox<'310'> }
+  /** Every box of cadre A on the millésime (taken and computed), in the order of the form. */
+  boxes: string[]
+}> {
   return held(input.millesime, SOURCES_2033, () => {
     const b = reader('2033-B-SD (A)', input.boxes, [B33_OPERATING_INCOME, B33_OPERATING_CHARGES, B33_OTHER])
     const r = pick(input.millesime, B33_25, B33).resultatComptable({
@@ -211,7 +234,14 @@ export function form2033BAccountingResult(input: { millesime: number; boxes: Box
       ligne300In: b.one('300'),
       ligne306In: b.one('306'),
     })
-    return { lines: { '232': euros(r.ligne232), '264': euros(r.ligne264), '270': euros(r.ligne270), '310': euros(r.ligne310) } }
+    return {
+      lines: { '232': euros(r.ligne232), '264': euros(r.ligne264), '270': euros(r.ligne270), '310': euros(r.ligne310) },
+      results: {
+        operating: { box: '270' as const, plus: ['232'], minus: ['264'] },
+        profitOrLoss: { box: '310' as const, plus: ['232', '280', '290'], minus: ['264', '294', '300', '306'] },
+      },
+      boxes: boxList(B33_OPERATING_INCOME, ['232'], B33_OPERATING_CHARGES, ['264', '270', '280', '290', '294', '300', '306', '310']),
+    }
   })
 }
 
@@ -640,7 +670,14 @@ type T2050In =
   | (typeof T2050_FIXED_GROSS_2025 | typeof T2050_FIXED_DEPRECIATION_2025 | typeof T2050_CURRENT_GROSS | typeof T2050_CURRENT_DEPRECIATION | typeof T2050_OTHER)[number]
 
 /** 2050-SD, bilan actif: totals BJ, BK (II), CJ, CK (III), CO and 1A (I to VI), and the net grand total. Boxes AX and AY are on the millésime 2025 only. */
-export function form2050Assets(input: { millesime: number; boxes: Boxes<T2050In> }): ForMillesime<{ lines: Euros<'BJ' | 'BK' | 'CJ' | 'CK' | 'CO' | '1A'>; netTotal: number }> {
+export function form2050Assets(input: { millesime: number; boxes: Boxes<T2050In> }): ForMillesime<{
+  lines: Euros<'BJ' | 'BK' | 'CJ' | 'CK' | 'CO' | '1A'>
+  netTotal: number
+  /** Every box of column 1 (brut) on the millésime, taken and computed, in the order of the form. */
+  grossBoxes: string[]
+  /** Every box of column 2 (amortissements, dépréciations) on the millésime, in the order of the form. */
+  depreciationBoxes: string[]
+}> {
   return held(input.millesime, SOURCES_2050, () => {
     const [gross, depreciation] = input.millesime === 2025 ? [T2050_FIXED_GROSS_2025, T2050_FIXED_DEPRECIATION_2025] : [T2050_FIXED_GROSS, T2050_FIXED_DEPRECIATION]
     const b = reader('2050-SD', input.boxes, [gross, depreciation, T2050_CURRENT_GROSS, T2050_CURRENT_DEPRECIATION, T2050_OTHER])
@@ -657,6 +694,8 @@ export function form2050Assets(input: { millesime: number; boxes: Boxes<T2050In>
     return {
       lines: { BJ: euros(r.ligneBj), BK: euros(r.ligneBk), CJ: euros(r.ligneCj), CK: euros(r.ligneCk), CO: euros(r.ligneCo), '1A': euros(r.ligne1a) },
       netTotal: euros(r.netTotalGeneral),
+      grossBoxes: boxList(['AA'], gross, ['BJ'], T2050_CURRENT_GROSS, ['CJ', 'CW', 'CM', 'CN', 'CO']),
+      depreciationBoxes: boxList(depreciation, ['BK'], T2050_CURRENT_DEPRECIATION, ['CK', '1A']),
     }
   })
 }
@@ -675,7 +714,14 @@ export function form2051Liabilities(input: {
   boxes: Boxes<T2051In>
   /** Net grand total of the 2050-SD, in cents. */
   netAssetsCents: number
-}): ForMillesime<{ lines: Euros<'DL' | 'DO' | 'DR' | 'EC' | 'EE'>; balanced: boolean; resultBox: (typeof T2051_EQUITY)[number] }> {
+}): ForMillesime<{
+  lines: Euros<'DL' | 'DO' | 'DR' | 'EC' | 'EE'>
+  balanced: boolean
+  /** The box of « RÉSULTAT DE L'EXERCICE (bénéfice ou perte) »: DI, which the table takes. */
+  resultBox: (typeof T2051_EQUITY)[number]
+  /** Every box of the table on the millésime (taken and computed), in the order of the form; the "dont" box EK is not one. */
+  boxes: string[]
+}> {
   return held(input.millesime, SOURCES_2050, () => {
     const debts = input.millesime === 2025 ? T2051_DEBTS_2025 : T2051_DEBTS
     const b = reader('2051-SD', input.boxes, [T2051_EQUITY, T2051_OTHER_EQUITY, T2051_PROVISIONS, debts, ['ED']])
@@ -689,7 +735,12 @@ export function form2051Liabilities(input: {
     })
     // The box of the poste « RÉSULTAT DE L'EXERCICE (bénéfice ou perte) »: DI
     const resultBox = pick(input.millesime, T2051_25, T2051).resultatDeLExercice({}).case__1.tag.replace(/^Case/, '') as (typeof T2051_EQUITY)[number]
-    return { lines: { DL: euros(r.ligneDl), DO: euros(r.ligneDo), DR: euros(r.ligneDr), EC: euros(r.ligneEc), EE: euros(r.ligneEe) }, balanced: r.equilibre, resultBox }
+    return {
+      lines: { DL: euros(r.ligneDl), DO: euros(r.ligneDo), DR: euros(r.ligneDr), EC: euros(r.ligneEc), EE: euros(r.ligneEe) },
+      balanced: r.equilibre,
+      resultBox,
+      boxes: boxList(T2051_EQUITY, ['DL'], T2051_OTHER_EQUITY, ['DO'], T2051_PROVISIONS, ['DR'], debts, ['EC', 'ED', 'EE']),
+    }
   })
 }
 
@@ -709,7 +760,17 @@ type T2052In =
 type T2052Out = 'FC' | 'FF' | 'FI' | 'FJ' | 'FK' | 'FL' | 'FR' | 'GF' | 'GG' | 'GP' | 'GU' | 'GV' | 'GW'
 
 /** 2052-SD, compte de résultat: sales totals (FC, FF, FI, FJ, FK, FL), FR, GF, GG, GP, GU, GV and the résultat courant avant impôts GW. Boxes F1, G1, G2, G3 are on the millésime 2026 only. */
-export function form2052IncomeStatement(input: { millesime: number; boxes: Boxes<T2052In> }): ForMillesime<{ lines: Euros<T2052Out> }> {
+export function form2052IncomeStatement(input: { millesime: number; boxes: Boxes<T2052In> }): ForMillesime<{
+  lines: Euros<T2052Out>
+  /**
+   * « 1 – RÉSULTAT D'EXPLOITATION (I – II) | GG », « 2 – RÉSULTAT FINANCIER
+   * (V – VI) | GV », « 3 – RÉSULTAT COURANT AVANT IMPÔTS (I – II + III – IV
+   * + V – VI) | GW ».
+   */
+  results: { operating: ResultBox<'GG'>; financial: ResultBox<'GV'>; currentBeforeTax: ResultBox<'GW'> }
+  /** Every box of the table on the millésime (taken and computed), in the order of the form; the "dont" boxes of the renvois are not listed. */
+  boxes: string[]
+}> {
   return held(input.millesime, SOURCES_2050, () => {
     const gone = input.millesime === 2025 ? T2052_2025 : []
     const [otherIncome, charges, financialIncome, financialCharges] = [T2052_OTHER_INCOME, T2052_CHARGES, T2052_FINANCIAL_INCOME, T2052_FINANCIAL_CHARGES].map((codes) => without<T2052In>(codes, gone))
@@ -730,6 +791,15 @@ export function form2052IncomeStatement(input: { millesime: number; boxes: Boxes
         FC: fc, FF: ff, FI: fi, FJ: euros(r.ligneFj), FK: euros(r.ligneFk), FL: euros(r.ligneFl), FR: euros(r.ligneFr), GF: euros(r.ligneGf),
         GG: euros(r.ligneGg), GP: euros(r.ligneGp), GU: euros(r.ligneGu), GV: euros(r.ligneGv), GW: euros(r.ligneGw),
       },
+      results: {
+        operating: { box: 'GG' as const, plus: ['FR'], minus: ['GF'] },
+        financial: { box: 'GV' as const, plus: ['GP'], minus: ['GU'] },
+        currentBeforeTax: { box: 'GW' as const, plus: ['FR', 'GH', 'GP'], minus: ['GF', 'GI', 'GU'] },
+      },
+      boxes: boxList(
+        ['FA', 'FB', 'FC', 'FD', 'FE', 'FF', 'FG', 'FH', 'FI', 'FJ', 'FK', 'FL'], otherIncome, ['FR'], charges, ['GF', 'GG', 'GH', 'GI'],
+        financialIncome, ['GP'], financialCharges, ['GU', 'GV', 'GW'],
+      ),
     }
   })
 }
@@ -742,8 +812,25 @@ export function form2052IncomeStatement(input: { millesime: number; boxes: Boxes
 export function form2053Result(input: {
   millesime: number
   boxes: Boxes<'FR' | 'GH' | 'GP' | 'GF' | 'GI' | 'GU' | 'HD' | 'HH' | 'HA' | 'HB' | 'HC' | 'HE' | 'HF' | 'HG' | 'HJ' | 'HK'>
-}): ForMillesime<{ lines: Euros<'HI' | 'HL' | 'HM' | 'HN'> & Partial<Euros<'HD' | 'HH'>> }> {
+}): ForMillesime<{
+  lines: Euros<'HI' | 'HL' | 'HM' | 'HN'> & Partial<Euros<'HD' | 'HH'>>
+  /**
+   * « 4 – RÉSULTAT EXCEPTIONNEL (VII – VIII) | HI », « TOTAL DES PRODUITS
+   * (I + III + V + VII) | HL », « TOTAL DES CHARGES (II + IV + VI + VIII + IX
+   * + X) | HM », « 5 – BÉNÉFICE OU PERTE (Total des produits – Total des
+   * charges) | HN ».
+   */
+  results: { exceptional: ResultBox<'HI'>; totalIncome: ResultBox<'HL'>; totalCharges: ResultBox<'HM'>; profitOrLoss: ResultBox<'HN'> }
+  /** Every box of the table on the millésime (taken and computed), in the order of the form, without those of the 2052-SD it reads and the "dont" boxes of the renvois (HO, HY, ...). */
+  boxes: string[]
+}> {
   return held(input.millesime, SOURCES_2050, () => {
+    const results = {
+      exceptional: { box: 'HI' as const, plus: ['HD'], minus: ['HH'] },
+      totalIncome: { box: 'HL' as const, plus: ['FR', 'GH', 'GP', 'HD'], minus: [] },
+      totalCharges: { box: 'HM' as const, plus: ['GF', 'GI', 'GU', 'HH', 'HJ', 'HK'], minus: [] },
+      profitOrLoss: { box: 'HN' as const, plus: ['HL'], minus: ['HM'] },
+    }
     const common = ['FR', 'GH', 'GP', 'GF', 'GI', 'GU', 'HJ', 'HK'] as const
     if (input.millesime === 2025) {
       const b = reader('2053-SD', input.boxes, [common, ['HA', 'HB', 'HC', 'HE', 'HF', 'HG']])
@@ -752,14 +839,18 @@ export function form2053Result(input: {
         ligneHaIn: b.one('HA'), ligneHbIn: b.one('HB'), ligneHcIn: b.one('HC'), ligneHeIn: b.one('HE'), ligneHfIn: b.one('HF'), ligneHgIn: b.one('HG'),
         ligneHjIn: b.one('HJ'), ligneHkIn: b.one('HK'),
       })
-      return { lines: { HD: euros(r.ligneHd), HH: euros(r.ligneHh), HI: euros(r.ligneHi), HL: euros(r.ligneHl), HM: euros(r.ligneHm), HN: euros(r.ligneHn) } }
+      return {
+        lines: { HD: euros(r.ligneHd), HH: euros(r.ligneHh), HI: euros(r.ligneHi), HL: euros(r.ligneHl), HM: euros(r.ligneHm), HN: euros(r.ligneHn) },
+        results,
+        boxes: ['HA', 'HB', 'HC', 'HD', 'HE', 'HF', 'HG', 'HH', 'HI', 'HJ', 'HK', 'HL', 'HM', 'HN'],
+      }
     }
     const b = reader('2053-SD', input.boxes, [common, ['HD', 'HH']])
     const r = T2053.beneficeOuPerte({
       ligneFrIn: b.one('FR'), ligneGhIn: b.one('GH'), ligneGpIn: b.one('GP'), ligneGfIn: b.one('GF'), ligneGiIn: b.one('GI'),
       ligneGuIn: b.one('GU'), ligneHdIn: b.one('HD'), ligneHhIn: b.one('HH'), ligneHjIn: b.one('HJ'), ligneHkIn: b.one('HK'),
     })
-    return { lines: { HI: euros(r.ligneHi), HL: euros(r.ligneHl), HM: euros(r.ligneHm), HN: euros(r.ligneHn) } }
+    return { lines: { HI: euros(r.ligneHi), HL: euros(r.ligneHl), HM: euros(r.ligneHm), HN: euros(r.ligneHn) }, results, boxes: ['HD', 'HH', 'HI', 'HJ', 'HK', 'HL', 'HM', 'HN'] }
   })
 }
 
@@ -978,6 +1069,18 @@ type T2055BOut =
   | 'X2' | 'X3' | 'X4' | 'X5' | 'X6' | 'X7' | 'X8'
   | 'NO' | 'NP' | 'NQ' | 'NR' | 'NS' | 'NT' | 'NU' | 'NV' | 'NW' | 'NY' | 'NZ'
 
+/** A column of the 2055-SD cadre B: dotations (1 to 3) or reprises (4 to 6), and their origin, with the heading the form prints. */
+export interface DerogatoryColumn {
+  column: 1 | 2 | 3 | 4 | 5 | 6
+  movement: 'allowance' | 'reversal'
+  /** Différentiel de durée et autres; mode dégressif; amortissement fiscal exceptionnel. */
+  origin: 'durationAndOther' | 'decliningBalance' | 'exceptional'
+  label: string
+}
+
+const DEROGATORY_ORIGINS = { DifferentielDeDureeEtAutres: 'durationAndOther', ModeDegressif: 'decliningBalance', AmortissementFiscalExceptionnel: 'exceptional' } as const
+const DEROGATORY_LABELS = { durationAndOther: 'Différentiel de durée et autres', decliningBalance: 'Mode dégressif', exceptional: 'Amortissement fiscal exceptionnel' } as const
+
 /**
  * 2055-SD, cadre B, amortissements dérogatoires: the net movement of each
  * line (columns 1 to 3 minus columns 4 to 6), total I (RW to SD), total II
@@ -990,8 +1093,30 @@ export function form2055DerogatoryDepreciation(input: {
   boxes: Boxes<T2055BIn>
   /** Boxes TM (dotations) and TN (reprises) of the 2056-SD, in cents. */
   provisions2056?: { TM: number; TN: number }
-}): ForMillesime<{ lines: Euros<T2055BOut>; matches2056: boolean | null }> {
+}): ForMillesime<{
+  lines: Euros<T2055BOut>
+  matches2056: boolean | null
+  /** Columns 1 to 6, what each receives (the same for any figures: call with empty boxes for a description). */
+  columns: DerogatoryColumn[]
+  /** The row of the acquisition costs of titres de participations (total III), served in columns 1 and 4: NL the allowance, NM the reversal, NO the net movement. */
+  acquisitionCosts: { allowanceBox: 'NL'; reversalBox: 'NM'; netBox: 'NO'; allowanceColumn: number; reversalColumn: number }
+}> {
   return held(input.millesime, SOURCES_2050, () => {
+    const m = pick(input.millesime, T2055_25, T2055)
+    const columns = ([1, 2, 3, 4, 5, 6] as const).map((column): DerogatoryColumn => {
+      const c = m.colonnesDuCadreB({ colonneIn: BigInt(column) })
+      const origin = DEROGATORY_ORIGINS[c.origine.tag]
+      return { column, movement: c.mouvement.tag === 'Dotation' ? 'allowance' : 'reversal', origin, label: DEROGATORY_LABELS[origin] }
+    })
+    const f = m.colonnesDuCadreB({ colonneIn: 1n })
+    const box = (b: { tag: 'CaseNL' | 'CaseNM' | 'CaseNO' }) => b.tag.slice(4)
+    const acquisitionCosts = {
+      allowanceBox: box(f.caseDeLaDotationDesFrais) as 'NL',
+      reversalBox: box(f.caseDeLaRepriseDesFrais) as 'NM',
+      netBox: box(f.caseDuMouvementNetDesFrais) as 'NO',
+      allowanceColumn: Number(f.colonneDeLaDotationDesFrais),
+      reversalColumn: Number(f.colonneDeLaRepriseDesFrais),
+    }
     const i = T2055B_INTANGIBLE
     const t = T2055B_TANGIBLE
     const b = reader<T2055BIn>('2055-SD (B)', input.boxes, [i[0], i[1], i[2], i[3], i[4], i[5], t[0], t[1], t[2], t[3], t[4], t[5], ['NL', 'NM']])
@@ -1026,6 +1151,8 @@ export function form2055DerogatoryDepreciation(input: {
         NU: euros(r.ligneNu), NV: euros(r.ligneNv), NW: euros(r.ligneNw), NY: euros(r.ligneNy), NZ: euros(r.ligneNz),
       },
       matches2056: input.provisions2056 ? r.concordeAvecLe2056 : null,
+      columns,
+      acquisitionCosts,
     }
   })
 }

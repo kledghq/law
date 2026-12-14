@@ -12,7 +12,10 @@ voir Cgi_231, Assujettissement) ; le chiffre d'affaires de l'assujetti
 unique ouvrant droit à déduction est d'au moins 90 % de son chiffre
 d'affaires imposable à la TVA, l'année civile précédente ou, l'année de
 constitution de l'assujetti unique, cette année-là (2° et dernier alinéa :
-l'appelant donne les chiffres de l'année qui convient).
+l'appelant donne les chiffres de l'année qui convient). Il dit aussi le
+premier jour de l'article (`premier_jour`, le 16 février 2025, date d'effet
+de sa première rédaction, LEGIARTI000051203013), quelle que soit la date
+d'appréciation.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -40,6 +43,8 @@ déclaration champ d'application ExonérationMembre:
   # l'API l'expose.
   résultat part_minimale contenu décimal
   résultat exonération contenu booléen
+  # Premier jour de la première rédaction de l'article.
+  résultat premier_jour contenu date
 ```
 
 ### Texte applicable
@@ -148,6 +153,9 @@ champ d'application ExonérationMembre:
     non (texte sous forme AucunTexte)
     et non redevable_hors_assujetti_unique
     et part_ouvrant_droit >= part_minimale
+
+  # Le premier jour de la rédaction Cgi231a_2025_02_16 (TexteApplicable).
+  définition premier_jour égal à |2025-02-16|
 ```
 
 ### Tests
@@ -211,6 +219,38 @@ champ d'application TestExonération:
   assertion en_2027.exonération
   assertion en_2027.texte sous forme Cgi231a_2027_01_01
   assertion non avant.exonération
+
+#[test]
+déclaration champ d'application TestPremierJour:
+  résultat veille contenu ExonérationMembre
+  résultat premier contenu ExonérationMembre
+  résultat aujourd_hui contenu ExonérationMembre
+
+champ d'application TestPremierJour:
+  définition veille égal à résultat de ExonérationMembre avec {
+    -- date_appréciation: |2025-02-15|
+    -- redevable_hors_assujetti_unique: faux
+    -- chiffre_affaires_ouvrant_droit_à_déduction: 95 000 €
+    -- chiffre_affaires_imposable: 100 000 €
+  }
+  définition premier égal à résultat de ExonérationMembre avec {
+    -- date_appréciation: |2025-02-16|
+    -- redevable_hors_assujetti_unique: faux
+    -- chiffre_affaires_ouvrant_droit_à_déduction: 95 000 €
+    -- chiffre_affaires_imposable: 100 000 €
+  }
+  définition aujourd_hui égal à résultat de ExonérationMembre avec {
+    -- date_appréciation: |2026-12-13|
+    -- redevable_hors_assujetti_unique: faux
+    -- chiffre_affaires_ouvrant_droit_à_déduction: 95 000 €
+    -- chiffre_affaires_imposable: 100 000 €
+  }
+  assertion veille.premier_jour = |2025-02-16|
+  assertion non veille.exonération
+  assertion premier.exonération
+  assertion premier.texte = Cgi231a_2025_02_16
+  assertion aujourd_hui.premier_jour = |2025-02-16|
+  assertion aujourd_hui.part_minimale = 0,9
 ```
 
 ```catala

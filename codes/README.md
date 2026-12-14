@@ -4,33 +4,89 @@ Articles in force on 2026-12-14 or later. Written by `python3 -I scripts/law.py 
 
 - [Arrêté du 11 décembre 2018 portant fixation du plafond de la sécurité sociale pour 2019](textes_non_codifies/arretes/arrete_2018_12_11_814803/README.md): 2 articles, 1 in Catala
 - [Arrêté du 15 décembre 2021 portant fixation du plafond de la sécurité sociale pour 2022](textes_non_codifies/arretes/arrete_2021_12_15_514684/README.md): 2 articles, 1 in Catala
+- [Arrêté du 15 décembre 2025 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2025_12_15_165408/README.md): 3 articles, 1 in Catala
+- [Arrêté du 15 juin 2020 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2020_06_15_007291/README.md): 3 articles, 1 in Catala
 - [Arrêté du 15 octobre 2014 relatif à l'allégement des obligations de publicité des comptes annuels des micro-entreprises](textes_non_codifies/arretes/arrete_2014_10_15_596999/README.md): 8 articles
+- [Arrêté du 16 juin 2021 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2021_06_16_699419/README.md): 3 articles, 1 in Catala
 - [Arrêté du 17 décembre 2015 portant fixation du plafond de la sécurité sociale pour 2016](textes_non_codifies/arretes/arrete_2015_12_17_680291/README.md): 2 articles, 1 in Catala
+- [Arrêté du 17 décembre 2024 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2024_12_17_793726/README.md): 3 articles, 1 in Catala
 - [Arrêté du 18 novembre 2026 portant fixation du plafond de la sécurité sociale pour l'année 2027](textes_non_codifies/arretes/arrete_2026_11_18_159295/README.md): 2 articles, 1 in Catala
 - [Arrêté du 19 avril 2022 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2022_04_19_602317/README.md): 4 articles, 1 in Catala
 - [Arrêté du 19 décembre 2023 portant fixation du plafond de la sécurité sociale pour 2024](textes_non_codifies/arretes/arrete_2023_12_19_708693/README.md): 2 articles, 1 in Catala
 - [Arrêté du 19 décembre 2024 portant fixation du plafond de la sécurité sociale pour 2025](textes_non_codifies/arretes/arrete_2024_12_19_854392/README.md): 2 articles, 1 in Catala
+- [Arrêté du 19 juin 2025 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2025_06_19_783186/README.md): 3 articles, 1 in Catala
 - [Arrêté du 20 décembre 2002 relatif aux frais professionnels déductibles pour le calcul des cotisations de sécurité sociale](textes_non_codifies/arretes/arrete_2002_12_20_782916/README.md): 0 article
 - [Arrêté du 20 novembre 2019 relatif à la publicité des comptes annuels des moyennes entreprises](textes_non_codifies/arretes/arrete_2019_11_20_407382/README.md): 4 articles
+- [Arrêté du 21 décembre 2018 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2018_12_21_883620/README.md): 3 articles, 1 in Catala
+- [Arrêté du 21 décembre 2020 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2020_12_21_738880/README.md): 3 articles, 1 in Catala
+- [Arrêté du 21 décembre 2023 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2023_12_21_659680/README.md): 3 articles, 1 in Catala
 - [Arrêté du 22 décembre 2020 portant fixation du plafond de la sécurité sociale pour 2021](textes_non_codifies/arretes/arrete_2020_12_22_748904/README.md): 2 articles, 1 in Catala
 - [Arrêté du 22 décembre 2025 portant fixation du plafond de la sécurité sociale pour 2026](textes_non_codifies/arretes/arrete_2025_12_22_143451/README.md): 2 articles, 1 in Catala
 - [Arrêté du 22 mai 2026 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2026_05_22_126589/README.md): 3 articles, 1 in Catala
+- [Arrêté du 23 décembre 2014 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2014_12_23_964913/README.md): 3 articles, 1 in Catala
+- [Arrêté du 23 décembre 2015 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2015_12_23_691930/README.md): 3 articles, 1 in Catala
+- [Arrêté du 23 décembre 2019 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2019_12_23_667408/README.md): 3 articles, 1 in Catala
+- [Arrêté du 24 juin 2015 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2015_06_24_785042/README.md): 3 articles, 1 in Catala
+- [Arrêté du 24 juin 2016 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2016_06_24_770232/README.md): 3 articles, 1 in Catala
 - [Arrêté du 25 février 2016 fixant les libellés, l'ordre et le regroupement des informations figurant sur le bulletin de paie mentionnées à l'article R. 3243-2 du code du travail](textes_non_codifies/arretes/arrete_2016_02_25_106923/README.md): 5 articles, 1 in Catala
 - [Arrêté du 26 avril 2023 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2023_04_26_495817/README.md): 4 articles, 1 in Catala
+- [Arrêté du 26 décembre 2021 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2021_12_26_571483/README.md): 3 articles, 1 in Catala
+- [Arrêté du 26 décembre 2022 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2022_12_26_829005/README.md): 3 articles, 1 in Catala
 - [Arrêté du 26 décembre 2023 portant homologation des règlements n° 2022-06 du 4 novembre 2022, n° 2023-01 du 12 mai 2023, n° 2023-02 du 7 juillet 2023, n° 2023-03 du 7 juillet 2023, n° 2023-04 du 8 novembre 2023, n° 2023-05 du 10 novembre 2023, n° 2023-06 du 10 novembre 2023, n° 2023-07 du 10 novembre 2023, n° 2023-08 du 22 novembre 2023 de l'Autorité des normes comptables](textes_non_codifies/arretes/arrete_2023_12_26_727999/README.md): 2 articles
+- [Arrêté du 26 juin 2017 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2017_06_26_058592/README.md): 3 articles, 1 in Catala
+- [Arrêté du 26 juin 2019 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2019_06_26_689341/README.md): 3 articles, 1 in Catala
+- [Arrêté du 26 juin 2024 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2024_06_26_797659/README.md): 1 article, 1 in Catala
+- [Arrêté du 26 juin 2026 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2026_06_26_341315/README.md): 3 articles, 1 in Catala
 - [Arrêté du 26 novembre 2014 portant fixation du plafond de la sécurité sociale pour 2015](textes_non_codifies/arretes/arrete_2014_11_26_862934/README.md): 2 articles, 1 in Catala
 - [Arrêté du 27 juillet 2026 relatif à la généralisation de la facturation électronique](textes_non_codifies/arretes/arrete_2026_07_27_499535/README.md): 2 articles
+- [Arrêté du 27 juin 2018 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2018_06_27_111972/README.md): 3 articles, 1 in Catala
+- [Arrêté du 27 juin 2022 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2022_06_27_003556/README.md): 2 articles, 1 in Catala
+- [Arrêté du 27 juin 2023 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2023_06_27_752803/README.md): 3 articles, 1 in Catala
 - [Arrêté du 27 mars 2023 fixant le barème forfaitaire permettant l'évaluation des frais de déplacement relatifs à l'utilisation d'un véhicule par les bénéficiaires de traitements et salaires optant pour le régime des frais réels déductibles](textes_non_codifies/arretes/arrete_2023_03_27_416556/README.md): 3 articles
 - [Arrêté du 27 septembre 2021 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2021_09_27_126026/README.md): 4 articles, 1 in Catala
+- [Arrêté du 28 décembre 2017 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2017_12_28_336005/README.md): 3 articles, 1 in Catala
+- [Arrêté du 29 décembre 2016 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2016_12_29_735433/README.md): 3 articles, 1 in Catala
 - [Arrêté du 29 juillet 2022 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2022_07_29_113517/README.md): 4 articles, 1 in Catala
 - [Arrêté du 2 décembre 2019 portant fixation du plafond de la sécurité sociale pour 2020](textes_non_codifies/arretes/arrete_2019_12_02_440180/README.md): 2 articles, 1 in Catala
 - [Arrêté du 30 décembre 2025 relatif à la tarification des risques d'accidents du travail et de maladies professionnelles pour l'année 2026](textes_non_codifies/arretes/arrete_2025_12_30_228984/README.md): 8 articles
+- [Arrêté du 30 juin 2023 modifiant l'arrêté du 27 juin 2023 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2023_06_30_772808/README.md): 2 articles
 - [Arrêté du 30 mai 2016 relatif à l'allégement des obligations de publicité des comptes annuels des petites entreprises](textes_non_codifies/arretes/arrete_2016_05_30_673023/README.md): 6 articles
 - [Arrêté du 5 décembre 2016 portant fixation du plafond de la sécurité sociale pour 2017](textes_non_codifies/arretes/arrete_2016_12_05_578230/README.md): 2 articles, 1 in Catala
 - [Arrêté du 5 décembre 2017 portant fixation du plafond de la sécurité sociale pour 2018](textes_non_codifies/arretes/arrete_2017_12_05_171732/README.md): 2 articles, 1 in Catala
 - [Arrêté du 7 novembre 2013 portant fixation du plafond de la sécurité sociale pour 2014](textes_non_codifies/arretes/arrete_2013_11_07_214098/README.md): 2 articles, 1 in Catala
 - [Arrêté du 7 octobre 2022 relatif à la généralisation de la facturation électronique dans les transactions entre assujettis à la taxe sur la valeur ajoutée et à la transmission des données de transaction](textes_non_codifies/arretes/arrete_2022_10_07_383471/README.md): 4 articles
 - [Arrêté du 9 décembre 2022 portant fixation du plafond de la sécurité sociale pour 2023](textes_non_codifies/arretes/arrete_2022_12_09_745084/README.md): 2 articles, 1 in Catala
+- [Avis du 22 décembre 2025 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2025_12_22_160376/README.md): 1 article, 1 in Catala
+- [Avis du 23 décembre 2024 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2024_12_23_842814/README.md): 1 article, 1 in Catala
+- [Avis du 24 mars 2023 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2023_03_24_351691/README.md): 1 article, 1 in Catala
+- [Avis du 25 juin 2025 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2025_06_25_801483/README.md): 1 article, 1 in Catala
+- [Avis du 25 septembre 2019 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2019_09_25_127241/README.md): 1 article, 1 in Catala
+- [Avis du 25 septembre 2020 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2020_09_25_365472/README.md): 1 article, 1 in Catala
+- [Avis du 25 septembre 2026 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2026_09_25_903528/README.md): 1 article, 1 in Catala
+- [Avis du 26 décembre 2019 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2019_12_26_668565/README.md): 1 article, 1 in Catala
+- [Avis du 26 décembre 2021 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2021_12_26_574006/README.md): 1 article, 1 in Catala
+- [Avis du 26 décembre 2023 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2023_12_26_709275/README.md): 1 article, 1 in Catala
+- [Avis du 26 juin 2020 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2020_06_26_041729/README.md): 1 article, 1 in Catala
+- [Avis du 26 juin 2026 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2026_06_26_323743/README.md): 1 article, 1 in Catala
+- [Avis du 26 mars 2021 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2021_03_26_291011/README.md): 1 article, 1 in Catala
+- [Avis du 26 mars 2025 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2025_03_26_384974/README.md): 1 article, 1 in Catala
+- [Avis du 26 mars 2026 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2026_03_26_724000/README.md): 1 article, 1 in Catala
+- [Avis du 26 septembre 2025 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2025_09_26_304709/README.md): 1 article, 1 in Catala
+- [Avis du 27 juin 2019 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2019_06_27_689989/README.md): 1 article, 1 in Catala
+- [Avis du 27 juin 2022 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2022_06_27_980902/README.md): 1 article, 1 in Catala
+- [Avis du 27 juin 2023 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure, et de l'arrêté du 27 janvier 2023 portant adoption de mesures transitoires sur le calcul de l'usure en application de l'article L. 314-8 du code de la consommation et de l'article L. 313-5 du code monétaire et financier](textes_non_codifies/avis/avis_2023_06_27_750146/README.md): 1 article, 1 in Catala
+- [Avis du 27 juin 2024 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2024_06_27_833497/README.md): 1 article, 1 in Catala
+- [Avis du 27 mars 2019 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2019_03_27_273352/README.md): 1 article, 1 in Catala
+- [Avis du 27 mars 2024 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2024_03_27_332028/README.md): 1 article, 1 in Catala
+- [Avis du 27 septembre 2021 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2021_09_27_106601/README.md): 1 article, 1 in Catala
+- [Avis du 28 mars 2022 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2022_03_28_423521/README.md): 1 article, 1 in Catala
+- [Avis du 28 septembre 2023 relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5 du code monétaire et financier concernant l'usure et de l'arrêté du 27 juin 2023 modifiant l'arrêté du 26 janvier 2023 portant adoption des mesures transitoires sur le calcul de l'usure en application de l'article L. 314-8 du code de la consommation et de l'article L. 313-5 du code monétaire et financier](textes_non_codifies/avis/avis_2023_09_28_119988/README.md): 1 article, 1 in Catala
+- [Avis relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2999_01_01_270060/README.md): 1 article, 1 in Catala
+- [Avis relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2999_01_01_338600/README.md): 1 article, 1 in Catala
+- [Avis relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2999_01_01_700038/README.md): 1 article, 1 in Catala
+- [Avis relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2999_01_01_741224/README.md): 1 article, 1 in Catala
+- [Avis relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2999_01_01_756253/README.md): 1 article, 1 in Catala
+- [Avis relatif à l'application des articles L. 314-6 du code de la consommation et L. 313-5-1 du code monétaire et financier concernant l'usure](textes_non_codifies/avis/avis_2999_01_01_821890/README.md): 1 article, 1 in Catala
 - [Code civil](code_civil/README.md): 2900 articles, 3 in Catala
 - [Code de commerce](code_de_commerce/README.md): 7267 articles, 81 in Catala
 - [Code de déontologie des architectes](code_de_deontologie_des_architectes/README.md): 48 articles
@@ -87,7 +143,7 @@ Articles in force on 2026-12-14 or later. Written by `python3 -I scripts/law.py 
 - [Code du service national](code_du_service_national/README.md): 624 articles
 - [Code du sport](code_du_sport/README.md): 1915 articles
 - [Code du tourisme](code_du_tourisme/README.md): 654 articles
-- [Code du travail](code_du_travail/README.md): 11625 articles, 42 in Catala
+- [Code du travail](code_du_travail/README.md): 11625 articles, 45 in Catala
 - [Code du travail maritime](code_du_travail_maritime/README.md): 4 articles
 - [Code électoral](code_electoral/README.md): 1255 articles
 - [Code forestier (nouveau)](code_forestier_nouveau/README.md): 1380 articles

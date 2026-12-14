@@ -144,6 +144,14 @@ export interface DeficitCarryForward {
 }
 
 const DEFICIT_SOURCES: Record<Exclude<Def.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Cgi209_2013_01_01: [art('CGI, art. 209, I (version 2013)', 'LEGIARTI000026947313')],
+  Cgi209_2014_01_01: [art('CGI, art. 209, I (version 2014)', 'LEGIARTI000028434777')],
+  Cgi209_2014_12_30: [art('CGI, art. 209, I (version 2014-2016)', 'LEGIARTI000030059670')],
+  Cgi209_2017_01_01: [art('CGI, art. 209, I (version 2017)', 'LEGIARTI000033805641')],
+  Cgi209_2018_01_01: [art('CGI, art. 209, I (version 2018)', 'LEGIARTI000036429568')],
+  Cgi209_2019_01_01: [art('CGI, art. 209, I (version 2019)', 'LEGIARTI000037987647')],
+  Cgi209_2020_01_01: [art('CGI, art. 209, I (version du 1er janvier 2020)', 'LEGIARTI000041468094')],
+  Cgi209_2020_04_26: [art('CGI, art. 209, I (version du 26 avril 2020)', 'LEGIARTI000041822733')],
   Cgi209_2020_12_31: [art('CGI, art. 209, I (version 2020-2023)', 'LEGIARTI000042909650')],
   Cgi209_2023_12_31: [art('CGI, art. 209, I', 'LEGIARTI000048847486')],
 }
@@ -717,17 +725,26 @@ const CGI223_SOURCES: Record<Exclude<Decl.Texte['tag'], 'AucunTexte'>, LawSource
  * to 2008, three months after the closing whatever the closing day (31 March
  * for 31 December). Not applicable to a closing before 30 December 1983.
  */
-export function corporateTaxReturnDue(closing: string): Dated<{ dueDate: string }> {
+export function corporateTaxReturnDue(closing: string): Dated<{
+  dueDate: string
+  /** « dans les trois mois de la clôture »: 3. */
+  monthsAfterClosing: number
+  /** For a closing on 31 December, the working day after 1 May the return is due by: 2 (« le deuxième jour ouvré suivant le 1er mai ») from 2009; 0 before (three months then too). */
+  workingDayAfterMay1: number
+}> {
   const asOf = day(closing)
   const { texte } = Decl.texteApplicable({ dateAppreciationIn: asOf })
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: closing }
   const r = Decl.delaiDeclaration({ dateAppreciationIn: asOf })
+  const p = Decl.parametresDelai({ dateAppreciationIn: asOf })
   return {
     applicable: true,
     asOf: closing,
     version: texte.tag,
     sources: texte.tag === 'Cgi223_1983_12_30' || texte.tag === 'Cgi223_1999_03_31' ? [CGI223_SOURCES[texte.tag]] : [CGI223_SOURCES[texte.tag], art('C. trav., art. L3133-1', 'LEGIARTI000033020901')],
     dueDate: iso(r.dateLimite),
+    monthsAfterClosing: Number(p.delaiMois),
+    workingDayAfterMay1: p.regleDu1erMai ? Number(p.rangJourOuvre) : 0,
   }
 }
 

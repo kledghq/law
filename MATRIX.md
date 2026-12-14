@@ -22,7 +22,7 @@ Articles: files of the text held here. The other columns count the articles Kled
 | [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 106 | 0 | 0 |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 15 | 0 | 0 |
 | [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7480 | 7 | 50 | 0 | 0 |
-| [Code du travail](codes/code_du_travail/README.md) | 11625 | 5 | 42 | 0 | 0 |
+| [Code du travail](codes/code_du_travail/README.md) | 11625 | 5 | 45 | 0 | 0 |
 | [Code civil](codes/code_civil/README.md) | 2900 | 3 | 3 | 0 | 0 |
 | [Livre des procédures fiscales](codes/livre_des_procedures_fiscales/README.md) | 925 | 3 | 2 | 0 | 0 |
 | [Code général des impôts, annexe IV](codes/code_general_des_impots_annexe_4/README.md) | 479 | 2 | 5 | 0 | 0 |
@@ -32,10 +32,10 @@ Articles: files of the text held here. The other columns count the articles Kled
 | [Code général des collectivités territoriales](codes/code_general_des_collectivites_territoriales/README.md) | 6654 | 0 | 2 | 0 | 0 |
 | [Code monétaire et financier](codes/code_monetaire_et_financier/README.md) | 5333 | 0 | 4 | 0 | 0 |
 | [Code pénal](codes/code_penal/README.md) | 1302 | 0 | 1 | 0 | 0 |
-| [Textes non codifies](codes/textes_non_codifies) | 2429 | 0 | 44 | 0 | 0 |
+| [Textes non codifies](codes/textes_non_codifies) | 2499 | 0 | 67 | 0 | 0 |
 | [Recueil des normes comptables du secteur de la gestion d'actifs (règlements ANC n° 2020-07, 2021-09, 2016-02, 2016-03 et 2024-06)](normes/anc/recueil_gestion_actifs/README.md) | 485 | 0 | 0 | 0 | 0 |
 | [Recueil des normes comptables du secteur non lucratif (règlement ANC n° 2018-06 et règlements applicables aux entités du secteur)](normes/anc/recueil_secteur_non_lucratif/README.md) | 286 | 0 | 0 | 0 | 0 |
-| [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général, version consolidée du 1er janvier 2019 (articles tenus)](normes/anc/reglement_2014_03_2019/README.md) | 1 | 0 | 1 | 0 | 0 |
+| [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général, version consolidée du 1er janvier 2019 (articles tenus)](normes/anc/reglement_2014_03_2019/README.md) | 3 | 0 | 3 | 0 | 0 |
 | [Règlement ANC n° 2014-07 du 26 novembre 2014 relatif aux comptes des entreprises du secteur bancaire](normes/anc/reglement_2014_07/README.md) | 401 | 0 | 0 | 0 | 0 |
 | [Règlement ANC n° 2015-04 du 4 juin 2015 relatif aux comptes annuels des organismes de logement social](normes/anc/reglement_2015_04/README.md) | 30 | 0 | 0 | 0 | 0 |
 | [Règlement ANC n° 2015-11 du 26 novembre 2015 relatif aux comptes annuels des entreprises d'assurance](normes/anc/reglement_2015_11/README.md) | 317 | 0 | 0 | 0 | 0 |

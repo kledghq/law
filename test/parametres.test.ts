@@ -48,7 +48,9 @@ describe('corporate tax figures', () => {
   })
 
   it('deficitCarryForwardLimits: 1 000 000 € and 50 %', () => {
-    expect(deficitCarryForwardLimits({ asOf: '2020-12-30' }).applicable).toBe(false)
+    expect(deficitCarryForwardLimits({ asOf: '2012-12-31' }).applicable).toBe(false)
+    expect(on(deficitCarryForwardLimits({ asOf: '2013-01-01' }))).toMatchObject({ version: 'Cgi209_2013_01_01', fixedLimitCents: 1_000_000 * E, shareAbovePercent: 50 })
+    expect(on(deficitCarryForwardLimits({ asOf: '2020-12-30' }))).toMatchObject({ version: 'Cgi209_2020_04_26', fixedLimitCents: 1_000_000 * E, shareAbovePercent: 50 })
     expect(on(deficitCarryForwardLimits({ asOf: '2020-12-31' }))).toMatchObject({ version: 'Cgi209_2020_12_31', fixedLimitCents: 1_000_000 * E, shareAbovePercent: 50 })
     expect(on(deficitCarryForwardLimits({ asOf: '2023-12-30' })).version).toBe('Cgi209_2020_12_31')
     expect(on(deficitCarryForwardLimits({ asOf: TODAY }))).toMatchObject({ version: 'Cgi209_2023_12_31', fixedLimitCents: 1_000_000 * E, shareAbovePercent: 50 })

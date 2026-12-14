@@ -28,6 +28,15 @@ Les taxes assimilées (lignes 36 à 94) et l'accise par produit (cadre V) sont
 des entrées. La dispense d'acompte (base inférieure à 1 000 €) est écrite
 sur l'avis d'acompte n° 3514.
 
+OùSeDéclarent dit où le formulaire place le remboursement et ses
+voisins : la demande au cadre VII, reportée ligne 50, au plus le solde
+excédentaire de la ligne 49 (report de la ligne 35) ; le crédit à reporter
+(51), reporté ligne 24 de la prochaine déclaration ; l'unité des montants,
+l'euro (arrondis fiscaux de la notice) ; les totaux de l'accise sur les énergies
+(X4, reporté ligne X5 ; Y4, ligne Y5 ; Z4, ligne Z5) ; les taxes
+assimilées (55, total des lignes 36 à 94) ; la base des acomptes de
+l'exercice suivant (57).
+
 CodeDeCase donne le code de chaque ligne du cadre (50 : 8002, 51 : 8003,
 54 : 8901, 56 : 9992...).
 
@@ -82,6 +91,46 @@ déclaration champ d'application CodeDeCase:
   entrée ligne contenu LigneDuCadreVI
   # Le code imprimé à côté de la ligne, sans ses zéros de tête (0979 : 979).
   résultat code contenu entier
+
+déclaration énumération Ligne:
+  # La ligne, son numéro précédé de L (L50 : ligne 50).
+  -- L24
+  -- L35
+  -- L49
+  -- L50
+  -- L51
+  -- L55
+  -- L57
+  -- LX4
+  -- LX5
+  -- LY4
+  -- LY5
+  -- LZ4
+  -- LZ5
+
+déclaration énumération Cadre:
+  -- CadreVII
+
+déclaration énumération Unité:
+  -- Euro
+
+déclaration champ d'application OùSeDéclarent:
+  résultat cadre_de_la_demande contenu Cadre
+  résultat ligne_du_remboursement contenu Ligne
+  # Le solde excédentaire, plafond du remboursement, et la ligne du cadre
+  # III dont il est le report.
+  résultat ligne_du_solde_excédentaire contenu Ligne
+  résultat ligne_du_décompte contenu Ligne
+  résultat ligne_du_crédit_reporté contenu Ligne
+  résultat ligne_du_report_suivant contenu Ligne
+  résultat unité contenu Unité
+  résultat total_du_crédit_d_accise contenu Ligne
+  résultat ligne_du_crédit_d_accise_imputé contenu Ligne
+  résultat total_du_reliquat_d_accise contenu Ligne
+  résultat total_de_l_accise_due contenu Ligne
+  résultat ligne_de_l_accise_due contenu Ligne
+  résultat ligne_des_taxes_assimilées contenu Ligne
+  résultat ligne_de_la_base_des_acomptes contenu Ligne
 ```
 
 ### Formulaire
@@ -200,6 +249,33 @@ champ d'application Récapitulation:
   # égaux à 55 % et 40 % du résultat de cette opération. »
   définition acompte_de_juillet égal à arrondi de (ligne_57 * 55 %)
   définition acompte_de_décembre égal à arrondi de (ligne_57 * 40 %)
+
+champ d'application OùSeDéclarent:
+  # « 50 Remboursement de crédit de TVA demandé au cadre VII » ; « 49 Solde
+  # excédentaire (report de la ligne 35) » ; « Crédit à reporter (cette
+  # somme est à reporter ligne 24 de la prochaine déclaration CA 12 / CA 12
+  # E) ».
+  définition cadre_de_la_demande égal à CadreVII
+  définition ligne_du_remboursement égal à L50
+  définition ligne_du_solde_excédentaire égal à L49
+  définition ligne_du_décompte égal à L35
+  définition ligne_du_crédit_reporté égal à L51
+  définition ligne_du_report_suivant égal à L24
+  # Arrondis fiscaux : « La base imposable et le montant de l'impôt sont
+  # arrondis à l'euro le plus proche » (module Ca12_2026_arrondis) ; la
+  # demande du cadre VII s'arrondit comme les autres montants.
+  définition unité égal à Euro
+  # « X5 [...] (report de la ligne X4) » ; « Y5 [...] (report de la ligne
+  # Y4) » ; « Z5 [...] (report de la ligne Z4) ».
+  définition total_du_crédit_d_accise égal à LX4
+  définition ligne_du_crédit_d_accise_imputé égal à LX5
+  définition total_du_reliquat_d_accise égal à LY4
+  définition total_de_l_accise_due égal à LZ4
+  définition ligne_de_l_accise_due égal à LZ5
+  # « 55 Taxes assimilées (total lignes 36 à 94) ».
+  définition ligne_des_taxes_assimilées égal à L55
+  # « BASE DE CALCUL DES ACOMPTES DUS AU TITRE DE L'EXERCICE SUIVANT 57 ».
+  définition ligne_de_la_base_des_acomptes égal à L57
 ```
 
 ```catala
@@ -312,4 +388,21 @@ champ d'application TestCodesDuCadreVI:
   définition l56 égal à résultat de CodeDeCase avec { -- ligne: Ligne56 }
   assertion l51.code = 8003
   assertion l56.code = 9992
+
+#[test]
+déclaration champ d'application TestOùSeDéclarent:
+  résultat r contenu OùSeDéclarent
+
+champ d'application TestOùSeDéclarent:
+  définition r égal à résultat de OùSeDéclarent avec { }
+  assertion r.cadre_de_la_demande = CadreVII
+  assertion r.ligne_du_remboursement = L50
+  assertion r.ligne_du_solde_excédentaire = L49
+  assertion r.ligne_du_décompte = L35
+  assertion r.ligne_du_crédit_reporté = L51
+  assertion r.unité = Euro
+  assertion r.total_du_crédit_d_accise = LX4
+  assertion r.total_de_l_accise_due = LZ4
+  assertion r.ligne_des_taxes_assimilées = L55
+  assertion r.ligne_de_la_base_des_acomptes = L57
 ```
