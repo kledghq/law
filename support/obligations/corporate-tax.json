@@ -567,13 +567,13 @@
       ],
       "frequency": "each exercice, in the return of results (2058-A line XZ, 2033-B line 330)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/corporate-tax/partner-interest.ts",
           "lib/corporate-tax/checks.ts",
           "lib/corporate-tax/forms.ts"
         ],
-        "note": "The average sums left by the associé are computed day by day from the 455 balances (averageSumsLeftCents) and the excess with partnerInterestLimit (simple-sasu.db.test.ts). Partial: the limit rate (BOI-BIC-CHG-50-50-30, CGI 39, 1, 3°) and the legal rate (C. mon. fin. L313-2) are typed by the user; they should come from @kledg/law."
+        "note": "Limit rate from partnerInterestLimitRate (TMP avis, CGI 39, 1, 3°), average of the sums left from the books, excess on line XZ or 330 (lib/corporate-tax/partner-interest.ts; vehicles-and-inputs.test.ts, simple-sasu.test.ts, simple-sasu.db.test.ts, corporate-tax.db.test.ts)."
       },
       "law": [
         "partnerInterestLimit",

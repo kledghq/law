@@ -68,22 +68,20 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 126,
      "counts": {
-      "calls": 108,
+      "calls": 109,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
      },
      "open": {
       "partial": [],
-      "api-unused": [
-       "IS-134"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -157,9 +155,9 @@
      "tagged": true,
      "rules": 31,
      "counts": {
-      "calls": 12,
+      "calls": 16,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -168,12 +166,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-026",
-       "OTH-027",
-       "OTH-030",
-       "OTH-031"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -262,6 +255,7 @@
      "IS-2067",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-PARTNER-INTEREST",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -273,7 +267,9 @@
      "OTH-2777",
      "OTH-2062",
      "OTH-VEHICLE-TAXES",
+     "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
+     "OTH-LATE-PENALTIES",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-PAYSLIP",
@@ -290,12 +286,9 @@
      "VAT-INVOICES"
     ],
     "partial": [
-     "IS-PARTNER-INTEREST",
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
-     "OTH-E-REPORTING",
-     "OTH-VIGILANCE",
-     "OTH-LATE-PENALTIES"
+     "OTH-E-REPORTING"
     ],
     "missing": [],
     "out-of-scope": [
@@ -355,9 +348,9 @@
      "tagged": true,
      "rules": 130,
      "counts": {
-      "calls": 111,
+      "calls": 112,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -366,9 +359,7 @@
       "partial": [
        "IS-008"
       ],
-      "api-unused": [
-       "IS-134"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -448,9 +439,9 @@
      "tagged": true,
      "rules": 31,
      "counts": {
-      "calls": 12,
+      "calls": 16,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -459,12 +450,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-026",
-       "OTH-027",
-       "OTH-030",
-       "OTH-031"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -553,6 +539,7 @@
      "IS-2067",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-PARTNER-INTEREST",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -564,7 +551,9 @@
      "OTH-2777",
      "OTH-2062",
      "OTH-VEHICLE-TAXES",
+     "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
+     "OTH-LATE-PENALTIES",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-PAYSLIP",
@@ -591,16 +580,13 @@
      "IS-CREDITS",
      "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-PARTNER-INTEREST",
      "LOC-1329-AC",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VIGILANCE",
      "OTH-BPF",
-     "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -723,9 +709,9 @@
      "tagged": true,
      "rules": 130,
      "counts": {
-      "calls": 111,
+      "calls": 112,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -734,9 +720,7 @@
       "partial": [
        "IS-008"
       ],
-      "api-unused": [
-       "IS-134"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -816,9 +800,9 @@
      "tagged": true,
      "rules": 31,
      "counts": {
-      "calls": 12,
+      "calls": 16,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -827,12 +811,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-026",
-       "OTH-027",
-       "OTH-030",
-       "OTH-031"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -922,6 +901,7 @@
      "IS-2067",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-PARTNER-INTEREST",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -933,7 +913,9 @@
      "OTH-2777",
      "OTH-2062",
      "OTH-VEHICLE-TAXES",
+     "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
+     "OTH-LATE-PENALTIES",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-PAYSLIP",
@@ -960,16 +942,13 @@
      "IS-CREDITS",
      "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-PARTNER-INTEREST",
      "LOC-1329-AC",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VIGILANCE",
      "OTH-BPF",
-     "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -1096,9 +1075,9 @@
      "tagged": true,
      "rules": 130,
      "counts": {
-      "calls": 111,
+      "calls": 112,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -1107,9 +1086,7 @@
       "partial": [
        "IS-008"
       ],
-      "api-unused": [
-       "IS-134"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1189,9 +1166,9 @@
      "tagged": true,
      "rules": 31,
      "counts": {
-      "calls": 12,
+      "calls": 16,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -1200,12 +1177,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-026",
-       "OTH-027",
-       "OTH-030",
-       "OTH-031"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1293,6 +1265,7 @@
      "IS-2067",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-PARTNER-INTEREST",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -1304,7 +1277,9 @@
      "OTH-2777",
      "OTH-2062",
      "OTH-VEHICLE-TAXES",
+     "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
+     "OTH-LATE-PENALTIES",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-PAYSLIP",
@@ -1331,16 +1306,13 @@
      "IS-CREDITS",
      "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-PARTNER-INTEREST",
      "LOC-1329-AC",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VIGILANCE",
      "OTH-BPF",
-     "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -1469,9 +1441,9 @@
      "tagged": true,
      "rules": 130,
      "counts": {
-      "calls": 111,
+      "calls": 112,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -1480,9 +1452,7 @@
       "partial": [
        "IS-008"
       ],
-      "api-unused": [
-       "IS-134"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1562,9 +1532,9 @@
      "tagged": true,
      "rules": 31,
      "counts": {
-      "calls": 12,
+      "calls": 16,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -1573,12 +1543,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-026",
-       "OTH-027",
-       "OTH-030",
-       "OTH-031"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -1666,6 +1631,7 @@
      "IS-2067",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-PARTNER-INTEREST",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -1677,7 +1643,9 @@
      "OTH-2777",
      "OTH-2062",
      "OTH-VEHICLE-TAXES",
+     "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
+     "OTH-LATE-PENALTIES",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-PAYSLIP",
@@ -1704,16 +1672,13 @@
      "IS-CREDITS",
      "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-PARTNER-INTEREST",
      "LOC-1329-AC",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VIGILANCE",
      "OTH-BPF",
-     "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -1931,9 +1896,9 @@
      "tagged": true,
      "rules": 31,
      "counts": {
-      "calls": 12,
+      "calls": 16,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -1942,12 +1907,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-026",
-       "OTH-027",
-       "OTH-030",
-       "OTH-031"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2039,7 +1999,9 @@
      "OTH-2777",
      "OTH-2062",
      "OTH-VEHICLE-TAXES",
+     "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
+     "OTH-LATE-PENALTIES",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-PAYSLIP",
@@ -2070,9 +2032,7 @@
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VIGILANCE",
      "OTH-BPF",
-     "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -2203,9 +2163,9 @@
      "tagged": true,
      "rules": 130,
      "counts": {
-      "calls": 111,
+      "calls": 112,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -2214,9 +2174,7 @@
       "partial": [
        "IS-008"
       ],
-      "api-unused": [
-       "IS-134"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2296,9 +2254,9 @@
      "tagged": true,
      "rules": 31,
      "counts": {
-      "calls": 12,
+      "calls": 16,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -2307,12 +2265,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-026",
-       "OTH-027",
-       "OTH-030",
-       "OTH-031"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2401,6 +2354,7 @@
      "IS-2067",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-PARTNER-INTEREST",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -2412,7 +2366,9 @@
      "OTH-2777",
      "OTH-2062",
      "OTH-VEHICLE-TAXES",
+     "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
+     "OTH-LATE-PENALTIES",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-PAYSLIP",
@@ -2440,16 +2396,13 @@
      "IS-CREDITS",
      "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-PARTNER-INTEREST",
      "LOC-1329-AC",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VIGILANCE",
      "OTH-BPF",
-     "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -2577,9 +2530,9 @@
      "tagged": true,
      "rules": 130,
      "counts": {
-      "calls": 111,
+      "calls": 112,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -2588,9 +2541,7 @@
       "partial": [
        "IS-008"
       ],
-      "api-unused": [
-       "IS-134"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2670,9 +2621,9 @@
      "tagged": true,
      "rules": 31,
      "counts": {
-      "calls": 12,
+      "calls": 16,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -2681,12 +2632,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-026",
-       "OTH-027",
-       "OTH-030",
-       "OTH-031"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -2774,6 +2720,7 @@
      "IS-2067",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-PARTNER-INTEREST",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -2785,7 +2732,9 @@
      "OTH-2777",
      "OTH-2062",
      "OTH-VEHICLE-TAXES",
+     "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
+     "OTH-LATE-PENALTIES",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-PAYSLIP",
@@ -2812,16 +2761,13 @@
      "IS-CREDITS",
      "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-PARTNER-INTEREST",
      "LOC-1329-AC",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VIGILANCE",
      "OTH-BPF",
-     "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -2950,9 +2896,9 @@
      "tagged": true,
      "rules": 130,
      "counts": {
-      "calls": 111,
+      "calls": 112,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -2961,9 +2907,7 @@
       "partial": [
        "IS-008"
       ],
-      "api-unused": [
-       "IS-134"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3043,9 +2987,9 @@
      "tagged": true,
      "rules": 31,
      "counts": {
-      "calls": 12,
+      "calls": 16,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -3054,12 +2998,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-026",
-       "OTH-027",
-       "OTH-030",
-       "OTH-031"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3149,6 +3088,7 @@
      "IS-2067",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-PARTNER-INTEREST",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -3160,7 +3100,9 @@
      "OTH-2777",
      "OTH-2062",
      "OTH-VEHICLE-TAXES",
+     "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
+     "OTH-LATE-PENALTIES",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-PAYSLIP",
@@ -3187,16 +3129,13 @@
      "IS-CREDITS",
      "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-PARTNER-INTEREST",
      "LOC-1329-AC",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VIGILANCE",
      "OTH-BPF",
-     "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -3409,9 +3348,9 @@
      "tagged": true,
      "rules": 31,
      "counts": {
-      "calls": 12,
+      "calls": 16,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -3420,12 +3359,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-026",
-       "OTH-027",
-       "OTH-030",
-       "OTH-031"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3510,7 +3444,9 @@
      "OTH-2777",
      "OTH-2062",
      "OTH-VEHICLE-TAXES",
+     "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
+     "OTH-LATE-PENALTIES",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-PAYSLIP",
@@ -3535,9 +3471,7 @@
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VIGILANCE",
      "OTH-BPF",
-     "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -3660,9 +3594,9 @@
      "tagged": true,
      "rules": 130,
      "counts": {
-      "calls": 111,
+      "calls": 112,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -3671,9 +3605,7 @@
       "partial": [
        "IS-008"
       ],
-      "api-unused": [
-       "IS-134"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3753,9 +3685,9 @@
      "tagged": true,
      "rules": 31,
      "counts": {
-      "calls": 12,
+      "calls": 16,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -3764,12 +3696,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-026",
-       "OTH-027",
-       "OTH-030",
-       "OTH-031"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -3850,6 +3777,7 @@
      "IS-2067",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-PARTNER-INTEREST",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -3861,7 +3789,9 @@
      "OTH-2777",
      "OTH-2062",
      "OTH-VEHICLE-TAXES",
+     "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
+     "OTH-LATE-PENALTIES",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-PAYSLIP",
@@ -3885,16 +3815,13 @@
      "IS-CREDITS",
      "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-PARTNER-INTEREST",
      "LOC-1329-AC",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VIGILANCE",
      "OTH-BPF",
-     "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -4108,9 +4035,9 @@
      "tagged": true,
      "rules": 31,
      "counts": {
-      "calls": 12,
+      "calls": 16,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -4119,12 +4046,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-026",
-       "OTH-027",
-       "OTH-030",
-       "OTH-031"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4208,7 +4130,9 @@
      "OTH-2777",
      "OTH-2062",
      "OTH-VEHICLE-TAXES",
+     "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
+     "OTH-LATE-PENALTIES",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-PAYSLIP",
@@ -4236,9 +4160,7 @@
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VIGILANCE",
      "OTH-BPF",
-     "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -4455,9 +4377,9 @@
      "tagged": true,
      "rules": 31,
      "counts": {
-      "calls": 12,
+      "calls": 16,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -4466,12 +4388,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-026",
-       "OTH-027",
-       "OTH-030",
-       "OTH-031"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4555,7 +4472,9 @@
      "OTH-2777",
      "OTH-2062",
      "OTH-VEHICLE-TAXES",
+     "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
+     "OTH-LATE-PENALTIES",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-PAYSLIP",
@@ -4583,9 +4502,7 @@
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VIGILANCE",
      "OTH-BPF",
-     "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -4715,9 +4632,9 @@
      "tagged": true,
      "rules": 130,
      "counts": {
-      "calls": 111,
+      "calls": 112,
       "partial": 1,
-      "api-unused": 1,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -4726,9 +4643,7 @@
       "partial": [
        "IS-008"
       ],
-      "api-unused": [
-       "IS-134"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4808,9 +4723,9 @@
      "tagged": true,
      "rules": 31,
      "counts": {
-      "calls": 12,
+      "calls": 16,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -4819,12 +4734,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-026",
-       "OTH-027",
-       "OTH-030",
-       "OTH-031"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -4912,6 +4822,7 @@
      "IS-2067",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-PARTNER-INTEREST",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -4923,7 +4834,9 @@
      "OTH-2777",
      "OTH-2062",
      "OTH-VEHICLE-TAXES",
+     "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
+     "OTH-LATE-PENALTIES",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-PAYSLIP",
@@ -4950,16 +4863,13 @@
      "IS-CREDITS",
      "IS-ASSETS-TAX",
      "IS-GROUP",
-     "IS-PARTNER-INTEREST",
      "LOC-1329-AC",
      "LOC-1329-DEF",
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VIGILANCE",
      "OTH-BPF",
-     "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "PAY-TS-2502",
      "PAY-TS-2501",
@@ -5175,9 +5085,9 @@
      "tagged": true,
      "rules": 31,
      "counts": {
-      "calls": 12,
+      "calls": 16,
       "partial": 1,
-      "api-unused": 4,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -5186,12 +5096,7 @@
       "partial": [
        "OTH-023"
       ],
-      "api-unused": [
-       "OTH-026",
-       "OTH-027",
-       "OTH-030",
-       "OTH-031"
-      ],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -5271,7 +5176,9 @@
      "OTH-2777",
      "OTH-2062",
      "OTH-VEHICLE-TAXES",
+     "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
+     "OTH-LATE-PENALTIES",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-PAYSLIP",
@@ -5300,9 +5207,7 @@
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VIGILANCE",
      "OTH-BPF",
-     "OTH-LATE-PENALTIES",
      "OTH-REGISTRATION-SHARES",
      "PAY-TS-2502",
      "PAY-TS-2501",
