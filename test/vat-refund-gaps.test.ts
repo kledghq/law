@@ -3,11 +3,17 @@ import type { Applicable, Dated } from '../src/api/common.js'
 import {
   latePaymentDefaultMarginPoints,
   latePaymentPenaltyRate,
+  vatRefund3519,
 } from '../src/index.js'
 
 function applied<T>(r: Dated<T>): Applicable & T {
   if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
   return r
+}
+
+function held<T extends { available: boolean }>(r: T): Extract<T, { available: true }> {
+  if (!r.available) throw new Error('no form for this millésime')
+  return r as Extract<T, { available: true }>
 }
 
 describe('latePaymentDefaultMarginPoints (C. com. L441-10, II)', () => {
@@ -40,5 +46,21 @@ describe('latePaymentDefaultMarginPoints (C. com. L441-10, II)', () => {
   it('is the margin latePaymentPenaltyRate adds to the ECB rate', () => {
     const r = applied(latePaymentPenaltyRate({ asOf: '2026-03-15', ecbRate: 0.0215 }))
     expect(r.rate - 0.0215).toBeCloseTo(applied(latePaymentDefaultMarginPoints({ asOf: '2026-03-15' })).margin, 12)
+  })
+})
+
+describe('vatRefund3519: the notarised mandate threshold', () => {
+  it('prints 5 300 €: a mandate for more is an acte authentique', () => {
+    const at = held(vatRefund3519({ millesime: 2017, filing: 'interim', refundRequestedCents: 530_000, creditCents: 1_000_000 }))
+    expect(at.notarisedMandateAbove).toBe(5300)
+    expect(at.notarisedMandateRequired).toBe(false)
+    const above = held(vatRefund3519({ millesime: 2017, filing: 'interim', refundRequestedCents: 530_100, creditCents: 1_000_000 }))
+    expect(above.notarisedMandateRequired).toBe(true)
+  })
+
+  it('handles amounts above 2^31 cents', () => {
+    const r = held(vatRefund3519({ millesime: 2017, filing: 'yearEnd', refundRequestedCents: 3_000_000_000, creditCents: 3_000_000_000 }))
+    expect(r.boxR).toBe(30_000_000)
+    expect(r.notarisedMandateRequired).toBe(true)
   })
 })

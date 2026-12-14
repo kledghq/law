@@ -22,32 +22,41 @@ const $P0 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 38
 const $P1 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 39, 12, 39, 17, ["Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
 const $P2 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 40, 12, 40, 21, ["Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
 const $P3 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 42, 12, 42, 34, ["Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P4 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 217, 28, 217, 62, ["Formulaire", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P5 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 225, 5, 228, 30, ["Formulaire", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P6 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 232, 31, 232, 66, ["Formulaire", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P7 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 237, 44, 237, 60, ["Formulaire", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P8 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 245, 12, 245, 16, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P9 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 246, 12, 246, 20, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P10 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 247, 12, 247, 20, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P11 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 248, 12, 248, 21, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P12 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 251, 26, 255, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P13 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 256, 3, 256, 31, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P14 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 257, 30, 261, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P15 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 262, 3, 262, 36, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P16 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 263, 3, 263, 31, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P17 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 264, 3, 264, 48, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P18 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 265, 30, 269, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P19 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 270, 3, 270, 35, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P20 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 271, 3, 271, 31, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P21 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 272, 31, 276, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P22 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 277, 3, 277, 36, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P23 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 281, 12, 281, 16, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P24 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 282, 12, 282, 16, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P25 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 286, 26, 290, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P26 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 291, 3, 291, 31, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P27 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 292, 26, 296, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P28 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 297, 3, 297, 27, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P29 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 298, 3, 298, 40, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P4 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 44, 12, 44, 39, ["Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P5 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 219, 28, 219, 62, ["Formulaire", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P6 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 227, 5, 230, 30, ["Formulaire", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P7 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 234, 31, 234, 66, ["Formulaire", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P8 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 239, 49, 239, 56, ["Formulaire", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P9 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 240, 44, 240, 80, ["Formulaire", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P10 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 248, 12, 248, 16, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P11 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 249, 12, 249, 20, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P12 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 250, 12, 250, 20, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P13 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 251, 12, 251, 21, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P14 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 254, 26, 258, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P15 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 259, 3, 259, 31, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P16 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 260, 30, 264, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P17 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 265, 3, 265, 36, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P18 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 266, 3, 266, 31, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P19 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 267, 3, 267, 48, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P20 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 268, 3, 268, 59, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P21 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 269, 30, 273, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P22 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 274, 3, 274, 35, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P23 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 275, 3, 275, 31, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P24 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 276, 31, 280, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P25 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 281, 3, 281, 36, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P26 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 285, 12, 285, 16, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P27 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 286, 12, 286, 16, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P28 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 287, 12, 287, 34, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P29 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 288, 12, 288, 27, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P30 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 292, 44, 296, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P31 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 297, 37, 301, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P32 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 302, 3, 302, 62, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P33 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 303, 3, 303, 51, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P34 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 305, 26, 309, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P35 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 310, 3, 310, 31, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P36 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 311, 26, 315, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P37 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 316, 3, 316, 27, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P38 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 317, 3, 317, 40, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
 
 export type Depot =
   | R.Enum<"EnCoursDAnnee", R.Unit>
@@ -64,6 +73,7 @@ export interface DemandeDeRemboursement {
   readonly seuil: R.Money;
   readonly recevable: boolean;
   readonly acteAuthentiqueExige: boolean;
+  readonly seuilDeLActeAuthentique: R.Money;
 }
 
 export interface TestSeuils {
@@ -76,6 +86,8 @@ export interface TestSeuils {
 export interface TestPlafondEtMandat {
   readonly trop: DemandeDeRemboursement;
   readonly gros: DemandeDeRemboursement;
+  readonly cinqMilleTroisCents: DemandeDeRemboursement;
+  readonly unEuroDePlus: DemandeDeRemboursement;
 }
 
 export interface DemandeDeRemboursementIn {
@@ -90,7 +102,7 @@ export interface TestSeuilsIn {
 export interface TestPlafondEtMandatIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38];
 
 export function demandeDeRemboursement(demandeDeRemboursementIn: DemandeDeRemboursementIn): DemandeDeRemboursement {
   let depot!: Depot;
@@ -104,12 +116,14 @@ export function demandeDeRemboursement(demandeDeRemboursementIn: DemandeDeRembou
   let seuil__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let recevable!: boolean;
   let recevable__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let seuilDeLActeAuthentique!: R.Money;
+  let seuilDeLActeAuthentique__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let acteAuthentiqueExige!: boolean;
   let acteAuthentiqueExige__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   depot = demandeDeRemboursementIn.depotIn;
   remboursementDemande = demandeDeRemboursementIn.remboursementDemandeIn;
   credit = demandeDeRemboursementIn.creditIn;
-  caseR__1 = R.present([R.roundMoney(remboursementDemande), loc[4]] as const);
+  caseR__1 = R.present([R.roundMoney(remboursementDemande), loc[5]] as const);
   if (caseR__1.tag === "Absent") {
     R.error("NoValue", loc[0]);
   }
@@ -126,7 +140,7 @@ export function demandeDeRemboursement(demandeDeRemboursementIn: DemandeDeRembou
   else if (depot.tag === "RegimeSimplifie") {
     seuil__1 = BigInt(76000);
   }
-  seuil__2 = R.present([seuil__1, loc[5]] as const);
+  seuil__2 = R.present([seuil__1, loc[6]] as const);
   if (seuil__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -134,7 +148,7 @@ export function demandeDeRemboursement(demandeDeRemboursementIn: DemandeDeRembou
     arg = seuil__2.value;
     seuil = arg[0];
   }
-  recevable__1 = R.present([((caseR >= seuil) && (caseR <= credit)), loc[6]] as const);
+  recevable__1 = R.present([((caseR >= seuil) && (caseR <= credit)), loc[7]] as const);
   if (recevable__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -142,7 +156,15 @@ export function demandeDeRemboursement(demandeDeRemboursementIn: DemandeDeRembou
     arg = recevable__1.value;
     recevable = arg[0];
   }
-  acteAuthentiqueExige__1 = R.present([(caseR > BigInt(530000)), loc[7]] as const);
+  seuilDeLActeAuthentique__1 = R.present([BigInt(530000), loc[8]] as const);
+  if (seuilDeLActeAuthentique__1.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (seuilDeLActeAuthentique__1.tag === "Present") {
+    arg = seuilDeLActeAuthentique__1.value;
+    seuilDeLActeAuthentique = arg[0];
+  }
+  acteAuthentiqueExige__1 = R.present([(caseR > seuilDeLActeAuthentique), loc[9]] as const);
   if (acteAuthentiqueExige__1.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -150,7 +172,7 @@ export function demandeDeRemboursement(demandeDeRemboursementIn: DemandeDeRembou
     arg = acteAuthentiqueExige__1.value;
     acteAuthentiqueExige = arg[0];
   }
-  return { caseR: caseR, seuil: seuil, recevable: recevable, acteAuthentiqueExige: acteAuthentiqueExige };
+  return { caseR: caseR, seuil: seuil, recevable: recevable, acteAuthentiqueExige: acteAuthentiqueExige, seuilDeLActeAuthentique: seuilDeLActeAuthentique };
 }
 
 export function testSeuils(testSeuilsIn: TestSeuilsIn): TestSeuils {
@@ -172,40 +194,40 @@ export function testSeuils(testSeuilsIn: TestSeuilsIn): TestSeuils {
   let result1__3!: DemandeDeRemboursement;
   let simplifie__1!: R.Option<readonly [DemandeDeRemboursement, R.SourcePosition]>;
   result = demandeDeRemboursement({ depotIn: R.inj("EnCoursDAnnee", R.UNIT, 0), remboursementDemandeIn: BigInt(75900), creditIn: BigInt(200000) });
-  result1 = { caseR: result.caseR, seuil: result.seuil, recevable: result.recevable, acteAuthentiqueExige: result.acteAuthentiqueExige };
-  sous__1 = R.present([result1, loc[12]] as const);
+  result1 = { caseR: result.caseR, seuil: result.seuil, recevable: result.recevable, acteAuthentiqueExige: result.acteAuthentiqueExige, seuilDeLActeAuthentique: result.seuilDeLActeAuthentique };
+  sous__1 = R.present([result1, loc[14]] as const);
   if (sous__1.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[10]);
   }
   else if (sous__1.tag === "Present") {
     arg = sous__1.value;
     sous = arg[0];
   }
   result__1 = demandeDeRemboursement({ depotIn: R.inj("EnCoursDAnnee", R.UNIT, 0), remboursementDemandeIn: BigInt(75950), creditIn: BigInt(200000) });
-  result1__1 = { caseR: result__1.caseR, seuil: result__1.seuil, recevable: result__1.recevable, acteAuthentiqueExige: result__1.acteAuthentiqueExige };
-  auSeuil__1 = R.present([result1__1, loc[14]] as const);
+  result1__1 = { caseR: result__1.caseR, seuil: result__1.seuil, recevable: result__1.recevable, acteAuthentiqueExige: result__1.acteAuthentiqueExige, seuilDeLActeAuthentique: result__1.seuilDeLActeAuthentique };
+  auSeuil__1 = R.present([result1__1, loc[16]] as const);
   if (auSeuil__1.tag === "Absent") {
-    R.error("NoValue", loc[9]);
+    R.error("NoValue", loc[11]);
   }
   else if (auSeuil__1.tag === "Present") {
     arg = auSeuil__1.value;
     auSeuil = arg[0];
   }
   result__2 = demandeDeRemboursement({ depotIn: R.inj("FinDAnnee", R.UNIT, 1), remboursementDemandeIn: BigInt(15000), creditIn: BigInt(15000) });
-  result1__2 = { caseR: result__2.caseR, seuil: result__2.seuil, recevable: result__2.recevable, acteAuthentiqueExige: result__2.acteAuthentiqueExige };
-  decembre__1 = R.present([result1__2, loc[18]] as const);
+  result1__2 = { caseR: result__2.caseR, seuil: result__2.seuil, recevable: result__2.recevable, acteAuthentiqueExige: result__2.acteAuthentiqueExige, seuilDeLActeAuthentique: result__2.seuilDeLActeAuthentique };
+  decembre__1 = R.present([result1__2, loc[21]] as const);
   if (decembre__1.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[12]);
   }
   else if (decembre__1.tag === "Present") {
     arg = decembre__1.value;
     decembre = arg[0];
   }
   result__3 = demandeDeRemboursement({ depotIn: R.inj("RegimeSimplifie", R.UNIT, 2), remboursementDemandeIn: BigInt(50000), creditIn: BigInt(90000) });
-  result1__3 = { caseR: result__3.caseR, seuil: result__3.seuil, recevable: result__3.recevable, acteAuthentiqueExige: result__3.acteAuthentiqueExige };
-  simplifie__1 = R.present([result1__3, loc[21]] as const);
+  result1__3 = { caseR: result__3.caseR, seuil: result__3.seuil, recevable: result__3.recevable, acteAuthentiqueExige: result__3.acteAuthentiqueExige, seuilDeLActeAuthentique: result__3.seuilDeLActeAuthentique };
+  simplifie__1 = R.present([result1__3, loc[24]] as const);
   if (simplifie__1.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[13]);
   }
   else if (simplifie__1.tag === "Present") {
     arg = simplifie__1.value;
@@ -213,31 +235,35 @@ export function testSeuils(testSeuilsIn: TestSeuilsIn): TestSeuils {
   }
   if ((!(!sous.recevable))) {
     sous;
-    R.error("AssertionFailed", loc[13]);
+    R.error("AssertionFailed", loc[15]);
   }
   if ((!(auSeuil.caseR === BigInt(76000)))) {
     auSeuil;
-    R.error("AssertionFailed", loc[15]);
+    R.error("AssertionFailed", loc[17]);
   }
   if ((!auSeuil.recevable)) {
     auSeuil;
-    R.error("AssertionFailed", loc[16]);
+    R.error("AssertionFailed", loc[18]);
   }
   if ((!(!auSeuil.acteAuthentiqueExige))) {
     auSeuil;
-    R.error("AssertionFailed", loc[17]);
+    R.error("AssertionFailed", loc[19]);
+  }
+  if ((!(auSeuil.seuilDeLActeAuthentique === BigInt(530000)))) {
+    auSeuil;
+    R.error("AssertionFailed", loc[20]);
   }
   if ((!(decembre.seuil === BigInt(15000)))) {
     decembre;
-    R.error("AssertionFailed", loc[19]);
+    R.error("AssertionFailed", loc[22]);
   }
   if ((!decembre.recevable)) {
     decembre;
-    R.error("AssertionFailed", loc[20]);
+    R.error("AssertionFailed", loc[23]);
   }
   if ((!(!simplifie.recevable))) {
     simplifie;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[25]);
   }
   return { sous: sous, auSeuil: auSeuil, decembre: decembre, simplifie: simplifie };
 }
@@ -252,39 +278,75 @@ export function testPlafondEtMandat(testPlafondEtMandatIn: TestPlafondEtMandatIn
   let result__1!: DemandeDeRemboursement;
   let result1__1!: DemandeDeRemboursement;
   let gros__1!: R.Option<readonly [DemandeDeRemboursement, R.SourcePosition]>;
+  let cinqMilleTroisCents!: DemandeDeRemboursement;
+  let result__2!: DemandeDeRemboursement;
+  let result1__2!: DemandeDeRemboursement;
+  let cinqMilleTroisCents__1!: R.Option<readonly [DemandeDeRemboursement, R.SourcePosition]>;
+  let unEuroDePlus!: DemandeDeRemboursement;
+  let result__3!: DemandeDeRemboursement;
+  let result1__3!: DemandeDeRemboursement;
+  let unEuroDePlus__1!: R.Option<readonly [DemandeDeRemboursement, R.SourcePosition]>;
   result = demandeDeRemboursement({ depotIn: R.inj("EnCoursDAnnee", R.UNIT, 0), remboursementDemandeIn: BigInt(300000), creditIn: BigInt(200000) });
-  result1 = { caseR: result.caseR, seuil: result.seuil, recevable: result.recevable, acteAuthentiqueExige: result.acteAuthentiqueExige };
-  trop__1 = R.present([result1, loc[25]] as const);
+  result1 = { caseR: result.caseR, seuil: result.seuil, recevable: result.recevable, acteAuthentiqueExige: result.acteAuthentiqueExige, seuilDeLActeAuthentique: result.seuilDeLActeAuthentique };
+  trop__1 = R.present([result1, loc[34]] as const);
   if (trop__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[26]);
   }
   else if (trop__1.tag === "Present") {
     arg = trop__1.value;
     trop = arg[0];
   }
   result__1 = demandeDeRemboursement({ depotIn: R.inj("EnCoursDAnnee", R.UNIT, 0), remboursementDemandeIn: BigInt(2500000000), creditIn: BigInt(3000000000) });
-  result1__1 = { caseR: result__1.caseR, seuil: result__1.seuil, recevable: result__1.recevable, acteAuthentiqueExige: result__1.acteAuthentiqueExige };
-  gros__1 = R.present([result1__1, loc[27]] as const);
+  result1__1 = { caseR: result__1.caseR, seuil: result__1.seuil, recevable: result__1.recevable, acteAuthentiqueExige: result__1.acteAuthentiqueExige, seuilDeLActeAuthentique: result__1.seuilDeLActeAuthentique };
+  gros__1 = R.present([result1__1, loc[36]] as const);
   if (gros__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[27]);
   }
   else if (gros__1.tag === "Present") {
     arg = gros__1.value;
     gros = arg[0];
   }
+  result__2 = demandeDeRemboursement({ depotIn: R.inj("EnCoursDAnnee", R.UNIT, 0), remboursementDemandeIn: BigInt(530000), creditIn: BigInt(1000000) });
+  result1__2 = { caseR: result__2.caseR, seuil: result__2.seuil, recevable: result__2.recevable, acteAuthentiqueExige: result__2.acteAuthentiqueExige, seuilDeLActeAuthentique: result__2.seuilDeLActeAuthentique };
+  cinqMilleTroisCents__1 = R.present([result1__2, loc[30]] as const);
+  if (cinqMilleTroisCents__1.tag === "Absent") {
+    R.error("NoValue", loc[28]);
+  }
+  else if (cinqMilleTroisCents__1.tag === "Present") {
+    arg = cinqMilleTroisCents__1.value;
+    cinqMilleTroisCents = arg[0];
+  }
+  result__3 = demandeDeRemboursement({ depotIn: R.inj("EnCoursDAnnee", R.UNIT, 0), remboursementDemandeIn: BigInt(530100), creditIn: BigInt(1000000) });
+  result1__3 = { caseR: result__3.caseR, seuil: result__3.seuil, recevable: result__3.recevable, acteAuthentiqueExige: result__3.acteAuthentiqueExige, seuilDeLActeAuthentique: result__3.seuilDeLActeAuthentique };
+  unEuroDePlus__1 = R.present([result1__3, loc[31]] as const);
+  if (unEuroDePlus__1.tag === "Absent") {
+    R.error("NoValue", loc[29]);
+  }
+  else if (unEuroDePlus__1.tag === "Present") {
+    arg = unEuroDePlus__1.value;
+    unEuroDePlus = arg[0];
+  }
+  if ((!(!cinqMilleTroisCents.acteAuthentiqueExige))) {
+    cinqMilleTroisCents;
+    R.error("AssertionFailed", loc[32]);
+  }
+  if ((!unEuroDePlus.acteAuthentiqueExige)) {
+    unEuroDePlus;
+    R.error("AssertionFailed", loc[33]);
+  }
   if ((!(!trop.recevable))) {
     trop;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[35]);
   }
   if ((!gros.recevable)) {
     gros;
-    R.error("AssertionFailed", loc[28]);
+    R.error("AssertionFailed", loc[37]);
   }
   if ((!gros.acteAuthentiqueExige)) {
     gros;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[38]);
   }
-  return { trop: trop, gros: gros };
+  return { trop: trop, gros: gros, cinqMilleTroisCents: cinqMilleTroisCents, unEuroDePlus: unEuroDePlus };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -309,6 +371,10 @@ export const __tests: Record<string, () => unknown> = {
       testSeuils1;
       R.error("AssertionFailed", loc[3], "Automatic test for acte_authentique_exigé: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testSeuils1.sous.seuilDeLActeAuthentique === BigInt(530000)))) {
+      testSeuils1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_de_l_acte_authentique: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testSeuils1.auSeuil.caseR === BigInt(76000)))) {
       testSeuils1;
       R.error("AssertionFailed", loc[0], "Automatic test for case_r: inconsistency between interpreter and runtime detected");
@@ -324,6 +390,10 @@ export const __tests: Record<string, () => unknown> = {
     if ((!(testSeuils1.auSeuil.acteAuthentiqueExige === false))) {
       testSeuils1;
       R.error("AssertionFailed", loc[3], "Automatic test for acte_authentique_exigé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSeuils1.auSeuil.seuilDeLActeAuthentique === BigInt(530000)))) {
+      testSeuils1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_de_l_acte_authentique: inconsistency between interpreter and runtime detected");
     }
     if ((!(testSeuils1.decembre.caseR === BigInt(15000)))) {
       testSeuils1;
@@ -341,6 +411,10 @@ export const __tests: Record<string, () => unknown> = {
       testSeuils1;
       R.error("AssertionFailed", loc[3], "Automatic test for acte_authentique_exigé: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testSeuils1.decembre.seuilDeLActeAuthentique === BigInt(530000)))) {
+      testSeuils1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_de_l_acte_authentique: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testSeuils1.simplifie.caseR === BigInt(50000)))) {
       testSeuils1;
       R.error("AssertionFailed", loc[0], "Automatic test for case_r: inconsistency between interpreter and runtime detected");
@@ -356,6 +430,10 @@ export const __tests: Record<string, () => unknown> = {
     if ((!(testSeuils1.simplifie.acteAuthentiqueExige === false))) {
       testSeuils1;
       R.error("AssertionFailed", loc[3], "Automatic test for acte_authentique_exigé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSeuils1.simplifie.seuilDeLActeAuthentique === BigInt(530000)))) {
+      testSeuils1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_de_l_acte_authentique: inconsistency between interpreter and runtime detected");
     }
     testSeuilsTest = testSeuils1;
     return testSeuilsTest;
@@ -380,6 +458,10 @@ export const __tests: Record<string, () => unknown> = {
       testPlafondEtMandat1;
       R.error("AssertionFailed", loc[3], "Automatic test for acte_authentique_exigé: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testPlafondEtMandat1.trop.seuilDeLActeAuthentique === BigInt(530000)))) {
+      testPlafondEtMandat1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_de_l_acte_authentique: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testPlafondEtMandat1.gros.caseR === BigInt(2500000000)))) {
       testPlafondEtMandat1;
       R.error("AssertionFailed", loc[0], "Automatic test for case_r: inconsistency between interpreter and runtime detected");
@@ -395,6 +477,50 @@ export const __tests: Record<string, () => unknown> = {
     if ((!(testPlafondEtMandat1.gros.acteAuthentiqueExige === true))) {
       testPlafondEtMandat1;
       R.error("AssertionFailed", loc[3], "Automatic test for acte_authentique_exigé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondEtMandat1.gros.seuilDeLActeAuthentique === BigInt(530000)))) {
+      testPlafondEtMandat1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_de_l_acte_authentique: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondEtMandat1.cinqMilleTroisCents.caseR === BigInt(530000)))) {
+      testPlafondEtMandat1;
+      R.error("AssertionFailed", loc[0], "Automatic test for case_r: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondEtMandat1.cinqMilleTroisCents.seuil === BigInt(76000)))) {
+      testPlafondEtMandat1;
+      R.error("AssertionFailed", loc[1], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondEtMandat1.cinqMilleTroisCents.recevable === true))) {
+      testPlafondEtMandat1;
+      R.error("AssertionFailed", loc[2], "Automatic test for recevable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondEtMandat1.cinqMilleTroisCents.acteAuthentiqueExige === false))) {
+      testPlafondEtMandat1;
+      R.error("AssertionFailed", loc[3], "Automatic test for acte_authentique_exigé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondEtMandat1.cinqMilleTroisCents.seuilDeLActeAuthentique === BigInt(530000)))) {
+      testPlafondEtMandat1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_de_l_acte_authentique: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondEtMandat1.unEuroDePlus.caseR === BigInt(530100)))) {
+      testPlafondEtMandat1;
+      R.error("AssertionFailed", loc[0], "Automatic test for case_r: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondEtMandat1.unEuroDePlus.seuil === BigInt(76000)))) {
+      testPlafondEtMandat1;
+      R.error("AssertionFailed", loc[1], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondEtMandat1.unEuroDePlus.recevable === true))) {
+      testPlafondEtMandat1;
+      R.error("AssertionFailed", loc[2], "Automatic test for recevable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondEtMandat1.unEuroDePlus.acteAuthentiqueExige === true))) {
+      testPlafondEtMandat1;
+      R.error("AssertionFailed", loc[3], "Automatic test for acte_authentique_exigé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlafondEtMandat1.unEuroDePlus.seuilDeLActeAuthentique === BigInt(530000)))) {
+      testPlafondEtMandat1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_de_l_acte_authentique: inconsistency between interpreter and runtime detected");
     }
     testPlafondEtMandatTest = testPlafondEtMandat1;
     return testPlafondEtMandatTest;

@@ -633,6 +633,13 @@ export interface VatRefund3519 {
   admissible: boolean
   /** Above 5 300 €, the mandate of a representative must be an acte authentique. */
   notarisedMandateRequired: boolean
+  /**
+   * The sum (whole euros) above which a refund made in the name of the
+   * representative needs a mandate in the form of an acte authentique,
+   * as page 2 of the form prints it (5 300 €). No article of the CGI or
+   * of the LPF states it.
+   */
+  notarisedMandateAbove: number
 }
 
 const DEPOT = {
@@ -660,6 +667,8 @@ export function vatRefund3519(input: VatRefund3519Input): ForMillesime<VatRefund
     threshold: euros(r.seuil),
     admissible: r.recevable,
     notarisedMandateRequired: r.acteAuthentiqueExige,
+
+    notarisedMandateAbove: euros(r.seuilDeLActeAuthentique),
   }
 }
 
