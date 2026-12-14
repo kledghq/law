@@ -3,7 +3,9 @@ import type { Applicable, Dated } from '../src/api/common.js'
 import {
   latePaymentDefaultMarginPoints,
   latePaymentPenaltyRate,
+  vatCreditRefundMinimum,
   vatRefund3519,
+  vatRefundRequestFiling,
 } from '../src/index.js'
 
 function applied<T>(r: Dated<T>): Applicable & T {
@@ -62,5 +64,42 @@ describe('vatRefund3519: the notarised mandate threshold', () => {
     const r = held(vatRefund3519({ millesime: 2017, filing: 'yearEnd', refundRequestedCents: 3_000_000_000, creditCents: 3_000_000_000 }))
     expect(r.boxR).toBe(30_000_000)
     expect(r.notarisedMandateRequired).toBe(true)
+  })
+})
+
+describe('vatRefundRequestFiling (CGI ann. II art. 242-0 C)', () => {
+  it('files the annual request in the January after the credit of 31 December', () => {
+    const r = applied(vatRefundRequestFiling({ asOf: '2026-12-31', request: 'annual', periodEnd: '2026-12-31' }))
+    expect(r.when).toBe('january')
+    expect(r.window).toEqual({ from: '2027-01-01', to: '2027-01-31' })
+    expect(r.version).toBe('Cgian22420c2015_01_01')
+    expect(r.sources.map((s) => s.label)).toEqual(['CGI, ann. II, art. 242-0 C', 'CGI, ann. II, art. 242-0 A'])
+  })
+
+  it('files the simplified and periodic requests with the return, without a window', () => {
+    expect(applied(vatRefundRequestFiling({ asOf: '2026-12-31', request: 'simplified', periodEnd: '2026-12-31' }))).toMatchObject({ when: 'with_annual_return', window: null })
+    expect(applied(vatRefundRequestFiling({ asOf: '2026-06-30', request: 'periodic', periodEnd: '2026-06-30' }))).toMatchObject({ when: 'with_return_showing_credit', window: null })
+  })
+
+  it('reads III per version: quarterly in 2013-2014, with the instalment statement from 2015', () => {
+    expect(applied(vatRefundRequestFiling({ asOf: '2014-12-31', request: 'instalments_fixed_assets', periodEnd: '2014-12-31' })).when).toBe('quarterly')
+    expect(applied(vatRefundRequestFiling({ asOf: '2015-01-01', request: 'instalments_fixed_assets', periodEnd: '2015-01-01' })).when).toBe('with_instalment_statement')
+  })
+
+  it('is not applicable before the first version held', () => {
+    expect(vatRefundRequestFiling({ asOf: '2013-06-06', request: 'annual', periodEnd: '2012-12-31' }).applicable).toBe(false)
+    expect(applied(vatRefundRequestFiling({ asOf: '2013-06-07', request: 'annual', periodEnd: '2012-12-31' })).version).toBe('Cgian22420c2013_06_07')
+  })
+
+  it('refuses an unknown request', () => {
+    expect(() => vatRefundRequestFiling({ asOf: '2026-01-15', request: 'other' as never, periodEnd: '2025-12-31' })).toThrow(RangeError)
+  })
+})
+
+describe('the CA12 cadre VII minimum (CGI ann. II art. 242-0 C, I, 2 and 1)', () => {
+  it('is 150 € for the request of the simplified regime, already given by vatCreditRefundMinimum and ca12Totals', () => {
+    const m = applied(vatCreditRefundMinimum({ asOf: '2026-12-31', request: 'simplified', creditCents: 14_999 }))
+    expect(m.minimumCents).toBe(15_000)
+    expect(m.admissible).toBe(false)
   })
 })
