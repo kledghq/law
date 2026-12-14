@@ -47,6 +47,8 @@ Total: 3157 of 3926 boxes (80 %).
 | [3517-S-SD](formulaires/dgfip/3517_s_sd/2026/README.md) | 2026 | 8 of 8 | 155 | 150 | 96 |
 | [3517-S-SD](formulaires/dgfip/3517_s_sd/2025/README.md) | 2025 | 8 of 8 | 164 | 157 | 95 |
 | [3519-SD](formulaires/dgfip/3519_sd/2017/README.md) | 2017 | 1 of 1 | 0 | 0 | – |
+| [DAS2-T-SD](formulaires/dgfip/das2_t_sd/2026/README.md) | 2026 | 1 of 1 | 0 | 0 | – |
+| [DAS2-T-SD](formulaires/dgfip/das2_t_sd/2025/README.md) | 2025 | 1 of 1 | 0 | 0 | – |
 
 ## By part
 
@@ -230,6 +232,9 @@ Total: 3157 of 3926 boxes (80 %).
 - [déclaration](formulaires/dgfip/2502_sd/2026/article_declaration.catala_fr) (in Catala): 20 of 29 boxes
   - in Catala: 01, 02, A1, 03, A2, 04, 05, D0, D1, D2, 10, 12, 13, 14, 15, 16, 17, 18, 26, 27
   - not: 06, 07, 08, 09, 11, 20, 21, 22, 23
+### DAS2-T-SD 2026
+
+- [état](formulaires/dgfip/das2_t_sd/2026/article_etat.catala_fr) (in Catala): 0 of 0 boxes
 ### 2067-SD 2026
 
 - [relevé](formulaires/dgfip/2067_sd/2026/article_releve.catala_fr) (in Catala): 14 of 14 boxes
@@ -381,6 +386,9 @@ Total: 3157 of 3926 boxes (80 %).
 - [déclaration](formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr) (in Catala): 20 of 29 boxes
   - in Catala: 01, 02, A1, 03, A2, 04, 05, D0, D1, D2, 10, 12, 13, 14, 15, 16, 17, 18, 26, 27
   - not: 06, 07, 08, 09, 11, 20, 21, 22, 23
+### DAS2-T-SD 2025
+
+- [état](formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr) (in Catala): 0 of 0 boxes
 ### 1329-DEF 2024
 
 - [déclaration](formulaires/dgfip/1329_def/2024/article_declaration.catala_fr) (in Catala): 26 of 45 boxes

@@ -60,6 +60,7 @@ printed on the form and whether the Catala of the part computes or describes the
 - [Formulaire n° 2067-SD, millésime 2026](dgfip/2067_sd/2026/README.md)
 - [Formulaire n° 2573-SD, millésime 2026](dgfip/2573_sd/2026/README.md)
 - [Formulaire n° 2069-RCI-SD, millésime 2026](dgfip/2069_rci_sd/2026/README.md)
+- [Formulaire n° DAS2-T-SD, millésime 2026](dgfip/das2_t_sd/2026/README.md)
 - [Formulaire n° 3310-CA3-SD, millésime 2025](dgfip/3310_ca3_sd/2025/README.md)
 - [Formulaire n° 3310-A-SD, millésime 2025](dgfip/3310_a_sd/2025/README.md)
 - [Formulaire n° 3517-S-SD, millésime 2025](dgfip/3517_s_sd/2025/README.md)
@@ -72,4 +73,5 @@ printed on the form and whether the Catala of the part computes or describes the
 - [Formulaire n° 1447-M-SD, millésime 2025](dgfip/1447_m_sd/2025/README.md)
 - [Formulaire n° 1330-CVAE-SD, millésime 2025](dgfip/1330_cvae_sd/2025/README.md)
 - [Formulaire n° 2502-SD, millésime 2025](dgfip/2502_sd/2025/README.md)
+- [Formulaire n° DAS2-T-SD, millésime 2025](dgfip/das2_t_sd/2025/README.md)
 - [Formulaire n° 1329-DEF, millésime 2024](dgfip/1329_def/2024/README.md)

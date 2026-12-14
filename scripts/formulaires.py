@@ -554,6 +554,25 @@ SOURCES = [
              "notice": ("N° 2502-NOT-SD", None)},
         ],
     },
+    {
+        # État des honoraires, vacations, commissions... (DAS2, CGI 240 and
+        # 241): the form DAS2-T-SD prints its own remarks (page 1), the same
+        # as the feuillet 2460-2-SD and the notice 2460-NOT-SD print for the
+        # employers who file the 2460. Millésime = year of the payments.
+        "dir": "dgfip/das2_t_sd/2026",
+        "module": "Das2_2026",
+        "name": "DAS2-T-SD",
+        "title": "État des honoraires, vacations, commissions, courtages, ristournes et jetons de présence, droits d'auteur et d'inventeur payés pendant l'année 2026",
+        "year": 2026,
+        "cerfa": "10144*31",
+        "retrieved": "2026-12-14",
+        "form": "das2_5607",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/das2/2026/das2_5607.pdf",
+        "parts": [
+            {"num": "etat", "label": "état", "title": "État des sommes versées et remarques",
+             "form_pages": (1, 2)},
+        ],
+    },
 ]
 
 
@@ -696,6 +715,10 @@ SOURCES += [
                cerfa="11824*25", retrieved="2026-12-13", notice_no="50937#24",
                form="2502-sd_5240", form_url=_IMPOTS + "2502-sd/2025/2502-sd_5240.pdf",
                notice="2502-sd_5241", notice_url=_IMPOTS + "2502-sd/2025/2502-sd_5241.pdf"),
+    _millesime("dgfip/das2_t_sd/2026", dir="dgfip/das2_t_sd/2025", module="Das2_2025", year=2025,
+               title="État des honoraires, vacations, commissions, courtages, ristournes et jetons de présence, droits d'auteur et d'inventeur payés pendant l'année 2025",
+               cerfa="10144*30", retrieved="2026-12-14",
+               form="das2_5236", form_url=_IMPOTS + "das2/2025/das2_5236.pdf"),
     # The CVAE of 2024, filed in 2025.
     _millesime("dgfip/1329_def/2025", dir="dgfip/1329_def/2024", module="Cvae1329def_2024", year=2024,
                cerfa="14357*15", retrieved="2026-12-13", notice_no="51516#15",
