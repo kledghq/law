@@ -196,13 +196,13 @@
       "cases": [],
       "frequency": "continuous",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/accounting/errors.ts",
           "lib/accounting/database-guard.ts",
           "docs/conformite.md"
         ],
-        "note": "Retention per fiscal year computed with accountingRecordsRetention and taxRecordsRetention (with the loi 2026-534 transition, LAW-MISSING) and written into the procedures document; a company with validated entries cannot be deleted; stored receipts are kept while referenced. Partial: archiving paper documents and backups of a self-hosted instance stay with the company."
+        "note": "Retention per fiscal year computed with accountingRecordsRetention and taxRecordsRetention (with the loi 2026-534 transition, LAW-MISSING) and written into the procedures document; a company with validated entries cannot be deleted; stored receipts are kept while referenced. Partial: archiving paper documents and backups of a self-hosted instance stay with the company. Supported for what software can do, decided by the user on 2026-12-14: retention periods computed, deletion of a company with validated entries blocked. Archiving paper documents and backing up a self-hosted instance are the company's job."
       },
       "law": [
         "accountingRecordsRetention",
