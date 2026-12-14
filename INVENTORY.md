@@ -18,20 +18,20 @@ fails when a `calls` row's file no longer imports the function named.
 - **not-suited**: doctrine that cannot be quoted, or a judgment call.
 - **no-rule**: a product choice or a UI limit that looks like a legal value.
 
-**945 rules: 750 call `@kledg/law`.**
+**952 rules: 750 call `@kledg/law`.**
 
 | Domain | Calls @kledg/law | Partly calls | @kledg/law has it, unused | Missing in @kledg/law | Not suited | No rule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [Accounting (PCG)](#accounting-pcg) | 146 | 0 | 0 | 0 | 32 | 18 | 196 |
 | [Bookkeeping and FEC](#bookkeeping-and-fec) | 50 | 0 | 0 | 0 | 8 | 5 | 63 |
 | [VAT](#vat) | 147 | 5 | 2 | 7 | 18 | 11 | 190 |
-| [Corporate tax](#corporate-tax) | 112 | 1 | 0 | 0 | 17 | 3 | 133 |
+| [Corporate tax](#corporate-tax) | 112 | 1 | 1 | 0 | 17 | 3 | 134 |
 | [Local taxes](#local-taxes) | 37 | 0 | 0 | 0 | 5 | 1 | 43 |
 | [Forms](#forms) | 71 | 7 | 4 | 3 | 10 | 4 | 99 |
 | [Company law](#company-law) | 102 | 3 | 0 | 1 | 5 | 3 | 114 |
 | [Remuneration and payroll](#remuneration-and-payroll) | 73 | 1 | 0 | 0 | 5 | 3 | 82 |
-| [Other](#other) | 12 | 1 | 0 | 0 | 8 | 4 | 25 |
-| **Total** | **750** | **18** | **6** | **11** | **108** | **52** | **945** |
+| [Other](#other) | 12 | 1 | 4 | 0 | 10 | 4 | 31 |
+| **Total** | **750** | **18** | **11** | **11** | **110** | **52** | **952** |
 
 ## Differences from the text
 
@@ -595,6 +595,7 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | IS-071 | `lib/corporate-tax/non-professional-assets.ts:115` | TANP conditions and amount | LF 2026 art. 7 | calls | `nonProfessionalAssetsTax` |  |
 | IS-072 | `lib/corporate-tax/partner-interest.ts:65` `partnerInterest (yearFraction)` | Prorata months/12 or days/365 | CGI art. 39 1 3° | not-suited |  | CGI art. 39, 1, 3° fixes only the average annual rate; the fraction of the year (months/12, days/365) for an exercice of another length is a computation convention no text sets |
 | IS-073 | `lib/corporate-tax/partner-interest.ts:65` | Partner current-account interest rate limit | CGI art. 39 1 3°, 212 | calls | `partnerInterestLimit` |  |
+| IS-134 | `lib/corporate-tax/partner-interest.ts:51` `rateBp` | Limit rate of the exercice typed by the user | CGI art. 39 1 3°; avis on usury (TMP) | api-unused | `partnerInterestLimitRate` | the quarterly TMP of the JORF avis on usury from 2019-Q1 written; the month weighting by closing date is BOFiP (BOI-BIC-CHG-50-50-30), documented as a reading |
 | IS-074 | `lib/liasse/get-liasse.service.ts:66` `annualize` | Prorata of thresholds for a short or long exercice: months, else days over 365 | CGI art. 219 I b; art. 235 ter ZC; BOI-IS-LIQ-20-10 | calls | `simplifiedRegimeProratedThreshold` | annualize removed; the threshold now uses simplifiedRegimeProratedThreshold (previous calendar year, prorated by days only in the year of creation), CGI 302 septies A bis III b and c, CIBS L162-4 and L162-6. |
 | IS-075 | `lib/corporate-tax/rules.ts:79` `roundToEuro` | Tax base and tax rounded to the euro, half away from zero | CGI art. 1657 1 bis; art. 1724 | calls | `taxBaseRounding`, `directTaxRounding`, `taxRoundedToEuro` | roundToEuro via taxBaseRounding, roundTaxToEuro via directTaxRounding then taxRoundedToEuro; used across lib/corporate-tax, lib/group, lib/local-taxes |
 | IS-076 | `lib/corporate-tax/rules.ts:129` `corporateTaxRates` | IS normal rate 25 %, reduced rate 15 % | CGI art. 219 I | calls | `corporateTax` |  |
@@ -1043,3 +1044,9 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | OTH-023 | `lib/fees-return/law-missing.ts:39` `feeNatureLabels` | Natures of the sums on the DAS2 | CGI art. 240, 1 and 1 bis | partial | `feesReturnAmounts` | natures of 1 and the separate amounts of 1 bis from feesReturnAmounts; directors fees, author and inventor rights are columns of the form, not of the text (art. 241 is for collecting bodies) |
 | OTH-024 | `lib/fees-return/law-missing.ts:74` `feesAccounts / feesAllowanceAccounts` | PCG accounts of the sums declared | CGI art. 240 | not-suited |  | no text maps the sums to PCG accounts |
 | OTH-025 | `lib/fees-return/law-missing.ts:104` `FEES_COUNTING / onlineFormLimit` | Sums paid counted VAT included; online form limit | BOI-BIC-DECLA-30-70-20 | not-suited |  | doctrine and service limits, not written |
+| OTH-026 | `lib/vigilance/law-missing.ts:29` `vigilanceThreshold` | Vigilance checks due from 5 000 € HT per contract | C. trav. L8222-1, R8222-1 | api-unused | `vigilanceThreshold` | R8222-1 written (3 000 € from 2008-05-01, 5 000 € HT from 2015-05-01) with L8222-1 (not for a private individual's personal use); the amount is that of one contract, invoices over a period do not stand in for it |
+| OTH-027 | `lib/vigilance/law-missing.ts:41` `vigilanceValidity` | Vigilance documents renewed every six months; URSSAF attestation under six months old | C. trav. D8222-5; CSS L243-15 | api-unused | `vigilanceDocuments`, `vigilanceNextHandover`, `vigilanceCertificateCurrent` | D8222-5 written (2012 and 2023 versions): documents to obtain, next handover six months after the last one, attestation current while the handover precedes its date plus six months; Kledg's 'six months from the day of issue' is the second of these |
+| OTH-028 | `lib/vigilance/law-missing.ts:54` `VIGILANCE_WINDOW` | Contract approximated by twelve months of invoices; contract ended after six months without invoice | C. trav. R8222-1 | not-suited |  | no text: R8222-1 counts the amount of one contract; adding invoices over twelve months and inferring the end of a contract are Kledg's approximation of facts the books do not hold |
+| OTH-029 | `lib/late-payments/law-missing.ts:45` `ECB_REFINANCING_BP` | ECB main refinancing rate by semester for L441-10, II | C. com. L441-10, II | not-suited | `latePaymentPenaltyRate` | the rate is published by the ECB (OJEU C series), not in the JORF: no source here; latePaymentPenaltyRate takes it as input and gives the reference day (1 January or 1 July) |
+| OTH-030 | `lib/late-payments/law-missing.ts:63` `legalInterestRateBp` | Legal interest rate by semester, professional creditor | CMF L313-2; semester arrêtés | api-unused | `legalInterestRate` | the arrêtés from 2015-H1 to 2026-H2 written, both categories (otherCasesRate for a professional creditor) |
+| OTH-031 | `lib/late-payments/law-missing.ts:96` `latePenaltyRate` | Late payment penalty rate: agreed rate floored at three times the legal rate, else ECB + 10 points | C. com. L441-10, II | api-unused | `latePaymentPenaltyRate` | L441-10, II written: an agreed rate below three times the legal interest rate is not valid, the default ECB + 10 points applies (Kledg applies the floor instead) |

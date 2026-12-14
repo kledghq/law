@@ -1,0 +1,118 @@
+> Module Arrete_2016_06_24_770232_1
+
+## Arrêté du 24 juin 2016 relatif à la fixation du taux de l'intérêt légal, article 1
+
+__
+
+**Taux de l'intérêt légal du second semestre 2016.** TauxIntérêtLégal donne
+les deux taux de l'article L. 313-2 du code monétaire et financier fixés par
+cet arrêté : 4,35 % pour les créances des personnes physiques n'agissant pas
+pour des besoins professionnels, 0,93 % dans tous les autres cas ; en_vigueur
+dit si la date d'appréciation tombe dans le semestre, du 2016-07-01 au
+2016-12-31. Avant le 2016-07-01, pas de règle : TexteApplicable donne
+AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Arrete201606247702321_2016_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TauxIntérêtLégal:
+  # Jour dont on cherche le taux.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # Le texte est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  # Premier et dernier jour du semestre dont l'arrêté fixe le taux.
+  résultat début_semestre contenu date
+  résultat fin_semestre contenu date
+  # La date d'appréciation tombe dans ce semestre.
+  résultat en_vigueur contenu booléen
+  # 1° Créances des personnes physiques n'agissant pas pour des besoins
+  # professionnels (fraction : 0,0667 pour 6,67 %).
+  résultat taux_particuliers contenu décimal
+  # 2° Tous les autres cas.
+  résultat taux_autres_cas contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2016-07-01|
+  conséquence égal à Arrete201606247702321_2016_07_01
+
+champ d'application TauxIntérêtLégal:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition début_semestre égal à |2016-07-01|
+  définition fin_semestre égal à |2016-12-31|
+  définition en_vigueur égal à
+    date_appréciation >= début_semestre et date_appréciation <= fin_semestre
+```
+
+### Version à compter du 2016-07-01 | LEGIARTI000032787679
+
+Pour le second semestre 2016, le taux de l'intérêt légal est fixé :
+
+1° Pour les créances des personnes physiques n'agissant pas pour des besoins
+professionnels : à 4,35 % ;
+
+2° Pour tous les autres cas : à 0,93 %.
+
+
+```catala
+champ d'application TauxIntérêtLégal:
+  # « à 4,35 % » ; « à 0,93 % ».
+  définition taux_particuliers égal à 0,0435
+  définition taux_autres_cas égal à 0,0093
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-06-30| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestSemestre:
+  résultat veille contenu TauxIntérêtLégal
+  résultat premier_jour contenu TauxIntérêtLégal
+  résultat dernier_jour contenu TauxIntérêtLégal
+  résultat lendemain contenu TauxIntérêtLégal
+
+champ d'application TestSemestre:
+  définition veille égal à résultat de TauxIntérêtLégal avec {
+    -- date_appréciation: |2016-06-30| }
+  définition premier_jour égal à résultat de TauxIntérêtLégal avec {
+    -- date_appréciation: |2016-07-01| }
+  définition dernier_jour égal à résultat de TauxIntérêtLégal avec {
+    -- date_appréciation: |2016-12-31| }
+  définition lendemain égal à résultat de TauxIntérêtLégal avec {
+    -- date_appréciation: |2017-01-01| }
+  assertion non veille.en_vigueur
+  assertion premier_jour.en_vigueur
+  assertion premier_jour.taux_particuliers = 0,0435
+  assertion premier_jour.taux_autres_cas = 0,0093
+  assertion dernier_jour.en_vigueur
+  assertion dernier_jour.applicable
+  assertion non lendemain.en_vigueur
+```
