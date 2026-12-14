@@ -228,14 +228,14 @@
       ],
       "frequency": "each calendar year, declared in January of the following year: on the annex 3310-A of the December or fourth-quarter CA3 at the normal regime, on the CA12 at the simplified regime (CIBS A421-49)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/corporate-tax/vehicle-taxes.ts",
           "lib/corporate-tax/vehicle-register.service.ts",
           "components/features/corporate-tax/vehicles-page.tsx",
           "app/api/companies/[id]/corporate-tax/vehicles/route.ts"
         ],
-        "note": "Tax amounts from the vehicle register (vehicleTaxes and the CO2, pollutant and weight tariffs), the 3310-A and CA12 lines and the January deadline are done (annexes.test.ts). Missing: the yearly vehicle statement has no PDF or CSV of its own; the président's own car reimbursed by the company (companyBorneVehicleShare, companyBorneVehicleMinoration) is not covered. Vehicle taxes of year N are declared in January N+1 (CIBS A421-49, overriding A161-28; BOI-AIS-MOB-10-30-10-20260225 § 360)."
+        "note": "Simple case: the vehicle register computes the CO2 and pollutant taxes per vehicle and day of use with @kledg/law; the yearly statement (each vehicle, days of use, CO2 or fiscal power, both taxes) exports as PDF and CSV through the route, export_report and the vehicle page; the président's own car reimbursed with mileage allowances uses companyBorneVehicleShare and companyBorneVehicleMinoration from the kilometres of the validated expense reports; the 3310-A and CA12 lines and the January deadline (CIBS A421-49) are done (reimbursed-vehicles tests, annexes.test.ts). LAW-MISSING: the minoration split between the two taxes, the statement's columns after 2025-03-01 (CIBS L421-164 leaves them to a decree)."
       },
       "law": [
         "vehicleCo2TariffWltp",

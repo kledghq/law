@@ -17,6 +17,7 @@ import * as CrlInstalment from '../generated/Cgi_234_duodecies.js'
 import * as CrlRate from '../generated/Cgi_234_quindecies.js'
 import * as Sumptuary from '../generated/Cgi_223_quater.js'
 import * as Decl from '../generated/Cgi_223.js'
+import * as Patronage from '../generated/Cgi_220_e.js'
 
 // Impôt sur les sociétés (CGI art. 219, I)
 
@@ -945,6 +946,149 @@ export function corporateTaxInstalmentReference(input: { dueDate: string; lastCl
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.dueDate }
   const r = Ac.exerciceDeReference({ dateAppreciationIn: asOf, clotureDernierExerciceIn: day(input.lastClosing), dateLimiteDeclarationIn: day(input.lastReturnDue) })
   return { applicable: true, asOf: input.dueDate, version: texte.tag, sources: [INSTALMENT_SOURCES[0]], lastClosedExerciceUsed: r.dernierExerciceClosRetenu, regularisedWithNext: r.regulariseALAcompteSuivant }
+}
+
+/**
+ * Regularisation of the first acompte of an exercice, computed on the
+ * exercice before last, once the last exercice is known (CGI ann. III art.
+ * 359, 1, third paragraph): the acompte of the new reference (line A04 of
+ * the 2571-SD) less the first acompte paid, added to or taken off the next
+ * acompte (rank 2, line A05), which never goes below zero. What rank 2
+ * cannot absorb of a first acompte paid in excess is taken off the later
+ * acomptes, each within its amount: the notice of the 2571-SD says
+ * « régularisation sur les acomptes suivants », the article only the next
+ * one (reading). `asOf`: due day of the acompte of `rank`.
+ */
+export function instalmentRegularisation(input: { asOf: string; regularInstalmentCents: number; firstInstalmentPaidCents: number; rank: number }): Dated<{ regularisationCents: number; rankAdjustmentCents: number; dueCents: number; excessLeftCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Ac.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Ac.regularisationPremierAcompte({
+    dateAppreciationIn: asOf,
+    acompteRegulierIn: money(input.regularInstalmentCents, 'regularInstalmentCents'),
+    premierAcompteVerseIn: money(input.firstInstalmentPaidCents, 'firstInstalmentPaidCents'),
+    rangIn: count(input.rank, 'rank'),
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, ann. III, art. 359, 1, troisième alinéa', 'LEGIARTI000006299811')],
+    regularisationCents: cents(r.regularisation),
+    rankAdjustmentCents: cents(r.partDuRang),
+    dueCents: cents(r.acompteDu),
+    excessLeftCents: cents(r.excedentRestant),
+  }
+}
+
+/**
+ * Deficits carried from one exercice to the next on what was filed (CGI
+ * art. 209, I, third paragraph, and II): opening deficits, plus those
+ * transferred to the company during the exercice (II, under agrément),
+ * less those imputed as filed, never below zero; plus the deficit of the
+ * exercice less the part carried back (art. 220 quinquies). The agrément and
+ * the carry-back limit are the caller's. `asOf`: closing day.
+ */
+export function deficitRollForward(input: { asOf: string; openingDeficitsCents: number; transferredDeficitsCents?: number; imputedDeficitsCents: number; taxResultCents: number; carriedBackCents?: number }): Dated<{ earlierDeficitsLeftCents: number; deficitOfExerciceCents: number; closingDeficitsCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Def.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Def.suiviDesDeficits({
+    dateAppreciationIn: asOf,
+    deficitsALOuvertureIn: money(input.openingDeficitsCents, 'openingDeficitsCents'),
+    deficitsTransferesIn: money(input.transferredDeficitsCents ?? 0, 'transferredDeficitsCents'),
+    deficitsImputesIn: money(input.imputedDeficitsCents, 'imputedDeficitsCents'),
+    resultatFiscalIn: money(input.taxResultCents, 'taxResultCents'),
+    deficitReporteEnArriereIn: money(input.carriedBackCents ?? 0, 'carriedBackCents'),
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: DEFICIT_SOURCES[texte.tag],
+    earlierDeficitsLeftCents: cents(r.deficitsAnterieursRestants),
+    deficitOfExerciceCents: cents(r.deficitDeLExercice),
+    closingDeficitsCents: cents(r.deficitsALaCloture),
+  }
+}
+
+/**
+ * IS at the rates of CGI art. 219, I with the reduced rate up to a ceiling
+ * the caller gives instead of the length of the exercice (the ceiling of the
+ * period, or another one for a simulation, the caller's choice): the profit
+ * rounded to the euro, each tax rounded by art. 1657. `reducedRate`: the
+ * conditions of the b are met. `asOf`: closing day.
+ */
+export function corporateTaxAtCeiling(input: { asOf: string; taxableProfitCents: number; reducedRate: boolean; reducedRateCeilingCents: number }): Dated<{ roundedProfitCents: number; reducedBaseCents: number; normalBaseCents: number; reducedTaxCents: number; normalTaxCents: number; taxCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Is.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Is.impotAuPlafond({
+    dateAppreciationIn: asOf,
+    beneficeImposableIn: money(input.taxableProfitCents, 'taxableProfitCents'),
+    tauxReduitApplicableIn: input.reducedRate,
+    plafondTauxReduitIn: money(input.reducedRateCeilingCents, 'reducedRateCeilingCents'),
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: IS_SOURCES[texte.tag],
+    roundedProfitCents: cents(r.beneficeArrondi),
+    reducedBaseCents: cents(r.baseTauxReduit),
+    normalBaseCents: cents(r.baseTauxNormal),
+    reducedTaxCents: cents(r.impotTauxReduit),
+    normalTaxCents: cents(r.impotTauxNormal),
+    taxCents: cents(r.impot),
+  }
+}
+
+/** An excess of the mécénat reduction of an earlier exercice: how many exercices have passed since the one it was found for (1 for the next). */
+export interface PatronageExcess {
+  exercicesElapsed: number
+  amountCents: number
+}
+
+/**
+ * Imputation of the mécénat reduction (CGI art. 238 bis) on the IS (art.
+ * 220 E): first the reduction of the exercice, then the excesses of the five
+ * exercices before, the oldest first (reading: the text sets no order), one
+ * excess per exercice. Returns what is imputed, what each excess keeps, what
+ * is carried to the next exercice and what is lost when its five exercices
+ * end (the reduction is not refunded). The other credits and their refund
+ * follow their own articles. `taxCents`: the IS of the exercice before this
+ * imputation. `asOf`: closing day.
+ */
+export function patronageReductionImputation(input: { asOf: string; taxCents: number; reductionCents: number; earlierExcesses?: PatronageExcess[] }): Dated<{ reductionImputedCents: number; excessOfExerciceCents: number; excesses: { exercicesElapsed: number; imputedCents: number; leftCents: number }[]; totalImputedCents: number; taxLeftCents: number; carriedForwardCents: number; lostCents: number; exercicesOfUse: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Patronage.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const excesses = input.earlierExcesses ?? []
+  const seen = new Set<number>()
+  for (const e of excesses) {
+    if (seen.has(e.exercicesElapsed)) throw new RangeError(`earlierExcesses: one excess per exercice, ${e.exercicesElapsed} given twice`)
+    seen.add(e.exercicesElapsed)
+  }
+  const r = Patronage.imputation({
+    dateAppreciationIn: asOf,
+    impotIn: money(input.taxCents, 'taxCents'),
+    reductionDeLExerciceIn: money(input.reductionCents, 'reductionCents'),
+    excedentsAnterieursIn: excesses.map((e, i) => ({ exercicesEcoules: count(e.exercicesElapsed, `earlierExcesses[${i}].exercicesElapsed`), montant: money(e.amountCents, `earlierExcesses[${i}].amountCents`) })),
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 220 E', 'LEGIARTI000006303551')],
+    reductionImputedCents: cents(r.reductionImputee),
+    excessOfExerciceCents: cents(r.excedentDeLExercice),
+    excesses: r.excedentsImputes.map((e) => ({ exercicesElapsed: Number(e.exercicesEcoules), imputedCents: cents(e.impute), leftCents: cents(e.reste) })),
+    totalImputedCents: cents(r.totalImpute),
+    taxLeftCents: cents(r.impotRestant),
+    carriedForwardCents: cents(r.reporte),
+    lostCents: cents(r.perdu),
+    exercicesOfUse: Number(r.exercicesDUtilisation),
+  }
 }
 
 // Conditions of capital for the reduced rate (CGI art. 219, I, b, second paragraph)

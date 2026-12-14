@@ -16,10 +16,10 @@ Articles: files of the text held here. The other columns count the articles Kled
 
 | Text | Articles | Cited by Kledg | In Catala | Candidates | Partly computable |
 |---|---:|---:|---:|---:|---:|
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2416 | 162 | 113 | 0 | 0 |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2416 | 162 | 114 | 0 | 0 |
 | [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 112 | 67 | 0 | 0 |
 | [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 83 | 105 | 0 | 0 |
-| [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 56 | 76 | 0 | 0 |
+| [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 56 | 77 | 0 | 0 |
 | [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7480 | 36 | 50 | 0 | 0 |
 | [Code du travail](codes/code_du_travail/README.md) | 11625 | 31 | 42 | 0 | 0 |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 19 | 12 | 0 | 0 |
@@ -112,9 +112,9 @@ does not cite.
 
 | Status | Articles |
 |---|---:|
-| In Catala | 353 |
+| In Catala | 354 |
 | Not suited | 42 |
-| To review | 151 |
+| To review | 150 |
 
 ## Articles
 
@@ -437,7 +437,7 @@ does not cite.
 | CGI | [217 octies](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_217_octies.catala_fr) | In Catala |  | `lib/liasse/form-2033d.ts`, `lib/liasse/form-2058c.ts` | Investment in innovative SMEs: deduction caps |
 | CGI | [219](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr) | In Catala |  | `components/features/annexe/fixed-asset-movements-page.tsx`, `components/features/corporate-tax/corporate-tax-page.tsx`, `components/features/corporate-tax/is-law-figures.ts` and 26 more | In Catala: rates, and the long-term gains rates of I, a to a sexies |
 | CGI | [220](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220.md) | To review |  | `lib/corporate-tax/adjustments.ts`, `lib/corporate-tax/compute.ts` |  |
-| CGI | [220 E](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.md) | To review |  | `lib/corporate-tax/compute.ts` |  |
+| CGI | [220 E](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_220_e.catala_fr) | In Catala |  | `lib/corporate-tax/compute.ts` |  |
 | CGI | [220 quinquies](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr) | In Catala |  | `lib/corporate-tax/adjustments.ts`, `lib/corporate-tax/checks.ts`, `lib/corporate-tax/compute.ts` and 5 more | Carry-back: 1 M€ cap, undistributed profit; the créance amount is not written |
 | CGI | [222 bis](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_7/article_222_bis.md) | Not suited |  | `lib/liasse/form-2065.ts` | Cited for a form box |
 | CGI | [223](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_7/article_223.catala_fr) | In Catala |  | `lib/deadlines/engine.ts`, `lib/deadlines/results-return.ts`, `lib/deadlines/rules.ts` and 3 more | IS return due date |

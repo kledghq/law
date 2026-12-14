@@ -95,7 +95,7 @@ describe('franchiseEligibility', () => {
   it('never guesses in the generated code either: the main scope fails without a version', () => {
     const zero = { toutesOperations: BigInt(0), prestationsDeServices: BigInt(0), operationsMetiers: BigInt(0), autresOperations: BigInt(0) }
     expect(() =>
-      Cgi293B.entrepriseFranchisee({ dateAppreciationIn: R.date(2024, 6, 1), activiteIn: Cgi293B.Activite.Generale(null), territoireIn: true, renonciationIn: false, chiffreAffairesAnneePrecedenteIn: zero, chiffreAffairesAnneeEnCoursIn: zero }),
+      Cgi293B.entrepriseFranchisee({ dateAppreciationIn: R.date(2024, 6, 1), activiteIn: Cgi293B.Activite.Generale(null), territoireIn: true, renonciationIn: false, chiffreAffairesAnneePrecedenteIn: zero, chiffreAffairesAnneeEnCoursIn: zero, debutActiviteIn: R.absent }),
     ).toThrow(CatalaError)
   })
 })

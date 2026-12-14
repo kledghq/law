@@ -1,5 +1,7 @@
 > Module Cgi_293_b
 
+> Usage de Cgi_293_d
+
 ## Code général des impôts, article 293 B
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section VIII bis : Franchise en base_
@@ -12,6 +14,11 @@ la franchise relève du code des impositions sur les biens et services
 (module Cibs_l233_3, ordonnance n° 2026-671 du 27 juillet 2026, article 19,
 I) et cet article ne s'applique plus : TexteApplicable donne AucunTexte avant
 le 1er mars 2025 et à compter du 1er janvier 2027.
+
+L'année du début d'activité, quand l'appelant en donne la date, les plafonds
+de cette année sont ajustés à proportion de la durée de l'année restant à
+courir (article 293 D, III, module Cgi_293_d) : ceux de l'année en cours
+l'année du début, ceux de l'année civile précédente l'année d'après.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -53,6 +60,12 @@ déclaration champ d'application EntrepriseFranchisée:
   entrée chiffre_affaires_année_en_cours contenu ChiffreAffaires
   interne texte contenu Texte
   # Toutes les opérations, ou opérations du B du I bis.
+  # Date du début d'activité de l'assujetti, quand elle est connue.
+  entrée début_activité contenu optionnel de date
+  # Plafonds du texte, avant l'ajustement de l'année du début d'activité.
+  interne plafond_principal_entier contenu Plafond
+  interne plafond_secondaire_entier contenu Plafond
+  interne ajusté contenu argent dépend de année_de_référence contenu entier, montant contenu argent
   résultat plafond_principal contenu Plafond
   # Prestations de services, ou autres opérations.
   résultat plafond_secondaire contenu Plafond
@@ -124,7 +137,7 @@ champ d'application DispensePaiement:
 
 champ d'application EntrepriseFranchisée:
   étiquette cgi_293_b_principal
-  définition plafond_principal
+  définition plafond_principal_entier
   sous condition texte sous forme Cgi293B
   conséquence égal à Plafond {
     -- année_civile_précédente: 85 000 €
@@ -132,7 +145,7 @@ champ d'application EntrepriseFranchisée:
   }
 
   étiquette cgi_293_b_secondaire
-  définition plafond_secondaire
+  définition plafond_secondaire_entier
   sous condition texte sous forme Cgi293B
   conséquence égal à Plafond {
     -- année_civile_précédente: 37 500 €
@@ -156,7 +169,7 @@ France un chiffre d'affaires, évalué dans les conditions prévues à l'article
 champ d'application EntrepriseFranchisée:
   étiquette cgi_293_b_i_bis_principal
   exception cgi_293_b_principal
-  définition plafond_principal
+  définition plafond_principal_entier
   sous condition
     texte sous forme Cgi293B
     et activité sous forme AvocatAuteurArtisteInterprète
@@ -167,7 +180,7 @@ champ d'application EntrepriseFranchisée:
 
   étiquette cgi_293_b_i_bis_secondaire
   exception cgi_293_b_secondaire
-  définition plafond_secondaire
+  définition plafond_secondaire_entier
   sous condition
     texte sous forme Cgi293B
     et activité sous forme AvocatAuteurArtisteInterprète
@@ -184,7 +197,33 @@ la date du dépassement.
 
 ```catala
 champ d'application EntrepriseFranchisée:
+  # Année du début d'activité : le plafond de cette année est ajusté à
+  # proportion de la durée restant à courir (Cgi_293_d).
+  définition ajusté de année_de_référence, montant égal à
+    selon début_activité sous forme
+    -- Absent: montant
+    -- Présent contenu début:
+      (résultat de Cgi_293_d.PlafondAjusté avec {
+        -- date_appréciation: date_appréciation
+        -- année: année_de_référence
+        -- début_activité: début
+        -- plafond: montant }).plafond_ajusté
+
+  définition plafond_principal égal à
+    soit année égal à Date.accès_année de date_appréciation dans
+    Plafond {
+      -- année_civile_précédente:
+        ajusté de (année - 1), plafond_principal_entier.année_civile_précédente
+      -- année_en_cours: ajusté de année, plafond_principal_entier.année_en_cours }
+  définition plafond_secondaire égal à
+    soit année égal à Date.accès_année de date_appréciation dans
+    Plafond {
+      -- année_civile_précédente:
+        ajusté de (année - 1), plafond_secondaire_entier.année_civile_précédente
+      -- année_en_cours: ajusté de année, plafond_secondaire_entier.année_en_cours }
+
   définition dépassement_année_précédente
+
   sous condition texte sous forme Cgi293B
   conséquence égal à
     selon activité sous forme
@@ -265,6 +304,7 @@ champ d'application TestConsultant2026:
     -- activité: Générale
     -- territoire: vrai
     -- renonciation: faux
+    -- début_activité: Absent
     -- chiffre_affaires_année_précédente: ChiffreAffaires {
       -- toutes_opérations: 40 000 € -- prestations_de_services: 40 000 €
       -- opérations_métiers: 0 € -- autres_opérations: 0 € }
@@ -286,6 +326,7 @@ champ d'application TestAvocat2026:
     -- activité: AvocatAuteurArtisteInterprète
     -- territoire: vrai
     -- renonciation: faux
+    -- début_activité: Absent
     -- chiffre_affaires_année_précédente: ChiffreAffaires {
       -- toutes_opérations: 45 000 € -- prestations_de_services: 45 000 €
       -- opérations_métiers: 45 000 € -- autres_opérations: 0 € }
@@ -324,6 +365,7 @@ champ d'application TestDispense:
   définition premier_jour égal à résultat de EntrepriseFranchisée avec {
     -- date_appréciation: |2025-03-01| -- activité: Générale
     -- territoire: vrai -- renonciation: faux
+    -- début_activité: Absent
     -- chiffre_affaires_année_précédente: ChiffreAffaires {
       -- toutes_opérations: 20 000 € -- prestations_de_services: 20 000 €
       -- opérations_métiers: 0 € -- autres_opérations: 0 € }
@@ -333,6 +375,7 @@ champ d'application TestDispense:
   définition aujourd_hui égal à résultat de EntrepriseFranchisée avec {
     -- date_appréciation: |2026-12-13| -- activité: Générale
     -- territoire: vrai -- renonciation: vrai
+    -- début_activité: Absent
     -- chiffre_affaires_année_précédente: ChiffreAffaires {
       -- toutes_opérations: 20 000 € -- prestations_de_services: 20 000 €
       -- opérations_métiers: 0 € -- autres_opérations: 0 € }
@@ -342,4 +385,56 @@ champ d'application TestDispense:
   assertion premier_jour.dispense_du_paiement
   # Option pour le paiement de la taxe (293 F) : plus de dispense.
   assertion non aujourd_hui.dispense_du_paiement
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDébutDAnnée2026:
+  résultat r contenu EntrepriseFranchisée
+
+champ d'application TestDébutDAnnée2026:
+  définition r égal à résultat de EntrepriseFranchisée avec {
+    -- date_appréciation: |2026-12-31|
+    -- activité: Générale
+    -- territoire: vrai
+    -- renonciation: faux
+    -- début_activité: Présent contenu |2026-07-01|
+    -- chiffre_affaires_année_précédente: ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: ChiffreAffaires {
+      -- toutes_opérations: 50 000 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+  }
+  # Début le 1er juillet 2026 : 184 jours sur 365, 93 500 € deviennent
+  # 47 134,25 € ; 50 000 € les dépassent.
+  assertion r.plafond_principal.année_en_cours = 47 134,25 €
+  assertion r.plafond_principal.année_civile_précédente = 85 000 €
+  assertion r.plafond_secondaire.année_en_cours = 20 794,52 €
+  assertion r.dépassement_année_en_cours
+  assertion non r.franchisée
+
+#[test]
+déclaration champ d'application TestAnnéeAprèsLeDébut2026:
+  résultat r contenu EntrepriseFranchisée
+
+champ d'application TestAnnéeAprèsLeDébut2026:
+  définition r égal à résultat de EntrepriseFranchisée avec {
+    -- date_appréciation: |2026-03-31|
+    -- activité: Générale
+    -- territoire: vrai
+    -- renonciation: faux
+    -- début_activité: Présent contenu |2025-07-01|
+    -- chiffre_affaires_année_précédente: ChiffreAffaires {
+      -- toutes_opérations: 45 000 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: ChiffreAffaires {
+      -- toutes_opérations: 10 000 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+  }
+  # Début le 1er juillet 2025 : le plafond de 2025 est 85 000 € x 184 /
+  # 365 = 42 849,32 € ; 45 000 € le dépassent.
+  assertion r.plafond_principal.année_civile_précédente = 42 849,32 €
+  assertion r.plafond_principal.année_en_cours = 93 500 €
+  assertion r.dépassement_année_précédente
 ```

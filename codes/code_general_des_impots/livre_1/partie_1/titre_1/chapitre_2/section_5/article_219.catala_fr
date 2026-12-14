@@ -54,6 +54,14 @@ l'appelant : les parts données sont les plus basses de l'exercice. Les
 résultats alimentent les entrées capital_entièrement_libéré et
 détention_personnes_physiques du champ ImpôtSurLesSociétés.
 
+**Impôt à un plafond donné (I, premier alinéa, et b).** Le champ
+ImpôtAuPlafond applique les taux et les arrondis du champ
+ImpôtSurLesSociétés (bénéfice arrondi à l'euro, chaque impôt arrondi par
+l'article 1657) à un plafond du bénéfice au taux réduit que l'appelant donne
+au lieu de la durée de l'exercice : le plafond de la période qu'il a lui-même
+rapporté à sa durée, ou un autre pour une simulation, dont le choix lui
+revient. Le taux réduit s'applique quand l'appelant le dit (conditions du b).
+
 La date d'appréciation est celle de la clôture de l'exercice. Avant le 1er
 janvier 2023, Kledg ne tient pas de règle.
 
@@ -213,6 +221,27 @@ déclaration champ d'application ImpôtSurLesSociétés:
   résultat impôt contenu argent
 ```
 
+```catala-metadata
+déclaration champ d'application ImpôtAuPlafond:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  entrée bénéfice_imposable contenu argent
+  entrée taux_réduit_applicable contenu booléen
+  # Bénéfice jusqu'auquel le taux réduit s'applique.
+  entrée plafond_taux_réduit contenu argent
+  interne texte contenu Texte
+  interne calcul contenu ImpôtSurLesSociétés
+  résultat applicable contenu booléen
+  résultat taux_normal contenu décimal
+  résultat taux_réduit contenu décimal
+  résultat bénéfice_arrondi contenu argent
+  résultat base_taux_réduit contenu argent
+  résultat base_taux_normal contenu argent
+  résultat impôt_taux_réduit contenu argent
+  résultat impôt_taux_normal contenu argent
+  résultat impôt contenu argent
+```
+
 ### Texte applicable
 
 ```catala
@@ -268,6 +297,41 @@ champ d'application ImpôtSurLesSociétés:
 
   # Article 1657, 1 : les cotisations d'impôts directs sont arrondies à
   # l'euro le plus proche (module Cgi_1657).
+  définition impôt_taux_réduit égal à
+    (résultat de Cgi_1657.ArrondiCotisation avec {
+      -- date_appréciation: date_appréciation
+      -- montant: base_taux_réduit * taux_réduit }).montant_arrondi
+  définition impôt_taux_normal égal à
+    (résultat de Cgi_1657.ArrondiCotisation avec {
+      -- date_appréciation: date_appréciation
+      -- montant: base_taux_normal * taux_normal }).montant_arrondi
+  définition impôt égal à impôt_taux_réduit + impôt_taux_normal
+```
+
+```catala
+champ d'application ImpôtAuPlafond:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # Les taux et l'arrondi du bénéfice de la rédaction en vigueur.
+  définition calcul égal à
+    résultat de ImpôtSurLesSociétés avec {
+      -- date_appréciation: date_appréciation
+      -- bénéfice_imposable: bénéfice_imposable
+      -- chiffre_affaires: 0 €
+      -- durée_exercice: MoisEntiers contenu 12
+      -- capital_entièrement_libéré: faux
+      -- détention_personnes_physiques: faux }
+  définition taux_normal égal à calcul.taux_normal
+  définition taux_réduit égal à calcul.taux_réduit
+  définition bénéfice_arrondi égal à calcul.bénéfice_arrondi
+  # b : le taux réduit « dans la limite » du plafond.
+  définition base_taux_réduit égal à
+    si taux_réduit_applicable alors
+      Argent.min de bénéfice_arrondi, (Argent.positif de plafond_taux_réduit)
+    sinon 0 €
+  définition base_taux_normal égal à bénéfice_arrondi - base_taux_réduit
   définition impôt_taux_réduit égal à
     (résultat de Cgi_1657.ArrondiCotisation avec {
       -- date_appréciation: date_appréciation
@@ -1217,4 +1281,52 @@ champ d'application TestDétentionCapital2025:
   assertion r.applicable
   assertion non r.capital_entièrement_libéré
   assertion non r.détention_personnes_physiques
+```
+
+```catala
+#[test]
+déclaration champ d'application TestImpôtAuPlafond:
+  résultat r contenu ImpôtAuPlafond
+  résultat sans_taux_réduit contenu ImpôtAuPlafond
+  résultat grand contenu ImpôtAuPlafond
+
+champ d'application TestImpôtAuPlafond:
+  # Bénéfice 50 000,49 € arrondi à 50 000 €, plafond donné 30 000 € :
+  # 4 500 € + 5 000 €.
+  définition r égal à résultat de ImpôtAuPlafond avec {
+    -- date_appréciation: |2026-12-31|
+    -- bénéfice_imposable: 50 000,49 €
+    -- taux_réduit_applicable: vrai
+    -- plafond_taux_réduit: 30 000 € }
+  assertion r.applicable
+  assertion r.bénéfice_arrondi = 50 000 €
+  assertion r.base_taux_réduit = 30 000 €
+  assertion r.base_taux_normal = 20 000 €
+  assertion r.impôt_taux_réduit = 4 500 €
+  assertion r.impôt_taux_normal = 5 000 €
+  assertion r.impôt = 9 500 €
+  définition sans_taux_réduit égal à résultat de ImpôtAuPlafond avec {
+    -- date_appréciation: |2023-01-01|
+    -- bénéfice_imposable: 50 000 €
+    -- taux_réduit_applicable: faux
+    -- plafond_taux_réduit: 42 500 € }
+  assertion sans_taux_réduit.base_taux_réduit = 0 €
+  assertion sans_taux_réduit.impôt = 12 500 €
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de ImpôtAuPlafond avec {
+    -- date_appréciation: |2026-12-31|
+    -- bénéfice_imposable: 21 474 837 €
+    -- taux_réduit_applicable: vrai
+    -- plafond_taux_réduit: 42 500 € }
+  assertion grand.impôt = 5 364 459 €
+
+#[test]
+déclaration champ d'application TestImpôtAuPlafondAvant:
+  résultat texte contenu Texte
+
+champ d'application TestImpôtAuPlafondAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2022-12-31| }).texte
+  assertion texte sous forme AucunTexte
 ```
