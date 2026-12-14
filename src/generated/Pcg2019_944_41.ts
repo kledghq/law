@@ -18,26 +18,26 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 34, 12, 34, 17, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P1 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 48, 12, 48, 22, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P2 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 49, 12, 49, 25, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P3 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 51, 12, 51, 29, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P4 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 52, 12, 52, 39, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P5 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 53, 12, 53, 33, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P6 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 54, 12, 54, 27, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P7 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 55, 12, 55, 37, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P8 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 63, 27, 63, 37, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P9 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 68, 22, 68, 39, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P10 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 72, 22, 72, 32, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P11 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 165, 5, 166, 57, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P12 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 167, 32, 167, 65, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P13 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 167, 37, 167, 42, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P14 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 172, 35, 172, 38, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P15 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 173, 39, 173, 41, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P16 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 174, 49, 174, 53, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P17 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 180, 5, 182, 21, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P18 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 184, 5, 186, 20, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P19 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 188, 5, 190, 20, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P0 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 33, 12, 33, 17, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P1 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 47, 12, 47, 22, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P2 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 48, 12, 48, 25, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P3 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 50, 12, 50, 29, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P4 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 51, 12, 51, 39, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P5 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 52, 12, 52, 33, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P6 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 53, 12, 53, 27, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P7 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 54, 12, 54, 37, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P8 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 62, 27, 62, 37, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P9 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 67, 22, 67, 39, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P10 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 71, 22, 71, 32, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P11 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 164, 5, 165, 57, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P12 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 166, 32, 166, 65, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P13 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 166, 37, 166, 42, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P14 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 171, 35, 171, 38, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P15 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 172, 39, 172, 41, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P16 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 173, 49, 173, 53, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P17 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 179, 5, 181, 21, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P18 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 183, 5, 185, 20, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P19 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 188, 5, 190, 21, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
 const $P20 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 198, 12, 198, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
 const $P21 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 201, 23, 204, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
 const $P22 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 205, 3, 205, 25, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
@@ -46,8 +46,8 @@ const $P24 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4
 const $P25 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 207, 13, 207, 44, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
 const $P26 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 208, 3, 208, 39, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
 const $P27 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 208, 13, 208, 39, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P28 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 209, 3, 209, 49, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P29 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 209, 13, 209, 49, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P28 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 209, 3, 209, 65, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P29 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 209, 13, 209, 65, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
 const $P30 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 213, 12, 213, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
 const $P31 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 216, 23, 219, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
 const $P32 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 220, 3, 220, 25, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
@@ -55,8 +55,8 @@ const $P33 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4
 const $P34 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 221, 13, 221, 45, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
 const $P35 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 222, 3, 222, 38, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
 const $P36 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 222, 13, 222, 38, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P37 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 223, 3, 223, 48, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
-const $P38 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 223, 13, 223, 48, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P37 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 223, 3, 223, 49, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
+const $P38 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 223, 13, 223, 49, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
 const $P39 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 227, 12, 227, 17, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
 const $P40 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 228, 12, 228, 17, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
 const $P41 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_4/section_4/article_944_41.catala_fr", 229, 12, 229, 23, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-41"])
@@ -102,7 +102,7 @@ export interface SensDesEcritures {
   readonly compteDesTaxesCollectees: R.Integer;
   readonly sensDuCompteClient: Sens;
   readonly sensDesVentes: Sens;
-  readonly sensDesTaxesCollectees: Sens;
+  readonly sensDesTaxesCollectees: R.Option<Sens>;
 }
 
 export interface TestFacture {
@@ -204,9 +204,9 @@ export function sensDesEcritures(sensDesEcrituresIn: SensDesEcrituresIn): SensDe
   let sensDesVentes!: Sens;
   let sensDesVentes__1!: Sens;
   let sensDesVentes__2!: R.Option<readonly [Sens, R.SourcePosition]>;
-  let sensDesTaxesCollectees!: Sens;
-  let sensDesTaxesCollectees__1!: Sens;
-  let sensDesTaxesCollectees__2!: R.Option<readonly [Sens, R.SourcePosition]>;
+  let sensDesTaxesCollectees!: R.Option<Sens>;
+  let sensDesTaxesCollectees__1!: R.Option<Sens>;
+  let sensDesTaxesCollectees__2!: R.Option<readonly [R.Option<Sens>, R.SourcePosition]>;
   dateAppreciation = sensDesEcrituresIn.dateAppreciationIn;
   piece = sensDesEcrituresIn.pieceIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
@@ -286,10 +286,10 @@ export function sensDesEcritures(sensDesEcrituresIn: SensDesEcrituresIn): SensDe
     sensDesVentes = arg[0];
   }
   if (piece.tag === "Facture") {
-    sensDesTaxesCollectees__1 = R.inj("Credit", R.UNIT, 1);
+    sensDesTaxesCollectees__1 = R.present(R.inj("Credit", R.UNIT, 1));
   }
   else if (piece.tag === "Avoir") {
-    sensDesTaxesCollectees__1 = R.inj("Debit", R.UNIT, 0);
+    sensDesTaxesCollectees__1 = R.absent;
   }
   sensDesTaxesCollectees__2 = R.present([sensDesTaxesCollectees__1, loc[19]] as const);
   if (sensDesTaxesCollectees__2.tag === "Absent") {
@@ -334,7 +334,7 @@ export function testFacture(testFactureIn: TestFactureIn): TestFacture {
     r;
     R.error("AssertionFailed", loc[26]);
   }
-  if ((!R.eq(loc[29], r.sensDesTaxesCollectees, R.inj("Credit", R.UNIT, 1)))) {
+  if ((!R.eq(loc[29], r.sensDesTaxesCollectees, R.present(R.inj("Credit", R.UNIT, 1))))) {
     r;
     R.error("AssertionFailed", loc[28]);
   }
@@ -369,7 +369,7 @@ export function testAvoir(testAvoirIn: TestAvoirIn): TestAvoir {
     r;
     R.error("AssertionFailed", loc[35]);
   }
-  if ((!R.eq(loc[38], r.sensDesTaxesCollectees, R.inj("Debit", R.UNIT, 0)))) {
+  if ((!R.eq(loc[38], r.sensDesTaxesCollectees, R.absent))) {
     r;
     R.error("AssertionFailed", loc[37]);
   }
@@ -465,7 +465,7 @@ export const __tests: Record<string, () => unknown> = {
       testFacture1;
       R.error("AssertionFailed", loc[6], "Automatic test for sens_des_ventes: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[7], testFacture1.r.sensDesTaxesCollectees, R.inj("Credit", R.UNIT, 1)))) {
+    if ((!R.eq(loc[7], testFacture1.r.sensDesTaxesCollectees, R.present(R.inj("Credit", R.UNIT, 1))))) {
       testFacture1;
       R.error("AssertionFailed", loc[7], "Automatic test for sens_des_taxes_collectées: inconsistency between interpreter and runtime detected");
     }
@@ -500,7 +500,7 @@ export const __tests: Record<string, () => unknown> = {
       testAvoir1;
       R.error("AssertionFailed", loc[6], "Automatic test for sens_des_ventes: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[7], testAvoir1.r.sensDesTaxesCollectees, R.inj("Debit", R.UNIT, 0)))) {
+    if ((!R.eq(loc[7], testAvoir1.r.sensDesTaxesCollectees, R.absent))) {
       testAvoir1;
       R.error("AssertionFailed", loc[7], "Automatic test for sens_des_taxes_collectées: inconsistency between interpreter and runtime detected");
     }
@@ -535,7 +535,7 @@ export const __tests: Record<string, () => unknown> = {
       testDates1;
       R.error("AssertionFailed", loc[6], "Automatic test for sens_des_ventes: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[7], testDates1.avant.sensDesTaxesCollectees, R.inj("Credit", R.UNIT, 1)))) {
+    if ((!R.eq(loc[7], testDates1.avant.sensDesTaxesCollectees, R.present(R.inj("Credit", R.UNIT, 1))))) {
       testDates1;
       R.error("AssertionFailed", loc[7], "Automatic test for sens_des_taxes_collectées: inconsistency between interpreter and runtime detected");
     }
@@ -563,7 +563,7 @@ export const __tests: Record<string, () => unknown> = {
       testDates1;
       R.error("AssertionFailed", loc[6], "Automatic test for sens_des_ventes: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[7], testDates1.apres.sensDesTaxesCollectees, R.inj("Credit", R.UNIT, 1)))) {
+    if ((!R.eq(loc[7], testDates1.apres.sensDesTaxesCollectees, R.present(R.inj("Credit", R.UNIT, 1))))) {
       testDates1;
       R.error("AssertionFailed", loc[7], "Automatic test for sens_des_taxes_collectées: inconsistency between interpreter and runtime detected");
     }
@@ -591,7 +591,7 @@ export const __tests: Record<string, () => unknown> = {
       testDates1;
       R.error("AssertionFailed", loc[6], "Automatic test for sens_des_ventes: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[7], testDates1.aujourdHui.sensDesTaxesCollectees, R.inj("Debit", R.UNIT, 0)))) {
+    if ((!R.eq(loc[7], testDates1.aujourdHui.sensDesTaxesCollectees, R.absent))) {
       testDates1;
       R.error("AssertionFailed", loc[7], "Automatic test for sens_des_taxes_collectées: inconsistency between interpreter and runtime detected");
     }
