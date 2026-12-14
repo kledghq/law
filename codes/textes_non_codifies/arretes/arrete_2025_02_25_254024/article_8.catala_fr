@@ -1,0 +1,146 @@
+> Module Arrete_2025_02_25_254024_8
+
+## Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 8
+
+__
+
+**Revalorisation et arrondi des montants de l'arrêté.** Revalorisation
+porte un montant en euros de l'arrêté (sa valeur de 2025) à l'année de la
+date d'appréciation : chaque 1er janvier depuis 2026, il est multiplié par
+un plus le taux prévisionnel d'évolution des prix à la consommation hors
+tabac de l'année, puis arrondi à la dizaine de centimes la plus proche
+(premier alinéa). ArrondiForfait arrondit à la dizaine de centimes la plus
+proche un forfait des articles 3, 4 et 5 (second alinéa). Avant le 1er
+février 2025 (article 10), pas de règle ici.
+
+Lecture retenue. Les taux sont ceux du rapport économique, social et
+financier annexé au projet de loi de finances de chaque année, que
+l'appelant passe dans l'ordre des années (2026 d'abord) : aucun texte
+normatif ne les fixe. Chaque année part du montant arrondi de l'année
+précédente.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Arrete202502252540248_2025_02_28
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Revalorisation:
+  entrée date_appréciation contenu date
+  # Montant de l'arrêté, valeur 2025.
+  entrée montant contenu argent
+  # Taux prévisionnels des années 2026 à celle de la date d'appréciation.
+  entrée taux contenu liste de décimal
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat montant_revalorisé contenu argent
+
+déclaration champ d'application ArrondiForfait:
+  entrée date_appréciation contenu date
+  entrée forfait contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat forfait_arrondi contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  # Article 10 : « applicable aux cotisations et contributions dues au titre
+  # des périodes d'activité courant à compter du 1er février 2025 ».
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-02-01|
+  conséquence égal à Arrete202502252540248_2025_02_28
+```
+
+### Version à compter du 2025-02-28 | LEGIARTI000051257115
+
+Les montants mentionnés en euros sont revalorisés chaque année au 1er janvier
+conformément au taux prévisionnel d'évolution en moyenne annuelle des prix à
+la consommation de tous les ménages hors les prix du tabac, qui est prévu pour
+l'année civile considérée, dans le rapport sur la situation et les
+perspectives économiques, sociales et financières de la nation annexé au
+projet de loi de finances pour l'année à venir et arrondis à la dizaine de
+centimes d'euro la plus proche.
+
+Les forfaits déterminés aux articles 3, 4 et 5 sont arrondis à la dizaine de
+centimes d'euro la plus proche.
+
+### Règles
+
+```catala
+champ d'application Revalorisation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « revalorisés chaque année au 1er janvier conformément au taux
+  # prévisionnel [...] et arrondis à la dizaine de centimes d'euro la plus
+  # proche ».
+  définition montant_revalorisé égal à
+    combine tout t parmi taux
+    dans valeur initialement montant
+    avec (arrondi de (valeur * (1,0 + t) * 10,0)) * 0,1
+
+champ d'application ArrondiForfait:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « Les forfaits déterminés aux articles 3, 4 et 5 sont arrondis à la
+  # dizaine de centimes d'euro la plus proche. »
+  définition forfait_arrondi égal à (arrondi de (forfait * 10,0)) * 0,1
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2025-01-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRevalorisation:
+  résultat r2025 contenu Revalorisation
+  résultat r2027 contenu Revalorisation
+  résultat forfait_test contenu ArrondiForfait
+
+champ d'application TestRevalorisation:
+  définition r2025 égal à résultat de Revalorisation avec {
+    -- date_appréciation: |2025-06-30|
+    -- montant: 10,90€
+    -- taux: []
+  }
+  # Taux fictifs de 1,3 % et 1 % : 10,90 × 1,013 = 11,0417 → 11,00 ;
+  # 11,00 × 1,01 = 11,11 → 11,10.
+  définition r2027 égal à résultat de Revalorisation avec {
+    -- date_appréciation: |2027-03-31|
+    -- montant: 10,90€
+    -- taux: [0,013; 0,01]
+  }
+  définition forfait_test égal à résultat de ArrondiForfait avec {
+    -- date_appréciation: |2026-01-31|
+    -- forfait: 3 333,33€
+  }
+  assertion r2025.applicable
+  assertion r2025.montant_revalorisé = 10,90€
+  assertion r2027.montant_revalorisé = 11,10€
+  assertion forfait_test.forfait_arrondi = 3 333,30€
+```

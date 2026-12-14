@@ -1,0 +1,272 @@
+> Module Arrete_2025_02_25_254024_2
+> Usage de Arrete_2025_02_25_254024_8
+
+## Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 2
+
+__
+
+**Avantage logement.** ForfaitLogement donne l'évaluation forfaitaire
+mensuelle du logement fourni par l'employeur (III), selon la rémunération
+brute mensuelle rapportée au plafond mensuel de la sécurité sociale et le
+nombre de pièces, avantages accessoires compris, et l'évaluation par semaine
+(le quart du montant mensuel arrondi à la dizaine de centimes). Les montants
+sont ceux de 2025, revalorisés chaque 1er janvier par l'article 8 (module
+Arrete_2025_02_25_254024_8). Avant le 1er février 2025 (article 10), pas de
+règle ici.
+
+L'évaluation d'après la valeur locative cadastrale ou réelle (II), au choix
+de l'employeur, est une donnée : l'appelant la retient à la place du
+forfait. Le forfait de chaque tranche est revalorisé montant par montant (une
+pièce, pièce supplémentaire).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Arrete202502252540242_2025_02_28
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ForfaitLogement:
+  entrée date_appréciation contenu date
+  entrée taux_revalorisation contenu liste de décimal
+  # Rémunération brute du mois.
+  entrée rémunération_brute_mensuelle contenu argent
+  # Plafond mensuel de la sécurité sociale (article L. 241-3).
+  entrée plafond_mensuel contenu argent
+  # Nombre de pièces du logement (au moins une).
+  entrée nombre_pièces contenu entier
+  interne texte contenu Texte
+  interne rapport contenu décimal
+  interne une_pièce_2025 contenu argent
+  interne pièce_supplémentaire_2025 contenu argent
+  interne revalorisé contenu argent dépend de montant contenu argent
+  résultat applicable contenu booléen
+  résultat pour_une_pièce contenu argent
+  résultat par_pièce_supplémentaire contenu argent
+  résultat mensuel contenu argent
+  résultat hebdomadaire contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  # Article 10 : « applicable aux cotisations et contributions dues au titre
+  # des périodes d'activité courant à compter du 1er février 2025 ».
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-02-01|
+  conséquence égal à Arrete202502252540242_2025_02_28
+```
+
+### Version à compter du 2025-02-28 | LEGIARTI000051257103
+
+I. - Pour les travailleurs salariés et assimilés auxquels l'employeur fournit
+le logement, l'estimation de l'avantage en nature est évaluée soit d'après la
+valeur locative cadastrale ou réelle dans les conditions prévues au II, soit
+d'après la valeur forfaitaire dont les modalités sont prévues au III.
+
+II. - La valeur locative cadastrale retenue pour le calcul de l'avantage en
+nature est actualisée en application de l'article 1518 du code général des
+impôts et revalorisée annuellement en application de l'article 1518 bis du
+code précité.
+
+Lorsque par exception, la valeur locative servant à l'établissement de la taxe
+foncière n'est pas évaluée, l'estimation de l'avantage en nature doit être
+calculée d'après la valeur locative réelle du logement et d'après la valeur
+réelle des avantages accessoires.
+
+III. - L'évaluation forfaitaire prévue au I, qui intègre la prise en compte
+des avantages accessoires, s'effectue pour le mois sur la base du plafond
+prévu à l'article L. 241-3 du code de la sécurité sociale dans les conditions
+suivantes :
+
+Rémunérations brutes mensuelles
+
+Pour 1 pièce
+
+Par pièce supplémentaire
+
+Inférieures à 0,5 fois le PMSS
+
+78,70 €
+
+42,10 €
+
+Égales ou supérieures à 0,5 le PMSS et inférieures à 0,6 fois le PMSS
+
+91,80 €
+
+58,90 €
+
+Égales ou supérieures à 0,6 le PMSS et inférieures à 0,7 fois le PMSS
+
+104,80 €
+
+78,70 €
+
+Égales ou supérieures à 0,7 le PMSS et inférieures à 0,9 fois le PMSS
+
+117,90 €
+
+98,20 €
+
+Égales ou supérieures à 0,9 le PMSS et inférieures à 1,1 fois le PMSS
+
+144,50 €
+
+124,50 €
+
+Égales ou supérieures à 1,1 le PMSS et inférieures à 1,3 fois le PMSS
+
+170,40 €
+
+150,40 €
+
+Égales ou supérieures à 1,3 le PMSS et inférieures à 1,5 fois le PMSS
+
+196,80 €
+
+183,30 €
+
+Supérieures ou égales à 1,5 fois le PMSS
+
+222,70 €
+
+209,60 €
+
+L'évaluation par semaine est égale au quart du montant mensuel arrondi à la
+dizaine de centimes d'euro la plus proche. L'évaluation par semaine ou par
+mois fixée au-dessus s'entend des semaines ou des mois complets quel que soit
+le nombre des jours ouvrables que comptent ces semaines ou ces mois.
+
+### Règles
+
+```catala
+champ d'application ForfaitLogement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à
+    non (texte sous forme AucunTexte) et nombre_pièces >= 1
+
+  définition rapport égal à rémunération_brute_mensuelle / plafond_mensuel
+
+  # Le barème du III : pour une pièce, puis par pièce supplémentaire.
+  définition une_pièce_2025 égal à
+    si rapport < 0,5 alors 78,70€
+    sinon si rapport < 0,6 alors 91,80€
+    sinon si rapport < 0,7 alors 104,80€
+    sinon si rapport < 0,9 alors 117,90€
+    sinon si rapport < 1,1 alors 144,50€
+    sinon si rapport < 1,3 alors 170,40€
+    sinon si rapport < 1,5 alors 196,80€
+    sinon 222,70€
+  définition pièce_supplémentaire_2025 égal à
+    si rapport < 0,5 alors 42,10€
+    sinon si rapport < 0,6 alors 58,90€
+    sinon si rapport < 0,7 alors 78,70€
+    sinon si rapport < 0,9 alors 98,20€
+    sinon si rapport < 1,1 alors 124,50€
+    sinon si rapport < 1,3 alors 150,40€
+    sinon si rapport < 1,5 alors 183,30€
+    sinon 209,60€
+
+  définition revalorisé de montant égal à
+    (résultat de Arrete_2025_02_25_254024_8.Revalorisation avec {
+      -- date_appréciation: date_appréciation
+      -- montant: montant
+      -- taux: taux_revalorisation
+    }).montant_revalorisé
+
+  étiquette sans_texte
+  définition pour_une_pièce égal à 0€
+  exception sans_texte
+  définition pour_une_pièce sous condition applicable
+  conséquence égal à revalorisé de une_pièce_2025
+
+  étiquette sans_texte_pièce
+  définition par_pièce_supplémentaire égal à 0€
+  exception sans_texte_pièce
+  définition par_pièce_supplémentaire sous condition applicable
+  conséquence égal à revalorisé de pièce_supplémentaire_2025
+
+  étiquette sans_texte_mois
+  définition mensuel égal à 0€
+  exception sans_texte_mois
+  définition mensuel sous condition applicable conséquence égal à
+    pour_une_pièce
+    + par_pièce_supplémentaire * (décimal de (nombre_pièces - 1))
+
+  # « L'évaluation par semaine est égale au quart du montant mensuel arrondi
+  # à la dizaine de centimes d'euro la plus proche. »
+  définition hebdomadaire égal à (arrondi de (mensuel * 0,25 * 10,0)) * 0,1
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2025-01-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLogement:
+  résultat avant contenu ForfaitLogement
+  résultat bas contenu ForfaitLogement
+  résultat seuil contenu ForfaitLogement
+  résultat haut contenu ForfaitLogement
+
+champ d'application TestLogement:
+  définition avant égal à résultat de ForfaitLogement avec {
+    -- date_appréciation: |2025-01-31|
+    -- taux_revalorisation: []
+    -- rémunération_brute_mensuelle: 1 800€
+    -- plafond_mensuel: 3 925€
+    -- nombre_pièces: 2
+  }
+  # 1 800 / 3 925 = 0,459 : moins de 0,5 PMSS ; 3 pièces.
+  définition bas égal à résultat de ForfaitLogement avec {
+    -- date_appréciation: |2025-06-30|
+    -- taux_revalorisation: []
+    -- rémunération_brute_mensuelle: 1 800€
+    -- plafond_mensuel: 3 925€
+    -- nombre_pièces: 3
+  }
+  # Exactement 0,9 PMSS : tranche de 0,9 à 1,1 ; 1 pièce.
+  définition seuil égal à résultat de ForfaitLogement avec {
+    -- date_appréciation: |2025-06-30|
+    -- taux_revalorisation: []
+    -- rémunération_brute_mensuelle: 3 532,50€
+    -- plafond_mensuel: 3 925€
+    -- nombre_pièces: 1
+  }
+  # 1,5 PMSS et plus ; 2 pièces.
+  définition haut égal à résultat de ForfaitLogement avec {
+    -- date_appréciation: |2025-06-30|
+    -- taux_revalorisation: []
+    -- rémunération_brute_mensuelle: 7 000€
+    -- plafond_mensuel: 3 925€
+    -- nombre_pièces: 2
+  }
+  assertion non avant.applicable
+  assertion avant.mensuel = 0€
+  assertion bas.mensuel = 162,90€
+  assertion bas.hebdomadaire = 40,70€
+  assertion seuil.mensuel = 144,50€
+  assertion seuil.hebdomadaire = 36,10€
+  assertion haut.mensuel = 432,30€
+```

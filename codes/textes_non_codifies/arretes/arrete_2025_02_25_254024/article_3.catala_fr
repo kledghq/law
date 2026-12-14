@@ -1,0 +1,417 @@
+> Module Arrete_2025_02_25_254024_3
+> Usage de Arrete_2025_02_25_254024_8
+
+## Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 3
+
+__
+
+**Avantage véhicule.** AvantageVéhicule donne l'évaluation annuelle de
+l'utilisation privée d'un véhicule mis à la disposition permanente du
+salarié, au choix de l'employeur sur les dépenses réellement engagées (1° du
+I et II) ou au forfait (2° du I et III) : un pourcentage du coût d'achat ou
+du coût global annuel de la location (location, entretien, assurance, toutes
+taxes comprises), selon la date de mise à disposition (A : jusqu'au 31
+janvier 2025 ; B : à compter du 1er février 2025), l'âge du véhicule et la
+prise en charge du carburant. Pour un véhicule exclusivement électrique, les
+frais d'électricité ne comptent pas et le forfait est diminué d'un
+abattement (C : 50 % dans la limite de 2 000,30 euros par an ; D : 70 % dans
+la limite de 4 582 euros par an). Le forfait est arrondi à la dizaine de
+centimes (article 8) ; les plafonds en euros sont revalorisés chaque 1er
+janvier (article 8, module Arrete_2025_02_25_254024_8). Avant le 1er février
+2025 (article 10), pas de règle ici.
+
+Lectures retenues. « Mis à disposition » s'entend du jour où le véhicule a
+été mis à la disposition du salarié (A, B, C et D). L'abattement ne
+s'applique qu'au forfait (C et D renvoient aux dépenses « mentionnées » au A
+et au B). La condition du c du 6° du I de l'article D. 251-1 du code de
+l'énergie (D) est vérifiée par l'appelant : électrique_éligible. Avec le
+carburant payé, au forfait, l'appelant choisit les frais réels de carburant
+(ajoutés) ou le forfait global. Au réel, un véhicule acheté s'amortit sur
+cinq ans (20 % par an), 10 % au-delà de cinq ans.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Arrete202502252540243_2025_02_28
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application AvantageVéhicule:
+  entrée date_appréciation contenu date
+  entrée taux_revalorisation contenu liste de décimal
+  # Jour de mise à disposition du véhicule.
+  entrée date_mise_à_disposition contenu date
+  # Évaluation au forfait (2° du I) ; faux : dépenses réelles (1° du I).
+  entrée forfait contenu booléen
+  # Véhicule loué, le cas échéant avec option d'achat ; faux : acheté.
+  entrée loué contenu booléen
+  entrée plus_de_cinq_ans contenu booléen
+  # L'employeur paie le carburant.
+  entrée carburant_payé contenu booléen
+  # Au forfait, carburant compris dans le forfait global ; faux : frais réels
+  # de carburant ajoutés.
+  entrée forfait_global_carburant contenu booléen
+  # Véhicule fonctionnant exclusivement à l'électricité (et, pour le D,
+  # respectant la condition de l'article D. 251-1 du code de l'énergie).
+  entrée électrique_éligible contenu booléen
+  # Coût d'achat toutes taxes comprises (véhicule acheté).
+  entrée coût_achat contenu argent
+  # Coût global annuel de la location, de l'entretien et de l'assurance
+  # (véhicule loué).
+  entrée coût_global_annuel contenu argent
+  # Frais de carburant de l'année payés par l'employeur.
+  entrée carburant_annuel contenu argent
+  # Assurance et entretien de l'année (véhicule acheté, au réel).
+  entrée assurance_entretien_annuels contenu argent
+  interne texte contenu Texte
+  interne période_b contenu booléen
+  interne carburant contenu booléen
+  interne forfait_brut contenu argent
+  interne réel contenu argent
+  interne abattement_taux contenu décimal
+  interne abattement_plafond_2025 contenu argent
+  résultat applicable contenu booléen
+  résultat abattement contenu argent
+  # Évaluation annuelle de l'avantage.
+  résultat annuel contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  # Article 10 : « applicable aux cotisations et contributions dues au titre
+  # des périodes d'activité courant à compter du 1er février 2025 ».
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-02-01|
+  conséquence égal à Arrete202502252540243_2025_02_28
+```
+
+### Version à compter du 2025-02-28 | LEGIARTI000051257105
+
+I. - Lorsque l'employeur met à la disposition permanente du travailleur
+salarié ou assimilé un véhicule, l'avantage en nature constitué par
+l'utilisation privée du véhicule est évalué selon le choix de l'employeur :
+
+1° Soit sur la base des dépenses réellement engagées ;
+
+2° Soit sur la base d'un forfait annuel estimé en pourcentage du coût d'achat
+du véhicule ou sur le coût global annuel comprenant la location, l'entretien
+et l'assurance du véhicule en location ou en location avec option d'achat,
+toutes taxes comprises.
+
+II. - L'évaluation prévue au 1° du I comprend :
+
+- lorsque le véhicule est acheté, l'amortissement de l'achat du véhicule sur
+cinq ans, l'assurance et les frais d'entretien et, le cas échéant, les frais
+de carburant. Si le véhicule a plus de cinq ans, l'amortissement de l'achat du
+véhicule est de 10 % ;
+
+- lorsque le véhicule est loué ou loué avec option d'achat, le coût global
+annuel de la location, l'entretien et l'assurance du véhicule et, le cas
+échéant, les frais de carburant.
+
+III. - L'évaluation prévue au 2° du I est établie comme suit :
+
+A. - Pour les véhicules mis à disposition jusqu'au 31 janvier 2025 :
+
+- pour un véhicule acheté, l'évaluation est effectuée sur la base de 9 % du
+coût d'achat et lorsque le véhicule a plus de cinq ans sur la base de 6 % du
+coût d'achat. Lorsque l'employeur paie le carburant du véhicule, l'avantage
+est évalué suivant ces derniers pourcentages auxquels s'ajoute l'évaluation
+des dépenses du carburant à partir des frais réellement engagés ou suivant un
+forfait global de 12 % du coût d'achat du véhicule et de 9 % lorsque le
+véhicule a plus de cinq ans ;
+
+- pour un véhicule loué ou en location avec option d'achat, l'évaluation est
+effectuée sur la base de 30 % du coût global annuel comprenant la location,
+l'entretien et l'assurance du véhicule. Lorsque l'employeur paie le carburant
+du véhicule, l'avantage est évalué suivant ce dernier pourcentage auquel
+s'ajoute l'évaluation des dépenses de carburant à partir des frais réellement
+engagés ou suivant un forfait global de 40 % du coût global annuel comprenant
+la location, l'entretien, l'assurance du véhicule et le carburant.
+
+B. - Pour les véhicules mis à disposition à compter du 1er février 2025 :
+
+- lorsque le véhicule est acheté, l'évaluation est effectuée sur la base de 15
+% du coût d'achat et lorsque le véhicule a plus de cinq ans sur la base de 10
+% du coût d'achat. Lorsque l'employeur paie le carburant du véhicule,
+l'avantage est évalué suivant ces derniers pourcentages auxquels s'ajoute
+l'évaluation des dépenses du carburant à partir des frais réellement engagés
+ou suivant un forfait global de 20 % du coût d'achat du véhicule et de 15 %
+lorsque le véhicule a plus de cinq ans ;
+
+- lorsque le véhicule est loué, le cas échéant avec option d'achat,
+l'évaluation est effectuée sur la base de 50 % du coût global annuel
+comprenant la location, l'entretien et l'assurance du véhicule. Lorsque
+l'employeur paie le carburant du véhicule, l'avantage est évalué suivant ce
+dernier pourcentage auquel s'ajoute l'évaluation des dépenses de carburant à
+partir des frais réellement engagés ou suivant un forfait global de 67 % du
+coût global annuel comprenant la location, l'entretien, l'assurance du
+véhicule et le carburant.
+
+C. - Pour un véhicule mis à disposition durant une période comprise entre le
+1er janvier 2020 et le 31 janvier 2025 fonctionnant exclusivement au moyen de
+l'énergie électrique, les dépenses mentionnées au présent A ne tiennent pas
+compte des frais d'électricité engagés par l'employeur pour la recharge du
+véhicule et sont évaluées après application d'un abattement de 50 % dans la
+limite de 2000,30 euros par an.
+
+D. - Pour un véhicule mis à disposition durant une période comprise entre le
+1er février 2025 et 31 décembre 2027 fonctionnant exclusivement au moyen de
+l'énergie électrique, et respectant la condition définie au c du 6° du I de
+l'article D. 251-1 du code de l'énergie, les dépenses mentionnées au B ne
+tiennent pas compte des frais d'électricité engagés par l'employeur pour la
+recharge du véhicule et sont évaluées après application d'un abattement de 70
+% dans la limite de 4 582 euros par an.
+
+### Règles
+
+```catala
+champ d'application AvantageVéhicule:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition période_b égal à date_mise_à_disposition >= |2025-02-01|
+  # C et D : « ne tiennent pas compte des frais d'électricité ».
+  définition carburant égal à carburant_payé et non électrique_éligible
+
+  # III, A et B.
+  définition forfait_brut égal à
+    si non loué alors
+      (si carburant et forfait_global_carburant alors
+        coût_achat *
+          (si période_b alors (si plus_de_cinq_ans alors 15% sinon 20%)
+           sinon (si plus_de_cinq_ans alors 9% sinon 12%))
+       sinon
+        coût_achat *
+          (si période_b alors (si plus_de_cinq_ans alors 10% sinon 15%)
+           sinon (si plus_de_cinq_ans alors 6% sinon 9%))
+        + (si carburant alors carburant_annuel sinon 0€))
+    sinon
+      (si carburant et forfait_global_carburant alors
+        (coût_global_annuel + carburant_annuel)
+          * (si période_b alors 67% sinon 40%)
+       sinon
+        coût_global_annuel * (si période_b alors 50% sinon 30%)
+        + (si carburant alors carburant_annuel sinon 0€))
+
+  # II : dépenses réellement engagées.
+  définition réel égal à
+    (si loué alors coût_global_annuel
+     sinon coût_achat * (si plus_de_cinq_ans alors 10% sinon 20%)
+       + assurance_entretien_annuels)
+    + (si carburant alors carburant_annuel sinon 0€)
+
+  # C : mis à disposition entre le 1er janvier 2020 et le 31 janvier 2025 ;
+  # D : entre le 1er février 2025 et le 31 décembre 2027.
+  définition abattement_taux égal à
+    si non électrique_éligible ou non forfait alors 0,0
+    sinon si date_mise_à_disposition >= |2020-01-01|
+      et date_mise_à_disposition <= |2025-01-31| alors 50%
+    sinon si date_mise_à_disposition >= |2025-02-01|
+      et date_mise_à_disposition <= |2027-12-31| alors 70%
+    sinon 0,0
+  définition abattement_plafond_2025 égal à
+    si période_b alors 4 582€ sinon 2 000,30€
+  définition abattement égal à
+    soit plafond égal à
+      (résultat de Arrete_2025_02_25_254024_8.Revalorisation avec {
+        -- date_appréciation: date_appréciation
+        -- montant: abattement_plafond_2025
+        -- taux: taux_revalorisation
+      }).montant_revalorisé dans
+    soit brut égal à forfait_brut * abattement_taux dans
+    si brut < plafond alors brut sinon plafond
+
+  étiquette sans_texte
+  définition annuel égal à 0€
+  exception sans_texte
+  définition annuel sous condition applicable conséquence égal à
+    si forfait alors
+      (résultat de Arrete_2025_02_25_254024_8.ArrondiForfait avec {
+        -- date_appréciation: date_appréciation
+        -- forfait: forfait_brut - abattement
+      }).forfait_arrondi
+    sinon réel
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2025-01-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVéhicule:
+  résultat avant contenu AvantageVéhicule
+  résultat acheté contenu AvantageVéhicule
+  résultat acheté_global contenu AvantageVéhicule
+  résultat ancien_régime contenu AvantageVéhicule
+  résultat loué_global contenu AvantageVéhicule
+  résultat électrique contenu AvantageVéhicule
+  résultat électrique_plafond contenu AvantageVéhicule
+  résultat réel contenu AvantageVéhicule
+
+champ d'application TestVéhicule:
+  définition avant égal à résultat de AvantageVéhicule avec {
+    -- date_appréciation: |2025-01-31|
+    -- taux_revalorisation: []
+    -- date_mise_à_disposition: |2024-01-01|
+    -- forfait: vrai
+    -- loué: faux
+    -- plus_de_cinq_ans: faux
+    -- carburant_payé: faux
+    -- forfait_global_carburant: faux
+    -- électrique_éligible: faux
+    -- coût_achat: 30 000€
+    -- coût_global_annuel: 0€
+    -- carburant_annuel: 0€
+    -- assurance_entretien_annuels: 0€
+  }
+  # Acheté 30 000 € en mars 2025, sans carburant : 15 % = 4 500 €.
+  définition acheté égal à résultat de AvantageVéhicule avec {
+    -- date_appréciation: |2025-06-30|
+    -- taux_revalorisation: []
+    -- date_mise_à_disposition: |2025-03-01|
+    -- forfait: vrai
+    -- loué: faux
+    -- plus_de_cinq_ans: faux
+    -- carburant_payé: faux
+    -- forfait_global_carburant: faux
+    -- électrique_éligible: faux
+    -- coût_achat: 30 000€
+    -- coût_global_annuel: 0€
+    -- carburant_annuel: 0€
+    -- assurance_entretien_annuels: 0€
+  }
+  # Même véhicule, carburant au forfait global : 20 % = 6 000 €.
+  définition acheté_global égal à résultat de AvantageVéhicule avec {
+    -- date_appréciation: |2025-06-30|
+    -- taux_revalorisation: []
+    -- date_mise_à_disposition: |2025-03-01|
+    -- forfait: vrai
+    -- loué: faux
+    -- plus_de_cinq_ans: faux
+    -- carburant_payé: vrai
+    -- forfait_global_carburant: vrai
+    -- électrique_éligible: faux
+    -- coût_achat: 30 000€
+    -- coût_global_annuel: 0€
+    -- carburant_annuel: 2 000€
+    -- assurance_entretien_annuels: 0€
+  }
+  # Mis à disposition en 2024, plus de cinq ans, carburant réel : 6 % de
+  # 30 000 + 2 000 = 3 800 €.
+  définition ancien_régime égal à résultat de AvantageVéhicule avec {
+    -- date_appréciation: |2025-06-30|
+    -- taux_revalorisation: []
+    -- date_mise_à_disposition: |2024-01-01|
+    -- forfait: vrai
+    -- loué: faux
+    -- plus_de_cinq_ans: vrai
+    -- carburant_payé: vrai
+    -- forfait_global_carburant: faux
+    -- électrique_éligible: faux
+    -- coût_achat: 30 000€
+    -- coût_global_annuel: 0€
+    -- carburant_annuel: 2 000€
+    -- assurance_entretien_annuels: 0€
+  }
+  # Loué 9 000 € par an, carburant 2 000 € au forfait global : 67 % de
+  # 11 000 = 7 370 €.
+  définition loué_global égal à résultat de AvantageVéhicule avec {
+    -- date_appréciation: |2025-06-30|
+    -- taux_revalorisation: []
+    -- date_mise_à_disposition: |2025-03-01|
+    -- forfait: vrai
+    -- loué: vrai
+    -- plus_de_cinq_ans: faux
+    -- carburant_payé: vrai
+    -- forfait_global_carburant: vrai
+    -- électrique_éligible: faux
+    -- coût_achat: 0€
+    -- coût_global_annuel: 9 000€
+    -- carburant_annuel: 2 000€
+    -- assurance_entretien_annuels: 0€
+  }
+  # Électrique acheté 20 000 € en 2025 : 15 % = 3 000 €, abattement 70 % =
+  # 2 100 €, avantage 900 €.
+  définition électrique égal à résultat de AvantageVéhicule avec {
+    -- date_appréciation: |2025-06-30|
+    -- taux_revalorisation: []
+    -- date_mise_à_disposition: |2025-03-01|
+    -- forfait: vrai
+    -- loué: faux
+    -- plus_de_cinq_ans: faux
+    -- carburant_payé: vrai
+    -- forfait_global_carburant: vrai
+    -- électrique_éligible: vrai
+    -- coût_achat: 20 000€
+    -- coût_global_annuel: 0€
+    -- carburant_annuel: 0€
+    -- assurance_entretien_annuels: 0€
+  }
+  # Électrique loué 15 000 € par an : 50 % = 7 500 €, abattement 70 % =
+  # 5 250 € plafonné à 4 582 €, avantage 2 918 €.
+  définition électrique_plafond égal à résultat de AvantageVéhicule avec {
+    -- date_appréciation: |2025-06-30|
+    -- taux_revalorisation: []
+    -- date_mise_à_disposition: |2025-03-01|
+    -- forfait: vrai
+    -- loué: vrai
+    -- plus_de_cinq_ans: faux
+    -- carburant_payé: faux
+    -- forfait_global_carburant: faux
+    -- électrique_éligible: vrai
+    -- coût_achat: 0€
+    -- coût_global_annuel: 15 000€
+    -- carburant_annuel: 0€
+    -- assurance_entretien_annuels: 0€
+  }
+  # Au réel, acheté 30 000 € : 20 % + 1 500 € d'assurance et d'entretien +
+  # 2 000 € de carburant = 9 500 €.
+  définition réel égal à résultat de AvantageVéhicule avec {
+    -- date_appréciation: |2025-06-30|
+    -- taux_revalorisation: []
+    -- date_mise_à_disposition: |2025-03-01|
+    -- forfait: faux
+    -- loué: faux
+    -- plus_de_cinq_ans: faux
+    -- carburant_payé: vrai
+    -- forfait_global_carburant: faux
+    -- électrique_éligible: faux
+    -- coût_achat: 30 000€
+    -- coût_global_annuel: 0€
+    -- carburant_annuel: 2 000€
+    -- assurance_entretien_annuels: 1 500€
+  }
+  assertion non avant.applicable
+  assertion avant.annuel = 0€
+  assertion acheté.annuel = 4 500€
+  assertion acheté_global.annuel = 6 000€
+  assertion ancien_régime.annuel = 3 800€
+  assertion loué_global.annuel = 7 370€
+  assertion électrique.abattement = 2 100€
+  assertion électrique.annuel = 900€
+  assertion électrique_plafond.abattement = 4 582€
+  assertion électrique_plafond.annuel = 2 918€
+  assertion réel.annuel = 9 500€
+```
