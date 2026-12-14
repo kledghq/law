@@ -74,6 +74,8 @@ déclaration champ d'application ÉchéanceDéclarative:
   # ou de fin de régime de l'article D. 162-2 qui ne s'achève pas à la clôture
   # de l'exercice).
   résultat échéance contenu optionnel de date
+  # Rang du jour ouvré de la date limite après le 1er mai.
+  résultat rang_jour_ouvré_de_mai contenu entier
 ```
 
 ### Texte applicable
@@ -258,6 +260,10 @@ champ d'application ÉchéanceDéclarative:
     Date.depuis_année_mois_jour de
       (Date.accès_année de premier), (Date.accès_mois de premier), quantième
 
+  # « Deuxième jour ouvré du mois de mai » : le rang de ce jour ouvré.
+  définition rang_jour_ouvré_de_mai sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 2
+
   # « Deuxième jour ouvré du mois de mai de l'année suivante »
   définition deuxième_jour_ouvré_de_mai égal à
     soit premier_mai égal à
@@ -266,7 +272,7 @@ champ d'application ÉchéanceDéclarative:
       transforme chaque n parmi [0; 1; 2; 3; 4; 5; 6; 7; 8; 9; 10]
       en premier_mai + (n * 1 jour) dans
     soit ouvrés égal à liste de j parmi jours_de_mai tel que ouvré de j dans
-    selon (Liste.nième_élément de ouvrés, 2) sous forme
+    selon (Liste.nième_élément de ouvrés, rang_jour_ouvré_de_mai) sous forme
     -- Présent contenu j: j
     -- Absent: impossible
 
@@ -525,4 +531,18 @@ champ d'application TestAnnuelVersions:
   assertion b.échéance = Présent contenu |2025-06-25|
   assertion c.échéance = Présent contenu |2025-04-25|
   assertion d.échéance = Présent contenu |2027-04-25|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRangJourOuvré:
+  résultat r contenu ÉchéanceDéclarative
+
+champ d'application TestRangJourOuvré:
+  définition r égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2026-12-31| -- régime: Simplifié
+    -- période: AnnéeCivile -- fin_période: |2026-12-31|
+    -- clôture_exercice: |2026-12-31| -- jour_a161_29: 19 }
+  assertion r.rang_jour_ouvré_de_mai = 2
+  assertion r.échéance = Présent contenu |2027-05-04|
 ```

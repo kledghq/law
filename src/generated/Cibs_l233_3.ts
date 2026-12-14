@@ -19,49 +19,64 @@ import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 import * as cibsL233_9 from "./Cibs_l233_9.js"
 import * as cibsL233_10 from "./Cibs_l233_10.js"
+import * as cibsL233_13 from "./Cibs_l233_13.js"
 
-const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 39, 12, 39, 17, ["Code des impositions sur les biens et services, article L233-3"])
-const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 55, 12, 55, 29, ["Code des impositions sur les biens et services, article L233-3"])
-const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 57, 12, 57, 30, ["Code des impositions sur les biens et services, article L233-3"])
-const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 58, 12, 58, 40, ["Code des impositions sur les biens et services, article L233-3"])
-const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 59, 12, 59, 38, ["Code des impositions sur les biens et services, article L233-3"])
-const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 60, 12, 60, 22, ["Code des impositions sur les biens et services, article L233-3"])
-const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 68, 27, 68, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L233-3"])
-const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 72, 22, 72, 26, ["Texte applicable", "Code des impositions sur les biens et services, article L233-3"])
-const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 76, 5, 77, 57, ["Texte applicable", "Code des impositions sur les biens et services, article L233-3"])
-const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 79, 30, 80, 48, ["Texte applicable", "Code des impositions sur les biens et services, article L233-3"])
-const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 82, 5, 83, 50, ["Texte applicable", "Code des impositions sur les biens et services, article L233-3"])
-const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 114, 18, 114, 23, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
-const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 116, 5, 118, 79, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
-const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 117, 18, 117, 26, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
-const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 118, 39, 118, 60, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
-const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 121, 18, 121, 23, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
-const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 123, 5, 125, 78, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
-const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 124, 18, 124, 26, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
-const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 125, 39, 125, 60, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
-const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 128, 18, 128, 23, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
-const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 130, 5, 140, 53, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
-const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 143, 18, 143, 23, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
-const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 145, 5, 155, 44, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
-const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 159, 18, 159, 23, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
-const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 161, 5, 164, 24, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
-const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 172, 12, 172, 17, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
-const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 176, 5, 177, 52, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
-const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 178, 3, 178, 40, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
-const $P28 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 182, 12, 182, 13, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
-const $P29 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 186, 23, 197, 4, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
-const $P30 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 198, 3, 198, 29, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
-const $P31 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 202, 12, 202, 13, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
-const $P32 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 206, 23, 217, 4, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
-const $P33 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 218, 3, 218, 29, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
-const $P34 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 222, 12, 222, 13, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
-const $P35 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 226, 23, 237, 4, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
-const $P36 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 238, 3, 238, 25, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
-const $P37 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 242, 12, 242, 13, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
-const $P38 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 246, 23, 257, 4, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
-const $P39 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 258, 3, 258, 63, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
-const $P40 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l233_9.catala_fr", 18, 10, 18, 33, ["Code des impositions sur les biens et services, article L233-9"])
-const $P41 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l233_9.catala_fr", 19, 10, 19, 24, ["Code des impositions sur les biens et services, article L233-9"])
+const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 47, 12, 47, 17, ["Code des impositions sur les biens et services, article L233-3"])
+const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 68, 11, 68, 17, ["Code des impositions sur les biens et services, article L233-3"])
+const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 69, 12, 69, 29, ["Code des impositions sur les biens et services, article L233-3"])
+const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 71, 12, 71, 30, ["Code des impositions sur les biens et services, article L233-3"])
+const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 72, 12, 72, 40, ["Code des impositions sur les biens et services, article L233-3"])
+const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 73, 12, 73, 38, ["Code des impositions sur les biens et services, article L233-3"])
+const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 74, 12, 74, 22, ["Code des impositions sur les biens et services, article L233-3"])
+const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 82, 27, 82, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L233-3"])
+const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 86, 22, 86, 26, ["Texte applicable", "Code des impositions sur les biens et services, article L233-3"])
+const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 90, 5, 91, 57, ["Texte applicable", "Code des impositions sur les biens et services, article L233-3"])
+const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 93, 30, 94, 48, ["Texte applicable", "Code des impositions sur les biens et services, article L233-3"])
+const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 96, 5, 97, 50, ["Texte applicable", "Code des impositions sur les biens et services, article L233-3"])
+const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 128, 18, 128, 23, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 130, 5, 132, 79, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 131, 18, 131, 26, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 132, 39, 132, 60, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 135, 18, 135, 23, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 137, 5, 139, 78, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 138, 18, 138, 26, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 139, 39, 139, 60, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 144, 5, 151, 46, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 154, 5, 158, 84, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 156, 10, 156, 33, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 157, 32, 157, 56, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 158, 10, 158, 24, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 158, 43, 158, 67, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 160, 5, 164, 85, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 162, 10, 162, 33, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P28 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 163, 32, 163, 57, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P29 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 164, 10, 164, 24, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P30 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 164, 43, 164, 68, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P31 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 167, 18, 167, 23, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P32 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 170, 5, 180, 53, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P33 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 183, 18, 183, 23, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P34 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 185, 5, 195, 44, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P35 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 199, 18, 199, 23, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P36 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 201, 5, 204, 24, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L233-3"])
+const $P37 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 212, 12, 212, 17, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
+const $P38 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 216, 5, 217, 52, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
+const $P39 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 218, 3, 218, 40, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
+const $P40 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 222, 12, 222, 13, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
+const $P41 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 226, 23, 238, 4, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
+const $P42 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 239, 3, 239, 29, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
+const $P43 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 243, 12, 243, 13, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
+const $P44 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 247, 23, 259, 4, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
+const $P45 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 260, 3, 260, 29, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
+const $P46 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 264, 12, 264, 13, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
+const $P47 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 268, 23, 280, 4, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
+const $P48 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 281, 3, 281, 25, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
+const $P49 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 285, 12, 285, 13, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
+const $P50 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 289, 23, 301, 4, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
+const $P51 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 302, 3, 302, 63, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
+const $P52 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 308, 12, 308, 13, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
+const $P53 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 311, 23, 323, 4, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
+const $P54 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 325, 3, 325, 61, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
+const $P55 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr", 326, 3, 326, 25, ["Tests", "Code des impositions sur les biens et services, article L233-3"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -118,6 +133,10 @@ export interface TestGrandeEntreprise {
   readonly r: EntrepriseFranchisee;
 }
 
+export interface TestDebutDAnnee2027 {
+  readonly r: EntrepriseFranchisee;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -129,6 +148,7 @@ export interface EntrepriseFranchiseeIn {
   readonly renonciationIn: boolean;
   readonly chiffreAffairesAnneePrecedenteIn: ChiffreAffaires;
   readonly chiffreAffairesAnneeEnCoursIn: ChiffreAffaires;
+  readonly debutActiviteIn: R.Option<R.CDate>;
 }
 
 export interface TestAvant2027In {
@@ -146,7 +166,10 @@ export interface TestAvocatSousPlafonds2027In {
 export interface TestGrandeEntrepriseIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41];
+export interface TestDebutDAnnee2027In {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -157,12 +180,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2027, 1, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Cibs", R.UNIT, 1), loc[7]] as const);
+    texte1 = R.present([R.inj("Cibs", R.UNIT, 1), loc[8]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[6]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[7]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -185,6 +208,7 @@ export function entrepriseFranchisee(entrepriseFranchiseeIn: EntrepriseFranchise
   let renonciation!: boolean;
   let chiffreAffairesAnneePrecedente!: ChiffreAffaires;
   let chiffreAffairesAnneeEnCours!: ChiffreAffaires;
+  let debutActivite!: R.Option<R.CDate>;
   let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
   let result!: TexteApplicable;
   let result1!: TexteApplicable;
@@ -194,19 +218,28 @@ export function entrepriseFranchisee(entrepriseFranchiseeIn: EntrepriseFranchise
   let plafondsDerogatoires!: R.Option<readonly [cibsL233_10.PlafondsFranchiseDerogatoires, R.SourcePosition]>;
   let result__2!: cibsL233_10.PlafondsFranchiseDerogatoires;
   let result1__2!: cibsL233_10.PlafondsFranchiseDerogatoires;
-  let plafondPrincipal!: cibsL233_9.Plafond;
-  let plafondPrincipal__1!: R.Option<readonly [cibsL233_9.Plafond, R.SourcePosition]>;
-  let plafondPrincipal1!: boolean;
-  let plafondPrincipal1__1!: Texte;
+  let plafondPrincipalEntier!: R.Option<readonly [cibsL233_9.Plafond, R.SourcePosition]>;
+  let plafondPrincipalEntier__1!: boolean;
+  let plafondPrincipalEntier1!: Texte;
   let arg!: any;
-  let plafondPrincipal1__2!: cibsL233_9.Plafond;
-  let plafondPrincipal12!: any;
+  let plafondPrincipalEntier__2!: cibsL233_9.Plafond;
+  let plafondPrincipalEntier2!: any;
+  let plafondSecondaireEntier!: R.Option<readonly [cibsL233_9.Plafond, R.SourcePosition]>;
+  let plafondSecondaireEntier__1!: boolean;
+  let plafondSecondaireEntier1!: Texte;
+  let plafondSecondaireEntier__2!: cibsL233_9.Plafond;
+  let plafondSecondaireEntier2!: any;
+  let ajuste!: ((a0: R.Integer, a1: R.Money) => R.Money);
+  let plafondPrincipal!: cibsL233_9.Plafond;
+  let annee!: R.Integer;
+  let plafondPrincipal__1!: cibsL233_9.Plafond;
+  let plafondPrincipal__2!: cibsL233_9.Plafond;
+  let plafondPrincipal__3!: R.Option<readonly [cibsL233_9.Plafond, R.SourcePosition]>;
   let plafondSecondaire!: cibsL233_9.Plafond;
-  let plafondSecondaire__1!: R.Option<readonly [cibsL233_9.Plafond, R.SourcePosition]>;
-  let plafondSecondaire1!: boolean;
-  let plafondSecondaire1__1!: Texte;
-  let plafondSecondaire1__2!: cibsL233_9.Plafond;
-  let plafondSecondaire12!: any;
+  let annee__1!: R.Integer;
+  let plafondSecondaire__1!: cibsL233_9.Plafond;
+  let plafondSecondaire__2!: cibsL233_9.Plafond;
+  let plafondSecondaire__3!: R.Option<readonly [cibsL233_9.Plafond, R.SourcePosition]>;
   let depassementAnneePrecedente!: boolean;
   let depassementAnneePrecedente__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   let depassementAnneePrecedente1!: boolean;
@@ -227,107 +260,165 @@ export function entrepriseFranchisee(entrepriseFranchiseeIn: EntrepriseFranchise
   renonciation = entrepriseFranchiseeIn.renonciationIn;
   chiffreAffairesAnneePrecedente = entrepriseFranchiseeIn.chiffreAffairesAnneePrecedenteIn;
   chiffreAffairesAnneeEnCours = entrepriseFranchiseeIn.chiffreAffairesAnneeEnCoursIn;
+  debutActivite = entrepriseFranchiseeIn.debutActiviteIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[8]] as const);
+  texte = R.present([result1.texte, loc[9]] as const);
   result__1 = cibsL233_9.plafondsFranchise({ dateAppreciationIn: dateAppreciation });
   result1__1 = { toutesOperations: result__1.toutesOperations, prestationsDeServices: result__1.prestationsDeServices };
-  plafonds = R.present([result1__1, loc[9]] as const);
+  plafonds = R.present([result1__1, loc[10]] as const);
   result__2 = cibsL233_10.plafondsFranchiseDerogatoires({ dateAppreciationIn: dateAppreciation });
   result1__2 = { operationsMetiers: result__2.operationsMetiers, autresOperations: result__2.autresOperations };
-  plafondsDerogatoires = R.present([result1__2, loc[10]] as const);
+  plafondsDerogatoires = R.present([result1__2, loc[11]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[12]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
-    plafondPrincipal1__1 = arg[0];
+    plafondPrincipalEntier1 = arg[0];
   }
-  if (plafondPrincipal1__1.tag === "AucunTexte") {
-    plafondPrincipal1 = false;
+  if (plafondPrincipalEntier1.tag === "AucunTexte") {
+    plafondPrincipalEntier__1 = false;
   }
-  else if (plafondPrincipal1__1.tag === "Cibs") {
-    plafondPrincipal1 = true;
+  else if (plafondPrincipalEntier1.tag === "Cibs") {
+    plafondPrincipalEntier__1 = true;
   }
-  if (plafondPrincipal1) {
+  if (plafondPrincipalEntier__1) {
     if (activite.tag === "Generale") {
       if (plafonds.tag === "Absent") {
-        R.error("NoValue", loc[13]);
-      }
-      else if (plafonds.tag === "Present") {
-        arg = plafonds.value;
-        plafondPrincipal12 = arg[0];
-      }
-      plafondPrincipal1__2 = plafondPrincipal12.toutesOperations;
-    }
-    else if (activite.tag === "AvocatAuteurArtisteInterprete") {
-      if (plafondsDerogatoires.tag === "Absent") {
         R.error("NoValue", loc[14]);
       }
-      else if (plafondsDerogatoires.tag === "Present") {
-        arg = plafondsDerogatoires.value;
-        plafondPrincipal12 = arg[0];
-      }
-      plafondPrincipal1__2 = plafondPrincipal12.operationsMetiers;
-    }
-    plafondPrincipal__1 = R.present([plafondPrincipal1__2, loc[12]] as const);
-  } else {
-     plafondPrincipal__1 = R.absent;
-  }
-  if (plafondPrincipal__1.tag === "Absent") {
-    R.error("NoValue", loc[1]);
-  }
-  else if (plafondPrincipal__1.tag === "Present") {
-    arg = plafondPrincipal__1.value;
-    plafondPrincipal = arg[0];
-  }
-  if (texte.tag === "Absent") {
-    R.error("NoValue", loc[15]);
-  }
-  else if (texte.tag === "Present") {
-    arg = texte.value;
-    plafondSecondaire1__1 = arg[0];
-  }
-  if (plafondSecondaire1__1.tag === "AucunTexte") {
-    plafondSecondaire1 = false;
-  }
-  else if (plafondSecondaire1__1.tag === "Cibs") {
-    plafondSecondaire1 = true;
-  }
-  if (plafondSecondaire1) {
-    if (activite.tag === "Generale") {
-      if (plafonds.tag === "Absent") {
-        R.error("NoValue", loc[17]);
-      }
       else if (plafonds.tag === "Present") {
         arg = plafonds.value;
-        plafondSecondaire12 = arg[0];
+        plafondPrincipalEntier2 = arg[0];
       }
-      plafondSecondaire1__2 = plafondSecondaire12.prestationsDeServices;
+      plafondPrincipalEntier__2 = plafondPrincipalEntier2.toutesOperations;
     }
     else if (activite.tag === "AvocatAuteurArtisteInterprete") {
       if (plafondsDerogatoires.tag === "Absent") {
-        R.error("NoValue", loc[18]);
+        R.error("NoValue", loc[15]);
       }
       else if (plafondsDerogatoires.tag === "Present") {
         arg = plafondsDerogatoires.value;
-        plafondSecondaire12 = arg[0];
+        plafondPrincipalEntier2 = arg[0];
       }
-      plafondSecondaire1__2 = plafondSecondaire12.autresOperations;
+      plafondPrincipalEntier__2 = plafondPrincipalEntier2.operationsMetiers;
     }
-    plafondSecondaire__1 = R.present([plafondSecondaire1__2, loc[16]] as const);
+    plafondPrincipalEntier = R.present([plafondPrincipalEntier__2, loc[13]] as const);
   } else {
-     plafondSecondaire__1 = R.absent;
+     plafondPrincipalEntier = R.absent;
   }
-  if (plafondSecondaire__1.tag === "Absent") {
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[16]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    plafondSecondaireEntier1 = arg[0];
+  }
+  if (plafondSecondaireEntier1.tag === "AucunTexte") {
+    plafondSecondaireEntier__1 = false;
+  }
+  else if (plafondSecondaireEntier1.tag === "Cibs") {
+    plafondSecondaireEntier__1 = true;
+  }
+  if (plafondSecondaireEntier__1) {
+    if (activite.tag === "Generale") {
+      if (plafonds.tag === "Absent") {
+        R.error("NoValue", loc[18]);
+      }
+      else if (plafonds.tag === "Present") {
+        arg = plafonds.value;
+        plafondSecondaireEntier2 = arg[0];
+      }
+      plafondSecondaireEntier__2 = plafondSecondaireEntier2.prestationsDeServices;
+    }
+    else if (activite.tag === "AvocatAuteurArtisteInterprete") {
+      if (plafondsDerogatoires.tag === "Absent") {
+        R.error("NoValue", loc[19]);
+      }
+      else if (plafondsDerogatoires.tag === "Present") {
+        arg = plafondsDerogatoires.value;
+        plafondSecondaireEntier2 = arg[0];
+      }
+      plafondSecondaireEntier__2 = plafondSecondaireEntier2.autresOperations;
+    }
+    plafondSecondaireEntier = R.present([plafondSecondaireEntier__2, loc[17]] as const);
+  } else {
+     plafondSecondaireEntier = R.absent;
+  }
+  ajuste = (anneeDeReference: R.Integer, montant: R.Money): R.Money => {
+             let ajuste__1!: R.Money;
+             let debut!: R.CDate;
+             let result__3!: cibsL233_13.PlafondAjuste;
+             let result1__3!: cibsL233_13.PlafondAjuste;
+             let ajuste__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+             let arg!: readonly [R.Money, R.SourcePosition];
+             if (debutActivite.tag === "Absent") {
+               ajuste__1 = montant;
+             }
+             else if (debutActivite.tag === "Present") {
+               debut = debutActivite.value;
+               result__3 = cibsL233_13.plafondAjuste({ dateAppreciationIn: dateAppreciation, anneeIn: anneeDeReference, debutActiviteIn: debut, plafondIn: montant });
+               result1__3 = { proportion: result__3.proportion, plafondAjuste: result__3.plafondAjuste };
+               ajuste__1 = result1__3.plafondAjuste;
+             }
+             ajuste__2 = R.present([ajuste__1, loc[20]] as const);
+             if (ajuste__2.tag === "Absent") {
+               R.error("NoValue", loc[1]);
+             }
+             else if (ajuste__2.tag === "Present") {
+               arg = ajuste__2.value;
+               return arg[0];
+             }
+  };
+  annee = dateFr.accesAnnee(dateAppreciation);
+  if (plafondPrincipalEntier.tag === "Absent") {
+    R.error("NoValue", loc[23]);
+  }
+  else if (plafondPrincipalEntier.tag === "Present") {
+    arg = plafondPrincipalEntier.value;
+    plafondPrincipal__1 = arg[0];
+  }
+  if (plafondPrincipalEntier.tag === "Absent") {
+    R.error("NoValue", loc[25]);
+  }
+  else if (plafondPrincipalEntier.tag === "Present") {
+    arg = plafondPrincipalEntier.value;
+    plafondPrincipal__2 = arg[0];
+  }
+  plafondPrincipal__3 = R.present([{ anneeCivilePrecedente: ajuste((annee - BigInt(1)), plafondPrincipal__1.anneeCivilePrecedente), anneeEnCours: ajuste(annee, plafondPrincipal__2.anneeEnCours) }, loc[21]] as const);
+  if (plafondPrincipal__3.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
-  else if (plafondSecondaire__1.tag === "Present") {
-    arg = plafondSecondaire__1.value;
+  else if (plafondPrincipal__3.tag === "Present") {
+    arg = plafondPrincipal__3.value;
+    plafondPrincipal = arg[0];
+  }
+  annee__1 = dateFr.accesAnnee(dateAppreciation);
+  if (plafondSecondaireEntier.tag === "Absent") {
+    R.error("NoValue", loc[28]);
+  }
+  else if (plafondSecondaireEntier.tag === "Present") {
+    arg = plafondSecondaireEntier.value;
+    plafondSecondaire__1 = arg[0];
+  }
+  if (plafondSecondaireEntier.tag === "Absent") {
+    R.error("NoValue", loc[30]);
+  }
+  else if (plafondSecondaireEntier.tag === "Present") {
+    arg = plafondSecondaireEntier.value;
+    plafondSecondaire__2 = arg[0];
+  }
+  plafondSecondaire__3 = R.present([{ anneeCivilePrecedente: ajuste((annee__1 - BigInt(1)), plafondSecondaire__1.anneeCivilePrecedente), anneeEnCours: ajuste(annee__1, plafondSecondaire__2.anneeEnCours) }, loc[26]] as const);
+  if (plafondSecondaire__3.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (plafondSecondaire__3.tag === "Present") {
+    arg = plafondSecondaire__3.value;
     plafondSecondaire = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[31]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -346,19 +437,19 @@ export function entrepriseFranchisee(entrepriseFranchiseeIn: EntrepriseFranchise
     else if (activite.tag === "AvocatAuteurArtisteInterprete") {
       depassementAnneePrecedente1__2 = ((chiffreAffairesAnneePrecedente.operationsMetiers > plafondPrincipal.anneeCivilePrecedente) || (chiffreAffairesAnneePrecedente.autresOperations > plafondSecondaire.anneeCivilePrecedente));
     }
-    depassementAnneePrecedente__1 = R.present([depassementAnneePrecedente1__2, loc[20]] as const);
+    depassementAnneePrecedente__1 = R.present([depassementAnneePrecedente1__2, loc[32]] as const);
   } else {
      depassementAnneePrecedente__1 = R.absent;
   }
   if (depassementAnneePrecedente__1.tag === "Absent") {
-    R.error("NoValue", loc[3]);
+    R.error("NoValue", loc[4]);
   }
   else if (depassementAnneePrecedente__1.tag === "Present") {
     arg = depassementAnneePrecedente__1.value;
     depassementAnneePrecedente = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[33]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -377,19 +468,19 @@ export function entrepriseFranchisee(entrepriseFranchiseeIn: EntrepriseFranchise
     else if (activite.tag === "AvocatAuteurArtisteInterprete") {
       depassementAnneeEnCours1__2 = ((chiffreAffairesAnneeEnCours.operationsMetiers > plafondPrincipal.anneeEnCours) || (chiffreAffairesAnneeEnCours.autresOperations > plafondSecondaire.anneeEnCours));
     }
-    depassementAnneeEnCours__1 = R.present([depassementAnneeEnCours1__2, loc[22]] as const);
+    depassementAnneeEnCours__1 = R.present([depassementAnneeEnCours1__2, loc[34]] as const);
   } else {
      depassementAnneeEnCours__1 = R.absent;
   }
   if (depassementAnneeEnCours__1.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[5]);
   }
   else if (depassementAnneeEnCours__1.tag === "Present") {
     arg = depassementAnneeEnCours__1.value;
     depassementAnneeEnCours = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[35]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -402,12 +493,12 @@ export function entrepriseFranchisee(entrepriseFranchiseeIn: EntrepriseFranchise
     franchisee1 = true;
   }
   if (franchisee1) {
-    franchisee__1 = R.present([(territoire && ((!depassementAnneePrecedente) && ((!depassementAnneeEnCours) && (!renonciation)))), loc[24]] as const);
+    franchisee__1 = R.present([(territoire && ((!depassementAnneePrecedente) && ((!depassementAnneeEnCours) && (!renonciation)))), loc[36]] as const);
   } else {
      franchisee__1 = R.absent;
   }
   if (franchisee__1.tag === "Absent") {
-    R.error("NoValue", loc[5]);
+    R.error("NoValue", loc[6]);
   }
   else if (franchisee__1.tag === "Present") {
     arg = franchisee__1.value;
@@ -425,9 +516,9 @@ export function testAvant2027(testAvant2027In: TestAvant2027In): TestAvant2027 {
   let testAvant2027__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2026, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[26]] as const);
+  texte__1 = R.present([result1.texte, loc[38]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[25]);
+    R.error("NoValue", loc[37]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -441,7 +532,7 @@ export function testAvant2027(testAvant2027In: TestAvant2027In): TestAvant2027 {
   }
   if ((!testAvant2027__1)) {
     texte;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[39]);
   }
   return { texte: texte };
 }
@@ -452,11 +543,11 @@ export function testConsultant2027(testConsultant2027In: TestConsultant2027In): 
   let result1!: EntrepriseFranchisee;
   let r__1!: R.Option<readonly [EntrepriseFranchisee, R.SourcePosition]>;
   let arg!: readonly [EntrepriseFranchisee, R.SourcePosition];
-  result = entrepriseFranchisee({ dateAppreciationIn: R.date(2027, 1, 1), activiteIn: R.inj("Generale", R.UNIT, 0), territoireIn: true, renonciationIn: false, chiffreAffairesAnneePrecedenteIn: { toutesOperations: BigInt(4000000), prestationsDeServices: BigInt(4000000), operationsMetiers: BigInt(0), autresOperations: BigInt(0) }, chiffreAffairesAnneeEnCoursIn: { toutesOperations: BigInt(0), prestationsDeServices: BigInt(0), operationsMetiers: BigInt(0), autresOperations: BigInt(0) } });
+  result = entrepriseFranchisee({ dateAppreciationIn: R.date(2027, 1, 1), activiteIn: R.inj("Generale", R.UNIT, 0), territoireIn: true, renonciationIn: false, chiffreAffairesAnneePrecedenteIn: { toutesOperations: BigInt(4000000), prestationsDeServices: BigInt(4000000), operationsMetiers: BigInt(0), autresOperations: BigInt(0) }, chiffreAffairesAnneeEnCoursIn: { toutesOperations: BigInt(0), prestationsDeServices: BigInt(0), operationsMetiers: BigInt(0), autresOperations: BigInt(0) }, debutActiviteIn: R.absent });
   result1 = { plafondPrincipal: result.plafondPrincipal, plafondSecondaire: result.plafondSecondaire, depassementAnneePrecedente: result.depassementAnneePrecedente, depassementAnneeEnCours: result.depassementAnneeEnCours, franchisee: result.franchisee };
-  r__1 = R.present([result1, loc[29]] as const);
+  r__1 = R.present([result1, loc[41]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[40]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -464,7 +555,7 @@ export function testConsultant2027(testConsultant2027In: TestConsultant2027In): 
   }
   if ((!(!r.franchisee))) {
     r;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[42]);
   }
   return { r: r };
 }
@@ -475,11 +566,11 @@ export function testAvocat2027(testAvocat2027In: TestAvocat2027In): TestAvocat20
   let result1!: EntrepriseFranchisee;
   let r__1!: R.Option<readonly [EntrepriseFranchisee, R.SourcePosition]>;
   let arg!: readonly [EntrepriseFranchisee, R.SourcePosition];
-  result = entrepriseFranchisee({ dateAppreciationIn: R.date(2027, 3, 15), activiteIn: R.inj("AvocatAuteurArtisteInterprete", R.UNIT, 1), territoireIn: true, renonciationIn: false, chiffreAffairesAnneePrecedenteIn: { toutesOperations: BigInt(3600000), prestationsDeServices: BigInt(0), operationsMetiers: BigInt(0), autresOperations: BigInt(3600000) }, chiffreAffairesAnneeEnCoursIn: { toutesOperations: BigInt(0), prestationsDeServices: BigInt(0), operationsMetiers: BigInt(0), autresOperations: BigInt(0) } });
+  result = entrepriseFranchisee({ dateAppreciationIn: R.date(2027, 3, 15), activiteIn: R.inj("AvocatAuteurArtisteInterprete", R.UNIT, 1), territoireIn: true, renonciationIn: false, chiffreAffairesAnneePrecedenteIn: { toutesOperations: BigInt(3600000), prestationsDeServices: BigInt(0), operationsMetiers: BigInt(0), autresOperations: BigInt(3600000) }, chiffreAffairesAnneeEnCoursIn: { toutesOperations: BigInt(0), prestationsDeServices: BigInt(0), operationsMetiers: BigInt(0), autresOperations: BigInt(0) }, debutActiviteIn: R.absent });
   result1 = { plafondPrincipal: result.plafondPrincipal, plafondSecondaire: result.plafondSecondaire, depassementAnneePrecedente: result.depassementAnneePrecedente, depassementAnneeEnCours: result.depassementAnneeEnCours, franchisee: result.franchisee };
-  r__1 = R.present([result1, loc[32]] as const);
+  r__1 = R.present([result1, loc[44]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[31]);
+    R.error("NoValue", loc[43]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -487,7 +578,7 @@ export function testAvocat2027(testAvocat2027In: TestAvocat2027In): TestAvocat20
   }
   if ((!(!r.franchisee))) {
     r;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[45]);
   }
   return { r: r };
 }
@@ -498,11 +589,11 @@ export function testAvocatSousPlafonds2027(testAvocatSousPlafonds2027In: TestAvo
   let result1!: EntrepriseFranchisee;
   let r__1!: R.Option<readonly [EntrepriseFranchisee, R.SourcePosition]>;
   let arg!: readonly [EntrepriseFranchisee, R.SourcePosition];
-  result = entrepriseFranchisee({ dateAppreciationIn: R.date(2027, 3, 15), activiteIn: R.inj("AvocatAuteurArtisteInterprete", R.UNIT, 1), territoireIn: true, renonciationIn: false, chiffreAffairesAnneePrecedenteIn: { toutesOperations: BigInt(4500000), prestationsDeServices: BigInt(0), operationsMetiers: BigInt(4500000), autresOperations: BigInt(0) }, chiffreAffairesAnneeEnCoursIn: { toutesOperations: BigInt(1000000), prestationsDeServices: BigInt(0), operationsMetiers: BigInt(1000000), autresOperations: BigInt(0) } });
+  result = entrepriseFranchisee({ dateAppreciationIn: R.date(2027, 3, 15), activiteIn: R.inj("AvocatAuteurArtisteInterprete", R.UNIT, 1), territoireIn: true, renonciationIn: false, chiffreAffairesAnneePrecedenteIn: { toutesOperations: BigInt(4500000), prestationsDeServices: BigInt(0), operationsMetiers: BigInt(4500000), autresOperations: BigInt(0) }, chiffreAffairesAnneeEnCoursIn: { toutesOperations: BigInt(1000000), prestationsDeServices: BigInt(0), operationsMetiers: BigInt(1000000), autresOperations: BigInt(0) }, debutActiviteIn: R.absent });
   result1 = { plafondPrincipal: result.plafondPrincipal, plafondSecondaire: result.plafondSecondaire, depassementAnneePrecedente: result.depassementAnneePrecedente, depassementAnneeEnCours: result.depassementAnneeEnCours, franchisee: result.franchisee };
-  r__1 = R.present([result1, loc[35]] as const);
+  r__1 = R.present([result1, loc[47]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[34]);
+    R.error("NoValue", loc[46]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -510,7 +601,7 @@ export function testAvocatSousPlafonds2027(testAvocatSousPlafonds2027In: TestAvo
   }
   if ((!r.franchisee)) {
     r;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[48]);
   }
   return { r: r };
 }
@@ -521,11 +612,11 @@ export function testGrandeEntreprise(testGrandeEntrepriseIn: TestGrandeEntrepris
   let result1!: EntrepriseFranchisee;
   let r__1!: R.Option<readonly [EntrepriseFranchisee, R.SourcePosition]>;
   let arg!: readonly [EntrepriseFranchisee, R.SourcePosition];
-  result = entrepriseFranchisee({ dateAppreciationIn: R.date(2027, 6, 1), activiteIn: R.inj("Generale", R.UNIT, 0), territoireIn: true, renonciationIn: false, chiffreAffairesAnneePrecedenteIn: { toutesOperations: BigInt(3000000000), prestationsDeServices: BigInt(0), operationsMetiers: BigInt(0), autresOperations: BigInt(0) }, chiffreAffairesAnneeEnCoursIn: { toutesOperations: BigInt(0), prestationsDeServices: BigInt(0), operationsMetiers: BigInt(0), autresOperations: BigInt(0) } });
+  result = entrepriseFranchisee({ dateAppreciationIn: R.date(2027, 6, 1), activiteIn: R.inj("Generale", R.UNIT, 0), territoireIn: true, renonciationIn: false, chiffreAffairesAnneePrecedenteIn: { toutesOperations: BigInt(3000000000), prestationsDeServices: BigInt(0), operationsMetiers: BigInt(0), autresOperations: BigInt(0) }, chiffreAffairesAnneeEnCoursIn: { toutesOperations: BigInt(0), prestationsDeServices: BigInt(0), operationsMetiers: BigInt(0), autresOperations: BigInt(0) }, debutActiviteIn: R.absent });
   result1 = { plafondPrincipal: result.plafondPrincipal, plafondSecondaire: result.plafondSecondaire, depassementAnneePrecedente: result.depassementAnneePrecedente, depassementAnneeEnCours: result.depassementAnneeEnCours, franchisee: result.franchisee };
-  r__1 = R.present([result1, loc[38]] as const);
+  r__1 = R.present([result1, loc[50]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[37]);
+    R.error("NoValue", loc[49]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -533,7 +624,34 @@ export function testGrandeEntreprise(testGrandeEntrepriseIn: TestGrandeEntrepris
   }
   if ((!(r.depassementAnneePrecedente && (!r.franchisee)))) {
     r;
-    R.error("AssertionFailed", loc[39]);
+    R.error("AssertionFailed", loc[51]);
+  }
+  return { r: r };
+}
+
+export function testDebutDAnnee2027(testDebutDAnnee2027In: TestDebutDAnnee2027In): TestDebutDAnnee2027 {
+  let r!: EntrepriseFranchisee;
+  let result!: EntrepriseFranchisee;
+  let result1!: EntrepriseFranchisee;
+  let r__1!: R.Option<readonly [EntrepriseFranchisee, R.SourcePosition]>;
+  let arg!: readonly [EntrepriseFranchisee, R.SourcePosition];
+  result = entrepriseFranchisee({ dateAppreciationIn: R.date(2027, 12, 31), activiteIn: R.inj("Generale", R.UNIT, 0), territoireIn: true, renonciationIn: false, chiffreAffairesAnneePrecedenteIn: { toutesOperations: BigInt(0), prestationsDeServices: BigInt(0), operationsMetiers: BigInt(0), autresOperations: BigInt(0) }, chiffreAffairesAnneeEnCoursIn: { toutesOperations: BigInt(3000000), prestationsDeServices: BigInt(0), operationsMetiers: BigInt(0), autresOperations: BigInt(0) }, debutActiviteIn: R.present(R.date(2027, 7, 1)) });
+  result1 = { plafondPrincipal: result.plafondPrincipal, plafondSecondaire: result.plafondSecondaire, depassementAnneePrecedente: result.depassementAnneePrecedente, depassementAnneeEnCours: result.depassementAnneeEnCours, franchisee: result.franchisee };
+  r__1 = R.present([result1, loc[53]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[52]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(r.plafondPrincipal.anneeEnCours === BigInt(4713425)))) {
+    r;
+    R.error("AssertionFailed", loc[54]);
+  }
+  if ((!r.franchisee)) {
+    r;
+    R.error("AssertionFailed", loc[55]);
   }
   return { r: r };
 }
@@ -544,9 +662,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant20271!: TestAvant2027;
     let testAvant2027Test!: TestAvant2027;
     testAvant20271 = testAvant2027({  });
-    if ((!R.eq(loc[25], testAvant20271.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[37], testAvant20271.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant20271;
-      R.error("AssertionFailed", loc[25], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[37], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvant2027Test = testAvant20271;
     return testAvant2027Test;
@@ -557,31 +675,31 @@ export const __tests: Record<string, () => unknown> = {
     testConsultant20271 = testConsultant2027({  });
     if ((!(testConsultant20271.r.plafondPrincipal.anneeCivilePrecedente === BigInt(8500000)))) {
       testConsultant20271;
-      R.error("AssertionFailed", loc[40], "Automatic test for année_civile_précédente: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[22], "Automatic test for année_civile_précédente: inconsistency between interpreter and runtime detected");
     }
     if ((!(testConsultant20271.r.plafondPrincipal.anneeEnCours === BigInt(9350000)))) {
       testConsultant20271;
-      R.error("AssertionFailed", loc[41], "Automatic test for année_en_cours: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[24], "Automatic test for année_en_cours: inconsistency between interpreter and runtime detected");
     }
     if ((!(testConsultant20271.r.plafondSecondaire.anneeCivilePrecedente === BigInt(3750000)))) {
       testConsultant20271;
-      R.error("AssertionFailed", loc[40], "Automatic test for année_civile_précédente: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[27], "Automatic test for année_civile_précédente: inconsistency between interpreter and runtime detected");
     }
     if ((!(testConsultant20271.r.plafondSecondaire.anneeEnCours === BigInt(4125000)))) {
       testConsultant20271;
-      R.error("AssertionFailed", loc[41], "Automatic test for année_en_cours: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[29], "Automatic test for année_en_cours: inconsistency between interpreter and runtime detected");
     }
     if ((!(testConsultant20271.r.depassementAnneePrecedente === true))) {
       testConsultant20271;
-      R.error("AssertionFailed", loc[3], "Automatic test for dépassement_année_précédente: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for dépassement_année_précédente: inconsistency between interpreter and runtime detected");
     }
     if ((!(testConsultant20271.r.depassementAnneeEnCours === false))) {
       testConsultant20271;
-      R.error("AssertionFailed", loc[4], "Automatic test for dépassement_année_en_cours: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for dépassement_année_en_cours: inconsistency between interpreter and runtime detected");
     }
     if ((!(testConsultant20271.r.franchisee === false))) {
       testConsultant20271;
-      R.error("AssertionFailed", loc[5], "Automatic test for franchisée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for franchisée: inconsistency between interpreter and runtime detected");
     }
     testConsultant2027Test = testConsultant20271;
     return testConsultant2027Test;
@@ -592,31 +710,31 @@ export const __tests: Record<string, () => unknown> = {
     testAvocat20271 = testAvocat2027({  });
     if ((!(testAvocat20271.r.plafondPrincipal.anneeCivilePrecedente === BigInt(5000000)))) {
       testAvocat20271;
-      R.error("AssertionFailed", loc[40], "Automatic test for année_civile_précédente: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[22], "Automatic test for année_civile_précédente: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAvocat20271.r.plafondPrincipal.anneeEnCours === BigInt(5500000)))) {
       testAvocat20271;
-      R.error("AssertionFailed", loc[41], "Automatic test for année_en_cours: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[24], "Automatic test for année_en_cours: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAvocat20271.r.plafondSecondaire.anneeCivilePrecedente === BigInt(3500000)))) {
       testAvocat20271;
-      R.error("AssertionFailed", loc[40], "Automatic test for année_civile_précédente: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[27], "Automatic test for année_civile_précédente: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAvocat20271.r.plafondSecondaire.anneeEnCours === BigInt(3850000)))) {
       testAvocat20271;
-      R.error("AssertionFailed", loc[41], "Automatic test for année_en_cours: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[29], "Automatic test for année_en_cours: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAvocat20271.r.depassementAnneePrecedente === true))) {
       testAvocat20271;
-      R.error("AssertionFailed", loc[3], "Automatic test for dépassement_année_précédente: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for dépassement_année_précédente: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAvocat20271.r.depassementAnneeEnCours === false))) {
       testAvocat20271;
-      R.error("AssertionFailed", loc[4], "Automatic test for dépassement_année_en_cours: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for dépassement_année_en_cours: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAvocat20271.r.franchisee === false))) {
       testAvocat20271;
-      R.error("AssertionFailed", loc[5], "Automatic test for franchisée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for franchisée: inconsistency between interpreter and runtime detected");
     }
     testAvocat2027Test = testAvocat20271;
     return testAvocat2027Test;
@@ -627,31 +745,31 @@ export const __tests: Record<string, () => unknown> = {
     testAvocatSousPlafonds20271 = testAvocatSousPlafonds2027({  });
     if ((!(testAvocatSousPlafonds20271.r.plafondPrincipal.anneeCivilePrecedente === BigInt(5000000)))) {
       testAvocatSousPlafonds20271;
-      R.error("AssertionFailed", loc[40], "Automatic test for année_civile_précédente: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[22], "Automatic test for année_civile_précédente: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAvocatSousPlafonds20271.r.plafondPrincipal.anneeEnCours === BigInt(5500000)))) {
       testAvocatSousPlafonds20271;
-      R.error("AssertionFailed", loc[41], "Automatic test for année_en_cours: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[24], "Automatic test for année_en_cours: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAvocatSousPlafonds20271.r.plafondSecondaire.anneeCivilePrecedente === BigInt(3500000)))) {
       testAvocatSousPlafonds20271;
-      R.error("AssertionFailed", loc[40], "Automatic test for année_civile_précédente: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[27], "Automatic test for année_civile_précédente: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAvocatSousPlafonds20271.r.plafondSecondaire.anneeEnCours === BigInt(3850000)))) {
       testAvocatSousPlafonds20271;
-      R.error("AssertionFailed", loc[41], "Automatic test for année_en_cours: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[29], "Automatic test for année_en_cours: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAvocatSousPlafonds20271.r.depassementAnneePrecedente === false))) {
       testAvocatSousPlafonds20271;
-      R.error("AssertionFailed", loc[3], "Automatic test for dépassement_année_précédente: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for dépassement_année_précédente: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAvocatSousPlafonds20271.r.depassementAnneeEnCours === false))) {
       testAvocatSousPlafonds20271;
-      R.error("AssertionFailed", loc[4], "Automatic test for dépassement_année_en_cours: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for dépassement_année_en_cours: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAvocatSousPlafonds20271.r.franchisee === true))) {
       testAvocatSousPlafonds20271;
-      R.error("AssertionFailed", loc[5], "Automatic test for franchisée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for franchisée: inconsistency between interpreter and runtime detected");
     }
     testAvocatSousPlafonds2027Test = testAvocatSousPlafonds20271;
     return testAvocatSousPlafonds2027Test;
@@ -662,34 +780,69 @@ export const __tests: Record<string, () => unknown> = {
     testGrandeEntreprise1 = testGrandeEntreprise({  });
     if ((!(testGrandeEntreprise1.r.plafondPrincipal.anneeCivilePrecedente === BigInt(8500000)))) {
       testGrandeEntreprise1;
-      R.error("AssertionFailed", loc[40], "Automatic test for année_civile_précédente: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[22], "Automatic test for année_civile_précédente: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrandeEntreprise1.r.plafondPrincipal.anneeEnCours === BigInt(9350000)))) {
       testGrandeEntreprise1;
-      R.error("AssertionFailed", loc[41], "Automatic test for année_en_cours: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[24], "Automatic test for année_en_cours: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrandeEntreprise1.r.plafondSecondaire.anneeCivilePrecedente === BigInt(3750000)))) {
       testGrandeEntreprise1;
-      R.error("AssertionFailed", loc[40], "Automatic test for année_civile_précédente: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[27], "Automatic test for année_civile_précédente: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrandeEntreprise1.r.plafondSecondaire.anneeEnCours === BigInt(4125000)))) {
       testGrandeEntreprise1;
-      R.error("AssertionFailed", loc[41], "Automatic test for année_en_cours: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[29], "Automatic test for année_en_cours: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrandeEntreprise1.r.depassementAnneePrecedente === true))) {
       testGrandeEntreprise1;
-      R.error("AssertionFailed", loc[3], "Automatic test for dépassement_année_précédente: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for dépassement_année_précédente: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrandeEntreprise1.r.depassementAnneeEnCours === false))) {
       testGrandeEntreprise1;
-      R.error("AssertionFailed", loc[4], "Automatic test for dépassement_année_en_cours: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for dépassement_année_en_cours: inconsistency between interpreter and runtime detected");
     }
     if ((!(testGrandeEntreprise1.r.franchisee === false))) {
       testGrandeEntreprise1;
-      R.error("AssertionFailed", loc[5], "Automatic test for franchisée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for franchisée: inconsistency between interpreter and runtime detected");
     }
     testGrandeEntrepriseTest = testGrandeEntreprise1;
     return testGrandeEntrepriseTest;
+  },
+  "TestDébutDAnnée2027": () => {
+    let testDebutDAnnee20271!: TestDebutDAnnee2027;
+    let testDebutDAnnee2027Test!: TestDebutDAnnee2027;
+    testDebutDAnnee20271 = testDebutDAnnee2027({  });
+    if ((!(testDebutDAnnee20271.r.plafondPrincipal.anneeCivilePrecedente === BigInt(8500000)))) {
+      testDebutDAnnee20271;
+      R.error("AssertionFailed", loc[22], "Automatic test for année_civile_précédente: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDebutDAnnee20271.r.plafondPrincipal.anneeEnCours === BigInt(4713425)))) {
+      testDebutDAnnee20271;
+      R.error("AssertionFailed", loc[24], "Automatic test for année_en_cours: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDebutDAnnee20271.r.plafondSecondaire.anneeCivilePrecedente === BigInt(3750000)))) {
+      testDebutDAnnee20271;
+      R.error("AssertionFailed", loc[27], "Automatic test for année_civile_précédente: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDebutDAnnee20271.r.plafondSecondaire.anneeEnCours === BigInt(2079452)))) {
+      testDebutDAnnee20271;
+      R.error("AssertionFailed", loc[29], "Automatic test for année_en_cours: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDebutDAnnee20271.r.depassementAnneePrecedente === false))) {
+      testDebutDAnnee20271;
+      R.error("AssertionFailed", loc[4], "Automatic test for dépassement_année_précédente: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDebutDAnnee20271.r.depassementAnneeEnCours === false))) {
+      testDebutDAnnee20271;
+      R.error("AssertionFailed", loc[5], "Automatic test for dépassement_année_en_cours: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDebutDAnnee20271.r.franchisee === true))) {
+      testDebutDAnnee20271;
+      R.error("AssertionFailed", loc[6], "Automatic test for franchisée: inconsistency between interpreter and runtime detected");
+    }
+    testDebutDAnnee2027Test = testDebutDAnnee20271;
+    return testDebutDAnnee2027Test;
   },
 }
 

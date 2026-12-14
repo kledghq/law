@@ -354,7 +354,7 @@ export function declarationExercice(declarationExerciceIn: DeclarationExerciceIn
   }
   if (dateLimite1__1) {
     result__1 = cibsA161_28.echeanceDeclarative({ dateAppreciationIn: dateAppreciation, regimeIn: R.inj("Simplifie", R.UNIT, 2), periodeIn: R.inj("AutrePeriode", R.UNIT, 3), finPeriodeIn: clotureExercice, clotureExerciceIn: clotureExercice, jourA161_29In: BigInt(15) });
-    result1__1 = { echeance: result__1.echeance };
+    result1__1 = { echeance: result__1.echeance, rangJourOuvreDeMai: result__1.rangJourOuvreDeMai };
     dateLimite1 = R.present([result1__1.echeance, loc[15]] as const);
   } else {
      dateLimite1 = R.absent;

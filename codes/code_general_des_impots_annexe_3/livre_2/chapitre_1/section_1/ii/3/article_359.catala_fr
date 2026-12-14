@@ -24,6 +24,18 @@ exercice lors du versement de l'acompte suivant (1, troisième alinéa). Le
 délai est expiré le lendemain de sa date limite (lecture retenue) ; la date
 limite, prorogation comprise, est une entrée.
 
+Le champ RégularisationPremierAcompte fait cette régularisation (1,
+troisième alinéa) : l'acompte calculé sur les résultats du dernier exercice
+(ligne A04 du relevé 2571-SD), moins le premier acompte versé sur l'exercice
+d'avant, est la régularisation, en plus ou en moins ; l'acompte suivant (rang
+2) la reçoit, sans devenir négatif. Lecture retenue : ce que l'acompte
+suivant ne peut absorber d'un premier acompte versé en trop s'impute sur les
+acomptes d'après, chacun dans la limite de son montant, comme le dit la
+notice du relevé 2571-SD (« régularisation sur les acomptes suivants ») ;
+l'article ne parle que de l'acompte suivant. Le remboursement d'un excédent
+qui resterait après le dernier acompte relève de la liquidation de l'impôt
+(article 1668, 2 du code), il n'est pas écrit ici.
+
 La date d'appréciation est la date d'échéance de l'acompte ; les taux de
 l'article 219 sont tenus à partir de 2023.
 
@@ -75,6 +87,28 @@ déclaration champ d'application ExerciceDeRéférence:
   résultat dernier_exercice_clos_retenu contenu booléen
   # L'acompte est régularisé lors du versement de l'acompte suivant.
   résultat régularisé_à_l_acompte_suivant contenu booléen
+
+déclaration champ d'application RégularisationPremierAcompte:
+  # Date d'échéance de l'acompte de ce rang.
+  entrée date_appréciation contenu date
+  # Acompte calculé sur les résultats du dernier exercice (ligne A04).
+  entrée acompte_régulier contenu argent
+  # Premier acompte de l'exercice, versé sur les résultats de l'exercice
+  # précédent.
+  entrée premier_acompte_versé contenu argent
+  # Rang de l'acompte dans l'exercice (2 : l'acompte suivant le premier).
+  entrée rang contenu entier
+  interne texte contenu Texte
+  interne excédent_avant contenu argent
+  résultat applicable contenu booléen
+  # Acompte définitif moins premier acompte versé, en plus ou en moins.
+  résultat régularisation contenu argent
+  # Part de la régularisation portée sur l'acompte de ce rang (ligne A05).
+  résultat part_du_rang contenu argent
+  # Acompte dû à ce rang : A04 ± A05, jamais négatif.
+  résultat acompte_dû contenu argent
+  # Premier acompte versé en trop restant à imputer après ce rang.
+  résultat excédent_restant contenu argent
 ```
 
 ### Texte applicable
@@ -203,6 +237,41 @@ champ d'application Acompte:
   définition dispensé égal à impôt_référence <= paramètres.seuil_dispense
 ```
 
+```catala
+champ d'application RégularisationPremierAcompte:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « Le montant de l'acompte [...] est régularisé sur la base des résultats
+  # de ce dernier exercice » : l'acompte qu'il aurait été, moins celui versé.
+  définition régularisation égal à acompte_régulier - premier_acompte_versé
+
+  # Premier acompte versé en trop qui reste avant l'acompte de ce rang :
+  # l'acompte de rang 2 en reçoit tout, chaque acompte suivant en a absorbé
+  # au plus son montant (lecture, notice du 2571-SD).
+  définition excédent_avant égal à
+    si rang < 2 alors 0 €
+    sinon Argent.positif de
+      ((0 € - régularisation) - acompte_régulier * (décimal de (rang - 2)))
+
+  # « lors du versement de l'acompte suivant » : un complément s'ajoute à
+  # l'acompte de rang 2 ; un excédent s'impute dans la limite de l'acompte.
+  définition part_du_rang égal à
+    si rang < 2 alors 0 €
+    sinon si régularisation >= 0 € alors
+      (si rang = 2 alors régularisation sinon 0 €)
+    sinon 0 € - (Argent.min de excédent_avant, acompte_régulier)
+
+  définition acompte_dû égal à Argent.positif de (acompte_régulier + part_du_rang)
+
+  définition excédent_restant égal à
+    si régularisation >= 0 € alors 0 €
+    sinon si rang < 2 alors 0 € - régularisation
+    sinon Argent.positif de (excédent_avant + part_du_rang)
+```
+
 ### Tests
 
 ```catala
@@ -313,4 +382,109 @@ champ d'application TestExerciceDeRéférence:
   assertion mars.régularisé_à_l_acompte_suivant
   assertion juin.dernier_exercice_clos_retenu
   assertion non juin.régularisé_à_l_acompte_suivant
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRégularisationComplément:
+  résultat r contenu RégularisationPremierAcompte
+
+champ d'application TestRégularisationComplément:
+  # Premier acompte 4 000 € sur 2024, acompte de 2025 de 5 188 € : le
+  # deuxième acompte porte 1 188 € de plus.
+  définition r égal à résultat de RégularisationPremierAcompte avec {
+    -- date_appréciation: |2026-06-15|
+    -- acompte_régulier: 5 188 €
+    -- premier_acompte_versé: 4 000 €
+    -- rang: 2 }
+  assertion r.applicable
+  assertion r.régularisation = 1 188 €
+  assertion r.part_du_rang = 1 188 €
+  assertion r.acompte_dû = 6 376 €
+  assertion r.excédent_restant = 0 €
+
+#[test]
+déclaration champ d'application TestRégularisationExcédent:
+  résultat deux contenu RégularisationPremierAcompte
+  résultat trois contenu RégularisationPremierAcompte
+  résultat quatre contenu RégularisationPremierAcompte
+
+champ d'application TestRégularisationExcédent:
+  # Premier acompte 9 000 €, acompte définitif 2 000 € : 7 000 € de trop,
+  # 2 000 € sur chacun des acomptes 2 à 4, 1 000 € restent.
+  définition deux égal à résultat de RégularisationPremierAcompte avec {
+    -- date_appréciation: |2026-06-15|
+    -- acompte_régulier: 2 000 €
+    -- premier_acompte_versé: 9 000 €
+    -- rang: 2 }
+  définition trois égal à résultat de RégularisationPremierAcompte avec {
+    -- date_appréciation: |2026-09-15|
+    -- acompte_régulier: 2 000 €
+    -- premier_acompte_versé: 9 000 €
+    -- rang: 3 }
+  définition quatre égal à résultat de RégularisationPremierAcompte avec {
+    -- date_appréciation: |2026-12-15|
+    -- acompte_régulier: 2 000 €
+    -- premier_acompte_versé: 9 000 €
+    -- rang: 4 }
+  assertion deux.régularisation = -7 000 €
+  assertion deux.part_du_rang = -2 000 €
+  assertion deux.acompte_dû = 0 €
+  assertion deux.excédent_restant = 5 000 €
+  assertion trois.part_du_rang = -2 000 €
+  assertion trois.acompte_dû = 0 €
+  assertion trois.excédent_restant = 3 000 €
+  assertion quatre.part_du_rang = -2 000 €
+  assertion quatre.excédent_restant = 1 000 €
+
+#[test]
+déclaration champ d'application TestRégularisationMoindre:
+  résultat deux contenu RégularisationPremierAcompte
+  résultat trois contenu RégularisationPremierAcompte
+
+champ d'application TestRégularisationMoindre:
+  # Premier acompte 3 000 €, acompte définitif 2 500 € : 500 € de moins
+  # sur le deuxième acompte, rien ensuite.
+  définition deux égal à résultat de RégularisationPremierAcompte avec {
+    -- date_appréciation: |2026-06-15|
+    -- acompte_régulier: 2 500 €
+    -- premier_acompte_versé: 3 000 €
+    -- rang: 2 }
+  définition trois égal à résultat de RégularisationPremierAcompte avec {
+    -- date_appréciation: |2026-09-15|
+    -- acompte_régulier: 2 500 €
+    -- premier_acompte_versé: 3 000 €
+    -- rang: 3 }
+  assertion deux.part_du_rang = -500 €
+  assertion deux.acompte_dû = 2 000 €
+  assertion deux.excédent_restant = 0 €
+  assertion trois.part_du_rang = 0 €
+  assertion trois.acompte_dû = 2 500 €
+
+#[test]
+déclaration champ d'application TestRégularisationGrandsMontants:
+  résultat r contenu RégularisationPremierAcompte
+
+champ d'application TestRégularisationGrandsMontants:
+  # Au-delà de 2^31 centimes.
+  définition r égal à résultat de RégularisationPremierAcompte avec {
+    -- date_appréciation: |2026-06-15|
+    -- acompte_régulier: 30 000 000 €
+    -- premier_acompte_versé: 21 474 837 €
+    -- rang: 2 }
+  assertion r.part_du_rang = 8 525 163 €
+  assertion r.acompte_dû = 38 525 163 €
+  assertion r.excédent_restant = 0 €
+
+#[test]
+déclaration champ d'application TestRégularisationAvant:
+  résultat r contenu RégularisationPremierAcompte
+
+champ d'application TestRégularisationAvant:
+  définition r égal à résultat de RégularisationPremierAcompte avec {
+    -- date_appréciation: |2006-12-15|
+    -- acompte_régulier: 1 000 €
+    -- premier_acompte_versé: 0 €
+    -- rang: 2 }
+  assertion non r.applicable
 ```

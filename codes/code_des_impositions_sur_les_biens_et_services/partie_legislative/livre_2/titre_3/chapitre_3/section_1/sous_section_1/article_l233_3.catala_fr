@@ -4,6 +4,8 @@
 
 > Usage de Cibs_l233_10
 
+> Usage de Cibs_l233_13
+
 ## Code des impositions sur les biens et services, article L233-3
 
 _PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre III : RÉGIMES PARTICULIERS TRANSVERSAUX ; Chapitre III : ENTREPRISES FRANCHISÉES ; Section 1 : Champ d'application ; Sous-section 1 : Entreprises franchisées_
@@ -13,6 +15,12 @@ rédaction tenue (ordonnance n° 2026-671 du 27 juillet 2026, article 19, I).
 Les plafonds viennent des articles L233-9 et L233-10 (modules Cibs_l233_9 et
 Cibs_l233_10). Avant le 1er janvier 2027, la franchise relève de l'article
 293 B du code général des impôts (module Cgi_293_b).
+
+L'année du début d'activité, quand l'appelant en donne la date, les plafonds
+de cette année sont ajustés à proportion de la durée de la période allant du
+début des activités à la fin de l'année civile (article L233-13, module
+Cibs_l233_13) : ceux de l'année en cours l'année du début, ceux de l'année
+civile précédente l'année d'après.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -52,6 +60,12 @@ déclaration champ d'application EntrepriseFranchisée:
   interne plafonds contenu Cibs_l233_9.PlafondsFranchise
   interne plafonds_dérogatoires contenu Cibs_l233_10.PlafondsFranchiseDérogatoires
   # Toutes les opérations, ou opérations métiers.
+  # Date du début d'activité de l'assujetti, quand elle est connue.
+  entrée début_activité contenu optionnel de date
+  # Plafonds du texte, avant l'ajustement de l'année du début d'activité.
+  interne plafond_principal_entier contenu Cibs_l233_9.Plafond
+  interne plafond_secondaire_entier contenu Cibs_l233_9.Plafond
+  interne ajusté contenu argent dépend de année_de_référence contenu entier, montant contenu argent
   résultat plafond_principal contenu Cibs_l233_9.Plafond
   # Prestations de services, ou autres opérations.
   résultat plafond_secondaire contenu Cibs_l233_9.Plafond
@@ -110,22 +124,48 @@ de l'année civile, à compter de la date du dépassement.
 champ d'application EntrepriseFranchisée:
   # 2° : plafonds de l'article L233-9, ou de l'article L233-10 qui y déroge
   # pour les avocats, auteurs et artistes-interprètes.
-  définition plafond_principal
+  définition plafond_principal_entier
   sous condition texte sous forme Cibs
   conséquence égal à
     selon activité sous forme
     -- Générale: plafonds.toutes_opérations
     -- AvocatAuteurArtisteInterprète: plafonds_dérogatoires.opérations_métiers
 
-  définition plafond_secondaire
+  définition plafond_secondaire_entier
   sous condition texte sous forme Cibs
   conséquence égal à
     selon activité sous forme
     -- Générale: plafonds.prestations_de_services
     -- AvocatAuteurArtisteInterprète: plafonds_dérogatoires.autres_opérations
 
+  # Année du début d'activité : le plafond de cette année est ajusté à
+  # proportion de la durée restant à courir (Cibs_l233_13).
+  définition ajusté de année_de_référence, montant égal à
+    selon début_activité sous forme
+    -- Absent: montant
+    -- Présent contenu début:
+      (résultat de Cibs_l233_13.PlafondAjusté avec {
+        -- date_appréciation: date_appréciation
+        -- année: année_de_référence
+        -- début_activité: début
+        -- plafond: montant }).plafond_ajusté
+
+  définition plafond_principal égal à
+    soit année égal à Date.accès_année de date_appréciation dans
+    Cibs_l233_9.Plafond {
+      -- année_civile_précédente:
+        ajusté de (année - 1), plafond_principal_entier.année_civile_précédente
+      -- année_en_cours: ajusté de année, plafond_principal_entier.année_en_cours }
+  définition plafond_secondaire égal à
+    soit année égal à Date.accès_année de date_appréciation dans
+    Cibs_l233_9.Plafond {
+      -- année_civile_précédente:
+        ajusté de (année - 1), plafond_secondaire_entier.année_civile_précédente
+      -- année_en_cours: ajusté de année, plafond_secondaire_entier.année_en_cours }
+
   définition dépassement_année_précédente
   sous condition texte sous forme Cibs
+
   conséquence égal à
     selon activité sous forme
     -- Générale:
@@ -188,6 +228,7 @@ champ d'application TestConsultant2027:
     -- activité: Générale
     -- territoire: vrai
     -- renonciation: faux
+    -- début_activité: Absent
     -- chiffre_affaires_année_précédente: ChiffreAffaires {
       -- toutes_opérations: 40 000 € -- prestations_de_services: 40 000 €
       -- opérations_métiers: 0 € -- autres_opérations: 0 € }
@@ -208,6 +249,7 @@ champ d'application TestAvocat2027:
     -- activité: AvocatAuteurArtisteInterprète
     -- territoire: vrai
     -- renonciation: faux
+    -- début_activité: Absent
     -- chiffre_affaires_année_précédente: ChiffreAffaires {
       -- toutes_opérations: 36 000 € -- prestations_de_services: 0 €
       -- opérations_métiers: 0 € -- autres_opérations: 36 000 € }
@@ -228,6 +270,7 @@ champ d'application TestAvocatSousPlafonds2027:
     -- activité: AvocatAuteurArtisteInterprète
     -- territoire: vrai
     -- renonciation: faux
+    -- début_activité: Absent
     -- chiffre_affaires_année_précédente: ChiffreAffaires {
       -- toutes_opérations: 45 000 € -- prestations_de_services: 0 €
       -- opérations_métiers: 45 000 € -- autres_opérations: 0 € }
@@ -248,6 +291,7 @@ champ d'application TestGrandeEntreprise:
     -- activité: Générale
     -- territoire: vrai
     -- renonciation: faux
+    -- début_activité: Absent
     -- chiffre_affaires_année_précédente: ChiffreAffaires {
       -- toutes_opérations: 30 000 000 € -- prestations_de_services: 0 €
       -- opérations_métiers: 0 € -- autres_opérations: 0 € }
@@ -256,4 +300,28 @@ champ d'application TestGrandeEntreprise:
       -- opérations_métiers: 0 € -- autres_opérations: 0 € }
   }
   assertion r.dépassement_année_précédente et non r.franchisée
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDébutDAnnée2027:
+  résultat r contenu EntrepriseFranchisée
+
+champ d'application TestDébutDAnnée2027:
+  définition r égal à résultat de EntrepriseFranchisée avec {
+    -- date_appréciation: |2027-12-31|
+    -- activité: Générale
+    -- territoire: vrai
+    -- renonciation: faux
+    -- début_activité: Présent contenu |2027-07-01|
+    -- chiffre_affaires_année_précédente: ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: ChiffreAffaires {
+      -- toutes_opérations: 30 000 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+  }
+  # Début le 1er juillet 2027 : 93 500 € x 184 / 365.
+  assertion r.plafond_principal.année_en_cours = 47 134,25 €
+  assertion r.franchisée
 ```

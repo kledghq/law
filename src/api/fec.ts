@@ -422,3 +422,29 @@ export function fecNumberValue(input: { asOf: string; value: string }): Dated<{ 
   const cents = c !== null && c <= BigInt(Number.MAX_SAFE_INTEGER) && c >= -BigInt(Number.MAX_SAFE_INTEGER) ? Number(c) : null
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [SOURCE], value, cents }
 }
+
+/**
+ * Number of the next entry of the file of an exercice: the one after the
+ * highest number given (« séquence continue », LPF art. A47 A-1, VII and
+ * VIII), 1 for the first. `openingBalance`: the entry to number takes up the
+ * balances of the exercice before; `openingBalanceNumbersFirst` says whether
+ * it is still among the first numbers, which VII 3° keeps for those entries
+ * (`openingNumbers`: the numbers already given to them). Reserving number 1
+ * for that entry before any other is the caller's choice.
+ */
+export function nextEntryNumber(input: { asOf: string; numbers: number[]; openingNumbers?: number[]; openingBalance?: boolean }): Dated<{ number: number; openingBalanceNumbersFirst: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = Fec.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const whole = (n: number, name: string): bigint => {
+    if (!Number.isSafeInteger(n)) throw new RangeError(`${name} must be a whole number, got ${n}`)
+    return BigInt(n)
+  }
+  const r = Fec.prochainNumero({
+    dateAppreciationIn: asOf,
+    numerosIn: input.numbers.map((n, i) => whole(n, `numbers[${i}]`)),
+    numerosDeRepriseIn: (input.openingNumbers ?? []).map((n, i) => whole(n, `openingNumbers[${i}]`)),
+    repriseDesSoldesIn: input.openingBalance ?? false,
+  })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [SOURCE], number: Number(r.numero), openingBalanceNumbersFirst: r.repriseParmiLesPremiers }
+}
