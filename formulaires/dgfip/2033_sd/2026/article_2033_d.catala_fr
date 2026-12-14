@@ -116,6 +116,7 @@ déclaration champ d'application CasesDesDéficits:
   résultat cases contenu liste de CaseDesDéficits
 
 déclaration champ d'application RevenuBrutSocial:
+  # Cadre IV, « Revenu brut social » des travailleurs indépendants.
   # Tableau n° 2033-B-SD : 312 bénéfice comptable, 314 déficit comptable,
   # 380, 348, 316, 318, 322, 324, 330, 251 (réintégrations), 350 (divers à
   # déduire) ; les déductions exceptionnelles 655, 643, 645, 647, 648, 641,

@@ -1282,6 +1282,91 @@ champ d'application ChiffreDAffairesDeRéférence:
   définition dégrèvement_automatique_total égal à case_a3 <= 500 000 €
 ```
 
+### Cases de la déclaration
+
+Le champ d'application CasesDeLaDéclaration donne les autres cases de la
+déclaration : la date de cessation (WW) et la date limite de dépôt qui la
+suit, la valeur ajoutée (A2), le chiffre d'affaires de référence du groupe
+(B6) et la répartition des salariés (cadre III, A4 à A8 et B1 à B4).
+
+```catala-metadata
+# Un établissement de l'entreprise (cadre III A) ou un lieu d'exercice de
+# salariés employés plus de trois mois hors de l'entreprise (cadre III B).
+# Le numéro du département (A4, B1), la commune de localisation en toutes
+# lettres (A5, B2), le code INSEE de la commune (A6, B3) et le code NIC de
+# l'établissement, les 5 derniers caractères de son SIRET (A7), sont des
+# textes que le déclarant donne : ils ne sont pas écrits ici.
+déclaration structure LieuDEmploi:
+  # Nombre de salariés (A8, B4) : chaque salarié compté pour 1, quelle que
+  # soit la quotité de travail et la période d'activité.
+  donnée nombre_de_salariés contenu entier
+
+déclaration champ d'application CasesDeLaDéclaration:
+  # Date de cessation | WW : la date de la cessation d'activité, de la
+  # cession, de la transmission universelle du patrimoine ou du jugement
+  # d'ouverture d'une procédure collective, s'il y en a une.
+  entrée date_de_cessation contenu optionnel de date
+  # Valeur Ajoutée | A2 : celle du calcul de la série E de la liasse (case JU
+  # du 2035-E-SD, case 117 du 2033-E-SD, case SA du 2059-E-SD ou case D12 du
+  # 2072-E-SD), que le déclarant donne.
+  entrée valeur_ajoutée contenu argent
+  # Chiffre d'affaires de référence groupe | B6 : les chiffres d'affaires de
+  # chacune des sociétés membres du groupe économique (I de l'article 223 A
+  # du CGI), la déclarante comprise ; liste vide hors d'un groupe.
+  entrée chiffres_d_affaires_du_groupe contenu liste de argent
+  # Cadre III A : les établissements (A4 à A8).
+  entrée établissements contenu liste de LieuDEmploi
+  # Cadre III B : les lieux d'exercice hors de l'entreprise (B1 à B4).
+  entrée lieux_hors_de_l_entreprise contenu liste de LieuDEmploi
+  résultat case_ww contenu optionnel de date
+  résultat date_limite_de_dépôt_après_cessation contenu optionnel de date
+  résultat case_a2 contenu argent
+  résultat case_b6 contenu optionnel de argent
+  résultat case_a8 contenu liste de entier
+  résultat case_b4 contenu liste de entier
+  résultat nombre_total_de_salariés contenu entier
+  résultat répartition_des_salariés_due contenu booléen
+```
+
+```catala
+champ d'application CasesDeLaDéclaration:
+  définition case_ww égal à date_de_cessation
+
+  # « En cas de transmission universelle du patrimoine [...], de cession ou
+  # cessation d'activité ou d'ouverture d'une procédure collective, la
+  # déclaration n° 1330-CVAE-SD doit être déposée dans les 60 jours de
+  # l'événement ou du jugement. »
+  définition date_limite_de_dépôt_après_cessation égal à
+    selon date_de_cessation sous forme
+    -- Présent contenu d: Présent contenu (d + 60 jour)
+    -- Absent: Absent
+
+  définition case_a2 égal à arrondi de valeur_ajoutée
+
+  # « les entreprises doivent appliquer la consolidation de leurs chiffres
+  # d'affaires, sauf si la somme de ces chiffres d'affaires est inférieure à
+  # 7 630 000 € » (II de l'article 1586 quater du CGI).
+  définition case_b6 égal à
+    si chiffres_d_affaires_du_groupe = [] ou
+       somme argent de chiffres_d_affaires_du_groupe < 7 630 000 €
+    alors Absent
+    sinon Présent contenu (arrondi de (somme argent de chiffres_d_affaires_du_groupe))
+
+  définition case_a8 égal à
+    transforme chaque l parmi établissements en l.nombre_de_salariés
+  définition case_b4 égal à
+    transforme chaque l parmi lieux_hors_de_l_entreprise en l.nombre_de_salariés
+  définition nombre_total_de_salariés égal à
+    somme entier de case_a8 + somme entier de case_b4
+
+  # « les entreprises qui exploitent un établissement unique et qui
+  # n'emploient pas de salarié exerçant une activité plus de trois mois sur
+  # un lieu hors de l'entreprise sont dispensées d'indiquer le nombre de
+  # leurs salariés. »
+  définition répartition_des_salariés_due égal à
+    nombre de établissements > 1 ou lieux_hors_de_l_entreprise != []
+```
+
 ### Tests
 
 ```catala
@@ -1353,4 +1438,54 @@ champ d'application TestDégrèvementAutomatique:
   assertion grand.case_a3 = 7 630 000 001 €
   assertion grand.déclaration_obligatoire
   assertion non grand.dégrèvement_automatique_total
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDeLaDéclaration:
+  résultat mono contenu CasesDeLaDéclaration
+  résultat groupe contenu CasesDeLaDéclaration
+  résultat petit_groupe contenu CasesDeLaDéclaration
+
+champ d'application TestCasesDeLaDéclaration:
+  définition mono égal à résultat de CasesDeLaDéclaration avec {
+    -- date_de_cessation: Absent
+    -- valeur_ajoutée: 120 000,50 €
+    -- chiffres_d_affaires_du_groupe: []
+    -- établissements: [LieuDEmploi { -- nombre_de_salariés: 4 }]
+    -- lieux_hors_de_l_entreprise: []
+  }
+  assertion mono.case_a2 = 120 001 €
+  assertion mono.case_b6 = Absent
+  assertion mono.date_limite_de_dépôt_après_cessation = Absent
+  assertion non mono.répartition_des_salariés_due
+  assertion mono.nombre_total_de_salariés = 4
+  # Au-delà de 2^31 centimes ; cessation le 15 mars 2026.
+  définition groupe égal à résultat de CasesDeLaDéclaration avec {
+    -- date_de_cessation: Présent contenu |2026-03-15|
+    -- valeur_ajoutée: 25 000 000,40 €
+    -- chiffres_d_affaires_du_groupe: [5 000 000 €; 30 000 000 €]
+    -- établissements: [LieuDEmploi { -- nombre_de_salariés: 4 };
+                        LieuDEmploi { -- nombre_de_salariés: 2 }]
+    -- lieux_hors_de_l_entreprise: [LieuDEmploi { -- nombre_de_salariés: 3 }]
+  }
+  assertion groupe.case_a2 = 25 000 000 €
+  assertion groupe.case_b6 = Présent contenu 35 000 000 €
+  assertion groupe.case_ww = Présent contenu |2026-03-15|
+  assertion groupe.date_limite_de_dépôt_après_cessation = Présent contenu |2026-05-14|
+  assertion groupe.case_a8 = [4; 2]
+  assertion groupe.case_b4 = [3]
+  assertion groupe.nombre_total_de_salariés = 9
+  assertion groupe.répartition_des_salariés_due
+  # Somme des chiffres d'affaires inférieure à 7 630 000 € : pas de
+  # consolidation.
+  définition petit_groupe égal à résultat de CasesDeLaDéclaration avec {
+    -- date_de_cessation: Absent
+    -- valeur_ajoutée: 0 €
+    -- chiffres_d_affaires_du_groupe: [5 000 000 €; 2 629 999 €]
+    -- établissements: []
+    -- lieux_hors_de_l_entreprise: [LieuDEmploi { -- nombre_de_salariés: 1 }]
+  }
+  assertion petit_groupe.case_b6 = Absent
+  assertion petit_groupe.répartition_des_salariés_due
 ```

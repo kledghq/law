@@ -397,6 +397,222 @@ champ d'application CasesDuTableau:
   définition résultat_de_l_exercice égal à Présent contenu HN
 ```
 
+### Renvois
+
+Le champ d'application Renvois donne les cases des renvois (1) à (14) en
+pied de tableau : chacune est une part (« dont ») du montant d'une case du
+tableau n° 2052-SD ou du présent tableau, que le renvoi appelle par son
+numéro. Le déclarant donne chaque montant ; le champ l'arrondit à l'euro,
+comme les autres montants du tableau, et dit si la part tient dans la case
+dont elle fait partie. Les détails des renvois (7) et (8) sont des listes
+libres, sans case.
+
+```catala-metadata
+déclaration énumération CaseDeRenvoi:
+  # (1) Dont produits nets partiels sur opérations à long terme | HO
+  -- HO
+  # (2) Dont produits de locations immobilières | HY
+  -- HY
+  # (2) Dont produits d'exploitation afférents à des exercices antérieurs |
+  # 1G
+  -- Ligne1G
+  # (3) Dont crédit-bail mobilier | HP
+  -- HP
+  # (3) Dont crédit-bail immobilier | HQ
+  -- HQ
+  # (4) Dont charges d'exploitation afférentes à des exercices antérieurs |
+  # 1H
+  -- Ligne1H
+  # (5) Dont produits concernant les entreprises liées | 1J
+  -- Ligne1J
+  # (6) Dont intérêts concernant les entreprises liées | 1K
+  -- Ligne1K
+  # (6bis) Dont dons faits aux organismes d'intérêt général (article 238
+  # bis du CGI) | HX
+  -- HX
+  # (6 ter) Dont amortissements des souscriptions dans des PME innovantes
+  # (art. 217 octies du CGI) | RC
+  -- RC
+  # (6 ter) Dont amortissements exceptionnels de 25 % des constructions
+  # nouvelles (art. 39 quinquies D du CGI) | RD
+  -- RD
+  # (9) Dont transfert de charges | A1
+  -- A1
+  # (10) Dont cotisations personnelles de l'exploitant | A2
+  -- A2
+  # (10) dont montant des cotisations sociales obligatoires hors CSG/CRDS |
+  # A5
+  -- A5
+  # (11) Dont redevances pour concessions de brevets, de licences
+  # (produits) | A3
+  -- A3
+  # (12) Dont redevances pour concessions de brevets, de licences (charges)
+  # | A4
+  -- A4
+  # (13) Dont primes et cotisations complémentaires personnelles :
+  # facultatives | A6
+  -- A6
+  # (13) Dont primes et cotisations complémentaires personnelles :
+  # obligatoires | A9
+  -- A9
+  # (14) Dont montant de l'amortissement du fonds de commerce (en
+  # application de l'article 39, 1-2°, al. 3) | HS
+  -- HS
+  # dont cotisations facultatives Madelin | A7
+  -- A7
+  # dont cotisations facultatives aux nouveaux plans d'épargne retraite |
+  # A8
+  -- A8
+
+déclaration structure PartDUneCase:
+  donnée case_du_renvoi contenu CaseDeRenvoi
+  # Le montant de la case, arrondi à l'euro.
+  donnée montant contenu argent
+  # Le montant de la case dont elle fait partie, arrondi à l'euro (la somme
+  # des cases quand le renvoi en appelle plusieurs).
+  donnée montant_de_la_case contenu argent
+  # La part tient dans la case : son montant ne dépasse pas celui de la case.
+  donnée comprise contenu booléen
+
+déclaration champ d'application Renvois:
+  # Les cases « dont », que le déclarant donne, et la case dont chacune fait
+  # partie.
+  # HO : (1) Dont produits nets partiels sur opérations à long terme ; part
+  # de FQ.
+  entrée ligne_ho contenu argent
+  # HY : (2) Dont produits de locations immobilières ; part de FR.
+  entrée ligne_hy contenu argent
+  # 1G : (2) Dont produits d'exploitation afférents à des exercices
+  # antérieurs ; part de FR.
+  entrée ligne_1g contenu argent
+  # HP : (3) Dont crédit-bail mobilier ; part de FW.
+  entrée ligne_hp contenu argent
+  # HQ : (3) Dont crédit-bail immobilier ; part de FW.
+  entrée ligne_hq contenu argent
+  # 1H : (4) Dont charges d'exploitation afférentes à des exercices
+  # antérieurs ; part de GF.
+  entrée ligne_1h contenu argent
+  # 1J : (5) Dont produits concernant les entreprises liées ; part de GJ +
+  # GK + GL.
+  entrée ligne_1j contenu argent
+  # 1K : (6) Dont intérêts concernant les entreprises liées ; part de GR.
+  entrée ligne_1k contenu argent
+  # HX : (6bis) Dont dons faits aux organismes d'intérêt général (article
+  # 238 bis du CGI) ; part de FW + HG.
+  entrée ligne_hx contenu argent
+  # RC : (6 ter) Dont amortissements des souscriptions dans des PME
+  # innovantes (art. 217 octies du CGI) ; part de HG.
+  entrée ligne_rc contenu argent
+  # RD : (6 ter) Dont amortissements exceptionnels de 25 % des
+  # constructions nouvelles (art. 39 quinquies D du CGI) ; part de HG.
+  entrée ligne_rd contenu argent
+  # A1 : (9) Dont transfert de charges ; part de FP.
+  entrée ligne_a1 contenu argent
+  # A2 : (10) Dont cotisations personnelles de l'exploitant ; part de FZ.
+  entrée ligne_a2 contenu argent
+  # A5 : (10) dont montant des cotisations sociales obligatoires hors
+  # CSG/CRDS ; part de A2.
+  entrée ligne_a5 contenu argent
+  # A3 : (11) Dont redevances pour concessions de brevets, de licences
+  # (produits) ; part de FQ.
+  entrée ligne_a3 contenu argent
+  # A4 : (12) Dont redevances pour concessions de brevets, de licences
+  # (charges) ; part de GE.
+  entrée ligne_a4 contenu argent
+  # A6 : (13) Dont primes et cotisations complémentaires personnelles :
+  # facultatives ; part de A2.
+  entrée ligne_a6 contenu argent
+  # A9 : (13) Dont primes et cotisations complémentaires personnelles :
+  # obligatoires ; part de A2.
+  entrée ligne_a9 contenu argent
+  # HS : (14) Dont montant de l'amortissement du fonds de commerce (en
+  # application de l'article 39, 1-2°, al. 3) ; part de GA.
+  entrée ligne_hs contenu argent
+  # A7 : dont cotisations facultatives Madelin ; part de A6.
+  entrée ligne_a7 contenu argent
+  # A8 : dont cotisations facultatives aux nouveaux plans d'épargne
+  # retraite ; part de A6.
+  entrée ligne_a8 contenu argent
+  # Les cases dont elles font partie.
+  # FQ : autres produits (2052-SD).
+  entrée ligne_fq contenu argent
+  # FR : total des produits d'exploitation (2052-SD).
+  entrée ligne_fr contenu argent
+  # FW : autres achats et charges externes (2052-SD).
+  entrée ligne_fw contenu argent
+  # GF : total des charges d'exploitation (2052-SD).
+  entrée ligne_gf contenu argent
+  # GJ : produits financiers de participations (2052-SD).
+  entrée ligne_gj contenu argent
+  # GK : produits des autres valeurs mobilières et créances de l'actif
+  # immobilisé (2052-SD).
+  entrée ligne_gk contenu argent
+  # GL : autres intérêts et produits assimilés (2052-SD).
+  entrée ligne_gl contenu argent
+  # GR : intérêts et charges assimilées (2052-SD).
+  entrée ligne_gr contenu argent
+  # HG : dotations exceptionnelles aux amortissements et provisions (VIII).
+  entrée ligne_hg contenu argent
+  # FP : reprises sur amortissements et provisions, transferts de charges
+  # (2052-SD).
+  entrée ligne_fp contenu argent
+  # FZ : charges sociales (2052-SD).
+  entrée ligne_fz contenu argent
+  # GE : autres charges (2052-SD).
+  entrée ligne_ge contenu argent
+  # GA : dotations aux amortissements sur immobilisations (2052-SD).
+  entrée ligne_ga contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  interne part contenu PartDUneCase
+    dépend de case_du_renvoi contenu CaseDeRenvoi,
+              montant contenu argent,
+              montant_de_la_case contenu argent
+  résultat renvois contenu liste de PartDUneCase
+  # Chaque part tient dans sa case.
+  résultat renvois_compris contenu booléen
+```
+
+```catala
+champ d'application Renvois:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  définition part de case_du_renvoi, montant, montant_de_la_case égal à
+    PartDUneCase {
+      -- case_du_renvoi: case_du_renvoi
+      -- montant: arrondi_de de montant
+      -- montant_de_la_case: montant_de_la_case
+      -- comprise: arrondi_de de montant <= montant_de_la_case
+    }
+
+  définition renvois égal à [
+    part de HO, ligne_ho, arrondi_de de ligne_fq;
+    part de HY, ligne_hy, arrondi_de de ligne_fr;
+    part de Ligne1G, ligne_1g, arrondi_de de ligne_fr;
+    part de HP, ligne_hp, arrondi_de de ligne_fw;
+    part de HQ, ligne_hq, arrondi_de de ligne_fw;
+    part de Ligne1H, ligne_1h, arrondi_de de ligne_gf;
+    part de Ligne1J, ligne_1j, (arrondi_de de ligne_gj + arrondi_de de ligne_gk + arrondi_de de ligne_gl);
+    part de Ligne1K, ligne_1k, arrondi_de de ligne_gr;
+    part de HX, ligne_hx, (arrondi_de de ligne_fw + arrondi_de de ligne_hg);
+    part de RC, ligne_rc, arrondi_de de ligne_hg;
+    part de RD, ligne_rd, arrondi_de de ligne_hg;
+    part de A1, ligne_a1, arrondi_de de ligne_fp;
+    part de A2, ligne_a2, arrondi_de de ligne_fz;
+    part de A5, ligne_a5, arrondi_de de ligne_a2;
+    part de A3, ligne_a3, arrondi_de de ligne_fq;
+    part de A4, ligne_a4, arrondi_de de ligne_ge;
+    part de A6, ligne_a6, arrondi_de de ligne_a2;
+    part de A9, ligne_a9, arrondi_de de ligne_a2;
+    part de HS, ligne_hs, arrondi_de de ligne_ga;
+    part de A7, ligne_a7, arrondi_de de ligne_a6;
+    part de A8, ligne_a8, arrondi_de de ligne_a6
+  ]
+
+  définition renvois_compris égal à
+    non (existe r parmi renvois tel que non r.comprise)
+```
+
 ### Tests
 
 ```catala
@@ -494,4 +710,97 @@ champ d'application TestCasesDuTableau:
   assertion existe c parmi r.cases tel que c.case_du_tableau = HA
   assertion r.résultat_de_l_exercice = Présent contenu HN
   assertion nombre de r.formules = 2
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRenvoisDépassement:
+  résultat r contenu Renvois
+
+champ d'application TestRenvoisDépassement:
+  définition r égal à résultat de Renvois avec {
+    -- ligne_ho: 0 €
+    -- ligne_hy: 0 €
+    -- ligne_1g: 0 €
+    -- ligne_hp: 0 €
+    -- ligne_hq: 0 €
+    -- ligne_1h: 0 €
+    -- ligne_1j: 0 €
+    -- ligne_1k: 0 €
+    -- ligne_hx: 0 €
+    -- ligne_rc: 0 €
+    -- ligne_rd: 0 €
+    -- ligne_a1: 0 €
+    -- ligne_a2: 0 €
+    -- ligne_a5: 0 €
+    -- ligne_a3: 0 €
+    -- ligne_a4: 0 €
+    -- ligne_a6: 0 €
+    -- ligne_a9: 0 €
+    -- ligne_hs: 1 000 €
+    -- ligne_a7: 0 €
+    -- ligne_a8: 0 €
+    -- ligne_fq: 0 €
+    -- ligne_fr: 0 €
+    -- ligne_fw: 0 €
+    -- ligne_gf: 0 €
+    -- ligne_gj: 0 €
+    -- ligne_gk: 0 €
+    -- ligne_gl: 0 €
+    -- ligne_gr: 0 €
+    -- ligne_hg: 0 €
+    -- ligne_fp: 0 €
+    -- ligne_fz: 0 €
+    -- ligne_ge: 0 €
+    -- ligne_ga: 400 €
+  }
+  assertion nombre de r.renvois = 21
+  assertion existe p parmi r.renvois tel que
+    p.case_du_renvoi = HS et p.montant = 1 000 € et non p.comprise
+  assertion non r.renvois_compris
+
+#[test]
+déclaration champ d'application TestRenvoisAuDelàDe2Puissance31:
+  résultat r contenu Renvois
+
+champ d'application TestRenvoisAuDelàDe2Puissance31:
+  définition r égal à résultat de Renvois avec {
+    -- ligne_ho: 30 000 000,50 €
+    -- ligne_hy: 0 €
+    -- ligne_1g: 0 €
+    -- ligne_hp: 0 €
+    -- ligne_hq: 0 €
+    -- ligne_1h: 0 €
+    -- ligne_1j: 0 €
+    -- ligne_1k: 0 €
+    -- ligne_hx: 0 €
+    -- ligne_rc: 0 €
+    -- ligne_rd: 0 €
+    -- ligne_a1: 0 €
+    -- ligne_a2: 0 €
+    -- ligne_a5: 0 €
+    -- ligne_a3: 0 €
+    -- ligne_a4: 0 €
+    -- ligne_a6: 0 €
+    -- ligne_a9: 0 €
+    -- ligne_hs: 0 €
+    -- ligne_a7: 0 €
+    -- ligne_a8: 0 €
+    -- ligne_fq: 30 000 001 €
+    -- ligne_fr: 0 €
+    -- ligne_fw: 0 €
+    -- ligne_gf: 0 €
+    -- ligne_gj: 0 €
+    -- ligne_gk: 0 €
+    -- ligne_gl: 0 €
+    -- ligne_gr: 0 €
+    -- ligne_hg: 0 €
+    -- ligne_fp: 0 €
+    -- ligne_fz: 0 €
+    -- ligne_ge: 0 €
+    -- ligne_ga: 0 €
+  }
+  assertion existe p parmi r.renvois tel que
+    p.case_du_renvoi = HO et p.montant = 30 000 001 € et p.comprise
+  assertion r.renvois_compris
 ```

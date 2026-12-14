@@ -2,6 +2,8 @@
 
 > Usage de F2050_2025_arrondis
 
+> Usage de Cgi_1586_quinquies
+
 ## Formulaire n° 2050-LIASSE 2025, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée
 
 _Cerfa n° 15949*07, notice n° 50446#27, impots.gouv.fr, retrieved 2026-12-13: 2050-liasse_5013.pdf, page 17; 2032-not-sd_5014.pdf, pages 14 à 17._
@@ -20,8 +22,9 @@ produite (OG : « total 1 + total 2 – total 3 »). Il donne aussi :
 
 Chaque montant est arrondi à l'euro le plus proche avant les totaux. Le
 rattachement d'un produit ou d'une charge à une ligne, la valeur ajoutée
-assujettie (SA, après exonérations) et les effectifs sont laissés au
-déclarant.
+assujettie (SA, après exonérations) et les effectifs à la fin des trimestres
+sont laissés au déclarant ; le champ EffectifsEtMonoÉtablissement fait
+l'effectif moyen et le cadre du mono-établissement (plus bas).
 
 **Différences avec le millésime 2026.** Le tableau de 2025 a deux lignes que
 celui de 2026 n'a plus, nées des comptes de transfert de charges (791 à 797)
@@ -929,6 +932,111 @@ Indication du chiffre d'affaires du groupe économique pour les entreprises qui
 répondent aux conditions de détention fixées au I de l'article 223 A du CGI
 (même si elles ne sont pas effectivement membres d'une intégration fiscale).
 
+### Effectifs et cadre du mono-établissement
+
+Le champ d'application EffectifsEtMonoÉtablissement donne les cases de la
+déclaration des effectifs et du cadre réservé au mono-établissement au sens
+de la CVAE :
+
+- l'effectif moyen du personnel (YP), « moyenne arithmétique des effectifs
+  à la fin de chacun des trimestres de l'exercice comptable » (notice), à
+  partir des effectifs que le déclarant donne ; les apprentis (YF) et les
+  handicapés (YG), parts de cet effectif, et l'effectif affecté à l'activité
+  artisanale (RL), que le déclarant donne ; `effectifs_compris` dit si
+  chacun tient dans l'effectif moyen ;
+- la case EV, que le déclarant coche, et la dispense du dépôt du formulaire
+  n° 1330-CVAE-SD quand l'entreprise remplit toutes les conditions de la
+  notice ;
+- le chiffre d'affaires de référence CVAE (GX), « report de la ligne OX, le
+  cas échéant ajusté à 12 mois », par l'article 1586 quinquies du code
+  général des impôts (module Cgi_1586_quinquies, à la date du 1er janvier de
+  l'année d'imposition, que l'appelant donne) ;
+- les effectifs au sens de la CVAE (EY) et le chiffre d'affaires du groupe
+  économique (HX, arrondi à l'euro), que le déclarant donne.
+
+```catala-metadata
+déclaration champ d'application EffectifsEtMonoÉtablissement:
+  # « Effectif moyen du personnel * : | YP » : les effectifs à la fin de
+  # chacun des trimestres de l'exercice.
+  entrée effectifs_à_la_fin_des_trimestres contenu liste de entier
+  # « - Dont apprentis | YF », « - Dont handicapés | YG », « Effectif
+  # affectés à l'activité artisanale | RL ».
+  entrée ligne_yf contenu décimal
+  entrée ligne_yg contenu décimal
+  entrée ligne_rl contenu décimal
+  # « Mono-établissement au sens de la CVAE, cocher la case ci-contre | EV »
+  entrée ligne_ev contenu booléen
+  # Les autres conditions de la dispense du formulaire n° 1330-CVAE-SD.
+  entrée un_seul_établissement_au_sens_de_la_cfe contenu booléen
+  entrée salariés_plus_de_trois_mois_hors_de_l_entreprise contenu booléen
+  entrée société_civile_de_moyens contenu booléen
+  entrée plusieurs_activités_de_natures_différentes contenu booléen
+  entrée plusieurs_exercices_clos_dans_la_période contenu booléen
+  entrée fusion_dans_la_période contenu booléen
+  entrée immeubles_sans_salarié_ni_établissement_en_france contenu booléen
+  entrée exercice_de_plus_de_12_mois_hors_création contenu booléen
+  entrée régime_des_micro_entreprises contenu booléen
+  # GX : la ligne OX (total 1), la durée de l'exercice en mois et le 1er
+  # janvier de l'année d'imposition.
+  entrée ligne_ox contenu argent
+  entrée durée_mois contenu entier
+  entrée date_appréciation contenu date
+  # « Effectifs au sens de la CVAE * | EY »
+  entrée ligne_ey contenu entier
+  # « Chiffre d'affaires du groupe économique [...] | HX »
+  entrée chiffre_affaires_du_groupe contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_yp contenu décimal
+  résultat effectifs_compris contenu booléen
+  résultat dispense_du_1330_cvae contenu booléen
+  résultat ligne_gx contenu argent
+  résultat ligne_hx contenu argent
+```
+
+```catala
+champ d'application EffectifsEtMonoÉtablissement:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  # « L'effectif moyen est égal à la moyenne arithmétique des effectifs à la
+  # fin de chacun des trimestres de l'exercice comptable. »
+  définition ligne_yp égal à
+    si nombre de effectifs_à_la_fin_des_trimestres = 0 alors 0,0
+    sinon
+      décimal de (combine tout e parmi effectifs_à_la_fin_des_trimestres
+                    dans total initialement 0 avec total + e)
+      / décimal de (nombre de effectifs_à_la_fin_des_trimestres)
+
+  définition effectifs_compris égal à
+    ligne_yf <= ligne_yp et ligne_yg <= ligne_yp et ligne_rl <= ligne_yp
+
+  # « Certaines entreprises sont dispensées du dépôt du formulaire n°
+  # 1330-CVAE-SD lorsqu'elles remplissent toutes les conditions suivantes »
+  définition dispense_du_1330_cvae égal à
+    ligne_ev
+    et un_seul_établissement_au_sens_de_la_cfe
+    et non salariés_plus_de_trois_mois_hors_de_l_entreprise
+    et non société_civile_de_moyens
+    et non plusieurs_activités_de_natures_différentes
+    et non plusieurs_exercices_clos_dans_la_période
+    et non fusion_dans_la_période
+    et non immeubles_sans_salarié_ni_établissement_en_france
+    et non exercice_de_plus_de_12_mois_hors_création
+    et non régime_des_micro_entreprises
+
+  # « Chiffre d'affaires de référence CVAE (report de la ligne OX, le cas
+  # échéant ajusté à 12 mois) | GX » : CGI, art. 1586 quinquies, II.
+  définition ligne_gx égal à
+    arrondi_de de
+      (résultat de Cgi_1586_quinquies.ChiffreAffairesAnnéePleine avec {
+        -- date_appréciation: date_appréciation
+        -- chiffre_affaires: ligne_ox
+        -- durée_mois: durée_mois
+      }).chiffre_affaires_année_pleine
+
+  définition ligne_hx égal à arrondi_de de chiffre_affaires_du_groupe
+```
+
 ### Tests
 
 ```catala
@@ -1068,4 +1176,54 @@ champ d'application CasesDuCompteTestStocksDébiteurs:
   assertion r.cases = [
     CaseDuCompte { -- case_du_tableau: OQ -- sous_condition: faux }
   ]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestEffectifsEtMonoÉtablissement:
+  résultat r contenu EffectifsEtMonoÉtablissement
+  résultat dix_huit_mois contenu EffectifsEtMonoÉtablissement
+
+champ d'application TestEffectifsEtMonoÉtablissement:
+  définition r égal à résultat de EffectifsEtMonoÉtablissement avec {
+    -- effectifs_à_la_fin_des_trimestres: [10; 12; 11; 13]
+    -- ligne_yf: 1,0 -- ligne_yg: 0,0 -- ligne_rl: 0,0
+    -- ligne_ev: vrai
+    -- un_seul_établissement_au_sens_de_la_cfe: vrai
+    -- salariés_plus_de_trois_mois_hors_de_l_entreprise: faux
+    -- société_civile_de_moyens: faux
+    -- plusieurs_activités_de_natures_différentes: faux
+    -- plusieurs_exercices_clos_dans_la_période: faux
+    -- fusion_dans_la_période: faux
+    -- immeubles_sans_salarié_ni_établissement_en_france: faux
+    -- exercice_de_plus_de_12_mois_hors_création: faux
+    -- régime_des_micro_entreprises: faux
+    -- ligne_ox: 30 000 000 € -- durée_mois: 12 -- date_appréciation: |2026-01-01|
+    -- ligne_ey: 11 -- chiffre_affaires_du_groupe: 50 000 000,50 €
+  }
+  assertion r.ligne_yp = 11,5
+  assertion r.effectifs_compris
+  assertion r.dispense_du_1330_cvae
+  assertion r.ligne_gx = 30 000 000 €
+  assertion r.ligne_hx = 50 000 001 €
+  définition dix_huit_mois égal à résultat de EffectifsEtMonoÉtablissement avec {
+    -- effectifs_à_la_fin_des_trimestres: []
+    -- ligne_yf: 1,0 -- ligne_yg: 0,0 -- ligne_rl: 0,0
+    -- ligne_ev: vrai
+    -- un_seul_établissement_au_sens_de_la_cfe: vrai
+    -- salariés_plus_de_trois_mois_hors_de_l_entreprise: faux
+    -- société_civile_de_moyens: faux
+    -- plusieurs_activités_de_natures_différentes: faux
+    -- plusieurs_exercices_clos_dans_la_période: faux
+    -- fusion_dans_la_période: faux
+    -- immeubles_sans_salarié_ni_établissement_en_france: faux
+    -- exercice_de_plus_de_12_mois_hors_création: vrai
+    -- régime_des_micro_entreprises: faux
+    -- ligne_ox: 36 000 000 € -- durée_mois: 18 -- date_appréciation: |2026-01-01|
+    -- ligne_ey: 0 -- chiffre_affaires_du_groupe: 0 €
+  }
+  assertion dix_huit_mois.ligne_yp = 0,0
+  assertion non dix_huit_mois.effectifs_compris
+  assertion non dix_huit_mois.dispense_du_1330_cvae
+  assertion dix_huit_mois.ligne_gx = 24 000 000 €
 ```

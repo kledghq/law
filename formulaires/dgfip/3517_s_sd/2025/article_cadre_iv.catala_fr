@@ -1057,6 +1057,39 @@ champ d'application LigneDeTaxeSurLesVéhicules:
     -- ÉmissionsDePolluantsAtmosphériques: 4313
 ```
 
+### Codes du résultat net
+
+La page du cadre IV porte, en tête, les codes des lignes du résultat de la
+liquidation du cadre III (Ca12_2025_cadre_iii) : le champ d'application
+CodeDuRésultatNet les donne.
+
+```catala-metadata
+déclaration énumération LigneDuRésultatNet:
+  # 28 TVA due : case 8900.
+  -- Ligne28
+  # 29 Crédit de TVA : case 0705.
+  -- Ligne29
+  # 30 Acomptes payés (Tot. 1 + Tot. 2) : case 0018.
+  -- Ligne30
+  # 35 Solde excédentaire : case 0020.
+  -- Ligne35
+
+déclaration champ d'application CodeDuRésultatNet:
+  entrée ligne contenu LigneDuRésultatNet
+  # Le code imprimé, sans ses zéros de tête (0705 : 705).
+  résultat code contenu entier
+```
+
+```catala
+champ d'application CodeDuRésultatNet:
+  définition code égal à
+    selon ligne sous forme
+    -- Ligne28: 8900
+    -- Ligne29: 705
+    -- Ligne30: 18
+    -- Ligne35: 20
+```
+
 ### Tests
 
 ```catala
@@ -1266,4 +1299,14 @@ champ d'application TestTaxesSurLesVéhicules:
   assertion co2.code = 4323
   assertion polluants.ligne sous forme Ligne70C
   assertion polluants.code = 4313
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCodeDuRésultatNet:
+  résultat r contenu CodeDuRésultatNet
+
+champ d'application TestCodeDuRésultatNet:
+  définition r égal à résultat de CodeDuRésultatNet avec { -- ligne: Ligne29 }
+  assertion r.code = 705
 ```

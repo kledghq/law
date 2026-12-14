@@ -22,8 +22,8 @@ _Cerfa n° 15949*07, notice n° 50446#27, impots.gouv.fr, retrieved 2026-12-13: 
 
 Chaque montant est arrondi à l'euro le plus proche avant les totaux. Le
 rattachement d'une immobilisation à une ligne, la valeur d'origine (cadre B,
-colonne 4) et les cases « dont composants » (L9, M1, M2, M3) sont laissés au
-déclarant.
+colonne 4) sont laissés au déclarant ; le champ DontComposants dit si les
+cases « dont composants » (L9, M1, M2, M3) tiennent dans leur ligne.
 
 **Différences avec le millésime 2026.** Seule la mise en page diffère : mêmes
 cases, mêmes totaux.
@@ -747,6 +747,98 @@ champ d'application CaseDuPoste:
       -- ValeurDOrigine: Case0M)
 ```
 
+### Composants
+
+Le champ d'application DontComposants donne les cases « dont composants »
+de quatre lignes des immobilisations corporelles. Le formulaire les imprime
+au début de la ligne, devant la colonne 1 du cadre A (valeur brute des
+immobilisations au début de l'exercice), et la notice n'en dit rien : la
+case est lue comme la part des composants dans cette valeur brute. Le
+déclarant donne chaque montant ; le champ l'arrondit à l'euro et dit si la
+part tient dans la colonne 1 de la ligne.
+
+```catala-metadata
+déclaration énumération CaseDeComposants:
+  # Constructions sur sol propre, dont composants | L9
+  -- L9
+  # Constructions sur sol d'autrui, dont composants | M1
+  -- M1
+  # Installations générales, agencements et aménagements des constructions,
+  # dont composants | M2
+  -- M2
+  # Installations techniques, matériel et outillage industriels, dont
+  # composants | M3
+  -- M3
+
+déclaration structure PartDUneCase:
+  donnée case_du_renvoi contenu CaseDeComposants
+  # Le montant de la case, arrondi à l'euro.
+  donnée montant contenu argent
+  # Le montant de la case dont elle fait partie, arrondi à l'euro (la somme
+  # des cases quand le renvoi en appelle plusieurs).
+  donnée montant_de_la_case contenu argent
+  # La part tient dans la case : son montant ne dépasse pas celui de la case.
+  donnée comprise contenu booléen
+
+déclaration champ d'application DontComposants:
+  # Les cases « dont », que le déclarant donne, et la case dont chacune fait
+  # partie.
+  # L9 : Constructions sur sol propre, dont composants ; part de KJ.
+  entrée ligne_l9 contenu argent
+  # M1 : Constructions sur sol d'autrui, dont composants ; part de KM.
+  entrée ligne_m1 contenu argent
+  # M2 : Installations générales, agencements et aménagements des
+  # constructions, dont composants ; part de KP.
+  entrée ligne_m2 contenu argent
+  # M3 : Installations techniques, matériel et outillage industriels, dont
+  # composants ; part de KS.
+  entrée ligne_m3 contenu argent
+  # Les cases dont elles font partie.
+  # KJ : constructions sur sol propre, valeur brute au début de l'exercice.
+  entrée ligne_kj contenu argent
+  # KM : constructions sur sol d'autrui, valeur brute au début de
+  # l'exercice.
+  entrée ligne_km contenu argent
+  # KP : installations générales, agencements, valeur brute au début de
+  # l'exercice.
+  entrée ligne_kp contenu argent
+  # KS : installations techniques, matériel et outillage, valeur brute au
+  # début de l'exercice.
+  entrée ligne_ks contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  interne part contenu PartDUneCase
+    dépend de case_du_renvoi contenu CaseDeComposants,
+              montant contenu argent,
+              montant_de_la_case contenu argent
+  résultat renvois contenu liste de PartDUneCase
+  # Chaque part tient dans sa case.
+  résultat renvois_compris contenu booléen
+```
+
+```catala
+champ d'application DontComposants:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  définition part de case_du_renvoi, montant, montant_de_la_case égal à
+    PartDUneCase {
+      -- case_du_renvoi: case_du_renvoi
+      -- montant: arrondi_de de montant
+      -- montant_de_la_case: montant_de_la_case
+      -- comprise: arrondi_de de montant <= montant_de_la_case
+    }
+
+  définition renvois égal à [
+    part de L9, ligne_l9, arrondi_de de ligne_kj;
+    part de M1, ligne_m1, arrondi_de de ligne_km;
+    part de M2, ligne_m2, arrondi_de de ligne_kp;
+    part de M3, ligne_m3, arrondi_de de ligne_ks
+  ]
+
+  définition renvois_compris égal à
+    non (existe r parmi renvois tel que non r.comprise)
+```
+
 ### Tests
 
 ```catala
@@ -840,4 +932,45 @@ champ d'application TestCasesDuTableau:
   assertion terrains_début.case = CaseKG
   assertion frais_cessions.case = CaseC0
   assertion total_origine.case = Case0M
+```
+
+```catala
+#[test]
+déclaration champ d'application TestComposantsDépassement:
+  résultat r contenu DontComposants
+
+champ d'application TestComposantsDépassement:
+  définition r égal à résultat de DontComposants avec {
+    -- ligne_l9: 0 €
+    -- ligne_m1: 0 €
+    -- ligne_m2: 0 €
+    -- ligne_m3: 1 000 €
+    -- ligne_kj: 0 €
+    -- ligne_km: 0 €
+    -- ligne_kp: 0 €
+    -- ligne_ks: 400 €
+  }
+  assertion nombre de r.renvois = 4
+  assertion existe p parmi r.renvois tel que
+    p.case_du_renvoi = M3 et p.montant = 1 000 € et non p.comprise
+  assertion non r.renvois_compris
+
+#[test]
+déclaration champ d'application TestComposantsAuDelàDe2Puissance31:
+  résultat r contenu DontComposants
+
+champ d'application TestComposantsAuDelàDe2Puissance31:
+  définition r égal à résultat de DontComposants avec {
+    -- ligne_l9: 30 000 000,50 €
+    -- ligne_m1: 0 €
+    -- ligne_m2: 0 €
+    -- ligne_m3: 0 €
+    -- ligne_kj: 30 000 001 €
+    -- ligne_km: 0 €
+    -- ligne_kp: 0 €
+    -- ligne_ks: 0 €
+  }
+  assertion existe p parmi r.renvois tel que
+    p.case_du_renvoi = L9 et p.montant = 30 000 001 € et p.comprise
+  assertion r.renvois_compris
 ```

@@ -398,6 +398,7 @@ champ d'application RégularisationAccise:
   définition ligne_m9 égal à (arrondi_fiscal de taxe_due_majoration_charbons)
   # « La ligne Z4 correspond au total des lignes Z1, Z2, Z3, M7, M8, M9 et
   # ZB. »
+  # Ligne Z4, reportée ligne Z5 du cadre VI (champ du cadre VI, ligne_z5).
   définition ligne_z4 égal à
     ligne_z1 + ligne_z2 + ligne_z3 + ligne_zb + ligne_m7 + ligne_m8 + ligne_m9
 

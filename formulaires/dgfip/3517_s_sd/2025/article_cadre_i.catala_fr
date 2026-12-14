@@ -441,6 +441,8 @@ champ d'application CodeDeCase:
     -- Ligne3B: 49
     -- Ligne04: 34
     -- Ligne4B: 43
+    # 4D, livraisons d'électricité, de gaz naturel, de chaleur ou de froid
+    # non imposables en France : case 0029.
     -- Ligne4D: 29
     -- Ligne5A: 207
     -- Ligne5B: 208

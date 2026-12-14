@@ -1173,6 +1173,152 @@ champ d'application LigneDuRetraitement:
     -- n'importe quel: vrai
 ```
 
+### Cases « dont »
+
+Le champ d'application CasesDont donne les cases « dont » du tableau que
+RésultatFiscal n'additionne pas : la part des loyers dispensée de
+réintégration (RB, dans RA), deux parts des réintégrations diverses (SW et
+SU, dans WQ ; M8 est dans LigneDuRetraitement) et les déductions
+exceptionnelles des articles 39 decies à 39 decies G comprises dans les
+déductions diverses (X9, YH, YA, YC, YB, YD, YI, YL, dans XG ; ZI est dans
+LigneDuRetraitement). Le déclarant donne chaque montant ; le champ
+l'arrondit à l'euro et dit si la part tient dans sa case.
+
+```catala-metadata
+déclaration énumération CaseDont:
+  # Part des loyers dispensés de réintégration (art. 239 sexies D du CGI)
+  # | RB
+  -- RB
+  # Réintégrations diverses, dont zone d'entreprises (activité exonérée)
+  # | SW
+  -- SW
+  # Réintégrations diverses, dont intérêts excédentaires (art. 39-1-3° et
+  # 212 du CGI) | SU
+  -- SU
+  # Déductions diverses, dont déduction exceptionnelle (art. 39 decies)
+  # | X9
+  -- X9
+  # Déductions diverses, dont déduction exceptionnelle simulateur de
+  # conduite (art. 39 decies E) | YH
+  -- YH
+  # Déductions diverses, dont déduction exceptionnelle (art. 39 decies A)
+  # | YA
+  -- YA
+  # Déductions diverses, dont déduction exceptionnelle (art. 39 decies C)
+  # | YC
+  -- YC
+  # Déductions diverses, dont déduction exceptionnelle (art. 39 decies B)
+  # | YB
+  -- YB
+  # Déductions diverses, dont déduction exceptionnelle (art. 39 decies D)
+  # | YD
+  -- YD
+  # Déductions diverses, dont déductions exceptionnelles (art. 39 decies F)
+  # | YI
+  -- YI
+  # Déductions diverses, dont déduction exceptionnelle (art. 39 decies G)
+  # | YL
+  -- YL
+
+déclaration structure PartDUneCase:
+  donnée case_du_renvoi contenu CaseDont
+  # Le montant de la case, arrondi à l'euro.
+  donnée montant contenu argent
+  # Le montant de la case dont elle fait partie, arrondi à l'euro (la somme
+  # des cases quand le renvoi en appelle plusieurs).
+  donnée montant_de_la_case contenu argent
+  # La part tient dans la case : son montant ne dépasse pas celui de la case.
+  donnée comprise contenu booléen
+
+déclaration champ d'application CasesDont:
+  # Les déductions exceptionnelles des articles 39 decies, 39 decies A à 39
+  # decies G (cases X9 à YL) s'y donnent ; les exonérations et abattements
+  # des articles 44 sexies à 44 septdecies, 208 C et 217 bis (cases HT à
+  # PB) sont des montants de RésultatFiscal (abattements_et_exonérations).
+  # Les cases « dont », que le déclarant donne, et la case dont chacune fait
+  # partie.
+  # RB : Part des loyers dispensés de réintégration (art. 239 sexies D du
+  # CGI) ; part de RA.
+  entrée ligne_rb contenu argent
+  # SW : Réintégrations diverses, dont zone d'entreprises (activité
+  # exonérée) ; part de WQ.
+  entrée ligne_sw contenu argent
+  # SU : Réintégrations diverses, dont intérêts excédentaires (art. 39-1-3°
+  # et 212 du CGI) ; part de WQ.
+  entrée ligne_su contenu argent
+  # X9 : Déductions diverses, dont déduction exceptionnelle (art. 39
+  # decies) ; part de XG.
+  entrée ligne_x9 contenu argent
+  # YH : Déductions diverses, dont déduction exceptionnelle simulateur de
+  # conduite (art. 39 decies E) ; part de XG.
+  entrée ligne_yh contenu argent
+  # YA : Déductions diverses, dont déduction exceptionnelle (art. 39 decies
+  # A) ; part de XG.
+  entrée ligne_ya contenu argent
+  # YC : Déductions diverses, dont déduction exceptionnelle (art. 39 decies
+  # C) ; part de XG.
+  entrée ligne_yc contenu argent
+  # YB : Déductions diverses, dont déduction exceptionnelle (art. 39 decies
+  # B) ; part de XG.
+  entrée ligne_yb contenu argent
+  # YD : Déductions diverses, dont déduction exceptionnelle (art. 39 decies
+  # D) ; part de XG.
+  entrée ligne_yd contenu argent
+  # YI : Déductions diverses, dont déductions exceptionnelles (art. 39
+  # decies F) ; part de XG.
+  entrée ligne_yi contenu argent
+  # YL : Déductions diverses, dont déduction exceptionnelle (art. 39 decies
+  # G) ; part de XG.
+  entrée ligne_yl contenu argent
+  # Les cases dont elles font partie.
+  # RA : fraction des loyers à réintégrer dans le cadre d'un crédit-bail
+  # immobilier et de levée d'option.
+  entrée ligne_ra contenu argent
+  # WQ : réintégrations diverses à détailler sur feuillet séparé.
+  entrée ligne_wq contenu argent
+  # XG : déductions diverses à détailler sur feuillet séparé.
+  entrée ligne_xg contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  interne part contenu PartDUneCase
+    dépend de case_du_renvoi contenu CaseDont,
+              montant contenu argent,
+              montant_de_la_case contenu argent
+  résultat renvois contenu liste de PartDUneCase
+  # Chaque part tient dans sa case.
+  résultat renvois_compris contenu booléen
+```
+
+```catala
+champ d'application CasesDont:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  définition part de case_du_renvoi, montant, montant_de_la_case égal à
+    PartDUneCase {
+      -- case_du_renvoi: case_du_renvoi
+      -- montant: arrondi_de de montant
+      -- montant_de_la_case: montant_de_la_case
+      -- comprise: arrondi_de de montant <= montant_de_la_case
+    }
+
+  définition renvois égal à [
+    part de RB, ligne_rb, arrondi_de de ligne_ra;
+    part de SW, ligne_sw, arrondi_de de ligne_wq;
+    part de SU, ligne_su, arrondi_de de ligne_wq;
+    part de X9, ligne_x9, arrondi_de de ligne_xg;
+    part de YH, ligne_yh, arrondi_de de ligne_xg;
+    part de YA, ligne_ya, arrondi_de de ligne_xg;
+    part de YC, ligne_yc, arrondi_de de ligne_xg;
+    part de YB, ligne_yb, arrondi_de de ligne_xg;
+    part de YD, ligne_yd, arrondi_de de ligne_xg;
+    part de YI, ligne_yi, arrondi_de de ligne_xg;
+    part de YL, ligne_yl, arrondi_de de ligne_xg
+  ]
+
+  définition renvois_compris égal à
+    non (existe r parmi renvois tel que non r.comprise)
+```
+
 ### Tests
 
 ```catala
@@ -1370,4 +1516,57 @@ champ d'application TestLongTerme:
   assertion moins_value.ligne sous forme LigneZN et moins_value.réintégration
   assertion quote_part.ligne sous forme LigneWQ et quote_part.dont_m8
     et quote_part.réintégration
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDontDépassement:
+  résultat r contenu CasesDont
+
+champ d'application TestCasesDontDépassement:
+  définition r égal à résultat de CasesDont avec {
+    -- ligne_rb: 0 €
+    -- ligne_sw: 0 €
+    -- ligne_su: 0 €
+    -- ligne_x9: 0 €
+    -- ligne_yh: 0 €
+    -- ligne_ya: 0 €
+    -- ligne_yc: 0 €
+    -- ligne_yb: 0 €
+    -- ligne_yd: 0 €
+    -- ligne_yi: 0 €
+    -- ligne_yl: 1 000 €
+    -- ligne_ra: 0 €
+    -- ligne_wq: 0 €
+    -- ligne_xg: 400 €
+  }
+  assertion nombre de r.renvois = 11
+  assertion existe p parmi r.renvois tel que
+    p.case_du_renvoi = YL et p.montant = 1 000 € et non p.comprise
+  assertion non r.renvois_compris
+
+#[test]
+déclaration champ d'application TestCasesDontAuDelàDe2Puissance31:
+  résultat r contenu CasesDont
+
+champ d'application TestCasesDontAuDelàDe2Puissance31:
+  définition r égal à résultat de CasesDont avec {
+    -- ligne_rb: 30 000 000,50 €
+    -- ligne_sw: 0 €
+    -- ligne_su: 0 €
+    -- ligne_x9: 0 €
+    -- ligne_yh: 0 €
+    -- ligne_ya: 0 €
+    -- ligne_yc: 0 €
+    -- ligne_yb: 0 €
+    -- ligne_yd: 0 €
+    -- ligne_yi: 0 €
+    -- ligne_yl: 0 €
+    -- ligne_ra: 30 000 001 €
+    -- ligne_wq: 0 €
+    -- ligne_xg: 0 €
+  }
+  assertion existe p parmi r.renvois tel que
+    p.case_du_renvoi = RB et p.montant = 30 000 001 € et p.comprise
+  assertion r.renvois_compris
 ```

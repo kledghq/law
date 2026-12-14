@@ -1349,6 +1349,35 @@ champ d'application LigneDeTaxeSurLesVéhicules:
     -- ÉmissionsDePolluantsAtmosphériques: 4313
 ```
 
+### Pénalités
+
+Le champ d'application PénalitésDuCadreRéservé reprend le cadre « Pénalités »
+de la première page, réservé à l'administration et servi seulement quand
+l'annexe est souscrite sans déclaration CA3 : la pénalité au taux imprimé de
+5 % et deux pénalités au taux que l'administration porte.
+
+```catala-metadata
+déclaration champ d'application PénalitésDuCadreRéservé:
+  # Somme due sur laquelle les pénalités s'appliquent.
+  entrée somme_due contenu argent
+  # Les deux taux que le cadre laisse en blanc (« Taux % »), cases 9007 et
+  # 9006.
+  entrée taux_9007 contenu décimal
+  entrée taux_9006 contenu décimal
+  # Case 9005 : pénalité au taux de 5 %.
+  résultat case_9005 contenu argent
+  résultat case_9007 contenu argent
+  résultat case_9006 contenu argent
+```
+
+```catala
+champ d'application PénalitésDuCadreRéservé:
+  # « Taux 5 % | 9005 »
+  définition case_9005 égal à arrondi de ((arrondi de somme_due) * 5 %)
+  définition case_9007 égal à arrondi de ((arrondi de somme_due) * taux_9007)
+  définition case_9006 égal à arrondi de ((arrondi de somme_due) * taux_9006)
+```
+
 ### Tests
 
 ```catala
@@ -1391,4 +1420,18 @@ champ d'application TestTaxesSurLesVéhicules:
   assertion co2.code = 4323
   assertion polluants.ligne sous forme Ligne118
   assertion polluants.code = 4313
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPénalitésDuCadreRéservé:
+  résultat r contenu PénalitésDuCadreRéservé
+
+champ d'application TestPénalitésDuCadreRéservé:
+  # Au-delà de 2^31 centimes.
+  définition r égal à résultat de PénalitésDuCadreRéservé avec {
+    -- somme_due: 40 000 000,40 € -- taux_9007: 10 % -- taux_9006: 0,2 % }
+  assertion r.case_9005 = 2 000 000 €
+  assertion r.case_9007 = 4 000 000 €
+  assertion r.case_9006 = 80 000 €
 ```

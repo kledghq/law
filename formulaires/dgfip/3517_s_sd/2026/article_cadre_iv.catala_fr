@@ -991,6 +991,8 @@ champ d'application TaxeÀTaux:
     -- Ligne78B: 6,6 %
     -- Ligne79: 1,8 %
     -- Ligne80A: 15 %
+    # 94, taxe sur la mise en relation par voie électronique en vue de
+    # fournir certaines prestations de transport : base imposable, case 4322.
     -- Ligne94: 0,46 %
   définition taxe_brute égal à arrondi_fiscal de ((arrondi_fiscal de base_imposable) * taux)
 
