@@ -1,6 +1,9 @@
 /** Commercial law: payment terms between professionals, the form of the SIREN and SIRET numbers. */
 
+import * as R from '@kledg/catala-runtime'
 import { art, cents, day, iso, type Dated, type LawSource } from './common.js'
+import { decimalOf } from './decimals.js'
+import { legalInterestRate } from './taux-interet.js'
 import * as Payment from '../generated/Ccom_l441_10.js'
 import * as Invoicing from '../generated/Ccom_l441_9.js'
 import * as Indemnity from '../generated/Ccom_d441_5.js'
@@ -276,4 +279,81 @@ export function paymentDelaysReport(input: { asOf: string; certifiedAccounts: bo
     statesTaxBasis: r.mentionHtOuTtc,
     delaysReference: r.referenceDesRetards.tag === 'DelaisContractuels' ? 'contractual' : 'legal',
   }
+}
+
+// Late payment penalty rate (C. com. L441-10, II)
+
+export interface LatePaymentPenaltyRateInput {
+  /** Day of delay the penalty runs for (from the day after the due date on the invoice). */
+  asOf: string
+  /** Rate set by the conditions of payment, a fraction (0.15 for 15 %); omit or null when none. */
+  agreedRate?: number | null
+  /**
+   * Rate of the most recent main refinancing operation of the European
+   * Central Bank in force on `ecbReferenceDay` (1 January for a day of
+   * January to June, 1 July otherwise), a fraction: no French text publishes
+   * it, the caller gives it.
+   */
+  ecbRate: number
+}
+
+export interface LatePaymentPenaltyRate {
+  /** Rate of the penalties for the day, a fraction a year. */
+  rate: number
+  /** agreed: the rate of the conditions of payment; default: the ECB rate plus 10 points (none agreed, or agreed below the floor). */
+  basis: 'agreed' | 'default'
+  /** Three times the legal interest rate of the semester ("tous les autres cas", creditor acting for professional needs). */
+  floorRate: number
+  legalInterestRate: number
+  /** The agreed rate is at least the floor; null when none is agreed. */
+  agreedRateValid: boolean | null
+  /** Day whose ECB rate applies: 1 January or 1 July of the year of `asOf`. */
+  ecbReferenceDay: string
+}
+
+/**
+ * Rate of the late payment penalties of C. com. L441-10, II on `asOf`: the
+ * rate of the conditions of payment, which may not be below three times the
+ * legal interest rate of the semester; otherwise the ECB refinancing rate
+ * in force on 1 January (first semester) or 1 July (second) plus 10 points.
+ * Reading: an agreed rate below the floor is not a valid "disposition
+ * contraire", the default rate applies. Not applicable before L441-10
+ * (2019-04-26) or for a semester whose legal interest rate arrêté is not
+ * held (legalInterestRate).
+ */
+export function latePaymentPenaltyRate(input: LatePaymentPenaltyRateInput): Dated<LatePaymentPenaltyRate> {
+  const asOf = day(input.asOf)
+  const { texte } = Payment.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const legal = legalInterestRate({ asOf: input.asOf })
+  if (!legal.applicable) return { applicable: false, asOf: input.asOf }
+  const agreed = input.agreedRate ?? null
+  const r = Payment.tauxPenalitesRetard({
+    dateAppreciationIn: asOf,
+    tauxConvenuIn: agreed === null ? R.absent : R.present(rateOf(agreed, 'agreedRate')),
+    tauxInteretLegalIn: rateOf(legal.otherCasesRate, 'legalInterestRate'),
+    tauxBceIn: rateOf(input.ecbRate, 'ecbRate'),
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: `${texte.tag} + ${legal.version}`,
+    sources: [...PAYMENT_PENALTY_SOURCES[texte.tag], ...legal.sources],
+    rate: decimalOf(r.taux),
+    basis: r.tauxEstConvenu ? 'agreed' : 'default',
+    floorRate: decimalOf(r.plancher),
+    legalInterestRate: legal.otherCasesRate,
+    agreedRateValid: agreed === null ? null : r.tauxConvenuValable,
+    ecbReferenceDay: iso(r.dateReferenceBce),
+  }
+}
+
+const PAYMENT_PENALTY_SOURCES: Record<Exclude<Payment.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Ccom2019: [art('Code de commerce, art. L441-10, II (version 2019-2026)', 'LEGIARTI000038414392')],
+  Ccom2027: [art('Code de commerce, art. L441-10, II', 'LEGIARTI000054567689')],
+}
+
+function rateOf(x: number, name: string): R.Decimal {
+  if (!Number.isFinite(x) || x < 0) throw new RangeError(`${name} must be a non-negative fraction, got ${x}`)
+  return R.Decimal.of(String(x))
 }

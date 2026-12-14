@@ -39,6 +39,21 @@ de mois. Un délai plus long reste licite dans les cas que la loi prévoit
 (article L441-11 pour certains secteurs, L441-12 pour l'export) : Kledg
 avertit, il ne refuse pas.
 
+Le champ TauxPénalitésRetard donne le taux des pénalités de retard du II
+pour un jour de retard : le taux fixé par les conditions de règlement, qui ne
+peut être inférieur à trois fois le taux d'intérêt légal, et à défaut le taux
+de la Banque centrale européenne de son opération de refinancement la plus
+récente majoré de 10 points, celui en vigueur au 1er janvier pour le premier
+semestre et au 1er juillet pour le second. L'appelant donne le taux d'intérêt
+légal du semestre (créancier professionnel : « tous les autres cas » de
+l'article L. 313-2 du code monétaire et financier, arrêtés semestriels) et le
+taux de la Banque centrale européenne en vigueur à la date de référence que
+le champ calcule ; aucun de ces deux taux n'est écrit ici. Lectures
+retenues : le plancher est le triple du taux d'intérêt légal du semestre du
+jour de retard ; un taux convenu inférieur au plancher n'est pas une
+« disposition contraire » valable, le taux supplétif s'applique alors ; les
+taux sont des fractions (0,1215 pour 12,15 %).
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -83,6 +98,32 @@ déclaration champ d'application DélaiDeRèglement:
   résultat échéance contenu date
   # Le délai convenu respecte son plafond ; vrai sans délai convenu.
   résultat dans_les_plafonds contenu booléen
+
+déclaration champ d'application TauxPénalitésRetard:
+  # Jour de retard pour lequel la pénalité court (à partir du lendemain de
+  # la date de règlement figurant sur la facture).
+  entrée date_appréciation contenu date
+  # Taux fixé par les conditions de règlement, s'il y en a un.
+  entrée taux_convenu contenu optionnel de décimal
+  # Taux d'intérêt légal du semestre du jour de retard, « tous les autres
+  # cas » (créancier professionnel).
+  entrée taux_intérêt_légal contenu décimal
+  # Taux de l'opération de refinancement la plus récente de la Banque
+  # centrale européenne en vigueur à la date_référence_bce.
+  entrée taux_bce contenu décimal
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # 1er janvier ou 1er juillet de l'année du jour de retard.
+  résultat date_référence_bce contenu date
+  # Trois fois le taux d'intérêt légal.
+  résultat plancher contenu décimal
+  # Taux de la Banque centrale européenne majoré de 10 points.
+  résultat taux_supplétif contenu décimal
+  # Le taux convenu est au moins égal au plancher.
+  résultat taux_convenu_valable contenu booléen
+  résultat taux contenu décimal
+  # Vrai quand le taux appliqué est le taux convenu.
+  résultat taux_est_convenu contenu booléen
 ```
 
 ### Texte applicable
@@ -105,6 +146,37 @@ champ d'application DélaiMaximalPaiement:
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
+```
+
+### Le taux des pénalités de retard, commun aux deux rédactions
+
+Le II est le même dans les deux rédactions.
+
+```catala
+champ d'application TauxPénalitésRetard:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « le taux applicable pendant le premier semestre [...] est le taux en
+  # vigueur au 1er janvier [...]. Pour le second semestre [...], au 1er
+  # juillet ».
+  définition date_référence_bce égal à
+    si (Date.accès_mois de date_appréciation) <= 6
+    alors (Date.premier_jour_de_l_année de date_appréciation)
+    sinon (Date.premier_jour_de_l_année de date_appréciation) + 6 mois
+  définition plancher égal à taux_intérêt_légal * 3,0
+  définition taux_convenu_valable égal à
+    selon taux_convenu sous forme
+    -- Absent: faux
+    -- Présent contenu t: t >= plancher
+  définition taux_est_convenu égal à applicable et taux_convenu_valable
+  définition taux égal à
+    si taux_est_convenu alors
+      (selon taux_convenu sous forme
+       -- Absent: taux_supplétif
+       -- Présent contenu t: t)
+    sinon taux_supplétif
 ```
 
 ### Les délais, communs aux deux rédactions
@@ -205,6 +277,29 @@ champ d'application DélaiMaximalPaiement:
     sinon échéance_règle_générale
 ```
 
+II.-Les conditions de règlement mentionnées au I de l'article L. 441-1
+précisent les conditions d'application et le taux d'intérêt des pénalités de
+retard exigibles le jour suivant la date de règlement figurant sur la facture
+ainsi que le montant de l'indemnité forfaitaire pour frais de recouvrement
+due au créancier dans le cas où les sommes dues sont réglées après cette
+date. Sauf disposition contraire qui ne peut toutefois fixer un taux
+inférieur à trois fois le taux d'intérêt légal, ce taux est égal au taux
+d'intérêt appliqué par la Banque centrale européenne à son opération de
+refinancement la plus récente majoré de 10 points de pourcentage. Dans ce
+cas, le taux applicable pendant le premier semestre de l'année concernée est
+le taux en vigueur au 1er janvier de l'année en question. Pour le second
+semestre de l'année concernée, il est le taux en vigueur au 1er juillet de
+l'année en question. Les pénalités de retard sont exigibles sans qu'un rappel
+soit nécessaire.
+
+[...]
+
+```catala
+champ d'application TauxPénalitésRetard:
+  définition taux_supplétif sous condition texte sous forme Ccom2019
+  conséquence égal à taux_bce + 0,10
+```
+
 ### Version à compter du 2027-01-01 | LEGIARTI000054567689
 
 I.-Sauf dispositions contraires figurant aux conditions de vente ou
@@ -232,6 +327,29 @@ champ d'application DélaiMaximalPaiement:
   conséquence égal à
     si facture_périodique alors échéance_facture_périodique
     sinon échéance_règle_générale
+```
+
+II.-Les conditions de règlement mentionnées au I de l'article L. 441-1
+précisent les conditions d'application et le taux d'intérêt des pénalités de
+retard exigibles le jour suivant la date de règlement figurant sur la facture
+ainsi que le montant de l'indemnité forfaitaire pour frais de recouvrement
+due au créancier dans le cas où les sommes dues sont réglées après cette
+date. Sauf disposition contraire qui ne peut toutefois fixer un taux
+inférieur à trois fois le taux d'intérêt légal, ce taux est égal au taux
+d'intérêt appliqué par la Banque centrale européenne à son opération de
+refinancement la plus récente majoré de 10 points de pourcentage. Dans ce
+cas, le taux applicable pendant le premier semestre de l'année concernée est
+le taux en vigueur au 1er janvier de l'année en question. Pour le second
+semestre de l'année concernée, il est le taux en vigueur au 1er juillet de
+l'année en question. Les pénalités de retard sont exigibles sans qu'un rappel
+soit nécessaire.
+
+[...]
+
+```catala
+champ d'application TauxPénalitésRetard:
+  définition taux_supplétif sous condition texte sous forme Ccom2027
+  conséquence égal à taux_bce + 0,10
 ```
 
 ### Tests
@@ -399,4 +517,67 @@ champ d'application TestSupplétifPremierJour:
     -- fin_de_mois_stipulée: faux
   }
   assertion r.échéance = |2019-04-30|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPénalitésSemestres:
+  résultat fin_juin contenu TauxPénalitésRetard
+  résultat premier_juillet contenu TauxPénalitésRetard
+  résultat premier_janvier_2027 contenu TauxPénalitésRetard
+
+champ d'application TestPénalitésSemestres:
+  # Premier semestre 2026 : taux de la BCE au 1er janvier (2,15 %).
+  définition fin_juin égal à résultat de TauxPénalitésRetard avec {
+    -- date_appréciation: |2026-06-30|
+    -- taux_convenu: Absent
+    -- taux_intérêt_légal: 0,0262
+    -- taux_bce: 0,0215 }
+  définition premier_juillet égal à résultat de TauxPénalitésRetard avec {
+    -- date_appréciation: |2026-07-01|
+    -- taux_convenu: Absent
+    -- taux_intérêt_légal: 0,0275
+    -- taux_bce: 0,0240 }
+  définition premier_janvier_2027 égal à résultat de TauxPénalitésRetard avec {
+    -- date_appréciation: |2027-01-01|
+    -- taux_convenu: Absent
+    -- taux_intérêt_légal: 0,0275
+    -- taux_bce: 0,0240 }
+  assertion fin_juin.date_référence_bce = |2026-01-01|
+  assertion fin_juin.taux = 0,1215
+  assertion non fin_juin.taux_est_convenu
+  assertion premier_juillet.date_référence_bce = |2026-07-01|
+  assertion premier_juillet.taux = 0,1240
+  assertion premier_janvier_2027.applicable
+  assertion premier_janvier_2027.date_référence_bce = |2027-01-01|
+
+#[test]
+déclaration champ d'application TestPénalitésConvenues:
+  résultat au_plancher contenu TauxPénalitésRetard
+  résultat sous_le_plancher contenu TauxPénalitésRetard
+  résultat au_dessus contenu TauxPénalitésRetard
+
+champ d'application TestPénalitésConvenues:
+  # Taux légal 2,62 % : plancher 7,86 %.
+  définition au_plancher égal à résultat de TauxPénalitésRetard avec {
+    -- date_appréciation: |2026-03-15|
+    -- taux_convenu: Présent contenu 0,0786
+    -- taux_intérêt_légal: 0,0262
+    -- taux_bce: 0,0215 }
+  définition sous_le_plancher égal à résultat de TauxPénalitésRetard avec {
+    -- date_appréciation: |2026-03-15|
+    -- taux_convenu: Présent contenu 0,0785
+    -- taux_intérêt_légal: 0,0262
+    -- taux_bce: 0,0215 }
+  définition au_dessus égal à résultat de TauxPénalitésRetard avec {
+    -- date_appréciation: |2026-03-15|
+    -- taux_convenu: Présent contenu 0,15
+    -- taux_intérêt_légal: 0,0262
+    -- taux_bce: 0,0215 }
+  assertion au_plancher.plancher = 0,0786
+  assertion au_plancher.taux_est_convenu
+  assertion au_plancher.taux = 0,0786
+  assertion non sous_le_plancher.taux_convenu_valable
+  assertion sous_le_plancher.taux = 0,1215
+  assertion au_dessus.taux = 0,15
 ```
