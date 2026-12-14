@@ -30,7 +30,7 @@ déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
 
-déclaration énumération Option:
+déclaration énumération Modalité:
   # a) Vérification sur le matériel du contribuable.
   -- SurLeMatériel
   # b) Traitements effectués par le contribuable.
@@ -46,7 +46,7 @@ déclaration champ d'application RemiseDesFichiers:
 
 déclaration champ d'application DélaiDesCopies:
   entrée date_appréciation contenu date
-  entrée option contenu Option
+  entrée modalité contenu Modalité
   # Option b : date de la demande de l'administration ; option c : date de
   # la formalisation écrite du choix.
   entrée date_départ contenu date
@@ -315,7 +315,7 @@ champ d'application DélaiDesCopies:
   # écrit de son choix, les copies »
   définition copies_à_remettre égal à
     non (texte sous forme AucunTexte)
-    et non (option sous forme SurLeMatériel)
+    et non (modalité sous forme SurLeMatériel)
   définition délai_jours égal à si copies_à_remettre alors 15 sinon 0
   définition date_limite égal à date_départ + (délai_jours * 1 jour)
 ```
@@ -346,19 +346,19 @@ déclaration champ d'application TestDélais:
 
 champ d'application TestDélais:
   définition b égal à résultat de DélaiDesCopies avec {
-    -- date_appréciation: |2018-10-25| -- option: ParLeContribuable
+    -- date_appréciation: |2018-10-25| -- modalité: ParLeContribuable
     -- date_départ: |2018-10-25| }
   définition c égal à résultat de DélaiDesCopies avec {
-    -- date_appréciation: |2026-12-20| -- option: HorsDuMatériel
+    -- date_appréciation: |2026-12-20| -- modalité: HorsDuMatériel
     -- date_départ: |2026-12-20| }
   définition a égal à résultat de DélaiDesCopies avec {
-    -- date_appréciation: |2026-12-14| -- option: SurLeMatériel
+    -- date_appréciation: |2026-12-14| -- modalité: SurLeMatériel
     -- date_départ: |2026-12-14| }
   définition version_2027 égal à résultat de DélaiDesCopies avec {
-    -- date_appréciation: |2027-01-01| -- option: HorsDuMatériel
+    -- date_appréciation: |2027-01-01| -- modalité: HorsDuMatériel
     -- date_départ: |2027-01-01| }
   définition veille égal à résultat de DélaiDesCopies avec {
-    -- date_appréciation: |2018-10-24| -- option: HorsDuMatériel
+    -- date_appréciation: |2018-10-24| -- modalité: HorsDuMatériel
     -- date_départ: |2018-10-24| }
   définition fichier égal à résultat de RemiseDesFichiers avec {
     -- date_appréciation: |2026-12-14| -- comptabilité_informatisée: vrai }
