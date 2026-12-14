@@ -216,31 +216,26 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 177,
+     "rules": 176,
      "counts": {
-      "calls": 139,
+      "calls": 142,
       "partial": 5,
-      "api-unused": 1,
-      "missing": 4,
+      "api-unused": 0,
+      "missing": 1,
       "not-suited": 17,
       "no-rule": 11
      },
      "open": {
       "partial": [
        "VAT-106",
-       "VAT-121",
+       "VAT-109",
        "VAT-170",
        "VAT-171",
        "VAT-176"
       ],
-      "api-unused": [
-       "VAT-098"
-      ],
+      "api-unused": [],
       "missing": [
-       "VAT-057",
-       "VAT-066",
-       "VAT-095",
-       "VAT-109"
+       "VAT-095"
       ]
      }
     }
@@ -279,9 +274,11 @@
      "OTH-IFU",
      "OTH-2777",
      "OTH-2062",
+     "OTH-VEHICLE-TAXES",
      "OTH-PAYMENT-TERMS",
      "VAT-CA3",
      "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -296,7 +293,6 @@
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VEHICLE-TAXES",
      "OTH-VIGILANCE",
      "OTH-LATE-PENALTIES",
      "PAY-DSN",
@@ -306,8 +302,7 @@
      "PAY-FNAL",
      "PAY-TA-BALANCE",
      "PAY-EXECUTIVE-DEATH-COVER",
-     "PAY-PAYSLIP-RETENTION",
-     "VAT-CA12-INSTALMENTS"
+     "PAY-PAYSLIP-RETENTION"
     ],
     "missing": [],
     "out-of-scope": [
@@ -524,17 +519,17 @@
      "tagged": true,
      "rules": 177,
      "counts": {
-      "calls": 139,
+      "calls": 142,
       "partial": 5,
       "api-unused": 1,
-      "missing": 4,
+      "missing": 1,
       "not-suited": 17,
       "no-rule": 11
      },
      "open": {
       "partial": [
        "VAT-106",
-       "VAT-121",
+       "VAT-109",
        "VAT-170",
        "VAT-171",
        "VAT-176"
@@ -543,10 +538,7 @@
        "VAT-098"
       ],
       "missing": [
-       "VAT-057",
-       "VAT-066",
-       "VAT-095",
-       "VAT-109"
+       "VAT-095"
       ]
      }
     }
@@ -585,9 +577,11 @@
      "OTH-IFU",
      "OTH-2777",
      "OTH-2062",
+     "OTH-VEHICLE-TAXES",
      "OTH-PAYMENT-TERMS",
      "VAT-CA3",
      "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -615,7 +609,6 @@
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VEHICLE-TAXES",
      "OTH-VIGILANCE",
      "OTH-BPF",
      "OTH-LATE-PENALTIES",
@@ -633,7 +626,6 @@
      "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
-     "VAT-CA12-INSTALMENTS",
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
@@ -907,17 +899,17 @@
      "tagged": true,
      "rules": 177,
      "counts": {
-      "calls": 139,
+      "calls": 142,
       "partial": 5,
       "api-unused": 1,
-      "missing": 4,
+      "missing": 1,
       "not-suited": 17,
       "no-rule": 11
      },
      "open": {
       "partial": [
        "VAT-106",
-       "VAT-121",
+       "VAT-109",
        "VAT-170",
        "VAT-171",
        "VAT-176"
@@ -926,10 +918,7 @@
        "VAT-098"
       ],
       "missing": [
-       "VAT-057",
-       "VAT-066",
-       "VAT-095",
-       "VAT-109"
+       "VAT-095"
       ]
      }
     }
@@ -969,9 +958,11 @@
      "OTH-IFU",
      "OTH-2777",
      "OTH-2062",
+     "OTH-VEHICLE-TAXES",
      "OTH-PAYMENT-TERMS",
      "VAT-CA3",
      "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -999,7 +990,6 @@
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VEHICLE-TAXES",
      "OTH-VIGILANCE",
      "OTH-BPF",
      "OTH-LATE-PENALTIES",
@@ -1017,7 +1007,6 @@
      "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
-     "VAT-CA12-INSTALMENTS",
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
@@ -1295,17 +1284,17 @@
      "tagged": true,
      "rules": 177,
      "counts": {
-      "calls": 139,
+      "calls": 142,
       "partial": 5,
       "api-unused": 1,
-      "missing": 4,
+      "missing": 1,
       "not-suited": 17,
       "no-rule": 11
      },
      "open": {
       "partial": [
        "VAT-106",
-       "VAT-121",
+       "VAT-109",
        "VAT-170",
        "VAT-171",
        "VAT-176"
@@ -1314,10 +1303,7 @@
        "VAT-098"
       ],
       "missing": [
-       "VAT-057",
-       "VAT-066",
-       "VAT-095",
-       "VAT-109"
+       "VAT-095"
       ]
      }
     }
@@ -1356,9 +1342,11 @@
      "OTH-IFU",
      "OTH-2777",
      "OTH-2062",
+     "OTH-VEHICLE-TAXES",
      "OTH-PAYMENT-TERMS",
      "VAT-CA3",
      "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -1385,7 +1373,6 @@
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VEHICLE-TAXES",
      "OTH-VIGILANCE",
      "OTH-BPF",
      "OTH-LATE-PENALTIES",
@@ -1405,7 +1392,6 @@
      "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
-     "VAT-CA12-INSTALMENTS",
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
@@ -1683,17 +1669,17 @@
      "tagged": true,
      "rules": 177,
      "counts": {
-      "calls": 139,
+      "calls": 142,
       "partial": 5,
       "api-unused": 1,
-      "missing": 4,
+      "missing": 1,
       "not-suited": 17,
       "no-rule": 11
      },
      "open": {
       "partial": [
        "VAT-106",
-       "VAT-121",
+       "VAT-109",
        "VAT-170",
        "VAT-171",
        "VAT-176"
@@ -1702,10 +1688,7 @@
        "VAT-098"
       ],
       "missing": [
-       "VAT-057",
-       "VAT-066",
-       "VAT-095",
-       "VAT-109"
+       "VAT-095"
       ]
      }
     }
@@ -1744,9 +1727,11 @@
      "OTH-IFU",
      "OTH-2777",
      "OTH-2062",
+     "OTH-VEHICLE-TAXES",
      "OTH-PAYMENT-TERMS",
      "VAT-CA3",
      "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -1773,7 +1758,6 @@
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VEHICLE-TAXES",
      "OTH-VIGILANCE",
      "OTH-BPF",
      "OTH-LATE-PENALTIES",
@@ -1793,7 +1777,6 @@
      "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
-     "VAT-CA12-INSTALMENTS",
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
@@ -2064,17 +2047,17 @@
      "tagged": true,
      "rules": 177,
      "counts": {
-      "calls": 139,
+      "calls": 142,
       "partial": 5,
       "api-unused": 1,
-      "missing": 4,
+      "missing": 1,
       "not-suited": 17,
       "no-rule": 11
      },
      "open": {
       "partial": [
        "VAT-106",
-       "VAT-121",
+       "VAT-109",
        "VAT-170",
        "VAT-171",
        "VAT-176"
@@ -2083,10 +2066,7 @@
        "VAT-098"
       ],
       "missing": [
-       "VAT-057",
-       "VAT-066",
-       "VAT-095",
-       "VAT-109"
+       "VAT-095"
       ]
      }
     }
@@ -2118,9 +2098,11 @@
      "OTH-IFU",
      "OTH-2777",
      "OTH-2062",
+     "OTH-VEHICLE-TAXES",
      "OTH-PAYMENT-TERMS",
      "VAT-CA3",
      "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -2144,7 +2126,6 @@
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VEHICLE-TAXES",
      "OTH-VIGILANCE",
      "OTH-BPF",
      "OTH-LATE-PENALTIES",
@@ -2162,7 +2143,6 @@
      "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
-     "VAT-CA12-INSTALMENTS",
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
@@ -2444,17 +2424,17 @@
      "tagged": true,
      "rules": 177,
      "counts": {
-      "calls": 139,
+      "calls": 142,
       "partial": 5,
       "api-unused": 1,
-      "missing": 4,
+      "missing": 1,
       "not-suited": 17,
       "no-rule": 11
      },
      "open": {
       "partial": [
        "VAT-106",
-       "VAT-121",
+       "VAT-109",
        "VAT-170",
        "VAT-171",
        "VAT-176"
@@ -2463,10 +2443,7 @@
        "VAT-098"
       ],
       "missing": [
-       "VAT-057",
-       "VAT-066",
-       "VAT-095",
-       "VAT-109"
+       "VAT-095"
       ]
      }
     }
@@ -2505,9 +2482,11 @@
      "OTH-IFU",
      "OTH-2777",
      "OTH-2062",
+     "OTH-VEHICLE-TAXES",
      "OTH-PAYMENT-TERMS",
      "VAT-CA3",
      "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -2536,7 +2515,6 @@
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VEHICLE-TAXES",
      "OTH-VIGILANCE",
      "OTH-BPF",
      "OTH-LATE-PENALTIES",
@@ -2554,7 +2532,6 @@
      "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
-     "VAT-CA12-INSTALMENTS",
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
@@ -2833,17 +2810,17 @@
      "tagged": true,
      "rules": 177,
      "counts": {
-      "calls": 139,
+      "calls": 142,
       "partial": 5,
       "api-unused": 1,
-      "missing": 4,
+      "missing": 1,
       "not-suited": 17,
       "no-rule": 11
      },
      "open": {
       "partial": [
        "VAT-106",
-       "VAT-121",
+       "VAT-109",
        "VAT-170",
        "VAT-171",
        "VAT-176"
@@ -2852,10 +2829,7 @@
        "VAT-098"
       ],
       "missing": [
-       "VAT-057",
-       "VAT-066",
-       "VAT-095",
-       "VAT-109"
+       "VAT-095"
       ]
      }
     }
@@ -2894,9 +2868,11 @@
      "OTH-IFU",
      "OTH-2777",
      "OTH-2062",
+     "OTH-VEHICLE-TAXES",
      "OTH-PAYMENT-TERMS",
      "VAT-CA3",
      "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -2923,7 +2899,6 @@
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VEHICLE-TAXES",
      "OTH-VIGILANCE",
      "OTH-BPF",
      "OTH-LATE-PENALTIES",
@@ -2943,7 +2918,6 @@
      "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
-     "VAT-CA12-INSTALMENTS",
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
@@ -3221,17 +3195,17 @@
      "tagged": true,
      "rules": 177,
      "counts": {
-      "calls": 139,
+      "calls": 142,
       "partial": 5,
       "api-unused": 1,
-      "missing": 4,
+      "missing": 1,
       "not-suited": 17,
       "no-rule": 11
      },
      "open": {
       "partial": [
        "VAT-106",
-       "VAT-121",
+       "VAT-109",
        "VAT-170",
        "VAT-171",
        "VAT-176"
@@ -3240,10 +3214,7 @@
        "VAT-098"
       ],
       "missing": [
-       "VAT-057",
-       "VAT-066",
-       "VAT-095",
-       "VAT-109"
+       "VAT-095"
       ]
      }
     }
@@ -3283,9 +3254,11 @@
      "OTH-IFU",
      "OTH-2777",
      "OTH-2062",
+     "OTH-VEHICLE-TAXES",
      "OTH-PAYMENT-TERMS",
      "VAT-CA3",
      "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -3313,7 +3286,6 @@
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VEHICLE-TAXES",
      "OTH-VIGILANCE",
      "OTH-BPF",
      "OTH-LATE-PENALTIES",
@@ -3331,7 +3303,6 @@
      "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
-     "VAT-CA12-INSTALMENTS",
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
@@ -3601,17 +3572,17 @@
      "tagged": true,
      "rules": 177,
      "counts": {
-      "calls": 139,
+      "calls": 142,
       "partial": 5,
       "api-unused": 1,
-      "missing": 4,
+      "missing": 1,
       "not-suited": 17,
       "no-rule": 11
      },
      "open": {
       "partial": [
        "VAT-106",
-       "VAT-121",
+       "VAT-109",
        "VAT-170",
        "VAT-171",
        "VAT-176"
@@ -3620,10 +3591,7 @@
        "VAT-098"
       ],
       "missing": [
-       "VAT-057",
-       "VAT-066",
-       "VAT-095",
-       "VAT-109"
+       "VAT-095"
       ]
      }
     }
@@ -3648,9 +3616,11 @@
      "OTH-IFU",
      "OTH-2777",
      "OTH-2062",
+     "OTH-VEHICLE-TAXES",
      "OTH-PAYMENT-TERMS",
      "VAT-CA3",
      "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -3668,7 +3638,6 @@
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VEHICLE-TAXES",
      "OTH-VIGILANCE",
      "OTH-BPF",
      "OTH-LATE-PENALTIES",
@@ -3686,7 +3655,6 @@
      "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
-     "VAT-CA12-INSTALMENTS",
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
@@ -3962,17 +3930,17 @@
      "tagged": true,
      "rules": 177,
      "counts": {
-      "calls": 139,
+      "calls": 142,
       "partial": 5,
       "api-unused": 1,
-      "missing": 4,
+      "missing": 1,
       "not-suited": 17,
       "no-rule": 11
      },
      "open": {
       "partial": [
        "VAT-106",
-       "VAT-121",
+       "VAT-109",
        "VAT-170",
        "VAT-171",
        "VAT-176"
@@ -3981,10 +3949,7 @@
        "VAT-098"
       ],
       "missing": [
-       "VAT-057",
-       "VAT-066",
-       "VAT-095",
-       "VAT-109"
+       "VAT-095"
       ]
      }
     }
@@ -4016,9 +3981,11 @@
      "OTH-IFU",
      "OTH-2777",
      "OTH-2062",
+     "OTH-VEHICLE-TAXES",
      "OTH-PAYMENT-TERMS",
      "VAT-CA3",
      "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -4042,7 +4009,6 @@
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VEHICLE-TAXES",
      "OTH-VIGILANCE",
      "OTH-BPF",
      "OTH-LATE-PENALTIES",
@@ -4060,7 +4026,6 @@
      "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
-     "VAT-CA12-INSTALMENTS",
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
@@ -4329,17 +4294,17 @@
      "tagged": true,
      "rules": 177,
      "counts": {
-      "calls": 139,
+      "calls": 142,
       "partial": 5,
       "api-unused": 1,
-      "missing": 4,
+      "missing": 1,
       "not-suited": 17,
       "no-rule": 11
      },
      "open": {
       "partial": [
        "VAT-106",
-       "VAT-121",
+       "VAT-109",
        "VAT-170",
        "VAT-171",
        "VAT-176"
@@ -4348,10 +4313,7 @@
        "VAT-098"
       ],
       "missing": [
-       "VAT-057",
-       "VAT-066",
-       "VAT-095",
-       "VAT-109"
+       "VAT-095"
       ]
      }
     }
@@ -4375,9 +4337,11 @@
      "OTH-IFU",
      "OTH-2777",
      "OTH-2062",
+     "OTH-VEHICLE-TAXES",
      "OTH-PAYMENT-TERMS",
      "VAT-CA3",
      "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -4398,7 +4362,6 @@
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VEHICLE-TAXES",
      "OTH-VIGILANCE",
      "OTH-BPF",
      "OTH-LATE-PENALTIES",
@@ -4416,7 +4379,6 @@
      "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
-     "VAT-CA12-INSTALMENTS",
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
@@ -4688,17 +4650,17 @@
      "tagged": true,
      "rules": 177,
      "counts": {
-      "calls": 139,
+      "calls": 142,
       "partial": 5,
       "api-unused": 1,
-      "missing": 4,
+      "missing": 1,
       "not-suited": 17,
       "no-rule": 11
      },
      "open": {
       "partial": [
        "VAT-106",
-       "VAT-121",
+       "VAT-109",
        "VAT-170",
        "VAT-171",
        "VAT-176"
@@ -4707,10 +4669,7 @@
        "VAT-098"
       ],
       "missing": [
-       "VAT-057",
-       "VAT-066",
-       "VAT-095",
-       "VAT-109"
+       "VAT-095"
       ]
      }
     }
@@ -4734,9 +4693,11 @@
      "OTH-IFU",
      "OTH-2777",
      "OTH-2062",
+     "OTH-VEHICLE-TAXES",
      "OTH-PAYMENT-TERMS",
      "VAT-CA3",
      "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -4757,7 +4718,6 @@
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VEHICLE-TAXES",
      "OTH-VIGILANCE",
      "OTH-BPF",
      "OTH-LATE-PENALTIES",
@@ -4775,7 +4735,6 @@
      "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
-     "VAT-CA12-INSTALMENTS",
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
@@ -5056,17 +5015,17 @@
      "tagged": true,
      "rules": 177,
      "counts": {
-      "calls": 139,
+      "calls": 142,
       "partial": 5,
       "api-unused": 1,
-      "missing": 4,
+      "missing": 1,
       "not-suited": 17,
       "no-rule": 11
      },
      "open": {
       "partial": [
        "VAT-106",
-       "VAT-121",
+       "VAT-109",
        "VAT-170",
        "VAT-171",
        "VAT-176"
@@ -5075,10 +5034,7 @@
        "VAT-098"
       ],
       "missing": [
-       "VAT-057",
-       "VAT-066",
-       "VAT-095",
-       "VAT-109"
+       "VAT-095"
       ]
      }
     }
@@ -5116,9 +5072,11 @@
      "OTH-IFU",
      "OTH-2777",
      "OTH-2062",
+     "OTH-VEHICLE-TAXES",
      "OTH-PAYMENT-TERMS",
      "VAT-CA3",
      "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -5146,7 +5104,6 @@
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VEHICLE-TAXES",
      "OTH-VIGILANCE",
      "OTH-BPF",
      "OTH-LATE-PENALTIES",
@@ -5164,7 +5121,6 @@
      "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
-     "VAT-CA12-INSTALMENTS",
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",
@@ -5439,17 +5395,17 @@
      "tagged": true,
      "rules": 177,
      "counts": {
-      "calls": 139,
+      "calls": 142,
       "partial": 5,
       "api-unused": 1,
-      "missing": 4,
+      "missing": 1,
       "not-suited": 17,
       "no-rule": 11
      },
      "open": {
       "partial": [
        "VAT-106",
-       "VAT-121",
+       "VAT-109",
        "VAT-170",
        "VAT-171",
        "VAT-176"
@@ -5458,10 +5414,7 @@
        "VAT-098"
       ],
       "missing": [
-       "VAT-057",
-       "VAT-066",
-       "VAT-095",
-       "VAT-109"
+       "VAT-095"
       ]
      }
     }
@@ -5483,9 +5436,11 @@
      "OTH-IFU",
      "OTH-2777",
      "OTH-2062",
+     "OTH-VEHICLE-TAXES",
      "OTH-PAYMENT-TERMS",
      "VAT-CA3",
      "VAT-CA12",
+     "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
      "VAT-INVOICES"
@@ -5505,7 +5460,6 @@
      "OTH-E-INVOICE-RECEPTION",
      "OTH-E-INVOICE-ISSUE",
      "OTH-E-REPORTING",
-     "OTH-VEHICLE-TAXES",
      "OTH-VIGILANCE",
      "OTH-BPF",
      "OTH-LATE-PENALTIES",
@@ -5523,7 +5477,6 @@
      "PAY-CPF-CDD",
      "PAY-EXECUTIVE-DEATH-COVER",
      "PAY-PAYSLIP-RETENTION",
-     "VAT-CA12-INSTALMENTS",
      "VAT-IMPORT",
      "VAT-OSS",
      "VAT-FRANCHISE",

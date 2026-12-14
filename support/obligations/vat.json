@@ -110,14 +110,14 @@
       "cases": [],
       "frequency": "July and December",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/deadlines/engine.ts",
           "lib/deadlines/rules.ts",
           "lib/vat-returns/compute.ts",
           "lib/vat-returns/vat-return-for-deadline.service.ts"
         ],
-        "note": "Kledg computes the July and December instalments from line 57 of the previous CA12 with simplifiedRegimeInstalments and produces the 3514 lines (01, 02, 03) with the 1 000 € exemption and the 5 % surcharge. Missing for the simple case: the deadline is emitted with a written condition, not checked against the previous VAT; no amount when the previous CA12 is not in Kledg; no reduction or suspension; line 02 omits the credit of CA12 line 52."
+        "note": "Simple case: the reference (CA12 line 57) is read from a CA12 recorded as filed or typed once; below 1 000 € no instalment deadline is emitted, otherwise the July and December deadlines carry the amounts (simplifiedRegimeInstalments); the 3514 lines 01 to 03 include the line 52 credit; a reduced instalment warns about the 5 % surcharge (instalments.test.ts, instalments.db.test.ts, annexes.test.ts, engine.test.ts). LAW-MISSING: the 10 % reduction margin (CGI 287, 3). Exercices off the calendar year unchanged."
       },
       "law": [
         "simplifiedRegimeInstalments",
