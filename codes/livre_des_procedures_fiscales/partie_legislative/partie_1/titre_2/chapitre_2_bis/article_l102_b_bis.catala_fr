@@ -1,0 +1,107 @@
+> Module Lpf_l102_b_bis
+
+## Livre des procédures fiscales, article L102 B bis
+
+_Partie législative ; Première partie : Partie législative ; Titre II : Le contrôle de l'impôt ; Chapitre II bis : Obligation et délais de conservation des documents_
+
+**Conservation des factures : authenticité, intégrité, lisibilité (à
+compter du 1er janvier 2027).** Le champ ConservationDesFactures dit si les
+conditions de conservation des factures fixées par l'assujetti remplissent
+l'article : elles assurent, depuis l'émission jusqu'à l'expiration de la
+période de conservation, l'authenticité de leur origine, l'intégrité de leur
+contenu et leur lisibilité. L'appelant dit si chacune est assurée ; les
+procédés réputés les remplir sont fixés par décret, non écrit ici. Avant le
+1er janvier 2027, aucune règle (l'article n'existe pas).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Lpfl102bbis_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ConservationDesFactures:
+  entrée date_appréciation contenu date
+  entrée authenticité_de_l_origine contenu booléen
+  entrée intégrité_du_contenu contenu booléen
+  entrée lisibilité contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat conforme contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Lpfl102bbis_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054566884
+
+La conservation des factures est assurée dans des conditions déterminées par
+l'assujetti qui assurent, depuis l'émission jusqu'à l'expiration de la période
+de conservation, l'authenticité de leur origine, l'intégrité de leur contenu
+et leur lisibilité.
+
+Un décret détermine des procédés techniques et procédures qui sont réputés
+remplir ces conditions.
+
+```catala
+champ d'application ConservationDesFactures:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « La conservation des factures est assurée dans des conditions [...] qui
+  # assurent, depuis l'émission jusqu'à l'expiration de la période de
+  # conservation, l'authenticité de leur origine, l'intégrité de leur
+  # contenu et leur lisibilité. »
+  définition conforme égal à
+    applicable et authenticité_de_l_origine et intégrité_du_contenu
+    et lisibilité
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestConservation:
+  résultat conforme contenu ConservationDesFactures
+  résultat sans_intégrité contenu ConservationDesFactures
+  résultat veille contenu ConservationDesFactures
+
+champ d'application TestConservation:
+  définition conforme égal à résultat de ConservationDesFactures avec {
+    -- date_appréciation: |2027-01-01| -- authenticité_de_l_origine: vrai
+    -- intégrité_du_contenu: vrai -- lisibilité: vrai }
+  définition sans_intégrité égal à résultat de ConservationDesFactures avec {
+    -- date_appréciation: |2027-06-01| -- authenticité_de_l_origine: vrai
+    -- intégrité_du_contenu: faux -- lisibilité: vrai }
+  définition veille égal à résultat de ConservationDesFactures avec {
+    -- date_appréciation: |2026-12-31| -- authenticité_de_l_origine: vrai
+    -- intégrité_du_contenu: vrai -- lisibilité: vrai }
+  assertion conforme.conforme
+  assertion sans_intégrité.applicable et non sans_intégrité.conforme
+  assertion non veille.applicable et non veille.conforme
+```
