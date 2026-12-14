@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  eInvoiceData,
   eInvoiceFormats,
   eInvoiceOperationCategory,
   eInvoiceStatuses,
@@ -97,5 +98,16 @@ describe('websitePublisherNotice (LCEN, art. 1-1)', () => {
     })
     expect(websitePublisherNotice({ asOf: '2026-12-14', legalPerson: false, registered: false, nonProfessionalAnonymous: true })).toMatchObject({ items: ['hostName', 'hostAddress'] })
     expect(websitePublisherNotice({ asOf: '2024-05-22', legalPerson: true, registered: true })).toEqual({ applicable: false, asOf: '2024-05-22' })
+  })
+})
+
+describe('eInvoiceData (CGI ann. IV 41 septies D)', () => {
+  it('the data of I and II', () => {
+    const r = eInvoiceData({ asOf: '2026-12-14' })
+    expect(r.applicable && r.base.length).toBe(26)
+    expect(r.applicable && r.base[8]).toMatchObject({ id: 'operationCategory' })
+    expect(r.applicable && r.additional.map((d) => d.id)).toEqual(['priceReductions', 'priceIncreases', 'itemName', 'quantity', 'unitNetPrice', 'deliveryAddress', 'correctedInvoiceDate', 'discountMention', 'ecoContribution'])
+    const v1 = eInvoiceData({ asOf: '2026-07-28' })
+    expect(v1.applicable && v1.additional.length).toBe(8)
   })
 })

@@ -92,7 +92,7 @@
  * - eInvoicingCategory, eInvoicingReferenceFiscalYear, eInvoicingCalendar,
  *   reformMentions, eReportingTransactionData, eReportingSchedule,
  *   eReportingPaymentData, eReportingDueDates, eInvoiceFormats,
- *   eInvoiceOperationCategory, eInvoiceStatuses
+ *   eInvoiceOperationCategory, eInvoiceStatuses, eInvoiceData
  *   (facturation-electronique.ts): décret n° 2008-1354 art. 3, loi
  *   n° 2022-1157 art. 26, décret n° 2022-1299 art. 3, CGI ann. II 242
  *   nonies A, M, O and P, CGI ann. IV 41 septies C, D, G, M and P;

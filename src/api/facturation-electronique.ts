@@ -549,3 +549,62 @@ export function eReportingDueDates(input: { date: string; regime: EReportingRegi
     latest: iso(r.auPlusTard),
   }
 }
+
+// --- Data of an e-invoice (CGI ann. IV 41 septies D, I and II) --------------
+
+const INVOICE_DATA: Record<D4.Donnee['tag'], { id: string; label: string }> = {
+  SirenAssujetti: { id: 'sellerSiren', label: "Numéro d'identification mentionné au premier alinéa de l'article R. 123-221 du code de commerce (SIREN)-assujetti" },
+  TvaAssujettiOuAssujettiUnique: { id: 'sellerVatNumber', label: "Numéro individuel d'identification prévu à l'article 286 ter du code général des impôts (n° TVA intracommunautaire)-assujetti ou assujetti unique" },
+  TvaMembreDeLAssujettiUnique: { id: 'sellerMemberVatNumber', label: "Numéro individuel d'identification prévu à l'article 286 ter du code général des impôts (n° TVA intracommunautaire)-attribué au membre de l'assujetti unique" },
+  TvaRepresentantFiscal: { id: 'taxRepresentativeVatNumber', label: "Numéro individuel d'identification prévu à l'article 286 ter du code général des impôts (n° TVA intracommunautaire)-représentant fiscal de l'assujetti" },
+  PaysAssujetti: { id: 'sellerCountry', label: 'Pays-assujetti' },
+  SirenClient: { id: 'buyerSiren', label: "Numéro d'identification mentionné au premier alinéa de l'article R. 123-221 du code de commerce (SIREN)-client" },
+  TvaClient: { id: 'buyerVatNumber', label: "Numéro individuel d'identification prévu à l'article 286 ter du code général des impôts (n° TVA intracommunautaire)-client" },
+  PaysClient: { id: 'buyerCountry', label: 'Pays-client' },
+  CategorieDeLOperation: { id: 'operationCategory', label: "Mention catégorie de l'opération : livraison de biens (LB)/ prestation de services (PS)/ double (LBPS)" },
+  DateDEmission: { id: 'issueDate', label: "Date d'émission de la facture" },
+  NumeroUnique: { id: 'invoiceNumber', label: 'Numéro unique de la facture' },
+  NumeroDeLaFactureRectifiee: { id: 'correctedInvoiceNumber', label: "Numéro de la facture rectifiée en cas d'émission d'une facture rectificative" },
+  OptionPourLesDebits: { id: 'debitsOption', label: "Option pour le paiement de la taxe d'après les débits" },
+  TotalHorsTaxeParTaux: { id: 'netTotalByRate', label: "Total hors taxe par taux d'imposition de la taxe" },
+  MontantDeTaxeParTaux: { id: 'taxByRate', label: "Montant de la taxe correspondante par taux d'imposition" },
+  TauxApplicable: { id: 'vatRate', label: 'Taux de TVA applicable (à différencier si multiples)' },
+  SommeTotaleHorsTaxe: { id: 'netTotal', label: 'Somme totale à payer HT' },
+  MontantDeLaTaxeAPayer: { id: 'taxTotal', label: 'Montant de la taxe à payer' },
+  ReferenceDeLExoneration: { id: 'exemptionReference', label: "En cas d'exonération, la référence à la disposition légale" },
+  Devise: { id: 'currency', label: 'Code/ désignation devise de la facture' },
+  MentionAutofacturation: { id: 'selfBilling', label: 'Mention " autofacturation "' },
+  RegimeParticulier: { id: 'specialScheme', label: 'Référence à un régime particulier visé au 15° et 16° du I de l\'article 242 nonies A' },
+  MentionAutoliquidation: { id: 'reverseCharge', label: 'Mention " autoliquidation "' },
+  MentionMembreDUnAssujettiUnique: { id: 'singleTaxableMember', label: 'Mention " Membre d\'un assujetti unique "' },
+  DateDeLivraisonOuDeFinDExecution: { id: 'deliveryDate', label: 'Date de la livraison du bien ou de la fin d\'exécution de la prestation' },
+  DateDeLAcompte: { id: 'depositDate', label: "Date de l'acompte versé si elle est différente de la date d'émission de la facture" },
+  MinorationDePrix: { id: 'priceReductions', label: 'Minoration de prix (rabais, remises, ristournes)' },
+  MajorationDePrix: { id: 'priceIncreases', label: 'Majoration de prix (frais et charges)' },
+  DenominationPrecise: { id: 'itemName', label: 'Dénomination précise du bien livré ou du service rendu' },
+  Quantite: { id: 'quantity', label: 'Quantité de biens livrés ou de services rendus' },
+  PrixHorsTaxeUnitaire: { id: 'unitNetPrice', label: 'Prix hors taxe de chaque bien livré ou service rendu' },
+  AdresseDeLivraison: { id: 'deliveryAddress', label: 'Adresse de livraison des biens, si différente de l\'adresse du client' },
+  DateDEmissionDeLaFactureRectifiee: { id: 'correctedInvoiceDate', label: "Date d'émission de la facture rectifiée en cas d'émission de facture rectificative" },
+  MentionDEscompte: { id: 'discountMention', label: "Mention d'escompte" },
+  EcoParticipation: { id: 'ecoContribution', label: 'Eco-participation (art. L. 541-10 du code de l\'environnement)' },
+}
+
+/**
+ * The data an e-invoice carries (CGI ann. IV art. 41 septies D, the
+ * arrêté of the formats as codified): `base`, those of I, in the order of
+ * the text (labels word for word, 2026 version); `additional`, the
+ * structured data of II (price reductions, from 2026-07-29 also price
+ * increases, designation, quantity, unit price, delivery address...).
+ * Which of them are due on an issue day: eInvoiceOperationCategory. The
+ * business terms (BT-...) of EN 16931 carrying each one are not in the
+ * text: CGI ann. IV 41 septies C and H send to the standard and the
+ * DGFiP's external specifications.
+ */
+export function eInvoiceData(input: { asOf: string }): Dated<{ base: Array<{ id: string; label: string }>; additional: Array<{ id: string; label: string }> }> {
+  const asOf = day(input.asOf)
+  const r = D4.listeDesDonnees({ dateAppreciationIn: asOf })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  const tag = D4.texteApplicable({ dateAppreciationIn: asOf }).texte.tag
+  return { applicable: true, asOf: input.asOf, version: tag, sources: sources(source('d4', tag)), base: r.donneesDuI.map((d) => INVOICE_DATA[d.tag]), additional: r.donneesDuIi.map((d) => INVOICE_DATA[d.tag]) }
+}

@@ -18,8 +18,10 @@ Lectures retenues : la date d'appréciation est la date d'émission, qui
 choisit aussi la rédaction ; une facture sans livraison de biens se range
 parmi les prestations de services ; ces dates ne disent pas à partir de
 quand un assujetti émet des factures électroniques (loi n° 2022-1157,
-article 26 ; décret n° 2022-1299, article 3). La liste des autres données
-du I et du II n'est pas écrite en Catala : elle est citée ci-dessous. Avant
+article 26 ; décret n° 2022-1299, article 3). Le champ ListeDesDonnées donne
+la liste des données du I et du II, dans l'ordre du texte ; les données du
+III de la rédaction de 2022 (factures dans un autre format, jusqu'au 1er
+janvier 2028) ne sont pas écrites. Avant
 le 10 octobre 2022, pas de règle.
 
 ```catala-metadata
@@ -52,6 +54,52 @@ déclaration champ d'application DonnéesDeLaFacture:
   résultat données_du_ii_à_compter_du contenu optionnel de date
   résultat données_du_i_exigées contenu booléen
   résultat données_du_ii_exigées contenu booléen
+
+déclaration énumération Donnée:
+  -- SirenAssujetti
+  -- TvaAssujettiOuAssujettiUnique
+  -- TvaMembreDeLAssujettiUnique
+  -- TvaReprésentantFiscal
+  -- PaysAssujetti
+  -- SirenClient
+  -- TvaClient
+  -- PaysClient
+  -- CatégorieDeLOpération
+  -- DateDÉmission
+  -- NuméroUnique
+  -- NuméroDeLaFactureRectifiée
+  -- OptionPourLesDébits
+  -- TotalHorsTaxeParTaux
+  -- MontantDeTaxeParTaux
+  -- TauxApplicable
+  -- SommeTotaleHorsTaxe
+  -- MontantDeLaTaxeÀPayer
+  -- RéférenceDeLExonération
+  -- Devise
+  -- MentionAutofacturation
+  -- RégimeParticulier
+  -- MentionAutoliquidation
+  -- MentionMembreDUnAssujettiUnique
+  -- DateDeLivraisonOuDeFinDExécution
+  -- DateDeLAcompte
+  -- MinorationDePrix
+  -- MajorationDePrix
+  -- DénominationPrécise
+  -- Quantité
+  -- PrixHorsTaxeUnitaire
+  -- AdresseDeLivraison
+  -- DateDÉmissionDeLaFactureRectifiée
+  -- MentionDEscompte
+  -- ÉcoParticipation
+
+déclaration champ d'application ListeDesDonnées:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # I, dans l'ordre du texte.
+  résultat données_du_i contenu liste de Donnée
+  # II : données sous format structuré, dans l'ordre du texte.
+  résultat données_du_ii contenu liste de Donnée
 ```
 
 ### Texte applicable
@@ -96,6 +144,29 @@ champ d'application DonnéesDeLaFacture:
     selon données_du_ii_à_compter_du sous forme
     -- Présent contenu d: date_appréciation >= d
     -- Absent: faux
+```
+
+```catala
+champ d'application ListeDesDonnées:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # Le I est le même dans les deux rédactions.
+  définition données_du_i égal à
+    si non applicable alors [] sinon
+    [SirenAssujetti; TvaAssujettiOuAssujettiUnique;
+     TvaMembreDeLAssujettiUnique; TvaReprésentantFiscal; PaysAssujetti;
+     SirenClient; TvaClient; PaysClient; CatégorieDeLOpération;
+     DateDÉmission; NuméroUnique; NuméroDeLaFactureRectifiée;
+     OptionPourLesDébits; TotalHorsTaxeParTaux; MontantDeTaxeParTaux;
+     TauxApplicable; SommeTotaleHorsTaxe; MontantDeLaTaxeÀPayer;
+     RéférenceDeLExonération; Devise; MentionAutofacturation;
+     RégimeParticulier; MentionAutoliquidation;
+     MentionMembreDUnAssujettiUnique; DateDeLivraisonOuDeFinDExécution;
+     DateDeLAcompte]
+  étiquette aucune_ii
+  définition données_du_ii égal à []
 ```
 
 ### Version du 2022-10-10 au 2026-07-29 | LEGIARTI000046386247
@@ -257,6 +328,17 @@ champ d'application DonnéesDeLaFacture:
   conséquence égal à Présent contenu |2026-01-01|
 ```
 
+```catala
+champ d'application ListeDesDonnées:
+  exception aucune_ii
+  définition données_du_ii sous condition texte sous forme Cgian441septiesd_2022_10_10
+  conséquence égal à
+    [MinorationDePrix; DénominationPrécise; Quantité;
+     PrixHorsTaxeUnitaire; AdresseDeLivraison;
+     DateDÉmissionDeLaFactureRectifiée; MentionDEscompte;
+     ÉcoParticipation]
+```
+
 ### Version à compter du 2026-07-29 | LEGIARTI000054606114
 
 I. - Les factures électroniques mentionnées à l'article 242 nonies J de
@@ -363,6 +445,18 @@ champ d'application DonnéesDeLaFacture:
   conséquence égal à Présent contenu |2027-09-01|
 ```
 
+```catala
+champ d'application ListeDesDonnées:
+  # II : « Majoration de prix (frais et charges) » s'ajoute.
+  exception aucune_ii
+  définition données_du_ii sous condition texte sous forme Cgian441septiesd_2026_07_29
+  conséquence égal à
+    [MinorationDePrix; MajorationDePrix; DénominationPrécise; Quantité;
+     PrixHorsTaxeUnitaire; AdresseDeLivraison;
+     DateDÉmissionDeLaFactureRectifiée; MentionDEscompte;
+     ÉcoParticipation]
+```
+
 ### Tests
 
 ```catala
@@ -418,4 +512,27 @@ champ d'application TestDonnées:
   assertion non veille.données_du_i_exigées
   assertion non avant.applicable
   assertion non avant.données_du_i_exigées
+```
+
+```catala
+#[test]
+déclaration champ d'application TestListe:
+  résultat v1 contenu ListeDesDonnées
+  résultat v2 contenu ListeDesDonnées
+  résultat avant contenu ListeDesDonnées
+
+champ d'application TestListe:
+  définition v1 égal à résultat de ListeDesDonnées avec
+    { -- date_appréciation: |2026-07-28| }
+  définition v2 égal à résultat de ListeDesDonnées avec
+    { -- date_appréciation: |2026-07-29| }
+  définition avant égal à résultat de ListeDesDonnées avec
+    { -- date_appréciation: |2022-10-09| }
+  assertion nombre de v1.données_du_i = 26
+  assertion v1.données_du_i = v2.données_du_i
+  assertion nombre de v1.données_du_ii = 8
+  assertion nombre de v2.données_du_ii = 9
+  assertion v2.données_du_ii contient MajorationDePrix
+  assertion non (v1.données_du_ii contient MajorationDePrix)
+  assertion avant.données_du_i = []
 ```
