@@ -13,7 +13,7 @@
  */
 
 import * as R from '@kledg/catala-runtime'
-import { cents, day, money, type LawSource } from './common.js'
+import { cents, count, day, iso, money, type LawSource } from './common.js'
 import { percentOf } from './decimals.js'
 import type { ForMillesime } from './formulaires.js'
 import * as A33 from '../generated/F2033_2026_2033_a.js'
@@ -241,10 +241,33 @@ export interface Form2033A {
   resultLine: (typeof A33_EQUITY)[number]
   /** Every box of the table on the millésime (taken and computed), in the order of the form; the "dont" boxes of the renvois are not listed. */
   boxes: string[]
+  /** The renvois 193, 195, 197, 199, when given. */
+  renvois?: PartsOfBoxes<keyof typeof A33_RENVOIS>
+  /** 182 and 184, when `fixedAssets` is given. */
+  fixedAssets?: Euros<'182' | '184'>
 }
 
-/** 2033-A-SD, bilan simplifié: totals 044, 048, 096, 098, 110, 112 (assets), 142, 176, 180 (liabilities); `resultLine`: the line of the poste « Résultat de l'exercice » (136). */
-export function form2033ABalanceSheet(input: { millesime: number; boxes: Boxes<A33In> }): ForMillesime<Form2033A> {
+/**
+ * Renvois (1) to (4) of the 2033-A-SD and the boxes each is part of: 193 in
+ * the net financial fixed assets (040 − 042), 197 in the net receivables
+ * (068 − 070 + 072 − 074), 199 in the net other receivables (072 − 074), 195
+ * in the debts (156 to 175, without the deferred income 174).
+ */
+export const A33_RENVOIS = {
+  '193': ['040', '-042'], '197': ['068', '-070', '072', '-074'], '199': ['072', '-074'], '195': ['156', '164', '166', '172', '173', '175'],
+} as const
+
+/**
+ * 2033-A-SD, bilan simplifié: totals 044, 048, 096, 098, 110, 112 (assets), 142, 176, 180 (liabilities); `resultLine`: the line of the poste « Résultat de l'exercice » (136).
+ * `renvois` (193, 195, 197, 199, in cents): each rounded and checked against the lines of `boxes` that carry it (A33_RENVOIS).
+ * `fixedAssets`: renvoi (5), 182 (cost of the fixed assets acquired or created in the exercice) and 184 (sale price of those disposed of, box 584 of the 2033-C-SD).
+ */
+export function form2033ABalanceSheet(input: {
+  millesime: number
+  boxes: Boxes<A33In>
+  renvois?: Boxes<keyof typeof A33_RENVOIS>
+  fixedAssets?: { acquisitionsCostCents: number; disposalsSalePriceCents: number }
+}): ForMillesime<Form2033A> {
   return held(input.millesime, SOURCES_2033, () => {
     const b = reader('2033-A-SD', input.boxes, [A33_FIXED_GROSS, A33_FIXED_DEPRECIATION, A33_CURRENT_GROSS, A33_CURRENT_DEPRECIATION, A33_EQUITY, A33_DEBTS, ['154']])
     const r = pick(input.millesime, A33_25, A33).bilanSimplifie({
@@ -267,6 +290,23 @@ export function form2033ABalanceSheet(input: { millesime: number; boxes: Boxes<A
       balanced: r.equilibre,
       resultLine: pick(input.millesime, A33_25, A33).resultatDeLExercice({}).ligne.tag.replace(/^Ligne/, '') as (typeof A33_EQUITY)[number],
       boxes: boxList(A33_FIXED_GROSS, ['044'], A33_FIXED_DEPRECIATION, ['048'], A33_CURRENT_GROSS, ['096'], A33_CURRENT_DEPRECIATION, ['098', '110', '112'], A33_EQUITY, ['142', '154', '156'], A33_DEBTS, ['176', '180']),
+      ...(input.renvois && {
+        renvois: (() => {
+          const codes = Object.keys(A33_RENVOIS) as (keyof typeof A33_RENVOIS)[]
+          const rv = reader('2033-A-SD (renvois)', input.renvois, [codes])
+          const value = (c: string) => ((codes as string[]).includes(c) ? rv.one(c as keyof typeof A33_RENVOIS) : b.one(c as A33In))
+          return partsOfBoxes(A33_RENVOIS, value, (i) => (input.millesime === 2025 ? A33_25.renvois(i) : A33.renvois(i)))
+        })(),
+      }),
+      ...(input.fixedAssets && {
+        fixedAssets: (() => {
+          const f = pick(input.millesime, A33_25, A33).immobilisationsAcquisesEtCedees({
+            coutDeRevientDesAcquisitionsIn: money(input.fixedAssets.acquisitionsCostCents, 'fixedAssets.acquisitionsCostCents'),
+            ligne584In: money(input.fixedAssets.disposalsSalePriceCents, 'fixedAssets.disposalsSalePriceCents'),
+          })
+          return { '182': euros(f.ligne182), '184': euros(f.ligne184) }
+        })(),
+      }),
     }
   })
 }
@@ -279,7 +319,14 @@ const B33_OTHER = ['280', '290', '294', '300', '306'] as const
 type B33AIn = (typeof B33_OPERATING_INCOME | typeof B33_OPERATING_CHARGES | typeof B33_OTHER)[number]
 
 /** 2033-B-SD, cadre A: totals 232, 264, operating result 270 and profit or loss 310 (signed). */
-export function form2033BAccountingResult(input: { millesime: number; boxes: Boxes<B33AIn> }): ForMillesime<{
+export function form2033BAccountingResult(input: {
+  millesime: number
+  boxes: Boxes<B33AIn>
+  /** Box 018: the form is filed for the income tax (impôt sur le revenu). */
+  incomeTaxReturn?: boolean
+}): ForMillesime<{
+  /** Box 018 ticked, when `incomeTaxReturn` is given. */
+  box018?: boolean
   lines: Euros<'232' | '264' | '270' | '310'>
   /** « 1 – RÉSULTAT D'EXPLOITATION (I – II) | 270 » and « 2 – BÉNÉFICES OU PERTES : Produits (I + III + IV) – Charges (II + V + VI + VII) | 310 ». */
   results: { operating: ResultBox<'270'>; profitOrLoss: ResultBox<'310'> }
@@ -304,6 +351,9 @@ export function form2033BAccountingResult(input: { millesime: number; boxes: Box
         profitOrLoss: { box: '310' as const, plus: ['232', '280', '290'], minus: ['264', '294', '300', '306'] },
       },
       boxes: boxList(B33_OPERATING_INCOME, ['232'], B33_OPERATING_CHARGES, ['264', '270', '280', '290', '294', '300', '306', '310']),
+      ...(input.incomeTaxReturn !== undefined && {
+        box018: pick(input.millesime, B33_25, B33).formulaireDeposeAuTitreDeLIR({ impotSurLeRevenuIn: input.incomeTaxReturn }).ligne018,
+      }),
     }
   })
 }
@@ -325,7 +375,18 @@ export interface TaxResultInput<K extends string> {
   earlierDeficitsCents?: number
 }
 
+/** The exemptions and allowances of the 2033-B-SD that make box 342 (CGI art. 44 sexies to 44 septdecies, 217 undecies and duodecies). */
+export const B33_EXEMPTIONS = ['987', '986', '989', '127', '138', '991', '181', '345', '344', '992', '993'] as const
+/** The « dont » boxes of the 2033-B-SD and the box each is part of: 248 in 330; the exceptional deductions of art. 39 decies to 39 decies G in 350. */
+export const B33_PARTS = {
+  '248': ['330'], '655': ['350'], '643': ['350'], '645': ['350'], '647': ['350'], '648': ['350'], '641': ['350'], '990': ['350'], '649': ['350'],
+} as const
+
 export interface Form2033BTaxResult {
+  /** Box 342 from its detail, when `exemptions` is given. */
+  exemptions?: Euros<'342'>
+  /** The « dont » boxes, when `parts` is given. */
+  parts?: PartsOfBoxes<keyof typeof B33_PARTS>
   lines: Euros<'312' | '314' | '352' | '354' | '356' | '360' | '370' | '372'>
   /** Most that can be carried back: the previous profit within 1 000 000 €. */
   carryBackCeiling: number
@@ -333,11 +394,26 @@ export interface Form2033BTaxResult {
   imputationCeilingCents: number
 }
 
-/** 2033-B-SD, cadre B: from the accounting result (312, 314) to the tax result before (352, 354) and after deficits (356, 360, 370, 372). */
-export function form2033BTaxResult(input: TaxResultInput<(typeof B33_REINTEGRATIONS | typeof B33_DEDUCTIONS)[number]>): ForMillesime<Form2033BTaxResult> {
+/**
+ * 2033-B-SD, cadre B: from the accounting result (312, 314) to the tax result before (352, 354) and after deficits (356, 360, 370, 372).
+ * `exemptions` (987 to 993, in cents): box 342 is their sum, each rounded; it is taken among the deductions when `boxes` has no 342.
+ * `parts` (248, 655 to 649): each rounded and checked against 330 or 350 of `boxes`.
+ */
+export function form2033BTaxResult(
+  input: TaxResultInput<(typeof B33_REINTEGRATIONS | typeof B33_DEDUCTIONS)[number]> & {
+    exemptions?: Boxes<(typeof B33_EXEMPTIONS)[number]>
+    parts?: Boxes<keyof typeof B33_PARTS>
+  },
+): ForMillesime<Form2033BTaxResult> {
   return held(input.millesime, SOURCES_2033, () => {
-    const b = reader('2033-B-SD (B)', input.boxes, [B33_REINTEGRATIONS, B33_DEDUCTIONS])
-    const r = pick(input.millesime, B33_25, B33).resultatFiscal({
+    const m = pick(input.millesime, B33_25, B33)
+    const exemptions = input.exemptions && (() => {
+      const e = reader('2033-B-SD (exonérations)', input.exemptions, [B33_EXEMPTIONS])
+      return m.exonerationsEtAbattements(Object.fromEntries(B33_EXEMPTIONS.map((c) => [catalaInput(c), e.one(c)])) as never).ligne342 as R.Money
+    })()
+    const boxes = exemptions !== undefined && input.boxes?.['342'] === undefined ? { ...input.boxes, '342': cents(exemptions) } : input.boxes
+    const b = reader('2033-B-SD (B)', boxes, [B33_REINTEGRATIONS, B33_DEDUCTIONS])
+    const r = m.resultatFiscal({
       ligne310In: money(input.accountingResultCents, 'accountingResultCents'),
       reintegrationsIn: b.list(B33_REINTEGRATIONS),
       deductionsIn: b.list(B33_DEDUCTIONS),
@@ -352,6 +428,15 @@ export function form2033BTaxResult(input: TaxResultInput<(typeof B33_REINTEGRATI
       },
       carryBackCeiling: euros(r.plafondReportEnArriere),
       imputationCeilingCents: cents(r.plafondImputation),
+      ...(exemptions !== undefined && { exemptions: { '342': euros(exemptions) } }),
+      ...(input.parts && {
+        parts: (() => {
+          const codes = Object.keys(B33_PARTS) as (keyof typeof B33_PARTS)[]
+          const pv = reader('2033-B-SD (dont)', input.parts, [codes])
+          const value = (c: string) => ((codes as string[]).includes(c) ? pv.one(c as keyof typeof B33_PARTS) : b.one(c as (typeof B33_REINTEGRATIONS | typeof B33_DEDUCTIONS)[number]))
+          return partsOfBoxes(B33_PARTS, value, (i) => (input.millesime === 2025 ? B33_25.casesDont(i) : B33.casesDont(i)))
+        })(),
+      }),
     }
   })
 }
@@ -403,6 +488,8 @@ export interface Form2033CGainsInput {
   }>
   /** Régularisations: boxes 590, 594 and 595. */
   boxes?: Boxes<'590' | '594' | '595'>
+  /** Box 579: the gains taxable at 19 % under CGI art. 210 F and 208 C, in cents. */
+  taxableAt19Cents?: number
 }
 
 export interface Form2033CGains {
@@ -411,6 +498,8 @@ export interface Form2033CGains {
   gainOrLoss: number
   /** Columns 5 to 8 add up to the gain or loss. */
   fullySplit: boolean
+  /** Box 579, rounded, when `taxableAt19Cents` is given. */
+  line579?: number
 }
 
 /** 2033-C-SD, cadre III, plus-values et moins-values: totals of the columns and totals after régularisations (585 is left to the declarant). */
@@ -438,6 +527,9 @@ export function form2033CGains(input: Form2033CGainsInput): ForMillesime<Form203
       },
       gainOrLoss: euros(r.plusOuMoinsValue),
       fullySplit: r.ventilationComplete,
+      ...(input.taxableAt19Cents !== undefined && {
+        line579: euros(pick(input.millesime, C33_25, C33).plusValuesTaxablesA19PourCent({ plusValuesIn: money(input.taxableAt19Cents, 'taxableAt19Cents') }).ligne579),
+      }),
     }
   })
 }
@@ -480,12 +572,17 @@ export interface Form2033DMiscellaneousInput {
   /** 398: aids of CGI art. 238 bis; 397: investment of art. 217 octies. */
   patronageAidsCents?: number
   investment217OctiesCents?: number
+  /** Millésime 2025 only: 380, the compulsory personal contributions of the operator, and 326, of which deductible (without CSG-CRDS). */
+  compulsoryContributionsCents?: number
+  compulsoryDeductibleCents?: number
 }
 
 export interface Form2033DMiscellaneous {
   lines: Euros<'381' | '325' | '327' | '374' | '378' | '399' | '398' | '397'>
   /** A « dont » (325 or 327) exceeds 381. */
   dontExceeds: boolean
+  /** Millésime 2025, when 380 or 326 is given: both rounded, and whether 326 fits in 380. */
+  compulsory?: { lines: Euros<'380' | '326'>; within: boolean }
 }
 
 /** 2033-D-SD, cadre III (divers): each amount rounded to the euro; 325 and 327 are part of 381. */
@@ -508,6 +605,16 @@ export function form2033DMiscellaneous(input: Form2033DMiscellaneousInput): ForM
         '378': euros(r.ligne378), '399': euros(r.ligne399), '398': euros(r.ligne398), '397': euros(r.ligne397),
       },
       dontExceeds: r.dontExcessif,
+      ...(input.millesime === 2025 &&
+        (input.compulsoryContributionsCents !== undefined || input.compulsoryDeductibleCents !== undefined) && {
+          compulsory: (() => {
+            const c = D33_25.cotisationsObligatoires({
+              cotisationsObligatoiresIn: m0(input.compulsoryContributionsCents, 'compulsoryContributionsCents'),
+              dontDeductiblesIn: m0(input.compulsoryDeductibleCents, 'compulsoryDeductibleCents'),
+            })
+            return { lines: { '380': euros(c.ligne380), '326': euros(c.ligne326) }, within: c.dontCompris }
+          })(),
+        }),
     }
   })
 }
@@ -571,22 +678,86 @@ const E33_TURNOVER_2025 = ['108', '118', '119', '105'] as const
 const E33_OTHER_INCOME_2025 = ['115', '143', '113', '111', '116', '153'] as const
 const E33_CHARGES = ['121', '145', '125', '310', '133', '148', '128', '135', '150'] as const
 
+export interface Form2033EWorkforce {
+  /** 376 the average workforce; 657, 651, 861 as given. */
+  workforce: { '376': number; '657': number; '651': number; '861': number }
+  /** 657, 651 and 861 each within 376. */
+  withinAverage: boolean
+  /** Box 020 ticked and every condition of the waiver met: form 1330-CVAE-SD need not be filed. */
+  cvae1330Waived: boolean
+  /** 022: 106 brought to twelve months (CGI art. 1586 quinquies), 026 rounded, in whole euros; 023 as given. */
+  lines: Euros<'022' | '026'> & { '023': number }
+  /** 024 and 016: the reference period, yyyy-mm-dd; `ordered` its end is not before its start. */
+  referencePeriod: { '024': string; '016': string; ordered: boolean }
+}
+
+/** The quarter-end workforce, checked. */
+const headcountList = (values: readonly number[]) =>
+  values.map((n, i) => {
+    if (!Number.isSafeInteger(n) || n < 0) throw new RangeError(`quarterEndHeadcounts[${i}] must be a whole number, got ${n}`)
+    return BigInt(n)
+  })
+
+/** The conditions of the waiver of form 1330-CVAE-SD, as the scopes of the 2033-E-SD and 2059-E-SD take them. */
+const waiverInputs = (v: Form2059EWorkforceInput['waiver']) => ({
+  unSeulEtablissementAuSensDeLaCfeIn: v?.singleCfeEstablishment ?? false,
+  salariesPlusDeTroisMoisHorsDeLEntrepriseIn: v?.employeesOffSiteOverThreeMonths ?? false,
+  societeCivileDeMoyensIn: v?.civilSocietyOfMeans ?? false,
+  plusieursActivitesDeNaturesDifferentesIn: v?.severalActivitiesOfDifferentKinds ?? false,
+  plusieursExercicesClosDansLaPeriodeIn: v?.severalExercicesClosed ?? false,
+  fusionDansLaPeriodeIn: v?.merger ?? false,
+  immeublesSansSalarieNiEtablissementEnFranceIn: v?.buildingsWithoutEmployeeNorEstablishment ?? false,
+  exerciceDePlusDe12MoisHorsCreationIn: v?.exerciceOverTwelveMonthsAfterCreation ?? false,
+  regimeDesMicroEntreprisesIn: v?.microEnterprise ?? false,
+})
+
 /**
  * 2033-E-SD: totals 106, 144, 152 and value added 137 (total 1 + total 2 − total 3). Box 310 is the rents line (146 in the notice).
  * Boxes 105 and 116 (transferts de charges) are on the millésime 2025 only.
+ * `workforce`: 376 (average of the quarter-end workforce), 657, 651, 861, the box 020 and the waiver of the 1330-CVAE-SD, 022 (106 of
+ * this call brought to twelve months), 023, 026 and the reference period 024 to 016 (yyyy-mm-dd).
  */
 export function form2033EValueAdded(input: {
   millesime: number
   boxes: Boxes<(typeof E33_TURNOVER_2025 | typeof E33_OTHER_INCOME_2025 | typeof E33_CHARGES)[number] | '117'>
-}): ForMillesime<ValueAdded<'106' | '144' | '152' | '137'>> {
+  workforce?: Form2059EWorkforceInput & { referencePeriod: { start: string; end: string } }
+}): ForMillesime<ValueAdded<'106' | '144' | '152' | '137'> & { workforce?: Form2033EWorkforce }> {
   return held(input.millesime, SOURCES_2033, () => {
     const [turnover, other] = input.millesime === 2025 ? [E33_TURNOVER_2025, E33_OTHER_INCOME_2025] : [E33_TURNOVER, E33_OTHER_INCOME]
     const b = reader('2033-E-SD', input.boxes, [turnover, other, E33_CHARGES, ['117']])
     const r = pick(input.millesime, E33_25, E33).valeurAjoutee({ chiffreDAffairesIn: b.list(turnover), autresProduitsIn: b.list(other), chargesIn: b.list(E33_CHARGES), ligne117In: b.one('117') })
+    const w = input.workforce
+    const workforce = (): Form2033EWorkforce | undefined => {
+      if (!w) return undefined
+      const e = pick(input.millesime, E33_25, E33).effectifsEtMonoEtablissement({
+        effectifsALaFinDesTrimestresIn: headcountList(w.quarterEndHeadcounts),
+        ligne657In: hundredths(w.apprentices ?? 0, 'apprentices'),
+        ligne651In: hundredths(w.disabled ?? 0, 'disabled'),
+        ligne861In: hundredths(w.craftWorkforce ?? 0, 'craftWorkforce'),
+        ligne020In: w.singleEstablishment,
+        ...waiverInputs(w.waiver),
+        ligne106In: r.ligne106,
+        dureeMoisIn: count(w.months, 'months'),
+        dateAppreciationIn: day(`${String(w.taxYear).padStart(4, '0')}-01-01`),
+        ligne023In: BigInt(w.cvaeWorkforce ?? 0),
+        chiffreAffairesDuGroupeIn: money(w.groupTurnoverCents ?? 0, 'groupTurnoverCents'),
+        debutDeLaPeriodeDeReferenceIn: day(w.referencePeriod.start),
+        finDeLaPeriodeDeReferenceIn: day(w.referencePeriod.end),
+      })
+      return {
+        workforce: { '376': decimalNumber(e.ligne376), '657': w.apprentices ?? 0, '651': w.disabled ?? 0, '861': w.craftWorkforce ?? 0 },
+        withinAverage: e.effectifsCompris,
+        cvae1330Waived: e.dispenseDu1330Cvae,
+        lines: { '022': euros(e.ligne022), '026': euros(e.ligne026), '023': w.cvaeWorkforce ?? 0 },
+        referencePeriod: { '024': w.referencePeriod.start, '016': iso(e.ligne016), ordered: e.periodeOrdonnee },
+      }
+    }
+    const wf = workforce()
     return {
       lines: { '106': euros(r.ligne106), '144': euros(r.ligne144), '152': euros(r.ligne152), '137': euros(r.ligne137) },
       carriedToCadreC: euros(r.reportCadreC),
       cvaeReturnDue: r.depot1330Cvae,
+      ...(wf && { workforce: wf }),
     }
   })
 }
@@ -667,28 +838,15 @@ export function form2059EValueAdded(input: {
     const w = input.workforce
     const workforce = (): Form2059EWorkforce | undefined => {
       if (!w) return undefined
-      const headcounts = w.quarterEndHeadcounts.map((n, i) => {
-        if (!Number.isSafeInteger(n) || n < 0) throw new RangeError(`quarterEndHeadcounts[${i}] must be a whole number, got ${n}`)
-        return BigInt(n)
-      })
-      const v = w.waiver
       const e = pick(input.millesime, E59_25, E59).effectifsEtMonoEtablissement({
-        effectifsALaFinDesTrimestresIn: headcounts,
+        effectifsALaFinDesTrimestresIn: headcountList(w.quarterEndHeadcounts),
         ligneYfIn: hundredths(w.apprentices ?? 0, 'apprentices'),
         ligneYgIn: hundredths(w.disabled ?? 0, 'disabled'),
         ligneRlIn: hundredths(w.craftWorkforce ?? 0, 'craftWorkforce'),
         ligneEvIn: w.singleEstablishment,
-        unSeulEtablissementAuSensDeLaCfeIn: v?.singleCfeEstablishment ?? false,
-        salariesPlusDeTroisMoisHorsDeLEntrepriseIn: v?.employeesOffSiteOverThreeMonths ?? false,
-        societeCivileDeMoyensIn: v?.civilSocietyOfMeans ?? false,
-        plusieursActivitesDeNaturesDifferentesIn: v?.severalActivitiesOfDifferentKinds ?? false,
-        plusieursExercicesClosDansLaPeriodeIn: v?.severalExercicesClosed ?? false,
-        fusionDansLaPeriodeIn: v?.merger ?? false,
-        immeublesSansSalarieNiEtablissementEnFranceIn: v?.buildingsWithoutEmployeeNorEstablishment ?? false,
-        exerciceDePlusDe12MoisHorsCreationIn: v?.exerciceOverTwelveMonthsAfterCreation ?? false,
-        regimeDesMicroEntreprisesIn: v?.microEnterprise ?? false,
+        ...waiverInputs(w.waiver),
         ligneOxIn: r.ligneOx,
-        dureeMoisIn: BigInt(w.months),
+        dureeMoisIn: count(w.months, 'months'),
         dateAppreciationIn: day(`${String(w.taxYear).padStart(4, '0')}-01-01`),
         ligneEyIn: BigInt(w.cvaeWorkforce ?? 0),
         chiffreAffairesDuGroupeIn: money(w.groupTurnoverCents ?? 0, 'groupTurnoverCents'),

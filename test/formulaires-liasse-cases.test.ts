@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import type { FormHeld, ForMillesime } from '../src/api/formulaires.js'
 import {
+  form2033ABalanceSheet,
+  form2033BAccountingResult,
+  form2033BTaxResult,
+  form2033CGains,
+  form2033DMiscellaneous,
+  form2033EValueAdded,
   form2050Assets,
   form2051Liabilities,
   form2053Result,
@@ -142,5 +148,81 @@ describe('2058-C-SD revenu brut social (millésime 2026)', () => {
 
   it('not on the millésime 2025', () => {
     expect(form2058CSocialGrossIncome({ millesime: 2025, boxes: {}, companyManagerOrPartner: false })).toEqual({ available: false, millesime: 2025 })
+  })
+})
+
+describe.each([2025, 2026])('liasse 2033, boxes of the renvois, cadres and « dont », millésime %i', (m) => {
+  it('2033-A renvois 193, 197, 199, 195 and the renvoi (5), 182 and 184', () => {
+    const r = held(
+      form2033ABalanceSheet({
+        millesime: m,
+        boxes: { '040': 1_000 * EUR, '042': 100 * EUR, '068': 500 * EUR, '072': 300 * EUR, '074': 50 * EUR, '156': 2_000 * EUR, '174': 9_000 * EUR },
+        renvois: { '193': 900 * EUR, '197': 750 * EUR, '199': 251 * EUR, '195': BIG },
+        fixedAssets: { acquisitionsCostCents: BIG, disposalsSalePriceCents: 12_345_49 },
+      }),
+    )
+    expect(r.renvois?.parts.map((p) => [p.box, p.amount, p.partOfAmount, p.within])).toEqual([
+      ['193', 900, 900, true],
+      ['197', 750, 750, true],
+      ['199', 251, 250, false],
+      ['195', 30_000_001, 2_000, false],
+    ])
+    expect(r.fixedAssets).toEqual({ '182': 30_000_001, '184': 12_345 })
+    expect(held(form2033ABalanceSheet({ millesime: m, boxes: {} })).renvois).toBeUndefined()
+  })
+
+  it('2033-B 018, 342 from its detail and taken among the deductions, the « dont » boxes', () => {
+    expect(held(form2033BAccountingResult({ millesime: m, boxes: {}, incomeTaxReturn: true })).box018).toBe(true)
+    expect(held(form2033BAccountingResult({ millesime: m, boxes: {} })).box018).toBeUndefined()
+    const r = held(
+      form2033BTaxResult({
+        millesime: m,
+        accountingResultCents: 100_000 * EUR,
+        boxes: { '330': 1_000 * EUR, '350': 500 * EUR },
+        exemptions: { '987': 30_000_50, '993': 10_000 * EUR },
+        parts: { '248': -200 * EUR, '655': 300 * EUR, '649': 201 * EUR },
+      }),
+    )
+    expect(r.exemptions).toEqual({ '342': 40_001 })
+    // 100 000 + 1 000 − 500 − 40 001
+    expect(r.lines['352']).toBe(60_499)
+    expect(r.parts?.lines).toMatchObject({ '248': -200, '655': 300, '649': 201 })
+    expect(r.parts?.allWithin).toBe(true)
+    const given = held(form2033BTaxResult({ millesime: m, accountingResultCents: 0, boxes: { '342': 5 * EUR }, exemptions: { '987': 100 * EUR } }))
+    expect(given.exemptions).toEqual({ '342': 100 })
+    expect(given.lines['354']).toBe(5)
+  })
+
+  it('2033-C box 579, plus-values taxables à 19 %', () => {
+    expect(held(form2033CGains({ millesime: m, disposals: [], taxableAt19Cents: BIG })).line579).toBe(30_000_001)
+    expect(held(form2033CGains({ millesime: m, disposals: [] })).line579).toBeUndefined()
+  })
+
+  it('2033-D 380 and 326 on the millésime 2025 only', () => {
+    const r = held(form2033DMiscellaneous({ millesime: m, compulsoryContributionsCents: 1_000 * EUR, compulsoryDeductibleCents: 1_001 * EUR }))
+    if (m === 2025) expect(r.compulsory).toEqual({ lines: { '380': 1_000, '326': 1_001 }, within: false })
+    else expect(r.compulsory).toBeUndefined()
+  })
+
+  it('2033-E workforce 376, the cadre of the mono-établissement 020, 022, 023, 026 and the period 024 to 016', () => {
+    const r = held(
+      form2033EValueAdded({
+        millesime: m,
+        boxes: { '108': 900_000 * EUR },
+        workforce: {
+          quarterEndHeadcounts: [2, 3, 3, 4], apprentices: 1, craftWorkforce: 4, singleEstablishment: true,
+          waiver: { singleCfeEstablishment: true, employeesOffSiteOverThreeMonths: false, civilSocietyOfMeans: false, severalActivitiesOfDifferentKinds: false, severalExercicesClosed: false, merger: false, buildingsWithoutEmployeeNorEstablishment: false, exerciceOverTwelveMonthsAfterCreation: false, microEnterprise: false },
+          months: 6, taxYear: m, cvaeWorkforce: 3, groupTurnoverCents: BIG,
+          referencePeriod: { start: `${m - 1}-07-01`, end: `${m - 1}-12-31` },
+        },
+      }),
+    )
+    expect(r.workforce).toEqual({
+      workforce: { '376': 3, '657': 1, '651': 0, '861': 4 },
+      withinAverage: false,
+      cvae1330Waived: true,
+      lines: { '022': 1_800_000, '026': 30_000_001, '023': 3 },
+      referencePeriod: { '024': `${m - 1}-07-01`, '016': `${m - 1}-12-31`, ordered: true },
+    })
   })
 })
