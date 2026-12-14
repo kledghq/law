@@ -307,6 +307,28 @@ SOURCES = [
         ],
     },
     {
+        # Déclaration récapitulative des opérations sur valeurs mobilières et
+        # revenus de capitaux mobiliers (IFU, CGI 242 ter; CGI ann. III 49 D).
+        # Feuillet n° 2561 only (2561 bis: futures, PEA-PME, SCR...; 2561 ter:
+        # the beneficiary's copy, 2561_5577).
+        "dir": "dgfip/2561/2026",
+        "module": "Ifu2561_2026",
+        "name": "2561",
+        "title": "Déclaration récapitulative des opérations sur valeurs mobilières et revenus de capitaux mobiliers (IFU)",
+        "year": 2026,
+        "cerfa": "11428*28",
+        "retrieved": "2026-12-13",
+        "notice_no": "50673#28",
+        "form": "2561_5575",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2561/2026/2561_5575.pdf",
+        "notice": "2561_5578",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2561/2026/2561_5578.pdf",
+        "parts": [
+            {"num": "feuillet", "label": "feuillet n° 2561", "title": "Revenus de capitaux mobiliers par bénéficiaire",
+             "form_pages": (1, 1), "notice_pages": (1, 5)},
+        ],
+    },
+    {
         "dir": "dgfip/2572_sd/2026",
         "module": "Solde2572_2026",
         "name": "2572-SD",
