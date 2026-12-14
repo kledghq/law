@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { FormHeld, ForMillesime } from '../src/api/formulaires.js'
-import { cfeDeclaration1447, cvaeInstalment1329Ac, cvaeLiquidation1329Def, cvaeReference1330, type Cfe1447CCadresInput } from '../src/index.js'
+import { cfeDeclaration1447, cvaeInstalment1329Ac, cvaeLiquidation1329Def, cvaeReference1330, type Cfe1447CCadresInput, type Cfe1447MCadresInput } from '../src/index.js'
 
 const E = 100
 function held<T>(r: ForMillesime<T>): FormHeld & T {
@@ -118,5 +118,50 @@ describe('1447-C-SD: cadres A1 to D3', () => {
   }
   it('form M takes no cadres1447C', () => {
     expect(held(cfeDeclaration1447({ millesime: 2026, form: 'M', receiptsCents: 0, cadres1447C: cadres })).cadres1447C).toBeUndefined()
+  })
+})
+
+describe('1447-M-SD: motifs and cadres A1 to D3', () => {
+  const cadres: Cfe1447MCadresInput = {
+    reasons: [{ kind: 'bareRentalThreshold' }, { kind: 'areaIncrease' }],
+    b1: { creationDate: '2020-03-01', employees: 3, apprentices: 1, turnoverCents: 30_000_000_50, bareRentalCents: 100_000 * E },
+    b2: { principal: true, seasonalWeeks: 20, hydraulicPercent: 12.34 },
+    properties: [{ occupiedFrom: '2020-03-01', totalArea: 120, professional: 100, dwelling: 20, shop: 60, offices: 40, occupation: 'tenant', parkingPlaces: 2, reductionPercent: 75, firstYear: 2024 }],
+    exemption: { kind: 'creationExtension', percent: 50, cfe: true },
+  }
+  for (const millesime of [2025, 2026]) {
+    it(`millésime ${millesime}: consistent declaration, amounts above 2^31 cents`, () => {
+      const r = held(cfeDeclaration1447({ millesime, form: 'M', receiptsCents: 0, cadres1447M: cadres }))
+      expect(r.cadres1447M).toEqual({
+        b1EmployeesConsistent: true, exemptFromMinimumContribution: false, bareRentalTaxable: true, bareRentalReasonInconsistent: false,
+        seasonal: true, hydraulicPercentValid: true, cDue: true, propertiesConsistent: true, exemptionValid: true,
+      })
+    })
+    it(`millésime ${millesime}: inconsistent declaration`, () => {
+      const r = held(cfeDeclaration1447({
+        millesime, form: 'M', receiptsCents: 0,
+        cadres1447M: {
+          reasons: [{ kind: 'bareRentalThreshold' }, { kind: 'cessation', date: '2026-06-30' }], homeArea: 15,
+          b1: { creationDate: '2010-01-01', employees: 1, apprentices: 2, turnoverCents: 5_000 * E, bareRentalCents: 99_999 * E },
+          b2: { seasonalWeeks: 42, hydraulicPercent: 100.01 },
+          properties: [{ occupiedFrom: '2020-03-01', totalArea: 120, professional: 100, shop: 60, offices: 40, occupation: 'owner', reductionPercent: 30 }],
+          exemption: { kind: millesime === 2025 ? 'newCompany44Sexies' : 'newCompany' },
+        },
+      }))
+      expect(r.cadres1447M).toEqual({
+        b1EmployeesConsistent: false, exemptFromMinimumContribution: true, bareRentalTaxable: false, bareRentalReasonInconsistent: true,
+        seasonal: false, hydraulicPercentValid: false, cDue: false, propertiesConsistent: false, exemptionValid: false,
+      })
+    })
+  }
+  it('a property given up keeps cadre C due with A2 ticked', () => {
+    const r = held(cfeDeclaration1447({
+      millesime: 2026, form: 'M', receiptsCents: 0,
+      cadres1447M: { ...cadres, homeArea: 10, properties: [{ ...cadres.properties![0], occupiedUntil: '2026-01-31' }] },
+    }))
+    expect(r.cadres1447M?.cDue).toBe(true)
+  })
+  it('a 2025 exemption line is refused on 2026', () => {
+    expect(() => cfeDeclaration1447({ millesime: 2026, form: 'M', receiptsCents: 0, cadres1447M: { ...cadres, exemption: { kind: 'ruralRevitalisation', cfe: true } } })).toThrow(RangeError)
   })
 })

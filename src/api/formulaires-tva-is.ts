@@ -1420,6 +1420,134 @@ export interface CfeDeclaration1447Input {
   omissions?: number
   /** Form C only: the cadres A1 to D3 of the 1447-C-SD; when given, `cadres1447C` is returned. */
   cadres1447C?: Cfe1447CCadresInput
+  /** Form M only: the motifs and cadres A1 to D3 of the 1447-M-SD; when given, `cadres1447M` is returned. */
+  cadres1447M?: Cfe1447MCadresInput
+}
+
+/** One property of cadre C of the 1447-M-SD (lines 6 to 33; the text lines 1 to 5, 19, 21, 22, 24 to 26 and 28 SIREN are not taken). */
+export interface Cfe1447MProperty extends Omit<Cfe1447CProperty, 'occupation'> {
+  /** 7: end of occupation, yyyy-mm-dd, for a property given up. */
+  occupiedUntil?: string
+  /** 17 to 25. */
+  occupation: 'owner' | 'tenant' | 'subtenant' | 'domiciliation'
+  /** 33: first year of the property in the base (CGI art. 1518 A bis). */
+  firstYear?: number
+}
+
+export type Cfe1447MReason =
+  | { kind: 'areaIncrease' | 'areaDecrease' | 'employeesChange' | 'taxElementChange' | 'bareRentalThreshold' | 'other' }
+  | { kind: 'cessation'; date: string }
+
+export interface Cfe1447MCadresInput {
+  /** Motif(s) du dépôt. */
+  reasons?: Cfe1447MReason[]
+  /** A1 line 7. */
+  craftRegistered?: boolean
+  /** A2: the area used at home, m². */
+  homeArea?: number
+  /** B1, lines 1 to 7. */
+  b1: { creationDate: string; employees: number; apprentices?: number; disabled?: number; craft?: number; turnoverCents: number; bareRentalCents?: number }
+  /** B2, lines 8 to 13. */
+  b2?: { principal?: boolean; seasonalWeeks?: number; partTime?: boolean; windTurbine?: boolean; gridConnection?: string; hydraulicPercent?: number }
+  properties?: Cfe1447MProperty[]
+  /**
+   * D: the one exemption asked, its CFE and CVAE columns. creationExtension (1 to 4) and priorityDistrict (8 to 11) take the percent;
+   * newCompany (5, 6) is the 2026 line, newCompany44Sexies (5a, 6a), newCompany44Quindecies (5b, 6b) and ruralRevitalisation (19, 20)
+   * those of 2025.
+   */
+  exemption?: {
+    kind: 'creationExtension' | 'priorityDistrict' | 'newCompany' | 'newCompany44Sexies' | 'newCompany44Quindecies' | 'ruralRevitalisationFrance' | 'furnished' | 'regionalAid' | 'smeInvestmentAid' | 'ruralRevitalisation'
+    percent?: number
+    cfe?: boolean
+    cvae?: boolean
+  }
+}
+
+export interface Cfe1447MCadres {
+  b1EmployeesConsistent: boolean
+  exemptFromMinimumContribution: boolean
+  bareRentalTaxable: boolean
+  /** The 100 000 € bare rental reason is ticked while line 7 is below 100 000 €. */
+  bareRentalReasonInconsistent: boolean
+  seasonal: boolean
+  hydraulicPercentValid: boolean
+  /** C is due unless A2 is ticked, or a property was given up (line 7). */
+  cDue: boolean
+  propertiesConsistent: boolean
+  /** D: a column ticked, the percent between 0 and 100. */
+  exemptionValid: boolean
+}
+
+function cfe1447MCadres(millesime: number, c: Cfe1447MCadresInput): Cfe1447MCadres {
+  const unit = R.UNIT
+  const mod = millesime === 2025 ? Cfe1447m_2025 : Cfe1447m
+  const opt = <T>(v: T | undefined, f: (v: T) => unknown) => (v === undefined ? R.absent : R.present(f(v) as never))
+  const M = mod.MotifDuDepot
+  const reason = (m: Cfe1447MReason) => {
+    switch (m.kind) {
+      case 'cessation': return M.Cessation(day(m.date))
+      case 'areaIncrease': return M.AugmentationDeLaSurface(unit)
+      case 'areaDecrease': return M.DiminutionDeLaSurface(unit)
+      case 'employeesChange': return M.VariationDuNombreDeSalaries(unit)
+      case 'taxElementChange': return M.VariationDUnElementDImposition(unit)
+      case 'bareRentalThreshold': return M.FranchissementDuSeuilDeLocationNue(unit)
+      case 'other': return M.AutreMotif(unit)
+    }
+  }
+  const O = mod.Occupation
+  const occupations = { owner: O.Proprietaire, tenant: O.Locataire, subtenant: O.SousLocataire, domiciliation: O.Domiciliation }
+  const F = mod.MeubleLoue
+  const furnished = { tourism: F.MeubleDeTourisme, ownDwelling: F.HabitationPersonnelle, otherPremises: F.AutreLocal }
+  const exemption = (e: NonNullable<Cfe1447MCadresInput['exemption']>) => {
+    const X = mod.ExonerationDuCadreD as Record<string, (v: unknown) => unknown>
+    const pct = () => dec2(e.percent ?? 0, 'exemption.percent')
+    const names: Record<string, string> = {
+      creationExtension: 'CreationEtExtension', priorityDistrict: 'QuartierPrioritaire', newCompany: 'EntreprisesNouvelles',
+      newCompany44Sexies: 'EntreprisesNouvelles44Sexies', newCompany44Quindecies: 'EntreprisesNouvelles44Quindecies',
+      ruralRevitalisationFrance: 'FranceRuralitesRevitalisation', furnished: 'LocationsEnMeuble', regionalAid: 'AideAFinaliteRegionale',
+      smeInvestmentAid: 'AideALInvestissementDesPME', ruralRevitalisation: 'RevitalisationRurale',
+    }
+    const ctor = X[names[e.kind]]
+    if (!ctor) throw new RangeError(`exemption ${e.kind} is not on the 1447-M-SD ${millesime}`)
+    return { exoneration: ctor(e.kind === 'creationExtension' || e.kind === 'priorityDistrict' ? pct() : unit), cfe: e.cfe ?? false, cvae: e.cvae ?? false }
+  }
+  const b2 = c.b2 ?? {}
+  const args = {
+    motifsIn: (c.reasons ?? []).map(reason),
+    inscriteAuRegistreDeLArtisanatIn: c.craftRegistered ?? false,
+    surfaceAuDomicileIn: opt(c.homeArea, (v) => dec2(v, 'homeArea')),
+    cadreB1In: {
+      dateDeCreation: day(c.b1.creationDate),
+      salaries: dec2(c.b1.employees, 'b1.employees'), apprentis: dec2(c.b1.apprentices ?? 0, 'b1.apprentices'),
+      handicapes: dec2(c.b1.disabled ?? 0, 'b1.disabled'), affectesALArtisanat: dec2(c.b1.craft ?? 0, 'b1.craft'),
+      chiffreDAffaires: money(c.b1.turnoverCents, 'b1.turnoverCents'), recettesDeLocationNue: money(c.b1.bareRentalCents ?? 0, 'b1.bareRentalCents'),
+    },
+    cadreB2In: {
+      etablissementPrincipal: b2.principal ?? false,
+      dureeSaisonniereEnSemaines: opt(b2.seasonalWeeks, (v) => whole(v, 'b2.seasonalWeeks')),
+      tempsPartiel: b2.partTime ?? false, eolienne: b2.windTurbine ?? false,
+      dateDeRaccordement: opt(b2.gridConnection, day), prorataHydraulique: opt(b2.hydraulicPercent, (v) => dec2(v, 'b2.hydraulicPercent')),
+    },
+    biensIn: (c.properties ?? []).map((p, i) => ({
+      debutDOccupation: day(p.occupiedFrom), finDOccupation: opt(p.occupiedUntil, day),
+      superficieTotale: dec2(p.totalArea, `properties[${i}].totalArea`),
+      professionnel: dec2(p.professional ?? 0, 'professional'), industriel: dec2(p.industrial ?? 0, 'industrial'),
+      commercial: dec2(p.commercial ?? 0, 'commercial'), habitation: dec2(p.dwelling ?? 0, 'dwelling'),
+      magasin: dec2(p.shop ?? 0, 'shop'), entrepot: dec2(p.warehouse ?? 0, 'warehouse'), bureaux: dec2(p.offices ?? 0, 'offices'), autres: dec2(p.other ?? 0, 'other'),
+      occupation: occupations[p.occupation](unit), placesDeParking: whole(p.parkingPlaces ?? 0, 'parkingPlaces'),
+      surfacePrivativeScm: opt(p.scmPrivateArea, (v) => dec2(v, 'scmPrivateArea')),
+      meuble: opt(p.furnished, (v) => furnished[v](unit)),
+      pourcentageDeReduction: opt(p.reductionPercent, (v) => whole(v, 'reductionPercent')),
+      premiereAnnee: opt(p.firstYear, (v) => whole(v, 'firstYear')),
+    })),
+    exonerationIn: opt(c.exemption, exemption),
+  }
+  const r = mod.casesDeLaDeclaration(args as never)
+  return {
+    b1EmployeesConsistent: r.b1SalariesCoherents, exemptFromMinimumContribution: r.exonereDeCotisationMinimum, bareRentalTaxable: r.locationNueSoumise,
+    bareRentalReasonInconsistent: r.motifDeLocationNueIncoherent, seasonal: r.activiteSaisonniere, hydraulicPercentValid: r.prorataHydrauliqueValide,
+    cDue: r.cadreCDu, propertiesConsistent: r.biensCoherents, exemptionValid: r.exonerationValide,
+  }
 }
 
 /** A number of m², employees or percent, with at most two decimals. */
@@ -1593,6 +1721,8 @@ export interface CfeDeclaration1447 {
   omissionsFine: number
   /** Form C, when `cadres1447C` is given. */
   cadres1447C?: Cfe1447CCadres
+  /** Form M, when `cadres1447M` is given. */
+  cadres1447M?: Cfe1447MCadres
 }
 
 /** 1447-C-SD and 1447-M-SD: the declarations compute no tax; receipts over twelve months, the 5 000 € and 100 000 € thresholds, the seasonal test and the fine they print. */
@@ -1615,6 +1745,7 @@ export function cfeDeclaration1447(input: CfeDeclaration1447Input): ForMillesime
     seasonal: input.openWeeks === undefined ? null : mod.activiteSaisonniere({ semainesDOuvertureIn: whole(input.openWeeks, 'openWeeks') }).saisonniere,
     omissionsFine: euros(mod.amendeOmissions({ omissionsOuInexactitudesIn: whole(input.omissions ?? 0, 'omissions') }).amende),
     ...(input.form === 'C' && input.cadres1447C ? { cadres1447C: cfe1447CCadres(input.millesime, input.cadres1447C) } : {}),
+    ...(input.form === 'M' && input.cadres1447M ? { cadres1447M: cfe1447MCadres(input.millesime, input.cadres1447M) } : {}),
   }
 }
 
