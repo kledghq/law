@@ -380,7 +380,7 @@
       "cases": [],
       "frequency": "each decision",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/registers/record-decision.service.ts",
           "lib/registers/decision-text.ts",
@@ -391,7 +391,7 @@
           "lib/approval/legal-regime.ts",
           "docs/registres.md"
         ],
-        "note": "Kledg keeps a register of the decisions of an SAS or SASU: each decision (approval, dividends, capital, president, agreements, seat, share transfers, other) is numbered in order, worded by decision-text.ts with soleAssociate and sasDecisionFormAllowed, and the register exports as a PDF with numbered pages (tests registers-rules.test.ts, registers.db.test.ts). Missing: the form rules of the register (R227-1-1) and the mention of agreements are provisional constants of lib/registers/law-missing.ts, not @kledg/law; no signature or time-stamp for an electronic register."
+        "note": "Register of decisions kept on paper (default when the statuts are silent): form from sasDecisionRegisterForm, regulated agreements from sasRegulatedAgreements; the PDF says a paper register is signed decision by decision and that an electronic register (R227-1-1) needs an advanced signature and time-stamp, which Kledg does not apply (lib/registers/load-registers.service.ts, documents.ts, agreements.ts; registers.db.test.ts, agreements.test.ts)."
       },
       "law": [
         "approvalRecords"
@@ -614,7 +614,7 @@
       "cases": [],
       "frequency": "event-driven, within thirty days",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/registers/beneficial-owners.ts",
           "lib/registers/save-beneficial-owners.service.ts",
@@ -623,7 +623,7 @@
           "lib/deadlines/engine.ts",
           "lib/deadlines/load-deadlines.service.ts"
         ],
-        "note": "Kledg derives the beneficial owners from the share register (control from @kledg/law marks a holder of more than half the votes) and produces the declaration laid out like the guichet unique one (unit and database tests). Partial: the 25 % threshold, the 30-day delay, the fallback owners and the declaration contents (CMF R561-1, R561-55, R561-56) are provisional in lib/registers/law-missing.ts."
+        "note": "Threshold (beneficialOwnerThreshold, strictly above 25 %), fallback owner (beneficialOwnerFallback), 30-day delay (beneficialOwnerUpdateDeadline) and the 2026 declaration fields including the pseudonym (beneficialOwnerDeclarationContents) come from the law (lib/registers/beneficial-owners.ts, register-data.ts, load-registers.service.ts, documents.ts, deadlines/engine.ts; beneficial-owners.test.ts, registers-rules.test.ts, registers.db.test.ts)."
       },
       "law": [
         "control"
@@ -650,7 +650,7 @@
       "cases": [],
       "frequency": "each transfer, issue or cancellation of shares",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/registers/share-ledger.ts",
           "lib/registers/record-share-movement.service.ts",
@@ -660,7 +660,7 @@
           "lib/registers/law-missing.ts",
           "docs/registres.md"
         ],
-        "note": "Kledg keeps the register of the shares of an SAS or SASU: holder accounts and dated movements (subscription, transfer, pledge and release), checked so that no movement is backdated or gives more shares than an account holds, with the capital table following the register; it exports the movements register, the holder accounts and the ordre de mouvement as PDF (tests share-ledger.test.ts, registers-rules.test.ts, registers.db.test.ts). Missing: the rules (which forms keep it, chronological register, ownership at the inscription of C. com. L228-1, R228-8 and CMF L211-17) are provisional in lib/registers/law-missing.ts (shareRegisterRules), not called from @kledg/law, which has no function for them."
+        "note": "Whether the register is required and kept by the company comes from shareRegister; chronological order is Kledg's choice, which R228-8 allows (lib/registers/load-registers.service.ts; registers.db.test.ts)."
       },
       "law": []
     },

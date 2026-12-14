@@ -18,20 +18,20 @@ fails when a `calls` row's file no longer imports the function named.
 - **not-suited**: doctrine that cannot be quoted, or a judgment call.
 - **no-rule**: a product choice or a UI limit that looks like a legal value.
 
-**945 rules: 722 call `@kledg/law`.**
+**945 rules: 740 call `@kledg/law`.**
 
 | Domain | Calls @kledg/law | Partly calls | @kledg/law has it, unused | Missing in @kledg/law | Not suited | No rule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [Accounting (PCG)](#accounting-pcg) | 144 | 1 | 0 | 0 | 33 | 18 | 196 |
 | [Bookkeeping and FEC](#bookkeeping-and-fec) | 50 | 0 | 0 | 0 | 8 | 5 | 63 |
-| [VAT](#vat) | 145 | 6 | 3 | 7 | 18 | 11 | 190 |
+| [VAT](#vat) | 146 | 7 | 1 | 7 | 18 | 11 | 190 |
 | [Corporate tax](#corporate-tax) | 109 | 2 | 1 | 1 | 17 | 3 | 133 |
 | [Local taxes](#local-taxes) | 36 | 0 | 1 | 0 | 5 | 1 | 43 |
 | [Forms](#forms) | 69 | 12 | 1 | 3 | 10 | 4 | 99 |
-| [Company law](#company-law) | 85 | 3 | 17 | 1 | 5 | 3 | 114 |
+| [Company law](#company-law) | 102 | 3 | 0 | 1 | 5 | 3 | 114 |
 | [Remuneration and payroll](#remuneration-and-payroll) | 72 | 2 | 0 | 0 | 5 | 3 | 82 |
 | [Other](#other) | 12 | 1 | 0 | 0 | 8 | 4 | 25 |
-| **Total** | **722** | **27** | **23** | **12** | **109** | **52** | **945** |
+| **Total** | **740** | **28** | **4** | **12** | **109** | **52** | **945** |
 
 ## Differences from the text
 
@@ -507,8 +507,8 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | VAT-178 | `lib/e-invoicing/law-missing.ts:93` `eInvoicingCategory` | Size category of the company for the reform | loi n° 2022-1157 art. 26; décret n° 2008-1354 | missing |  | texts not held locally; micro and PME share the same dates |
 | VAT-179 | `lib/e-invoicing/law-missing.ts:113` `referenceFiscalYearRule` | Reference fiscal year of the category | loi n° 2022-1157 art. 26 | missing |  | not held locally |
 | VAT-180 | `lib/e-invoicing/law-missing.ts:137` `eInvoicingCalendar` | Days of reception, issuance and e-reporting | décret n° 2022-1299 art. 3 | partial | `eInvoicingCalendar` | issuance and e-reporting from eInvoicingCalendar; receptionFrom (loi n° 2022-1157 art. 26) not held |
-| VAT-181 | `lib/e-invoicing/law-missing.ts:169` `reformMentions` | Mentions added by the reform | CGI ann. II 242 nonies A, I, 1°, 7° bis, 8° bis, 11° bis | api-unused | `reformMentions` | business terms (BT-47, BG-15, BT-23, BT-8) set by the arrêté of the formats, not held |
-| VAT-182 | `lib/e-invoicing/law-missing.ts:183` `DEBITS_OPTION_MENTION` | Wording of the debits option mention | CGI ann. II 242 nonies A, I, 11° bis | api-unused | `reformMentions` | label of reformMentions debitsOption, word for word |
+| VAT-181 | `lib/e-invoicing/law-missing.ts:169` `reformMentions` | Mentions added by the reform | CGI ann. II 242 nonies A, I, 1°, 7° bis, 8° bis, 11° bis | partial | `reformMentions` | business terms (BT-47, BG-15, BT-23, BT-8) set by the arrêté of the formats, not held |
+| VAT-182 | `lib/e-invoicing/law-missing.ts:183` `DEBITS_OPTION_MENTION` | Wording of the debits option mention | CGI ann. II 242 nonies A, I, 11° bis | calls | `reformMentions` | label of reformMentions debitsOption, word for word |
 | VAT-183 | `lib/e-invoicing/law-missing.ts:192` `billingFrameworkCode` | BT-23 cadre de facturation codes | arrêté of 7 October 2022; DGFiP external specifications | missing |  | arrêté not held locally |
 | VAT-184 | `lib/e-invoicing/law-missing.ts:205` `LATE_PAYMENT_PENALTY_MENTION` | Default late payment rate: ECB rate plus 10 points | C. com. L441-10, II | missing |  | L441-10 is held but its module does not give the default rate |
 | VAT-185 | `lib/e-invoicing/law-missing.ts:210` `NO_DISCOUNT_MENTION` | No early payment discount | C. com. L441-9, I | not-suited |  | wording is the seller's choice; L441-9 only requires the discount terms |
@@ -907,25 +907,25 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | CO-093 | `lib/reports/third-parties/payment-terms.ts:118` `paymentTermsWarnings copy` | 90 days for export goods, foreign law contracts (copy) | C. com. art. L441-12 | calls | `exportPurchasePaymentTerm` | PAYMENT_TERMS_DEROGATIONS still says 90 days (L441-12) and a LAW-MISSING comment claims no rule, but exportPurchasePaymentTerm covers it |
 | CO-094 | `lib/accounting/errors.ts:108` `companyHasBooksMessage (receipt retention, lib/simple/upload-receipt.service.ts:12)` | Supporting documents kept ten years | C. com. art. L123-22 | calls | `accountingRecordsRetention` | upload-receipt.service.ts no longer says ten years: its header names accountingRecordsRetention; the period is read in companyHasBooksMessage (same call as CO-017); Kledg stores receipt references, no retention logic of its own |
 | CO-095 | `lib/reports/third-parties/payment-terms.ts:143` `exceedsGeneralCap / paymentTermsWarnings` | Tiers payment terms: whole days 0 to 60, optional end of month | C. com. L441-10, L441-11, L441-12 | calls | `maxPaymentDueDate` | moved from lib/tiers/manage-tiers.service.ts:55: the schema bounds days 0 to 365 (Kledg typing bound); the 60 days / 45 days end of month cap comes from maxPaymentDueDate here, warned by the tiers form **Differs: see above.** |
-| CO-096 | `lib/company-changes/law-missing.ts:59` `changeFilingDeadline` | Change registered and acts filed within one month of the decision | C. com. R123-66, R123-105 | api-unused | `changeFilingDeadline` | changeFilingDeadline gives both delays (month end when the day is missing), the filing after the legal notice and the updated statuts attached only when the statuts change (R123-105, al. 2) |
-| CO-097 | `lib/company-changes/law-missing.ts:75` `changeNoticeContents` | Legal notice of a change: indications, signatory, departments | C. com. R210-9, R210-3 | api-unused | `changeNoticeContents` | indications 1° to 6° and signatory from changeNoticeContents; formerDepartmentToo has no text (formerSeatDepartment false) |
+| CO-096 | `lib/company-changes/rules.ts:59` `changeFilingDeadline` | Change registered and acts filed within one month of the decision | C. com. R123-66, R123-105 | calls | `changeFilingDeadline` | changeFilingDeadline gives both delays (month end when the day is missing), the filing after the legal notice and the updated statuts attached only when the statuts change (R123-105, al. 2) |
+| CO-097 | `lib/company-changes/rules.ts:75` `changeNoticeContents` | Legal notice of a change: indications, signatory, departments | C. com. R210-9, R210-3 | calls | `changeNoticeContents` | indications 1° to 6° and signatory from changeNoticeContents; formerDepartmentToo has no text (formerSeatDepartment false) |
 | CO-098 | `lib/company-changes/law-missing.ts:98` `changeFilingDocuments` | Documents filed for each kind of change | C. com. A123-45 and annexe 1-1 | not-suited |  | annexe 1-1 of A123-45 repealed since 2023-01-01; the pieces of the guichet unique are set by an arrêté not held: no text here holds the list |
-| CO-099 | `lib/company-changes/law-missing.ts:125` `seatTransferByPresident` | Président transfers the seat, ratified by the associés | C. com. L225-36 via L227-1 | api-unused | `seatTransferByPresident` | L227-1, al. 3 excludes L225-17 to L225-102(-2) from the SAS: L225-36 does not apply, the ratification Kledg requires comes only from the statuts (seatTransferByPresident boardRuleApplies false) |
-| CO-100 | `lib/company-changes/law-missing.ts:135` `seatTransferRegistration` | New registration within a month after a transfer to another greffe | C. com. R123-72, R123-66 | api-unused | `seatTransferRegistration` | new registration or transformation of the registration held there, within a month |
-| CO-101 | `lib/company-changes/law-missing.ts:154` `cashSharesPayUp` | Cash shares paid half (incorporation) or a quarter plus the premium (increase), the rest within five years | C. com. L225-3, L225-144 via L227-1 | api-unused | `cashSharesPayUp` | minimum rounded up to the cent, deadline five years after the registration or the definitive increase, called by the président |
-| CO-102 | `lib/company-changes/law-missing.ts:181` `cashIncreaseAllowed` | No cash increase before the capital is fully paid up | C. com. L225-131 via L227-1 | api-unused | `cashIncreaseAllowed` |  |
-| CO-103 | `lib/company-changes/law-missing.ts:192` `capitalReductionOpposition` | Creditors may oppose a reduction not motivated by losses within 20 days of the filing | C. com. L225-205, R225-152 via L227-1 | api-unused | `capitalReductionOpposition` | Kledg gives the 20th day as the earliest realisation; the operations cannot start during the delay: earliestRealisation is the 21st day |
-| CO-104 | `lib/legal-mentions/law-missing.ts:57` `legalFormMention` | Words or initials of the form and the capital on business papers | C. com. R123-238 | api-unused | `businessPapersMentions` | businessPapersMentions legalForm, capitalRequired, capital rounded down to the euro for sociétés par actions; the article writes "société par actions simplifiées" |
-| CO-105 | `lib/legal-mentions/law-missing.ts:86` `REGISTRY_MENTION` | "RCS" and the city of the greffe on business papers | C. com. R123-237, 2° | api-unused | `businessPapersMentions` | registryWord and the mentions 1° to 9° |
-| CO-106 | `lib/legal-mentions/law-missing.ts:96` `WEBSITE_MENTIONS` | Mentions of the company website | C. com. R123-237, last but one paragraph | api-unused | `businessPapersMentions` | businessPapersMentions website: RCS and city, 1°, 3°, 5°, 8°, 9°; the name, form and capital Kledg adds come from R123-238 for papers, not the website paragraph |
+| CO-099 | `lib/company-changes/rules.ts:125` `seatTransferByPresident` | Président transfers the seat, ratified by the associés | C. com. L225-36 via L227-1 | calls | `seatTransferByPresident` | L227-1, al. 3 excludes L225-17 to L225-102(-2) from the SAS: L225-36 does not apply, the ratification Kledg requires comes only from the statuts (seatTransferByPresident boardRuleApplies false) |
+| CO-100 | `lib/company-changes/load-company-changes.service.ts:135` `seatTransferRegistration` | New registration within a month after a transfer to another greffe | C. com. R123-72, R123-66 | calls | `seatTransferRegistration` | new registration or transformation of the registration held there, within a month |
+| CO-101 | `lib/company-changes/rules.ts:154` `cashSharesPayUp` | Cash shares paid half (incorporation) or a quarter plus the premium (increase), the rest within five years | C. com. L225-3, L225-144 via L227-1 | calls | `cashSharesPayUp` | minimum rounded up to the cent, deadline five years after the registration or the definitive increase, called by the président |
+| CO-102 | `lib/company-changes/rules.ts:181` `cashIncreaseAllowed` | No cash increase before the capital is fully paid up | C. com. L225-131 via L227-1 | calls | `cashIncreaseAllowed` |  |
+| CO-103 | `lib/company-changes/rules.ts:192` `capitalReductionOpposition` | Creditors may oppose a reduction not motivated by losses within 20 days of the filing | C. com. L225-205, R225-152 via L227-1 | calls | `capitalReductionOpposition` | Kledg gives the 20th day as the earliest realisation; the operations cannot start during the delay: earliestRealisation is the 21st day |
+| CO-104 | `lib/legal-mentions/mentions.ts:57` `legalFormMention` | Words or initials of the form and the capital on business papers | C. com. R123-238 | calls | `businessPapersMentions` | businessPapersMentions legalForm, capitalRequired, capital rounded down to the euro for sociétés par actions; the article writes "société par actions simplifiées" |
+| CO-105 | `lib/legal-mentions/mentions.ts:86` `REGISTRY_MENTION` | "RCS" and the city of the greffe on business papers | C. com. R123-237, 2° | calls | `businessPapersMentions` | registryWord and the mentions 1° to 9° |
+| CO-106 | `lib/legal-mentions/mentions.ts:96` `WEBSITE_MENTIONS` | Mentions of the company website | C. com. R123-237, last but one paragraph | calls | `businessPapersMentions` | businessPapersMentions website: RCS and city, 1°, 3°, 5°, 8°, 9°; the name, form and capital Kledg adds come from R123-238 for papers, not the website paragraph |
 | CO-107 | `lib/legal-mentions/law-missing.ts:105` `WEBSITE_PUBLISHER_NOTICE` | Publisher notice of the website | loi n° 2004-575 (LCEN), art. 6 | missing |  | LCEN not held locally |
-| CO-108 | `lib/registers/law-missing.ts:60` `shareRegisterRules` | Shares inscribed in account kept by the company; chronological register | CMF L211-3; C. com. R228-8 | api-unused | `shareRegister` | R228-8: chronological keeping is an option ("peuvent"), not a duty |
-| CO-109 | `lib/registers/law-missing.ts:77` `beneficialOwnerThreshold` | Beneficial owner above 25 % of capital or votes | CMF R561-1 | api-unused | `beneficialOwnerThreshold` | strictly above 25 % |
-| CO-110 | `lib/registers/law-missing.ts:91` `beneficialOwnerUpdateDeadline` | Update of the beneficial owners within 30 days | CMF R561-55 | api-unused | `beneficialOwnerUpdateDeadline` |  |
-| CO-111 | `lib/registers/law-missing.ts:108` `beneficialOwnerFallback` | Legal representatives as beneficial owners by default | CMF R561-1, al. 2 | api-unused | `beneficialOwnerFallback` | SAS: président and directeur général |
-| CO-112 | `lib/registers/law-missing.ts:128` `beneficialOwnerDeclarationContents` | Contents of the beneficial owner declaration | CMF R561-56 | api-unused | `beneficialOwnerDeclarationContents` | the 2026-04-26 version adds the pseudonym, missing in Kledg |
-| CO-113 | `lib/registers/law-missing.ts:144` `soleAssociateAgreements` | Agreements with the sole associé mentioned in the register of decisions | C. com. L227-10 | api-unused | `sasRegulatedAgreements` |  |
-| CO-114 | `lib/registers/law-missing.ts:158` `sasDecisionRegisterForm` | Register of decisions of an SAS, electronic minutes | C. com. R227-1-1 | api-unused | `sasDecisionRegisterForm` | advanced signature and time-stamp when the statuts set no terms; no text extends R221-3 numbering to the SAS |
+| CO-108 | `lib/registers/load-registers.service.ts:60` `shareRegisterRules` | Shares inscribed in account kept by the company; chronological register | CMF L211-3; C. com. R228-8 | calls | `shareRegister` | R228-8: chronological keeping is an option ("peuvent"), not a duty |
+| CO-109 | `lib/registers/beneficial-owners.ts:77` `beneficialOwnerThreshold` | Beneficial owner above 25 % of capital or votes | CMF R561-1 | calls | `beneficialOwnerThreshold` | strictly above 25 % |
+| CO-110 | `lib/registers/load-registers.service.ts:91` `beneficialOwnerUpdateDeadline` | Update of the beneficial owners within 30 days | CMF R561-55 | calls | `beneficialOwnerUpdateDeadline` |  |
+| CO-111 | `lib/registers/register-data.ts:108` `beneficialOwnerFallback` | Legal representatives as beneficial owners by default | CMF R561-1, al. 2 | calls | `beneficialOwnerFallback` | SAS: président and directeur général |
+| CO-112 | `lib/registers/load-registers.service.ts:128` `beneficialOwnerDeclarationContents` | Contents of the beneficial owner declaration | CMF R561-56 | calls | `beneficialOwnerDeclarationContents` | the 2026-04-26 version adds the pseudonym, missing in Kledg |
+| CO-113 | `lib/registers/agreements.ts:144` `soleAssociateAgreements` | Agreements with the sole associé mentioned in the register of decisions | C. com. L227-10 | calls | `sasRegulatedAgreements` |  |
+| CO-114 | `lib/registers/load-registers.service.ts:158` `sasDecisionRegisterForm` | Register of decisions of an SAS, electronic minutes | C. com. R227-1-1 | calls | `sasDecisionRegisterForm` | advanced signature and time-stamp when the statuts set no terms; no text extends R221-3 numbering to the SAS |
 
 ## Remuneration and payroll
 
