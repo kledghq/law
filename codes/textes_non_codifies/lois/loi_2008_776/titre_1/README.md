@@ -1,0 +1,13 @@
+# TITRE IER : MOBILISER LES ENTREPRENEURS
+
+[LOI n° 2008-776 du 4 août 2008 de modernisation de l'économie](../README.md)
+
+81 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [CHAPITRE IER : INSTAURER UN STATUT DE L'ENTREPRENEUR INDIVIDUEL](chapitre_1/README.md): 20 articles
+- [CHAPITRE II : FAVORISER LE DEVELOPPEMENT DES PETITES ET MOYENNES ENTREPRISES](chapitre_2/README.md): 18 articles
+- [CHAPITRE III : MODERNISER LE REGIME DES BAUX COMMERCIAUX](chapitre_3/README.md): 8 articles
+- [CHAPITRE IV : SIMPLIFIER LE FONCTIONNEMENT DES PETITES ET MOYENNES ENTREPRISES](chapitre_4/README.md): 16 articles
+- [CHAPITRE V : FAVORISER LA REPRISE, LA TRANSMISSION, LE « REBOND »](chapitre_5/README.md): 19 articles
