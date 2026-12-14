@@ -16,17 +16,17 @@ Articles: files of the text held here. The other columns count the articles Kled
 
 | Text | Articles | Cited by Kledg | In Catala | Candidates | Partly computable |
 |---|---:|---:|---:|---:|---:|
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2416 | 90 | 114 | 0 | 0 |
-| [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 81 | 0 | 0 |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2416 | 90 | 124 | 0 | 0 |
+| [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 91 | 0 | 0 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 78 | 0 | 0 |
 | [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 106 | 0 | 0 |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 15 | 0 | 0 |
 | [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7480 | 7 | 50 | 0 | 0 |
 | [Code du travail](codes/code_du_travail/README.md) | 11625 | 5 | 45 | 0 | 0 |
 | [Code civil](codes/code_civil/README.md) | 2900 | 3 | 3 | 0 | 0 |
-| [Livre des procédures fiscales](codes/livre_des_procedures_fiscales/README.md) | 925 | 3 | 2 | 0 | 0 |
+| [Livre des procédures fiscales](codes/livre_des_procedures_fiscales/README.md) | 925 | 3 | 7 | 0 | 0 |
 | [Code général des impôts, annexe IV](codes/code_general_des_impots_annexe_4/README.md) | 479 | 2 | 11 | 0 | 0 |
-| [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 8 | 0 | 0 |
+| [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 9 | 0 | 0 |
 | [Code de la construction et de l'habitation](codes/code_de_la_construction_et_de_l_habitation/README.md) | 4143 | 0 | 1 | 0 | 0 |
 | [Code de procédure civile](codes/code_de_procedure_civile/README.md) | 2099 | 0 | 1 | 0 | 0 |
 | [Code général des collectivités territoriales](codes/code_general_des_collectivites_territoriales/README.md) | 6654 | 0 | 2 | 0 | 0 |
@@ -112,8 +112,8 @@ does not cite.
 
 | Status | Articles |
 |---|---:|
-| In Catala | 177 |
-| Not suited | 43 |
+| In Catala | 179 |
+| Not suited | 41 |
 
 ## Articles
 
@@ -268,7 +268,7 @@ does not cite.
 | CGI | [1586 ter](codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_ter.catala_fr) | In Catala |  | `lib/deadlines/rules.ts`, `lib/local-taxes/cvae.ts`, `lib/local-taxes/sources.ts` | CVAE: 500 000 € threshold |
 | CGI | [1647 B sexies](codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_bis/section_2/iv/article_1647_b_sexies.catala_fr) | In Catala |  | `components/features/local-taxes/local-taxes-page.tsx`, `lib/local-taxes/cvae.ts`, `lib/local-taxes/sources.ts` | CET cap on value added |
 | CGI | [1647 D](codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr) | In Catala |  | `components/features/local-taxes/local-taxes-page.tsx`, `lib/local-taxes/cfe.ts`, `lib/local-taxes/load-local-taxes.service.ts` and 1 more | CFE minimum base |
-| CGI | [1649 quater B quater](codes/code_general_des_impots/livre_1/partie_3/titre_1/chapitre_00i_ter/article_1649_quater_b_quater.md) | Not suited |  | `lib/liasse/tables.ts` | E-filing obligation |
+| CGI | [1649 quater B quater](codes/code_general_des_impots/livre_1/partie_3/titre_1/chapitre_00i_ter/article_1649_quater_b_quater.catala_fr) | In Catala |  | `lib/liasse/tables.ts` | E-filing obligation |
 | CGI | [1657](codes/code_general_des_impots/livre_2/chapitre_1/section_1/i/1/article_1657.catala_fr) | In Catala |  | `lib/corporate-tax/compute.ts`, `lib/corporate-tax/rules.ts` |  |
 | CGI | [1668](codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr) | In Catala |  | `lib/corporate-tax/acomptes.ts`, `lib/corporate-tax/load-corporate-tax.service.ts`, `lib/corporate-tax/non-professional-assets.ts` and 7 more | IS acomptes: dates, amounts, exemptions |
 | CGI | [1668 D](codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1_quater/article_1668_d.catala_fr) | In Catala |  | `lib/corporate-tax/forms.ts` | IS acomptes: limit on request |
@@ -292,7 +292,7 @@ does not cite.
 | CGI ann. IV | [28-00 A](codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_2/chapitre_1/section_3/0i/article_28_00_a.catala_fr) | In Catala |  | `lib/expense-reports/vat-recovery.ts` | Gift of very low value: 73 € a year per beneficiary since 2021-06-12 |
 | CGI ann. IV | [39](codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_2/chapitre_1/section_5/i/a/article_39.catala_fr) | In Catala |  | `lib/deadlines/rules.ts`, `lib/deadlines/settings.ts` | VAT due dates by SIREN and form |
 | LPF | [A47 A-1](codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr) | In Catala |  | `app/api/fec/route.ts`, `lib/accounting/account-code.ts`, `lib/accounting/entry-date.ts` and 20 more | FEC format |
-| LPF | [L47 A](codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_3/1/article_l47_a.md) | Not suited |  | `lib/lettering/lettering.service.ts` | FEC handed to the tax office |
+| LPF | [L47 A](codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_3/1/article_l47_a.catala_fr) | In Catala |  | `lib/lettering/lettering.service.ts` | FEC handed to the tax office |
 | LPF | [L102 B](codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b.catala_fr) | In Catala |  | `lib/invoices/import-e-invoice.service.ts` | Retention of records: 6 years, 10 for documents dated from 2027-01-01 |
 | PCG | [112-2](normes/anc/reglement_2014_03/livre_1/titre_1/chapitre_1/section_2/article_112_2.catala_fr) | In Catala |  | `lib/accounting/opening-balance/opening-lines.ts` | Opening balance: principle |
 | PCG | [121-5](normes/anc/reglement_2014_03/livre_1/titre_1/chapitre_2/section_1/sous_section_5/article_121_5.md) | Not suited |  | `app/api/accounting-methods/[id]/route.ts`, `components/features/annexe/accounting-methods-page.tsx`, `lib/annexe/methods/manage-accounting-methods.service.ts` and 1 more | Accounting methods: principle |
