@@ -18,126 +18,150 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 67, 12, 67, 17, ["Code général des impôts, annexe II, article 242 nonies A"])
-const $P1 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 74, 12, 74, 22, ["Code général des impôts, annexe II, article 242 nonies A"])
-const $P2 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 76, 12, 76, 35, ["Code général des impôts, annexe II, article 242 nonies A"])
-const $P3 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 94, 12, 94, 17, ["Code général des impôts, annexe II, article 242 nonies A"])
-const $P4 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 96, 12, 96, 41, ["Code général des impôts, annexe II, article 242 nonies A"])
-const $P5 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 117, 12, 117, 22, ["Code général des impôts, annexe II, article 242 nonies A"])
-const $P6 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 118, 12, 118, 29, ["Code général des impôts, annexe II, article 242 nonies A"])
-const $P7 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 119, 12, 119, 25, ["Code général des impôts, annexe II, article 242 nonies A"])
-const $P8 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 131, 12, 131, 22, ["Code général des impôts, annexe II, article 242 nonies A"])
-const $P9 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 132, 12, 132, 39, ["Code général des impôts, annexe II, article 242 nonies A"])
-const $P10 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 133, 12, 133, 27, ["Code général des impôts, annexe II, article 242 nonies A"])
-const $P11 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 134, 12, 134, 24, ["Code général des impôts, annexe II, article 242 nonies A"])
-const $P12 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 135, 12, 135, 37, ["Code général des impôts, annexe II, article 242 nonies A"])
-const $P13 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 146, 12, 146, 22, ["Code général des impôts, annexe II, article 242 nonies A"])
-const $P14 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 147, 12, 147, 17, ["Code général des impôts, annexe II, article 242 nonies A"])
-const $P15 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 149, 12, 149, 28, ["Code général des impôts, annexe II, article 242 nonies A"])
-const $P16 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 151, 12, 151, 50, ["Code général des impôts, annexe II, article 242 nonies A"])
-const $P17 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 159, 27, 159, 37, ["Texte applicable", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P18 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 164, 22, 164, 49, ["Texte applicable", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P19 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 169, 22, 169, 49, ["Texte applicable", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P20 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 174, 22, 174, 49, ["Texte applicable", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P21 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 179, 22, 179, 49, ["Texte applicable", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P22 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 237, 5, 238, 57, ["Version du 2013-04-26 au 2022-10-10", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P23 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 241, 40, 241, 45, ["Version du 2013-04-26 au 2022-10-10", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P24 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 242, 22, 242, 27, ["Version du 2013-04-26 au 2022-10-10", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P25 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 246, 23, 246, 28, ["Version du 2013-04-26 au 2022-10-10", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P26 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 248, 5, 251, 32, ["Version du 2013-04-26 au 2022-10-10", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P27 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 417, 5, 418, 57, ["Version à compter du 2025-01-01", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P28 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 419, 32, 419, 65, ["Version à compter du 2025-01-01", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P29 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 419, 37, 419, 42, ["Version à compter du 2025-01-01", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P30 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 421, 45, 421, 78, ["Version à compter du 2025-01-01", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P31 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 451, 18, 451, 23, ["Version à compter du 2025-01-01", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P32 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 453, 5, 456, 32, ["Version à compter du 2025-01-01", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P33 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 464, 5, 465, 57, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P34 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 466, 32, 466, 65, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P35 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 466, 37, 466, 42, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P36 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 469, 5, 473, 40, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P37 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 471, 7, 472, 50, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P38 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 475, 5, 479, 37, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P39 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 477, 7, 478, 57, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P40 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 483, 5, 484, 57, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P41 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 485, 32, 485, 65, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P42 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 485, 37, 485, 42, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P43 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 489, 5, 490, 43, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P44 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 492, 5, 492, 51, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P45 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 494, 5, 496, 33, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P46 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 494, 26, 494, 39, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P47 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 500, 5, 508, 44, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P48 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 501, 31, 501, 45, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P49 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 505, 31, 505, 44, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P50 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 511, 5, 511, 74, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P51 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 514, 5, 514, 59, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P52 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 543, 32, 543, 65, ["Doctrine administrative : BOI-TVA-DECLA-30-20-20-20, § 130 à 150", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P53 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 545, 27, 545, 32, ["Doctrine administrative : BOI-TVA-DECLA-30-20-20-20, § 130 à 150", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P54 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 547, 5, 547, 45, ["Doctrine administrative : BOI-TVA-DECLA-30-20-20-20, § 130 à 150", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P55 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 551, 5, 551, 62, ["Doctrine administrative : BOI-TVA-DECLA-30-20-20-20, § 130 à 150", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P56 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 559, 12, 559, 17, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P57 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 563, 5, 564, 52, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P58 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 565, 3, 565, 40, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P59 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 569, 12, 569, 20, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P60 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 570, 12, 570, 19, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P61 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 573, 30, 581, 4, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P62 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 582, 29, 590, 4, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P63 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 591, 3, 591, 51, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P64 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 592, 3, 592, 35, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P65 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 593, 3, 593, 54, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P66 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 597, 12, 597, 13, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P67 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 601, 23, 609, 4, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P68 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 610, 3, 610, 48, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P69 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 614, 12, 614, 17, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P70 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 615, 12, 615, 17, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P71 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 620, 27, 628, 4, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P72 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 629, 27, 637, 4, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P73 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 638, 3, 638, 52, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P74 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 639, 3, 639, 48, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P75 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 643, 12, 643, 16, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P76 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 644, 12, 644, 23, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P77 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 645, 12, 645, 31, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P78 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 646, 12, 646, 22, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P79 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 649, 26, 653, 4, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P80 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 654, 33, 658, 4, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P81 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 659, 41, 663, 4, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P82 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 664, 32, 668, 4, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P83 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 669, 3, 669, 56, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P84 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 670, 3, 670, 45, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P85 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 671, 3, 671, 49, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P86 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 672, 3, 672, 75, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P87 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 673, 3, 673, 38, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P88 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 679, 12, 679, 18, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P89 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 680, 12, 680, 16, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P90 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 681, 12, 681, 17, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P91 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 684, 28, 687, 68, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P92 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 688, 26, 691, 68, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P93 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 692, 27, 695, 54, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P94 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 696, 3, 696, 61, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P95 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 697, 3, 697, 65, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P96 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 698, 3, 698, 64, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P97 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 702, 12, 702, 19, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P98 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 703, 12, 703, 18, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P99 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 707, 29, 715, 38, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P100 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 717, 28, 723, 38, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P101 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 724, 3, 724, 48, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P102 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 725, 3, 725, 46, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P103 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 726, 3, 728, 82, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P104 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 726, 13, 728, 82, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P105 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 729, 3, 729, 42, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P106 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 730, 3, 730, 51, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P107 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 731, 3, 731, 49, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P108 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 732, 3, 732, 49, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P109 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 738, 12, 738, 21, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P110 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 739, 12, 739, 23, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P111 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 740, 12, 740, 17, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P112 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 743, 31, 744, 70, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P113 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 745, 33, 746, 70, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P114 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 747, 27, 748, 70, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P115 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 749, 3, 749, 46, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P116 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 750, 3, 750, 52, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P117 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 751, 3, 751, 35, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P118 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 752, 3, 752, 33, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
-const $P119 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 753, 3, 753, 46, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P0 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 80, 12, 80, 17, ["Code général des impôts, annexe II, article 242 nonies A"])
+const $P1 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 87, 12, 87, 22, ["Code général des impôts, annexe II, article 242 nonies A"])
+const $P2 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 89, 12, 89, 35, ["Code général des impôts, annexe II, article 242 nonies A"])
+const $P3 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 107, 12, 107, 17, ["Code général des impôts, annexe II, article 242 nonies A"])
+const $P4 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 109, 12, 109, 41, ["Code général des impôts, annexe II, article 242 nonies A"])
+const $P5 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 130, 12, 130, 22, ["Code général des impôts, annexe II, article 242 nonies A"])
+const $P6 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 131, 12, 131, 29, ["Code général des impôts, annexe II, article 242 nonies A"])
+const $P7 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 132, 12, 132, 25, ["Code général des impôts, annexe II, article 242 nonies A"])
+const $P8 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 144, 12, 144, 22, ["Code général des impôts, annexe II, article 242 nonies A"])
+const $P9 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 145, 12, 145, 39, ["Code général des impôts, annexe II, article 242 nonies A"])
+const $P10 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 146, 12, 146, 27, ["Code général des impôts, annexe II, article 242 nonies A"])
+const $P11 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 147, 12, 147, 24, ["Code général des impôts, annexe II, article 242 nonies A"])
+const $P12 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 148, 12, 148, 37, ["Code général des impôts, annexe II, article 242 nonies A"])
+const $P13 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 176, 12, 176, 22, ["Code général des impôts, annexe II, article 242 nonies A"])
+const $P14 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 177, 12, 177, 18, ["Code général des impôts, annexe II, article 242 nonies A"])
+const $P15 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 178, 12, 178, 20, ["Code général des impôts, annexe II, article 242 nonies A"])
+const $P16 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 189, 12, 189, 22, ["Code général des impôts, annexe II, article 242 nonies A"])
+const $P17 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 190, 12, 190, 17, ["Code général des impôts, annexe II, article 242 nonies A"])
+const $P18 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 192, 12, 192, 28, ["Code général des impôts, annexe II, article 242 nonies A"])
+const $P19 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 194, 12, 194, 50, ["Code général des impôts, annexe II, article 242 nonies A"])
+const $P20 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 202, 27, 202, 37, ["Texte applicable", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P21 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 207, 22, 207, 49, ["Texte applicable", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P22 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 212, 22, 212, 49, ["Texte applicable", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P23 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 217, 22, 217, 49, ["Texte applicable", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P24 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 222, 22, 222, 49, ["Texte applicable", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P25 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 280, 5, 281, 57, ["Version du 2013-04-26 au 2022-10-10", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P26 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 284, 40, 284, 45, ["Version du 2013-04-26 au 2022-10-10", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P27 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 285, 22, 285, 27, ["Version du 2013-04-26 au 2022-10-10", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P28 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 289, 23, 289, 28, ["Version du 2013-04-26 au 2022-10-10", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P29 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 291, 5, 294, 32, ["Version du 2013-04-26 au 2022-10-10", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P30 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 493, 5, 494, 57, ["Version à compter du 2025-01-01", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P31 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 495, 32, 495, 65, ["Version à compter du 2025-01-01", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P32 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 495, 37, 495, 42, ["Version à compter du 2025-01-01", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P33 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 497, 45, 497, 78, ["Version à compter du 2025-01-01", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P34 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 527, 18, 527, 23, ["Version à compter du 2025-01-01", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P35 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 529, 5, 532, 32, ["Version à compter du 2025-01-01", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P36 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 540, 5, 541, 57, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P37 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 542, 32, 542, 65, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P38 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 542, 37, 542, 42, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P39 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 545, 5, 549, 40, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P40 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 547, 7, 548, 50, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P41 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 551, 5, 555, 37, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P42 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 553, 7, 554, 57, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P43 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 559, 5, 560, 57, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P44 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 561, 32, 561, 65, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P45 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 561, 37, 561, 42, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P46 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 565, 5, 566, 43, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P47 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 568, 5, 568, 51, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P48 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 570, 5, 572, 33, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P49 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 570, 26, 570, 39, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P50 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 576, 5, 584, 44, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P51 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 577, 31, 577, 45, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P52 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 581, 31, 581, 44, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P53 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 587, 5, 587, 74, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P54 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 590, 5, 590, 59, ["Mentions du I : calcul commun aux quatre rédactions", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P55 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 598, 5, 599, 57, ["Mentions ajoutées en 2022 (1°, 7° bis, 8° bis, 11° bis)", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P56 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 601, 5, 604, 28, ["Mentions ajoutées en 2022 (1°, 7° bis, 8° bis, 11° bis)", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P57 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 601, 11, 601, 16, ["Mentions ajoutées en 2022 (1°, 7° bis, 8° bis, 11° bis)", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P58 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 608, 5, 610, 48, ["Mentions ajoutées en 2022 (1°, 7° bis, 8° bis, 11° bis)", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P59 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 612, 5, 622, 72, ["Mentions ajoutées en 2022 (1°, 7° bis, 8° bis, 11° bis)", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P60 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 651, 32, 651, 65, ["Doctrine administrative : BOI-TVA-DECLA-30-20-20-20, § 130 à 150", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P61 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 653, 27, 653, 32, ["Doctrine administrative : BOI-TVA-DECLA-30-20-20-20, § 130 à 150", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P62 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 655, 5, 655, 45, ["Doctrine administrative : BOI-TVA-DECLA-30-20-20-20, § 130 à 150", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P63 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 659, 5, 659, 62, ["Doctrine administrative : BOI-TVA-DECLA-30-20-20-20, § 130 à 150", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P64 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 667, 12, 667, 17, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P65 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 671, 5, 672, 52, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P66 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 673, 3, 673, 40, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P67 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 677, 12, 677, 20, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P68 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 678, 12, 678, 19, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P69 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 681, 30, 689, 4, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P70 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 690, 29, 698, 4, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P71 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 699, 3, 699, 51, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P72 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 700, 3, 700, 35, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P73 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 701, 3, 701, 54, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P74 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 705, 12, 705, 13, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P75 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 709, 23, 717, 4, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P76 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 718, 3, 718, 48, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P77 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 722, 12, 722, 17, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P78 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 723, 12, 723, 17, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P79 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 728, 27, 736, 4, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P80 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 737, 27, 745, 4, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P81 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 746, 3, 746, 52, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P82 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 747, 3, 747, 48, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P83 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 751, 12, 751, 16, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P84 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 752, 12, 752, 23, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P85 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 753, 12, 753, 31, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P86 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 754, 12, 754, 22, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P87 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 757, 26, 761, 4, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P88 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 762, 33, 766, 4, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P89 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 767, 41, 771, 4, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P90 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 772, 32, 776, 4, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P91 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 777, 3, 777, 56, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P92 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 778, 3, 778, 45, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P93 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 779, 3, 779, 49, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P94 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 780, 3, 780, 75, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P95 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 781, 3, 781, 38, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P96 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 787, 12, 787, 18, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P97 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 788, 12, 788, 16, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P98 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 789, 12, 789, 17, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P99 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 792, 28, 795, 68, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P100 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 796, 26, 799, 68, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P101 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 800, 27, 803, 54, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P102 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 804, 3, 804, 61, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P103 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 805, 3, 805, 65, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P104 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 806, 3, 806, 64, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P105 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 810, 12, 810, 17, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P106 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 811, 12, 811, 20, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P107 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 812, 12, 812, 17, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P108 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 815, 27, 818, 79, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P109 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 819, 30, 822, 79, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P110 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 823, 27, 826, 79, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P111 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 827, 3, 827, 45, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P112 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 827, 13, 827, 45, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P113 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 828, 3, 829, 56, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P114 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 828, 13, 829, 56, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P115 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 830, 3, 830, 68, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P116 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 830, 13, 830, 68, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P117 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 831, 3, 832, 35, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P118 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 831, 13, 832, 35, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P119 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 833, 3, 833, 56, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P120 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 833, 37, 833, 56, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P121 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 837, 12, 837, 19, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P122 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 838, 12, 838, 18, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P123 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 842, 29, 850, 38, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P124 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 852, 28, 858, 38, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P125 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 859, 3, 859, 48, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P126 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 860, 3, 860, 46, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P127 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 861, 3, 863, 82, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P128 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 861, 13, 863, 82, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P129 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 864, 3, 864, 42, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P130 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 865, 3, 865, 51, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P131 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 866, 3, 866, 49, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P132 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 867, 3, 867, 49, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P133 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 873, 12, 873, 21, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P134 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 874, 12, 874, 23, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P135 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 875, 12, 875, 17, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P136 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 878, 31, 879, 70, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P137 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 880, 33, 881, 70, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P138 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 882, 27, 883, 70, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P139 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 884, 3, 884, 46, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P140 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 885, 3, 885, 52, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P141 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 886, 3, 886, 35, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P142 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 887, 3, 887, 33, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
+const $P143 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr", 888, 3, 888, 46, ["Tests", "Code général des impôts, annexe II, article 242 nonies A"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -151,6 +175,28 @@ export const Texte = {
   Cgian2242noniesa2022_10_10: (v: R.Unit): Texte => R.inj("Cgian2242noniesa2022_10_10", v, 2),
   Cgian2242noniesa2023_01_01: (v: R.Unit): Texte => R.inj("Cgian2242noniesa2023_01_01", v, 3),
   Cgian2242noniesa2025_01_01: (v: R.Unit): Texte => R.inj("Cgian2242noniesa2025_01_01", v, 4),
+} as const
+
+export type NatureDesOperations =
+  | R.Enum<"ExclusivementDesLivraisonsDeBiens", R.Unit>
+  | R.Enum<"ExclusivementDesPrestationsDeServices", R.Unit>
+  | R.Enum<"LesDeuxCategories", R.Unit>;
+export const NatureDesOperations = {
+  ExclusivementDesLivraisonsDeBiens: (v: R.Unit): NatureDesOperations => R.inj("ExclusivementDesLivraisonsDeBiens", v, 0),
+  ExclusivementDesPrestationsDeServices: (v: R.Unit): NatureDesOperations => R.inj("ExclusivementDesPrestationsDeServices", v, 1),
+  LesDeuxCategories: (v: R.Unit): NatureDesOperations => R.inj("LesDeuxCategories", v, 2),
+} as const
+
+export type MentionAjoutee =
+  | R.Enum<"NumeroDIdentificationDuClient", R.Unit>
+  | R.Enum<"AdresseDeLivraison", R.Unit>
+  | R.Enum<"NatureDesOperationsMentionnee", R.Unit>
+  | R.Enum<"OptionPourLesDebits", R.Unit>;
+export const MentionAjoutee = {
+  NumeroDIdentificationDuClient: (v: R.Unit): MentionAjoutee => R.inj("NumeroDIdentificationDuClient", v, 0),
+  AdresseDeLivraison: (v: R.Unit): MentionAjoutee => R.inj("AdresseDeLivraison", v, 1),
+  NatureDesOperationsMentionnee: (v: R.Unit): MentionAjoutee => R.inj("NatureDesOperationsMentionnee", v, 2),
+  OptionPourLesDebits: (v: R.Unit): MentionAjoutee => R.inj("OptionPourLesDebits", v, 3),
 } as const
 
 export interface TexteApplicable {
@@ -193,6 +239,12 @@ export interface MentionsDeLaFacture {
   readonly referenceExonerationDue: boolean;
 }
 
+export interface MentionsAjoutees {
+  readonly applicable: boolean;
+  readonly nature: NatureDesOperations;
+  readonly mentions: readonly (MentionAjoutee)[];
+}
+
 export interface ToleranceRestauration {
   readonly applicable: boolean;
   readonly seuil: R.Money;
@@ -229,6 +281,12 @@ export interface TestNumerotation {
   readonly suivie: NumerotationDesFactures;
   readonly trou: NumerotationDesFactures;
   readonly avant: NumerotationDesFactures;
+}
+
+export interface TestMentionsAjoutees {
+  readonly mixte: MentionsAjoutees;
+  readonly services: MentionsAjoutees;
+  readonly avant: MentionsAjoutees;
 }
 
 export interface TestMentions {
@@ -274,6 +332,14 @@ export interface MentionsDeLaFactureIn {
   readonly dateOperationIn: R.CDate;
 }
 
+export interface MentionsAjouteesIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly livraisonsDeBiensIn: boolean;
+  readonly prestationsDeServicesIn: boolean;
+  readonly adresseDeLivraisonDifferenteIn: boolean;
+  readonly optionPourLesDebitsIn: boolean;
+}
+
 export interface ToleranceRestaurationIn {
   readonly dateAppreciationIn: R.CDate;
   readonly montantHorsTaxeIn: R.Money;
@@ -298,13 +364,16 @@ export interface TestRestaurationIn {
 export interface TestNumerotationIn {
 }
 
+export interface TestMentionsAjouteesIn {
+}
+
 export interface TestMentionsIn {
 }
 
 export interface TestAutoliquidationIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -318,13 +387,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2025, 1, 1)) >= 0)) {
-    texte11__1 = R.present([R.inj("Cgian2242noniesa2025_01_01", R.UNIT, 4), loc[21]] as const);
+    texte11__1 = R.present([R.inj("Cgian2242noniesa2025_01_01", R.UNIT, 4), loc[24]] as const);
   } else {
      texte11__1 = R.absent;
   }
   if (texte11__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2023, 1, 1)) >= 0)) {
-      texte11 = R.present([R.inj("Cgian2242noniesa2023_01_01", R.UNIT, 3), loc[20]] as const);
+      texte11 = R.present([R.inj("Cgian2242noniesa2023_01_01", R.UNIT, 3), loc[23]] as const);
     } else {
        texte11 = R.absent;
     }
@@ -335,7 +404,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2022, 10, 10)) >= 0)) {
-      texte1__1 = R.present([R.inj("Cgian2242noniesa2022_10_10", R.UNIT, 2), loc[19]] as const);
+      texte1__1 = R.present([R.inj("Cgian2242noniesa2022_10_10", R.UNIT, 2), loc[22]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -346,7 +415,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2013, 4, 26)) >= 0)) {
-      texte1 = R.present([R.inj("Cgian2242noniesa2013_04_26", R.UNIT, 1), loc[18]] as const);
+      texte1 = R.present([R.inj("Cgian2242noniesa2013_04_26", R.UNIT, 1), loc[21]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -356,7 +425,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[17]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[20]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -389,9 +458,9 @@ export function mentionAutoliquidation(mentionAutoliquidationIn: MentionAutoliqu
   acquereurRedevable = mentionAutoliquidationIn.acquereurRedevableIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[27]] as const);
+  texte = R.present([result1.texte, loc[30]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[32]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -412,7 +481,7 @@ export function mentionAutoliquidation(mentionAutoliquidationIn: MentionAutoliqu
   else if (applicable1.tag === "Cgian2242noniesa2025_01_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[28]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[31]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -420,7 +489,7 @@ export function mentionAutoliquidation(mentionAutoliquidationIn: MentionAutoliqu
     arg = applicable__2.value;
     applicable = arg[0];
   }
-  mentionAutoliquidation1__1 = R.present([(applicable && acquereurRedevable), loc[30]] as const);
+  mentionAutoliquidation1__1 = R.present([(applicable && acquereurRedevable), loc[33]] as const);
   if (mentionAutoliquidation1__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -464,9 +533,9 @@ export function mentionsAllegees(mentionsAllegeesIn: MentionsAllegeesIn): Mentio
   operation289_0Ii1 = mentionsAllegeesIn.operation289_0Ii1In;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[22]] as const);
+  texte = R.present([result1.texte, loc[25]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[26]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -488,7 +557,7 @@ export function mentionsAllegees(mentionsAllegeesIn: MentionsAllegeesIn): Mentio
     seuil1 = false;
   }
   if ((!seuil1)) {
-    seuil__1 = R.present([BigInt(15000), loc[24]] as const);
+    seuil__1 = R.present([BigInt(15000), loc[27]] as const);
   } else {
      seuil__1 = R.absent;
   }
@@ -500,7 +569,7 @@ export function mentionsAllegees(mentionsAllegeesIn: MentionsAllegeesIn): Mentio
     seuil = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[31]);
+    R.error("NoValue", loc[34]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -522,13 +591,13 @@ export function mentionsAllegees(mentionsAllegeesIn: MentionsAllegeesIn): Mentio
     mentions2Et12Facultatives1__1 = true;
   }
   if (mentions2Et12Facultatives1__1) {
-    mentions2Et12Facultatives1 = R.present([(((montantHorsTaxe <= seuil) || (facture289I5 || emetteurEnFranchise)) && ((!livraison258A258B) && ((!livraisonExoneree262Ter298Sexies) && (!operation289_0Ii1)))), loc[32]] as const);
+    mentions2Et12Facultatives1 = R.present([(((montantHorsTaxe <= seuil) || (facture289I5 || emetteurEnFranchise)) && ((!livraison258A258B) && ((!livraisonExoneree262Ter298Sexies) && (!operation289_0Ii1)))), loc[35]] as const);
   } else {
      mentions2Et12Facultatives1 = R.absent;
   }
   if (mentions2Et12Facultatives1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[25]);
+      R.error("NoValue", loc[28]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -550,7 +619,7 @@ export function mentionsAllegees(mentionsAllegeesIn: MentionsAllegeesIn): Mentio
       mentions2Et12Facultatives1__2 = false;
     }
     if ((!mentions2Et12Facultatives1__2)) {
-      mentions2Et12Facultatives__1 = R.present([(((montantHorsTaxe <= seuil) || facture289I5) && ((!livraison258A258B) && ((!livraisonExoneree262Ter298Sexies) && (!operation289_0Ii1)))), loc[26]] as const);
+      mentions2Et12Facultatives__1 = R.present([(((montantHorsTaxe <= seuil) || facture289I5) && ((!livraison258A258B) && ((!livraisonExoneree262Ter298Sexies) && (!operation289_0Ii1)))), loc[29]] as const);
     } else {
        mentions2Et12Facultatives__1 = R.absent;
     }
@@ -594,9 +663,9 @@ export function numerotationDesFactures(numerotationDesFacturesIn: NumerotationD
   datesEmission = numerotationDesFacturesIn.datesEmissionIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[33]] as const);
+  texte = R.present([result1.texte, loc[36]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[35]);
+    R.error("NoValue", loc[38]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -617,7 +686,7 @@ export function numerotationDesFactures(numerotationDesFacturesIn: NumerotationD
   else if (applicable1.tag === "Cgian2242noniesa2025_01_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[34]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[37]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -631,7 +700,7 @@ export function numerotationDesFactures(numerotationDesFacturesIn: NumerotationD
   sequenceContinue__2 = (precedent: R.Integer, suivant: R.Integer): readonly [R.Integer, R.Integer] => {
                           return [precedent, suivant] as const;
   };
-  sequenceContinue__3 = R.present([(applicable && (!(R.find(sequenceContinue__1, R.map2(loc[37], sequenceContinue__2, listFr.retireDernierElement(numeros), listFr.retirePremierElement(numeros))).tag === "Present"))), loc[36]] as const);
+  sequenceContinue__3 = R.present([(applicable && (!(R.find(sequenceContinue__1, R.map2(loc[40], sequenceContinue__2, listFr.retireDernierElement(numeros), listFr.retirePremierElement(numeros))).tag === "Present"))), loc[39]] as const);
   if (sequenceContinue__3.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -645,7 +714,7 @@ export function numerotationDesFactures(numerotationDesFacturesIn: NumerotationD
   chronologique__2 = (precedente: R.CDate, suivante: R.CDate): readonly [R.CDate, R.CDate] => {
                        return [precedente, suivante] as const;
   };
-  chronologique__3 = R.present([(applicable && (!(R.find(chronologique__1, R.map2(loc[39], chronologique__2, listFr.retireDernierElement(datesEmission), listFr.retirePremierElement(datesEmission))).tag === "Present"))), loc[38]] as const);
+  chronologique__3 = R.present([(applicable && (!(R.find(chronologique__1, R.map2(loc[42], chronologique__2, listFr.retireDernierElement(datesEmission), listFr.retirePremierElement(datesEmission))).tag === "Present"))), loc[41]] as const);
   if (chronologique__3.tag === "Absent") {
     R.error("NoValue", loc[7]);
   }
@@ -697,11 +766,11 @@ export function mentionsDeLaFacture(mentionsDeLaFactureIn: MentionsDeLaFactureIn
   dateOperation = mentionsDeLaFactureIn.dateOperationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[40]] as const);
+  texte = R.present([result1.texte, loc[43]] as const);
   lignesTaxees__1 = (l: LigneDeFacture): boolean => {
                       return (!l.exoneree);
   };
-  lignesTaxees = R.present([R.filter(lignesTaxees__1, lignes), loc[44]] as const);
+  lignesTaxees = R.present([R.filter(lignesTaxees__1, lignes), loc[47]] as const);
   tauxAppliques__1 = (vus: readonly (R.Decimal)[], l__1: LigneDeFacture): readonly (R.Decimal)[] => {
                        let tauxAppliques1!: ((a0: R.Decimal) => boolean);
                        tauxAppliques1 = (t: R.Decimal): boolean => {
@@ -714,15 +783,15 @@ export function mentionsDeLaFacture(mentionsDeLaFactureIn: MentionsDeLaFactureIn
                        }
   };
   if (lignesTaxees.tag === "Absent") {
-    R.error("NoValue", loc[46]);
+    R.error("NoValue", loc[49]);
   }
   else if (lignesTaxees.tag === "Present") {
     arg = lignesTaxees.value;
     tauxAppliques__2 = arg[0];
   }
-  tauxAppliques = R.present([R.fold(tauxAppliques__1, [], tauxAppliques__2), loc[45]] as const);
+  tauxAppliques = R.present([R.fold(tauxAppliques__1, [], tauxAppliques__2), loc[48]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[42]);
+    R.error("NoValue", loc[45]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -743,7 +812,7 @@ export function mentionsDeLaFacture(mentionsDeLaFactureIn: MentionsDeLaFactureIn
   else if (applicable1.tag === "Cgian2242noniesa2025_01_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[41]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[44]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[8]);
   }
@@ -751,7 +820,7 @@ export function mentionsDeLaFacture(mentionsDeLaFactureIn: MentionsDeLaFactureIn
     arg = applicable__2.value;
     applicable = arg[0];
   }
-  dateOperationAMentionner__1 = R.present([(applicable && (dateOperationDeterminee && (!(R.compareDate(dateOperation, dateAppreciation) === 0)))), loc[43]] as const);
+  dateOperationAMentionner__1 = R.present([(applicable && (dateOperationDeterminee && (!(R.compareDate(dateOperation, dateAppreciation) === 0)))), loc[46]] as const);
   if (dateOperationAMentionner__1.tag === "Absent") {
     R.error("NoValue", loc[9]);
   }
@@ -781,7 +850,7 @@ export function mentionsDeLaFacture(mentionsDeLaFactureIn: MentionsDeLaFactureIn
                                      return (R.compareRat(l__3.taux, t__1) === 0);
                         };
                         if (lignesTaxees.tag === "Absent") {
-                          R.error("NoValue", loc[49]);
+                          R.error("NoValue", loc[52]);
                         }
                         else if (lignesTaxees.tag === "Present") {
                           arg = lignesTaxees.value;
@@ -798,7 +867,7 @@ export function mentionsDeLaFacture(mentionsDeLaFactureIn: MentionsDeLaFactureIn
                         return { taux: t__1, totalHorsTaxe: total, taxe: R.multMonRat(total, t__1) };
      };
      if (tauxAppliques.tag === "Absent") {
-       R.error("NoValue", loc[48]);
+       R.error("NoValue", loc[51]);
      }
      else if (tauxAppliques.tag === "Present") {
        arg = tauxAppliques.value;
@@ -806,7 +875,7 @@ export function mentionsDeLaFacture(mentionsDeLaFactureIn: MentionsDeLaFactureIn
      }
      totauxParTaux__1 = R.map(totauxParTaux1, totauxParTaux1__1);
   }
-  totauxParTaux__2 = R.present([totauxParTaux__1, loc[47]] as const);
+  totauxParTaux__2 = R.present([totauxParTaux__1, loc[50]] as const);
   if (totauxParTaux__2.tag === "Absent") {
     R.error("NoValue", loc[10]);
   }
@@ -828,7 +897,7 @@ export function mentionsDeLaFacture(mentionsDeLaFactureIn: MentionsDeLaFactureIn
     x__1 = taxeAPayer1__2.value;
     taxeAPayer__1 = x__1;
   }
-  taxeAPayer__2 = R.present([taxeAPayer__1, loc[50]] as const);
+  taxeAPayer__2 = R.present([taxeAPayer__1, loc[53]] as const);
   if (taxeAPayer__2.tag === "Absent") {
     R.error("NoValue", loc[11]);
   }
@@ -839,7 +908,7 @@ export function mentionsDeLaFacture(mentionsDeLaFactureIn: MentionsDeLaFactureIn
   referenceExonerationDue__1 = (l__2: LigneDeFacture): boolean => {
                                  return l__2.exoneree;
   };
-  referenceExonerationDue__2 = R.present([(applicable && (R.find(referenceExonerationDue__1, lignes).tag === "Present")), loc[51]] as const);
+  referenceExonerationDue__2 = R.present([(applicable && (R.find(referenceExonerationDue__1, lignes).tag === "Present")), loc[54]] as const);
   if (referenceExonerationDue__2.tag === "Absent") {
     R.error("NoValue", loc[12]);
   }
@@ -848,6 +917,109 @@ export function mentionsDeLaFacture(mentionsDeLaFactureIn: MentionsDeLaFactureIn
     referenceExonerationDue = arg[0];
   }
   return { applicable: applicable, dateOperationAMentionner: dateOperationAMentionner, totauxParTaux: totauxParTaux, taxeAPayer: taxeAPayer, referenceExonerationDue: referenceExonerationDue };
+}
+
+export function mentionsAjoutees(mentionsAjouteesIn: MentionsAjouteesIn): MentionsAjoutees {
+  let dateAppreciation!: R.CDate;
+  let livraisonsDeBiens!: boolean;
+  let prestationsDeServices!: boolean;
+  let adresseDeLivraisonDifferente!: boolean;
+  let optionPourLesDebits!: boolean;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable1!: Texte;
+  let arg!: any;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let nature!: NatureDesOperations;
+  let nature__1!: NatureDesOperations;
+  let nature__2!: R.Option<readonly [NatureDesOperations, R.SourcePosition]>;
+  let mentions!: readonly (MentionAjoutee)[];
+  let mentions__1!: readonly (MentionAjoutee)[];
+  let mentions1!: readonly (MentionAjoutee)[];
+  let mentions1__1!: readonly (MentionAjoutee)[];
+  let mentions__2!: R.Option<readonly [readonly (MentionAjoutee)[], R.SourcePosition]>;
+  dateAppreciation = mentionsAjouteesIn.dateAppreciationIn;
+  livraisonsDeBiens = mentionsAjouteesIn.livraisonsDeBiensIn;
+  prestationsDeServices = mentionsAjouteesIn.prestationsDeServicesIn;
+  adresseDeLivraisonDifferente = mentionsAjouteesIn.adresseDeLivraisonDifferenteIn;
+  optionPourLesDebits = mentionsAjouteesIn.optionPourLesDebitsIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[55]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[57]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    applicable1 = arg[0];
+  }
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgian2242noniesa2013_04_26") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgian2242noniesa2022_10_10") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Cgian2242noniesa2023_01_01") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Cgian2242noniesa2025_01_01") {
+    applicable__1 = true;
+  }
+  applicable__2 = R.present([applicable__1, loc[56]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if ((livraisonsDeBiens && prestationsDeServices)) {
+    nature__1 = R.inj("LesDeuxCategories", R.UNIT, 2);
+  } else {
+     if (livraisonsDeBiens) {
+       nature__1 = R.inj("ExclusivementDesLivraisonsDeBiens", R.UNIT, 0);
+     } else {
+        nature__1 = R.inj("ExclusivementDesPrestationsDeServices", R.UNIT, 1);
+     }
+  }
+  nature__2 = R.present([nature__1, loc[58]] as const);
+  if (nature__2.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (nature__2.tag === "Present") {
+    arg = nature__2.value;
+    nature = arg[0];
+  }
+  if ((!applicable)) {
+    mentions__1 = [];
+  } else {
+     if ((livraisonsDeBiens && adresseDeLivraisonDifferente)) {
+       mentions1 = [R.inj("AdresseDeLivraison", R.UNIT, 1)];
+     } else {
+        mentions1 = [];
+     }
+     if (optionPourLesDebits) {
+       mentions1__1 = [R.inj("OptionPourLesDebits", R.UNIT, 3)];
+     } else {
+        mentions1__1 = [];
+     }
+     mentions__1 = R.concat(R.concat(R.concat([R.inj("NumeroDIdentificationDuClient", R.UNIT, 0)], mentions1), [R.inj("NatureDesOperationsMentionnee", R.UNIT, 2)]), mentions1__1);
+  }
+  mentions__2 = R.present([mentions__1, loc[59]] as const);
+  if (mentions__2.tag === "Absent") {
+    R.error("NoValue", loc[15]);
+  }
+  else if (mentions__2.tag === "Present") {
+    arg = mentions__2.value;
+    mentions = arg[0];
+  }
+  return { applicable: applicable, nature: nature, mentions: mentions };
 }
 
 export function toleranceRestauration(toleranceRestaurationIn: ToleranceRestaurationIn): ToleranceRestauration {
@@ -866,33 +1038,33 @@ export function toleranceRestauration(toleranceRestaurationIn: ToleranceRestaura
   dateAppreciation = toleranceRestaurationIn.dateAppreciationIn;
   montantHorsTaxe = toleranceRestaurationIn.montantHorsTaxeIn;
   identificationInscriteParLeClient = toleranceRestaurationIn.identificationInscriteParLeClientIn;
-  applicable__1 = R.present([(R.compareDate(dateAppreciation, R.date(2022, 1, 19)) >= 0), loc[52]] as const);
+  applicable__1 = R.present([(R.compareDate(dateAppreciation, R.date(2022, 1, 19)) >= 0), loc[60]] as const);
   if (applicable__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[16]);
   }
   else if (applicable__1.tag === "Present") {
     arg = applicable__1.value;
     applicable = arg[0];
   }
-  seuil__1 = R.present([BigInt(15000), loc[53]] as const);
+  seuil__1 = R.present([BigInt(15000), loc[61]] as const);
   if (seuil__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[17]);
   }
   else if (seuil__1.tag === "Present") {
     arg = seuil__1.value;
     seuil = arg[0];
   }
-  toleranceAdmise__1 = R.present([(applicable && (montantHorsTaxe <= seuil)), loc[54]] as const);
+  toleranceAdmise__1 = R.present([(applicable && (montantHorsTaxe <= seuil)), loc[62]] as const);
   if (toleranceAdmise__1.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[18]);
   }
   else if (toleranceAdmise__1.tag === "Present") {
     arg = toleranceAdmise__1.value;
     toleranceAdmise = arg[0];
   }
-  identificationSuffisantePourDeduire__1 = R.present([(toleranceAdmise && identificationInscriteParLeClient), loc[55]] as const);
+  identificationSuffisantePourDeduire__1 = R.present([(toleranceAdmise && identificationInscriteParLeClient), loc[63]] as const);
   if (identificationSuffisantePourDeduire__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[19]);
   }
   else if (identificationSuffisantePourDeduire__1.tag === "Present") {
     arg = identificationSuffisantePourDeduire__1.value;
@@ -910,9 +1082,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2013, 4, 25) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[57]] as const);
+  texte__1 = R.present([result1.texte, loc[65]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[56]);
+    R.error("NoValue", loc[64]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -935,7 +1107,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[58]);
+    R.error("AssertionFailed", loc[66]);
   }
   return { texte: texte };
 }
@@ -952,9 +1124,9 @@ export function testSeuil2014(testSeuil2014In: TestSeuil2014In): TestSeuil2014 {
   let auDela__1!: R.Option<readonly [MentionsAllegees, R.SourcePosition]>;
   result = mentionsAllegees({ dateAppreciationIn: R.date(2014, 1, 1), montantHorsTaxeIn: BigInt(15000), facture289I5In: false, emetteurEnFranchiseIn: false, livraison258A258BIn: false, livraisonExoneree262Ter298SexiesIn: false, operation289_0Ii1In: false });
   result1 = { seuil: result.seuil, mentions2Et12Facultatives: result.mentions2Et12Facultatives };
-  auSeuil__1 = R.present([result1, loc[61]] as const);
+  auSeuil__1 = R.present([result1, loc[69]] as const);
   if (auSeuil__1.tag === "Absent") {
-    R.error("NoValue", loc[59]);
+    R.error("NoValue", loc[67]);
   }
   else if (auSeuil__1.tag === "Present") {
     arg = auSeuil__1.value;
@@ -962,9 +1134,9 @@ export function testSeuil2014(testSeuil2014In: TestSeuil2014In): TestSeuil2014 {
   }
   result__1 = mentionsAllegees({ dateAppreciationIn: R.date(2014, 1, 1), montantHorsTaxeIn: BigInt(15001), facture289I5In: false, emetteurEnFranchiseIn: false, livraison258A258BIn: false, livraisonExoneree262Ter298SexiesIn: false, operation289_0Ii1In: false });
   result1__1 = { seuil: result__1.seuil, mentions2Et12Facultatives: result__1.mentions2Et12Facultatives };
-  auDela__1 = R.present([result1__1, loc[62]] as const);
+  auDela__1 = R.present([result1__1, loc[70]] as const);
   if (auDela__1.tag === "Absent") {
-    R.error("NoValue", loc[60]);
+    R.error("NoValue", loc[68]);
   }
   else if (auDela__1.tag === "Present") {
     arg = auDela__1.value;
@@ -972,15 +1144,15 @@ export function testSeuil2014(testSeuil2014In: TestSeuil2014In): TestSeuil2014 {
   }
   if ((!auSeuil.mentions2Et12Facultatives)) {
     auSeuil;
-    R.error("AssertionFailed", loc[63]);
+    R.error("AssertionFailed", loc[71]);
   }
   if ((!(auSeuil.seuil === BigInt(15000)))) {
     auSeuil;
-    R.error("AssertionFailed", loc[64]);
+    R.error("AssertionFailed", loc[72]);
   }
   if ((!(!auDela.mentions2Et12Facultatives))) {
     auDela;
-    R.error("AssertionFailed", loc[65]);
+    R.error("AssertionFailed", loc[73]);
   }
   return { auSeuil: auSeuil, auDela: auDela };
 }
@@ -993,9 +1165,9 @@ export function testExclusion(testExclusionIn: TestExclusionIn): TestExclusion {
   let arg!: readonly [MentionsAllegees, R.SourcePosition];
   result = mentionsAllegees({ dateAppreciationIn: R.date(2023, 6, 1), montantHorsTaxeIn: BigInt(10000), facture289I5In: false, emetteurEnFranchiseIn: false, livraison258A258BIn: true, livraisonExoneree262Ter298SexiesIn: false, operation289_0Ii1In: false });
   result1 = { seuil: result.seuil, mentions2Et12Facultatives: result.mentions2Et12Facultatives };
-  r__1 = R.present([result1, loc[67]] as const);
+  r__1 = R.present([result1, loc[75]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[66]);
+    R.error("NoValue", loc[74]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1003,7 +1175,7 @@ export function testExclusion(testExclusionIn: TestExclusionIn): TestExclusion {
   }
   if ((!(!r.mentions2Et12Facultatives))) {
     r;
-    R.error("AssertionFailed", loc[68]);
+    R.error("AssertionFailed", loc[76]);
   }
   return { r: r };
 }
@@ -1020,9 +1192,9 @@ export function testFranchise(testFranchiseIn: TestFranchiseIn): TestFranchise {
   let apres__1!: R.Option<readonly [MentionsAllegees, R.SourcePosition]>;
   result = mentionsAllegees({ dateAppreciationIn: R.date(2024, 12, 31), montantHorsTaxeIn: BigInt(3000000000), facture289I5In: false, emetteurEnFranchiseIn: true, livraison258A258BIn: false, livraisonExoneree262Ter298SexiesIn: false, operation289_0Ii1In: false });
   result1 = { seuil: result.seuil, mentions2Et12Facultatives: result.mentions2Et12Facultatives };
-  avant__1 = R.present([result1, loc[71]] as const);
+  avant__1 = R.present([result1, loc[79]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[69]);
+    R.error("NoValue", loc[77]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -1030,9 +1202,9 @@ export function testFranchise(testFranchiseIn: TestFranchiseIn): TestFranchise {
   }
   result__1 = mentionsAllegees({ dateAppreciationIn: R.date(2025, 1, 1), montantHorsTaxeIn: BigInt(3000000000), facture289I5In: false, emetteurEnFranchiseIn: true, livraison258A258BIn: false, livraisonExoneree262Ter298SexiesIn: false, operation289_0Ii1In: false });
   result1__1 = { seuil: result__1.seuil, mentions2Et12Facultatives: result__1.mentions2Et12Facultatives };
-  apres__1 = R.present([result1__1, loc[72]] as const);
+  apres__1 = R.present([result1__1, loc[80]] as const);
   if (apres__1.tag === "Absent") {
-    R.error("NoValue", loc[70]);
+    R.error("NoValue", loc[78]);
   }
   else if (apres__1.tag === "Present") {
     arg = apres__1.value;
@@ -1040,11 +1212,11 @@ export function testFranchise(testFranchiseIn: TestFranchiseIn): TestFranchise {
   }
   if ((!(!avant.mentions2Et12Facultatives))) {
     avant;
-    R.error("AssertionFailed", loc[73]);
+    R.error("AssertionFailed", loc[81]);
   }
   if ((!apres.mentions2Et12Facultatives)) {
     apres;
-    R.error("AssertionFailed", loc[74]);
+    R.error("AssertionFailed", loc[82]);
   }
   return { avant: avant, apres: apres };
 }
@@ -1069,9 +1241,9 @@ export function testRestauration(testRestaurationIn: TestRestaurationIn): TestRe
   let avant2022__1!: R.Option<readonly [ToleranceRestauration, R.SourcePosition]>;
   result = toleranceRestauration({ dateAppreciationIn: R.date(2026, 3, 2), montantHorsTaxeIn: BigInt(15000), identificationInscriteParLeClientIn: true });
   result1 = { applicable: result.applicable, seuil: result.seuil, toleranceAdmise: result.toleranceAdmise, identificationSuffisantePourDeduire: result.identificationSuffisantePourDeduire };
-  note__1 = R.present([result1, loc[79]] as const);
+  note__1 = R.present([result1, loc[87]] as const);
   if (note__1.tag === "Absent") {
-    R.error("NoValue", loc[75]);
+    R.error("NoValue", loc[83]);
   }
   else if (note__1.tag === "Present") {
     arg = note__1.value;
@@ -1079,9 +1251,9 @@ export function testRestauration(testRestaurationIn: TestRestaurationIn): TestRe
   }
   result__1 = toleranceRestauration({ dateAppreciationIn: R.date(2026, 3, 2), montantHorsTaxeIn: BigInt(3000000000), identificationInscriteParLeClientIn: true });
   result1__1 = { applicable: result__1.applicable, seuil: result__1.seuil, toleranceAdmise: result__1.toleranceAdmise, identificationSuffisantePourDeduire: result__1.identificationSuffisantePourDeduire };
-  grandeNote__1 = R.present([result1__1, loc[80]] as const);
+  grandeNote__1 = R.present([result1__1, loc[88]] as const);
   if (grandeNote__1.tag === "Absent") {
-    R.error("NoValue", loc[76]);
+    R.error("NoValue", loc[84]);
   }
   else if (grandeNote__1.tag === "Present") {
     arg = grandeNote__1.value;
@@ -1089,9 +1261,9 @@ export function testRestauration(testRestaurationIn: TestRestaurationIn): TestRe
   }
   result__2 = toleranceRestauration({ dateAppreciationIn: R.date(2026, 3, 2), montantHorsTaxeIn: BigInt(4000), identificationInscriteParLeClientIn: false });
   result1__2 = { applicable: result__2.applicable, seuil: result__2.seuil, toleranceAdmise: result__2.toleranceAdmise, identificationSuffisantePourDeduire: result__2.identificationSuffisantePourDeduire };
-  sansIdentification__1 = R.present([result1__2, loc[81]] as const);
+  sansIdentification__1 = R.present([result1__2, loc[89]] as const);
   if (sansIdentification__1.tag === "Absent") {
-    R.error("NoValue", loc[77]);
+    R.error("NoValue", loc[85]);
   }
   else if (sansIdentification__1.tag === "Present") {
     arg = sansIdentification__1.value;
@@ -1099,9 +1271,9 @@ export function testRestauration(testRestaurationIn: TestRestaurationIn): TestRe
   }
   result__3 = toleranceRestauration({ dateAppreciationIn: R.date(2022, 1, 18), montantHorsTaxeIn: BigInt(4000), identificationInscriteParLeClientIn: true });
   result1__3 = { applicable: result__3.applicable, seuil: result__3.seuil, toleranceAdmise: result__3.toleranceAdmise, identificationSuffisantePourDeduire: result__3.identificationSuffisantePourDeduire };
-  avant2022__1 = R.present([result1__3, loc[82]] as const);
+  avant2022__1 = R.present([result1__3, loc[90]] as const);
   if (avant2022__1.tag === "Absent") {
-    R.error("NoValue", loc[78]);
+    R.error("NoValue", loc[86]);
   }
   else if (avant2022__1.tag === "Present") {
     arg = avant2022__1.value;
@@ -1109,23 +1281,23 @@ export function testRestauration(testRestaurationIn: TestRestaurationIn): TestRe
   }
   if ((!note.identificationSuffisantePourDeduire)) {
     note;
-    R.error("AssertionFailed", loc[83]);
+    R.error("AssertionFailed", loc[91]);
   }
   if ((!(!grandeNote.toleranceAdmise))) {
     grandeNote;
-    R.error("AssertionFailed", loc[84]);
+    R.error("AssertionFailed", loc[92]);
   }
   if ((!sansIdentification.toleranceAdmise)) {
     sansIdentification;
-    R.error("AssertionFailed", loc[85]);
+    R.error("AssertionFailed", loc[93]);
   }
   if ((!(!sansIdentification.identificationSuffisantePourDeduire))) {
     sansIdentification;
-    R.error("AssertionFailed", loc[86]);
+    R.error("AssertionFailed", loc[94]);
   }
   if ((!(!avant2022.applicable))) {
     avant2022;
-    R.error("AssertionFailed", loc[87]);
+    R.error("AssertionFailed", loc[95]);
   }
   return { note: note, grandeNote: grandeNote, sansIdentification: sansIdentification, avant2022: avant2022 };
 }
@@ -1146,9 +1318,9 @@ export function testNumerotation(testNumerotationIn: TestNumerotationIn): TestNu
   let avant__1!: R.Option<readonly [NumerotationDesFactures, R.SourcePosition]>;
   result = numerotationDesFactures({ dateAppreciationIn: R.date(2026, 3, 31), numerosIn: [BigInt(41), BigInt(42), BigInt(43)], datesEmissionIn: [R.date(2026, 3, 1), R.date(2026, 3, 1), R.date(2026, 3, 31)] });
   result1 = { applicable: result.applicable, sequenceContinue: result.sequenceContinue, chronologique: result.chronologique };
-  suivie__1 = R.present([result1, loc[91]] as const);
+  suivie__1 = R.present([result1, loc[99]] as const);
   if (suivie__1.tag === "Absent") {
-    R.error("NoValue", loc[88]);
+    R.error("NoValue", loc[96]);
   }
   else if (suivie__1.tag === "Present") {
     arg = suivie__1.value;
@@ -1156,9 +1328,9 @@ export function testNumerotation(testNumerotationIn: TestNumerotationIn): TestNu
   }
   result__1 = numerotationDesFactures({ dateAppreciationIn: R.date(2026, 3, 31), numerosIn: [BigInt(41), BigInt(43), BigInt(44)], datesEmissionIn: [R.date(2026, 3, 2), R.date(2026, 3, 1), R.date(2026, 3, 31)] });
   result1__1 = { applicable: result__1.applicable, sequenceContinue: result__1.sequenceContinue, chronologique: result__1.chronologique };
-  trou__1 = R.present([result1__1, loc[92]] as const);
+  trou__1 = R.present([result1__1, loc[100]] as const);
   if (trou__1.tag === "Absent") {
-    R.error("NoValue", loc[89]);
+    R.error("NoValue", loc[97]);
   }
   else if (trou__1.tag === "Present") {
     arg = trou__1.value;
@@ -1166,9 +1338,9 @@ export function testNumerotation(testNumerotationIn: TestNumerotationIn): TestNu
   }
   result__2 = numerotationDesFactures({ dateAppreciationIn: R.date(2013, 4, 25), numerosIn: [BigInt(1), BigInt(2)], datesEmissionIn: [R.date(2013, 4, 1), R.date(2013, 4, 2)] });
   result1__2 = { applicable: result__2.applicable, sequenceContinue: result__2.sequenceContinue, chronologique: result__2.chronologique };
-  avant__1 = R.present([result1__2, loc[93]] as const);
+  avant__1 = R.present([result1__2, loc[101]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[90]);
+    R.error("NoValue", loc[98]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -1176,17 +1348,84 @@ export function testNumerotation(testNumerotationIn: TestNumerotationIn): TestNu
   }
   if ((!(suivie.sequenceContinue && suivie.chronologique))) {
     suivie;
-    R.error("AssertionFailed", loc[94]);
+    R.error("AssertionFailed", loc[102]);
   }
   if ((!((!trou.sequenceContinue) && (!trou.chronologique)))) {
     trou;
-    R.error("AssertionFailed", loc[95]);
+    R.error("AssertionFailed", loc[103]);
   }
   if ((!((!avant.applicable) && (!avant.sequenceContinue)))) {
     avant;
-    R.error("AssertionFailed", loc[96]);
+    R.error("AssertionFailed", loc[104]);
   }
   return { suivie: suivie, trou: trou, avant: avant };
+}
+
+export function testMentionsAjoutees(testMentionsAjouteesIn: TestMentionsAjouteesIn): TestMentionsAjoutees {
+  let mixte!: MentionsAjoutees;
+  let result!: MentionsAjoutees;
+  let result1!: MentionsAjoutees;
+  let mixte__1!: R.Option<readonly [MentionsAjoutees, R.SourcePosition]>;
+  let arg!: readonly [MentionsAjoutees, R.SourcePosition];
+  let services!: MentionsAjoutees;
+  let result__1!: MentionsAjoutees;
+  let result1__1!: MentionsAjoutees;
+  let services__1!: R.Option<readonly [MentionsAjoutees, R.SourcePosition]>;
+  let avant!: MentionsAjoutees;
+  let result__2!: MentionsAjoutees;
+  let result1__2!: MentionsAjoutees;
+  let avant__1!: R.Option<readonly [MentionsAjoutees, R.SourcePosition]>;
+  result = mentionsAjoutees({ dateAppreciationIn: R.date(2026, 9, 1), livraisonsDeBiensIn: true, prestationsDeServicesIn: true, adresseDeLivraisonDifferenteIn: true, optionPourLesDebitsIn: true });
+  result1 = { applicable: result.applicable, nature: result.nature, mentions: result.mentions };
+  mixte__1 = R.present([result1, loc[108]] as const);
+  if (mixte__1.tag === "Absent") {
+    R.error("NoValue", loc[105]);
+  }
+  else if (mixte__1.tag === "Present") {
+    arg = mixte__1.value;
+    mixte = arg[0];
+  }
+  result__1 = mentionsAjoutees({ dateAppreciationIn: R.date(2022, 10, 10), livraisonsDeBiensIn: false, prestationsDeServicesIn: true, adresseDeLivraisonDifferenteIn: true, optionPourLesDebitsIn: false });
+  result1__1 = { applicable: result__1.applicable, nature: result__1.nature, mentions: result__1.mentions };
+  services__1 = R.present([result1__1, loc[109]] as const);
+  if (services__1.tag === "Absent") {
+    R.error("NoValue", loc[106]);
+  }
+  else if (services__1.tag === "Present") {
+    arg = services__1.value;
+    services = arg[0];
+  }
+  result__2 = mentionsAjoutees({ dateAppreciationIn: R.date(2022, 10, 9), livraisonsDeBiensIn: false, prestationsDeServicesIn: true, adresseDeLivraisonDifferenteIn: false, optionPourLesDebitsIn: false });
+  result1__2 = { applicable: result__2.applicable, nature: result__2.nature, mentions: result__2.mentions };
+  avant__1 = R.present([result1__2, loc[110]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[107]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!R.eq(loc[112], mixte.nature, R.inj("LesDeuxCategories", R.UNIT, 2)))) {
+    mixte;
+    R.error("AssertionFailed", loc[111]);
+  }
+  if ((!R.eq(loc[114], mixte.mentions, [R.inj("NumeroDIdentificationDuClient", R.UNIT, 0), R.inj("AdresseDeLivraison", R.UNIT, 1), R.inj("NatureDesOperationsMentionnee", R.UNIT, 2), R.inj("OptionPourLesDebits", R.UNIT, 3)]))) {
+    mixte;
+    R.error("AssertionFailed", loc[113]);
+  }
+  if ((!R.eq(loc[116], services.nature, R.inj("ExclusivementDesPrestationsDeServices", R.UNIT, 1)))) {
+    services;
+    R.error("AssertionFailed", loc[115]);
+  }
+  if ((!R.eq(loc[118], services.mentions, [R.inj("NumeroDIdentificationDuClient", R.UNIT, 0), R.inj("NatureDesOperationsMentionnee", R.UNIT, 2)]))) {
+    services;
+    R.error("AssertionFailed", loc[117]);
+  }
+  if ((!((!avant.applicable) && R.eq(loc[120], avant.mentions, [])))) {
+    avant;
+    R.error("AssertionFailed", loc[119]);
+  }
+  return { mixte: mixte, services: services, avant: avant };
 }
 
 export function testMentions(testMentionsIn: TestMentionsIn): TestMentions {
@@ -1201,9 +1440,9 @@ export function testMentions(testMentionsIn: TestMentionsIn): TestMentions {
   let grosse__1!: R.Option<readonly [MentionsDeLaFacture, R.SourcePosition]>;
   result = mentionsDeLaFacture({ dateAppreciationIn: R.date(2026, 4, 2), lignesIn: [{ base: BigInt(5), taux: R.Decimal.of("1/5"), exoneree: false }, { base: BigInt(5), taux: R.Decimal.of("1/5"), exoneree: false }, { base: BigInt(1025), taux: R.Decimal.of("11/200"), exoneree: false }, { base: BigInt(10000), taux: R.Decimal.of("0"), exoneree: true }], dateOperationDetermineeIn: true, dateOperationIn: R.date(2026, 3, 31) });
   result1 = { applicable: result.applicable, dateOperationAMentionner: result.dateOperationAMentionner, totauxParTaux: result.totauxParTaux, taxeAPayer: result.taxeAPayer, referenceExonerationDue: result.referenceExonerationDue };
-  facture__1 = R.present([result1, loc[99]] as const);
+  facture__1 = R.present([result1, loc[123]] as const);
   if (facture__1.tag === "Absent") {
-    R.error("NoValue", loc[97]);
+    R.error("NoValue", loc[121]);
   }
   else if (facture__1.tag === "Present") {
     arg = facture__1.value;
@@ -1211,9 +1450,9 @@ export function testMentions(testMentionsIn: TestMentionsIn): TestMentions {
   }
   result__1 = mentionsDeLaFacture({ dateAppreciationIn: R.date(2026, 4, 2), lignesIn: [{ base: BigInt(3000000000), taux: R.Decimal.of("1/5"), exoneree: false }, { base: BigInt(1234567890), taux: R.Decimal.of("1/5"), exoneree: false }], dateOperationDetermineeIn: true, dateOperationIn: R.date(2026, 4, 2) });
   result1__1 = { applicable: result__1.applicable, dateOperationAMentionner: result__1.dateOperationAMentionner, totauxParTaux: result__1.totauxParTaux, taxeAPayer: result__1.taxeAPayer, referenceExonerationDue: result__1.referenceExonerationDue };
-  grosse__1 = R.present([result1__1, loc[100]] as const);
+  grosse__1 = R.present([result1__1, loc[124]] as const);
   if (grosse__1.tag === "Absent") {
-    R.error("NoValue", loc[98]);
+    R.error("NoValue", loc[122]);
   }
   else if (grosse__1.tag === "Present") {
     arg = grosse__1.value;
@@ -1221,31 +1460,31 @@ export function testMentions(testMentionsIn: TestMentionsIn): TestMentions {
   }
   if ((!facture.dateOperationAMentionner)) {
     facture;
-    R.error("AssertionFailed", loc[101]);
+    R.error("AssertionFailed", loc[125]);
   }
   if ((!facture.referenceExonerationDue)) {
     facture;
-    R.error("AssertionFailed", loc[102]);
+    R.error("AssertionFailed", loc[126]);
   }
-  if ((!R.eq(loc[104], facture.totauxParTaux, [{ taux: R.Decimal.of("1/5"), totalHorsTaxe: BigInt(10), taxe: BigInt(2) }, { taux: R.Decimal.of("11/200"), totalHorsTaxe: BigInt(1025), taxe: BigInt(56) }]))) {
+  if ((!R.eq(loc[128], facture.totauxParTaux, [{ taux: R.Decimal.of("1/5"), totalHorsTaxe: BigInt(10), taxe: BigInt(2) }, { taux: R.Decimal.of("11/200"), totalHorsTaxe: BigInt(1025), taxe: BigInt(56) }]))) {
     facture;
-    R.error("AssertionFailed", loc[103]);
+    R.error("AssertionFailed", loc[127]);
   }
   if ((!(facture.taxeAPayer === BigInt(58)))) {
     facture;
-    R.error("AssertionFailed", loc[105]);
+    R.error("AssertionFailed", loc[129]);
   }
   if ((!(!grosse.dateOperationAMentionner))) {
     grosse;
-    R.error("AssertionFailed", loc[106]);
+    R.error("AssertionFailed", loc[130]);
   }
   if ((!(!grosse.referenceExonerationDue))) {
     grosse;
-    R.error("AssertionFailed", loc[107]);
+    R.error("AssertionFailed", loc[131]);
   }
   if ((!(grosse.taxeAPayer === BigInt(846913578)))) {
     grosse;
-    R.error("AssertionFailed", loc[108]);
+    R.error("AssertionFailed", loc[132]);
   }
   return { facture: facture, grosse: grosse };
 }
@@ -1266,9 +1505,9 @@ export function testAutoliquidation(testAutoliquidationIn: TestAutoliquidationIn
   let avant__1!: R.Option<readonly [MentionAutoliquidation, R.SourcePosition]>;
   result = mentionAutoliquidation({ dateAppreciationIn: R.date(2026, 3, 2), acquereurRedevableIn: true });
   result1 = { applicable: result.applicable, mentionAutoliquidation: result.mentionAutoliquidation };
-  redevable__1 = R.present([result1, loc[112]] as const);
+  redevable__1 = R.present([result1, loc[136]] as const);
   if (redevable__1.tag === "Absent") {
-    R.error("NoValue", loc[109]);
+    R.error("NoValue", loc[133]);
   }
   else if (redevable__1.tag === "Present") {
     arg = redevable__1.value;
@@ -1276,9 +1515,9 @@ export function testAutoliquidation(testAutoliquidationIn: TestAutoliquidationIn
   }
   result__1 = mentionAutoliquidation({ dateAppreciationIn: R.date(2013, 4, 26), acquereurRedevableIn: false });
   result1__1 = { applicable: result__1.applicable, mentionAutoliquidation: result__1.mentionAutoliquidation };
-  fournisseur__1 = R.present([result1__1, loc[113]] as const);
+  fournisseur__1 = R.present([result1__1, loc[137]] as const);
   if (fournisseur__1.tag === "Absent") {
-    R.error("NoValue", loc[110]);
+    R.error("NoValue", loc[134]);
   }
   else if (fournisseur__1.tag === "Present") {
     arg = fournisseur__1.value;
@@ -1286,9 +1525,9 @@ export function testAutoliquidation(testAutoliquidationIn: TestAutoliquidationIn
   }
   result__2 = mentionAutoliquidation({ dateAppreciationIn: R.date(2013, 4, 25), acquereurRedevableIn: true });
   result1__2 = { applicable: result__2.applicable, mentionAutoliquidation: result__2.mentionAutoliquidation };
-  avant__1 = R.present([result1__2, loc[114]] as const);
+  avant__1 = R.present([result1__2, loc[138]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[111]);
+    R.error("NoValue", loc[135]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -1296,23 +1535,23 @@ export function testAutoliquidation(testAutoliquidationIn: TestAutoliquidationIn
   }
   if ((!redevable.mentionAutoliquidation)) {
     redevable;
-    R.error("AssertionFailed", loc[115]);
+    R.error("AssertionFailed", loc[139]);
   }
   if ((!(!fournisseur.mentionAutoliquidation))) {
     fournisseur;
-    R.error("AssertionFailed", loc[116]);
+    R.error("AssertionFailed", loc[140]);
   }
   if ((!fournisseur.applicable)) {
     fournisseur;
-    R.error("AssertionFailed", loc[117]);
+    R.error("AssertionFailed", loc[141]);
   }
   if ((!(!avant.applicable))) {
     avant;
-    R.error("AssertionFailed", loc[118]);
+    R.error("AssertionFailed", loc[142]);
   }
   if ((!(!avant.mentionAutoliquidation))) {
     avant;
-    R.error("AssertionFailed", loc[119]);
+    R.error("AssertionFailed", loc[143]);
   }
   return { redevable: redevable, fournisseur: fournisseur, avant: avant };
 }
@@ -1323,9 +1562,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[56], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[64], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[56], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[64], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -1397,67 +1636,67 @@ export const __tests: Record<string, () => unknown> = {
     testRestauration1 = testRestauration({  });
     if ((!(testRestauration1.note.applicable === true))) {
       testRestauration1;
-      R.error("AssertionFailed", loc[13], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRestauration1.note.seuil === BigInt(15000)))) {
       testRestauration1;
-      R.error("AssertionFailed", loc[14], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRestauration1.note.toleranceAdmise === true))) {
       testRestauration1;
-      R.error("AssertionFailed", loc[15], "Automatic test for tolérance_admise: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for tolérance_admise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRestauration1.note.identificationSuffisantePourDeduire === true))) {
       testRestauration1;
-      R.error("AssertionFailed", loc[16], "Automatic test for identification_suffisante_pour_déduire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for identification_suffisante_pour_déduire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRestauration1.grandeNote.applicable === true))) {
       testRestauration1;
-      R.error("AssertionFailed", loc[13], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRestauration1.grandeNote.seuil === BigInt(15000)))) {
       testRestauration1;
-      R.error("AssertionFailed", loc[14], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRestauration1.grandeNote.toleranceAdmise === false))) {
       testRestauration1;
-      R.error("AssertionFailed", loc[15], "Automatic test for tolérance_admise: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for tolérance_admise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRestauration1.grandeNote.identificationSuffisantePourDeduire === false))) {
       testRestauration1;
-      R.error("AssertionFailed", loc[16], "Automatic test for identification_suffisante_pour_déduire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for identification_suffisante_pour_déduire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRestauration1.sansIdentification.applicable === true))) {
       testRestauration1;
-      R.error("AssertionFailed", loc[13], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRestauration1.sansIdentification.seuil === BigInt(15000)))) {
       testRestauration1;
-      R.error("AssertionFailed", loc[14], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRestauration1.sansIdentification.toleranceAdmise === true))) {
       testRestauration1;
-      R.error("AssertionFailed", loc[15], "Automatic test for tolérance_admise: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for tolérance_admise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRestauration1.sansIdentification.identificationSuffisantePourDeduire === false))) {
       testRestauration1;
-      R.error("AssertionFailed", loc[16], "Automatic test for identification_suffisante_pour_déduire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for identification_suffisante_pour_déduire: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRestauration1.avant2022.applicable === false))) {
       testRestauration1;
-      R.error("AssertionFailed", loc[13], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRestauration1.avant2022.seuil === BigInt(15000)))) {
       testRestauration1;
-      R.error("AssertionFailed", loc[14], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRestauration1.avant2022.toleranceAdmise === false))) {
       testRestauration1;
-      R.error("AssertionFailed", loc[15], "Automatic test for tolérance_admise: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for tolérance_admise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRestauration1.avant2022.identificationSuffisantePourDeduire === false))) {
       testRestauration1;
-      R.error("AssertionFailed", loc[16], "Automatic test for identification_suffisante_pour_déduire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for identification_suffisante_pour_déduire: inconsistency between interpreter and runtime detected");
     }
     testRestaurationTest = testRestauration1;
     return testRestaurationTest;
@@ -1504,6 +1743,49 @@ export const __tests: Record<string, () => unknown> = {
     }
     testNumerotationTest = testNumerotation1;
     return testNumerotationTest;
+  },
+  "TestMentionsAjoutées": () => {
+    let testMentionsAjoutees1!: TestMentionsAjoutees;
+    let testMentionsAjouteesTest!: TestMentionsAjoutees;
+    testMentionsAjoutees1 = testMentionsAjoutees({  });
+    if ((!(testMentionsAjoutees1.mixte.applicable === true))) {
+      testMentionsAjoutees1;
+      R.error("AssertionFailed", loc[13], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[14], testMentionsAjoutees1.mixte.nature, R.inj("LesDeuxCategories", R.UNIT, 2)))) {
+      testMentionsAjoutees1;
+      R.error("AssertionFailed", loc[14], "Automatic test for nature: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[15], testMentionsAjoutees1.mixte.mentions, [R.inj("NumeroDIdentificationDuClient", R.UNIT, 0), R.inj("AdresseDeLivraison", R.UNIT, 1), R.inj("NatureDesOperationsMentionnee", R.UNIT, 2), R.inj("OptionPourLesDebits", R.UNIT, 3)]))) {
+      testMentionsAjoutees1;
+      R.error("AssertionFailed", loc[15], "Automatic test for mentions: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMentionsAjoutees1.services.applicable === true))) {
+      testMentionsAjoutees1;
+      R.error("AssertionFailed", loc[13], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[14], testMentionsAjoutees1.services.nature, R.inj("ExclusivementDesPrestationsDeServices", R.UNIT, 1)))) {
+      testMentionsAjoutees1;
+      R.error("AssertionFailed", loc[14], "Automatic test for nature: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[15], testMentionsAjoutees1.services.mentions, [R.inj("NumeroDIdentificationDuClient", R.UNIT, 0), R.inj("NatureDesOperationsMentionnee", R.UNIT, 2)]))) {
+      testMentionsAjoutees1;
+      R.error("AssertionFailed", loc[15], "Automatic test for mentions: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMentionsAjoutees1.avant.applicable === false))) {
+      testMentionsAjoutees1;
+      R.error("AssertionFailed", loc[13], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[14], testMentionsAjoutees1.avant.nature, R.inj("ExclusivementDesPrestationsDeServices", R.UNIT, 1)))) {
+      testMentionsAjoutees1;
+      R.error("AssertionFailed", loc[14], "Automatic test for nature: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[15], testMentionsAjoutees1.avant.mentions, []))) {
+      testMentionsAjoutees1;
+      R.error("AssertionFailed", loc[15], "Automatic test for mentions: inconsistency between interpreter and runtime detected");
+    }
+    testMentionsAjouteesTest = testMentionsAjoutees1;
+    return testMentionsAjouteesTest;
   },
   "TestMentions": () => {
     let testMentions1!: TestMentions;
