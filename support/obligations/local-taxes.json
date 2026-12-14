@@ -15,7 +15,7 @@
       ],
       "frequency": "each year",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/local-taxes/cfe.ts",
           "lib/local-taxes/load-local-taxes.service.ts",
@@ -24,7 +24,7 @@
           "lib/deadlines/engine.ts",
           "components/features/local-taxes/local-taxes-page.tsx"
         ],
-        "note": "Kledg computes nothing of the tax: the user types the total of the avis, and the page shows 'Avis à saisir' until then. It calls cfeYearSituation (year of creation, half base), cfeMinimumBase (band of the minimum base from the turnover of N-2) and cfeInstalment, derives the balance as the avis less the instalment and drafts the entries 63511/512 or 447 (tests local-taxes.test.ts, local-taxes.db.test.ts). Missing: the base (rental value of the premises, minimum base chosen by the commune) and the rates, so the amount can be checked or provisioned before the avis; the monthly payment option; the 15 December date is a LAW-MISSING constant, not from the law package. Simple case: one establishment (an office or a domiciliation), often taxed on the minimum base; not several establishments or industrial premises."
+        "note": "Simple case: no CFE the creation year; the next year the base is halved (CGI 1478) with the floor of half the minimum base; the expected base range from the turnover band (cfeMinimumBase) and the premises (domiciliation on the minimum base); the expected amount from last year's rate. The avis total and base stay typed (they depend on the commune's rate) and are checked against the expectation; the entry is drafted; the balance is due 15 December from cfeRollPaymentDeadline (CGI 1731 B), moved to the next working day (simple-case.test.ts, simple-case.db.test.ts). LAW-MISSING: the 31 October roll, the working-day shift (ann. IV 199-0), the domiciliation rule."
       },
       "law": [
         "cfeYearSituation",
@@ -48,14 +48,14 @@
       ],
       "frequency": "each year, by 15 June",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/local-taxes/cfe.ts",
           "lib/deadlines/engine.ts",
           "lib/local-taxes/prepare-cfe-entry.service.ts",
           "lib/local-taxes/load-local-taxes.service.ts"
         ],
-        "note": "cfeInstalment gives the 3 000 € threshold, the 50 % and the 15 June date (engine.ts, cfe.ts) and the instalment is drafted as an entry (tests local-taxes.test.ts, local-taxes.db.test.ts). Missing: the base is last year's avis typed by hand, and without it the deadline depends on the cfeAcompte setting (off by default); the monthly payment that replaces the instalment is not covered."
+        "note": "Simple case: cfeInstalment (3 000 € threshold, 50 %, 15 June, moved off weekends); the deadline is dropped when last year's CFE could not reach 3 000 € (minimum base only with a band ceiling below it, or exempt); the instalment is drafted as an entry (simple-case.test.ts)."
       },
       "law": [
         "cfeInstalment",
@@ -75,13 +75,13 @@
       ],
       "frequency": "event-driven, before 1 January of the following year",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/deadlines/engine.ts",
           "lib/deadlines/rules.ts",
           "lib/local-taxes/cfe.ts"
         ],
-        "note": "engine.ts calls cfeDeclarationsDue for the 31 December deadline, only for the year the company is created (tests local-taxes.test.ts). Missing: the deadline for a later new establishment or change of activity (the Establishment model has no opening date used here), and the form itself (premises, surfaces, equipment), which Kledg neither holds nor lays out."
+        "note": "Simple case: due the year of creation and when premises are taken in a new commune, by 31 December (cfeDeclarationsDue); a PDF worksheet with the company, establishments and premises, the turnover over twelve months (cfeDeclaration1447), the band and the missing fields (simple-case.db.test.ts). Field list LAW-MISSING."
       },
       "law": [
         "cfeDeclarationsDue"
@@ -100,12 +100,12 @@
       ],
       "frequency": "event-driven, by the second working day after 1 May of the following year",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/deadlines/engine.ts",
           "lib/deadlines/rules.ts"
         ],
-        "note": "Only a deadline (cfeDeclarationsDue, second working day after 1 May), shown when the cfeChanges setting (off by default) is on (tests local-taxes.test.ts). Missing: any trigger from the company's data (premises, surfaces, exemptions per establishment) and the form."
+        "note": "Simple case: triggered by premises taken or left beside others in the same commune (lib/premises), due the second working day after 1 May (cfeDeclarationsDue), with a worksheet; the old setting only for other changes (activity, exemption)."
       },
       "law": [
         "cfeDeclarationsDue"
@@ -122,7 +122,7 @@
       "cases": [],
       "frequency": "each year, by the second working day after 1 May of the following year",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/local-taxes/cvae.ts",
           "lib/local-taxes/value-added.ts",
@@ -131,7 +131,7 @@
           "lib/deadlines/engine.ts",
           "lib/liasse/value-added.ts"
         ],
-        "note": "Kledg computes the value added (cvaeValueAdded), the full-year turnover (cvaeFullYearTurnover) and who must file (cvaeLiability: the 1330 above 152 500 €, the CVAE above 500 000 €) (tests local-taxes.test.ts). Missing: the deadline (cvaeDeclarationDue) shows only when the cvae setting is on; the 1330 is not laid out (cvaeReference1330 is never imported); employees by establishment are not held; cvaeEventDeclarationDue is not called; the CVAE boxes of the 2033-E and 2059-E that replace the 1330 for a single establishment are manual. Simple case: a single establishment, so the CVAE cadre of the 2033-E replaces the 1330, and no CVAE is due under 500 000 € of turnover."
+        "note": "Simple case: cvae obligation says what is filed and why: nothing up to 152 500 € of turnover; the CVAE frame of the 2033-E or 2059-E for a single establishment without employees; otherwise the 1330 (cvaeLiability); no CVAE payable up to 500 000 €; the value added and headcount are hinted on the 2033-E (simple-case.test.ts). Several establishments and employees spread over places are not in the simple case."
       },
       "law": [
         "cvaeLiability",
@@ -315,9 +315,11 @@
       ],
       "frequency": "each year, with the return of results of the exercice (2065 for a company at IS), for the premises rented on 1 January of the year of filing",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg's liasse has no DECLOYER table; rents (account 6132) are booked but neither the premises (address, surface) nor the lease are recorded."
+        "status": "supported",
+        "where": [
+          "lib/premises/"
+        ],
+        "note": "Simple case: a premises record; premises rented on 1 January are declared, a domiciliation is to check; rent entered or read from 6132; the DECLOYER worksheet; deadline with 15 days more online and a yearly 'nothing changed, still due' reminder; DECLOYER liasse row (premises.db.test.ts). Filing is online by the user. Values provisional in lib/premises/law-missing.ts (CGI 1498 bis, ann. IV 121 quinquies-0 DC)."
       },
       "law": []
     },

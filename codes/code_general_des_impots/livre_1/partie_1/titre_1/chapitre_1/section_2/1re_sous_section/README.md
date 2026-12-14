@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../README.md) › [Première Partie : Impôts d'État](../../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../../README.md) › [Chapitre premier : Impôt sur le revenu](../../README.md) › [Section II : Revenus imposables](../README.md)
 
-334 articles, 16 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+334 articles, 17 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -16,4 +16,4 @@
 - [VII ter : Plus-values de cession à titre onéreux de biens ou de droits de toute nature](vii_ter/README.md): 28 articles
 - [VII quater : Taxe sur les métaux précieux, les bijoux, les objets d'art, de collection et d'antiquité](vii_quater/README.md): 5 articles
 - [VII bis : Profits réalisés en France sur les marchés à terme, sur les marchés d'options négociables et sur les opérations de bons d'option](vii_bis/README.md): 2 articles
-- [VIII : Dispositions communes aux différentes catégories de revenus](viii/README.md): 25 articles, 3 in Catala
+- [VIII : Dispositions communes aux différentes catégories de revenus](viii/README.md): 25 articles, 4 in Catala

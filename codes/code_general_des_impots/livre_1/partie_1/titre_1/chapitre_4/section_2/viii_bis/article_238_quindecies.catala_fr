@@ -1,6 +1,104 @@
+> Module Cgi_238_quindecies
+
 ## Code général des impôts, article 238 quindecies
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre IV : Dispositions communes aux impôts et taxes, revenus et bénéfices visés aux chapitres I à III ; Section II : Impôt sur le revenu et impôt sur les sociétés ; VIII bis : Exonération des plus-values réalisées lors de la cession d'une entreprise individuelle ou d'une branche complète d'activité_
+
+**Exonération des plus-values de transmission d'une entreprise individuelle
+ou d'une branche complète d'activité (I et II).** Le champ
+ExonérationTransmission donne la part exonérée d'une plus-value du régime des
+articles 39 duodecies à 39 quindecies réalisée à la transmission : toute la
+plus-value quand la valeur des éléments transmis (prix stipulé ou valeur
+vénale, charges en capital et indemnités stipulées au profit du cédant
+comprises) n'excède pas 500 000 € ; une part égale à (1 000 000 € − valeur) /
+500 000 € entre 500 000 € et 1 000 000 € ; rien au-delà (I). Les conditions
+du II : activité exercée depuis cinq ans au moins (1), cédant entreprise à
+l'impôt sur le revenu, organisme sans but lucratif, collectivité ou société à
+l'impôt sur les sociétés de moins de 250 salariés dont le chiffre d'affaires
+est inférieur à 50 millions d'euros ou le total du bilan inférieur à 43
+millions d'euros, détenue à moins de 25 % par des entreprises qui ne
+remplissent pas ces conditions (2, d), et, à titre onéreux, pas de direction
+ni de plus de 50 % des droits du cédant dans l'entreprise cessionnaire (3).
+Une rédaction tenue, à compter du 16 février 2025 ; avant, aucune règle.
+
+Restent des entrées : la nature de l'activité et des éléments (branche
+complète, régime des plus-values, exclusions du V : biens immobiliers et
+parts de sociétés à prépondérance immobilière), le respect des règlements de
+minimis (II, 2, d, dernier alinéa), les participations non prises en compte
+pour les 25 %, la condition du 3. Non écrits : le III (parts de sociétés de
+personnes), la remise en cause du IV, la location-gérance du VII et les
+alinéas suivants.
+
+Lecture retenue : le chiffre d'affaires et le total du bilan du d sont ceux de
+l'exercice de la transmission, donnés en entrée ; le montant exonéré est
+arrondi au centime.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi238quindecies_2025_02_16
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# II, 2 : la personne à l'origine de la transmission.
+déclaration énumération Cédant:
+  # a) Entreprise à l'impôt sur le revenu, ou associé d'une société des
+  # articles 8 et 8 ter.
+  -- EntrepriseImpôtSurLeRevenu
+  # b)
+  -- OrganismeSansButLucratif
+  # c)
+  -- CollectivitéTerritoriale
+  # d) Société à l'impôt sur les sociétés.
+  -- SociétéImpôtSurLesSociétés
+  -- AutreCédant
+
+déclaration champ d'application ExonérationTransmission:
+  # Date de la transmission.
+  entrée date_appréciation contenu date
+  # Plus-value du régime des articles 39 duodecies à 39 quindecies réalisée
+  # à la transmission d'une entreprise individuelle ou d'une branche
+  # complète d'activité, hors V.
+  entrée plus_value contenu argent
+  # Prix stipulé ou valeur vénale des éléments transmis, charges en capital
+  # et indemnités stipulées au profit du cédant comprises.
+  entrée valeur_éléments_transmis contenu argent
+  # II, 1 : activité exercée pendant au moins cinq ans.
+  entrée activité_cinq_ans contenu booléen
+  entrée cédant contenu Cédant
+  # II, 2, d, 1° (société à l'impôt sur les sociétés).
+  entrée salariés contenu entier
+  entrée chiffre_affaires contenu argent
+  entrée total_bilan contenu argent
+  # II, 2, d, 2° : capital ou droits de vote détenus à 25 % ou plus par des
+  # entreprises qui ne remplissent pas le 1°, de manière continue.
+  entrée détenue_par_grandes_entreprises contenu booléen
+  # II, 2, d, dernier alinéa : règlements de minimis respectés.
+  entrée de_minimis_respecté contenu booléen
+  # II, 3 : à titre onéreux, le cédant (ou son associé à 50 %) ne dirige pas
+  # le cessionnaire et n'y détient pas plus de 50 % des droits.
+  entrée condition_cessionnaire_remplie contenu booléen
+  interne texte contenu Texte
+  résultat conditions_remplies contenu booléen
+  résultat taux_exonération contenu décimal
+  résultat montant_exonéré contenu argent
+  résultat montant_imposable contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi238quindecies_2025_02_16
+```
 
 ### Version à compter du 2025-02-16 | LEGIARTI000051216496
 
@@ -24,6 +122,43 @@ Pour l'application du 2°, le montant exonéré des plus-values est déterminé 
 leur appliquant un taux égal au rapport entre, au numérateur, la différence
 entre le montant de 1 000 000 € et la valeur des éléments transmis et, au
 dénominateur, le montant de 500 000 €.
+
+```catala
+champ d'application ExonérationTransmission:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # II, 2, d, 1° et 2°, et dernier alinéa.
+  définition conditions_remplies égal à
+    non (texte sous forme AucunTexte)
+    et activité_cinq_ans
+    et condition_cessionnaire_remplie
+    et (selon cédant sous forme
+        -- EntrepriseImpôtSurLeRevenu: vrai
+        -- OrganismeSansButLucratif: vrai
+        -- CollectivitéTerritoriale: vrai
+        -- SociétéImpôtSurLesSociétés:
+          salariés < 250
+          et (chiffre_affaires < 50 000 000 € ou total_bilan < 43 000 000 €)
+          et non détenue_par_grandes_entreprises
+          et de_minimis_respecté
+        -- AutreCédant: faux)
+
+  # I, 1° : « inférieur ou égal à 500 000 € » ; 2° : « un taux égal au
+  # rapport entre [...] la différence entre le montant de 1 000 000 € et la
+  # valeur des éléments transmis et [...] le montant de 500 000 € ».
+  définition taux_exonération égal à
+    si non conditions_remplies alors 0,0
+    sinon si valeur_éléments_transmis <= 500 000 € alors 1,0
+    sinon si valeur_éléments_transmis < 1 000 000 €
+    alors (1 000 000 € - valeur_éléments_transmis) / 500 000 €
+    sinon 0,0
+
+  définition montant_exonéré égal à
+    si plus_value > 0 € alors plus_value * taux_exonération sinon 0 €
+  définition montant_imposable égal à plus_value - montant_exonéré
+```
 
 II. – L'exonération prévue au I est subordonnée aux conditions suivantes :
 
@@ -200,3 +335,75 @@ branche complète d'activité.
 
 IX. – Les dispositions du présent article s'appliquent aux transmissions
 réalisées à compter du 1er janvier 2006.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2025-02-15| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTransmission:
+  résultat totale contenu ExonérationTransmission
+  résultat partielle contenu ExonérationTransmission
+  résultat au_delà contenu ExonérationTransmission
+  résultat grande_société contenu ExonérationTransmission
+  résultat grande_plus_value contenu ExonérationTransmission
+
+champ d'application TestTransmission:
+  # SASU à l'IS, branche transmise 500 000 € : exonération totale.
+  définition totale égal à résultat de ExonérationTransmission avec {
+    -- date_appréciation: |2025-02-16| -- plus_value: 120 000 €
+    -- valeur_éléments_transmis: 500 000 € -- activité_cinq_ans: vrai
+    -- cédant: SociétéImpôtSurLesSociétés -- salariés: 3
+    -- chiffre_affaires: 800 000 € -- total_bilan: 600 000 €
+    -- détenue_par_grandes_entreprises: faux -- de_minimis_respecté: vrai
+    -- condition_cessionnaire_remplie: vrai }
+  # 750 000 € : (1 000 000 − 750 000) / 500 000 = 50 %.
+  définition partielle égal à résultat de ExonérationTransmission avec {
+    -- date_appréciation: |2026-12-31| -- plus_value: 120 000 €
+    -- valeur_éléments_transmis: 750 000 € -- activité_cinq_ans: vrai
+    -- cédant: EntrepriseImpôtSurLeRevenu -- salariés: 0
+    -- chiffre_affaires: 0 € -- total_bilan: 0 €
+    -- détenue_par_grandes_entreprises: faux -- de_minimis_respecté: faux
+    -- condition_cessionnaire_remplie: vrai }
+  définition au_delà égal à résultat de ExonérationTransmission avec {
+    -- date_appréciation: |2026-12-31| -- plus_value: 120 000 €
+    -- valeur_éléments_transmis: 1 000 000 € -- activité_cinq_ans: vrai
+    -- cédant: EntrepriseImpôtSurLeRevenu -- salariés: 0
+    -- chiffre_affaires: 0 € -- total_bilan: 0 €
+    -- détenue_par_grandes_entreprises: faux -- de_minimis_respecté: faux
+    -- condition_cessionnaire_remplie: vrai }
+  # 250 salariés : pas une PME du d.
+  définition grande_société égal à résultat de ExonérationTransmission avec {
+    -- date_appréciation: |2026-12-31| -- plus_value: 120 000 €
+    -- valeur_éléments_transmis: 400 000 € -- activité_cinq_ans: vrai
+    -- cédant: SociétéImpôtSurLesSociétés -- salariés: 250
+    -- chiffre_affaires: 1 000 000 € -- total_bilan: 1 000 000 €
+    -- détenue_par_grandes_entreprises: faux -- de_minimis_respecté: vrai
+    -- condition_cessionnaire_remplie: vrai }
+  # Plus-value de 2^31 centimes.
+  définition grande_plus_value égal à résultat de ExonérationTransmission avec {
+    -- date_appréciation: |2026-12-31| -- plus_value: 21 474 836,48 €
+    -- valeur_éléments_transmis: 900 000 € -- activité_cinq_ans: vrai
+    -- cédant: EntrepriseImpôtSurLeRevenu -- salariés: 0
+    -- chiffre_affaires: 0 € -- total_bilan: 0 €
+    -- détenue_par_grandes_entreprises: faux -- de_minimis_respecté: faux
+    -- condition_cessionnaire_remplie: vrai }
+  assertion totale.montant_exonéré = 120 000 €
+  assertion partielle.taux_exonération = 0,5
+  assertion partielle.montant_exonéré = 60 000 €
+  assertion au_delà.montant_exonéré = 0 €
+  assertion non grande_société.conditions_remplies
+  assertion grande_société.montant_imposable = 120 000 €
+  assertion grande_plus_value.montant_exonéré = 4 294 967,30 €
+```

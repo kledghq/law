@@ -27,8 +27,15 @@ déclaration champ d'application Minoration:
   entrée montant_cumulé contenu argent
   interne texte contenu Texte
   résultat applicable contenu booléen
+  interne paramètres contenu ParamètresMinoration
   résultat minoration contenu argent
   résultat montant_dû contenu argent
+
+# Montant de la minoration (0 sans règle) ; Minoration le lit ici.
+déclaration champ d'application ParamètresMinoration:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat montant contenu argent
 ```
 
 ### Texte applicable
@@ -56,13 +63,23 @@ champ d'application Minoration:
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
   définition applicable égal à non (texte sous forme AucunTexte)
-  étiquette sans_minoration
-  définition minoration égal à 0 €
-  exception sans_minoration
-  définition minoration sous condition texte sous forme Cibsl421111_2022_01_01
-  conséquence égal à 15 000 €
+  définition paramètres égal à
+    résultat de ParamètresMinoration avec
+      { -- date_appréciation: date_appréciation }
+  définition minoration égal à paramètres.montant
   définition montant_dû égal à
     si montant_cumulé > minoration alors montant_cumulé - minoration sinon 0 €
+
+champ d'application ParamètresMinoration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  étiquette sans_minoration
+  définition montant égal à 0 €
+  # « fait l'objet d'une minoration de 15 000 € »
+  exception sans_minoration
+  définition montant sous condition texte sous forme Cibsl421111_2022_01_01
+  conséquence égal à 15 000 €
 ```
 
 Le bénéfice de cette minoration est subordonné, au titre du droit européen des
@@ -105,4 +122,19 @@ champ d'application TestMinoration:
   assertion non veille.applicable et veille.montant_dû = 18 000 €
   assertion aujourd_hui.montant_dû = 0 €
   assertion grand.montant_dû = 29 985 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r contenu ParamètresMinoration
+  résultat avant contenu ParamètresMinoration
+
+champ d'application TestParamètres:
+  définition r égal à résultat de ParamètresMinoration avec
+    { -- date_appréciation: |2022-01-01| }
+  définition avant égal à résultat de ParamètresMinoration avec
+    { -- date_appréciation: |2021-12-31| }
+  assertion r.montant = 15 000 €
+  assertion avant.montant = 0 €
 ```

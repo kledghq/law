@@ -61,6 +61,15 @@ déclaration champ d'application EntrepriseFranchisée:
   résultat franchisée contenu booléen
   # « une franchise qui les dispense du paiement de la taxe » (I, I bis).
   résultat dispense_du_paiement contenu booléen
+
+# I et I bis : la franchise « dispense du paiement de la taxe sur la valeur
+# ajoutée » l'assujetti qui en bénéficie (EntrepriseFranchisée.franchisée)
+# pour ses livraisons de biens et ses prestations de services.
+déclaration champ d'application DispensePaiement:
+  entrée date_appréciation contenu date
+  entrée franchisé contenu booléen
+  interne texte contenu Texte
+  résultat dispensé_du_paiement contenu booléen
 ```
 
 ### Texte applicable
@@ -85,6 +94,11 @@ champ d'application EntrepriseFranchisée:
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
+
+champ d'application DispensePaiement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
 ```
 
 ### Version du 2025-03-01 au 2027-01-01 | LEGIARTI000052488142
@@ -101,6 +115,13 @@ France un chiffre d'affaires, évalué dans les conditions prévues à l'article
 | Année en cours | 93 500 | 41 250 |
 
 ```catala
+champ d'application DispensePaiement:
+  # « bénéficient d'une franchise qui les dispense du paiement de la taxe sur
+  # la valeur ajoutée » (I ; mêmes mots au A du I bis).
+  définition dispensé_du_paiement
+  sous condition texte sous forme Cgi293B
+  conséquence égal à franchisé
+
 champ d'application EntrepriseFranchisée:
   étiquette cgi_293_b_principal
   définition plafond_principal
@@ -276,6 +297,24 @@ champ d'application TestAvocat2026:
 ```
 
 ```catala
+#[test]
+déclaration champ d'application TestDispensePaiement:
+  résultat franchisé contenu DispensePaiement
+  résultat redevable contenu DispensePaiement
+  résultat premier_jour contenu Texte
+
+champ d'application TestDispensePaiement:
+  définition franchisé égal à résultat de DispensePaiement avec {
+    -- date_appréciation: |2026-12-31| -- franchisé: vrai }
+  définition redevable égal à résultat de DispensePaiement avec {
+    -- date_appréciation: |2025-03-01| -- franchisé: faux }
+  définition premier_jour égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2025-03-01| }).texte
+  assertion franchisé.dispensé_du_paiement
+  assertion non redevable.dispensé_du_paiement
+  assertion premier_jour sous forme Cgi293B
+
 #[test]
 déclaration champ d'application TestDispense:
   résultat premier_jour contenu EntrepriseFranchisée

@@ -24,6 +24,8 @@ import * as Simplified from '../generated/Cgi_302_septies_a_bis.js'
 import * as VatPay from '../generated/Cgi_1692.js'
 import * as VatPayCibs from '../generated/Cibs_l171_2.js'
 import * as Fine from '../generated/Cgi_1736.js'
+import * as Transmission from '../generated/Cgi_238_quindecies.js'
+import * as RealEstateGain from '../generated/Cgi_151_septies_b.js'
 import * as Paper from '../generated/Cgi_1738.js'
 import * as Bnc93 from '../generated/Cgi_93.js'
 
@@ -261,6 +263,94 @@ export function smallBusinessGainExemption(input: SmallBusinessGainInput): Dated
     exemptCents: cents(r.montantExonere),
     taxableCents: cents(r.montantImposable),
   }
+}
+
+// Transmission of a business or a complete branch of activity (CGI art. 238 quindecies, I and II)
+
+/** II, 2: who transmits. `corporate_tax_company`: a company at the IS, the conditions of d given as figures. */
+export type TransmissionTransferor = 'income_tax_business' | 'non_profit' | 'local_authority' | 'corporate_tax_company' | 'other'
+
+export interface BusinessTransmissionGainInput {
+  /** Day of the transmission. */
+  asOf: string
+  /** Gain under art. 39 duodecies to 39 quindecies on the transmission of a sole proprietorship or a complete branch of activity, outside V (real estate), cents. */
+  gainCents: number
+  /** Price or market value of the elements transmitted, capital charges and indemnities stipulated for the transferor included, cents. */
+  transmittedValueCents: number
+  /** II, 1: activity carried on for at least five years. */
+  activityHeldFiveYears: boolean
+  transferor: TransmissionTransferor
+  /** II, 2, d (corporate_tax_company): employees, turnover and balance sheet total of the exercice; default 0. */
+  employees?: number
+  turnoverCents?: number
+  totalAssetsCents?: number
+  /** II, 2, d, 2°: 25 % or more held by companies that are not small or medium; default false. */
+  heldByLargeCompanies?: boolean
+  /** II, 2, d, last paragraph: the de minimis regulations are met; default false. */
+  deMinimisMet?: boolean
+  /** II, 3: for a transfer for consideration, the transferor neither runs the transferee nor holds more than 50 % of it; default true. */
+  transfereeConditionMet?: boolean
+}
+
+/**
+ * Exemption of the gain on the transmission of a business or a complete
+ * branch of activity (CGI art. 238 quindecies, I and II, wording from 16
+ * February 2025): whole up to 500 000 € of transmitted value, (1 000 000 € −
+ * value) / 500 000 € up to 1 000 000 €, none beyond; under the conditions of
+ * II (five years of activity; transferor at the IR, non-profit, local
+ * authority, or company at the IS with fewer than 250 employees and a
+ * turnover under 50 M€ or a balance sheet under 43 M€, not held at 25 % by
+ * large companies, de minimis met; no control of the transferee). III, IV and
+ * VII are not written.
+ */
+export function businessTransmissionGainExemption(input: BusinessTransmissionGainInput): Dated<{ conditionsMet: boolean; exemptRate: number; exemptCents: number; taxableCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Transmission.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const C = Transmission.Cedant
+  const transferor = { income_tax_business: C.EntrepriseImpotSurLeRevenu, non_profit: C.OrganismeSansButLucratif, local_authority: C.CollectiviteTerritoriale, corporate_tax_company: C.SocieteImpotSurLesSocietes, other: C.AutreCedant }[input.transferor]
+  const r = Transmission.exonerationTransmission({
+    dateAppreciationIn: asOf,
+    plusValueIn: money(input.gainCents, 'gainCents'),
+    valeurElementsTransmisIn: money(input.transmittedValueCents, 'transmittedValueCents'),
+    activiteCinqAnsIn: input.activityHeldFiveYears,
+    cedantIn: transferor(null),
+    salariesIn: whole(input.employees ?? 0, 'employees'),
+    chiffreAffairesIn: money(input.turnoverCents ?? 0, 'turnoverCents'),
+    totalBilanIn: money(input.totalAssetsCents ?? 0, 'totalAssetsCents'),
+    detenueParGrandesEntreprisesIn: input.heldByLargeCompanies ?? false,
+    deMinimisRespecteIn: input.deMinimisMet ?? false,
+    conditionCessionnaireRemplieIn: input.transfereeConditionMet ?? true,
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 238 quindecies, I et II', 'LEGIARTI000051216496')],
+    conditionsMet: r.conditionsRemplies,
+    exemptRate: ratio(r.tauxExoneration),
+    exemptCents: cents(r.montantExonere),
+    taxableCents: cents(r.montantImposable),
+  }
+}
+
+/**
+ * Allowance on a long-term gain on real estate used for the business's own
+ * operation, or on shares of companies whose assets are mainly such real
+ * estate (CGI art. 151 septies B, I): 10 % per year of holding completed
+ * beyond the fifth, up to 100 % (reading: fifteen years and more).
+ */
+export function businessRealEstateGainAllowance(input: { asOf: string; longTermGainCents: number; operatingRealEstate: boolean; yearsHeld: number }): Dated<{ allowanceRate: number; taxableCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = RealEstateGain.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = RealEstateGain.abattement({
+    dateAppreciationIn: asOf,
+    plusValueLongTermeIn: money(input.longTermGainCents, 'longTermGainCents'),
+    bienImmobilierDExploitationIn: input.operatingRealEstate,
+    anneesDetentionIn: whole(input.yearsHeld, 'yearsHeld'),
+  })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 151 septies B, I', 'LEGIARTI000020549390')], allowanceRate: ratio(r.tauxAbattement), taxableCents: cents(r.montantImposable) }
 }
 
 // Optional contributions of the self-employed (CGI art. 154 bis, II)
@@ -756,7 +846,25 @@ export function undeclaredSumsFine(input: UndeclaredSumsFineInput): Dated<{ rate
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1736, I, 1', FINE_IDS[texte.tag])], rateBp: basisPoints(r.taux), waived: r.amendeEcartee, fineCents: cents(r.amende) }
 }
 
+/** Rate of the fine for sums not declared under CGI art. 240 (art. 1736, I, 1: 50 %). Applying it is undeclaredSumsFine. */
+export function undeclaredSumsFineRate(input: { asOf: string }): Dated<{ ratePercent: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Fine.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Fine.parametresAmende({ dateAppreciationIn: asOf })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1736, I, 1', FINE_IDS[texte.tag])], ratePercent: basisPoints(r.taux) / 100 }
+}
+
 const PAPER = 'LEGIARTI000037312444'
+
+/** Fine per beneficiary of a return of sums paid to third parties (DAS2) filed otherwise than electronically (CGI art. 1738, 2: 15 €). Applying it is thirdPartyReturnPaperFine. */
+export function thirdPartyReturnPaperFineRules(input: { asOf: string }): Dated<{ perBeneficiaryCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Paper.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Paper.parametresDeclarationDeTiers({ dateAppreciationIn: asOf })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1738, 2', PAPER)], perBeneficiaryCents: cents(r.amendeParBeneficiaire) }
+}
 
 /** Fine for a return of sums paid to third parties (DAS2) not filed electronically: 15 € per beneficiary. */
 export function thirdPartyReturnPaperFine(input: { asOf: string; beneficiaries: number }): Dated<{ perBeneficiaryCents: number; fineCents: number }> {

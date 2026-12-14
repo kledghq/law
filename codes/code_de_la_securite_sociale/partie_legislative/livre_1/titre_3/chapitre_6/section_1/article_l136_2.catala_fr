@@ -60,9 +60,18 @@ déclaration champ d'application AssietteContributionActivité:
   # Plafond de la sécurité sociale de la période (article L. 241-3).
   entrée plafond contenu argent
   interne texte contenu Texte
+  interne paramètres contenu ParamètresRéduction
   résultat part_réduite contenu argent
   résultat réduction contenu argent
   résultat assiette contenu argent
+
+# Taux de la réduction et nombre de plafonds (I) ; 0 sans règle.
+# AssietteContributionActivité les lit ici.
+déclaration champ d'application ParamètresRéduction:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat taux contenu décimal
+  résultat nombre_de_plafonds contenu décimal
 
 déclaration champ d'application AssietteCsg:
   entrée date_appréciation contenu date
@@ -73,6 +82,7 @@ déclaration champ d'application AssietteCsg:
   # Plafond de l'article L. 241-3 pour la période des revenus.
   entrée plafond contenu argent
   interne texte contenu Texte
+  interne paramètres contenu ParamètresRéduction
   # Une rédaction de l'article est en vigueur à la date d'appréciation.
   résultat applicable contenu booléen
   # Part des revenus sur laquelle porte la réduction.
@@ -151,14 +161,29 @@ champ d'application AssietteContributionActivité:
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
+  définition paramètres égal à
+    résultat de ParamètresRéduction avec
+      { -- date_appréciation: date_appréciation }
   # I : la réduction porte sur le montant inférieur à quatre fois le plafond.
   définition part_réduite égal à
-    si revenu_brut > plafond * 4,0 alors plafond * 4,0 sinon revenu_brut
+    si revenu_brut > plafond * paramètres.nombre_de_plafonds
+    alors plafond * paramètres.nombre_de_plafonds
+    sinon revenu_brut
   # I : 1,75 %.
   définition réduction égal à
     si texte sous forme AucunTexte alors 0 €
-    sinon part_réduite * 0,0175
+    sinon part_réduite * paramètres.taux
   définition assiette égal à revenu_brut - réduction + revenu_sans_réduction
+
+# Les deux rédactions tenues portent « 1,75 % » et « quatre fois le plafond ».
+champ d'application ParamètresRéduction:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition taux égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 1,75 %
+  définition nombre_de_plafonds égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 4,0
 ```
 
 ### Tests
@@ -239,13 +264,17 @@ champ d'application AssietteCsg:
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
   définition applicable égal à non (texte sous forme AucunTexte)
+  définition paramètres égal à
+    résultat de ParamètresRéduction avec
+      { -- date_appréciation: date_appréciation }
 
   # I : « pour leur montant inférieur à quatre fois la valeur du plafond ».
   définition part_réduite égal à
     si non applicable ou revenus_avec_réduction <= 0 € alors 0 €
-    sinon (si revenus_avec_réduction < plafond * 4,0
-      alors revenus_avec_réduction sinon plafond * 4,0)
-  définition réduction égal à part_réduite * 1,75%
+    sinon (si revenus_avec_réduction < plafond * paramètres.nombre_de_plafonds
+      alors revenus_avec_réduction
+      sinon plafond * paramètres.nombre_de_plafonds)
+  définition réduction égal à part_réduite * paramètres.taux
   définition assiette égal à
     revenus_avec_réduction - réduction + revenus_sans_réduction
 ```
@@ -314,4 +343,21 @@ champ d'application TestAssiette:
   assertion r2019.assiette = 1 965 €
   assertion grand.réduction = 3 364,20 €
   assertion grand.assiette = 29 996 635,80 €
+```
+
+
+```catala
+#[test]
+déclaration champ d'application TestParamètresRéduction:
+  résultat r contenu ParamètresRéduction
+  résultat avant contenu ParamètresRéduction
+
+champ d'application TestParamètresRéduction:
+  définition r égal à résultat de ParamètresRéduction avec
+    { -- date_appréciation: |2018-09-01| }
+  définition avant égal à résultat de ParamètresRéduction avec
+    { -- date_appréciation: |2018-08-31| }
+  assertion r.taux = 0,0175
+  assertion r.nombre_de_plafonds = 4,0
+  assertion avant.taux = 0,0
 ```

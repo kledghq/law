@@ -10,6 +10,10 @@ où l'assemblée qui statue sur les comptes peut se réunir : six mois après la
 clôture de l'exercice. Reste à l'appréciation : la prolongation du délai par
 décision de justice (elle déplace la date, que ce champ ne connaît pas). Les
 autres alinéas (rapports, pouvoirs de l'assemblée) ne sont pas des calculs.
+Le champ RégimeApprobation dit qui statue et comment : l'assemblée générale
+ordinaire, réunie dans un délai de six mois (délai_mois), à laquelle le
+conseil d'administration ou le directoire présente les comptes annuels et le
+rapport de gestion ; toutes les rédactions tenues portent ces mots.
 
 Lecture retenue. « Dans les six mois de la clôture » : le même jour du
 sixième mois suivant, et le dernier jour de ce mois quand l'exercice est clos
@@ -37,6 +41,19 @@ déclaration énumération Texte:
 déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
+
+déclaration champ d'application RégimeApprobation:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # « L'assemblée générale ordinaire est réunie au moins une fois par an »
+  résultat assemblée_générale_ordinaire contenu booléen
+  # « Le conseil d'administration ou le directoire présente à l'assemblée
+  # les comptes annuels »
+  résultat présentés_par_le_conseil contenu booléen
+  # « dans les six mois de la clôture » ; 0 sans règle.
+  résultat délai_mois contenu entier
 
 déclaration champ d'application DélaiApprobation:
   # Date de clôture de l'exercice.
@@ -489,6 +506,18 @@ champ d'application DélaiApprobation:
     sinon six_mois
 ```
 
+```catala
+# Les sept rédactions tenues portent ces mots au I.
+champ d'application RégimeApprobation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition assemblée_générale_ordinaire égal à applicable
+  définition présentés_par_le_conseil égal à applicable
+  définition délai_mois égal à si applicable alors 6 sinon 0
+```
+
 ### Tests
 
 ```catala
@@ -662,4 +691,21 @@ champ d'application TestClôture2014:
     -- date_appréciation: |2014-09-30|
   }
   assertion r.date_limite = |2015-03-31|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRégimeApprobation:
+  résultat r contenu RégimeApprobation
+  résultat avant contenu RégimeApprobation
+
+champ d'application TestRégimeApprobation:
+  définition r égal à résultat de RégimeApprobation avec
+    { -- date_appréciation: |2025-12-31| }
+  définition avant égal à résultat de RégimeApprobation avec
+    { -- date_appréciation: |2012-03-23| }
+  assertion r.assemblée_générale_ordinaire et r.présentés_par_le_conseil
+  assertion r.délai_mois = 6
+  assertion non avant.applicable
+  assertion avant.délai_mois = 0
 ```

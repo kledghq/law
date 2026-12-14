@@ -16,10 +16,10 @@ Articles: files of the text held here. The other columns count the articles Kled
 
 | Text | Articles | Cited by Kledg | In Catala | Candidates | Partly computable |
 |---|---:|---:|---:|---:|---:|
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2416 | 90 | 108 | 0 | 0 |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2416 | 90 | 112 | 0 | 0 |
 | [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 67 | 0 | 0 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 76 | 0 | 0 |
-| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 104 | 0 | 0 |
+| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 105 | 0 | 0 |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 12 | 0 | 0 |
 | [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7480 | 7 | 50 | 0 | 0 |
 | [Code du travail](codes/code_du_travail/README.md) | 11625 | 5 | 42 | 0 | 0 |
@@ -28,6 +28,7 @@ Articles: files of the text held here. The other columns count the articles Kled
 | [Code général des impôts, annexe IV](codes/code_general_des_impots_annexe_4/README.md) | 479 | 2 | 5 | 0 | 0 |
 | [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 8 | 0 | 0 |
 | [Code de la construction et de l'habitation](codes/code_de_la_construction_et_de_l_habitation/README.md) | 4143 | 0 | 1 | 0 | 0 |
+| [Code de procédure civile](codes/code_de_procedure_civile/README.md) | 2099 | 0 | 1 | 0 | 0 |
 | [Code général des collectivités territoriales](codes/code_general_des_collectivites_territoriales/README.md) | 6654 | 0 | 2 | 0 | 0 |
 | [Code pénal](codes/code_penal/README.md) | 1302 | 0 | 1 | 0 | 0 |
 | [Textes non codifies](codes/textes_non_codifies) | 2429 | 0 | 43 | 0 | 0 |
@@ -103,15 +104,15 @@ Articles: files of the text held here. The other columns count the articles Kled
 | [Règlement ANC n° 2026-04 du 4 mai 2026 modifiant le règlement ANC n° 2014-03 relatif au plan comptable général](normes/anc/reglement_2026_04/README.md) | 2 | 0 | 0 | 0 | 0 |
 | [Règlement ANC n° 2026-05 du 19 novembre 2026 modifiant le règlement ANC n° 2015-11 relatif aux comptes annuels des entreprises d'assurance](normes/anc/reglement_2026_05/README.md) | 4 | 0 | 0 | 0 | 0 |
 
-Every ANC regulation held here is listed; 63 other codes hold articles Kledg
+Every ANC regulation held here is listed; 62 other codes hold articles Kledg
 does not cite.
 
 ## By status
 
 | Status | Articles |
 |---|---:|
-| In Catala | 176 |
-| Not suited | 44 |
+| In Catala | 177 |
+| Not suited | 43 |
 
 ## Articles
 
@@ -182,7 +183,7 @@ does not cite.
 | CIBS | [L233-13](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l233_13.catala_fr) | In Catala |  | `lib/vat-returns/franchise.ts` | Franchise ceilings prorated in the creation year |
 | CIBS | [L233-14](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_2/article_l233_14.catala_fr) | In Catala |  | `lib/vat-returns/franchise.ts` | Franchise ceilings: activities and sums counted |
 | CIBS | [L233-21](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_2/article_l233_21.catala_fr) | In Catala |  | `lib/companies/vat-regime-on.ts`, `lib/vat-deduction/coefficient.ts` | No VAT deduction under the franchise |
-| CIBS | [L421-94](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_1/article_l421_94.md) | Not suited |  | `lib/corporate-tax/adjustments.ts` | List of the taxes on vehicles; computes nothing (tariffs are in L421-120 and following) |
+| CIBS | [L421-94](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_1/article_l421_94.catala_fr) | In Catala |  | `lib/corporate-tax/adjustments.ts` | List of the taxes on vehicles; computes nothing (tariffs are in L421-120 and following) |
 | Code du travail | [L3133-1](codes/code_du_travail/partie_legislative/partie_3/livre_1/titre_3/chapitre_3/section_1/sous_section_1/article_l3133_1.catala_fr) | In Catala |  | `lib/deadlines/french-holidays.ts` | Public holidays (deadlines moved to the next working day) |
 | Code du travail | [L6351-6](codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_5/chapitre_1/section_2/article_l6351_6.md) | Not suited |  | `components/features/training-report/training-report-page.tsx`, `lib/training-report/sources.ts` | Training organisations: declaration of activity |
 | Code du travail | [L6352-11](codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_5/chapitre_2/section_4/article_l6352_11.md) | Not suited |  | `lib/mcp/training-tools.ts`, `lib/training-report/sources.ts` | Duty to file the training report; the deadline is in R6352-23 |

@@ -1,0 +1,159 @@
+> Module Cibs_l421_94
+
+## Code des impositions sur les biens et services, article L421-94
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre II : MOBILITÉS ; Chapitre Ier : DÉPLACEMENTS ROUTIERS ; Section 3 : Taxes sur l'affectation des véhicules à des fins économiques ; Sous-section 1 : Eléments taxables et territoires_
+
+**Taxes sur l'affectation des véhicules : flottes de 100 véhicules (1°
+bis).** Le champ TaxeFlotte dit si une flotte est soumise à la taxe annuelle
+incitative relative à l'acquisition de véhicules légers à faibles émissions :
+elle comprend au moins 100 véhicules qui remplissent les conditions du
+paragraphe 3 bis (fait donné en entrée, comme le nombre de véhicules), et
+donne ce seuil. Le 1° bis existe à compter du 1er mars 2025 ; les rédactions
+de 2022 et du 31 décembre 2023 n'ont pas de taxe sur les flottes (seuil 0,
+soumise fausse). Avant 2022, aucune règle. Les taxes des 1° et 2° et les
+conditions du paragraphe 3 bis ne sont pas écrites ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl42194_2022_01_01
+  -- Cibsl42194_2023_12_31
+  -- Cibsl42194_2025_03_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TaxeFlotte:
+  entrée date_appréciation contenu date
+  # Véhicules de la flotte qui remplissent les conditions du paragraphe 3 bis.
+  entrée véhicules contenu entier
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # 0 dans les rédactions sans 1° bis.
+  résultat seuil_véhicules contenu entier
+  résultat soumise contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cibsl42194_2022_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-12-31|
+  conséquence égal à Cibsl42194_2023_12_31
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-03-01|
+  conséquence égal à Cibsl42194_2025_03_01
+```
+
+### Version du 2022-01-01 au 2023-12-31 | LEGIARTI000044603059
+
+Tout véhicule affecté à des fins économiques sur le territoire de taxation au
+sens du paragraphe 1 de la présente section est soumis :
+
+1° Pour les véhicules de tourisme au sens de l'article L. 421-2, à :
+
+a) Une taxe annuelle sur les émissions de dioxyde de carbone ;
+
+b) Une taxe annuelle sur l'ancienneté ;
+
+2° Pour les véhicules lourds de transport de marchandises au sens de l'article
+L. 421-100, à une taxe annuelle.
+
+### Version du 2023-12-31 au 2025-03-01 | LEGIARTI000048844376
+
+Tout véhicule affecté à des fins économiques sur le territoire de taxation au
+sens du paragraphe 1 de la présente section est soumis :
+
+1° Pour les véhicules de tourisme au sens de l'article L. 421-2, à :
+
+a) Une taxe annuelle sur les émissions de dioxyde de carbone ;
+
+b) Une taxe annuelle sur les émissions de polluants atmosphériques ;
+
+2° Pour les véhicules lourds de transport de marchandises au sens de l'article
+L. 421-100, à une taxe annuelle.
+
+### Version à compter du 2025-03-01 | LEGIARTI000051214931
+
+Tout véhicule affecté à des fins économiques sur le territoire de taxation au
+sens du paragraphe 1 de la présente section est soumis :
+
+1° Pour les véhicules de tourisme au sens de l'article L. 421-2, à :
+
+a) Une taxe annuelle sur les émissions de dioxyde de carbone ;
+
+b) Une taxe annuelle sur les émissions de polluants atmosphériques ;
+
+1° bis Pour les flottes comprenant au moins 100 véhicules qui remplissent les
+conditions prévues au paragraphe 3 bis de la présente sous-section, à une taxe
+annuelle incitative relative à l'acquisition de véhicules légers à faibles
+émissions ;
+
+2° Pour les véhicules lourds de transport de marchandises au sens de l'article
+L. 421-100, à une taxe annuelle.
+
+```catala
+champ d'application TaxeFlotte:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition seuil_véhicules égal à 0
+  # 1° bis : « Pour les flottes comprenant au moins 100 véhicules »
+  exception
+  définition seuil_véhicules
+  sous condition texte sous forme Cibsl42194_2025_03_01
+  conséquence égal à 100
+  définition soumise égal à
+    texte sous forme Cibsl42194_2025_03_01 et véhicules >= seuil_véhicules
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFlotte:
+  résultat cent contenu TaxeFlotte
+  résultat quatre_vingt_dix_neuf contenu TaxeFlotte
+  résultat veille contenu TaxeFlotte
+
+champ d'application TestFlotte:
+  définition cent égal à résultat de TaxeFlotte avec {
+    -- date_appréciation: |2025-03-01| -- véhicules: 100 }
+  définition quatre_vingt_dix_neuf égal à résultat de TaxeFlotte avec {
+    -- date_appréciation: |2026-12-31| -- véhicules: 99 }
+  définition veille égal à résultat de TaxeFlotte avec {
+    -- date_appréciation: |2025-02-28| -- véhicules: 500 }
+  assertion cent.soumise
+  assertion cent.seuil_véhicules = 100
+  assertion non quatre_vingt_dix_neuf.soumise
+  assertion non veille.soumise
+  assertion veille.seuil_véhicules = 0
+  assertion veille.applicable
+```

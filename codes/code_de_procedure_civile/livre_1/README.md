@@ -2,7 +2,7 @@
 
 [Code de procédure civile](../README.md)
 
-868 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+868 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -26,7 +26,7 @@
 - [Titre XIV bis : Les procédures engagées contre des personnes en raison de leur participation au débat public](titre_14_bis/README.md): 3 articles
 - [Titre XV : L'exécution du jugement.](titre_15/README.md): 45 articles
 - [Titre XVI : Les voies de recours.](titre_16/README.md): 119 articles
-- [Titre XVII : Délais, actes d'huissier de justice et notifications.](titre_17/README.md): 76 articles
+- [Titre XVII : Délais, actes d'huissier de justice et notifications.](titre_17/README.md): 76 articles, 1 in Catala
 - [Titre XVIII : Les frais et les dépens.](titre_18/README.md): 30 articles
 - [Titre XIX : Le secrétariat de la juridiction.](titre_19/README.md): 5 articles
 - [Titre XX : Les commissions rogatoires.](titre_20/README.md): 22 articles

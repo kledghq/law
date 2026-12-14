@@ -62,8 +62,17 @@ déclaration champ d'application DépôtDesComptes:
   # Société soumise à l'article L. 232-6-3 ou à l'article L. 233-28-4.
   entrée soumise_aux_informations_de_durabilité contenu booléen
   interne texte contenu Texte
+  interne paramètres contenu ParamètresDépôt
   résultat date_limite contenu date
   résultat rapport_de_gestion_déposé contenu booléen
+
+# Délais du I, en mois après l'approbation : dépôt sur papier, dépôt par voie
+# électronique. DépôtDesComptes les lit ici.
+déclaration champ d'application ParamètresDépôt:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat délai_mois contenu entier
+  résultat délai_électronique_mois contenu entier
 ```
 
 ### Texte applicable
@@ -426,11 +435,30 @@ champ d'application DépôtDesComptes:
   # I : « dans le mois suivant l'approbation des comptes annuels [...] ou
   # dans les deux mois suivant cette approbation lorsque ce dépôt est
   # effectué par voie électronique ».
+  définition paramètres égal à
+    résultat de ParamètresDépôt avec
+      { -- date_appréciation: date_appréciation }
   définition date_limite sous condition non (texte sous forme AucunTexte)
   conséquence égal à
-    si dépôt_électronique
-    alors Date.ajout_arrondi_inférieur de date_appréciation, 2 mois
-    sinon Date.ajout_arrondi_inférieur de date_appréciation, 1 mois
+    Date.ajout_arrondi_inférieur de date_appréciation,
+      (1 mois * (si dépôt_électronique
+                 alors paramètres.délai_électronique_mois
+                 sinon paramètres.délai_mois))
+
+champ d'application ParamètresDépôt:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « dans le mois suivant l'approbation » : les sept rédactions.
+  définition délai_mois sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 1
+  # « dans les deux mois suivant cette approbation lorsque ce dépôt est
+  # effectué par voie électronique »
+  définition délai_électronique_mois
+  sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 2
+
+champ d'application DépôtDesComptes:
 
   # I, avant-dernier alinéa, rédactions de 2012 à 2019 : exception au dépôt
   # du rapport de gestion, sauf pour les sociétés dont les titres sont admis
@@ -579,4 +607,16 @@ champ d'application TestSa2014:
   }
   assertion r.date_limite = |2014-08-30|
   assertion non r.rapport_de_gestion_déposé
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r contenu ParamètresDépôt
+
+champ d'application TestParamètres:
+  définition r égal à résultat de ParamètresDépôt avec
+    { -- date_appréciation: |2012-03-24| }
+  assertion r.délai_mois = 1
+  assertion r.délai_électronique_mois = 2
 ```

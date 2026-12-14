@@ -1,0 +1,206 @@
+> Module Cgi_1731_b
+
+## Code général des impôts, article 1731 B
+
+_Livre II : Recouvrement de l'impôt ; Chapitre II : Pénalités ; Section I : Dispositions communes ; B : Sanctions fiscales ; 3 : Retard de paiement des impôts_
+
+**Cotisation foncière des entreprises : à partir de quand la majoration de
+5 % s'applique.** Le champ Rôle donne, pour les sommes d'un rôle, le dernier
+jour pour les acquitter sans majoration : le quarante-cinquième jour suivant
+la mise en recouvrement du rôle, et pas avant le 14 septembre pour l'impôt de
+l'année en cours (la majoration ne peut s'appliquer avant le 15 septembre)
+(1°). Un rôle mis en recouvrement le 31 octobre donne le 15 décembre (la date
+limite de paiement du solde que cite la doctrine, BOI-IF-CFE-40, qui part
+d'une mise en recouvrement en octobre). Le champ Acompte donne le dernier
+jour pour verser un acompte : le 15 du mois suivant celui de son exigibilité
+(2°). Les dates de mise en recouvrement et d'exigibilité sont des entrées. Le
+report au premier jour ouvrable d'une date qui tombe un samedi, un dimanche
+ou un jour férié (annexe IV, article 199-0) n'est pas fait ici. Le 3° et le
+taux de la majoration (article 1731, 1) ne sont pas écrits. Une rédaction,
+depuis le 1er janvier 2011 ; avant, aucune règle.
+
+Lecture retenue : « dans les quarante-cinq jours suivant la date de mise en
+recouvrement » compte les jours à partir du lendemain ; le quarante-cinquième
+est le dernier jour sans majoration.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1731b_2011_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Rôle:
+  # Date de mise en recouvrement du rôle.
+  entrée date_appréciation contenu date
+  # Impôt établi au titre de l'année de la mise en recouvrement.
+  entrée impôt_de_l_année_en_cours contenu booléen
+  interne texte contenu Texte
+  interne paramètres contenu ParamètresMajoration
+  résultat applicable contenu booléen
+  résultat dernier_jour_sans_majoration contenu date
+
+déclaration champ d'application Acompte:
+  # Date à laquelle l'acompte est devenu exigible.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  interne paramètres contenu ParamètresMajoration
+  résultat applicable contenu booléen
+  résultat dernier_jour_sans_majoration contenu date
+
+# Délai du 1° en jours, jour et mois avant lesquels la majoration ne
+# s'applique pas (1°), jour du mois suivant l'exigibilité d'un acompte (2°).
+déclaration champ d'application ParamètresMajoration:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat délai_jours contenu entier
+  résultat mois_plancher contenu entier
+  résultat jour_plancher contenu entier
+  résultat jour_acompte contenu entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2011-01-01|
+  conséquence égal à Cgi1731b_2011_01_01
+```
+
+### Version à compter du 2011-01-01 | LEGIARTI000023376534
+
+Pour la cotisation foncière des entreprises, la majoration prévue au 1 de
+l'article 1731 s'applique :
+
+1° Aux sommes mentionnées sur un rôle qui n'ont pas été acquittées dans les
+quarante-cinq jours suivant la date de mise en recouvrement de ce rôle, sans
+que cette majoration puisse être appliquée avant le 15 septembre pour les
+impôts établis au titre de l'année en cours ;
+
+2° Aux acomptes qui n'ont pas été versés le 15 du mois suivant celui au cours
+duquel ils sont devenus exigibles.
+
+```catala
+champ d'application ParamètresMajoration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # 1° : « dans les quarante-cinq jours suivant la date de mise en
+  # recouvrement de ce rôle »
+  définition délai_jours égal à
+    si texte sous forme AucunTexte alors 0 sinon 45
+  # 1° : « sans que cette majoration puisse être appliquée avant le 15
+  # septembre »
+  définition mois_plancher égal à
+    si texte sous forme AucunTexte alors 0 sinon 9
+  définition jour_plancher égal à
+    si texte sous forme AucunTexte alors 0 sinon 15
+  # 2° : « le 15 du mois suivant celui au cours duquel ils sont devenus
+  # exigibles »
+  définition jour_acompte égal à
+    si texte sous forme AucunTexte alors 0 sinon 15
+
+champ d'application Rôle:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition paramètres égal à
+    résultat de ParamètresMajoration avec
+      { -- date_appréciation: date_appréciation }
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # Sans règle, la date donnée (applicable est faux).
+  définition dernier_jour_sans_majoration sous condition non applicable
+  conséquence égal à date_appréciation
+  définition dernier_jour_sans_majoration sous condition applicable
+  conséquence égal à
+    soit délai égal à
+      date_appréciation + (1 jour * paramètres.délai_jours) dans
+    soit veille_du_plancher égal à
+      Date.depuis_année_mois_jour de (Date.accès_année de date_appréciation),
+        paramètres.mois_plancher, paramètres.jour_plancher
+      - 1 jour dans
+    si impôt_de_l_année_en_cours et délai < veille_du_plancher
+    alors veille_du_plancher
+    sinon délai
+
+champ d'application Acompte:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition paramètres égal à
+    résultat de ParamètresMajoration avec
+      { -- date_appréciation: date_appréciation }
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # Sans règle, la date donnée (applicable est faux).
+  définition dernier_jour_sans_majoration sous condition non applicable
+  conséquence égal à date_appréciation
+  définition dernier_jour_sans_majoration sous condition applicable
+  conséquence égal à
+    soit mois_suivant égal à
+      Date.premier_jour_du_mois de
+        (Date.ajout_arrondi_inférieur de
+          (Date.premier_jour_du_mois de date_appréciation), 1 mois) dans
+    mois_suivant + (1 jour * (paramètres.jour_acompte - 1))
+```
+
+Le 1° ne s'applique pas aux sommes déjà majorées en application du présent 2°
+;
+
+3° A la totalité du montant de l'acompte dont le contribuable s'est dispensé
+du paiement lorsque, à la suite de la mise en recouvrement du rôle, les
+versements effectués sont inexacts de plus du dixième.
+
+Toutefois, aucune majoration n'est appliquée lorsque la différence constatée
+résulte d'une loi entrée en vigueur postérieurement à la date du dépôt de la
+déclaration prévue au quatrième alinéa de l'article 1679 quinquies.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2010-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRôle:
+  résultat octobre contenu Rôle
+  résultat juin contenu Rôle
+  résultat juin_année_passée contenu Rôle
+  résultat acompte contenu Acompte
+  résultat avant contenu Rôle
+
+champ d'application TestRôle:
+  # Rôle général mis en recouvrement le 31 octobre : 15 décembre.
+  définition octobre égal à résultat de Rôle avec {
+    -- date_appréciation: |2026-10-31| -- impôt_de_l_année_en_cours: vrai }
+  # Rôle du 1er juin : 16 juillet, reporté au 14 septembre.
+  définition juin égal à résultat de Rôle avec {
+    -- date_appréciation: |2026-06-01| -- impôt_de_l_année_en_cours: vrai }
+  définition juin_année_passée égal à résultat de Rôle avec {
+    -- date_appréciation: |2026-06-01| -- impôt_de_l_année_en_cours: faux }
+  # Acompte exigible le 31 mai : 15 juin.
+  définition acompte égal à résultat de Acompte avec {
+    -- date_appréciation: |2026-05-31| }
+  définition avant égal à résultat de Rôle avec {
+    -- date_appréciation: |2010-12-31| -- impôt_de_l_année_en_cours: vrai }
+  assertion octobre.dernier_jour_sans_majoration = |2026-12-15|
+  assertion juin.dernier_jour_sans_majoration = |2026-09-14|
+  assertion juin_année_passée.dernier_jour_sans_majoration = |2026-07-16|
+  assertion acompte.dernier_jour_sans_majoration = |2026-06-15|
+  assertion non avant.applicable
+```

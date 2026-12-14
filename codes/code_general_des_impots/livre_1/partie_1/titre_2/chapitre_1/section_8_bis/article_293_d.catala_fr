@@ -13,8 +13,18 @@ d'exploitation » pendant l'année : elle couvre aussi la cessation, que ce
 champ ne traite pas (la date de fin est le 31 décembre).
 
 Lecture retenue : le texte ne dit pas comment arrondir ; le plafond ajusté est
-arrondi au centime le plus proche. Les opérations comptées (I et II) restent
-des entrées de Cgi_293_b. À compter du 1er janvier 2027, la règle est à
+arrondi au centime le plus proche.
+
+**Chiffre d'affaires de référence (I et II), à compter du 1er janvier 2025.**
+Le champ ChiffreAffairesDeRéférence fait la somme des montants hors taxe des
+cinq catégories du B du I (chiffre d'affaires réalisé en France), sans les
+cessions de biens d'investissement, et y ajoute le chiffre d'affaires réalisé
+dans les autres États membres (II) pour le chiffre d'affaires dans l'Union.
+Le classement des opérations entre les catégories reste une entrée ; les
+cessions de biens d'investissement sont une entrée à part, retranchée des
+montants des catégories qui les comprennent (lecture retenue : « ne sont pas
+prises en considération »). La rédaction de 2008 (opérations exonérées
+exclues, liste différente) n'est pas écrite : aucun montant avant 2025. À compter du 1er janvier 2027, la règle est à
 l'article L233-13 du code des impositions sur les biens et services.
 
 ```catala-metadata
@@ -39,6 +49,32 @@ déclaration champ d'application PlafondAjusté:
   interne dernier_jour contenu date
   résultat proportion contenu décimal
   résultat plafond_ajusté contenu argent
+
+# Montants hors taxe de la période, par catégorie du B du I.
+déclaration structure Opérations:
+  # 1° Opérations qui seraient taxées sans la franchise.
+  donnée taxables contenu argent
+  # 2° Exonérées avec droit à déduction (262, II, 8° à 10° ; 298 undecies).
+  donnée exonérées_avec_déduction contenu argent
+  # 3° Exonérées (262, I et II, 1° à 7°, 12° et 14° ; 262-00 bis ; 263).
+  donnée exonérées_262_263 contenu argent
+  # 4° Exonérées (262 ter, I, 1° et 3°).
+  donnée exonérées_262_ter contenu argent
+  # 5° Immobilières, financières, d'assurance et de réassurance (261 C, 1°
+  # et 2°) non accessoires.
+  donnée immobilières_financières contenu argent
+  # Cessions de biens d'investissement corporels ou incorporels comprises
+  # dans les montants ci-dessus.
+  donnée cessions_biens_investissement contenu argent
+
+déclaration champ d'application ChiffreAffairesDeRéférence:
+  entrée date_appréciation contenu date
+  entrée opérations contenu Opérations
+  # II, B : chiffre d'affaires réalisé dans les autres États membres.
+  entrée chiffre_affaires_autres_états_membres contenu argent
+  interne texte contenu Texte
+  résultat chiffre_affaires_france contenu argent
+  résultat chiffre_affaires_union contenu argent
 ```
 
 ### Texte applicable
@@ -143,6 +179,31 @@ III.-Pour l'assujetti débutant son activité en cours d'année, les plafonds
 mentionnés au I et au A du II de l'article 293 B et au 1° du I de l'article
 293 B bis sont ajustés à proportion de la durée de l'année restant à courir à
 la date du début d'activité.
+
+```catala
+champ d'application ChiffreAffairesDeRéférence:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I, B, 1° à 5°, sans les cessions de biens d'investissement.
+  définition chiffre_affaires_france
+  sous condition
+    texte sous forme Cgi293d_2025_01_01 ou texte sous forme Cgi293d_2025_03_01
+  conséquence égal à
+    opérations.taxables + opérations.exonérées_avec_déduction
+    + opérations.exonérées_262_263 + opérations.exonérées_262_ter
+    + opérations.immobilières_financières
+    - opérations.cessions_biens_investissement
+
+  # II, A et B : le chiffre d'affaires réalisé en France et dans les autres
+  # États membres.
+  définition chiffre_affaires_union
+  sous condition
+    texte sous forme Cgi293d_2025_01_01 ou texte sous forme Cgi293d_2025_03_01
+  conséquence égal à
+    chiffre_affaires_france + chiffre_affaires_autres_états_membres
+```
 
 ### Version du 2025-03-01 au 2025-03-01 | LEGIARTI000051215058
 
@@ -347,4 +408,33 @@ champ d'application TestAuDelàDe2Puissance31:
     -- plafond: 85 899 345,92 €
   }
   assertion r.plafond_ajusté = 235 340,67 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestChiffreAffaires:
+  résultat r contenu ChiffreAffairesDeRéférence
+  résultat début contenu ChiffreAffairesDeRéférence
+
+champ d'application TestChiffreAffaires:
+  définition r égal à résultat de ChiffreAffairesDeRéférence avec {
+    -- date_appréciation: |2026-12-31|
+    -- opérations: Opérations {
+      -- taxables: 60 000 € -- exonérées_avec_déduction: 5 000 €
+      -- exonérées_262_263: 3 000 € -- exonérées_262_ter: 2 000 €
+      -- immobilières_financières: 1 000 €
+      -- cessions_biens_investissement: 4 000 € }
+    -- chiffre_affaires_autres_états_membres: 7 000 € }
+  définition début égal à résultat de ChiffreAffairesDeRéférence avec {
+    -- date_appréciation: |2025-01-01|
+    -- opérations: Opérations {
+      -- taxables: 21 474 836,48 € -- exonérées_avec_déduction: 0 €
+      -- exonérées_262_263: 0 € -- exonérées_262_ter: 0 €
+      -- immobilières_financières: 0 €
+      -- cessions_biens_investissement: 0 € }
+    -- chiffre_affaires_autres_états_membres: 21 474 836,48 € }
+  assertion r.chiffre_affaires_france = 67 000 €
+  assertion r.chiffre_affaires_union = 74 000 €
+  # 2^31 centimes, deux fois.
+  assertion début.chiffre_affaires_union = 42 949 672,96 €
 ```
