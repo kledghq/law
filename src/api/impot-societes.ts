@@ -707,6 +707,38 @@ export function instalmentExemption(input: InstalmentExemptionInput): Dated<{ ex
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1668', 'LEGIARTI000033836779')], exempt: r.dispense }
 }
 
+export interface CorporateTaxInstalmentThresholds {
+  /** Turnover of the last exercice, brought to twelve months, from which the last acompte has a minimum (1, a: 250 000 000 €). */
+  lastInstalmentFromTurnoverCents: number
+  /** Share of the estimated IS the last acompte must bring the acomptes to (1, a: 95). */
+  lastInstalmentSharePercent: number
+  /** Turnover above which the higher share applies (1, b: 1 000 000 000 €). */
+  lastInstalmentHigherShareAboveTurnoverCents: number
+  lastInstalmentHigherSharePercent: number
+  /** Turnover of the last exercice under which a body of art. 206, 1 bis pays no acompte (1: 84 000 €). */
+  nonProfitExemptBelowTurnoverCents: number
+}
+
+/** Turnover thresholds of the acomptes of IS (CGI art. 1668, 1: dispense of non-profit bodies, minimum of the last acompte of large companies) on `asOf`, as instalmentExemption and lastInstalmentMinimum apply them. */
+export function corporateTaxInstalmentThresholds(input: { asOf: string }): Dated<CorporateTaxInstalmentThresholds> {
+  const asOf = day(input.asOf)
+  const { texte } = Ac1668.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const last = Ac1668.dernierAcompte({ dateAppreciationIn: asOf, chiffreAffairesDouzeMoisIn: 0n, impotEstimeIn: 0n, acomptesVersesIn: 0n })
+  const exemption = Ac1668.dispenseAcomptes({ dateAppreciationIn: asOf, premierExerciceIn: false, organismeSansButLucratifIn: false, chiffreAffairesDernierExerciceIn: 0n, tauxArticle219BisIn: false, acomptesCouvrentLImpotIn: false })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 1668, 1', 'LEGIARTI000033836779')],
+    lastInstalmentFromTurnoverCents: cents(last.seuilA),
+    lastInstalmentSharePercent: percentOf(last.fractionA),
+    lastInstalmentHigherShareAboveTurnoverCents: cents(last.seuilB),
+    lastInstalmentHigherSharePercent: percentOf(last.fractionB),
+    nonProfitExemptBelowTurnoverCents: cents(exemption.seuilOrganismes),
+  }
+}
+
 // Return of the IS: due date (CGI art. 223, 1)
 
 const CGI223_SOURCES: Record<Exclude<Decl.Texte['tag'], 'AucunTexte'>, LawSource> = {
@@ -781,9 +813,11 @@ export interface CorporateTaxRates {
   reducedRateCeilingCents: number
   /** Chiffre d'affaires per twelve months up to which the reduced rate applies (10 000 000 €). */
   reducedRateTurnoverCeilingCents: number
+  /** Share of the capital natural persons must hold, directly or through a company meeting the same conditions, for the reduced rate (art. 219, I, b: 75). */
+  reducedRateNaturalPersonsShareMinPercent: number
 }
 
-/** Rates of the IS and ceilings of the reduced rate (CGI art. 219, I and I, b) for an exercice closed on `asOf`. */
+/** Rates of the IS, ceilings of the reduced rate and the share of the capital natural persons must hold for it (CGI art. 219, I and I, b) for an exercice closed on `asOf`. */
 export function corporateTaxRates(input: { asOf: string }): Dated<CorporateTaxRates> {
   const asOf = day(input.asOf)
   const { texte } = Is.texteApplicable({ dateAppreciationIn: asOf })
@@ -805,6 +839,9 @@ export function corporateTaxRates(input: { asOf: string }): Dated<CorporateTaxRa
     reducedRatePercent: percentOf(r.tauxReduit),
     reducedRateCeilingCents: cents(r.plafondBeneficeDouzeMois),
     reducedRateTurnoverCeilingCents: cents(r.plafondChiffreAffaires),
+    reducedRateNaturalPersonsShareMinPercent: percentOf(
+      Is.detentionCapital({ dateAppreciationIn: asOf, capitalSouscritNonAppeleIn: 0n, capitalAppeleNonVerseIn: 0n, partPersonnesPhysiquesIn: share(0, 'naturalPersonsShare'), societesIn: [], partCapitalRisqueSansDependanceIn: share(0, 'ventureCapitalShare') }).partMinimalePersonnesPhysiques,
+    ),
   }
 }
 
@@ -839,6 +876,10 @@ export interface DeficitCarryForwardLimits {
   fixedLimitCents: number
   /** Share of the profit above the limit that deficits may absorb (50). */
   shareAbovePercent: number
+  /** Whether the debt waivers of an agreement or a collective procedure raise the fixed part (I, fourth paragraph). */
+  procedureWaiversCount: boolean
+  /** Whether the debt waivers of art. 39, 1, 9° raise the fixed part (I, fifth paragraph: versions of 2020-04-26 and 2020-12-31, closings from 2020-04-26 to 2023-12-30). */
+  article39WaiversCount: boolean
 }
 
 /** The limit of the deficits carried forward (CGI art. 209, I, third paragraph) for an exercice closed on `asOf`. */
@@ -854,6 +895,8 @@ export function deficitCarryForwardLimits(input: { asOf: string }): Dated<Defici
     sources: DEFICIT_SOURCES[texte.tag],
     fixedLimitCents: cents(r.montantFixe),
     shareAbovePercent: percentOf(r.fractionExcedent),
+    procedureWaiversCount: r.majorationAbandonsProcedure,
+    article39WaiversCount: r.majorationAbandonsArticle39,
   }
 }
 

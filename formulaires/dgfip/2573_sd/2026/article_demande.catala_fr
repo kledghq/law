@@ -1,0 +1,884 @@
+> Module Remb2573_2026_demande
+
+## Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances
+
+_Cerfa n° 12486*18, notice n° 2573-SD, page 3 du formulaire, impots.gouv.fr, retrieved 2026-12-14: 2573-sd_5287.pdf, pages 1 à 2; 2573-sd_5287.pdf, page 3._
+
+**Demande de remboursement, transfert et reversement de crédits d'impôt, de
+créances et de réductions d'impôt, formulaire n° 2573-SD (millésime 2026).**
+
+- Champ LigneDeDemande (cadre I, une ligne par créance) : le cas où la
+  créance peut être remboursée selon les « Précisions concernant le cadre
+  I » (créance non reportable restituable dès l'exercice où elle est
+  constatée ; créance reportable dont la période d'imputation est arrivée à
+  échéance ; restitution immédiate aux jeunes entreprises innovantes, aux
+  entreprises nouvelles et aux PME ; restitution immédiate aux entreprises
+  en conciliation, sauvegarde, redressement ou liquidation judiciaire), les
+  colonnes à remplir (motif de la demande, nature de la procédure et date
+  d'ouverture de la procédure, montant de l'intérêt légal), et le montant
+  du remboursement demandé : la créance, moins, pour un report en arrière
+  des déficits restitué à une entreprise en difficulté, l'intérêt au taux
+  de l'intérêt légal « calculé à compter du premier jour du mois suivant la
+  demande de l'entreprise jusqu'au terme des cinq années suivant celle de
+  la clôture de l'exercice au titre duquel l'option a été exercée ».
+- Champ Demande : les lignes du cadre I, le total des remboursements
+  demandés et des montants à utiliser sur échéance future (non imprimés),
+  et si le cadre déborde ses 10 lignes.
+- Champ Cession (cadre II, 5 lignes) : seule une créance née du report en
+  arrière des déficits peut être cédée à la société mère lors de l'entrée
+  dans un groupe ; le total des montants de la cession.
+- Champ Transferts (cadre III) et Reversements (cadre IV), 5 lignes
+  chacun : leurs totaux, et s'ils débordent.
+
+Lectures retenues. L'intérêt légal est compté en jours, de la date de
+départ (comprise) au 31 décembre de la cinquième année suivant celle de la
+clôture de l'exercice de l'option (compris), sur une année de 365 jours, et
+arrondi à l'euro ; aucun intérêt quand la date de départ est après ce
+terme. « Montant du remboursement demandé » est la créance restant à
+imputer moins cet intérêt. Chaque montant est porté en euros entiers,
+arrondi au plus proche, comme sur les autres relevés de l'impôt sur les
+sociétés.
+
+Sont laissés au déclarant : la nature de chaque créance et son année
+d'origine, si sa période d'imputation est arrivée à échéance (elle dépend
+de chaque créance), la qualité de jeune entreprise innovante, d'entreprise
+nouvelle ou de PME, le taux de l'intérêt légal du mois suivant la demande,
+l'imputation sur une échéance future (typologie d'impôt ou taxe, montant à
+utiliser, date de l'échéance), les SIREN et dates des cadres II à IV, et
+l'intérêt de retard d'un reversement.
+
+```catala-metadata
+# « I – nature de la créance » : les créances que les précisions du cadre I
+# nomment.
+déclaration énumération NatureDeLaCréance:
+  # Cas généraux, 1 : créances non reportables restituables dès l'exercice.
+  -- AgricultureBiologique
+  -- Famille
+  -- FormationDesDirigeants
+  -- JeuxVidéo
+  -- MétiersDArt
+  -- ProductionAudiovisuelle
+  -- ProductionCinématographique
+  -- CinémaInternational
+  -- ProductionPhonographique
+  -- ÉcoPtzEtPtzPlus
+  -- RachatParLesSalariés
+  -- SpectaclesVivants
+  -- InvestissementsProductifsOutreMer
+  -- LogementSocialOutreMer
+  -- RénovationÉnergétiqueTertiaire
+  -- ReprésentationThéâtrale
+  -- CulturesSansGlyphosate
+  -- HauteValeurEnvironnementale
+  -- ÉditeursDŒuvresMusicales
+  -- IndustrieVerte
+  -- PrêtAvanceMutation
+  -- CarburantsDAviationDurables
+  # Cas généraux, 2 : créances reportables.
+  -- ReportEnArrièreDesDéficits
+  -- CréditDImpôtRecherche
+  -- RechercheCollaborative
+  -- CompétitivitéEtEmploi
+  -- InvestissementsEnCorse
+  -- LogementLocatifIntermédiaire
+  # Toute autre créance : les précisions du cadre I n'en prévoient pas le
+  # remboursement.
+  -- AutreCréance
+
+# « I – motif de la demande » : jeune entreprise innovante (JEI), PME au
+# sens de la réglementation européenne (PME), entreprise nouvelle (ENN).
+déclaration énumération Motif:
+  -- AucunMotif
+  -- JeuneEntrepriseInnovante
+  -- PetiteOuMoyenneEntreprise
+  -- EntrepriseNouvelle
+
+# « I – nature de la procédure ».
+déclaration énumération Procédure:
+  -- AucuneProcédure
+  -- Conciliation
+  -- Sauvegarde
+  -- RedressementJudiciaire
+  -- LiquidationJudiciaire
+
+déclaration énumération CasDeRemboursement:
+  -- NonRemboursable
+  -- NonReportableRestituable
+  -- ReportablePériodeÉchue
+  -- RestitutionImmédiateEntreprise
+  -- RestitutionImmédiateEntrepriseEnDifficulté
+
+# Une ligne du cadre I, telle que le déclarant la donne.
+déclaration structure Créance:
+  # I – nature de la créance, I – année d'origine de la créance.
+  donnée nature contenu NatureDeLaCréance
+  donnée année_d_origine contenu entier
+  # Créance reportable dont la période d'imputation est arrivée à échéance.
+  donnée période_d_imputation_échue contenu booléen
+  donnée motif contenu Motif
+  donnée procédure contenu Procédure
+  # I – date d'ouverture de la procédure.
+  donnée date_d_ouverture_de_la_procédure contenu date
+  # Créance restant à imputer, dont le remboursement est demandé.
+  donnée montant contenu argent
+  # Date de la demande ; clôture de l'exercice au titre duquel l'option du
+  # report en arrière a été exercée ; taux de l'intérêt légal applicable le
+  # mois suivant la demande.
+  donnée date_de_la_demande contenu date
+  donnée clôture_de_l_exercice_de_l_option contenu date
+  donnée taux_de_l_intérêt_légal contenu décimal
+
+# Les cases d'une ligne du cadre I, en euros.
+déclaration structure LigneRemplie:
+  donnée cas contenu CasDeRemboursement
+  donnée remboursable contenu booléen
+  # Les colonnes à servir : « I – motif de la demande », « I – nature de la
+  # procédure » et « I – date d'ouverture de la procédure ».
+  donnée motif_à_servir contenu booléen
+  donnée procédure_à_servir contenu booléen
+  donnée début_des_intérêts contenu date
+  donnée fin_des_intérêts contenu date
+  donnée jours_d_intérêts contenu entier
+  # I – montant de l'intérêt légal.
+  donnée intérêt_légal contenu argent
+  # I – montant du remboursement demandé.
+  donnée remboursement_demandé contenu argent
+
+déclaration champ d'application LigneDeDemande:
+  entrée créance contenu Créance
+  interne restitution_immédiate_entreprise contenu booléen
+  interne restitution_immédiate_difficulté contenu booléen
+  résultat cas contenu CasDeRemboursement
+  résultat remboursable contenu booléen
+  résultat début contenu date
+  résultat fin contenu date
+  résultat jours contenu entier
+  résultat intérêt contenu argent
+  résultat ligne contenu LigneRemplie
+
+# « Demande d'imputation sur échéance future » : I – typologie d'impôt ou
+# taxe (l'impôt ou la taxe sur l'échéance duquel la créance s'impute), I –
+# montant à utiliser, I – date de l'échéance.
+déclaration structure Imputation:
+  donnée montant_à_utiliser contenu argent
+  donnée date_de_l_échéance contenu date
+
+déclaration champ d'application Demande:
+  entrée créances contenu liste de Créance
+  entrée imputations contenu liste de Imputation
+  résultat lignes contenu liste de LigneRemplie
+  résultat total_des_remboursements_demandés contenu argent
+  résultat total_à_utiliser contenu argent
+  résultat créances_non_remboursables contenu entier
+  # Le cadre I imprime 10 lignes.
+  résultat lignes_au_delà_du_cadre contenu booléen
+
+# Cadre II, une ligne : II – SIREN de la société tête de groupe (la société
+# mère quand la filiale dépose, la filiale quand la mère dépose), II – SIREN
+# de la société à l'origine de la créance (la société entrée dans le
+# groupe) ; ces numéros sont laissés au déclarant.
+déclaration structure LigneDeCession:
+  donnée nature contenu NatureDeLaCréance
+  # II – date de clôture de l'exercice de détermination de la créance née
+  # du report en arrière de déficit ; II – date de cession de la créance.
+  donnée date_de_clôture contenu date
+  donnée date_de_cession contenu date
+  # II – montant de la cession.
+  donnée montant contenu argent
+
+déclaration champ d'application Cession:
+  entrée lignes contenu liste de LigneDeCession
+  # Seule une créance de report en arrière peut être cédée (article 223 G,
+  # 3).
+  résultat cession_possible contenu booléen
+  résultat total_des_cessions contenu argent
+  résultat lignes_au_delà_du_cadre contenu booléen
+
+# Cadre III, une ligne : III – SIREN de la société absorbante (ou
+# bénéficiaire des apports), III – SIREN de la société à l'origine de la
+# créance (l'absorbée ou l'apporteuse), laissés au déclarant.
+déclaration structure LigneDeTransfert:
+  # III – nature du crédit, de la créance ou de la réduction d'impôt.
+  donnée nature contenu NatureDeLaCréance
+  # III – date de clôture de l'exercice de détermination du crédit ; III –
+  # date du transfert de la créance.
+  donnée date_de_clôture contenu date
+  donnée date_du_transfert contenu date
+  # III – montant du transfert.
+  donnée montant contenu argent
+
+déclaration champ d'application Transferts:
+  entrée lignes contenu liste de LigneDeTransfert
+  résultat total_des_transferts contenu argent
+  résultat lignes_au_delà_du_cadre contenu booléen
+
+déclaration structure LigneDeReversement:
+  # IV – nature du crédit, de la créance ou de la réduction d'impôt.
+  donnée nature contenu NatureDeLaCréance
+  # IV – date de clôture de l'exercice de détermination du crédit ; IV –
+  # date du transfert de la créance.
+  donnée date_de_clôture contenu date
+  donnée date_du_transfert contenu date
+  # IV – montant du reversement ; IV – intérêt de retard (son taux et son
+  # décompte sont laissés au déclarant).
+  donnée montant contenu argent
+  donnée intérêt_de_retard contenu argent
+
+déclaration champ d'application Reversements:
+  entrée lignes contenu liste de LigneDeReversement
+  résultat total_des_reversements contenu argent
+  résultat total_des_intérêts_de_retard contenu argent
+  résultat lignes_au_delà_du_cadre contenu booléen
+```
+
+```catala
+champ d'application LigneDeDemande:
+  # « Cas particuliers - Restitution immédiate au profit de certaines
+  # entreprises (JEI, entreprises nouvelles, PME au sens de la
+  # réglementation européenne) » : « la restitution immédiate des créances
+  # de CIR, CRC, CICE, 2LI et COR ».
+  définition restitution_immédiate_entreprise égal à
+    non (créance.motif sous forme AucunMotif) et
+    (selon créance.nature sous forme
+     -- CréditDImpôtRecherche: vrai
+     -- RechercheCollaborative: vrai
+     -- CompétitivitéEtEmploi: vrai
+     -- LogementLocatifIntermédiaire: vrai
+     -- InvestissementsEnCorse: vrai
+     -- n'importe quel: faux)
+  # « Cas particuliers - Restitution immédiate au profit des entreprises en
+  # difficulté » : 1 (CIR, CRC, 2LI, CICE), 2 (COR), 3 (RAD), pour les
+  # entreprises en conciliation, sauvegarde, redressement ou liquidation
+  # judiciaire.
+  définition restitution_immédiate_difficulté égal à
+    non (créance.procédure sous forme AucuneProcédure) et
+    (selon créance.nature sous forme
+     -- CréditDImpôtRecherche: vrai
+     -- RechercheCollaborative: vrai
+     -- CompétitivitéEtEmploi: vrai
+     -- LogementLocatifIntermédiaire: vrai
+     -- InvestissementsEnCorse: vrai
+     -- ReportEnArrièreDesDéficits: vrai
+     -- n'importe quel: faux)
+  définition cas égal à
+    selon créance.nature sous forme
+    -- AutreCréance: NonRemboursable
+    -- ReportEnArrièreDesDéficits: (
+      si restitution_immédiate_difficulté
+      alors RestitutionImmédiateEntrepriseEnDifficulté
+      sinon si créance.période_d_imputation_échue alors ReportablePériodeÉchue
+      sinon NonRemboursable)
+    -- CréditDImpôtRecherche: (
+      si restitution_immédiate_difficulté
+      alors RestitutionImmédiateEntrepriseEnDifficulté
+      sinon si restitution_immédiate_entreprise
+      alors RestitutionImmédiateEntreprise
+      sinon si créance.période_d_imputation_échue alors ReportablePériodeÉchue
+      sinon NonRemboursable)
+    -- RechercheCollaborative: (
+      si restitution_immédiate_difficulté
+      alors RestitutionImmédiateEntrepriseEnDifficulté
+      sinon si restitution_immédiate_entreprise
+      alors RestitutionImmédiateEntreprise
+      sinon si créance.période_d_imputation_échue alors ReportablePériodeÉchue
+      sinon NonRemboursable)
+    -- CompétitivitéEtEmploi: (
+      si restitution_immédiate_difficulté
+      alors RestitutionImmédiateEntrepriseEnDifficulté
+      sinon si restitution_immédiate_entreprise
+      alors RestitutionImmédiateEntreprise
+      sinon si créance.période_d_imputation_échue alors ReportablePériodeÉchue
+      sinon NonRemboursable)
+    -- InvestissementsEnCorse: (
+      si restitution_immédiate_difficulté
+      alors RestitutionImmédiateEntrepriseEnDifficulté
+      sinon si restitution_immédiate_entreprise
+      alors RestitutionImmédiateEntreprise
+      sinon si créance.période_d_imputation_échue alors ReportablePériodeÉchue
+      sinon NonRemboursable)
+    -- LogementLocatifIntermédiaire: (
+      si restitution_immédiate_difficulté
+      alors RestitutionImmédiateEntrepriseEnDifficulté
+      sinon si restitution_immédiate_entreprise
+      alors RestitutionImmédiateEntreprise
+      sinon si créance.période_d_imputation_échue alors ReportablePériodeÉchue
+      sinon NonRemboursable)
+    # Cas généraux, 1 : « une créance non reportable, dont l'excédent non
+    # imputé sur l'impôt éventuellement dû peut faire l'objet d'une
+    # restitution dès l'exercice au titre duquel elle est constatée ».
+    -- n'importe quel: NonReportableRestituable
+  définition remboursable égal à non (cas sous forme NonRemboursable)
+
+  # 3 - Report en arrière des déficits : « Ce remboursement est effectué
+  # sous déduction d'un intérêt appliqué à la créance restant à imputer. Cet
+  # intérêt, dont le taux est celui de l'intérêt légal applicable le mois
+  # suivant la demande de l'entreprise, est calculé à compter du premier
+  # jour du mois suivant la demande de l'entreprise jusqu'au terme des cinq
+  # années suivant celle de la clôture de l'exercice au titre duquel
+  # l'option a été exercée ».
+  définition début égal à
+    Date.premier_jour_du_mois de
+      (Date.dernier_jour_du_mois de créance.date_de_la_demande + 1 jour)
+  définition fin égal à
+    Date.depuis_année_mois_jour de
+      (Date.accès_année de créance.clôture_de_l_exercice_de_l_option + 5), 12, 31
+  définition jours égal à
+    si (cas sous forme RestitutionImmédiateEntrepriseEnDifficulté)
+      et (créance.nature sous forme ReportEnArrièreDesDéficits) et fin >= début
+    alors entier de ((fin + 1 jour - début) / 1 jour)
+    sinon 0
+  définition intérêt égal à
+    arrondi de
+      (arrondi de créance.montant
+       * (créance.taux_de_l_intérêt_légal * décimal de jours / 365,0))
+
+  définition ligne égal à LigneRemplie {
+    -- cas: cas
+    -- remboursable: remboursable
+    -- motif_à_servir: cas sous forme RestitutionImmédiateEntreprise
+    # « A compléter exclusivement en cas de demande formulée suite à
+    # l'ouverture de conciliation ou d'une procédure collective »
+    -- procédure_à_servir: cas sous forme RestitutionImmédiateEntrepriseEnDifficulté
+    -- début_des_intérêts: début
+    -- fin_des_intérêts: fin
+    -- jours_d_intérêts: jours
+    -- intérêt_légal: intérêt
+    -- remboursement_demandé:
+         si remboursable alors arrondi de créance.montant - intérêt sinon 0 €
+  }
+
+champ d'application Demande:
+  définition lignes égal à
+    transforme chaque c parmi créances
+    en (résultat de LigneDeDemande avec { -- créance: c }).ligne
+  définition total_des_remboursements_demandés égal à
+    Argent.somme de (transforme chaque l parmi lignes en l.remboursement_demandé)
+  définition total_à_utiliser égal à
+    Argent.somme de
+      (transforme chaque i parmi imputations en arrondi de i.montant_à_utiliser)
+  définition créances_non_remboursables égal à
+    nombre de (liste de l parmi lignes tel que non l.remboursable)
+  # Lignes 1 à 10.
+  définition lignes_au_delà_du_cadre égal à nombre de créances > 10
+
+champ d'application Cession:
+  # « Seule une créance née du report en arrière des déficits (RAD) détenue
+  # par une société avant son entrée dans un groupe [...] peut faire
+  # l'objet, lors de l'entrée dans le groupe de cette société, d'une
+  # cession au profit de la société mère du groupe »
+  définition cession_possible égal à
+    non (existe l parmi lignes tel que
+      non (l.nature sous forme ReportEnArrièreDesDéficits))
+  définition total_des_cessions égal à
+    Argent.somme de (transforme chaque l parmi lignes en arrondi de l.montant)
+  # Lignes 1 à 5.
+  définition lignes_au_delà_du_cadre égal à nombre de lignes > 5
+
+champ d'application Transferts:
+  définition total_des_transferts égal à
+    Argent.somme de (transforme chaque l parmi lignes en arrondi de l.montant)
+  définition lignes_au_delà_du_cadre égal à nombre de lignes > 5
+
+champ d'application Reversements:
+  définition total_des_reversements égal à
+    Argent.somme de (transforme chaque l parmi lignes en arrondi de l.montant)
+  définition total_des_intérêts_de_retard égal à
+    Argent.somme de
+      (transforme chaque l parmi lignes en arrondi de l.intérêt_de_retard)
+  définition lignes_au_delà_du_cadre égal à nombre de lignes > 5
+```
+
+### Formulaire
+
+￼
+
+2573-SD
+
+IMPOT SUR LES SOCIETES | ￼
+
+ET CONTRIBUTIONS ASSIMILEES | N° 12486*18
+
+DEMANDE DE REMBOURSEMENT, TRANSFERT ET
+
+REVERSEMENT DE CREDITS D'IMPOT,
+
+DE CREANCES ET DE REDUCTIONS D’IMPOT
+
+DENOMINATION
+
+Adresse
+
+Nom et adresse personnelle de l'exploitant
+
+(pour les entreprises individuelles)
+
+SIREN | Société bénéficiant du régime de l'intégration fiscale
+
+I – Demande de remboursement de créances
+
+A compléter exclusivement en | Motif de la
+
+cas de demande formulée suite à | demande :
+
+Montant de | Demande d'imputation sur échéance future
+
+l'ouverture de conciliation ou | jeune entreprise
+
+l’intérêt légal
+
+Année | d'une procédure collective | innovante (JEI),
+
+Nature | (uniquement | Montant du
+
+d'origine | PME au sens de la
+
+de la | dans le cadre | rembourseme
+
+de la | réglementation
+
+créance | du report en | nt demandé
+
+créance | européenne
+
+arrière de | Typologie
+
+Nature de la | Date d'ouverture | (PME), | Montant à
+
+déficit) | d'impôt ou | Date de l’échéance
+
+procédure | de la procédure | entreprise nouvelle | utiliser
+
+taxe
+
+(ENN)
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10
+
+II – Cession lors de l’entrée dans un groupe de sociétés (article 223 A du CGI) de créances nées du report en arrière des déficits
+
+A remplir par la société membre du groupe et par la société mère et à déposer auprès du service des impôts dont elles dépendent
+
+SIREN de la société tête de groupe
+
+Date de clôture de
+
+l'exercice de
+
+Date de
+
+détermination de la | SIREN de la société à l'origine de la | Montant de la
+
+cession de la
+
+créance née du | créance | cession
+
+créance
+
+report en arrière
+
+de déficit
+
+1
+
+2
+
+3
+
+4
+
+5
+
+III – Transfert de créances à la société absorbante ou bénéficiaire d'un apport
+
+A remplir par la société absorbante ou bénéficiaire d'un apport et par la société absorbée ou apporteuse et à déposer auprès du service des impôts dont elles dépendent
+
+SIREN de la société absorbante ou bénéficiaire des apports
+
+Date de
+
+clôture de
+
+l'exercice de
+
+Nature du crédit,
+
+détermination | Date du
+
+de la créance ou | SIREN de la société à l'origine de la | Montant du
+
+du crédit, de | transfert de la
+
+de la réduction | créance | transfert
+
+la créance ou | créance
+
+d'impôt :
+
+de la
+
+réduction
+
+d'impôt
+
+1
+
+2
+
+3
+
+4
+
+5
+
+IV – Reversement de créances
+
+Date de
+
+clôture de
+
+l'exercice de
+
+Nature du crédit,
+
+détermination | Date du
+
+de la créance ou | Montant du | Intérêt de
+
+du crédit, de | transfert de la
+
+de la réduction | reversement | retard
+
+la créance ou | créance
+
+d'impôt :
+
+de la
+
+réduction
+
+d'impôt
+
+1
+
+2
+
+3
+
+4
+
+5
+
+V – Cadre réservé à l'Administration
+
+Numéro MEDOC : | Cachet du poste comptable
+
+Date et signature
+
+A | LE
+
+SIGNATURE
+
+### Notice
+
+**PRÉCISIONS CONCERNANT LE CADRE "I - DEMANDE DE REMBOURSEMENT DE CRÉANCES"**
+
+Le formulaire n° 2573-SD permet aux entreprises soumises à l'impôt sur les
+sociétés de déposer une demande de remboursement de crédit d'impôt, de créance
+ou de réduction d’impôt. Il constitue le support pour des cessions de créances
+en cas d'entrée dans un groupe et pour les transferts en cas de fusion.
+
+Cas généraux :
+
+1 - La demande porte sur une créance non reportable, dont l'excédent non
+imputé sur l'impôt éventuellement dû peut faire l'objet d'une restitution dès
+l'exercice au titre duquel elle est constatée. Il s'agit des crédits d'impôt :
+en faveur de l'agriculture biologique, famille, en faveur de la formation des
+dirigeants, en faveur de la création de jeux vidéo, en faveur des métiers
+d'art, en faveur de la production audiovisuelle, en faveur de la production
+cinématographique, en faveur de la production exécutive d’œuvres
+cinématographiques et audiovisuelles (dit "cinéma international"), en faveur
+de la production phonographique, éco-PTZ/PTZ+, en faveur du rachat d'une
+entreprise par ses salariés (ce dispositif s’applique pour le rachat de tout
+ou partie du capital d'une société avant le 31 décembre 2022), pour dépenses
+de production de spectacles vivants, pour investissements productifs outre-mer
+et pour investissements dans le secteur du logement social outre-mer, pour la
+rénovation énergétique des bâtiments à usage tertiaire, en faveur de la
+représentation théâtrale d’œuvres dramatiques ou de cirque, pour entreprises
+agricoles qui exercent leur activité principale dans le secteur des cultures
+permanentes n’utilisant pas de glyphosate et pour les entreprises agricoles
+disposant d’une certification d’exploitation à haute valeur environnementale
+(HVE), en faveur des éditeurs d’œuvres musicales, au titre des investissements
+dans l’industrie verte (C3IV), au titre du prêt avance mutation (PAM-TZ), pour
+l’achat de carburants d’aviation durables (CAD).
+
+2 - La demande porte sur une créance reportable, pour laquelle la période
+d'imputation est arrivée à échéance. Il s'agit des créances suivantes : report
+en arrière des déficits (RAD), crédit d'impôt recherche (CIR) et crédit
+d’impôt en faveur de la recherche collaborative (CRC) (en cas d'admission
+totale d'une demande de remboursement de CIR ou de CRC, la décision qui est
+prononcée dans ce cadre ne constitue pas une opération de contrôle fiscal),
+crédit d'impôt pour la compétitivité et l'emploi (CICE), crédit d'impôt pour
+certains investissements réalisés et exploités en Corse (COR) et créance
+d’impôt sur les sociétés en faveur du logement locatif intermédiaire (2LI).
+
+Remarque : le CICE est supprimé depuis le 1er janvier 2019 (remplacé par un
+allègement des charges sociales employeurs) sauf pour les entreprises ou
+organismes exploités à Mayotte.
+
+Cas particuliers - Restitution immédiate au profit de certaines entreprises
+(JEI, entreprises nouvelles, PME au sens de la réglementation européenne) :
+
+Par dérogation à la règle de l'imputation sur l'impôt sur les bénéfices dû au
+titre d'exercices ultérieurs à celui de la constatation de la créance,
+certaines entreprises peuvent bénéficier de la restitution immédiate des
+créances de CIR, CRC, CICE, 2LI et COR. Il s'agit des entreprises suivantes :
+jeunes entreprises innovantes (JEI), entreprises nouvelles (sous conditions)
+et PME au sens de la réglementation européenne.
+
+Cas particuliers - Restitution immédiate au profit des entreprises en
+difficulté :
+
+1 - Crédit d'impôt recherche (CIR), crédit d’impôt en faveur de la recherche
+collaborative (CRC), créance d’impôt sur les sociétés en faveur du logement
+locatif intermédiaire (2LI) et crédit d'impôt pour la compétitivité et
+l'emploi (CICE) : les entreprises faisant l'objet d'une procédure de
+conciliation (y compris la procédure de règlement amiable en matière agricole
+prévue aux articles L. 351-1 à L. 351-7 du code rural et de la pêche
+maritime), sauvegarde, redressement ou liquidation judiciaire peuvent obtenir
+la restitution immédiate de leurs créances (voir en ce sens
+BOI-BIC-RICI-10-10-50 pour le CIR, BOI-BIC-RICI-10-15-40 pour le CRC et
+BOI-BIC-RICI-10-150-30-10 pour le CICE).
+
+2 - Crédit d'impôt pour certains investissements réalisés et exploités en
+Corse (COR) : les entreprises faisant l'objet d'une procédure de conciliation,
+de sauvegarde, redressement ou liquidation judiciaire peuvent obtenir la
+restitution immédiate de leurs créances (voir en ce sens
+BOI-BIC-RICI-10-60-20-10 pour le COR).
+
+3 - Report en arrière des déficits (RAD) : les entreprises faisant l'objet
+d'une procédure de conciliation, de sauvegarde, redressement ou liquidation
+judiciaire peuvent obtenir la restitution immédiate de leurs créances. Ce
+remboursement est effectué sous déduction d'un intérêt appliqué à la créance
+restant à imputer. Cet intérêt, dont le taux est celui de l'intérêt légal
+applicable le mois suivant la demande de l'entreprise, est calculé à compter
+du premier jour du mois suivant la demande de l'entreprise jusqu'au terme des
+cinq années suivant celle de la clôture de l'exercice au titre duquel l'option
+a été exercée (voir en ce sens BOI-IS-DEF-20-20 pour le RAD).
+
+**PRÉCISIONS CONCERNANT LE CADRE "II - CESSION DE CRÉANCES LORS DE L'ENTRÉE**
+
+**DANS UN GROUPE DE SOCIÉTÉS"**
+
+Seule une créance née du report en arrière des déficits (RAD) détenue par une
+société avant son entrée dans un groupe (régi par les articles
+
+223 A et suivants du code général des impôts) peut faire l'objet, lors de
+l'entrée dans le groupe de cette société, d'une cession au profit de la
+
+société mère du groupe, conformément au 3 de l’article 223 G du code général
+des impôts.
+
+En pareil cas, une déclaration, formulée à partir du cadre II du présent
+document, est à remplir par la société membre du groupe et par la société
+mère, puis à déposer auprès du service des impôts dont elles dépendent :
+
+- lorsque l'imprimé est déposé par la société mère, elle indique
+l'identification de la société fille ;
+
+- lorsque l'imprimé est déposé par la société fille, elle indique
+l'identification de la société mère.
+
+**PRÉCISIONS CONCERNANT LE CADRE "III - TRANSFERT DE LA CRÉANCE A LA SOCIÉTÉ ABSORBANTE OU BÉNÉFICIAIRE D'UN**
+
+**APPORT"**
+
+Dans le cadre d'opérations de fusion (ou assimilées), les créances détenues
+par la société absorbée ou apporteuse sont transférées (sous certaines
+conditions) à la société absorbante ou bénéficiaire d'un apport.
+
+En pareil cas, une déclaration, formulée à partir du cadre III du présent
+document, est à remplir par la société absorbée/apporteuse et par la société
+absorbante/bénéficiaire d'un apport, puis à déposer auprès du services des
+impôts dont elles dépendent :
+
+- lorsque l'imprimé est déposé par la société absorbée ou apporteuse, elle
+indique l'identification de la société absorbante ou bénéficiaire d'un apport
+;
+
+- lorsque l'imprimé est déposé par la société absorbante ou bénéficiaire d'un
+apport, elle indique l'identification de la société absorbée ou apporteuse.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestReportEnArrièreEnDifficulté:
+  résultat r contenu LigneRemplie
+
+champ d'application TestReportEnArrièreEnDifficulté:
+  # Option exercée au titre de l'exercice clos le 2023-12-31 ; demande du
+  # 2026-03-15 en redressement judiciaire : intérêt du 2026-04-01 au
+  # 2028-12-31 (1 006 jours), au taux de 3 % sur 100 000 € : 8 268 €.
+  définition r égal à (résultat de LigneDeDemande avec {
+    -- créance: Créance {
+      -- nature: ReportEnArrièreDesDéficits
+      -- année_d_origine: 2023
+      -- période_d_imputation_échue: faux
+      -- motif: AucunMotif
+      -- procédure: RedressementJudiciaire
+      -- date_d_ouverture_de_la_procédure: |2026-02-01|
+      -- montant: 100 000 €
+      -- date_de_la_demande: |2026-03-15|
+      -- clôture_de_l_exercice_de_l_option: |2023-12-31|
+      -- taux_de_l_intérêt_légal: 0,03
+    }
+  }).ligne
+  assertion r.cas = RestitutionImmédiateEntrepriseEnDifficulté
+  assertion r.procédure_à_servir
+  assertion non r.motif_à_servir
+  assertion r.début_des_intérêts = |2026-04-01|
+  assertion r.fin_des_intérêts = |2028-12-31|
+  assertion r.jours_d_intérêts = 1006
+  assertion r.intérêt_légal = 8 268 €
+  assertion r.remboursement_demandé = 91 732 €
+
+#[test]
+déclaration champ d'application TestReportEnArrièreÉchu:
+  résultat r contenu LigneRemplie
+
+champ d'application TestReportEnArrièreÉchu:
+  # Créance de report en arrière dont les cinq ans sont écoulés, sans
+  # procédure : remboursée sans intérêt ; 30 000 000 € (au-delà de 2^31
+  # centimes).
+  définition r égal à (résultat de LigneDeDemande avec {
+    -- créance: Créance {
+      -- nature: ReportEnArrièreDesDéficits
+      -- année_d_origine: 2020
+      -- période_d_imputation_échue: vrai
+      -- motif: AucunMotif
+      -- procédure: AucuneProcédure
+      -- date_d_ouverture_de_la_procédure: |2026-01-01|
+      -- montant: 30 000 000,40 €
+      -- date_de_la_demande: |2026-03-15|
+      -- clôture_de_l_exercice_de_l_option: |2020-12-31|
+      -- taux_de_l_intérêt_légal: 0,03
+    }
+  }).ligne
+  assertion r.cas = ReportablePériodeÉchue
+  assertion r.intérêt_légal = 0 €
+  assertion r.remboursement_demandé = 30 000 000 €
+
+#[test]
+déclaration champ d'application TestCirPme:
+  résultat r contenu Demande
+
+champ d'application TestCirPme:
+  # Une PME demande la restitution immédiate de son crédit d'impôt
+  # recherche ; un crédit d'impôt famille (non reportable) ; un report en
+  # arrière non échu sans procédure (non remboursable) ; une imputation de
+  # 1 500 € sur une échéance future.
+  définition r égal à résultat de Demande avec {
+    -- créances: [
+      Créance {
+        -- nature: CréditDImpôtRecherche -- année_d_origine: 2025
+        -- période_d_imputation_échue: faux -- motif: PetiteOuMoyenneEntreprise
+        -- procédure: AucuneProcédure -- date_d_ouverture_de_la_procédure: |2026-01-01|
+        -- montant: 42 000,50 € -- date_de_la_demande: |2026-05-15|
+        -- clôture_de_l_exercice_de_l_option: |2025-12-31| -- taux_de_l_intérêt_légal: 0,0
+      };
+      Créance {
+        -- nature: Famille -- année_d_origine: 2025
+        -- période_d_imputation_échue: faux -- motif: AucunMotif
+        -- procédure: AucuneProcédure -- date_d_ouverture_de_la_procédure: |2026-01-01|
+        -- montant: 3 000 € -- date_de_la_demande: |2026-05-15|
+        -- clôture_de_l_exercice_de_l_option: |2025-12-31| -- taux_de_l_intérêt_légal: 0,0
+      };
+      Créance {
+        -- nature: ReportEnArrièreDesDéficits -- année_d_origine: 2024
+        -- période_d_imputation_échue: faux -- motif: PetiteOuMoyenneEntreprise
+        -- procédure: AucuneProcédure -- date_d_ouverture_de_la_procédure: |2026-01-01|
+        -- montant: 10 000 € -- date_de_la_demande: |2026-05-15|
+        -- clôture_de_l_exercice_de_l_option: |2024-12-31| -- taux_de_l_intérêt_légal: 0,03
+      }
+    ]
+    -- imputations: [ Imputation { -- montant_à_utiliser: 1 500 € -- date_de_l_échéance: |2026-06-15| } ]
+  }
+  assertion (transforme chaque l parmi r.lignes en l.cas)
+    = [RestitutionImmédiateEntreprise; NonReportableRestituable; NonRemboursable]
+  assertion (transforme chaque l parmi r.lignes en l.motif_à_servir) = [vrai; faux; faux]
+  assertion r.total_des_remboursements_demandés = 45 001 €
+  assertion r.total_à_utiliser = 1 500 €
+  assertion r.créances_non_remboursables = 1
+  assertion non r.lignes_au_delà_du_cadre
+
+#[test]
+déclaration champ d'application TestIntérêtNul:
+  résultat r contenu LigneRemplie
+
+champ d'application TestIntérêtNul:
+  # Demande en décembre de la cinquième année : le premier jour du mois
+  # suivant est après le terme, pas d'intérêt.
+  définition r égal à (résultat de LigneDeDemande avec {
+    -- créance: Créance {
+      -- nature: ReportEnArrièreDesDéficits -- année_d_origine: 2021
+      -- période_d_imputation_échue: faux -- motif: AucunMotif
+      -- procédure: Sauvegarde -- date_d_ouverture_de_la_procédure: |2026-11-01|
+      -- montant: 5 000 € -- date_de_la_demande: |2026-12-10|
+      -- clôture_de_l_exercice_de_l_option: |2021-12-31| -- taux_de_l_intérêt_légal: 0,05
+    }
+  }).ligne
+  assertion r.début_des_intérêts = |2027-01-01|
+  assertion r.jours_d_intérêts = 0
+  assertion r.remboursement_demandé = 5 000 €
+
+#[test]
+déclaration champ d'application TestCadresIIàIV:
+  résultat c contenu Cession
+  résultat t contenu Transferts
+  résultat v contenu Reversements
+
+champ d'application TestCadresIIàIV:
+  définition c égal à résultat de Cession avec {
+    -- lignes: [
+      LigneDeCession { -- nature: ReportEnArrièreDesDéficits -- date_de_clôture: |2025-12-31|
+        -- date_de_cession: |2026-01-01| -- montant: 25 000 000 € };
+      LigneDeCession { -- nature: CréditDImpôtRecherche -- date_de_clôture: |2025-12-31|
+        -- date_de_cession: |2026-01-01| -- montant: 1 000 € }
+    ]
+  }
+  assertion non c.cession_possible
+  assertion c.total_des_cessions = 25 001 000 €
+  définition t égal à résultat de Transferts avec {
+    -- lignes: [
+      LigneDeTransfert { -- nature: CréditDImpôtRecherche -- date_de_clôture: |2025-12-31|
+        -- date_du_transfert: |2026-06-30| -- montant: 12 345,50 € }
+    ]
+  }
+  assertion t.total_des_transferts = 12 346 €
+  définition v égal à résultat de Reversements avec {
+    -- lignes: [
+      LigneDeReversement { -- nature: Famille -- date_de_clôture: |2025-12-31|
+        -- date_du_transfert: |2026-06-30| -- montant: 800 € -- intérêt_de_retard: 12 € }
+    ]
+  }
+  assertion v.total_des_reversements = 800 €
+  assertion v.total_des_intérêts_de_retard = 12 €
+```

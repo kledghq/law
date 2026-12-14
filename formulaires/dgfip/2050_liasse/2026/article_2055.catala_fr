@@ -94,19 +94,39 @@ déclaration champ d'application PostesDérogatoires:
   résultat total_mouvement_net contenu argent
 
 déclaration champ d'application AmortissementsDérogatoires:
-  # Trois lignes : cases M9, RP et N7 (colonne 1).
+  # Trois lignes, dans l'ordre du formulaire : frais d'établissement, fonds
+  # commercial, autres immobilisations incorporelles. Une liste par colonne,
+  # ses cases dans cet ordre.
+  # Colonne 1, dotations, différentiel de durée et autres : cases M9, RP, N7.
   entrée incorporelles_dotations_durée contenu liste de argent
+  # Colonne 2, dotations, mode dégressif : cases N1, RQ, N8.
   entrée incorporelles_dotations_dégressif contenu liste de argent
+  # Colonne 3, dotations, amortissement fiscal exceptionnel : cases N2, RR, P6.
   entrée incorporelles_dotations_exceptionnel contenu liste de argent
+  # Colonne 4, reprises, différentiel de durée et autres : cases N3, RS, P7.
   entrée incorporelles_reprises_durée contenu liste de argent
+  # Colonne 5, reprises, mode dégressif : cases N4, RT, P8.
   entrée incorporelles_reprises_dégressif contenu liste de argent
+  # Colonne 6, reprises, amortissement fiscal exceptionnel : cases N5, RU, P9.
   entrée incorporelles_reprises_exceptionnel contenu liste de argent
-  # Neuf lignes : cases Q2, Q9, R7, S5, T3, U1, U8, V6 et W4 (colonne 1).
+  # Neuf lignes, dans l'ordre du formulaire : terrains, constructions sur sol
+  # propre, sur sol d'autrui, installations générales, agencements et
+  # aménagements des constructions, installations techniques, matériel et
+  # outillage, autres installations générales, agencements et aménagements
+  # divers, matériel de transport, matériel de bureau et informatique,
+  # mobilier, emballages récupérables et divers. Une liste par colonne, ses
+  # cases dans cet ordre.
+  # Colonne 1 : cases Q2, Q9, R7, S5, T3, U1, U8, V6, W4.
   entrée corporelles_dotations_durée contenu liste de argent
+  # Colonne 2 : cases Q3, R1, R8, S6, T4, U2, U9, V7, W5.
   entrée corporelles_dotations_dégressif contenu liste de argent
+  # Colonne 3 : cases Q4, R2, R9, S7, T5, U3, V1, V8, W6.
   entrée corporelles_dotations_exceptionnel contenu liste de argent
+  # Colonne 4 : cases Q5, R3, S1, S8, T6, U4, V2, V9, W7.
   entrée corporelles_reprises_durée contenu liste de argent
+  # Colonne 5 : cases Q6, R4, S2, S9, T7, U5, V3, W1, W8.
   entrée corporelles_reprises_dégressif contenu liste de argent
+  # Colonne 6 : cases Q7, R5, S3, T1, T8, U6, V4, W2, W9.
   entrée corporelles_reprises_exceptionnel contenu liste de argent
   # Frais d'acquisition de titres de participations : colonnes 1 et 4.
   entrée ligne_nl contenu argent
@@ -115,9 +135,12 @@ déclaration champ d'application AmortissementsDérogatoires:
   entrée ligne_tm contenu argent
   entrée ligne_tn contenu argent
   interne arrondi_de contenu argent dépend de montant contenu argent
-  # Total I : RW, RX, RY, RZ, SB, SC, SD.
+  # Total I : RW, RX, RY, RZ, SB, SC, SD. Mouvement net à la fin de
+  # l'exercice de chaque ligne (mouvements_nets) : cases N6, RV, Q1.
   résultat incorporelles contenu PostesDérogatoires
-  # Total II : X2, X3, X4, X5, X6, X7, X8.
+  # Total II : X2, X3, X4, X5, X6, X7, X8. Mouvement net à la fin de
+  # l'exercice de chaque ligne (mouvements_nets) : cases Q8, R6, S4, T2, T9,
+  # U7, V5, W3, X1.
   résultat corporelles contenu PostesDérogatoires
   résultat ligne_no contenu argent
   résultat ligne_np contenu argent

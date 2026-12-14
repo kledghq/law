@@ -643,6 +643,8 @@ champ d'application CodeDeCase:
     -- LigneF6: 37
     -- LigneF7: 43
     -- LigneF8: 39
+    # F9, opérations internes réalisées entre membres d'un assujetti unique :
+    # case 0061.
     -- LigneF9: 61
 ```
 

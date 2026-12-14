@@ -9,7 +9,7 @@
  */
 
 import * as R from '@kledg/catala-runtime'
-import { art, cents, count, day, iso, money, type Dated } from './common.js'
+import { art, cents, count, day, iso, money, type Dated, type LawSource } from './common.js'
 import { percentOf } from './decimals.js'
 import * as BareRental from '../generated/Cgi_1447.js'
 import * as Base from '../generated/Cgi_1467.js'
@@ -26,6 +26,7 @@ import * as Cap from '../generated/Cgi_1647_b_sexies.js'
 import * as Minimum from '../generated/Cgi_1647_d.js'
 import * as CfeInst from '../generated/Cgi_1679_quinquies.js'
 import * as CfeSurcharge from '../generated/Cgi_1731_b.js'
+import * as DueDay from '../generated/Cgian4_199_0.js'
 import * as CvaeInst from '../generated/Cgi_1679_septies.js'
 import * as VehAmount from '../generated/Cibs_l421_107.js'
 import * as Cvae2025 from '../generated/Loi_2025_127_62.js'
@@ -101,6 +102,22 @@ export function cvaeLiability(input: { year: number; turnoverCents: number }): D
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
   const r = Liability.assujettissement({ dateAppreciationIn: day(asOf), chiffreAffairesIn: money(input.turnoverCents, 'turnoverCents') })
   return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1586 ter', idOf(IDS_1586_TER, texte.tag))], thresholdCents: cents(r.seuil), liable: r.soumise, rateSetByArticle: r.tauxFixeParLArticle, ratePercent: number(r.taux) }
+}
+
+/** Turnover above which a company is subject to the CVAE (CGI art. 1586 ter, I: 152 500 €) and the last year of the CVAE (2029: the article is repealed on 1 January 2030, loi n° 2023-1322, art. 79, as amended by loi n° 2025-127, art. 62), as cvaeLiability applies them; no rule from 2030. */
+export function cvaeLiabilityRules(input: { year: number }): Dated<{ liableAboveTurnoverCents: number; lastYear: number }> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = Liability.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = Liability.assujettissement({ dateAppreciationIn: day(asOf), chiffreAffairesIn: 0n })
+  return {
+    applicable: true,
+    asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 1586 ter', idOf(IDS_1586_TER, texte.tag)), art('Loi n° 2025-127 du 14 février 2025, art. 62', 'LEGIARTI000051173263')],
+    liableAboveTurnoverCents: cents(r.seuil),
+    lastYear: Number(r.derniereAnnee),
+  }
 }
 
 // CVAE: rate and amount (CGI art. 1586 quater)
@@ -414,6 +431,37 @@ export function cvaeInstalments(input: { year: number; previousYearCvaeCents: nu
   }
 }
 
+export interface CvaeInstalmentRules {
+  /** CVAE of the year before above which the instalments are due (3 000 € until 2020, 1 500 € since 2021). */
+  thresholdCents: number
+  /** Share of the CVAE of reference of each instalment (50). */
+  sharePercent: number
+  /** 15 June and 15 September of the year. */
+  firstDueOn: string
+  secondDueOn: string
+  /** Declaration of liquidation: second working day after 1 May of the next year. */
+  settlementDueOn: string
+}
+
+/** Threshold, share and days of the instalments of CVAE of `year` (CGI art. 1679 septies), as cvaeInstalments applies them whatever the CVAE. */
+export function cvaeInstalmentRules(input: { year: number }): Dated<CvaeInstalmentRules> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = CvaeInst.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = CvaeInst.acomptesCvae({ dateAppreciationIn: day(asOf), cotisationAnneePrecedenteIn: 0n, cotisationDeReferenceIn: 0n })
+  return {
+    applicable: true,
+    asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 1679 septies', idOf(IDS_1679_SEPTIES, texte.tag))],
+    thresholdCents: cents(r.seuil),
+    sharePercent: percentOf(r.fractionAcompte),
+    firstDueOn: iso(r.datePremierAcompte),
+    secondDueOn: iso(r.dateSecondAcompte),
+    settlementDueOn: iso(r.dateLiquidation),
+  }
+}
+
 // Plafonnement of the CET by the value added (CGI art. 1647 B sexies)
 
 const IDS_1647_B_SEXIES = {
@@ -519,6 +567,15 @@ export function cfeYearSituation(input: { year: number; creationYear: number }):
   const r = CfeYear.situationAnnee({ dateAppreciationIn: day(asOf), anneeCreationIn: count(input.creationYear, 'creationYear') })
   const situation = ({ AvantCreation: 'before-creation', AnneeDeCreation: 'creation-year', PremiereAnneeImposition: 'first-taxed-year', AnneeNormale: 'normal-year' } as const)[r.situation.tag]
   return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1478, II', idOf(IDS_1478, texte.tag))], situation, due: r.cotisationDue, baseShare: number(r.partDeLaBase), baseAtEndOfCreationYear: r.baseAu31DecembreDeLaCreation }
+}
+
+/** Reduction of the CFE base of the first year taxed, the year after the creation (CGI art. 1478, II, third paragraph: 50 %), as cfeYearSituation applies it. */
+export function cfeFirstYearReduction(input: { year: number }): Dated<{ reductionPercent: number }> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = CfeYear.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = CfeYear.situationAnnee({ dateAppreciationIn: day(asOf), anneeCreationIn: count(input.year - 1, 'year') })
+  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1478, II', idOf(IDS_1478, texte.tag))], reductionPercent: percentOf(r.reductionPremiereAnnee) }
 }
 
 // CFE: minimum base (CGI art. 1647 D)
@@ -946,6 +1003,29 @@ export function vehicleTaxExemption(input: { asOf: string; tax: VehicleTax; grou
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art(`CIBS, art. ${call.num}`, idOf(call.ids, texte.tag))], exempt: call.exempt(asOf) }
 }
 
+/**
+ * Whether a rental is short enough for the exemption of the CO2 tax (CIBS
+ * L421-129) and of the pollutant tax (L421-141), from 2022: the rental lies
+ * within one calendar month, or lasts at most thirty consecutive days
+ * (`from` and `to` both included).
+ */
+export function vehicleShortRental(input: { from: string; to: string }): Dated<{ shortRental: boolean; withinCalendarMonth: boolean; days: number; maxConsecutiveDays: number }> {
+  const co2 = Ex129.locationCourte({ premierJourIn: day(input.from), dernierJourIn: day(input.to) })
+  const pol = Ex141.locationCourte({ premierJourIn: day(input.from), dernierJourIn: day(input.to) })
+  if (!co2.applicable) return { applicable: false, asOf: input.from }
+  if (co2.locationCourte !== pol.locationCourte) throw new Error('L421-129 and L421-141 disagree')
+  return {
+    applicable: true,
+    asOf: input.from,
+    version: 'Cibsl421129_2022_01_01',
+    sources: [art('CIBS, art. L421-129', 'LEGIARTI000044602957'), art('CIBS, art. L421-141', 'LEGIARTI000044602919')],
+    shortRental: co2.locationCourte,
+    withinCalendarMonth: co2.dansUnMoisCivil,
+    days: number(co2.dureeEnJours),
+    maxConsecutiveDays: Number(co2.joursConsecutifs),
+  }
+}
+
 // Vehicles whose costs a company bears (CIBS L421-95, 2°; L421-109 to L421-111)
 
 const IDS_L421_110: Record<string, string> = { Cibsl421110_2022_01_01: 'LEGIARTI000044603009', Cibsl421110_2022_08_18: 'LEGIARTI000046196651' }
@@ -1017,6 +1097,9 @@ export interface CvaeRateBand {
 export interface CvaeRateScale {
   /** I, a to e: the rate is nil below 500 000 €, then rises across bands b to d, flat in e. */
   bands: CvaeRateBand[]
+  /** Turnover from which the rate is the maximum of band e (50 000 000 €), and that rate: the start of the last band. */
+  maximumRateFromCents: number
+  maximumRatePercent: number
   /** II: dégrèvement for a turnover below `reliefBelowCents`. */
   reliefCents: number
   reliefBelowCents: number
@@ -1041,6 +1124,8 @@ export function cvaeRateScale(input: { year: number }): Dated<CvaeRateScale> {
       { fromCents: c, toCents: d, startPercent: number(r.baseD), risePercent: number(r.tauxD) },
       { fromCents: d, toCents: null, startPercent: number(r.tauxE), risePercent: 0 },
     ],
+    maximumRateFromCents: d,
+    maximumRatePercent: number(r.tauxE),
     reliefCents: cents(r.degrevementPetiteEntreprise),
     reliefBelowCents: cents(r.seuilDegrevement),
   }
@@ -1132,8 +1217,21 @@ export function cfeMinimumBaseTable(input: { asOf: string }): Dated<CfeMinimumBa
   }
 }
 
-/** Share of the CFE of the year before paid as an instalment (50 %) and the CFE from which it is due (3 000 €), CGI art. 1679 quinquies. */
-export function cfeInstalmentRules(input: { year: number }): Dated<{ sharePercent: number; thresholdCents: number }> {
+export interface CfeInstalmentRules {
+  /** Share of the CFE of the year before paid as an instalment (50). */
+  sharePercent: number
+  /** CFE of the year before from which the instalment is due (3 000 €). */
+  thresholdCents: number
+  /** Day the instalment is payable (31 May of the year). */
+  instalmentPayableFrom: string
+  /** Last day to pay it, the 15 of the next month (15 June); null when the version does not give it (before 2019). */
+  instalmentDueOn: string | null
+  /** Day the balance is payable from (1 December); its due day follows the avis d'imposition (art. 1663), which the article does not give. */
+  balancePayableFrom: string
+}
+
+/** Figures and days of the instalment of CFE of `year` (CGI art. 1679 quinquies), as cfeInstalment applies them whatever the CFE of the year before. */
+export function cfeInstalmentRules(input: { year: number }): Dated<CfeInstalmentRules> {
   const asOf = firstOfYear(input.year)
   const { texte } = CfeInst.texteApplicable({ dateAppreciationIn: day(asOf) })
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
@@ -1145,7 +1243,21 @@ export function cfeInstalmentRules(input: { year: number }): Dated<{ sharePercen
     sources: [art('CGI, art. 1679 quinquies', idOf(IDS_1679_QUINQUIES, texte.tag))],
     sharePercent: percentOf(r.fractionAcompte),
     thresholdCents: cents(r.seuil),
+    instalmentPayableFrom: iso(r.dateExigibiliteAcompte),
+    instalmentDueOn: r.dateLimiteConnue ? iso(r.dateLimiteAcompte) : null,
+    balancePayableFrom: iso(r.dateExigibiliteSolde),
   }
+}
+
+/**
+ * A payment deadline of the CGI moved to the first working day after it when
+ * it falls on a Saturday, a Sunday or a public holiday (CGI ann. IV art.
+ * 199-0, from 2004; public holidays of C. trav. L3133-1). Returned as given
+ * before 2004.
+ */
+export function paymentDeadline(input: { dueOn: string }): { dueOn: string; moved: boolean; sources: LawSource[] } {
+  const r = DueDay.prorogation({ dateLimiteIn: day(input.dueOn) })
+  return { dueOn: iso(r.dateLimiteProrogee), moved: r.prorogee, sources: [art('CGI, annexe IV, art. 199-0', 'LEGIARTI000006301997')] }
 }
 
 export interface VehicleE85AllowanceRules {

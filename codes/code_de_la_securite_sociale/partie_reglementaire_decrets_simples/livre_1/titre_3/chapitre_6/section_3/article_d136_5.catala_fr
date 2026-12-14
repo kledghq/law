@@ -32,6 +32,10 @@ déclaration champ d'application BornesAbattement:
   entrée plafond contenu argent
   interne texte contenu Texte
   résultat applicable contenu booléen
+  # Parts du plafond (I, 1,76 % ; II, 130 %), données en résultat pour que
+  # l'API les expose.
+  résultat fraction_plancher contenu décimal
+  résultat fraction_plafond contenu décimal
   résultat plancher contenu argent
   résultat plafond_abattement contenu argent
 ```
@@ -70,10 +74,11 @@ champ d'application BornesAbattement:
     texte sous forme Securitesocialed1365_2024_07_07
     et date_appréciation >= |2025-01-01|
   # I : 1,76 % du plafond.
-  définition plancher égal à si applicable alors plafond * 0,0176 sinon 0 €
+  définition fraction_plancher égal à si applicable alors 0,0176 sinon 0,0
+  définition plancher égal à plafond * fraction_plancher
   # II : 130 % du plafond.
-  définition plafond_abattement égal à
-    si applicable alors plafond * 1,3 sinon 0 €
+  définition fraction_plafond égal à si applicable alors 1,3 sinon 0,0
+  définition plafond_abattement égal à plafond * fraction_plafond
 ```
 
 ### Tests
@@ -140,4 +145,20 @@ champ d'application TestAuDelàDe2Puissance31:
   }
   assertion r.plancher = 528 000 €
   assertion r.plafond_abattement = 39 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFractions:
+  résultat r contenu BornesAbattement
+  résultat avant contenu BornesAbattement
+
+champ d'application TestFractions:
+  définition r égal à résultat de BornesAbattement avec {
+    -- date_appréciation: |2025-01-01| -- plafond: 0 € }
+  # Texte en vigueur, période de 2024 : pas d'abattement.
+  définition avant égal à résultat de BornesAbattement avec {
+    -- date_appréciation: |2024-12-31| -- plafond: 0 € }
+  assertion r.fraction_plancher = 1,76 % et r.fraction_plafond = 130 %
+  assertion avant.fraction_plancher = 0,0 et avant.fraction_plafond = 0,0
 ```

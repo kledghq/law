@@ -19,109 +19,114 @@ import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 import * as f2050_2025Arrondis from "./F2050_2025_arrondis.js"
 
-const $P0 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 40, 11, 40, 21, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P1 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 42, 12, 42, 15, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P2 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 43, 12, 43, 27, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P3 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 44, 12, 44, 23, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P4 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 45, 12, 45, 27, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P5 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 46, 12, 46, 26, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P6 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 47, 12, 47, 21, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P7 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 73, 11, 73, 21, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P8 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 75, 12, 75, 24, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P9 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 76, 12, 76, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P10 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 78, 12, 78, 19, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P11 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 80, 12, 80, 25, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P12 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 81, 12, 81, 27, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P13 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 82, 12, 82, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P14 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 83, 12, 83, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P15 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 84, 12, 84, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P16 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 85, 12, 85, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P17 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 86, 12, 86, 31, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P18 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 87, 12, 87, 30, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P19 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 93, 5, 93, 97, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P20 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 98, 5, 99, 59, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P21 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 98, 39, 98, 67, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P22 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 101, 5, 101, 72, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P23 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 104, 5, 104, 88, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P24 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 106, 5, 106, 92, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P25 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 108, 5, 108, 91, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P26 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 110, 5, 110, 72, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P27 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 114, 5, 114, 97, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P28 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 117, 34, 121, 4, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P29 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 124, 5, 124, 77, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P30 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 126, 29, 130, 4, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P31 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 132, 35, 136, 4, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P32 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 138, 5, 139, 37, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P33 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 143, 5, 143, 79, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P34 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 145, 5, 146, 36, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P35 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 148, 5, 149, 35, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P36 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 151, 5, 151, 73, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P37 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 156, 5, 157, 15, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P38 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 159, 5, 160, 15, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P39 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 604, 12, 604, 18, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P40 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 612, 12, 612, 18, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P41 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 617, 28, 679, 4, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P42 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 682, 29, 682, 56, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P43 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 687, 5, 693, 49, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P44 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 687, 22, 687, 29, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P45 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 701, 12, 701, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P46 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 707, 23, 726, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P47 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 727, 3, 727, 73, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P48 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 727, 13, 727, 73, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P49 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 728, 3, 728, 52, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P50 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 729, 3, 729, 93, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P51 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 729, 13, 729, 93, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P52 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 730, 3, 730, 45, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P53 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 731, 3, 731, 49, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P54 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 732, 3, 732, 48, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P55 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 733, 3, 733, 43, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P56 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 734, 3, 734, 48, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P57 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 735, 3, 735, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P58 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 736, 3, 736, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P59 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 737, 3, 737, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P60 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 738, 3, 738, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P61 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 739, 3, 739, 62, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P62 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 740, 3, 740, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P63 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 741, 3, 741, 33, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P64 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 742, 3, 742, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P65 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 746, 12, 746, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P66 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 751, 23, 770, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P67 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 771, 3, 771, 33, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P68 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 772, 3, 772, 48, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P69 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 773, 3, 773, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P70 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 773, 13, 773, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P71 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 774, 3, 774, 30, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P72 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 775, 3, 775, 33, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P73 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 776, 3, 776, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P74 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 777, 3, 777, 33, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P75 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 781, 12, 781, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P76 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 788, 23, 807, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P77 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 808, 3, 808, 96, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P78 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 808, 13, 808, 96, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P79 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 809, 3, 809, 50, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P80 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 810, 3, 810, 39, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P81 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 811, 3, 811, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P82 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 812, 3, 812, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P83 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 813, 3, 813, 33, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P84 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 819, 12, 819, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P85 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 820, 12, 820, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P86 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 823, 23, 823, 50, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P87 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 824, 3, 824, 36, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P88 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 825, 23, 825, 116, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P89 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 826, 3, 826, 68, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P90 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 826, 45, 826, 68, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P91 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 832, 12, 832, 20, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P92 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 833, 12, 833, 19, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P93 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 834, 12, 834, 25, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P94 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 837, 30, 837, 136, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P95 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 838, 3, 839, 98, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P96 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 839, 48, 839, 75, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P97 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 839, 79, 839, 97, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P98 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 840, 29, 840, 135, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P99 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 841, 3, 841, 80, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P100 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 841, 51, 841, 80, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P101 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 842, 35, 842, 134, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
-const $P102 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 843, 3, 843, 47, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P0 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 41, 11, 41, 21, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P1 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 43, 12, 43, 15, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P2 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 44, 12, 44, 27, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P3 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 45, 12, 45, 23, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P4 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 46, 12, 46, 27, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P5 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 47, 12, 47, 26, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P6 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 48, 12, 48, 21, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P7 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 74, 11, 74, 21, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P8 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 76, 12, 76, 24, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P9 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 77, 12, 77, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P10 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 79, 12, 79, 19, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P11 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 81, 12, 81, 25, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P12 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 82, 12, 82, 27, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P13 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 83, 12, 83, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P14 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 84, 12, 84, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P15 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 85, 12, 85, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P16 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 86, 12, 86, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P17 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 87, 12, 87, 31, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P18 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 88, 12, 88, 30, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P19 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 94, 5, 94, 97, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P20 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 99, 5, 100, 59, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P21 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 99, 39, 99, 67, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P22 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 102, 5, 102, 72, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P23 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 105, 5, 105, 88, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P24 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 107, 5, 107, 92, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P25 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 109, 5, 109, 91, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P26 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 111, 5, 111, 72, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P27 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 115, 5, 115, 97, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P28 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 118, 34, 122, 4, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P29 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 125, 5, 125, 77, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P30 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 127, 29, 131, 4, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P31 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 133, 35, 137, 4, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P32 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 139, 5, 140, 37, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P33 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 144, 5, 144, 79, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P34 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 146, 5, 147, 36, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P35 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 149, 5, 150, 35, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P36 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 152, 5, 152, 73, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P37 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 157, 5, 158, 15, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P38 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 160, 5, 161, 15, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P39 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 605, 12, 605, 18, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P40 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 613, 12, 613, 18, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P41 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 618, 28, 680, 4, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P42 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 683, 29, 683, 56, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P43 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 688, 5, 694, 49, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P44 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 688, 22, 688, 29, ["Lignes du tableau et comptes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P45 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 712, 12, 712, 20, ["Titres mis en équivalence", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P46 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 718, 5, 719, 64, ["Titres mis en équivalence", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P47 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 727, 12, 727, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P48 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 733, 23, 752, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P49 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 753, 3, 753, 73, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P50 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 753, 13, 753, 73, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P51 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 754, 3, 754, 52, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P52 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 755, 3, 755, 93, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P53 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 755, 13, 755, 93, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P54 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 756, 3, 756, 45, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P55 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 757, 3, 757, 49, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P56 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 758, 3, 758, 48, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P57 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 759, 3, 759, 43, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P58 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 760, 3, 760, 48, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P59 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 761, 3, 761, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P60 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 762, 3, 762, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P61 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 763, 3, 763, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P62 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 764, 3, 764, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P63 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 765, 3, 765, 62, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P64 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 766, 3, 766, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P65 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 767, 3, 767, 33, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P66 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 768, 3, 768, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P67 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 772, 12, 772, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P68 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 777, 23, 796, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P69 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 797, 3, 797, 33, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P70 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 798, 3, 798, 48, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P71 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 799, 3, 799, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P72 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 799, 13, 799, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P73 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 800, 3, 800, 30, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P74 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 801, 3, 801, 33, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P75 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 802, 3, 802, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P76 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 803, 3, 803, 33, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P77 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 807, 12, 807, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P78 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 814, 23, 833, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P79 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 834, 3, 834, 96, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P80 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 834, 13, 834, 96, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P81 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 835, 3, 835, 50, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P82 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 836, 3, 836, 39, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P83 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 837, 3, 837, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P84 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 838, 3, 838, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P85 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 839, 3, 839, 33, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P86 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 845, 12, 845, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P87 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 846, 12, 846, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P88 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 849, 23, 849, 50, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P89 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 850, 3, 850, 36, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P90 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 851, 23, 851, 116, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P91 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 852, 3, 852, 68, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P92 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 852, 45, 852, 68, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P93 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 858, 12, 858, 20, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P94 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 859, 12, 859, 19, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P95 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 860, 12, 860, 25, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P96 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 863, 30, 863, 136, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P97 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 864, 3, 865, 98, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P98 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 865, 48, 865, 75, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P99 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 865, 79, 865, 97, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P100 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 866, 29, 866, 135, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P101 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 867, 3, 867, 80, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P102 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 867, 51, 867, 80, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P103 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 868, 35, 868, 134, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P104 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 869, 3, 869, 47, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P105 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 875, 12, 875, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P106 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 878, 23, 880, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
+const $P107 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr", 881, 3, 881, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2056-SD : Provisions inscrites au bilan"])
 
 export type CaseDuFormulaire =
   | R.Enum<"Case3T", R.Unit>
@@ -517,6 +522,10 @@ export interface LignesDuCompte {
   readonly lignes: readonly (Ligne)[];
 }
 
+export interface TitresMisEnEquivalence {
+  readonly ligne10: R.Money;
+}
+
 export interface TestProvisions {
   readonly r: ProvisionsInscritesAuBilan;
 }
@@ -538,6 +547,10 @@ export interface TestDontDotationsEtReprises {
   readonly dotation: LignesDuCompte;
   readonly reprise: LignesDuCompte;
   readonly amortissement: LignesDuCompte;
+}
+
+export interface TestTitresMisEnEquivalence {
+  readonly r: TitresMisEnEquivalence;
 }
 
 export interface PostesDeProvisionsIn {
@@ -575,6 +588,10 @@ export interface LignesDuCompteIn {
   readonly soldeDebiteurIn: boolean;
 }
 
+export interface TitresMisEnEquivalenceIn {
+  readonly montantDeLaDepreciationIn: R.Money;
+}
+
 export interface TestProvisionsIn {
 }
 
@@ -590,7 +607,10 @@ export interface TestLignesDuTableauIn {
 export interface TestDontDotationsEtReprisesIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102];
+export interface TestTitresMisEnEquivalenceIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107];
 
 export function postesDeProvisions(postesDeProvisionsIn: PostesDeProvisionsIn): PostesDeProvisions {
   let debut!: readonly (R.Money)[];
@@ -972,6 +992,27 @@ export function lignesDuCompte(lignesDuCompteIn: LignesDuCompteIn): LignesDuComp
   return { lignes: lignes };
 }
 
+export function titresMisEnEquivalence(titresMisEnEquivalenceIn: TitresMisEnEquivalenceIn): TitresMisEnEquivalence {
+  let montantDeLaDepreciation!: R.Money;
+  let ligne10!: R.Money;
+  let result!: f2050_2025Arrondis.ArrondiFiscal;
+  let result1!: f2050_2025Arrondis.ArrondiFiscal;
+  let ligne10__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let arg!: readonly [R.Money, R.SourcePosition];
+  montantDeLaDepreciation = titresMisEnEquivalenceIn.montantDeLaDepreciationIn;
+  result = f2050_2025Arrondis.arrondiFiscal({ montantIn: montantDeLaDepreciation });
+  result1 = { montantArrondi: result.montantArrondi };
+  ligne10__1 = R.present([result1.montantArrondi, loc[46]] as const);
+  if (ligne10__1.tag === "Absent") {
+    R.error("NoValue", loc[45]);
+  }
+  else if (ligne10__1.tag === "Present") {
+    arg = ligne10__1.value;
+    ligne10 = arg[0];
+  }
+  return { ligne10: ligne10 };
+}
+
 export function testProvisions(testProvisionsIn: TestProvisionsIn): TestProvisions {
   let r!: ProvisionsInscritesAuBilan;
   let result!: ProvisionsInscritesAuBilan;
@@ -980,77 +1021,77 @@ export function testProvisions(testProvisionsIn: TestProvisionsIn): TestProvisio
   let arg!: readonly [ProvisionsInscritesAuBilan, R.SourcePosition];
   result = provisionsInscritesAuBilan({ reglementeesDebutIn: [BigInt(0), BigInt(0), BigInt(0), BigInt(2600000000), BigInt(0), BigInt(0)], reglementeesDotationsIn: [BigInt(0), BigInt(0), BigInt(0), BigInt(300000000), BigInt(0), BigInt(0)], reglementeesReprisesIn: [BigInt(0), BigInt(0), BigInt(0), BigInt(100000000), BigInt(0), BigInt(0)], ligneD3In: BigInt(0), ligneD4In: BigInt(0), ligneD5In: BigInt(0), risquesDebutIn: [BigInt(5000000), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0)], risquesDotationsIn: [BigInt(1000050), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(400000)], risquesReprisesIn: [BigInt(5000000), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0)], depreciationsDebutIn: [BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(800000), BigInt(0)], depreciationsDotationsIn: [BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(250000), BigInt(0)], depreciationsReprisesIn: [BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(100000), BigInt(0)], ligneUeIn: BigInt(1650100), ligneUgIn: BigInt(0), ligneUjIn: BigInt(300000000), ligneUfIn: BigInt(5100000), ligneUhIn: BigInt(0), ligneUkIn: BigInt(100000000) });
   result1 = { reglementees: result.reglementees, ligneD6: result.ligneD6, risques: result.risques, depreciations: result.depreciations, montantNegatif: result.montantNegatif, ligne7c: result.ligne7c, ligneUb: result.ligneUb, ligneUc: result.ligneUc, ligneUd: result.ligneUd, dotationsVentilees: result.dotationsVentilees, reprisesVentilees: result.reprisesVentilees };
-  r__1 = R.present([result1, loc[46]] as const);
+  r__1 = R.present([result1, loc[48]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[45]);
+    R.error("NoValue", loc[47]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[48], r.reglementees.fin, [BigInt(0), BigInt(0), BigInt(0), BigInt(2800000000), BigInt(0), BigInt(0)]))) {
-    r;
-    R.error("AssertionFailed", loc[47]);
-  }
-  if ((!(r.reglementees.totalFin === BigInt(2800000000)))) {
+  if ((!R.eq(loc[50], r.reglementees.fin, [BigInt(0), BigInt(0), BigInt(0), BigInt(2800000000), BigInt(0), BigInt(0)]))) {
     r;
     R.error("AssertionFailed", loc[49]);
   }
-  if ((!R.eq(loc[51], r.risques.fin, [BigInt(1000100), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(400000)]))) {
+  if ((!(r.reglementees.totalFin === BigInt(2800000000)))) {
     r;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[51]);
   }
-  if ((!(r.risques.totalDebut === BigInt(5000000)))) {
+  if ((!R.eq(loc[53], r.risques.fin, [BigInt(1000100), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(400000)]))) {
     r;
     R.error("AssertionFailed", loc[52]);
   }
-  if ((!(r.risques.totalDotations === BigInt(1400100)))) {
-    r;
-    R.error("AssertionFailed", loc[53]);
-  }
-  if ((!(r.risques.totalReprises === BigInt(5000000)))) {
+  if ((!(r.risques.totalDebut === BigInt(5000000)))) {
     r;
     R.error("AssertionFailed", loc[54]);
   }
-  if ((!(r.risques.totalFin === BigInt(1400100)))) {
+  if ((!(r.risques.totalDotations === BigInt(1400100)))) {
     r;
     R.error("AssertionFailed", loc[55]);
   }
-  if ((!(r.depreciations.totalFin === BigInt(950000)))) {
+  if ((!(r.risques.totalReprises === BigInt(5000000)))) {
     r;
     R.error("AssertionFailed", loc[56]);
   }
-  if ((!(r.ligne7c === BigInt(2605800000)))) {
+  if ((!(r.risques.totalFin === BigInt(1400100)))) {
     r;
     R.error("AssertionFailed", loc[57]);
   }
-  if ((!(r.ligneUb === BigInt(301650100)))) {
+  if ((!(r.depreciations.totalFin === BigInt(950000)))) {
     r;
     R.error("AssertionFailed", loc[58]);
   }
-  if ((!(r.ligneUc === BigInt(105100000)))) {
+  if ((!(r.ligne7c === BigInt(2605800000)))) {
     r;
     R.error("AssertionFailed", loc[59]);
   }
-  if ((!(r.ligneUd === BigInt(2802350100)))) {
+  if ((!(r.ligneUb === BigInt(301650100)))) {
     r;
     R.error("AssertionFailed", loc[60]);
   }
-  if ((!(r.ligneUd === ((r.ligne7c + r.ligneUb) - r.ligneUc)))) {
+  if ((!(r.ligneUc === BigInt(105100000)))) {
     r;
     R.error("AssertionFailed", loc[61]);
   }
-  if ((!r.dotationsVentilees)) {
+  if ((!(r.ligneUd === BigInt(2802350100)))) {
     r;
     R.error("AssertionFailed", loc[62]);
   }
-  if ((!r.reprisesVentilees)) {
+  if ((!(r.ligneUd === ((r.ligne7c + r.ligneUb) - r.ligneUc)))) {
     r;
     R.error("AssertionFailed", loc[63]);
   }
-  if ((!(!r.montantNegatif))) {
+  if ((!r.dotationsVentilees)) {
     r;
     R.error("AssertionFailed", loc[64]);
+  }
+  if ((!r.reprisesVentilees)) {
+    r;
+    R.error("AssertionFailed", loc[65]);
+  }
+  if ((!(!r.montantNegatif))) {
+    r;
+    R.error("AssertionFailed", loc[66]);
   }
   return { r: r };
 }
@@ -1063,9 +1104,9 @@ export function testMajorationsEtVentilation(testMajorationsEtVentilationIn: Tes
   let arg!: readonly [ProvisionsInscritesAuBilan, R.SourcePosition];
   result = provisionsInscritesAuBilan({ reglementeesDebutIn: [BigInt(0), BigInt(0), BigInt(0), BigInt(1000000), BigInt(0), BigInt(0)], reglementeesDotationsIn: [BigInt(0), BigInt(0), BigInt(0), BigInt(200000), BigInt(0), BigInt(0)], reglementeesReprisesIn: [BigInt(0), BigInt(0), BigInt(0), BigInt(50000), BigInt(0), BigInt(0)], ligneD3In: BigInt(300000), ligneD4In: BigInt(60000), ligneD5In: BigInt(10000), risquesDebutIn: [BigInt(100000)], risquesDotationsIn: [BigInt(0)], risquesReprisesIn: [BigInt(120000)], depreciationsDebutIn: [], depreciationsDotationsIn: [], depreciationsReprisesIn: [], ligneUeIn: BigInt(0), ligneUgIn: BigInt(0), ligneUjIn: BigInt(150000), ligneUfIn: BigInt(120000), ligneUhIn: BigInt(0), ligneUkIn: BigInt(50000) });
   result1 = { reglementees: result.reglementees, ligneD6: result.ligneD6, risques: result.risques, depreciations: result.depreciations, montantNegatif: result.montantNegatif, ligne7c: result.ligne7c, ligneUb: result.ligneUb, ligneUc: result.ligneUc, ligneUd: result.ligneUd, dotationsVentilees: result.dotationsVentilees, reprisesVentilees: result.reprisesVentilees };
-  r__1 = R.present([result1, loc[66]] as const);
+  r__1 = R.present([result1, loc[68]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[65]);
+    R.error("NoValue", loc[67]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1073,31 +1114,31 @@ export function testMajorationsEtVentilation(testMajorationsEtVentilationIn: Tes
   }
   if ((!(r.ligneD6 === BigInt(350000)))) {
     r;
-    R.error("AssertionFailed", loc[67]);
+    R.error("AssertionFailed", loc[69]);
   }
   if ((!(r.reglementees.totalFin === BigInt(1150000)))) {
     r;
-    R.error("AssertionFailed", loc[68]);
+    R.error("AssertionFailed", loc[70]);
   }
-  if ((!R.eq(loc[70], r.risques.fin, [BigInt(-20000)]))) {
-    r;
-    R.error("AssertionFailed", loc[69]);
-  }
-  if ((!r.montantNegatif)) {
+  if ((!R.eq(loc[72], r.risques.fin, [BigInt(-20000)]))) {
     r;
     R.error("AssertionFailed", loc[71]);
   }
-  if ((!(r.ligneUb === BigInt(200000)))) {
-    r;
-    R.error("AssertionFailed", loc[72]);
-  }
-  if ((!(!r.dotationsVentilees))) {
+  if ((!r.montantNegatif)) {
     r;
     R.error("AssertionFailed", loc[73]);
   }
-  if ((!r.reprisesVentilees)) {
+  if ((!(r.ligneUb === BigInt(200000)))) {
     r;
     R.error("AssertionFailed", loc[74]);
+  }
+  if ((!(!r.dotationsVentilees))) {
+    r;
+    R.error("AssertionFailed", loc[75]);
+  }
+  if ((!r.reprisesVentilees)) {
+    r;
+    R.error("AssertionFailed", loc[76]);
   }
   return { r: r };
 }
@@ -1110,37 +1151,37 @@ export function testMarchesATerme(testMarchesATermeIn: TestMarchesATermeIn): Tes
   let arg!: readonly [ProvisionsInscritesAuBilan, R.SourcePosition];
   result = provisionsInscritesAuBilan({ reglementeesDebutIn: [], reglementeesDotationsIn: [], reglementeesReprisesIn: [], ligneD3In: BigInt(0), ligneD4In: BigInt(0), ligneD5In: BigInt(0), risquesDebutIn: [BigInt(0), BigInt(0), BigInt(300000000000), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0)], risquesDotationsIn: [BigInt(0), BigInt(0), BigInt(50000000050), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0)], risquesReprisesIn: [BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0)], depreciationsDebutIn: [], depreciationsDotationsIn: [], depreciationsReprisesIn: [], ligneUeIn: BigInt(0), ligneUgIn: BigInt(50000000050), ligneUjIn: BigInt(0), ligneUfIn: BigInt(0), ligneUhIn: BigInt(0), ligneUkIn: BigInt(0) });
   result1 = { reglementees: result.reglementees, ligneD6: result.ligneD6, risques: result.risques, depreciations: result.depreciations, montantNegatif: result.montantNegatif, ligne7c: result.ligne7c, ligneUb: result.ligneUb, ligneUc: result.ligneUc, ligneUd: result.ligneUd, dotationsVentilees: result.dotationsVentilees, reprisesVentilees: result.reprisesVentilees };
-  r__1 = R.present([result1, loc[76]] as const);
+  r__1 = R.present([result1, loc[78]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[75]);
+    R.error("NoValue", loc[77]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[78], r.risques.fin, [BigInt(0), BigInt(0), BigInt(350000000100), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0)]))) {
-    r;
-    R.error("AssertionFailed", loc[77]);
-  }
-  if ((!(r.risques.totalFin === BigInt(350000000100)))) {
+  if ((!R.eq(loc[80], r.risques.fin, [BigInt(0), BigInt(0), BigInt(350000000100), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0)]))) {
     r;
     R.error("AssertionFailed", loc[79]);
   }
-  if ((!(r.ligneUb === BigInt(50000000100)))) {
-    r;
-    R.error("AssertionFailed", loc[80]);
-  }
-  if ((!(r.ligneUd === BigInt(350000000100)))) {
+  if ((!(r.risques.totalFin === BigInt(350000000100)))) {
     r;
     R.error("AssertionFailed", loc[81]);
   }
-  if ((!r.dotationsVentilees)) {
+  if ((!(r.ligneUb === BigInt(50000000100)))) {
     r;
     R.error("AssertionFailed", loc[82]);
   }
-  if ((!r.reprisesVentilees)) {
+  if ((!(r.ligneUd === BigInt(350000000100)))) {
     r;
     R.error("AssertionFailed", loc[83]);
+  }
+  if ((!r.dotationsVentilees)) {
+    r;
+    R.error("AssertionFailed", loc[84]);
+  }
+  if ((!r.reprisesVentilees)) {
+    r;
+    R.error("AssertionFailed", loc[85]);
   }
   return { r: r };
 }
@@ -1158,9 +1199,9 @@ export function testLignesDuTableau(testLignesDuTableauIn: TestLignesDuTableauIn
   let testLignesDuTableau__1!: ((a0: Ligne) => boolean);
   result = lignesDuTableau({  });
   result1 = { lignes: result.lignes };
-  r__1 = R.present([result1, loc[86]] as const);
+  r__1 = R.present([result1, loc[88]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[84]);
+    R.error("NoValue", loc[86]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1168,9 +1209,9 @@ export function testLignesDuTableau(testLignesDuTableauIn: TestLignesDuTableauIn
   }
   result__1 = lignesDuCompte({ debutsDuNumeroIn: [BigInt(1), BigInt(14), BigInt(143)], soldeDebiteurIn: true });
   result1__1 = { lignes: result__1.lignes };
-  c__1 = R.present([result1__1, loc[88]] as const);
+  c__1 = R.present([result1__1, loc[90]] as const);
   if (c__1.tag === "Absent") {
-    R.error("NoValue", loc[85]);
+    R.error("NoValue", loc[87]);
   }
   else if (c__1.tag === "Present") {
     arg = c__1.value;
@@ -1178,14 +1219,14 @@ export function testLignesDuTableau(testLignesDuTableauIn: TestLignesDuTableauIn
   }
   if ((!(R.length(r.lignes) === BigInt(33)))) {
     r;
-    R.error("AssertionFailed", loc[87]);
+    R.error("AssertionFailed", loc[89]);
   }
   testLignesDuTableau__1 = (l: Ligne): boolean => {
-                             return R.eq(loc[90], l.ligne, R.inj("HausseDesPrix", R.UNIT, 2));
+                             return R.eq(loc[92], l.ligne, R.inj("HausseDesPrix", R.UNIT, 2));
   };
   if ((!(R.find(testLignesDuTableau__1, c.lignes).tag === "Present"))) {
     c;
-    R.error("AssertionFailed", loc[89]);
+    R.error("AssertionFailed", loc[91]);
   }
   return { r: r, c: c };
 }
@@ -1208,9 +1249,9 @@ export function testDontDotationsEtReprises(testDontDotationsEtReprisesIn: TestD
   let testDontDotationsEtReprises__2!: ((a0: Ligne) => boolean);
   result = lignesDuCompte({ debutsDuNumeroIn: [BigInt(6), BigInt(68), BigInt(681), BigInt(6817), BigInt(68174)], soldeDebiteurIn: true });
   result1 = { lignes: result.lignes };
-  dotation__1 = R.present([result1, loc[94]] as const);
+  dotation__1 = R.present([result1, loc[96]] as const);
   if (dotation__1.tag === "Absent") {
-    R.error("NoValue", loc[91]);
+    R.error("NoValue", loc[93]);
   }
   else if (dotation__1.tag === "Present") {
     arg = dotation__1.value;
@@ -1218,9 +1259,9 @@ export function testDontDotationsEtReprises(testDontDotationsEtReprisesIn: TestD
   }
   result__1 = lignesDuCompte({ debutsDuNumeroIn: [BigInt(7), BigInt(78), BigInt(787), BigInt(7872), BigInt(78725)], soldeDebiteurIn: false });
   result1__1 = { lignes: result__1.lignes };
-  reprise__1 = R.present([result1__1, loc[98]] as const);
+  reprise__1 = R.present([result1__1, loc[100]] as const);
   if (reprise__1.tag === "Absent") {
-    R.error("NoValue", loc[92]);
+    R.error("NoValue", loc[94]);
   }
   else if (reprise__1.tag === "Present") {
     arg = reprise__1.value;
@@ -1228,33 +1269,56 @@ export function testDontDotationsEtReprises(testDontDotationsEtReprisesIn: TestD
   }
   result__2 = lignesDuCompte({ debutsDuNumeroIn: [BigInt(6), BigInt(68), BigInt(681), BigInt(6811)], soldeDebiteurIn: true });
   result1__2 = { lignes: result__2.lignes };
-  amortissement__1 = R.present([result1__2, loc[101]] as const);
+  amortissement__1 = R.present([result1__2, loc[103]] as const);
   if (amortissement__1.tag === "Absent") {
-    R.error("NoValue", loc[93]);
+    R.error("NoValue", loc[95]);
   }
   else if (amortissement__1.tag === "Present") {
     arg = amortissement__1.value;
     amortissement = arg[0];
   }
   testDontDotationsEtReprises__1 = (l: Ligne): boolean => {
-                                     return (R.eq(loc[96], l.ligne, R.inj("DontDExploitation", R.UNIT, 30)) && R.eq(loc[97], l.cases, [R.inj("UE", R.UNIT, 120), R.inj("UF", R.UNIT, 121)]));
+                                     return (R.eq(loc[98], l.ligne, R.inj("DontDExploitation", R.UNIT, 30)) && R.eq(loc[99], l.cases, [R.inj("UE", R.UNIT, 120), R.inj("UF", R.UNIT, 121)]));
   };
   if ((!((R.length(dotation.lignes) === BigInt(1)) && (R.find(testDontDotationsEtReprises__1, dotation.lignes).tag === "Present")))) {
     dotation;
-    R.error("AssertionFailed", loc[95]);
+    R.error("AssertionFailed", loc[97]);
   }
   testDontDotationsEtReprises__2 = (l__1: Ligne): boolean => {
-                                     return R.eq(loc[100], l__1.ligne, R.inj("DontExceptionnelles", R.UNIT, 32));
+                                     return R.eq(loc[102], l__1.ligne, R.inj("DontExceptionnelles", R.UNIT, 32));
   };
   if ((!(R.find(testDontDotationsEtReprises__2, reprise.lignes).tag === "Present"))) {
     reprise;
-    R.error("AssertionFailed", loc[99]);
+    R.error("AssertionFailed", loc[101]);
   }
   if ((!(R.length(amortissement.lignes) === BigInt(0)))) {
     amortissement;
-    R.error("AssertionFailed", loc[102]);
+    R.error("AssertionFailed", loc[104]);
   }
   return { dotation: dotation, reprise: reprise, amortissement: amortissement };
+}
+
+export function testTitresMisEnEquivalence(testTitresMisEnEquivalenceIn: TestTitresMisEnEquivalenceIn): TestTitresMisEnEquivalence {
+  let r!: TitresMisEnEquivalence;
+  let result!: TitresMisEnEquivalence;
+  let result1!: TitresMisEnEquivalence;
+  let r__1!: R.Option<readonly [TitresMisEnEquivalence, R.SourcePosition]>;
+  let arg!: readonly [TitresMisEnEquivalence, R.SourcePosition];
+  result = titresMisEnEquivalence({ montantDeLaDepreciationIn: BigInt(3000000050) });
+  result1 = { ligne10: result.ligne10 };
+  r__1 = R.present([result1, loc[106]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[105]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(r.ligne10 === BigInt(3000000100)))) {
+    r;
+    R.error("AssertionFailed", loc[107]);
+  }
+  return { r: r };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -1625,6 +1689,17 @@ export const __tests: Record<string, () => unknown> = {
     }
     testDontDotationsEtReprisesTest = testDontDotationsEtReprises1;
     return testDontDotationsEtReprisesTest;
+  },
+  "TestTitresMisEnÉquivalence": () => {
+    let testTitresMisEnEquivalence1!: TestTitresMisEnEquivalence;
+    let testTitresMisEnEquivalenceTest!: TestTitresMisEnEquivalence;
+    testTitresMisEnEquivalence1 = testTitresMisEnEquivalence({  });
+    if ((!(testTitresMisEnEquivalence1.r.ligne10 === BigInt(3000000100)))) {
+      testTitresMisEnEquivalence1;
+      R.error("AssertionFailed", loc[45], "Automatic test for ligne_10: inconsistency between interpreter and runtime detected");
+    }
+    testTitresMisEnEquivalenceTest = testTitresMisEnEquivalence1;
+    return testTitresMisEnEquivalenceTest;
   },
 }
 

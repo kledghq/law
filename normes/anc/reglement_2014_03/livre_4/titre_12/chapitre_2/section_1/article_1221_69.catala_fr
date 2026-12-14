@@ -4,14 +4,27 @@
 
 _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre II : Comptes de gestion ; Section 1 : Comptes de charges (Classe 6)_
 
-**Intégration fiscale (comptes 698, 6981, 6989).** PCG, article 1221-69,
-dans la consolidation de l'ANC au 1er janvier 2026, la seule version que ce
-dépôt tient. `IntégrationFiscale` donne le compte 698 « Intégration fiscale »,
-qui enregistre les charges ou produits afférents au régime d'intégration
-fiscale, et ses subdivisions : 6981 pour les charges, 6989 pour les produits.
-Le reste de l'article (participation des salariés, 691 et 4284 ; impôts sur
-les bénéfices, 695 et 696) n'est pas écrit ici : l'impôt sur les bénéfices
-est à l'article 1214-44 (module Pcg_1214_44).
+**Participation des salariés, impôts sur les bénéfices, intégration
+fiscale.** PCG, article 1221-69, dans la consolidation de l'ANC au 1er
+janvier 2026, la seule version que ce dépôt tient. `IntégrationFiscale`
+donne le compte 698 « Intégration fiscale », qui enregistre les charges ou
+produits afférents au régime d'intégration fiscale, et ses subdivisions :
+6981 pour les charges, 6989 pour les produits. `ImpôtsSurLesBénéfices`
+donne les autres comptes que l'article fait fonctionner : 695 « Impôts sur
+les bénéfices », débité de l'impôt dû sur les bénéfices imposables en France
+et à l'étranger (des subdivisions peuvent isoler les rappels et dégrèvements
+des exercices antérieurs) ; 696 pour le supplément d'impôt sur les sociétés
+dû en raison des distributions ; 698, 6981 et 6989 ; 699 pour le produit du
+report en arrière des déficits. `Participation` donne ceux de la
+participation des salariés : 691 débité par le crédit de 4284 à la clôture,
+puis une subdivision de 424 une fois le montant approuvé. L'écriture de
+l'impôt sur les bénéfices (débit de 695 par le crédit de 444) est à
+l'article 1214-44 (module Pcg_1214_44).
+
+Lectures retenues : l'impôt dû à l'étranger sur des bénéfices va au compte
+695 comme l'impôt français (« en France et à l'étranger ») ; l'article ne
+crée pas de compte propre pour lui. Les subdivisions sont au choix de
+l'entité : elles ne sont pas nommées ici.
 
 ```catala-metadata
 déclaration énumération Nature:
@@ -23,6 +36,21 @@ déclaration champ d'application IntégrationFiscale:
   entrée nature contenu Nature
   résultat compte contenu entier
   résultat subdivision contenu entier
+
+déclaration champ d'application ImpôtsSurLesBénéfices:
+  # Impôt dû sur les bénéfices imposables en France et à l'étranger.
+  résultat compte_impôt contenu entier
+  résultat subdivisions_exercices_antérieurs contenu booléen
+  résultat compte_supplément_distributions contenu entier
+  résultat compte_intégration_fiscale contenu entier
+  résultat compte_intégration_fiscale_charges contenu entier
+  résultat compte_intégration_fiscale_produits contenu entier
+  résultat compte_report_en_arrière contenu entier
+
+déclaration champ d'application Participation:
+  résultat compte_charge contenu entier
+  résultat compte_dette_provisionnée contenu entier
+  résultat compte_réserve_spéciale contenu entier
 ```
 
 ```catala
@@ -32,6 +60,31 @@ champ d'application IntégrationFiscale:
     selon nature sous forme
     -- Charge: 6981
     -- Produit: 6989
+
+champ d'application Participation:
+  # « inscrite au crédit du compte 4284 [...] par le débit du compte 691 »
+  définition compte_charge égal à 691
+  définition compte_dette_provisionnée égal à 4284
+  # « au crédit d'une subdivision du compte 424 »
+  définition compte_réserve_spéciale égal à 424
+
+champ d'application ImpôtsSurLesBénéfices:
+  # « Le compte 695 [...] enregistre à son débit le montant dû au titre des
+  # bénéfices imposables en France et à l'étranger. Des subdivisions
+  # permettent, le cas échéant, d'identifier les rappels et dégrèvements »
+  définition compte_impôt égal à 695
+  définition subdivisions_exercices_antérieurs égal à vrai
+  # « Le compte 696 [...] enregistre le supplément d'impôt sur les sociétés
+  # dû en raison des distributions. »
+  définition compte_supplément_distributions égal à 696
+  # « Les charges sont comptabilisées au compte 6981 [...] et les produits
+  # au compte 6989 »
+  définition compte_intégration_fiscale égal à 698
+  définition compte_intégration_fiscale_charges égal à 6981
+  définition compte_intégration_fiscale_produits égal à 6989
+  # « Le crédit du compte 699 [...] enregistre le produit résultant du
+  # report en arrière des déficits. »
+  définition compte_report_en_arrière égal à 699
 ```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 178
@@ -81,6 +134,30 @@ enregistre le produit résultant du report en arrière des déficits.
 ### Tests
 
 ### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestImpôts:
+  résultat r contenu ImpôtsSurLesBénéfices
+
+champ d'application TestImpôts:
+  définition r égal à résultat de ImpôtsSurLesBénéfices
+  assertion r.compte_impôt = 695 et r.subdivisions_exercices_antérieurs
+  assertion r.compte_supplément_distributions = 696
+  assertion r.compte_intégration_fiscale = 698
+  assertion r.compte_intégration_fiscale_charges = 6981
+  assertion r.compte_intégration_fiscale_produits = 6989
+  assertion r.compte_report_en_arrière = 699
+
+#[test]
+déclaration champ d'application TestParticipation:
+  résultat r contenu Participation
+
+champ d'application TestParticipation:
+  définition r égal à résultat de Participation
+  assertion r.compte_charge = 691 et r.compte_dette_provisionnée = 4284
+  assertion r.compte_réserve_spéciale = 424
+```
 
 ```catala
 #[test]

@@ -56,6 +56,9 @@ déclaration champ d'application AcomptesCvae:
   résultat année_imposition contenu entier
   résultat seuil contenu argent
   résultat acomptes_dus contenu booléen
+  # Part de la cotisation de référence de chaque acompte (50 %), donnée en
+  # résultat pour que l'API l'expose.
+  résultat fraction_acompte contenu décimal
   résultat montant_acompte contenu argent
   résultat date_premier_acompte contenu date
   résultat date_second_acompte contenu date
@@ -337,9 +340,11 @@ champ d'application AcomptesCvae:
   conséquence égal à cotisation_année_précédente > seuil
 
   # Deuxième et troisième alinéas : 50 % chacun.
+  définition fraction_acompte sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 50 %
   définition montant_acompte sous condition non (texte sous forme AucunTexte)
   conséquence égal à
-    si acomptes_dus alors cotisation_de_référence * 50 % sinon 0 €
+    si acomptes_dus alors cotisation_de_référence * fraction_acompte sinon 0 €
 
   # « au plus tard le 15 juin [...], le 15 septembre de l'année d'imposition »
   définition date_premier_acompte sous condition
@@ -444,6 +449,7 @@ champ d'application TestAcomptes:
     -- cotisation_de_référence: 5 000 €
   }
   assertion en_2029.date_liquidation = |2030-05-03|
+  assertion en_2020.fraction_acompte = 50 % et en_2029.fraction_acompte = 50 %
 ```
 
 ```catala

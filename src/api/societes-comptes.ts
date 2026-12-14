@@ -934,6 +934,15 @@ export function participationKind(input: { asOf: string; capitalBasisPoints: num
   }
 }
 
+/** Bounds of the share of the capital that makes a participation (C. com. L233-2: from 10 % to 50 %, both included), as participationKind applies them. */
+export function participationThresholds(input: { asOf: string }): Dated<{ capitalFromPercent: number; capitalUpToPercent: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = L2332.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = L2332.participation({ dateAppreciationIn: asOf, fractionDuCapitalIn: R.Decimal.of('0') })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: PARTICIPATION_SOURCES[texte.tag], capitalFromPercent: percentOf(r.seuilBas), capitalUpToPercent: percentOf(r.seuilHaut) }
+}
+
 // Stakes taken during the year, to mention in the report (Code de commerce art. L233-6, al. 1)
 
 export type StakeThreshold = 'none' | 'twentieth' | 'tenth' | 'fifth' | 'third' | 'half'

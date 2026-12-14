@@ -25,40 +25,103 @@ const $P3 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catal
 const $P4 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1274, 44, 1274, 77, ["Notice", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
 const $P5 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1277, 45, 1277, 64, ["Notice", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
 const $P6 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1282, 51, 1282, 71, ["Notice", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P7 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1290, 12, 1290, 17, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P8 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1291, 12, 1291, 16, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P9 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1292, 12, 1292, 20, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P10 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1296, 27, 1299, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P11 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1300, 3, 1300, 38, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P12 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1301, 3, 1301, 46, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P13 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1303, 26, 1306, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P14 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1307, 3, 1307, 37, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P15 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1308, 3, 1308, 41, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P16 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1309, 30, 1312, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P17 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1313, 3, 1313, 44, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P18 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1314, 3, 1314, 55, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P19 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1318, 12, 1318, 18, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P20 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1319, 12, 1319, 21, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P21 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1320, 12, 1320, 20, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P22 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1321, 12, 1321, 17, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P23 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1328, 28, 1331, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P24 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1332, 3, 1332, 39, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P25 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1333, 3, 1333, 43, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P26 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1334, 3, 1334, 49, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P27 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1336, 31, 1339, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P28 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1340, 3, 1340, 56, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P29 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1342, 30, 1345, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P30 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1346, 3, 1346, 41, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P31 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1347, 3, 1347, 55, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P32 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1349, 27, 1352, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P33 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1353, 3, 1353, 44, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P34 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1354, 3, 1354, 42, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P35 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1355, 3, 1355, 52, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P7 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1321, 12, 1321, 19, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P8 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1322, 12, 1322, 48, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P9 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1323, 12, 1323, 19, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P10 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1324, 12, 1324, 19, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P11 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1325, 12, 1325, 19, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P12 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1326, 12, 1326, 19, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P13 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1327, 12, 1327, 36, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P14 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1328, 12, 1328, 40, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P15 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1333, 29, 1333, 46, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P16 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1340, 5, 1342, 22, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P17 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1341, 43, 1341, 56, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P18 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1344, 29, 1344, 54, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P19 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1350, 5, 1353, 87, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P20 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1350, 8, 1350, 42, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P21 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1356, 5, 1356, 69, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P22 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1358, 5, 1358, 81, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P23 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1360, 5, 1360, 54, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P24 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1367, 5, 1367, 69, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P25 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1367, 64, 1367, 66, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P26 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1375, 12, 1375, 17, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P27 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1376, 12, 1376, 16, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P28 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1377, 12, 1377, 20, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P29 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1381, 27, 1384, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P30 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1385, 3, 1385, 38, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P31 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1386, 3, 1386, 46, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P32 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1388, 26, 1391, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P33 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1392, 3, 1392, 37, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P34 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1393, 3, 1393, 41, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P35 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1394, 30, 1397, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P36 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1398, 3, 1398, 44, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P37 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1399, 3, 1399, 55, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P38 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1403, 12, 1403, 18, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P39 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1404, 12, 1404, 21, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P40 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1405, 12, 1405, 20, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P41 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1406, 12, 1406, 17, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P42 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1413, 28, 1416, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P43 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1417, 3, 1417, 39, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P44 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1418, 3, 1418, 43, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P45 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1419, 3, 1419, 49, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P46 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1421, 31, 1424, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P47 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1425, 3, 1425, 56, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P48 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1427, 30, 1430, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P49 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1431, 3, 1431, 41, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P50 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1432, 3, 1432, 55, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P51 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1434, 27, 1437, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P52 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1438, 3, 1438, 44, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P53 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1439, 3, 1439, 42, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P54 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1440, 3, 1440, 52, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P55 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1446, 12, 1446, 16, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P56 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1447, 12, 1447, 18, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P57 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1448, 12, 1448, 24, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P58 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1451, 26, 1457, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P59 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1458, 3, 1458, 37, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P60 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1459, 3, 1459, 34, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P61 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1459, 13, 1459, 34, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P62 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1460, 3, 1460, 63, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P63 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1460, 13, 1460, 63, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P64 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1461, 3, 1461, 50, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P65 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1462, 3, 1462, 46, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P66 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1464, 28, 1471, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P67 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1472, 3, 1472, 42, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P68 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1473, 3, 1473, 58, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P69 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1473, 13, 1473, 58, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P70 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1474, 3, 1474, 58, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P71 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1474, 13, 1474, 58, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P72 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1475, 3, 1475, 87, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P73 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1475, 13, 1475, 87, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P74 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1476, 3, 1476, 36, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P75 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1476, 13, 1476, 36, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P76 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1477, 3, 1477, 33, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P77 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1477, 13, 1477, 33, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P78 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1478, 3, 1478, 48, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P79 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1479, 3, 1479, 48, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P80 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1482, 34, 1488, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P81 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1489, 3, 1489, 42, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P82 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1489, 13, 1489, 42, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P83 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1490, 3, 1490, 54, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
 
 export interface ChiffreDAffairesDeReference {
   readonly caseA3: R.Money;
   readonly declarationObligatoire: boolean;
   readonly degrevementAutomatiqueTotal: boolean;
+}
+
+export interface LieuDEmploi {
+  readonly nombreDeSalaries: R.Integer;
+}
+
+export interface CasesDeLaDeclaration {
+  readonly caseWw: R.Option<R.CDate>;
+  readonly dateLimiteDeDepotApresCessation: R.Option<R.CDate>;
+  readonly caseA2: R.Money;
+  readonly caseB6: R.Option<R.Money>;
+  readonly caseA8: readonly (R.Integer)[];
+  readonly caseB4: readonly (R.Integer)[];
+  readonly nombreTotalDeSalaries: R.Integer;
+  readonly repartitionDesSalariesDue: boolean;
 }
 
 export interface TestAnneePleine {
@@ -74,9 +137,23 @@ export interface TestDegrevementAutomatique {
   readonly grand: ChiffreDAffairesDeReference;
 }
 
+export interface TestCasesDeLaDeclaration {
+  readonly mono: CasesDeLaDeclaration;
+  readonly groupe: CasesDeLaDeclaration;
+  readonly petitGroupe: CasesDeLaDeclaration;
+}
+
 export interface ChiffreDAffairesDeReferenceIn {
   readonly chiffreDAffairesIn: R.Money;
   readonly dureeEnMoisIn: R.Integer;
+}
+
+export interface CasesDeLaDeclarationIn {
+  readonly dateDeCessationIn: R.Option<R.CDate>;
+  readonly valeurAjouteeIn: R.Money;
+  readonly chiffresDAffairesDuGroupeIn: readonly (R.Money)[];
+  readonly etablissementsIn: readonly (LieuDEmploi)[];
+  readonly lieuxHorsDeLEntrepriseIn: readonly (LieuDEmploi)[];
 }
 
 export interface TestAnneePleineIn {
@@ -85,7 +162,10 @@ export interface TestAnneePleineIn {
 export interface TestDegrevementAutomatiqueIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35];
+export interface TestCasesDeLaDeclarationIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83];
 
 export function chiffreDAffairesDeReference(chiffreDAffairesDeReferenceIn: ChiffreDAffairesDeReferenceIn): ChiffreDAffairesDeReference {
   let chiffreDAffaires!: R.Money;
@@ -132,6 +212,181 @@ export function chiffreDAffairesDeReference(chiffreDAffairesDeReferenceIn: Chiff
   return { caseA3: caseA3, declarationObligatoire: declarationObligatoire, degrevementAutomatiqueTotal: degrevementAutomatiqueTotal };
 }
 
+export function casesDeLaDeclaration(casesDeLaDeclarationIn: CasesDeLaDeclarationIn): CasesDeLaDeclaration {
+  let dateDeCessation!: R.Option<R.CDate>;
+  let valeurAjoutee!: R.Money;
+  let chiffresDAffairesDuGroupe!: readonly (R.Money)[];
+  let etablissements!: readonly (LieuDEmploi)[];
+  let lieuxHorsDeLEntreprise!: readonly (LieuDEmploi)[];
+  let caseWw!: R.Option<R.CDate>;
+  let caseWw__1!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  let arg!: any;
+  let dateLimiteDeDepotApresCessation!: R.Option<R.CDate>;
+  let dateLimiteDeDepotApresCessation__1!: R.Option<R.CDate>;
+  let d!: R.CDate;
+  let dateLimiteDeDepotApresCessation__2!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  let caseA2!: R.Money;
+  let caseA2__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let caseB6!: R.Option<R.Money>;
+  let caseB6__1!: R.Option<R.Money>;
+  let caseB61!: R.Money;
+  let caseB61__1!: ((a0: R.Money, a1: R.Money) => R.Money);
+  let caseB61__2!: R.Option<R.Money>;
+  let x!: any;
+  let caseB61__3!: R.Money;
+  let caseB613!: ((a0: R.Money, a1: R.Money) => R.Money);
+  let caseB613__1!: R.Option<R.Money>;
+  let caseB6__2!: R.Option<readonly [R.Option<R.Money>, R.SourcePosition]>;
+  let caseA8!: readonly (R.Integer)[];
+  let caseA8__1!: ((a0: LieuDEmploi) => R.Integer);
+  let caseA8__2!: R.Option<readonly [readonly (R.Integer)[], R.SourcePosition]>;
+  let caseB4!: readonly (R.Integer)[];
+  let caseB4__1!: ((a0: LieuDEmploi) => R.Integer);
+  let caseB4__2!: R.Option<readonly [readonly (R.Integer)[], R.SourcePosition]>;
+  let nombreTotalDeSalaries!: R.Integer;
+  let nombreTotalDeSalaries__1!: R.Integer;
+  let nombreTotalDeSalaries1!: ((a0: R.Integer, a1: R.Integer) => R.Integer);
+  let nombreTotalDeSalaries1__1!: R.Option<R.Integer>;
+  let nombreTotalDeSalaries__2!: R.Integer;
+  let nombreTotalDeSalaries2!: ((a0: R.Integer, a1: R.Integer) => R.Integer);
+  let nombreTotalDeSalaries2__1!: R.Option<R.Integer>;
+  let nombreTotalDeSalaries__3!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let repartitionDesSalariesDue!: boolean;
+  let repartitionDesSalariesDue__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  dateDeCessation = casesDeLaDeclarationIn.dateDeCessationIn;
+  valeurAjoutee = casesDeLaDeclarationIn.valeurAjouteeIn;
+  chiffresDAffairesDuGroupe = casesDeLaDeclarationIn.chiffresDAffairesDuGroupeIn;
+  etablissements = casesDeLaDeclarationIn.etablissementsIn;
+  lieuxHorsDeLEntreprise = casesDeLaDeclarationIn.lieuxHorsDeLEntrepriseIn;
+  caseWw__1 = R.present([dateDeCessation, loc[15]] as const);
+  if (caseWw__1.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (caseWw__1.tag === "Present") {
+    arg = caseWw__1.value;
+    caseWw = arg[0];
+  }
+  if (dateDeCessation.tag === "Absent") {
+    dateLimiteDeDepotApresCessation__1 = R.absent;
+  }
+  else if (dateDeCessation.tag === "Present") {
+    d = dateDeCessation.value;
+    dateLimiteDeDepotApresCessation__1 = R.present(R.addDatDur(R.DateRounding.AbortOnRound, loc[17], d, R.duration(0, 0, 60)));
+  }
+  dateLimiteDeDepotApresCessation__2 = R.present([dateLimiteDeDepotApresCessation__1, loc[16]] as const);
+  if (dateLimiteDeDepotApresCessation__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (dateLimiteDeDepotApresCessation__2.tag === "Present") {
+    arg = dateLimiteDeDepotApresCessation__2.value;
+    dateLimiteDeDepotApresCessation = arg[0];
+  }
+  caseA2__1 = R.present([R.roundMoney(valeurAjoutee), loc[18]] as const);
+  if (caseA2__1.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (caseA2__1.tag === "Present") {
+    arg = caseA2__1.value;
+    caseA2 = arg[0];
+  }
+  caseB61__1 = (sum1: R.Money, sum2: R.Money): R.Money => {
+                 return (sum1 + sum2);
+  };
+  caseB61__2 = R.reduce(caseB61__1, chiffresDAffairesDuGroupe);
+  if (caseB61__2.tag === "Absent") {
+    caseB61 = BigInt(0);
+  }
+  else if (caseB61__2.tag === "Present") {
+    x = caseB61__2.value;
+    caseB61 = x;
+  }
+  if ((R.eq(loc[20], chiffresDAffairesDuGroupe, []) || (caseB61 < BigInt(763000000)))) {
+    caseB6__1 = R.absent;
+  } else {
+     caseB613 = (sum1__1: R.Money, sum2__1: R.Money): R.Money => {
+                  return (sum1__1 + sum2__1);
+     };
+     caseB613__1 = R.reduce(caseB613, chiffresDAffairesDuGroupe);
+     if (caseB613__1.tag === "Absent") {
+       caseB61__3 = BigInt(0);
+     }
+     else if (caseB613__1.tag === "Present") {
+       x = caseB613__1.value;
+       caseB61__3 = x;
+     }
+     caseB6__1 = R.present(R.roundMoney(caseB61__3));
+  }
+  caseB6__2 = R.present([caseB6__1, loc[19]] as const);
+  if (caseB6__2.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (caseB6__2.tag === "Present") {
+    arg = caseB6__2.value;
+    caseB6 = arg[0];
+  }
+  caseA8__1 = (l: LieuDEmploi): R.Integer => {
+                return l.nombreDeSalaries;
+  };
+  caseA8__2 = R.present([R.map(caseA8__1, etablissements), loc[21]] as const);
+  if (caseA8__2.tag === "Absent") {
+    R.error("NoValue", loc[11]);
+  }
+  else if (caseA8__2.tag === "Present") {
+    arg = caseA8__2.value;
+    caseA8 = arg[0];
+  }
+  caseB4__1 = (l__1: LieuDEmploi): R.Integer => {
+                return l__1.nombreDeSalaries;
+  };
+  caseB4__2 = R.present([R.map(caseB4__1, lieuxHorsDeLEntreprise), loc[22]] as const);
+  if (caseB4__2.tag === "Absent") {
+    R.error("NoValue", loc[12]);
+  }
+  else if (caseB4__2.tag === "Present") {
+    arg = caseB4__2.value;
+    caseB4 = arg[0];
+  }
+  nombreTotalDeSalaries1 = (sum1__1: R.Integer, sum2__1: R.Integer): R.Integer => {
+                             return (sum1__1 + sum2__1);
+  };
+  nombreTotalDeSalaries1__1 = R.reduce(nombreTotalDeSalaries1, caseA8);
+  if (nombreTotalDeSalaries1__1.tag === "Absent") {
+    nombreTotalDeSalaries__1 = BigInt(0);
+  }
+  else if (nombreTotalDeSalaries1__1.tag === "Present") {
+    x = nombreTotalDeSalaries1__1.value;
+    nombreTotalDeSalaries__1 = x;
+  }
+  nombreTotalDeSalaries2 = (sum1__2: R.Integer, sum2__2: R.Integer): R.Integer => {
+                             return (sum1__2 + sum2__2);
+  };
+  nombreTotalDeSalaries2__1 = R.reduce(nombreTotalDeSalaries2, caseB4);
+  if (nombreTotalDeSalaries2__1.tag === "Absent") {
+    nombreTotalDeSalaries__2 = BigInt(0);
+  }
+  else if (nombreTotalDeSalaries2__1.tag === "Present") {
+    x = nombreTotalDeSalaries2__1.value;
+    nombreTotalDeSalaries__2 = x;
+  }
+  nombreTotalDeSalaries__3 = R.present([(nombreTotalDeSalaries__1 + nombreTotalDeSalaries__2), loc[23]] as const);
+  if (nombreTotalDeSalaries__3.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (nombreTotalDeSalaries__3.tag === "Present") {
+    arg = nombreTotalDeSalaries__3.value;
+    nombreTotalDeSalaries = arg[0];
+  }
+  repartitionDesSalariesDue__1 = R.present([((R.length(etablissements) > BigInt(1)) || (!R.eq(loc[25], lieuxHorsDeLEntreprise, []))), loc[24]] as const);
+  if (repartitionDesSalariesDue__1.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (repartitionDesSalariesDue__1.tag === "Present") {
+    arg = repartitionDesSalariesDue__1.value;
+    repartitionDesSalariesDue = arg[0];
+  }
+  return { caseWw: caseWw, dateLimiteDeDepotApresCessation: dateLimiteDeDepotApresCessation, caseA2: caseA2, caseB6: caseB6, caseA8: caseA8, caseB4: caseB4, nombreTotalDeSalaries: nombreTotalDeSalaries, repartitionDesSalariesDue: repartitionDesSalariesDue };
+}
+
 export function testAnneePleine(testAnneePleineIn: TestAnneePleineIn): TestAnneePleine {
   let douze!: ChiffreDAffairesDeReference;
   let result!: ChiffreDAffairesDeReference;
@@ -148,9 +403,9 @@ export function testAnneePleine(testAnneePleineIn: TestAnneePleineIn): TestAnnee
   let dixHuit__1!: R.Option<readonly [ChiffreDAffairesDeReference, R.SourcePosition]>;
   result = chiffreDAffairesDeReference({ chiffreDAffairesIn: BigInt(15250040), dureeEnMoisIn: BigInt(12) });
   result1 = { caseA3: result.caseA3, declarationObligatoire: result.declarationObligatoire, degrevementAutomatiqueTotal: result.degrevementAutomatiqueTotal };
-  douze__1 = R.present([result1, loc[10]] as const);
+  douze__1 = R.present([result1, loc[29]] as const);
   if (douze__1.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[26]);
   }
   else if (douze__1.tag === "Present") {
     arg = douze__1.value;
@@ -158,9 +413,9 @@ export function testAnneePleine(testAnneePleineIn: TestAnneePleineIn): TestAnnee
   }
   result__1 = chiffreDAffairesDeReference({ chiffreDAffairesIn: BigInt(11437600), dureeEnMoisIn: BigInt(9) });
   result1__1 = { caseA3: result__1.caseA3, declarationObligatoire: result__1.declarationObligatoire, degrevementAutomatiqueTotal: result__1.degrevementAutomatiqueTotal };
-  neuf__1 = R.present([result1__1, loc[13]] as const);
+  neuf__1 = R.present([result1__1, loc[32]] as const);
   if (neuf__1.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[27]);
   }
   else if (neuf__1.tag === "Present") {
     arg = neuf__1.value;
@@ -168,9 +423,9 @@ export function testAnneePleine(testAnneePleineIn: TestAnneePleineIn): TestAnnee
   }
   result__2 = chiffreDAffairesDeReference({ chiffreDAffairesIn: BigInt(4500000000), dureeEnMoisIn: BigInt(18) });
   result1__2 = { caseA3: result__2.caseA3, declarationObligatoire: result__2.declarationObligatoire, degrevementAutomatiqueTotal: result__2.degrevementAutomatiqueTotal };
-  dixHuit__1 = R.present([result1__2, loc[16]] as const);
+  dixHuit__1 = R.present([result1__2, loc[35]] as const);
   if (dixHuit__1.tag === "Absent") {
-    R.error("NoValue", loc[9]);
+    R.error("NoValue", loc[28]);
   }
   else if (dixHuit__1.tag === "Present") {
     arg = dixHuit__1.value;
@@ -178,27 +433,27 @@ export function testAnneePleine(testAnneePleineIn: TestAnneePleineIn): TestAnnee
   }
   if ((!(douze.caseA3 === BigInt(15250000)))) {
     douze;
-    R.error("AssertionFailed", loc[11]);
+    R.error("AssertionFailed", loc[30]);
   }
   if ((!(!douze.declarationObligatoire))) {
     douze;
-    R.error("AssertionFailed", loc[12]);
+    R.error("AssertionFailed", loc[31]);
   }
   if ((!(neuf.caseA3 === BigInt(15250100)))) {
     neuf;
-    R.error("AssertionFailed", loc[14]);
+    R.error("AssertionFailed", loc[33]);
   }
   if ((!neuf.declarationObligatoire)) {
     neuf;
-    R.error("AssertionFailed", loc[15]);
+    R.error("AssertionFailed", loc[34]);
   }
   if ((!(dixHuit.caseA3 === BigInt(3000000000)))) {
     dixHuit;
-    R.error("AssertionFailed", loc[17]);
+    R.error("AssertionFailed", loc[36]);
   }
   if ((!(!dixHuit.degrevementAutomatiqueTotal))) {
     dixHuit;
-    R.error("AssertionFailed", loc[18]);
+    R.error("AssertionFailed", loc[37]);
   }
   return { douze: douze, neuf: neuf, dixHuit: dixHuit };
 }
@@ -223,9 +478,9 @@ export function testDegrevementAutomatique(testDegrevementAutomatiqueIn: TestDeg
   let grand__1!: R.Option<readonly [ChiffreDAffairesDeReference, R.SourcePosition]>;
   result = chiffreDAffairesDeReference({ chiffreDAffairesIn: BigInt(50000049), dureeEnMoisIn: BigInt(12) });
   result1 = { caseA3: result.caseA3, declarationObligatoire: result.declarationObligatoire, degrevementAutomatiqueTotal: result.degrevementAutomatiqueTotal };
-  limite__1 = R.present([result1, loc[23]] as const);
+  limite__1 = R.present([result1, loc[42]] as const);
   if (limite__1.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[38]);
   }
   else if (limite__1.tag === "Present") {
     arg = limite__1.value;
@@ -233,9 +488,9 @@ export function testDegrevementAutomatique(testDegrevementAutomatiqueIn: TestDeg
   }
   result__1 = chiffreDAffairesDeReference({ chiffreDAffairesIn: BigInt(50000100), dureeEnMoisIn: BigInt(12) });
   result1__1 = { caseA3: result__1.caseA3, declarationObligatoire: result__1.declarationObligatoire, degrevementAutomatiqueTotal: result__1.degrevementAutomatiqueTotal };
-  auDessus__1 = R.present([result1__1, loc[27]] as const);
+  auDessus__1 = R.present([result1__1, loc[46]] as const);
   if (auDessus__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[39]);
   }
   else if (auDessus__1.tag === "Present") {
     arg = auDessus__1.value;
@@ -243,9 +498,9 @@ export function testDegrevementAutomatique(testDegrevementAutomatiqueIn: TestDeg
   }
   result__2 = chiffreDAffairesDeReference({ chiffreDAffairesIn: BigInt(26000000), dureeEnMoisIn: BigInt(6) });
   result1__2 = { caseA3: result__2.caseA3, declarationObligatoire: result__2.declarationObligatoire, degrevementAutomatiqueTotal: result__2.degrevementAutomatiqueTotal };
-  sixMois__1 = R.present([result1__2, loc[29]] as const);
+  sixMois__1 = R.present([result1__2, loc[48]] as const);
   if (sixMois__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[40]);
   }
   else if (sixMois__1.tag === "Present") {
     arg = sixMois__1.value;
@@ -253,9 +508,9 @@ export function testDegrevementAutomatique(testDegrevementAutomatiqueIn: TestDeg
   }
   result__3 = chiffreDAffairesDeReference({ chiffreDAffairesIn: BigInt(763000000060), dureeEnMoisIn: BigInt(12) });
   result1__3 = { caseA3: result__3.caseA3, declarationObligatoire: result__3.declarationObligatoire, degrevementAutomatiqueTotal: result__3.degrevementAutomatiqueTotal };
-  grand__1 = R.present([result1__3, loc[32]] as const);
+  grand__1 = R.present([result1__3, loc[51]] as const);
   if (grand__1.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[41]);
   }
   else if (grand__1.tag === "Present") {
     arg = grand__1.value;
@@ -263,41 +518,148 @@ export function testDegrevementAutomatique(testDegrevementAutomatiqueIn: TestDeg
   }
   if ((!(limite.caseA3 === BigInt(50000000)))) {
     limite;
-    R.error("AssertionFailed", loc[24]);
+    R.error("AssertionFailed", loc[43]);
   }
   if ((!limite.declarationObligatoire)) {
     limite;
-    R.error("AssertionFailed", loc[25]);
+    R.error("AssertionFailed", loc[44]);
   }
   if ((!limite.degrevementAutomatiqueTotal)) {
     limite;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[45]);
   }
   if ((!(!auDessus.degrevementAutomatiqueTotal))) {
     auDessus;
-    R.error("AssertionFailed", loc[28]);
+    R.error("AssertionFailed", loc[47]);
   }
   if ((!(sixMois.caseA3 === BigInt(52000000)))) {
     sixMois;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[49]);
   }
   if ((!(!sixMois.degrevementAutomatiqueTotal))) {
     sixMois;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[50]);
   }
   if ((!(grand.caseA3 === BigInt(763000000100)))) {
     grand;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[52]);
   }
   if ((!grand.declarationObligatoire)) {
     grand;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[53]);
   }
   if ((!(!grand.degrevementAutomatiqueTotal))) {
     grand;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[54]);
   }
   return { limite: limite, auDessus: auDessus, sixMois: sixMois, grand: grand };
+}
+
+export function testCasesDeLaDeclaration(testCasesDeLaDeclarationIn: TestCasesDeLaDeclarationIn): TestCasesDeLaDeclaration {
+  let mono!: CasesDeLaDeclaration;
+  let result!: CasesDeLaDeclaration;
+  let result1!: CasesDeLaDeclaration;
+  let mono__1!: R.Option<readonly [CasesDeLaDeclaration, R.SourcePosition]>;
+  let arg!: readonly [CasesDeLaDeclaration, R.SourcePosition];
+  let groupe!: CasesDeLaDeclaration;
+  let result__1!: CasesDeLaDeclaration;
+  let result1__1!: CasesDeLaDeclaration;
+  let groupe__1!: R.Option<readonly [CasesDeLaDeclaration, R.SourcePosition]>;
+  let petitGroupe!: CasesDeLaDeclaration;
+  let result__2!: CasesDeLaDeclaration;
+  let result1__2!: CasesDeLaDeclaration;
+  let petitGroupe__1!: R.Option<readonly [CasesDeLaDeclaration, R.SourcePosition]>;
+  result = casesDeLaDeclaration({ dateDeCessationIn: R.absent, valeurAjouteeIn: BigInt(12000050), chiffresDAffairesDuGroupeIn: [], etablissementsIn: [{ nombreDeSalaries: BigInt(4) }], lieuxHorsDeLEntrepriseIn: [] });
+  result1 = { caseWw: result.caseWw, dateLimiteDeDepotApresCessation: result.dateLimiteDeDepotApresCessation, caseA2: result.caseA2, caseB6: result.caseB6, caseA8: result.caseA8, caseB4: result.caseB4, nombreTotalDeSalaries: result.nombreTotalDeSalaries, repartitionDesSalariesDue: result.repartitionDesSalariesDue };
+  mono__1 = R.present([result1, loc[58]] as const);
+  if (mono__1.tag === "Absent") {
+    R.error("NoValue", loc[55]);
+  }
+  else if (mono__1.tag === "Present") {
+    arg = mono__1.value;
+    mono = arg[0];
+  }
+  result__1 = casesDeLaDeclaration({ dateDeCessationIn: R.present(R.date(2026, 3, 15)), valeurAjouteeIn: BigInt(2500000040), chiffresDAffairesDuGroupeIn: [BigInt(500000000), BigInt(3000000000)], etablissementsIn: [{ nombreDeSalaries: BigInt(4) }, { nombreDeSalaries: BigInt(2) }], lieuxHorsDeLEntrepriseIn: [{ nombreDeSalaries: BigInt(3) }] });
+  result1__1 = { caseWw: result__1.caseWw, dateLimiteDeDepotApresCessation: result__1.dateLimiteDeDepotApresCessation, caseA2: result__1.caseA2, caseB6: result__1.caseB6, caseA8: result__1.caseA8, caseB4: result__1.caseB4, nombreTotalDeSalaries: result__1.nombreTotalDeSalaries, repartitionDesSalariesDue: result__1.repartitionDesSalariesDue };
+  groupe__1 = R.present([result1__1, loc[66]] as const);
+  if (groupe__1.tag === "Absent") {
+    R.error("NoValue", loc[56]);
+  }
+  else if (groupe__1.tag === "Present") {
+    arg = groupe__1.value;
+    groupe = arg[0];
+  }
+  result__2 = casesDeLaDeclaration({ dateDeCessationIn: R.absent, valeurAjouteeIn: BigInt(0), chiffresDAffairesDuGroupeIn: [BigInt(500000000), BigInt(262999900)], etablissementsIn: [], lieuxHorsDeLEntrepriseIn: [{ nombreDeSalaries: BigInt(1) }] });
+  result1__2 = { caseWw: result__2.caseWw, dateLimiteDeDepotApresCessation: result__2.dateLimiteDeDepotApresCessation, caseA2: result__2.caseA2, caseB6: result__2.caseB6, caseA8: result__2.caseA8, caseB4: result__2.caseB4, nombreTotalDeSalaries: result__2.nombreTotalDeSalaries, repartitionDesSalariesDue: result__2.repartitionDesSalariesDue };
+  petitGroupe__1 = R.present([result1__2, loc[80]] as const);
+  if (petitGroupe__1.tag === "Absent") {
+    R.error("NoValue", loc[57]);
+  }
+  else if (petitGroupe__1.tag === "Present") {
+    arg = petitGroupe__1.value;
+    petitGroupe = arg[0];
+  }
+  if ((!(mono.caseA2 === BigInt(12000100)))) {
+    mono;
+    R.error("AssertionFailed", loc[59]);
+  }
+  if ((!R.eq(loc[61], mono.caseB6, R.absent))) {
+    mono;
+    R.error("AssertionFailed", loc[60]);
+  }
+  if ((!R.eq(loc[63], mono.dateLimiteDeDepotApresCessation, R.absent))) {
+    mono;
+    R.error("AssertionFailed", loc[62]);
+  }
+  if ((!(!mono.repartitionDesSalariesDue))) {
+    mono;
+    R.error("AssertionFailed", loc[64]);
+  }
+  if ((!(mono.nombreTotalDeSalaries === BigInt(4)))) {
+    mono;
+    R.error("AssertionFailed", loc[65]);
+  }
+  if ((!(groupe.caseA2 === BigInt(2500000000)))) {
+    groupe;
+    R.error("AssertionFailed", loc[67]);
+  }
+  if ((!R.eq(loc[69], groupe.caseB6, R.present(BigInt(3500000000))))) {
+    groupe;
+    R.error("AssertionFailed", loc[68]);
+  }
+  if ((!R.eq(loc[71], groupe.caseWw, R.present(R.date(2026, 3, 15))))) {
+    groupe;
+    R.error("AssertionFailed", loc[70]);
+  }
+  if ((!R.eq(loc[73], groupe.dateLimiteDeDepotApresCessation, R.present(R.date(2026, 5, 14))))) {
+    groupe;
+    R.error("AssertionFailed", loc[72]);
+  }
+  if ((!R.eq(loc[75], groupe.caseA8, [BigInt(4), BigInt(2)]))) {
+    groupe;
+    R.error("AssertionFailed", loc[74]);
+  }
+  if ((!R.eq(loc[77], groupe.caseB4, [BigInt(3)]))) {
+    groupe;
+    R.error("AssertionFailed", loc[76]);
+  }
+  if ((!(groupe.nombreTotalDeSalaries === BigInt(9)))) {
+    groupe;
+    R.error("AssertionFailed", loc[78]);
+  }
+  if ((!groupe.repartitionDesSalariesDue)) {
+    groupe;
+    R.error("AssertionFailed", loc[79]);
+  }
+  if ((!R.eq(loc[82], petitGroupe.caseB6, R.absent))) {
+    petitGroupe;
+    R.error("AssertionFailed", loc[81]);
+  }
+  if ((!petitGroupe.repartitionDesSalariesDue)) {
+    petitGroupe;
+    R.error("AssertionFailed", loc[83]);
+  }
+  return { mono: mono, groupe: groupe, petitGroupe: petitGroupe };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -399,6 +761,109 @@ export const __tests: Record<string, () => unknown> = {
     }
     testDegrevementAutomatiqueTest = testDegrevementAutomatique1;
     return testDegrevementAutomatiqueTest;
+  },
+  "TestCasesDeLaDéclaration": () => {
+    let testCasesDeLaDeclaration1!: TestCasesDeLaDeclaration;
+    let testCasesDeLaDeclarationTest!: TestCasesDeLaDeclaration;
+    testCasesDeLaDeclaration1 = testCasesDeLaDeclaration({  });
+    if ((!R.eq(loc[7], testCasesDeLaDeclaration1.mono.caseWw, R.absent))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[7], "Automatic test for case_ww: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testCasesDeLaDeclaration1.mono.dateLimiteDeDepotApresCessation, R.absent))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[8], "Automatic test for date_limite_de_dépôt_après_cessation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.mono.caseA2 === BigInt(12000100)))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[9], "Automatic test for case_a2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[10], testCasesDeLaDeclaration1.mono.caseB6, R.absent))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[10], "Automatic test for case_b6: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[11], testCasesDeLaDeclaration1.mono.caseA8, [BigInt(4)]))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[11], "Automatic test for case_a8: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[12], testCasesDeLaDeclaration1.mono.caseB4, []))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[12], "Automatic test for case_b4: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.mono.nombreTotalDeSalaries === BigInt(4)))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[13], "Automatic test for nombre_total_de_salariés: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.mono.repartitionDesSalariesDue === false))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[14], "Automatic test for répartition_des_salariés_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testCasesDeLaDeclaration1.groupe.caseWw, R.present(R.date(2026, 3, 15))))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[7], "Automatic test for case_ww: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testCasesDeLaDeclaration1.groupe.dateLimiteDeDepotApresCessation, R.present(R.date(2026, 5, 14))))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[8], "Automatic test for date_limite_de_dépôt_après_cessation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.groupe.caseA2 === BigInt(2500000000)))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[9], "Automatic test for case_a2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[10], testCasesDeLaDeclaration1.groupe.caseB6, R.present(BigInt(3500000000))))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[10], "Automatic test for case_b6: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[11], testCasesDeLaDeclaration1.groupe.caseA8, [BigInt(4), BigInt(2)]))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[11], "Automatic test for case_a8: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[12], testCasesDeLaDeclaration1.groupe.caseB4, [BigInt(3)]))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[12], "Automatic test for case_b4: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.groupe.nombreTotalDeSalaries === BigInt(9)))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[13], "Automatic test for nombre_total_de_salariés: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.groupe.repartitionDesSalariesDue === true))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[14], "Automatic test for répartition_des_salariés_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testCasesDeLaDeclaration1.petitGroupe.caseWw, R.absent))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[7], "Automatic test for case_ww: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testCasesDeLaDeclaration1.petitGroupe.dateLimiteDeDepotApresCessation, R.absent))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[8], "Automatic test for date_limite_de_dépôt_après_cessation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.petitGroupe.caseA2 === BigInt(0)))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[9], "Automatic test for case_a2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[10], testCasesDeLaDeclaration1.petitGroupe.caseB6, R.absent))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[10], "Automatic test for case_b6: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[11], testCasesDeLaDeclaration1.petitGroupe.caseA8, []))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[11], "Automatic test for case_a8: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[12], testCasesDeLaDeclaration1.petitGroupe.caseB4, [BigInt(1)]))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[12], "Automatic test for case_b4: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.petitGroupe.nombreTotalDeSalaries === BigInt(1)))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[13], "Automatic test for nombre_total_de_salariés: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.petitGroupe.repartitionDesSalariesDue === true))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[14], "Automatic test for répartition_des_salariés_due: inconsistency between interpreter and runtime detected");
+    }
+    testCasesDeLaDeclarationTest = testCasesDeLaDeclaration1;
+    return testCasesDeLaDeclarationTest;
   },
 }
 

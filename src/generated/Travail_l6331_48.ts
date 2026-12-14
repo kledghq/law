@@ -19,34 +19,49 @@ import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
 const $P0 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 34, 12, 34, 17, ["Code du travail, article L6331-48"])
-const $P1 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 52, 12, 52, 16, ["Code du travail, article L6331-48"])
-const $P2 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 53, 12, 53, 24, ["Code du travail, article L6331-48"])
-const $P3 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 61, 27, 61, 37, ["Texte applicable", "Code du travail, article L6331-48"])
-const $P4 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 66, 22, 66, 47, ["Texte applicable", "Code du travail, article L6331-48"])
-const $P5 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 71, 22, 71, 47, ["Texte applicable", "Code du travail, article L6331-48"])
-const $P6 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 76, 22, 76, 47, ["Texte applicable", "Code du travail, article L6331-48"])
-const $P7 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 81, 22, 81, 47, ["Texte applicable", "Code du travail, article L6331-48"])
-const $P8 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 86, 22, 86, 47, ["Texte applicable", "Code du travail, article L6331-48"])
-const $P9 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 91, 22, 91, 47, ["Texte applicable", "Code du travail, article L6331-48"])
-const $P10 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 353, 5, 354, 57, ["Version à compter du 2023-01-01", "Code du travail, article L6331-48"])
-const $P11 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 356, 5, 360, 68, ["Version à compter du 2023-01-01", "Code du travail, article L6331-48"])
-const $P12 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 356, 8, 356, 13, ["Version à compter du 2023-01-01", "Code du travail, article L6331-48"])
-const $P13 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 361, 34, 361, 48, ["Version à compter du 2023-01-01", "Code du travail, article L6331-48"])
-const $P14 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 369, 12, 369, 17, ["Tests", "Code du travail, article L6331-48"])
-const $P15 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 373, 5, 374, 52, ["Tests", "Code du travail, article L6331-48"])
-const $P16 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 375, 3, 375, 40, ["Tests", "Code du travail, article L6331-48"])
-const $P17 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 381, 12, 381, 13, ["Tests", "Code du travail, article L6331-48"])
-const $P18 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 384, 23, 389, 4, ["Tests", "Code du travail, article L6331-48"])
-const $P19 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 390, 3, 390, 38, ["Tests", "Code du travail, article L6331-48"])
-const $P20 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 394, 12, 394, 13, ["Tests", "Code du travail, article L6331-48"])
-const $P21 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 397, 23, 402, 4, ["Tests", "Code du travail, article L6331-48"])
-const $P22 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 403, 3, 403, 38, ["Tests", "Code du travail, article L6331-48"])
-const $P23 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 407, 12, 407, 13, ["Tests", "Code du travail, article L6331-48"])
-const $P24 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 410, 23, 415, 4, ["Tests", "Code du travail, article L6331-48"])
-const $P25 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 416, 3, 416, 38, ["Tests", "Code du travail, article L6331-48"])
-const $P26 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 420, 12, 420, 13, ["Tests", "Code du travail, article L6331-48"])
-const $P27 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 423, 23, 428, 4, ["Tests", "Code du travail, article L6331-48"])
-const $P28 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 429, 3, 429, 38, ["Tests", "Code du travail, article L6331-48"])
+const $P1 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 54, 12, 54, 23, ["Code du travail, article L6331-48"])
+const $P2 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 55, 12, 55, 39, ["Code du travail, article L6331-48"])
+const $P3 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 56, 12, 56, 24, ["Code du travail, article L6331-48"])
+const $P4 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 57, 12, 57, 16, ["Code du travail, article L6331-48"])
+const $P5 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 58, 12, 58, 24, ["Code du travail, article L6331-48"])
+const $P6 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 66, 27, 66, 37, ["Texte applicable", "Code du travail, article L6331-48"])
+const $P7 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 71, 22, 71, 47, ["Texte applicable", "Code du travail, article L6331-48"])
+const $P8 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 76, 22, 76, 47, ["Texte applicable", "Code du travail, article L6331-48"])
+const $P9 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 81, 22, 81, 47, ["Texte applicable", "Code du travail, article L6331-48"])
+const $P10 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 86, 22, 86, 47, ["Texte applicable", "Code du travail, article L6331-48"])
+const $P11 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 91, 22, 91, 47, ["Texte applicable", "Code du travail, article L6331-48"])
+const $P12 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 96, 22, 96, 47, ["Texte applicable", "Code du travail, article L6331-48"])
+const $P13 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 358, 5, 359, 57, ["Version à compter du 2023-01-01", "Code du travail, article L6331-48"])
+const $P14 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 361, 5, 361, 58, ["Version à compter du 2023-01-01", "Code du travail, article L6331-48"])
+const $P15 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 361, 8, 361, 13, ["Version à compter du 2023-01-01", "Code du travail, article L6331-48"])
+const $P16 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 363, 5, 363, 58, ["Version à compter du 2023-01-01", "Code du travail, article L6331-48"])
+const $P17 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 363, 8, 363, 13, ["Version à compter du 2023-01-01", "Code du travail, article L6331-48"])
+const $P18 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 365, 5, 365, 58, ["Version à compter du 2023-01-01", "Code du travail, article L6331-48"])
+const $P19 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 365, 8, 365, 13, ["Version à compter du 2023-01-01", "Code du travail, article L6331-48"])
+const $P20 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 367, 5, 371, 26, ["Version à compter du 2023-01-01", "Code du travail, article L6331-48"])
+const $P21 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 372, 34, 372, 48, ["Version à compter du 2023-01-01", "Code du travail, article L6331-48"])
+const $P22 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 380, 12, 380, 17, ["Tests", "Code du travail, article L6331-48"])
+const $P23 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 384, 5, 385, 52, ["Tests", "Code du travail, article L6331-48"])
+const $P24 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 386, 3, 386, 40, ["Tests", "Code du travail, article L6331-48"])
+const $P25 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 392, 12, 392, 13, ["Tests", "Code du travail, article L6331-48"])
+const $P26 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 395, 23, 400, 4, ["Tests", "Code du travail, article L6331-48"])
+const $P27 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 401, 3, 401, 38, ["Tests", "Code du travail, article L6331-48"])
+const $P28 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 405, 12, 405, 13, ["Tests", "Code du travail, article L6331-48"])
+const $P29 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 408, 23, 413, 4, ["Tests", "Code du travail, article L6331-48"])
+const $P30 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 414, 3, 414, 38, ["Tests", "Code du travail, article L6331-48"])
+const $P31 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 418, 12, 418, 13, ["Tests", "Code du travail, article L6331-48"])
+const $P32 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 421, 23, 426, 4, ["Tests", "Code du travail, article L6331-48"])
+const $P33 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 427, 3, 427, 38, ["Tests", "Code du travail, article L6331-48"])
+const $P34 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 431, 12, 431, 13, ["Tests", "Code du travail, article L6331-48"])
+const $P35 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 434, 23, 439, 4, ["Tests", "Code du travail, article L6331-48"])
+const $P36 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 440, 3, 440, 38, ["Tests", "Code du travail, article L6331-48"])
+const $P37 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 446, 12, 446, 13, ["Tests", "Code du travail, article L6331-48"])
+const $P38 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 447, 12, 447, 17, ["Tests", "Code du travail, article L6331-48"])
+const $P39 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 450, 23, 454, 22, ["Tests", "Code du travail, article L6331-48"])
+const $P40 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 455, 27, 459, 22, ["Tests", "Code du travail, article L6331-48"])
+const $P41 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 460, 3, 460, 77, ["Tests", "Code du travail, article L6331-48"])
+const $P42 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 461, 3, 461, 36, ["Tests", "Code du travail, article L6331-48"])
+const $P43 = R.pos("codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr", 462, 3, 462, 64, ["Tests", "Code du travail, article L6331-48"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -79,6 +94,9 @@ export interface TexteApplicable {
 }
 
 export interface ContributionFormation {
+  readonly tauxAutres: R.Decimal;
+  readonly tauxConjointCollaborateur: R.Decimal;
+  readonly tauxArtisan: R.Decimal;
   readonly taux: R.Decimal;
   readonly contribution: R.Money;
 }
@@ -101,6 +119,11 @@ export interface TestArtisan2019 {
 
 export interface TestAuDelaDe2Puissance31 {
   readonly r: ContributionFormation;
+}
+
+export interface TestTaux {
+  readonly r: ContributionFormation;
+  readonly avant: ContributionFormation;
 }
 
 export interface TexteApplicableIn {
@@ -129,7 +152,10 @@ export interface TestArtisan2019In {
 export interface TestAuDelaDe2Puissance31In {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28];
+export interface TestTauxIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -145,13 +171,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2023, 1, 1)) >= 0)) {
-    texte111__1 = R.present([R.inj("Travaill633148_2023_01_01", R.UNIT, 6), loc[9]] as const);
+    texte111__1 = R.present([R.inj("Travaill633148_2023_01_01", R.UNIT, 6), loc[12]] as const);
   } else {
      texte111__1 = R.absent;
   }
   if (texte111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2022, 9, 1)) >= 0)) {
-      texte111 = R.present([R.inj("Travaill633148_2022_09_01", R.UNIT, 5), loc[8]] as const);
+      texte111 = R.present([R.inj("Travaill633148_2022_09_01", R.UNIT, 5), loc[11]] as const);
     } else {
        texte111 = R.absent;
     }
@@ -162,7 +188,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2022, 1, 1)) >= 0)) {
-      texte11__1 = R.present([R.inj("Travaill633148_2022_01_01", R.UNIT, 4), loc[7]] as const);
+      texte11__1 = R.present([R.inj("Travaill633148_2022_01_01", R.UNIT, 4), loc[10]] as const);
     } else {
        texte11__1 = R.absent;
     }
@@ -173,7 +199,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2020, 12, 31)) >= 0)) {
-      texte11 = R.present([R.inj("Travaill633148_2020_12_31", R.UNIT, 3), loc[6]] as const);
+      texte11 = R.present([R.inj("Travaill633148_2020_12_31", R.UNIT, 3), loc[9]] as const);
     } else {
        texte11 = R.absent;
     }
@@ -184,7 +210,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2020, 1, 1)) >= 0)) {
-      texte1__1 = R.present([R.inj("Travaill633148_2020_01_01", R.UNIT, 2), loc[5]] as const);
+      texte1__1 = R.present([R.inj("Travaill633148_2020_01_01", R.UNIT, 2), loc[8]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -195,7 +221,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2018, 6, 14)) >= 0)) {
-      texte1 = R.present([R.inj("Travaill633148_2018_06_14", R.UNIT, 1), loc[4]] as const);
+      texte1 = R.present([R.inj("Travaill633148_2018_06_14", R.UNIT, 1), loc[7]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -205,7 +231,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[3]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[6]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -229,11 +255,24 @@ export function contributionFormation(contributionFormationIn: ContributionForma
   let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
   let result!: TexteApplicable;
   let result1!: TexteApplicable;
+  let tauxAutres!: R.Decimal;
+  let tauxAutres__1!: R.Decimal;
+  let tauxAutres1!: boolean;
+  let tauxAutres1__1!: Texte;
+  let arg!: any;
+  let tauxAutres__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let tauxConjointCollaborateur!: R.Decimal;
+  let tauxConjointCollaborateur__1!: R.Decimal;
+  let tauxConjointCollaborateur1!: boolean;
+  let tauxConjointCollaborateur1__1!: Texte;
+  let tauxConjointCollaborateur__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let tauxArtisan!: R.Decimal;
+  let tauxArtisan__1!: R.Decimal;
+  let tauxArtisan1!: boolean;
+  let tauxArtisan1__1!: Texte;
+  let tauxArtisan__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
   let taux!: R.Decimal;
   let taux__1!: R.Decimal;
-  let taux1!: boolean;
-  let taux1__1!: Texte;
-  let arg!: any;
   let taux__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
   let contribution!: R.Money;
   let contribution__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
@@ -243,66 +282,157 @@ export function contributionFormation(contributionFormationIn: ContributionForma
   plafond = contributionFormationIn.plafondIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[10]] as const);
+  texte = R.present([result1.texte, loc[13]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[15]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
-    taux1__1 = arg[0];
+    tauxAutres1__1 = arg[0];
   }
-  if (taux1__1.tag === "AucunTexte") {
-    taux1 = true;
+  if (tauxAutres1__1.tag === "AucunTexte") {
+    tauxAutres1 = true;
   }
-  else if (taux1__1.tag === "Travaill633148_2018_06_14") {
-    taux1 = false;
+  else if (tauxAutres1__1.tag === "Travaill633148_2018_06_14") {
+    tauxAutres1 = false;
   }
-  else if (taux1__1.tag === "Travaill633148_2020_01_01") {
-    taux1 = false;
+  else if (tauxAutres1__1.tag === "Travaill633148_2020_01_01") {
+    tauxAutres1 = false;
   }
-  else if (taux1__1.tag === "Travaill633148_2020_12_31") {
-    taux1 = false;
+  else if (tauxAutres1__1.tag === "Travaill633148_2020_12_31") {
+    tauxAutres1 = false;
   }
-  else if (taux1__1.tag === "Travaill633148_2022_01_01") {
-    taux1 = false;
+  else if (tauxAutres1__1.tag === "Travaill633148_2022_01_01") {
+    tauxAutres1 = false;
   }
-  else if (taux1__1.tag === "Travaill633148_2022_09_01") {
-    taux1 = false;
+  else if (tauxAutres1__1.tag === "Travaill633148_2022_09_01") {
+    tauxAutres1 = false;
   }
-  else if (taux1__1.tag === "Travaill633148_2023_01_01") {
-    taux1 = false;
+  else if (tauxAutres1__1.tag === "Travaill633148_2023_01_01") {
+    tauxAutres1 = false;
   }
-  if (taux1) {
-    taux__1 = R.Decimal.of("0");
+  if (tauxAutres1) {
+    tauxAutres__1 = R.Decimal.of("0");
   } else {
-     if (categorie.tag === "Artisan") {
-       taux__1 = R.Decimal.of("29/10000");
-     }
-     else if (categorie.tag === "AutreTravailleurIndependant") {
-       if (conjointCollaborateur) {
-         taux__1 = R.Decimal.of("17/5000");
-       } else {
-          taux__1 = R.Decimal.of("1/400");
-       }
-     }
+     tauxAutres__1 = R.Decimal.of("1/400");
   }
-  taux__2 = R.present([taux__1, loc[11]] as const);
-  if (taux__2.tag === "Absent") {
+  tauxAutres__2 = R.present([tauxAutres__1, loc[14]] as const);
+  if (tauxAutres__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
+  }
+  else if (tauxAutres__2.tag === "Present") {
+    arg = tauxAutres__2.value;
+    tauxAutres = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[17]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    tauxConjointCollaborateur1__1 = arg[0];
+  }
+  if (tauxConjointCollaborateur1__1.tag === "AucunTexte") {
+    tauxConjointCollaborateur1 = true;
+  }
+  else if (tauxConjointCollaborateur1__1.tag === "Travaill633148_2018_06_14") {
+    tauxConjointCollaborateur1 = false;
+  }
+  else if (tauxConjointCollaborateur1__1.tag === "Travaill633148_2020_01_01") {
+    tauxConjointCollaborateur1 = false;
+  }
+  else if (tauxConjointCollaborateur1__1.tag === "Travaill633148_2020_12_31") {
+    tauxConjointCollaborateur1 = false;
+  }
+  else if (tauxConjointCollaborateur1__1.tag === "Travaill633148_2022_01_01") {
+    tauxConjointCollaborateur1 = false;
+  }
+  else if (tauxConjointCollaborateur1__1.tag === "Travaill633148_2022_09_01") {
+    tauxConjointCollaborateur1 = false;
+  }
+  else if (tauxConjointCollaborateur1__1.tag === "Travaill633148_2023_01_01") {
+    tauxConjointCollaborateur1 = false;
+  }
+  if (tauxConjointCollaborateur1) {
+    tauxConjointCollaborateur__1 = R.Decimal.of("0");
+  } else {
+     tauxConjointCollaborateur__1 = R.Decimal.of("17/5000");
+  }
+  tauxConjointCollaborateur__2 = R.present([tauxConjointCollaborateur__1, loc[16]] as const);
+  if (tauxConjointCollaborateur__2.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (tauxConjointCollaborateur__2.tag === "Present") {
+    arg = tauxConjointCollaborateur__2.value;
+    tauxConjointCollaborateur = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[19]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    tauxArtisan1__1 = arg[0];
+  }
+  if (tauxArtisan1__1.tag === "AucunTexte") {
+    tauxArtisan1 = true;
+  }
+  else if (tauxArtisan1__1.tag === "Travaill633148_2018_06_14") {
+    tauxArtisan1 = false;
+  }
+  else if (tauxArtisan1__1.tag === "Travaill633148_2020_01_01") {
+    tauxArtisan1 = false;
+  }
+  else if (tauxArtisan1__1.tag === "Travaill633148_2020_12_31") {
+    tauxArtisan1 = false;
+  }
+  else if (tauxArtisan1__1.tag === "Travaill633148_2022_01_01") {
+    tauxArtisan1 = false;
+  }
+  else if (tauxArtisan1__1.tag === "Travaill633148_2022_09_01") {
+    tauxArtisan1 = false;
+  }
+  else if (tauxArtisan1__1.tag === "Travaill633148_2023_01_01") {
+    tauxArtisan1 = false;
+  }
+  if (tauxArtisan1) {
+    tauxArtisan__1 = R.Decimal.of("0");
+  } else {
+     tauxArtisan__1 = R.Decimal.of("29/10000");
+  }
+  tauxArtisan__2 = R.present([tauxArtisan__1, loc[18]] as const);
+  if (tauxArtisan__2.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (tauxArtisan__2.tag === "Present") {
+    arg = tauxArtisan__2.value;
+    tauxArtisan = arg[0];
+  }
+  if (categorie.tag === "Artisan") {
+    taux__1 = tauxArtisan;
+  }
+  else if (categorie.tag === "AutreTravailleurIndependant") {
+    if (conjointCollaborateur) {
+      taux__1 = tauxConjointCollaborateur;
+    } else {
+       taux__1 = tauxAutres;
+    }
+  }
+  taux__2 = R.present([taux__1, loc[20]] as const);
+  if (taux__2.tag === "Absent") {
+    R.error("NoValue", loc[4]);
   }
   else if (taux__2.tag === "Present") {
     arg = taux__2.value;
     taux = arg[0];
   }
-  contribution__1 = R.present([R.multMonRat(plafond, taux), loc[13]] as const);
+  contribution__1 = R.present([R.multMonRat(plafond, taux), loc[21]] as const);
   if (contribution__1.tag === "Absent") {
-    R.error("NoValue", loc[2]);
+    R.error("NoValue", loc[5]);
   }
   else if (contribution__1.tag === "Present") {
     arg = contribution__1.value;
     contribution = arg[0];
   }
-  return { taux: taux, contribution: contribution };
+  return { tauxAutres: tauxAutres, tauxConjointCollaborateur: tauxConjointCollaborateur, tauxArtisan: tauxArtisan, taux: taux, contribution: contribution };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -314,9 +444,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2018, 6, 13) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[15]] as const);
+  texte__1 = R.present([result1.texte, loc[23]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[22]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -345,7 +475,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[16]);
+    R.error("AssertionFailed", loc[24]);
   }
   return { texte: texte };
 }
@@ -357,10 +487,10 @@ export function testCommercant2026(testCommercant2026In: TestCommercant2026In): 
   let r__1!: R.Option<readonly [ContributionFormation, R.SourcePosition]>;
   let arg!: readonly [ContributionFormation, R.SourcePosition];
   result = contributionFormation({ dateAppreciationIn: R.date(2026, 6, 30), categorieIn: R.inj("AutreTravailleurIndependant", R.UNIT, 1), conjointCollaborateurIn: false, plafondIn: BigInt(4806000) });
-  result1 = { taux: result.taux, contribution: result.contribution };
-  r__1 = R.present([result1, loc[18]] as const);
+  result1 = { tauxAutres: result.tauxAutres, tauxConjointCollaborateur: result.tauxConjointCollaborateur, tauxArtisan: result.tauxArtisan, taux: result.taux, contribution: result.contribution };
+  r__1 = R.present([result1, loc[26]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[25]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -368,7 +498,7 @@ export function testCommercant2026(testCommercant2026In: TestCommercant2026In): 
   }
   if ((!(r.contribution === BigInt(12015)))) {
     r;
-    R.error("AssertionFailed", loc[19]);
+    R.error("AssertionFailed", loc[27]);
   }
   return { r: r };
 }
@@ -380,10 +510,10 @@ export function testConjointCollaborateur(testConjointCollaborateurIn: TestConjo
   let r__1!: R.Option<readonly [ContributionFormation, R.SourcePosition]>;
   let arg!: readonly [ContributionFormation, R.SourcePosition];
   result = contributionFormation({ dateAppreciationIn: R.date(2026, 6, 30), categorieIn: R.inj("AutreTravailleurIndependant", R.UNIT, 1), conjointCollaborateurIn: true, plafondIn: BigInt(4806000) });
-  result1 = { taux: result.taux, contribution: result.contribution };
-  r__1 = R.present([result1, loc[21]] as const);
+  result1 = { tauxAutres: result.tauxAutres, tauxConjointCollaborateur: result.tauxConjointCollaborateur, tauxArtisan: result.tauxArtisan, taux: result.taux, contribution: result.contribution };
+  r__1 = R.present([result1, loc[29]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[28]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -391,7 +521,7 @@ export function testConjointCollaborateur(testConjointCollaborateurIn: TestConjo
   }
   if ((!(r.contribution === BigInt(16340)))) {
     r;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[30]);
   }
   return { r: r };
 }
@@ -403,10 +533,10 @@ export function testArtisan2019(testArtisan2019In: TestArtisan2019In): TestArtis
   let r__1!: R.Option<readonly [ContributionFormation, R.SourcePosition]>;
   let arg!: readonly [ContributionFormation, R.SourcePosition];
   result = contributionFormation({ dateAppreciationIn: R.date(2019, 6, 30), categorieIn: R.inj("Artisan", R.UNIT, 0), conjointCollaborateurIn: true, plafondIn: BigInt(4052400) });
-  result1 = { taux: result.taux, contribution: result.contribution };
-  r__1 = R.present([result1, loc[24]] as const);
+  result1 = { tauxAutres: result.tauxAutres, tauxConjointCollaborateur: result.tauxConjointCollaborateur, tauxArtisan: result.tauxArtisan, taux: result.taux, contribution: result.contribution };
+  r__1 = R.present([result1, loc[32]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[31]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -414,7 +544,7 @@ export function testArtisan2019(testArtisan2019In: TestArtisan2019In): TestArtis
   }
   if ((!(r.contribution === BigInt(11752)))) {
     r;
-    R.error("AssertionFailed", loc[25]);
+    R.error("AssertionFailed", loc[33]);
   }
   return { r: r };
 }
@@ -426,10 +556,10 @@ export function testAuDelaDe2Puissance31(testAuDelaDe2Puissance31In: TestAuDelaD
   let r__1!: R.Option<readonly [ContributionFormation, R.SourcePosition]>;
   let arg!: readonly [ContributionFormation, R.SourcePosition];
   result = contributionFormation({ dateAppreciationIn: R.date(2026, 6, 30), categorieIn: R.inj("Artisan", R.UNIT, 0), conjointCollaborateurIn: false, plafondIn: BigInt(3000000000) });
-  result1 = { taux: result.taux, contribution: result.contribution };
-  r__1 = R.present([result1, loc[27]] as const);
+  result1 = { tauxAutres: result.tauxAutres, tauxConjointCollaborateur: result.tauxConjointCollaborateur, tauxArtisan: result.tauxArtisan, taux: result.taux, contribution: result.contribution };
+  r__1 = R.present([result1, loc[35]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[26]);
+    R.error("NoValue", loc[34]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -437,9 +567,54 @@ export function testAuDelaDe2Puissance31(testAuDelaDe2Puissance31In: TestAuDelaD
   }
   if ((!(r.contribution === BigInt(8700000)))) {
     r;
-    R.error("AssertionFailed", loc[28]);
+    R.error("AssertionFailed", loc[36]);
   }
   return { r: r };
+}
+
+export function testTaux(testTauxIn: TestTauxIn): TestTaux {
+  let r!: ContributionFormation;
+  let result!: ContributionFormation;
+  let result1!: ContributionFormation;
+  let r__1!: R.Option<readonly [ContributionFormation, R.SourcePosition]>;
+  let arg!: readonly [ContributionFormation, R.SourcePosition];
+  let avant!: ContributionFormation;
+  let result__1!: ContributionFormation;
+  let result1__1!: ContributionFormation;
+  let avant__1!: R.Option<readonly [ContributionFormation, R.SourcePosition]>;
+  result = contributionFormation({ dateAppreciationIn: R.date(2018, 6, 14), categorieIn: R.inj("Artisan", R.UNIT, 0), conjointCollaborateurIn: false, plafondIn: BigInt(0) });
+  result1 = { tauxAutres: result.tauxAutres, tauxConjointCollaborateur: result.tauxConjointCollaborateur, tauxArtisan: result.tauxArtisan, taux: result.taux, contribution: result.contribution };
+  r__1 = R.present([result1, loc[39]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[37]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  result__1 = contributionFormation({ dateAppreciationIn: R.date(2018, 6, 13), categorieIn: R.inj("Artisan", R.UNIT, 0), conjointCollaborateurIn: false, plafondIn: BigInt(0) });
+  result1__1 = { tauxAutres: result__1.tauxAutres, tauxConjointCollaborateur: result__1.tauxConjointCollaborateur, tauxArtisan: result__1.tauxArtisan, taux: result__1.taux, contribution: result__1.contribution };
+  avant__1 = R.present([result1__1, loc[40]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[38]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!((R.compareRat(r.tauxAutres, R.Decimal.of("1/400")) === 0) && (R.compareRat(r.tauxConjointCollaborateur, R.Decimal.of("17/5000")) === 0)))) {
+    r;
+    R.error("AssertionFailed", loc[41]);
+  }
+  if ((!(R.compareRat(r.tauxArtisan, R.Decimal.of("29/10000")) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[42]);
+  }
+  if ((!((R.compareRat(avant.tauxArtisan, R.Decimal.of("0")) === 0) && (R.compareRat(avant.tauxAutres, R.Decimal.of("0")) === 0)))) {
+    avant;
+    R.error("AssertionFailed", loc[43]);
+  }
+  return { r: r, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -448,9 +623,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[14], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[22], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[14], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[22], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -459,13 +634,25 @@ export const __tests: Record<string, () => unknown> = {
     let testCommercant20261!: TestCommercant2026;
     let testCommercant2026Test!: TestCommercant2026;
     testCommercant20261 = testCommercant2026({  });
+    if ((!(R.compareRat(testCommercant20261.r.tauxAutres, R.Decimal.of("1/400")) === 0))) {
+      testCommercant20261;
+      R.error("AssertionFailed", loc[1], "Automatic test for taux_autres: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCommercant20261.r.tauxConjointCollaborateur, R.Decimal.of("17/5000")) === 0))) {
+      testCommercant20261;
+      R.error("AssertionFailed", loc[2], "Automatic test for taux_conjoint_collaborateur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCommercant20261.r.tauxArtisan, R.Decimal.of("29/10000")) === 0))) {
+      testCommercant20261;
+      R.error("AssertionFailed", loc[3], "Automatic test for taux_artisan: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareRat(testCommercant20261.r.taux, R.Decimal.of("1/400")) === 0))) {
       testCommercant20261;
-      R.error("AssertionFailed", loc[1], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for taux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testCommercant20261.r.contribution === BigInt(12015)))) {
       testCommercant20261;
-      R.error("AssertionFailed", loc[2], "Automatic test for contribution: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for contribution: inconsistency between interpreter and runtime detected");
     }
     testCommercant2026Test = testCommercant20261;
     return testCommercant2026Test;
@@ -474,13 +661,25 @@ export const __tests: Record<string, () => unknown> = {
     let testConjointCollaborateur1!: TestConjointCollaborateur;
     let testConjointCollaborateurTest!: TestConjointCollaborateur;
     testConjointCollaborateur1 = testConjointCollaborateur({  });
+    if ((!(R.compareRat(testConjointCollaborateur1.r.tauxAutres, R.Decimal.of("1/400")) === 0))) {
+      testConjointCollaborateur1;
+      R.error("AssertionFailed", loc[1], "Automatic test for taux_autres: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testConjointCollaborateur1.r.tauxConjointCollaborateur, R.Decimal.of("17/5000")) === 0))) {
+      testConjointCollaborateur1;
+      R.error("AssertionFailed", loc[2], "Automatic test for taux_conjoint_collaborateur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testConjointCollaborateur1.r.tauxArtisan, R.Decimal.of("29/10000")) === 0))) {
+      testConjointCollaborateur1;
+      R.error("AssertionFailed", loc[3], "Automatic test for taux_artisan: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareRat(testConjointCollaborateur1.r.taux, R.Decimal.of("17/5000")) === 0))) {
       testConjointCollaborateur1;
-      R.error("AssertionFailed", loc[1], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for taux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testConjointCollaborateur1.r.contribution === BigInt(16340)))) {
       testConjointCollaborateur1;
-      R.error("AssertionFailed", loc[2], "Automatic test for contribution: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for contribution: inconsistency between interpreter and runtime detected");
     }
     testConjointCollaborateurTest = testConjointCollaborateur1;
     return testConjointCollaborateurTest;
@@ -489,13 +688,25 @@ export const __tests: Record<string, () => unknown> = {
     let testArtisan20191!: TestArtisan2019;
     let testArtisan2019Test!: TestArtisan2019;
     testArtisan20191 = testArtisan2019({  });
+    if ((!(R.compareRat(testArtisan20191.r.tauxAutres, R.Decimal.of("1/400")) === 0))) {
+      testArtisan20191;
+      R.error("AssertionFailed", loc[1], "Automatic test for taux_autres: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testArtisan20191.r.tauxConjointCollaborateur, R.Decimal.of("17/5000")) === 0))) {
+      testArtisan20191;
+      R.error("AssertionFailed", loc[2], "Automatic test for taux_conjoint_collaborateur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testArtisan20191.r.tauxArtisan, R.Decimal.of("29/10000")) === 0))) {
+      testArtisan20191;
+      R.error("AssertionFailed", loc[3], "Automatic test for taux_artisan: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareRat(testArtisan20191.r.taux, R.Decimal.of("29/10000")) === 0))) {
       testArtisan20191;
-      R.error("AssertionFailed", loc[1], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for taux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testArtisan20191.r.contribution === BigInt(11752)))) {
       testArtisan20191;
-      R.error("AssertionFailed", loc[2], "Automatic test for contribution: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for contribution: inconsistency between interpreter and runtime detected");
     }
     testArtisan2019Test = testArtisan20191;
     return testArtisan2019Test;
@@ -504,16 +715,75 @@ export const __tests: Record<string, () => unknown> = {
     let testAuDelaDe2Puissance311!: TestAuDelaDe2Puissance31;
     let testAuDelaDe2Puissance31Test!: TestAuDelaDe2Puissance31;
     testAuDelaDe2Puissance311 = testAuDelaDe2Puissance31({  });
+    if ((!(R.compareRat(testAuDelaDe2Puissance311.r.tauxAutres, R.Decimal.of("1/400")) === 0))) {
+      testAuDelaDe2Puissance311;
+      R.error("AssertionFailed", loc[1], "Automatic test for taux_autres: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testAuDelaDe2Puissance311.r.tauxConjointCollaborateur, R.Decimal.of("17/5000")) === 0))) {
+      testAuDelaDe2Puissance311;
+      R.error("AssertionFailed", loc[2], "Automatic test for taux_conjoint_collaborateur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testAuDelaDe2Puissance311.r.tauxArtisan, R.Decimal.of("29/10000")) === 0))) {
+      testAuDelaDe2Puissance311;
+      R.error("AssertionFailed", loc[3], "Automatic test for taux_artisan: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareRat(testAuDelaDe2Puissance311.r.taux, R.Decimal.of("29/10000")) === 0))) {
       testAuDelaDe2Puissance311;
-      R.error("AssertionFailed", loc[1], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for taux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAuDelaDe2Puissance311.r.contribution === BigInt(8700000)))) {
       testAuDelaDe2Puissance311;
-      R.error("AssertionFailed", loc[2], "Automatic test for contribution: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for contribution: inconsistency between interpreter and runtime detected");
     }
     testAuDelaDe2Puissance31Test = testAuDelaDe2Puissance311;
     return testAuDelaDe2Puissance31Test;
+  },
+  "TestTaux": () => {
+    let testTaux1!: TestTaux;
+    let testTauxTest!: TestTaux;
+    testTaux1 = testTaux({  });
+    if ((!(R.compareRat(testTaux1.r.tauxAutres, R.Decimal.of("1/400")) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[1], "Automatic test for taux_autres: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTaux1.r.tauxConjointCollaborateur, R.Decimal.of("17/5000")) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[2], "Automatic test for taux_conjoint_collaborateur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTaux1.r.tauxArtisan, R.Decimal.of("29/10000")) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[3], "Automatic test for taux_artisan: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTaux1.r.taux, R.Decimal.of("29/10000")) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[4], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaux1.r.contribution === BigInt(0)))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[5], "Automatic test for contribution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTaux1.avant.tauxAutres, R.Decimal.of("0")) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[1], "Automatic test for taux_autres: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTaux1.avant.tauxConjointCollaborateur, R.Decimal.of("0")) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[2], "Automatic test for taux_conjoint_collaborateur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTaux1.avant.tauxArtisan, R.Decimal.of("0")) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[3], "Automatic test for taux_artisan: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTaux1.avant.taux, R.Decimal.of("0")) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[4], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaux1.avant.contribution === BigInt(0)))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[5], "Automatic test for contribution: inconsistency between interpreter and runtime detected");
+    }
+    testTauxTest = testTaux1;
+    return testTauxTest;
   },
 }
 

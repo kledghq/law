@@ -2,6 +2,8 @@
 
 > Usage de F2033_2026_arrondis
 
+> Usage de Cgi_1586_quinquies
+
 ## Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée
 
 _Cerfa n° 15948*08, notice n° 50448#28, impots.gouv.fr, retrieved 2026-12-12: 2033-sd_5394.pdf, page 5; 2033-sd_5395.pdf, pages 17 à 22._
@@ -854,6 +856,121 @@ qui répondent aux conditions de
 détention fixées au I de l'article 223 A du CGI (même si elles ne sont pas
 effectivement membres d'une intégration fiscale).
 
+### Effectifs et cadre du mono-établissement
+
+Le champ d'application EffectifsEtMonoÉtablissement donne les cases de la
+déclaration des effectifs et du cadre réservé au mono-établissement au sens
+de la CVAE :
+
+- l'effectif moyen du personnel (376), « moyenne arithmétique des effectifs
+  à la fin de chacun des trimestres de l'exercice comptable » (notice), à
+  partir des effectifs que le déclarant donne ; les apprentis (657) et les
+  handicapés (651), parts de cet effectif, et l'effectif affecté à l'activité
+  artisanale (861), que le déclarant donne ; `effectifs_compris` dit si
+  chacun tient dans l'effectif moyen ;
+- la case 020, que le déclarant coche, et la dispense du dépôt du formulaire
+  n° 1330-CVAE-SD quand l'entreprise remplit toutes les conditions de la
+  notice ;
+- le chiffre d'affaires de référence CVAE (022), « report de la ligne 106,
+  le cas échéant ajusté à 12 mois », par l'article 1586 quinquies du code
+  général des impôts (module Cgi_1586_quinquies, à la date du 1er janvier de
+  l'année d'imposition, que l'appelant donne) ;
+- les effectifs au sens de la CVAE (023), le chiffre d'affaires du groupe
+  économique (026, arrondi à l'euro) et la période de référence (du 024 au
+  016), que le déclarant donne.
+
+```catala-metadata
+déclaration champ d'application EffectifsEtMonoÉtablissement:
+  # « Effectif moyen du personnel * : | 376 » : les effectifs à la fin de
+  # chacun des trimestres de l'exercice.
+  entrée effectifs_à_la_fin_des_trimestres contenu liste de entier
+  # « Dont apprentis | 657 », « Dont handicapés | 651 », « Effectifs affectés
+  # à l'activité artisanale | 861 ».
+  entrée ligne_657 contenu décimal
+  entrée ligne_651 contenu décimal
+  entrée ligne_861 contenu décimal
+  # « Mono-établissement au sens de la CVAE, cocher la case ci-contre | 020 »
+  entrée ligne_020 contenu booléen
+  # Les autres conditions de la dispense du formulaire n° 1330-CVAE-SD.
+  entrée un_seul_établissement_au_sens_de_la_cfe contenu booléen
+  entrée salariés_plus_de_trois_mois_hors_de_l_entreprise contenu booléen
+  entrée société_civile_de_moyens contenu booléen
+  entrée plusieurs_activités_de_natures_différentes contenu booléen
+  entrée plusieurs_exercices_clos_dans_la_période contenu booléen
+  entrée fusion_dans_la_période contenu booléen
+  entrée immeubles_sans_salarié_ni_établissement_en_france contenu booléen
+  entrée exercice_de_plus_de_12_mois_hors_création contenu booléen
+  entrée régime_des_micro_entreprises contenu booléen
+  # 022 : la ligne 106 (total 1), la durée de l'exercice en mois et le 1er
+  # janvier de l'année d'imposition.
+  entrée ligne_106 contenu argent
+  entrée durée_mois contenu entier
+  entrée date_appréciation contenu date
+  # « Effectifs au sens de la CVAE * | 023 »
+  entrée ligne_023 contenu entier
+  # « Chiffre d'affaires du groupe économique [...] | 026 »
+  entrée chiffre_affaires_du_groupe contenu argent
+  # « Période de référence | 024 / / | 016 / / » : début et fin.
+  entrée début_de_la_période_de_référence contenu date
+  entrée fin_de_la_période_de_référence contenu date
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_376 contenu décimal
+  résultat effectifs_compris contenu booléen
+  résultat dispense_du_1330_cvae contenu booléen
+  résultat ligne_022 contenu argent
+  résultat ligne_026 contenu argent
+  résultat ligne_016 contenu date
+  # La période se termine après son début.
+  résultat période_ordonnée contenu booléen
+```
+
+```catala
+champ d'application EffectifsEtMonoÉtablissement:
+  définition arrondi_de de montant égal à
+    (résultat de F2033_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  # « L'effectif moyen est égal à la moyenne arithmétique des effectifs à la
+  # fin de chacun des trimestres de l'exercice comptable. »
+  définition ligne_376 égal à
+    si nombre de effectifs_à_la_fin_des_trimestres = 0 alors 0,0
+    sinon
+      décimal de (combine tout e parmi effectifs_à_la_fin_des_trimestres
+                    dans total initialement 0 avec total + e)
+      / décimal de (nombre de effectifs_à_la_fin_des_trimestres)
+
+  définition effectifs_compris égal à
+    ligne_657 <= ligne_376 et ligne_651 <= ligne_376 et ligne_861 <= ligne_376
+
+  # « Certaines entreprises sont dispensées du dépôt du formulaire n°
+  # 1330-CVAE-SD lorsqu'elles remplissent toutes les conditions suivantes »
+  définition dispense_du_1330_cvae égal à
+    ligne_020
+    et un_seul_établissement_au_sens_de_la_cfe
+    et non salariés_plus_de_trois_mois_hors_de_l_entreprise
+    et non société_civile_de_moyens
+    et non plusieurs_activités_de_natures_différentes
+    et non plusieurs_exercices_clos_dans_la_période
+    et non fusion_dans_la_période
+    et non immeubles_sans_salarié_ni_établissement_en_france
+    et non exercice_de_plus_de_12_mois_hors_création
+    et non régime_des_micro_entreprises
+
+  # « Chiffre d'affaires de référence CVAE (report de la ligne 106, le cas
+  # échéant ajusté à 12 mois) | 022 » : CGI, art. 1586 quinquies, II.
+  définition ligne_022 égal à
+    arrondi_de de
+      (résultat de Cgi_1586_quinquies.ChiffreAffairesAnnéePleine avec {
+        -- date_appréciation: date_appréciation
+        -- chiffre_affaires: ligne_106
+        -- durée_mois: durée_mois
+      }).chiffre_affaires_année_pleine
+
+  définition ligne_026 égal à arrondi_de de chiffre_affaires_du_groupe
+  définition ligne_016 égal à fin_de_la_période_de_référence
+  définition période_ordonnée égal à
+    début_de_la_période_de_référence <= fin_de_la_période_de_référence
+```
+
 ### Tests
 
 ```catala
@@ -981,4 +1098,37 @@ champ d'application CasesDuCompteTestQuotePart:
     -- solde_débiteur: vrai
   }
   assertion r.cases = []
+```
+
+```catala
+#[test]
+déclaration champ d'application TestEffectifsEtMonoÉtablissement:
+  résultat r contenu EffectifsEtMonoÉtablissement
+
+champ d'application TestEffectifsEtMonoÉtablissement:
+  définition r égal à résultat de EffectifsEtMonoÉtablissement avec {
+    -- effectifs_à_la_fin_des_trimestres: [2; 3; 3; 4]
+    -- ligne_657: 1,0 -- ligne_651: 0,0 -- ligne_861: 4,0
+    -- ligne_020: vrai
+    -- un_seul_établissement_au_sens_de_la_cfe: vrai
+    -- salariés_plus_de_trois_mois_hors_de_l_entreprise: faux
+    -- société_civile_de_moyens: faux
+    -- plusieurs_activités_de_natures_différentes: faux
+    -- plusieurs_exercices_clos_dans_la_période: faux
+    -- fusion_dans_la_période: faux
+    -- immeubles_sans_salarié_ni_établissement_en_france: faux
+    -- exercice_de_plus_de_12_mois_hors_création: faux
+    -- régime_des_micro_entreprises: faux
+    -- ligne_106: 900 000 € -- durée_mois: 6 -- date_appréciation: |2026-01-01|
+    -- ligne_023: 3 -- chiffre_affaires_du_groupe: 30 000 000,50 €
+    -- début_de_la_période_de_référence: |2025-07-01|
+    -- fin_de_la_période_de_référence: |2025-12-31|
+  }
+  assertion r.ligne_376 = 3,0
+  assertion non r.effectifs_compris
+  assertion r.dispense_du_1330_cvae
+  assertion r.ligne_022 = 1 800 000 €
+  assertion r.ligne_026 = 30 000 001 €
+  assertion r.ligne_016 = |2025-12-31|
+  assertion r.période_ordonnée
 ```

@@ -175,14 +175,16 @@
       "frequency": "each exercice, on request",
       "penalty": "5 000 € for the FEC not sent within fifteen days at a remote audit (CGI art. 1729 D, II); 5 000 € or 10 % of the duties for a FEC that does not comply (CGI art. 1729 D, I)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/fec/export.ts",
           "lib/fec/format.ts",
           "lib/fec/validator.ts",
-          "lib/fec/export-fec.service.ts"
+          "lib/accounting-procedures/build-procedures.ts",
+          "app/(company)/[companyId]/reports/fec/page.tsx",
+          "lib/tax-audit/export-audit-pack.service.ts"
         ],
-        "note": "Fields and order from fecFieldSpec, separators from fecSeparators, entries and order from fecEntryOrder (opening entries first, closing entry left out), characters from fecCharacterSet and the file name SirenFECAAAAMMJJ.txt from fecFileName; lettering, currency and validation-date fields are filled; validator.ts checks the file with fecHeaderErrors, fecLineErrors, fecEntryOrder and recordingChronology (tests export.test.ts, validator.test.ts, round-trip.db.test.ts). Also required: at a remote audit (examen de comptabilité), send the FEC within fifteen days of the notice (LPF art. L47 AA); at an audit of computerised accounts, choose in writing among the three options of LPF art. L47 A, II and hand over the copies within fifteen days; keep the documentation of the analysis, programming and processing of the computerised accounts (LPF art. L13, IV). Partial: Kledg exports the FEC at any time, which answers L47 AA, but provides neither the documentation of its own processing required by LPF L13, IV nor the copies of L47 A, II."
+        "note": "Fields and order from fecFieldSpec, separators from fecSeparators, entries and order from fecEntryOrder, characters from fecCharacterSet, file name from fecFileName; validator.ts checks the file (export.test.ts, validator.test.ts, round-trip.db.test.ts). LPF L13, IV: the procedures document now has a section 'Documentation des traitements informatisés' (analysis, programming with the deployed version and public source, execution, storage place, invoice seals), downloadable as PDF or Markdown from a card next to the FEC export (États, FEC) and included in the audit pack (build-procedures.test.ts 'documents the analysis, the programming and the execution of the processing (LPF L13, IV)...'). L47 AA: the FEC exports at any time. L47 A, II: the audit pack (États, Contrôle fiscal) gives the FEC, balance, grand-livre and invoices of an exercice as copies (tax-audit.db.test.ts 'packs the documents of a fiscal year with the SHA-256 of every file'). The choice among the three options of L47 A, II remains the company's. Rules LAW-MISSING: computerisedProcessingDocumentation in lib/tax-audit/law-missing.ts and the 'processing' topic in lib/accounting-procedures/law-missing.ts."
       },
       "law": [
         "fecFieldSpec",
@@ -211,13 +213,16 @@
       "frequency": "continuous",
       "penalty": "10 000 € for documents not kept or destroyed before the end of the retention period (CGI art. 1734)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/accounting/errors.ts",
           "lib/accounting/database-guard.ts",
-          "docs/conformite.md"
+          "lib/invoices/integrity.ts",
+          "lib/invoices/post-invoice.service.ts",
+          "lib/invoices/verify-invoices-integrity.service.ts",
+          "components/features/tax-audit/tax-audit-page.tsx"
         ],
-        "note": "Retention per fiscal year computed with accountingRecordsRetention and taxRecordsRetention (with the loi 2026-534 transition, LAW-MISSING) and written into the procedures document; a company with validated entries cannot be deleted; stored receipts are kept while referenced. Partial: archiving paper documents and backups of a self-hosted instance stay with the company. Supported for what software can do, decided by the user on 2026-12-14: retention periods computed, deletion of a company with validated entries blocked. Archiving paper documents and backing up a self-hosted instance are the company's job. Also required: from 1 January 2027, invoices kept with authenticity of origin, integrity of content and legibility until the end of the retention period (LPF art. L102 B bis); the place of storage is VAT-INVOICE-STORAGE-PLACE (LPF art. L102 C). Partial: Kledg keeps the invoices and receipts but shows no means of guaranteeing their origin and integrity (seal, hash or audit trail) for L102 B bis."
+        "note": "Retention per fiscal year from accountingRecordsRetention and taxRecordsRetention (with the loi 2026-534 transition), shown on the Contrôle fiscal page and the procedures document; a company with validated entries cannot be deleted. LPF L102 B bis: each invoice is sealed when posted (SHA-256 of its canonical legal content, Invoice.contentSha256 and sealedAt), the seal is removed at unposting and recomputed at reposting; the Contrôle fiscal page verifies every posted invoice and the received e-invoice files and lists any altered one; older posted invoices are sealed on request (POST /api/tax-audit/seal-invoices, audit log SEAL_INVOICES). Tests: lib/invoices/__tests__/integrity.test.ts, tax-audit.db.test.ts 'seals an invoice at posting, finds a change made outside Kledg, and seals again after unposting' and 'seals once the invoices posted before the seal existed', tax-audit-page.test.tsx. Paper archiving and backups of a self-hosted instance stay with the company. Rule LAW-MISSING: invoiceIntegrityRequired in lib/tax-audit/law-missing.ts."
       },
       "law": [
         "accountingRecordsRetention",
@@ -266,11 +271,14 @@
       "frequency": "permanent",
       "penalty": "none specific",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
-          "lib/banking"
+          "lib/company-checks/rules.ts",
+          "lib/company-checks/load-company-checks.service.ts",
+          "components/features/company-checks/company-checks-card.tsx",
+          "lib/tax-audit/law-missing.ts"
         ],
-        "note": "Kledg records the company's bank accounts and reconciles their statements (lib/banking); it does not say the account is compulsory nor warn when none is recorded."
+        "note": "Kledg records the company's bank accounts and reconciles their statements (lib/banking). The dashboard now shows a standing check 'Aucun compte bancaire enregistré' for a commercial company with no bank connection and no 512 account used, citing C. com. L123-24 and linking to Banque, connecter (companyChecks, GET /api/company-checks, MCP get_company_checks). Rule LAW-MISSING in lib/tax-audit/law-missing.ts (bankAccountRequired). Tests: lib/company-checks/__tests__/rules.test.ts 'warns a commercial company that Kledg knows no bank account'; lib/tax-audit/__tests__/tax-audit.db.test.ts 'warns of an associé current account in debit and of a company without a bank account'; company-checks-card.test.tsx; tax-audit-tools.test.ts."
       },
       "law": []
     },

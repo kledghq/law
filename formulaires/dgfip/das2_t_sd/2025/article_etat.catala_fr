@@ -1,0 +1,468 @@
+> Module Das2_2025_etat
+
+## Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques
+
+_Cerfa n° 10144*30, impots.gouv.fr, retrieved 2026-12-14: das2_5236.pdf, pages 1 à 2._
+
+**What this part computes.** L'état DAS2-T-SD des sommes payées pendant
+l'année 2025 (articles 240 et 241 du CGI) et ses remarques, imprimées sur
+le formulaire, sans notice à part.
+
+- ColonnesDeLÉtat : l'année de versement (2025), les natures que la case
+  « Nat. » des zones 4 et 5 distingue, dans l'ordre des remarques, les zones
+  de montant d'un bénéficiaire (4 à 9) et celles que la ligne « Totaux
+  généraux des sommes versées » reprend (4, 5, 6, 7 et 9 : pas la zone 8).
+- CaseNat : le code que la case « Nat. » porte pour une nature (H, C, CO,
+  R, JP, DA, DI, AR) ; les honoraires et les vacations ont un seul code, H.
+- ZoneDeLÉtat : pour une zone, la somme qu'elle reçoit : les zones 4 à 7
+  les sommes versées « toutes taxes comprises », après déduction de la
+  retenue à la source ; la zone 8 la TVA nette versée au Trésor pour le
+  compte de l'auteur ; la zone 9 le montant de la retenue ; et si la ligne
+  des totaux la reprend.
+- MontantÀDéclarer : le montant d'une zone 4 à 7, la somme due toutes taxes
+  comprises moins la retenue à la source. La TVA nette sur droits d'auteur y
+  reste comprise ; un bénéficiaire non soumis à la TVA n'en facture pas, et
+  ses sommes sont déclarées « nettes de taxe ».
+- SommesÀIndiquer : « les sommes supérieures à 2 400 euros par an et par
+  bénéficiaire », que la remarque tire de la doctrine (BOI-BIC-DECLA-30-70-20,
+  § 140) et que le formulaire reprend.
+
+Le formulaire ne nomme aucun compte du plan comptable et ne fixe pas de
+nombre de bénéficiaires : le compte où chaque somme est enregistrée, la
+nature de chaque somme et la répartition entre les zones 4 et 5 d'un
+bénéficiaire qui perçoit des sommes de deux natures restent au déclarant.
+
+```catala-metadata
+# Case « Nat. » des zones 4 et 5.
+déclaration énumération Nature:
+  -- HonorairesEtVacations
+  -- Commissions
+  -- Courtages
+  -- Ristournes
+  -- JetonsDePrésence
+  -- DroitsDAuteur
+  -- DroitsDInventeur
+  -- AutresRémunérations
+
+# Le code porté dans la case « Nat. ».
+déclaration énumération CodeNat:
+  -- CodeH
+  -- CodeC
+  -- CodeCO
+  -- CodeR
+  -- CodeJP
+  -- CodeDA
+  -- CodeDI
+  -- CodeAR
+
+# Zones de montant d'un bénéficiaire.
+déclaration énumération Zone:
+  -- Zone4Montant
+  -- Zone5Montant
+  -- Zone6AvantagesEnNature
+  -- Zone7IndemnitésEtRemboursements
+  -- Zone8TvaNetteSurDroitsDAuteur
+  -- Zone9RetenueÀLaSource
+
+# La somme qu'une zone reçoit.
+déclaration énumération Assiette:
+  # Zones 4 à 7 : « MONTANT DES SOMMES VERSÉES (toutes taxes comprises) »,
+  # après déduction de la retenue à la source.
+  -- SommesVerséesToutesTaxesComprises
+  # Zone 8.
+  -- TvaNetteVerséeAuTrésor
+  # Zone 9, case M.
+  -- MontantDeLaRetenue
+
+déclaration champ d'application ColonnesDeLÉtat:
+  # « PAYÉS PENDANT L'ANNÉE 2025 »
+  résultat année_de_versement contenu entier
+  résultat natures contenu liste de Nature
+  résultat zones contenu liste de Zone
+  résultat zones_totalisées contenu liste de Zone
+
+déclaration champ d'application CaseNat:
+  entrée nature contenu Nature
+  résultat code contenu CodeNat
+
+déclaration champ d'application ZoneDeLÉtat:
+  entrée zone contenu Zone
+  résultat assiette contenu Assiette
+  # La ligne « Totaux généraux des sommes versées » reprend la zone.
+  résultat totalisée contenu booléen
+
+déclaration champ d'application MontantÀDéclarer:
+  # Somme due au bénéficiaire pour l'année, toutes taxes comprises (la TVA
+  # nette sur droits d'auteur comprise, le cas échéant), avant la retenue.
+  entrée sommes_toutes_taxes_comprises contenu argent
+  # Retenue à la source (bénéficiaire domicilié hors de France), zéro sinon.
+  entrée retenue_à_la_source contenu argent
+  résultat montant contenu argent
+
+déclaration champ d'application SommesÀIndiquer:
+  # Sommes de l'année au même bénéficiaire.
+  entrée sommes_de_l_année contenu argent
+  résultat seuil contenu argent
+  résultat à_indiquer contenu booléen
+```
+
+```catala
+champ d'application ColonnesDeLÉtat:
+  # « ÉTAT DES HONORAIRES, VACATIONS, [...] PAYÉS PENDANT L'ANNÉE 2025 »
+  définition année_de_versement égal à 2025
+  # « Zones 4 et 5 : Ventilation des sommes perçues : en préciser la nature
+  # dans la case Nat sous la forme H : honoraires et vacations, C :
+  # commissions, CO : courtages, R : ristournes, JP : jetons de présence,
+  # DA : droits d'auteur, DI : droits d'inventeur, AR : autres
+  # rémunérations. »
+  définition natures égal à
+    [HonorairesEtVacations; Commissions; Courtages; Ristournes;
+     JetonsDePrésence; DroitsDAuteur; DroitsDInventeur; AutresRémunérations]
+  # « 4 – Montant | 5 – Montant | 6 – Avantages en nature | 7 – Indemnités et
+  # remboursements | 8 – TVA nette sur droits d'auteur | 9 – Retenue à la
+  # source (domicile hors de France) »
+  définition zones égal à
+    [Zone4Montant; Zone5Montant; Zone6AvantagesEnNature;
+     Zone7IndemnitésEtRemboursements; Zone8TvaNetteSurDroitsDAuteur;
+     Zone9RetenueÀLaSource]
+  # « Totaux généraux des sommes versées (1) | 4 - montant | 5 - montant |
+  # 6 – avantages en nature | 7 – indemnités remboursement | 9 – retenue à
+  # la source »
+  définition zones_totalisées égal à
+    [Zone4Montant; Zone5Montant; Zone6AvantagesEnNature;
+     Zone7IndemnitésEtRemboursements; Zone9RetenueÀLaSource]
+
+champ d'application CaseNat:
+  définition code égal à
+    selon nature sous forme
+    -- HonorairesEtVacations: CodeH
+    -- Commissions: CodeC
+    -- Courtages: CodeCO
+    -- Ristournes: CodeR
+    -- JetonsDePrésence: CodeJP
+    -- DroitsDAuteur: CodeDA
+    -- DroitsDInventeur: CodeDI
+    -- AutresRémunérations: CodeAR
+
+champ d'application ZoneDeLÉtat:
+  # « Zones 4 à 7 : Le Montant à déclarer s'entend après déduction de la
+  # retenue à la source [...] » ; « Zone 8 : [...] le montant de la TVA nette
+  # versée au Trésor pour le compte de l'auteur » ; « Zone 9 : Retenue à la
+  # source, case M : montant de la retenue ».
+  définition assiette égal à
+    selon zone sous forme
+    -- Zone8TvaNetteSurDroitsDAuteur: TvaNetteVerséeAuTrésor
+    -- Zone9RetenueÀLaSource: MontantDeLaRetenue
+    -- n'importe quel: SommesVerséesToutesTaxesComprises
+  définition totalisée égal à
+    (résultat de ColonnesDeLÉtat).zones_totalisées contient zone
+
+champ d'application MontantÀDéclarer:
+  # « Le Montant à déclarer s'entend après déduction de la retenue à la
+  # source (appliquée aux bénéficiaires domiciliés hors de France) et, le cas
+  # échéant, TVA nette sur droits d'auteur comprise. »
+  définition montant égal à
+    sommes_toutes_taxes_comprises - retenue_à_la_source
+
+champ d'application SommesÀIndiquer:
+  # « N'indiquez que les sommes supérieures à 2 400 euros par an et par
+  # bénéficiaire. »
+  définition seuil égal à 2 400 €
+  définition à_indiquer égal à sommes_de_l_année > seuil
+```
+
+### Formulaire
+
+ÉTAT DES HONORAIRES, VACATIONS, COMMISSIONS, COURTAGES,
+
+RISTOURNES ET JETONS DE PRÉSENCE, DROITS D’AUTEUR
+
+ET D’INVENTEUR PAYÉS PENDANT L’ANNÉE 2025 | 10144*30
+
+DIRECTION GÉNÉRALE
+
+DES FINANCES PUBLIQUES
+
+N° DAS2-T-SD
+
+L'article 89 A du code général des | Identification de l’Établissement Déclarant | Nom ou raison sociale
+
+impôts précise que les déclarations
+
+mentionnées aux articles 87, 87-0-A,
+
+88, 240 et 241 du même code sont | Prénom et complément de nom
+
+transmises par le déclarant à
+
+l'administration fiscale selon un
+
+procédé informatique. | Complément d’adresse
+
+L’accès | aux | services | « Tiers
+
+déclarants » se fait depuis votre | N° | BT/Q | Type et nom de la voie
+
+Espace professionnel sécurisé sur
+
+impots.gouv.fr. Si vous déposez un
+
+fichier (procédure EDI), il doit être
+
+Code postal | Commune, CEDEX
+
+compressé et chiffré.
+
+Date de clôture de l’exercice (JJ/MM) | (sociétés soumises à l’IS) | / | Code | N° | Code
+
+Commune | SIRET | APE
+
+Établissement déposant la déclaration de résultats | Réservé à l’administration
+
+Nom ou raison sociale | Date de dépôt (JJ/MM/AAAA) :
+
+N° | BTQ | Voie
+
+Code postal | Commune
+
+Numéro SIRET
+
+4 - montant | 5 - montant | 6 – avantages | 7 – indemnités | 9 – retenue à la source
+
+Totaux généraux des | en nature | remboursement | (domicile hors de France)
+
+sommes versées (1)
+
+(1) Ces totaux comprennent les sommes déclarées sur le présent imprimé ainsi que celles portées sur les intercalaires
+
+Personne à contacter dans l’entreprise : | NOM : | Prénom :
+
+Tél. | Courriel | @
+
+REMARQUES
+
+N’indiquez que les sommes supérieures à 2 400 euros par an et par bénéficiaire. (Bulletin officiel des Finances Publiques – Impôts [BOI-BIC- DECLA-30-
+
+70-20, § 140])
+
+En cas de déclaration néante, n’effectuez pas de dépôt en ligne.
+
+Ce feuillet concerne toutes les sommes visées aux articles 240 et 241 du code général des impôts, quelle que soit la qualité du bénéficiaire (salarié ou non de la partie
+
+versante). Si le bénéficiaire n’est pas connu, indiquez l’intermédiaire qui a perçu les rémunérations déclarées.
+
+• Zone 1 : Identification des bénéficiaires :
+
+– la ligne NP est réservée à l’identification des noms et prénoms pour les personnes physiques ;
+
+– la ligne DN (date de naissance) est à compléter obligatoirement pour les personnes physiques domiciliées en Union européenne (hors France) et ayant perçu des
+
+droits d’auteurs (DA) ou des droits d’inventeur (DI) (Bulletin officiel des Finances Publiques – Impôts [BOI-BNC-SECT-20-10-60, § 40]) ;
+
+– la ligne RS est utilisée pour l’identification de la raison sociale (entreprises et personnes morales).
+
+• Zone 2 : Adresse complète : y compris le code postal. L’indication d’une boîte postale constitue un renseignement insuffisant pour les personnes domiciliées en
+
+France. Pour les adresses à l’étranger, portez après le code commune, le code INSEE du pays (s’il n’est pas connu 99999) et ajoutez en clair le nom du pays.
+
+• Zone 3 : Profession et N° SIRET : la profession du bénéficiaire est complétée du N° SIRET s’il est connu.
+
+• Zones 4 à 7 : Le Montant à déclarer s’entend après déduction de la retenue à la source (appliquée aux bénéficiaires domiciliés hors de France) et, le cas échéant,
+
+TVA nette sur droits d’auteur comprise. Lorsque les bénéficiaires ne sont pas soumis à la TVA, les sommes sont déclarées nettes de taxe.
+
+• Zones 4 et 5 : Ventilation des sommes perçues : en préciser la nature dans la case Nat sous la forme H : honoraires et vacations, C : commissions,
+
+CO : courtages, R : ristournes, JP : jetons de présence, DA : droits d’auteur, DI : droits d’inventeur, AR : autres rémunérations.
+
+• Zone 6 : Avantages en nature : case V : valeur de l’avantage. Case N : lettre N (nourriture), L (logement), V (voiture), T (outils issus de NTIC),
+
+A (autres avantages).
+
+• Zone 7 : Indemnités et remboursements : case I : montant, case M : lettre F (allocation forfaitaire), R (remboursement sur justification), P (prise en charge
+
+directe par l’employeur).
+
+• Zone 8 : TVA nette sur droits d’auteur : pour les auteurs soumis au régime de la retenue de TVA, les parties versantes doivent indiquer le montant de la TVA
+
+nette versée au Trésor pour le compte de l’auteur.
+
+• Zone 9 : Retenue à la source, case M : montant de la retenue, case O : lettre R si taux réduit, lettre D si dispense de retenue en vertu des conventions
+
+internationales.
+
+À……………………………………………………………, le…………………………………………….
+
+Signature
+
+La loi n° 78-17 du 6 janvier 1978 relative à l’informatique, aux fichiers et aux libertés s’applique aux informations communiquées par les tiers déclarants. Elle leur garantit un droit d’accès et de rectification pour les
+
+données les concernant auprès de la direction départementale des finances publiques ou de la direction régionale des finances publiques (DDFiP ou DRFiP).
+
+N° DAS-2-T
+
+(01-2026)
+
+1 – IDENTIFICATION DU BÉNÉFICIAIRE
+
+NP : NOM | Prénom
+
+DN : Date de naissance (JJ/MM/AAAA)
+
+RS : RAISON SOCIALE
+
+2 – ADRESSE COMPLÈTE DU DOMICILE AU 1er JANVIER 2026
+
+Complément d’adresse
+
+N° | B/T/Q/C | Voie
+
+Code postal | Commune | Bureau
+
+Distributeur
+
+3 - PROFESSION | N° SIRET
+
+MONTANT DES SOMMES VERSÉES (toutes taxes comprises)
+
+Nat. | 4 – Montant | Nat. | 5 – Montant | 6 – Avantages | 7 – Indemnités et | 8 – TVA nette sur | 9 – Retenue à la source (domicile
+
+en nature | remboursements | droits d’auteur | hors de France)
+
+V | I | M
+
+N | M | O
+
+1 – IDENTIFICATION DU BÉNÉFICIAIRE
+
+NP : NOM | Prénom
+
+DN : Date de naissance (JJ/MM/AAAA)
+
+RS : RAISON SOCIALE
+
+2 – ADRESSE COMPLÈTE DU DOMICILE AU 1er JANVIER 2026
+
+Complément d’adresse
+
+N° | B/T/Q/C | Voie
+
+Code postal | Commune | Bureau
+
+Distributeur
+
+3 - PROFESSION | N° SIRET
+
+MONTANT DES SOMMES VERSÉES (toutes taxes comprises)
+
+Nat. | 4 – Montant | Nat. | 5 – Montant | 6 – Avantages | 7 – Indemnités et | 8 – TVA nette sur | 9 – Retenue à la source (domicile
+
+en nature | remboursements | droits d’auteur | hors de France)
+
+V | I | M
+
+N | M | O
+
+1 – IDENTIFICATION DU BÉNÉFICIAIRE
+
+NP : NOM | Prénom
+
+DN : Date de naissance (JJ/MM/AAAA)
+
+RS : RAISON SOCIALE
+
+2 – ADRESSE COMPLÈTE DU DOMICILE AU 1er JANVIER 2026
+
+Complément d’adresse
+
+N° | B/T/Q/C | Voie
+
+Code postal | Commune | Bureau
+
+Distributeur
+
+3 - PROFESSION | N° SIRET
+
+MONTANT DES SOMMES VERSÉES (toutes taxes comprises)
+
+Nat. | 4 – Montant | Nat. | 5 – Montant | 6 – Avantages en | 7 – Indemnités et | 8 – TVA nette sur | 9 – Retenue à la source (domicile
+
+nature | remboursements | droits d’auteur | hors de France)
+
+V | I | M
+
+N | M | O
+
+nbre total de feuillets
+
+n° de feuillet | sur
+
+de la déclaration
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestColonnes:
+  résultat colonnes contenu ColonnesDeLÉtat
+  résultat h contenu CaseNat
+  résultat ar contenu CaseNat
+  résultat zone6 contenu ZoneDeLÉtat
+  résultat zone8 contenu ZoneDeLÉtat
+  résultat zone9 contenu ZoneDeLÉtat
+
+champ d'application TestColonnes:
+  définition colonnes égal à résultat de ColonnesDeLÉtat
+  définition h égal à résultat de CaseNat avec { -- nature: HonorairesEtVacations }
+  définition ar égal à résultat de CaseNat avec { -- nature: AutresRémunérations }
+  définition zone6 égal à résultat de ZoneDeLÉtat avec { -- zone: Zone6AvantagesEnNature }
+  définition zone8 égal à résultat de ZoneDeLÉtat avec { -- zone: Zone8TvaNetteSurDroitsDAuteur }
+  définition zone9 égal à résultat de ZoneDeLÉtat avec { -- zone: Zone9RetenueÀLaSource }
+  assertion colonnes.année_de_versement = 2025
+  assertion nombre de colonnes.natures = 8
+  assertion nombre de colonnes.zones = 6
+  assertion nombre de colonnes.zones_totalisées = 5
+  assertion h.code = CodeH
+  assertion ar.code = CodeAR
+  assertion zone6.assiette = SommesVerséesToutesTaxesComprises
+  assertion zone6.totalisée
+  assertion zone8.assiette = TvaNetteVerséeAuTrésor
+  assertion non zone8.totalisée
+  assertion zone9.assiette = MontantDeLaRetenue
+  assertion zone9.totalisée
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMontants:
+  résultat résident contenu MontantÀDéclarer
+  résultat non_résident contenu MontantÀDéclarer
+  résultat grand contenu MontantÀDéclarer
+  résultat au_seuil contenu SommesÀIndiquer
+  résultat au_dessus contenu SommesÀIndiquer
+  résultat très_grand contenu SommesÀIndiquer
+
+champ d'application TestMontants:
+  définition résident égal à résultat de MontantÀDéclarer avec {
+    -- sommes_toutes_taxes_comprises: 3 000 €
+    -- retenue_à_la_source: 0 € }
+  définition non_résident égal à résultat de MontantÀDéclarer avec {
+    -- sommes_toutes_taxes_comprises: 10 000 €
+    -- retenue_à_la_source: 1 500 € }
+  définition grand égal à résultat de MontantÀDéclarer avec {
+    -- sommes_toutes_taxes_comprises: 30 000 000 €
+    -- retenue_à_la_source: 0,01 € }
+  définition au_seuil égal à résultat de SommesÀIndiquer avec {
+    -- sommes_de_l_année: 2 400 € }
+  définition au_dessus égal à résultat de SommesÀIndiquer avec {
+    -- sommes_de_l_année: 2 400,01 € }
+  définition très_grand égal à résultat de SommesÀIndiquer avec {
+    -- sommes_de_l_année: 30 000 000 € }
+  assertion résident.montant = 3 000 €
+  assertion non_résident.montant = 8 500 €
+  assertion grand.montant = 29 999 999,99 €
+  assertion non au_seuil.à_indiquer
+  assertion au_dessus.à_indiquer
+  assertion très_grand.à_indiquer
+  assertion au_seuil.seuil = 2 400 €
+```

@@ -22,8 +22,9 @@ _Cerfa n° 15949*07, notice n° 50446#27, impots.gouv.fr, retrieved 2026-12-13: 
   des dotations (UB) et celui des reprises (UC).
 
 Chaque montant est arrondi à l'euro le plus proche avant les totaux. La
-nature d'une provision, son caractère déductible et la case 10 (titres mis
-en équivalence) sont laissés au déclarant.
+nature d'une provision et son caractère déductible sont laissés au
+déclarant ; le champ TitresMisEnÉquivalence arrondit la case 10, que le
+déclarant calcule.
 
 **Différences avec le millésime 2026.** Le tableau de 2025 a, parmi les
 provisions pour risques et charges, une ligne « Provisions pour pertes sur
@@ -693,6 +694,31 @@ champ d'application LignesDuCompte:
           -- SoldeCréditeur: non solde_débiteur)
 ```
 
+### Titres mis en équivalence
+
+Le champ d'application TitresMisEnÉquivalence donne la case 10 : le montant
+de la dépréciation des titres mis en équivalence à la clôture de l'exercice,
+calculé selon les règles de l'article 39, 1, 5° du code général des impôts.
+Le déclarant fait ce calcul et donne le montant ; le champ l'arrondit à
+l'euro, comme les autres montants du tableau. La provision comptable des
+mêmes titres à la fin de l'exercice est la case Ø5 du cadre « Dépréciation ».
+
+```catala-metadata
+déclaration champ d'application TitresMisEnÉquivalence:
+  # « Titres mis en équivalence : montant de la dépréciation à la clôture de
+  # l'exercice calculé selon les règles prévues à l'article 39-1-5ème du CGI
+  # | 10 », que le déclarant calcule.
+  entrée montant_de_la_dépréciation contenu argent
+  résultat ligne_10 contenu argent
+```
+
+```catala
+champ d'application TitresMisEnÉquivalence:
+  définition ligne_10 égal à
+    (résultat de F2050_2025_arrondis.ArrondiFiscal avec {
+      -- montant: montant_de_la_dépréciation }).montant_arrondi
+```
+
 ### Tests
 
 ```catala
@@ -841,4 +867,16 @@ champ d'application TestDontDotationsEtReprises:
   assertion existe l parmi reprise.lignes tel que l.ligne = DontExceptionnelles
   définition amortissement égal à résultat de LignesDuCompte avec { -- débuts_du_numéro: [6; 68; 681; 6811] -- solde_débiteur: vrai }
   assertion nombre de amortissement.lignes = 0
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTitresMisEnÉquivalence:
+  résultat r contenu TitresMisEnÉquivalence
+
+champ d'application TestTitresMisEnÉquivalence:
+  définition r égal à résultat de TitresMisEnÉquivalence avec {
+    -- montant_de_la_dépréciation: 30 000 000,50 €
+  }
+  assertion r.ligne_10 = 30 000 001 €
 ```

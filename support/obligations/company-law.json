@@ -731,13 +731,15 @@
       "frequency": "permanent, on every document addressed to third parties",
       "penalty": "Fine of the 4th class, 750 € (C. com. art. R123-237, last paragraph)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/legal-mentions/",
           "app/(company)/[companyId]/mentions-legales/page.tsx",
-          "lib/e-invoicing/facturx-pdf.ts"
+          "components/features/legal-mentions/legal-mentions-page.tsx",
+          "lib/e-invoicing/facturx-pdf.ts",
+          "lib/late-payments/documents.ts"
         ],
-        "note": "Kledg builds the company's identity mentions (name, form, capital, SIREN with RCS and greffe city, seat, VAT number) from one source (lib/legal-mentions/mentions.ts), lists what is missing with its article, prints them on every document it issues to third parties (Factur-X, CII, UBL invoices and credit notes, annual accounts PDFs) and gives the text to copy for the website, letters and order forms on the Mentions légales page (mentions.test.ts, legal-mentions.db.test.ts). Limits: Qonto-created invoices carry Qonto's settings (the page reminds the user); the form wordings of R123-237/238 are provisional in lib/legal-mentions/law-missing.ts; the LCEN publisher and host identification is only pointed to. Also required: the mention « en liquidation » on every document while the company is in liquidation (C. com. art. R123-237, 4°). Partial: Kledg's documents do not carry it (only in a liquidation, outside the simple case)."
+        "note": "Kledg builds the identity mentions from one source (lib/legal-mentions/mentions.ts), lists what is missing, prints them on every document it issues and gives the text to copy. New: Company.liquidationStartedOn (set by an administrator on the Mentions légales page); from that day 'société en liquidation' is added to legalInfo, the texts to copy, invoices, credit notes and payment reminders, through businessPapersMentions({ inLiquidation }) of @kledg/law (R123-237, 4°). Tests: mentions.test.ts 'adds the mention from the day the company is in liquidation, to the line and the documents' and 'reads the day from the company row...'; legal-mentions-page.test.tsx liquidation test. The exact wording 'société en liquidation' is LAW-MISSING in lib/legal-mentions/law-missing.ts (LIQUIDATION_MENTION). Qonto-created invoices still carry Qonto's settings."
       },
       "law": []
     },
@@ -843,12 +845,13 @@
       "frequency": "permanent, checked at least at each closing",
       "penalty": "contract null (L225-43); a debit current account used for personal purposes is abus de biens sociaux: 5 years and 375 000 € (L242-6, 3°, applied to the SAS président by L244-1)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
+          "lib/company-checks/rules.ts",
           "lib/registers/agreements.ts",
           "lib/registers/law-missing.ts"
         ],
-        "note": "agreements.ts already flags a président's current account in debit as a prohibited loan (L227-12) inside CO-AGREEMENTS, with the rule LAW-MISSING. It needs its own obligation, the rule in @kledg/law (persons covered, legal-person exception), a continuous check of 455 (not only at the approval) and the guarantees given by the company."
+        "note": "Besides the check at approval (agreements.ts), the dashboard continuously warns when an associé current account (455) is in debit on the current exercice, drafts included, and when the président is a natural person names the prohibited loan of C. com. L227-12 and L225-43 (presidentLoanProhibited, LAW-MISSING in lib/registers/law-missing.ts); a legal-person président gets only the tax presumption. Tests: rules.test.ts 'flags...' and 'keeps the presumption alone when the président is a company...', tax-audit.db.test.ts, company-checks-card.test.tsx. Guarantees given by the company for a dirigeant are not detected (no data)."
       },
       "law": []
     },

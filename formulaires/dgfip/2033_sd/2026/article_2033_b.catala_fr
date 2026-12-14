@@ -1266,6 +1266,202 @@ champ d'application CasesDuTableau:
   définition résultat_de_l_exercice égal à Présent contenu Case310
 ```
 
+### Cases « dont »
+
+Le champ d'application CasesDont donne les cases « dont » du tableau que
+RésultatFiscal n'additionne pas : les écarts de valeurs liquidatives sur OPC
+(248, part des réintégrations diverses 330 ; un écart net négatif s'y
+inscrit entre parenthèses, en négatif ici, et tient alors toujours dans la
+case) et les déductions exceptionnelles des articles 39 decies à 39 decies G
+du code général des impôts comprises dans les déductions diverses (655, 643,
+645, 647, 648, 641, 990 et 649, parts de 350). Les intérêts excédentaires
+247 et la créance de report en arrière 346 sont dans LigneDuRetraitement.
+Le déclarant donne chaque montant ; le champ l'arrondit à l'euro et dit si
+la part tient dans sa case.
+
+```catala-metadata
+déclaration énumération CaseDont:
+  # Divers, dont écarts de valeurs liquidatives sur OPC | 248
+  -- Ligne248
+  # Divers à déduire, dont déduction exceptionnelle (art. 39 decies) | 655
+  -- Ligne655
+  # Divers à déduire, dont déduction exceptionnelle (art. 39 decies A)
+  # | 643
+  -- Ligne643
+  # Divers à déduire, dont déduction exceptionnelle (art. 39 decies B)
+  # | 645
+  -- Ligne645
+  # Divers à déduire, dont déduction exceptionnelle (art. 39 decies C)
+  # | 647
+  -- Ligne647
+  # Divers à déduire, dont déduction exceptionnelle (art. 39 decies D)
+  # | 648
+  -- Ligne648
+  # Divers à déduire, dont déduction exceptionnelle simulateur de conduite
+  # (art. 39 decies E) | 641
+  -- Ligne641
+  # Divers à déduire, dont déductions exceptionnelles (art. 39 decies F)
+  # | 990
+  -- Ligne990
+  # Divers à déduire, dont déduction exceptionnelle (art. 39 decies G)
+  # | 649
+  -- Ligne649
+
+déclaration structure PartDUneCase:
+  donnée case_du_renvoi contenu CaseDont
+  # Le montant de la case, arrondi à l'euro.
+  donnée montant contenu argent
+  # Le montant de la case dont elle fait partie, arrondi à l'euro (la somme
+  # des cases quand le renvoi en appelle plusieurs).
+  donnée montant_de_la_case contenu argent
+  # La part tient dans la case : son montant ne dépasse pas celui de la case.
+  donnée comprise contenu booléen
+
+déclaration champ d'application CasesDont:
+  # Les cases « dont », que le déclarant donne, et la case dont chacune fait
+  # partie.
+  # 248 : Divers, dont écarts de valeurs liquidatives sur OPC ; part de
+  # 330.
+  entrée ligne_248 contenu argent
+  # 655 : Divers à déduire, dont déduction exceptionnelle (art. 39 decies)
+  # ; part de 350.
+  entrée ligne_655 contenu argent
+  # 643 : Divers à déduire, dont déduction exceptionnelle (art. 39 decies
+  # A) ; part de 350.
+  entrée ligne_643 contenu argent
+  # 645 : Divers à déduire, dont déduction exceptionnelle (art. 39 decies
+  # B) ; part de 350.
+  entrée ligne_645 contenu argent
+  # 647 : Divers à déduire, dont déduction exceptionnelle (art. 39 decies
+  # C) ; part de 350.
+  entrée ligne_647 contenu argent
+  # 648 : Divers à déduire, dont déduction exceptionnelle (art. 39 decies
+  # D) ; part de 350.
+  entrée ligne_648 contenu argent
+  # 641 : Divers à déduire, dont déduction exceptionnelle simulateur de
+  # conduite (art. 39 decies E) ; part de 350.
+  entrée ligne_641 contenu argent
+  # 990 : Divers à déduire, dont déductions exceptionnelles (art. 39 decies
+  # F) ; part de 350.
+  entrée ligne_990 contenu argent
+  # 649 : Divers à déduire, dont déduction exceptionnelle (art. 39 decies
+  # G) ; part de 350.
+  entrée ligne_649 contenu argent
+  # Les cases dont elles font partie.
+  # 330 : réintégrations diverses.
+  entrée ligne_330 contenu argent
+  # 350 : déductions diverses.
+  entrée ligne_350 contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  interne part contenu PartDUneCase
+    dépend de case_du_renvoi contenu CaseDont,
+              montant contenu argent,
+              montant_de_la_case contenu argent
+  résultat renvois contenu liste de PartDUneCase
+  # Chaque part tient dans sa case.
+  résultat renvois_compris contenu booléen
+```
+
+```catala
+champ d'application CasesDont:
+  définition arrondi_de de montant égal à
+    (résultat de F2033_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  définition part de case_du_renvoi, montant, montant_de_la_case égal à
+    PartDUneCase {
+      -- case_du_renvoi: case_du_renvoi
+      -- montant: arrondi_de de montant
+      -- montant_de_la_case: montant_de_la_case
+      -- comprise: arrondi_de de montant <= montant_de_la_case
+    }
+
+  définition renvois égal à [
+    part de Ligne248, ligne_248, arrondi_de de ligne_330;
+    part de Ligne655, ligne_655, arrondi_de de ligne_350;
+    part de Ligne643, ligne_643, arrondi_de de ligne_350;
+    part de Ligne645, ligne_645, arrondi_de de ligne_350;
+    part de Ligne647, ligne_647, arrondi_de de ligne_350;
+    part de Ligne648, ligne_648, arrondi_de de ligne_350;
+    part de Ligne641, ligne_641, arrondi_de de ligne_350;
+    part de Ligne990, ligne_990, arrondi_de de ligne_350;
+    part de Ligne649, ligne_649, arrondi_de de ligne_350
+  ]
+
+  définition renvois_compris égal à
+    non (existe r parmi renvois tel que non r.comprise)
+```
+
+### Cadre A et exonérations
+
+Le champ d'application FormulaireDéposéAuTitreDeLIR donne la case 018 du
+cadre A, que le déclarant coche quand il dépose le formulaire au titre de
+l'impôt sur le revenu.
+
+Le champ d'application ExonérationsEtAbattements donne la case 342 : la
+notice y fait porter « le montant du bénéfice exonéré, ou l'abattement sur
+les bénéfices », en application des articles 44 sexies, 44 sexies A, 44
+octies A, 44 duodecies, 44 terdecies, 44 quindecies, 44 quindecies A, 44
+quaterdecies, 217 duodecies, 217 undecies, 44 sexdecies et 44 septdecies du
+code général des impôts, dont le tableau détaille chacun dans une case (987,
+986, 989, 127, 138, 991, 181, 345, 344, 992, 993). La case 342 est lue comme
+la somme de ces cases, chacune arrondie à l'euro ; RésultatFiscal la prend
+parmi les déductions.
+
+```catala-metadata
+déclaration champ d'application FormulaireDéposéAuTitreDeLIR:
+  # « A – RÉSULTAT COMPTABLE | Formulaire déposé au titre de l'IR | 018 »
+  entrée impôt_sur_le_revenu contenu booléen
+  résultat ligne_018 contenu booléen
+
+déclaration champ d'application ExonérationsEtAbattements:
+  # « ZFU – TE (44 octies A) | 987 »
+  entrée ligne_987 contenu argent
+  # « Entreprises nouvelles (44 sexies) | 986 »
+  entrée ligne_986 contenu argent
+  # « JEI (44 sexies A) | 989 »
+  entrée ligne_989 contenu argent
+  # « ZRD (44 terdecies) | 127 »
+  entrée ligne_127 contenu argent
+  # « ZRR (44 quindecies) | 138 »
+  entrée ligne_138 contenu argent
+  # « Bassins d'emploi à redynamiser (44 duodecies) | 991 »
+  entrée ligne_991 contenu argent
+  # « France Ruralités Revitalisation (FRR) (art. 44 quindecies A) | 181 »
+  entrée ligne_181 contenu argent
+  # « ZFANG (44 quaterdecies) | 345 »
+  entrée ligne_345 contenu argent
+  # « Investissements et souscriptions outre-mer (217 undecies, 217 duodecies) | 344 »
+  entrée ligne_344 contenu argent
+  # « BUD (44 sexdecies) | 992 »
+  entrée ligne_992 contenu argent
+  # « Zone de développement prioritaire (44 septdecies) | 993 »
+  entrée ligne_993 contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_342 contenu argent
+```
+
+```catala
+champ d'application FormulaireDéposéAuTitreDeLIR:
+  définition ligne_018 égal à impôt_sur_le_revenu
+
+champ d'application ExonérationsEtAbattements:
+  définition arrondi_de de montant égal à
+    (résultat de F2033_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  définition ligne_342 égal à
+    arrondi_de de ligne_987
+    + arrondi_de de ligne_986
+    + arrondi_de de ligne_989
+    + arrondi_de de ligne_127
+    + arrondi_de de ligne_138
+    + arrondi_de de ligne_991
+    + arrondi_de de ligne_181
+    + arrondi_de de ligne_345
+    + arrondi_de de ligne_344
+    + arrondi_de de ligne_992
+    + arrondi_de de ligne_993
+```
+
 ### Tests
 
 ```catala
@@ -1466,4 +1662,76 @@ champ d'application TestLongTerme:
   assertion plus_value.ligne sous forme Ligne350 et non plus_value.réintégration
   assertion moins_value.ligne sous forme Ligne330 et moins_value.réintégration
   assertion quote_part.ligne sous forme Ligne330 et quote_part.réintégration
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDontDépassement:
+  résultat r contenu CasesDont
+
+champ d'application TestCasesDontDépassement:
+  définition r égal à résultat de CasesDont avec {
+    -- ligne_248: 0 €
+    -- ligne_655: 0 €
+    -- ligne_643: 0 €
+    -- ligne_645: 0 €
+    -- ligne_647: 0 €
+    -- ligne_648: 0 €
+    -- ligne_641: 0 €
+    -- ligne_990: 0 €
+    -- ligne_649: 1 000 €
+    -- ligne_330: 0 €
+    -- ligne_350: 400 €
+  }
+  assertion nombre de r.renvois = 9
+  assertion existe p parmi r.renvois tel que
+    p.case_du_renvoi = Ligne649 et p.montant = 1 000 € et non p.comprise
+  assertion non r.renvois_compris
+
+#[test]
+déclaration champ d'application TestCasesDontAuDelàDe2Puissance31:
+  résultat r contenu CasesDont
+
+champ d'application TestCasesDontAuDelàDe2Puissance31:
+  définition r égal à résultat de CasesDont avec {
+    -- ligne_248: 30 000 000,50 €
+    -- ligne_655: 0 €
+    -- ligne_643: 0 €
+    -- ligne_645: 0 €
+    -- ligne_647: 0 €
+    -- ligne_648: 0 €
+    -- ligne_641: 0 €
+    -- ligne_990: 0 €
+    -- ligne_649: 0 €
+    -- ligne_330: 30 000 001 €
+    -- ligne_350: 0 €
+  }
+  assertion existe p parmi r.renvois tel que
+    p.case_du_renvoi = Ligne248 et p.montant = 30 000 001 € et p.comprise
+  assertion r.renvois_compris
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonérationsEtAbattements:
+  résultat r contenu ExonérationsEtAbattements
+  résultat ir contenu FormulaireDéposéAuTitreDeLIR
+
+champ d'application TestExonérationsEtAbattements:
+  définition r égal à résultat de ExonérationsEtAbattements avec {
+    -- ligne_987: 30 000 000,50 €
+    -- ligne_986: 0 €
+    -- ligne_989: 0 €
+    -- ligne_127: 0 €
+    -- ligne_138: 0 €
+    -- ligne_991: 0 €
+    -- ligne_181: 0 €
+    -- ligne_345: 0 €
+    -- ligne_344: 0 €
+    -- ligne_992: 0 €
+    -- ligne_993: 100 €
+  }
+  assertion r.ligne_342 = 30 000 101 €
+  définition ir égal à résultat de FormulaireDéposéAuTitreDeLIR avec { -- impôt_sur_le_revenu: vrai }
+  assertion ir.ligne_018
 ```

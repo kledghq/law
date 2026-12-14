@@ -68,11 +68,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 127,
+     "rules": 132,
      "counts": {
       "calls": 109,
       "partial": 0,
-      "api-unused": 1,
+      "api-unused": 6,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -80,7 +80,12 @@
      "open": {
       "partial": [],
       "api-unused": [
-       "IS-136"
+       "IS-139",
+       "IS-140",
+       "IS-141",
+       "IS-136",
+       "IS-150",
+       "IS-151"
       ],
       "missing": []
      }
@@ -104,38 +109,54 @@
      }
     },
     "forms": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 93,
+     "rules": 103,
      "counts": {
       "calls": 78,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 11,
       "no-rule": 4
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-110",
+       "FRM-111",
+       "FRM-112",
+       "FRM-113",
+       "FRM-114",
+       "FRM-115",
+       "FRM-116",
+       "FRM-117",
+       "FRM-118",
+       "FRM-119"
+      ],
       "missing": []
      }
     },
     "local-taxes": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 42,
+     "rules": 46,
      "counts": {
       "calls": 36,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-050",
+       "LOC-051",
+       "LOC-052",
+       "LOC-053"
+      ],
       "missing": []
      }
     },
@@ -178,20 +199,25 @@
      }
     },
     "vat": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 193,
+     "rules": 197,
      "counts": {
       "calls": 158,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 24,
       "no-rule": 11
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-200",
+       "VAT-201",
+       "VAT-202",
+       "VAT-203"
+      ],
       "missing": []
      }
     }
@@ -203,6 +229,9 @@
      "ACC-ANNUAL-ACCOUNTS",
      "ACC-INVENTORY",
      "ACC-PROCEDURES",
+     "ACC-FEC",
+     "ACC-RETENTION",
+     "ACC-BANK-ACCOUNT",
      "CO-APPROVAL-SASU",
      "CO-FILING",
      "CO-CONFIDENTIALITY",
@@ -212,13 +241,18 @@
      "CO-EQUITY-HALF",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
+     "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
+     "CO-NO-LOANS-TO-DIRECTORS",
      "IS-2065",
      "IS-2571",
      "IS-2572",
      "IS-2573",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-117-BENEFICIARIES",
+     "IS-VEHICLE-STATE",
+     "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -236,6 +270,9 @@
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
+     "OTH-E-FILING",
+     "OTH-E-PAYMENT",
+     "OTH-RIGHT-OF-COMMUNICATION",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-TRAINING-APPRENTICESHIP",
@@ -247,31 +284,19 @@
      "VAT-CA12",
      "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
-     "VAT-3310-A"
-    ],
-    "partial": [
-     "ACC-FEC",
-     "ACC-RETENTION",
-     "ACC-BANK-ACCOUNT",
-     "CO-DIVIDENDS",
-     "CO-MENTIONS",
-     "CO-NO-LOANS-TO-DIRECTORS",
-     "IS-2067",
-     "IS-PARTNER-INTEREST",
-     "OTH-E-FILING",
-     "PAY-PAYSLIP",
-     "PAY-AT-RATE",
-     "VAT-INVOICES"
-    ],
-    "missing": [
-     "IS-117-BENEFICIARIES",
-     "IS-VEHICLE-STATE",
-     "IR-PME-STATE",
-     "OTH-E-PAYMENT",
-     "OTH-RIGHT-OF-COMMUNICATION",
+     "VAT-3310-A",
+     "VAT-INVOICES",
      "VAT-INVOICE-STORAGE-PLACE",
      "VAT-EXISTENCE"
     ],
+    "partial": [
+     "CO-DIVIDENDS",
+     "IS-2067",
+     "IS-PARTNER-INTEREST",
+     "PAY-PAYSLIP",
+     "PAY-AT-RATE"
+    ],
+    "missing": [],
     "out-of-scope": [
      "CO-CHANGES",
      "CO-CORPORATE-ASSETS-USE",
@@ -344,11 +369,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 135,
+     "rules": 140,
      "counts": {
       "calls": 112,
       "partial": 1,
-      "api-unused": 5,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -358,11 +383,16 @@
        "IS-008"
       ],
       "api-unused": [
+       "IS-139",
+       "IS-140",
+       "IS-141",
        "IS-135",
        "IS-136",
        "IS-137",
        "IS-138",
-       "IS-139"
+       "IS-142",
+       "IS-150",
+       "IS-151"
       ],
       "missing": []
      }
@@ -388,11 +418,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 99,
+     "rules": 109,
      "counts": {
       "calls": 79,
       "partial": 3,
-      "api-unused": 0,
+      "api-unused": 10,
       "missing": 2,
       "not-suited": 11,
       "no-rule": 4
@@ -403,7 +433,18 @@
        "FRM-048",
        "FRM-065"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-110",
+       "FRM-111",
+       "FRM-112",
+       "FRM-113",
+       "FRM-114",
+       "FRM-115",
+       "FRM-116",
+       "FRM-117",
+       "FRM-118",
+       "FRM-119"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -411,20 +452,25 @@
      }
     },
     "local-taxes": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 42,
+     "rules": 46,
      "counts": {
       "calls": 36,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-050",
+       "LOC-051",
+       "LOC-052",
+       "LOC-053"
+      ],
       "missing": []
      }
     },
@@ -469,18 +515,23 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 195,
+     "rules": 199,
      "counts": {
       "calls": 159,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 1,
       "not-suited": 24,
       "no-rule": 11
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-200",
+       "VAT-201",
+       "VAT-202",
+       "VAT-203"
+      ],
       "missing": [
        "VAT-186"
       ]
@@ -494,6 +545,9 @@
      "ACC-ANNUAL-ACCOUNTS",
      "ACC-INVENTORY",
      "ACC-PROCEDURES",
+     "ACC-FEC",
+     "ACC-RETENTION",
+     "ACC-BANK-ACCOUNT",
      "CO-APPROVAL-SASU",
      "CO-FILING",
      "CO-CONFIDENTIALITY",
@@ -503,13 +557,18 @@
      "CO-EQUITY-HALF",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
+     "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
+     "CO-NO-LOANS-TO-DIRECTORS",
      "IS-2065",
      "IS-2571",
      "IS-2572",
      "IS-2573",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-117-BENEFICIARIES",
+     "IS-VEHICLE-STATE",
+     "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -527,6 +586,9 @@
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
+     "OTH-E-FILING",
+     "OTH-E-PAYMENT",
+     "OTH-RIGHT-OF-COMMUNICATION",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-TRAINING-APPRENTICESHIP",
@@ -539,19 +601,17 @@
      "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
+     "VAT-INVOICES",
+     "VAT-INVOICE-STORAGE-PLACE",
+     "VAT-EXISTENCE",
      "VAT-REVERSE-CHARGE-DOMESTIC"
     ],
     "partial": [
-     "ACC-FEC",
-     "ACC-RETENTION",
      "ACC-ANTI-FRAUD",
-     "ACC-BANK-ACCOUNT",
      "CO-MANAGEMENT-REPORT",
      "CO-DIVIDENDS",
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
-     "CO-MENTIONS",
-     "CO-NO-LOANS-TO-DIRECTORS",
      "CO-PARTICIPATIONS-DISCLOSURE",
      "IS-CSB",
      "IS-CRL",
@@ -566,7 +626,6 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
-     "OTH-E-FILING",
      "PAY-DSN-EVENT",
      "PAY-PAYSLIP",
      "PAY-END-OF-CONTRACT",
@@ -582,7 +641,6 @@
      "VAT-OSS",
      "VAT-FRANCHISE",
      "VAT-REGULARISATION",
-     "VAT-INVOICES",
      "VAT-REVERSE-CHARGE"
     ],
     "missing": [
@@ -592,14 +650,11 @@
      "IS-2257",
      "IS-209B",
      "IS-54-SEPTIES",
-     "IS-117-BENEFICIARIES",
-     "IS-VEHICLE-STATE",
      "IS-TP-DOC",
      "IS-242-SEXIES",
      "IR-182A",
      "IR-182A-TER",
      "IR-EQUITY-STATES",
-     "IR-PME-STATE",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -618,8 +673,6 @@
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
-     "OTH-E-PAYMENT",
-     "OTH-RIGHT-OF-COMMUNICATION",
      "OTH-3916-BIS",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -640,9 +693,7 @@
      "PAY-VALUE-SHARING-11",
      "VAT-DES",
      "VAT-RECAP-GOODS",
-     "VAT-INVOICE-STORAGE-PLACE",
      "VAT-CESSATION",
-     "VAT-EXISTENCE",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -779,11 +830,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 135,
+     "rules": 140,
      "counts": {
       "calls": 112,
       "partial": 1,
-      "api-unused": 5,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -793,11 +844,16 @@
        "IS-008"
       ],
       "api-unused": [
+       "IS-139",
+       "IS-140",
+       "IS-141",
        "IS-135",
        "IS-136",
        "IS-137",
        "IS-138",
-       "IS-139"
+       "IS-142",
+       "IS-150",
+       "IS-151"
       ],
       "missing": []
      }
@@ -823,11 +879,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 99,
+     "rules": 109,
      "counts": {
       "calls": 79,
       "partial": 3,
-      "api-unused": 0,
+      "api-unused": 10,
       "missing": 2,
       "not-suited": 11,
       "no-rule": 4
@@ -838,7 +894,18 @@
        "FRM-048",
        "FRM-065"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-110",
+       "FRM-111",
+       "FRM-112",
+       "FRM-113",
+       "FRM-114",
+       "FRM-115",
+       "FRM-116",
+       "FRM-117",
+       "FRM-118",
+       "FRM-119"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -846,20 +913,25 @@
      }
     },
     "local-taxes": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 42,
+     "rules": 46,
      "counts": {
       "calls": 36,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-050",
+       "LOC-051",
+       "LOC-052",
+       "LOC-053"
+      ],
       "missing": []
      }
     },
@@ -904,18 +976,23 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 195,
+     "rules": 199,
      "counts": {
       "calls": 159,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 1,
       "not-suited": 24,
       "no-rule": 11
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-200",
+       "VAT-201",
+       "VAT-202",
+       "VAT-203"
+      ],
       "missing": [
        "VAT-186"
       ]
@@ -929,6 +1006,9 @@
      "ACC-ANNUAL-ACCOUNTS",
      "ACC-INVENTORY",
      "ACC-PROCEDURES",
+     "ACC-FEC",
+     "ACC-RETENTION",
+     "ACC-BANK-ACCOUNT",
      "CO-APPROVAL-SASU",
      "CO-APPROVAL-SAS",
      "CO-FILING",
@@ -939,13 +1019,18 @@
      "CO-EQUITY-HALF",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
+     "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
+     "CO-NO-LOANS-TO-DIRECTORS",
      "IS-2065",
      "IS-2571",
      "IS-2572",
      "IS-2573",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-117-BENEFICIARIES",
+     "IS-VEHICLE-STATE",
+     "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -963,6 +1048,9 @@
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
+     "OTH-E-FILING",
+     "OTH-E-PAYMENT",
+     "OTH-RIGHT-OF-COMMUNICATION",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-TRAINING-APPRENTICESHIP",
@@ -975,19 +1063,17 @@
      "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
+     "VAT-INVOICES",
+     "VAT-INVOICE-STORAGE-PLACE",
+     "VAT-EXISTENCE",
      "VAT-REVERSE-CHARGE-DOMESTIC"
     ],
     "partial": [
-     "ACC-FEC",
-     "ACC-RETENTION",
      "ACC-ANTI-FRAUD",
-     "ACC-BANK-ACCOUNT",
      "CO-MANAGEMENT-REPORT",
      "CO-DIVIDENDS",
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
-     "CO-MENTIONS",
-     "CO-NO-LOANS-TO-DIRECTORS",
      "CO-PARTICIPATIONS-DISCLOSURE",
      "IS-CSB",
      "IS-CRL",
@@ -1002,7 +1088,6 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
-     "OTH-E-FILING",
      "PAY-DSN-EVENT",
      "PAY-PAYSLIP",
      "PAY-END-OF-CONTRACT",
@@ -1018,7 +1103,6 @@
      "VAT-OSS",
      "VAT-FRANCHISE",
      "VAT-REGULARISATION",
-     "VAT-INVOICES",
      "VAT-REVERSE-CHARGE"
     ],
     "missing": [
@@ -1028,14 +1112,11 @@
      "IS-2257",
      "IS-209B",
      "IS-54-SEPTIES",
-     "IS-117-BENEFICIARIES",
-     "IS-VEHICLE-STATE",
      "IS-TP-DOC",
      "IS-242-SEXIES",
      "IR-182A",
      "IR-182A-TER",
      "IR-EQUITY-STATES",
-     "IR-PME-STATE",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -1054,8 +1135,6 @@
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
-     "OTH-E-PAYMENT",
-     "OTH-RIGHT-OF-COMMUNICATION",
      "OTH-3916-BIS",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -1076,9 +1155,7 @@
      "PAY-VALUE-SHARING-11",
      "VAT-DES",
      "VAT-RECAP-GOODS",
-     "VAT-INVOICE-STORAGE-PLACE",
      "VAT-CESSATION",
-     "VAT-EXISTENCE",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -1219,11 +1296,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 135,
+     "rules": 140,
      "counts": {
       "calls": 112,
       "partial": 1,
-      "api-unused": 5,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -1233,11 +1310,16 @@
        "IS-008"
       ],
       "api-unused": [
+       "IS-139",
+       "IS-140",
+       "IS-141",
        "IS-135",
        "IS-136",
        "IS-137",
        "IS-138",
-       "IS-139"
+       "IS-142",
+       "IS-150",
+       "IS-151"
       ],
       "missing": []
      }
@@ -1263,11 +1345,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 99,
+     "rules": 109,
      "counts": {
       "calls": 79,
       "partial": 3,
-      "api-unused": 0,
+      "api-unused": 10,
       "missing": 2,
       "not-suited": 11,
       "no-rule": 4
@@ -1278,7 +1360,18 @@
        "FRM-048",
        "FRM-065"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-110",
+       "FRM-111",
+       "FRM-112",
+       "FRM-113",
+       "FRM-114",
+       "FRM-115",
+       "FRM-116",
+       "FRM-117",
+       "FRM-118",
+       "FRM-119"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -1286,20 +1379,25 @@
      }
     },
     "local-taxes": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 42,
+     "rules": 46,
      "counts": {
       "calls": 36,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-050",
+       "LOC-051",
+       "LOC-052",
+       "LOC-053"
+      ],
       "missing": []
      }
     },
@@ -1344,18 +1442,23 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 195,
+     "rules": 199,
      "counts": {
       "calls": 159,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 1,
       "not-suited": 24,
       "no-rule": 11
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-200",
+       "VAT-201",
+       "VAT-202",
+       "VAT-203"
+      ],
       "missing": [
        "VAT-186"
       ]
@@ -1369,6 +1472,9 @@
      "ACC-ANNUAL-ACCOUNTS",
      "ACC-INVENTORY",
      "ACC-PROCEDURES",
+     "ACC-FEC",
+     "ACC-RETENTION",
+     "ACC-BANK-ACCOUNT",
      "CO-APPROVAL-SARL",
      "CO-FILING",
      "CO-CONFIDENTIALITY",
@@ -1377,13 +1483,18 @@
      "CO-LEGAL-RESERVE",
      "CO-EQUITY-HALF",
      "CO-BENEFICIAL-OWNERS",
+     "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
+     "CO-NO-LOANS-TO-DIRECTORS",
      "IS-2065",
      "IS-2571",
      "IS-2572",
      "IS-2573",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-117-BENEFICIARIES",
+     "IS-VEHICLE-STATE",
+     "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -1401,6 +1512,9 @@
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
+     "OTH-E-FILING",
+     "OTH-E-PAYMENT",
+     "OTH-RIGHT-OF-COMMUNICATION",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-TRAINING-APPRENTICESHIP",
@@ -1413,19 +1527,17 @@
      "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
+     "VAT-INVOICES",
+     "VAT-INVOICE-STORAGE-PLACE",
+     "VAT-EXISTENCE",
      "VAT-REVERSE-CHARGE-DOMESTIC"
     ],
     "partial": [
-     "ACC-FEC",
-     "ACC-RETENTION",
      "ACC-ANTI-FRAUD",
-     "ACC-BANK-ACCOUNT",
      "CO-MANAGEMENT-REPORT",
      "CO-DIVIDENDS",
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
-     "CO-MENTIONS",
-     "CO-NO-LOANS-TO-DIRECTORS",
      "CO-PARTICIPATIONS-DISCLOSURE",
      "IS-CSB",
      "IS-CRL",
@@ -1440,7 +1552,6 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
-     "OTH-E-FILING",
      "PAY-DSN-EVENT",
      "PAY-PAYSLIP",
      "PAY-END-OF-CONTRACT",
@@ -1458,7 +1569,6 @@
      "VAT-OSS",
      "VAT-FRANCHISE",
      "VAT-REGULARISATION",
-     "VAT-INVOICES",
      "VAT-REVERSE-CHARGE"
     ],
     "missing": [
@@ -1468,14 +1578,11 @@
      "IS-2257",
      "IS-209B",
      "IS-54-SEPTIES",
-     "IS-117-BENEFICIARIES",
-     "IS-VEHICLE-STATE",
      "IS-TP-DOC",
      "IS-242-SEXIES",
      "IR-182A",
      "IR-182A-TER",
      "IR-EQUITY-STATES",
-     "IR-PME-STATE",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -1494,8 +1601,6 @@
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
-     "OTH-E-PAYMENT",
-     "OTH-RIGHT-OF-COMMUNICATION",
      "OTH-3916-BIS",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -1520,9 +1625,7 @@
      "TNS-CNAVPL",
      "VAT-DES",
      "VAT-RECAP-GOODS",
-     "VAT-INVOICE-STORAGE-PLACE",
      "VAT-CESSATION",
-     "VAT-EXISTENCE",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -1658,11 +1761,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 135,
+     "rules": 140,
      "counts": {
       "calls": 112,
       "partial": 1,
-      "api-unused": 5,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -1672,11 +1775,16 @@
        "IS-008"
       ],
       "api-unused": [
+       "IS-139",
+       "IS-140",
+       "IS-141",
        "IS-135",
        "IS-136",
        "IS-137",
        "IS-138",
-       "IS-139"
+       "IS-142",
+       "IS-150",
+       "IS-151"
       ],
       "missing": []
      }
@@ -1702,11 +1810,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 99,
+     "rules": 109,
      "counts": {
       "calls": 79,
       "partial": 3,
-      "api-unused": 0,
+      "api-unused": 10,
       "missing": 2,
       "not-suited": 11,
       "no-rule": 4
@@ -1717,7 +1825,18 @@
        "FRM-048",
        "FRM-065"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-110",
+       "FRM-111",
+       "FRM-112",
+       "FRM-113",
+       "FRM-114",
+       "FRM-115",
+       "FRM-116",
+       "FRM-117",
+       "FRM-118",
+       "FRM-119"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -1725,20 +1844,25 @@
      }
     },
     "local-taxes": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 42,
+     "rules": 46,
      "counts": {
       "calls": 36,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-050",
+       "LOC-051",
+       "LOC-052",
+       "LOC-053"
+      ],
       "missing": []
      }
     },
@@ -1783,18 +1907,23 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 195,
+     "rules": 199,
      "counts": {
       "calls": 159,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 1,
       "not-suited": 24,
       "no-rule": 11
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-200",
+       "VAT-201",
+       "VAT-202",
+       "VAT-203"
+      ],
       "missing": [
        "VAT-186"
       ]
@@ -1808,6 +1937,9 @@
      "ACC-ANNUAL-ACCOUNTS",
      "ACC-INVENTORY",
      "ACC-PROCEDURES",
+     "ACC-FEC",
+     "ACC-RETENTION",
+     "ACC-BANK-ACCOUNT",
      "CO-APPROVAL-EURL",
      "CO-FILING",
      "CO-CONFIDENTIALITY",
@@ -1816,13 +1948,18 @@
      "CO-LEGAL-RESERVE",
      "CO-EQUITY-HALF",
      "CO-BENEFICIAL-OWNERS",
+     "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
+     "CO-NO-LOANS-TO-DIRECTORS",
      "IS-2065",
      "IS-2571",
      "IS-2572",
      "IS-2573",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-117-BENEFICIARIES",
+     "IS-VEHICLE-STATE",
+     "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -1840,6 +1977,9 @@
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
+     "OTH-E-FILING",
+     "OTH-E-PAYMENT",
+     "OTH-RIGHT-OF-COMMUNICATION",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-TRAINING-APPRENTICESHIP",
@@ -1852,19 +1992,17 @@
      "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
+     "VAT-INVOICES",
+     "VAT-INVOICE-STORAGE-PLACE",
+     "VAT-EXISTENCE",
      "VAT-REVERSE-CHARGE-DOMESTIC"
     ],
     "partial": [
-     "ACC-FEC",
-     "ACC-RETENTION",
      "ACC-ANTI-FRAUD",
-     "ACC-BANK-ACCOUNT",
      "CO-MANAGEMENT-REPORT",
      "CO-DIVIDENDS",
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
-     "CO-MENTIONS",
-     "CO-NO-LOANS-TO-DIRECTORS",
      "CO-PARTICIPATIONS-DISCLOSURE",
      "IS-CSB",
      "IS-CRL",
@@ -1879,7 +2017,6 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
-     "OTH-E-FILING",
      "PAY-DSN-EVENT",
      "PAY-PAYSLIP",
      "PAY-END-OF-CONTRACT",
@@ -1897,7 +2034,6 @@
      "VAT-OSS",
      "VAT-FRANCHISE",
      "VAT-REGULARISATION",
-     "VAT-INVOICES",
      "VAT-REVERSE-CHARGE"
     ],
     "missing": [
@@ -1907,14 +2043,11 @@
      "IS-2257",
      "IS-209B",
      "IS-54-SEPTIES",
-     "IS-117-BENEFICIARIES",
-     "IS-VEHICLE-STATE",
      "IS-TP-DOC",
      "IS-242-SEXIES",
      "IR-182A",
      "IR-182A-TER",
      "IR-EQUITY-STATES",
-     "IR-PME-STATE",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -1933,8 +2066,6 @@
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
-     "OTH-E-PAYMENT",
-     "OTH-RIGHT-OF-COMMUNICATION",
      "OTH-3916-BIS",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -1959,9 +2090,7 @@
      "TNS-CNAVPL",
      "VAT-DES",
      "VAT-RECAP-GOODS",
-     "VAT-INVOICE-STORAGE-PLACE",
      "VAT-CESSATION",
-     "VAT-EXISTENCE",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -2133,11 +2262,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 82,
+     "rules": 92,
      "counts": {
       "calls": 64,
       "partial": 3,
-      "api-unused": 0,
+      "api-unused": 10,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 3
@@ -2148,7 +2277,18 @@
        "FRM-048",
        "FRM-065"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-110",
+       "FRM-111",
+       "FRM-112",
+       "FRM-113",
+       "FRM-114",
+       "FRM-115",
+       "FRM-116",
+       "FRM-117",
+       "FRM-118",
+       "FRM-119"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -2156,20 +2296,25 @@
      }
     },
     "local-taxes": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 42,
+     "rules": 46,
      "counts": {
       "calls": 36,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-050",
+       "LOC-051",
+       "LOC-052",
+       "LOC-053"
+      ],
       "missing": []
      }
     },
@@ -2214,18 +2359,23 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 195,
+     "rules": 199,
      "counts": {
       "calls": 159,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 1,
       "not-suited": 24,
       "no-rule": 11
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-200",
+       "VAT-201",
+       "VAT-202",
+       "VAT-203"
+      ],
       "missing": [
        "VAT-186"
       ]
@@ -2239,6 +2389,9 @@
      "ACC-ANNUAL-ACCOUNTS",
      "ACC-INVENTORY",
      "ACC-PROCEDURES",
+     "ACC-FEC",
+     "ACC-RETENTION",
+     "ACC-BANK-ACCOUNT",
      "CO-APPROVAL-EURL",
      "CO-FILING",
      "CO-CONFIDENTIALITY",
@@ -2247,7 +2400,10 @@
      "CO-LEGAL-RESERVE",
      "CO-EQUITY-HALF",
      "CO-BENEFICIAL-OWNERS",
+     "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
+     "CO-NO-LOANS-TO-DIRECTORS",
+     "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -2265,6 +2421,9 @@
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
+     "OTH-E-FILING",
+     "OTH-E-PAYMENT",
+     "OTH-RIGHT-OF-COMMUNICATION",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-TRAINING-APPRENTICESHIP",
@@ -2277,19 +2436,17 @@
      "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
+     "VAT-INVOICES",
+     "VAT-INVOICE-STORAGE-PLACE",
+     "VAT-EXISTENCE",
      "VAT-REVERSE-CHARGE-DOMESTIC"
     ],
     "partial": [
-     "ACC-FEC",
-     "ACC-RETENTION",
      "ACC-ANTI-FRAUD",
-     "ACC-BANK-ACCOUNT",
      "CO-MANAGEMENT-REPORT",
      "CO-DIVIDENDS",
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
-     "CO-MENTIONS",
-     "CO-NO-LOANS-TO-DIRECTORS",
      "CO-PARTICIPATIONS-DISCLOSURE",
      "IR-BNC-BOOKS",
      "IR-FEC-BNC",
@@ -2300,7 +2457,6 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
-     "OTH-E-FILING",
      "PAY-DSN-EVENT",
      "PAY-PAYSLIP",
      "PAY-END-OF-CONTRACT",
@@ -2316,7 +2472,6 @@
      "VAT-OSS",
      "VAT-FRANCHISE",
      "VAT-REGULARISATION",
-     "VAT-INVOICES",
      "VAT-REVERSE-CHARGE"
     ],
     "missing": [
@@ -2333,7 +2488,6 @@
      "IR-182A",
      "IR-182A-TER",
      "IR-EQUITY-STATES",
-     "IR-PME-STATE",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -2352,8 +2506,6 @@
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
-     "OTH-E-PAYMENT",
-     "OTH-RIGHT-OF-COMMUNICATION",
      "OTH-3916-BIS",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -2378,9 +2530,7 @@
      "TNS-CNAVPL",
      "VAT-DES",
      "VAT-RECAP-GOODS",
-     "VAT-INVOICE-STORAGE-PLACE",
      "VAT-CESSATION",
-     "VAT-EXISTENCE",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -2516,11 +2666,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 135,
+     "rules": 140,
      "counts": {
       "calls": 112,
       "partial": 1,
-      "api-unused": 5,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -2530,11 +2680,16 @@
        "IS-008"
       ],
       "api-unused": [
+       "IS-139",
+       "IS-140",
+       "IS-141",
        "IS-135",
        "IS-136",
        "IS-137",
        "IS-138",
-       "IS-139"
+       "IS-142",
+       "IS-150",
+       "IS-151"
       ],
       "missing": []
      }
@@ -2560,11 +2715,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 99,
+     "rules": 109,
      "counts": {
       "calls": 79,
       "partial": 3,
-      "api-unused": 0,
+      "api-unused": 10,
       "missing": 2,
       "not-suited": 11,
       "no-rule": 4
@@ -2575,7 +2730,18 @@
        "FRM-048",
        "FRM-065"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-110",
+       "FRM-111",
+       "FRM-112",
+       "FRM-113",
+       "FRM-114",
+       "FRM-115",
+       "FRM-116",
+       "FRM-117",
+       "FRM-118",
+       "FRM-119"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -2583,20 +2749,25 @@
      }
     },
     "local-taxes": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 42,
+     "rules": 46,
      "counts": {
       "calls": 36,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-050",
+       "LOC-051",
+       "LOC-052",
+       "LOC-053"
+      ],
       "missing": []
      }
     },
@@ -2641,18 +2812,23 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 195,
+     "rules": 199,
      "counts": {
       "calls": 159,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 1,
       "not-suited": 24,
       "no-rule": 11
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-200",
+       "VAT-201",
+       "VAT-202",
+       "VAT-203"
+      ],
       "missing": [
        "VAT-186"
       ]
@@ -2666,6 +2842,9 @@
      "ACC-ANNUAL-ACCOUNTS",
      "ACC-INVENTORY",
      "ACC-PROCEDURES",
+     "ACC-FEC",
+     "ACC-RETENTION",
+     "ACC-BANK-ACCOUNT",
      "CO-APPROVAL-SA",
      "CO-FILING",
      "CO-CONFIDENTIALITY",
@@ -2675,13 +2854,18 @@
      "CO-EQUITY-HALF",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
+     "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
+     "CO-NO-LOANS-TO-DIRECTORS",
      "IS-2065",
      "IS-2571",
      "IS-2572",
      "IS-2573",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-117-BENEFICIARIES",
+     "IS-VEHICLE-STATE",
+     "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -2699,6 +2883,9 @@
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
+     "OTH-E-FILING",
+     "OTH-E-PAYMENT",
+     "OTH-RIGHT-OF-COMMUNICATION",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-TRAINING-APPRENTICESHIP",
@@ -2711,20 +2898,18 @@
      "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
+     "VAT-INVOICES",
+     "VAT-INVOICE-STORAGE-PLACE",
+     "VAT-EXISTENCE",
      "VAT-REVERSE-CHARGE-DOMESTIC"
     ],
     "partial": [
-     "ACC-FEC",
-     "ACC-RETENTION",
      "ACC-ANTI-FRAUD",
-     "ACC-BANK-ACCOUNT",
      "CO-MANAGEMENT-REPORT",
      "CO-SA-GOVERNANCE",
      "CO-DIVIDENDS",
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
-     "CO-MENTIONS",
-     "CO-NO-LOANS-TO-DIRECTORS",
      "CO-PARTICIPATIONS-DISCLOSURE",
      "IS-CSB",
      "IS-CRL",
@@ -2739,7 +2924,6 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
-     "OTH-E-FILING",
      "PAY-DSN-EVENT",
      "PAY-PAYSLIP",
      "PAY-END-OF-CONTRACT",
@@ -2755,7 +2939,6 @@
      "VAT-OSS",
      "VAT-FRANCHISE",
      "VAT-REGULARISATION",
-     "VAT-INVOICES",
      "VAT-REVERSE-CHARGE"
     ],
     "missing": [
@@ -2766,14 +2949,11 @@
      "IS-2257",
      "IS-209B",
      "IS-54-SEPTIES",
-     "IS-117-BENEFICIARIES",
-     "IS-VEHICLE-STATE",
      "IS-TP-DOC",
      "IS-242-SEXIES",
      "IR-182A",
      "IR-182A-TER",
      "IR-EQUITY-STATES",
-     "IR-PME-STATE",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -2792,8 +2972,6 @@
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
-     "OTH-E-PAYMENT",
-     "OTH-RIGHT-OF-COMMUNICATION",
      "OTH-3916-BIS",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -2814,9 +2992,7 @@
      "PAY-VALUE-SHARING-11",
      "VAT-DES",
      "VAT-RECAP-GOODS",
-     "VAT-INVOICE-STORAGE-PLACE",
      "VAT-CESSATION",
-     "VAT-EXISTENCE",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -2956,11 +3132,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 135,
+     "rules": 140,
      "counts": {
       "calls": 112,
       "partial": 1,
-      "api-unused": 5,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -2970,11 +3146,16 @@
        "IS-008"
       ],
       "api-unused": [
+       "IS-139",
+       "IS-140",
+       "IS-141",
        "IS-135",
        "IS-136",
        "IS-137",
        "IS-138",
-       "IS-139"
+       "IS-142",
+       "IS-150",
+       "IS-151"
       ],
       "missing": []
      }
@@ -3000,11 +3181,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 99,
+     "rules": 109,
      "counts": {
       "calls": 79,
       "partial": 3,
-      "api-unused": 0,
+      "api-unused": 10,
       "missing": 2,
       "not-suited": 11,
       "no-rule": 4
@@ -3015,7 +3196,18 @@
        "FRM-048",
        "FRM-065"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-110",
+       "FRM-111",
+       "FRM-112",
+       "FRM-113",
+       "FRM-114",
+       "FRM-115",
+       "FRM-116",
+       "FRM-117",
+       "FRM-118",
+       "FRM-119"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -3023,20 +3215,25 @@
      }
     },
     "local-taxes": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 42,
+     "rules": 46,
      "counts": {
       "calls": 36,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-050",
+       "LOC-051",
+       "LOC-052",
+       "LOC-053"
+      ],
       "missing": []
      }
     },
@@ -3081,18 +3278,23 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 195,
+     "rules": 199,
      "counts": {
       "calls": 159,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 1,
       "not-suited": 24,
       "no-rule": 11
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-200",
+       "VAT-201",
+       "VAT-202",
+       "VAT-203"
+      ],
       "missing": [
        "VAT-186"
       ]
@@ -3106,6 +3308,9 @@
      "ACC-ANNUAL-ACCOUNTS",
      "ACC-INVENTORY",
      "ACC-PROCEDURES",
+     "ACC-FEC",
+     "ACC-RETENTION",
+     "ACC-BANK-ACCOUNT",
      "CO-APPROVAL-SARL",
      "CO-FILING",
      "CO-CONFIDENTIALITY",
@@ -3114,13 +3319,18 @@
      "CO-LEGAL-RESERVE",
      "CO-EQUITY-HALF",
      "CO-BENEFICIAL-OWNERS",
+     "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
+     "CO-NO-LOANS-TO-DIRECTORS",
      "IS-2065",
      "IS-2571",
      "IS-2572",
      "IS-2573",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-117-BENEFICIARIES",
+     "IS-VEHICLE-STATE",
+     "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -3138,6 +3348,9 @@
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
+     "OTH-E-FILING",
+     "OTH-E-PAYMENT",
+     "OTH-RIGHT-OF-COMMUNICATION",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-TRAINING-APPRENTICESHIP",
@@ -3150,19 +3363,17 @@
      "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
+     "VAT-INVOICES",
+     "VAT-INVOICE-STORAGE-PLACE",
+     "VAT-EXISTENCE",
      "VAT-REVERSE-CHARGE-DOMESTIC"
     ],
     "partial": [
-     "ACC-FEC",
-     "ACC-RETENTION",
      "ACC-ANTI-FRAUD",
-     "ACC-BANK-ACCOUNT",
      "CO-MANAGEMENT-REPORT",
      "CO-DIVIDENDS",
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
-     "CO-MENTIONS",
-     "CO-NO-LOANS-TO-DIRECTORS",
      "CO-PARTICIPATIONS-DISCLOSURE",
      "IS-CSB",
      "IS-CRL",
@@ -3177,7 +3388,6 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
-     "OTH-E-FILING",
      "PAY-DSN-EVENT",
      "PAY-PAYSLIP",
      "PAY-END-OF-CONTRACT",
@@ -3195,7 +3405,6 @@
      "VAT-OSS",
      "VAT-FRANCHISE",
      "VAT-REGULARISATION",
-     "VAT-INVOICES",
      "VAT-REVERSE-CHARGE"
     ],
     "missing": [
@@ -3205,14 +3414,11 @@
      "IS-2257",
      "IS-209B",
      "IS-54-SEPTIES",
-     "IS-117-BENEFICIARIES",
-     "IS-VEHICLE-STATE",
      "IS-TP-DOC",
      "IS-242-SEXIES",
      "IR-182A",
      "IR-182A-TER",
      "IR-EQUITY-STATES",
-     "IR-PME-STATE",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -3231,8 +3437,6 @@
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
-     "OTH-E-PAYMENT",
-     "OTH-RIGHT-OF-COMMUNICATION",
      "OTH-3916-BIS",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -3257,9 +3461,7 @@
      "TNS-CNAVPL",
      "VAT-DES",
      "VAT-RECAP-GOODS",
-     "VAT-INVOICE-STORAGE-PLACE",
      "VAT-CESSATION",
-     "VAT-EXISTENCE",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -3395,11 +3597,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 135,
+     "rules": 140,
      "counts": {
       "calls": 112,
       "partial": 1,
-      "api-unused": 5,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -3409,11 +3611,16 @@
        "IS-008"
       ],
       "api-unused": [
+       "IS-139",
+       "IS-140",
+       "IS-141",
        "IS-135",
        "IS-136",
        "IS-137",
        "IS-138",
-       "IS-139"
+       "IS-142",
+       "IS-150",
+       "IS-151"
       ],
       "missing": []
      }
@@ -3439,11 +3646,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 99,
+     "rules": 109,
      "counts": {
       "calls": 79,
       "partial": 3,
-      "api-unused": 0,
+      "api-unused": 10,
       "missing": 2,
       "not-suited": 11,
       "no-rule": 4
@@ -3454,7 +3661,18 @@
        "FRM-048",
        "FRM-065"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-110",
+       "FRM-111",
+       "FRM-112",
+       "FRM-113",
+       "FRM-114",
+       "FRM-115",
+       "FRM-116",
+       "FRM-117",
+       "FRM-118",
+       "FRM-119"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -3462,20 +3680,25 @@
      }
     },
     "local-taxes": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 42,
+     "rules": 46,
      "counts": {
       "calls": 36,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-050",
+       "LOC-051",
+       "LOC-052",
+       "LOC-053"
+      ],
       "missing": []
      }
     },
@@ -3520,18 +3743,23 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 195,
+     "rules": 199,
      "counts": {
       "calls": 159,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 1,
       "not-suited": 24,
       "no-rule": 11
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-200",
+       "VAT-201",
+       "VAT-202",
+       "VAT-203"
+      ],
       "missing": [
        "VAT-186"
       ]
@@ -3545,6 +3773,9 @@
      "ACC-ANNUAL-ACCOUNTS",
      "ACC-INVENTORY",
      "ACC-PROCEDURES",
+     "ACC-FEC",
+     "ACC-RETENTION",
+     "ACC-BANK-ACCOUNT",
      "CO-APPROVAL-SASU",
      "CO-APPROVAL-SAS",
      "CO-FILING",
@@ -3555,13 +3786,18 @@
      "CO-EQUITY-HALF",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
+     "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
+     "CO-NO-LOANS-TO-DIRECTORS",
      "IS-2065",
      "IS-2571",
      "IS-2572",
      "IS-2573",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-117-BENEFICIARIES",
+     "IS-VEHICLE-STATE",
+     "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -3579,6 +3815,9 @@
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
+     "OTH-E-FILING",
+     "OTH-E-PAYMENT",
+     "OTH-RIGHT-OF-COMMUNICATION",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-TRAINING-APPRENTICESHIP",
@@ -3591,19 +3830,17 @@
      "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
+     "VAT-INVOICES",
+     "VAT-INVOICE-STORAGE-PLACE",
+     "VAT-EXISTENCE",
      "VAT-REVERSE-CHARGE-DOMESTIC"
     ],
     "partial": [
-     "ACC-FEC",
-     "ACC-RETENTION",
      "ACC-ANTI-FRAUD",
-     "ACC-BANK-ACCOUNT",
      "CO-MANAGEMENT-REPORT",
      "CO-DIVIDENDS",
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
-     "CO-MENTIONS",
-     "CO-NO-LOANS-TO-DIRECTORS",
      "CO-PARTICIPATIONS-DISCLOSURE",
      "IS-CSB",
      "IS-CRL",
@@ -3618,7 +3855,6 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
-     "OTH-E-FILING",
      "PAY-DSN-EVENT",
      "PAY-PAYSLIP",
      "PAY-END-OF-CONTRACT",
@@ -3634,7 +3870,6 @@
      "VAT-OSS",
      "VAT-FRANCHISE",
      "VAT-REGULARISATION",
-     "VAT-INVOICES",
      "VAT-REVERSE-CHARGE"
     ],
     "missing": [
@@ -3644,14 +3879,11 @@
      "IS-2257",
      "IS-209B",
      "IS-54-SEPTIES",
-     "IS-117-BENEFICIARIES",
-     "IS-VEHICLE-STATE",
      "IS-TP-DOC",
      "IS-242-SEXIES",
      "IR-182A",
      "IR-182A-TER",
      "IR-EQUITY-STATES",
-     "IR-PME-STATE",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -3670,8 +3902,6 @@
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
-     "OTH-E-PAYMENT",
-     "OTH-RIGHT-OF-COMMUNICATION",
      "OTH-3916-BIS",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -3692,9 +3922,7 @@
      "PAY-VALUE-SHARING-11",
      "VAT-DES",
      "VAT-RECAP-GOODS",
-     "VAT-INVOICE-STORAGE-PLACE",
      "VAT-CESSATION",
-     "VAT-EXISTENCE",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -3870,11 +4098,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 79,
+     "rules": 89,
      "counts": {
       "calls": 64,
       "partial": 3,
-      "api-unused": 0,
+      "api-unused": 10,
       "missing": 2,
       "not-suited": 7,
       "no-rule": 3
@@ -3885,7 +4113,18 @@
        "FRM-048",
        "FRM-065"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-110",
+       "FRM-111",
+       "FRM-112",
+       "FRM-113",
+       "FRM-114",
+       "FRM-115",
+       "FRM-116",
+       "FRM-117",
+       "FRM-118",
+       "FRM-119"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -3893,20 +4132,25 @@
      }
     },
     "local-taxes": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 42,
+     "rules": 46,
      "counts": {
       "calls": 36,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-050",
+       "LOC-051",
+       "LOC-052",
+       "LOC-053"
+      ],
       "missing": []
      }
     },
@@ -3951,18 +4195,23 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 195,
+     "rules": 199,
      "counts": {
       "calls": 159,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 1,
       "not-suited": 24,
       "no-rule": 11
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-200",
+       "VAT-201",
+       "VAT-202",
+       "VAT-203"
+      ],
       "missing": [
        "VAT-186"
       ]
@@ -3976,9 +4225,15 @@
      "ACC-ANNUAL-ACCOUNTS",
      "ACC-INVENTORY",
      "ACC-PROCEDURES",
+     "ACC-FEC",
+     "ACC-RETENTION",
+     "ACC-BANK-ACCOUNT",
      "CO-APPROVAL-SCI",
      "CO-REGISTER",
      "CO-BENEFICIAL-OWNERS",
+     "CO-MENTIONS",
+     "CO-NO-LOANS-TO-DIRECTORS",
+     "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -3996,6 +4251,9 @@
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
+     "OTH-E-FILING",
+     "OTH-E-PAYMENT",
+     "OTH-RIGHT-OF-COMMUNICATION",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-TRAINING-APPRENTICESHIP",
@@ -4008,15 +4266,13 @@
      "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
+     "VAT-INVOICES",
+     "VAT-INVOICE-STORAGE-PLACE",
+     "VAT-EXISTENCE",
      "VAT-REVERSE-CHARGE-DOMESTIC"
     ],
     "partial": [
-     "ACC-FEC",
-     "ACC-RETENTION",
      "ACC-ANTI-FRAUD",
-     "ACC-BANK-ACCOUNT",
-     "CO-MENTIONS",
-     "CO-NO-LOANS-TO-DIRECTORS",
      "CO-PARTICIPATIONS-DISCLOSURE",
      "IR-CFE-SCI",
      "LOC-1329-AC",
@@ -4024,7 +4280,6 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
-     "OTH-E-FILING",
      "PAY-DSN-EVENT",
      "PAY-PAYSLIP",
      "PAY-END-OF-CONTRACT",
@@ -4040,7 +4295,6 @@
      "VAT-OSS",
      "VAT-FRANCHISE",
      "VAT-REGULARISATION",
-     "VAT-INVOICES",
      "VAT-REVERSE-CHARGE"
     ],
     "missing": [
@@ -4054,7 +4308,6 @@
      "IR-182A",
      "IR-182A-TER",
      "IR-EQUITY-STATES",
-     "IR-PME-STATE",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -4073,8 +4326,6 @@
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
-     "OTH-E-PAYMENT",
-     "OTH-RIGHT-OF-COMMUNICATION",
      "OTH-3916-BIS",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -4098,9 +4349,7 @@
      "TNS-CFP",
      "VAT-DES",
      "VAT-RECAP-GOODS",
-     "VAT-INVOICE-STORAGE-PLACE",
      "VAT-CESSATION",
-     "VAT-EXISTENCE",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -4234,11 +4483,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 135,
+     "rules": 140,
      "counts": {
       "calls": 112,
       "partial": 1,
-      "api-unused": 5,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -4248,11 +4497,16 @@
        "IS-008"
       ],
       "api-unused": [
+       "IS-139",
+       "IS-140",
+       "IS-141",
        "IS-135",
        "IS-136",
        "IS-137",
        "IS-138",
-       "IS-139"
+       "IS-142",
+       "IS-150",
+       "IS-151"
       ],
       "missing": []
      }
@@ -4278,11 +4532,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 96,
+     "rules": 106,
      "counts": {
       "calls": 79,
       "partial": 3,
-      "api-unused": 0,
+      "api-unused": 10,
       "missing": 2,
       "not-suited": 8,
       "no-rule": 4
@@ -4293,7 +4547,18 @@
        "FRM-048",
        "FRM-065"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-110",
+       "FRM-111",
+       "FRM-112",
+       "FRM-113",
+       "FRM-114",
+       "FRM-115",
+       "FRM-116",
+       "FRM-117",
+       "FRM-118",
+       "FRM-119"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -4301,20 +4566,25 @@
      }
     },
     "local-taxes": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 42,
+     "rules": 46,
      "counts": {
       "calls": 36,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-050",
+       "LOC-051",
+       "LOC-052",
+       "LOC-053"
+      ],
       "missing": []
      }
     },
@@ -4359,18 +4629,23 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 195,
+     "rules": 199,
      "counts": {
       "calls": 159,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 1,
       "not-suited": 24,
       "no-rule": 11
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-200",
+       "VAT-201",
+       "VAT-202",
+       "VAT-203"
+      ],
       "missing": [
        "VAT-186"
       ]
@@ -4384,15 +4659,23 @@
      "ACC-ANNUAL-ACCOUNTS",
      "ACC-INVENTORY",
      "ACC-PROCEDURES",
+     "ACC-FEC",
+     "ACC-RETENTION",
+     "ACC-BANK-ACCOUNT",
      "CO-APPROVAL-SCI",
      "CO-REGISTER",
      "CO-BENEFICIAL-OWNERS",
+     "CO-MENTIONS",
+     "CO-NO-LOANS-TO-DIRECTORS",
      "IS-2065",
      "IS-2571",
      "IS-2572",
      "IS-2573",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-117-BENEFICIARIES",
+     "IS-VEHICLE-STATE",
+     "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -4410,6 +4693,9 @@
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
+     "OTH-E-FILING",
+     "OTH-E-PAYMENT",
+     "OTH-RIGHT-OF-COMMUNICATION",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-TRAINING-APPRENTICESHIP",
@@ -4422,15 +4708,13 @@
      "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
+     "VAT-INVOICES",
+     "VAT-INVOICE-STORAGE-PLACE",
+     "VAT-EXISTENCE",
      "VAT-REVERSE-CHARGE-DOMESTIC"
     ],
     "partial": [
-     "ACC-FEC",
-     "ACC-RETENTION",
      "ACC-ANTI-FRAUD",
-     "ACC-BANK-ACCOUNT",
-     "CO-MENTIONS",
-     "CO-NO-LOANS-TO-DIRECTORS",
      "CO-PARTICIPATIONS-DISCLOSURE",
      "IS-CSB",
      "IS-CRL",
@@ -4445,7 +4729,6 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
-     "OTH-E-FILING",
      "PAY-DSN-EVENT",
      "PAY-PAYSLIP",
      "PAY-END-OF-CONTRACT",
@@ -4461,7 +4744,6 @@
      "VAT-OSS",
      "VAT-FRANCHISE",
      "VAT-REGULARISATION",
-     "VAT-INVOICES",
      "VAT-REVERSE-CHARGE"
     ],
     "missing": [
@@ -4471,14 +4753,11 @@
      "IS-2257",
      "IS-209B",
      "IS-54-SEPTIES",
-     "IS-117-BENEFICIARIES",
-     "IS-VEHICLE-STATE",
      "IS-TP-DOC",
      "IS-242-SEXIES",
      "IR-182A",
      "IR-182A-TER",
      "IR-EQUITY-STATES",
-     "IR-PME-STATE",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -4497,8 +4776,6 @@
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
-     "OTH-E-PAYMENT",
-     "OTH-RIGHT-OF-COMMUNICATION",
      "OTH-3916-BIS",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -4523,9 +4800,7 @@
      "TNS-CNAVPL",
      "VAT-DES",
      "VAT-RECAP-GOODS",
-     "VAT-INVOICE-STORAGE-PLACE",
      "VAT-CESSATION",
-     "VAT-EXISTENCE",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -4695,11 +4970,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 79,
+     "rules": 89,
      "counts": {
       "calls": 64,
       "partial": 3,
-      "api-unused": 0,
+      "api-unused": 10,
       "missing": 2,
       "not-suited": 7,
       "no-rule": 3
@@ -4710,7 +4985,18 @@
        "FRM-048",
        "FRM-065"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-110",
+       "FRM-111",
+       "FRM-112",
+       "FRM-113",
+       "FRM-114",
+       "FRM-115",
+       "FRM-116",
+       "FRM-117",
+       "FRM-118",
+       "FRM-119"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -4718,20 +5004,25 @@
      }
     },
     "local-taxes": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 42,
+     "rules": 46,
      "counts": {
       "calls": 36,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-050",
+       "LOC-051",
+       "LOC-052",
+       "LOC-053"
+      ],
       "missing": []
      }
     },
@@ -4776,18 +5067,23 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 195,
+     "rules": 199,
      "counts": {
       "calls": 159,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 1,
       "not-suited": 24,
       "no-rule": 11
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-200",
+       "VAT-201",
+       "VAT-202",
+       "VAT-203"
+      ],
       "missing": [
        "VAT-186"
       ]
@@ -4801,8 +5097,14 @@
      "ACC-ANNUAL-ACCOUNTS",
      "ACC-INVENTORY",
      "ACC-PROCEDURES",
+     "ACC-FEC",
+     "ACC-RETENTION",
+     "ACC-BANK-ACCOUNT",
      "CO-REGISTER",
      "CO-BENEFICIAL-OWNERS",
+     "CO-MENTIONS",
+     "CO-NO-LOANS-TO-DIRECTORS",
+     "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -4820,6 +5122,9 @@
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
+     "OTH-E-FILING",
+     "OTH-E-PAYMENT",
+     "OTH-RIGHT-OF-COMMUNICATION",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-TRAINING-APPRENTICESHIP",
@@ -4832,17 +5137,15 @@
      "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
+     "VAT-INVOICES",
+     "VAT-INVOICE-STORAGE-PLACE",
+     "VAT-EXISTENCE",
      "VAT-REVERSE-CHARGE-DOMESTIC"
     ],
     "partial": [
-     "ACC-FEC",
-     "ACC-RETENTION",
      "ACC-ANTI-FRAUD",
-     "ACC-BANK-ACCOUNT",
      "CO-MANAGEMENT-REPORT",
      "CO-PAYMENT-DELAYS",
-     "CO-MENTIONS",
-     "CO-NO-LOANS-TO-DIRECTORS",
      "CO-PARTICIPATIONS-DISCLOSURE",
      "IR-BNC-BOOKS",
      "IR-FEC-BNC",
@@ -4851,7 +5154,6 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
-     "OTH-E-FILING",
      "PAY-DSN-EVENT",
      "PAY-PAYSLIP",
      "PAY-END-OF-CONTRACT",
@@ -4867,7 +5169,6 @@
      "VAT-OSS",
      "VAT-FRANCHISE",
      "VAT-REGULARISATION",
-     "VAT-INVOICES",
      "VAT-REVERSE-CHARGE"
     ],
     "missing": [
@@ -4883,7 +5184,6 @@
      "IR-182A",
      "IR-182A-TER",
      "IR-EQUITY-STATES",
-     "IR-PME-STATE",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -4902,8 +5202,6 @@
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
-     "OTH-E-PAYMENT",
-     "OTH-RIGHT-OF-COMMUNICATION",
      "OTH-3916-BIS",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -4928,9 +5226,7 @@
      "TNS-CNAVPL",
      "VAT-DES",
      "VAT-RECAP-GOODS",
-     "VAT-INVOICE-STORAGE-PLACE",
      "VAT-CESSATION",
-     "VAT-EXISTENCE",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -5100,11 +5396,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 79,
+     "rules": 89,
      "counts": {
       "calls": 64,
       "partial": 3,
-      "api-unused": 0,
+      "api-unused": 10,
       "missing": 2,
       "not-suited": 7,
       "no-rule": 3
@@ -5115,7 +5411,18 @@
        "FRM-048",
        "FRM-065"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-110",
+       "FRM-111",
+       "FRM-112",
+       "FRM-113",
+       "FRM-114",
+       "FRM-115",
+       "FRM-116",
+       "FRM-117",
+       "FRM-118",
+       "FRM-119"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -5123,20 +5430,25 @@
      }
     },
     "local-taxes": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 42,
+     "rules": 46,
      "counts": {
       "calls": 36,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-050",
+       "LOC-051",
+       "LOC-052",
+       "LOC-053"
+      ],
       "missing": []
      }
     },
@@ -5181,18 +5493,23 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 195,
+     "rules": 199,
      "counts": {
       "calls": 159,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 1,
       "not-suited": 24,
       "no-rule": 11
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-200",
+       "VAT-201",
+       "VAT-202",
+       "VAT-203"
+      ],
       "missing": [
        "VAT-186"
       ]
@@ -5206,8 +5523,14 @@
      "ACC-ANNUAL-ACCOUNTS",
      "ACC-INVENTORY",
      "ACC-PROCEDURES",
+     "ACC-FEC",
+     "ACC-RETENTION",
+     "ACC-BANK-ACCOUNT",
      "CO-REGISTER",
      "CO-BENEFICIAL-OWNERS",
+     "CO-MENTIONS",
+     "CO-NO-LOANS-TO-DIRECTORS",
+     "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -5225,6 +5548,9 @@
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
+     "OTH-E-FILING",
+     "OTH-E-PAYMENT",
+     "OTH-RIGHT-OF-COMMUNICATION",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-TRAINING-APPRENTICESHIP",
@@ -5237,17 +5563,15 @@
      "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
+     "VAT-INVOICES",
+     "VAT-INVOICE-STORAGE-PLACE",
+     "VAT-EXISTENCE",
      "VAT-REVERSE-CHARGE-DOMESTIC"
     ],
     "partial": [
-     "ACC-FEC",
-     "ACC-RETENTION",
      "ACC-ANTI-FRAUD",
-     "ACC-BANK-ACCOUNT",
      "CO-MANAGEMENT-REPORT",
      "CO-PAYMENT-DELAYS",
-     "CO-MENTIONS",
-     "CO-NO-LOANS-TO-DIRECTORS",
      "CO-PARTICIPATIONS-DISCLOSURE",
      "IR-BNC-BOOKS",
      "IR-FEC-BNC",
@@ -5256,7 +5580,6 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
-     "OTH-E-FILING",
      "PAY-DSN-EVENT",
      "PAY-PAYSLIP",
      "PAY-END-OF-CONTRACT",
@@ -5272,7 +5595,6 @@
      "VAT-OSS",
      "VAT-FRANCHISE",
      "VAT-REGULARISATION",
-     "VAT-INVOICES",
      "VAT-REVERSE-CHARGE"
     ],
     "missing": [
@@ -5288,7 +5610,6 @@
      "IR-182A",
      "IR-182A-TER",
      "IR-EQUITY-STATES",
-     "IR-PME-STATE",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -5307,8 +5628,6 @@
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
-     "OTH-E-PAYMENT",
-     "OTH-RIGHT-OF-COMMUNICATION",
      "OTH-3916-BIS",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -5333,9 +5652,7 @@
      "TNS-CNAVPL",
      "VAT-DES",
      "VAT-RECAP-GOODS",
-     "VAT-INVOICE-STORAGE-PLACE",
      "VAT-CESSATION",
-     "VAT-EXISTENCE",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -5471,11 +5788,11 @@
     "corporate-tax": {
      "state": "partial",
      "tagged": true,
-     "rules": 135,
+     "rules": 140,
      "counts": {
       "calls": 112,
       "partial": 1,
-      "api-unused": 5,
+      "api-unused": 10,
       "missing": 0,
       "not-suited": 14,
       "no-rule": 3
@@ -5485,11 +5802,16 @@
        "IS-008"
       ],
       "api-unused": [
+       "IS-139",
+       "IS-140",
+       "IS-141",
        "IS-135",
        "IS-136",
        "IS-137",
        "IS-138",
-       "IS-139"
+       "IS-142",
+       "IS-150",
+       "IS-151"
       ],
       "missing": []
      }
@@ -5515,11 +5837,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 99,
+     "rules": 109,
      "counts": {
       "calls": 79,
       "partial": 3,
-      "api-unused": 0,
+      "api-unused": 10,
       "missing": 2,
       "not-suited": 11,
       "no-rule": 4
@@ -5530,7 +5852,18 @@
        "FRM-048",
        "FRM-065"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-110",
+       "FRM-111",
+       "FRM-112",
+       "FRM-113",
+       "FRM-114",
+       "FRM-115",
+       "FRM-116",
+       "FRM-117",
+       "FRM-118",
+       "FRM-119"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -5538,20 +5871,25 @@
      }
     },
     "local-taxes": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 42,
+     "rules": 46,
      "counts": {
       "calls": 36,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-050",
+       "LOC-051",
+       "LOC-052",
+       "LOC-053"
+      ],
       "missing": []
      }
     },
@@ -5596,18 +5934,23 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 195,
+     "rules": 199,
      "counts": {
       "calls": 159,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 1,
       "not-suited": 24,
       "no-rule": 11
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-200",
+       "VAT-201",
+       "VAT-202",
+       "VAT-203"
+      ],
       "missing": [
        "VAT-186"
       ]
@@ -5621,6 +5964,9 @@
      "ACC-ANNUAL-ACCOUNTS",
      "ACC-INVENTORY",
      "ACC-PROCEDURES",
+     "ACC-FEC",
+     "ACC-RETENTION",
+     "ACC-BANK-ACCOUNT",
      "CO-FILING",
      "CO-CONFIDENTIALITY",
      "CO-REGISTER",
@@ -5629,13 +5975,18 @@
      "CO-EQUITY-HALF",
      "CO-BENEFICIAL-OWNERS",
      "CO-SHARE-REGISTER",
+     "CO-MENTIONS",
      "CO-CAPITAL-PAYUP",
+     "CO-NO-LOANS-TO-DIRECTORS",
      "IS-2065",
      "IS-2571",
      "IS-2572",
      "IS-2573",
      "IS-SUMPTUARY",
      "IS-243-BIS",
+     "IS-117-BENEFICIARIES",
+     "IS-VEHICLE-STATE",
+     "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -5653,6 +6004,9 @@
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
+     "OTH-E-FILING",
+     "OTH-E-PAYMENT",
+     "OTH-RIGHT-OF-COMMUNICATION",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-TRAINING-APPRENTICESHIP",
@@ -5665,19 +6019,17 @@
      "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
+     "VAT-INVOICES",
+     "VAT-INVOICE-STORAGE-PLACE",
+     "VAT-EXISTENCE",
      "VAT-REVERSE-CHARGE-DOMESTIC"
     ],
     "partial": [
-     "ACC-FEC",
-     "ACC-RETENTION",
      "ACC-ANTI-FRAUD",
-     "ACC-BANK-ACCOUNT",
      "CO-MANAGEMENT-REPORT",
      "CO-DIVIDENDS",
      "CO-AUDITOR",
      "CO-PAYMENT-DELAYS",
-     "CO-MENTIONS",
-     "CO-NO-LOANS-TO-DIRECTORS",
      "CO-PARTICIPATIONS-DISCLOSURE",
      "IS-CSB",
      "IS-CRL",
@@ -5692,7 +6044,6 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
-     "OTH-E-FILING",
      "PAY-DSN-EVENT",
      "PAY-PAYSLIP",
      "PAY-END-OF-CONTRACT",
@@ -5708,7 +6059,6 @@
      "VAT-OSS",
      "VAT-FRANCHISE",
      "VAT-REGULARISATION",
-     "VAT-INVOICES",
      "VAT-REVERSE-CHARGE"
     ],
     "missing": [
@@ -5720,14 +6070,11 @@
      "IS-2257",
      "IS-209B",
      "IS-54-SEPTIES",
-     "IS-117-BENEFICIARIES",
-     "IS-VEHICLE-STATE",
      "IS-TP-DOC",
      "IS-242-SEXIES",
      "IR-182A",
      "IR-182A-TER",
      "IR-EQUITY-STATES",
-     "IR-PME-STATE",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -5746,8 +6093,6 @@
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
-     "OTH-E-PAYMENT",
-     "OTH-RIGHT-OF-COMMUNICATION",
      "OTH-3916-BIS",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -5772,9 +6117,7 @@
      "TNS-CNAVPL",
      "VAT-DES",
      "VAT-RECAP-GOODS",
-     "VAT-INVOICE-STORAGE-PLACE",
      "VAT-CESSATION",
-     "VAT-EXISTENCE",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],
@@ -5946,11 +6289,11 @@
     "forms": {
      "state": "gaps",
      "tagged": true,
-     "rules": 79,
+     "rules": 89,
      "counts": {
       "calls": 64,
       "partial": 3,
-      "api-unused": 0,
+      "api-unused": 10,
       "missing": 2,
       "not-suited": 7,
       "no-rule": 3
@@ -5961,7 +6304,18 @@
        "FRM-048",
        "FRM-065"
       ],
-      "api-unused": [],
+      "api-unused": [
+       "FRM-110",
+       "FRM-111",
+       "FRM-112",
+       "FRM-113",
+       "FRM-114",
+       "FRM-115",
+       "FRM-116",
+       "FRM-117",
+       "FRM-118",
+       "FRM-119"
+      ],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -5969,20 +6323,25 @@
      }
     },
     "local-taxes": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
-     "rules": 43,
+     "rules": 47,
      "counts": {
       "calls": 37,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 0,
       "not-suited": 5,
       "no-rule": 1
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "LOC-050",
+       "LOC-051",
+       "LOC-052",
+       "LOC-053"
+      ],
       "missing": []
      }
     },
@@ -6027,18 +6386,23 @@
     "vat": {
      "state": "gaps",
      "tagged": true,
-     "rules": 195,
+     "rules": 199,
      "counts": {
       "calls": 159,
       "partial": 0,
-      "api-unused": 0,
+      "api-unused": 4,
       "missing": 1,
       "not-suited": 24,
       "no-rule": 11
      },
      "open": {
       "partial": [],
-      "api-unused": [],
+      "api-unused": [
+       "VAT-200",
+       "VAT-201",
+       "VAT-202",
+       "VAT-203"
+      ],
       "missing": [
        "VAT-186"
       ]
@@ -6052,6 +6416,11 @@
      "ACC-ANNUAL-ACCOUNTS",
      "ACC-INVENTORY",
      "ACC-PROCEDURES",
+     "ACC-FEC",
+     "ACC-RETENTION",
+     "ACC-BANK-ACCOUNT",
+     "CO-NO-LOANS-TO-DIRECTORS",
+     "IR-PME-STATE",
      "LOC-CFE",
      "LOC-CFE-INSTALMENT",
      "LOC-1447-C",
@@ -6069,6 +6438,9 @@
      "OTH-VIGILANCE",
      "OTH-PAYMENT-TERMS",
      "OTH-LATE-PENALTIES",
+     "OTH-E-FILING",
+     "OTH-E-PAYMENT",
+     "OTH-RIGHT-OF-COMMUNICATION",
      "PAY-DSN",
      "PAY-PAS",
      "PAY-TRAINING-APPRENTICESHIP",
@@ -6081,14 +6453,13 @@
      "VAT-CA12-INSTALMENTS",
      "VAT-REFUND-3519",
      "VAT-3310-A",
+     "VAT-INVOICES",
+     "VAT-INVOICE-STORAGE-PLACE",
+     "VAT-EXISTENCE",
      "VAT-REVERSE-CHARGE-DOMESTIC"
     ],
     "partial": [
-     "ACC-FEC",
-     "ACC-RETENTION",
      "ACC-ANTI-FRAUD",
-     "ACC-BANK-ACCOUNT",
-     "CO-NO-LOANS-TO-DIRECTORS",
      "CO-PARTICIPATIONS-DISCLOSURE",
      "IR-BNC-BOOKS",
      "IR-FEC-BNC",
@@ -6100,7 +6471,6 @@
      "OTH-WITHHOLDING-NON-RESIDENT",
      "OTH-BPF",
      "OTH-REGISTRATION-SHARES",
-     "OTH-E-FILING",
      "PAY-DSN-EVENT",
      "PAY-PAYSLIP",
      "PAY-END-OF-CONTRACT",
@@ -6116,7 +6486,6 @@
      "VAT-OSS",
      "VAT-FRANCHISE",
      "VAT-REGULARISATION",
-     "VAT-INVOICES",
      "VAT-REVERSE-CHARGE"
     ],
     "missing": [
@@ -6133,7 +6502,6 @@
      "IR-182A",
      "IR-182A-TER",
      "IR-EQUITY-STATES",
-     "IR-PME-STATE",
      "LOC-TF",
      "LOC-GMBI",
      "LOC-TSB",
@@ -6152,8 +6520,6 @@
      "OTH-FLEET-TAX",
      "OTH-TGAP",
      "OTH-TSCA",
-     "OTH-E-PAYMENT",
-     "OTH-RIGHT-OF-COMMUNICATION",
      "OTH-3916-BIS",
      "OTH-182A-BIS",
      "OTH-REGISTRATION-BUSINESS",
@@ -6180,9 +6546,7 @@
      "TNS-CNAVPL",
      "VAT-DES",
      "VAT-RECAP-GOODS",
-     "VAT-INVOICE-STORAGE-PLACE",
      "VAT-CESSATION",
-     "VAT-EXISTENCE",
      "VAT-EU-REGISTERS",
      "VAT-EU-REFUND"
     ],

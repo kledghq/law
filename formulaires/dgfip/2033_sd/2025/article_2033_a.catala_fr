@@ -562,6 +562,144 @@ champ d'application CasesDuTableau:
   définition résultat_de_l_exercice égal à Présent contenu Case136
 ```
 
+### Renvois
+
+Le champ d'application Renvois donne les cases « dont » des renvois (1) à
+(4) en pied de tableau : chacune est une part du montant net (colonne 3) des
+postes de l'actif, ou des dettes du passif, qui portent le renvoi. Le
+déclarant donne chaque montant ; le champ l'arrondit à l'euro et dit si la
+part tient dans les postes. Le renvoi (4) est imprimé en regard des dettes
+(cases 156 à 175, sans les produits constatés d'avance, 174, ni la case «
+dont » 169) : la part y est rapportée.
+
+```catala-metadata
+déclaration énumération CaseDeRenvoi:
+  # (1) Dont immobilisations financières à moins d'un an | 193
+  -- Ligne193
+  # (2) Dont créances à plus d'un an | 197
+  -- Ligne197
+  # (3) Dont compte courant d'associés débiteurs | 199
+  -- Ligne199
+  # (4) Dont dettes à plus d'un an | 195
+  -- Ligne195
+
+déclaration structure PartDUneCase:
+  donnée case_du_renvoi contenu CaseDeRenvoi
+  # Le montant de la case, arrondi à l'euro.
+  donnée montant contenu argent
+  # Le montant de la case dont elle fait partie, arrondi à l'euro (la somme
+  # des cases quand le renvoi en appelle plusieurs).
+  donnée montant_de_la_case contenu argent
+  # La part tient dans la case : son montant ne dépasse pas celui de la case.
+  donnée comprise contenu booléen
+
+déclaration champ d'application Renvois:
+  # Les cases « dont », que le déclarant donne, et la case dont chacune fait
+  # partie.
+  # 193 : (1) Dont immobilisations financières à moins d'un an ; part de
+  # 040 - 042.
+  entrée ligne_193 contenu argent
+  # 197 : (2) Dont créances à plus d'un an ; part de 068 - 070 + 072 - 074.
+  entrée ligne_197 contenu argent
+  # 199 : (3) Dont compte courant d'associés débiteurs ; part de 072 - 074.
+  entrée ligne_199 contenu argent
+  # 195 : (4) Dont dettes à plus d'un an ; part de 156 + 164 + 166 + 172 +
+  # 173 + 175.
+  entrée ligne_195 contenu argent
+  # Les cases dont elles font partie.
+  # 040 : immobilisations financières, colonne 1 (brut).
+  entrée ligne_040 contenu argent
+  # 042 : immobilisations financières, colonne 2 (amortissements,
+  # provisions).
+  entrée ligne_042 contenu argent
+  # 068 : clients et comptes rattachés, colonnes 1 et 2.
+  entrée ligne_068 contenu argent
+  entrée ligne_070 contenu argent
+  # 072 : autres créances, colonnes 1 et 2.
+  entrée ligne_072 contenu argent
+  entrée ligne_074 contenu argent
+  # 156 : emprunts et dettes assimilées.
+  entrée ligne_156 contenu argent
+  # 164 : avances et acomptes reçus sur commandes en cours.
+  entrée ligne_164 contenu argent
+  # 166 : fournisseurs et comptes rattachés.
+  entrée ligne_166 contenu argent
+  # 172 : dettes fiscales et sociales.
+  entrée ligne_172 contenu argent
+  # 173 : comptes courants d'associés.
+  entrée ligne_173 contenu argent
+  # 175 : autres dettes.
+  entrée ligne_175 contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  interne part contenu PartDUneCase
+    dépend de case_du_renvoi contenu CaseDeRenvoi,
+              montant contenu argent,
+              montant_de_la_case contenu argent
+  résultat renvois contenu liste de PartDUneCase
+  # Chaque part tient dans sa case.
+  résultat renvois_compris contenu booléen
+```
+
+```catala
+champ d'application Renvois:
+  définition arrondi_de de montant égal à
+    (résultat de F2033_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  définition part de case_du_renvoi, montant, montant_de_la_case égal à
+    PartDUneCase {
+      -- case_du_renvoi: case_du_renvoi
+      -- montant: arrondi_de de montant
+      -- montant_de_la_case: montant_de_la_case
+      -- comprise: arrondi_de de montant <= montant_de_la_case
+    }
+
+  définition renvois égal à [
+    part de Ligne193, ligne_193, (arrondi_de de ligne_040 - arrondi_de de ligne_042);
+    part de Ligne197, ligne_197, (arrondi_de de ligne_068 - arrondi_de de ligne_070 + arrondi_de de ligne_072 - arrondi_de de ligne_074);
+    part de Ligne199, ligne_199, (arrondi_de de ligne_072 - arrondi_de de ligne_074);
+    part de Ligne195, ligne_195, (arrondi_de de ligne_156 + arrondi_de de ligne_164 + arrondi_de de ligne_166 + arrondi_de de ligne_172 + arrondi_de de ligne_173 + arrondi_de de ligne_175)
+  ]
+
+  définition renvois_compris égal à
+    non (existe r parmi renvois tel que non r.comprise)
+```
+
+### Immobilisations acquises et cédées
+
+Le champ d'application ImmobilisationsAcquisesEtCédées donne les deux cases
+du renvoi (5) : le coût de revient des immobilisations acquises ou créées au
+cours de l'exercice (182), « coût d'acquisition des immobilisations acquises
+au cours de l'exercice et [...] montant de la production immobilisée (compte
+72) » (notice), que le déclarant donne ; et le prix de vente hors TVA des
+immobilisations cédées (184), que la notice fait reporter de la colonne 4 du
+cadre III du tableau n° 2033-C-SD (case 584). Chacune est arrondie à l'euro.
+
+```catala-metadata
+déclaration champ d'application ImmobilisationsAcquisesEtCédées:
+  # « Coût de revient des immobilisations acquises ou créées au cours de
+  # l'exercice | 182 »
+  entrée coût_de_revient_des_acquisitions contenu argent
+  # Tableau n° 2033-C-SD, cadre III, total de la colonne 4 (prix de cession) :
+  # case 584.
+  entrée ligne_584 contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_182 contenu argent
+  # « Prix de vente hors TVA des immobilisations cédées au cours de l'exercice
+  # | 184 »
+  résultat ligne_184 contenu argent
+```
+
+```catala
+champ d'application ImmobilisationsAcquisesEtCédées:
+  définition arrondi_de de montant égal à
+    (résultat de F2033_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  définition ligne_182 égal à arrondi_de de coût_de_revient_des_acquisitions
+  # Notice, 184 : « Il convient de porter ici le montant total de la colonne 4
+  # du cadre III du tableau n° 2033-C-SD (rubrique 584). »
+  définition ligne_184 égal à arrondi_de de ligne_584
+```
+
 ### Tests
 
 ```catala
@@ -635,4 +773,75 @@ déclaration champ d'application TestLigneDuRésultat:
 champ d'application TestLigneDuRésultat:
   définition r égal à résultat de RésultatDeLExercice
   assertion r.ligne = Ligne136
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRenvoisDépassement:
+  résultat r contenu Renvois
+
+champ d'application TestRenvoisDépassement:
+  définition r égal à résultat de Renvois avec {
+    -- ligne_193: 0 €
+    -- ligne_197: 0 €
+    -- ligne_199: 0 €
+    -- ligne_195: 1 000 €
+    -- ligne_040: 0 €
+    -- ligne_042: 0 €
+    -- ligne_068: 0 €
+    -- ligne_070: 0 €
+    -- ligne_072: 0 €
+    -- ligne_074: 0 €
+    -- ligne_156: 400 €
+    -- ligne_164: 0 €
+    -- ligne_166: 0 €
+    -- ligne_172: 0 €
+    -- ligne_173: 0 €
+    -- ligne_175: 0 €
+  }
+  assertion nombre de r.renvois = 4
+  assertion existe p parmi r.renvois tel que
+    p.case_du_renvoi = Ligne195 et p.montant = 1 000 € et non p.comprise
+  assertion non r.renvois_compris
+
+#[test]
+déclaration champ d'application TestRenvoisAuDelàDe2Puissance31:
+  résultat r contenu Renvois
+
+champ d'application TestRenvoisAuDelàDe2Puissance31:
+  définition r égal à résultat de Renvois avec {
+    -- ligne_193: 30 000 000,50 €
+    -- ligne_197: 0 €
+    -- ligne_199: 0 €
+    -- ligne_195: 0 €
+    -- ligne_040: 30 000 001 €
+    -- ligne_042: 0 €
+    -- ligne_068: 0 €
+    -- ligne_070: 0 €
+    -- ligne_072: 0 €
+    -- ligne_074: 0 €
+    -- ligne_156: 0 €
+    -- ligne_164: 0 €
+    -- ligne_166: 0 €
+    -- ligne_172: 0 €
+    -- ligne_173: 0 €
+    -- ligne_175: 0 €
+  }
+  assertion existe p parmi r.renvois tel que
+    p.case_du_renvoi = Ligne193 et p.montant = 30 000 001 € et p.comprise
+  assertion r.renvois_compris
+```
+
+```catala
+#[test]
+déclaration champ d'application TestImmobilisationsAcquisesEtCédées:
+  résultat r contenu ImmobilisationsAcquisesEtCédées
+
+champ d'application TestImmobilisationsAcquisesEtCédées:
+  définition r égal à résultat de ImmobilisationsAcquisesEtCédées avec {
+    -- coût_de_revient_des_acquisitions: 30 000 000,50 €
+    -- ligne_584: 12 345,49 €
+  }
+  assertion r.ligne_182 = 30 000 001 €
+  assertion r.ligne_184 = 12 345 €
 ```

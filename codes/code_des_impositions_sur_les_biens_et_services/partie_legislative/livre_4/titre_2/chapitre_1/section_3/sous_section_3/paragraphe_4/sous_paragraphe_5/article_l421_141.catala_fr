@@ -8,6 +8,11 @@ _PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre II : M
 (taxe annuelle sur les émissions de polluants atmosphériques).** Le champ Exonération dit
 qu'est exonéré tout véhicule pris en location pour au plus un mois civil ou trente jours consécutifs. Avant le 2022-01-01 : AucunTexte.
 
+Lecture retenue (LocationCourte) : la location est courte quand elle tient
+dans un seul mois civil (du premier au dernier jour d'un même mois d'une
+même année), ou quand elle dure au plus trente jours, le premier et le
+dernier compris. La date d'appréciation est le premier jour.
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -25,6 +30,18 @@ déclaration champ d'application Exonération:
   interne texte contenu Texte
   résultat applicable contenu booléen
   résultat exonéré contenu booléen
+
+# La location : premier et dernier jour (inclus).
+déclaration champ d'application LocationCourte:
+  entrée premier_jour contenu date
+  entrée dernier_jour contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # « trente jours consécutifs », donné en résultat pour que l'API l'expose.
+  résultat jours_consécutifs contenu entier
+  résultat dans_un_mois_civil contenu booléen
+  résultat durée_en_jours contenu décimal
+  résultat location_courte contenu booléen
 ```
 
 ### Texte applicable
@@ -44,6 +61,24 @@ champ d'application TexteApplicable:
 
 Est exonéré tout véhicule pris en location sur une période d'au plus un mois
 civil ou trente jours consécutifs par l'entreprise affectataire.
+
+```catala
+champ d'application LocationCourte:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: premier_jour }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition jours_consécutifs égal à 30
+  définition dans_un_mois_civil égal à
+    Date.premier_jour_du_mois de premier_jour
+    = Date.premier_jour_du_mois de dernier_jour
+  définition durée_en_jours égal à
+    (dernier_jour - premier_jour) / 1 jour + 1,0
+  définition location_courte égal à
+    applicable et premier_jour <= dernier_jour
+    et (dans_un_mois_civil
+         ou dernier_jour - premier_jour < jours_consécutifs * 1 jour)
+```
 
 ```catala
 champ d'application Exonération:
@@ -92,4 +127,36 @@ champ d'application TestExonération:
   assertion non veille.applicable et non veille.exonéré
   assertion aujourd_hui.exonéré
   assertion non non_visé.exonéré
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLocationCourte:
+  résultat février contenu LocationCourte
+  résultat trente contenu LocationCourte
+  résultat trente_et_un contenu LocationCourte
+  résultat mois_de_trente_et_un contenu LocationCourte
+  résultat avant contenu LocationCourte
+
+champ d'application TestLocationCourte:
+  # Un mois civil entier de 31 jours : courte.
+  définition mois_de_trente_et_un égal à résultat de LocationCourte avec {
+    -- premier_jour: |2026-01-01| -- dernier_jour: |2026-01-31| }
+  définition février égal à résultat de LocationCourte avec {
+    -- premier_jour: |2026-02-01| -- dernier_jour: |2026-02-28| }
+  # Du 15 mars au 13 avril : trente jours sur deux mois, courte.
+  définition trente égal à résultat de LocationCourte avec {
+    -- premier_jour: |2026-03-15| -- dernier_jour: |2026-04-13| }
+  # Du 15 mars au 14 avril : trente et un jours, pas courte.
+  définition trente_et_un égal à résultat de LocationCourte avec {
+    -- premier_jour: |2026-03-15| -- dernier_jour: |2026-04-14| }
+  définition avant égal à résultat de LocationCourte avec {
+    -- premier_jour: |2021-12-01| -- dernier_jour: |2021-12-02| }
+  assertion mois_de_trente_et_un.location_courte
+  assertion mois_de_trente_et_un.durée_en_jours = 31,0
+  assertion février.location_courte
+  assertion trente.location_courte et non trente.dans_un_mois_civil
+  assertion trente.durée_en_jours = 30,0
+  assertion non trente_et_un.location_courte
+  assertion non avant.location_courte et non avant.applicable
 ```

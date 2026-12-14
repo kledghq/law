@@ -58,6 +58,9 @@ déclaration champ d'application DispenseAcomptes:
   # Les acomptes déjà versés sont au moins égaux à l'impôt estimé de l'exercice (4 bis).
   entrée acomptes_couvrent_l_impôt contenu booléen
   interne texte contenu Texte
+  # Chiffre d'affaires sous lequel un organisme du 1 bis de l'article 206 est
+  # dispensé (84 000 €), donné en résultat pour que l'API l'expose.
+  résultat seuil_organismes contenu argent
   résultat dispensé contenu booléen
 
 déclaration champ d'application DernierAcompte:
@@ -68,6 +71,12 @@ déclaration champ d'application DernierAcompte:
   entrée impôt_estimé contenu argent
   entrée acomptes_versés contenu argent
   interne texte contenu Texte
+  # Seuils de chiffre d'affaires et fractions de l'impôt estimé des a et b,
+  # donnés en résultat pour que l'API les expose.
+  résultat seuil_a contenu argent
+  résultat fraction_a contenu décimal
+  résultat seuil_b contenu argent
+  résultat fraction_b contenu décimal
   résultat fraction contenu décimal
   résultat montant_minimal contenu argent
 
@@ -164,9 +173,14 @@ champ d'application DispenseAcomptes:
   exception pas_de_dispense
   définition dispensé sous condition
     texte sous forme Cgi1668_2020_01_01 et
-    ((organisme_sans_but_lucratif et chiffre_affaires_dernier_exercice < 84 000 €)
+    ((organisme_sans_but_lucratif
+      et chiffre_affaires_dernier_exercice < seuil_organismes)
      ou taux_article_219_bis)
   conséquence égal à vrai
+
+  # « dont le chiffre d'affaires du dernier exercice clos est inférieur à
+  # 84 000 € ».
+  définition seuil_organismes égal à 84 000 €
 ```
 
 Toutefois, le montant du dernier acompte versé au titre d'un exercice ne peut
@@ -192,20 +206,27 @@ champ d'application DernierAcompte:
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
 
+  # a : « compris entre 250 millions d'euros et 1 milliard d'euros », 95 % ;
+  # b : « supérieur à 1 milliard d'euros », 98 %.
+  définition seuil_a égal à 250 000 000 €
+  définition fraction_a égal à 95 %
+  définition seuil_b égal à 1 000 000 000 €
+  définition fraction_b égal à 98 %
+
   définition fraction égal à 0,0
 
   exception
   définition fraction sous condition
     texte sous forme Cgi1668_2020_01_01 et
-    chiffre_affaires_douze_mois >= 250 000 000 €
-    et chiffre_affaires_douze_mois <= 1 000 000 000 €
-  conséquence égal à 95 %
+    chiffre_affaires_douze_mois >= seuil_a
+    et chiffre_affaires_douze_mois <= seuil_b
+  conséquence égal à fraction_a
 
   exception
   définition fraction sous condition
     texte sous forme Cgi1668_2020_01_01 et
-    chiffre_affaires_douze_mois > 1 000 000 000 €
-  conséquence égal à 98 %
+    chiffre_affaires_douze_mois > seuil_b
+  conséquence égal à fraction_b
 
   définition montant_minimal égal à
     soit montant égal à impôt_estimé * fraction - acomptes_versés dans
@@ -364,6 +385,21 @@ champ d'application TestDispense:
     -- acomptes_couvrent_l_impôt: faux }).dispensé
   assertion association
   assertion non société
+  assertion (résultat de DispenseAcomptes avec {
+    -- date_appréciation: |2026-03-15|
+    -- premier_exercice: faux
+    -- organisme_sans_but_lucratif: vrai
+    -- chiffre_affaires_dernier_exercice: 84 000 €
+    -- taux_article_219_bis: faux
+    -- acomptes_couvrent_l_impôt: faux }).seuil_organismes = 84 000 €
+  # « inférieur à 84 000 € » : pas à 84 000 € exactement.
+  assertion non (résultat de DispenseAcomptes avec {
+    -- date_appréciation: |2026-03-15|
+    -- premier_exercice: faux
+    -- organisme_sans_but_lucratif: vrai
+    -- chiffre_affaires_dernier_exercice: 84 000 €
+    -- taux_article_219_bis: faux
+    -- acomptes_couvrent_l_impôt: faux }).dispensé
 
 #[test]
 déclaration champ d'application TestDernierAcompte:
@@ -390,6 +426,8 @@ champ d'application TestDernierAcompte:
     -- impôt_estimé: 40 000 000 €
     -- acomptes_versés: 27 000 000 € }
   assertion moyen.montant_minimal = 11 000 000 €
+  assertion petit.seuil_a = 250 000 000 € et petit.fraction_a = 95 %
+  assertion petit.seuil_b = 1 000 000 000 € et petit.fraction_b = 98 %
   assertion grand.montant_minimal = 173 450 872 €
   assertion petit.montant_minimal = 0 €
 ```

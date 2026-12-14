@@ -55,7 +55,8 @@ describe('CA12 box codes and lines (3517-S-SD)', () => {
     expect(c26).toMatchObject({ '01': 37, '5A': 207, '09': 950, AD: 602, '20': 702, '25': 59, '28': 8900, '35': 20, X5: 8103, '56': 9992 })
     const c25 = held(ca12BoxCodes(2025)).codes
     expect(c25['01']).toBe(37)
-    expect(c25['35']).toBeUndefined()
+    // Millésime 2025: the cadre III codes are not printed; the page of cadre IV prints the codes of the net result lines 28, 29, 30 and 35.
+    expect(c25).toMatchObject({ '28': 8900, '29': 705, '30': 18, '35': 20 })
   })
 
   it('finds the line of a rate and of a regularisation', () => {

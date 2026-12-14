@@ -33,6 +33,10 @@ déclaration champ d'application Participation:
   # Fraction du capital de l'autre société possédée par la première, de 0 à 1.
   entrée fraction_du_capital contenu décimal
   interne texte contenu Texte
+  # Bornes de la fraction du capital (10 % et 50 %, incluses), données en
+  # résultat pour que l'API les expose.
+  résultat seuil_bas contenu décimal
+  résultat seuil_haut contenu décimal
   résultat participation contenu booléen
 ```
 
@@ -63,9 +67,13 @@ champ d'application Participation:
       { -- date_appréciation: date_appréciation }).texte
 
   # « une fraction du capital comprise entre 10 et 50 % »
+  définition seuil_bas sous condition texte sous forme Ccoml2332_2016_01_01
+  conséquence égal à 10 %
+  définition seuil_haut sous condition texte sous forme Ccoml2332_2016_01_01
+  conséquence égal à 50 %
   définition participation sous condition texte sous forme Ccoml2332_2016_01_01
   conséquence égal à
-    fraction_du_capital >= 10 % et fraction_du_capital <= 50 %
+    fraction_du_capital >= seuil_bas et fraction_du_capital <= seuil_haut
 ```
 
 ### Tests
@@ -103,6 +111,7 @@ champ d'application TestDixPourCent:
     -- fraction_du_capital: 10 %
   }
   assertion r.participation
+  assertion r.seuil_bas = 10 % et r.seuil_haut = 50 %
 
 #[test]
 déclaration champ d'application TestSousDixPourCent:

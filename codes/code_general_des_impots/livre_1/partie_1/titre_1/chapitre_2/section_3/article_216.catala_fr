@@ -52,6 +52,15 @@ déclaration champ d'application QuotePartFraisEtCharges:
   # économique européen, remplissant les conditions du I, 2° (ou 3°).
   entrée filiale_européenne_éligible contenu booléen
   interne texte contenu Texte
+  # Taux de la quote-part (5 %) et taux réduit du I, deuxième alinéa puis 1°
+  # et 2° (1 %, à compter de la version du 1er janvier 2016) ; le taux réduit
+  # entre sociétés du groupe exige, à compter de la version du 31 décembre
+  # 2023, que la société soit membre du groupe depuis plus d'un exercice.
+  # Donnés en résultat pour que l'API les expose.
+  résultat taux_normal contenu décimal
+  résultat taux_réduit_prévu contenu booléen
+  résultat taux_réduit contenu décimal
+  résultat durée_dans_le_groupe_requise contenu booléen
   résultat taux_réduit_applicable contenu booléen
   résultat taux contenu décimal
   résultat quote_part contenu argent
@@ -322,8 +331,21 @@ champ d'application QuotePartFraisEtCharges:
     texte sous forme Cgi216_2011_01_01 ou texte sous forme Cgi216_2014_12_30
   conséquence égal à faux
 
+  définition taux_normal égal à 5 %
+  définition taux_réduit égal à si taux_réduit_prévu alors 1 % sinon taux_normal
+  définition taux_réduit_prévu égal à
+    non (texte sous forme AucunTexte)
+    et non (texte sous forme Cgi216_2011_01_01)
+    et non (texte sous forme Cgi216_2014_12_30)
+  définition durée_dans_le_groupe_requise égal à
+    taux_réduit_prévu
+    et non (texte sous forme Cgi216_2016_01_01)
+    et non (texte sous forme Cgi216_2019_01_01)
+    et non (texte sous forme Cgi216_2020_07_25)
+
   # I, deuxième alinéa.
-  définition taux égal à si taux_réduit_applicable alors 1 % sinon 5 %
+  définition taux égal à
+    si taux_réduit_applicable alors taux_réduit sinon taux_normal
   définition quote_part égal à produits_des_participations * taux
   # I, premier alinéa.
   définition produits_retranchés égal à
@@ -361,6 +383,8 @@ champ d'application TestCinqPourCent:
   assertion r.taux = 5 %
   assertion r.quote_part = 5 000 €
   assertion r.produits_retranchés = 95 000 €
+  assertion r.taux_normal = 5 % et r.taux_réduit = 1 %
+  assertion r.taux_réduit_prévu et r.durée_dans_le_groupe_requise
 
 #[test]
 déclaration champ d'application TestGroupe:
@@ -406,6 +430,7 @@ champ d'application TestGroupePremierExerciceAvant:
     -- filiale_européenne_éligible: faux
   }
   assertion r.taux = 1 %
+  assertion non r.durée_dans_le_groupe_requise
 
 #[test]
 déclaration champ d'application TestFilialeEuropéenne:
@@ -440,6 +465,7 @@ champ d'application TestGroupe2015:
   }
   assertion r.taux = 5 %
   assertion r.quote_part = 5 000 €
+  assertion non r.taux_réduit_prévu et r.taux_réduit = 5 %
 
 #[test]
 déclaration champ d'application TestGroupe2016:
