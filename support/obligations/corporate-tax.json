@@ -723,9 +723,12 @@
       "frequency": "on request, within thirty days",
       "penalty": "a fine of 100 % of the sums whose beneficiary is not named, 75 % if they appeared spontaneously in the return (CGI art. 1759)",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg fills cadre G of the 2065 bis from the dividends and from the loans to associés on 455 (form2065BisDistributions). Missing: the warning that an associé's debit current account is presumed distributed (CGI 111, a), and help to answer an article 117 request."
+        "status": "partial",
+        "where": [
+          "lib/company-checks/rules.ts",
+          "components/features/company-checks/company-checks-card.tsx"
+        ],
+        "note": "Kledg fills cadre G of the 2065 bis (form2065BisDistributions). New: a standing dashboard check flags an associé current account (455, currentAccountAccounts of @kledg/law) in debit on the current exercice as presumed distributed (CGI 111, a), with the 30-day answer of CGI 117 and the 100 % penalty of CGI 1759. Tests: rules.test.ts 'flags an associé current account in debit...', tax-audit.db.test.ts. Partial: no help to draft the answer to an article 117 request (outside the simple case). Rule LAW-MISSING: partnerAdvancePresumedDistributed in lib/tax-audit/law-missing.ts."
       },
       "law": []
     },
