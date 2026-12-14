@@ -307,6 +307,42 @@ champ d'application CodeDeCase:
     -- Ligne56: 9992
 ```
 
+### Acomptes déduits
+
+Le champ d'application AcomptesDéduits suit la ligne 58 : « Acomptes
+(cochez les cases correspondant aux acomptes déduits l. 30). Précisez
+l'année. » Les cases de juillet et de décembre disent quels acomptes la
+ligne 30 déduit ; la ligne 30 porte un montant quand une case au moins est
+cochée.
+
+```catala-metadata
+déclaration champ d'application AcomptesDéduits:
+  # Ligne 58 : l'année précisée pour l'acompte de juillet et pour celui de
+  # décembre, quand sa case est cochée.
+  entrée année_de_juillet contenu optionnel de entier
+  entrée année_de_décembre contenu optionnel de entier
+  # Ligne 30 du cadre III : acomptes payés (Tot. 1 + Tot. 2).
+  entrée ligne_30 contenu argent
+  résultat ligne_58_juillet contenu booléen
+  résultat ligne_58_décembre contenu booléen
+  # Une case cochée au moins si et seulement si la ligne 30 porte un montant.
+  résultat ligne_58_cohérente contenu booléen
+```
+
+```catala
+champ d'application AcomptesDéduits:
+  définition ligne_58_juillet égal à
+    selon année_de_juillet sous forme
+    -- Présent contenu a: vrai
+    -- Absent: faux
+  définition ligne_58_décembre égal à
+    selon année_de_décembre sous forme
+    -- Présent contenu a: vrai
+    -- Absent: faux
+  définition ligne_58_cohérente égal à
+    (ligne_58_juillet ou ligne_58_décembre) = (arrondi de ligne_30 > 0 €)
+```
+
 ### Tests
 
 ```catala
@@ -422,4 +458,24 @@ champ d'application TestOùSeDéclarent:
   assertion r.ligne_de_la_tva_due = L33
   assertion r.ligne_de_la_tva_nette_due = L54
   assertion r.ligne_du_total_à_payer = L56
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAcomptesDéduits:
+  résultat r contenu AcomptesDéduits
+  résultat sans_case contenu AcomptesDéduits
+
+champ d'application TestAcomptesDéduits:
+  # Au-delà de 2^31 centimes.
+  définition r égal à résultat de AcomptesDéduits avec {
+    -- année_de_juillet: Présent contenu 2025
+    -- année_de_décembre: Présent contenu 2025
+    -- ligne_30: 30 000 000,50 € }
+  assertion r.ligne_58_juillet
+  assertion r.ligne_58_décembre
+  assertion r.ligne_58_cohérente
+  définition sans_case égal à résultat de AcomptesDéduits avec {
+    -- année_de_juillet: Absent -- année_de_décembre: Absent -- ligne_30: 9 500 € }
+  assertion non sans_case.ligne_58_cohérente
 ```

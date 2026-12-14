@@ -346,6 +346,19 @@ export function annex3310APenalties(input: Annex3310APenaltiesInput): ForMillesi
 
 // --- 3517-S-SD (CA12) -------------------------------------------------------
 
+/** Line 58 of the CA12: the July and December instalments deducted at line 30, with their year; consistent when a box is ticked exactly when line 30 carries an amount. */
+export function ca12InstalmentsDeducted(input: { millesime: number; julyYear?: number; decemberYear?: number; line30Cents: number }): ForMillesime<{ line58July: boolean; line58December: boolean; consistent: boolean }> {
+  const sources = sourcesOf('ca12', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const year = (v: number | undefined, name: string) => (v === undefined ? R.absent : R.present(whole(v, name)))
+  const r = (input.millesime === 2025 ? Ca12VI_2025 : Ca12VI).acomptesDeduits({
+    anneeDeJuilletIn: year(input.julyYear, 'julyYear'),
+    anneeDeDecembreIn: year(input.decemberYear, 'decemberYear'),
+    ligne30In: money(input.line30Cents, 'line30Cents'),
+  })
+  return { available: true, millesime: input.millesime, sources, line58July: r.ligne58Juillet, line58December: r.ligne58Decembre, consistent: r.ligne58Coherente }
+}
+
 export interface Ca12TotalsInput {
   millesime: number
   /** Tax due of each line 5A to 13 (lines 11 and 12 included), in cents before rounding. */
@@ -2251,7 +2264,9 @@ export function ca12BoxCodes(millesime: number): ForMillesime<{ codes: Record<st
     codes: {
       ...codesOf(i.LigneDuCadreI, (l) => i.codeDeCase({ ligneIn: l }).code),
       ...codesOf(ii.LigneDuCadreII, (l) => ii.codeDeCase({ ligneIn: l }).code),
-      ...(millesime === 2025 ? {} : codesOf(Ca12III.LigneDuCadreIII, (l) => Ca12III.codeDeCase({ ligneIn: l }).code)),
+      ...(millesime === 2025
+        ? codesOf(Ca12IV_2025.LigneDuResultatNet, (l) => Ca12IV_2025.codeDuResultatNet({ ligneIn: l }).code)
+        : codesOf(Ca12III.LigneDuCadreIII, (l) => Ca12III.codeDeCase({ ligneIn: l }).code)),
       ...codesOf(vi.LigneDuCadreVI, (l) => vi.codeDeCase({ ligneIn: l }).code),
     },
   }

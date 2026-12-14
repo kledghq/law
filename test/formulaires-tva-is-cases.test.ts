@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { FormHeld, ForMillesime } from '../src/api/formulaires.js'
-import { annex3310APenalties, ca3BoxCodes, isBalance2572, isInstalment2571, payrollTax2502, vatInstalment3514 } from '../src/index.js'
+import { annex3310APenalties, ca12BoxCodes, ca12InstalmentsDeducted, ca3BoxCodes, isBalance2572, isInstalment2571, payrollTax2502, vatInstalment3514 } from '../src/index.js'
 
 const E = 100
 function held<T>(r: ForMillesime<T>): FormHeld & T {
@@ -112,4 +112,19 @@ describe('3310-A-SD: boxes 9005, 9007 and 9006', () => {
     const r = held(annex3310APenalties({ millesime: 2026, sumCents: 1_000 * E }))
     expect([r.box9005, r.box9007, r.box9006]).toEqual([50, 0, 0])
   })
+})
+
+describe('3517-S-SD: boxes 0029, 0018, 4322, Z5 and 58', () => {
+  for (const millesime of [2025, 2026]) {
+    it(`millésime ${millesime}: codes of 4D (0029) and of the net result (8900, 0705, 0018, 0020)`, () => {
+      const r = held(ca12BoxCodes(millesime))
+      expect(r.codes['4D']).toBe(29)
+      expect([r.codes['28'], r.codes['29'], r.codes['30'], r.codes['35']]).toEqual([8900, 705, 18, 20])
+    })
+    it(`millésime ${millesime}: line 58, amounts above 2^31 cents`, () => {
+      expect(held(ca12InstalmentsDeducted({ millesime, julyYear: 2025, decemberYear: 2025, line30Cents: 30_000_000_50 }))).toMatchObject({ line58July: true, line58December: true, consistent: true })
+      expect(held(ca12InstalmentsDeducted({ millesime, line30Cents: 9_500 * E }))).toMatchObject({ line58July: false, line58December: false, consistent: false })
+      expect(held(ca12InstalmentsDeducted({ millesime, julyYear: 2025, line30Cents: 0 })).consistent).toBe(false)
+    })
+  }
 })
