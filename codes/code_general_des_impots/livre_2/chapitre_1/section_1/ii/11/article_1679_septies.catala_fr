@@ -60,6 +60,8 @@ déclaration champ d'application AcomptesCvae:
   résultat date_premier_acompte contenu date
   résultat date_second_acompte contenu date
   résultat date_liquidation contenu date
+  # Rang du jour ouvré de la date limite après le 1er mai.
+  résultat rang_jour_ouvré contenu entier
 ```
 
 ### Texte applicable
@@ -347,6 +349,10 @@ champ d'application AcomptesCvae:
     non (texte sous forme AucunTexte)
   conséquence égal à Date.depuis_année_mois_jour de année_imposition, 9, 15
 
+  # Dernier alinéa : « le deuxième jour ouvré suivant le 1er mai » : le rang.
+  définition rang_jour_ouvré sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 2
+
   # Dernier alinéa : « au plus tard le deuxième jour ouvré suivant le
   # 1er mai » de l'année suivant celle de l'imposition.
   définition date_liquidation sous condition
@@ -358,7 +364,7 @@ champ d'application AcomptesCvae:
       transforme chaque n parmi [1; 2; 3; 4; 5; 6; 7; 8; 9; 10]
       en premier_mai + (n * 1 jour) dans
     soit ouvrés égal à liste de j parmi suivants tel que ouvré de j dans
-    selon (Liste.nième_élément de ouvrés, 2) sous forme
+    selon (Liste.nième_élément de ouvrés, rang_jour_ouvré) sous forme
     -- Présent contenu j: j
     -- Absent: impossible
 ```
@@ -438,4 +444,18 @@ champ d'application TestAcomptes:
     -- cotisation_de_référence: 5 000 €
   }
   assertion en_2029.date_liquidation = |2030-05-03|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRangJourOuvré:
+  résultat r contenu AcomptesCvae
+
+champ d'application TestRangJourOuvré:
+  définition r égal à résultat de AcomptesCvae avec {
+    -- date_appréciation: |2026-01-01|
+    -- cotisation_année_précédente: 0 €
+    -- cotisation_de_référence: 0 € }
+  assertion r.rang_jour_ouvré = 2
+  assertion r.date_liquidation = |2027-05-04|
 ```

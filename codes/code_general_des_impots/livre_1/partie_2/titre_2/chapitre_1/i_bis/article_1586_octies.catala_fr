@@ -50,6 +50,8 @@ déclaration champ d'application DéclarationValeurAjoutée:
   interne ouvré contenu booléen dépend de jour_examiné contenu date
   résultat année_imposition contenu entier
   résultat date_limite contenu date
+  # Rang du jour ouvré de la date limite après le 1er mai.
+  résultat rang_jour_ouvré contenu entier
 
 déclaration champ d'application DélaiÉvénement:
   # Point de départ du délai (II, 2).
@@ -817,6 +819,10 @@ champ d'application DéclarationValeurAjoutée:
      -- n'importe quel: vrai)
     et non (existe férié parmi fériés tel que férié = jour_examiné)
 
+  # II, 1 : « le deuxième jour ouvré suivant le 1er mai » : le rang.
+  définition rang_jour_ouvré sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 2
+
   # II, 1 : « au plus tard le deuxième jour ouvré suivant le 1er mai de
   # l'année suivant celle au titre de laquelle la cotisation [...] est due ».
   définition date_limite sous condition non (texte sous forme AucunTexte)
@@ -827,7 +833,7 @@ champ d'application DéclarationValeurAjoutée:
       transforme chaque n parmi [1; 2; 3; 4; 5; 6; 7; 8; 9; 10]
       en premier_mai + (n * 1 jour) dans
     soit ouvrés égal à liste de j parmi suivants tel que ouvré de j dans
-    selon (Liste.nième_élément de ouvrés, 2) sous forme
+    selon (Liste.nième_élément de ouvrés, rang_jour_ouvré) sous forme
     -- Présent contenu j: j
     -- Absent: impossible
 
@@ -895,4 +901,16 @@ champ d'application TestDates:
   définition bissextile égal à résultat de DélaiÉvénement avec
     { -- date_appréciation: |2028-01-01| }
   assertion bissextile.date_limite = |2028-03-01|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRangJourOuvré:
+  résultat r contenu DéclarationValeurAjoutée
+
+champ d'application TestRangJourOuvré:
+  définition r égal à résultat de DéclarationValeurAjoutée avec
+    { -- date_appréciation: |2026-01-01| }
+  assertion r.rang_jour_ouvré = 2
+  assertion r.date_limite = |2027-05-04|
 ```
