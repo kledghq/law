@@ -226,7 +226,7 @@
       "cases": [
         "vehicles"
       ],
-      "frequency": "each calendar year: at the normal regime on the annex 3310-A of the return filed between 15 and 24 April of the following year (CIBS A161-28, the declarative period being the calendar year, D421-48); at the simplified regime on the CA12 of the exercice",
+      "frequency": "each calendar year, declared in January of the following year: on the annex 3310-A of the December or fourth-quarter CA3 at the normal regime, on the CA12 at the simplified regime (CIBS A421-49)",
       "kledg": {
         "status": "partial",
         "where": [
@@ -235,7 +235,7 @@
           "components/features/corporate-tax/vehicles-page.tsx",
           "app/api/companies/[id]/corporate-tax/vehicles/route.ts"
         ],
-        "note": "From the vehicle register, vehicleTaxes calls vehicleCo2TariffWltp, vehicleCo2TariffNedc, vehicleCo2TariffPower, vehiclePollutantTariff, vehicleTaxWeightedTariff, vehicleTaxAmount, vehicleTaxExemption and vehicleE85Allowance per vehicle, and names the lines and month of filing (touristVehicleTaxLine, vehicleTaxFilingPeriod) (tests vehicles-and-inputs.test.ts). Missing: no deadline in the calendar; the amounts are not carried to the 3310-A or the CA12, and the yearly statement has no PDF or CSV; vehicles of employees or directors reimbursed by the company (L421-95, 2°; companyBorneVehicleShare and companyBorneVehicleMinoration not called), immobilised vehicles and the exemptions for part of the period are not covered. Simple case: a few passenger cars owned or leased by the company, or the président's own car when the company reimburses its costs."
+        "note": "Tax amounts from the vehicle register (vehicleTaxes and the CO2, pollutant and weight tariffs), the 3310-A and CA12 lines and the January deadline are done (annexes.test.ts). Missing: the yearly vehicle statement has no PDF or CSV of its own; the président's own car reimbursed by the company (companyBorneVehicleShare, companyBorneVehicleMinoration) is not covered. Vehicle taxes of year N are declared in January N+1 (CIBS A421-49, overriding A161-28; BOI-AIS-MOB-10-30-10-20260225 § 360)."
       },
       "law": [
         "vehicleCo2TariffWltp",
