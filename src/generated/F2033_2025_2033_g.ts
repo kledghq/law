@@ -18,17 +18,21 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_g.catala_fr", 21, 12, 21, 22, ["Formulaire n° 2033-SD 2025, tableau n° 2033-G-SD : Filiales et participations"])
-const $P1 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_g.catala_fr", 22, 12, 22, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-G-SD : Filiales et participations"])
-const $P2 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_g.catala_fr", 28, 32, 28, 81, ["Formulaire n° 2033-SD 2025, tableau n° 2033-G-SD : Filiales et participations"])
-const $P3 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_g.catala_fr", 30, 5, 31, 44, ["Formulaire n° 2033-SD 2025, tableau n° 2033-G-SD : Filiales et participations"])
-const $P4 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_g.catala_fr", 152, 12, 152, 13, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-G-SD : Filiales et participations"])
-const $P5 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_g.catala_fr", 156, 23, 158, 4, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-G-SD : Filiales et participations"])
-const $P6 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_g.catala_fr", 159, 3, 159, 46, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-G-SD : Filiales et participations"])
-const $P7 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_g.catala_fr", 159, 13, 159, 46, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-G-SD : Filiales et participations"])
-const $P8 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_g.catala_fr", 160, 3, 160, 28, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-G-SD : Filiales et participations"])
+const $P0 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_g.catala_fr", 22, 12, 22, 27, ["Formulaire n° 2033-SD 2025, tableau n° 2033-G-SD : Filiales et participations"])
+const $P1 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_g.catala_fr", 23, 12, 23, 22, ["Formulaire n° 2033-SD 2025, tableau n° 2033-G-SD : Filiales et participations"])
+const $P2 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_g.catala_fr", 24, 12, 24, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-G-SD : Filiales et participations"])
+const $P3 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_g.catala_fr", 30, 37, 30, 41, ["Formulaire n° 2033-SD 2025, tableau n° 2033-G-SD : Filiales et participations"])
+const $P4 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_g.catala_fr", 31, 32, 31, 92, ["Formulaire n° 2033-SD 2025, tableau n° 2033-G-SD : Filiales et participations"])
+const $P5 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_g.catala_fr", 33, 5, 34, 55, ["Formulaire n° 2033-SD 2025, tableau n° 2033-G-SD : Filiales et participations"])
+const $P6 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_g.catala_fr", 155, 12, 155, 13, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-G-SD : Filiales et participations"])
+const $P7 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_g.catala_fr", 159, 23, 161, 4, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-G-SD : Filiales et participations"])
+const $P8 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_g.catala_fr", 162, 3, 162, 46, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-G-SD : Filiales et participations"])
+const $P9 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_g.catala_fr", 162, 13, 162, 46, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-G-SD : Filiales et participations"])
+const $P10 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_g.catala_fr", 163, 3, 163, 37, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-G-SD : Filiales et participations"])
+const $P11 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_g.catala_fr", 164, 3, 164, 28, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-G-SD : Filiales et participations"])
 
 export interface FilialesEtParticipations {
+  readonly seuilDetention: R.Decimal;
   readonly aDeclarer: readonly (boolean)[];
   readonly ligne905: R.Integer;
 }
@@ -44,45 +48,55 @@ export interface FilialesEtParticipationsIn {
 export interface TestFilialesIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11];
 
 export function filialesEtParticipations(filialesEtParticipationsIn: FilialesEtParticipationsIn): FilialesEtParticipations {
   let detentions!: readonly (R.Decimal)[];
+  let seuilDetention!: R.Decimal;
+  let seuilDetention__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let arg!: any;
   let aDeclarer!: readonly (boolean)[];
   let aDeclarer__1!: ((a0: R.Decimal) => boolean);
   let aDeclarer__2!: R.Option<readonly [readonly (boolean)[], R.SourcePosition]>;
-  let arg!: any;
   let ligne905!: R.Integer;
   let ligne905__1!: ((a0: R.Integer, a1: R.Decimal) => R.Integer);
   let ligne905__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
   detentions = filialesEtParticipationsIn.detentionsIn;
-  aDeclarer__1 = (d: R.Decimal): boolean => {
-                   return (R.compareRat(d, R.Decimal.of("1/10")) >= 0);
-  };
-  aDeclarer__2 = R.present([R.map(aDeclarer__1, detentions), loc[2]] as const);
-  if (aDeclarer__2.tag === "Absent") {
+  seuilDetention__1 = R.present([R.Decimal.of("1/10"), loc[3]] as const);
+  if (seuilDetention__1.tag === "Absent") {
     R.error("NoValue", loc[0]);
+  }
+  else if (seuilDetention__1.tag === "Present") {
+    arg = seuilDetention__1.value;
+    seuilDetention = arg[0];
+  }
+  aDeclarer__1 = (d: R.Decimal): boolean => {
+                   return (R.compareRat(d, seuilDetention) >= 0);
+  };
+  aDeclarer__2 = R.present([R.map(aDeclarer__1, detentions), loc[4]] as const);
+  if (aDeclarer__2.tag === "Absent") {
+    R.error("NoValue", loc[1]);
   }
   else if (aDeclarer__2.tag === "Present") {
     arg = aDeclarer__2.value;
     aDeclarer = arg[0];
   }
   ligne905__1 = (n: R.Integer, d__1: R.Decimal): R.Integer => {
-                  if ((R.compareRat(d__1, R.Decimal.of("1/10")) >= 0)) {
+                  if ((R.compareRat(d__1, seuilDetention) >= 0)) {
                     return (n + BigInt(1));
                   } else {
                      return n;
                   }
   };
-  ligne905__2 = R.present([R.fold(ligne905__1, BigInt(0), detentions), loc[3]] as const);
+  ligne905__2 = R.present([R.fold(ligne905__1, BigInt(0), detentions), loc[5]] as const);
   if (ligne905__2.tag === "Absent") {
-    R.error("NoValue", loc[1]);
+    R.error("NoValue", loc[2]);
   }
   else if (ligne905__2.tag === "Present") {
     arg = ligne905__2.value;
     ligne905 = arg[0];
   }
-  return { aDeclarer: aDeclarer, ligne905: ligne905 };
+  return { seuilDetention: seuilDetention, aDeclarer: aDeclarer, ligne905: ligne905 };
 }
 
 export function testFiliales(testFilialesIn: TestFilialesIn): TestFiliales {
@@ -92,22 +106,26 @@ export function testFiliales(testFilialesIn: TestFilialesIn): TestFiliales {
   let r__1!: R.Option<readonly [FilialesEtParticipations, R.SourcePosition]>;
   let arg!: readonly [FilialesEtParticipations, R.SourcePosition];
   result = filialesEtParticipations({ detentionsIn: [R.Decimal.of("1"), R.Decimal.of("1/10"), R.Decimal.of("999/10000")] });
-  result1 = { aDeclarer: result.aDeclarer, ligne905: result.ligne905 };
-  r__1 = R.present([result1, loc[5]] as const);
+  result1 = { seuilDetention: result.seuilDetention, aDeclarer: result.aDeclarer, ligne905: result.ligne905 };
+  r__1 = R.present([result1, loc[7]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[6]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[7], r.aDeclarer, [true, true, false]))) {
+  if ((!R.eq(loc[9], r.aDeclarer, [true, true, false]))) {
     r;
-    R.error("AssertionFailed", loc[6]);
+    R.error("AssertionFailed", loc[8]);
+  }
+  if ((!(R.compareRat(r.seuilDetention, R.Decimal.of("1/10")) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[10]);
   }
   if ((!(r.ligne905 === BigInt(2)))) {
     r;
-    R.error("AssertionFailed", loc[8]);
+    R.error("AssertionFailed", loc[11]);
   }
   return { r: r };
 }
@@ -118,13 +136,17 @@ export const __tests: Record<string, () => unknown> = {
     let testFiliales1!: TestFiliales;
     let testFilialesTest!: TestFiliales;
     testFiliales1 = testFiliales({  });
-    if ((!R.eq(loc[0], testFiliales1.r.aDeclarer, [true, true, false]))) {
+    if ((!(R.compareRat(testFiliales1.r.seuilDetention, R.Decimal.of("1/10")) === 0))) {
       testFiliales1;
-      R.error("AssertionFailed", loc[0], "Automatic test for à_déclarer: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[0], "Automatic test for seuil_détention: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testFiliales1.r.aDeclarer, [true, true, false]))) {
+      testFiliales1;
+      R.error("AssertionFailed", loc[1], "Automatic test for à_déclarer: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFiliales1.r.ligne905 === BigInt(2)))) {
       testFiliales1;
-      R.error("AssertionFailed", loc[1], "Automatic test for ligne_905: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[2], "Automatic test for ligne_905: inconsistency between interpreter and runtime detected");
     }
     testFilialesTest = testFiliales1;
     return testFilialesTest;
