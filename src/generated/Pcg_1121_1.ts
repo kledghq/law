@@ -26,98 +26,98 @@ const $P4 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/arti
 const $P5 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 56, 12, 56, 25, ["PCG (règlement ANC n° 2014-03), article 1121-1"])
 const $P6 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 57, 12, 57, 22, ["PCG (règlement ANC n° 2014-03), article 1121-1"])
 const $P7 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 58, 12, 58, 27, ["PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P8 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 112, 12, 112, 22, ["PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P9 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 113, 12, 113, 18, ["PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P10 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 114, 12, 114, 25, ["PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P11 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 122, 27, 122, 37, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P12 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 128, 22, 128, 39, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P13 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 132, 5, 133, 57, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P14 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 134, 37, 134, 42, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P15 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 135, 22, 135, 24, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P16 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 136, 50, 136, 55, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P17 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 137, 22, 137, 24, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P18 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 139, 5, 139, 75, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P19 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 143, 5, 143, 79, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P20 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 145, 5, 146, 57, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P21 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 147, 32, 147, 65, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P22 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 147, 37, 147, 42, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P23 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 148, 35, 148, 39, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P24 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 148, 35, 148, 63, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P25 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 149, 32, 149, 36, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P26 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 149, 32, 149, 73, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P27 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 150, 37, 150, 41, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P28 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 150, 37, 150, 70, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P29 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 169, 5, 192, 46, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P30 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 193, 26, 196, 4, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P31 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 197, 32, 197, 36, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P32 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 197, 32, 197, 47, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P33 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 198, 35, 198, 39, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P34 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 198, 35, 198, 53, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P35 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1558, 37, 1558, 42, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P36 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1559, 22, 1630, 4, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P37 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1634, 50, 1634, 55, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P38 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1635, 22, 1670, 4, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P39 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1678, 12, 1678, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P40 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1681, 23, 1684, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P41 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1685, 3, 1685, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P42 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1686, 3, 1686, 28, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P43 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1690, 12, 1690, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P44 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1693, 23, 1696, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P45 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1697, 3, 1697, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P46 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1698, 3, 1698, 28, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P47 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1702, 12, 1702, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P48 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1705, 23, 1708, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P49 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1709, 3, 1709, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P50 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1710, 3, 1710, 32, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P51 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1714, 12, 1714, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P52 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1717, 23, 1720, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P53 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1721, 3, 1721, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P54 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1722, 3, 1722, 32, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P55 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1726, 12, 1726, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P56 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1729, 23, 1732, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P57 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1733, 3, 1733, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P58 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1734, 3, 1734, 28, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P59 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1738, 12, 1738, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P60 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1741, 23, 1744, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P61 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1745, 3, 1745, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P62 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1746, 3, 1746, 28, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P63 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1750, 12, 1750, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P64 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1753, 23, 1756, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P65 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1757, 3, 1757, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P66 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1758, 3, 1758, 28, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P67 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1762, 12, 1762, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P68 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1765, 23, 1768, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P69 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1769, 3, 1769, 29, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P70 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1770, 3, 1770, 32, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P71 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1774, 12, 1774, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P72 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1777, 23, 1779, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P73 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1780, 3, 1780, 38, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P74 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1781, 3, 1781, 78, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P75 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1785, 12, 1785, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P76 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1788, 23, 1791, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P77 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1792, 3, 1792, 28, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P78 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1793, 3, 1793, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P79 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1794, 3, 1794, 34, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P80 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1798, 12, 1798, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P81 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1801, 23, 1804, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P82 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1805, 3, 1805, 30, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P83 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1806, 3, 1806, 29, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P84 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1810, 12, 1810, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P85 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1813, 23, 1816, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P86 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1817, 3, 1817, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P87 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1821, 12, 1821, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P88 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1824, 23, 1826, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P89 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1827, 3, 1827, 41, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P90 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1831, 12, 1831, 22, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P91 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1832, 12, 1832, 18, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P92 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1833, 12, 1833, 17, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P93 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1838, 5, 1843, 65, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P94 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1844, 3, 1844, 28, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P95 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1844, 13, 1844, 28, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P96 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1845, 27, 1846, 80, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P97 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1847, 3, 1847, 32, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P98 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1848, 28, 1849, 66, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
-const $P99 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1850, 3, 1850, 34, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P8 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 156, 12, 156, 22, ["PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P9 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 157, 12, 157, 18, ["PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P10 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 158, 12, 158, 25, ["PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P11 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 166, 27, 166, 37, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P12 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 172, 22, 172, 39, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P13 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 176, 5, 177, 57, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P14 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 178, 37, 178, 42, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P15 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 179, 22, 179, 24, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P16 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 180, 50, 180, 55, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P17 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 181, 22, 181, 24, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P18 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 183, 5, 183, 75, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P19 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 187, 5, 187, 79, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P20 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 189, 5, 190, 57, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P21 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 191, 32, 191, 65, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P22 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 191, 37, 191, 42, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P23 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 192, 35, 192, 39, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P24 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 192, 35, 192, 63, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P25 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 193, 32, 193, 36, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P26 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 193, 32, 193, 73, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P27 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 194, 37, 194, 41, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P28 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 194, 37, 194, 70, ["Texte applicable", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P29 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 216, 5, 261, 53, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P30 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 262, 26, 265, 4, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P31 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 266, 32, 266, 36, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P32 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 266, 32, 266, 47, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P33 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 267, 35, 267, 39, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P34 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 267, 35, 267, 53, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P35 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1627, 37, 1627, 42, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P36 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1628, 22, 1699, 4, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P37 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1703, 50, 1703, 55, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P38 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1704, 22, 1739, 4, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P39 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1747, 12, 1747, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P40 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1750, 23, 1753, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P41 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1754, 3, 1754, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P42 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1755, 3, 1755, 28, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P43 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1759, 12, 1759, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P44 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1762, 23, 1765, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P45 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1766, 3, 1766, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P46 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1767, 3, 1767, 28, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P47 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1771, 12, 1771, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P48 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1774, 23, 1777, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P49 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1778, 3, 1778, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P50 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1779, 3, 1779, 32, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P51 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1783, 12, 1783, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P52 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1786, 23, 1789, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P53 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1790, 3, 1790, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P54 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1791, 3, 1791, 32, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P55 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1795, 12, 1795, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P56 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1798, 23, 1801, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P57 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1802, 3, 1802, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P58 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1803, 3, 1803, 28, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P59 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1807, 12, 1807, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P60 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1810, 23, 1813, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P61 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1814, 3, 1814, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P62 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1815, 3, 1815, 28, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P63 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1819, 12, 1819, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P64 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1822, 23, 1825, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P65 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1826, 3, 1826, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P66 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1827, 3, 1827, 28, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P67 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1831, 12, 1831, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P68 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1834, 23, 1837, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P69 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1838, 3, 1838, 29, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P70 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1839, 3, 1839, 32, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P71 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1843, 12, 1843, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P72 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1846, 23, 1848, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P73 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1849, 3, 1849, 38, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P74 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1850, 3, 1850, 78, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P75 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1854, 12, 1854, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P76 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1857, 23, 1860, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P77 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1861, 3, 1861, 28, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P78 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1862, 3, 1862, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P79 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1863, 3, 1863, 34, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P80 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1867, 12, 1867, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P81 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1870, 23, 1873, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P82 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1874, 3, 1874, 30, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P83 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1875, 3, 1875, 29, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P84 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1879, 12, 1879, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P85 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1882, 23, 1885, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P86 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1886, 3, 1886, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P87 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1890, 12, 1890, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P88 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1893, 23, 1895, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P89 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1896, 3, 1896, 41, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P90 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1900, 12, 1900, 22, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P91 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1901, 12, 1901, 18, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P92 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1902, 12, 1902, 17, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P93 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1907, 5, 1912, 65, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P94 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1913, 3, 1913, 28, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P95 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1913, 13, 1913, 28, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P96 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1914, 27, 1915, 80, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P97 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1916, 3, 1916, 32, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P98 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1917, 28, 1918, 66, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
+const $P99 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_2/article_1121_1.catala_fr", 1919, 3, 1919, 34, ["Tests", "PCG (règlement ANC n° 2014-03), article 1121-1"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -150,7 +150,29 @@ export type Role =
   | R.Enum<"PrestationsDeServices", R.Unit>
   | R.Enum<"AutresProduitsDeGestion", R.Unit>
   | R.Enum<"GainsDeChangeFinanciers", R.Unit>
-  | R.Enum<"ReprisesSurProvisionsFinancieres", R.Unit>;
+  | R.Enum<"ReprisesSurProvisionsFinancieres", R.Unit>
+  | R.Enum<"ProvisionsReglementees", R.Unit>
+  | R.Enum<"AmortissementsDerogatoires", R.Unit>
+  | R.Enum<"EtatImpotsSurLesBenefices", R.Unit>
+  | R.Enum<"EtatTaxesSurLeChiffreDAffaires", R.Unit>
+  | R.Enum<"DotationsAuxProvisionsDExploitation", R.Unit>
+  | R.Enum<"DotationsPourDepreciationsDesImmobilisations", R.Unit>
+  | R.Enum<"DotationsPourDepreciationsDesActifsCirculants", R.Unit>
+  | R.Enum<"DotationsPourDepreciationDesElementsFinanciers", R.Unit>
+  | R.Enum<"DotationsAuxProvisionsReglementeesImmobilisations", R.Unit>
+  | R.Enum<"DotationsAuxProvisionsReglementeesStocks", R.Unit>
+  | R.Enum<"DotationsAuxAutresProvisionsReglementees", R.Unit>
+  | R.Enum<"DotationsAuxProvisionsExceptionnelles", R.Unit>
+  | R.Enum<"DotationsPourDepreciationsExceptionnelles", R.Unit>
+  | R.Enum<"ReprisesSurProvisionsDExploitation", R.Unit>
+  | R.Enum<"ReprisesSurDepreciationsDesImmobilisations", R.Unit>
+  | R.Enum<"ReprisesSurDepreciationsDesActifsCirculants", R.Unit>
+  | R.Enum<"ReprisesSurDepreciationsDesElementsFinanciers", R.Unit>
+  | R.Enum<"ReprisesSurProvisionsReglementeesImmobilisations", R.Unit>
+  | R.Enum<"ReprisesSurProvisionsReglementeesStocks", R.Unit>
+  | R.Enum<"ReprisesSurAutresProvisionsReglementees", R.Unit>
+  | R.Enum<"ReprisesSurProvisionsExceptionnelles", R.Unit>
+  | R.Enum<"ReprisesSurDepreciationsExceptionnelles", R.Unit>;
 export const Role = {
   FondsCommercial: (v: R.Unit): Role => R.inj("FondsCommercial", v, 0),
   DepreciationDuFondsCommercial: (v: R.Unit): Role => R.inj("DepreciationDuFondsCommercial", v, 1),
@@ -175,6 +197,28 @@ export const Role = {
   AutresProduitsDeGestion: (v: R.Unit): Role => R.inj("AutresProduitsDeGestion", v, 20),
   GainsDeChangeFinanciers: (v: R.Unit): Role => R.inj("GainsDeChangeFinanciers", v, 21),
   ReprisesSurProvisionsFinancieres: (v: R.Unit): Role => R.inj("ReprisesSurProvisionsFinancieres", v, 22),
+  ProvisionsReglementees: (v: R.Unit): Role => R.inj("ProvisionsReglementees", v, 23),
+  AmortissementsDerogatoires: (v: R.Unit): Role => R.inj("AmortissementsDerogatoires", v, 24),
+  EtatImpotsSurLesBenefices: (v: R.Unit): Role => R.inj("EtatImpotsSurLesBenefices", v, 25),
+  EtatTaxesSurLeChiffreDAffaires: (v: R.Unit): Role => R.inj("EtatTaxesSurLeChiffreDAffaires", v, 26),
+  DotationsAuxProvisionsDExploitation: (v: R.Unit): Role => R.inj("DotationsAuxProvisionsDExploitation", v, 27),
+  DotationsPourDepreciationsDesImmobilisations: (v: R.Unit): Role => R.inj("DotationsPourDepreciationsDesImmobilisations", v, 28),
+  DotationsPourDepreciationsDesActifsCirculants: (v: R.Unit): Role => R.inj("DotationsPourDepreciationsDesActifsCirculants", v, 29),
+  DotationsPourDepreciationDesElementsFinanciers: (v: R.Unit): Role => R.inj("DotationsPourDepreciationDesElementsFinanciers", v, 30),
+  DotationsAuxProvisionsReglementeesImmobilisations: (v: R.Unit): Role => R.inj("DotationsAuxProvisionsReglementeesImmobilisations", v, 31),
+  DotationsAuxProvisionsReglementeesStocks: (v: R.Unit): Role => R.inj("DotationsAuxProvisionsReglementeesStocks", v, 32),
+  DotationsAuxAutresProvisionsReglementees: (v: R.Unit): Role => R.inj("DotationsAuxAutresProvisionsReglementees", v, 33),
+  DotationsAuxProvisionsExceptionnelles: (v: R.Unit): Role => R.inj("DotationsAuxProvisionsExceptionnelles", v, 34),
+  DotationsPourDepreciationsExceptionnelles: (v: R.Unit): Role => R.inj("DotationsPourDepreciationsExceptionnelles", v, 35),
+  ReprisesSurProvisionsDExploitation: (v: R.Unit): Role => R.inj("ReprisesSurProvisionsDExploitation", v, 36),
+  ReprisesSurDepreciationsDesImmobilisations: (v: R.Unit): Role => R.inj("ReprisesSurDepreciationsDesImmobilisations", v, 37),
+  ReprisesSurDepreciationsDesActifsCirculants: (v: R.Unit): Role => R.inj("ReprisesSurDepreciationsDesActifsCirculants", v, 38),
+  ReprisesSurDepreciationsDesElementsFinanciers: (v: R.Unit): Role => R.inj("ReprisesSurDepreciationsDesElementsFinanciers", v, 39),
+  ReprisesSurProvisionsReglementeesImmobilisations: (v: R.Unit): Role => R.inj("ReprisesSurProvisionsReglementeesImmobilisations", v, 40),
+  ReprisesSurProvisionsReglementeesStocks: (v: R.Unit): Role => R.inj("ReprisesSurProvisionsReglementeesStocks", v, 41),
+  ReprisesSurAutresProvisionsReglementees: (v: R.Unit): Role => R.inj("ReprisesSurAutresProvisionsReglementees", v, 42),
+  ReprisesSurProvisionsExceptionnelles: (v: R.Unit): Role => R.inj("ReprisesSurProvisionsExceptionnelles", v, 43),
+  ReprisesSurDepreciationsExceptionnelles: (v: R.Unit): Role => R.inj("ReprisesSurDepreciationsExceptionnelles", v, 44),
 } as const
 
 export interface TexteApplicable {
@@ -684,6 +728,72 @@ export function compteDuRole(compteDuRoleIn: CompteDuRoleIn): CompteDuRole {
   else if (role.tag === "ReprisesSurProvisionsFinancieres") {
     numero__1 = BigInt(7865);
   }
+  else if (role.tag === "ProvisionsReglementees") {
+    numero__1 = BigInt(14);
+  }
+  else if (role.tag === "AmortissementsDerogatoires") {
+    numero__1 = BigInt(145);
+  }
+  else if (role.tag === "EtatImpotsSurLesBenefices") {
+    numero__1 = BigInt(444);
+  }
+  else if (role.tag === "EtatTaxesSurLeChiffreDAffaires") {
+    numero__1 = BigInt(445);
+  }
+  else if (role.tag === "DotationsAuxProvisionsDExploitation") {
+    numero__1 = BigInt(6815);
+  }
+  else if (role.tag === "DotationsPourDepreciationsDesImmobilisations") {
+    numero__1 = BigInt(6816);
+  }
+  else if (role.tag === "DotationsPourDepreciationsDesActifsCirculants") {
+    numero__1 = BigInt(6817);
+  }
+  else if (role.tag === "DotationsPourDepreciationDesElementsFinanciers") {
+    numero__1 = BigInt(6866);
+  }
+  else if (role.tag === "DotationsAuxProvisionsReglementeesImmobilisations") {
+    numero__1 = BigInt(6872);
+  }
+  else if (role.tag === "DotationsAuxProvisionsReglementeesStocks") {
+    numero__1 = BigInt(6873);
+  }
+  else if (role.tag === "DotationsAuxAutresProvisionsReglementees") {
+    numero__1 = BigInt(6874);
+  }
+  else if (role.tag === "DotationsAuxProvisionsExceptionnelles") {
+    numero__1 = BigInt(6875);
+  }
+  else if (role.tag === "DotationsPourDepreciationsExceptionnelles") {
+    numero__1 = BigInt(6876);
+  }
+  else if (role.tag === "ReprisesSurProvisionsDExploitation") {
+    numero__1 = BigInt(7815);
+  }
+  else if (role.tag === "ReprisesSurDepreciationsDesImmobilisations") {
+    numero__1 = BigInt(7816);
+  }
+  else if (role.tag === "ReprisesSurDepreciationsDesActifsCirculants") {
+    numero__1 = BigInt(7817);
+  }
+  else if (role.tag === "ReprisesSurDepreciationsDesElementsFinanciers") {
+    numero__1 = BigInt(7866);
+  }
+  else if (role.tag === "ReprisesSurProvisionsReglementeesImmobilisations") {
+    numero__1 = BigInt(7872);
+  }
+  else if (role.tag === "ReprisesSurProvisionsReglementeesStocks") {
+    numero__1 = BigInt(7873);
+  }
+  else if (role.tag === "ReprisesSurAutresProvisionsReglementees") {
+    numero__1 = BigInt(7874);
+  }
+  else if (role.tag === "ReprisesSurProvisionsExceptionnelles") {
+    numero__1 = BigInt(7875);
+  }
+  else if (role.tag === "ReprisesSurDepreciationsExceptionnelles") {
+    numero__1 = BigInt(7876);
+  }
   numero__2 = R.present([numero__1, loc[29]] as const);
   if (numero__2.tag === "Absent") {
     R.error("NoValue", loc[9]);
@@ -1103,7 +1213,7 @@ export function testComptesDesRoles(testComptesDesRolesIn: TestComptesDesRolesIn
                    result1__1 = { applicable: result__1.applicable, numero: result__1.numero, dansLaListe: result__1.dansLaListe };
                    return (!result1__1.dansLaListe);
   };
-  horsListe__3 = R.present([R.map(horsListe__1, R.filter(horsListe__2, [R.inj("FondsCommercial", R.UNIT, 0), R.inj("DepreciationDuFondsCommercial", R.UNIT, 1), R.inj("ProvisionsPourPertesDeChange", R.UNIT, 2), R.inj("TitresDeParticipation", R.UNIT, 3), R.inj("DepreciationDesTitresDeParticipation", R.UNIT, 4), R.inj("Fournisseurs", R.UNIT, 5), R.inj("Clients", R.UNIT, 6), R.inj("SecuriteSociale", R.UNIT, 7), R.inj("AutresOrganismesSociaux", R.UNIT, 8), R.inj("AutresOrganismesFinanciers", R.UNIT, 9), R.inj("VirementsInternes", R.UNIT, 10), R.inj("PrimesDAssurances", R.UNIT, 11), R.inj("ServicesBancaires", R.UNIT, 12), R.inj("AutresFraisEtCommissionsSurPrestations", R.UNIT, 13), R.inj("TaxeSurLeChiffreDAffairesNonRecuperable", R.UNIT, 14), R.inj("AutresChargesDeGestion", R.UNIT, 15), R.inj("InteretsBancaires", R.UNIT, 16), R.inj("PertesDeChangeFinancieres", R.UNIT, 17), R.inj("DotationsAuxProvisionsFinancieres", R.UNIT, 18), R.inj("PrestationsDeServices", R.UNIT, 19), R.inj("AutresProduitsDeGestion", R.UNIT, 20), R.inj("GainsDeChangeFinanciers", R.UNIT, 21), R.inj("ReprisesSurProvisionsFinancieres", R.UNIT, 22)])), loc[93]] as const);
+  horsListe__3 = R.present([R.map(horsListe__1, R.filter(horsListe__2, [R.inj("FondsCommercial", R.UNIT, 0), R.inj("DepreciationDuFondsCommercial", R.UNIT, 1), R.inj("ProvisionsPourPertesDeChange", R.UNIT, 2), R.inj("TitresDeParticipation", R.UNIT, 3), R.inj("DepreciationDesTitresDeParticipation", R.UNIT, 4), R.inj("Fournisseurs", R.UNIT, 5), R.inj("Clients", R.UNIT, 6), R.inj("SecuriteSociale", R.UNIT, 7), R.inj("AutresOrganismesSociaux", R.UNIT, 8), R.inj("AutresOrganismesFinanciers", R.UNIT, 9), R.inj("VirementsInternes", R.UNIT, 10), R.inj("PrimesDAssurances", R.UNIT, 11), R.inj("ServicesBancaires", R.UNIT, 12), R.inj("AutresFraisEtCommissionsSurPrestations", R.UNIT, 13), R.inj("TaxeSurLeChiffreDAffairesNonRecuperable", R.UNIT, 14), R.inj("AutresChargesDeGestion", R.UNIT, 15), R.inj("InteretsBancaires", R.UNIT, 16), R.inj("PertesDeChangeFinancieres", R.UNIT, 17), R.inj("DotationsAuxProvisionsFinancieres", R.UNIT, 18), R.inj("PrestationsDeServices", R.UNIT, 19), R.inj("AutresProduitsDeGestion", R.UNIT, 20), R.inj("GainsDeChangeFinanciers", R.UNIT, 21), R.inj("ReprisesSurProvisionsFinancieres", R.UNIT, 22), R.inj("ProvisionsReglementees", R.UNIT, 23), R.inj("AmortissementsDerogatoires", R.UNIT, 24), R.inj("EtatImpotsSurLesBenefices", R.UNIT, 25), R.inj("EtatTaxesSurLeChiffreDAffaires", R.UNIT, 26), R.inj("DotationsAuxProvisionsDExploitation", R.UNIT, 27), R.inj("DotationsPourDepreciationsDesImmobilisations", R.UNIT, 28), R.inj("DotationsPourDepreciationsDesActifsCirculants", R.UNIT, 29), R.inj("DotationsPourDepreciationDesElementsFinanciers", R.UNIT, 30), R.inj("DotationsAuxProvisionsReglementeesImmobilisations", R.UNIT, 31), R.inj("DotationsAuxProvisionsReglementeesStocks", R.UNIT, 32), R.inj("DotationsAuxAutresProvisionsReglementees", R.UNIT, 33), R.inj("DotationsAuxProvisionsExceptionnelles", R.UNIT, 34), R.inj("DotationsPourDepreciationsExceptionnelles", R.UNIT, 35), R.inj("ReprisesSurProvisionsDExploitation", R.UNIT, 36), R.inj("ReprisesSurDepreciationsDesImmobilisations", R.UNIT, 37), R.inj("ReprisesSurDepreciationsDesActifsCirculants", R.UNIT, 38), R.inj("ReprisesSurDepreciationsDesElementsFinanciers", R.UNIT, 39), R.inj("ReprisesSurProvisionsReglementeesImmobilisations", R.UNIT, 40), R.inj("ReprisesSurProvisionsReglementeesStocks", R.UNIT, 41), R.inj("ReprisesSurAutresProvisionsReglementees", R.UNIT, 42), R.inj("ReprisesSurProvisionsExceptionnelles", R.UNIT, 43), R.inj("ReprisesSurDepreciationsExceptionnelles", R.UNIT, 44)])), loc[93]] as const);
   if (horsListe__3.tag === "Absent") {
     R.error("NoValue", loc[90]);
   }

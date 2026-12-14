@@ -25,105 +25,105 @@ const $P3 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/
 const $P4 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 66, 12, 66, 34, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
 const $P5 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 67, 12, 67, 35, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
 const $P6 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 68, 12, 68, 37, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P7 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 122, 12, 122, 22, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P8 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 123, 12, 123, 18, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P9 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 124, 12, 124, 25, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P10 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 132, 27, 132, 37, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P11 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 137, 22, 137, 39, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P12 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 143, 22, 143, 38, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P13 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 149, 22, 149, 32, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P14 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 153, 5, 154, 57, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P15 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 155, 32, 155, 65, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P16 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 155, 37, 155, 42, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P17 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 156, 37, 156, 42, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P18 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 157, 22, 157, 24, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P19 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 160, 5, 163, 26, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P20 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 161, 33, 161, 40, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P21 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 161, 49, 161, 64, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P22 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 162, 33, 162, 40, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P23 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 162, 54, 162, 74, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P24 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 163, 19, 163, 26, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P25 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 166, 28, 167, 67, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P26 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 168, 29, 169, 67, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P27 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 170, 31, 171, 70, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P28 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 172, 32, 172, 41, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P29 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 172, 32, 172, 52, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P30 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 173, 44, 173, 50, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P31 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 173, 44, 173, 85, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P32 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 174, 45, 174, 52, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P33 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 174, 45, 174, 87, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P34 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 175, 47, 175, 56, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P35 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 175, 47, 175, 91, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P36 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 192, 5, 215, 46, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P37 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 216, 26, 219, 4, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P38 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 220, 32, 220, 36, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P39 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 220, 32, 220, 47, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P40 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 221, 35, 221, 39, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P41 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 221, 35, 221, 65, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P42 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2242, 37, 2242, 42, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P43 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2243, 22, 2327, 4, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P44 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2328, 37, 2328, 42, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P45 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2329, 22, 2413, 4, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P46 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2418, 3, 2428, 4, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P47 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2430, 3, 2476, 4, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P48 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2484, 12, 2484, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P49 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2487, 23, 2490, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P50 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2491, 3, 2491, 25, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P51 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2492, 3, 2492, 41, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P52 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2493, 3, 2493, 42, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P53 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2494, 3, 2494, 40, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P54 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2498, 12, 2498, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P55 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2501, 23, 2504, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P56 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2505, 3, 2505, 37, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P57 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2506, 3, 2506, 38, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P58 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2507, 3, 2507, 40, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P59 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2511, 12, 2511, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P60 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2514, 23, 2517, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P61 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2518, 3, 2518, 41, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P62 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2519, 3, 2519, 38, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P63 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2523, 12, 2523, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P64 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2526, 23, 2529, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P65 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2530, 3, 2530, 25, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P66 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2531, 3, 2531, 44, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P67 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2535, 12, 2535, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P68 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2538, 23, 2541, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P69 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2542, 3, 2542, 40, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P70 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2543, 3, 2543, 42, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P71 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2547, 12, 2547, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P72 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2550, 23, 2553, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P73 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2554, 3, 2554, 25, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P74 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2555, 3, 2555, 42, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P75 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2556, 3, 2556, 40, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P76 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2560, 12, 2560, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P77 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2563, 23, 2566, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P78 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2567, 3, 2567, 29, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P79 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2568, 3, 2568, 44, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P80 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2572, 12, 2572, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P81 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2575, 23, 2578, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P82 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2579, 3, 2579, 29, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P83 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2580, 3, 2580, 44, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P84 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2584, 12, 2584, 18, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P85 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2585, 12, 2585, 19, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P86 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2586, 12, 2586, 21, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P87 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2587, 12, 2587, 26, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P88 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2590, 28, 2591, 62, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P89 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2592, 29, 2593, 62, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P90 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2594, 31, 2595, 65, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P91 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2596, 36, 2597, 65, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P92 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2598, 3, 2598, 54, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P93 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2599, 3, 2599, 55, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P94 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2600, 3, 2600, 57, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P95 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2601, 3, 2601, 62, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P96 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2605, 12, 2605, 22, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P97 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2606, 12, 2606, 18, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P98 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2607, 12, 2607, 17, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P99 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2612, 5, 2617, 65, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P100 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2618, 3, 2618, 28, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P101 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2618, 13, 2618, 28, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P102 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2619, 27, 2620, 80, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P103 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2621, 3, 2621, 32, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P104 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2622, 28, 2623, 66, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P105 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2624, 3, 2624, 34, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P7 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 166, 12, 166, 22, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P8 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 167, 12, 167, 18, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P9 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 168, 12, 168, 25, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P10 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 176, 27, 176, 37, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P11 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 181, 22, 181, 39, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P12 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 187, 22, 187, 38, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P13 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 193, 22, 193, 32, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P14 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 197, 5, 198, 57, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P15 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 199, 32, 199, 65, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P16 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 199, 37, 199, 42, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P17 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 200, 37, 200, 42, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P18 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 201, 22, 201, 24, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P19 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 204, 5, 207, 26, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P20 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 205, 33, 205, 40, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P21 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 205, 49, 205, 64, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P22 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 206, 33, 206, 40, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P23 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 206, 54, 206, 74, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P24 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 207, 19, 207, 26, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P25 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 210, 28, 211, 67, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P26 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 212, 29, 213, 67, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P27 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 214, 31, 215, 70, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P28 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 216, 32, 216, 41, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P29 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 216, 32, 216, 52, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P30 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 217, 44, 217, 50, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P31 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 217, 44, 217, 85, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P32 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 218, 45, 218, 52, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P33 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 218, 45, 218, 87, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P34 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 219, 47, 219, 56, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P35 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 219, 47, 219, 91, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P36 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 236, 5, 281, 53, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P37 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 282, 26, 285, 4, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P38 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 286, 32, 286, 36, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P39 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 286, 32, 286, 47, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P40 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 287, 35, 287, 39, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P41 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 287, 35, 287, 65, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P42 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2308, 37, 2308, 42, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P43 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2309, 22, 2393, 4, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P44 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2394, 37, 2394, 42, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P45 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2395, 22, 2479, 4, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P46 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2484, 3, 2494, 4, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P47 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2496, 3, 2542, 4, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P48 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2550, 12, 2550, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P49 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2553, 23, 2556, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P50 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2557, 3, 2557, 25, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P51 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2558, 3, 2558, 41, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P52 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2559, 3, 2559, 42, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P53 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2560, 3, 2560, 40, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P54 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2564, 12, 2564, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P55 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2567, 23, 2570, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P56 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2571, 3, 2571, 37, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P57 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2572, 3, 2572, 38, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P58 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2573, 3, 2573, 40, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P59 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2577, 12, 2577, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P60 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2580, 23, 2583, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P61 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2584, 3, 2584, 41, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P62 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2585, 3, 2585, 38, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P63 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2589, 12, 2589, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P64 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2592, 23, 2595, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P65 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2596, 3, 2596, 25, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P66 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2597, 3, 2597, 44, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P67 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2601, 12, 2601, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P68 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2604, 23, 2607, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P69 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2608, 3, 2608, 40, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P70 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2609, 3, 2609, 42, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P71 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2613, 12, 2613, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P72 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2616, 23, 2619, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P73 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2620, 3, 2620, 25, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P74 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2621, 3, 2621, 42, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P75 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2622, 3, 2622, 40, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P76 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2626, 12, 2626, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P77 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2629, 23, 2632, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P78 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2633, 3, 2633, 29, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P79 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2634, 3, 2634, 44, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P80 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2638, 12, 2638, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P81 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2641, 23, 2644, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P82 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2645, 3, 2645, 29, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P83 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2646, 3, 2646, 44, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P84 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2650, 12, 2650, 18, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P85 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2651, 12, 2651, 19, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P86 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2652, 12, 2652, 21, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P87 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2653, 12, 2653, 26, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P88 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2656, 28, 2657, 62, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P89 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2658, 29, 2659, 62, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P90 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2660, 31, 2661, 65, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P91 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2662, 36, 2663, 65, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P92 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2664, 3, 2664, 54, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P93 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2665, 3, 2665, 55, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P94 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2666, 3, 2666, 57, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P95 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2667, 3, 2667, 62, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P96 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2671, 12, 2671, 22, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P97 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2672, 12, 2672, 18, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P98 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2673, 12, 2673, 17, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P99 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2678, 5, 2683, 65, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P100 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2684, 3, 2684, 28, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P101 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2684, 13, 2684, 28, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P102 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2685, 27, 2686, 80, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P103 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2687, 3, 2687, 32, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P104 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2688, 28, 2689, 66, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P105 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2690, 3, 2690, 34, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -168,7 +168,29 @@ export type Role =
   | R.Enum<"PrestationsDeServices", R.Unit>
   | R.Enum<"AutresProduitsDeGestion", R.Unit>
   | R.Enum<"GainsDeChangeFinanciers", R.Unit>
-  | R.Enum<"ReprisesSurProvisionsFinancieres", R.Unit>;
+  | R.Enum<"ReprisesSurProvisionsFinancieres", R.Unit>
+  | R.Enum<"ProvisionsReglementees", R.Unit>
+  | R.Enum<"AmortissementsDerogatoires", R.Unit>
+  | R.Enum<"EtatImpotsSurLesBenefices", R.Unit>
+  | R.Enum<"EtatTaxesSurLeChiffreDAffaires", R.Unit>
+  | R.Enum<"DotationsAuxProvisionsDExploitation", R.Unit>
+  | R.Enum<"DotationsPourDepreciationsDesImmobilisations", R.Unit>
+  | R.Enum<"DotationsPourDepreciationsDesActifsCirculants", R.Unit>
+  | R.Enum<"DotationsPourDepreciationDesElementsFinanciers", R.Unit>
+  | R.Enum<"DotationsAuxProvisionsReglementeesImmobilisations", R.Unit>
+  | R.Enum<"DotationsAuxProvisionsReglementeesStocks", R.Unit>
+  | R.Enum<"DotationsAuxAutresProvisionsReglementees", R.Unit>
+  | R.Enum<"DotationsAuxProvisionsExceptionnelles", R.Unit>
+  | R.Enum<"DotationsPourDepreciationsExceptionnelles", R.Unit>
+  | R.Enum<"ReprisesSurProvisionsDExploitation", R.Unit>
+  | R.Enum<"ReprisesSurDepreciationsDesImmobilisations", R.Unit>
+  | R.Enum<"ReprisesSurDepreciationsDesActifsCirculants", R.Unit>
+  | R.Enum<"ReprisesSurDepreciationsDesElementsFinanciers", R.Unit>
+  | R.Enum<"ReprisesSurProvisionsReglementeesImmobilisations", R.Unit>
+  | R.Enum<"ReprisesSurProvisionsReglementeesStocks", R.Unit>
+  | R.Enum<"ReprisesSurAutresProvisionsReglementees", R.Unit>
+  | R.Enum<"ReprisesSurProvisionsExceptionnelles", R.Unit>
+  | R.Enum<"ReprisesSurDepreciationsExceptionnelles", R.Unit>;
 export const Role = {
   FondsCommercial: (v: R.Unit): Role => R.inj("FondsCommercial", v, 0),
   DepreciationDuFondsCommercial: (v: R.Unit): Role => R.inj("DepreciationDuFondsCommercial", v, 1),
@@ -193,6 +215,28 @@ export const Role = {
   AutresProduitsDeGestion: (v: R.Unit): Role => R.inj("AutresProduitsDeGestion", v, 20),
   GainsDeChangeFinanciers: (v: R.Unit): Role => R.inj("GainsDeChangeFinanciers", v, 21),
   ReprisesSurProvisionsFinancieres: (v: R.Unit): Role => R.inj("ReprisesSurProvisionsFinancieres", v, 22),
+  ProvisionsReglementees: (v: R.Unit): Role => R.inj("ProvisionsReglementees", v, 23),
+  AmortissementsDerogatoires: (v: R.Unit): Role => R.inj("AmortissementsDerogatoires", v, 24),
+  EtatImpotsSurLesBenefices: (v: R.Unit): Role => R.inj("EtatImpotsSurLesBenefices", v, 25),
+  EtatTaxesSurLeChiffreDAffaires: (v: R.Unit): Role => R.inj("EtatTaxesSurLeChiffreDAffaires", v, 26),
+  DotationsAuxProvisionsDExploitation: (v: R.Unit): Role => R.inj("DotationsAuxProvisionsDExploitation", v, 27),
+  DotationsPourDepreciationsDesImmobilisations: (v: R.Unit): Role => R.inj("DotationsPourDepreciationsDesImmobilisations", v, 28),
+  DotationsPourDepreciationsDesActifsCirculants: (v: R.Unit): Role => R.inj("DotationsPourDepreciationsDesActifsCirculants", v, 29),
+  DotationsPourDepreciationDesElementsFinanciers: (v: R.Unit): Role => R.inj("DotationsPourDepreciationDesElementsFinanciers", v, 30),
+  DotationsAuxProvisionsReglementeesImmobilisations: (v: R.Unit): Role => R.inj("DotationsAuxProvisionsReglementeesImmobilisations", v, 31),
+  DotationsAuxProvisionsReglementeesStocks: (v: R.Unit): Role => R.inj("DotationsAuxProvisionsReglementeesStocks", v, 32),
+  DotationsAuxAutresProvisionsReglementees: (v: R.Unit): Role => R.inj("DotationsAuxAutresProvisionsReglementees", v, 33),
+  DotationsAuxProvisionsExceptionnelles: (v: R.Unit): Role => R.inj("DotationsAuxProvisionsExceptionnelles", v, 34),
+  DotationsPourDepreciationsExceptionnelles: (v: R.Unit): Role => R.inj("DotationsPourDepreciationsExceptionnelles", v, 35),
+  ReprisesSurProvisionsDExploitation: (v: R.Unit): Role => R.inj("ReprisesSurProvisionsDExploitation", v, 36),
+  ReprisesSurDepreciationsDesImmobilisations: (v: R.Unit): Role => R.inj("ReprisesSurDepreciationsDesImmobilisations", v, 37),
+  ReprisesSurDepreciationsDesActifsCirculants: (v: R.Unit): Role => R.inj("ReprisesSurDepreciationsDesActifsCirculants", v, 38),
+  ReprisesSurDepreciationsDesElementsFinanciers: (v: R.Unit): Role => R.inj("ReprisesSurDepreciationsDesElementsFinanciers", v, 39),
+  ReprisesSurProvisionsReglementeesImmobilisations: (v: R.Unit): Role => R.inj("ReprisesSurProvisionsReglementeesImmobilisations", v, 40),
+  ReprisesSurProvisionsReglementeesStocks: (v: R.Unit): Role => R.inj("ReprisesSurProvisionsReglementeesStocks", v, 41),
+  ReprisesSurAutresProvisionsReglementees: (v: R.Unit): Role => R.inj("ReprisesSurAutresProvisionsReglementees", v, 42),
+  ReprisesSurProvisionsExceptionnelles: (v: R.Unit): Role => R.inj("ReprisesSurProvisionsExceptionnelles", v, 43),
+  ReprisesSurDepreciationsExceptionnelles: (v: R.Unit): Role => R.inj("ReprisesSurDepreciationsExceptionnelles", v, 44),
 } as const
 
 export interface TexteApplicable {
@@ -760,6 +804,72 @@ export function compteDuRole(compteDuRoleIn: CompteDuRoleIn): CompteDuRole {
   else if (role.tag === "ReprisesSurProvisionsFinancieres") {
     numero__1 = BigInt(7865);
   }
+  else if (role.tag === "ProvisionsReglementees") {
+    numero__1 = BigInt(14);
+  }
+  else if (role.tag === "AmortissementsDerogatoires") {
+    numero__1 = BigInt(145);
+  }
+  else if (role.tag === "EtatImpotsSurLesBenefices") {
+    numero__1 = BigInt(444);
+  }
+  else if (role.tag === "EtatTaxesSurLeChiffreDAffaires") {
+    numero__1 = BigInt(445);
+  }
+  else if (role.tag === "DotationsAuxProvisionsDExploitation") {
+    numero__1 = BigInt(6815);
+  }
+  else if (role.tag === "DotationsPourDepreciationsDesImmobilisations") {
+    numero__1 = BigInt(6816);
+  }
+  else if (role.tag === "DotationsPourDepreciationsDesActifsCirculants") {
+    numero__1 = BigInt(6817);
+  }
+  else if (role.tag === "DotationsPourDepreciationDesElementsFinanciers") {
+    numero__1 = BigInt(6866);
+  }
+  else if (role.tag === "DotationsAuxProvisionsReglementeesImmobilisations") {
+    numero__1 = BigInt(6872);
+  }
+  else if (role.tag === "DotationsAuxProvisionsReglementeesStocks") {
+    numero__1 = BigInt(6873);
+  }
+  else if (role.tag === "DotationsAuxAutresProvisionsReglementees") {
+    numero__1 = BigInt(6874);
+  }
+  else if (role.tag === "DotationsAuxProvisionsExceptionnelles") {
+    numero__1 = BigInt(6875);
+  }
+  else if (role.tag === "DotationsPourDepreciationsExceptionnelles") {
+    numero__1 = BigInt(6876);
+  }
+  else if (role.tag === "ReprisesSurProvisionsDExploitation") {
+    numero__1 = BigInt(7815);
+  }
+  else if (role.tag === "ReprisesSurDepreciationsDesImmobilisations") {
+    numero__1 = BigInt(7816);
+  }
+  else if (role.tag === "ReprisesSurDepreciationsDesActifsCirculants") {
+    numero__1 = BigInt(7817);
+  }
+  else if (role.tag === "ReprisesSurDepreciationsDesElementsFinanciers") {
+    numero__1 = BigInt(7866);
+  }
+  else if (role.tag === "ReprisesSurProvisionsReglementeesImmobilisations") {
+    numero__1 = BigInt(7872);
+  }
+  else if (role.tag === "ReprisesSurProvisionsReglementeesStocks") {
+    numero__1 = BigInt(7873);
+  }
+  else if (role.tag === "ReprisesSurAutresProvisionsReglementees") {
+    numero__1 = BigInt(7874);
+  }
+  else if (role.tag === "ReprisesSurProvisionsExceptionnelles") {
+    numero__1 = BigInt(7875);
+  }
+  else if (role.tag === "ReprisesSurDepreciationsExceptionnelles") {
+    numero__1 = BigInt(7876);
+  }
   numero__2 = R.present([numero__1, loc[36]] as const);
   if (numero__2.tag === "Absent") {
     R.error("NoValue", loc[8]);
@@ -1141,7 +1251,7 @@ export function testComptesDesRoles(testComptesDesRolesIn: TestComptesDesRolesIn
                    result1__1 = { applicable: result__1.applicable, numero: result__1.numero, dansLaListe: result__1.dansLaListe };
                    return (!result1__1.dansLaListe);
   };
-  horsListe__3 = R.present([R.map(horsListe__1, R.filter(horsListe__2, [R.inj("FondsCommercial", R.UNIT, 0), R.inj("DepreciationDuFondsCommercial", R.UNIT, 1), R.inj("ProvisionsPourPertesDeChange", R.UNIT, 2), R.inj("TitresDeParticipation", R.UNIT, 3), R.inj("DepreciationDesTitresDeParticipation", R.UNIT, 4), R.inj("Fournisseurs", R.UNIT, 5), R.inj("Clients", R.UNIT, 6), R.inj("SecuriteSociale", R.UNIT, 7), R.inj("AutresOrganismesSociaux", R.UNIT, 8), R.inj("AutresOrganismesFinanciers", R.UNIT, 9), R.inj("VirementsInternes", R.UNIT, 10), R.inj("PrimesDAssurances", R.UNIT, 11), R.inj("ServicesBancaires", R.UNIT, 12), R.inj("AutresFraisEtCommissionsSurPrestations", R.UNIT, 13), R.inj("TaxeSurLeChiffreDAffairesNonRecuperable", R.UNIT, 14), R.inj("AutresChargesDeGestion", R.UNIT, 15), R.inj("InteretsBancaires", R.UNIT, 16), R.inj("PertesDeChangeFinancieres", R.UNIT, 17), R.inj("DotationsAuxProvisionsFinancieres", R.UNIT, 18), R.inj("PrestationsDeServices", R.UNIT, 19), R.inj("AutresProduitsDeGestion", R.UNIT, 20), R.inj("GainsDeChangeFinanciers", R.UNIT, 21), R.inj("ReprisesSurProvisionsFinancieres", R.UNIT, 22)])), loc[99]] as const);
+  horsListe__3 = R.present([R.map(horsListe__1, R.filter(horsListe__2, [R.inj("FondsCommercial", R.UNIT, 0), R.inj("DepreciationDuFondsCommercial", R.UNIT, 1), R.inj("ProvisionsPourPertesDeChange", R.UNIT, 2), R.inj("TitresDeParticipation", R.UNIT, 3), R.inj("DepreciationDesTitresDeParticipation", R.UNIT, 4), R.inj("Fournisseurs", R.UNIT, 5), R.inj("Clients", R.UNIT, 6), R.inj("SecuriteSociale", R.UNIT, 7), R.inj("AutresOrganismesSociaux", R.UNIT, 8), R.inj("AutresOrganismesFinanciers", R.UNIT, 9), R.inj("VirementsInternes", R.UNIT, 10), R.inj("PrimesDAssurances", R.UNIT, 11), R.inj("ServicesBancaires", R.UNIT, 12), R.inj("AutresFraisEtCommissionsSurPrestations", R.UNIT, 13), R.inj("TaxeSurLeChiffreDAffairesNonRecuperable", R.UNIT, 14), R.inj("AutresChargesDeGestion", R.UNIT, 15), R.inj("InteretsBancaires", R.UNIT, 16), R.inj("PertesDeChangeFinancieres", R.UNIT, 17), R.inj("DotationsAuxProvisionsFinancieres", R.UNIT, 18), R.inj("PrestationsDeServices", R.UNIT, 19), R.inj("AutresProduitsDeGestion", R.UNIT, 20), R.inj("GainsDeChangeFinanciers", R.UNIT, 21), R.inj("ReprisesSurProvisionsFinancieres", R.UNIT, 22), R.inj("ProvisionsReglementees", R.UNIT, 23), R.inj("AmortissementsDerogatoires", R.UNIT, 24), R.inj("EtatImpotsSurLesBenefices", R.UNIT, 25), R.inj("EtatTaxesSurLeChiffreDAffaires", R.UNIT, 26), R.inj("DotationsAuxProvisionsDExploitation", R.UNIT, 27), R.inj("DotationsPourDepreciationsDesImmobilisations", R.UNIT, 28), R.inj("DotationsPourDepreciationsDesActifsCirculants", R.UNIT, 29), R.inj("DotationsPourDepreciationDesElementsFinanciers", R.UNIT, 30), R.inj("DotationsAuxProvisionsReglementeesImmobilisations", R.UNIT, 31), R.inj("DotationsAuxProvisionsReglementeesStocks", R.UNIT, 32), R.inj("DotationsAuxAutresProvisionsReglementees", R.UNIT, 33), R.inj("DotationsAuxProvisionsExceptionnelles", R.UNIT, 34), R.inj("DotationsPourDepreciationsExceptionnelles", R.UNIT, 35), R.inj("ReprisesSurProvisionsDExploitation", R.UNIT, 36), R.inj("ReprisesSurDepreciationsDesImmobilisations", R.UNIT, 37), R.inj("ReprisesSurDepreciationsDesActifsCirculants", R.UNIT, 38), R.inj("ReprisesSurDepreciationsDesElementsFinanciers", R.UNIT, 39), R.inj("ReprisesSurProvisionsReglementeesImmobilisations", R.UNIT, 40), R.inj("ReprisesSurProvisionsReglementeesStocks", R.UNIT, 41), R.inj("ReprisesSurAutresProvisionsReglementees", R.UNIT, 42), R.inj("ReprisesSurProvisionsExceptionnelles", R.UNIT, 43), R.inj("ReprisesSurDepreciationsExceptionnelles", R.UNIT, 44)])), loc[99]] as const);
   if (horsListe__3.tag === "Absent") {
     R.error("NoValue", loc[96]);
   }
