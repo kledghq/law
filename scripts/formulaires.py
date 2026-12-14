@@ -557,6 +557,76 @@ SOURCES = [
 ]
 
 
+# Forms of the IS a company files beside its return; each PDF prints its own notice.
+SOURCES += [
+    {
+        # Relevé des frais généraux (CGI 54 quater; CGI ann. IV 4 J): the form
+        # (page 1) and its notice n° 50497#10 (page 2) are one PDF.
+        "dir": "dgfip/2067_sd/2026",
+        "module": "Releve2067_2026",
+        "name": "2067-SD",
+        "title": "Relevé de frais généraux",
+        "year": 2026,
+        "cerfa": "11093*27",
+        "retrieved": "2026-12-14",
+        "notice_no": "50497#10",
+        "form": "2067-sd_5360",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2067-sd/2026/2067-sd_5360.pdf",
+        "notice": "2067-sd_5360",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2067-sd/2026/2067-sd_5360.pdf",
+        "parts": [
+            {"num": "releve", "label": "relevé", "title": "Relevé de frais généraux",
+             "form_pages": (1, 1), "notice_pages": (2, 2)},
+        ],
+    },
+    {
+        # Demande de remboursement, transfert et reversement de crédits
+        # d'impôt, de créances et de réductions d'impôt: cadres I to V (pages 1
+        # and 2), the precisions of the cadres (page 3), one PDF.
+        "dir": "dgfip/2573_sd/2026",
+        "module": "Remb2573_2026",
+        "name": "2573-SD",
+        "title": "Impôt sur les sociétés et contributions assimilées, demande de remboursement, transfert et reversement de crédits d'impôt, de créances et de réductions d'impôt",
+        "year": 2026,
+        "cerfa": "12486*18",
+        "retrieved": "2026-12-14",
+        "notice_no": "2573-SD, page 3 du formulaire",
+        "form": "2573-sd_5287",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2573-sd/2026/2573-sd_5287.pdf",
+        "notice": "2573-sd_5287",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2573-sd/2026/2573-sd_5287.pdf",
+        "parts": [
+            # The lines of the PDF do not come in reading order: one part for the whole form.
+            {"num": "demande", "label": "demande", "title": "Demande de remboursement, transfert et reversement de créances",
+             "form_pages": (1, 2), "notice_pages": (3, 3)},
+        ],
+    },
+    {
+        # Réductions et crédits d'impôt (CGI ann. III 49 septies Q): the form
+        # (pages 1 and 2), its news and information (page 3), the annexe III
+        # of the mécénat (page 4).
+        "dir": "dgfip/2069_rci_sd/2026",
+        "module": "Rci2069_2026",
+        "name": "2069-RCI-SD",
+        "title": "Réductions et crédits d'impôt",
+        "year": 2026,
+        "cerfa": "15252*12",
+        "retrieved": "2026-12-14",
+        "notice_no": "2069-RCI-SD, page 3 du formulaire",
+        "form": "2069-rci-sd_5302",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2069-rci-sd/2026/2069-rci-sd_5302.pdf",
+        "notice": "2069-rci-sd_5302",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2069-rci-sd/2026/2069-rci-sd_5302.pdf",
+        "parts": [
+            {"num": "credits", "label": "cadres I et II", "title": "Réductions et crédits d'impôt",
+             "form_pages": (1, 2), "notice_pages": (3, 3)},
+            {"num": "mecenat", "label": "annexe, cadre III", "title": "Mécénat, liste des bénéficiaires finaux",
+             "form_pages": (4, 4)},
+        ],
+    },
+]
+
+
 def _millesime(of, notice_ends=None, **changes):
     """Another millésime of the form of SOURCES held in `of`: its entry, with what differs
     (notice_ends: {part: first line after its notice}, where the notice goes on otherwise)."""
@@ -720,7 +790,36 @@ def plan():
     """{path: text} of every file sync writes, and {.catala_fr path: text it must quote}."""
     out, quotes = {}, {}
     top = ["# Formulaires", "", "Tax forms of the DGFiP, one folder per form and millésime, one file per",
-           "part (cadre). Written by `python3 -I scripts/formulaires.py sync`: do not edit.", ""]
+           "part (cadre). Written by `python3 -I scripts/formulaires.py sync`: do not edit.", "",
+           "## Coverage", "",
+           "[FORMULAIRES.md](../FORMULAIRES.md) lists, for every form, millésime and part, the boxes",
+           "printed on the form and whether the Catala of the part computes or describes them",
+           "(`formulaires.py coverage` writes it, `formulaires.py check` fails when it is stale).", "",
+           "- **A box** is a code or a number printed in the rows of the form (the section",
+           "  \"Formulaire\" of the part) that names a place to fill: a whole cell (`FA`, `210`,",
+           "  `I-A01`, `0207`, two codes in one cell as `2TS AZ`), or the number that starts a",
+           "  line (`08 Taux normal 20 %`, `A1 Ventes`). Not boxes: years, amounts, two capitals",
+           "  that are a French word or an acronym (`DE`, `IS`, `PV`...), Roman numerals of the",
+           "  totals (`(II)`, `VI`), the box of another form printed beside (2561: `2TS`, of the",
+           "  2042). In a row that holds a line code, the 4-digit code of the same line (CA3:",
+           "  `08 ... | 0207`) or its 2-digit case (2572: `I-A05 ... | 15`) is not counted",
+           "  again. Some forms have their own rule (`BOXES` in `scripts/formulaires.py`): 2039",
+           "  numbers its lines 1 to 20 at the end of the row, the BPF letters and numbers its",
+           "  lines, 2059-A has lines 13 to 20 under a grid without codes. Forms that print",
+           "  no codes (2067, 2573, 2069-RCI) list their boxes by their printed label: the",
+           "  columns of 2067 (`colonne 1` to `colonne 10`) and its cadre C, the columns of each",
+           "  cadre of 2573 (`I – montant du remboursement demandé`), the lines of 2069-RCI",
+           "  (`flotte de vélos`, `crédit d'impôt recherche`). Other forms whose fields carry",
+           "  no code (2065, 2059-B to D, 3519) have no box in this count.",
+           "- **In Catala** when the code of the part (its `catala` and `catala-metadata`",
+           "  blocks, before `### Tests`) names the box: as an identifier (`ligne_fa`,",
+           "  `case_08`, `i_a01`, `base_ab`, a constructor `Ligne316`), or in a comment (`#",
+           "  Cases FS, FT et FU.`, `# « Total ... | 232 »`), a range `lignes 08 à 5B` naming",
+           "  every box between. A box named by its label is covered when a comment holds the",
+           "  label, whatever the case (the longest labels first, so that `I – nature de la",
+           "  créance` does not count inside a longer label). A box a comment names as an input",
+           "  the declarant gives counts: the part then says what goes in it.",
+           "", "## Forms", ""]
     for src in SOURCES:
         form = read_lines(src["form"])
         # A form without a separate notice (it prints its own) has no "notice" entry.
@@ -759,6 +858,245 @@ def plan():
     return out, quotes
 
 
+# Coverage: the boxes printed on each part, and those its Catala computes or describes.
+#
+# A box is a code or a number printed in the rows of the form (the "### Formulaire"
+# section) that names a place to fill: a whole cell ("FA", "210", "I-A01", "0207"),
+# or the number that starts a line ("08 Taux normal 20 %", "A1 Ventes"). Not boxes:
+# years, words of two capitals that are French words or acronyms (STOP), Roman
+# numerals in parentheses ("(II)", the totals I, II... of a table). In a row that
+# holds a line code, a code of 4 digits (CA3) or of 2 digits (2572) is the same box
+# under its other number (SECONDARY) and is not counted twice. BOXES overrides
+# the rule for a form ("dgfip/2039_sd") or one of its parts ("dgfip/2050_liasse:2059_a"):
+# "cell" and "lead" patterns (group 1 is the code), or an explicit "codes" list.
+#
+# A box is covered when the Catala code of the part (its catala and catala-metadata
+# blocks, before "### Tests") names it: as an identifier (`ligne_fa`, `case_08`,
+# `i_a01`, a constructor `Ligne316`), or in a comment ("# Cases FS, FT et FU.",
+# "# « Total ... | 232 »"), a range "lignes 08 à 5B" naming every box between.
+STOP = {"DE", "LA", "LE", "DU", "ET", "EN", "AU", "UN", "OU", "IS", "IR", "NO", "SI", "SA", "CE", "SE",
+        "NE", "UE", "HT", "SD", "NB", "OK", "PV", "MO", "CA", "II", "III", "VI", "VII", "VIII"}
+BOX_CELL = re.compile(r"^(?:[IVX]+-[A-Z]\d{2}|[A-Z]{1,2}\d{1,3}[A-Z]?|\d{2,4}[A-Z]?|[A-Z]{2}|\d[A-Z])$")
+BOX_LEAD = re.compile(r"^(\d{2}[A-Z]?|\d[A-Z]|[A-Z]\d|[A-Z]{2}|[IVX]+-[A-Z]\d{2}) (?=[A-Za-zÀ-ÿ(«])")
+SECONDARY = {"default": re.compile(r"^\d{4}$"), "dgfip/2572_sd": re.compile(r"^\d{2}$")}
+BOXES = {
+    # Lines 1 to 20, numbered at the end of their row.
+    "dgfip/2039_sd": {"cell": re.compile(r"^(\d{1,2})$")},
+    # Codes of three letters (AAC, AAI, AAE) besides those of two.
+    "dgfip/2777_sd": {"token": re.compile(r"^A[A-Z]{2}$")},
+    # Lines a to h and 1 to 13 of the BPF, a box drawn after each.
+    "dgefp/10443": {"cell": re.compile(r"^([a-z]|\d{1,2}) *└"), "lead": None},
+    # A grid of rows 1 to 12 and columns 1 to 11 without codes; lines 13 to 20 below it.
+    "dgfip/2050_liasse:2059_a": {"codes": ["13", "14", "15", "16", "17", "18", "19", "20"]},
+    # Forms that print no codes: their boxes, named by their printed label.
+    "dgfip/2067_sd": {"codes": [f"colonne {i}" for i in range(1, 11)] + [
+        "total des dépenses de l'exercice", "total des dépenses de l'exercice précédent",
+        "bénéfices imposables de l'exercice", "bénéfices imposables de l'exercice précédent"]},
+    "dgfip/2573_sd": {"codes": [
+        "I – nature de la créance", "I – année d'origine de la créance", "I – nature de la procédure",
+        "I – date d'ouverture de la procédure", "I – montant de l'intérêt légal",
+        "I – montant du remboursement demandé", "I – motif de la demande", "I – typologie d'impôt ou taxe",
+        "I – montant à utiliser", "I – date de l'échéance",
+        "II – SIREN de la société tête de groupe",
+        "II – date de clôture de l'exercice de détermination de la créance", "II – date de cession de la créance",
+        "II – SIREN de la société à l'origine de la créance", "II – montant de la cession",
+        "III – SIREN de la société absorbante", "III – nature du crédit", "III – date de clôture de l'exercice",
+        "III – date du transfert de la créance", "III – SIREN de la société à l'origine de la créance",
+        "III – montant du transfert",
+        "IV – nature du crédit", "IV – date de clôture de l'exercice", "IV – date du transfert de la créance",
+        "IV – montant du reversement", "IV – intérêt de retard"]},
+    "dgfip/2069_rci_sd:credits": {"codes": [
+        "flotte de vélos", "mécénat", "consentis à des organismes dont le siège est situé au sein de l'Union européenne",
+        "versés aux fédérations ou unions d'organismes", "compétitivité et l'emploi", "dont montant préfinancé",
+        "rémunérations versées n'excédant pas 2,5 SMIC", "rémunérations éligibles à la majoration",
+        "quote-part de crédit d'impôt résultant de la participation",
+        "collectivités d'outre-mer et en Nouvelle-Calédonie",
+        "logement locatif intermédiaire", "rachat du capital d'une société par ses salariés", "production déléguée",
+        "production d'œuvres audiovisuelles", "production exécutive", "spectacles vivants",
+        "représentations théâtrales", "rénovation énergétique des bâtiments à usage tertiaire",
+        "haute valeur environnementale", "industrie verte", "prêt avance mutation",
+        "carburants d'aviation durables", "valeurs mobilières", "investissement en Corse",
+        "crédit d'impôt recherche", "dépenses exposées dans des exploitations situées dans les DOM",
+        "recherche collaborative", "prêt à taux zéro mobilité", "crédit d'impôt famille", "agriculture biologique",
+        "œuvres phonographiques", "métiers d'art", "jeux vidéo", "œuvres musicales", "Éco-PTZ",
+        "prêt à taux zéro renforcé", "remplacement temporaire de l'exploitant agricole",
+        "outre-mer dans le secteur productif", "outre-mer dans le secteur du logement social"]},
+    "dgfip/2069_rci_sd:mecenat": {"codes": [
+        "nom du bénéficiaire", "adresse du bénéficiaire", "identification du bénéficiaire", "montant des dons",
+        "date de versement", "nom de l'intermédiaire", "adresse de l'intermédiaire",
+        "identification de l'intermédiaire", "valeur de la contrepartie"]},
+    # The declaration prints its boxes without codes.
+    "dgfip/2065_sd": {"codes": []},
+    # The page number printed before the title.
+    "dgfip/2050_liasse:2059_c": {"codes": []},
+    "dgfip/2050_liasse:2054_bis": {"codes": []},
+    # Its only code is the number of the form; the demande prints no box codes.
+    "dgfip/3519_sd": {"codes": []},
+}
+BOX_WORDS = r"(?:ligne|lignes|case|cases|code|codes|zone|zones|colonne|rubrique|cadre|box)"
+
+
+def _box_conf(src_dir, num):
+    form = src_dir.rsplit("/", 1)[0]
+    return BOXES.get(f"{form}:{num}") or BOXES.get(form) or {}, SECONDARY.get(form, SECONDARY["default"])
+
+
+def form_boxes(rows, conf, secondary):
+    """The box codes printed in the rows of a part, in the order of the form."""
+    if "codes" in conf:
+        return list(conf["codes"])
+    cell_re = conf.get("cell", BOX_CELL)
+    lead_re = conf.get("lead", BOX_LEAD) if "lead" in conf else BOX_LEAD
+    out = []
+    for row in rows.split("\n"):
+        found = []
+        for cell in row.split(" | "):
+            raw = cell.strip()
+            if "cell" in conf:
+                m = cell_re.match(raw)
+                if m:
+                    found.append(m.group(1))
+                continue
+            if re.fullmatch(r"\(\s*[IVX]+\s*\)", raw):
+                continue
+            c = re.sub(r"[└─┘{}()*\[\]]", "", raw).strip()
+            # A cell of codes only, two at times ("2TS AZ", "209 215"), "=" or a dotted field after.
+            toks = re.sub(r"[=…\.]+$", "", c).split()
+            if re.fullmatch(r"\d{1,3}( 000)+", c):
+                continue  # an amount printed on the form (40 000 000), not codes
+            token = conf.get("token")
+            if toks and len(toks) <= 3 and all(re.fullmatch(r"[0-9A-Z][0-9A-Z\-]{1,5}", t) for t in toks) and \
+                    any(BOX_CELL.match(t) or (token and token.match(t)) for t in toks):
+                # Another form's box printed beside (2561: "2TS AZ", 2TS of the 2042) is left out.
+                found += [t for t in toks if BOX_CELL.match(t) or (token and token.match(t))]
+            elif lead_re is not None and (m := lead_re.match(c)):
+                found.append(m.group(1))
+        found = [c for c in found if c not in STOP and not re.fullmatch(r"(19|20)\d\d", c)]
+        if any(not secondary.match(c) for c in found):
+            found = [c for c in found if not secondary.match(c)]
+        out += [c for c in found if c not in out]
+    return out
+
+
+def _code_of(text):
+    """The Catala code of a part: its catala and catala-metadata blocks before the tests."""
+    text = text.split("\n### Tests", 1)[0]
+    return "\n".join(re.findall(r"```catala(?:-metadata)?\n(.*?)```", text, flags=re.S))
+
+
+def covered_boxes(code, boxes):
+    """The boxes of `boxes` the code names (identifiers, comments, ranges in comments)."""
+    found = set()
+    idents = {t.lower() for t in re.findall(r"[A-Za-zÀ-ÿœ0-9_]+", re.sub(r"#.*", "", code))}
+    comments = "\n".join(re.findall(r"#(.*)", code))
+    # Boxes named by their printed label (forms without codes, BOXES "codes"): the label
+    # in a comment, whatever the case, the longest labels first so that a label inside
+    # a longer one is not counted for it.
+    labels = [b for b in boxes if re.search(r"[a-zà-ÿ ]", b)]
+    if labels:
+        flat = " ".join(c.strip() for c in comments.split("\n")).replace("’", "'").lower()
+        for b in sorted(labels, key=len, reverse=True):
+            pat = re.compile(rf"(?<![\w–-]){re.escape(b.replace('’', chr(39)).lower())}(?![\w])")
+            if pat.search(flat):
+                found.add(b)
+                flat = pat.sub(lambda m: " " * len(m.group(0)), flat)
+        boxes = [b for b in boxes if b not in labels]
+    norm = {b: b.lower().replace("-", "_") for b in boxes}
+    for b, n in norm.items():
+        pat = re.compile(rf"(^|_){BOX_WORDS}_{re.escape(n)}(_|$)")
+        if n in idents or any(pat.search(i) for i in idents) or \
+                any(i in (f"ligne{n}", f"case{n}", f"code{n}") for i in idents):
+            found.add(b)
+            continue
+        guard = r"(?<!art\. )(?<!article )(?<!n° )" if b.isdigit() else ""
+        if re.search(rf"{guard}(?<![\w,.\-]){re.escape(b)}(?![\w\-]|,\d|\s?%|\s?€)", comments):
+            found.add(b)
+    order = {b: i for i, b in enumerate(boxes)}
+    alt = "|".join(re.escape(b) for b in sorted(boxes, key=len, reverse=True))
+    if alt:
+        for a, z in re.findall(rf"(?<![\w\-])({alt}) à ({alt})(?![\w\-])", comments):
+            if order[a] < order[z]:
+                found |= set(boxes[order[a]:order[z] + 1])
+    return found
+
+
+def coverage():
+    """[(src, part, boxes, covered, in_catala)] for every part of every form."""
+    out = []
+    for src in SOURCES:
+        for part in src["parts"]:
+            base = os.path.join(FORMS, src["dir"], f"article_{part['num']}")
+            path = base + ".catala_fr" if os.path.exists(base + ".catala_fr") else base + ".md"
+            if not os.path.exists(path):
+                continue
+            text = open(path, encoding="utf-8").read()
+            m = re.search(r"\n### Formulaire\n(.*?)(?=\n### |\Z)", text, flags=re.S)
+            conf, secondary = _box_conf(src["dir"], part["num"])
+            boxes = form_boxes(m.group(1), conf, secondary) if m else []
+            in_catala = path.endswith(".catala_fr")
+            covered = covered_boxes(_code_of(text), boxes) if in_catala else set()
+            out.append((src, part, boxes, covered, in_catala))
+    return out
+
+
+COVERAGE_MD = os.path.join(ROOT, "FORMULAIRES.md")
+
+
+def coverage_text():
+    rows = coverage()
+    per_form = {}
+    for src, part, boxes, covered, in_catala in rows:
+        k = (src["name"], src["year"], src["dir"])
+        t = per_form.setdefault(k, [0, 0, 0, 0])
+        t[0] += 1
+        t[1] += 1 if in_catala else 0
+        t[2] += len(boxes)
+        t[3] += len(covered)
+    tb = sum(t[2] for t in per_form.values())
+    tc = sum(t[3] for t in per_form.values())
+    out = ["# Formulaires: boxes in Catala", "",
+           "For every form, millésime and part, the boxes printed on the form and whether the",
+           "Catala of the part computes or describes them. Written by",
+           "`python3 -I scripts/formulaires.py coverage`; `formulaires.py check` fails when it is",
+           "stale. The rule (what counts as a box, when it is covered) is in",
+           "[formulaires/README.md](formulaires/README.md#coverage).", "",
+           f"Total: {tc} of {tb} boxes ({100 * tc // tb if tb else 0} %).", "",
+           "| Form | Millésime | Parts in Catala | Boxes | In Catala | % |",
+           "|---|---|---|---|---|---|"]
+    for (name, year, d), (np_, nc, b, c) in sorted(per_form.items(), key=lambda kv: (kv[0][0], -kv[0][1])):
+        out.append(f"| [{name}](formulaires/{d}/README.md) | {year} | {nc} of {np_} | {b} | {c} | "
+                   f"{100 * c // b if b else '–'} |")
+    out += ["", "## By part", ""]
+    last = None
+    for src, part, boxes, covered, in_catala in rows:
+        if (src["dir"]) != last:
+            out += [f"### {src['name']} {src['year']}", ""]
+            last = src["dir"]
+        state = "in Catala" if in_catala else "text only"
+        rel = f"formulaires/{src['dir']}/article_{part['num']}.{'catala_fr' if in_catala else 'md'}"
+        out.append(f"- [{part['label']}]({rel}) ({state}): {len(covered)} of {len(boxes)} boxes")
+        if boxes:
+            yes = [b for b in boxes if b in covered]
+            no = [b for b in boxes if b not in covered]
+            if yes:
+                out.append(f"  - in Catala: {', '.join(yes)}")
+            if no:
+                out.append(f"  - not: {', '.join(no)}")
+    return "\n".join(out) + "\n"
+
+
+def cmd_coverage(args):
+    text = coverage_text()
+    if args.boxes:
+        for src, part, boxes, covered, _ in coverage():
+            if args.boxes in src["dir"]:
+                print(src["dir"], part["num"], " ".join(b + ("" if b in covered else "-") for b in boxes))
+        return
+    with open(COVERAGE_MD, "w", encoding="utf-8") as h:
+        h.write(text)
+    print(text.split("\n## By part")[0])
+
+
 def existing():
     out = []
     for d, _, fs in os.walk(FORMS):
@@ -791,6 +1129,9 @@ def cmd_check(args):
         for para in normes.unquoted(p, body):
             bad.append(p)
             print("error:", os.path.relpath(p, ROOT), "does not quote:", para[:80])
+    if not os.path.exists(COVERAGE_MD) or open(COVERAGE_MD, encoding="utf-8").read() != coverage_text():
+        bad.append(COVERAGE_MD)
+        print("error: FORMULAIRES.md is stale: run formulaires.py coverage")
     print(f"formulaires: {len(want)} files compared with the PDF lines; {len(quotes)} parts in Catala quote their text")
     if bad:
         sys.exit(1)
@@ -844,6 +1185,9 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("sync").set_defaults(fn=cmd_sync)
     sub.add_parser("check").set_defaults(fn=cmd_check)
+    c = sub.add_parser("coverage")
+    c.add_argument("--boxes", help="print the boxes of the forms whose folder holds this text (covered, or with -)")
+    c.set_defaults(fn=cmd_coverage)
     i = sub.add_parser("implement")
     i.add_argument("part")
     i.set_defaults(fn=cmd_implement)
