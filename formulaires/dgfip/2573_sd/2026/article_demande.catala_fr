@@ -148,12 +148,12 @@ déclaration champ d'application LigneDeDemande:
   entrée créance contenu Créance
   interne restitution_immédiate_entreprise contenu booléen
   interne restitution_immédiate_difficulté contenu booléen
-  interne cas contenu CasDeRemboursement
-  interne remboursable contenu booléen
-  interne début contenu date
-  interne fin contenu date
-  interne jours contenu entier
-  interne intérêt contenu argent
+  résultat cas contenu CasDeRemboursement
+  résultat remboursable contenu booléen
+  résultat début contenu date
+  résultat fin contenu date
+  résultat jours contenu entier
+  résultat intérêt contenu argent
   résultat ligne contenu LigneRemplie
 
 # « Demande d'imputation sur échéance future » : I – typologie d'impôt ou
