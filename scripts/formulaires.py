@@ -720,7 +720,30 @@ def plan():
     """{path: text} of every file sync writes, and {.catala_fr path: text it must quote}."""
     out, quotes = {}, {}
     top = ["# Formulaires", "", "Tax forms of the DGFiP, one folder per form and millésime, one file per",
-           "part (cadre). Written by `python3 -I scripts/formulaires.py sync`: do not edit.", ""]
+           "part (cadre). Written by `python3 -I scripts/formulaires.py sync`: do not edit.", "",
+           "## Coverage", "",
+           "[FORMULAIRES.md](../FORMULAIRES.md) lists, for every form, millésime and part, the boxes",
+           "printed on the form and whether the Catala of the part computes or describes them",
+           "(`formulaires.py coverage` writes it, `formulaires.py check` fails when it is stale).", "",
+           "- **A box** is a code or a number printed in the rows of the form (the section",
+           "  \"Formulaire\" of the part) that names a place to fill: a whole cell (`FA`, `210`,",
+           "  `I-A01`, `0207`, two codes in one cell as `2TS AZ`), or the number that starts a",
+           "  line (`08 Taux normal 20 %`, `A1 Ventes`). Not boxes: years, amounts, two capitals",
+           "  that are a French word or an acronym (`DE`, `IS`, `PV`...), Roman numerals of the",
+           "  totals (`(II)`, `VI`), the box of another form printed beside (2561: `2TS`, of the",
+           "  2042). In a row that holds a line code, the 4-digit code of the same line (CA3:",
+           "  `08 ... | 0207`) or its 2-digit case (2572: `I-A05 ... | 15`) is not counted",
+           "  again. Some forms have their own rule (`BOXES` in `scripts/formulaires.py`): 2039",
+           "  numbers its lines 1 to 20 at the end of the row, the BPF letters and numbers its",
+           "  lines, 2059-A has lines 13 to 20 under a grid without codes. A form whose fields",
+           "  carry no code (2065, 2059-B to D, 3519) has no box in this count.",
+           "- **In Catala** when the code of the part (its `catala` and `catala-metadata`",
+           "  blocks, before `### Tests`) names the box: as an identifier (`ligne_fa`,",
+           "  `case_08`, `i_a01`, `base_ab`, a constructor `Ligne316`), or in a comment (`#",
+           "  Cases FS, FT et FU.`, `# « Total ... | 232 »`), a range `lignes 08 à 5B` naming",
+           "  every box between. A box a comment names as an input the declarant gives counts:",
+           "  the part then says what goes in it.",
+           "", "## Forms", ""]
     for src in SOURCES:
         form = read_lines(src["form"])
         # A form without a separate notice (it prints its own) has no "notice" entry.
@@ -759,6 +782,196 @@ def plan():
     return out, quotes
 
 
+# Coverage: the boxes printed on each part, and those its Catala computes or describes.
+#
+# A box is a code or a number printed in the rows of the form (the "### Formulaire"
+# section) that names a place to fill: a whole cell ("FA", "210", "I-A01", "0207"),
+# or the number that starts a line ("08 Taux normal 20 %", "A1 Ventes"). Not boxes:
+# years, words of two capitals that are French words or acronyms (STOP), Roman
+# numerals in parentheses ("(II)", the totals I, II... of a table). In a row that
+# holds a line code, a code of 4 digits (CA3) or of 2 digits (2572) is the same box
+# under its other number (SECONDARY) and is not counted twice. BOXES overrides
+# the rule for a form ("dgfip/2039_sd") or one of its parts ("dgfip/2050_liasse:2059_a"):
+# "cell" and "lead" patterns (group 1 is the code), or an explicit "codes" list.
+#
+# A box is covered when the Catala code of the part (its catala and catala-metadata
+# blocks, before "### Tests") names it: as an identifier (`ligne_fa`, `case_08`,
+# `i_a01`, a constructor `Ligne316`), or in a comment ("# Cases FS, FT et FU.",
+# "# « Total ... | 232 »"), a range "lignes 08 à 5B" naming every box between.
+STOP = {"DE", "LA", "LE", "DU", "ET", "EN", "AU", "UN", "OU", "IS", "IR", "NO", "SI", "SA", "CE", "SE",
+        "NE", "UE", "HT", "SD", "NB", "OK", "PV", "MO", "CA", "II", "III", "VI", "VII", "VIII"}
+BOX_CELL = re.compile(r"^(?:[IVX]+-[A-Z]\d{2}|[A-Z]{1,2}\d{1,3}[A-Z]?|\d{2,4}[A-Z]?|[A-Z]{2}|\d[A-Z])$")
+BOX_LEAD = re.compile(r"^(\d{2}[A-Z]?|\d[A-Z]|[A-Z]\d|[A-Z]{2}|[IVX]+-[A-Z]\d{2}) (?=[A-Za-zÀ-ÿ(«])")
+SECONDARY = {"default": re.compile(r"^\d{4}$"), "dgfip/2572_sd": re.compile(r"^\d{2}$")}
+BOXES = {
+    # Lines 1 to 20, numbered at the end of their row.
+    "dgfip/2039_sd": {"cell": re.compile(r"^(\d{1,2})$")},
+    # Codes of three letters (AAC, AAI, AAE) besides those of two.
+    "dgfip/2777_sd": {"token": re.compile(r"^A[A-Z]{2}$")},
+    # Lines a to h and 1 to 13 of the BPF, a box drawn after each.
+    "dgefp/10443": {"cell": re.compile(r"^([a-z]|\d{1,2}) *└"), "lead": None},
+    # A grid of rows 1 to 12 and columns 1 to 11 without codes; lines 13 to 20 below it.
+    "dgfip/2050_liasse:2059_a": {"codes": ["13", "14", "15", "16", "17", "18", "19", "20"]},
+    # The declaration prints its boxes without codes.
+    "dgfip/2065_sd": {"codes": []},
+    # The page number printed before the title.
+    "dgfip/2050_liasse:2059_c": {"codes": []},
+    "dgfip/2050_liasse:2054_bis": {"codes": []},
+    # Its only code is the number of the form; the demande prints no box codes.
+    "dgfip/3519_sd": {"codes": []},
+}
+BOX_WORDS = r"(?:ligne|lignes|case|cases|code|codes|zone|zones|colonne|rubrique|cadre|box)"
+
+
+def _box_conf(src_dir, num):
+    form = src_dir.rsplit("/", 1)[0]
+    return BOXES.get(f"{form}:{num}") or BOXES.get(form) or {}, SECONDARY.get(form, SECONDARY["default"])
+
+
+def form_boxes(rows, conf, secondary):
+    """The box codes printed in the rows of a part, in the order of the form."""
+    if "codes" in conf:
+        return list(conf["codes"])
+    cell_re = conf.get("cell", BOX_CELL)
+    lead_re = conf.get("lead", BOX_LEAD) if "lead" in conf else BOX_LEAD
+    out = []
+    for row in rows.split("\n"):
+        found = []
+        for cell in row.split(" | "):
+            raw = cell.strip()
+            if "cell" in conf:
+                m = cell_re.match(raw)
+                if m:
+                    found.append(m.group(1))
+                continue
+            if re.fullmatch(r"\(\s*[IVX]+\s*\)", raw):
+                continue
+            c = re.sub(r"[└─┘{}()*\[\]]", "", raw).strip()
+            # A cell of codes only, two at times ("2TS AZ", "209 215"), "=" or a dotted field after.
+            toks = re.sub(r"[=…\.]+$", "", c).split()
+            if re.fullmatch(r"\d{1,3}( 000)+", c):
+                continue  # an amount printed on the form (40 000 000), not codes
+            token = conf.get("token")
+            if toks and len(toks) <= 3 and all(re.fullmatch(r"[0-9A-Z][0-9A-Z\-]{1,5}", t) for t in toks) and \
+                    any(BOX_CELL.match(t) or (token and token.match(t)) for t in toks):
+                # Another form's box printed beside (2561: "2TS AZ", 2TS of the 2042) is left out.
+                found += [t for t in toks if BOX_CELL.match(t) or (token and token.match(t))]
+            elif lead_re is not None and (m := lead_re.match(c)):
+                found.append(m.group(1))
+        found = [c for c in found if c not in STOP and not re.fullmatch(r"(19|20)\d\d", c)]
+        if any(not secondary.match(c) for c in found):
+            found = [c for c in found if not secondary.match(c)]
+        out += [c for c in found if c not in out]
+    return out
+
+
+def _code_of(text):
+    """The Catala code of a part: its catala and catala-metadata blocks before the tests."""
+    text = text.split("\n### Tests", 1)[0]
+    return "\n".join(re.findall(r"```catala(?:-metadata)?\n(.*?)```", text, flags=re.S))
+
+
+def covered_boxes(code, boxes):
+    """The boxes of `boxes` the code names (identifiers, comments, ranges in comments)."""
+    found = set()
+    idents = {t.lower() for t in re.findall(r"[A-Za-zÀ-ÿœ0-9_]+", re.sub(r"#.*", "", code))}
+    comments = "\n".join(re.findall(r"#(.*)", code))
+    norm = {b: b.lower().replace("-", "_") for b in boxes}
+    for b, n in norm.items():
+        pat = re.compile(rf"(^|_){BOX_WORDS}_{re.escape(n)}(_|$)")
+        if n in idents or any(pat.search(i) for i in idents) or \
+                any(i in (f"ligne{n}", f"case{n}", f"code{n}") for i in idents):
+            found.add(b)
+            continue
+        guard = r"(?<!art\. )(?<!article )(?<!n° )" if b.isdigit() else ""
+        if re.search(rf"{guard}(?<![\w,.\-]){re.escape(b)}(?![\w\-]|,\d|\s?%|\s?€)", comments):
+            found.add(b)
+    order = {b: i for i, b in enumerate(boxes)}
+    alt = "|".join(re.escape(b) for b in sorted(boxes, key=len, reverse=True))
+    if alt:
+        for a, z in re.findall(rf"(?<![\w\-])({alt}) à ({alt})(?![\w\-])", comments):
+            if order[a] < order[z]:
+                found |= set(boxes[order[a]:order[z] + 1])
+    return found
+
+
+def coverage():
+    """[(src, part, boxes, covered, in_catala)] for every part of every form."""
+    out = []
+    for src in SOURCES:
+        for part in src["parts"]:
+            base = os.path.join(FORMS, src["dir"], f"article_{part['num']}")
+            path = base + ".catala_fr" if os.path.exists(base + ".catala_fr") else base + ".md"
+            if not os.path.exists(path):
+                continue
+            text = open(path, encoding="utf-8").read()
+            m = re.search(r"\n### Formulaire\n(.*?)(?=\n### |\Z)", text, flags=re.S)
+            conf, secondary = _box_conf(src["dir"], part["num"])
+            boxes = form_boxes(m.group(1), conf, secondary) if m else []
+            in_catala = path.endswith(".catala_fr")
+            covered = covered_boxes(_code_of(text), boxes) if in_catala else set()
+            out.append((src, part, boxes, covered, in_catala))
+    return out
+
+
+COVERAGE_MD = os.path.join(ROOT, "FORMULAIRES.md")
+
+
+def coverage_text():
+    rows = coverage()
+    per_form = {}
+    for src, part, boxes, covered, in_catala in rows:
+        k = (src["name"], src["year"], src["dir"])
+        t = per_form.setdefault(k, [0, 0, 0, 0])
+        t[0] += 1
+        t[1] += 1 if in_catala else 0
+        t[2] += len(boxes)
+        t[3] += len(covered)
+    tb = sum(t[2] for t in per_form.values())
+    tc = sum(t[3] for t in per_form.values())
+    out = ["# Formulaires: boxes in Catala", "",
+           "For every form, millésime and part, the boxes printed on the form and whether the",
+           "Catala of the part computes or describes them. Written by",
+           "`python3 -I scripts/formulaires.py coverage`; `formulaires.py check` fails when it is",
+           "stale. The rule (what counts as a box, when it is covered) is in",
+           "[formulaires/README.md](formulaires/README.md#coverage).", "",
+           f"Total: {tc} of {tb} boxes ({100 * tc // tb if tb else 0} %).", "",
+           "| Form | Millésime | Parts in Catala | Boxes | In Catala | % |",
+           "|---|---|---|---|---|---|"]
+    for (name, year, d), (np_, nc, b, c) in sorted(per_form.items(), key=lambda kv: (kv[0][0], -kv[0][1])):
+        out.append(f"| [{name}](formulaires/{d}/README.md) | {year} | {nc} of {np_} | {b} | {c} | "
+                   f"{100 * c // b if b else '–'} |")
+    out += ["", "## By part", ""]
+    last = None
+    for src, part, boxes, covered, in_catala in rows:
+        if (src["dir"]) != last:
+            out += [f"### {src['name']} {src['year']}", ""]
+            last = src["dir"]
+        state = "in Catala" if in_catala else "text only"
+        rel = f"formulaires/{src['dir']}/article_{part['num']}.{'catala_fr' if in_catala else 'md'}"
+        out.append(f"- [{part['label']}]({rel}) ({state}): {len(covered)} of {len(boxes)} boxes")
+        if boxes:
+            yes = [b for b in boxes if b in covered]
+            no = [b for b in boxes if b not in covered]
+            if yes:
+                out.append(f"  - in Catala: {', '.join(yes)}")
+            if no:
+                out.append(f"  - not: {', '.join(no)}")
+    return "\n".join(out) + "\n"
+
+
+def cmd_coverage(args):
+    text = coverage_text()
+    if args.boxes:
+        for src, part, boxes, covered, _ in coverage():
+            if args.boxes in src["dir"]:
+                print(src["dir"], part["num"], " ".join(b + ("" if b in covered else "-") for b in boxes))
+        return
+    with open(COVERAGE_MD, "w", encoding="utf-8") as h:
+        h.write(text)
+    print(text.split("\n## By part")[0])
+
+
 def existing():
     out = []
     for d, _, fs in os.walk(FORMS):
@@ -791,6 +1004,9 @@ def cmd_check(args):
         for para in normes.unquoted(p, body):
             bad.append(p)
             print("error:", os.path.relpath(p, ROOT), "does not quote:", para[:80])
+    if not os.path.exists(COVERAGE_MD) or open(COVERAGE_MD, encoding="utf-8").read() != coverage_text():
+        bad.append(COVERAGE_MD)
+        print("error: FORMULAIRES.md is stale: run formulaires.py coverage")
     print(f"formulaires: {len(want)} files compared with the PDF lines; {len(quotes)} parts in Catala quote their text")
     if bad:
         sys.exit(1)
@@ -844,6 +1060,9 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("sync").set_defaults(fn=cmd_sync)
     sub.add_parser("check").set_defaults(fn=cmd_check)
+    c = sub.add_parser("coverage")
+    c.add_argument("--boxes", help="print the boxes of the forms whose folder holds this text (covered, or with -)")
+    c.set_defaults(fn=cmd_coverage)
     i = sub.add_parser("implement")
     i.add_argument("part")
     i.set_defaults(fn=cmd_implement)

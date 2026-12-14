@@ -91,6 +91,12 @@ and live in `~/legal-data/impots/pdf` (`IMPOTS_DIR`);
 not quote its text; `formulaires.py implement` turns a part into Catala
 (module `Ca3_2026_cadre_b`).
 
+`formulaires.py coverage` writes [FORMULAIRES.md](FORMULAIRES.md): for every
+form, millésime and part, the boxes printed on the form (their codes) and
+whether the Catala computes or describes them, with totals per form; the
+rule is in [formulaires/README.md](formulaires/README.md#coverage), and
+`formulaires.py check` fails when the file is stale.
+
 Held: 3310-CA3-SD 2026 (cerfa n° 10963*31, notice n° 50449#29), cadre B and
 the rounding rule in Catala (`ca3Totals`).
 
