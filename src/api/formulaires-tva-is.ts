@@ -553,6 +553,8 @@ export interface VatInstalment3514Input {
   deductibleVatCents?: number
   /** Line 08: refund of VAT on investments requested. */
   refundRequestedCents?: number
+  /** Line 04 (notice, point D): the VAT estimated for the current year and the instalments already paid; when given, `suspension` is returned. */
+  suspension?: { estimatedYearVatCents: number; instalmentsPaidCents: number }
 }
 
 export interface VatInstalment3514 {
@@ -569,6 +571,8 @@ export interface VatInstalment3514 {
   refundAdmissible: boolean
   /** 5 % of line 03, due when it is paid late (CGI art. 1731, 1). */
   latePenalty: number
+  /** Line 04: what is left to pay of the estimated VAT, and whether line 01 (reduced, not zero) settles it, so that the box is ticked. */
+  suspension?: { remainingVat: number; line04: boolean }
 }
 
 /**
@@ -603,7 +607,17 @@ export function vatInstalment3514(input: VatInstalment3514Input): ForMillesime<V
     line08: euros(r.ligne08),
     refundAdmissible: r.remboursementRecevable,
     latePenalty: euros(Avis3514.majorationDeRetard({ acompteIn: r.ligne03 }).majoration),
+    ...(input.suspension ? { suspension: suspension3514(input.instalmentCents, input.suspension) } : {}),
   }
+}
+
+function suspension3514(instalmentCents: number, s: NonNullable<VatInstalment3514Input['suspension']>): NonNullable<VatInstalment3514['suspension']> {
+  const r = Avis3514.suspensionDeLAcompte({
+    tvaEstimeeDeLExerciceIn: money(s.estimatedYearVatCents, 'suspension.estimatedYearVatCents'),
+    acomptesDejaVersesIn: money(s.instalmentsPaidCents, 'suspension.instalmentsPaidCents'),
+    acompteMinoreIn: money(instalmentCents, 'instalmentCents'),
+  })
+  return { remainingVat: euros(r.acompteSuffisant), line04: r.ligne04 }
 }
 
 // --- 3519-SD ------------------------------------------------------------------

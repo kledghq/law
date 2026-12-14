@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { FormHeld, ForMillesime } from '../src/api/formulaires.js'
-import { isBalance2572, isInstalment2571, payrollTax2502 } from '../src/index.js'
+import { isBalance2572, isInstalment2571, payrollTax2502, vatInstalment3514 } from '../src/index.js'
 
 const E = 100
 function held<T>(r: ForMillesime<T>): FormHeld & T {
@@ -71,5 +71,22 @@ describe('2572-SD: the lines beside the summary', () => {
   })
   it('the new refundable credit asks for its name', () => {
     expect(held(isBalance2572({ millesime: 2026, refundableCreditsCents: [500 * E], newRefundableCreditCents: 500 * E })).lines.newRefundableCreditNameRequired).toBe(true)
+  })
+})
+
+describe('3514-SD 2015: line 04', () => {
+  it('a reduced instalment that settles the estimated VAT ticks line 04, amounts above 2^31 cents', () => {
+    const r = held(vatInstalment3514({
+      millesime: 2015, previousYearVatCents: 40_000_000 * E, instalmentCents: 20_000_000_40,
+      suspension: { estimatedYearVatCents: 50_000_000 * E, instalmentsPaidCents: 30_000_000 * E },
+    }))
+    expect(r.suspension).toEqual({ remainingVat: 20_000_000, line04: true })
+  })
+  it('an instalment short of the estimated VAT leaves line 04 blank', () => {
+    const r = held(vatInstalment3514({ millesime: 2015, previousYearVatCents: 40_000 * E, instalmentCents: 10_000 * E, suspension: { estimatedYearVatCents: 50_000 * E, instalmentsPaidCents: 30_000 * E } }))
+    expect(r.suspension).toEqual({ remainingVat: 20_000, line04: false })
+  })
+  it('no suspension without the input', () => {
+    expect(held(vatInstalment3514({ millesime: 2015, previousYearVatCents: 0, instalmentCents: 0 })).suspension).toBeUndefined()
   })
 })

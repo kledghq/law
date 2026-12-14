@@ -36,32 +36,43 @@ const $P14 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 201,
 const $P15 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 204, 5, 204, 63, ["Formulaire", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
 const $P16 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 208, 5, 210, 14, ["Formulaire", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
 const $P17 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 216, 32, 216, 58, ["Formulaire", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P18 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 224, 12, 224, 13, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P19 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 227, 23, 234, 4, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P20 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 235, 3, 235, 39, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P21 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 236, 3, 236, 38, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P22 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 237, 3, 237, 39, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P23 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 241, 12, 241, 20, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P24 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 242, 12, 242, 20, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P25 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 245, 30, 252, 4, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P26 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 253, 3, 253, 42, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P27 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 254, 3, 254, 36, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P28 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 256, 30, 263, 4, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P29 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 264, 3, 264, 46, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P30 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 265, 3, 265, 36, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P31 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 266, 3, 266, 48, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P32 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 270, 12, 270, 13, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P33 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 271, 12, 271, 20, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P34 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 272, 12, 272, 13, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P35 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 275, 23, 282, 4, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P36 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 283, 3, 283, 33, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P37 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 284, 3, 284, 38, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P38 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 285, 3, 285, 29, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P39 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 287, 30, 294, 4, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P40 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 295, 3, 295, 49, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P41 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 296, 3, 296, 41, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P42 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 297, 23, 297, 83, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
-const $P43 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 298, 3, 298, 33, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P18 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 235, 12, 235, 29, ["Suspension de l'acompte", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P19 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 239, 12, 239, 20, ["Suspension de l'acompte", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P20 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 245, 5, 247, 14, ["Suspension de l'acompte", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P21 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 249, 5, 250, 51, ["Suspension de l'acompte", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P22 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 258, 12, 258, 13, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P23 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 261, 23, 268, 4, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P24 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 269, 3, 269, 39, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P25 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 270, 3, 270, 38, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P26 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 271, 3, 271, 39, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P27 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 275, 12, 275, 20, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P28 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 276, 12, 276, 20, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P29 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 279, 30, 286, 4, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P30 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 287, 3, 287, 42, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P31 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 288, 3, 288, 36, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P32 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 290, 30, 297, 4, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P33 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 298, 3, 298, 46, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P34 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 299, 3, 299, 36, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P35 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 300, 3, 300, 48, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P36 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 304, 12, 304, 13, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P37 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 305, 12, 305, 20, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P38 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 306, 12, 306, 13, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P39 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 309, 23, 316, 4, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P40 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 317, 3, 317, 33, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P41 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 318, 3, 318, 38, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P42 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 319, 3, 319, 29, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P43 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 321, 30, 328, 4, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P44 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 329, 3, 329, 49, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P45 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 330, 3, 330, 41, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P46 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 331, 23, 331, 83, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P47 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 332, 3, 332, 33, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P48 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 338, 12, 338, 13, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P49 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 339, 12, 339, 23, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P50 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 343, 23, 346, 41, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P51 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 347, 3, 347, 47, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P52 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 348, 3, 348, 23, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P53 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 349, 33, 352, 34, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
+const $P54 = R.pos("formulaires/dgfip/3514_sd/2015/article_avis.catala_fr", 353, 3, 353, 37, ["Tests", "Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA"])
 
 export interface AvisDAcompte {
   readonly dispenseDePaiement: boolean;
@@ -76,6 +87,11 @@ export interface AvisDAcompte {
 
 export interface MajorationDeRetard {
   readonly majoration: R.Money;
+}
+
+export interface SuspensionDeLAcompte {
+  readonly acompteSuffisant: R.Money;
+  readonly ligne04: boolean;
 }
 
 export interface TestAcompteEtCredit {
@@ -93,6 +109,11 @@ export interface TestRemboursementSurInvestissements {
   readonly m: MajorationDeRetard;
 }
 
+export interface TestSuspensionDeLAcompte {
+  readonly r: SuspensionDeLAcompte;
+  readonly insuffisant: SuspensionDeLAcompte;
+}
+
 export interface AvisDAcompteIn {
   readonly tvaDeLExercicePrecedentIn: R.Money;
   readonly acompteAttenduOuModuleIn: R.Money;
@@ -106,6 +127,12 @@ export interface MajorationDeRetardIn {
   readonly acompteIn: R.Money;
 }
 
+export interface SuspensionDeLAcompteIn {
+  readonly tvaEstimeeDeLExerciceIn: R.Money;
+  readonly acomptesDejaVersesIn: R.Money;
+  readonly acompteMinoreIn: R.Money;
+}
+
 export interface TestAcompteEtCreditIn {
 }
 
@@ -115,7 +142,10 @@ export interface TestDispenseEtReliquatIn {
 export interface TestRemboursementSurInvestissementsIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43];
+export interface TestSuspensionDeLAcompteIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54];
 
 export function avisDAcompte(avisDAcompteIn: AvisDAcompteIn): AvisDAcompte {
   let tvaDeLExercicePrecedent!: R.Money;
@@ -259,6 +289,43 @@ export function majorationDeRetard(majorationDeRetardIn: MajorationDeRetardIn): 
   return { majoration: majoration };
 }
 
+export function suspensionDeLAcompte(suspensionDeLAcompteIn: SuspensionDeLAcompteIn): SuspensionDeLAcompte {
+  let tvaEstimeeDeLExercice!: R.Money;
+  let acomptesDejaVerses!: R.Money;
+  let acompteMinore!: R.Money;
+  let acompteSuffisant!: R.Money;
+  let acompteSuffisant__1!: R.Money;
+  let acompteSuffisant__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let arg!: any;
+  let ligne04!: boolean;
+  let ligne04__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  tvaEstimeeDeLExercice = suspensionDeLAcompteIn.tvaEstimeeDeLExerciceIn;
+  acomptesDejaVerses = suspensionDeLAcompteIn.acomptesDejaVersesIn;
+  acompteMinore = suspensionDeLAcompteIn.acompteMinoreIn;
+  if ((R.roundMoney(tvaEstimeeDeLExercice) > R.roundMoney(acomptesDejaVerses))) {
+    acompteSuffisant__1 = (R.roundMoney(tvaEstimeeDeLExercice) - R.roundMoney(acomptesDejaVerses));
+  } else {
+     acompteSuffisant__1 = BigInt(0);
+  }
+  acompteSuffisant__2 = R.present([acompteSuffisant__1, loc[20]] as const);
+  if (acompteSuffisant__2.tag === "Absent") {
+    R.error("NoValue", loc[18]);
+  }
+  else if (acompteSuffisant__2.tag === "Present") {
+    arg = acompteSuffisant__2.value;
+    acompteSuffisant = arg[0];
+  }
+  ligne04__1 = R.present([((R.roundMoney(acompteMinore) > BigInt(0)) && (R.roundMoney(acompteMinore) >= acompteSuffisant)), loc[21]] as const);
+  if (ligne04__1.tag === "Absent") {
+    R.error("NoValue", loc[19]);
+  }
+  else if (ligne04__1.tag === "Present") {
+    arg = ligne04__1.value;
+    ligne04 = arg[0];
+  }
+  return { acompteSuffisant: acompteSuffisant, ligne04: ligne04 };
+}
+
 export function testAcompteEtCredit(testAcompteEtCreditIn: TestAcompteEtCreditIn): TestAcompteEtCredit {
   let r!: AvisDAcompte;
   let result!: AvisDAcompte;
@@ -267,9 +334,9 @@ export function testAcompteEtCredit(testAcompteEtCreditIn: TestAcompteEtCreditIn
   let arg!: readonly [AvisDAcompte, R.SourcePosition];
   result = avisDAcompte({ tvaDeLExercicePrecedentIn: BigInt(5457090000), acompteAttenduOuModuleIn: BigInt(3001399500), creditADeduireIn: BigInt(1399540), tvaCollecteeDuSemestreIn: BigInt(0), tvaDeductibleDuSemestreIn: BigInt(0), remboursementDemandeIn: BigInt(0) });
   result1 = { dispenseDePaiement: result.dispenseDePaiement, ligne01: result.ligne01, ligne02: result.ligne02, ligne03: result.ligne03, reliquatDeCredit: result.reliquatDeCredit, ligne07: result.ligne07, ligne08: result.ligne08, remboursementRecevable: result.remboursementRecevable };
-  r__1 = R.present([result1, loc[19]] as const);
+  r__1 = R.present([result1, loc[23]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[22]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -277,15 +344,15 @@ export function testAcompteEtCredit(testAcompteEtCreditIn: TestAcompteEtCreditIn
   }
   if ((!(!r.dispenseDePaiement))) {
     r;
-    R.error("AssertionFailed", loc[20]);
+    R.error("AssertionFailed", loc[24]);
   }
   if ((!(r.ligne03 === BigInt(3000000000)))) {
     r;
-    R.error("AssertionFailed", loc[21]);
+    R.error("AssertionFailed", loc[25]);
   }
   if ((!(r.reliquatDeCredit === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[26]);
   }
   return { r: r };
 }
@@ -302,9 +369,9 @@ export function testDispenseEtReliquat(testDispenseEtReliquatIn: TestDispenseEtR
   let auSeuil__1!: R.Option<readonly [AvisDAcompte, R.SourcePosition]>;
   result = avisDAcompte({ tvaDeLExercicePrecedentIn: BigInt(99900), acompteAttenduOuModuleIn: BigInt(54900), creditADeduireIn: BigInt(0), tvaCollecteeDuSemestreIn: BigInt(0), tvaDeductibleDuSemestreIn: BigInt(0), remboursementDemandeIn: BigInt(0) });
   result1 = { dispenseDePaiement: result.dispenseDePaiement, ligne01: result.ligne01, ligne02: result.ligne02, ligne03: result.ligne03, reliquatDeCredit: result.reliquatDeCredit, ligne07: result.ligne07, ligne08: result.ligne08, remboursementRecevable: result.remboursementRecevable };
-  dispense__1 = R.present([result1, loc[25]] as const);
+  dispense__1 = R.present([result1, loc[29]] as const);
   if (dispense__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[27]);
   }
   else if (dispense__1.tag === "Present") {
     arg = dispense__1.value;
@@ -312,9 +379,9 @@ export function testDispenseEtReliquat(testDispenseEtReliquatIn: TestDispenseEtR
   }
   result__1 = avisDAcompte({ tvaDeLExercicePrecedentIn: BigInt(100000), acompteAttenduOuModuleIn: BigInt(55000), creditADeduireIn: BigInt(80000), tvaCollecteeDuSemestreIn: BigInt(0), tvaDeductibleDuSemestreIn: BigInt(0), remboursementDemandeIn: BigInt(0) });
   result1__1 = { dispenseDePaiement: result__1.dispenseDePaiement, ligne01: result__1.ligne01, ligne02: result__1.ligne02, ligne03: result__1.ligne03, reliquatDeCredit: result__1.reliquatDeCredit, ligne07: result__1.ligne07, ligne08: result__1.ligne08, remboursementRecevable: result__1.remboursementRecevable };
-  auSeuil__1 = R.present([result1__1, loc[28]] as const);
+  auSeuil__1 = R.present([result1__1, loc[32]] as const);
   if (auSeuil__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[28]);
   }
   else if (auSeuil__1.tag === "Present") {
     arg = auSeuil__1.value;
@@ -322,23 +389,23 @@ export function testDispenseEtReliquat(testDispenseEtReliquatIn: TestDispenseEtR
   }
   if ((!dispense.dispenseDePaiement)) {
     dispense;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[30]);
   }
   if ((!(dispense.ligne03 === BigInt(0)))) {
     dispense;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[31]);
   }
   if ((!(!auSeuil.dispenseDePaiement))) {
     auSeuil;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[33]);
   }
   if ((!(auSeuil.ligne03 === BigInt(0)))) {
     auSeuil;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[34]);
   }
   if ((!(auSeuil.reliquatDeCredit === BigInt(25000)))) {
     auSeuil;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[35]);
   }
   return { dispense: dispense, auSeuil: auSeuil };
 }
@@ -359,9 +426,9 @@ export function testRemboursementSurInvestissements(testRemboursementSurInvestis
   let m__1!: R.Option<readonly [MajorationDeRetard, R.SourcePosition]>;
   result = avisDAcompte({ tvaDeLExercicePrecedentIn: BigInt(2000000), acompteAttenduOuModuleIn: BigInt(1100000), creditADeduireIn: BigInt(0), tvaCollecteeDuSemestreIn: BigInt(900000), tvaDeductibleDuSemestreIn: BigInt(1050000), remboursementDemandeIn: BigInt(150000) });
   result1 = { dispenseDePaiement: result.dispenseDePaiement, ligne01: result.ligne01, ligne02: result.ligne02, ligne03: result.ligne03, reliquatDeCredit: result.reliquatDeCredit, ligne07: result.ligne07, ligne08: result.ligne08, remboursementRecevable: result.remboursementRecevable };
-  r__1 = R.present([result1, loc[35]] as const);
+  r__1 = R.present([result1, loc[39]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[32]);
+    R.error("NoValue", loc[36]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -369,9 +436,9 @@ export function testRemboursementSurInvestissements(testRemboursementSurInvestis
   }
   result__1 = avisDAcompte({ tvaDeLExercicePrecedentIn: BigInt(2000000), acompteAttenduOuModuleIn: BigInt(1100000), creditADeduireIn: BigInt(0), tvaCollecteeDuSemestreIn: BigInt(900000), tvaDeductibleDuSemestreIn: BigInt(976000), remboursementDemandeIn: BigInt(76000) });
   result1__1 = { dispenseDePaiement: result__1.dispenseDePaiement, ligne01: result__1.ligne01, ligne02: result__1.ligne02, ligne03: result__1.ligne03, reliquatDeCredit: result__1.reliquatDeCredit, ligne07: result__1.ligne07, ligne08: result__1.ligne08, remboursementRecevable: result__1.remboursementRecevable };
-  tropPeu__1 = R.present([result1__1, loc[39]] as const);
+  tropPeu__1 = R.present([result1__1, loc[43]] as const);
   if (tropPeu__1.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[37]);
   }
   else if (tropPeu__1.tag === "Present") {
     arg = tropPeu__1.value;
@@ -379,9 +446,9 @@ export function testRemboursementSurInvestissements(testRemboursementSurInvestis
   }
   result__2 = majorationDeRetard({ acompteIn: BigInt(1101000) });
   result1__2 = { majoration: result__2.majoration };
-  m__1 = R.present([result1__2, loc[42]] as const);
+  m__1 = R.present([result1__2, loc[46]] as const);
   if (m__1.tag === "Absent") {
-    R.error("NoValue", loc[34]);
+    R.error("NoValue", loc[38]);
   }
   else if (m__1.tag === "Present") {
     arg = m__1.value;
@@ -389,29 +456,74 @@ export function testRemboursementSurInvestissements(testRemboursementSurInvestis
   }
   if ((!(r.ligne07 === BigInt(150000)))) {
     r;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[40]);
   }
   if ((!r.remboursementRecevable)) {
     r;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[41]);
   }
   if ((!(r.ligne03 === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[38]);
+    R.error("AssertionFailed", loc[42]);
   }
   if ((!(!tropPeu.remboursementRecevable))) {
     tropPeu;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[44]);
   }
   if ((!(tropPeu.ligne03 === BigInt(1100000)))) {
     tropPeu;
-    R.error("AssertionFailed", loc[41]);
+    R.error("AssertionFailed", loc[45]);
   }
   if ((!(m.majoration === BigInt(55100)))) {
     m;
-    R.error("AssertionFailed", loc[43]);
+    R.error("AssertionFailed", loc[47]);
   }
   return { r: r, tropPeu: tropPeu, m: m };
+}
+
+export function testSuspensionDeLAcompte(testSuspensionDeLAcompteIn: TestSuspensionDeLAcompteIn): TestSuspensionDeLAcompte {
+  let r!: SuspensionDeLAcompte;
+  let result!: SuspensionDeLAcompte;
+  let result1!: SuspensionDeLAcompte;
+  let r__1!: R.Option<readonly [SuspensionDeLAcompte, R.SourcePosition]>;
+  let arg!: readonly [SuspensionDeLAcompte, R.SourcePosition];
+  let insuffisant!: SuspensionDeLAcompte;
+  let result__1!: SuspensionDeLAcompte;
+  let result1__1!: SuspensionDeLAcompte;
+  let insuffisant__1!: R.Option<readonly [SuspensionDeLAcompte, R.SourcePosition]>;
+  result = suspensionDeLAcompte({ tvaEstimeeDeLExerciceIn: BigInt(5000000000), acomptesDejaVersesIn: BigInt(3000000000), acompteMinoreIn: BigInt(2000000040) });
+  result1 = { acompteSuffisant: result.acompteSuffisant, ligne04: result.ligne04 };
+  r__1 = R.present([result1, loc[50]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[48]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  result__1 = suspensionDeLAcompte({ tvaEstimeeDeLExerciceIn: BigInt(5000000), acomptesDejaVersesIn: BigInt(3000000), acompteMinoreIn: BigInt(1000000) });
+  result1__1 = { acompteSuffisant: result__1.acompteSuffisant, ligne04: result__1.ligne04 };
+  insuffisant__1 = R.present([result1__1, loc[53]] as const);
+  if (insuffisant__1.tag === "Absent") {
+    R.error("NoValue", loc[49]);
+  }
+  else if (insuffisant__1.tag === "Present") {
+    arg = insuffisant__1.value;
+    insuffisant = arg[0];
+  }
+  if ((!(r.acompteSuffisant === BigInt(2000000000)))) {
+    r;
+    R.error("AssertionFailed", loc[51]);
+  }
+  if ((!r.ligne04)) {
+    r;
+    R.error("AssertionFailed", loc[52]);
+  }
+  if ((!(!insuffisant.ligne04))) {
+    insuffisant;
+    R.error("AssertionFailed", loc[54]);
+  }
+  return { r: r, insuffisant: insuffisant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -600,6 +712,29 @@ export const __tests: Record<string, () => unknown> = {
     }
     testRemboursementSurInvestissementsTest = testRemboursementSurInvestissements1;
     return testRemboursementSurInvestissementsTest;
+  },
+  "TestSuspensionDeLAcompte": () => {
+    let testSuspensionDeLAcompte1!: TestSuspensionDeLAcompte;
+    let testSuspensionDeLAcompteTest!: TestSuspensionDeLAcompte;
+    testSuspensionDeLAcompte1 = testSuspensionDeLAcompte({  });
+    if ((!(testSuspensionDeLAcompte1.r.acompteSuffisant === BigInt(2000000000)))) {
+      testSuspensionDeLAcompte1;
+      R.error("AssertionFailed", loc[18], "Automatic test for acompte_suffisant: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSuspensionDeLAcompte1.r.ligne04 === true))) {
+      testSuspensionDeLAcompte1;
+      R.error("AssertionFailed", loc[19], "Automatic test for ligne_04: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSuspensionDeLAcompte1.insuffisant.acompteSuffisant === BigInt(2000000)))) {
+      testSuspensionDeLAcompte1;
+      R.error("AssertionFailed", loc[18], "Automatic test for acompte_suffisant: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSuspensionDeLAcompte1.insuffisant.ligne04 === false))) {
+      testSuspensionDeLAcompte1;
+      R.error("AssertionFailed", loc[19], "Automatic test for ligne_04: inconsistency between interpreter and runtime detected");
+    }
+    testSuspensionDeLAcompteTest = testSuspensionDeLAcompte1;
+    return testSuspensionDeLAcompteTest;
   },
 }
 

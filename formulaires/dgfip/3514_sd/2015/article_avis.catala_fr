@@ -216,6 +216,40 @@ champ d'application MajorationDeRetard:
   définition majoration égal à arrondi de (acompte * 5 %)
 ```
 
+### Suspension de l'acompte
+
+Le champ d'application SuspensionDeLAcompte suit le point D de la notice :
+l'acompte restant à courir peut être suspendu quand les acomptes déjà
+versés, avec le présent acompte, acquittent la TVA due au titre de
+l'exercice en cours, que le déclarant estime.
+
+```catala-metadata
+déclaration champ d'application SuspensionDeLAcompte:
+  # TVA que le déclarant estime due au titre de l'exercice en cours, et
+  # acomptes déjà versés au titre de cet exercice.
+  entrée tva_estimée_de_l_exercice contenu argent
+  entrée acomptes_déjà_versés contenu argent
+  # Ligne 01 : l'acompte minoré que le déclarant porte.
+  entrée acompte_minoré contenu argent
+  # Ligne 01 au plus : ce qui reste à acquitter de la TVA estimée.
+  résultat acompte_suffisant contenu argent
+  # Ligne 04 : « Je demande la suspension de l'acompte restant à courir »,
+  # case à cocher quand le présent acompte, minoré et non nul, achève
+  # d'acquitter la TVA estimée.
+  résultat ligne_04 contenu booléen
+```
+
+```catala
+champ d'application SuspensionDeLAcompte:
+  définition acompte_suffisant égal à
+    si arrondi de tva_estimée_de_l_exercice > arrondi de acomptes_déjà_versés
+    alors arrondi de tva_estimée_de_l_exercice - arrondi de acomptes_déjà_versés
+    sinon 0 €
+  définition ligne_04 égal à
+    arrondi de acompte_minoré > 0 € et
+    arrondi de acompte_minoré >= acompte_suffisant
+```
+
 ### Tests
 
 ```catala
@@ -296,4 +330,25 @@ champ d'application TestRemboursementSurInvestissements:
   assertion trop_peu.ligne_03 = 11 000 €
   définition m égal à résultat de MajorationDeRetard avec { -- acompte: 11 010 € }
   assertion m.majoration = 551 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSuspensionDeLAcompte:
+  résultat r contenu SuspensionDeLAcompte
+  résultat insuffisant contenu SuspensionDeLAcompte
+
+champ d'application TestSuspensionDeLAcompte:
+  # Au-delà de 2^31 centimes.
+  définition r égal à résultat de SuspensionDeLAcompte avec {
+    -- tva_estimée_de_l_exercice: 50 000 000 €
+    -- acomptes_déjà_versés: 30 000 000 €
+    -- acompte_minoré: 20 000 000,40 € }
+  assertion r.acompte_suffisant = 20 000 000 €
+  assertion r.ligne_04
+  définition insuffisant égal à résultat de SuspensionDeLAcompte avec {
+    -- tva_estimée_de_l_exercice: 50 000 €
+    -- acomptes_déjà_versés: 30 000 €
+    -- acompte_minoré: 10 000 € }
+  assertion non insuffisant.ligne_04
 ```
