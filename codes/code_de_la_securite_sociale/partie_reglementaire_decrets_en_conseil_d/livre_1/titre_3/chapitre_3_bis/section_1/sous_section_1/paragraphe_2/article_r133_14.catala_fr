@@ -1,6 +1,7 @@
 > Module Securite_sociale_r133_14
 > Usage de Securite_sociale_r243_6
 > Usage de Travail_l3133_1
+> Usage de Arrete_2013_07_02_683422_1
 
 ## Code de la sécurité sociale, article R133-14
 
@@ -20,10 +21,39 @@ rémunérations déclarées. « Jour férié » : ceux de l'article L. 3133-1 du
 du travail (module Travail_l3133_1) ; « non ouvré » : le samedi et le
 dimanche. Le délai expire donc le premier jour, à compter de la date de
 l'article R. 243-6, qui n'est ni un samedi, ni un dimanche, ni un jour férié,
-comme le calendrier des échéances publié par l'Urssaf. Ne sont pas calculés :
-la transmission anticipée du deuxième alinéa du I (fin de contrat ou arrêt de
-travail signalé dans le délai de l'arrêté du II) et les jours fériés locaux
-(Alsace-Moselle).
+comme le calendrier des échéances publié par l'Urssaf. Les jours fériés
+locaux (Alsace-Moselle) ne sont pas calculés.
+
+**Délais des événements (II, et deuxième alinéa du I).** SignalementArrêt
+(début ou fin d'un arrêt de travail ou d'un congé de maternité, d'adoption,
+de paternité et d'accueil de l'enfant) et SignalementFinContrat (fin du
+contrat de travail) donnent la date limite de la déclaration de l'événement.
+Le principe : au plus tard avec la déclaration du mois de l'événement
+(premier alinéa du II). Par exception, dans le délai de l'arrêté du 2 juillet
+2013 (module Arrete_2013_07_02_683422_1 : cinq jours ouvrés) pour la fin du
+contrat et, quand l'employeur n'est pas subrogé dans les droits du salarié
+aux indemnités journalières, pour le début et la fin de l'arrêt (deuxième
+alinéa du II) ; ce délai ne s'applique pas quand aucune retenue n'a été faite
+au titre de l'arrêt sur le salaire du mois où il a débuté (1°), ni aux fins
+de mission d'intérim, de contrat à durée déterminée d'une association
+intermédiaire ou d'un contrat d'usage du 3° de l'article L. 1242-2 du code du
+travail, sauf si le salarié demande le délai court (2°). Quand l'événement
+survient entre le premier du mois et la veille du 15 (date du 2° du II de
+l'article R. 243-6) et que son délai expire avant le 15, la déclaration du
+mois précédent est transmise dans le même délai (deuxième alinéa du I) :
+date_limite_dsn_mois_précédent, qui garde la date normale quand elle est plus
+tôt.
+
+Lectures retenues. « Jours ouvrés » : du lundi au vendredi, hors jours fériés
+de l'article L. 3133-1 du code du travail ; un employeur dont les jours
+ouvrés sont autres compte lui-même. Le délai court à compter du lendemain de
+date_événement. Le texte ne dit pas de quel jour il court : l'appelant passe
+le jour de l'événement, ou, pour un arrêt de travail, le jour où l'employeur
+en a connaissance, comme le cahier technique de la norme. La retenue du 1°
+est une donnée de la paie : l'appelant la passe (vrai tant que la paie du
+mois n'est pas faite et qu'une retenue est prévue). Le texte ne fixe pas de
+délai pour remplacer une déclaration mensuelle déjà transmise (« annule et
+remplace ») : seule la norme d'échanges le fixe, ce module ne le calcule pas.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -50,6 +80,66 @@ déclaration champ d'application ÉchéanceDsn:
   # Date de l'article R. 243-6, avant report.
   résultat échéance_r243_6 contenu optionnel de date
   résultat date_limite contenu optionnel de date
+
+déclaration champ d'application ÉchéanceÉvénement:
+  # Jour à compter duquel court le délai (le délai commence le lendemain).
+  entrée date_événement contenu date
+  # Le délai du deuxième alinéa du II s'applique à l'événement.
+  entrée délai_court contenu booléen
+  entrée effectif contenu entier
+  entrée paie_même_mois contenu booléen
+  interne texte contenu Texte
+  interne délai contenu Arrete_2013_07_02_683422_1.DélaiÉvénements
+  interne dsn_du_mois contenu ÉchéanceDsn
+  interne dsn_mois_précédent contenu ÉchéanceDsn
+  interne quinze contenu date
+  interne ouvré contenu booléen dépend de jour_examiné contenu date
+  résultat applicable contenu booléen
+  # Dernier jour du délai de l'arrêté (cinq jours ouvrés), si délai_court.
+  résultat date_limite_délai_court contenu optionnel de date
+  # Date limite de la déclaration du mois de l'événement.
+  résultat date_limite_dsn_mensuelle contenu optionnel de date
+  # Date limite de la déclaration de l'événement.
+  résultat date_limite contenu optionnel de date
+  # Date limite avancée de la déclaration du mois précédent (deuxième alinéa
+  # du I), sinon Absent.
+  résultat date_limite_dsn_mois_précédent contenu optionnel de date
+
+déclaration champ d'application SignalementArrêt:
+  # Jour du début ou de la fin de l'arrêt, ou jour où l'employeur en a
+  # connaissance.
+  entrée date_événement contenu date
+  # L'employeur est subrogé dans les droits du salarié aux indemnités
+  # journalières.
+  entrée employeur_subrogé contenu booléen
+  # Une retenue au titre de l'arrêt est faite sur le salaire du mois où
+  # l'arrêt a débuté (1° du II).
+  entrée retenue_mois_début_arrêt contenu booléen
+  entrée effectif contenu entier
+  entrée paie_même_mois contenu booléen
+  interne échéance contenu ÉchéanceÉvénement
+  résultat applicable contenu booléen
+  résultat délai_court contenu booléen
+  résultat date_limite contenu optionnel de date
+  résultat date_limite_dsn_mensuelle contenu optionnel de date
+  résultat date_limite_dsn_mois_précédent contenu optionnel de date
+
+déclaration champ d'application SignalementFinContrat:
+  # Dernier jour du contrat.
+  entrée date_fin contenu date
+  # Fin de mission d'intérim, de contrat à durée déterminée d'une association
+  # intermédiaire ou de contrat d'usage (2° du II).
+  entrée mission_intérim_ou_usage contenu booléen
+  # Le salarié demande le délai du deuxième alinéa du II (2° du II).
+  entrée salarié_demande_délai_court contenu booléen
+  entrée effectif contenu entier
+  entrée paie_même_mois contenu booléen
+  interne échéance contenu ÉchéanceÉvénement
+  résultat applicable contenu booléen
+  résultat délai_court contenu booléen
+  résultat date_limite contenu optionnel de date
+  résultat date_limite_dsn_mensuelle contenu optionnel de date
+  résultat date_limite_dsn_mois_précédent contenu optionnel de date
 ```
 
 ### Texte applicable
@@ -501,6 +591,118 @@ champ d'application ÉchéanceDsn:
       -- Absent: impossible
 ```
 
+Délais des événements (II et deuxième alinéa du I), communs aux deux
+rédactions.
+
+```catala
+champ d'application ÉchéanceÉvénement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_événement }).texte
+  définition délai égal à
+    résultat de Arrete_2013_07_02_683422_1.DélaiÉvénements avec
+      { -- date_appréciation: date_événement }
+  définition applicable égal à
+    non (texte sous forme AucunTexte) et délai.applicable
+
+  définition ouvré de jour_examiné égal à
+    soit fériés égal à
+      (résultat de Travail_l3133_1.JoursFériés avec
+        { -- date_appréciation: jour_examiné }).jours dans
+    (selon (Date.jour_de_la_semaine de jour_examiné) sous forme
+     -- Date.Jour_de_la_semaine.Samedi: faux
+     -- Date.Jour_de_la_semaine.Dimanche: faux
+     -- n'importe quel: vrai)
+    et non (existe férié parmi fériés tel que férié = jour_examiné)
+
+  # « dans un délai fixé par arrêté [...] qui ne peut excéder cinq jours
+  # ouvrés » : le cinquième jour ouvré après date_événement.
+  étiquette sans_délai_court
+  définition date_limite_délai_court égal à Absent
+  exception sans_délai_court
+  définition date_limite_délai_court sous condition applicable et délai_court
+  conséquence égal à
+    soit candidats égal à
+      transforme chaque n parmi
+        [1; 2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15]
+      en date_événement + (n * 1 jour) dans
+    soit ouvrés égal à liste de j parmi candidats tel que ouvré de j dans
+    selon (Liste.nième_élément de ouvrés, délai.jours_ouvrés) sous forme
+    -- Présent contenu j: Présent contenu j
+    -- Absent: impossible
+
+  # « au plus tard en même temps que la déclaration sociale nominative
+  # relative au mois au cours duquel cet événement est survenu ».
+  définition dsn_du_mois égal à résultat de ÉchéanceDsn avec {
+    -- date_appréciation: date_événement
+    -- effectif: effectif
+    -- paie_même_mois: paie_même_mois
+  }
+  définition date_limite_dsn_mensuelle égal à dsn_du_mois.date_limite
+
+  étiquette principe
+  définition date_limite égal à date_limite_dsn_mensuelle
+  exception principe
+  définition date_limite sous condition délai_court
+  conséquence égal à date_limite_délai_court
+
+  # Deuxième alinéa du I : événement entre le premier jour du mois et la
+  # veille du 15 (2° du II de l'article R. 243-6), délai expirant avant le 15.
+  définition quinze égal à
+    Date.premier_jour_du_mois de date_événement + 14 jour
+  définition dsn_mois_précédent égal à résultat de ÉchéanceDsn avec {
+    -- date_appréciation: Date.premier_jour_du_mois de date_événement - 1 jour
+    -- effectif: effectif
+    -- paie_même_mois: paie_même_mois
+  }
+  définition date_limite_dsn_mois_précédent égal à
+    selon date_limite_délai_court sous forme
+    -- Absent: Absent
+    -- Présent contenu limite:
+      si date_événement < quinze et limite < quinze alors
+        (selon dsn_mois_précédent.date_limite sous forme
+         -- Présent contenu normale:
+           Présent contenu (si normale < limite alors normale sinon limite)
+         -- Absent: Présent contenu limite)
+      sinon Absent
+
+champ d'application SignalementArrêt:
+  # « lorsque l'employeur n'est pas subrogé dans les droits de l'assuré aux
+  # indemnités journalières » ; 1° : pas de retenue sur le salaire du mois du
+  # début de l'arrêt.
+  définition délai_court égal à
+    non employeur_subrogé et retenue_mois_début_arrêt
+  définition échéance égal à résultat de ÉchéanceÉvénement avec {
+    -- date_événement: date_événement
+    -- délai_court: délai_court
+    -- effectif: effectif
+    -- paie_même_mois: paie_même_mois
+  }
+  définition applicable égal à échéance.applicable
+  définition date_limite égal à échéance.date_limite
+  définition date_limite_dsn_mensuelle égal à échéance.date_limite_dsn_mensuelle
+  définition date_limite_dsn_mois_précédent égal à
+    échéance.date_limite_dsn_mois_précédent
+
+champ d'application SignalementFinContrat:
+  # « la fin du contrat de travail » ; 2° : sauf intérim, association
+  # intermédiaire et contrat d'usage, à moins que le salarié ne demande le
+  # délai court.
+  définition délai_court égal à
+    non mission_intérim_ou_usage ou salarié_demande_délai_court
+  définition échéance égal à résultat de ÉchéanceÉvénement avec {
+    -- date_événement: date_fin
+    -- délai_court: délai_court
+    -- effectif: effectif
+    -- paie_même_mois: paie_même_mois
+  }
+  définition applicable égal à échéance.applicable
+  définition date_limite égal à échéance.date_limite
+  définition date_limite_dsn_mensuelle égal à échéance.date_limite_dsn_mensuelle
+  définition date_limite_dsn_mois_précédent égal à
+    échéance.date_limite_dsn_mois_précédent
+```
+
 ### Tests
 
 ```catala
@@ -582,4 +784,144 @@ champ d'application TestÉchéanceDsn:
   assertion férié.date_limite = Présent contenu |2024-08-16|
   assertion cinquante.date_limite = Présent contenu |2026-08-05|
   assertion année_suivante.date_limite = Présent contenu |2028-01-17|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSignalements:
+  résultat avant contenu SignalementArrêt
+  résultat lundi contenu SignalementArrêt
+  résultat noël contenu SignalementArrêt
+  résultat mai contenu SignalementArrêt
+  résultat subrogé contenu SignalementArrêt
+  résultat sans_retenue contenu SignalementArrêt
+  résultat début_mois contenu SignalementArrêt
+  résultat début_mois_cinquante contenu SignalementArrêt
+  résultat mi_mois contenu SignalementArrêt
+  résultat fin_contrat contenu SignalementFinContrat
+  résultat intérim contenu SignalementFinContrat
+  résultat intérim_demande contenu SignalementFinContrat
+
+champ d'application TestSignalements:
+  définition avant égal à résultat de SignalementArrêt avec {
+    -- date_événement: |2023-12-01|
+    -- employeur_subrogé: faux
+    -- retenue_mois_début_arrêt: vrai
+    -- effectif: 10
+    -- paie_même_mois: vrai
+  }
+  # Lundi 14 décembre 2026 : du mardi 15 au lundi 21.
+  définition lundi égal à résultat de SignalementArrêt avec {
+    -- date_événement: |2026-12-14|
+    -- employeur_subrogé: faux
+    -- retenue_mois_début_arrêt: vrai
+    -- effectif: 10
+    -- paie_même_mois: vrai
+  }
+  # Mardi 22 décembre 2026 : 23, 24, (25 férié), 28, 29, 30.
+  définition noël égal à résultat de SignalementArrêt avec {
+    -- date_événement: |2026-12-22|
+    -- employeur_subrogé: faux
+    -- retenue_mois_début_arrêt: vrai
+    -- effectif: 10
+    -- paie_même_mois: vrai
+  }
+  # Mercredi 30 avril 2025 : (1er mai férié), 2, 5, 6, 7, (8 mai férié), 9.
+  définition mai égal à résultat de SignalementArrêt avec {
+    -- date_événement: |2025-04-30|
+    -- employeur_subrogé: faux
+    -- retenue_mois_début_arrêt: vrai
+    -- effectif: 10
+    -- paie_même_mois: vrai
+  }
+  # Employeur subrogé : avec la déclaration de mars 2026, le mercredi 15
+  # avril.
+  définition subrogé égal à résultat de SignalementArrêt avec {
+    -- date_événement: |2026-03-10|
+    -- employeur_subrogé: vrai
+    -- retenue_mois_début_arrêt: vrai
+    -- effectif: 10
+    -- paie_même_mois: vrai
+  }
+  définition sans_retenue égal à résultat de SignalementArrêt avec {
+    -- date_événement: |2026-03-10|
+    -- employeur_subrogé: faux
+    -- retenue_mois_début_arrêt: faux
+    -- effectif: 10
+    -- paie_même_mois: vrai
+  }
+  # Lundi 2 mars 2026 : délai au lundi 9, avant le 15 ; la déclaration de
+  # février (normalement le lundi 16 mars) est due le 9.
+  définition début_mois égal à résultat de SignalementArrêt avec {
+    -- date_événement: |2026-03-02|
+    -- employeur_subrogé: faux
+    -- retenue_mois_début_arrêt: vrai
+    -- effectif: 10
+    -- paie_même_mois: vrai
+  }
+  # Même jour, 60 salariés payés dans le mois : la date normale (jeudi 5
+  # mars) est plus tôt.
+  définition début_mois_cinquante égal à résultat de SignalementArrêt avec {
+    -- date_événement: |2026-03-02|
+    -- employeur_subrogé: faux
+    -- retenue_mois_début_arrêt: vrai
+    -- effectif: 60
+    -- paie_même_mois: vrai
+  }
+  # Mardi 10 mars 2026 : délai au mardi 17, après le 15.
+  définition mi_mois égal à résultat de SignalementArrêt avec {
+    -- date_événement: |2026-03-10|
+    -- employeur_subrogé: faux
+    -- retenue_mois_début_arrêt: vrai
+    -- effectif: 10
+    -- paie_même_mois: vrai
+  }
+  définition fin_contrat égal à résultat de SignalementFinContrat avec {
+    -- date_fin: |2026-12-14|
+    -- mission_intérim_ou_usage: faux
+    -- salarié_demande_délai_court: faux
+    -- effectif: 10
+    -- paie_même_mois: vrai
+  }
+  # Fin de mission d'intérim le 14 décembre 2026 : avec la déclaration de
+  # décembre, le vendredi 15 janvier 2027.
+  définition intérim égal à résultat de SignalementFinContrat avec {
+    -- date_fin: |2026-12-14|
+    -- mission_intérim_ou_usage: vrai
+    -- salarié_demande_délai_court: faux
+    -- effectif: 10
+    -- paie_même_mois: vrai
+  }
+  définition intérim_demande égal à résultat de SignalementFinContrat avec {
+    -- date_fin: |2026-12-14|
+    -- mission_intérim_ou_usage: vrai
+    -- salarié_demande_délai_court: vrai
+    -- effectif: 10
+    -- paie_même_mois: vrai
+  }
+  assertion non avant.applicable
+  assertion avant.date_limite = Absent
+  assertion lundi.applicable
+  assertion lundi.délai_court
+  assertion lundi.date_limite = Présent contenu |2026-12-21|
+  assertion lundi.date_limite_dsn_mensuelle = Présent contenu |2027-01-15|
+  assertion noël.date_limite = Présent contenu |2026-12-30|
+  assertion mai.date_limite = Présent contenu |2025-05-09|
+  assertion non subrogé.délai_court
+  assertion subrogé.date_limite = Présent contenu |2026-04-15|
+  assertion subrogé.date_limite_dsn_mois_précédent = Absent
+  assertion non sans_retenue.délai_court
+  assertion sans_retenue.date_limite = Présent contenu |2026-04-15|
+  assertion début_mois.date_limite = Présent contenu |2026-03-09|
+  assertion début_mois.date_limite_dsn_mois_précédent =
+    Présent contenu |2026-03-09|
+  assertion début_mois_cinquante.date_limite_dsn_mois_précédent =
+    Présent contenu |2026-03-05|
+  assertion mi_mois.date_limite = Présent contenu |2026-03-17|
+  assertion mi_mois.date_limite_dsn_mois_précédent = Absent
+  assertion fin_contrat.délai_court
+  assertion fin_contrat.date_limite = Présent contenu |2026-12-21|
+  assertion non intérim.délai_court
+  assertion intérim.date_limite = Présent contenu |2027-01-15|
+  assertion intérim_demande.date_limite = Présent contenu |2026-12-21|
 ```

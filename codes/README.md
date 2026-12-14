@@ -48,6 +48,7 @@ Articles in force on 2026-12-14 or later. Written by `python3 -I scripts/law.py 
 - [Arrêté du 29 décembre 2016 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2016_12_29_735433/README.md): 3 articles, 1 in Catala
 - [Arrêté du 29 juillet 2022 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2022_07_29_113517/README.md): 4 articles, 1 in Catala
 - [Arrêté du 2 décembre 2019 portant fixation du plafond de la sécurité sociale pour 2020](textes_non_codifies/arretes/arrete_2019_12_02_440180/README.md): 2 articles, 1 in Catala
+- [Arrêté du 2 juillet 2013 fixant le délai de transmission des événements dans le cadre de la déclaration sociale nominative](textes_non_codifies/arretes/arrete_2013_07_02_683422/README.md): 2 articles, 1 in Catala
 - [Arrêté du 30 décembre 2025 relatif à la tarification des risques d'accidents du travail et de maladies professionnelles pour l'année 2026](textes_non_codifies/arretes/arrete_2025_12_30_228984/README.md): 8 articles
 - [Arrêté du 30 juin 2023 modifiant l'arrêté du 27 juin 2023 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2023_06_30_772808/README.md): 2 articles
 - [Arrêté du 30 mai 2016 relatif à l'allégement des obligations de publicité des comptes annuels des petites entreprises](textes_non_codifies/arretes/arrete_2016_05_30_673023/README.md): 6 articles
