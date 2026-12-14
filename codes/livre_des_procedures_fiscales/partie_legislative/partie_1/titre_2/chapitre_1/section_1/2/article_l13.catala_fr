@@ -1,0 +1,293 @@
+> Module Lpf_l13
+
+## Livre des procédures fiscales, article L13
+
+_Partie législative ; Première partie : Partie législative ; Titre II : Le contrôle de l'impôt ; Chapitre premier : Le droit de contrôle de l'administration ; Section I : Dispositions générales ; 2° : Dispositions relatives aux vérifications des comptabilités_
+
+**Vérification d'une comptabilité informatisée (IV).** Le champ
+ComptabilitéInformatisée dit sur quoi porte le contrôle quand la
+comptabilité est tenue au moyen de systèmes informatisés : l'ensemble des
+informations, données et traitements informatiques qui concourent
+directement ou indirectement à la formation des résultats comptables ou
+fiscaux et à l'élaboration des déclarations obligatoires, et la
+documentation relative aux analyses, à la programmation et à l'exécution des
+traitements, que l'entreprise doit donc pouvoir présenter. Non écrits ici :
+le lieu de la vérification (I), la comptabilité analytique (II), les comptes
+consolidés (III) et les fiducies (V). Rédactions en vigueur depuis le 1er
+janvier 2024 et le 1er janvier 2027 (déclarations du code des impositions
+sur les biens et services ajoutées), identiques sur cette règle ; la
+rédaction datée par LEGI du 1er janvier 2027 au 29 juillet 2026 n'a jamais
+été en vigueur ; avant 2024, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Lpfl13_2024_01_01
+  -- Lpfl13_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ComptabilitéInformatisée:
+  entrée date_appréciation contenu date
+  entrée comptabilité_informatisée contenu booléen
+  interne texte contenu Texte
+  résultat données_et_traitements_contrôlés contenu booléen
+  # Documentation relative aux analyses, à la programmation et à l'exécution
+  # des traitements.
+  résultat documentation_des_traitements contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2024-01-01|
+  conséquence égal à Lpfl13_2024_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Lpfl13_2027_01_01
+```
+
+### Version du 2024-01-01 au 2027-01-01 | LEGIARTI000048838925
+
+I. – Les agents de l'administration des impôts vérifient sur place, en suivant
+les règles prévues par le présent livre, la comptabilité des contribuables
+astreints à tenir et à présenter des documents comptables.
+
+La vérification peut également se tenir ou se poursuivre dans tout autre lieu
+déterminé d'un commun accord entre le contribuable et l'administration. A
+défaut d'accord, l'administration peut décider de tenir ou de poursuivre la
+vérification dans ses locaux.
+
+II. – 1. Les contribuables autres que ceux soumis au régime défini à l'article
+50-0 du code général des impôts qui tiennent une comptabilité analytique sont
+tenus de présenter celle-ci lorsque leur chiffre d'affaires de l'exercice
+excède 152,4 millions d'euros, s'il s'agit d'entreprises dont le commerce
+principal est de vendre des marchandises, objets, fournitures et denrées à
+emporter ou à consommer sur place ou de fournir le logement, ou 76,2 millions
+d'euros, s'il s'agit d'autres entreprises.
+
+2. Le 1 s'applique également aux contribuables qui tiennent une comptabilité
+analytique, quel que soit leur chiffre d'affaires :
+
+1° Lorsque le total de leur actif brut est supérieur ou égal à 400 millions
+d'euros à la clôture de l'exercice ;
+
+2° Ou lorsqu'ils appartiennent à l'une des catégories suivantes :
+
+a) Personnes morales ou groupements de personnes de droit ou de fait détenant
+à la clôture de l'exercice, directement ou indirectement, plus de la moitié du
+capital ou des droits de vote d'une personne morale ou d'un groupement
+mentionné au 1 ou au 1° du présent 2 ;
+
+b) Personnes morales ou groupements de personnes de droit ou de fait dont plus
+de la moitié du capital ou des droits de vote est détenue à la clôture de leur
+exercice, directement ou indirectement, par une personne ou un groupement
+mentionné aux mêmes 1 ou 1° ;
+
+c) Personnes morales qui appartiennent à un groupe relevant du régime fiscal
+prévu à l'article 223 A ou à l'article 223 A bis du code général des impôts
+lorsque celui-ci comprend au moins une personne mentionnée au 1 ou au 1° du
+présent 2 ;
+
+d) Membres d'un assujetti unique constitué en application de l'article 256 C
+du code général des impôts lorsque celui-ci comprend au moins une personne
+mentionnée au 1 ou au 1° du présent 2.
+
+III. – Les sociétés commerciales qui établissent, en application de l'article
+L. 233-16 du code de commerce, des comptes consolidés sont tenues de les
+présenter.
+
+IV. – Lorsque la comptabilité est tenue au moyen de systèmes informatisés, le
+contrôle porte sur l'ensemble des informations, données et traitements
+informatiques qui concourent directement ou indirectement à la formation des
+résultats comptables ou fiscaux et à l'élaboration des déclarations rendues
+obligatoires par le code général des impôts ainsi que sur la documentation
+relative aux analyses, à la programmation et à l'exécution des traitements.
+
+V. – Les fiducies, en la personne de leur fiduciaire, sont soumises à
+vérification de comptabilité dans les conditions prévues au présent article.
+
+### Version du 2027-01-01 au 2026-07-29 | LEGIARTI000053189205
+
+I. – Les agents de l'administration des impôts vérifient sur place, en suivant
+les règles prévues par le présent livre, la comptabilité des contribuables
+astreints à tenir et à présenter des documents comptables.
+
+La vérification peut également se tenir ou se poursuivre dans tout autre lieu
+déterminé d'un commun accord entre le contribuable et l'administration. A
+défaut d'accord, l'administration peut décider de tenir ou de poursuivre la
+vérification dans ses locaux.
+
+II. – 1. Les contribuables autres que ceux soumis au régime défini à l'article
+50-0 du code général des impôts qui tiennent une comptabilité analytique sont
+tenus de présenter celle-ci lorsque leur chiffre d'affaires de l'exercice
+excède 152,4 millions d'euros, s'il s'agit d'entreprises dont le commerce
+principal est de vendre des marchandises, objets, fournitures et denrées à
+emporter ou à consommer sur place ou de fournir le logement, ou 76,2 millions
+d'euros, s'il s'agit d'autres entreprises.
+
+2. Le 1 s'applique également aux contribuables qui tiennent une comptabilité
+analytique, quel que soit leur chiffre d'affaires :
+
+1° Lorsque le total de leur actif brut est supérieur ou égal à 400 millions
+d'euros à la clôture de l'exercice ;
+
+2° Ou lorsqu'ils appartiennent à l'une des catégories suivantes :
+
+a) Personnes morales ou groupements de personnes de droit ou de fait détenant
+à la clôture de l'exercice, directement ou indirectement, plus de la moitié du
+capital ou des droits de vote d'une personne morale ou d'un groupement
+mentionné au 1 ou au 1° du présent 2 ;
+
+b) Personnes morales ou groupements de personnes de droit ou de fait dont plus
+de la moitié du capital ou des droits de vote est détenue à la clôture de leur
+exercice, directement ou indirectement, par une personne ou un groupement
+mentionné aux mêmes 1 ou 1° ;
+
+c) Personnes morales qui appartiennent à un groupe relevant du régime fiscal
+prévu à l'article 223 A ou à l'article 223 A bis du code général des impôts
+lorsque celui-ci comprend au moins une personne mentionnée au 1 ou au 1° du
+présent 2 ;
+
+d) Membres d'un assujetti unique au sens de l'article L. 224-2 du code des
+impositions sur les biens et services lorsque cet assujetti unique comprend au
+moins une personne mentionnée au 1 ou au 1° du présent 2.
+
+III. – Les sociétés commerciales qui établissent, en application de l'article
+L. 233-16 du code de commerce, des comptes consolidés sont tenues de les
+présenter.
+
+IV. – Lorsque la comptabilité est tenue au moyen de systèmes informatisés, le
+contrôle porte sur l'ensemble des informations, données et traitements
+informatiques qui concourent directement ou indirectement à la formation des
+résultats comptables ou fiscaux et à l'élaboration des déclarations rendues
+obligatoires par le code général des impôts ou le code des impositions sur les
+biens et services ainsi que sur la documentation relative aux analyses, à la
+programmation et à l'exécution des traitements.
+
+V. – Les fiducies, en la personne de leur fiduciaire, sont soumises à
+vérification de comptabilité dans les conditions prévues au présent article.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054567375
+
+I. – Les agents de l'administration des impôts vérifient sur place, en suivant
+les règles prévues par le présent livre, la comptabilité des contribuables
+astreints à tenir et à présenter des documents comptables.
+
+La vérification peut également se tenir ou se poursuivre dans tout autre lieu
+déterminé d'un commun accord entre le contribuable et l'administration. A
+défaut d'accord, l'administration peut décider de tenir ou de poursuivre la
+vérification dans ses locaux.
+
+II. – 1. Les contribuables autres que ceux soumis au régime défini à l'article
+50-0 du code général des impôts qui tiennent une comptabilité analytique sont
+tenus de présenter celle-ci lorsque leur chiffre d'affaires de l'exercice
+excède 152,4 millions d'euros, s'il s'agit d'entreprises dont le commerce
+principal est de vendre des marchandises, objets, fournitures et denrées à
+emporter ou à consommer sur place ou de fournir le logement, ou 76,2 millions
+d'euros, s'il s'agit d'autres entreprises.
+
+2. Le 1 s'applique également aux contribuables qui tiennent une comptabilité
+analytique, quel que soit leur chiffre d'affaires :
+
+1° Lorsque le total de leur actif brut est supérieur ou égal à 400 millions
+d'euros à la clôture de l'exercice ;
+
+2° Ou lorsqu'ils appartiennent à l'une des catégories suivantes :
+
+a) Personnes morales ou groupements de personnes de droit ou de fait détenant
+à la clôture de l'exercice, directement ou indirectement, plus de la moitié du
+capital ou des droits de vote d'une personne morale ou d'un groupement
+mentionné au 1 ou au 1° du présent 2 ;
+
+b) Personnes morales ou groupements de personnes de droit ou de fait dont plus
+de la moitié du capital ou des droits de vote est détenue à la clôture de leur
+exercice, directement ou indirectement, par une personne ou un groupement
+mentionné aux mêmes 1 ou 1° ;
+
+c) Personnes morales qui appartiennent à un groupe relevant du régime fiscal
+prévu à l'article 223 A ou à l'article 223 A bis du code général des impôts
+lorsque celui-ci comprend au moins une personne mentionnée au 1 ou au 1° du
+présent 2 ;
+
+d) Membres d'un assujetti unique au sens de l'article L. 234-2 du code des
+impositions sur les biens et services lorsque cet assujetti unique comprend au
+moins une personne mentionnée au 1 ou au 1° du présent 2.
+
+III. – Les sociétés commerciales qui établissent, en application de l'article
+L. 233-16 du code de commerce, des comptes consolidés sont tenues de les
+présenter.
+
+IV. – Lorsque la comptabilité est tenue au moyen de systèmes informatisés, le
+contrôle porte sur l'ensemble des informations, données et traitements
+informatiques qui concourent directement ou indirectement à la formation des
+résultats comptables ou fiscaux et à l'élaboration des déclarations rendues
+obligatoires par le code général des impôts ou le code des impositions sur les
+biens et services ainsi que sur la documentation relative aux analyses, à la
+programmation et à l'exécution des traitements.
+
+V. – Les fiducies, en la personne de leur fiduciaire, sont soumises à
+vérification de comptabilité dans les conditions prévues au présent article.
+
+```catala
+champ d'application ComptabilitéInformatisée:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # IV. « Lorsque la comptabilité est tenue au moyen de systèmes
+  # informatisés, le contrôle porte sur l'ensemble des informations, données
+  # et traitements informatiques [...] ainsi que sur la documentation
+  # relative aux analyses, à la programmation et à l'exécution des
+  # traitements. »
+  définition données_et_traitements_contrôlés égal à
+    non (texte sous forme AucunTexte) et comptabilité_informatisée
+  définition documentation_des_traitements égal à
+    données_et_traitements_contrôlés
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2023-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestInformatisée:
+  résultat r2024 contenu ComptabilitéInformatisée
+  résultat r2027 contenu ComptabilitéInformatisée
+  résultat papier contenu ComptabilitéInformatisée
+  résultat veille contenu ComptabilitéInformatisée
+
+champ d'application TestInformatisée:
+  définition r2024 égal à résultat de ComptabilitéInformatisée avec {
+    -- date_appréciation: |2024-01-01| -- comptabilité_informatisée: vrai }
+  définition r2027 égal à résultat de ComptabilitéInformatisée avec {
+    -- date_appréciation: |2027-01-01| -- comptabilité_informatisée: vrai }
+  définition papier égal à résultat de ComptabilitéInformatisée avec {
+    -- date_appréciation: |2026-12-14| -- comptabilité_informatisée: faux }
+  définition veille égal à résultat de ComptabilitéInformatisée avec {
+    -- date_appréciation: |2023-12-31| -- comptabilité_informatisée: vrai }
+  assertion r2024.documentation_des_traitements
+  assertion r2027.documentation_des_traitements
+  assertion non papier.documentation_des_traitements
+  assertion non veille.documentation_des_traitements
+```
