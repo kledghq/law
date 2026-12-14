@@ -1,0 +1,121 @@
+> Module Ccom_r223_24
+
+## Code de commerce, article R223-24
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre III : Des sociétés à responsabilité limitée._
+
+**Procès-verbal des décisions des associés d'une société à responsabilité
+limitée.** Le champ ProcèsVerbal dit que toute délibération de l'assemblée est
+constatée par un procès-verbal signé par les gérants (premier et troisième
+alinéas), que la réponse de chaque associé y est annexée en cas de
+consultation écrite (deuxième alinéa) et que les règles du registre de
+l'article R. 221-3 lui sont applicables (troisième alinéa ; module
+Ccom_r221_3). Rédaction en vigueur depuis le 28 février 2009, vérifiée le 13
+décembre 2026 dans la base LEGI de la DILA ; avant, pas de règle tenue. Les
+mentions du procès-verbal ne se calculent pas.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr22324_2009_02_28
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ProcèsVerbal:
+  entrée date_appréciation contenu date
+  # La décision est prise par consultation écrite.
+  entrée consultation_écrite contenu booléen
+  interne texte contenu Texte
+  résultat procès_verbal_requis contenu booléen
+  résultat réponses_annexées contenu booléen
+  résultat signé_par_les_gérants contenu booléen
+  résultat registre_de_l_article_r221_3 contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2009-02-28|
+  conséquence égal à Ccomr22324_2009_02_28
+```
+
+### Version à compter du 2009-02-28 | LEGIARTI000020316738
+
+Toute délibération de l'assemblée des associés est constatée par un
+procès-verbal qui indique la date et le lieu de réunion, les nom, prénoms et
+qualité du président, les nom et prénoms des associés présents, réputés
+présents au sens du troisième alinéa de l'article L. 223-27 ou représentés
+avec l'indication du nombre de parts sociales détenues par chacun, les
+documents et rapports soumis à l'assemblée, un résumé des débats, le texte des
+résolutions mises au voix et le résultat des votes. Ce procès-verbal fait état
+de la survenance éventuelle d'un incident technique relatif à la
+visioconférence ou à la télécommunication électronique lorsqu'il a perturbé le
+déroulement de l'assemblée.
+
+En cas de consultation écrite, il en est fait mention dans le procès-verbal,
+auquel est annexée la réponse de chaque associé.
+
+Les procès-verbaux sont établis et signés par les gérants et, le cas échéant,
+par le président de séance. Les dispositions des articles R. 221-3 et R. 221-4
+leur sont applicables.
+
+```catala
+champ d'application ProcèsVerbal:
+  définition texte égal à
+    (résultat de TexteApplicable avec { -- date_appréciation: date_appréciation }).texte
+  # « Toute délibération de l'assemblée des associés est constatée par un
+  # procès-verbal »
+  définition procès_verbal_requis égal à non (texte sous forme AucunTexte)
+  # « En cas de consultation écrite, il en est fait mention dans le
+  # procès-verbal, auquel est annexée la réponse de chaque associé. »
+  définition réponses_annexées égal à
+    non (texte sous forme AucunTexte) et consultation_écrite
+  # « Les procès-verbaux sont établis et signés par les gérants »
+  définition signé_par_les_gérants égal à non (texte sous forme AucunTexte)
+  # « Les dispositions des articles R. 221-3 et R. 221-4 leur sont
+  # applicables. »
+  définition registre_de_l_article_r221_3 égal à
+    non (texte sous forme AucunTexte)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2009-02-27| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestProcèsVerbal:
+  résultat premier_jour contenu ProcèsVerbal
+  résultat écrite contenu ProcèsVerbal
+  résultat veille contenu ProcèsVerbal
+
+champ d'application TestProcèsVerbal:
+  définition premier_jour égal à résultat de ProcèsVerbal avec
+    { -- date_appréciation: |2009-02-28| -- consultation_écrite: faux }
+  définition écrite égal à résultat de ProcèsVerbal avec
+    { -- date_appréciation: |2026-12-13| -- consultation_écrite: vrai }
+  définition veille égal à résultat de ProcèsVerbal avec
+    { -- date_appréciation: |2009-02-27| -- consultation_écrite: vrai }
+  assertion premier_jour.procès_verbal_requis
+    et non premier_jour.réponses_annexées
+  assertion écrite.réponses_annexées et écrite.registre_de_l_article_r221_3
+  assertion non veille.réponses_annexées
+```

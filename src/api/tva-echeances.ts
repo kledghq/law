@@ -149,6 +149,25 @@ function sourcesOf(tag: Exclude<Cgi287.Texte['tag'], 'AucunTexte'>, asOf: R.CDat
   return loi.tag === 'AucunTexte' ? [CGI287_SOURCES[tag]] : [CGI287_SOURCES[tag], LOI_38_SOURCE]
 }
 
+/**
+ * Whether a VAT return is due (CGI art. 287, 1 and 6, c, versions from
+ * 2025): every redevable identified under art. 286 ter and 286 ter A files
+ * one; the sales and services covered by the franchise en base (art. 293 B
+ * and 293 B bis) are not shown in it, so a company all of whose operations
+ * are under the franchise has nothing to file. `identifiedTaxpayer`: the
+ * company is a VAT redevable identified (it collects VAT, or owes it on
+ * acquisitions or reverse charge); an exempt company with no taxable
+ * operation is not one. Not applicable before 2025 (the 1 and 6 of earlier
+ * versions are not written).
+ */
+export function vatReturnDue(input: { asOf: string; identifiedTaxpayer: boolean; allOperationsUnderFranchise: boolean }): Dated<{ returnDue: boolean; franchiseOperationsShown: boolean }> {
+  const asOf = day(input.asOf)
+  const r = Cgi287.declarationDue({ dateAppreciationIn: asOf, redevableIdentifieIn: input.identifiedTaxpayer, operationsToutesEnFranchiseIn: input.allOperationsUnderFranchise })
+  const { texte } = Cgi287.texteApplicable({ dateAppreciationIn: asOf })
+  if (!r.applicable || texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [CGI287_SOURCES[texte.tag]], returnDue: r.declarationDue, franchiseOperationsShown: r.operationsEnFranchiseDeclarees }
+}
+
 const transitional = (end: string | undefined): R.Option<R.CDate> => (end === undefined ? R.absent : R.present(day(end)))
 
 export interface SimplifiedRegimeEnd {

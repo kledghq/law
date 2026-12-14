@@ -14,8 +14,8 @@ d'affaires imposable à la TVA, l'année civile précédente ou, l'année de
 constitution de l'assujetti unique, cette année-là (2° et dernier alinéa :
 l'appelant donne les chiffres de l'année qui convient). Il dit aussi le
 premier jour de l'article (`premier_jour`, le 16 février 2025, date d'effet
-de sa première rédaction, LEGIARTI000051203013) et le seuil du 2°
-(`seuil_ouvrant_droit`, 90 %), quelle que soit la date d'appréciation.
+de sa première rédaction, LEGIARTI000051203013), quelle que soit la date
+d'appréciation.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -38,11 +38,13 @@ déclaration champ d'application ExonérationMembre:
   entrée chiffre_affaires_imposable contenu argent
   résultat texte contenu Texte
   résultat part_ouvrant_droit contenu décimal
+  # Part du chiffre d'affaires ouvrant droit à déduction à partir de laquelle
+  # le membre est exonéré (« 90 % au moins »), donnée en résultat pour que
+  # l'API l'expose.
+  résultat part_minimale contenu décimal
   résultat exonération contenu booléen
   # Premier jour de la première rédaction de l'article.
   résultat premier_jour contenu date
-  # 2° : « au moins égal à 90 % ».
-  résultat seuil_ouvrant_droit contenu décimal
 ```
 
 ### Texte applicable
@@ -142,16 +144,18 @@ champ d'application ExonérationMembre:
 
   # 1° et 2°, dans les deux rédactions (celle de 2027 vise les articles
   # L. 234-2 et L. 221-3 du CIBS au lieu des articles 256 C et 271).
+  # Sans rédaction applicable, pas de seuil (l'exonération est refusée).
+  définition part_minimale égal à 0,0
+  exception
+  définition part_minimale sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 90 %
   définition exonération égal à
     non (texte sous forme AucunTexte)
     et non redevable_hors_assujetti_unique
-    et part_ouvrant_droit >= seuil_ouvrant_droit
+    et part_ouvrant_droit >= part_minimale
 
   # Le premier jour de la rédaction Cgi231a_2025_02_16 (TexteApplicable).
   définition premier_jour égal à |2025-02-16|
-  # « au moins égal à 90 % du montant total de son chiffre d'affaires
-  # imposable ».
-  définition seuil_ouvrant_droit égal à 90 %
 ```
 
 ### Tests
@@ -246,5 +250,20 @@ champ d'application TestPremierJour:
   assertion premier.exonération
   assertion premier.texte = Cgi231a_2025_02_16
   assertion aujourd_hui.premier_jour = |2025-02-16|
-  assertion aujourd_hui.seuil_ouvrant_droit = 0,9
+  assertion aujourd_hui.part_minimale = 0,9
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r contenu ExonérationMembre
+
+champ d'application TestParamètres:
+  définition r égal à résultat de ExonérationMembre avec {
+    -- date_appréciation: |2025-02-16|
+    -- redevable_hors_assujetti_unique: faux
+    -- chiffre_affaires_ouvrant_droit_à_déduction: 0 €
+    -- chiffre_affaires_imposable: 0 €
+  }
+  assertion r.part_minimale = 90 %
 ```

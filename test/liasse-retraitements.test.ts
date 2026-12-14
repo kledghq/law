@@ -12,6 +12,16 @@ describe('lines of the adjustments (2033-B-SD, 2058-A-SD)', () => {
     expect(line('corporateTax').addBack).toBe(true)
     expect(line('finesAndPenalties')).toMatchObject({ line: '330', addBack: true })
     expect(line('carryBackClaim').addBack).toBe(false)
+    expect(line('participationNetGain')).toMatchObject({ line: '350', dont: null, addBack: false })
+    expect(line('participationNetLoss')).toMatchObject({ line: '330', addBack: true })
+    expect(line('participationCostShare')).toMatchObject({ line: '330', dont: null, addBack: true })
+  })
+
+  it.each([2025, 2026])('places the long-term items of the 0 %% rate on the 2058-A, millésime %i', (m) => {
+    const line = (adjustment: Parameters<typeof liasseAdjustmentLine>[0]['adjustment']) => held(liasseAdjustmentLine({ millesime: m, regime: 'normal', adjustment }))
+    expect(line('participationNetGain')).toMatchObject({ line: 'WH', dont: null, addBack: false })
+    expect(line('participationNetLoss')).toMatchObject({ line: 'ZN', dont: null, addBack: true })
+    expect(line('participationCostShare')).toMatchObject({ line: 'WQ', dont: 'M8', addBack: true })
   })
 
   it('places the adjustments of the normal regime', () => {

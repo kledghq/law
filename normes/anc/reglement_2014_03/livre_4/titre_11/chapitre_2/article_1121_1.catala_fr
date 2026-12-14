@@ -91,6 +91,62 @@ déclaration champ d'application NatureDesVentes:
   # Un rabais, une remise ou une ristourne accordé (709), qui vient en
   # diminution des ventes.
   résultat rabais_remises_ristournes contenu booléen
+
+déclaration énumération Rôle:
+  # 207 « Fonds commercial »
+  -- FondsCommercial
+  # 2907 « Fonds commercial (sous 290 Dépréciations des immobilisations incorporelles) »
+  -- DépréciationDuFondsCommercial
+  # 1515 « Provisions pour pertes de change »
+  -- ProvisionsPourPertesDeChange
+  # 261 « Titres de participation »
+  -- TitresDeParticipation
+  # 2961 « Titres de participation (sous 296 Dépréciations des participations et créances rattachées à des participations) »
+  -- DépréciationDesTitresDeParticipation
+  # 40 « Fournisseurs et comptes rattachés »
+  -- Fournisseurs
+  # 41 « Clients et comptes rattachés »
+  -- Clients
+  # 431 « Sécurité sociale »
+  -- SécuritéSociale
+  # 437 « Autres organismes sociaux »
+  -- AutresOrganismesSociaux
+  # 517 « Autres organismes financiers »
+  -- AutresOrganismesFinanciers
+  # 58 « Virements internes »
+  -- VirementsInternes
+  # 616 « Primes d'assurances »
+  -- PrimesDAssurances
+  # 627 « Services bancaires et assimilés »
+  -- ServicesBancaires
+  # 6278 « Autres frais et commissions sur prestations de services »
+  -- AutresFraisEtCommissionsSurPrestations
+  # 6352 « Taxe sur le chiffre d'affaires non récupérables »
+  -- TaxeSurLeChiffreDAffairesNonRécupérable
+  # 658 « Pénalités et autres charges »
+  -- AutresChargesDeGestion
+  # 6616 « Intérêts bancaires et sur opérations de financement (escompte…) »
+  -- IntérêtsBancaires
+  # 666 « Pertes de change financières »
+  -- PertesDeChangeFinancières
+  # 6865 « Dotations aux provisions financières »
+  -- DotationsAuxProvisionsFinancières
+  # 706 « Prestations de services »
+  -- PrestationsDeServices
+  # 758 « Indemnités et autres produits »
+  -- AutresProduitsDeGestion
+  # 766 « Gains de change financiers »
+  -- GainsDeChangeFinanciers
+  # 7865 « Reprises sur provisions financières »
+  -- ReprisesSurProvisionsFinancières
+
+déclaration champ d'application CompteDuRôle:
+  entrée date_appréciation contenu date
+  entrée rôle contenu Rôle
+  interne plan contenu CompteDuPlan
+  résultat applicable contenu booléen
+  résultat numéro contenu entier
+  résultat dans_la_liste contenu booléen
 ```
 
 ### Texte applicable
@@ -127,6 +183,54 @@ champ d'application CompteDuPlan:
   définition dans_la_liste égal à plan.comptes contient numéro
   définition facultatif égal à plan.comptes_en_italiques contient numéro
   définition du_plan_minimal égal à plan.plan_minimal contient numéro
+```
+
+### Comptes nommés par leur intitulé
+
+Le champ d'application `CompteDuRôle` donne le numéro du compte de la liste
+qui porte un intitulé (énumération `Rôle`, chaque cas avec l'intitulé
+qu'il recopie de la liste ci-dessus), pour que les règles qui nomment un
+compte par ce qu'il enregistre n'écrivent pas son numéro : 207 et 2907
+(fonds commercial et sa dépréciation, sous 290), 1515, 261 et 2961 (sous
+296), les rubriques 40 et 41, 431, 437, 517, 58, 616, 627, 6278, 6352, 658,
+6616, 666, 6865, 706, 758, 766 et 7865. Ce que l'intitulé couvre (quelle
+opération va à quel compte) est dit par les articles du titre I du livre
+IV, non par la liste ; le choix d'un compte pour une opération que le
+texte ne range pas reste à l'appelant.
+
+```catala
+champ d'application CompteDuRôle:
+  définition numéro égal à
+    selon rôle sous forme
+    -- FondsCommercial: 207
+    -- DépréciationDuFondsCommercial: 2907
+    -- ProvisionsPourPertesDeChange: 1515
+    -- TitresDeParticipation: 261
+    -- DépréciationDesTitresDeParticipation: 2961
+    -- Fournisseurs: 40
+    -- Clients: 41
+    -- SécuritéSociale: 431
+    -- AutresOrganismesSociaux: 437
+    -- AutresOrganismesFinanciers: 517
+    -- VirementsInternes: 58
+    -- PrimesDAssurances: 616
+    -- ServicesBancaires: 627
+    -- AutresFraisEtCommissionsSurPrestations: 6278
+    -- TaxeSurLeChiffreDAffairesNonRécupérable: 6352
+    -- AutresChargesDeGestion: 658
+    -- IntérêtsBancaires: 6616
+    -- PertesDeChangeFinancières: 666
+    -- DotationsAuxProvisionsFinancières: 6865
+    -- PrestationsDeServices: 706
+    -- AutresProduitsDeGestion: 758
+    -- GainsDeChangeFinanciers: 766
+    -- ReprisesSurProvisionsFinancières: 7865
+  définition plan égal à résultat de CompteDuPlan avec {
+    -- date_appréciation: date_appréciation
+    -- numéro: numéro
+  }
+  définition applicable égal à plan.applicable
+  définition dans_la_liste égal à plan.dans_la_liste
 ```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 133
@@ -1848,4 +1952,27 @@ champ d'application TestNatureDesVentesDates:
   définition aujourd_hui égal à résultat de NatureDesVentes avec {
     -- date_appréciation: |2026-12-13| -- racine: 706 -- subdivision: 0 }
   assertion aujourd_hui.applicable = vrai
+
+#[test]
+déclaration champ d'application TestComptesDesRôles:
+  résultat hors_liste contenu liste de entier
+  résultat veille contenu CompteDuRôle
+  résultat fonds contenu CompteDuRôle
+
+champ d'application TestComptesDesRôles:
+  # Chaque rôle nomme un compte de la liste.
+  définition hors_liste égal à
+    transforme chaque c parmi
+      (liste de r parmi [FondsCommercial; DépréciationDuFondsCommercial; ProvisionsPourPertesDeChange; TitresDeParticipation; DépréciationDesTitresDeParticipation; Fournisseurs; Clients; SécuritéSociale; AutresOrganismesSociaux; AutresOrganismesFinanciers; VirementsInternes; PrimesDAssurances; ServicesBancaires; AutresFraisEtCommissionsSurPrestations; TaxeSurLeChiffreDAffairesNonRécupérable; AutresChargesDeGestion; IntérêtsBancaires; PertesDeChangeFinancières; DotationsAuxProvisionsFinancières; PrestationsDeServices; AutresProduitsDeGestion; GainsDeChangeFinanciers; ReprisesSurProvisionsFinancières]
+       tel que non (résultat de CompteDuRôle avec {
+         -- date_appréciation: |2025-01-01| -- rôle: r }).dans_la_liste)
+    en (résultat de CompteDuRôle avec {
+         -- date_appréciation: |2025-01-01| -- rôle: c }).numéro
+  assertion hors_liste = []
+  définition fonds égal à résultat de CompteDuRôle avec {
+    -- date_appréciation: |2026-12-13| -- rôle: DépréciationDuFondsCommercial }
+  assertion fonds.numéro = 2907
+  définition veille égal à résultat de CompteDuRôle avec {
+    -- date_appréciation: |2024-12-31| -- rôle: FondsCommercial }
+  assertion non veille.applicable
 ```

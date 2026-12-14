@@ -302,6 +302,21 @@ Kledg calls `@kledg/law` for it. `inventory.json` is the file to edit;
 `kledg.py inventory-check` fails when a row marked `calls` no longer
 imports the function it names from `@kledg/law`.
 
+## Support by company profile
+
+[SUPPORT.md](SUPPORT.md) answers "does Kledg cover this company?". A
+profile (`support/profiles.json`) fixes some facts about a company, such
+as its legal form and the tax on its profit, among the dimensions of
+`support/dimensions.json`. A row of `inventory.json` may say which
+profiles it concerns with `applies`, e.g. `{"form": ["@sarl-plural"]}`
+for a majority rule of the SARL; a row without it concerns every profile.
+For each profile and domain, SUPPORT.md counts the rules that apply and
+how many are settled. `python3 -I scripts/support.py build` writes
+SUPPORT.md and `support.json` (the same matrix, for Kledg to read);
+`support.py check` fails when a tag is unknown or either file is stale.
+Domains are tagged one at a time; `support/profiles.json` lists the
+domains done, and SUPPORT.md marks the others with *.
+
 ## The npm package
 
 The typed API and the generated code are published as

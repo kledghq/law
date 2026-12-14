@@ -15,6 +15,7 @@
 
 import * as R from '@kledg/catala-runtime'
 import { art, cents, day, iso, money, type Dated, type LawSource } from './common.js'
+import { percentOf } from './decimals.js'
 import type { SizeCategory } from './comptabilite.js'
 import * as L12316 from '../generated/Ccom_l123_16.js'
 import * as L12322 from '../generated/Ccom_l123_22.js'
@@ -357,8 +358,16 @@ export interface ManagementReportInput {
 export interface ManagementReport {
   /** Exempt from drawing up the report (IV). */
   exempt: boolean
-  /** Items of II the version in force asks for, beyond the situation, outlook, post-closing events, R&D and branches every version asks. */
+  /** Items of II the version in force asks for. */
   items: {
+    /** II (2018), II 1° (from 2025): situation of the year ended and its foreseeable outlook; every version. */
+    situationAndOutlook: boolean
+    /** Same sentence: significant events between the closing and the day the report is drawn up; every version. */
+    postClosingEvents: boolean
+    /** II (2018), II 2° (from 2025): research and development activities; every version. */
+    researchAndDevelopment: boolean
+    /** II (2018), II 3° (from 2025): existing branches (succursales); every version. */
+    branches: boolean
     /** II 1°: analysis of the debt position. */
     debtAnalysis: boolean
     /** II 4°: key performance indicators, as far as needed. */
@@ -404,6 +413,10 @@ export function managementReport(input: ManagementReportInput): Dated<Management
     sources: REPORT_SOURCES[texte.tag],
     exempt: r.dispensee,
     items: {
+      situationAndOutlook: r.situationEtEvolution,
+      postClosingEvents: r.evenementsPosterieurs,
+      researchAndDevelopment: r.rechercheEtDeveloppement,
+      branches: r.succursales,
       debtAnalysis: r.analyseEndettement,
       keyIndicators: r.indicateursClefs,
       risks: r.risquesEtIncertitudes,
@@ -781,6 +794,15 @@ export function accountsConfidentiality(input: AccountsConfidentialityInput): Da
   }
 }
 
+/** Shares of the legal reserve (C. com. L232-10): at least a twentieth (5 %) of the profit until the reserve reaches a tenth (10 %) of the capital. */
+export function legalReserveRates(input: { asOf: string }): Dated<{ profitSharePercent: number; capitalSharePercent: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = L23210.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = L23210.reserveLegale({ dateAppreciationIn: asOf, societeSoumiseIn: true, beneficeIn: 0n, pertesAnterieuresIn: 0n, reserveLegaleIn: 0n, capitalSocialIn: 0n })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: RESERVE_SOURCES[texte.tag], profitSharePercent: percentOf(r.fractionDuBenefice), capitalSharePercent: percentOf(r.fractionDuCapital) }
+}
+
 // Subsidiary (Code de commerce art. L233-1)
 
 const SUBSIDIARY_SOURCES: Versions<L2331.Texte> = {
@@ -794,6 +816,15 @@ export function isSubsidiary(input: { asOf: string; capitalBasisPoints: number }
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
   const r = L2331.filiale({ dateAppreciationIn: asOf, fractionDuCapitalIn: share(input.capitalBasisPoints, 'capitalBasisPoints') })
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: SUBSIDIARY_SOURCES[texte.tag], subsidiary: r.filiale }
+}
+
+/** Share of the capital above which a company is a subsidiary (C. com. L233-1: more than half, 50 % excluded). */
+export function subsidiaryThreshold(input: { asOf: string }): Dated<{ capitalAbovePercent: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = L2331.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = L2331.filiale({ dateAppreciationIn: asOf, fractionDuCapitalIn: R.Decimal.of('0') })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: SUBSIDIARY_SOURCES[texte.tag], capitalAbovePercent: percentOf(r.seuil) }
 }
 
 // Participation (Code de commerce art. L233-2), with the subsidiary of L233-1

@@ -36,6 +36,15 @@ déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
 
+# Paramètres de l'article : la part de l'impôt de référence que représente
+# chaque acompte (1, « le quart ») et l'impôt de référence jusqu'auquel les
+# redevables sont dispensés (3). Acompte les lit ici.
+déclaration champ d'application ParamètresAcompte:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat fraction_de_l_impôt contenu décimal
+  résultat seuil_dispense contenu argent
+
 déclaration champ d'application Acompte:
   # Date d'échéance de l'acompte.
   entrée date_appréciation contenu date
@@ -46,12 +55,10 @@ déclaration champ d'application Acompte:
   entrée taux_réduit contenu booléen
   interne texte contenu Texte
   interne prorata contenu décimal
+  interne paramètres contenu ParamètresAcompte
   résultat bénéfice_douze_mois contenu argent
   résultat impôt_référence contenu argent
   résultat dispensé contenu booléen
-  # 3 : le montant que l'impôt de référence ne doit pas excéder (0 sans
-  # texte).
-  résultat seuil_de_dispense contenu argent
   résultat acompte contenu argent
 
 déclaration champ d'application ExerciceDeRéférence:
@@ -107,6 +114,15 @@ En cas d'exercice d'une durée inférieure ou supérieure à un an, les acomptes
 sont calculés sur la base des bénéfices rapportés à une période de douze mois.
 
 ```catala
+champ d'application ParamètresAcompte:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « chacun des acomptes est égal au quart de l'impôt liquidé »
+  définition fraction_de_l_impôt
+  sous condition texte sous forme Cgian3359_2007_01_01
+  conséquence égal à 1,0 / 4,0
+
 champ d'application ExerciceDeRéférence:
   définition texte égal à
     (résultat de TexteApplicable avec
@@ -132,6 +148,9 @@ champ d'application Acompte:
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
+  définition paramètres égal à
+    résultat de ParamètresAcompte avec
+      { -- date_appréciation: date_appréciation }
 
   définition prorata égal à
     selon durée_exercice sous forme
@@ -160,7 +179,8 @@ champ d'application Acompte:
     sinon
       (résultat de Cgi_1668.ArrondiAcompte avec {
         -- date_appréciation: date_appréciation
-        -- montant: impôt_référence / 4,0 }).montant_arrondi
+        -- montant: impôt_référence * paramètres.fraction_de_l_impôt })
+      .montant_arrondi
 ```
 
 2. Pour les sociétés en commandite simple et les sociétés en participation
@@ -174,11 +194,13 @@ montant de l'impôt de référence mentionné aux alinéas précédents n'excèd
 3 000 euros.
 
 ```catala
+champ d'application ParamètresAcompte:
+  définition seuil_dispense
+  sous condition texte sous forme Cgian3359_2007_01_01
+  conséquence égal à 3 000 €
+
 champ d'application Acompte:
-  définition seuil_de_dispense égal à
-    si texte sous forme Cgian3359_2007_01_01 alors 3 000 € sinon 0 €
-  définition dispensé sous condition texte sous forme Cgian3359_2007_01_01
-  conséquence égal à impôt_référence <= seuil_de_dispense
+  définition dispensé égal à impôt_référence <= paramètres.seuil_dispense
 ```
 
 ### Tests
@@ -225,7 +247,6 @@ champ d'application TestDispense:
     -- taux_réduit: vrai
   }
   assertion r.impôt_référence = 3 000 €
-  assertion r.seuil_de_dispense = 3 000 €
   assertion r.dispensé = vrai
   assertion r.acompte = 0 €
 
@@ -262,6 +283,16 @@ champ d'application TestAuDelàDe2Puissance31:
 ```
 
 ```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r contenu ParamètresAcompte
+
+champ d'application TestParamètres:
+  définition r égal à résultat de ParamètresAcompte
+    avec { -- date_appréciation: |2007-01-01| }
+  assertion r.fraction_de_l_impôt = 0,25
+  assertion r.seuil_dispense = 3 000 €
+
 #[test]
 déclaration champ d'application TestExerciceDeRéférence:
   résultat mars contenu ExerciceDeRéférence

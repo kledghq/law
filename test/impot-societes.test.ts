@@ -111,13 +111,6 @@ describe('IS acomptes', () => {
   it('is a quarter of the reference IS, rounded to the euro', () => {
     expect(applied(corporateTaxInstalment({ asOf: '2026-03-15', referenceProfitCents: eur(100_000), length: { months: 12 }, reducedRate: true }))).toMatchObject({ referenceTaxCents: eur(20_750), exempt: false, instalmentCents: eur(5_188) })
   })
-  it('gives the 3 000 € of ann. III art. 359, 3 as a value', () => {
-    const on = (asOf: string) => corporateTaxInstalment({ asOf, referenceProfitCents: 0, length: { months: 12 }, reducedRate: false })
-    expect(applied(on('2026-12-13')).exemptionThresholdCents).toBe(300_000)
-    // The function answers from 2023-01-01, the first version of art. 219 held (art. 359 itself from 2007).
-    expect(applied(on('2023-01-01')).exemptionThresholdCents).toBe(300_000)
-    expect(on('2022-12-31').applicable).toBe(false)
-  })
   it('is not due at 3 000 € of reference IS or less', () => {
     expect(applied(corporateTaxInstalment({ asOf: '2026-06-15', referenceProfitCents: eur(20_000), length: { months: 12 }, reducedRate: true }))).toMatchObject({ exempt: true, instalmentCents: 0 })
   })

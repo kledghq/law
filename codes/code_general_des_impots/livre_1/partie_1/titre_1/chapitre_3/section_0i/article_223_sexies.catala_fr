@@ -45,6 +45,15 @@ déclaration champ d'application ContributionHautsRevenus:
   # années précédentes pour plus de la moitié de ses revenus.
   entrée passible_deux_années_précédentes contenu booléen
   interne texte contenu Texte
+  # Le barème du I, 1, donné en résultat pour que l'API l'expose : les deux
+  # limites pour une personne seule et pour un couple soumis à imposition
+  # commune, et les deux taux.
+  résultat premier_seuil_personne_seule contenu argent
+  résultat second_seuil_personne_seule contenu argent
+  résultat premier_seuil_imposition_commune contenu argent
+  résultat second_seuil_imposition_commune contenu argent
+  résultat premier_taux contenu décimal
+  résultat second_taux contenu décimal
   interne premier_seuil contenu argent
   interne second_seuil contenu argent
   interne barème contenu argent dépend de revenu contenu argent
@@ -148,16 +157,26 @@ champ d'application ContributionHautsRevenus:
       { -- date_appréciation: date_appréciation }).texte
 
   # I, 1, deuxième et troisième alinéas.
+  définition premier_seuil_personne_seule égal à 250 000 €
+  définition second_seuil_personne_seule égal à 500 000 €
+  définition premier_seuil_imposition_commune égal à 500 000 €
+  définition second_seuil_imposition_commune égal à 1 000 000 €
+  définition premier_taux égal à 3 %
+  définition second_taux égal à 4 %
   définition premier_seuil égal à
-    si imposition_commune alors 500 000 € sinon 250 000 €
+    si imposition_commune alors premier_seuil_imposition_commune
+    sinon premier_seuil_personne_seule
   définition second_seuil égal à
-    si imposition_commune alors 1 000 000 € sinon 500 000 €
+    si imposition_commune alors second_seuil_imposition_commune
+    sinon second_seuil_personne_seule
   définition barème de revenu égal à
     si texte sous forme AucunTexte alors 0 €
     sinon si revenu <= premier_seuil alors 0 €
-    sinon si revenu <= second_seuil alors (revenu - premier_seuil) * 3 %
+    sinon si revenu <= second_seuil
+    alors (revenu - premier_seuil) * premier_taux
     sinon
-      (second_seuil - premier_seuil) * 3 % + (revenu - second_seuil) * 4 %
+      (second_seuil - premier_seuil) * premier_taux
+      + (revenu - second_seuil) * second_taux
 
   définition contribution_sans_lissage égal à
     barème de revenu_fiscal_de_référence
@@ -310,4 +329,26 @@ champ d'application TestLissage:
   assertion non année_précédente_trop_haute.lissage_applicable
   assertion année_précédente_trop_haute.contribution = 15 500 €
   assertion non non_passible.lissage_applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r contenu ContributionHautsRevenus
+
+champ d'application TestParamètres:
+  définition r égal à résultat de ContributionHautsRevenus avec {
+    -- date_appréciation: |2018-01-01|
+    -- revenu_fiscal_de_référence: 0 €
+    -- imposition_commune: faux
+    -- revenu_année_précédente: 0 €
+    -- revenu_pénultième_année: 0 €
+    -- passible_deux_années_précédentes: faux
+  }
+  assertion r.premier_seuil_personne_seule = 250 000 €
+  assertion r.second_seuil_personne_seule = 500 000 €
+  assertion r.premier_seuil_imposition_commune = 500 000 €
+  assertion r.second_seuil_imposition_commune = 1 000 000 €
+  assertion r.premier_taux = 3 %
+  assertion r.second_taux = 4 %
 ```

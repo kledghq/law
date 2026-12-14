@@ -1,0 +1,187 @@
+{
+  "obligations": [
+    {
+      "id": "OTH-DAS2",
+      "domain": "other",
+      "label": "Declaration of fees, commissions and royalties paid to third parties (DAS2)",
+      "source": ["CGI art. 240", "CGI art. 241", "CGI ann. III art. 47", "CGI art. 1736, I, 1"],
+      "when": "if it paid a beneficiary fees, commissions, brokerage, rebates or royalties above the threshold admitted by the doctrine (2 400 € a year from the payments of 2024)",
+      "frequency": "each year; for a company at IS with the return of results, otherwise by the second working day after 1 May",
+      "kledg": {
+        "status": "partial",
+        "where": ["lib/deadlines/rules.ts", "lib/deadlines/engine.ts"],
+        "note": "Kledg gives the deadline and the threshold when the setting is turned on; it lists no beneficiary and produces no declaration. Supporting it would take the fees booked per supplier (accounts 6226, 6222, 651, with the Tiers record: SIRET, address) above the threshold, laid out as the online form or the DGFiP file."
+      },
+      "law": ["feesReturnDue", "feesReturnThreshold", "undeclaredSumsFine", "thirdPartyReturnPaperFine"]
+    },
+    {
+      "id": "OTH-IFU",
+      "domain": "other",
+      "label": "Déclaration des revenus de capitaux mobiliers (IFU, 2561), with a copy to each beneficiary",
+      "source": ["CGI art. 242 ter, 1", "CGI ann. III art. 49 D"],
+      "when": "if it paid dividends or interest (associates' current accounts, loans) during the year",
+      "frequency": "each year, before 16 February of the following year",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg (the 2065 only mentions it). Supporting it would take the dividends and interest paid per beneficiary (payments matched on 457 and 455, with the associé's identity, held as Person and Shareholder) and the IFU file; the law package has dividendFlatTax for the amounts withheld."
+      },
+      "law": ["dividendFlatTax"]
+    },
+    {
+      "id": "OTH-2777",
+      "domain": "other",
+      "label": "Withholding of the income tax instalment and social levies on dividends and interest paid to resident individuals, declared and paid on the 2777-SD",
+      "source": ["CGI art. 117 quater", "CGI art. 125 A", "CGI art. 1678 quater"],
+      "when": "if it pays dividends or interest to an associé who is a natural person resident in France (unless the associé asked for the exemption from the instalment)",
+      "frequency": "each payment, within the first fifteen days of the following month",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg: the remuneration simulator gives the flat tax of a planned dividend, nothing follows the payment. This is the main gap of a SASU paying a dividend to its president. Supporting it would take the payment of the dividend (date, beneficiary, gross amount), the 12,8 % instalment and the social levies withheld, laid out as the 2777 (the law package has dividendFlatTax and the rates)."
+      },
+      "law": ["dividendFlatTax", "solidarityLevy", "csgRate"]
+    },
+    {
+      "id": "OTH-WITHHOLDING-NON-RESIDENT",
+      "domain": "other",
+      "label": "Withholding tax on dividends paid to non-resident associés",
+      "source": ["CGI art. 119 bis, 2", "CGI art. 187", "CGI art. 1672"],
+      "when": "if it pays dividends to an associé whose tax residence or seat is outside France",
+      "frequency": "each payment",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg. Supporting it would take the residence of each associé and the treaty rate, on top of what OTH-2777 needs."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-2062",
+      "domain": "other",
+      "label": "Declaration of loan contracts (2062), filed by the borrower with its return of results",
+      "source": ["CGI art. 242 ter, 3", "CGI ann. III art. 49 B"],
+      "when": "if the company borrowed under a loan contract during the year (for instance from an associé) above the amount set by arrêté",
+      "frequency": "each year, with the return of results",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg. Supporting it would take the loans received (accounts 16 and 455 with their lender, date, amount, rate and term) and the 2062 layout."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-E-INVOICE-RECEPTION",
+      "domain": "other",
+      "label": "Receive the electronic invoices of French suppliers through an approved platform (plateforme agréée)",
+      "source": ["CGI art. 289 bis", "Décret n° 2022-1299 du 7 octobre 2022, art. 3"],
+      "when": "from 1 September 2026, every taxable person established in France, VAT franchise included",
+      "frequency": "continuous",
+      "kledg": {
+        "status": "partial",
+        "where": ["lib/invoices/e-invoice/parse-e-invoice.ts", "lib/invoices/import-e-invoice.service.ts"],
+        "note": "Kledg is not an approved platform and connects to none: the company chooses one, and Kledg imports the files it receives (Factur-X, CII, UBL) and keeps them as received. Supporting it end to end would take a connection to the API of one or more approved platforms to fetch received invoices."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-E-INVOICE-ISSUE",
+      "domain": "other",
+      "label": "Issue electronic invoices to French taxable customers through an approved platform",
+      "source": ["CGI art. 289 bis", "CGI ann. II art. 242 nonies A", "Décret n° 2022-1299 du 7 octobre 2022, art. 3"],
+      "when": "from 1 September 2026 for large companies and intermediate-sized companies, from 1 September 2027 for SMEs and micro companies",
+      "frequency": "each sale to a French taxable person",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg issues no invoice document and sends nothing (docs/factures-et-tiers.md); its invoice model already follows EN 16931. Supporting it would take generating Factur-X or UBL from the invoice record with the mentions of the reform and sending it through an approved platform's API."
+      },
+      "law": ["invoiceNumbering", "invoiceVatTotals"]
+    },
+    {
+      "id": "OTH-E-REPORTING",
+      "domain": "other",
+      "label": "E-reporting: transmission of the data of sales to consumers and of international operations, and of payment data, through an approved platform",
+      "source": ["CGI art. 290", "CGI art. 290 A", "Décret n° 2022-1299 du 7 octobre 2022, art. 3"],
+      "when": "same dates as the issue of electronic invoices; sales to consumers, intra-EU and export operations, purchases from abroad, payments of services",
+      "frequency": "periodic, by the platform",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg transmits no data (docs/conformite.md). It holds the invoices, the Stripe sales and the payments matched; supporting it would take summarising them by period and sending them through an approved platform."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-VEHICLE-TAXES",
+      "domain": "other",
+      "label": "Annual taxes on passenger vehicles used for the business (CO2 and pollutant emissions) and the yearly statement of the vehicles",
+      "source": ["CIBS art. L421-94", "CIBS art. L421-95", "CIBS art. L421-164", "CIBS art. D421-48"],
+      "when": "if it uses passenger vehicles for its business, including vehicles of employees or directors whose costs it reimburses",
+      "frequency": "each year, with the CA3 of January (annex 3310-A) or the CA12 of the exercice",
+      "kledg": {
+        "status": "partial",
+        "where": ["lib/corporate-tax/vehicle-taxes.ts", "lib/corporate-tax/vehicle-register.service.ts"],
+        "note": "The vehicle register serves as the yearly statement and Kledg computes both taxes and their lines; vehicles of employees or directors reimbursed by the company (L421-95, 2°: mileage share and allowance) are not covered. Supporting them would take the mileage reimbursed per vehicle."
+      },
+      "law": ["vehicleCo2TariffWltp", "vehicleCo2TariffNedc", "vehicleCo2TariffPower", "vehiclePollutantTariff", "vehicleTaxAmount", "vehicleTaxWeightedTariff", "vehicleTaxExemption", "vehicleTaxFilingPeriod", "vehicleE85Allowance", "touristVehicleTaxLine", "companyBorneVehicleShare", "companyBorneVehicleMinoration"]
+    },
+    {
+      "id": "OTH-2746",
+      "domain": "other",
+      "label": "Taxe de 3 % on the market value of French real estate held by legal entities, or the annual 2746 declaration that exempts from it",
+      "source": ["CGI art. 990 D", "CGI art. 990 E", "CGI art. 990 F"],
+      "when": "if it owns real estate in France on 1 January, unless an exemption of CGI art. 990 E applies, for a company with its seat in France notably the yearly declaration of the property and of the associés holding more than 1 %",
+      "frequency": "each year, by 15 May",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg; concerns an SCI or a company owning premises. Supporting it would take the property owned (value at 1 January) and the associés above 1 %, which Kledg holds."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-C3S",
+      "domain": "other",
+      "label": "Contribution sociale de solidarité des sociétés (C3S)",
+      "source": ["CSS art. L137-30", "CSS art. L137-32"],
+      "when": "sociétés anonymes, SAS, SARL, sociétés en commandite and the other entities of the article, with a turnover of 19 million euros or more",
+      "frequency": "each year",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Above the size of Kledg's companies."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-VIGILANCE",
+      "domain": "other",
+      "label": "Obligation of vigilance: obtain from subcontractors their attestation of registration and of payment of social contributions",
+      "source": ["C. trav. art. L8222-1"],
+      "when": "for a contract of work or services above the amount set by decree, at the signature and every six months",
+      "frequency": "event-driven, then every six months",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg. Supporting it would take a document slot on the Tiers record with its date and a reminder every six months while invoices keep coming."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-BPF",
+      "domain": "other",
+      "label": "Bilan pédagogique et financier of a declared training provider",
+      "source": ["C. trav. art. R6352-23"],
+      "applies": {"trainingProvider": ["yes"]},
+      "when": null,
+      "frequency": "each year, for the last exercice closed",
+      "kledg": {
+        "status": "supported",
+        "where": ["lib/training-report", "lib/deadlines/rules.ts"],
+        "note": ""
+      },
+      "law": ["trainingReportFrameC", "trainingReportFrameD", "trainingReportDeadline", "TRAINING_REPORT_C_LINES"]
+    }
+  ]
+}

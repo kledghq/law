@@ -1,0 +1,153 @@
+> Module Cgi_235_ter
+
+## Code général des impôts, article 235 ter
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section VIII : Prélèvement spécial sur les bénéfices réalisés à l'occasion de la création d'une force de dissuasion._
+
+**Prélèvement de solidarité sur les revenus du patrimoine et les produits de
+placement (I et III).** Le champ PrélèvementDeSolidarité donne le taux, 7,5 %
+(III), et le prélèvement sur une assiette, celle de la contribution de
+l'article L. 136-6 (revenus du patrimoine) ou de l'article L. 136-7
+(produits de placement, dividendes compris) du code de la sécurité sociale
+(II), qui est une entrée. Le prélèvement est arrondi au centime le plus
+proche (le texte ne fixe pas l'arrondi ; il est recouvré comme la CSG de ces
+articles).
+
+La date d'appréciation est celle du fait générateur (paiement des produits
+de placement, année d'imposition des revenus du patrimoine). Une seule
+rédaction depuis le 1er janvier 2019 ; avant, pas de règle (le prélèvement
+de solidarité de 2 % puis 4,5 % de l'ancien article 1600-0 S n'est pas tenu).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi235ter_2019_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Revenus:
+  # I, 1° : revenus du patrimoine (CSS, art. L. 136-6).
+  -- RevenusDuPatrimoine
+  # I, 2° : produits de placement (CSS, art. L. 136-7).
+  -- ProduitsDePlacement
+
+déclaration champ d'application PrélèvementDeSolidarité:
+  entrée date_appréciation contenu date
+  entrée revenus contenu Revenus
+  # Assiette de la contribution de l'article L. 136-6 ou L. 136-7 (II).
+  entrée assiette contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat taux contenu décimal
+  résultat prélèvement contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi235ter_2019_01_01
+```
+
+### Version à compter du 2019-01-01 | LEGIARTI000037949145
+
+I.-Il est institué :
+
+1° Un prélèvement de solidarité sur les revenus du patrimoine mentionnés à
+l'article L. 136-6 du code de la sécurité sociale ;
+
+2° Un prélèvement de solidarité sur les produits de placement mentionnés à
+l'article L. 136-7 du même code.
+
+```catala
+champ d'application PrélèvementDeSolidarité:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition taux sous condition texte sous forme AucunTexte
+  conséquence égal à 0,0
+  définition prélèvement égal à assiette * taux
+```
+
+II.-Le prélèvement de solidarité mentionné au 1° du I du présent article est
+assis, contrôlé et recouvré selon les mêmes règles et sous les mêmes sûretés,
+privilèges et sanctions que la contribution mentionnée à l'article L. 136-6 du
+code de la sécurité sociale, sans qu'il soit fait application du I ter du même
+article L. 136-6.
+
+Le prélèvement de solidarité mentionné au 2° du I du présent article est
+assis, contrôlé et recouvré selon les mêmes règles et sous les mêmes sûretés,
+privilèges et sanctions que la contribution mentionnée à l'article L. 136-7 du
+code de la sécurité sociale, sans qu'il soit fait application du I ter du même
+article L. 136-7.
+
+III.-Le taux des prélèvements de solidarité mentionnés au I est fixé à 7,5 %.
+
+```catala
+champ d'application PrélèvementDeSolidarité:
+  définition taux sous condition texte sous forme Cgi235ter_2019_01_01
+  conséquence égal à 7,5 %
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestPremierJour:
+  résultat r contenu PrélèvementDeSolidarité
+
+champ d'application TestPremierJour:
+  définition r égal à
+    résultat de PrélèvementDeSolidarité avec {
+      -- date_appréciation: |2019-01-01|
+      -- revenus: ProduitsDePlacement
+      -- assiette: 1 000 € }
+  assertion r.applicable
+  assertion r.taux = 7,5 %
+  assertion r.prélèvement = 75 €
+
+#[test]
+déclaration champ d'application TestVeille:
+  résultat r contenu PrélèvementDeSolidarité
+
+champ d'application TestVeille:
+  définition r égal à
+    résultat de PrélèvementDeSolidarité avec {
+      -- date_appréciation: |2018-12-31|
+      -- revenus: ProduitsDePlacement
+      -- assiette: 1 000 € }
+  assertion non r.applicable
+  assertion r.prélèvement = 0 €
+
+#[test]
+déclaration champ d'application TestGrandeAssiette:
+  résultat r contenu PrélèvementDeSolidarité
+
+champ d'application TestGrandeAssiette:
+  # 2^31 centimes et plus ; 7,5 % de 30 000 000,01 € arrondi au centime.
+  définition r égal à
+    résultat de PrélèvementDeSolidarité avec {
+      -- date_appréciation: |2026-12-13|
+      -- revenus: RevenusDuPatrimoine
+      -- assiette: 30 000 000,01 € }
+  assertion r.prélèvement = 2 250 000,00 €
+```

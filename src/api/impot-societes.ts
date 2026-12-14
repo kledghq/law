@@ -2,18 +2,21 @@
 
 import * as R from '@kledg/catala-runtime'
 import { art, cents, count, day, iso, money, type Dated, type LawSource } from './common.js'
+import { percentOf } from './decimals.js'
 import * as Is from '../generated/Cgi_219.js'
+import * as Cegt from '../generated/Loi_2025_127_48.js'
 import * as Def from '../generated/Cgi_209.js'
 import * as Csb from '../generated/Cgi_235_ter_zc.js'
 import * as Cb from '../generated/Cgi_220_quinquies.js'
+import * as PreGroup from '../generated/Cgi_223_i.js'
 import * as Ac from '../generated/Cgian3_359.js'
 import * as Ac1668 from '../generated/Cgi_1668.js'
-import * as Decl from '../generated/Cgi_223.js'
 import * as Cal from '../generated/Cgian3_360_bis.js'
 import * as Crl from '../generated/Cgi_234_nonies.js'
 import * as CrlInstalment from '../generated/Cgi_234_duodecies.js'
 import * as CrlRate from '../generated/Cgi_234_quindecies.js'
 import * as Sumptuary from '../generated/Cgi_223_quater.js'
+import * as Decl from '../generated/Cgi_223.js'
 
 // Impôt sur les sociétés (CGI art. 219, I)
 
@@ -55,6 +58,30 @@ function lengthOf(length: ExerciceLength): Is.DureeExercice {
   return 'months' in length
     ? Is.DureeExercice.MoisEntiers(count(length.months, 'length.months'))
     : Is.DureeExercice.Jours(count(length.days, 'length.days'))
+}
+
+const CEGE_IDS: Record<Exclude<Cegt.Texte['tag'], 'AucunTexte'>, string> = {
+  Loi202512748_2025_02_16: 'LEGIARTI000051173173',
+  Loi202512748_2026_02_21: 'LEGIARTI000053542882',
+}
+
+/**
+ * The chiffre d'affaires réalisé en France of an exercice, « ramené le cas
+ * échéant à douze mois », as the contribution exceptionnelle sur les
+ * bénéfices des grandes entreprises reads it (loi n° 2025-127 du 14 février
+ * 2025, art. 48, II, second alinéa): by twelfths for whole months, else by
+ * days over 365 (the reading of CGI art. 219), rounded to the cent. `asOf`:
+ * the closing day of that exercice. The result feeds
+ * form2065ExceptionalContribution (turnoverCents, previousTurnoverCents).
+ * No rule before 16 February 2025.
+ */
+export function exceptionalContributionTurnover(input: { asOf: string; turnoverCents: number; length: ExerciceLength }): Dated<{ turnoverCents: number }> {
+  const d = day(input.asOf)
+  const { texte } = Cegt.texteApplicable({ dateAppreciationIn: d })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const length = 'months' in input.length ? Cegt.DureeExercice.MoisEntiers(count(input.length.months, 'length.months')) : Cegt.DureeExercice.Jours(count(input.length.days, 'length.days'))
+  const r = Cegt.chiffreDAffaires({ dateAppreciationIn: d, chiffreAffairesIn: money(input.turnoverCents, 'turnoverCents'), dureeExerciceIn: length })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('Loi n° 2025-127 du 14 février 2025, art. 48, II', CEGE_IDS[texte.tag])], turnoverCents: cents(r.chiffreAffairesDouzeMois) }
 }
 
 /** IS at 15 % (up to 42 500 € per twelve months, eligible SMEs) and 25 %, each rounded to the euro. */
@@ -302,6 +329,116 @@ export function carryBack(input: CarryBackInput): Dated<CarryBack> {
   }
 }
 
+// Deficits of a group member from before it joined (CGI art. 223 I, 1, a and 4)
+
+export interface PreGroupDeficitsInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  /** The member's own tax result before deficits, negative for a loss. */
+  memberResultCents: number
+  /** 4: profits and gains taken off its profit (debt waivers and subsidies deductible by the group company granting them, transfers of art. 223 F, free revaluation, gains of art. 210 A). */
+  profitsTakenOffCents?: number
+  /** 4: losses on transfers of art. 223 F added back. */
+  lossesAddedCents?: number
+  /** Deficits of exercices before it joined the group, carried forward at the opening. */
+  preGroupDeficitsCents: number
+  /** Debt waivers of a conciliation agreement or an insolvency procedure (art. 209, I, third paragraph). */
+  procedureWaiversCents?: number
+}
+
+/**
+ * Deficits a member of a tax group suffered before it joined: imputed on
+ * its own profit only (as 4 adjusts it), within the limit of art. 209, I,
+ * third paragraph (CGI art. 223 I, 1, a and 4). Since 2020-12-31.
+ */
+export function preGroupDeficits(input: PreGroupDeficitsInput): Dated<{ retainedProfitCents: number; imputedCents: number; remainingCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = PreGroup.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const d = Def.texteApplicable({ dateAppreciationIn: asOf }).texte
+  if (d.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = PreGroup.deficitsAnterieurs({
+    dateAppreciationIn: asOf,
+    resultatDeLaSocieteIn: money(input.memberResultCents, 'memberResultCents'),
+    profitsRetranchesIn: money(input.profitsTakenOffCents ?? 0, 'profitsTakenOffCents'),
+    pertesAjouteesIn: money(input.lossesAddedCents ?? 0, 'lossesAddedCents'),
+    deficitsAnterieursALEntreeIn: money(input.preGroupDeficitsCents, 'preGroupDeficitsCents'),
+    abandonsProcedureIn: money(input.procedureWaiversCents ?? 0, 'procedureWaiversCents'),
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 223 I, 1, a et 4', 'LEGIARTI000042909624'), ...DEFICIT_SOURCES[d.tag]],
+    retainedProfitCents: cents(r.beneficeRetenu),
+    imputedCents: cents(r.deficitImpute),
+    remainingCents: cents(r.deficitsRestants),
+  }
+}
+
+// Amount of the claim born of the carry-back (CGI art. 220 quinquies, I, fourth paragraph)
+
+export interface CarryBackClaimInput {
+  /** Closing day of the loss-making exercice, for which the option is exercised. */
+  asOf: string
+  /** Closing day of the previous exercice, whose IS is recomputed. */
+  previousClosing: string
+  /** Profit of the previous exercice taxed at the rates of CGI 219, I. */
+  previousTaxedProfitCents: number
+  /** Deficit carried back (carryBack().carriedBackCents). */
+  carriedBackCents: number
+  /** Chiffre d'affaires of the previous exercice. */
+  previousTurnoverCents: number
+  previousLength: ExerciceLength
+  capitalFullyPaidUp: boolean
+  heldByNaturalPersons75: boolean
+}
+
+export interface CarryBackClaim {
+  /** IS of the previous exercice at the rates of CGI 219, I (reduced SME rate included). */
+  taxPaidCents: number
+  /** The same IS on the profit less the deficit carried back. */
+  taxRecomputedCents: number
+  /** The excess of IS: the claim. */
+  claimCents: number
+}
+
+/**
+ * The claim born of the carry-back: "l'excédent d'impôt sur les sociétés
+ * résultant de l'application du premier alinéa", the IS of the previous
+ * exercice at the rates of CGI 219, I as in force at its closing, less the
+ * IS at the same rates once the deficit is deducted. No rule when the
+ * previous exercice closed before 2023-01-01 (CGI 219 is held from its
+ * 2023 version).
+ */
+export function carryBackClaim(input: CarryBackClaimInput): Dated<CarryBackClaim> {
+  const asOf = day(input.asOf)
+  const { texte } = Cb.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const previous = day(input.previousClosing)
+  const is = Is.texteApplicable({ dateAppreciationIn: previous }).texte
+  const r = Cb.montantDeLaCreance({
+    dateAppreciationIn: asOf,
+    dateCloturePrecedentIn: previous,
+    beneficeImposePrecedentIn: money(input.previousTaxedProfitCents, 'previousTaxedProfitCents'),
+    deficitReporteEnArriereIn: money(input.carriedBackCents, 'carriedBackCents'),
+    chiffreAffairesPrecedentIn: money(input.previousTurnoverCents, 'previousTurnoverCents'),
+    dureeExercicePrecedentIn: lengthOf(input.previousLength),
+    capitalEntierementLibereIn: input.capitalFullyPaidUp,
+    detentionPersonnesPhysiquesIn: input.heldByNaturalPersons75,
+  })
+  if (!r.applicable || is.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [...CARRY_BACK_SOURCES[texte.tag], ...IS_SOURCES[is.tag]],
+    taxPaidCents: cents(r.impotPaye),
+    taxRecomputedCents: cents(r.impotRecalcule),
+    claimCents: cents(r.creance),
+  }
+}
+
 // Claim born of the carry-back: use against the IS and refund (CGI art. 220 quinquies, I, fifth and sixth paragraphs)
 
 export interface CarryBackClaimUseInput {
@@ -480,8 +617,6 @@ export interface CorporateTaxInstalment {
   referenceTaxCents: number
   /** Reference IS of 3 000 € or less: no acompte. */
   exempt: boolean
-  /** The amount the reference IS must not exceed for the exemption (ann. III art. 359, 3): 3 000 €. */
-  exemptionThresholdCents: number
   /** A quarter of the reference IS, rounded to the euro. */
   instalmentCents: number
 }
@@ -511,7 +646,6 @@ export function corporateTaxInstalment(input: CorporateTaxInstalmentInput): Date
     profitTwelveMonthsCents: cents(r.beneficeDouzeMois),
     referenceTaxCents: cents(r.impotReference),
     exempt: r.dispense,
-    exemptionThresholdCents: cents(r.seuilDeDispense),
     instalmentCents: cents(r.acompte),
   }
 }
@@ -538,7 +672,8 @@ export function lastInstalmentMinimum(input: LastInstalmentInput): Dated<{ perce
     acomptesVersesIn: money(input.paidCents, 'paidCents'),
   })
   const minimumCents = cents(r.montantMinimal)
-  const percent = input.turnoverTwelveMonthsCents > 100_000_000_000 ? 98 : input.turnoverTwelveMonthsCents >= 25_000_000_000 ? 95 : 0
+  // The share of the estimated IS of art. 1668, 1, a and b, as the rule gives it (0 below 250 M€).
+  const percent = Math.round(percentOf(r.fraction)) as 0 | 95 | 98
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1668, 1', 'LEGIARTI000033836779')], percent, minimumCents }
 }
 
@@ -608,6 +743,125 @@ export function corporateTaxReturnDue(closing: string): Dated<{
     dueDate: iso(r.dateLimite),
     monthsAfterClosing: Number(r.moisApresLaCloture),
     workingDayAfterMay1: Number(r.jourOuvreApresLePremierMai),
+  }
+}
+
+// Figures of the rules above, read from the Catala that applies them
+
+export interface CorporateTaxRates {
+  /** Normal rate of art. 219, I (25). */
+  normalRatePercent: number
+  /** Reduced rate of art. 219, I, b (15). */
+  reducedRatePercent: number
+  /** Profit taxed at the reduced rate per twelve months (42 500 €). */
+  reducedRateCeilingCents: number
+  /** Chiffre d'affaires per twelve months up to which the reduced rate applies (10 000 000 €). */
+  reducedRateTurnoverCeilingCents: number
+}
+
+/** Rates of the IS and ceilings of the reduced rate (CGI art. 219, I and I, b) for an exercice closed on `asOf`. */
+export function corporateTaxRates(input: { asOf: string }): Dated<CorporateTaxRates> {
+  const asOf = day(input.asOf)
+  const { texte } = Is.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Is.impotSurLesSocietes({
+    dateAppreciationIn: asOf,
+    beneficeImposableIn: 0n,
+    chiffreAffairesIn: 0n,
+    dureeExerciceIn: Is.DureeExercice.MoisEntiers(12n),
+    capitalEntierementLibereIn: true,
+    detentionPersonnesPhysiquesIn: true,
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: IS_SOURCES[texte.tag].slice(0, 1),
+    normalRatePercent: percentOf(r.tauxNormal),
+    reducedRatePercent: percentOf(r.tauxReduit),
+    reducedRateCeilingCents: cents(r.plafondBeneficeDouzeMois),
+    reducedRateTurnoverCeilingCents: cents(r.plafondChiffreAffaires),
+  }
+}
+
+export interface SocialContributionRates {
+  /** Share of the IS (3,3). */
+  ratePercent: number
+  /** Allowance per twelve months (763 000 €). */
+  allowanceCents: number
+  /** Chiffre d'affaires per twelve months below which an eligible SME is exempt (7 630 000 €). */
+  exemptionTurnoverCents: number
+}
+
+/** Rate, allowance and exemption threshold of the contribution sociale (CGI art. 235 ter ZC, I) for an exercice closed on `asOf`. */
+export function socialContributionRates(input: { asOf: string }): Dated<SocialContributionRates> {
+  const asOf = day(input.asOf)
+  const { texte } = Csb.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Csb.parametresContributionSociale({ dateAppreciationIn: asOf })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: CSB_SOURCES[texte.tag].slice(0, 1),
+    ratePercent: percentOf(r.taux),
+    allowanceCents: cents(r.abattementDouzeMois),
+    exemptionTurnoverCents: cents(r.seuilExoneration),
+  }
+}
+
+export interface DeficitCarryForwardLimits {
+  /** Fixed part of the limit (1 000 000 €), before the debt waivers that raise it. */
+  fixedLimitCents: number
+  /** Share of the profit above the limit that deficits may absorb (50). */
+  shareAbovePercent: number
+}
+
+/** The limit of the deficits carried forward (CGI art. 209, I, third paragraph) for an exercice closed on `asOf`. */
+export function deficitCarryForwardLimits(input: { asOf: string }): Dated<DeficitCarryForwardLimits> {
+  const asOf = day(input.asOf)
+  const { texte } = Def.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Def.parametresImputationDeficits({ dateAppreciationIn: asOf })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: DEFICIT_SOURCES[texte.tag],
+    fixedLimitCents: cents(r.montantFixe),
+    shareAbovePercent: percentOf(r.fractionExcedent),
+  }
+}
+
+/** The fixed cap of the carry-back (CGI art. 220 quinquies, I: 1 000 000 €) for a deficit of an exercice closed on `asOf`. */
+export function carryBackCap(input: { asOf: string }): Dated<{ capCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Cb.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Cb.parametresReportEnArriere({ dateAppreciationIn: asOf })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: CARRY_BACK_SOURCES[texte.tag], capCents: cents(r.montantMaximal) }
+}
+
+export interface CorporateTaxInstalmentRates {
+  /** Share of the reference IS per acompte (25: a quarter). */
+  sharePercent: number
+  /** Reference IS up to which no acompte is due (3 000 €). */
+  exemptUpToCents: number
+}
+
+/** Share of each acompte of the IS and the reference IS up to which none is due (CGI ann. III art. 359, 1 and 3), on `asOf`. */
+export function corporateTaxInstalmentRates(input: { asOf: string }): Dated<CorporateTaxInstalmentRates> {
+  const asOf = day(input.asOf)
+  const { texte } = Ac.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Ac.parametresAcompte({ dateAppreciationIn: asOf })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: INSTALMENT_SOURCES.slice(0, 1),
+    sharePercent: percentOf(r.fractionDeLImpot),
+    exemptUpToCents: cents(r.seuilDispense),
   }
 }
 

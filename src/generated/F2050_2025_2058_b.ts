@@ -19,43 +19,138 @@ import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 import * as f2050_2025Arrondis from "./F2050_2025_arrondis.js"
 
-const $P0 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 38, 11, 38, 21, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P1 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 39, 12, 39, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P2 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 40, 12, 40, 32, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P3 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 41, 12, 41, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P4 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 42, 12, 42, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P5 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 43, 12, 43, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P6 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 50, 11, 50, 21, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P7 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 51, 12, 51, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P8 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 52, 12, 52, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P9 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 58, 5, 58, 97, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P10 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 61, 30, 61, 77, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P11 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 65, 5, 65, 67, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P12 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 66, 42, 66, 56, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P13 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 69, 30, 69, 52, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P14 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 72, 30, 72, 49, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P15 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 76, 5, 76, 97, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P16 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 80, 5, 80, 92, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P17 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 82, 5, 82, 91, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P18 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 298, 12, 298, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P19 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 303, 23, 309, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P20 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 310, 3, 310, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P21 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 311, 3, 311, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P22 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 312, 3, 312, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P23 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 313, 3, 313, 39, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P24 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 317, 12, 317, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P25 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 320, 23, 326, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P26 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 327, 3, 327, 31, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P27 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 328, 3, 328, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P28 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 329, 3, 329, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P29 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 330, 3, 330, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P30 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 334, 12, 334, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P31 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 337, 23, 343, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P32 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 344, 3, 344, 35, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P33 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 348, 12, 348, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P34 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 351, 23, 354, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P35 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 355, 3, 355, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P36 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 356, 3, 356, 31, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P0 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 42, 11, 42, 21, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P1 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 43, 12, 43, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P2 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 44, 12, 44, 32, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P3 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 45, 12, 45, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P4 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 46, 12, 46, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P5 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 47, 12, 47, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P6 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 54, 11, 54, 21, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P7 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 55, 12, 55, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P8 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 56, 12, 56, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P9 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 98, 12, 98, 18, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P10 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 118, 12, 118, 17, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P11 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 124, 5, 124, 97, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P12 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 127, 30, 127, 77, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P13 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 131, 5, 131, 67, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P14 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 132, 42, 132, 56, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P15 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 135, 30, 135, 52, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P16 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 138, 30, 138, 49, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P17 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 142, 5, 142, 97, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P18 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 146, 5, 146, 92, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P19 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 148, 5, 148, 91, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P20 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 255, 5, 269, 68, ["Formulaire", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P21 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 278, 27, 278, 89, ["Formulaire", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P22 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 400, 12, 400, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P23 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 405, 23, 411, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P24 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 412, 3, 412, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P25 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 413, 3, 413, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P26 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 414, 3, 414, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P27 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 415, 3, 415, 39, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P28 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 419, 12, 419, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P29 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 422, 23, 428, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P30 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 429, 3, 429, 31, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P31 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 430, 3, 430, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P32 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 431, 3, 431, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P33 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 432, 3, 432, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P34 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 436, 12, 436, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P35 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 439, 23, 445, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P36 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 446, 3, 446, 35, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P37 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 450, 12, 450, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P38 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 453, 23, 456, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P39 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 457, 3, 457, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P40 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 458, 3, 458, 31, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P41 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 462, 12, 462, 19, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P42 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 463, 12, 463, 19, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P43 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 466, 29, 467, 48, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P44 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 468, 3, 468, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P45 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 469, 29, 470, 31, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P46 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 471, 3, 471, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P47 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 472, 3, 473, 63, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P48 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 472, 13, 473, 63, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P49 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 477, 12, 477, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P50 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 480, 23, 480, 51, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P51 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 481, 3, 481, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P52 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 482, 3, 482, 39, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P53 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr", 482, 13, 482, 39, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+
+export type NatureDuCadreIII =
+  | R.Enum<"CongesAPayer", R.Unit>
+  | R.Enum<"ProvisionsPourRisquesEtCharges", R.Unit>
+  | R.Enum<"ProvisionsPourDepreciation", R.Unit>
+  | R.Enum<"ChargesAPayer", R.Unit>;
+export const NatureDuCadreIII = {
+  CongesAPayer: (v: R.Unit): NatureDuCadreIII => R.inj("CongesAPayer", v, 0),
+  ProvisionsPourRisquesEtCharges: (v: R.Unit): NatureDuCadreIII => R.inj("ProvisionsPourRisquesEtCharges", v, 1),
+  ProvisionsPourDepreciation: (v: R.Unit): NatureDuCadreIII => R.inj("ProvisionsPourDepreciation", v, 2),
+  ChargesAPayer: (v: R.Unit): NatureDuCadreIII => R.inj("ChargesAPayer", v, 3),
+} as const
+
+export type CaseDuCadreIII =
+  | R.Enum<"CaseZV", R.Unit>
+  | R.Enum<"CaseZW", R.Unit>
+  | R.Enum<"Case8X", R.Unit>
+  | R.Enum<"Case8Y", R.Unit>
+  | R.Enum<"Case8Z", R.Unit>
+  | R.Enum<"Case9A", R.Unit>
+  | R.Enum<"Case9B", R.Unit>
+  | R.Enum<"Case9C", R.Unit>
+  | R.Enum<"Case9D", R.Unit>
+  | R.Enum<"Case9E", R.Unit>
+  | R.Enum<"Case9F", R.Unit>
+  | R.Enum<"Case9G", R.Unit>
+  | R.Enum<"Case9H", R.Unit>
+  | R.Enum<"Case9J", R.Unit>
+  | R.Enum<"Case9K", R.Unit>
+  | R.Enum<"Case9L", R.Unit>
+  | R.Enum<"Case9M", R.Unit>
+  | R.Enum<"Case9N", R.Unit>
+  | R.Enum<"Case9P", R.Unit>
+  | R.Enum<"Case9R", R.Unit>
+  | R.Enum<"Case9S", R.Unit>
+  | R.Enum<"Case9T", R.Unit>;
+export const CaseDuCadreIII = {
+  CaseZV: (v: R.Unit): CaseDuCadreIII => R.inj("CaseZV", v, 0),
+  CaseZW: (v: R.Unit): CaseDuCadreIII => R.inj("CaseZW", v, 1),
+  Case8X: (v: R.Unit): CaseDuCadreIII => R.inj("Case8X", v, 2),
+  Case8Y: (v: R.Unit): CaseDuCadreIII => R.inj("Case8Y", v, 3),
+  Case8Z: (v: R.Unit): CaseDuCadreIII => R.inj("Case8Z", v, 4),
+  Case9A: (v: R.Unit): CaseDuCadreIII => R.inj("Case9A", v, 5),
+  Case9B: (v: R.Unit): CaseDuCadreIII => R.inj("Case9B", v, 6),
+  Case9C: (v: R.Unit): CaseDuCadreIII => R.inj("Case9C", v, 7),
+  Case9D: (v: R.Unit): CaseDuCadreIII => R.inj("Case9D", v, 8),
+  Case9E: (v: R.Unit): CaseDuCadreIII => R.inj("Case9E", v, 9),
+  Case9F: (v: R.Unit): CaseDuCadreIII => R.inj("Case9F", v, 10),
+  Case9G: (v: R.Unit): CaseDuCadreIII => R.inj("Case9G", v, 11),
+  Case9H: (v: R.Unit): CaseDuCadreIII => R.inj("Case9H", v, 12),
+  Case9J: (v: R.Unit): CaseDuCadreIII => R.inj("Case9J", v, 13),
+  Case9K: (v: R.Unit): CaseDuCadreIII => R.inj("Case9K", v, 14),
+  Case9L: (v: R.Unit): CaseDuCadreIII => R.inj("Case9L", v, 15),
+  Case9M: (v: R.Unit): CaseDuCadreIII => R.inj("Case9M", v, 16),
+  Case9N: (v: R.Unit): CaseDuCadreIII => R.inj("Case9N", v, 17),
+  Case9P: (v: R.Unit): CaseDuCadreIII => R.inj("Case9P", v, 18),
+  Case9R: (v: R.Unit): CaseDuCadreIII => R.inj("Case9R", v, 19),
+  Case9S: (v: R.Unit): CaseDuCadreIII => R.inj("Case9S", v, 20),
+  Case9T: (v: R.Unit): CaseDuCadreIII => R.inj("Case9T", v, 21),
+} as const
+
+export type CaseDesDeficits =
+  | R.Enum<"CaseK4", R.Unit>
+  | R.Enum<"CaseK4Bis", R.Unit>
+  | R.Enum<"CaseK4Ter", R.Unit>
+  | R.Enum<"CaseK5", R.Unit>
+  | R.Enum<"CaseK6", R.Unit>
+  | R.Enum<"CaseYJ", R.Unit>
+  | R.Enum<"CaseYK", R.Unit>;
+export const CaseDesDeficits = {
+  CaseK4: (v: R.Unit): CaseDesDeficits => R.inj("CaseK4", v, 0),
+  CaseK4Bis: (v: R.Unit): CaseDesDeficits => R.inj("CaseK4Bis", v, 1),
+  CaseK4Ter: (v: R.Unit): CaseDesDeficits => R.inj("CaseK4Ter", v, 2),
+  CaseK5: (v: R.Unit): CaseDesDeficits => R.inj("CaseK5", v, 3),
+  CaseK6: (v: R.Unit): CaseDesDeficits => R.inj("CaseK6", v, 4),
+  CaseYJ: (v: R.Unit): CaseDesDeficits => R.inj("CaseYJ", v, 5),
+  CaseYK: (v: R.Unit): CaseDesDeficits => R.inj("CaseYK", v, 6),
+} as const
 
 export interface SuiviDesDeficits {
   readonly ligneK5: R.Money;
@@ -68,6 +163,19 @@ export interface SuiviDesDeficits {
 export interface ProvisionsNonDeductibles {
   readonly ligneYn: R.Money;
   readonly ligneYo: R.Money;
+}
+
+export interface LigneDuCadreIII {
+  readonly dotation: CaseDuCadreIII;
+  readonly reprise: CaseDuCadreIII;
+}
+
+export interface CasesDuCadreIII {
+  readonly lignes: readonly (LigneDuCadreIII)[];
+}
+
+export interface CasesDesDeficits {
+  readonly cases: readonly (CaseDesDeficits)[];
 }
 
 export interface TestSuivi {
@@ -86,6 +194,15 @@ export interface TestProvisions {
   readonly r: ProvisionsNonDeductibles;
 }
 
+export interface TestCasesDuCadreIII {
+  readonly risques: CasesDuCadreIII;
+  readonly charges: CasesDuCadreIII;
+}
+
+export interface TestCasesDesDeficits {
+  readonly r: CasesDesDeficits;
+}
+
 export interface SuiviDesDeficitsIn {
   readonly ligneK4In: R.Money;
   readonly ligneK4BisIn: R.Money;
@@ -97,6 +214,13 @@ export interface SuiviDesDeficitsIn {
 export interface ProvisionsNonDeductiblesIn {
   readonly dotationsIn: readonly (R.Money)[];
   readonly reprisesIn: readonly (R.Money)[];
+}
+
+export interface CasesDuCadreIIIIn {
+  readonly natureIn: NatureDuCadreIII;
+}
+
+export interface CasesDesDeficitsIn {
 }
 
 export interface TestSuiviIn {
@@ -111,7 +235,13 @@ export interface TestImputationExcessiveIn {
 export interface TestProvisionsIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36];
+export interface TestCasesDuCadreIIIIn {
+}
+
+export interface TestCasesDesDeficitsIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53];
 
 export function suiviDesDeficits(suiviDesDeficitsIn: SuiviDesDeficitsIn): SuiviDesDeficits {
   let ligneK4!: R.Money;
@@ -143,7 +273,7 @@ export function suiviDesDeficits(suiviDesDeficitsIn: SuiviDesDeficitsIn): SuiviD
                 let arg!: readonly [R.Money, R.SourcePosition];
                 result = f2050_2025Arrondis.arrondiFiscal({ montantIn: montant });
                 result1 = { montantArrondi: result.montantArrondi };
-                arrondiDe__1 = R.present([result1.montantArrondi, loc[9]] as const);
+                arrondiDe__1 = R.present([result1.montantArrondi, loc[11]] as const);
                 if (arrondiDe__1.tag === "Absent") {
                   R.error("NoValue", loc[0]);
                 }
@@ -152,7 +282,7 @@ export function suiviDesDeficits(suiviDesDeficitsIn: SuiviDesDeficitsIn): SuiviD
                   return arg[0];
                 }
   };
-  ligneK5__1 = R.present([(arrondiDe(ligneXb) + arrondiDe(ligneXl)), loc[10]] as const);
+  ligneK5__1 = R.present([(arrondiDe(ligneXb) + arrondiDe(ligneXl)), loc[12]] as const);
   if (ligneK5__1.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -160,7 +290,7 @@ export function suiviDesDeficits(suiviDesDeficitsIn: SuiviDesDeficitsIn): SuiviD
     arg = ligneK5__1.value;
     ligneK5 = arg[0];
   }
-  ligneK6__1 = R.present([((arrondiDe(ligneK4) + arrondiDe(ligneK4Bis)) - ligneK5), loc[11]] as const);
+  ligneK6__1 = R.present([((arrondiDe(ligneK4) + arrondiDe(ligneK4Bis)) - ligneK5), loc[13]] as const);
   if (ligneK6__1.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -168,7 +298,7 @@ export function suiviDesDeficits(suiviDesDeficitsIn: SuiviDesDeficitsIn): SuiviD
     arg = ligneK6__1.value;
     ligneK6 = arg[0];
   }
-  imputationExcessive__1 = R.present([(ligneK6 < BigInt(0)), loc[12]] as const);
+  imputationExcessive__1 = R.present([(ligneK6 < BigInt(0)), loc[14]] as const);
   if (imputationExcessive__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -176,7 +306,7 @@ export function suiviDesDeficits(suiviDesDeficitsIn: SuiviDesDeficitsIn): SuiviD
     arg = imputationExcessive__1.value;
     imputationExcessive = arg[0];
   }
-  ligneYj__1 = R.present([arrondiDe(ligneXo), loc[13]] as const);
+  ligneYj__1 = R.present([arrondiDe(ligneXo), loc[15]] as const);
   if (ligneYj__1.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -184,7 +314,7 @@ export function suiviDesDeficits(suiviDesDeficitsIn: SuiviDesDeficitsIn): SuiviD
     arg = ligneYj__1.value;
     ligneYj = arg[0];
   }
-  ligneYk__1 = R.present([(ligneK6 + ligneYj), loc[14]] as const);
+  ligneYk__1 = R.present([(ligneK6 + ligneYj), loc[16]] as const);
   if (ligneYk__1.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -215,7 +345,7 @@ export function provisionsNonDeductibles(provisionsNonDeductiblesIn: ProvisionsN
                 let arg!: readonly [R.Money, R.SourcePosition];
                 result = f2050_2025Arrondis.arrondiFiscal({ montantIn: montant });
                 result1 = { montantArrondi: result.montantArrondi };
-                arrondiDe__1 = R.present([result1.montantArrondi, loc[15]] as const);
+                arrondiDe__1 = R.present([result1.montantArrondi, loc[17]] as const);
                 if (arrondiDe__1.tag === "Absent") {
                   R.error("NoValue", loc[6]);
                 }
@@ -227,7 +357,7 @@ export function provisionsNonDeductibles(provisionsNonDeductiblesIn: ProvisionsN
   ligneYn__1 = (total: R.Money, x: R.Money): R.Money => {
                  return (total + arrondiDe(x));
   };
-  ligneYn__2 = R.present([R.fold(ligneYn__1, BigInt(0), dotations), loc[16]] as const);
+  ligneYn__2 = R.present([R.fold(ligneYn__1, BigInt(0), dotations), loc[18]] as const);
   if (ligneYn__2.tag === "Absent") {
     R.error("NoValue", loc[7]);
   }
@@ -238,7 +368,7 @@ export function provisionsNonDeductibles(provisionsNonDeductiblesIn: ProvisionsN
   ligneYo__1 = (total__1: R.Money, x__1: R.Money): R.Money => {
                  return (total__1 + arrondiDe(x__1));
   };
-  ligneYo__2 = R.present([R.fold(ligneYo__1, BigInt(0), reprises), loc[17]] as const);
+  ligneYo__2 = R.present([R.fold(ligneYo__1, BigInt(0), reprises), loc[19]] as const);
   if (ligneYo__2.tag === "Absent") {
     R.error("NoValue", loc[8]);
   }
@@ -249,6 +379,51 @@ export function provisionsNonDeductibles(provisionsNonDeductiblesIn: ProvisionsN
   return { ligneYn: ligneYn, ligneYo: ligneYo };
 }
 
+export function casesDuCadreIII(casesDuCadreIIIIn: CasesDuCadreIIIIn): CasesDuCadreIII {
+  let nature!: NatureDuCadreIII;
+  let lignes!: readonly (LigneDuCadreIII)[];
+  let lignes__1!: readonly (LigneDuCadreIII)[];
+  let lignes__2!: R.Option<readonly [readonly (LigneDuCadreIII)[], R.SourcePosition]>;
+  let arg!: readonly [readonly (LigneDuCadreIII)[], R.SourcePosition];
+  nature = casesDuCadreIIIIn.natureIn;
+  if (nature.tag === "CongesAPayer") {
+    lignes__1 = [{ dotation: R.inj("CaseZV", R.UNIT, 0), reprise: R.inj("CaseZW", R.UNIT, 1) }];
+  }
+  else if (nature.tag === "ProvisionsPourRisquesEtCharges") {
+    lignes__1 = [{ dotation: R.inj("Case8X", R.UNIT, 2), reprise: R.inj("Case8Y", R.UNIT, 3) }, { dotation: R.inj("Case8Z", R.UNIT, 4), reprise: R.inj("Case9A", R.UNIT, 5) }, { dotation: R.inj("Case9B", R.UNIT, 6), reprise: R.inj("Case9C", R.UNIT, 7) }];
+  }
+  else if (nature.tag === "ProvisionsPourDepreciation") {
+    lignes__1 = [{ dotation: R.inj("Case9D", R.UNIT, 8), reprise: R.inj("Case9E", R.UNIT, 9) }, { dotation: R.inj("Case9F", R.UNIT, 10), reprise: R.inj("Case9G", R.UNIT, 11) }, { dotation: R.inj("Case9H", R.UNIT, 12), reprise: R.inj("Case9J", R.UNIT, 13) }];
+  }
+  else if (nature.tag === "ChargesAPayer") {
+    lignes__1 = [{ dotation: R.inj("Case9K", R.UNIT, 14), reprise: R.inj("Case9L", R.UNIT, 15) }, { dotation: R.inj("Case9M", R.UNIT, 16), reprise: R.inj("Case9N", R.UNIT, 17) }, { dotation: R.inj("Case9P", R.UNIT, 18), reprise: R.inj("Case9R", R.UNIT, 19) }, { dotation: R.inj("Case9S", R.UNIT, 20), reprise: R.inj("Case9T", R.UNIT, 21) }];
+  }
+  lignes__2 = R.present([lignes__1, loc[20]] as const);
+  if (lignes__2.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (lignes__2.tag === "Present") {
+    arg = lignes__2.value;
+    lignes = arg[0];
+  }
+  return { lignes: lignes };
+}
+
+export function casesDesDeficits(casesDesDeficitsIn: CasesDesDeficitsIn): CasesDesDeficits {
+  let cases!: readonly (CaseDesDeficits)[];
+  let cases__1!: R.Option<readonly [readonly (CaseDesDeficits)[], R.SourcePosition]>;
+  let arg!: readonly [readonly (CaseDesDeficits)[], R.SourcePosition];
+  cases__1 = R.present([[R.inj("CaseK4", R.UNIT, 0), R.inj("CaseK4Bis", R.UNIT, 1), R.inj("CaseK4Ter", R.UNIT, 2), R.inj("CaseK5", R.UNIT, 3), R.inj("CaseK6", R.UNIT, 4), R.inj("CaseYJ", R.UNIT, 5), R.inj("CaseYK", R.UNIT, 6)], loc[21]] as const);
+  if (cases__1.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (cases__1.tag === "Present") {
+    arg = cases__1.value;
+    cases = arg[0];
+  }
+  return { cases: cases };
+}
+
 export function testSuivi(testSuiviIn: TestSuiviIn): TestSuivi {
   let r!: SuiviDesDeficits;
   let result!: SuiviDesDeficits;
@@ -257,9 +432,9 @@ export function testSuivi(testSuiviIn: TestSuiviIn): TestSuivi {
   let arg!: readonly [SuiviDesDeficits, R.SourcePosition];
   result = suiviDesDeficits({ ligneK4In: BigInt(4000000000), ligneK4BisIn: BigInt(0), ligneXbIn: BigInt(0), ligneXlIn: BigInt(1600000000), ligneXoIn: BigInt(0) });
   result1 = { ligneK5: result.ligneK5, imputationExcessive: result.imputationExcessive, ligneK6: result.ligneK6, ligneYj: result.ligneYj, ligneYk: result.ligneYk };
-  r__1 = R.present([result1, loc[19]] as const);
+  r__1 = R.present([result1, loc[23]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[22]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -267,19 +442,19 @@ export function testSuivi(testSuiviIn: TestSuiviIn): TestSuivi {
   }
   if ((!(r.ligneK5 === BigInt(1600000000)))) {
     r;
-    R.error("AssertionFailed", loc[20]);
+    R.error("AssertionFailed", loc[24]);
   }
   if ((!(r.ligneK6 === BigInt(2400000000)))) {
     r;
-    R.error("AssertionFailed", loc[21]);
+    R.error("AssertionFailed", loc[25]);
   }
   if ((!(r.ligneYk === BigInt(2400000000)))) {
     r;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[26]);
   }
   if ((!(!r.imputationExcessive))) {
     r;
-    R.error("AssertionFailed", loc[23]);
+    R.error("AssertionFailed", loc[27]);
   }
   return { r: r };
 }
@@ -292,9 +467,9 @@ export function testDeficitNouveauEtTransfert(testDeficitNouveauEtTransfertIn: T
   let arg!: readonly [SuiviDesDeficits, R.SourcePosition];
   result = suiviDesDeficits({ ligneK4In: BigInt(1000000), ligneK4BisIn: BigInt(250000), ligneXbIn: BigInt(50000), ligneXlIn: BigInt(0), ligneXoIn: BigInt(2000050) });
   result1 = { ligneK5: result.ligneK5, imputationExcessive: result.imputationExcessive, ligneK6: result.ligneK6, ligneYj: result.ligneYj, ligneYk: result.ligneYk };
-  r__1 = R.present([result1, loc[25]] as const);
+  r__1 = R.present([result1, loc[29]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[28]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -302,19 +477,19 @@ export function testDeficitNouveauEtTransfert(testDeficitNouveauEtTransfertIn: T
   }
   if ((!(r.ligneK5 === BigInt(50000)))) {
     r;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[30]);
   }
   if ((!(r.ligneK6 === BigInt(1200000)))) {
     r;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[31]);
   }
   if ((!(r.ligneYj === BigInt(2000100)))) {
     r;
-    R.error("AssertionFailed", loc[28]);
+    R.error("AssertionFailed", loc[32]);
   }
   if ((!(r.ligneYk === BigInt(3200100)))) {
     r;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[33]);
   }
   return { r: r };
 }
@@ -327,9 +502,9 @@ export function testImputationExcessive(testImputationExcessiveIn: TestImputatio
   let arg!: readonly [SuiviDesDeficits, R.SourcePosition];
   result = suiviDesDeficits({ ligneK4In: BigInt(100000), ligneK4BisIn: BigInt(0), ligneXbIn: BigInt(0), ligneXlIn: BigInt(150000), ligneXoIn: BigInt(0) });
   result1 = { ligneK5: result.ligneK5, imputationExcessive: result.imputationExcessive, ligneK6: result.ligneK6, ligneYj: result.ligneYj, ligneYk: result.ligneYk };
-  r__1 = R.present([result1, loc[31]] as const);
+  r__1 = R.present([result1, loc[35]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[30]);
+    R.error("NoValue", loc[34]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -337,7 +512,7 @@ export function testImputationExcessive(testImputationExcessiveIn: TestImputatio
   }
   if ((!r.imputationExcessive)) {
     r;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[36]);
   }
   return { r: r };
 }
@@ -350,9 +525,9 @@ export function testProvisions(testProvisionsIn: TestProvisionsIn): TestProvisio
   let arg!: readonly [ProvisionsNonDeductibles, R.SourcePosition];
   result = provisionsNonDeductibles({ dotationsIn: [BigInt(0), BigInt(100050), BigInt(0), BigInt(0), BigInt(2200000000)], reprisesIn: [BigInt(0), BigInt(40000)] });
   result1 = { ligneYn: result.ligneYn, ligneYo: result.ligneYo };
-  r__1 = R.present([result1, loc[34]] as const);
+  r__1 = R.present([result1, loc[38]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[37]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -360,11 +535,91 @@ export function testProvisions(testProvisionsIn: TestProvisionsIn): TestProvisio
   }
   if ((!(r.ligneYn === BigInt(2200100100)))) {
     r;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[39]);
   }
   if ((!(r.ligneYo === BigInt(40000)))) {
     r;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[40]);
+  }
+  return { r: r };
+}
+
+export function testCasesDuCadreIII(testCasesDuCadreIIIIn: TestCasesDuCadreIIIIn): TestCasesDuCadreIII {
+  let risques!: CasesDuCadreIII;
+  let result!: CasesDuCadreIII;
+  let result1!: CasesDuCadreIII;
+  let risques__1!: R.Option<readonly [CasesDuCadreIII, R.SourcePosition]>;
+  let arg!: readonly [CasesDuCadreIII, R.SourcePosition];
+  let charges!: CasesDuCadreIII;
+  let result__1!: CasesDuCadreIII;
+  let result1__1!: CasesDuCadreIII;
+  let charges__1!: R.Option<readonly [CasesDuCadreIII, R.SourcePosition]>;
+  let testCasesDuCadreIII__1!: ((a0: LigneDuCadreIII) => boolean);
+  result = casesDuCadreIII({ natureIn: R.inj("ProvisionsPourRisquesEtCharges", R.UNIT, 1) });
+  result1 = { lignes: result.lignes };
+  risques__1 = R.present([result1, loc[43]] as const);
+  if (risques__1.tag === "Absent") {
+    R.error("NoValue", loc[41]);
+  }
+  else if (risques__1.tag === "Present") {
+    arg = risques__1.value;
+    risques = arg[0];
+  }
+  result__1 = casesDuCadreIII({ natureIn: R.inj("ChargesAPayer", R.UNIT, 3) });
+  result1__1 = { lignes: result__1.lignes };
+  charges__1 = R.present([result1__1, loc[45]] as const);
+  if (charges__1.tag === "Absent") {
+    R.error("NoValue", loc[42]);
+  }
+  else if (charges__1.tag === "Present") {
+    arg = charges__1.value;
+    charges = arg[0];
+  }
+  if ((!(R.length(risques.lignes) === BigInt(3)))) {
+    risques;
+    R.error("AssertionFailed", loc[44]);
+  }
+  if ((!(R.length(charges.lignes) === BigInt(4)))) {
+    charges;
+    R.error("AssertionFailed", loc[46]);
+  }
+  testCasesDuCadreIII__1 = (x: LigneDuCadreIII): boolean => {
+                             return R.eq(loc[48], { dotation: R.inj("Case9S", R.UNIT, 20), reprise: R.inj("Case9T", R.UNIT, 21) }, x);
+  };
+  if ((!(R.find(testCasesDuCadreIII__1, charges.lignes).tag === "Present"))) {
+    charges;
+    R.error("AssertionFailed", loc[47]);
+  }
+  return { risques: risques, charges: charges };
+}
+
+export function testCasesDesDeficits(testCasesDesDeficitsIn: TestCasesDesDeficitsIn): TestCasesDesDeficits {
+  let r!: CasesDesDeficits;
+  let result!: CasesDesDeficits;
+  let result1!: CasesDesDeficits;
+  let r__1!: R.Option<readonly [CasesDesDeficits, R.SourcePosition]>;
+  let arg!: readonly [CasesDesDeficits, R.SourcePosition];
+  let testCasesDesDeficits__1!: ((a0: CaseDesDeficits) => boolean);
+  result = casesDesDeficits({  });
+  result1 = { cases: result.cases };
+  r__1 = R.present([result1, loc[50]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[49]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(R.length(r.cases) === BigInt(7)))) {
+    r;
+    R.error("AssertionFailed", loc[51]);
+  }
+  testCasesDesDeficits__1 = (x: CaseDesDeficits): boolean => {
+                              return R.eq(loc[53], R.inj("CaseK4Ter", R.UNIT, 2), x);
+  };
+  if ((!(R.find(testCasesDesDeficits__1, r.cases).tag === "Present"))) {
+    r;
+    R.error("AssertionFailed", loc[52]);
   }
   return { r: r };
 }
@@ -466,6 +721,32 @@ export const __tests: Record<string, () => unknown> = {
     }
     testProvisionsTest = testProvisions1;
     return testProvisionsTest;
+  },
+  "TestCasesDuCadreIII": () => {
+    let testCasesDuCadreIII1!: TestCasesDuCadreIII;
+    let testCasesDuCadreIIITest!: TestCasesDuCadreIII;
+    testCasesDuCadreIII1 = testCasesDuCadreIII({  });
+    if ((!R.eq(loc[9], testCasesDuCadreIII1.risques.lignes, [{ dotation: R.inj("Case8X", R.UNIT, 2), reprise: R.inj("Case8Y", R.UNIT, 3) }, { dotation: R.inj("Case8Z", R.UNIT, 4), reprise: R.inj("Case9A", R.UNIT, 5) }, { dotation: R.inj("Case9B", R.UNIT, 6), reprise: R.inj("Case9C", R.UNIT, 7) }]))) {
+      testCasesDuCadreIII1;
+      R.error("AssertionFailed", loc[9], "Automatic test for lignes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[9], testCasesDuCadreIII1.charges.lignes, [{ dotation: R.inj("Case9K", R.UNIT, 14), reprise: R.inj("Case9L", R.UNIT, 15) }, { dotation: R.inj("Case9M", R.UNIT, 16), reprise: R.inj("Case9N", R.UNIT, 17) }, { dotation: R.inj("Case9P", R.UNIT, 18), reprise: R.inj("Case9R", R.UNIT, 19) }, { dotation: R.inj("Case9S", R.UNIT, 20), reprise: R.inj("Case9T", R.UNIT, 21) }]))) {
+      testCasesDuCadreIII1;
+      R.error("AssertionFailed", loc[9], "Automatic test for lignes: inconsistency between interpreter and runtime detected");
+    }
+    testCasesDuCadreIIITest = testCasesDuCadreIII1;
+    return testCasesDuCadreIIITest;
+  },
+  "TestCasesDesDéficits": () => {
+    let testCasesDesDeficits1!: TestCasesDesDeficits;
+    let testCasesDesDeficitsTest!: TestCasesDesDeficits;
+    testCasesDesDeficits1 = testCasesDesDeficits({  });
+    if ((!R.eq(loc[10], testCasesDesDeficits1.r.cases, [R.inj("CaseK4", R.UNIT, 0), R.inj("CaseK4Bis", R.UNIT, 1), R.inj("CaseK4Ter", R.UNIT, 2), R.inj("CaseK5", R.UNIT, 3), R.inj("CaseK6", R.UNIT, 4), R.inj("CaseYJ", R.UNIT, 5), R.inj("CaseYK", R.UNIT, 6)]))) {
+      testCasesDesDeficits1;
+      R.error("AssertionFailed", loc[10], "Automatic test for cases: inconsistency between interpreter and runtime detected");
+    }
+    testCasesDesDeficitsTest = testCasesDesDeficits1;
+    return testCasesDesDeficitsTest;
   },
 }
 

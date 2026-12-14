@@ -347,3 +347,78 @@ export function fecPairedFields(input: { asOf: string; fields: FecOptionalFields
   })
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [SOURCE], conforming: r.conforme, unpaired: r.zonesSeules.map((c) => FIELD_NAMES[c.tag]) }
 }
+
+const RECORD_SEPARATORS: Record<string, Fec.SeparateurDEnregistrement['tag']> = { '\r': 'RetourChariot', '\n': 'FinDeLigne', '\r\n': 'RetourChariotEtFinDeLigne' }
+const FIELD_SEPARATORS: Record<string, Fec.SeparateurDeZone['tag']> = { '\t': 'Tabulation', '|': 'BarreVerticale' }
+
+/**
+ * Whether the separators of a flat FEC are those of VI 1°: records
+ * separated by carriage return and/or line feed ("\r", "\n" or "\r\n",
+ * a), zones by a tab or "|" (c).
+ */
+export function fecSeparators(input: { asOf: string; recordSeparator: string; fieldSeparator: string }): Dated<{ recordSeparatorAllowed: boolean; fieldSeparatorAllowed: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = Fec.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return noRule(input.asOf)
+  const r = Fec.separateurs({
+    dateAppreciationIn: asOf,
+    separateurDEnregistrementIn: R.inj(RECORD_SEPARATORS[input.recordSeparator] ?? 'AutreSeparateurDEnregistrement', R.UNIT) as Fec.SeparateurDEnregistrement,
+    separateurDeZoneIn: R.inj(FIELD_SEPARATORS[input.fieldSeparator] ?? 'AutreSeparateurDeZone', R.UNIT) as Fec.SeparateurDeZone,
+  })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [SOURCE], recordSeparatorAllowed: r.enregistrementAdmis, fieldSeparatorAllowed: r.zoneAdmise }
+}
+
+/** The side a "Sens" value gives the amount (X): "D" and "+1" debit, "C" and "-1" credit; any other value (spaces inside included), none. */
+export function fecDirectionSide(input: { asOf: string; value: string }): Dated<{ side: 'debit' | 'credit' | null }> {
+  const asOf = day(input.asOf)
+  const { texte } = Fec.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return noRule(input.asOf)
+  const r = Fec.sensDuMontant({ dateAppreciationIn: asOf, valeurIn: sensOf(input.value.trim()) })
+  const side = r.cote.tag === 'Present' ? (r.cote.value.tag === 'AuDebit' ? 'debit' : 'credit') : null
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [SOURCE], side }
+}
+
+/**
+ * The value of a number of the FEC (XII 2°): decimal digits, the comma
+ * before the decimals, no thousands separator, signed by its first
+ * character or by the last one right of the decimals. `cents` is the value
+ * in cents when it has no more than two significant decimals and is a safe
+ * integer, else null (the text sets no number of decimals); `value` is the
+ * exact value as a decimal string with a point. Null when the value is not
+ * a FEC number (`isFecNumber`).
+ */
+export function fecNumberValue(input: { asOf: string; value: string }): Dated<{ value: string; cents: number | null }> | null {
+  const v = input.value.trim()
+  const m = /^([+-]?)(\d+)(?:,(\d+))?$/.exec(v) ?? /^()(\d+)(?:,(\d+))?([+-])$/.exec(v)
+  if (!m) return null
+  const asOf = day(input.asOf)
+  const { texte } = Fec.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return noRule(input.asOf)
+  const sign = m[1] || m[4] || ''
+  const decimals = m[3] ?? ''
+  const r = Fec.valeurNumerique({
+    dateAppreciationIn: asOf,
+    negatifIn: sign === '-',
+    partieEntiereIn: BigInt(m[2]),
+    chiffresDecimauxIn: BigInt(decimals === '' ? '0' : decimals),
+    nombreDeDecimalesIn: BigInt(decimals.length),
+  })
+  const d = r.valeur
+  // Exact decimal string of num/den (den is a power of 2 and 5 here).
+  const negative = d.num < 0n
+  const abs = negative ? -d.num : d.num
+  let den = d.den
+  let scale = 0
+  while (den !== 1n && scale < 64) {
+    if ((10n ** BigInt(scale)) % den === 0n) break
+    scale++
+  }
+  const scaled = (abs * 10n ** BigInt(scale)) / den
+  const digits = scaled.toString().padStart(scale + 1, '0')
+  const value = (negative ? '-' : '') + (scale === 0 ? digits : `${digits.slice(0, -scale)}.${digits.slice(-scale)}`)
+  const hundred = d.num * 100n
+  const exact = hundred % d.den === 0n
+  const c = exact ? hundred / d.den : null
+  const cents = c !== null && c <= BigInt(Number.MAX_SAFE_INTEGER) && c >= -BigInt(Number.MAX_SAFE_INTEGER) ? Number(c) : null
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [SOURCE], value, cents }
+}

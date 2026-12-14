@@ -43,61 +43,86 @@ const $P20 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 99
 const $P21 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 100, 12, 100, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
 const $P22 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 101, 12, 101, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
 const $P23 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 102, 12, 102, 25, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P24 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 108, 5, 108, 97, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P25 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 111, 5, 111, 88, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P26 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 113, 5, 113, 96, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P27 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 115, 5, 115, 94, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P28 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 116, 31, 116, 84, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P29 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 120, 5, 120, 97, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P30 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 123, 5, 123, 92, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P31 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 125, 5, 125, 91, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P32 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 129, 5, 129, 97, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P33 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 133, 5, 133, 92, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P34 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 137, 5, 137, 97, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P35 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 143, 5, 143, 84, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P36 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 144, 42, 144, 57, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P37 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 147, 31, 147, 66, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P38 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 504, 5, 504, 97, ["Notice", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P39 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 508, 31, 508, 69, ["Notice", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P40 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 509, 31, 509, 57, ["Notice", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P41 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 510, 31, 510, 74, ["Notice", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P42 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 513, 31, 513, 58, ["Notice", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P43 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 514, 31, 514, 77, ["Notice", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P44 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 515, 31, 515, 68, ["Notice", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P45 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 516, 31, 516, 58, ["Notice", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P46 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 517, 31, 517, 70, ["Notice", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P47 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 519, 5, 519, 51, ["Notice", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P48 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 527, 12, 527, 13, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P49 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 530, 23, 534, 4, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P50 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 535, 3, 535, 36, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P51 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 536, 3, 536, 44, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P52 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 537, 3, 537, 42, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P53 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 538, 3, 538, 34, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P54 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 542, 12, 542, 13, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P55 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 545, 23, 548, 4, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P56 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 549, 3, 549, 34, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P57 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 550, 3, 550, 32, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P58 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 554, 12, 554, 13, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P59 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 557, 23, 559, 4, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P60 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 560, 3, 560, 39, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P61 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 564, 12, 564, 13, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P62 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 568, 23, 573, 4, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P63 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 574, 3, 574, 39, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P64 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 575, 3, 575, 39, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P65 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 576, 3, 576, 39, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P66 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 580, 12, 580, 13, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P67 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 583, 23, 588, 4, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P68 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 589, 3, 589, 35, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P69 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 590, 3, 590, 35, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P70 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 594, 12, 594, 13, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P71 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 597, 23, 602, 4, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P72 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 603, 3, 603, 35, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P73 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 607, 12, 607, 13, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P74 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 611, 23, 620, 4, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P75 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 621, 3, 621, 34, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P76 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 622, 3, 622, 39, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P77 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 623, 3, 623, 39, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P78 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 624, 3, 624, 28, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P24 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 122, 12, 122, 17, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P25 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 128, 5, 128, 97, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P26 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 131, 5, 131, 88, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P27 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 133, 5, 133, 96, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P28 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 135, 5, 135, 94, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P29 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 136, 31, 136, 84, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P30 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 140, 5, 140, 97, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P31 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 143, 5, 143, 92, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P32 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 145, 5, 145, 91, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P33 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 149, 5, 149, 97, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P34 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 153, 5, 153, 92, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P35 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 157, 5, 157, 97, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P36 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 163, 5, 163, 84, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P37 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 164, 42, 164, 57, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P38 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 167, 31, 167, 66, ["Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P39 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 330, 27, 330, 96, ["Formulaire", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P40 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 533, 5, 533, 97, ["Notice", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P41 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 537, 31, 537, 69, ["Notice", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P42 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 538, 31, 538, 57, ["Notice", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P43 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 539, 31, 539, 74, ["Notice", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P44 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 542, 31, 542, 58, ["Notice", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P45 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 543, 31, 543, 77, ["Notice", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P46 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 544, 31, 544, 68, ["Notice", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P47 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 545, 31, 545, 58, ["Notice", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P48 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 546, 31, 546, 70, ["Notice", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P49 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 548, 5, 548, 51, ["Notice", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P50 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 556, 12, 556, 13, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P51 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 559, 23, 563, 4, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P52 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 564, 3, 564, 36, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P53 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 565, 3, 565, 44, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P54 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 566, 3, 566, 42, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P55 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 567, 3, 567, 34, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P56 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 571, 12, 571, 13, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P57 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 574, 23, 577, 4, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P58 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 578, 3, 578, 34, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P59 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 579, 3, 579, 32, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P60 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 583, 12, 583, 13, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P61 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 586, 23, 588, 4, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P62 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 589, 3, 589, 39, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P63 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 593, 12, 593, 13, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P64 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 597, 23, 602, 4, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P65 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 603, 3, 603, 39, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P66 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 604, 3, 604, 39, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P67 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 605, 3, 605, 39, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P68 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 609, 12, 609, 13, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P69 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 612, 23, 617, 4, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P70 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 618, 3, 618, 35, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P71 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 619, 3, 619, 35, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P72 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 623, 12, 623, 13, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P73 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 626, 23, 631, 4, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P74 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 632, 3, 632, 35, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P75 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 636, 12, 636, 13, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P76 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 640, 23, 649, 4, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P77 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 650, 3, 650, 34, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P78 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 651, 3, 651, 39, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P79 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 652, 3, 652, 39, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P80 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 653, 3, 653, 28, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P81 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 657, 12, 657, 13, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P82 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 660, 23, 660, 51, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P83 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 661, 3, 661, 34, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P84 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 662, 3, 662, 40, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P85 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr", 662, 13, 662, 40, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+
+export type CaseDesDeficits =
+  | R.Enum<"Case982", R.Unit>
+  | R.Enum<"Case982Bis", R.Unit>
+  | R.Enum<"Case982Ter", R.Unit>
+  | R.Enum<"Case983", R.Unit>
+  | R.Enum<"Case984", R.Unit>
+  | R.Enum<"Case860", R.Unit>
+  | R.Enum<"Case870", R.Unit>;
+export const CaseDesDeficits = {
+  Case982: (v: R.Unit): CaseDesDeficits => R.inj("Case982", v, 0),
+  Case982Bis: (v: R.Unit): CaseDesDeficits => R.inj("Case982Bis", v, 1),
+  Case982Ter: (v: R.Unit): CaseDesDeficits => R.inj("Case982Ter", v, 2),
+  Case983: (v: R.Unit): CaseDesDeficits => R.inj("Case983", v, 3),
+  Case984: (v: R.Unit): CaseDesDeficits => R.inj("Case984", v, 4),
+  Case860: (v: R.Unit): CaseDesDeficits => R.inj("Case860", v, 5),
+  Case870: (v: R.Unit): CaseDesDeficits => R.inj("Case870", v, 6),
+} as const
 
 export interface Provisions {
   readonly totalDebut: R.Money;
@@ -133,6 +158,10 @@ export interface Divers {
   readonly dontExcessif: boolean;
 }
 
+export interface CasesDesDeficits {
+  readonly cases: readonly (CaseDesDeficits)[];
+}
+
 export interface TestProvisions {
   readonly r: Provisions;
 }
@@ -159,6 +188,10 @@ export interface TestImputationExcessive {
 
 export interface TestDivers {
   readonly r: Divers;
+}
+
+export interface TestCasesDesDeficits {
+  readonly r: CasesDesDeficits;
 }
 
 export interface ProvisionsIn {
@@ -194,6 +227,9 @@ export interface DiversIn {
   readonly investissement217OctiesIn: R.Money;
 }
 
+export interface CasesDesDeficitsIn {
+}
+
 export interface TestProvisionsIn {
 }
 
@@ -215,7 +251,10 @@ export interface TestImputationExcessiveIn {
 export interface TestDiversIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78];
+export interface TestCasesDesDeficitsIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85];
 
 export function provisions(provisionsIn: ProvisionsIn): Provisions {
   let debut!: readonly (R.Money)[];
@@ -244,7 +283,7 @@ export function provisions(provisionsIn: ProvisionsIn): Provisions {
                 let arg!: readonly [R.Money, R.SourcePosition];
                 result = f2033_2025Arrondis.arrondiFiscal({ montantIn: montant });
                 result1 = { montantArrondi: result.montantArrondi };
-                arrondiDe__1 = R.present([result1.montantArrondi, loc[24]] as const);
+                arrondiDe__1 = R.present([result1.montantArrondi, loc[25]] as const);
                 if (arrondiDe__1.tag === "Absent") {
                   R.error("NoValue", loc[0]);
                 }
@@ -256,7 +295,7 @@ export function provisions(provisionsIn: ProvisionsIn): Provisions {
   totalDebut__1 = (total: R.Money, x: R.Money): R.Money => {
                     return (total + arrondiDe(x));
   };
-  totalDebut__2 = R.present([R.fold(totalDebut__1, BigInt(0), debut), loc[25]] as const);
+  totalDebut__2 = R.present([R.fold(totalDebut__1, BigInt(0), debut), loc[26]] as const);
   if (totalDebut__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -267,7 +306,7 @@ export function provisions(provisionsIn: ProvisionsIn): Provisions {
   totalAugmentations__1 = (total__1: R.Money, x__1: R.Money): R.Money => {
                             return (total__1 + arrondiDe(x__1));
   };
-  totalAugmentations__2 = R.present([R.fold(totalAugmentations__1, BigInt(0), augmentations), loc[26]] as const);
+  totalAugmentations__2 = R.present([R.fold(totalAugmentations__1, BigInt(0), augmentations), loc[27]] as const);
   if (totalAugmentations__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -278,7 +317,7 @@ export function provisions(provisionsIn: ProvisionsIn): Provisions {
   totalDiminutions__1 = (total__2: R.Money, x__2: R.Money): R.Money => {
                           return (total__2 + arrondiDe(x__2));
   };
-  totalDiminutions__2 = R.present([R.fold(totalDiminutions__1, BigInt(0), diminutions), loc[27]] as const);
+  totalDiminutions__2 = R.present([R.fold(totalDiminutions__1, BigInt(0), diminutions), loc[28]] as const);
   if (totalDiminutions__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -286,7 +325,7 @@ export function provisions(provisionsIn: ProvisionsIn): Provisions {
     arg = totalDiminutions__2.value;
     totalDiminutions = arg[0];
   }
-  totalFin__1 = R.present([((totalDebut + totalAugmentations) - totalDiminutions), loc[28]] as const);
+  totalFin__1 = R.present([((totalDebut + totalAugmentations) - totalDiminutions), loc[29]] as const);
   if (totalFin__1.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -317,7 +356,7 @@ export function amortissementsDerogatoires(amortissementsDerogatoiresIn: Amortis
                 let arg!: readonly [R.Money, R.SourcePosition];
                 result = f2033_2025Arrondis.arrondiFiscal({ montantIn: montant });
                 result1 = { montantArrondi: result.montantArrondi };
-                arrondiDe__1 = R.present([result1.montantArrondi, loc[29]] as const);
+                arrondiDe__1 = R.present([result1.montantArrondi, loc[30]] as const);
                 if (arrondiDe__1.tag === "Absent") {
                   R.error("NoValue", loc[5]);
                 }
@@ -329,7 +368,7 @@ export function amortissementsDerogatoires(amortissementsDerogatoiresIn: Amortis
   ligne770__1 = (total: R.Money, x: R.Money): R.Money => {
                   return (total + arrondiDe(x));
   };
-  ligne770__2 = R.present([R.fold(ligne770__1, BigInt(0), dotations), loc[30]] as const);
+  ligne770__2 = R.present([R.fold(ligne770__1, BigInt(0), dotations), loc[31]] as const);
   if (ligne770__2.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -340,7 +379,7 @@ export function amortissementsDerogatoires(amortissementsDerogatoiresIn: Amortis
   ligne775__1 = (total__1: R.Money, x__1: R.Money): R.Money => {
                   return (total__1 + arrondiDe(x__1));
   };
-  ligne775__2 = R.present([R.fold(ligne775__1, BigInt(0), reprises), loc[31]] as const);
+  ligne775__2 = R.present([R.fold(ligne775__1, BigInt(0), reprises), loc[32]] as const);
   if (ligne775__2.tag === "Absent") {
     R.error("NoValue", loc[7]);
   }
@@ -366,7 +405,7 @@ export function provisionsNonDeductibles(provisionsNonDeductiblesIn: ProvisionsN
                 let arg!: readonly [R.Money, R.SourcePosition];
                 result = f2033_2025Arrondis.arrondiFiscal({ montantIn: montant });
                 result1 = { montantArrondi: result.montantArrondi };
-                arrondiDe__1 = R.present([result1.montantArrondi, loc[32]] as const);
+                arrondiDe__1 = R.present([result1.montantArrondi, loc[33]] as const);
                 if (arrondiDe__1.tag === "Absent") {
                   R.error("NoValue", loc[8]);
                 }
@@ -378,7 +417,7 @@ export function provisionsNonDeductibles(provisionsNonDeductiblesIn: ProvisionsN
   ligne780__1 = (total: R.Money, x: R.Money): R.Money => {
                   return (total + arrondiDe(x));
   };
-  ligne780__2 = R.present([R.fold(ligne780__1, BigInt(0), dotations), loc[33]] as const);
+  ligne780__2 = R.present([R.fold(ligne780__1, BigInt(0), dotations), loc[34]] as const);
   if (ligne780__2.tag === "Absent") {
     R.error("NoValue", loc[9]);
   }
@@ -413,7 +452,7 @@ export function deficitsReportables(deficitsReportablesIn: DeficitsReportablesIn
                 let arg!: readonly [R.Money, R.SourcePosition];
                 result = f2033_2025Arrondis.arrondiFiscal({ montantIn: montant });
                 result1 = { montantArrondi: result.montantArrondi };
-                arrondiDe__1 = R.present([result1.montantArrondi, loc[34]] as const);
+                arrondiDe__1 = R.present([result1.montantArrondi, loc[35]] as const);
                 if (arrondiDe__1.tag === "Absent") {
                   R.error("NoValue", loc[10]);
                 }
@@ -422,7 +461,7 @@ export function deficitsReportables(deficitsReportablesIn: DeficitsReportablesIn
                   return arg[0];
                 }
   };
-  ligne984__1 = R.present([((arrondiDe(ligne982) + arrondiDe(ligne982Bis)) - arrondiDe(ligne983)), loc[35]] as const);
+  ligne984__1 = R.present([((arrondiDe(ligne982) + arrondiDe(ligne982Bis)) - arrondiDe(ligne983)), loc[36]] as const);
   if (ligne984__1.tag === "Absent") {
     R.error("NoValue", loc[12]);
   }
@@ -430,7 +469,7 @@ export function deficitsReportables(deficitsReportablesIn: DeficitsReportablesIn
     arg = ligne984__1.value;
     ligne984 = arg[0];
   }
-  imputationExcessive__1 = R.present([(ligne984 < BigInt(0)), loc[36]] as const);
+  imputationExcessive__1 = R.present([(ligne984 < BigInt(0)), loc[37]] as const);
   if (imputationExcessive__1.tag === "Absent") {
     R.error("NoValue", loc[11]);
   }
@@ -438,7 +477,7 @@ export function deficitsReportables(deficitsReportablesIn: DeficitsReportablesIn
     arg = imputationExcessive__1.value;
     imputationExcessive = arg[0];
   }
-  ligne870__1 = R.present([(ligne984 + arrondiDe(ligne860)), loc[37]] as const);
+  ligne870__1 = R.present([(ligne984 + arrondiDe(ligne860)), loc[38]] as const);
   if (ligne870__1.tag === "Absent") {
     R.error("NoValue", loc[13]);
   }
@@ -493,7 +532,7 @@ export function divers(diversIn: DiversIn): Divers {
                 let arg!: readonly [R.Money, R.SourcePosition];
                 result = f2033_2025Arrondis.arrondiFiscal({ montantIn: montant });
                 result1 = { montantArrondi: result.montantArrondi };
-                arrondiDe__1 = R.present([result1.montantArrondi, loc[38]] as const);
+                arrondiDe__1 = R.present([result1.montantArrondi, loc[40]] as const);
                 if (arrondiDe__1.tag === "Absent") {
                   R.error("NoValue", loc[14]);
                 }
@@ -502,7 +541,7 @@ export function divers(diversIn: DiversIn): Divers {
                   return arg[0];
                 }
   };
-  ligne381__1 = R.present([arrondiDe(cotisationsFacultatives), loc[39]] as const);
+  ligne381__1 = R.present([arrondiDe(cotisationsFacultatives), loc[41]] as const);
   if (ligne381__1.tag === "Absent") {
     R.error("NoValue", loc[15]);
   }
@@ -510,7 +549,7 @@ export function divers(diversIn: DiversIn): Divers {
     arg = ligne381__1.value;
     ligne381 = arg[0];
   }
-  ligne325__1 = R.present([arrondiDe(dont154Bis), loc[40]] as const);
+  ligne325__1 = R.present([arrondiDe(dont154Bis), loc[42]] as const);
   if (ligne325__1.tag === "Absent") {
     R.error("NoValue", loc[16]);
   }
@@ -518,7 +557,7 @@ export function divers(diversIn: DiversIn): Divers {
     arg = ligne325__1.value;
     ligne325 = arg[0];
   }
-  ligne327__1 = R.present([arrondiDe(dontPlansDEpargneRetraite), loc[41]] as const);
+  ligne327__1 = R.present([arrondiDe(dontPlansDEpargneRetraite), loc[43]] as const);
   if (ligne327__1.tag === "Absent") {
     R.error("NoValue", loc[17]);
   }
@@ -526,7 +565,7 @@ export function divers(diversIn: DiversIn): Divers {
     arg = ligne327__1.value;
     ligne327 = arg[0];
   }
-  ligne374__1 = R.present([arrondiDe(tvaCollectee), loc[42]] as const);
+  ligne374__1 = R.present([arrondiDe(tvaCollectee), loc[44]] as const);
   if (ligne374__1.tag === "Absent") {
     R.error("NoValue", loc[18]);
   }
@@ -534,7 +573,7 @@ export function divers(diversIn: DiversIn): Divers {
     arg = ligne374__1.value;
     ligne374 = arg[0];
   }
-  ligne378__1 = R.present([arrondiDe(tvaDeductibleBiensEtServices), loc[43]] as const);
+  ligne378__1 = R.present([arrondiDe(tvaDeductibleBiensEtServices), loc[45]] as const);
   if (ligne378__1.tag === "Absent") {
     R.error("NoValue", loc[19]);
   }
@@ -542,7 +581,7 @@ export function divers(diversIn: DiversIn): Divers {
     arg = ligne378__1.value;
     ligne378 = arg[0];
   }
-  ligne399__1 = R.present([arrondiDe(prelevementsPersonnels), loc[44]] as const);
+  ligne399__1 = R.present([arrondiDe(prelevementsPersonnels), loc[46]] as const);
   if (ligne399__1.tag === "Absent") {
     R.error("NoValue", loc[20]);
   }
@@ -550,7 +589,7 @@ export function divers(diversIn: DiversIn): Divers {
     arg = ligne399__1.value;
     ligne399 = arg[0];
   }
-  ligne398__1 = R.present([arrondiDe(aides238Bis), loc[45]] as const);
+  ligne398__1 = R.present([arrondiDe(aides238Bis), loc[47]] as const);
   if (ligne398__1.tag === "Absent") {
     R.error("NoValue", loc[21]);
   }
@@ -558,7 +597,7 @@ export function divers(diversIn: DiversIn): Divers {
     arg = ligne398__1.value;
     ligne398 = arg[0];
   }
-  ligne397__1 = R.present([arrondiDe(investissement217Octies), loc[46]] as const);
+  ligne397__1 = R.present([arrondiDe(investissement217Octies), loc[48]] as const);
   if (ligne397__1.tag === "Absent") {
     R.error("NoValue", loc[22]);
   }
@@ -566,7 +605,7 @@ export function divers(diversIn: DiversIn): Divers {
     arg = ligne397__1.value;
     ligne397 = arg[0];
   }
-  dontExcessif__1 = R.present([((ligne325 > ligne381) || (ligne327 > ligne381)), loc[47]] as const);
+  dontExcessif__1 = R.present([((ligne325 > ligne381) || (ligne327 > ligne381)), loc[49]] as const);
   if (dontExcessif__1.tag === "Absent") {
     R.error("NoValue", loc[23]);
   }
@@ -577,6 +616,21 @@ export function divers(diversIn: DiversIn): Divers {
   return { ligne381: ligne381, ligne325: ligne325, ligne327: ligne327, ligne374: ligne374, ligne378: ligne378, ligne399: ligne399, ligne398: ligne398, ligne397: ligne397, dontExcessif: dontExcessif };
 }
 
+export function casesDesDeficits(casesDesDeficitsIn: CasesDesDeficitsIn): CasesDesDeficits {
+  let cases!: readonly (CaseDesDeficits)[];
+  let cases__1!: R.Option<readonly [readonly (CaseDesDeficits)[], R.SourcePosition]>;
+  let arg!: readonly [readonly (CaseDesDeficits)[], R.SourcePosition];
+  cases__1 = R.present([[R.inj("Case982", R.UNIT, 0), R.inj("Case982Bis", R.UNIT, 1), R.inj("Case982Ter", R.UNIT, 2), R.inj("Case983", R.UNIT, 3), R.inj("Case984", R.UNIT, 4), R.inj("Case860", R.UNIT, 5), R.inj("Case870", R.UNIT, 6)], loc[39]] as const);
+  if (cases__1.tag === "Absent") {
+    R.error("NoValue", loc[24]);
+  }
+  else if (cases__1.tag === "Present") {
+    arg = cases__1.value;
+    cases = arg[0];
+  }
+  return { cases: cases };
+}
+
 export function testProvisions(testProvisionsIn: TestProvisionsIn): TestProvisions {
   let r!: Provisions;
   let result!: Provisions;
@@ -585,9 +639,9 @@ export function testProvisions(testProvisionsIn: TestProvisionsIn): TestProvisio
   let arg!: readonly [Provisions, R.SourcePosition];
   result = provisions({ debutIn: [BigInt(0), BigInt(0), BigInt(500000), BigInt(0), BigInt(0), BigInt(200040), BigInt(0)], augmentationsIn: [BigInt(0), BigInt(0), BigInt(100000), BigInt(0), BigInt(0), BigInt(50050), BigInt(0)], diminutionsIn: [BigInt(0), BigInt(0), BigInt(500000), BigInt(0), BigInt(0), BigInt(0), BigInt(0)] });
   result1 = { totalDebut: result.totalDebut, totalAugmentations: result.totalAugmentations, totalDiminutions: result.totalDiminutions, totalFin: result.totalFin };
-  r__1 = R.present([result1, loc[49]] as const);
+  r__1 = R.present([result1, loc[51]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[48]);
+    R.error("NoValue", loc[50]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -595,19 +649,19 @@ export function testProvisions(testProvisionsIn: TestProvisionsIn): TestProvisio
   }
   if ((!(r.totalDebut === BigInt(700000)))) {
     r;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[52]);
   }
   if ((!(r.totalAugmentations === BigInt(150100)))) {
     r;
-    R.error("AssertionFailed", loc[51]);
+    R.error("AssertionFailed", loc[53]);
   }
   if ((!(r.totalDiminutions === BigInt(500000)))) {
     r;
-    R.error("AssertionFailed", loc[52]);
+    R.error("AssertionFailed", loc[54]);
   }
   if ((!(r.totalFin === BigInt(350100)))) {
     r;
-    R.error("AssertionFailed", loc[53]);
+    R.error("AssertionFailed", loc[55]);
   }
   return { r: r };
 }
@@ -620,9 +674,9 @@ export function testDerogatoires(testDerogatoiresIn: TestDerogatoiresIn): TestDe
   let arg!: readonly [AmortissementsDerogatoires, R.SourcePosition];
   result = amortissementsDerogatoires({ dotationsIn: [BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(120000), BigInt(0), BigInt(30000), BigInt(0)], reprisesIn: [BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(40000), BigInt(0), BigInt(0), BigInt(0)] });
   result1 = { ligne770: result.ligne770, ligne775: result.ligne775 };
-  r__1 = R.present([result1, loc[55]] as const);
+  r__1 = R.present([result1, loc[57]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[54]);
+    R.error("NoValue", loc[56]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -630,11 +684,11 @@ export function testDerogatoires(testDerogatoiresIn: TestDerogatoiresIn): TestDe
   }
   if ((!(r.ligne770 === BigInt(150000)))) {
     r;
-    R.error("AssertionFailed", loc[56]);
+    R.error("AssertionFailed", loc[58]);
   }
   if ((!(r.ligne775 === BigInt(40000)))) {
     r;
-    R.error("AssertionFailed", loc[57]);
+    R.error("AssertionFailed", loc[59]);
   }
   return { r: r };
 }
@@ -647,9 +701,9 @@ export function testNonDeductibles(testNonDeductiblesIn: TestNonDeductiblesIn): 
   let arg!: readonly [ProvisionsNonDeductibles, R.SourcePosition];
   result = provisionsNonDeductibles({ dotationsIn: [BigInt(0), BigInt(100050), BigInt(2200000000)] });
   result1 = { ligne780: result.ligne780 };
-  r__1 = R.present([result1, loc[59]] as const);
+  r__1 = R.present([result1, loc[61]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[58]);
+    R.error("NoValue", loc[60]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -657,7 +711,7 @@ export function testNonDeductibles(testNonDeductiblesIn: TestNonDeductiblesIn): 
   }
   if ((!(r.ligne780 === BigInt(2200100100)))) {
     r;
-    R.error("AssertionFailed", loc[60]);
+    R.error("AssertionFailed", loc[62]);
   }
   return { r: r };
 }
@@ -670,9 +724,9 @@ export function testDeficits(testDeficitsIn: TestDeficitsIn): TestDeficits {
   let arg!: readonly [DeficitsReportables, R.SourcePosition];
   result = deficitsReportables({ ligne982In: BigInt(4000000000), ligne982BisIn: BigInt(0), ligne983In: BigInt(1600000000), ligne860In: BigInt(0) });
   result1 = { imputationExcessive: result.imputationExcessive, ligne984: result.ligne984, ligne870: result.ligne870 };
-  r__1 = R.present([result1, loc[62]] as const);
+  r__1 = R.present([result1, loc[64]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[61]);
+    R.error("NoValue", loc[63]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -680,15 +734,15 @@ export function testDeficits(testDeficitsIn: TestDeficitsIn): TestDeficits {
   }
   if ((!(r.ligne984 === BigInt(2400000000)))) {
     r;
-    R.error("AssertionFailed", loc[63]);
+    R.error("AssertionFailed", loc[65]);
   }
   if ((!(r.ligne870 === BigInt(2400000000)))) {
     r;
-    R.error("AssertionFailed", loc[64]);
+    R.error("AssertionFailed", loc[66]);
   }
   if ((!(!r.imputationExcessive))) {
     r;
-    R.error("AssertionFailed", loc[65]);
+    R.error("AssertionFailed", loc[67]);
   }
   return { r: r };
 }
@@ -701,9 +755,9 @@ export function testDeficitNouveauEtTransfert(testDeficitNouveauEtTransfertIn: T
   let arg!: readonly [DeficitsReportables, R.SourcePosition];
   result = deficitsReportables({ ligne982In: BigInt(1000000), ligne982BisIn: BigInt(250000), ligne983In: BigInt(0), ligne860In: BigInt(2000000) });
   result1 = { imputationExcessive: result.imputationExcessive, ligne984: result.ligne984, ligne870: result.ligne870 };
-  r__1 = R.present([result1, loc[67]] as const);
+  r__1 = R.present([result1, loc[69]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[66]);
+    R.error("NoValue", loc[68]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -711,11 +765,11 @@ export function testDeficitNouveauEtTransfert(testDeficitNouveauEtTransfertIn: T
   }
   if ((!(r.ligne984 === BigInt(1250000)))) {
     r;
-    R.error("AssertionFailed", loc[68]);
+    R.error("AssertionFailed", loc[70]);
   }
   if ((!(r.ligne870 === BigInt(3250000)))) {
     r;
-    R.error("AssertionFailed", loc[69]);
+    R.error("AssertionFailed", loc[71]);
   }
   return { r: r };
 }
@@ -728,9 +782,9 @@ export function testImputationExcessive(testImputationExcessiveIn: TestImputatio
   let arg!: readonly [DeficitsReportables, R.SourcePosition];
   result = deficitsReportables({ ligne982In: BigInt(100000), ligne982BisIn: BigInt(0), ligne983In: BigInt(150000), ligne860In: BigInt(0) });
   result1 = { imputationExcessive: result.imputationExcessive, ligne984: result.ligne984, ligne870: result.ligne870 };
-  r__1 = R.present([result1, loc[71]] as const);
+  r__1 = R.present([result1, loc[73]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[70]);
+    R.error("NoValue", loc[72]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -738,7 +792,7 @@ export function testImputationExcessive(testImputationExcessiveIn: TestImputatio
   }
   if ((!r.imputationExcessive)) {
     r;
-    R.error("AssertionFailed", loc[72]);
+    R.error("AssertionFailed", loc[74]);
   }
   return { r: r };
 }
@@ -751,9 +805,9 @@ export function testDivers(testDiversIn: TestDiversIn): TestDivers {
   let arg!: readonly [Divers, R.SourcePosition];
   result = divers({ cotisationsFacultativesIn: BigInt(100040), dont154BisIn: BigInt(120000), dontPlansDEpargneRetraiteIn: BigInt(0), tvaCollecteeIn: BigInt(4500000050), tvaDeductibleBiensEtServicesIn: BigInt(3000000049), prelevementsPersonnelsIn: BigInt(0), aides238BisIn: BigInt(0), investissement217OctiesIn: BigInt(0) });
   result1 = { ligne381: result.ligne381, ligne325: result.ligne325, ligne327: result.ligne327, ligne374: result.ligne374, ligne378: result.ligne378, ligne399: result.ligne399, ligne398: result.ligne398, ligne397: result.ligne397, dontExcessif: result.dontExcessif };
-  r__1 = R.present([result1, loc[74]] as const);
+  r__1 = R.present([result1, loc[76]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[73]);
+    R.error("NoValue", loc[75]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -761,19 +815,50 @@ export function testDivers(testDiversIn: TestDiversIn): TestDivers {
   }
   if ((!(r.ligne381 === BigInt(100000)))) {
     r;
-    R.error("AssertionFailed", loc[75]);
+    R.error("AssertionFailed", loc[77]);
   }
   if ((!(r.ligne374 === BigInt(4500000100)))) {
     r;
-    R.error("AssertionFailed", loc[76]);
+    R.error("AssertionFailed", loc[78]);
   }
   if ((!(r.ligne378 === BigInt(3000000000)))) {
     r;
-    R.error("AssertionFailed", loc[77]);
+    R.error("AssertionFailed", loc[79]);
   }
   if ((!r.dontExcessif)) {
     r;
-    R.error("AssertionFailed", loc[78]);
+    R.error("AssertionFailed", loc[80]);
+  }
+  return { r: r };
+}
+
+export function testCasesDesDeficits(testCasesDesDeficitsIn: TestCasesDesDeficitsIn): TestCasesDesDeficits {
+  let r!: CasesDesDeficits;
+  let result!: CasesDesDeficits;
+  let result1!: CasesDesDeficits;
+  let r__1!: R.Option<readonly [CasesDesDeficits, R.SourcePosition]>;
+  let arg!: readonly [CasesDesDeficits, R.SourcePosition];
+  let testCasesDesDeficits__1!: ((a0: CaseDesDeficits) => boolean);
+  result = casesDesDeficits({  });
+  result1 = { cases: result.cases };
+  r__1 = R.present([result1, loc[82]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[81]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(R.length(r.cases) === BigInt(7)))) {
+    r;
+    R.error("AssertionFailed", loc[83]);
+  }
+  testCasesDesDeficits__1 = (x: CaseDesDeficits): boolean => {
+                              return R.eq(loc[85], R.inj("Case982Ter", R.UNIT, 2), x);
+  };
+  if ((!(R.find(testCasesDesDeficits__1, r.cases).tag === "Present"))) {
+    r;
+    R.error("AssertionFailed", loc[84]);
   }
   return { r: r };
 }
@@ -928,6 +1013,17 @@ export const __tests: Record<string, () => unknown> = {
     }
     testDiversTest = testDivers1;
     return testDiversTest;
+  },
+  "TestCasesDesDéficits": () => {
+    let testCasesDesDeficits1!: TestCasesDesDeficits;
+    let testCasesDesDeficitsTest!: TestCasesDesDeficits;
+    testCasesDesDeficits1 = testCasesDesDeficits({  });
+    if ((!R.eq(loc[24], testCasesDesDeficits1.r.cases, [R.inj("Case982", R.UNIT, 0), R.inj("Case982Bis", R.UNIT, 1), R.inj("Case982Ter", R.UNIT, 2), R.inj("Case983", R.UNIT, 3), R.inj("Case984", R.UNIT, 4), R.inj("Case860", R.UNIT, 5), R.inj("Case870", R.UNIT, 6)]))) {
+      testCasesDesDeficits1;
+      R.error("AssertionFailed", loc[24], "Automatic test for cases: inconsistency between interpreter and runtime detected");
+    }
+    testCasesDesDeficitsTest = testCasesDesDeficits1;
+    return testCasesDesDeficitsTest;
   },
 }
 

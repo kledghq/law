@@ -47,13 +47,19 @@ déclaration champ d'application CotisationDue:
   # Cotisation après application de l'article 1586 quater.
   entrée cotisation contenu argent
   interne texte contenu Texte
+  # Paramètres de la rédaction applicable, donnés en résultat pour que l'API
+  # les expose : la cotisation minimum prévue (0 € sans minimum) et le
+  # chiffre d'affaires au-delà duquel elle s'applique ; le montant de
+  # cotisation jusqu'auquel la franchise joue (0 € sans franchise).
+  résultat minimum_prévu contenu argent
+  résultat seuil_chiffre_affaires_minimum contenu argent
+  résultat franchise_prévue contenu booléen
+  résultat seuil_franchise contenu argent
   # Montant de la cotisation minimum (rédactions jusqu'en 2023), 0 € sinon.
   résultat montant_minimum contenu argent
   résultat minimum_appliqué contenu booléen
   # Franchise (rédaction de 2024) : la cotisation n'est pas due.
   résultat franchise contenu booléen
-  # Le montant de la franchise (rédaction de 2024 : 63 €), 0 € sinon.
-  résultat montant_de_la_franchise contenu argent
   résultat cotisation_due contenu argent
 ```
 
@@ -96,9 +102,14 @@ champ d'application CotisationDue:
       { -- date_appréciation: date_appréciation }).texte
 
   # Hors des rédactions qui le prévoient, pas de minimum ni de franchise.
-  définition montant_minimum égal à 0 €
-  définition franchise égal à faux
-  définition montant_de_la_franchise égal à 0 €
+  définition minimum_prévu égal à 0 €
+  définition seuil_chiffre_affaires_minimum égal à 0 €
+  définition franchise_prévue égal à faux
+  définition seuil_franchise égal à 0 €
+  définition montant_minimum égal à
+    si minimum_prévu > 0 € et chiffre_affaires > seuil_chiffre_affaires_minimum
+    alors minimum_prévu sinon 0 €
+  définition franchise égal à franchise_prévue et cotisation <= seuil_franchise
 ```
 
 ### Version du 2010-01-01 au 2020-12-31 | LEGIARTI000021641654
@@ -110,10 +121,12 @@ chiffre d'affaires, au sens des articles 1586 quinquies et 1586 sexies, excède
 
 ```catala
 champ d'application CotisationDue:
-  exception définition montant_minimum sous condition
+  exception définition minimum_prévu sous condition
     texte sous forme Cgi1586septies_2010_01_01
-    et chiffre_affaires > 500 000 €
   conséquence égal à 250 €
+  exception définition seuil_chiffre_affaires_minimum sous condition
+    texte sous forme Cgi1586septies_2010_01_01
+  conséquence égal à 500 000 €
 ```
 
 ### Version du 2020-12-31 au 2023-01-01 | LEGIARTI000042908052
@@ -125,10 +138,12 @@ chiffre d'affaires, au sens des articles 1586 quinquies et 1586 sexies, excède
 
 ```catala
 champ d'application CotisationDue:
-  exception définition montant_minimum sous condition
+  exception définition minimum_prévu sous condition
     texte sous forme Cgi1586septies_2020_12_31
-    et chiffre_affaires > 500 000 €
   conséquence égal à 125 €
+  exception définition seuil_chiffre_affaires_minimum sous condition
+    texte sous forme Cgi1586septies_2020_12_31
+  conséquence égal à 500 000 €
 ```
 
 ### Version du 2023-01-01 au 2024-01-01 | LEGIARTI000046875474
@@ -140,10 +155,12 @@ chiffre d'affaires, au sens des articles 1586 quinquies et 1586 sexies, excède
 
 ```catala
 champ d'application CotisationDue:
-  exception définition montant_minimum sous condition
+  exception définition minimum_prévu sous condition
     texte sous forme Cgi1586septies_2023_01_01
-    et chiffre_affaires > 500 000 €
   conséquence égal à 63 €
+  exception définition seuil_chiffre_affaires_minimum sous condition
+    texte sous forme Cgi1586septies_2023_01_01
+  conséquence égal à 500 000 €
 ```
 
 ### Version du 2024-01-01 au 2030-01-01 | LEGIARTI000048846991
@@ -153,10 +170,10 @@ montant annuel n'excède pas 63 euros.
 
 ```catala
 champ d'application CotisationDue:
-  exception définition franchise sous condition
+  exception définition franchise_prévue sous condition
     texte sous forme Cgi1586septies_2024_01_01
-  conséquence égal à cotisation <= montant_de_la_franchise
-  exception définition montant_de_la_franchise sous condition
+  conséquence égal à vrai
+  exception définition seuil_franchise sous condition
     texte sous forme Cgi1586septies_2024_01_01
   conséquence égal à 63 €
 ```
@@ -308,25 +325,31 @@ champ d'application TestFranchise:
     -- cotisation: 40 €
   }
   assertion an_2030.cotisation_due = 40 €
+```
 
+```catala
 #[test]
-déclaration champ d'application TestMontantDeLaFranchise:
-  résultat an_2023 contenu CotisationDue
-  résultat an_2024 contenu CotisationDue
-  résultat aujourd_hui contenu CotisationDue
+déclaration champ d'application TestParamètres:
+  résultat minimum_2023 contenu CotisationDue
+  résultat franchise_2024 contenu CotisationDue
 
-champ d'application TestMontantDeLaFranchise:
-  définition an_2023 égal à résultat de CotisationDue avec {
-    -- date_appréciation: |2023-12-31|
-    -- chiffre_affaires: 30 000 000 € -- cotisation: 50 € }
-  définition an_2024 égal à résultat de CotisationDue avec {
+champ d'application TestParamètres:
+  # Paramètres au premier jour des rédactions de 2023 et de 2024.
+  définition minimum_2023 égal à résultat de CotisationDue avec {
+    -- date_appréciation: |2023-01-01|
+    -- chiffre_affaires: 0 €
+    -- cotisation: 0 €
+  }
+  définition franchise_2024 égal à résultat de CotisationDue avec {
     -- date_appréciation: |2024-01-01|
-    -- chiffre_affaires: 30 000 000 € -- cotisation: 50 € }
-  définition aujourd_hui égal à résultat de CotisationDue avec {
-    -- date_appréciation: |2026-12-13|
-    -- chiffre_affaires: 30 000 000 € -- cotisation: 63 € }
-  assertion an_2023.montant_de_la_franchise = 0 €
-  assertion an_2024.montant_de_la_franchise = 63 €
-  assertion aujourd_hui.montant_de_la_franchise = 63 €
-  assertion aujourd_hui.franchise
+    -- chiffre_affaires: 0 €
+    -- cotisation: 0 €
+  }
+  assertion minimum_2023.minimum_prévu = 63 €
+  assertion minimum_2023.seuil_chiffre_affaires_minimum = 500 000 €
+  assertion non minimum_2023.franchise_prévue
+  assertion minimum_2023.montant_minimum = 0 €
+  assertion franchise_2024.minimum_prévu = 0 €
+  assertion franchise_2024.franchise_prévue
+  assertion franchise_2024.seuil_franchise = 63 €
 ```

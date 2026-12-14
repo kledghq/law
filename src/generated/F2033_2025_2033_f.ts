@@ -20,25 +20,29 @@ import * as stdlibFr from "./Stdlib_fr.js"
 
 const $P0 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 30, 12, 30, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
 const $P1 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 31, 12, 31, 21, ["Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
-const $P2 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 32, 12, 32, 20, ["Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
-const $P3 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 38, 31, 38, 52, ["Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
-const $P4 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 39, 31, 39, 52, ["Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
-const $P5 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 42, 30, 42, 79, ["Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
-const $P6 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 182, 12, 182, 13, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
-const $P7 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 186, 23, 192, 4, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
-const $P8 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 193, 3, 193, 44, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
-const $P9 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 193, 13, 193, 44, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
-const $P10 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 194, 3, 194, 28, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
-const $P11 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 195, 3, 195, 31, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
-const $P12 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 199, 12, 199, 13, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
-const $P13 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 203, 23, 209, 4, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
-const $P14 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 210, 3, 210, 32, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
-const $P15 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 210, 13, 210, 32, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
-const $P16 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 211, 3, 211, 37, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
+const $P2 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 34, 12, 34, 27, ["Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
+const $P3 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 35, 12, 35, 20, ["Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
+const $P4 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 41, 31, 41, 52, ["Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
+const $P5 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 42, 31, 42, 52, ["Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
+const $P6 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 45, 37, 45, 41, ["Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
+const $P7 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 47, 5, 47, 65, ["Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
+const $P8 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 187, 12, 187, 13, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
+const $P9 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 191, 23, 197, 4, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
+const $P10 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 198, 3, 198, 44, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
+const $P11 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 198, 13, 198, 44, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
+const $P12 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 199, 3, 199, 37, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
+const $P13 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 200, 3, 200, 28, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
+const $P14 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 201, 3, 201, 31, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
+const $P15 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 205, 12, 205, 13, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
+const $P16 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 209, 23, 215, 4, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
+const $P17 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 216, 3, 216, 32, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
+const $P18 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 216, 13, 216, 32, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
+const $P19 = R.pos("formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr", 217, 3, 217, 37, ["Tests", "Formulaire n° 2033-SD 2025, tableau n° 2033-F-SD : Composition du capital social"])
 
 export interface CompositionDuCapital {
   readonly ligne905: R.Integer;
   readonly ligne906: R.Integer;
+  readonly seuilDetention: R.Decimal;
   readonly aLister: readonly (boolean)[];
 }
 
@@ -64,7 +68,7 @@ export interface TestCapitalIn {
 export interface TestCapitalGrandNombreIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19];
 
 export function compositionDuCapital(compositionDuCapitalIn: CompositionDuCapitalIn): CompositionDuCapital {
   let ligne901!: R.Integer;
@@ -77,6 +81,8 @@ export function compositionDuCapital(compositionDuCapitalIn: CompositionDuCapita
   let arg!: any;
   let ligne906!: R.Integer;
   let ligne906__1!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let seuilDetention!: R.Decimal;
+  let seuilDetention__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
   let aLister!: readonly (boolean)[];
   let aLister__1!: ((a0: R.Decimal) => boolean);
   let aLister__2!: R.Option<readonly [readonly (boolean)[], R.SourcePosition]>;
@@ -85,7 +91,7 @@ export function compositionDuCapital(compositionDuCapitalIn: CompositionDuCapita
   ligne903 = compositionDuCapitalIn.ligne903In;
   ligne904 = compositionDuCapitalIn.ligne904In;
   detentions = compositionDuCapitalIn.detentionsIn;
-  ligne905__1 = R.present([(ligne901 + ligne903), loc[3]] as const);
+  ligne905__1 = R.present([(ligne901 + ligne903), loc[4]] as const);
   if (ligne905__1.tag === "Absent") {
     R.error("NoValue", loc[0]);
   }
@@ -93,7 +99,7 @@ export function compositionDuCapital(compositionDuCapitalIn: CompositionDuCapita
     arg = ligne905__1.value;
     ligne905 = arg[0];
   }
-  ligne906__1 = R.present([(ligne902 + ligne904), loc[4]] as const);
+  ligne906__1 = R.present([(ligne902 + ligne904), loc[5]] as const);
   if (ligne906__1.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -101,18 +107,26 @@ export function compositionDuCapital(compositionDuCapitalIn: CompositionDuCapita
     arg = ligne906__1.value;
     ligne906 = arg[0];
   }
-  aLister__1 = (d: R.Decimal): boolean => {
-                 return (R.compareRat(d, R.Decimal.of("1/10")) >= 0);
-  };
-  aLister__2 = R.present([R.map(aLister__1, detentions), loc[5]] as const);
-  if (aLister__2.tag === "Absent") {
+  seuilDetention__1 = R.present([R.Decimal.of("1/10"), loc[6]] as const);
+  if (seuilDetention__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
+  }
+  else if (seuilDetention__1.tag === "Present") {
+    arg = seuilDetention__1.value;
+    seuilDetention = arg[0];
+  }
+  aLister__1 = (d: R.Decimal): boolean => {
+                 return (R.compareRat(d, seuilDetention) >= 0);
+  };
+  aLister__2 = R.present([R.map(aLister__1, detentions), loc[7]] as const);
+  if (aLister__2.tag === "Absent") {
+    R.error("NoValue", loc[3]);
   }
   else if (aLister__2.tag === "Present") {
     arg = aLister__2.value;
     aLister = arg[0];
   }
-  return { ligne905: ligne905, ligne906: ligne906, aLister: aLister };
+  return { ligne905: ligne905, ligne906: ligne906, seuilDetention: seuilDetention, aLister: aLister };
 }
 
 export function testCapital(testCapitalIn: TestCapitalIn): TestCapital {
@@ -122,26 +136,30 @@ export function testCapital(testCapitalIn: TestCapitalIn): TestCapital {
   let r__1!: R.Option<readonly [CompositionDuCapital, R.SourcePosition]>;
   let arg!: readonly [CompositionDuCapital, R.SourcePosition];
   result = compositionDuCapital({ ligne901In: BigInt(1), ligne902In: BigInt(600), ligne903In: BigInt(2), ligne904In: BigInt(400), detentionsIn: [R.Decimal.of("3/5"), R.Decimal.of("3001/10000"), R.Decimal.of("999/10000")] });
-  result1 = { ligne905: result.ligne905, ligne906: result.ligne906, aLister: result.aLister };
-  r__1 = R.present([result1, loc[7]] as const);
+  result1 = { ligne905: result.ligne905, ligne906: result.ligne906, seuilDetention: result.seuilDetention, aLister: result.aLister };
+  r__1 = R.present([result1, loc[9]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[6]);
+    R.error("NoValue", loc[8]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[9], r.aLister, [true, true, false]))) {
-    r;
-    R.error("AssertionFailed", loc[8]);
-  }
-  if ((!(r.ligne905 === BigInt(3)))) {
+  if ((!R.eq(loc[11], r.aLister, [true, true, false]))) {
     r;
     R.error("AssertionFailed", loc[10]);
   }
+  if ((!(R.compareRat(r.seuilDetention, R.Decimal.of("1/10")) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[12]);
+  }
+  if ((!(r.ligne905 === BigInt(3)))) {
+    r;
+    R.error("AssertionFailed", loc[13]);
+  }
   if ((!(r.ligne906 === BigInt(1000)))) {
     r;
-    R.error("AssertionFailed", loc[11]);
+    R.error("AssertionFailed", loc[14]);
   }
   return { r: r };
 }
@@ -153,22 +171,22 @@ export function testCapitalGrandNombre(testCapitalGrandNombreIn: TestCapitalGran
   let r__1!: R.Option<readonly [CompositionDuCapital, R.SourcePosition]>;
   let arg!: readonly [CompositionDuCapital, R.SourcePosition];
   result = compositionDuCapital({ ligne901In: BigInt(0), ligne902In: BigInt(0), ligne903In: BigInt(1), ligne904In: BigInt(3000000000), detentionsIn: [R.Decimal.of("1")] });
-  result1 = { ligne905: result.ligne905, ligne906: result.ligne906, aLister: result.aLister };
-  r__1 = R.present([result1, loc[13]] as const);
+  result1 = { ligne905: result.ligne905, ligne906: result.ligne906, seuilDetention: result.seuilDetention, aLister: result.aLister };
+  r__1 = R.present([result1, loc[16]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[15]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[15], r.aLister, [true]))) {
+  if ((!R.eq(loc[18], r.aLister, [true]))) {
     r;
-    R.error("AssertionFailed", loc[14]);
+    R.error("AssertionFailed", loc[17]);
   }
   if ((!(r.ligne906 === BigInt(3000000000)))) {
     r;
-    R.error("AssertionFailed", loc[16]);
+    R.error("AssertionFailed", loc[19]);
   }
   return { r: r };
 }
@@ -187,9 +205,13 @@ export const __tests: Record<string, () => unknown> = {
       testCapital1;
       R.error("AssertionFailed", loc[1], "Automatic test for ligne_906: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[2], testCapital1.r.aLister, [true, true, false]))) {
+    if ((!(R.compareRat(testCapital1.r.seuilDetention, R.Decimal.of("1/10")) === 0))) {
       testCapital1;
-      R.error("AssertionFailed", loc[2], "Automatic test for à_lister: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_détention: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testCapital1.r.aLister, [true, true, false]))) {
+      testCapital1;
+      R.error("AssertionFailed", loc[3], "Automatic test for à_lister: inconsistency between interpreter and runtime detected");
     }
     testCapitalTest = testCapital1;
     return testCapitalTest;
@@ -206,9 +228,13 @@ export const __tests: Record<string, () => unknown> = {
       testCapitalGrandNombre1;
       R.error("AssertionFailed", loc[1], "Automatic test for ligne_906: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[2], testCapitalGrandNombre1.r.aLister, [true]))) {
+    if ((!(R.compareRat(testCapitalGrandNombre1.r.seuilDetention, R.Decimal.of("1/10")) === 0))) {
       testCapitalGrandNombre1;
-      R.error("AssertionFailed", loc[2], "Automatic test for à_lister: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_détention: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testCapitalGrandNombre1.r.aLister, [true]))) {
+      testCapitalGrandNombre1;
+      R.error("AssertionFailed", loc[3], "Automatic test for à_lister: inconsistency between interpreter and runtime detected");
     }
     testCapitalGrandNombreTest = testCapitalGrandNombre1;
     return testCapitalGrandNombreTest;

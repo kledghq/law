@@ -55,10 +55,16 @@ c'est le nom que le texte donne, repris tel quel.
   renseignée sans l'autre est signalée (lecture : le texte les décrit l'une
   par l'autre, chacune « à blanc si non utilisé »).
 
+- Séparateurs (VI 1°, a et c) : les enregistrements sont séparés par le
+  retour chariot et/ou la fin de ligne, les zones par une tabulation ou
+  « | » ; si ceux qu'utilise le fichier sont admis.
+- SensDuMontant (X) : « D » et « +1 » indiquent un montant au débit, « C » et
+  « -1 » un montant au crédit ; toute autre valeur, aucun.
+- ValeurNumérique (XII 2°) : la valeur d'un nombre, à partir de ses
+  chiffres lus par l'appelant (signe au premier ou au dernier caractère,
+  partie entière, partie décimale après la virgule).
 Laissé au texte : les supports (V, XIII), la description qui accompagne le
-fichier (II, XI), les séparateurs
-d'enregistrement et de zone (VI 1°, que l'appelant applique : tabulation ou
-« | »), le format XML (VI 2°), le fichier scindé (XIII) et les fichiers
+fichier (II, XI), le format XML (VI 2°), le fichier scindé (XIII) et les fichiers
 séparés que le vérificateur peut demander aux grandes entreprises (XIV).
 
 ```catala-metadata
@@ -250,6 +256,51 @@ déclaration structure ZonesFacultatives:
   # Informations 17 et 18 : montant en devise et identifiant de la devise.
   donnée montantdevise contenu booléen
   donnée idevise contenu booléen
+
+déclaration énumération SéparateurDEnregistrement:
+  -- RetourChariot
+  -- FinDeLigne
+  # Retour chariot suivi de fin de ligne.
+  -- RetourChariotEtFinDeLigne
+  -- AutreSéparateurDEnregistrement
+
+déclaration énumération SéparateurDeZone:
+  -- Tabulation
+  # Le caractère « | ».
+  -- BarreVerticale
+  -- AutreSéparateurDeZone
+
+déclaration champ d'application Séparateurs:
+  entrée date_appréciation contenu date
+  entrée séparateur_d_enregistrement contenu SéparateurDEnregistrement
+  entrée séparateur_de_zone contenu SéparateurDeZone
+  interne texte contenu Texte
+  résultat enregistrement_admis contenu booléen
+  résultat zone_admise contenu booléen
+
+déclaration énumération Côté:
+  -- AuDébit
+  -- AuCrédit
+
+déclaration champ d'application SensDuMontant:
+  entrée date_appréciation contenu date
+  entrée valeur contenu ValeurDeSens
+  interne texte contenu Texte
+  résultat côté contenu optionnel de Côté
+
+déclaration champ d'application ValeurNumérique:
+  entrée date_appréciation contenu date
+  # Le signe « - » est le premier caractère, ou le dernier à droite de la
+  # partie décimale.
+  entrée négatif contenu booléen
+  # Les chiffres avant la virgule, lus en base décimale.
+  entrée partie_entière contenu entier
+  # Les chiffres après la virgule, lus en base décimale, et leur nombre.
+  entrée chiffres_décimaux contenu entier
+  entrée nombre_de_décimales contenu entier
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat valeur contenu décimal
 
 déclaration champ d'application ZonesLiées:
   entrée date_appréciation contenu date
@@ -1354,6 +1405,70 @@ champ d'application ZonesLiées:
 
   définition conforme sous condition texte sous forme Lpfa47a1_2013_08_02
   conséquence égal à nombre de zones_seules = 0
+
+champ d'application Séparateurs:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # VI 1° a : « Les enregistrements sont séparés par le caractère de
+  # contrôle Retour chariot et/ ou Fin de ligne ».
+  définition enregistrement_admis sous condition texte sous forme Lpfa47a1_2013_08_02
+  conséquence égal à
+    selon séparateur_d_enregistrement sous forme
+    -- AutreSéparateurDEnregistrement: faux
+    -- n'importe quel: vrai
+  définition enregistrement_admis sous condition texte sous forme AucunTexte
+  conséquence égal à faux
+
+  # VI 1° c : « Les zones sont obligatoirement séparées par une tabulation ou
+  # le caractère " | " ».
+  définition zone_admise sous condition texte sous forme Lpfa47a1_2013_08_02
+  conséquence égal à
+    selon séparateur_de_zone sous forme
+    -- AutreSéparateurDeZone: faux
+    -- n'importe quel: vrai
+  définition zone_admise sous condition texte sous forme AucunTexte
+  conséquence égal à faux
+
+champ d'application SensDuMontant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # X 1° : « la valeur " D " indique un montant au débit, la valeur " C "
+  # indique un montant au crédit » ; 2° : « la valeur " + 1 " indique un
+  # montant au débit, la valeur "-1 " indique un montant au crédit ».
+  définition côté égal à
+    si texte sous forme AucunTexte alors Absent
+    sinon selon valeur sous forme
+    -- D: Présent contenu AuDébit
+    -- PlusUn: Présent contenu AuDébit
+    -- C: Présent contenu AuCrédit
+    -- MoinsUn: Présent contenu AuCrédit
+    -- AutreValeur: Absent
+
+champ d'application ValeurNumérique:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # XII 2° : « exprimées en mode caractère et en base décimale [...] La
+  # virgule sépare la fraction entière de la partie décimale. [...] Les
+  # valeurs numériques peuvent être signées. »
+  définition valeur égal à
+    si non applicable alors 0,0
+    sinon
+      (soit diviseur égal à
+         décimal de
+           (combine tout i parmi Liste.séquence de 1, nombre_de_décimales
+            dans puissance initialement 1 avec puissance * 10)
+       dans
+       soit absolu égal à
+         décimal de partie_entière + décimal de chiffres_décimaux / diviseur
+       dans
+       si négatif alors 0,0 - absolu sinon absolu)
 ```
 
 ### Tests
@@ -1714,3 +1829,72 @@ champ d'application TestZonesLiées:
   assertion seule.zones_seules = [EcritureLet; Idevise]
   assertion non seule.conforme
   assertion paires.conforme
+
+#[test]
+déclaration champ d'application TestSéparateurs:
+  résultat crlf contenu Séparateurs
+  résultat autre contenu Séparateurs
+  résultat veille contenu Séparateurs
+
+champ d'application TestSéparateurs:
+  définition crlf égal à résultat de Séparateurs avec {
+    -- date_appréciation: |2013-08-02|
+    -- séparateur_d_enregistrement: RetourChariotEtFinDeLigne
+    -- séparateur_de_zone: Tabulation }
+  assertion crlf.enregistrement_admis et crlf.zone_admise
+  définition autre égal à résultat de Séparateurs avec {
+    -- date_appréciation: |2026-12-13|
+    -- séparateur_d_enregistrement: AutreSéparateurDEnregistrement
+    -- séparateur_de_zone: AutreSéparateurDeZone }
+  assertion non autre.enregistrement_admis et non autre.zone_admise
+  définition veille égal à résultat de Séparateurs avec {
+    -- date_appréciation: |2013-08-01|
+    -- séparateur_d_enregistrement: FinDeLigne
+    -- séparateur_de_zone: BarreVerticale }
+  assertion non veille.enregistrement_admis
+
+#[test]
+déclaration champ d'application TestSensDuMontant:
+  résultat d contenu SensDuMontant
+  résultat moins_un contenu SensDuMontant
+  résultat autre contenu SensDuMontant
+  résultat veille contenu SensDuMontant
+
+champ d'application TestSensDuMontant:
+  définition d égal à résultat de SensDuMontant avec {
+    -- date_appréciation: |2013-08-02| -- valeur: D }
+  assertion d.côté = Présent contenu AuDébit
+  définition moins_un égal à résultat de SensDuMontant avec {
+    -- date_appréciation: |2026-12-13| -- valeur: MoinsUn }
+  assertion moins_un.côté = Présent contenu AuCrédit
+  définition autre égal à résultat de SensDuMontant avec {
+    -- date_appréciation: |2026-12-13| -- valeur: AutreValeur }
+  assertion autre.côté = Absent
+  définition veille égal à résultat de SensDuMontant avec {
+    -- date_appréciation: |2013-08-01| -- valeur: C }
+  assertion veille.côté = Absent
+
+#[test]
+déclaration champ d'application TestValeurNumérique:
+  résultat négatif contenu ValeurNumérique
+  résultat grand contenu ValeurNumérique
+  résultat veille contenu ValeurNumérique
+
+champ d'application TestValeurNumérique:
+  # « -1234,56 » ou « 1234,56- ».
+  définition négatif égal à résultat de ValeurNumérique avec {
+    -- date_appréciation: |2013-08-02|
+    -- négatif: vrai -- partie_entière: 1234
+    -- chiffres_décimaux: 56 -- nombre_de_décimales: 2 }
+  assertion négatif.valeur = -1234,56
+  # Au-delà de 2^31 centimes, trois décimales : « 30000000,125 ».
+  définition grand égal à résultat de ValeurNumérique avec {
+    -- date_appréciation: |2026-12-13|
+    -- négatif: faux -- partie_entière: 30000000
+    -- chiffres_décimaux: 125 -- nombre_de_décimales: 3 }
+  assertion grand.valeur = 30000000,125
+  définition veille égal à résultat de ValeurNumérique avec {
+    -- date_appréciation: |2013-08-01|
+    -- négatif: faux -- partie_entière: 1
+    -- chiffres_décimaux: 0 -- nombre_de_décimales: 0 }
+  assertion non veille.applicable

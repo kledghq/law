@@ -19,93 +19,106 @@ import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
 const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 39, 12, 39, 17, ["Code général des impôts, article 1586 septies"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 51, 12, 51, 27, ["Code général des impôts, article 1586 septies"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 52, 12, 52, 28, ["Code général des impôts, article 1586 septies"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 54, 12, 54, 21, ["Code général des impôts, article 1586 septies"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 56, 12, 56, 35, ["Code général des impôts, article 1586 septies"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 57, 12, 57, 26, ["Code général des impôts, article 1586 septies"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 65, 27, 65, 37, ["Texte applicable", "Code général des impôts, article 1586 septies"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 70, 22, 70, 47, ["Texte applicable", "Code général des impôts, article 1586 septies"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 75, 22, 75, 47, ["Texte applicable", "Code général des impôts, article 1586 septies"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 80, 22, 80, 47, ["Texte applicable", "Code général des impôts, article 1586 septies"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 85, 22, 85, 47, ["Texte applicable", "Code général des impôts, article 1586 septies"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 89, 22, 89, 32, ["Texte applicable", "Code général des impôts, article 1586 septies"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 95, 5, 96, 57, ["Texte applicable", "Code général des impôts, article 1586 septies"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 99, 37, 99, 40, ["Texte applicable", "Code général des impôts, article 1586 septies"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 100, 31, 100, 35, ["Texte applicable", "Code général des impôts, article 1586 septies"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 101, 45, 101, 48, ["Texte applicable", "Code général des impôts, article 1586 septies"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 114, 5, 114, 10, ["Version du 2010-01-01 au 2020-12-31", "Code général des impôts, article 1586 septies"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 116, 22, 116, 27, ["Version du 2010-01-01 au 2020-12-31", "Code général des impôts, article 1586 septies"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 129, 5, 129, 10, ["Version du 2020-12-31 au 2023-01-01", "Code général des impôts, article 1586 septies"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 131, 22, 131, 27, ["Version du 2020-12-31 au 2023-01-01", "Code général des impôts, article 1586 septies"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 144, 5, 144, 10, ["Version du 2023-01-01 au 2024-01-01", "Code général des impôts, article 1586 septies"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 146, 22, 146, 26, ["Version du 2023-01-01 au 2024-01-01", "Code général des impôts, article 1586 septies"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 157, 5, 157, 10, ["Version du 2024-01-01 au 2030-01-01", "Code général des impôts, article 1586 septies"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 158, 22, 158, 59, ["Version du 2024-01-01 au 2030-01-01", "Code général des impôts, article 1586 septies"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 160, 5, 160, 10, ["Version du 2024-01-01 au 2030-01-01", "Code général des impôts, article 1586 septies"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 161, 22, 161, 26, ["Version du 2024-01-01 au 2030-01-01", "Code général des impôts, article 1586 septies"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 168, 38, 168, 66, ["Règles calculées", "Code général des impôts, article 1586 septies"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 170, 5, 172, 21, ["Règles calculées", "Code général des impôts, article 1586 septies"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 180, 12, 180, 17, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 184, 5, 185, 52, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 186, 3, 186, 40, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 192, 12, 192, 19, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 193, 12, 193, 19, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 194, 12, 194, 19, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 195, 12, 195, 19, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 196, 12, 196, 17, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 197, 12, 197, 21, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 198, 12, 198, 17, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 199, 12, 199, 17, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 203, 29, 207, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 208, 3, 208, 44, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 209, 3, 209, 37, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 210, 3, 210, 43, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 211, 3, 211, 34, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 213, 29, 217, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 218, 3, 218, 43, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 219, 29, 223, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 224, 3, 224, 43, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 226, 29, 230, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 231, 3, 231, 42, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 234, 27, 238, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 239, 3, 239, 40, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 240, 3, 240, 40, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 242, 31, 246, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 247, 3, 247, 43, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 248, 3, 248, 48, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 250, 27, 254, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 255, 3, 255, 41, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 257, 27, 261, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 262, 3, 262, 51, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 268, 12, 268, 20, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 269, 12, 269, 17, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 270, 12, 270, 21, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 271, 12, 271, 19, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 272, 12, 272, 19, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P65 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 276, 30, 280, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 281, 3, 281, 43, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 283, 27, 287, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 288, 3, 288, 28, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 289, 3, 289, 40, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 290, 3, 290, 39, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 291, 31, 295, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 296, 3, 296, 36, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 297, 3, 297, 47, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 298, 29, 302, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 303, 3, 303, 41, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 305, 29, 309, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 310, 3, 310, 42, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 314, 12, 314, 19, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 315, 12, 315, 19, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 316, 12, 316, 23, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 319, 29, 321, 60, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 322, 29, 324, 60, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P83 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 325, 33, 327, 60, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P84 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 328, 3, 328, 50, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P85 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 329, 3, 329, 51, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P86 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 330, 3, 330, 55, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P87 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 331, 3, 331, 34, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 54, 12, 54, 25, ["Code général des impôts, article 1586 septies"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 55, 12, 55, 42, ["Code général des impôts, article 1586 septies"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 56, 12, 56, 28, ["Code général des impôts, article 1586 septies"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 57, 12, 57, 27, ["Code général des impôts, article 1586 septies"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 59, 12, 59, 27, ["Code général des impôts, article 1586 septies"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 60, 12, 60, 28, ["Code général des impôts, article 1586 septies"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 62, 12, 62, 21, ["Code général des impôts, article 1586 septies"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 63, 12, 63, 26, ["Code général des impôts, article 1586 septies"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 71, 27, 71, 37, ["Texte applicable", "Code général des impôts, article 1586 septies"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 76, 22, 76, 47, ["Texte applicable", "Code général des impôts, article 1586 septies"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 81, 22, 81, 47, ["Texte applicable", "Code général des impôts, article 1586 septies"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 86, 22, 86, 47, ["Texte applicable", "Code général des impôts, article 1586 septies"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 91, 22, 91, 47, ["Texte applicable", "Code général des impôts, article 1586 septies"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 95, 22, 95, 32, ["Texte applicable", "Code général des impôts, article 1586 septies"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 101, 5, 102, 57, ["Texte applicable", "Code général des impôts, article 1586 septies"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 105, 35, 105, 38, ["Texte applicable", "Code général des impôts, article 1586 septies"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 106, 52, 106, 55, ["Texte applicable", "Code général des impôts, article 1586 septies"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 107, 38, 107, 42, ["Texte applicable", "Code général des impôts, article 1586 septies"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 108, 37, 108, 40, ["Texte applicable", "Code général des impôts, article 1586 septies"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 110, 5, 111, 34, ["Texte applicable", "Code général des impôts, article 1586 septies"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 112, 31, 112, 80, ["Texte applicable", "Code général des impôts, article 1586 septies"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 125, 5, 125, 10, ["Version du 2010-01-01 au 2020-12-31", "Code général des impôts, article 1586 septies"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 126, 22, 126, 27, ["Version du 2010-01-01 au 2020-12-31", "Code général des impôts, article 1586 septies"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 128, 5, 128, 10, ["Version du 2010-01-01 au 2020-12-31", "Code général des impôts, article 1586 septies"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 129, 22, 129, 31, ["Version du 2010-01-01 au 2020-12-31", "Code général des impôts, article 1586 septies"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 142, 5, 142, 10, ["Version du 2020-12-31 au 2023-01-01", "Code général des impôts, article 1586 septies"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 143, 22, 143, 27, ["Version du 2020-12-31 au 2023-01-01", "Code général des impôts, article 1586 septies"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 145, 5, 145, 10, ["Version du 2020-12-31 au 2023-01-01", "Code général des impôts, article 1586 septies"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 146, 22, 146, 31, ["Version du 2020-12-31 au 2023-01-01", "Code général des impôts, article 1586 septies"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 159, 5, 159, 10, ["Version du 2023-01-01 au 2024-01-01", "Code général des impôts, article 1586 septies"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 160, 22, 160, 26, ["Version du 2023-01-01 au 2024-01-01", "Code général des impôts, article 1586 septies"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 162, 5, 162, 10, ["Version du 2023-01-01 au 2024-01-01", "Code général des impôts, article 1586 septies"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 163, 22, 163, 31, ["Version du 2023-01-01 au 2024-01-01", "Code général des impôts, article 1586 septies"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 174, 5, 174, 10, ["Version du 2024-01-01 au 2030-01-01", "Code général des impôts, article 1586 septies"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 175, 22, 175, 26, ["Version du 2024-01-01 au 2030-01-01", "Code général des impôts, article 1586 septies"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 177, 5, 177, 10, ["Version du 2024-01-01 au 2030-01-01", "Code général des impôts, article 1586 septies"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 178, 22, 178, 26, ["Version du 2024-01-01 au 2030-01-01", "Code général des impôts, article 1586 septies"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 185, 38, 185, 66, ["Règles calculées", "Code général des impôts, article 1586 septies"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 187, 5, 189, 21, ["Règles calculées", "Code général des impôts, article 1586 septies"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 197, 12, 197, 17, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 201, 5, 202, 52, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 203, 3, 203, 40, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 209, 12, 209, 19, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 210, 12, 210, 19, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 211, 12, 211, 19, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 212, 12, 212, 19, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 213, 12, 213, 17, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 214, 12, 214, 21, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 215, 12, 215, 17, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 216, 12, 216, 17, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 220, 29, 224, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 225, 3, 225, 44, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 226, 3, 226, 37, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 227, 3, 227, 43, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 228, 3, 228, 34, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 230, 29, 234, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 235, 3, 235, 43, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 236, 29, 240, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 241, 3, 241, 43, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 243, 29, 247, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 248, 3, 248, 42, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 251, 27, 255, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 256, 3, 256, 40, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 257, 3, 257, 40, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P65 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 259, 31, 263, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 264, 3, 264, 43, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 265, 3, 265, 48, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 267, 27, 271, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 272, 3, 272, 41, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 274, 27, 278, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 279, 3, 279, 51, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 285, 12, 285, 20, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 286, 12, 286, 17, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 287, 12, 287, 21, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 288, 12, 288, 19, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 289, 12, 289, 19, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 293, 30, 297, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 298, 3, 298, 43, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 300, 27, 304, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 305, 3, 305, 28, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 306, 3, 306, 40, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 307, 3, 307, 39, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P83 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 308, 31, 312, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P84 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 313, 3, 313, 36, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P85 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 314, 3, 314, 47, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P86 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 315, 29, 319, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P87 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 320, 3, 320, 41, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P88 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 322, 29, 326, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P89 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 327, 3, 327, 42, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P90 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 333, 12, 333, 24, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P91 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 334, 12, 334, 26, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P92 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 338, 34, 342, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P93 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 343, 36, 347, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P94 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 348, 3, 348, 46, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P95 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 349, 3, 349, 68, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P96 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 350, 3, 350, 46, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P97 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 351, 3, 351, 47, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P98 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 352, 3, 352, 47, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P99 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 353, 3, 353, 44, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P100 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 354, 3, 354, 50, ["Tests", "Code général des impôts, article 1586 septies"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -126,10 +139,13 @@ export interface TexteApplicable {
 }
 
 export interface CotisationDue {
+  readonly minimumPrevu: R.Money;
+  readonly seuilChiffreAffairesMinimum: R.Money;
+  readonly franchisePrevue: boolean;
+  readonly seuilFranchise: R.Money;
   readonly montantMinimum: R.Money;
   readonly minimumApplique: boolean;
   readonly franchise: boolean;
-  readonly montantDeLaFranchise: R.Money;
   readonly cotisationDue: R.Money;
 }
 
@@ -156,10 +172,9 @@ export interface TestFranchise {
   readonly an2030: CotisationDue;
 }
 
-export interface TestMontantDeLaFranchise {
-  readonly an2023: CotisationDue;
-  readonly an2024: CotisationDue;
-  readonly aujourdHui: CotisationDue;
+export interface TestParametres {
+  readonly minimum2023: CotisationDue;
+  readonly franchise2024: CotisationDue;
 }
 
 export interface TexteApplicableIn {
@@ -181,10 +196,10 @@ export interface TestMinimumIn {
 export interface TestFranchiseIn {
 }
 
-export interface TestMontantDeLaFranchiseIn {
+export interface TestParametresIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -199,13 +214,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2030, 1, 1)) >= 0)) {
-    texte111 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[11]] as const);
+    texte111 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[14]] as const);
   } else {
      texte111 = R.absent;
   }
   if (texte111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2024, 1, 1)) >= 0)) {
-      texte11__1 = R.present([R.inj("Cgi1586septies2024_01_01", R.UNIT, 4), loc[10]] as const);
+      texte11__1 = R.present([R.inj("Cgi1586septies2024_01_01", R.UNIT, 4), loc[13]] as const);
     } else {
        texte11__1 = R.absent;
     }
@@ -216,7 +231,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2023, 1, 1)) >= 0)) {
-      texte11 = R.present([R.inj("Cgi1586septies2023_01_01", R.UNIT, 3), loc[9]] as const);
+      texte11 = R.present([R.inj("Cgi1586septies2023_01_01", R.UNIT, 3), loc[12]] as const);
     } else {
        texte11 = R.absent;
     }
@@ -227,7 +242,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2020, 12, 31)) >= 0)) {
-      texte1__1 = R.present([R.inj("Cgi1586septies2020_12_31", R.UNIT, 2), loc[8]] as const);
+      texte1__1 = R.present([R.inj("Cgi1586septies2020_12_31", R.UNIT, 2), loc[11]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -238,7 +253,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2010, 1, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Cgi1586septies2010_01_01", R.UNIT, 1), loc[7]] as const);
+      texte1 = R.present([R.inj("Cgi1586septies2010_01_01", R.UNIT, 1), loc[10]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -248,7 +263,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[6]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[9]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -271,32 +286,48 @@ export function cotisationDue(cotisationDueIn: CotisationDueIn): CotisationDue {
   let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
   let result!: TexteApplicable;
   let result1!: TexteApplicable;
-  let montantMinimum!: R.Money;
-  let montantMinimum__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let montantMinimum1!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let montantMinimum1__1!: boolean;
-  let montantMinimum11!: Texte;
+  let minimumPrevu!: R.Money;
+  let minimumPrevu__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let minimumPrevu1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let minimumPrevu1__1!: boolean;
+  let minimumPrevu11!: Texte;
   let arg!: any;
-  let montantMinimum1__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let montantMinimum12!: boolean;
-  let montantMinimum12__1!: Texte;
-  let montantMinimum1__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let montantMinimum13!: boolean;
-  let montantMinimum13__1!: Texte;
-  let montantMinimum1__4!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let minimumPrevu1__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let minimumPrevu12!: boolean;
+  let minimumPrevu12__1!: Texte;
+  let minimumPrevu1__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let minimumPrevu13!: boolean;
+  let minimumPrevu13__1!: Texte;
+  let minimumPrevu1__4!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let x!: any;
+  let seuilChiffreAffairesMinimum!: R.Money;
+  let seuilChiffreAffairesMinimum__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let seuilChiffreAffairesMinimum1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let seuilChiffreAffairesMinimum1__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let seuilChiffreAffairesMinimum11!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let seuilChiffreAffairesMinimum11__1!: boolean;
+  let seuilChiffreAffairesMinimum111!: Texte;
+  let seuilChiffreAffairesMinimum11__2!: boolean;
+  let seuilChiffreAffairesMinimum112!: Texte;
+  let seuilChiffreAffairesMinimum1__2!: boolean;
+  let seuilChiffreAffairesMinimum12!: Texte;
+  let franchisePrevue!: boolean;
+  let franchisePrevue__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let franchisePrevue1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let franchisePrevue1__1!: boolean;
+  let franchisePrevue11!: Texte;
+  let seuilFranchise!: R.Money;
+  let seuilFranchise__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let seuilFranchise1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let seuilFranchise1__1!: boolean;
+  let seuilFranchise11!: Texte;
+  let montantMinimum!: R.Money;
+  let montantMinimum__1!: R.Money;
+  let montantMinimum__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let minimumApplique!: boolean;
   let minimumApplique__1!: R.Option<readonly [boolean, R.SourcePosition]>;
-  let montantDeLaFranchise!: R.Money;
-  let montantDeLaFranchise__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let montantDeLaFranchise1!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let montantDeLaFranchise1__1!: boolean;
-  let montantDeLaFranchise11!: Texte;
   let franchise!: boolean;
   let franchise__1!: R.Option<readonly [boolean, R.SourcePosition]>;
-  let franchise1!: R.Option<readonly [boolean, R.SourcePosition]>;
-  let franchise1__1!: boolean;
-  let franchise11!: Texte;
   let cotisationDue1!: R.Money;
   let cotisationDue1__1!: R.Money;
   let cotisationDue1__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
@@ -305,188 +336,316 @@ export function cotisationDue(cotisationDueIn: CotisationDueIn): CotisationDue {
   cotisation = cotisationDueIn.cotisationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[12]] as const);
-  if (texte.tag === "Absent") {
-    R.error("NoValue", loc[16]);
-  }
-  else if (texte.tag === "Present") {
-    arg = texte.value;
-    montantMinimum11 = arg[0];
-  }
-  if (montantMinimum11.tag === "AucunTexte") {
-    montantMinimum1__1 = false;
-  }
-  else if (montantMinimum11.tag === "Cgi1586septies2010_01_01") {
-    montantMinimum1__1 = (chiffreAffaires > BigInt(50000000));
-  }
-  else if (montantMinimum11.tag === "Cgi1586septies2020_12_31") {
-    montantMinimum1__1 = false;
-  }
-  else if (montantMinimum11.tag === "Cgi1586septies2023_01_01") {
-    montantMinimum1__1 = false;
-  }
-  else if (montantMinimum11.tag === "Cgi1586septies2024_01_01") {
-    montantMinimum1__1 = false;
-  }
-  if (montantMinimum1__1) {
-    montantMinimum1 = R.present([BigInt(25000), loc[17]] as const);
-  } else {
-     montantMinimum1 = R.absent;
-  }
-  if (texte.tag === "Absent") {
-    R.error("NoValue", loc[18]);
-  }
-  else if (texte.tag === "Present") {
-    arg = texte.value;
-    montantMinimum12__1 = arg[0];
-  }
-  if (montantMinimum12__1.tag === "AucunTexte") {
-    montantMinimum12 = false;
-  }
-  else if (montantMinimum12__1.tag === "Cgi1586septies2010_01_01") {
-    montantMinimum12 = false;
-  }
-  else if (montantMinimum12__1.tag === "Cgi1586septies2020_12_31") {
-    montantMinimum12 = (chiffreAffaires > BigInt(50000000));
-  }
-  else if (montantMinimum12__1.tag === "Cgi1586septies2023_01_01") {
-    montantMinimum12 = false;
-  }
-  else if (montantMinimum12__1.tag === "Cgi1586septies2024_01_01") {
-    montantMinimum12 = false;
-  }
-  if (montantMinimum12) {
-    montantMinimum1__2 = R.present([BigInt(12500), loc[19]] as const);
-  } else {
-     montantMinimum1__2 = R.absent;
-  }
-  if (texte.tag === "Absent") {
-    R.error("NoValue", loc[20]);
-  }
-  else if (texte.tag === "Present") {
-    arg = texte.value;
-    montantMinimum13__1 = arg[0];
-  }
-  if (montantMinimum13__1.tag === "AucunTexte") {
-    montantMinimum13 = false;
-  }
-  else if (montantMinimum13__1.tag === "Cgi1586septies2010_01_01") {
-    montantMinimum13 = false;
-  }
-  else if (montantMinimum13__1.tag === "Cgi1586septies2020_12_31") {
-    montantMinimum13 = false;
-  }
-  else if (montantMinimum13__1.tag === "Cgi1586septies2023_01_01") {
-    montantMinimum13 = (chiffreAffaires > BigInt(50000000));
-  }
-  else if (montantMinimum13__1.tag === "Cgi1586septies2024_01_01") {
-    montantMinimum13 = false;
-  }
-  if (montantMinimum13) {
-    montantMinimum1__3 = R.present([BigInt(6300), loc[21]] as const);
-  } else {
-     montantMinimum1__3 = R.absent;
-  }
-  montantMinimum1__4 = R.handleExceptions([montantMinimum1, montantMinimum1__2, montantMinimum1__3]);
-  if (montantMinimum1__4.tag === "Absent") {
-    montantMinimum__1 = R.present([BigInt(0), loc[13]] as const);
-  }
-  else if (montantMinimum1__4.tag === "Present") {
-    x = montantMinimum1__4.value;
-    montantMinimum__1 = R.present(x);
-  }
-  if (montantMinimum__1.tag === "Absent") {
-    R.error("NoValue", loc[1]);
-  }
-  else if (montantMinimum__1.tag === "Present") {
-    arg = montantMinimum__1.value;
-    montantMinimum = arg[0];
-  }
-  minimumApplique__1 = R.present([(cotisation < montantMinimum), loc[26]] as const);
-  if (minimumApplique__1.tag === "Absent") {
-    R.error("NoValue", loc[2]);
-  }
-  else if (minimumApplique__1.tag === "Present") {
-    arg = minimumApplique__1.value;
-    minimumApplique = arg[0];
-  }
-  if (texte.tag === "Absent") {
-    R.error("NoValue", loc[24]);
-  }
-  else if (texte.tag === "Present") {
-    arg = texte.value;
-    montantDeLaFranchise11 = arg[0];
-  }
-  if (montantDeLaFranchise11.tag === "AucunTexte") {
-    montantDeLaFranchise1__1 = false;
-  }
-  else if (montantDeLaFranchise11.tag === "Cgi1586septies2010_01_01") {
-    montantDeLaFranchise1__1 = false;
-  }
-  else if (montantDeLaFranchise11.tag === "Cgi1586septies2020_12_31") {
-    montantDeLaFranchise1__1 = false;
-  }
-  else if (montantDeLaFranchise11.tag === "Cgi1586septies2023_01_01") {
-    montantDeLaFranchise1__1 = false;
-  }
-  else if (montantDeLaFranchise11.tag === "Cgi1586septies2024_01_01") {
-    montantDeLaFranchise1__1 = true;
-  }
-  if (montantDeLaFranchise1__1) {
-    montantDeLaFranchise1 = R.present([BigInt(6300), loc[25]] as const);
-  } else {
-     montantDeLaFranchise1 = R.absent;
-  }
-  if (montantDeLaFranchise1.tag === "Absent") {
-    montantDeLaFranchise__1 = R.present([BigInt(0), loc[15]] as const);
-  }
-  else if (montantDeLaFranchise1.tag === "Present") {
-    x = montantDeLaFranchise1.value;
-    montantDeLaFranchise__1 = R.present(x);
-  }
-  if (montantDeLaFranchise__1.tag === "Absent") {
-    R.error("NoValue", loc[4]);
-  }
-  else if (montantDeLaFranchise__1.tag === "Present") {
-    arg = montantDeLaFranchise__1.value;
-    montantDeLaFranchise = arg[0];
-  }
+  texte = R.present([result1.texte, loc[15]] as const);
   if (texte.tag === "Absent") {
     R.error("NoValue", loc[22]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
-    franchise11 = arg[0];
+    minimumPrevu11 = arg[0];
   }
-  if (franchise11.tag === "AucunTexte") {
-    franchise1__1 = false;
+  if (minimumPrevu11.tag === "AucunTexte") {
+    minimumPrevu1__1 = false;
   }
-  else if (franchise11.tag === "Cgi1586septies2010_01_01") {
-    franchise1__1 = false;
+  else if (minimumPrevu11.tag === "Cgi1586septies2010_01_01") {
+    minimumPrevu1__1 = true;
   }
-  else if (franchise11.tag === "Cgi1586septies2020_12_31") {
-    franchise1__1 = false;
+  else if (minimumPrevu11.tag === "Cgi1586septies2020_12_31") {
+    minimumPrevu1__1 = false;
   }
-  else if (franchise11.tag === "Cgi1586septies2023_01_01") {
-    franchise1__1 = false;
+  else if (minimumPrevu11.tag === "Cgi1586septies2023_01_01") {
+    minimumPrevu1__1 = false;
   }
-  else if (franchise11.tag === "Cgi1586septies2024_01_01") {
-    franchise1__1 = true;
+  else if (minimumPrevu11.tag === "Cgi1586septies2024_01_01") {
+    minimumPrevu1__1 = false;
   }
-  if (franchise1__1) {
-    franchise1 = R.present([(cotisation <= montantDeLaFranchise), loc[23]] as const);
+  if (minimumPrevu1__1) {
+    minimumPrevu1 = R.present([BigInt(25000), loc[23]] as const);
   } else {
-     franchise1 = R.absent;
+     minimumPrevu1 = R.absent;
   }
-  if (franchise1.tag === "Absent") {
-    franchise__1 = R.present([false, loc[14]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[26]);
   }
-  else if (franchise1.tag === "Present") {
-    x = franchise1.value;
-    franchise__1 = R.present(x);
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    minimumPrevu12__1 = arg[0];
   }
-  if (franchise__1.tag === "Absent") {
+  if (minimumPrevu12__1.tag === "AucunTexte") {
+    minimumPrevu12 = false;
+  }
+  else if (minimumPrevu12__1.tag === "Cgi1586septies2010_01_01") {
+    minimumPrevu12 = false;
+  }
+  else if (minimumPrevu12__1.tag === "Cgi1586septies2020_12_31") {
+    minimumPrevu12 = true;
+  }
+  else if (minimumPrevu12__1.tag === "Cgi1586septies2023_01_01") {
+    minimumPrevu12 = false;
+  }
+  else if (minimumPrevu12__1.tag === "Cgi1586septies2024_01_01") {
+    minimumPrevu12 = false;
+  }
+  if (minimumPrevu12) {
+    minimumPrevu1__2 = R.present([BigInt(12500), loc[27]] as const);
+  } else {
+     minimumPrevu1__2 = R.absent;
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[30]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    minimumPrevu13__1 = arg[0];
+  }
+  if (minimumPrevu13__1.tag === "AucunTexte") {
+    minimumPrevu13 = false;
+  }
+  else if (minimumPrevu13__1.tag === "Cgi1586septies2010_01_01") {
+    minimumPrevu13 = false;
+  }
+  else if (minimumPrevu13__1.tag === "Cgi1586septies2020_12_31") {
+    minimumPrevu13 = false;
+  }
+  else if (minimumPrevu13__1.tag === "Cgi1586septies2023_01_01") {
+    minimumPrevu13 = true;
+  }
+  else if (minimumPrevu13__1.tag === "Cgi1586septies2024_01_01") {
+    minimumPrevu13 = false;
+  }
+  if (minimumPrevu13) {
+    minimumPrevu1__3 = R.present([BigInt(6300), loc[31]] as const);
+  } else {
+     minimumPrevu1__3 = R.absent;
+  }
+  minimumPrevu1__4 = R.handleExceptions([minimumPrevu1, minimumPrevu1__2, minimumPrevu1__3]);
+  if (minimumPrevu1__4.tag === "Absent") {
+    minimumPrevu__1 = R.present([BigInt(0), loc[16]] as const);
+  }
+  else if (minimumPrevu1__4.tag === "Present") {
+    x = minimumPrevu1__4.value;
+    minimumPrevu__1 = R.present(x);
+  }
+  if (minimumPrevu__1.tag === "Absent") {
+    R.error("NoValue", loc[1]);
+  }
+  else if (minimumPrevu__1.tag === "Present") {
+    arg = minimumPrevu__1.value;
+    minimumPrevu = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[32]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    seuilChiffreAffairesMinimum111 = arg[0];
+  }
+  if (seuilChiffreAffairesMinimum111.tag === "AucunTexte") {
+    seuilChiffreAffairesMinimum11__1 = false;
+  }
+  else if (seuilChiffreAffairesMinimum111.tag === "Cgi1586septies2010_01_01") {
+    seuilChiffreAffairesMinimum11__1 = false;
+  }
+  else if (seuilChiffreAffairesMinimum111.tag === "Cgi1586septies2020_12_31") {
+    seuilChiffreAffairesMinimum11__1 = false;
+  }
+  else if (seuilChiffreAffairesMinimum111.tag === "Cgi1586septies2023_01_01") {
+    seuilChiffreAffairesMinimum11__1 = true;
+  }
+  else if (seuilChiffreAffairesMinimum111.tag === "Cgi1586septies2024_01_01") {
+    seuilChiffreAffairesMinimum11__1 = false;
+  }
+  if (seuilChiffreAffairesMinimum11__1) {
+    seuilChiffreAffairesMinimum11 = R.present([BigInt(50000000), loc[33]] as const);
+  } else {
+     seuilChiffreAffairesMinimum11 = R.absent;
+  }
+  if (seuilChiffreAffairesMinimum11.tag === "Absent") {
+    if (texte.tag === "Absent") {
+      R.error("NoValue", loc[28]);
+    }
+    else if (texte.tag === "Present") {
+      arg = texte.value;
+      seuilChiffreAffairesMinimum112 = arg[0];
+    }
+    if (seuilChiffreAffairesMinimum112.tag === "AucunTexte") {
+      seuilChiffreAffairesMinimum11__2 = false;
+    }
+    else if (seuilChiffreAffairesMinimum112.tag === "Cgi1586septies2010_01_01") {
+      seuilChiffreAffairesMinimum11__2 = false;
+    }
+    else if (seuilChiffreAffairesMinimum112.tag === "Cgi1586septies2020_12_31") {
+      seuilChiffreAffairesMinimum11__2 = true;
+    }
+    else if (seuilChiffreAffairesMinimum112.tag === "Cgi1586septies2023_01_01") {
+      seuilChiffreAffairesMinimum11__2 = false;
+    }
+    else if (seuilChiffreAffairesMinimum112.tag === "Cgi1586septies2024_01_01") {
+      seuilChiffreAffairesMinimum11__2 = false;
+    }
+    if (seuilChiffreAffairesMinimum11__2) {
+      seuilChiffreAffairesMinimum1__1 = R.present([BigInt(50000000), loc[29]] as const);
+    } else {
+       seuilChiffreAffairesMinimum1__1 = R.absent;
+    }
+  }
+  else if (seuilChiffreAffairesMinimum11.tag === "Present") {
+    x = seuilChiffreAffairesMinimum11.value;
+    seuilChiffreAffairesMinimum1__1 = R.present(x);
+  }
+  if (seuilChiffreAffairesMinimum1__1.tag === "Absent") {
+    if (texte.tag === "Absent") {
+      R.error("NoValue", loc[24]);
+    }
+    else if (texte.tag === "Present") {
+      arg = texte.value;
+      seuilChiffreAffairesMinimum12 = arg[0];
+    }
+    if (seuilChiffreAffairesMinimum12.tag === "AucunTexte") {
+      seuilChiffreAffairesMinimum1__2 = false;
+    }
+    else if (seuilChiffreAffairesMinimum12.tag === "Cgi1586septies2010_01_01") {
+      seuilChiffreAffairesMinimum1__2 = true;
+    }
+    else if (seuilChiffreAffairesMinimum12.tag === "Cgi1586septies2020_12_31") {
+      seuilChiffreAffairesMinimum1__2 = false;
+    }
+    else if (seuilChiffreAffairesMinimum12.tag === "Cgi1586septies2023_01_01") {
+      seuilChiffreAffairesMinimum1__2 = false;
+    }
+    else if (seuilChiffreAffairesMinimum12.tag === "Cgi1586septies2024_01_01") {
+      seuilChiffreAffairesMinimum1__2 = false;
+    }
+    if (seuilChiffreAffairesMinimum1__2) {
+      seuilChiffreAffairesMinimum1 = R.present([BigInt(50000000), loc[25]] as const);
+    } else {
+       seuilChiffreAffairesMinimum1 = R.absent;
+    }
+  }
+  else if (seuilChiffreAffairesMinimum1__1.tag === "Present") {
+    x = seuilChiffreAffairesMinimum1__1.value;
+    seuilChiffreAffairesMinimum1 = R.present(x);
+  }
+  if (seuilChiffreAffairesMinimum1.tag === "Absent") {
+    seuilChiffreAffairesMinimum__1 = R.present([BigInt(0), loc[17]] as const);
+  }
+  else if (seuilChiffreAffairesMinimum1.tag === "Present") {
+    x = seuilChiffreAffairesMinimum1.value;
+    seuilChiffreAffairesMinimum__1 = R.present(x);
+  }
+  if (seuilChiffreAffairesMinimum__1.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (seuilChiffreAffairesMinimum__1.tag === "Present") {
+    arg = seuilChiffreAffairesMinimum__1.value;
+    seuilChiffreAffairesMinimum = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[34]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    franchisePrevue11 = arg[0];
+  }
+  if (franchisePrevue11.tag === "AucunTexte") {
+    franchisePrevue1__1 = false;
+  }
+  else if (franchisePrevue11.tag === "Cgi1586septies2010_01_01") {
+    franchisePrevue1__1 = false;
+  }
+  else if (franchisePrevue11.tag === "Cgi1586septies2020_12_31") {
+    franchisePrevue1__1 = false;
+  }
+  else if (franchisePrevue11.tag === "Cgi1586septies2023_01_01") {
+    franchisePrevue1__1 = false;
+  }
+  else if (franchisePrevue11.tag === "Cgi1586septies2024_01_01") {
+    franchisePrevue1__1 = true;
+  }
+  if (franchisePrevue1__1) {
+    franchisePrevue1 = R.present([true, loc[35]] as const);
+  } else {
+     franchisePrevue1 = R.absent;
+  }
+  if (franchisePrevue1.tag === "Absent") {
+    franchisePrevue__1 = R.present([false, loc[18]] as const);
+  }
+  else if (franchisePrevue1.tag === "Present") {
+    x = franchisePrevue1.value;
+    franchisePrevue__1 = R.present(x);
+  }
+  if (franchisePrevue__1.tag === "Absent") {
     R.error("NoValue", loc[3]);
+  }
+  else if (franchisePrevue__1.tag === "Present") {
+    arg = franchisePrevue__1.value;
+    franchisePrevue = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[36]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    seuilFranchise11 = arg[0];
+  }
+  if (seuilFranchise11.tag === "AucunTexte") {
+    seuilFranchise1__1 = false;
+  }
+  else if (seuilFranchise11.tag === "Cgi1586septies2010_01_01") {
+    seuilFranchise1__1 = false;
+  }
+  else if (seuilFranchise11.tag === "Cgi1586septies2020_12_31") {
+    seuilFranchise1__1 = false;
+  }
+  else if (seuilFranchise11.tag === "Cgi1586septies2023_01_01") {
+    seuilFranchise1__1 = false;
+  }
+  else if (seuilFranchise11.tag === "Cgi1586septies2024_01_01") {
+    seuilFranchise1__1 = true;
+  }
+  if (seuilFranchise1__1) {
+    seuilFranchise1 = R.present([BigInt(6300), loc[37]] as const);
+  } else {
+     seuilFranchise1 = R.absent;
+  }
+  if (seuilFranchise1.tag === "Absent") {
+    seuilFranchise__1 = R.present([BigInt(0), loc[19]] as const);
+  }
+  else if (seuilFranchise1.tag === "Present") {
+    x = seuilFranchise1.value;
+    seuilFranchise__1 = R.present(x);
+  }
+  if (seuilFranchise__1.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (seuilFranchise__1.tag === "Present") {
+    arg = seuilFranchise__1.value;
+    seuilFranchise = arg[0];
+  }
+  if (((minimumPrevu > BigInt(0)) && (chiffreAffaires > seuilChiffreAffairesMinimum))) {
+    montantMinimum__1 = minimumPrevu;
+  } else {
+     montantMinimum__1 = BigInt(0);
+  }
+  montantMinimum__2 = R.present([montantMinimum__1, loc[20]] as const);
+  if (montantMinimum__2.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (montantMinimum__2.tag === "Present") {
+    arg = montantMinimum__2.value;
+    montantMinimum = arg[0];
+  }
+  minimumApplique__1 = R.present([(cotisation < montantMinimum), loc[38]] as const);
+  if (minimumApplique__1.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (minimumApplique__1.tag === "Present") {
+    arg = minimumApplique__1.value;
+    minimumApplique = arg[0];
+  }
+  franchise__1 = R.present([(franchisePrevue && (cotisation <= seuilFranchise)), loc[21]] as const);
+  if (franchise__1.tag === "Absent") {
+    R.error("NoValue", loc[7]);
   }
   else if (franchise__1.tag === "Present") {
     arg = franchise__1.value;
@@ -501,15 +660,15 @@ export function cotisationDue(cotisationDueIn: CotisationDueIn): CotisationDue {
         cotisationDue1__1 = cotisation;
      }
   }
-  cotisationDue1__2 = R.present([cotisationDue1__1, loc[27]] as const);
+  cotisationDue1__2 = R.present([cotisationDue1__1, loc[39]] as const);
   if (cotisationDue1__2.tag === "Absent") {
-    R.error("NoValue", loc[5]);
+    R.error("NoValue", loc[8]);
   }
   else if (cotisationDue1__2.tag === "Present") {
     arg = cotisationDue1__2.value;
     cotisationDue1 = arg[0];
   }
-  return { montantMinimum: montantMinimum, minimumApplique: minimumApplique, franchise: franchise, montantDeLaFranchise: montantDeLaFranchise, cotisationDue: cotisationDue1 };
+  return { minimumPrevu: minimumPrevu, seuilChiffreAffairesMinimum: seuilChiffreAffairesMinimum, franchisePrevue: franchisePrevue, seuilFranchise: seuilFranchise, montantMinimum: montantMinimum, minimumApplique: minimumApplique, franchise: franchise, cotisationDue: cotisationDue1 };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -521,9 +680,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2009, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[29]] as const);
+  texte__1 = R.present([result1.texte, loc[41]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[40]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -546,7 +705,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[42]);
   }
   return { texte: texte };
 }
@@ -586,80 +745,80 @@ export function testMinimum(testMinimumIn: TestMinimumIn): TestMinimum {
   let result1__7!: CotisationDue;
   let grand__1!: R.Option<readonly [CotisationDue, R.SourcePosition]>;
   result = cotisationDue({ dateAppreciationIn: R.date(2020, 1, 1), chiffreAffairesIn: BigInt(60000000), cotisationIn: BigInt(4000) });
-  result1 = { montantMinimum: result.montantMinimum, minimumApplique: result.minimumApplique, franchise: result.franchise, montantDeLaFranchise: result.montantDeLaFranchise, cotisationDue: result.cotisationDue };
-  an2020__1 = R.present([result1, loc[39]] as const);
+  result1 = { minimumPrevu: result.minimumPrevu, seuilChiffreAffairesMinimum: result.seuilChiffreAffairesMinimum, franchisePrevue: result.franchisePrevue, seuilFranchise: result.seuilFranchise, montantMinimum: result.montantMinimum, minimumApplique: result.minimumApplique, franchise: result.franchise, cotisationDue: result.cotisationDue };
+  an2020__1 = R.present([result1, loc[51]] as const);
   if (an2020__1.tag === "Absent") {
-    R.error("NoValue", loc[31]);
+    R.error("NoValue", loc[43]);
   }
   else if (an2020__1.tag === "Present") {
     arg = an2020__1.value;
     an2020 = arg[0];
   }
   result__1 = cotisationDue({ dateAppreciationIn: R.date(2021, 1, 1), chiffreAffairesIn: BigInt(60000000), cotisationIn: BigInt(4000) });
-  result1__1 = { montantMinimum: result__1.montantMinimum, minimumApplique: result__1.minimumApplique, franchise: result__1.franchise, montantDeLaFranchise: result__1.montantDeLaFranchise, cotisationDue: result__1.cotisationDue };
-  an2021__1 = R.present([result1__1, loc[44]] as const);
+  result1__1 = { minimumPrevu: result__1.minimumPrevu, seuilChiffreAffairesMinimum: result__1.seuilChiffreAffairesMinimum, franchisePrevue: result__1.franchisePrevue, seuilFranchise: result__1.seuilFranchise, montantMinimum: result__1.montantMinimum, minimumApplique: result__1.minimumApplique, franchise: result__1.franchise, cotisationDue: result__1.cotisationDue };
+  an2021__1 = R.present([result1__1, loc[56]] as const);
   if (an2021__1.tag === "Absent") {
-    R.error("NoValue", loc[32]);
+    R.error("NoValue", loc[44]);
   }
   else if (an2021__1.tag === "Present") {
     arg = an2021__1.value;
     an2021 = arg[0];
   }
   result__2 = cotisationDue({ dateAppreciationIn: R.date(2022, 12, 31), chiffreAffairesIn: BigInt(60000000), cotisationIn: BigInt(4000) });
-  result1__2 = { montantMinimum: result__2.montantMinimum, minimumApplique: result__2.minimumApplique, franchise: result__2.franchise, montantDeLaFranchise: result__2.montantDeLaFranchise, cotisationDue: result__2.cotisationDue };
-  an2022__1 = R.present([result1__2, loc[46]] as const);
+  result1__2 = { minimumPrevu: result__2.minimumPrevu, seuilChiffreAffairesMinimum: result__2.seuilChiffreAffairesMinimum, franchisePrevue: result__2.franchisePrevue, seuilFranchise: result__2.seuilFranchise, montantMinimum: result__2.montantMinimum, minimumApplique: result__2.minimumApplique, franchise: result__2.franchise, cotisationDue: result__2.cotisationDue };
+  an2022__1 = R.present([result1__2, loc[58]] as const);
   if (an2022__1.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[45]);
   }
   else if (an2022__1.tag === "Present") {
     arg = an2022__1.value;
     an2022 = arg[0];
   }
   result__3 = cotisationDue({ dateAppreciationIn: R.date(2023, 1, 1), chiffreAffairesIn: BigInt(60000000), cotisationIn: BigInt(4000) });
-  result1__3 = { montantMinimum: result__3.montantMinimum, minimumApplique: result__3.minimumApplique, franchise: result__3.franchise, montantDeLaFranchise: result__3.montantDeLaFranchise, cotisationDue: result__3.cotisationDue };
-  an2023__1 = R.present([result1__3, loc[48]] as const);
+  result1__3 = { minimumPrevu: result__3.minimumPrevu, seuilChiffreAffairesMinimum: result__3.seuilChiffreAffairesMinimum, franchisePrevue: result__3.franchisePrevue, seuilFranchise: result__3.seuilFranchise, montantMinimum: result__3.montantMinimum, minimumApplique: result__3.minimumApplique, franchise: result__3.franchise, cotisationDue: result__3.cotisationDue };
+  an2023__1 = R.present([result1__3, loc[60]] as const);
   if (an2023__1.tag === "Absent") {
-    R.error("NoValue", loc[34]);
+    R.error("NoValue", loc[46]);
   }
   else if (an2023__1.tag === "Present") {
     arg = an2023__1.value;
     an2023 = arg[0];
   }
   result__4 = cotisationDue({ dateAppreciationIn: R.date(2020, 1, 1), chiffreAffairesIn: BigInt(50000000), cotisationIn: BigInt(4000) });
-  result1__4 = { montantMinimum: result__4.montantMinimum, minimumApplique: result__4.minimumApplique, franchise: result__4.franchise, montantDeLaFranchise: result__4.montantDeLaFranchise, cotisationDue: result__4.cotisationDue };
-  seuil__1 = R.present([result1__4, loc[50]] as const);
+  result1__4 = { minimumPrevu: result__4.minimumPrevu, seuilChiffreAffairesMinimum: result__4.seuilChiffreAffairesMinimum, franchisePrevue: result__4.franchisePrevue, seuilFranchise: result__4.seuilFranchise, montantMinimum: result__4.montantMinimum, minimumApplique: result__4.minimumApplique, franchise: result__4.franchise, cotisationDue: result__4.cotisationDue };
+  seuil__1 = R.present([result1__4, loc[62]] as const);
   if (seuil__1.tag === "Absent") {
-    R.error("NoValue", loc[35]);
+    R.error("NoValue", loc[47]);
   }
   else if (seuil__1.tag === "Present") {
     arg = seuil__1.value;
     seuil = arg[0];
   }
   result__5 = cotisationDue({ dateAppreciationIn: R.date(2020, 1, 1), chiffreAffairesIn: BigInt(60000000), cotisationIn: BigInt(25001) });
-  result1__5 = { montantMinimum: result__5.montantMinimum, minimumApplique: result__5.minimumApplique, franchise: result__5.franchise, montantDeLaFranchise: result__5.montantDeLaFranchise, cotisationDue: result__5.cotisationDue };
-  auDessus__1 = R.present([result1__5, loc[53]] as const);
+  result1__5 = { minimumPrevu: result__5.minimumPrevu, seuilChiffreAffairesMinimum: result__5.seuilChiffreAffairesMinimum, franchisePrevue: result__5.franchisePrevue, seuilFranchise: result__5.seuilFranchise, montantMinimum: result__5.montantMinimum, minimumApplique: result__5.minimumApplique, franchise: result__5.franchise, cotisationDue: result__5.cotisationDue };
+  auDessus__1 = R.present([result1__5, loc[65]] as const);
   if (auDessus__1.tag === "Absent") {
-    R.error("NoValue", loc[36]);
+    R.error("NoValue", loc[48]);
   }
   else if (auDessus__1.tag === "Present") {
     arg = auDessus__1.value;
     auDessus = arg[0];
   }
   result__6 = cotisationDue({ dateAppreciationIn: R.date(2014, 1, 1), chiffreAffairesIn: BigInt(100000000), cotisationIn: BigInt(0) });
-  result1__6 = { montantMinimum: result__6.montantMinimum, minimumApplique: result__6.minimumApplique, franchise: result__6.franchise, montantDeLaFranchise: result__6.montantDeLaFranchise, cotisationDue: result__6.cotisationDue };
-  nulle__1 = R.present([result1__6, loc[56]] as const);
+  result1__6 = { minimumPrevu: result__6.minimumPrevu, seuilChiffreAffairesMinimum: result__6.seuilChiffreAffairesMinimum, franchisePrevue: result__6.franchisePrevue, seuilFranchise: result__6.seuilFranchise, montantMinimum: result__6.montantMinimum, minimumApplique: result__6.minimumApplique, franchise: result__6.franchise, cotisationDue: result__6.cotisationDue };
+  nulle__1 = R.present([result1__6, loc[68]] as const);
   if (nulle__1.tag === "Absent") {
-    R.error("NoValue", loc[37]);
+    R.error("NoValue", loc[49]);
   }
   else if (nulle__1.tag === "Present") {
     arg = nulle__1.value;
     nulle = arg[0];
   }
   result__7 = cotisationDue({ dateAppreciationIn: R.date(2022, 1, 1), chiffreAffairesIn: BigInt(8589934592), cotisationIn: BigInt(2147483648) });
-  result1__7 = { montantMinimum: result__7.montantMinimum, minimumApplique: result__7.minimumApplique, franchise: result__7.franchise, montantDeLaFranchise: result__7.montantDeLaFranchise, cotisationDue: result__7.cotisationDue };
-  grand__1 = R.present([result1__7, loc[58]] as const);
+  result1__7 = { minimumPrevu: result__7.minimumPrevu, seuilChiffreAffairesMinimum: result__7.seuilChiffreAffairesMinimum, franchisePrevue: result__7.franchisePrevue, seuilFranchise: result__7.seuilFranchise, montantMinimum: result__7.montantMinimum, minimumApplique: result__7.minimumApplique, franchise: result__7.franchise, cotisationDue: result__7.cotisationDue };
+  grand__1 = R.present([result1__7, loc[70]] as const);
   if (grand__1.tag === "Absent") {
-    R.error("NoValue", loc[38]);
+    R.error("NoValue", loc[50]);
   }
   else if (grand__1.tag === "Present") {
     arg = grand__1.value;
@@ -667,55 +826,55 @@ export function testMinimum(testMinimumIn: TestMinimumIn): TestMinimum {
   }
   if ((!(an2020.montantMinimum === BigInt(25000)))) {
     an2020;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[52]);
   }
   if ((!an2020.minimumApplique)) {
     an2020;
-    R.error("AssertionFailed", loc[41]);
+    R.error("AssertionFailed", loc[53]);
   }
   if ((!(an2020.cotisationDue === BigInt(25000)))) {
     an2020;
-    R.error("AssertionFailed", loc[42]);
+    R.error("AssertionFailed", loc[54]);
   }
   if ((!(!an2020.franchise))) {
     an2020;
-    R.error("AssertionFailed", loc[43]);
+    R.error("AssertionFailed", loc[55]);
   }
   if ((!(an2021.cotisationDue === BigInt(12500)))) {
     an2021;
-    R.error("AssertionFailed", loc[45]);
+    R.error("AssertionFailed", loc[57]);
   }
   if ((!(an2022.cotisationDue === BigInt(12500)))) {
     an2022;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[59]);
   }
   if ((!(an2023.cotisationDue === BigInt(6300)))) {
     an2023;
-    R.error("AssertionFailed", loc[49]);
+    R.error("AssertionFailed", loc[61]);
   }
   if ((!(seuil.montantMinimum === BigInt(0)))) {
     seuil;
-    R.error("AssertionFailed", loc[51]);
+    R.error("AssertionFailed", loc[63]);
   }
   if ((!(seuil.cotisationDue === BigInt(4000)))) {
     seuil;
-    R.error("AssertionFailed", loc[52]);
+    R.error("AssertionFailed", loc[64]);
   }
   if ((!(!auDessus.minimumApplique))) {
     auDessus;
-    R.error("AssertionFailed", loc[54]);
+    R.error("AssertionFailed", loc[66]);
   }
   if ((!(auDessus.cotisationDue === BigInt(25001)))) {
     auDessus;
-    R.error("AssertionFailed", loc[55]);
+    R.error("AssertionFailed", loc[67]);
   }
   if ((!(nulle.cotisationDue === BigInt(25000)))) {
     nulle;
-    R.error("AssertionFailed", loc[57]);
+    R.error("AssertionFailed", loc[69]);
   }
   if ((!(grand.cotisationDue === BigInt(2147483648)))) {
     grand;
-    R.error("AssertionFailed", loc[59]);
+    R.error("AssertionFailed", loc[71]);
   }
   return { an2020: an2020, an2021: an2021, an2022: an2022, an2023: an2023, seuil: seuil, auDessus: auDessus, nulle: nulle, grand: grand };
 }
@@ -743,50 +902,50 @@ export function testFranchise(testFranchiseIn: TestFranchiseIn): TestFranchise {
   let result1__4!: CotisationDue;
   let an2030__1!: R.Option<readonly [CotisationDue, R.SourcePosition]>;
   result = cotisationDue({ dateAppreciationIn: R.date(2023, 12, 31), chiffreAffairesIn: BigInt(60000000), cotisationIn: BigInt(4000) });
-  result1 = { montantMinimum: result.montantMinimum, minimumApplique: result.minimumApplique, franchise: result.franchise, montantDeLaFranchise: result.montantDeLaFranchise, cotisationDue: result.cotisationDue };
-  fin2023__1 = R.present([result1, loc[65]] as const);
+  result1 = { minimumPrevu: result.minimumPrevu, seuilChiffreAffairesMinimum: result.seuilChiffreAffairesMinimum, franchisePrevue: result.franchisePrevue, seuilFranchise: result.seuilFranchise, montantMinimum: result.montantMinimum, minimumApplique: result.minimumApplique, franchise: result.franchise, cotisationDue: result.cotisationDue };
+  fin2023__1 = R.present([result1, loc[77]] as const);
   if (fin2023__1.tag === "Absent") {
-    R.error("NoValue", loc[60]);
+    R.error("NoValue", loc[72]);
   }
   else if (fin2023__1.tag === "Present") {
     arg = fin2023__1.value;
     fin2023 = arg[0];
   }
   result__1 = cotisationDue({ dateAppreciationIn: R.date(2024, 1, 1), chiffreAffairesIn: BigInt(60000000), cotisationIn: BigInt(6300) });
-  result1__1 = { montantMinimum: result__1.montantMinimum, minimumApplique: result__1.minimumApplique, franchise: result__1.franchise, montantDeLaFranchise: result__1.montantDeLaFranchise, cotisationDue: result__1.cotisationDue };
-  egale__1 = R.present([result1__1, loc[67]] as const);
+  result1__1 = { minimumPrevu: result__1.minimumPrevu, seuilChiffreAffairesMinimum: result__1.seuilChiffreAffairesMinimum, franchisePrevue: result__1.franchisePrevue, seuilFranchise: result__1.seuilFranchise, montantMinimum: result__1.montantMinimum, minimumApplique: result__1.minimumApplique, franchise: result__1.franchise, cotisationDue: result__1.cotisationDue };
+  egale__1 = R.present([result1__1, loc[79]] as const);
   if (egale__1.tag === "Absent") {
-    R.error("NoValue", loc[61]);
+    R.error("NoValue", loc[73]);
   }
   else if (egale__1.tag === "Present") {
     arg = egale__1.value;
     egale = arg[0];
   }
   result__2 = cotisationDue({ dateAppreciationIn: R.date(2024, 1, 1), chiffreAffairesIn: BigInt(60000000), cotisationIn: BigInt(6301) });
-  result1__2 = { montantMinimum: result__2.montantMinimum, minimumApplique: result__2.minimumApplique, franchise: result__2.franchise, montantDeLaFranchise: result__2.montantDeLaFranchise, cotisationDue: result__2.cotisationDue };
-  auDessus__1 = R.present([result1__2, loc[71]] as const);
+  result1__2 = { minimumPrevu: result__2.minimumPrevu, seuilChiffreAffairesMinimum: result__2.seuilChiffreAffairesMinimum, franchisePrevue: result__2.franchisePrevue, seuilFranchise: result__2.seuilFranchise, montantMinimum: result__2.montantMinimum, minimumApplique: result__2.minimumApplique, franchise: result__2.franchise, cotisationDue: result__2.cotisationDue };
+  auDessus__1 = R.present([result1__2, loc[83]] as const);
   if (auDessus__1.tag === "Absent") {
-    R.error("NoValue", loc[62]);
+    R.error("NoValue", loc[74]);
   }
   else if (auDessus__1.tag === "Present") {
     arg = auDessus__1.value;
     auDessus = arg[0];
   }
   result__3 = cotisationDue({ dateAppreciationIn: R.date(2029, 1, 1), chiffreAffairesIn: BigInt(60000000), cotisationIn: BigInt(4000) });
-  result1__3 = { montantMinimum: result__3.montantMinimum, minimumApplique: result__3.minimumApplique, franchise: result__3.franchise, montantDeLaFranchise: result__3.montantDeLaFranchise, cotisationDue: result__3.cotisationDue };
-  an2029__1 = R.present([result1__3, loc[74]] as const);
+  result1__3 = { minimumPrevu: result__3.minimumPrevu, seuilChiffreAffairesMinimum: result__3.seuilChiffreAffairesMinimum, franchisePrevue: result__3.franchisePrevue, seuilFranchise: result__3.seuilFranchise, montantMinimum: result__3.montantMinimum, minimumApplique: result__3.minimumApplique, franchise: result__3.franchise, cotisationDue: result__3.cotisationDue };
+  an2029__1 = R.present([result1__3, loc[86]] as const);
   if (an2029__1.tag === "Absent") {
-    R.error("NoValue", loc[63]);
+    R.error("NoValue", loc[75]);
   }
   else if (an2029__1.tag === "Present") {
     arg = an2029__1.value;
     an2029 = arg[0];
   }
   result__4 = cotisationDue({ dateAppreciationIn: R.date(2030, 1, 1), chiffreAffairesIn: BigInt(60000000), cotisationIn: BigInt(4000) });
-  result1__4 = { montantMinimum: result__4.montantMinimum, minimumApplique: result__4.minimumApplique, franchise: result__4.franchise, montantDeLaFranchise: result__4.montantDeLaFranchise, cotisationDue: result__4.cotisationDue };
-  an2030__1 = R.present([result1__4, loc[76]] as const);
+  result1__4 = { minimumPrevu: result__4.minimumPrevu, seuilChiffreAffairesMinimum: result__4.seuilChiffreAffairesMinimum, franchisePrevue: result__4.franchisePrevue, seuilFranchise: result__4.seuilFranchise, montantMinimum: result__4.montantMinimum, minimumApplique: result__4.minimumApplique, franchise: result__4.franchise, cotisationDue: result__4.cotisationDue };
+  an2030__1 = R.present([result1__4, loc[88]] as const);
   if (an2030__1.tag === "Absent") {
-    R.error("NoValue", loc[64]);
+    R.error("NoValue", loc[76]);
   }
   else if (an2030__1.tag === "Present") {
     arg = an2030__1.value;
@@ -794,100 +953,98 @@ export function testFranchise(testFranchiseIn: TestFranchiseIn): TestFranchise {
   }
   if ((!(fin2023.cotisationDue === BigInt(6300)))) {
     fin2023;
-    R.error("AssertionFailed", loc[66]);
+    R.error("AssertionFailed", loc[78]);
   }
   if ((!egale.franchise)) {
     egale;
-    R.error("AssertionFailed", loc[68]);
+    R.error("AssertionFailed", loc[80]);
   }
   if ((!(egale.montantMinimum === BigInt(0)))) {
     egale;
-    R.error("AssertionFailed", loc[69]);
+    R.error("AssertionFailed", loc[81]);
   }
   if ((!(egale.cotisationDue === BigInt(0)))) {
     egale;
-    R.error("AssertionFailed", loc[70]);
+    R.error("AssertionFailed", loc[82]);
   }
   if ((!(!auDessus.franchise))) {
     auDessus;
-    R.error("AssertionFailed", loc[72]);
+    R.error("AssertionFailed", loc[84]);
   }
   if ((!(auDessus.cotisationDue === BigInt(6301)))) {
     auDessus;
-    R.error("AssertionFailed", loc[73]);
+    R.error("AssertionFailed", loc[85]);
   }
   if ((!(an2029.cotisationDue === BigInt(0)))) {
     an2029;
-    R.error("AssertionFailed", loc[75]);
+    R.error("AssertionFailed", loc[87]);
   }
   if ((!(an2030.cotisationDue === BigInt(4000)))) {
     an2030;
-    R.error("AssertionFailed", loc[77]);
+    R.error("AssertionFailed", loc[89]);
   }
   return { fin2023: fin2023, egale: egale, auDessus: auDessus, an2029: an2029, an2030: an2030 };
 }
 
-export function testMontantDeLaFranchise(testMontantDeLaFranchiseIn: TestMontantDeLaFranchiseIn): TestMontantDeLaFranchise {
-  let an2023!: CotisationDue;
+export function testParametres(testParametresIn: TestParametresIn): TestParametres {
+  let minimum2023!: CotisationDue;
   let result!: CotisationDue;
   let result1!: CotisationDue;
-  let an2023__1!: R.Option<readonly [CotisationDue, R.SourcePosition]>;
+  let minimum2023__1!: R.Option<readonly [CotisationDue, R.SourcePosition]>;
   let arg!: readonly [CotisationDue, R.SourcePosition];
-  let an2024!: CotisationDue;
+  let franchise2024!: CotisationDue;
   let result__1!: CotisationDue;
   let result1__1!: CotisationDue;
-  let an2024__1!: R.Option<readonly [CotisationDue, R.SourcePosition]>;
-  let aujourdHui!: CotisationDue;
-  let result__2!: CotisationDue;
-  let result1__2!: CotisationDue;
-  let aujourdHui__1!: R.Option<readonly [CotisationDue, R.SourcePosition]>;
-  result = cotisationDue({ dateAppreciationIn: R.date(2023, 12, 31), chiffreAffairesIn: BigInt(3000000000), cotisationIn: BigInt(5000) });
-  result1 = { montantMinimum: result.montantMinimum, minimumApplique: result.minimumApplique, franchise: result.franchise, montantDeLaFranchise: result.montantDeLaFranchise, cotisationDue: result.cotisationDue };
-  an2023__1 = R.present([result1, loc[81]] as const);
-  if (an2023__1.tag === "Absent") {
-    R.error("NoValue", loc[78]);
+  let franchise2024__1!: R.Option<readonly [CotisationDue, R.SourcePosition]>;
+  result = cotisationDue({ dateAppreciationIn: R.date(2023, 1, 1), chiffreAffairesIn: BigInt(0), cotisationIn: BigInt(0) });
+  result1 = { minimumPrevu: result.minimumPrevu, seuilChiffreAffairesMinimum: result.seuilChiffreAffairesMinimum, franchisePrevue: result.franchisePrevue, seuilFranchise: result.seuilFranchise, montantMinimum: result.montantMinimum, minimumApplique: result.minimumApplique, franchise: result.franchise, cotisationDue: result.cotisationDue };
+  minimum2023__1 = R.present([result1, loc[92]] as const);
+  if (minimum2023__1.tag === "Absent") {
+    R.error("NoValue", loc[90]);
   }
-  else if (an2023__1.tag === "Present") {
-    arg = an2023__1.value;
-    an2023 = arg[0];
+  else if (minimum2023__1.tag === "Present") {
+    arg = minimum2023__1.value;
+    minimum2023 = arg[0];
   }
-  result__1 = cotisationDue({ dateAppreciationIn: R.date(2024, 1, 1), chiffreAffairesIn: BigInt(3000000000), cotisationIn: BigInt(5000) });
-  result1__1 = { montantMinimum: result__1.montantMinimum, minimumApplique: result__1.minimumApplique, franchise: result__1.franchise, montantDeLaFranchise: result__1.montantDeLaFranchise, cotisationDue: result__1.cotisationDue };
-  an2024__1 = R.present([result1__1, loc[82]] as const);
-  if (an2024__1.tag === "Absent") {
-    R.error("NoValue", loc[79]);
+  result__1 = cotisationDue({ dateAppreciationIn: R.date(2024, 1, 1), chiffreAffairesIn: BigInt(0), cotisationIn: BigInt(0) });
+  result1__1 = { minimumPrevu: result__1.minimumPrevu, seuilChiffreAffairesMinimum: result__1.seuilChiffreAffairesMinimum, franchisePrevue: result__1.franchisePrevue, seuilFranchise: result__1.seuilFranchise, montantMinimum: result__1.montantMinimum, minimumApplique: result__1.minimumApplique, franchise: result__1.franchise, cotisationDue: result__1.cotisationDue };
+  franchise2024__1 = R.present([result1__1, loc[93]] as const);
+  if (franchise2024__1.tag === "Absent") {
+    R.error("NoValue", loc[91]);
   }
-  else if (an2024__1.tag === "Present") {
-    arg = an2024__1.value;
-    an2024 = arg[0];
+  else if (franchise2024__1.tag === "Present") {
+    arg = franchise2024__1.value;
+    franchise2024 = arg[0];
   }
-  result__2 = cotisationDue({ dateAppreciationIn: R.date(2026, 12, 13), chiffreAffairesIn: BigInt(3000000000), cotisationIn: BigInt(6300) });
-  result1__2 = { montantMinimum: result__2.montantMinimum, minimumApplique: result__2.minimumApplique, franchise: result__2.franchise, montantDeLaFranchise: result__2.montantDeLaFranchise, cotisationDue: result__2.cotisationDue };
-  aujourdHui__1 = R.present([result1__2, loc[83]] as const);
-  if (aujourdHui__1.tag === "Absent") {
-    R.error("NoValue", loc[80]);
+  if ((!(minimum2023.minimumPrevu === BigInt(6300)))) {
+    minimum2023;
+    R.error("AssertionFailed", loc[94]);
   }
-  else if (aujourdHui__1.tag === "Present") {
-    arg = aujourdHui__1.value;
-    aujourdHui = arg[0];
+  if ((!(minimum2023.seuilChiffreAffairesMinimum === BigInt(50000000)))) {
+    minimum2023;
+    R.error("AssertionFailed", loc[95]);
   }
-  if ((!(an2023.montantDeLaFranchise === BigInt(0)))) {
-    an2023;
-    R.error("AssertionFailed", loc[84]);
+  if ((!(!minimum2023.franchisePrevue))) {
+    minimum2023;
+    R.error("AssertionFailed", loc[96]);
   }
-  if ((!(an2024.montantDeLaFranchise === BigInt(6300)))) {
-    an2024;
-    R.error("AssertionFailed", loc[85]);
+  if ((!(minimum2023.montantMinimum === BigInt(0)))) {
+    minimum2023;
+    R.error("AssertionFailed", loc[97]);
   }
-  if ((!(aujourdHui.montantDeLaFranchise === BigInt(6300)))) {
-    aujourdHui;
-    R.error("AssertionFailed", loc[86]);
+  if ((!(franchise2024.minimumPrevu === BigInt(0)))) {
+    franchise2024;
+    R.error("AssertionFailed", loc[98]);
   }
-  if ((!aujourdHui.franchise)) {
-    aujourdHui;
-    R.error("AssertionFailed", loc[87]);
+  if ((!franchise2024.franchisePrevue)) {
+    franchise2024;
+    R.error("AssertionFailed", loc[99]);
   }
-  return { an2023: an2023, an2024: an2024, aujourdHui: aujourdHui };
+  if ((!(franchise2024.seuilFranchise === BigInt(6300)))) {
+    franchise2024;
+    R.error("AssertionFailed", loc[100]);
+  }
+  return { minimum2023: minimum2023, franchise2024: franchise2024 };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -896,9 +1053,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[28], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[40], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[28], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[40], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -907,165 +1064,261 @@ export const __tests: Record<string, () => unknown> = {
     let testMinimum1!: TestMinimum;
     let testMinimumTest!: TestMinimum;
     testMinimum1 = testMinimum({  });
+    if ((!(testMinimum1.an2020.minimumPrevu === BigInt(25000)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[1], "Automatic test for minimum_prévu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.an2020.seuilChiffreAffairesMinimum === BigInt(50000000)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_chiffre_affaires_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.an2020.franchisePrevue === false))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[3], "Automatic test for franchise_prévue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.an2020.seuilFranchise === BigInt(0)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_franchise: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testMinimum1.an2020.montantMinimum === BigInt(25000)))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[1], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.an2020.minimumApplique === true))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[2], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.an2020.franchise === false))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[3], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testMinimum1.an2020.montantDeLaFranchise === BigInt(0)))) {
-      testMinimum1;
-      R.error("AssertionFailed", loc[4], "Automatic test for montant_de_la_franchise: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.an2020.cotisationDue === BigInt(25000)))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[5], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.an2021.minimumPrevu === BigInt(12500)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[1], "Automatic test for minimum_prévu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.an2021.seuilChiffreAffairesMinimum === BigInt(50000000)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_chiffre_affaires_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.an2021.franchisePrevue === false))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[3], "Automatic test for franchise_prévue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.an2021.seuilFranchise === BigInt(0)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.an2021.montantMinimum === BigInt(12500)))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[1], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.an2021.minimumApplique === true))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[2], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.an2021.franchise === false))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[3], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testMinimum1.an2021.montantDeLaFranchise === BigInt(0)))) {
-      testMinimum1;
-      R.error("AssertionFailed", loc[4], "Automatic test for montant_de_la_franchise: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.an2021.cotisationDue === BigInt(12500)))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[5], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.an2022.minimumPrevu === BigInt(12500)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[1], "Automatic test for minimum_prévu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.an2022.seuilChiffreAffairesMinimum === BigInt(50000000)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_chiffre_affaires_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.an2022.franchisePrevue === false))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[3], "Automatic test for franchise_prévue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.an2022.seuilFranchise === BigInt(0)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.an2022.montantMinimum === BigInt(12500)))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[1], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.an2022.minimumApplique === true))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[2], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.an2022.franchise === false))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[3], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testMinimum1.an2022.montantDeLaFranchise === BigInt(0)))) {
-      testMinimum1;
-      R.error("AssertionFailed", loc[4], "Automatic test for montant_de_la_franchise: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.an2022.cotisationDue === BigInt(12500)))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[5], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.an2023.minimumPrevu === BigInt(6300)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[1], "Automatic test for minimum_prévu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.an2023.seuilChiffreAffairesMinimum === BigInt(50000000)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_chiffre_affaires_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.an2023.franchisePrevue === false))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[3], "Automatic test for franchise_prévue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.an2023.seuilFranchise === BigInt(0)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.an2023.montantMinimum === BigInt(6300)))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[1], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.an2023.minimumApplique === true))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[2], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.an2023.franchise === false))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[3], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testMinimum1.an2023.montantDeLaFranchise === BigInt(0)))) {
-      testMinimum1;
-      R.error("AssertionFailed", loc[4], "Automatic test for montant_de_la_franchise: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.an2023.cotisationDue === BigInt(6300)))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[5], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.seuil.minimumPrevu === BigInt(25000)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[1], "Automatic test for minimum_prévu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.seuil.seuilChiffreAffairesMinimum === BigInt(50000000)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_chiffre_affaires_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.seuil.franchisePrevue === false))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[3], "Automatic test for franchise_prévue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.seuil.seuilFranchise === BigInt(0)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.seuil.montantMinimum === BigInt(0)))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[1], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.seuil.minimumApplique === false))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[2], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.seuil.franchise === false))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[3], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testMinimum1.seuil.montantDeLaFranchise === BigInt(0)))) {
-      testMinimum1;
-      R.error("AssertionFailed", loc[4], "Automatic test for montant_de_la_franchise: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.seuil.cotisationDue === BigInt(4000)))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[5], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.auDessus.minimumPrevu === BigInt(25000)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[1], "Automatic test for minimum_prévu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.auDessus.seuilChiffreAffairesMinimum === BigInt(50000000)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_chiffre_affaires_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.auDessus.franchisePrevue === false))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[3], "Automatic test for franchise_prévue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.auDessus.seuilFranchise === BigInt(0)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.auDessus.montantMinimum === BigInt(25000)))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[1], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.auDessus.minimumApplique === false))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[2], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.auDessus.franchise === false))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[3], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testMinimum1.auDessus.montantDeLaFranchise === BigInt(0)))) {
-      testMinimum1;
-      R.error("AssertionFailed", loc[4], "Automatic test for montant_de_la_franchise: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.auDessus.cotisationDue === BigInt(25001)))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[5], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.nulle.minimumPrevu === BigInt(25000)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[1], "Automatic test for minimum_prévu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.nulle.seuilChiffreAffairesMinimum === BigInt(50000000)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_chiffre_affaires_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.nulle.franchisePrevue === false))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[3], "Automatic test for franchise_prévue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.nulle.seuilFranchise === BigInt(0)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.nulle.montantMinimum === BigInt(25000)))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[1], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.nulle.minimumApplique === true))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[2], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.nulle.franchise === false))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[3], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testMinimum1.nulle.montantDeLaFranchise === BigInt(0)))) {
-      testMinimum1;
-      R.error("AssertionFailed", loc[4], "Automatic test for montant_de_la_franchise: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.nulle.cotisationDue === BigInt(25000)))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[5], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.grand.minimumPrevu === BigInt(12500)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[1], "Automatic test for minimum_prévu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.grand.seuilChiffreAffairesMinimum === BigInt(50000000)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_chiffre_affaires_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.grand.franchisePrevue === false))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[3], "Automatic test for franchise_prévue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMinimum1.grand.seuilFranchise === BigInt(0)))) {
+      testMinimum1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.grand.montantMinimum === BigInt(12500)))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[1], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.grand.minimumApplique === false))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[2], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.grand.franchise === false))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[3], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testMinimum1.grand.montantDeLaFranchise === BigInt(0)))) {
-      testMinimum1;
-      R.error("AssertionFailed", loc[4], "Automatic test for montant_de_la_franchise: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMinimum1.grand.cotisationDue === BigInt(2147483648)))) {
       testMinimum1;
-      R.error("AssertionFailed", loc[5], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
     }
     testMinimumTest = testMinimum1;
     return testMinimumTest;
@@ -1074,175 +1327,239 @@ export const __tests: Record<string, () => unknown> = {
     let testFranchise1!: TestFranchise;
     let testFranchiseTest!: TestFranchise;
     testFranchise1 = testFranchise({  });
+    if ((!(testFranchise1.fin2023.minimumPrevu === BigInt(6300)))) {
+      testFranchise1;
+      R.error("AssertionFailed", loc[1], "Automatic test for minimum_prévu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchise1.fin2023.seuilChiffreAffairesMinimum === BigInt(50000000)))) {
+      testFranchise1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_chiffre_affaires_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchise1.fin2023.franchisePrevue === false))) {
+      testFranchise1;
+      R.error("AssertionFailed", loc[3], "Automatic test for franchise_prévue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchise1.fin2023.seuilFranchise === BigInt(0)))) {
+      testFranchise1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_franchise: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testFranchise1.fin2023.montantMinimum === BigInt(6300)))) {
       testFranchise1;
-      R.error("AssertionFailed", loc[1], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchise1.fin2023.minimumApplique === true))) {
       testFranchise1;
-      R.error("AssertionFailed", loc[2], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchise1.fin2023.franchise === false))) {
       testFranchise1;
-      R.error("AssertionFailed", loc[3], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testFranchise1.fin2023.montantDeLaFranchise === BigInt(0)))) {
-      testFranchise1;
-      R.error("AssertionFailed", loc[4], "Automatic test for montant_de_la_franchise: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchise1.fin2023.cotisationDue === BigInt(6300)))) {
       testFranchise1;
-      R.error("AssertionFailed", loc[5], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchise1.egale.minimumPrevu === BigInt(0)))) {
+      testFranchise1;
+      R.error("AssertionFailed", loc[1], "Automatic test for minimum_prévu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchise1.egale.seuilChiffreAffairesMinimum === BigInt(0)))) {
+      testFranchise1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_chiffre_affaires_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchise1.egale.franchisePrevue === true))) {
+      testFranchise1;
+      R.error("AssertionFailed", loc[3], "Automatic test for franchise_prévue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchise1.egale.seuilFranchise === BigInt(6300)))) {
+      testFranchise1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchise1.egale.montantMinimum === BigInt(0)))) {
       testFranchise1;
-      R.error("AssertionFailed", loc[1], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchise1.egale.minimumApplique === false))) {
       testFranchise1;
-      R.error("AssertionFailed", loc[2], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchise1.egale.franchise === true))) {
       testFranchise1;
-      R.error("AssertionFailed", loc[3], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testFranchise1.egale.montantDeLaFranchise === BigInt(6300)))) {
-      testFranchise1;
-      R.error("AssertionFailed", loc[4], "Automatic test for montant_de_la_franchise: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchise1.egale.cotisationDue === BigInt(0)))) {
       testFranchise1;
-      R.error("AssertionFailed", loc[5], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchise1.auDessus.minimumPrevu === BigInt(0)))) {
+      testFranchise1;
+      R.error("AssertionFailed", loc[1], "Automatic test for minimum_prévu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchise1.auDessus.seuilChiffreAffairesMinimum === BigInt(0)))) {
+      testFranchise1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_chiffre_affaires_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchise1.auDessus.franchisePrevue === true))) {
+      testFranchise1;
+      R.error("AssertionFailed", loc[3], "Automatic test for franchise_prévue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchise1.auDessus.seuilFranchise === BigInt(6300)))) {
+      testFranchise1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchise1.auDessus.montantMinimum === BigInt(0)))) {
       testFranchise1;
-      R.error("AssertionFailed", loc[1], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchise1.auDessus.minimumApplique === false))) {
       testFranchise1;
-      R.error("AssertionFailed", loc[2], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchise1.auDessus.franchise === false))) {
       testFranchise1;
-      R.error("AssertionFailed", loc[3], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testFranchise1.auDessus.montantDeLaFranchise === BigInt(6300)))) {
-      testFranchise1;
-      R.error("AssertionFailed", loc[4], "Automatic test for montant_de_la_franchise: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchise1.auDessus.cotisationDue === BigInt(6301)))) {
       testFranchise1;
-      R.error("AssertionFailed", loc[5], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchise1.an2029.minimumPrevu === BigInt(0)))) {
+      testFranchise1;
+      R.error("AssertionFailed", loc[1], "Automatic test for minimum_prévu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchise1.an2029.seuilChiffreAffairesMinimum === BigInt(0)))) {
+      testFranchise1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_chiffre_affaires_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchise1.an2029.franchisePrevue === true))) {
+      testFranchise1;
+      R.error("AssertionFailed", loc[3], "Automatic test for franchise_prévue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchise1.an2029.seuilFranchise === BigInt(6300)))) {
+      testFranchise1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchise1.an2029.montantMinimum === BigInt(0)))) {
       testFranchise1;
-      R.error("AssertionFailed", loc[1], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchise1.an2029.minimumApplique === false))) {
       testFranchise1;
-      R.error("AssertionFailed", loc[2], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchise1.an2029.franchise === true))) {
       testFranchise1;
-      R.error("AssertionFailed", loc[3], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testFranchise1.an2029.montantDeLaFranchise === BigInt(6300)))) {
-      testFranchise1;
-      R.error("AssertionFailed", loc[4], "Automatic test for montant_de_la_franchise: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchise1.an2029.cotisationDue === BigInt(0)))) {
       testFranchise1;
-      R.error("AssertionFailed", loc[5], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchise1.an2030.minimumPrevu === BigInt(0)))) {
+      testFranchise1;
+      R.error("AssertionFailed", loc[1], "Automatic test for minimum_prévu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchise1.an2030.seuilChiffreAffairesMinimum === BigInt(0)))) {
+      testFranchise1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_chiffre_affaires_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchise1.an2030.franchisePrevue === false))) {
+      testFranchise1;
+      R.error("AssertionFailed", loc[3], "Automatic test for franchise_prévue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchise1.an2030.seuilFranchise === BigInt(0)))) {
+      testFranchise1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchise1.an2030.montantMinimum === BigInt(0)))) {
       testFranchise1;
-      R.error("AssertionFailed", loc[1], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchise1.an2030.minimumApplique === false))) {
       testFranchise1;
-      R.error("AssertionFailed", loc[2], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchise1.an2030.franchise === false))) {
       testFranchise1;
-      R.error("AssertionFailed", loc[3], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testFranchise1.an2030.montantDeLaFranchise === BigInt(0)))) {
-      testFranchise1;
-      R.error("AssertionFailed", loc[4], "Automatic test for montant_de_la_franchise: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchise1.an2030.cotisationDue === BigInt(4000)))) {
       testFranchise1;
-      R.error("AssertionFailed", loc[5], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
     }
     testFranchiseTest = testFranchise1;
     return testFranchiseTest;
   },
-  "TestMontantDeLaFranchise": () => {
-    let testMontantDeLaFranchise1!: TestMontantDeLaFranchise;
-    let testMontantDeLaFranchiseTest!: TestMontantDeLaFranchise;
-    testMontantDeLaFranchise1 = testMontantDeLaFranchise({  });
-    if ((!(testMontantDeLaFranchise1.an2023.montantMinimum === BigInt(6300)))) {
-      testMontantDeLaFranchise1;
-      R.error("AssertionFailed", loc[1], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
+  "TestParamètres": () => {
+    let testParametres1!: TestParametres;
+    let testParametresTest!: TestParametres;
+    testParametres1 = testParametres({  });
+    if ((!(testParametres1.minimum2023.minimumPrevu === BigInt(6300)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[1], "Automatic test for minimum_prévu: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testMontantDeLaFranchise1.an2023.minimumApplique === true))) {
-      testMontantDeLaFranchise1;
-      R.error("AssertionFailed", loc[2], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
+    if ((!(testParametres1.minimum2023.seuilChiffreAffairesMinimum === BigInt(50000000)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_chiffre_affaires_minimum: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testMontantDeLaFranchise1.an2023.franchise === false))) {
-      testMontantDeLaFranchise1;
-      R.error("AssertionFailed", loc[3], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
+    if ((!(testParametres1.minimum2023.franchisePrevue === false))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[3], "Automatic test for franchise_prévue: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testMontantDeLaFranchise1.an2023.montantDeLaFranchise === BigInt(0)))) {
-      testMontantDeLaFranchise1;
-      R.error("AssertionFailed", loc[4], "Automatic test for montant_de_la_franchise: inconsistency between interpreter and runtime detected");
+    if ((!(testParametres1.minimum2023.seuilFranchise === BigInt(0)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_franchise: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testMontantDeLaFranchise1.an2023.cotisationDue === BigInt(6300)))) {
-      testMontantDeLaFranchise1;
-      R.error("AssertionFailed", loc[5], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+    if ((!(testParametres1.minimum2023.montantMinimum === BigInt(0)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[5], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testMontantDeLaFranchise1.an2024.montantMinimum === BigInt(0)))) {
-      testMontantDeLaFranchise1;
-      R.error("AssertionFailed", loc[1], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
+    if ((!(testParametres1.minimum2023.minimumApplique === false))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[6], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testMontantDeLaFranchise1.an2024.minimumApplique === false))) {
-      testMontantDeLaFranchise1;
-      R.error("AssertionFailed", loc[2], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
+    if ((!(testParametres1.minimum2023.franchise === false))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[7], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testMontantDeLaFranchise1.an2024.franchise === true))) {
-      testMontantDeLaFranchise1;
-      R.error("AssertionFailed", loc[3], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
+    if ((!(testParametres1.minimum2023.cotisationDue === BigInt(0)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[8], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testMontantDeLaFranchise1.an2024.montantDeLaFranchise === BigInt(6300)))) {
-      testMontantDeLaFranchise1;
-      R.error("AssertionFailed", loc[4], "Automatic test for montant_de_la_franchise: inconsistency between interpreter and runtime detected");
+    if ((!(testParametres1.franchise2024.minimumPrevu === BigInt(0)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[1], "Automatic test for minimum_prévu: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testMontantDeLaFranchise1.an2024.cotisationDue === BigInt(0)))) {
-      testMontantDeLaFranchise1;
-      R.error("AssertionFailed", loc[5], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+    if ((!(testParametres1.franchise2024.seuilChiffreAffairesMinimum === BigInt(0)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_chiffre_affaires_minimum: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testMontantDeLaFranchise1.aujourdHui.montantMinimum === BigInt(0)))) {
-      testMontantDeLaFranchise1;
-      R.error("AssertionFailed", loc[1], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
+    if ((!(testParametres1.franchise2024.franchisePrevue === true))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[3], "Automatic test for franchise_prévue: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testMontantDeLaFranchise1.aujourdHui.minimumApplique === false))) {
-      testMontantDeLaFranchise1;
-      R.error("AssertionFailed", loc[2], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
+    if ((!(testParametres1.franchise2024.seuilFranchise === BigInt(6300)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[4], "Automatic test for seuil_franchise: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testMontantDeLaFranchise1.aujourdHui.franchise === true))) {
-      testMontantDeLaFranchise1;
-      R.error("AssertionFailed", loc[3], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
+    if ((!(testParametres1.franchise2024.montantMinimum === BigInt(0)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[5], "Automatic test for montant_minimum: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testMontantDeLaFranchise1.aujourdHui.montantDeLaFranchise === BigInt(6300)))) {
-      testMontantDeLaFranchise1;
-      R.error("AssertionFailed", loc[4], "Automatic test for montant_de_la_franchise: inconsistency between interpreter and runtime detected");
+    if ((!(testParametres1.franchise2024.minimumApplique === false))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[6], "Automatic test for minimum_appliqué: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testMontantDeLaFranchise1.aujourdHui.cotisationDue === BigInt(0)))) {
-      testMontantDeLaFranchise1;
-      R.error("AssertionFailed", loc[5], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+    if ((!(testParametres1.franchise2024.franchise === true))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[7], "Automatic test for franchise: inconsistency between interpreter and runtime detected");
     }
-    testMontantDeLaFranchiseTest = testMontantDeLaFranchise1;
-    return testMontantDeLaFranchiseTest;
+    if ((!(testParametres1.franchise2024.cotisationDue === BigInt(0)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[8], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+    }
+    testParametresTest = testParametres1;
+    return testParametresTest;
   },
 }
 

@@ -29,6 +29,17 @@ déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
 
+# Paramètres de l'article : la fraction de l'impôt (I, deuxième alinéa),
+# l'abattement par période de douze mois (I, premier alinéa) et le chiffre
+# d'affaires en deçà duquel les redevables sont exonérés (I, troisième
+# alinéa). ContributionSociale les lit ici.
+déclaration champ d'application ParamètresContributionSociale:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat taux contenu décimal
+  résultat abattement_douze_mois contenu argent
+  résultat seuil_exonération contenu argent
+
 déclaration champ d'application ContributionSociale:
   # Date de clôture de l'exercice.
   entrée date_appréciation contenu date
@@ -42,6 +53,7 @@ déclaration champ d'application ContributionSociale:
   entrée détention_personnes_physiques contenu booléen
   interne texte contenu Texte
   interne prorata contenu décimal
+  interne paramètres contenu ParamètresContributionSociale
   interne taux contenu décimal
   résultat chiffre_affaires_douze_mois contenu argent
   résultat exonérée contenu booléen
@@ -83,9 +95,24 @@ champ d'application ContributionSociale:
     -- Cgi_219.DuréeExercice.MoisEntiers contenu nb_mois: décimal de nb_mois / 12,0
     -- Cgi_219.DuréeExercice.Jours contenu nb_jours: décimal de nb_jours / 365,0
 
-  définition abattement sous condition texte sous forme Cgi235terzc_2015_08_08
-  conséquence égal à 763 000 € * prorata
+  définition paramètres égal à
+    résultat de ParamètresContributionSociale avec
+      { -- date_appréciation: date_appréciation }
 
+  définition taux égal à paramètres.taux
+
+  définition abattement égal à paramètres.abattement_douze_mois * prorata
+
+champ d'application ParamètresContributionSociale:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition abattement_douze_mois
+  sous condition texte sous forme Cgi235terzc_2015_08_08
+  conséquence égal à 763 000 €
+
+champ d'application ContributionSociale:
   définition base égal à
     si exonérée alors 0 €
     sinon si impôt_sur_les_sociétés > abattement
@@ -103,7 +130,7 @@ La fraction mentionnée au premier alinéa est égale à 3,3 % pour les exercice
 clos à compter du 1er janvier 2000.
 
 ```catala
-champ d'application ContributionSociale:
+champ d'application ParamètresContributionSociale:
   définition taux sous condition texte sous forme Cgi235terzc_2015_08_08
   conséquence égal à 3,3 %
 ```
@@ -129,11 +156,16 @@ qu'il n'existe pas de lien de dépendance au sens du 12 de l'article 39 entre
 la société en cause et ces dernières sociétés ou ces fonds.
 
 ```catala
+champ d'application ParamètresContributionSociale:
+  définition seuil_exonération
+  sous condition texte sous forme Cgi235terzc_2015_08_08
+  conséquence égal à 7 630 000 €
+
 champ d'application ContributionSociale:
   définition chiffre_affaires_douze_mois égal à chiffre_affaires / prorata
 
   définition exonérée égal à
-    chiffre_affaires_douze_mois < 7 630 000 €
+    chiffre_affaires_douze_mois < paramètres.seuil_exonération
     et capital_entièrement_libéré
     et détention_personnes_physiques
 ```
@@ -261,4 +293,18 @@ champ d'application TestAuDelàDe2Puissance31:
   }
   assertion r.base = 171 035 691,84 €
   assertion r.contribution = 5 644 178 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètresPremierJour:
+  résultat r contenu ParamètresContributionSociale
+
+champ d'application TestParamètresPremierJour:
+  # Paramètres au premier jour de la rédaction tenue.
+  définition r égal à résultat de ParamètresContributionSociale avec
+    { -- date_appréciation: |2015-08-08| }
+  assertion r.taux = 3,3 %
+  assertion r.abattement_douze_mois = 763 000 €
+  assertion r.seuil_exonération = 7 630 000 €
 ```

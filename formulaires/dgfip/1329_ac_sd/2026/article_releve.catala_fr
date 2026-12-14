@@ -61,9 +61,12 @@ déclaration champ d'application RelevéDAcompte:
   résultat cadre_l contenu argent
   résultat cadre_m contenu argent
   résultat cadre_p contenu argent
+  # Taux de la taxe additionnelle (M)
+  # et acompte jusqu'auquel le paiement est dispensé, donnés en résultat pour
+  # que l'API les expose.
+  résultat taux_taxe_additionnelle contenu décimal
+  résultat seuil_dispense contenu argent
   résultat dispensé_de_paiement contenu booléen
-  # Le montant de l'acompte jusqu'auquel le paiement est dispensé.
-  résultat seuil_de_dispense contenu argent
   résultat ligne_19 contenu argent
 ```
 
@@ -1452,14 +1455,15 @@ champ d'application RelevéDAcompte:
     positif de (cadre_i + (arrondi de augmentation) - (arrondi de diminution))
   # « Taxe additionnelle (L x 9,23 %) »
   définition cadre_m égal à
-    si case_m0 alors 0 € sinon arrondi de (cadre_l * 9,23 %)
+    si case_m0 alors 0 € sinon arrondi de (cadre_l * taux_taxe_additionnelle)
+  définition taux_taxe_additionnelle égal à 9,23 %
   # « TOTAL À PAYER (L + M) »
   définition cadre_p égal à cadre_l + cadre_m
 
   # « Vous êtes dispensé du paiement de l'acompte si celui-ci est inférieur
   # ou égal à 750 €. »
-  définition seuil_de_dispense égal à 750 €
-  définition dispensé_de_paiement égal à cadre_p <= seuil_de_dispense
+  définition seuil_dispense égal à 750 €
+  définition dispensé_de_paiement égal à cadre_p <= seuil_dispense
   # « MONTANT TOTAL À PAYER : Report de la ligne 18 »
   définition ligne_19 égal à si dispensé_de_paiement alors 0 € sinon cadre_p
 ```
@@ -1489,6 +1493,8 @@ champ d'application TestGrandeEntreprise:
     -- case_m0: faux
   }
   assertion r.cadre_b = 0,28
+  assertion r.taux_taxe_additionnelle = 9,23 %
+  assertion r.seuil_dispense = 750 €
   assertion r.cadre_d = 17 000 000 000 €
   assertion r.cadre_e = 44 800 000 €
   assertion r.cadre_f = 22 400 000 €
@@ -1524,7 +1530,6 @@ champ d'application TestDégrèvement:
   assertion petit.cadre_e = 160 €
   assertion petit.cadre_f = 0 €
   assertion petit.dispensé_de_paiement
-  assertion petit.seuil_de_dispense = 750 €
   # 1 900 000 € : 0,05264, arrondi à 0,05 % ; E = 1 520 000 € x 0,05 % =
   # 760 € ; F = (760 − 188) x 50 % = 286 €.
   définition moyen égal à résultat de RelevéDAcompte avec {

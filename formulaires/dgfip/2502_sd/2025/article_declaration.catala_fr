@@ -57,6 +57,13 @@ déclaration champ d'application Liquidation:
   entrée solde_déjà_versé contenu argent
   entrée remboursement_déjà_demandé contenu argent
   interne positif contenu argent dépend de montant contenu argent
+  # Bases des lignes A, A1, A2, B et C, arrondies à l'euro comme le
+  # formulaire les reçoit.
+  résultat ligne_a contenu argent
+  résultat ligne_a1 contenu argent
+  résultat ligne_a2 contenu argent
+  résultat ligne_b contenu argent
+  résultat ligne_c contenu argent
   résultat ligne_d0 contenu argent
   résultat ligne_d1 contenu argent
   résultat ligne_d2 contenu argent
@@ -806,11 +813,16 @@ champ d'application Liquidation:
   # « A x 4,25 % », « A1 x 4,25 % », « A2 x 9,35 % », « B x 2,95 % »,
   # « C x 2,55 % » ; « L'arrondissement des bases et des cotisations
   # s'effectue à l'euro le plus proche ».
-  définition ligne_d0 égal à arrondi de ((arrondi de base_a) * 4,25 %)
-  définition ligne_d1 égal à arrondi de ((arrondi de base_a1) * 4,25 %)
-  définition ligne_d2 égal à arrondi de ((arrondi de base_a2) * 9,35 %)
-  définition ligne_e égal à arrondi de ((arrondi de base_b) * 2,95 %)
-  définition ligne_f égal à arrondi de ((arrondi de base_c) * 2,55 %)
+  définition ligne_a égal à arrondi de base_a
+  définition ligne_a1 égal à arrondi de base_a1
+  définition ligne_a2 égal à arrondi de base_a2
+  définition ligne_b égal à arrondi de base_b
+  définition ligne_c égal à arrondi de base_c
+  définition ligne_d0 égal à arrondi de (ligne_a * 4,25 %)
+  définition ligne_d1 égal à arrondi de (ligne_a1 * 4,25 %)
+  définition ligne_d2 égal à arrondi de (ligne_a2 * 9,35 %)
+  définition ligne_e égal à arrondi de (ligne_b * 2,95 %)
+  définition ligne_f égal à arrondi de (ligne_c * 2,55 %)
   # « Lignes D0+D1+D2+E+F »
   définition ligne_g égal à ligne_d0 + ligne_d1 + ligne_d2 + ligne_e + ligne_f
   # « Total taxe brute G x H »
@@ -877,6 +889,7 @@ champ d'application TestGrandEmployeur:
     -- solde_déjà_versé: 0 €
     -- remboursement_déjà_demandé: 0 €
   }
+  assertion r.ligne_a = 600 000 000 €
   assertion r.ligne_d0 = 25 500 000 €
   assertion r.ligne_d1 = 4 250 000 €
   assertion r.ligne_d2 = 37 400 000 €
@@ -911,6 +924,7 @@ champ d'application TestFranchiseEtDécote:
     -- solde_déjà_versé: 0 €
     -- remboursement_déjà_demandé: 0 €
   }
+  assertion franchise.ligne_a = 28 235 €
   assertion franchise.ligne_i = 1 200 €
   assertion franchise.ligne_j = 1 200 €
   assertion franchise.ligne_m = 0 €

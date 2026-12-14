@@ -1,0 +1,227 @@
+> Module Cibs_l421_108
+
+## Code des impositions sur les biens et services, article L421-108
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre II : MOBILITÉS ; Chapitre Ier : DÉPLACEMENTS ROUTIERS ; Section 3 : Taxes sur l'affectation des véhicules à des fins économiques ; Sous-section 3 : Montant des taxes ; Paragraphe 1 : Règle générale de calcul_
+
+**Tarif moyen pondéré quand plusieurs tarifs se succèdent dans l'année.** Le
+champ TarifMoyen prend les périodes de l'année civile pendant lesquelles un
+tarif annuel s'applique au véhicule affecté (premier et dernier jour, tarif)
+et donne le tarif annuel qui remplace celui du 2° de l'article L. 421-107 :
+la moyenne des tarifs, chacun pondéré par son nombre de jours d'application
+pendant l'affectation (premier alinéa), le plus élevé étant retenu un jour où
+plusieurs tarifs peuvent s'appliquer (second alinéa). Il donne aussi le
+nombre de jours d'affectation, le numérateur du 1° de l'article L. 421-107.
+
+La date d'appréciation est un jour de l'année civile de la taxe. Lectures
+retenues : les jours hors de cette année civile ne comptent pas ; un jour
+qu'aucune période ne couvre n'est pas un jour d'affectation ; la moyenne est
+arrondie au centime le plus proche. Une seule rédaction, depuis le 1er
+janvier 2022 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl421108_2022_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration structure Période:
+  # Premier et dernier jour (inclus) de la période d'application du tarif
+  # pendant l'affectation du véhicule.
+  donnée premier_jour contenu date
+  donnée dernier_jour contenu date
+  donnée tarif contenu argent
+
+déclaration champ d'application TarifMoyen:
+  # Un jour de l'année civile de la taxe.
+  entrée date_appréciation contenu date
+  entrée périodes contenu liste de Période
+  interne texte contenu Texte
+  interne début_année contenu date
+  interne fin_année contenu date
+  # Les jours où commence un segment de l'année sur lequel les tarifs
+  # applicables ne changent pas.
+  interne bornes contenu liste de date
+  interne tarif_du_jour contenu optionnel de argent dépend de j contenu date
+  interne longueur contenu entier dépend de borne contenu date
+  interne occurrences contenu entier dépend de borne contenu date
+  interne pondéré contenu décimal
+  résultat applicable contenu booléen
+  résultat jours_affectation contenu entier
+  résultat plusieurs_tarifs contenu booléen
+  résultat tarif_annuel contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cibsl421108_2022_01_01
+```
+
+### Version à compter du 2022-01-01 | LEGIARTI000044603017
+
+Lorsque, pour une même taxe, différents tarifs s'appliquent successivement au
+cours de la même année civile pour un même véhicule et une même entreprise, le
+tarif annuel mentionné au 2° de l'article L. 421-107 est remplacé par la
+moyenne des tarifs applicables au cours de la période d'affectation du
+véhicule en France à des fins économiques, chacun étant pondéré par la durée,
+en nombre de jours, de sa période d'application.
+
+```catala
+champ d'application TarifMoyen:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « au cours de la même année civile »
+  définition début_année égal à Date.premier_jour_de_l_année de date_appréciation
+  définition fin_année égal à Date.dernier_jour_de_l_année de date_appréciation
+
+  définition bornes égal à
+    (transforme chaque p parmi périodes en p.premier_jour)
+    ++ (transforme chaque p parmi périodes en p.dernier_jour + 1 jour)
+    ++ [début_année; fin_année + 1 jour]
+
+  # Nombre de jours de la borne à la borne suivante, dans l'année.
+  définition longueur de borne égal à
+    soit suivante égal à
+      minimum de (liste de c parmi bornes tel que c > borne)
+      ou si liste vide alors borne dans
+    si borne < début_année ou borne > fin_année alors 0
+    sinon
+      (soit fin égal à si suivante > fin_année + 1 jour
+         alors fin_année + 1 jour sinon suivante dans
+       entier de ((fin - borne) / 1 jour))
+
+  définition occurrences de borne égal à
+    nombre de (liste de c parmi bornes tel que c = borne)
+
+  définition jours_affectation égal à
+    si non applicable alors 0
+    sinon
+      entier de (somme décimal de
+        (transforme chaque b parmi
+           (liste de b parmi bornes tel que
+              (selon (tarif_du_jour de b) sous forme
+               -- Présent contenu t: vrai
+               -- Absent: faux))
+         en (décimal de longueur de b) / (décimal de occurrences de b)))
+
+  définition plusieurs_tarifs égal à
+    nombre de (liste de p parmi périodes tel que
+      nombre de (liste de q parmi périodes tel que q.tarif != p.tarif) > 0) > 0
+
+  # Somme des tarifs pondérés par leurs jours d'application.
+  définition pondéré égal à
+    somme décimal de
+      (transforme chaque b parmi bornes en
+         (selon (tarif_du_jour de b) sous forme
+          -- Présent contenu t:
+            (décimal de t) * (décimal de longueur de b)
+              / (décimal de occurrences de b)
+          -- Absent: 0,0))
+
+  définition tarif_annuel égal à
+    si jours_affectation = 0 alors 0 €
+    sinon argent de (pondéré / décimal de jours_affectation)
+```
+
+Lorsque plusieurs tarifs sont susceptibles de s'appliquer au cours d'une même
+journée, le plus élevé est retenu.
+
+```catala
+champ d'application TarifMoyen:
+  définition tarif_du_jour de j égal à
+    soit tarifs égal à
+      transforme chaque p parmi
+        (liste de p parmi périodes tel que
+           p.premier_jour <= j et p.dernier_jour >= j)
+      en p.tarif dans
+    si nombre de tarifs = 0 alors Absent
+    sinon Présent contenu (maximum de tarifs ou si liste vide alors 0 €)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestDeuxTarifs:
+  résultat r contenu TarifMoyen
+
+champ d'application TestDeuxTarifs:
+  # 2026 : 100 € du 1er janvier au 28 février (59 jours), 300 € du 1er mars
+  # au 31 décembre (306 jours) : (5 900 + 91 800) / 365 = 267,67 €.
+  définition r égal à résultat de TarifMoyen avec {
+    -- date_appréciation: |2026-12-13|
+    -- périodes: [
+       Période { -- premier_jour: |2026-01-01| -- dernier_jour: |2026-02-28| -- tarif: 100 € };
+       Période { -- premier_jour: |2026-03-01| -- dernier_jour: |2026-12-31| -- tarif: 300 € }] }
+  assertion r.applicable
+  assertion r.jours_affectation = 365
+  assertion r.plusieurs_tarifs
+  assertion r.tarif_annuel = 267,67 €
+
+#[test]
+déclaration champ d'application TestChevauchement:
+  résultat r contenu TarifMoyen
+
+champ d'application TestChevauchement:
+  # Deux tarifs le 1er mars : le plus élevé est retenu ce jour-là. Affectation
+  # du 1er février au 31 mars 2022 (premier jour en vigueur) : 28 jours à
+  # 100 €, 31 jours à 300 € : (2 800 + 9 300) / 59 = 205,08 €.
+  définition r égal à résultat de TarifMoyen avec {
+    -- date_appréciation: |2022-01-01|
+    -- périodes: [
+       Période { -- premier_jour: |2022-02-01| -- dernier_jour: |2022-03-01| -- tarif: 100 € };
+       Période { -- premier_jour: |2022-03-01| -- dernier_jour: |2022-03-31| -- tarif: 300 € }] }
+  assertion r.jours_affectation = 59
+  assertion r.tarif_annuel = 205,08 €
+
+#[test]
+déclaration champ d'application TestUnTarif:
+  résultat r contenu TarifMoyen
+
+champ d'application TestUnTarif:
+  # Un seul tarif, période débordant sur l'année suivante : jours de l'année
+  # seulement. Montant au-delà de 2^31 centimes.
+  définition r égal à résultat de TarifMoyen avec {
+    -- date_appréciation: |2024-06-01|
+    -- périodes: [
+       Période { -- premier_jour: |2024-12-01| -- dernier_jour: |2025-01-31| -- tarif: 30 000 000 € }] }
+  assertion r.jours_affectation = 31
+  assertion non r.plusieurs_tarifs
+  assertion r.tarif_annuel = 30 000 000 €
+
+#[test]
+déclaration champ d'application TestVeille:
+  résultat r contenu TarifMoyen
+
+champ d'application TestVeille:
+  définition r égal à résultat de TarifMoyen avec {
+    -- date_appréciation: |2021-12-31|
+    -- périodes: [
+       Période { -- premier_jour: |2021-01-01| -- dernier_jour: |2021-12-31| -- tarif: 100 € }] }
+  assertion non r.applicable
+  assertion r.jours_affectation = 0
+```

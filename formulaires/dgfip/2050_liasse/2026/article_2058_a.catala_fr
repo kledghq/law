@@ -48,6 +48,11 @@ les avantages personnels non déductibles WD, les amendes et pénalités WJ, les
 charges financières des art. 39-1-3° et 212 bis (intérêts excédentaires des
 comptes courants d'associés) XZ, la créance de report en arrière en
 déduction XG dont ZI.
+Aussi : les provisions non déductibles WI et leurs reprises antérieurement
+taxées WU, les produits du régime des sociétés mères XA et la quote-part de
+frais et charges en case 2A ; lectures retenues, faute de ligne nommée, le
+dégrèvement d'impôt sur les sociétés comptabilisé en produit en XG et la taxe
+sur les actifs non professionnels (art. 235 ter C, non déductible) en WQ.
 
 ```catala-metadata
 déclaration champ d'application RésultatFiscal:
@@ -109,6 +114,29 @@ déclaration énumération Retraitement:
   -- IntérêtsExcédentairesDesComptesCourants
   # Créance de report en arrière du déficit (art. 220 quinquies), à déduire.
   -- CréanceDeReportEnArrière
+  # Provisions et charges à payer non déductibles, dotées dans l'exercice.
+  -- ProvisionsNonDéductibles
+  # Reprises de provisions non déductibles, antérieurement taxées.
+  -- ReprisesDeProvisionsNonDéductibles
+  # Produits de participation du régime des sociétés mères (art. 145 et 216
+  # du CGI), à déduire.
+  -- ProduitsDesSociétésMères
+  # Quote-part de frais et charges restant imposable sur ces produits.
+  -- QuotePartDeFraisEtCharges
+  # Dégrèvement ou excédent d'impôt sur les sociétés comptabilisé en produit,
+  # à déduire.
+  -- DégrèvementDImpôtSurLesSociétés
+  # Taxe sur les actifs non professionnels (art. 235 ter C du CGI), non
+  # déductible (son IX).
+  -- TaxeSurLesActifsNonProfessionnels
+  # Plus-value nette à long terme sur titres de participation imposée au taux
+  # de 0 %, à déduire.
+  -- PlusValueNetteParticipations
+  # Moins-value nette à long terme relevant du taux de 0 %, à réintégrer.
+  -- MoinsValueNetteParticipations
+  # Quote-part de frais et charges de 12 % du montant brut des plus-values
+  # relevant du taux de 0 %, à réintégrer.
+  -- QuotePartSurPlusValues
 
 déclaration énumération LigneDuTableau:
   -- LigneI7
@@ -118,12 +146,22 @@ déclaration énumération LigneDuTableau:
   -- LigneWJ
   -- LigneXZ
   -- LigneXG
+  -- LigneWI
+  -- LigneWU
+  -- LigneXA
+  -- LigneWH
+  -- LigneZN
+  -- LigneWQ
 
 déclaration champ d'application LigneDuRetraitement:
   entrée retraitement contenu Retraitement
   résultat ligne contenu LigneDuTableau
   # La case ZI, « dont » de XG, pour la créance de report en arrière.
   résultat dont_zi contenu booléen
+  # La case 2A de la ligne XA, pour la quote-part de frais et charges.
+  résultat case_2a contenu booléen
+  # La case M8, « dont » de WQ, pour la quote-part de frais et charges.
+  résultat dont_m8 contenu booléen
   résultat réintégration contenu booléen
 ```
 
@@ -1047,9 +1085,47 @@ champ d'application LigneDuRetraitement:
     -- AmendesEtPénalités: LigneWJ
     -- IntérêtsExcédentairesDesComptesCourants: LigneXZ
     -- CréanceDeReportEnArrière: LigneXG
+    # « Provisions et charges à payer non déductibles | WI ».
+    -- ProvisionsNonDéductibles: LigneWI
+    # « Provisions et charges à payer non déductibles, antérieurement taxées
+    # et réintégrées dans les résultats comptables de l'exercice [...] | WU ».
+    -- ReprisesDeProvisionsNonDéductibles: LigneWU
+    # « Régime des sociétés mères et des filiales* / Produits net [...]
+    # Quote-part de frais et charges restant imposable à | 2A déduire des
+    # produits nets de participation | ) XA » ; notice : « Le montant à
+    # déduire correspond au montant net des produits de participation,
+    # défalcation faite d'une quote-part de frais et charges restant
+    # imposable [...] dont le montant est indiqué dans une case réservée à
+    # cet effet sur la ligne XA. » Lecture retenue : la quote-part, qui
+    # diminue la déduction de XA, est dite réintégrée, en case 2A.
+    -- ProduitsDesSociétésMères: LigneXA
+    -- QuotePartDeFraisEtCharges: LigneXA
+    # Lecture retenue : le dégrèvement d'impôt sur les sociétés comptabilisé
+    # en produit n'est pas nommé ; XG, « Déductions diverses ».
+    -- DégrèvementDImpôtSurLesSociétés: LigneXG
+    # Lecture retenue : la taxe n'a pas de ligne ; WQ, « Réintégrations
+    # diverses ».
+    -- TaxeSurLesActifsNonProfessionnels: LigneWQ
+    # Notice : « Ligne WH: inscrire le montant net imposable des plus-values
+    # à long terme afférentes aux titres de participation [...] au taux de
+    # 0 %. La quote-part de frais et charges égale à 12% du montant brut des
+    # plus-values de cession est réintégrée ligne WQ et inscrite ligne M8. »
+    # Tableau : « Moins-values nettes à long terme [...] imposées au taux de
+    # 0% | ZN ».
+    -- PlusValueNetteParticipations: LigneWH
+    -- MoinsValueNetteParticipations: LigneZN
+    -- QuotePartSurPlusValues: LigneWQ
   définition dont_zi égal à retraitement sous forme CréanceDeReportEnArrière
+  définition case_2a égal à retraitement sous forme QuotePartDeFraisEtCharges
+  définition dont_m8 égal à retraitement sous forme QuotePartSurPlusValues
   définition réintégration égal à
-    non (retraitement sous forme CréanceDeReportEnArrière)
+    selon retraitement sous forme
+    -- CréanceDeReportEnArrière: faux
+    -- ReprisesDeProvisionsNonDéductibles: faux
+    -- ProduitsDesSociétésMères: faux
+    -- DégrèvementDImpôtSurLesSociétés: faux
+    -- PlusValueNetteParticipations: faux
+    -- n'importe quel: vrai
 ```
 
 ### Tests
@@ -1204,4 +1280,49 @@ champ d'application TestLignesDesRetraitements:
   assertion creance.ligne sous forme LigneXG
   assertion creance.dont_zi
   assertion non creance.réintégration
+
+#[test]
+déclaration champ d'application TestNouveauxRetraitements:
+  résultat provisions contenu LigneDuRetraitement
+  résultat reprises contenu LigneDuRetraitement
+  résultat dividendes contenu LigneDuRetraitement
+  résultat quote_part contenu LigneDuRetraitement
+  résultat tanp contenu LigneDuRetraitement
+
+champ d'application TestNouveauxRetraitements:
+  définition provisions égal à résultat de LigneDuRetraitement avec {
+    -- retraitement: ProvisionsNonDéductibles }
+  assertion provisions.ligne = LigneWI et provisions.réintégration
+  définition reprises égal à résultat de LigneDuRetraitement avec {
+    -- retraitement: ReprisesDeProvisionsNonDéductibles }
+  assertion reprises.ligne = LigneWU et non reprises.réintégration
+  définition dividendes égal à résultat de LigneDuRetraitement avec {
+    -- retraitement: ProduitsDesSociétésMères }
+  assertion dividendes.ligne = LigneXA et non dividendes.case_2a
+  définition quote_part égal à résultat de LigneDuRetraitement avec {
+    -- retraitement: QuotePartDeFraisEtCharges }
+  assertion quote_part.ligne = LigneXA et quote_part.case_2a
+  définition tanp égal à résultat de LigneDuRetraitement avec {
+    -- retraitement: TaxeSurLesActifsNonProfessionnels }
+  assertion tanp.ligne = LigneWQ
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLongTerme:
+  résultat plus_value contenu LigneDuRetraitement
+  résultat moins_value contenu LigneDuRetraitement
+  résultat quote_part contenu LigneDuRetraitement
+
+champ d'application TestLongTerme:
+  définition plus_value égal à résultat de LigneDuRetraitement avec
+    { -- retraitement: PlusValueNetteParticipations }
+  définition moins_value égal à résultat de LigneDuRetraitement avec
+    { -- retraitement: MoinsValueNetteParticipations }
+  définition quote_part égal à résultat de LigneDuRetraitement avec
+    { -- retraitement: QuotePartSurPlusValues }
+  assertion plus_value.ligne sous forme LigneWH et non plus_value.réintégration
+  assertion moins_value.ligne sous forme LigneZN et moins_value.réintégration
+  assertion quote_part.ligne sous forme LigneWQ et quote_part.dont_m8
+    et quote_part.réintégration
 ```

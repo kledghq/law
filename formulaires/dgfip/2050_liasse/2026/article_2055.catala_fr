@@ -627,6 +627,187 @@ champ d'application ColonnesDuCadreB:
   définition case_du_mouvement_net_des_frais égal à CaseNO
 ```
 
+### Cases par poste
+
+Le champ CaseDuPoste donne, pour chaque poste du cadre A et chaque colonne
+(début de l'exercice, dotations, diminutions, fin de l'exercice), la case
+imprimée sur la ligne du poste. Le rattachement d'un compte à un poste reste
+au déclarant : ni le tableau ni la notice ne donnent de comptes.
+
+```catala-metadata
+déclaration énumération PosteDuCadreA:
+  -- FraisDÉtablissement
+  -- FondsCommercial
+  -- AutresIncorporelles
+  -- TotalIncorporelles
+  -- Terrains
+  -- ConstructionsSurSolPropre
+  -- ConstructionsSurSolDAutrui
+  -- AménagementsDesConstructions
+  -- InstallationsTechniques
+  -- AménagementsDivers
+  -- MatérielDeTransport
+  -- MatérielDeBureau
+  -- AutresCorporelles
+  -- TotalCorporelles
+  -- TotalGénéral
+
+déclaration énumération ColonneDuCadreA:
+  -- Début
+  -- Dotations
+  -- Diminutions
+  -- Fin
+
+déclaration énumération CaseDuCadreA:
+  -- CaseCY
+  -- CaseEL
+  -- CaseEM
+  -- CaseEN
+  -- CaseRE
+  -- CaseRF
+  -- CaseRI
+  -- CaseRJ
+  -- CasePE
+  -- CasePF
+  -- CasePG
+  -- CasePH
+  -- CaseRK
+  -- CaseRM
+  -- CaseRN
+  -- CaseRO
+  -- CasePI
+  -- CasePJ
+  -- CasePK
+  -- CasePL
+  -- CasePM
+  -- CasePN
+  -- CasePO
+  -- CasePQ
+  -- CasePR
+  -- CasePS
+  -- CasePT
+  -- CasePU
+  -- CasePV
+  -- CasePW
+  -- CasePX
+  -- CasePY
+  -- CasePZ
+  -- CaseQA
+  -- CaseQB
+  -- CaseQC
+  -- CaseQD
+  -- CaseQE
+  -- CaseQF
+  -- CaseQG
+  -- CaseQH
+  -- CaseQI
+  -- CaseQJ
+  -- CaseQK
+  -- CaseQL
+  -- CaseQM
+  -- CaseQN
+  -- CaseQO
+  -- CaseQP
+  -- CaseQR
+  -- CaseQS
+  -- CaseQT
+  -- CaseQU
+  -- CaseQV
+  -- CaseQW
+  -- CaseQX
+  -- Case0N
+  -- Case0P
+  -- Case0Q
+  -- Case0R
+
+déclaration champ d'application CaseDuPoste:
+  entrée poste contenu PosteDuCadreA
+  entrée colonne contenu ColonneDuCadreA
+  résultat case contenu CaseDuCadreA
+```
+
+```catala
+champ d'application CaseDuPoste:
+  # Les cases imprimées sur la ligne de chaque poste du cadre A (début, dotations, diminutions, fin).
+  définition case égal à
+    selon poste sous forme
+    -- FraisDÉtablissement: (selon colonne sous forme
+      -- Début: CaseCY
+      -- Dotations: CaseEL
+      -- Diminutions: CaseEM
+      -- Fin: CaseEN)
+    -- FondsCommercial: (selon colonne sous forme
+      -- Début: CaseRE
+      -- Dotations: CaseRF
+      -- Diminutions: CaseRI
+      -- Fin: CaseRJ)
+    -- AutresIncorporelles: (selon colonne sous forme
+      -- Début: CasePE
+      -- Dotations: CasePF
+      -- Diminutions: CasePG
+      -- Fin: CasePH)
+    -- TotalIncorporelles: (selon colonne sous forme
+      -- Début: CaseRK
+      -- Dotations: CaseRM
+      -- Diminutions: CaseRN
+      -- Fin: CaseRO)
+    -- Terrains: (selon colonne sous forme
+      -- Début: CasePI
+      -- Dotations: CasePJ
+      -- Diminutions: CasePK
+      -- Fin: CasePL)
+    -- ConstructionsSurSolPropre: (selon colonne sous forme
+      -- Début: CasePM
+      -- Dotations: CasePN
+      -- Diminutions: CasePO
+      -- Fin: CasePQ)
+    -- ConstructionsSurSolDAutrui: (selon colonne sous forme
+      -- Début: CasePR
+      -- Dotations: CasePS
+      -- Diminutions: CasePT
+      -- Fin: CasePU)
+    -- AménagementsDesConstructions: (selon colonne sous forme
+      -- Début: CasePV
+      -- Dotations: CasePW
+      -- Diminutions: CasePX
+      -- Fin: CasePY)
+    -- InstallationsTechniques: (selon colonne sous forme
+      -- Début: CasePZ
+      -- Dotations: CaseQA
+      -- Diminutions: CaseQB
+      -- Fin: CaseQC)
+    -- AménagementsDivers: (selon colonne sous forme
+      -- Début: CaseQD
+      -- Dotations: CaseQE
+      -- Diminutions: CaseQF
+      -- Fin: CaseQG)
+    -- MatérielDeTransport: (selon colonne sous forme
+      -- Début: CaseQH
+      -- Dotations: CaseQI
+      -- Diminutions: CaseQJ
+      -- Fin: CaseQK)
+    -- MatérielDeBureau: (selon colonne sous forme
+      -- Début: CaseQL
+      -- Dotations: CaseQM
+      -- Diminutions: CaseQN
+      -- Fin: CaseQO)
+    -- AutresCorporelles: (selon colonne sous forme
+      -- Début: CaseQP
+      -- Dotations: CaseQR
+      -- Diminutions: CaseQS
+      -- Fin: CaseQT)
+    -- TotalCorporelles: (selon colonne sous forme
+      -- Début: CaseQU
+      -- Dotations: CaseQV
+      -- Diminutions: CaseQW
+      -- Fin: CaseQX)
+    -- TotalGénéral: (selon colonne sous forme
+      -- Début: Case0N
+      -- Dotations: Case0P
+      -- Diminutions: Case0Q
+      -- Fin: Case0R)
+```
+
 ### Tests
 
 ```catala
@@ -787,4 +968,19 @@ champ d'application TestColonnesDuCadreB:
   définition c6 égal à résultat de ColonnesDuCadreB avec { -- colonne: 6 }
   assertion c6.mouvement = Reprise
   assertion c6.origine = AmortissementFiscalExceptionnel
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDuCadreA:
+  résultat fonds_dotations contenu CaseDuPoste
+  résultat total_fin contenu CaseDuPoste
+
+champ d'application TestCasesDuCadreA:
+  définition fonds_dotations égal à résultat de CaseDuPoste avec
+    { -- poste: FondsCommercial -- colonne: Dotations }
+  définition total_fin égal à résultat de CaseDuPoste avec
+    { -- poste: TotalGénéral -- colonne: Fin }
+  assertion fonds_dotations.case = CaseRF
+  assertion total_fin.case = Case0R
 ```

@@ -7,6 +7,7 @@
 
 import * as R from '@kledg/catala-runtime'
 import { art, cents, day, money, type LawSource } from './common.js'
+import { percentOf } from './decimals.js'
 import type { ForMillesime } from './formulaires.js'
 import * as Arrondis from '../generated/Ca3_2026_arrondis.js'
 import * as Ca3A from '../generated/Ca3_2026_cadre_a.js'
@@ -386,6 +387,10 @@ export interface Ca12Totals {
   line50: number
   line51: number
   line52: number
+  /** Line X4: total of the energy excise credits found, carried to X5. */
+  lineX4: number
+  /** Line Z4: total of the energy excise due, carried to Z5. */
+  lineZ4: number
   lineX5: number
   lineY5: number
   line54: number
@@ -506,6 +511,8 @@ export function ca12Totals(input: Ca12TotalsInput): ForMillesime<Ca12Totals> {
     line50: euros(vi.ligne50),
     line51: euros(vi.ligne51),
     line52: euros(vi.ligne52),
+    lineX4: euros(vi.ligneX4),
+    lineZ4: euros(vi.ligneZ4),
     lineX5: euros(vi.ligneX5),
     lineY5: euros(vi.ligneY5),
     line54: euros(vi.ligne54),
@@ -947,6 +954,64 @@ export interface CvaeInstalment1329AcInput extends CvaeBaseInput {
   period?: 'june' | 'september'
 }
 
+export interface IsInstalment2571Rates {
+  /** A01 (normal rate, a quarter of 25 %), A02 (reduced rate, a quarter of 15 %), A03 (patents, 2,5 %). */
+  normalRatePercent: number
+  reducedRatePercent: number
+  patentRatePercent: number
+  /** B01: contribution on rental income (2,5 %), none to pay up to `rentalExemptUpToCents` (100 €). */
+  rentalRatePercent: number
+  rentalExemptUpToCents: number
+  /** B03: instalment of the social contribution (0,825 % of the reference IS). */
+  socialContributionRatePercent: number
+  /** B08 and B11: share of the estimated exceptional contributions (98 %). */
+  exceptionalSharePercent: number
+  /** B10: rate of the exceptional contribution of shipping companies (12 %). */
+  shippingRatePercent: number
+}
+
+/** The rates the notice of the relevé d'acompte 2571-SD gives for each line, for the form of `millesime`. */
+export function isInstalment2571Rates(input: { millesime: number }): ForMillesime<IsInstalment2571Rates> {
+  const sources = sourcesOf('acompte2571', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const r = (input.millesime === 2025 ? Acompte2571_2025 : Acompte2571).releveDAcompte({
+    beneficeTauxNormalIn: 0n, beneficeTauxReduitIn: 0n, resultatBrevetsIn: 0n, regularisationPremierAcompteIn: 0n, imputationsIn: [],
+    recettesRevenusLocatifsIn: 0n, impotDeReferenceContributionSocialeIn: 0n, regularisationContributionSocialeIn: 0n,
+    contributionExceptionnelleEstimeeIn: 0n, assietteTransportMaritimeIn: 0n, plusValueSiicIn: 0n,
+  })
+  return {
+    available: true, millesime: input.millesime, sources,
+    normalRatePercent: percentOf(r.tauxA01), reducedRatePercent: percentOf(r.tauxA02), patentRatePercent: percentOf(r.tauxA03),
+    rentalRatePercent: percentOf(r.tauxB01), rentalExemptUpToCents: cents(r.dispenseB01),
+    socialContributionRatePercent: percentOf(r.tauxB03), exceptionalSharePercent: percentOf(r.tauxB08), shippingRatePercent: percentOf(r.tauxB10),
+  }
+}
+
+export interface CvaeInstalment1329AcRates {
+  /** M: additional tax for the chambers of commerce (13,84 % in 2025, 9,23 % in 2026). */
+  additionalTaxPercent: number
+  /** O, 2025 only: complementary contribution (47,4 %); null on the 2026 form. */
+  complementaryContributionPercent: number | null
+  /** No payment when the total (P) does not exceed this (750 €). */
+  exemptUpToCents: number
+}
+
+/** The rates and the payment threshold printed on the relevé d'acompte 1329-AC-SD of `millesime`. */
+export function cvaeInstalment1329AcRates(input: { millesime: number }): ForMillesime<CvaeInstalment1329AcRates> {
+  const sources = sourcesOf('cvae1329ac', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const common = {
+    chiffreDAffairesA1In: 0n, periodeDifferenteDeDouzeMoisIn: false, chiffreDAffairesReelA2In: 0n, membreDUnGroupeIn: false, chiffreDAffairesGroupeA3In: 0n,
+    valeurAjouteeIn: 0n, caseD0In: false, exonerationsIn: 0n, reductionSupplementaireIn: 0n, augmentationIn: 0n, diminutionIn: 0n, caseM0In: false,
+  }
+  if (input.millesime === 2025) {
+    const r = Cvae1329ac2025.releveDAcompte({ ...common, acompteDeSeptembreIn: false })
+    return { available: true, millesime: input.millesime, sources, additionalTaxPercent: percentOf(r.tauxTaxeAdditionnelle), complementaryContributionPercent: percentOf(r.tauxContributionComplementaire), exemptUpToCents: cents(r.seuilDispense) }
+  }
+  const r = Cvae1329ac.releveDAcompte(common)
+  return { available: true, millesime: input.millesime, sources, additionalTaxPercent: percentOf(r.tauxTaxeAdditionnelle), complementaryContributionPercent: null, exemptUpToCents: cents(r.seuilDispense) }
+}
+
 export interface CvaeInstalment1329Ac {
   /** B, in percent, to the hundredth. */
   boxB: number
@@ -962,8 +1027,6 @@ export interface CvaeInstalment1329Ac {
   boxP: number
   /** The total to pay (box P) does not exceed 750 €: no payment (printed on the 2025 and 2026 forms). */
   exempt: boolean
-  /** The amount up to which no payment is due: 750 €. */
-  exemptUpToCents: number
   line19: number
 }
 
@@ -1008,7 +1071,6 @@ export function cvaeInstalment1329Ac(input: CvaeInstalment1329AcInput): ForMille
     boxO: euros(r.cadreO),
     boxP: euros(r.cadreP),
     exempt: r.dispenseDePaiement,
-    exemptUpToCents: cents(r.seuilDeDispense),
     line19: euros(r.ligne19),
   }
 }
@@ -1294,6 +1356,12 @@ export interface PayrollTax2502Input {
 }
 
 export interface PayrollTax2502 {
+  /** Bases of lines A, A1, A2 (mainland), B and C (overseas), rounded to the euro as the form takes them. */
+  lineA: number
+  lineA1: number
+  lineA2: number
+  lineB: number
+  lineC: number
   lineD0: number
   lineD1: number
   lineD2: number
@@ -1319,7 +1387,7 @@ export interface PayrollTax2502 {
 
 const PERIODICITY = { Annuelle: 'annual', Trimestrielle: 'quarterly', Mensuelle: 'monthly' } as const
 
-/** 2502-SD: the tax of each base at the printed rates, franchise (1 200 €), décote (2 040 €), allowance (24 256 € in 2026, 24 041 € in 2025), net tax, balance or surplus. */
+/** 2502-SD: the bases A to C rounded to the euro, the tax of each base at the printed rates, franchise (1 200 €), décote (2 040 €), allowance (24 256 € in 2026, 24 041 € in 2025), net tax, balance or surplus. */
 export function payrollTax2502(input: PayrollTax2502Input): ForMillesime<PayrollTax2502> {
   const sources = sourcesOf('ts2502', input.millesime)
   if (!sources) return { available: false, millesime: input.millesime }
@@ -1339,6 +1407,11 @@ export function payrollTax2502(input: PayrollTax2502Input): ForMillesime<Payroll
     available: true,
     millesime: input.millesime,
     sources,
+    lineA: euros(r.ligneA),
+    lineA1: euros(r.ligneA1),
+    lineA2: euros(r.ligneA2),
+    lineB: euros(r.ligneB),
+    lineC: euros(r.ligneC),
     lineD0: euros(r.ligneD0),
     lineD1: euros(r.ligneD1),
     lineD2: euros(r.ligneD2),
@@ -1686,4 +1759,53 @@ export function isInstalmentCreditLine(input: { millesime: number; credit: Insta
   }
   const r = m.ligneDImputation({ imputationIn: kinds[input.credit] })
   return { available: true, millesime: input.millesime, sources, line: lineName(r.ligne.tag), code: Number(r.code), firstInstalmentOnly: r.premierAcompteSeulement }
+}
+
+/** An operation whose line the notices of the CA3 and the CA12 name. */
+export type VatReturnOperation = 'fixedAssetDisposal' | 'import'
+
+/**
+ * Where the CA3 places an operation: the base of a disposal of a fixed asset
+ * on A2 (« opérations taxables particulières qui ne constituent pas votre
+ * chiffre d'affaires courant, notamment : les cessions d'immobilisations »),
+ * the base of an import (other than petroleum products) on A4, whose
+ * deductible VAT goes to line 24 (`deductibleVatLine`, null for a disposal).
+ */
+export function ca3OperationLine(input: { millesime: number; operation: VatReturnOperation }): ForMillesime<{ baseLine: string; deductibleVatLine: string | null }> {
+  const sources = sourcesOf('ca3', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const a = input.millesime === 2025 ? Ca3A_2025 : Ca3A
+  const b = input.millesime === 2025 ? Ca3B_2025 : Ca3B
+  const O = a.OperationParticuliere
+  const r = a.ligneDeLOperation({ operationIn: (input.operation === 'import' ? O.Importation : O.CessionDImmobilisation)(null) })
+  const deductible = input.operation === 'import' ? lineName(b.ligneDeLaTvaDeductibleSurImportations({}).ligne.tag) : null
+  return { available: true, millesime: input.millesime, sources, baseLine: lineName(r.ligne.tag), deductibleVatLine: deductible }
+}
+
+/**
+ * The line of the CA12 (cadre I) for the VAT due on disposals of fixed
+ * assets: 11, which the base of the next instalments (line 57) leaves out.
+ */
+export function ca12DisposalLine(millesime: number): ForMillesime<{ line: string }> {
+  const sources = sourcesOf('ca12', millesime)
+  if (!sources) return { available: false, millesime }
+  const m = millesime === 2025 ? Ca12I_2025 : Ca12I
+  return { available: true, millesime, sources, line: lineName(m.ligneDesCessionsDImmobilisations({}).ligne.tag) }
+}
+
+/** A line `isBalance2572` returns, by its field name (the code of the millésime 2026). */
+export type IsBalance2572Line = 'IA01' | 'IA02' | 'IA05' | 'IIA05' | 'IIA06' | 'IIB22' | 'IIB23' | 'IIC24' | 'IIC25' | 'IID01' | 'IIIA01' | 'IIIA03' | 'IVA02'
+
+/**
+ * The code the relevé de solde 2572-SD of a millésime prints for a line
+ * `isBalance2572` returns ('II-C25' for `lineIIC24` in 2025, 'II-C24' in
+ * 2026): the 2025 form has one more line in II-A and in II-C.
+ */
+export function isBalance2572LineCode(input: { millesime: number; line: IsBalance2572Line }): ForMillesime<{ code: string }> {
+  const sources = sourcesOf('solde2572', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const m = input.millesime === 2025 ? Solde2572_2025 : Solde2572
+  const r = m.codeDeLaLigne({ ligneIn: m.LigneDuReleve[`R${input.line}`](null) })
+  const code = r.code.tag.replace(/^(IV|III|II|I)([A-D])(\d\d)$/, '$1-$2$3')
+  return { available: true, millesime: input.millesime, sources, code }
 }

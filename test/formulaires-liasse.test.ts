@@ -208,7 +208,7 @@ describe('2050-SD to 2053-SD', () => {
 describe('result boxes and box lists of 2050-SD to 2053-SD, 2033-A-SD and 2033-B-SD', () => {
   it.each([2025, 2026])('names the box of each result (%i)', (y) => {
     expect(held(form2051Liabilities({ millesime: y, boxes: {}, netAssetsCents: 0 })).resultBox).toBe('DI')
-    expect(held(form2033ABalanceSheet({ millesime: y, boxes: {} })).resultBox).toBe('136')
+    expect(held(form2033ABalanceSheet({ millesime: y, boxes: {} })).resultLine).toBe('136')
     const r52 = held(form2052IncomeStatement({ millesime: y, boxes: {} })).results
     expect(r52.operating).toEqual({ box: 'GG', plus: ['FR'], minus: ['GF'] })
     expect(r52.financial).toEqual({ box: 'GV', plus: ['GP'], minus: ['GU'] })

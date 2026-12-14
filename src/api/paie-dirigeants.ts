@@ -21,6 +21,7 @@
 
 import * as R from '@kledg/catala-runtime'
 import { art, cents, day, money, type Applicable, type Dated, type LawSource } from './common.js'
+import { percentOf } from './decimals.js'
 import * as L1316 from '../generated/Securite_sociale_l131_6.js'
 import * as L1363 from '../generated/Securite_sociale_l136_3.js'
 import * as D1365 from '../generated/Securite_sociale_d136_5.js'
@@ -43,6 +44,7 @@ import * as Cgi197 from '../generated/Cgi_197.js'
 import * as Cgi194 from '../generated/Cgi_194.js'
 import * as Cgi1657 from '../generated/Cgi_1657.js'
 import * as Cgi200A from '../generated/Cgi_200_a.js'
+import * as Cgi235ter from '../generated/Cgi_235_ter.js'
 
 /** LEGIARTI id of each version (Texte constructor) of each article. */
 const IDS: Record<string, Record<string, string>> = {
@@ -151,6 +153,9 @@ const IDS: Record<string, Record<string, string>> = {
     Cgi1657_2023: 'LEGIARTI000041464766',
     Cgi1657_2025: 'LEGIARTI000051219510',
   },
+  '235_ter': {
+    Cgi235ter_2019_01_01: 'LEGIARTI000037949145',
+  },
   '158': {
     Cgi158_2018_12_31: 'LEGIARTI000037987843',
     Cgi158_2019_06_08: 'LEGIARTI000038687554',
@@ -217,6 +222,7 @@ const LABELS: Record<string, string> = {
   l6331_48: 'Code du travail, art. L6331-48',
   '83': 'CGI, art. 83, 3°',
   '158': 'CGI, art. 158, 3, 2°',
+  '235_ter': 'CGI, art. 235 ter',
   '197': 'CGI, art. 197, I',
   '194': 'CGI, art. 194',
   '1657': 'CGI, art. 1657, 1',
@@ -354,6 +360,21 @@ export function selfEmployedDividendShare(input: DividendShareInput): Dated<Divi
     subjectCents: cents(r.partAssujettie),
     capitalIncomeCents: input.dividendsCents - cents(r.partAssujettie),
   }
+}
+
+/**
+ * Share of the capital, premiums and current accounts above which the dividends of a self-employed manager are
+ * activity income (CSS L136-3, II, 2°: 10 %), from 2023-12-28. Before, the rule was in L131-6, whose figure is not
+ * exposed here: not applicable.
+ */
+export function selfEmployedDividendThreshold(input: { asOf: string }): Dated<{ thresholdPercent: number }> {
+  const asOf = day(input.asOf)
+  if (input.asOf < '2023-12-28') return { applicable: false, asOf: input.asOf }
+  const texte = L1363.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const src = source('l136_3', texte)
+  if (src === null) return { applicable: false, asOf: input.asOf }
+  const r = L1363.partDividendesAssujettie({ dateAppreciationIn: asOf, dividendesIn: 0n, capitalEtPrimesIn: 0n, comptesCourantsIn: 0n })
+  return { ...applicable(input.asOf, texte.tag, [src]), thresholdPercent: percentOf(r.fractionSeuil) }
 }
 
 // CSG base of the self-employed (CSS L136-3, III and D136-5)
@@ -829,6 +850,26 @@ export function dividendAbatementEligibility(input: DividendAbatementEligibility
   return { ...applicable(input.asOf, texte.tag, [src]), eligible: r.eligible }
 }
 
+/** Rate of the deduction for professional expenses (CGI 83, 3°: 10 %) with its cap and floor, in the version in force on `asOf`. */
+export function flatRateExpenseDeductionRules(input: { asOf: string }): Dated<{ ratePercent: number; capCents: number; minimumCents: number }> {
+  const asOf = day(input.asOf)
+  const texte = Cgi83.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const src = source('83', texte)
+  if (src === null) return { applicable: false, asOf: input.asOf }
+  const r = Cgi83.deductionForfaitaire({ dateAppreciationIn: asOf, revenuBrutIn: 0n })
+  return { ...applicable(input.asOf, texte.tag, [src]), ratePercent: percentOf(r.taux), capCents: cents(r.plafond), minimumCents: cents(r.plancher) }
+}
+
+/** Rate of the abatement on dividends taxed at the progressive scale (CGI 158, 3, 2°: 40 %). */
+export function dividendAbatementRate(input: { asOf: string }): Dated<{ ratePercent: number }> {
+  const asOf = day(input.asOf)
+  const texte = Cgi158.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const src = source('158', texte)
+  if (src === null) return { applicable: false, asOf: input.asOf }
+  const r = Cgi158.abattementDividendes({ dateAppreciationIn: asOf, dividendesIn: 0n })
+  return { ...applicable(input.asOf, texte.tag, [src]), ratePercent: percentOf(r.tauxAbattement) }
+}
+
 export interface DividendFlatTax {
   /** 12,8 %. */
   rate: number
@@ -845,6 +886,22 @@ export function dividendFlatTax(input: { asOf: string; grossCents: number }): Da
   if (src === null) return { applicable: false, asOf: input.asOf }
   const r = Cgi200A.impositionForfaitaire({ dateAppreciationIn: asOf, revenusBrutsIn: money(input.grossCents, 'grossCents') })
   return { ...applicable(input.asOf, texte.tag, [src]), rate: fraction(r.taux), taxCents: cents(r.impot), scaleOptionIrrevocable: r.optionBaremeIrrevocable }
+}
+
+/**
+ * Prélèvement de solidarité on income from assets (CSS L136-6) or on
+ * investment income, dividends included (CSS L136-7): 7,5 % of the base of
+ * that CSG since 2019-01-01 (CGI 235 ter, I and III). The base is the
+ * caller's; the levy is rounded to the nearest cent. Before 2019, no rule.
+ */
+export function solidarityLevy(input: { asOf: string; income: 'assets' | 'investment'; baseCents: number }): Dated<{ rate: number; levyCents: number }> {
+  const asOf = day(input.asOf)
+  const texte = Cgi235ter.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const src = source('235_ter', texte)
+  if (src === null) return { applicable: false, asOf: input.asOf }
+  const revenus = input.income === 'assets' ? Cgi235ter.Revenus.RevenusDuPatrimoine(unit) : Cgi235ter.Revenus.ProduitsDePlacement(unit)
+  const r = Cgi235ter.prelevementDeSolidarite({ dateAppreciationIn: asOf, revenusIn: revenus, assietteIn: money(input.baseCents, 'baseCents') })
+  return { ...applicable(input.asOf, texte.tag, [src]), rate: fraction(r.taux), levyCents: cents(r.prelevement) }
 }
 
 export interface IncomeTaxInput {

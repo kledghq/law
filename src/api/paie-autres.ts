@@ -679,20 +679,74 @@ export function payrollTaxAssociationAbatement(input: { year: number; taxCents: 
  * that would not be liable on its own, when at least 90 % of the group's
  * taxable turnover of the reference year opens a right to deduct (CGI art.
  * 231 A, from 16 February 2025). `inForceFrom` is the first day of the
- * article (its first version), `thresholdPercent` the 90 % of 2°.
+ * article (its first version); the 90 % of 2° is payrollTaxVatGroupShare.
  */
 export function payrollTaxVatGroupExemption(input: { asOf: string; liableOnItsOwn: boolean; deductibleTurnoverCents: number; taxableTurnoverCents: number }): Dated<{
   exempt: boolean
   deductibleSharePercent: number
   /** First day of CGI art. 231 A (yyyy-mm-dd): 2025-02-16. */
   inForceFrom: string
-  /** The share of 2° the turnover opening a right to deduct must reach: 90. */
-  thresholdPercent: number
 }> {
   const asOf = day(input.asOf)
   const r = TsMembre.exonerationMembre({ dateAppreciationIn: asOf, redevableHorsAssujettiUniqueIn: input.liableOnItsOwn, chiffreAffairesOuvrantDroitADeductionIn: money(input.deductibleTurnoverCents, 'deductibleTurnoverCents'), chiffreAffairesImposableIn: money(input.taxableTurnoverCents, 'taxableTurnoverCents') })
   if (r.texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
-  return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource('cgi_231_a', 'CGI, art. 231 A', r.texte.tag)], exempt: r.exoneration, deductibleSharePercent: percent(r.partOuvrantDroit), inForceFrom: iso(r.premierJour), thresholdPercent: percent(r.seuilOuvrantDroit) }
+  return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource('cgi_231_a', 'CGI, art. 231 A', r.texte.tag)], exempt: r.exoneration, deductibleSharePercent: percent(r.partOuvrantDroit), inForceFrom: iso(r.premierJour) }
+}
+
+export interface PayrollTaxRates {
+  /** Rates of art. 231, 1 (4,25 %; overseas 2,95 % or 2,55 %, art. 231, 5) and of 2 bis (8,50 % and 13,60 %), in percent. */
+  normalRatePercent: number
+  firstHigherRatePercent: number
+  secondHigherRatePercent: number
+  /** Annual pay limits of the higher rates (art. 231, 2 bis). */
+  lowerCents: number
+  upperCents: number
+}
+
+/** Rates and pay limits of the taxe sur les salaires for the pay of `year` (CGI art. 231, 1, 2 bis and 5); not applicable for a year whose limits are not published yet. */
+export function payrollTaxRates(input: { year: number; territory?: PayrollTaxTerritory }): Dated<PayrollTaxRates> {
+  const asOf = `${input.year}-12-31`
+  const r = Ts.taxeIndividuelle({ millesimeIn: year(input.year), territoireIn: TERRITORY[input.territory ?? 'mainland'](null), remunerationAnnuelleIn: 0n })
+  if (!r.seuilsConnus) return { applicable: false, asOf }
+  const limits = Ts.seuils({ millesimeIn: year(input.year) })
+  return {
+    applicable: true,
+    asOf,
+    version: r.texte.tag,
+    sources: [versionSource('cgi_231', 'CGI, art. 231', r.texte.tag)],
+    normalRatePercent: percent(r.tauxNormal),
+    firstHigherRatePercent: percent(r.tauxPremierMajore),
+    secondHigherRatePercent: percent(r.tauxSecondMajore),
+    lowerCents: cents(limits.seuilBas),
+    upperCents: cents(limits.seuilHaut),
+  }
+}
+
+/** Share of the receipts of the previous year that must open a right to deduct VAT for the employer not to be liable (CGI art. 231, 1: 90 %, liable when more than 10 % do not). */
+export function payrollTaxLiabilityShare(input: { asOf: string }): Dated<{ deductibleShareMinPercent: number; nonDeductibleShareAbovePercent: number }> {
+  const asOf = day(input.asOf)
+  if (Ts.texteApplicable({ dateAppreciationIn: asOf }).texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Ts.assujettissement({ dateAppreciationIn: asOf, recettesTotalesIn: 100n, recettesSansDroitADeductionIn: 0n, dansLimitesFranchiseIn: false })
+  if (r.texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const share = percent(r.partAssujettieMinimale)
+  return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource('cgi_231', 'CGI, art. 231, 1', r.texte.tag)], deductibleShareMinPercent: share, nonDeductibleShareAbovePercent: Math.round((100 - share) * 10_000) / 10_000 }
+}
+
+/** Franchise (1 200 €), décote limit (2 040 €) and décote share (75 %) of the taxe sur les salaires (CGI art. 1679). */
+export function payrollTaxReliefRules(input: { asOf: string }): Dated<{ franchiseUpToCents: number; decoteUpToCents: number; decoteSharePercent: number }> {
+  const asOf = day(input.asOf)
+  if (TsDecote.texteApplicable({ dateAppreciationIn: asOf }).texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = TsDecote.liquidation({ dateAppreciationIn: asOf, montantAnnuelIn: 0n })
+  if (r.texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource('cgi_1679', 'CGI, art. 1679', r.texte.tag)], franchiseUpToCents: cents(r.seuilFranchise), decoteUpToCents: cents(r.seuilDecote), decoteSharePercent: percent(r.fractionDecote) }
+}
+
+/** Least share of the group's taxable turnover opening a right to deduct for the exemption of a member of a VAT group (CGI art. 231 A: 90 %). */
+export function payrollTaxVatGroupShare(input: { asOf: string }): Dated<{ deductibleShareMinPercent: number }> {
+  const asOf = day(input.asOf)
+  const r = TsMembre.exonerationMembre({ dateAppreciationIn: asOf, redevableHorsAssujettiUniqueIn: false, chiffreAffairesOuvrantDroitADeductionIn: 100n, chiffreAffairesImposableIn: 100n })
+  if (r.texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource('cgi_231_a', 'CGI, art. 231 A', r.texte.tag)], deductibleShareMinPercent: percent(r.partMinimale) }
 }
 
 // Withholding of income tax at the default rate (CGI art. 204 H, III)

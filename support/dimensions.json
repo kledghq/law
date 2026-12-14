@@ -1,0 +1,48 @@
+{
+  "about": "The facts about a company that decide which rules apply to it. A rule of inventory.json may carry `applies`: {dimension: [value or @group, ...]}; a rule without `applies`, or without a dimension, applies whatever that dimension is. scripts/support.py builds SUPPORT.md and support.json from these tags.",
+  "dimensions": {
+    "form": {
+      "label": "Legal form (Kledg's list, lib/companies/legal-forms.ts)",
+      "values": ["SASU", "SAS", "SARL", "EURL", "SCI", "SA", "SNC", "SELARL", "SELAS", "SCS", "SCA", "EI"],
+      "groups": {
+        "sarl": {"label": "SARL and its variants (C. com. L223-1 and following)", "values": ["SARL", "EURL", "SELARL"]},
+        "sarl-plural": {"label": "SARL with several associés (collective decisions)", "values": ["SARL", "SELARL"]},
+        "sa": {"label": "SA, and the SCA under C. com. L226-1", "values": ["SA", "SCA"]},
+        "sas": {"label": "SAS and its variants (C. com. L227-1 and following)", "values": ["SAS", "SASU", "SELAS"]},
+        "capital": {"label": "SARL and sociétés par actions", "values": ["SARL", "EURL", "SELARL", "SA", "SCA", "SAS", "SASU", "SELAS"]},
+        "commercial": {"label": "Commercial companies (C. com. L210-1)", "values": ["SARL", "EURL", "SELARL", "SA", "SCA", "SAS", "SASU", "SELAS", "SNC", "SCS"]},
+        "company": {"label": "Every company (not an individual entrepreneur)", "values": ["SASU", "SAS", "SARL", "EURL", "SCI", "SA", "SNC", "SELARL", "SELAS", "SCS", "SCA"]},
+        "civil": {"label": "Sociétés civiles (C. civ. 1845 and following)", "values": ["SCI"]},
+        "self-employed-director": {"label": "Forms whose director may be a travailleur non salarié: every form but the SA, SAS, SASU and SELAS, whose directors are assimilés salariés (CSS L311-3, 12° and 23°)", "values": ["SARL", "EURL", "SELARL", "SCI", "SNC", "SCS", "SCA", "EI"]}
+      }
+    },
+    "profitTax": {
+      "label": "Tax on the profit",
+      "values": ["IS", "IR"]
+    },
+    "profitCategory": {
+      "label": "Category of the profit taxed at the impôt sur le revenu: bénéfices industriels et commerciaux (CGI 34, return 2031), bénéfices non commerciaux (CGI 92, return 2035; with taxRegime, normal or simplified stands for the déclaration contrôlée of CGI 96 and micro for CGI 102 ter), revenus fonciers of a société immobilière (CGI 14 and 172 bis, return 2072)",
+      "values": ["BIC", "BNC", "foncier"]
+    },
+    "taxRegime": {
+      "label": "Tax regime of the profit (liasse)",
+      "values": ["normal", "simplified", "micro"]
+    },
+    "vatRegime": {
+      "label": "VAT regime",
+      "values": ["franchise", "simplified", "normal"]
+    },
+    "employer": {
+      "label": "Pays salaries (to employees, or to a director affiliated to the general social security scheme as an assimilé salarié)",
+      "values": ["yes", "no"]
+    },
+    "territory": {
+      "label": "Where the company is established: mainland France, Corsica, or an overseas département (Guadeloupe, Martinique, Guyane, La Réunion, Mayotte)",
+      "values": ["mainland", "corsica", "overseas"]
+    },
+    "trainingProvider": {
+      "label": "Declared training provider (organisme de formation, C. trav. L6351-1), which sends the bilan pédagogique et financier",
+      "values": ["yes", "no"]
+    }
+  }
+}

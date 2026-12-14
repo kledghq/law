@@ -31,6 +31,12 @@ déclaration champ d'application Liquidation:
   # Montant annuel de la taxe avant franchise et décote.
   entrée montant_annuel contenu argent
   résultat texte contenu Texte
+  # Paramètres du second alinéa, donnés en résultat pour que l'API les
+  # expose : le montant annuel jusqu'auquel la taxe n'est pas due, celui
+  # jusqu'auquel joue la décote, et la part de la différence qu'elle retire.
+  résultat seuil_franchise contenu argent
+  résultat seuil_décote contenu argent
+  résultat fraction_décote contenu décimal
   résultat franchise contenu booléen
   résultat décote contenu argent
   résultat taxe_due contenu argent
@@ -71,9 +77,15 @@ champ d'application Liquidation:
 
   # Second alinéa, première phrase : la taxe n'est pas due lorsque son
   # montant annuel n'excède pas 1 200 €.
+  définition seuil_franchise sous condition texte sous forme Cgi1679_2014_01_01
+  conséquence égal à 1 200 €
+  définition seuil_décote sous condition texte sous forme Cgi1679_2014_01_01
+  conséquence égal à 2 040 €
+  définition fraction_décote sous condition texte sous forme Cgi1679_2014_01_01
+  conséquence égal à 3,0 / 4,0
   exception
   définition franchise sous condition
-    texte sous forme Cgi1679_2014_01_01 et montant_annuel <= 1 200 €
+    texte sous forme Cgi1679_2014_01_01 et montant_annuel <= seuil_franchise
   conséquence égal à vrai
 
   # Second alinéa, seconde phrase : au-dessus de 1 200 € sans excéder
@@ -82,8 +94,8 @@ champ d'application Liquidation:
   exception
   définition décote sous condition
     texte sous forme Cgi1679_2014_01_01
-    et montant_annuel > 1 200 € et montant_annuel <= 2 040 €
-  conséquence égal à (2 040 € - montant_annuel) * 0,75
+    et montant_annuel > seuil_franchise et montant_annuel <= seuil_décote
+  conséquence égal à (seuil_décote - montant_annuel) * fraction_décote
 
   définition taxe_due égal à
     si franchise alors 0 € sinon montant_annuel - décote
@@ -168,4 +180,19 @@ champ d'application TestAuDelàDe2Puissance31:
     -- montant_annuel: 85 899 345,92 €
   }
   assertion r.taxe_due = 85 899 345,92 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r contenu Liquidation
+
+champ d'application TestParamètres:
+  définition r égal à résultat de Liquidation avec {
+    -- date_appréciation: |2014-01-01|
+    -- montant_annuel: 0 €
+  }
+  assertion r.seuil_franchise = 1 200 €
+  assertion r.seuil_décote = 2 040 €
+  assertion r.fraction_décote = 0,75
 ```

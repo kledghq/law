@@ -26,6 +26,9 @@ déclaration champ d'application CompositionDuCapital:
   entrée détentions contenu liste de décimal
   résultat ligne_p5 contenu entier
   résultat ligne_p6 contenu entier
+  # Part du capital à partir de laquelle un associé est listé, donnée en
+  # résultat pour que l'API l'expose.
+  résultat seuil_détention contenu décimal
   résultat à_lister contenu liste de booléen
 ```
 
@@ -35,7 +38,9 @@ champ d'application CompositionDuCapital:
   définition ligne_p5 égal à ligne_p1 + ligne_p2
   définition ligne_p6 égal à ligne_p3 + ligne_p4
   # « détenant directement au moins 10 % du capital de la société »
-  définition à_lister égal à transforme chaque d parmi détentions en d >= 10 %
+  définition seuil_détention égal à 10 %
+  définition à_lister égal à
+    transforme chaque d parmi détentions en d >= seuil_détention
 ```
 
 ### Formulaire
@@ -183,6 +188,7 @@ champ d'application TestCapital:
     -- détentions: [60 %; 30,01 %; 9,99 %]
   }
   assertion r.à_lister = [vrai; vrai; faux]
+  assertion r.seuil_détention = 10 %
   assertion r.ligne_p5 = 3
   assertion r.ligne_p6 = 1000
 

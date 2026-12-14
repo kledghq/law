@@ -47,6 +47,14 @@ déclaration champ d'application AbattementE85:
   entrée puissance contenu entier
   interne texte contenu Texte
   résultat abattement_prévu contenu booléen
+  # Paramètres de l'abattement (rédaction de 2025), donnés en résultat pour
+  # que l'API les expose ; nuls sans abattement : 1° la part des émissions
+  # retirée et les émissions au-delà desquelles il ne joue pas ; 2° les
+  # chevaux retirés et la puissance au-delà de laquelle il ne joue pas.
+  résultat taux_abattement_émissions contenu décimal
+  résultat émissions_maximales contenu décimal
+  résultat abattement_puissance contenu entier
+  résultat puissance_maximale contenu entier
   résultat émissions_retenues contenu décimal
   résultat puissance_retenue contenu entier
 ```
@@ -117,16 +125,30 @@ champ d'application AbattementE85:
 
   # 1° : « 40 % des émissions de dioxyde de carbone, sauf lorsque ces
   # émissions excèdent 250 grammes par kilomètre ».
+  définition taux_abattement_émissions égal à 0,0
+  exception définition taux_abattement_émissions sous condition abattement_prévu
+  conséquence égal à 40 %
+  définition émissions_maximales égal à 0,0
+  exception définition émissions_maximales sous condition abattement_prévu
+  conséquence égal à 250,0
   définition émissions_retenues égal à
-    si abattement_prévu et superéthanol_e85 et émissions <= 250,0
-    alors émissions * 0,6
+    si abattement_prévu et superéthanol_e85 et émissions <= émissions_maximales
+    alors émissions * (1,0 - taux_abattement_émissions)
     sinon émissions
 
   # 2° : « 2 chevaux administratifs pour la puissance administrative, sauf
   # lorsque cette dernière excède 12 chevaux administratifs ».
+  définition abattement_puissance égal à 0
+  exception définition abattement_puissance sous condition abattement_prévu
+  conséquence égal à 2
+  définition puissance_maximale égal à 0
+  exception définition puissance_maximale sous condition abattement_prévu
+  conséquence égal à 12
   définition puissance_retenue égal à
-    si abattement_prévu et superéthanol_e85 et puissance <= 12
-    alors (si puissance > 2 alors puissance - 2 sinon 0)
+    si abattement_prévu et superéthanol_e85 et puissance <= puissance_maximale
+    alors
+      (si puissance > abattement_puissance alors puissance - abattement_puissance
+       sinon 0)
     sinon puissance
 ```
 
@@ -198,4 +220,32 @@ champ d'application TestAbattement:
   }
   assertion non en_2024.abattement_prévu
   assertion en_2024.émissions_retenues = 133,0
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat veille contenu AbattementE85
+  résultat premier_jour contenu AbattementE85
+
+champ d'application TestParamètres:
+  # La veille de la rédaction de 2025 (sans abattement) et son premier jour.
+  définition veille égal à résultat de AbattementE85 avec {
+    -- date_appréciation: |2024-12-31|
+    -- superéthanol_e85: vrai
+    -- émissions: 0,0
+    -- puissance: 0
+  }
+  définition premier_jour égal à résultat de AbattementE85 avec {
+    -- date_appréciation: |2025-01-01|
+    -- superéthanol_e85: vrai
+    -- émissions: 0,0
+    -- puissance: 0
+  }
+  assertion non veille.abattement_prévu
+  assertion veille.taux_abattement_émissions = 0,0
+  assertion premier_jour.taux_abattement_émissions = 40 %
+  assertion premier_jour.émissions_maximales = 250,0
+  assertion premier_jour.abattement_puissance = 2
+  assertion premier_jour.puissance_maximale = 12
 ```

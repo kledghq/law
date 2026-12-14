@@ -1,10 +1,17 @@
 > Module Cgi_279
 
+> Usage de Cgi_278
+
 ## Code général des impôts, article 279
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section V : Calcul de la taxe ; I : Taux ; B : Taux réduit_
 
-**What this article computes.** The taux réduit of 10 % (scope Taux), called taux intermédiaire in the CIBS. Versions held: one section per version
+**What this article computes.** The taux réduit of 10 % (scope Taux), called taux intermédiaire in the CIBS.
+TauxDesVentesDeRestauration gives the rate of a sale to be consumed on the
+premises (m) or of prepared food sold to take away or delivered for
+immediate consumption (n): 10 %, or the taux normal of art. 278 (module
+Cgi_278) for alcoholic drinks. Whether a sale is of that kind, and whether a
+drink is alcoholic, are inputs. Versions held: one section per version
 below. Before 2014-01-01, no rule: TexteApplicable gives AucunTexte.
 
 ```catala-metadata
@@ -29,6 +36,22 @@ déclaration champ d'application TexteApplicable:
 déclaration champ d'application Taux:
   entrée date_appréciation contenu date
   interne texte contenu Texte
+  résultat taux contenu décimal
+
+déclaration énumération VenteDeRestauration:
+  # m : vente à consommer sur place.
+  -- ÀConsommerSurPlace
+  # n : vente à emporter ou à livrer de produits alimentaires préparés en vue
+  # d'une consommation immédiate.
+  -- ÀEmporterOuÀLivrer
+
+déclaration champ d'application TauxDesVentesDeRestauration:
+  entrée date_appréciation contenu date
+  entrée vente contenu VenteDeRestauration
+  entrée boisson_alcoolique contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat taux_normal contenu booléen
   résultat taux contenu décimal
 ```
 
@@ -1695,6 +1718,25 @@ champ d'application Taux:
   conséquence égal à 10%
 ```
 
+```catala
+# m et n, dans toutes les versions tenues depuis le 2014-01-01 : « à
+# l'exclusion de celles relatives aux boissons alcooliques qui relèvent du
+# taux prévu à l'article 278 ».
+champ d'application TauxDesVentesDeRestauration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition taux_normal égal à boisson_alcoolique
+  définition taux égal à
+    si non applicable alors 0,0
+    sinon si taux_normal alors
+      (résultat de Cgi_278.Taux avec
+        { -- date_appréciation: date_appréciation }).taux
+    sinon (résultat de Taux avec
+      { -- date_appréciation: date_appréciation }).taux
+```
+
 ### Tests
 
 ```catala
@@ -1725,4 +1767,30 @@ déclaration champ d'application TestDernierJour:
 champ d'application TestDernierJour:
   définition r égal à résultat de Taux avec { -- date_appréciation: |2026-12-31| }
   assertion r.taux = 10%
+
+#[test]
+déclaration champ d'application TestRestauration:
+  résultat repas contenu TauxDesVentesDeRestauration
+  résultat vin contenu TauxDesVentesDeRestauration
+  résultat emporter contenu TauxDesVentesDeRestauration
+  résultat veille contenu TauxDesVentesDeRestauration
+
+champ d'application TestRestauration:
+  définition repas égal à résultat de TauxDesVentesDeRestauration avec {
+    -- date_appréciation: |2014-01-01| -- vente: ÀConsommerSurPlace
+    -- boisson_alcoolique: faux }
+  assertion repas.taux = 10%
+  définition vin égal à résultat de TauxDesVentesDeRestauration avec {
+    -- date_appréciation: |2026-12-13| -- vente: ÀConsommerSurPlace
+    -- boisson_alcoolique: vrai }
+  assertion vin.taux_normal
+  assertion vin.taux = 20%
+  définition emporter égal à résultat de TauxDesVentesDeRestauration avec {
+    -- date_appréciation: |2026-12-13| -- vente: ÀEmporterOuÀLivrer
+    -- boisson_alcoolique: faux }
+  assertion emporter.taux = 10%
+  définition veille égal à résultat de TauxDesVentesDeRestauration avec {
+    -- date_appréciation: |2013-12-31| -- vente: ÀConsommerSurPlace
+    -- boisson_alcoolique: faux }
+  assertion non veille.applicable
 ```

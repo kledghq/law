@@ -47,6 +47,9 @@ déclaration champ d'application AcompteCfe:
   interne texte contenu Texte
   résultat année contenu entier
   résultat seuil contenu argent
+  # Part de la cotisation de l'année précédente que représente l'acompte
+  # (deuxième alinéa, « 50 % »), donnée en résultat pour que l'API l'expose.
+  résultat fraction_acompte contenu décimal
   résultat acompte_dû contenu booléen
   résultat acompte contenu argent
   résultat date_exigibilité_acompte contenu date
@@ -165,9 +168,12 @@ champ d'application AcompteCfe:
   # proche ; la fraction d'euro égale à 0,50 est comptée pour 1 ».
   # La moitié est calculée en euros avant l'arrondi, sans arrondi
   # intermédiaire au centime (1 500,495 € donne 1 500 €).
+  définition fraction_acompte sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 50 %
   définition acompte égal à
     si acompte_dû
-    alors 1 € * (arrondi de ((cotisation_année_précédente / 1 €) * 0,5))
+    alors 1 € * (arrondi de
+      ((cotisation_année_précédente / 1 €) * fraction_acompte))
     sinon 0 €
 
   # Troisième alinéa : « L'acompte est exigible le 31 mai. »
@@ -262,4 +268,18 @@ champ d'application TestAcompte:
   }
   assertion en_2018.acompte = 2 000 €
   assertion non en_2018.date_limite_connue
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r contenu AcompteCfe
+
+champ d'application TestParamètres:
+  définition r égal à résultat de AcompteCfe avec {
+    -- date_appréciation: |2019-01-01|
+    -- cotisation_année_précédente: 0 €
+  }
+  assertion r.seuil = 3 000 €
+  assertion r.fraction_acompte = 50 %
 ```

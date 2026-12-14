@@ -101,7 +101,14 @@ describe('CIBS art. L162-6', () => {
     expect(applied(simplifiedRegimeProratedThreshold({ asOf: '2026-06-30', year: 2026, start: '2026-07-01', thresholdCents: 94_500_000 })).thresholdCents).toBe(47_638_356)
     expect(applied(simplifiedRegimeProratedThreshold({ asOf: '2026-06-30', year: 2026, end: '2026-03-31', thresholdCents: 28_600_000 })).thresholdCents).toBe(7_052_055)
     expect(applied(simplifiedRegimeProratedThreshold({ asOf: '2026-06-30', year: 2026, thresholdCents: 2 ** 33 })).thresholdCents).toBe(2 ** 33)
-    expect(simplifiedRegimeProratedThreshold({ asOf: '2027-01-01', year: 2027, thresholdCents: 1 }).applicable).toBe(false)
+    expect(simplifiedRegimeProratedThreshold({ asOf: '2026-12-13', year: 2026, start: '2026-07-02', thresholdCents: 25_400_000 })).toMatchObject({ thresholdCents: 12_734_795, version: 'Cibsl1626_2022_01_01' })
+  })
+  it('from 2027, adjusts the threshold of CGI 302 septies A bis, III, c by the days of activity', () => {
+    const r = applied(simplifiedRegimeProratedThreshold({ asOf: '2027-01-01', year: 2026, start: '2026-07-02', thresholdCents: 25_400_000 }))
+    expect(r).toMatchObject({ thresholdCents: 12_734_795, version: 'Cgi302septiesabis_2027_01_01' })
+    expect(r.sources[0].label).toBe('CGI, art. 302 septies A bis, III, c')
+    expect(applied(simplifiedRegimeProratedThreshold({ asOf: '2027-01-01', year: 2027, thresholdCents: 2 ** 33 })).thresholdCents).toBe(2 ** 33)
+    expect(simplifiedRegimeProratedThreshold({ asOf: '2016-12-31', year: 2016, thresholdCents: 1 }).applicable).toBe(false)
   })
 })
 

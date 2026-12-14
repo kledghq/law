@@ -276,12 +276,6 @@ describe('cvaeDue (art. 1586 septies)', () => {
     expect(cvaeDue({ year: 2009, turnoverCents: 0, cvaeCents: 0 }).applicable).toBe(false)
     expect(cvaeDue({ year: 2030, turnoverCents: 0, cvaeCents: 0 }).applicable).toBe(false)
   })
-
-  it('gives the franchise of 63 € as an amount from 2024', () => {
-    const f = (year: number) => applied(cvaeDue({ year, turnoverCents: 3_000_000_000, cvaeCents: 0 })).franchiseCents
-    expect([f(2023), f(2024), f(2026)]).toEqual([0, eur(63), eur(63)])
-    expect(applied(cvaeRate({ year: 2026, turnoverCents: 0 })).zeroRateBelowCents).toBe(eur(500_000))
-  })
 })
 
 describe('cvaeChamberTax (art. 1600, III)', () => {

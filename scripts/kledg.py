@@ -605,8 +605,10 @@ def inventory_check():
             if n not in exported:
                 errors.append(f"{tag}: @kledg/law exports no {n}")
         path = os.path.join(KLEDG, r["file"])
+        # A rule Kledg no longer applies keeps its row, with the commit that removed it.
         if not os.path.exists(path):
-            errors.append(f"{tag}: no such file in Kledg")
+            if not (r["status"] == "no-rule" and r.get("removed_in")):
+                errors.append(f"{tag}: no such file in Kledg")
             continue
         with open(path, encoding="utf-8") as h:
             imported = law_imports(h.read())

@@ -11,11 +11,11 @@ calls `@kledg/law` too, with named imports (one rule adds about 15 KB gzipped).
 The goal is no local module. A module that imports `@kledg/law` may still hold local
 constants: they are listed under it, and counted below.
 
-**118 of 120 rule modules covered (98 %).** 40 constants named like legal values remain in modules that call `@kledg/law`.
+**122 of 124 rule modules covered (98 %).** 41 constants named like legal values remain in modules that call `@kledg/law`.
 
 | Status | Modules |
 |---|---|
-| Calls @kledg/law | 74 |
+| Calls @kledg/law | 78 |
 | Not suited | 8 |
 | No rule | 36 |
 | Local | 2 |
@@ -27,8 +27,10 @@ constants: they are listed under it, and counted below.
 
 ## Calls @kledg/law
 
+- `lib/accounting/pcg-labels.ts`: `PARIS_DAY`
 - `lib/annexe/build-annexe.ts`
 - `lib/annexe/fixed-asset-report.ts`
+- `lib/approval/documents/build.ts`
 - `lib/approval/equity.ts`
 - `lib/approval/get-approval.service.ts`
 - `lib/approval/legal-regime.ts`
@@ -39,28 +41,30 @@ constants: they are listed under it, and counted below.
 - `lib/banking/bank-vat.ts`
 - `lib/companies/regime-turnover.ts`
 - `lib/companies/siren-lookup.ts`: `ISO_DAY`
-- `lib/corporate-tax/acomptes.ts`: `RATE_PROBE_CENTS`
+- `lib/corporate-tax/acomptes.ts`
 - `lib/corporate-tax/adjustments.ts`
 - `lib/corporate-tax/compute.ts`
-- `lib/corporate-tax/form-2572.ts`: `RATE_PROBE_CENTS`
-- `lib/corporate-tax/forms.ts`: `RENT_PROBE_CENTS`
+- `lib/corporate-tax/form-2572.ts`
+- `lib/corporate-tax/forms.ts`
 - `lib/corporate-tax/non-professional-assets.ts`
 - `lib/corporate-tax/partner-interest.ts`
-- `lib/corporate-tax/rules.ts`: `TWELVE_MONTHS`, `RATE_PROBE_CENTS`
+- `lib/corporate-tax/rules.ts`: `TWELVE_MONTHS`
 - `lib/corporate-tax/vehicle-depreciation.ts`
 - `lib/corporate-tax/vehicle-register.service.ts`
 - `lib/dashboard/ledger-summary.ts`: `PCG_LIST_DAY`
 - `lib/deadlines/engine.ts`: `INSTALMENT_SCHEDULE_PROBE_CENTS`
-- `lib/deadlines/rules.ts`: `CVAE_DECLARATION_CENTS`, `CVAE_INSTALMENT_CENTS`, `CFE_INSTALMENT_CENTS`, `CA3_VAT_THRESHOLD_CENTS`, `CA3_TURNOVER_THRESHOLDS`, `IS_DAYS_DECEMBER`, `IS_DAYS_MARCH`
+- `lib/deadlines/rules.ts`: `CVAE_DECLARATION_CENTS`, `CVAE_INSTALMENT_CENTS`, `CFE_INSTALMENT_CENTS`, `CA3_VAT_THRESHOLD_CENTS`, `CA3_TURNOVER_THRESHOLDS`, `IS_INSTALMENT_EXEMPT_CENTS`, `SA_MINIMUM_CAPITAL_CENTS`, `IS_DAYS_DECEMBER`, `IS_DAYS_MARCH`
 - `lib/expense-reports/amounts.ts`
 - `lib/expense-reports/categories.ts`: `PCG_LIST_DAY`
+- `lib/expense-reports/exploitant-meals.ts`
 - `lib/expense-reports/vat-recovery.ts`: `VAT_TOLERANCE_CENTS`
-- `lib/fixed-assets/depreciation-plan.ts`: `DECLINING_ALLOWED_FIRST_KNOWN_DAY`
+- `lib/fixed-assets/depreciation-plan.ts`: `DECLINING_ALLOWED_FIRST_KNOWN_DAY`, `DECLINING_ANNUITY_FIRST_KNOWN_DAY`
 - `lib/fixed-assets/disposal.ts`
 - `lib/fixed-assets/manage-depreciation-records.service.ts`: `ALLOWANCE_DEBITS_FR`
-- `lib/fixed-assets/record-disposal.service.ts`
+- `lib/group/export-space.ts`
 - `lib/group/periods.ts`: `WHOLE_BP`
 - `lib/group/tax-integration.ts`
+- `lib/import/fec/parser.ts`: `TOLERATED_SENSE`
 - `lib/import/fec/plan.ts`
 - `lib/investment-grants/schedule.ts`
 - `lib/invoices/amounts.ts`
@@ -75,7 +79,6 @@ constants: they are listed under it, and counted below.
 - `lib/mcp/drafts/simple-mode.ts`: `FUEL_SHARE`, `GIFT_CEILING`
 - `lib/mcp/expense-report-tools.ts`: `TICKET_CEILING`
 - `lib/mcp/full-control/settings.ts`
-- `lib/mcp/local-tax-tools.ts`
 - `lib/mcp/simple-mode-tools.ts`: `LOW_VALUE_CEILING`
 - `lib/mcp/tools.ts`
 - `lib/payroll-tax/rules.ts`
@@ -91,6 +94,7 @@ constants: they are listed under it, and counted below.
 - `lib/remuneration/schemas.ts`: `MAX_CENTS`
 - `lib/remuneration/simulate.ts`: `MIN_STEP_CENTS`
 - `lib/remuneration/social-contributions.ts`
+- `lib/remuneration/sources.ts`
 - `lib/reports/capital-composition/compute.ts`
 - `lib/reports/third-parties/payment-terms.ts`: `MAX_TERMS_DAYS`, `SAMPLE_DAYS`
 - `lib/rules-library/template.ts`: `PCG_LIST_DAY`

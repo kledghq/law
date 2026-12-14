@@ -21,7 +21,14 @@ not exist); the franchise and the abattement are inputs (modules Cgi_1679
 and Cgi_1679_a hold them), the abattement counted only for the employers
 art. 1679 A names. Days falling on a weekend or a holiday are not moved, and
 the relevé that goes with a monthly or quarterly payment (2) has no date of
-its own. Versions held: one section per version
+its own. RelevéDeVersement: whether a period carries the relevé of 2: each
+monthly or quarterly payment, never the annual payment of 1, a (made with
+the return of 3); not for a period ending on or after a transfer, an end of
+business or the death of the employer (4, b and c: the return of 3, filed
+then, carries the payment "y afférent"; a transfer of the seat, 4, a, only
+changes the comptable); and, from the doctrine (BOI-TPS-TS-40, § 260 and §
+270, from 24 June 2020), not for the last month or quarter of the year,
+whose payment goes with the annual return. Versions held: one section per version
 below. Before 2013-01-01, no rule: TexteApplicable gives AucunTexte.
 
 ```catala-metadata
@@ -88,6 +95,20 @@ déclaration champ d'application ToléranceDéclarationAnnuelle:
   # Dernier jour admis : le 31 janvier de l'année suivante, ou le délai du 4
   # (soixante jours, six mois) s'il échoit avant.
   résultat date_admise contenu date
+
+déclaration champ d'application RelevéDeVersement:
+  entrée date_appréciation contenu date
+  entrée périodicité contenu Périodicité
+  # Dernier jour du mois ou du trimestre des rémunérations.
+  entrée fin_période contenu date
+  entrée événement contenu Événement
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # 2 : le versement de la période est accompagné d'un relevé.
+  résultat relevé_selon_le_texte contenu booléen
+  # BOI-TPS-TS-40, § 260 et 270 : pas de relevé pour le dernier mois ou
+  # trimestre de l'année (doctrine en vigueur à la date d'appréciation).
+  résultat relevé_selon_la_doctrine contenu booléen
 
 déclaration champ d'application DispenseDépôt:
   entrée date_appréciation contenu date
@@ -228,6 +249,24 @@ champ d'application DéclarationAnnuelle:
   définition date_limite égal à
     si délai < quinze_janvier alors délai sinon quinze_janvier
 
+champ d'application RelevéDeVersement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # 2 : « Chaque versement, mensuel ou trimestriel, est accompagné d'un
+  # relevé » ; 4, b et c : la déclaration du 3, souscrite dans les soixante
+  # jours ou les six mois, est « accompagnée du paiement y afférent ».
+  définition relevé_selon_le_texte égal à
+    applicable
+    et (selon périodicité sous forme
+        -- Annuelle: faux
+        -- n'importe quel: vrai)
+    et (selon événement sous forme
+        -- Aucun: vrai
+        -- CessionOuCessation contenu jour_événement: fin_période < jour_événement
+        -- Décès contenu jour_décès: fin_période < jour_décès)
+
 champ d'application DispenseDépôt:
   définition texte égal à
     (résultat de TexteApplicable avec
@@ -240,7 +279,7 @@ champ d'application DispenseDépôt:
         ou (bénéficie_abattement et taxe_annuelle <= abattement))
 ```
 
-### Doctrine administrative : BOI-TPS-TS-40, § 50 et § 280
+### Doctrine administrative : BOI-TPS-TS-40, § 50, § 260 et § 280
 
 BOI-TPS-TS-40, publication en vigueur depuis le 24 juin 2020
 (bofip/tps/ts/boi_tps_ts_40.md,
@@ -296,6 +335,23 @@ champ d'application ToléranceDéclarationAnnuelle:
       Date.ajout_arrondi_inférieur de jour_décès, 6 mois
   définition date_admise égal à
     si délai < trente_et_un_janvier alors délai sinon trente_et_un_janvier
+```
+
+II, A, 2 :
+
+**260** [...] Ce formulaire est à déposer au titre de chaque mois ou
+trimestre au titre duquel la taxe est due à l'exception du dernier mois ou
+trimestre civil. En effet, par souci de simplification, ce versement sera
+inclus dans la régularisation de taxe qui accompagne la déclaration annuelle
+de taxe sur les salaires.
+
+```catala
+champ d'application RelevéDeVersement:
+  # « à l'exception du dernier mois ou trimestre civil »
+  définition relevé_selon_la_doctrine égal à
+    relevé_selon_le_texte
+    et non (date_appréciation >= |2020-06-24|
+            et Date.accès_mois de fin_période = 12)
 ```
 
 ### Tests
@@ -460,4 +516,54 @@ champ d'application TestTolérance:
   assertion cessation.date_admise = |2026-08-29|
   assertion cessation_tardive.date_admise = |2027-01-30|
   assertion non avant.applicable
+
+#[test]
+déclaration champ d'application TestRelevés:
+  résultat novembre contenu RelevéDeVersement
+  résultat décembre contenu RelevéDeVersement
+  résultat quatrième_trimestre contenu RelevéDeVersement
+  résultat annuel contenu RelevéDeVersement
+  résultat après_cessation contenu RelevéDeVersement
+  résultat avant_cessation contenu RelevéDeVersement
+  résultat avant_doctrine contenu RelevéDeVersement
+  résultat avant contenu RelevéDeVersement
+
+champ d'application TestRelevés:
+  définition novembre égal à résultat de RelevéDeVersement avec {
+    -- date_appréciation: |2026-12-13| -- périodicité: Mensuelle
+    -- fin_période: |2026-11-30| -- événement: Aucun }
+  assertion novembre.relevé_selon_la_doctrine
+  définition décembre égal à résultat de RelevéDeVersement avec {
+    -- date_appréciation: |2026-12-13| -- périodicité: Mensuelle
+    -- fin_période: |2026-12-31| -- événement: Aucun }
+  assertion décembre.relevé_selon_le_texte
+  assertion non décembre.relevé_selon_la_doctrine
+  définition quatrième_trimestre égal à résultat de RelevéDeVersement avec {
+    -- date_appréciation: |2020-06-24| -- périodicité: Trimestrielle
+    -- fin_période: |2019-12-31| -- événement: Aucun }
+  assertion non quatrième_trimestre.relevé_selon_la_doctrine
+  définition annuel égal à résultat de RelevéDeVersement avec {
+    -- date_appréciation: |2026-12-13| -- périodicité: Annuelle
+    -- fin_période: |2026-03-31| -- événement: Aucun }
+  assertion non annuel.relevé_selon_le_texte
+  définition après_cessation égal à résultat de RelevéDeVersement avec {
+    -- date_appréciation: |2026-12-13| -- périodicité: Mensuelle
+    -- fin_période: |2026-06-30|
+    -- événement: CessionOuCessation contenu |2026-06-15| }
+  assertion non après_cessation.relevé_selon_le_texte
+  définition avant_cessation égal à résultat de RelevéDeVersement avec {
+    -- date_appréciation: |2026-12-13| -- périodicité: Mensuelle
+    -- fin_période: |2026-05-31|
+    -- événement: Décès contenu |2026-06-15| }
+  assertion avant_cessation.relevé_selon_la_doctrine
+  # Veille de la publication du 24 juin 2020 : le texte seul.
+  définition avant_doctrine égal à résultat de RelevéDeVersement avec {
+    -- date_appréciation: |2020-06-23| -- périodicité: Mensuelle
+    -- fin_période: |2019-12-31| -- événement: Aucun }
+  assertion avant_doctrine.relevé_selon_la_doctrine
+  définition avant égal à résultat de RelevéDeVersement avec {
+    -- date_appréciation: |2012-12-31| -- périodicité: Mensuelle
+    -- fin_période: |2012-11-30| -- événement: Aucun }
+  assertion non avant.applicable
+  assertion non avant.relevé_selon_le_texte
 ```

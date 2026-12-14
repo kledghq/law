@@ -24,9 +24,11 @@ tableau n° 2033-D-SD (millésime 2026).**
 
 Chaque montant est arrondi à l'euro le plus proche avant les totaux. Le
 caractère déductible d'une provision, les déficits transférés de plein droit
-(982 bis) et les montants du cadre III (divers) sont laissés au déclarant. Le revenu brut
-social du cadre IV (690 à 693) n'est pas calculé : le tableau n'en imprime
-pas l'opération.
+(982 bis) et les montants du cadre III (divers) sont laissés au déclarant. Le champ
+RevenuBrutSocial (cadre IV) suit la formule de la notice : le résultat
+comptable, les réintégrations et déductions du tableau n° 2033-B-SD, 690 et
+691 (et, pour les gérants de société et associés, 316 et 247 déduits),
+reporté en 693 s'il est positif, en 692 s'il est négatif.
 
 Le champ Divers (cadre III) arrondit à l'euro les montants que le déclarant
 reporte (381 et ses « dont » 325 et 327, 374 TVA collectée, 378 TVA
@@ -92,6 +94,54 @@ déclaration champ d'application Divers:
   résultat ligne_398 contenu argent
   résultat ligne_397 contenu argent
   résultat dont_excessif contenu booléen
+
+déclaration énumération CaseDesDéficits:
+  # 982
+  -- Case982
+  # 982 bis
+  -- Case982Bis
+  # 982 ter
+  -- Case982Ter
+  # 983
+  -- Case983
+  # 984
+  -- Case984
+  # 860
+  -- Case860
+  # 870
+  -- Case870
+
+déclaration champ d'application CasesDesDéficits:
+  # Les cases du cadre II, dans l'ordre du tableau.
+  résultat cases contenu liste de CaseDesDéficits
+
+déclaration champ d'application RevenuBrutSocial:
+  # Tableau n° 2033-B-SD : 312 bénéfice comptable, 314 déficit comptable,
+  # 380, 348, 316, 318, 322, 324, 330, 251 (réintégrations), 350 (divers à
+  # déduire) ; les déductions exceptionnelles 655, 643, 645, 647, 648, 641,
+  # 990 et 649.
+  entrée ligne_312 contenu argent
+  entrée ligne_314 contenu argent
+  entrée ligne_380 contenu argent
+  entrée ligne_348 contenu argent
+  entrée ligne_316 contenu argent
+  entrée ligne_318 contenu argent
+  entrée ligne_322 contenu argent
+  entrée ligne_324 contenu argent
+  entrée ligne_330 contenu argent
+  entrée ligne_251 contenu argent
+  entrée ligne_350 contenu argent
+  entrée déductions_exceptionnelles contenu liste de argent
+  entrée ligne_690 contenu argent
+  entrée ligne_691 contenu argent
+  # Gérant de société ou associé, hors entreprise individuelle et EURL ;
+  # 247 : intérêts excédentaires des comptes courants d'associés.
+  entrée gérant_ou_associé_de_société contenu booléen
+  entrée ligne_247 contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat montant contenu argent
+  résultat ligne_692 contenu argent
+  résultat ligne_693 contenu argent
 ```
 
 ```catala
@@ -288,6 +338,15 @@ Revenu brut social (si le montant est positif) | 693
 * Des explications concernant ces rubriques figurent dans la notice n° 2033-NOT-SD
 
 (2) Indiquer, sur un feuillet séparé, l’identification, opération par opération, du nom de la société (et son n° siren) dont proviennent les déficits et le montant du transfert.
+
+
+```catala
+champ d'application CasesDesDéficits:
+  # Cases imprimées au cadre II, ligne par ligne : 982 | 982 bis | 982 ter | 983 | 984 | 860 | 870 (la case
+  # « ter » est le nombre d'opérations des déficits transférés de plein
+  # droit).
+  définition cases égal à [Case982; Case982Bis; Case982Ter; Case983; Case984; Case860; Case870]
+```
 
 ### Notice
 
@@ -614,6 +673,42 @@ champ d'application Divers:
     ligne_325 > ligne_381 ou ligne_327 > ligne_381
 ```
 
+
+```catala
+champ d'application RevenuBrutSocial:
+  définition arrondi_de de montant égal à
+    (résultat de F2033_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+  # « + 312 (bénéfice comptable) ou - 314 (déficit comptable) + 380 [...]
+  # + 251 (fraction des loyers de crédit-bail) - 350 (divers à déduire)
+  # + 655 + 643 + 645 + 647 + 648 + 641 + 990 + 649 (déductions
+  # exceptionnelles) + 690 [...] - 691 » ; pour les gérants de société et
+  # leurs associés (hors entreprises individuelles et EURL), déduire aussi
+  # 316 et 247.
+  définition montant égal à
+    soit réintégrations égal à
+      arrondi_de de ligne_312 - arrondi_de de ligne_314
+      + arrondi_de de ligne_380 + arrondi_de de ligne_348
+      + arrondi_de de ligne_316 + arrondi_de de ligne_318
+      + arrondi_de de ligne_322 + arrondi_de de ligne_324
+      + arrondi_de de ligne_330 + arrondi_de de ligne_251
+    dans
+    soit déductions égal à
+      Argent.somme de (transforme chaque d parmi déductions_exceptionnelles en arrondi_de de d)
+    dans
+    soit associés égal à
+      si gérant_ou_associé_de_société alors
+        arrondi_de de ligne_316 + arrondi_de de ligne_247
+      sinon 0 €
+    dans
+    réintégrations - arrondi_de de ligne_350 + déductions
+    + arrondi_de de ligne_690 - arrondi_de de ligne_691 - associés
+  # « Si le montant total est positif, veuillez le reporter dans la rubrique
+  # 693. Si le montant total est négatif, veuillez le reporter dans la
+  # rubrique 692. »
+  définition ligne_693 égal à si montant > 0 € alors montant sinon 0 €
+  définition ligne_692 égal à si montant < 0 € alors 0 € - montant sinon 0 €
+```
+
 ### Tests
 
 ```catala
@@ -717,4 +812,40 @@ champ d'application TestDivers:
   assertion r.ligne_374 = 45 000 001 €
   assertion r.ligne_378 = 30 000 000 €
   assertion r.dont_excessif
+
+#[test]
+déclaration champ d'application TestCasesDesDéficits:
+  résultat r contenu CasesDesDéficits
+
+champ d'application TestCasesDesDéficits:
+  définition r égal à résultat de CasesDesDéficits
+  assertion nombre de r.cases = 7
+  assertion r.cases contient Case982Ter
+
+#[test]
+déclaration champ d'application TestRevenuBrutSocial:
+  résultat exploitant contenu RevenuBrutSocial
+  résultat associé contenu RevenuBrutSocial
+
+champ d'application TestRevenuBrutSocial:
+  définition exploitant égal à résultat de RevenuBrutSocial avec {
+    -- ligne_312: 30 000 000 € -- ligne_314: 0 € -- ligne_380: 10 000 €
+    -- ligne_348: 0 € -- ligne_316: 0 € -- ligne_318: 0 € -- ligne_322: 0 €
+    -- ligne_324: 0 € -- ligne_330: 0 € -- ligne_251: 0 € -- ligne_350: 1 000 €
+    -- déductions_exceptionnelles: [500 €] -- ligne_690: 0 € -- ligne_691: 2 000 €
+    -- gérant_ou_associé_de_société: faux -- ligne_247: 0 €
+  }
+  assertion exploitant.montant = 30 007 500 €
+  assertion exploitant.ligne_693 = 30 007 500 €
+  assertion exploitant.ligne_692 = 0 €
+  définition associé égal à résultat de RevenuBrutSocial avec {
+    -- ligne_312: 0 € -- ligne_314: 5 000 € -- ligne_380: 0 €
+    -- ligne_348: 0 € -- ligne_316: 1 000 € -- ligne_318: 0 € -- ligne_322: 0 €
+    -- ligne_324: 0 € -- ligne_330: 0 € -- ligne_251: 0 € -- ligne_350: 0 €
+    -- déductions_exceptionnelles: [] -- ligne_690: 0 € -- ligne_691: 0 €
+    -- gérant_ou_associé_de_société: vrai -- ligne_247: 300 €
+  }
+  assertion associé.montant = -5 300 €
+  assertion associé.ligne_692 = 5 300 €
+  assertion associé.ligne_693 = 0 €
 ```
