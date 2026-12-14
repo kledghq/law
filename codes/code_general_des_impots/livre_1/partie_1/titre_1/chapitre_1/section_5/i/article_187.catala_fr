@@ -1,0 +1,590 @@
+> Module Cgi_187
+
+> Usage de Cgi_219
+
+## Code général des impôts, article 187
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section V : Calcul de l'impôt ; I : Retenue à la source de l'impôt sur le revenu_
+
+**Ce que l'article calcule.** Le champ TauxDeLaRetenue donne le taux de la
+retenue à la source de l'article 119 bis selon le bénéficiaire (personne
+morale ou organisme, personne physique) et le produit : au 1, 1°, 17 % pour
+les intérêts des obligations négociables, 15 % pour les revenus du 1° de
+l'article 118 des valeurs émises depuis le 1er janvier 1965 (et les lots et
+primes du 2° des valeurs émises depuis le 1er janvier 1986), 30 % pour les
+autres revenus jusqu'au 31 décembre 2019, puis le taux normal de l'impôt sur
+les sociétés du deuxième alinéa du I de l'article 219 (module Cgi_219) ; au
+1, 2°, 12,8 % pour les personnes physiques ; au 2, 75 % pour les produits
+des articles 108 à 117 bis (et, depuis le 16 février 2025, 119 bis A) payés
+dans un État ou territoire non coopératif, sauf preuve contraire du
+débiteur.
+
+Le taux de l'article 219 n'est écrit qu'à compter du 1er janvier 2023 : du
+1er janvier 2020 au 31 décembre 2022, la retenue des « autres revenus » d'une
+personne morale n'a pas de taux ici (`applicable` faux). Le taux du 2° de
+l'article 219 bis (dividendes des organismes sans but lucratif de l'Union
+européenne ou de l'Espace économique européen) n'est pas écrit non plus.
+Que le produit entre dans le champ de l'article 119 bis, que l'État soit
+non coopératif au sens de l'article 238-0 A (autre, depuis le 1er décembre
+2018, que ceux du 2° de son 2 bis) et que la preuve soit apportée sont des
+entrées. Avant le 1er janvier 2018, aucune règle : TexteApplicable donne
+AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi187_2018_01_01
+  -- Cgi187_2018_12_01
+  -- Cgi187_2020_01_01
+  -- Cgi187_2022_01_01
+  -- Cgi187_2022_05_07
+  -- Cgi187_2025_02_16
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Bénéficiaire:
+  # 1, 1° : « personnes morales ou organismes, quelle que soit leur forme ».
+  -- PersonneMorale
+  # 1, 2° : « personnes physiques ».
+  -- PersonnePhysique
+
+déclaration énumération Produit:
+  # « intérêts des obligations négociables » : 17 %.
+  -- IntérêtsDesObligationsNégociables
+  # « revenus visés au 1° de l'article 118 et afférents à des valeurs émises
+  # à compter du 1er janvier 1965 », « lots et primes de remboursement visés
+  # au 2° de l'article 118 [...] émises à compter du 1er janvier 1986 » : 15 %.
+  -- RevenusDesValeursÉmisesDepuis1965
+  # Dividendes d'organismes de l'Union européenne ou de l'Espace économique
+  # européen qui seraient imposés au 5 de l'article 206 : taux du 2° de
+  # l'article 219 bis, non écrit ici.
+  -- DividendesDOrganismesNonLucratifs
+  # « tous les autres revenus ».
+  -- AutresRevenus
+
+déclaration champ d'application TauxDeLaRetenue:
+  entrée date_appréciation contenu date
+  entrée bénéficiaire contenu Bénéficiaire
+  entrée produit contenu Produit
+  # 2 : produit des articles 108 à 117 bis (ou 119 bis A) payé hors de France
+  # dans un État ou territoire non coopératif (article 238-0 A).
+  entrée payé_dans_un_état_non_coopératif contenu booléen
+  # 2 : « sauf si le débiteur apporte la preuve [...] ».
+  entrée preuve_du_débiteur contenu booléen
+  interne texte contenu Texte
+  interne taux_is_écrit contenu booléen
+  interne taux_autres_revenus contenu décimal
+  interne taux_personnes_physiques contenu décimal
+  interne taux_état_non_coopératif contenu décimal
+  interne majoré contenu booléen
+  résultat applicable contenu booléen
+  résultat taux contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi187_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-12-01|
+  conséquence égal à Cgi187_2018_12_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Cgi187_2020_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi187_2022_01_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2022-05-07|
+  conséquence égal à Cgi187_2022_05_07
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi187_2025_02_16
+```
+
+### Calcul commun aux rédactions
+
+```catala
+champ d'application TauxDeLaRetenue:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Le taux normal de l'article 219 n'est écrit (module Cgi_219) qu'à
+  # compter de sa rédaction du 1er janvier 2023.
+  définition taux_is_écrit égal à
+    non ((résultat de Cgi_219.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte sous forme
+      Cgi_219.Texte.AucunTexte)
+
+  # 2 : le taux majoré, sauf preuve du débiteur.
+  définition majoré égal à
+    payé_dans_un_état_non_coopératif et non preuve_du_débiteur
+
+  définition applicable égal à
+    si texte sous forme AucunTexte alors faux
+    sinon (si majoré alors vrai
+      sinon (selon bénéficiaire sous forme
+        -- PersonnePhysique: vrai
+        -- PersonneMorale:
+          selon produit sous forme
+          -- DividendesDOrganismesNonLucratifs: faux
+          -- AutresRevenus:
+            (texte sous forme Cgi187_2018_01_01)
+            ou (texte sous forme Cgi187_2018_12_01)
+            ou taux_is_écrit
+          -- n'importe quel : vrai))
+
+  définition taux égal à
+    si non applicable alors 0 %
+    sinon (si majoré alors taux_état_non_coopératif
+      sinon (selon bénéficiaire sous forme
+        -- PersonnePhysique: taux_personnes_physiques
+        -- PersonneMorale:
+          selon produit sous forme
+          -- IntérêtsDesObligationsNégociables: 17 %
+          -- RevenusDesValeursÉmisesDepuis1965: 15 %
+          -- AutresRevenus: taux_autres_revenus
+          -- n'importe quel : 0 %))
+```
+
+### Version du 2018-01-01 au 2018-12-01 | LEGIARTI000036427428
+
+1. Sous réserve des dispositions du 2, le taux de la retenue à la source
+prévue à l'article 119 bis est fixé à :
+
+1° Pour les bénéficiaires personnes morales ou organismes, quelle que soit
+leur forme :
+
+– 17 % pour les intérêts des obligations négociables ; toutefois ce taux est
+fixé à 15 % pour les revenus visés au 1° de l'article 118 et afférents à des
+valeurs émises à compter du 1er janvier 1965 ainsi que pour les lots et primes
+de remboursement visés au 2° de l'article 118 et afférents à des valeurs
+émises à compter du 1er janvier 1986 ;
+
+Celui prévu au 2° de l'article 219 bis, pour les dividendes qui bénéficient à
+des organismes qui ont leur siège dans un Etat membre de l'Union européenne ou
+dans un autre Etat partie à l'accord sur l'Espace économique européen ayant
+conclu avec la France une convention d'assistance administrative en vue de
+lutter contre la fraude et l'évasion fiscales et qui seraient imposés dans les
+conditions prévues au 5 de l'article 206 s'ils avaient leur siège en France ;
+
+– 30 % pour tous les autres revenus.
+
+2° 12,8 % pour les bénéficiaires personnes physiques.
+
+2. Le taux de la retenue à la source prévue au 2 de l'article 119 bis est fixé
+à 75 % pour les produits mentionnés aux articles 108 à 117 bis et payés hors
+de France, dans un Etat ou territoire non coopératif au sens de l'article
+238-0 A, sauf si le débiteur apporte la preuve que les distributions de ces
+produits dans cet Etat ou territoire n'ont ni pour objet ni pour effet de
+permettre, dans un but de fraude fiscale, leur localisation dans un tel Etat
+ou territoire.
+
+```catala
+champ d'application TauxDeLaRetenue:
+  # « 30 % pour tous les autres revenus. »
+  définition taux_autres_revenus sous condition texte sous forme Cgi187_2018_01_01
+  conséquence égal à 30 %
+
+  # « 2° 12,8 % pour les bénéficiaires personnes physiques. »
+  définition taux_personnes_physiques sous condition texte sous forme Cgi187_2018_01_01
+  conséquence égal à 12,8 %
+
+  # « 2. Le taux de la retenue à la source prévue au 2 de l'article 119 bis
+  # est fixé à 75 % »
+  définition taux_état_non_coopératif sous condition texte sous forme Cgi187_2018_01_01
+  conséquence égal à 75 %
+```
+
+### Version du 2018-12-01 au 2020-01-01 | LEGIARTI000036447724
+
+1. Sous réserve des dispositions du 2, le taux de la retenue à la source
+prévue à l'article 119 bis est fixé à :
+
+1° Pour les bénéficiaires personnes morales ou organismes, quelle que soit
+leur forme :
+
+– 17 % pour les intérêts des obligations négociables ; toutefois ce taux est
+fixé à 15 % pour les revenus visés au 1° de l'article 118 et afférents à des
+valeurs émises à compter du 1er janvier 1965 ainsi que pour les lots et primes
+de remboursement visés au 2° de l'article 118 et afférents à des valeurs
+émises à compter du 1er janvier 1986 ;
+
+Celui prévu au 2° de l'article 219 bis, pour les dividendes qui bénéficient à
+des organismes qui ont leur siège dans un Etat membre de l'Union européenne ou
+dans un autre Etat partie à l'accord sur l'Espace économique européen ayant
+conclu avec la France une convention d'assistance administrative en vue de
+lutter contre la fraude et l'évasion fiscales et qui seraient imposés dans les
+conditions prévues au 5 de l'article 206 s'ils avaient leur siège en France ;
+
+– 30 % pour tous les autres revenus.
+
+2° 12,8 % pour les bénéficiaires personnes physiques.
+
+2. Le taux de la retenue à la source prévue au 2 de l'article 119 bis est fixé
+à 75 % pour les produits mentionnés aux articles 108 à 117 bis et payés hors
+de France, dans un Etat ou territoire non coopératif au sens de l'article
+238-0 A autre que ceux mentionnés au 2° du 2 bis du même article 238-0 A, sauf
+si le débiteur apporte la preuve que les distributions de ces produits dans
+cet Etat ou territoire n'ont ni pour objet ni pour effet de permettre, dans un
+but de fraude fiscale, leur localisation dans un tel Etat ou territoire.
+
+```catala
+champ d'application TauxDeLaRetenue:
+  # « 30 % pour tous les autres revenus. »
+  définition taux_autres_revenus sous condition texte sous forme Cgi187_2018_12_01
+  conséquence égal à 30 %
+
+  # « 2° 12,8 % pour les bénéficiaires personnes physiques. »
+  définition taux_personnes_physiques sous condition texte sous forme Cgi187_2018_12_01
+  conséquence égal à 12,8 %
+
+  # « 2. Le taux de la retenue à la source prévue au 2 de l'article 119 bis
+  # est fixé à 75 % »
+  définition taux_état_non_coopératif sous condition texte sous forme Cgi187_2018_12_01
+  conséquence égal à 75 %
+```
+
+### Version du 2020-01-01 au 2022-01-01 | LEGIARTI000041467742
+
+1. Sous réserve des dispositions du 2, le taux de la retenue à la source
+prévue à l'article 119 bis est fixé à :
+
+1° Pour les bénéficiaires personnes morales ou organismes, quelle que soit
+leur forme :
+
+– 17 % pour les intérêts des obligations négociables ; toutefois ce taux est
+fixé à 15 % pour les revenus visés au 1° de l'article 118 et afférents à des
+valeurs émises à compter du 1er janvier 1965 ainsi que pour les lots et primes
+de remboursement visés au 2° de l'article 118 et afférents à des valeurs
+émises à compter du 1er janvier 1986 ;
+
+Celui prévu au 2° de l'article 219 bis, pour les dividendes qui bénéficient à
+des organismes qui ont leur siège dans un Etat membre de l'Union européenne ou
+dans un autre Etat partie à l'accord sur l'Espace économique européen ayant
+conclu avec la France une convention d'assistance administrative en vue de
+lutter contre la fraude et l'évasion fiscales et qui seraient imposés dans les
+conditions prévues au 5 de l'article 206 s'ils avaient leur siège en France ;
+
+– Celui prévu à la première phrase du deuxième alinéa du I de l'article 219
+pour tous les autres revenus.
+
+2° 12,8 % pour les bénéficiaires personnes physiques.
+
+2. Le taux de la retenue à la source prévue au 2 de l'article 119 bis est fixé
+à 75 % pour les produits mentionnés aux articles 108 à 117 bis et payés hors
+de France, dans un Etat ou territoire non coopératif au sens de l'article
+238-0 A autre que ceux mentionnés au 2° du 2 bis du même article 238-0 A, sauf
+si le débiteur apporte la preuve que les distributions de ces produits dans
+cet Etat ou territoire n'ont ni pour objet ni pour effet de permettre, dans un
+but de fraude fiscale, leur localisation dans un tel Etat ou territoire.
+
+```catala
+champ d'application TauxDeLaRetenue:
+  # « Celui prévu [...] au deuxième alinéa du I de l'article 219 pour tous
+  # les autres revenus » (module Cgi_219, écrit à compter du 1er janvier
+  # 2023 : `applicable` est faux avant).
+  définition taux_autres_revenus sous condition texte sous forme Cgi187_2020_01_01
+  conséquence égal à
+    si taux_is_écrit alors
+      (résultat de Cgi_219.ImpôtAuPlafond avec {
+        -- date_appréciation: date_appréciation
+        -- bénéfice_imposable: 0 €
+        -- taux_réduit_applicable: faux
+        -- plafond_taux_réduit: 0 € }).taux_normal
+    sinon 0 %
+
+  # « 2° 12,8 % pour les bénéficiaires personnes physiques. »
+  définition taux_personnes_physiques sous condition texte sous forme Cgi187_2020_01_01
+  conséquence égal à 12,8 %
+
+  # « 2. Le taux de la retenue à la source prévue au 2 de l'article 119 bis
+  # est fixé à 75 % »
+  définition taux_état_non_coopératif sous condition texte sous forme Cgi187_2020_01_01
+  conséquence égal à 75 %
+```
+
+### Version du 2022-01-01 au 2022-05-07 | LEGIARTI000044978714
+
+1. Sous réserve des dispositions du 2, le taux de la retenue à la source
+prévue à l'article 119 bis est fixé à :
+
+1° Pour les bénéficiaires personnes morales ou organismes, quelle que soit
+leur forme :
+
+– 17 % pour les intérêts des obligations négociables ; toutefois ce taux est
+fixé à 15 % pour les revenus visés au 1° de l'article 118 et afférents à des
+valeurs émises à compter du 1er janvier 1965 ainsi que pour les lots et primes
+de remboursement visés au 2° de l'article 118 et afférents à des valeurs
+émises à compter du 1er janvier 1986 ;
+
+Celui prévu au 2° de l'article 219 bis, pour les dividendes qui bénéficient à
+des organismes qui ont leur siège dans un Etat membre de l'Union européenne ou
+dans un autre Etat partie à l'accord sur l'Espace économique européen ayant
+conclu avec la France une convention d'assistance administrative en vue de
+lutter contre la fraude et l'évasion fiscales et qui seraient imposés dans les
+conditions prévues au 5 de l'article 206 s'ils avaient leur siège en France ;
+
+– Celui prévu au deuxième alinéa du I de l'article 219 pour tous les autres
+revenus.
+
+2° 12,8 % pour les bénéficiaires personnes physiques.
+
+2. Le taux de la retenue à la source prévue au 2 de l'article 119 bis est fixé
+à 75 % pour les produits mentionnés aux articles 108 à 117 bis et payés hors
+de France, dans un Etat ou territoire non coopératif au sens de l'article
+238-0 A autre que ceux mentionnés au 2° du 2 bis du même article 238-0 A, sauf
+si le débiteur apporte la preuve que les distributions de ces produits dans
+cet Etat ou territoire n'ont ni pour objet ni pour effet de permettre, dans un
+but de fraude fiscale, leur localisation dans un tel Etat ou territoire.
+
+```catala
+champ d'application TauxDeLaRetenue:
+  # « Celui prévu [...] au deuxième alinéa du I de l'article 219 pour tous
+  # les autres revenus » (module Cgi_219, écrit à compter du 1er janvier
+  # 2023 : `applicable` est faux avant).
+  définition taux_autres_revenus sous condition texte sous forme Cgi187_2022_01_01
+  conséquence égal à
+    si taux_is_écrit alors
+      (résultat de Cgi_219.ImpôtAuPlafond avec {
+        -- date_appréciation: date_appréciation
+        -- bénéfice_imposable: 0 €
+        -- taux_réduit_applicable: faux
+        -- plafond_taux_réduit: 0 € }).taux_normal
+    sinon 0 %
+
+  # « 2° 12,8 % pour les bénéficiaires personnes physiques. »
+  définition taux_personnes_physiques sous condition texte sous forme Cgi187_2022_01_01
+  conséquence égal à 12,8 %
+
+  # « 2. Le taux de la retenue à la source prévue au 2 de l'article 119 bis
+  # est fixé à 75 % »
+  définition taux_état_non_coopératif sous condition texte sous forme Cgi187_2022_01_01
+  conséquence égal à 75 %
+```
+
+### Version du 2022-05-07 au 2025-02-16 | LEGIARTI000045764749
+
+1. Sous réserve des dispositions du 2, le taux de la retenue à la source
+prévue à l'article 119 bis est fixé à :
+
+1° Pour les bénéficiaires personnes morales ou organismes, quelle que soit
+leur forme :
+
+– 17 % pour les intérêts des obligations négociables ; toutefois ce taux est
+fixé à 15 % pour les revenus visés au 1° de l'article 118 et afférents à des
+valeurs émises à compter du 1er janvier 1965 ainsi que pour les lots et primes
+de remboursement visés au 2° de l'article 118 et afférents à des valeurs
+émises à compter du 1er janvier 1986 ;
+
+Celui prévu au 2° de l'article 219 bis, pour les dividendes qui bénéficient à
+des organismes qui ont leur siège dans un Etat membre de l'Union européenne ou
+dans un autre Etat partie à l'accord sur l'Espace économique européen ayant
+conclu avec la France une convention d'assistance administrative en vue de
+lutter contre la fraude et l'évasion fiscales et qui seraient imposés dans les
+conditions prévues au 5 de l'article 206 s'ils avaient leur siège en France ;
+
+– Celui prévu au deuxième alinéa du I de l'article 219 pour tous les autres
+revenus.
+
+2° 12,8 % pour les bénéficiaires personnes physiques.
+
+2. Le taux de la retenue à la source prévue au 2 de l'article 119 bis est fixé
+à 75 % pour les produits mentionnés aux articles 108 à 117 bis et payés hors
+de France, dans un Etat ou territoire non coopératif au sens de l'article
+238-0 A autre que ceux mentionnés au 2° du 2 bis du même article 238-0 A, sauf
+si le débiteur apporte la preuve que les distributions de ces produits dans
+cet Etat ou territoire n'ont ni pour objet ni pour effet de permettre, dans un
+but de fraude fiscale, leur localisation dans un tel Etat ou territoire.
+
+```catala
+champ d'application TauxDeLaRetenue:
+  # « Celui prévu [...] au deuxième alinéa du I de l'article 219 pour tous
+  # les autres revenus » (module Cgi_219, écrit à compter du 1er janvier
+  # 2023 : `applicable` est faux avant).
+  définition taux_autres_revenus sous condition texte sous forme Cgi187_2022_05_07
+  conséquence égal à
+    si taux_is_écrit alors
+      (résultat de Cgi_219.ImpôtAuPlafond avec {
+        -- date_appréciation: date_appréciation
+        -- bénéfice_imposable: 0 €
+        -- taux_réduit_applicable: faux
+        -- plafond_taux_réduit: 0 € }).taux_normal
+    sinon 0 %
+
+  # « 2° 12,8 % pour les bénéficiaires personnes physiques. »
+  définition taux_personnes_physiques sous condition texte sous forme Cgi187_2022_05_07
+  conséquence égal à 12,8 %
+
+  # « 2. Le taux de la retenue à la source prévue au 2 de l'article 119 bis
+  # est fixé à 75 % »
+  définition taux_état_non_coopératif sous condition texte sous forme Cgi187_2022_05_07
+  conséquence égal à 75 %
+```
+
+### Version à compter du 2025-02-16 | LEGIARTI000051218440
+
+1. Sous réserve des dispositions du 2, le taux de la retenue à la source
+prévue à l'article 119 bis est fixé à :
+
+1° Pour les bénéficiaires personnes morales ou organismes, quelle que soit
+leur forme :
+
+– 17 % pour les intérêts des obligations négociables ; toutefois ce taux est
+fixé à 15 % pour les revenus visés au 1° de l'article 118 et afférents à des
+valeurs émises à compter du 1er janvier 1965 ainsi que pour les lots et primes
+de remboursement visés au 2° de l'article 118 et afférents à des valeurs
+émises à compter du 1er janvier 1986 ;
+
+Celui prévu au 2° de l'article 219 bis, pour les dividendes qui bénéficient à
+des organismes qui ont leur siège dans un Etat membre de l'Union européenne ou
+dans un autre Etat partie à l'accord sur l'Espace économique européen ayant
+conclu avec la France une convention d'assistance administrative en vue de
+lutter contre la fraude et l'évasion fiscales et qui seraient imposés dans les
+conditions prévues au 5 de l'article 206 s'ils avaient leur siège en France ;
+
+– Celui prévu au deuxième alinéa du I de l'article 219 pour tous les autres
+revenus.
+
+2° 12,8 % pour les bénéficiaires personnes physiques.
+
+2. Le taux de la retenue à la source prévue au 2 de l'article 119 bis est fixé
+à 75 % pour les produits mentionnés aux articles 108 à 117 bis ou 119 bis A et
+payés hors de France, dans un Etat ou territoire non coopératif au sens de
+l'article 238-0 A autre que ceux mentionnés au 2° du 2 bis du même article
+238-0 A, sauf si le débiteur apporte la preuve que les distributions de ces
+produits dans cet Etat ou territoire n'ont ni pour objet ni pour effet de
+permettre, dans un but de fraude fiscale, leur localisation dans un tel Etat
+ou territoire.
+
+```catala
+champ d'application TauxDeLaRetenue:
+  # « Celui prévu [...] au deuxième alinéa du I de l'article 219 pour tous
+  # les autres revenus » (module Cgi_219, écrit à compter du 1er janvier
+  # 2023 : `applicable` est faux avant).
+  définition taux_autres_revenus sous condition texte sous forme Cgi187_2025_02_16
+  conséquence égal à
+    si taux_is_écrit alors
+      (résultat de Cgi_219.ImpôtAuPlafond avec {
+        -- date_appréciation: date_appréciation
+        -- bénéfice_imposable: 0 €
+        -- taux_réduit_applicable: faux
+        -- plafond_taux_réduit: 0 € }).taux_normal
+    sinon 0 %
+
+  # « 2° 12,8 % pour les bénéficiaires personnes physiques. »
+  définition taux_personnes_physiques sous condition texte sous forme Cgi187_2025_02_16
+  conséquence égal à 12,8 %
+
+  # « 2. Le taux de la retenue à la source prévue au 2 de l'article 119 bis
+  # est fixé à 75 % »
+  définition taux_état_non_coopératif sous condition texte sous forme Cgi187_2025_02_16
+  conséquence égal à 75 %
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaux:
+  résultat avant contenu TauxDeLaRetenue
+  résultat pp_2018 contenu TauxDeLaRetenue
+  résultat pm_2019 contenu TauxDeLaRetenue
+  résultat pm_2021 contenu TauxDeLaRetenue
+  résultat pm_2023 contenu TauxDeLaRetenue
+  résultat pm_2026 contenu TauxDeLaRetenue
+  résultat obligations contenu TauxDeLaRetenue
+  résultat depuis_1965 contenu TauxDeLaRetenue
+  résultat organisme contenu TauxDeLaRetenue
+  résultat etnc contenu TauxDeLaRetenue
+  résultat etnc_preuve contenu TauxDeLaRetenue
+
+champ d'application TestTaux:
+  définition avant égal à résultat de TauxDeLaRetenue avec {
+    -- date_appréciation: |2017-12-31| -- bénéficiaire: PersonnePhysique
+    -- produit: AutresRevenus -- payé_dans_un_état_non_coopératif: faux
+    -- preuve_du_débiteur: faux }
+  définition pp_2018 égal à résultat de TauxDeLaRetenue avec {
+    -- date_appréciation: |2018-01-01| -- bénéficiaire: PersonnePhysique
+    -- produit: AutresRevenus -- payé_dans_un_état_non_coopératif: faux
+    -- preuve_du_débiteur: faux }
+  définition pm_2019 égal à résultat de TauxDeLaRetenue avec {
+    -- date_appréciation: |2019-12-31| -- bénéficiaire: PersonneMorale
+    -- produit: AutresRevenus -- payé_dans_un_état_non_coopératif: faux
+    -- preuve_du_débiteur: faux }
+  définition pm_2021 égal à résultat de TauxDeLaRetenue avec {
+    -- date_appréciation: |2022-12-31| -- bénéficiaire: PersonneMorale
+    -- produit: AutresRevenus -- payé_dans_un_état_non_coopératif: faux
+    -- preuve_du_débiteur: faux }
+  définition pm_2023 égal à résultat de TauxDeLaRetenue avec {
+    -- date_appréciation: |2023-01-01| -- bénéficiaire: PersonneMorale
+    -- produit: AutresRevenus -- payé_dans_un_état_non_coopératif: faux
+    -- preuve_du_débiteur: faux }
+  définition pm_2026 égal à résultat de TauxDeLaRetenue avec {
+    -- date_appréciation: |2026-06-15| -- bénéficiaire: PersonneMorale
+    -- produit: AutresRevenus -- payé_dans_un_état_non_coopératif: faux
+    -- preuve_du_débiteur: faux }
+  définition obligations égal à résultat de TauxDeLaRetenue avec {
+    -- date_appréciation: |2026-06-15| -- bénéficiaire: PersonneMorale
+    -- produit: IntérêtsDesObligationsNégociables
+    -- payé_dans_un_état_non_coopératif: faux -- preuve_du_débiteur: faux }
+  définition depuis_1965 égal à résultat de TauxDeLaRetenue avec {
+    -- date_appréciation: |2026-06-15| -- bénéficiaire: PersonneMorale
+    -- produit: RevenusDesValeursÉmisesDepuis1965
+    -- payé_dans_un_état_non_coopératif: faux -- preuve_du_débiteur: faux }
+  définition organisme égal à résultat de TauxDeLaRetenue avec {
+    -- date_appréciation: |2026-06-15| -- bénéficiaire: PersonneMorale
+    -- produit: DividendesDOrganismesNonLucratifs
+    -- payé_dans_un_état_non_coopératif: faux -- preuve_du_débiteur: faux }
+  définition etnc égal à résultat de TauxDeLaRetenue avec {
+    -- date_appréciation: |2025-02-16| -- bénéficiaire: PersonnePhysique
+    -- produit: AutresRevenus -- payé_dans_un_état_non_coopératif: vrai
+    -- preuve_du_débiteur: faux }
+  définition etnc_preuve égal à résultat de TauxDeLaRetenue avec {
+    -- date_appréciation: |2025-02-16| -- bénéficiaire: PersonneMorale
+    -- produit: AutresRevenus -- payé_dans_un_état_non_coopératif: vrai
+    -- preuve_du_débiteur: vrai }
+  assertion non avant.applicable et avant.taux = 0 %
+  assertion pp_2018.applicable et pp_2018.taux = 12,8 %
+  assertion pm_2019.applicable et pm_2019.taux = 30 %
+  # 2022 : le taux de l'article 219 n'est pas écrit.
+  assertion non pm_2021.applicable et pm_2021.taux = 0 %
+  assertion pm_2023.applicable et pm_2023.taux = 25 %
+  assertion pm_2026.taux = 25 %
+  assertion obligations.taux = 17 % et depuis_1965.taux = 15 %
+  assertion non organisme.applicable
+  assertion etnc.taux = 75 %
+  assertion etnc_preuve.taux = 25 %
+```
