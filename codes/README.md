@@ -2,6 +2,7 @@
 
 Articles in force on 2026-12-14 or later. Written by `python3 -I scripts/law.py sync`: do not edit.
 
+- [Arrêté du 10 décembre 2002 relatif à l'évaluation des avantages en nature en vue du calcul des cotisations de sécurité sociale](textes_non_codifies/arretes/arrete_2002_12_10_417638/README.md): 0 article
 - [Arrêté du 11 décembre 2018 portant fixation du plafond de la sécurité sociale pour 2019](textes_non_codifies/arretes/arrete_2018_12_11_814803/README.md): 2 articles, 1 in Catala
 - [Arrêté du 15 décembre 2021 portant fixation du plafond de la sécurité sociale pour 2022](textes_non_codifies/arretes/arrete_2021_12_15_514684/README.md): 2 articles, 1 in Catala
 - [Arrêté du 15 décembre 2025 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2025_12_15_165408/README.md): 3 articles, 1 in Catala
@@ -29,6 +30,7 @@ Articles in force on 2026-12-14 or later. Written by `python3 -I scripts/law.py 
 - [Arrêté du 24 juin 2015 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2015_06_24_785042/README.md): 3 articles, 1 in Catala
 - [Arrêté du 24 juin 2016 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2016_06_24_770232/README.md): 3 articles, 1 in Catala
 - [Arrêté du 25 février 2016 fixant les libellés, l'ordre et le regroupement des informations figurant sur le bulletin de paie mentionnées à l'article R. 3243-2 du code du travail](textes_non_codifies/arretes/arrete_2016_02_25_106923/README.md): 5 articles, 1 in Catala
+- [Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole](textes_non_codifies/arretes/arrete_2025_02_25_254024/README.md): 11 articles
 - [Arrêté du 26 avril 2023 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2023_04_26_495817/README.md): 4 articles, 1 in Catala
 - [Arrêté du 26 décembre 2021 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2021_12_26_571483/README.md): 3 articles, 1 in Catala
 - [Arrêté du 26 décembre 2022 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2022_12_26_829005/README.md): 3 articles, 1 in Catala
@@ -200,5 +202,6 @@ Articles in force on 2026-12-14 or later. Written by `python3 -I scripts/law.py 
 - [LOI n° 2026-103 du 19 février 2026 de finances pour 2026](textes_non_codifies/lois/loi_2026_103/README.md): 209 articles, 1 in Catala
 - [LOI n° 2026-403 du 26 mai 2026 de simplification de la vie économique](textes_non_codifies/lois/loi_2026_403/README.md): 84 articles
 - [LOI n° 2026-534 du 25 juin 2026 relative à la lutte contre les fraudes sociales et fiscales](textes_non_codifies/lois/loi_2026_534/README.md): 115 articles
+- [Loi n° 51-711 du 7 juin 1951 sur l'obligation, la coordination et le secret en matière de statistiques.](textes_non_codifies/lois/loi_51_711/README.md): 13 articles
 - [Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services](textes_non_codifies/ordonnances/ordonnance_2025_1247/README.md): 1061 articles, 1 in Catala
 - [Ordonnance n° 96-50 du 24 janvier 1996 relative au remboursement de la dette sociale](textes_non_codifies/ordonnances/ordonnance_96_50/README.md): 21 articles, 1 in Catala
