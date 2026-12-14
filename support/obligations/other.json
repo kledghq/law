@@ -370,13 +370,13 @@
       "cases": [],
       "frequency": "each invoice",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/invoices/status.ts",
           "lib/reports/third-parties/payment-terms.ts",
           "lib/mcp/tools.ts"
         ],
-        "note": "Kledg warns when a sales invoice's due date passes the cap and reports the terms by third party (paymentTerm, maxPaymentDueDate); it does not flag supplier invoices paid late or sector caps it cannot read from the invoice."
+        "note": "Simple case: maxPaymentDueDate and paymentDelaysReport from @kledg/law; sales invoices past the cap warned, supplier invoices paid late or past the cap flagged, terms reported by third party (lib/late-payments, database test). The L441-16 fine amounts are LAW-MISSING."
       },
       "law": [
         "paymentTerm",
@@ -401,7 +401,7 @@
         "where": [
           "lib/invoices/create-in-qonto.service.ts"
         ],
-        "note": "The mentions are written on the invoices Kledg creates in Qonto (latePaymentMentions); Kledg neither computes the penalties and the indemnity due on overdue receivables nor invoices or books them."
+        "note": "Kledg computes the penalties of a professional customer's late invoice per period and semester (the agreed rate floored at three times the legal interest rate), the 40 € indemnity from latePaymentMentions, and drafts the reminder as PDF or Markdown (lib/late-payments, 10 unit and 5 database tests). Partial: the ECB rate and the legal interest rate by semester are provisional in lib/late-payments/law-missing.ts (C. com. L441-10, II; CMF L313-2); no screen yet (API and MCP only); penalties are not booked."
       },
       "law": [
         "latePaymentMentions"

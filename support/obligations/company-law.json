@@ -318,14 +318,14 @@
       "cases": [],
       "frequency": "each exercice, within one month of the approval (two months when filed electronically)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/approval/pack.ts",
           "lib/approval/documents/build.ts",
           "lib/deadlines/engine.ts",
           "lib/approval/legal-regime.ts"
         ],
-        "note": "accountsFiling gives the deadline from the approval day (or the approval deadline until it is recorded) and accountsFilingSanction the penalty; the filing checklist (PDF) lists the accounts, the allocation decision, the confidentiality declaration and the auditor's report when there is one, each produced by Kledg (tests pack.test.ts, engine.test.ts, approval-routes.db.test.ts, deadlines-routes.db.test.ts). Missing: the notes filed with the accounts need figures typed by hand that the books hold (see ACC-ANNUAL-ACCOUNTS); with them the filing would be supported, as the filing itself on the guichet unique is not Kledg's."
+        "note": "Simple case: a filing pack PDF (checklist, deadline from accountsFiling, approval and allocation decision, confidentiality declaration from accountsConfidentialityDeclaration); a micro company has no annex to file (sasu-filing.test.ts). Kledg does not file."
       },
       "law": [
         "accountsFiling",
@@ -416,14 +416,14 @@
       "cases": [],
       "frequency": "each exercice, at the approval of the accounts",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/approval/documents/build.ts",
           "lib/approval/votes.ts",
           "lib/registers/decision-text.ts",
           "lib/registers/law-missing.ts"
         ],
-        "note": "For a SASU the approval decision mentions the agreements recorded in the register, whose 'regulated agreement' kind writes the mention of C. com. L227-10 (tests registers-rules.test.ts); with several associés the interested ones are excluded from the vote (tests votes.test.ts). Missing: agreements are not found from the books (associé current account 455, management fees, remuneration of the president); the SASU rule is a provisional constant of lib/registers/law-missing.ts; the president's report is not written."
+        "note": "Simple case: Kledg finds in the books the agreements with the président and associé unique (455 balances, 6615 interest, purchases from a company in their name), checks each against an agreements decision in the register, proposes the L227-10 mention, warns on the approval page, and flags a président's current account in debit as a prohibited loan (L227-12) (lib/registers/agreements.ts, 5 tests). The prohibited-loan rule is LAW-MISSING."
       },
       "law": []
     },
@@ -479,7 +479,7 @@
       ],
       "frequency": "event-driven, payment within nine months of the closing unless extended by the court",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/accounting/result-allocation/compute.ts",
           "lib/dividends/rules.ts",
@@ -488,7 +488,7 @@
           "lib/deadlines/engine.ts",
           "components/features/dividends/dividends-page.tsx"
         ],
-        "note": "The allocation calls distributableProfit and distributionLimit and refuses a distribution above the distributable profit (tests result-allocation compute.test.ts); the nine-month deadline comes from dividendPaymentDeadline and payments per associé are bounded by what was voted (tests dividends.test.ts, dividends.db.test.ts). Missing: interim dividends (C. com. L232-12, said not covered on the page); save-distribution.service.ts does not stop a distribution above the 457 credit of the allocation (a warning only); the court extension of the nine months."
+        "note": "Simple case: the allocation calls distributableProfit and distributionLimit; a distribution above what the allocation credited to 457 is refused (C. com. L232-11), with a database test; the payment flow, 2777 and IFU follow. Interim dividends are not in the simple case."
       },
       "law": [
         "distributableProfit",
@@ -516,7 +516,7 @@
       "cases": [],
       "frequency": "event-driven: four months after the approval, then by the closing of the second following exercice",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/approval/equity.ts",
           "lib/approval/pack.ts",
@@ -524,7 +524,7 @@
           "lib/deadlines/engine.ts",
           "lib/deadlines/load-deadlines.service.ts"
         ],
-        "note": "equityBelowHalfCapital is detected from the balances and gives the four-month decision deadline, the rebuilding date and the capital-reduction threshold in the pack and the calendar; equityBelowHalfPublicity lists the formalities in the filing checklist and the continuation resolution goes into the decision (tests equity.test.ts, dissolution-resolution.test.ts, engine.test.ts). Missing: the decision can only say 'no early dissolution'; the legal notice text is not produced; nothing is produced at the rebuilding date for the reduction of the capital."
+        "note": "Simple case: equityBelowHalfCapital detects it with the four-month decision deadline; equityBelowHalfPublicity gives the legal notice text (R225-166); at the restoration deadline equityRestoration gives the minimum capital reduction or says a contribution is needed (sasu-filing.test.ts)."
       },
       "law": [
         "equityBelowHalfCapital",
@@ -623,7 +623,7 @@
           "lib/deadlines/engine.ts",
           "lib/deadlines/load-deadlines.service.ts"
         ],
-        "note": "Kledg derives the beneficial owners from the share register (holdings above 25 %, the persons entered behind a legal holder, votes and control by other means, the président as fallback), keeps their history, puts the 30-day update in the calendar until the filing is recorded, and exports the list as PDF (tests beneficial-owners.test.ts, registers-rules.test.ts, registers.db.test.ts). Missing: the threshold, the 30-day delay, the fallback owners and the contents of the declaration (CMF R561-1, R561-55, R561-56) are provisional in lib/registers/law-missing.ts, and control from @kledg/law is not called; the document is a list, not the declaration laid out as the guichet unique asks it."
+        "note": "Kledg derives the beneficial owners from the share register (control from @kledg/law marks a holder of more than half the votes) and produces the declaration laid out like the guichet unique one (unit and database tests). Partial: the 25 % threshold, the 30-day delay, the fallback owners and the declaration contents (CMF R561-1, R561-55, R561-56) are provisional in lib/registers/law-missing.ts."
       },
       "law": [
         "control"
@@ -684,12 +684,12 @@
       ],
       "frequency": "event-driven, within one month",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/company-changes/",
           "app/(company)/[companyId]/modifications/page.tsx"
         ],
-        "note": "Kledg records a change of président, seat, capital, name, purpose or statutes as a decision in the register, produces the legal notice text, the checklist of documents to file and the one-month deadline, updates the company data on the effective date and tracks the formalities, with a PDF dossier (rules.test.ts, company-changes.db.test.ts). Missing: the updated statutes text is not generated (only the amended articles are named); the legal values are provisional in lib/company-changes/law-missing.ts. Kledg never files."
+        "note": "Simple case: a change of président, seat, capital, name, purpose or statutes is recorded as a decision, with the legal notice text, the checklist of documents to file, the one-month deadline, the company data updated on the effective date, the formalities tracked, a PDF dossier, and the updated statutes rewritten for name, purpose, seat, capital, contributions and président, certified by the président (lib/company-changes, statutes.ts, tests). Free-form amendments are listed for the user to write. Filing values provisional in lib/company-changes/law-missing.ts. Kledg never files."
       },
       "law": []
     },
