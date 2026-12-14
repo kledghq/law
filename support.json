@@ -104,29 +104,20 @@
      }
     },
     "forms": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
      "rules": 93,
      "counts": {
-      "calls": 71,
-      "partial": 4,
-      "api-unused": 3,
+      "calls": 78,
+      "partial": 0,
+      "api-unused": 0,
       "missing": 0,
       "not-suited": 11,
       "no-rule": 4
      },
      "open": {
-      "partial": [
-       "FRM-051",
-       "FRM-052",
-       "FRM-054",
-       "FRM-059"
-      ],
-      "api-unused": [
-       "FRM-010",
-       "FRM-071",
-       "FRM-082"
-      ],
+      "partial": [],
+      "api-unused": [],
       "missing": []
      }
     },
@@ -191,10 +182,10 @@
      "tagged": true,
      "rules": 189,
      "counts": {
-      "calls": 146,
+      "calls": 149,
       "partial": 4,
-      "api-unused": 2,
-      "missing": 7,
+      "api-unused": 0,
+      "missing": 6,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -205,15 +196,11 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [
-       "VAT-106",
-       "VAT-176"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-184",
        "VAT-186",
        "VAT-187",
        "VAT-188"
@@ -381,9 +368,9 @@
      "tagged": true,
      "rules": 99,
      "counts": {
-      "calls": 71,
-      "partial": 7,
-      "api-unused": 4,
+      "calls": 79,
+      "partial": 3,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 11,
       "no-rule": 4
@@ -392,18 +379,9 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-051",
-       "FRM-052",
-       "FRM-054",
-       "FRM-059",
        "FRM-065"
       ],
-      "api-unused": [
-       "FRM-010",
-       "FRM-011",
-       "FRM-071",
-       "FRM-082"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -471,10 +449,10 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 147,
+      "calls": 150,
       "partial": 4,
-      "api-unused": 2,
-      "missing": 7,
+      "api-unused": 0,
+      "missing": 6,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -485,15 +463,11 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [
-       "VAT-106",
-       "VAT-176"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-184",
        "VAT-186",
        "VAT-187",
        "VAT-188"
@@ -738,9 +712,9 @@
      "tagged": true,
      "rules": 99,
      "counts": {
-      "calls": 71,
-      "partial": 7,
-      "api-unused": 4,
+      "calls": 79,
+      "partial": 3,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 11,
       "no-rule": 4
@@ -749,18 +723,9 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-051",
-       "FRM-052",
-       "FRM-054",
-       "FRM-059",
        "FRM-065"
       ],
-      "api-unused": [
-       "FRM-010",
-       "FRM-011",
-       "FRM-071",
-       "FRM-082"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -828,10 +793,10 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 147,
+      "calls": 150,
       "partial": 4,
-      "api-unused": 2,
-      "missing": 7,
+      "api-unused": 0,
+      "missing": 6,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -842,15 +807,11 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [
-       "VAT-106",
-       "VAT-176"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-184",
        "VAT-186",
        "VAT-187",
        "VAT-188"
@@ -1100,9 +1061,9 @@
      "tagged": true,
      "rules": 99,
      "counts": {
-      "calls": 71,
-      "partial": 7,
-      "api-unused": 4,
+      "calls": 79,
+      "partial": 3,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 11,
       "no-rule": 4
@@ -1111,18 +1072,9 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-051",
-       "FRM-052",
-       "FRM-054",
-       "FRM-059",
        "FRM-065"
       ],
-      "api-unused": [
-       "FRM-010",
-       "FRM-011",
-       "FRM-071",
-       "FRM-082"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -1190,10 +1142,10 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 147,
+      "calls": 150,
       "partial": 4,
-      "api-unused": 2,
-      "missing": 7,
+      "api-unused": 0,
+      "missing": 6,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -1204,15 +1156,11 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [
-       "VAT-106",
-       "VAT-176"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-184",
        "VAT-186",
        "VAT-187",
        "VAT-188"
@@ -1462,9 +1410,9 @@
      "tagged": true,
      "rules": 99,
      "counts": {
-      "calls": 71,
-      "partial": 7,
-      "api-unused": 4,
+      "calls": 79,
+      "partial": 3,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 11,
       "no-rule": 4
@@ -1473,18 +1421,9 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-051",
-       "FRM-052",
-       "FRM-054",
-       "FRM-059",
        "FRM-065"
       ],
-      "api-unused": [
-       "FRM-010",
-       "FRM-011",
-       "FRM-071",
-       "FRM-082"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -1552,10 +1491,10 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 147,
+      "calls": 150,
       "partial": 4,
-      "api-unused": 2,
-      "missing": 7,
+      "api-unused": 0,
+      "missing": 6,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -1566,15 +1505,11 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [
-       "VAT-106",
-       "VAT-176"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-184",
        "VAT-186",
        "VAT-187",
        "VAT-188"
@@ -1822,9 +1757,9 @@
      "tagged": true,
      "rules": 82,
      "counts": {
-      "calls": 56,
-      "partial": 7,
-      "api-unused": 4,
+      "calls": 64,
+      "partial": 3,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 10,
       "no-rule": 3
@@ -1833,18 +1768,9 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-051",
-       "FRM-052",
-       "FRM-054",
-       "FRM-059",
        "FRM-065"
       ],
-      "api-unused": [
-       "FRM-010",
-       "FRM-011",
-       "FRM-071",
-       "FRM-082"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -1912,10 +1838,10 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 147,
+      "calls": 150,
       "partial": 4,
-      "api-unused": 2,
-      "missing": 7,
+      "api-unused": 0,
+      "missing": 6,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -1926,15 +1852,11 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [
-       "VAT-106",
-       "VAT-176"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-184",
        "VAT-186",
        "VAT-187",
        "VAT-188"
@@ -2176,9 +2098,9 @@
      "tagged": true,
      "rules": 99,
      "counts": {
-      "calls": 71,
-      "partial": 7,
-      "api-unused": 4,
+      "calls": 79,
+      "partial": 3,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 11,
       "no-rule": 4
@@ -2187,18 +2109,9 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-051",
-       "FRM-052",
-       "FRM-054",
-       "FRM-059",
        "FRM-065"
       ],
-      "api-unused": [
-       "FRM-010",
-       "FRM-011",
-       "FRM-071",
-       "FRM-082"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -2266,10 +2179,10 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 147,
+      "calls": 150,
       "partial": 4,
-      "api-unused": 2,
-      "missing": 7,
+      "api-unused": 0,
+      "missing": 6,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -2280,15 +2193,11 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [
-       "VAT-106",
-       "VAT-176"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-184",
        "VAT-186",
        "VAT-187",
        "VAT-188"
@@ -2539,9 +2448,9 @@
      "tagged": true,
      "rules": 99,
      "counts": {
-      "calls": 71,
-      "partial": 7,
-      "api-unused": 4,
+      "calls": 79,
+      "partial": 3,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 11,
       "no-rule": 4
@@ -2550,18 +2459,9 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-051",
-       "FRM-052",
-       "FRM-054",
-       "FRM-059",
        "FRM-065"
       ],
-      "api-unused": [
-       "FRM-010",
-       "FRM-011",
-       "FRM-071",
-       "FRM-082"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -2629,10 +2529,10 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 147,
+      "calls": 150,
       "partial": 4,
-      "api-unused": 2,
-      "missing": 7,
+      "api-unused": 0,
+      "missing": 6,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -2643,15 +2543,11 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [
-       "VAT-106",
-       "VAT-176"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-184",
        "VAT-186",
        "VAT-187",
        "VAT-188"
@@ -2901,9 +2797,9 @@
      "tagged": true,
      "rules": 99,
      "counts": {
-      "calls": 71,
-      "partial": 7,
-      "api-unused": 4,
+      "calls": 79,
+      "partial": 3,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 11,
       "no-rule": 4
@@ -2912,18 +2808,9 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-051",
-       "FRM-052",
-       "FRM-054",
-       "FRM-059",
        "FRM-065"
       ],
-      "api-unused": [
-       "FRM-010",
-       "FRM-011",
-       "FRM-071",
-       "FRM-082"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -2991,10 +2878,10 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 147,
+      "calls": 150,
       "partial": 4,
-      "api-unused": 2,
-      "missing": 7,
+      "api-unused": 0,
+      "missing": 6,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -3005,15 +2892,11 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [
-       "VAT-106",
-       "VAT-176"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-184",
        "VAT-186",
        "VAT-187",
        "VAT-188"
@@ -3258,9 +3141,9 @@
      "tagged": true,
      "rules": 79,
      "counts": {
-      "calls": 56,
-      "partial": 7,
-      "api-unused": 4,
+      "calls": 64,
+      "partial": 3,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 7,
       "no-rule": 3
@@ -3269,18 +3152,9 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-051",
-       "FRM-052",
-       "FRM-054",
-       "FRM-059",
        "FRM-065"
       ],
-      "api-unused": [
-       "FRM-010",
-       "FRM-011",
-       "FRM-071",
-       "FRM-082"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -3348,10 +3222,10 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 147,
+      "calls": 150,
       "partial": 4,
-      "api-unused": 2,
-      "missing": 7,
+      "api-unused": 0,
+      "missing": 6,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -3362,15 +3236,11 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [
-       "VAT-106",
-       "VAT-176"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-184",
        "VAT-186",
        "VAT-187",
        "VAT-188"
@@ -3591,9 +3461,9 @@
      "tagged": true,
      "rules": 96,
      "counts": {
-      "calls": 71,
-      "partial": 7,
-      "api-unused": 4,
+      "calls": 79,
+      "partial": 3,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 8,
       "no-rule": 4
@@ -3602,18 +3472,9 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-051",
-       "FRM-052",
-       "FRM-054",
-       "FRM-059",
        "FRM-065"
       ],
-      "api-unused": [
-       "FRM-010",
-       "FRM-011",
-       "FRM-071",
-       "FRM-082"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -3681,10 +3542,10 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 147,
+      "calls": 150,
       "partial": 4,
-      "api-unused": 2,
-      "missing": 7,
+      "api-unused": 0,
+      "missing": 6,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -3695,15 +3556,11 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [
-       "VAT-106",
-       "VAT-176"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-184",
        "VAT-186",
        "VAT-187",
        "VAT-188"
@@ -3937,9 +3794,9 @@
      "tagged": true,
      "rules": 79,
      "counts": {
-      "calls": 56,
-      "partial": 7,
-      "api-unused": 4,
+      "calls": 64,
+      "partial": 3,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 7,
       "no-rule": 3
@@ -3948,18 +3805,9 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-051",
-       "FRM-052",
-       "FRM-054",
-       "FRM-059",
        "FRM-065"
       ],
-      "api-unused": [
-       "FRM-010",
-       "FRM-011",
-       "FRM-071",
-       "FRM-082"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -4027,10 +3875,10 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 147,
+      "calls": 150,
       "partial": 4,
-      "api-unused": 2,
-      "missing": 7,
+      "api-unused": 0,
+      "missing": 6,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -4041,15 +3889,11 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [
-       "VAT-106",
-       "VAT-176"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-184",
        "VAT-186",
        "VAT-187",
        "VAT-188"
@@ -4275,9 +4119,9 @@
      "tagged": true,
      "rules": 79,
      "counts": {
-      "calls": 56,
-      "partial": 7,
-      "api-unused": 4,
+      "calls": 64,
+      "partial": 3,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 7,
       "no-rule": 3
@@ -4286,18 +4130,9 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-051",
-       "FRM-052",
-       "FRM-054",
-       "FRM-059",
        "FRM-065"
       ],
-      "api-unused": [
-       "FRM-010",
-       "FRM-011",
-       "FRM-071",
-       "FRM-082"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -4365,10 +4200,10 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 147,
+      "calls": 150,
       "partial": 4,
-      "api-unused": 2,
-      "missing": 7,
+      "api-unused": 0,
+      "missing": 6,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -4379,15 +4214,11 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [
-       "VAT-106",
-       "VAT-176"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-184",
        "VAT-186",
        "VAT-187",
        "VAT-188"
@@ -4617,9 +4448,9 @@
      "tagged": true,
      "rules": 99,
      "counts": {
-      "calls": 71,
-      "partial": 7,
-      "api-unused": 4,
+      "calls": 79,
+      "partial": 3,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 11,
       "no-rule": 4
@@ -4628,18 +4459,9 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-051",
-       "FRM-052",
-       "FRM-054",
-       "FRM-059",
        "FRM-065"
       ],
-      "api-unused": [
-       "FRM-010",
-       "FRM-011",
-       "FRM-071",
-       "FRM-082"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -4707,10 +4529,10 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 147,
+      "calls": 150,
       "partial": 4,
-      "api-unused": 2,
-      "missing": 7,
+      "api-unused": 0,
+      "missing": 6,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -4721,15 +4543,11 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [
-       "VAT-106",
-       "VAT-176"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-184",
        "VAT-186",
        "VAT-187",
        "VAT-188"
@@ -4975,9 +4793,9 @@
      "tagged": true,
      "rules": 79,
      "counts": {
-      "calls": 56,
-      "partial": 7,
-      "api-unused": 4,
+      "calls": 64,
+      "partial": 3,
+      "api-unused": 0,
       "missing": 2,
       "not-suited": 7,
       "no-rule": 3
@@ -4986,18 +4804,9 @@
       "partial": [
        "FRM-009",
        "FRM-048",
-       "FRM-051",
-       "FRM-052",
-       "FRM-054",
-       "FRM-059",
        "FRM-065"
       ],
-      "api-unused": [
-       "FRM-010",
-       "FRM-011",
-       "FRM-071",
-       "FRM-082"
-      ],
+      "api-unused": [],
       "missing": [
        "FRM-006",
        "FRM-007"
@@ -5065,10 +4874,10 @@
      "tagged": true,
      "rules": 190,
      "counts": {
-      "calls": 147,
+      "calls": 150,
       "partial": 4,
-      "api-unused": 2,
-      "missing": 7,
+      "api-unused": 0,
+      "missing": 6,
       "not-suited": 19,
       "no-rule": 11
      },
@@ -5079,15 +4888,11 @@
        "VAT-189",
        "VAT-190"
       ],
-      "api-unused": [
-       "VAT-106",
-       "VAT-176"
-      ],
+      "api-unused": [],
       "missing": [
        "VAT-178",
        "VAT-179",
        "VAT-183",
-       "VAT-184",
        "VAT-186",
        "VAT-187",
        "VAT-188"
