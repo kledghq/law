@@ -850,6 +850,12 @@ export interface IsInstalment2571Input {
   shippingBaseCents?: number
   /** C02: capital gain of article 208 C. */
   siicGainCents?: number
+  /** Box 04 (CGI art. 1668 modulation): the corporate tax estimated for the year; with `isInstalmentsAlreadyPaidCents`, the instalments paid before this one. */
+  estimatedCorporateTaxCents?: number
+  isInstalmentsAlreadyPaidCents?: number
+  /** Box 09: the social contribution estimated for the year, and its instalments paid before this one. */
+  estimatedSocialContributionCents?: number
+  socialContributionInstalmentsAlreadyPaidCents?: number
 }
 
 export interface IsInstalment2571 {
@@ -870,13 +876,16 @@ export interface IsInstalment2571 {
   lineB11: number
   lineC01: number
   lineC03: number
+  /** The boxes of page 1, whole euros: 01 (A17), 03 (A18), 07 (B02), 08 (B05), 35 (B08), 36 (B11); boxes 04 and 09 ticked when the instalments paid, this one included, reach the estimated tax. */
+  boxes: { '01': number; '03': number; '04': boolean; '07': number; '08': number; '09': boolean; '35': number; '36': number }
 }
 
 /** Relevé d'acompte 2571-SD: the calculation aid of page 2 (A01 to C03) with the rates of the notice. */
 export function isInstalment2571(input: IsInstalment2571Input): ForMillesime<IsInstalment2571> {
   const sources = sourcesOf('acompte2571', input.millesime)
   if (!sources) return { available: false, millesime: input.millesime }
-  const r = (input.millesime === 2025 ? Acompte2571_2025 : Acompte2571).releveDAcompte({
+  const mod = input.millesime === 2025 ? Acompte2571_2025 : Acompte2571
+  const args = {
     beneficeTauxNormalIn: m0(input.normalRateProfitCents, 'normalRateProfitCents'),
     beneficeTauxReduitIn: m0(input.reducedRateProfitCents, 'reducedRateProfitCents'),
     resultatBrevetsIn: m0(input.patentIncomeCents, 'patentIncomeCents'),
@@ -888,6 +897,15 @@ export function isInstalment2571(input: IsInstalment2571Input): ForMillesime<IsI
     contributionExceptionnelleEstimeeIn: m0(input.exceptionalContributionCents, 'exceptionalContributionCents'),
     assietteTransportMaritimeIn: m0(input.shippingBaseCents, 'shippingBaseCents'),
     plusValueSiicIn: m0(input.siicGainCents, 'siicGainCents'),
+  }
+  const r = mod.releveDAcompte(args)
+  const opt = (v: number | undefined, name: string) => (v === undefined ? R.absent : R.present(money(v, name)))
+  const c = mod.casesDuReleve({
+    ...args,
+    impotSurLesSocietesEstimeIn: opt(input.estimatedCorporateTaxCents, 'estimatedCorporateTaxCents'),
+    acomptesDIsDejaVersesIn: m0(input.isInstalmentsAlreadyPaidCents, 'isInstalmentsAlreadyPaidCents'),
+    contributionSocialeEstimeeIn: opt(input.estimatedSocialContributionCents, 'estimatedSocialContributionCents'),
+    acomptesDeContributionSocialeDejaVersesIn: m0(input.socialContributionInstalmentsAlreadyPaidCents, 'socialContributionInstalmentsAlreadyPaidCents'),
   })
   return {
     available: true,
@@ -909,6 +927,10 @@ export function isInstalment2571(input: IsInstalment2571Input): ForMillesime<IsI
     lineB11: euros(r.b11),
     lineC01: euros(r.c01),
     lineC03: euros(r.c03),
+    boxes: {
+      '01': euros(c.ligne01), '03': euros(c.ligne03), '04': c.case04, '07': euros(c.ligne07),
+      '08': euros(c.ligne08), '09': c.case09, '35': euros(c.ligne35), '36': euros(c.ligne36),
+    },
   }
 }
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { FormHeld, ForMillesime } from '../src/api/formulaires.js'
-import { payrollTax2502 } from '../src/index.js'
+import { isInstalment2571, payrollTax2502 } from '../src/index.js'
 
 const E = 100
 function held<T>(r: ForMillesime<T>): FormHeld & T {
@@ -24,4 +24,21 @@ describe('2502-SD: lines 22, 22 bis and 23', () => {
   it('no surplus without the input', () => {
     expect(held(payrollTax2502({ millesime: 2026 })).surplus).toBeUndefined()
   })
+})
+
+describe('2571-SD: boxes 01 to 36 of page 1', () => {
+  for (const millesime of [2025, 2026]) {
+    it(`millésime ${millesime}: modulation ticked, amounts above 2^31 cents`, () => {
+      const r = held(isInstalment2571({
+        millesime, normalRateProfitCents: 400_000_000 * E, creditsCents: [1_000_000 * E], rentalIncomeCents: 10_000 * E,
+        exceptionalContributionCents: 1_000_000 * E, estimatedCorporateTaxCents: 100_000_000 * E, isInstalmentsAlreadyPaidCents: 75_000_000 * E,
+        estimatedSocialContributionCents: 1_000 * E,
+      }))
+      expect(r.boxes).toEqual({ '01': 1_000_000, '03': 24_000_000, '04': true, '07': 250, '08': 0, '09': false, '35': 980_000, '36': 0 })
+    })
+    it(`millésime ${millesime}: no estimate, boxes unticked`, () => {
+      const r = held(isInstalment2571({ millesime, normalRateProfitCents: 400_000_000 * E, shippingBaseCents: 1_000_000 * E }))
+      expect(r.boxes).toEqual({ '01': 0, '03': 25_000_000, '04': false, '07': 0, '08': 0, '09': false, '35': 0, '36': 117_600 })
+    })
+  }
 })

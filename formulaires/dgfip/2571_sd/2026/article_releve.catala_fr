@@ -910,6 +910,90 @@ champ d'application LigneDImputation:
     imputation sous forme ExcédentDuPrécédentExercice
 ```
 
+### Cases du relevé
+
+Le champ d'application CasesDuRelevé donne les cases du recto du relevé que
+l'aide au calcul de la page 2 alimente : 01 (A17), 03 (A18), 07 (B02), 08
+(B05), 35 (B08) et 36 (B11), et les cases à cocher 04 et 09 de la
+modulation des acomptes (article 1668 du CGI) : cochées quand les acomptes
+déjà versés, le présent acompte compris, atteignent la cotisation totale
+estimée pour l'exercice.
+
+```catala-metadata
+déclaration champ d'application CasesDuRelevé:
+  # Les entrées du champ RelevéDAcompte.
+  entrée bénéfice_taux_normal contenu argent
+  entrée bénéfice_taux_réduit contenu argent
+  entrée résultat_brevets contenu argent
+  entrée régularisation_premier_acompte contenu argent
+  entrée imputations contenu liste de argent
+  entrée recettes_revenus_locatifs contenu argent
+  entrée impôt_de_référence_contribution_sociale contenu argent
+  entrée régularisation_contribution_sociale contenu argent
+  entrée contribution_exceptionnelle_estimée contenu argent
+  entrée assiette_transport_maritime contenu argent
+  entrée plus_value_siic contenu argent
+  # Case 04 : impôt sur les sociétés estimé pour l'exercice, s'il est
+  # estimé, et les acomptes d'IS déjà versés avant le présent acompte.
+  entrée impôt_sur_les_sociétés_estimé contenu optionnel de argent
+  entrée acomptes_d_is_déjà_versés contenu argent
+  # Case 09 : contribution sociale estimée pour l'exercice, et ses acomptes
+  # déjà versés avant le présent acompte.
+  entrée contribution_sociale_estimée contenu optionnel de argent
+  entrée acomptes_de_contribution_sociale_déjà_versés contenu argent
+  interne relevé contenu RelevéDAcompte
+  # 01 Impôt sur les sociétés, imputations (ligne A17).
+  résultat ligne_01 contenu argent
+  # 03 Impôt sur les sociétés, montant à payer (ligne A18).
+  résultat ligne_03 contenu argent
+  # 04 Case de la modulation de l'acompte d'IS.
+  résultat case_04 contenu booléen
+  # 07 Contribution sur les revenus locatifs (ligne B02).
+  résultat ligne_07 contenu argent
+  # 08 Contribution sociale (ligne B05).
+  résultat ligne_08 contenu argent
+  # 09 Case de la modulation de l'acompte de contribution sociale.
+  résultat case_09 contenu booléen
+  # 35 Contribution exceptionnelle sur les bénéfices des grandes
+  # entreprises (ligne B08).
+  résultat ligne_35 contenu argent
+  # 36 Contribution exceptionnelle sur les entreprises de transport
+  # maritime (ligne B11).
+  résultat ligne_36 contenu argent
+```
+
+```catala
+champ d'application CasesDuRelevé:
+  définition relevé égal à résultat de RelevéDAcompte avec {
+    -- bénéfice_taux_normal: bénéfice_taux_normal
+    -- bénéfice_taux_réduit: bénéfice_taux_réduit
+    -- résultat_brevets: résultat_brevets
+    -- régularisation_premier_acompte: régularisation_premier_acompte
+    -- imputations: imputations
+    -- recettes_revenus_locatifs: recettes_revenus_locatifs
+    -- impôt_de_référence_contribution_sociale: impôt_de_référence_contribution_sociale
+    -- régularisation_contribution_sociale: régularisation_contribution_sociale
+    -- contribution_exceptionnelle_estimée: contribution_exceptionnelle_estimée
+    -- assiette_transport_maritime: assiette_transport_maritime
+    -- plus_value_siic: plus_value_siic }
+  définition ligne_01 égal à relevé.a17
+  définition ligne_03 égal à relevé.a18
+  définition ligne_07 égal à relevé.b02
+  définition ligne_08 égal à relevé.b05
+  définition ligne_35 égal à relevé.b08
+  définition ligne_36 égal à relevé.b11
+  définition case_04 égal à
+    selon impôt_sur_les_sociétés_estimé sous forme
+    -- Présent contenu estimé:
+      (arrondi de acomptes_d_is_déjà_versés) + ligne_01 + ligne_03 >= arrondi de estimé
+    -- Absent: faux
+  définition case_09 égal à
+    selon contribution_sociale_estimée sous forme
+    -- Présent contenu estimée:
+      (arrondi de acomptes_de_contribution_sociale_déjà_versés) + ligne_08 >= arrondi de estimée
+    -- Absent: faux
+```
+
 ### Tests
 
 ```catala
@@ -1043,4 +1127,56 @@ champ d'application TestTaux:
   assertion r.taux_b03 = 0,825 %
   assertion r.taux_b08 = 98 %
   assertion r.taux_b10 = 12 %
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDuRelevé:
+  résultat r contenu CasesDuRelevé
+  résultat sans_estimation contenu CasesDuRelevé
+
+champ d'application TestCasesDuRelevé:
+  # Au-delà de 2^31 centimes : 400 000 000 € de bénéfice au taux normal.
+  définition r égal à résultat de CasesDuRelevé avec {
+    -- bénéfice_taux_normal: 400 000 000 €
+    -- bénéfice_taux_réduit: 0 € -- résultat_brevets: 0 €
+    -- régularisation_premier_acompte: 0 €
+    -- imputations: [1 000 000 €]
+    -- recettes_revenus_locatifs: 10 000 €
+    -- impôt_de_référence_contribution_sociale: 0 €
+    -- régularisation_contribution_sociale: 0 €
+    -- contribution_exceptionnelle_estimée: 1 000 000 €
+    -- assiette_transport_maritime: 0 €
+    -- plus_value_siic: 0 €
+    -- impôt_sur_les_sociétés_estimé: Présent contenu 100 000 000 €
+    -- acomptes_d_is_déjà_versés: 75 000 000 €
+    -- contribution_sociale_estimée: Présent contenu 1 000 €
+    -- acomptes_de_contribution_sociale_déjà_versés: 0 € }
+  assertion r.ligne_01 = 1 000 000 €
+  assertion r.ligne_03 = 24 000 000 €
+  assertion r.case_04
+  assertion r.ligne_07 = 250 €
+  assertion r.ligne_08 = 0 €
+  assertion non r.case_09
+  assertion r.ligne_35 = 980 000 €
+  assertion r.ligne_36 = 0 €
+
+  définition sans_estimation égal à résultat de CasesDuRelevé avec {
+    -- bénéfice_taux_normal: 400 000 000 €
+    -- bénéfice_taux_réduit: 0 € -- résultat_brevets: 0 €
+    -- régularisation_premier_acompte: 0 €
+    -- imputations: []
+    -- recettes_revenus_locatifs: 0 €
+    -- impôt_de_référence_contribution_sociale: 0 €
+    -- régularisation_contribution_sociale: 0 €
+    -- contribution_exceptionnelle_estimée: 0 €
+    -- assiette_transport_maritime: 1 000 000 €
+    -- plus_value_siic: 0 €
+    -- impôt_sur_les_sociétés_estimé: Absent
+    -- acomptes_d_is_déjà_versés: 0 €
+    -- contribution_sociale_estimée: Absent
+    -- acomptes_de_contribution_sociale_déjà_versés: 0 € }
+  assertion sans_estimation.ligne_03 = 25 000 000 €
+  assertion non sans_estimation.case_04
+  assertion sans_estimation.ligne_36 = 117 600 €
 ```
