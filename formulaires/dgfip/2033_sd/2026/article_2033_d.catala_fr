@@ -711,7 +711,7 @@ champ d'application RevenuBrutSocial:
 
 ### Lignes du tableau et comptes
 
-Le champ d'application LignesDuTableau donne les lignes du tableau (cadre I A « Relevé des provisions – amortissements dérogatoires », colonnes début, dotations, reprises, fin),
+Le champ d'application LignesDuTableau donne les lignes du tableau (cadre I A « Relevé des provisions – amortissements dérogatoires », colonnes début, dotations, reprises, fin ; cadre I B « Mouvements affectant la provision pour amortissements dérogatoires », colonnes dotations et reprises),
 les cases de chacune dans l'ordre des colonnes, et les comptes du plan de
 comptes du PCG (art. 1121-1, consolidation au 1er janvier 2026) dont le solde
 y va. Ni le formulaire ni la notice ne nomment ces comptes : une ligne reçoit
@@ -719,6 +719,17 @@ le compte de la liste qui porte son intitulé, ou les comptes que le tableau
 de passage du PCG (art. 821-1, commentaire IR4) met au poste du même nom ;
 une ligne sans tel compte n'en a pas. LignesDuCompte donne les lignes d'un
 compte.
+
+Les lignes du cadre I B ventilent les dotations et reprises de la ligne
+« Amortissements dérogatoires » du cadre I A (compte 145) selon
+l'immobilisation à laquelle l'amortissement dérogatoire se rapporte : la
+liste de l'article 1121-1 ne subdivise pas le compte 145 par immobilisation,
+chaque ligne du cadre I B le reçoit donc sous condition. Le cadre I C
+(« Ventilation des dotations aux provisions et charges à payer non
+déductibles pour l'assiette de l'impôt », total 780) n'a pas de ligne ici :
+le caractère déductible d'une dotation est un fait fiscal qu'aucun compte ne
+porte, et ni le formulaire ni la notice ne nomment de compte pour ses lignes
+(la ligne 1 ne sert qu'au régime optionnel de l'article 39-1-1° bis du CGI).
 
 ```catala-metadata
 déclaration énumération CaseDuFormulaire:
@@ -758,6 +769,24 @@ déclaration énumération CaseDuFormulaire:
   -- Case682
   -- Case684
   -- Case686
+  -- Case681
+  -- Case683
+  -- Case700
+  -- Case705
+  -- Case710
+  -- Case715
+  -- Case720
+  -- Case725
+  -- Case730
+  -- Case735
+  -- Case740
+  -- Case745
+  -- Case750
+  -- Case755
+  -- Case760
+  -- Case765
+  -- Case770
+  -- Case775
 
 déclaration énumération LigneDuTableau:
   # « Amortissements dérogatoires »
@@ -778,6 +807,24 @@ déclaration énumération LigneDuTableau:
   -- AutresProvisionsPourDépréciation
   # « TOTAL »
   -- TotalDuRelevé
+  # « Fonds commercial »
+  -- FondsCommercial
+  # « Autres immobilisations incorporelles »
+  -- AutresImmobilisationsIncorporelles
+  # « Terrains »
+  -- Terrains
+  # « Constructions »
+  -- Constructions
+  # « Installations techniques, matériel et outillage »
+  -- InstallationsTechniques
+  # « Inst. générales, agencements et aménagements divers »
+  -- InstallationsGénérales
+  # « Matériel de transport »
+  -- MatérielDeTransport
+  # « Autres immobilisations corporelles »
+  -- AutresImmobilisationsCorporelles
+  # « TOTAL » du cadre I B
+  -- TotalDesAmortissementsDérogatoires
 
 déclaration énumération RôleDeLaLigne:
   -- Montant
@@ -787,6 +834,7 @@ déclaration énumération RôleDeLaLigne:
 
 déclaration énumération CadreDuTableau:
   -- CadreA
+  -- CadreB
 
 déclaration énumération SoldeRetenu:
   -- TousSoldes
@@ -837,7 +885,24 @@ champ d'application LignesDuTableau:
     Ligne { -- ligne: DépréciationSurComptesClients -- cadre: CadreA -- cases: [Case650; Case652; Case654; Case656] -- rôle: Montant -- comptes: [491] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
     # 495, 496 (dépréciations des autres comptes de tiers) et 59 « Dépréciations des valeurs mobilières de placement ».
     Ligne { -- ligne: AutresProvisionsPourDépréciation -- cadre: CadreA -- cases: [Case660; Case662; Case664; Case666] -- rôle: Montant -- comptes: [495; 496; 59] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
-    Ligne { -- ligne: TotalDuRelevé -- cadre: CadreA -- cases: [Case680; Case682; Case684; Case686] -- rôle: Total -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux }
+    Ligne { -- ligne: TotalDuRelevé -- cadre: CadreA -- cases: [Case680; Case682; Case684; Case686] -- rôle: Total -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    # 145, pour les amortissements dérogatoires de : Fonds commercial.
+    Ligne { -- ligne: FondsCommercial -- cadre: CadreB -- cases: [Case681; Case683] -- rôle: Dont contenu AmortissementsDérogatoires -- comptes: [145] -- sauf: [] -- solde: TousSoldes -- sous_condition: vrai };
+    # 145, pour les amortissements dérogatoires de : Autres immobilisations incorporelles.
+    Ligne { -- ligne: AutresImmobilisationsIncorporelles -- cadre: CadreB -- cases: [Case700; Case705] -- rôle: Dont contenu AmortissementsDérogatoires -- comptes: [145] -- sauf: [] -- solde: TousSoldes -- sous_condition: vrai };
+    # 145, pour les amortissements dérogatoires de : Terrains.
+    Ligne { -- ligne: Terrains -- cadre: CadreB -- cases: [Case710; Case715] -- rôle: Dont contenu AmortissementsDérogatoires -- comptes: [145] -- sauf: [] -- solde: TousSoldes -- sous_condition: vrai };
+    # 145, pour les amortissements dérogatoires de : Constructions.
+    Ligne { -- ligne: Constructions -- cadre: CadreB -- cases: [Case720; Case725] -- rôle: Dont contenu AmortissementsDérogatoires -- comptes: [145] -- sauf: [] -- solde: TousSoldes -- sous_condition: vrai };
+    # 145, pour les amortissements dérogatoires de : Installations techniques, matériel et outillage.
+    Ligne { -- ligne: InstallationsTechniques -- cadre: CadreB -- cases: [Case730; Case735] -- rôle: Dont contenu AmortissementsDérogatoires -- comptes: [145] -- sauf: [] -- solde: TousSoldes -- sous_condition: vrai };
+    # 145, pour les amortissements dérogatoires de : Inst. générales, agencements et aménagements divers.
+    Ligne { -- ligne: InstallationsGénérales -- cadre: CadreB -- cases: [Case740; Case745] -- rôle: Dont contenu AmortissementsDérogatoires -- comptes: [145] -- sauf: [] -- solde: TousSoldes -- sous_condition: vrai };
+    # 145, pour les amortissements dérogatoires de : Matériel de transport.
+    Ligne { -- ligne: MatérielDeTransport -- cadre: CadreB -- cases: [Case750; Case755] -- rôle: Dont contenu AmortissementsDérogatoires -- comptes: [145] -- sauf: [] -- solde: TousSoldes -- sous_condition: vrai };
+    # 145, pour les amortissements dérogatoires de : Autres immobilisations corporelles.
+    Ligne { -- ligne: AutresImmobilisationsCorporelles -- cadre: CadreB -- cases: [Case760; Case765] -- rôle: Dont contenu AmortissementsDérogatoires -- comptes: [145] -- sauf: [] -- solde: TousSoldes -- sous_condition: vrai };
+    Ligne { -- ligne: TotalDesAmortissementsDérogatoires -- cadre: CadreB -- cases: [Case770; Case775] -- rôle: Total -- comptes: [] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux }
   ]
 
 champ d'application LignesDuCompte:
@@ -1004,7 +1069,20 @@ déclaration champ d'application TestLignesDuTableau:
 
 champ d'application TestLignesDuTableau:
   définition r égal à résultat de LignesDuTableau
-  assertion nombre de r.lignes = 9
+  assertion nombre de r.lignes = 18
   définition c égal à résultat de LignesDuCompte avec { -- débuts_du_numéro: [1; 14; 145] -- solde_débiteur: vrai }
   assertion existe l parmi c.lignes tel que l.ligne = AmortissementsDérogatoires
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCadreIB:
+  résultat c contenu LignesDuCompte
+
+champ d'application TestCadreIB:
+  définition c égal à résultat de LignesDuCompte avec { -- débuts_du_numéro: [1; 14; 145] -- solde_débiteur: faux }
+  # La ligne du cadre I A et les huit lignes du cadre I B, celles-ci sous condition.
+  assertion nombre de c.lignes = 9
+  assertion nombre de (liste de l parmi c.lignes tel que l.sous_condition) = 8
+  assertion existe l parmi c.lignes tel que l.ligne = FondsCommercial et l.cases = [Case681; Case683]
 ```
