@@ -73,6 +73,14 @@ export interface FranchiseInput {
   eligibleTerritory?: boolean
   /** Option for paying VAT (293 F) or renonciation (L233-3, 3°); default false. */
   waived?: boolean
+  /**
+   * First day of the economic activities. In its calendar year, the
+   * ceilings of that year are adjusted in proportion of the days from it to
+   * 31 December (CGI art. 293 D, III; CIBS art. L233-13): the current-year
+   * ceilings that year, the previous-year ceilings the year after. Leave out
+   * for an activity started before the previous year.
+   */
+  activityStart?: string
 }
 
 
@@ -139,6 +147,7 @@ export function franchiseEligibility(input: FranchiseInput): Dated<Franchise & {
     renonciationIn: input.waived ?? false,
     chiffreAffairesAnneePrecedenteIn: franchiseTurnover(input.previousYear, 'previousYear'),
     chiffreAffairesAnneeEnCoursIn: franchiseTurnover(input.currentYear, 'currentYear'),
+    debutActiviteIn: input.activityStart === undefined ? R.absent : R.present(day(input.activityStart)),
   }
   let version: FranchiseVersion
   let r: { franchisee: boolean; depassementAnneePrecedente: boolean; depassementAnneeEnCours: boolean; plafondPrincipal: Ceiling; plafondSecondaire: Ceiling }
@@ -150,12 +159,13 @@ export function franchiseEligibility(input: FranchiseInput): Dated<Franchise & {
     const e = CibsL23321.operationFranchisee({ dateAppreciationIn: asOf, soumiseALaFranchiseFrancaiseIn: r.franchisee })
     waived = e.exonerationDerogatoire
     sources = [...FRANCHISE_SOURCES.Cibs, art('CIBS, art. L233-21', 'LEGIARTI000054524534')]
+    if (input.activityStart !== undefined) sources.push(art('CIBS, art. L233-13', 'LEGIARTI000054524556'))
   } else if (Cgi293B.texteApplicable({ dateAppreciationIn: asOf }).texte.tag === 'Cgi293B') {
     version = 'Cgi293B'
     const c = Cgi293B.entrepriseFranchisee({ ...common, activiteIn: general ? Cgi293B.Activite.Generale(null) : Cgi293B.Activite.AvocatAuteurArtisteInterprete(null) })
     r = c
     waived = c.dispenseDuPaiement
-    sources = FRANCHISE_SOURCES.Cgi293B
+    sources = input.activityStart === undefined ? FRANCHISE_SOURCES.Cgi293B : [...FRANCHISE_SOURCES.Cgi293B, art('CGI, art. 293 D, III', 'LEGIARTI000052488147')]
   } else {
     return { applicable: false, asOf: input.asOf }
   }

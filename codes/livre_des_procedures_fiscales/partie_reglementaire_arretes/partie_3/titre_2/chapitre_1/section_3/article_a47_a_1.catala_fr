@@ -23,6 +23,14 @@ LEGI de la DILA. Les champs :
   place dans le fichier (centralisation, solde des comptes de charges et de
   produits), l'ordre chronologique de validation, la séquence continue des
   numéros et les premiers numéros réservés à la reprise des soldes.
+- ProchainNuméro (VII 1° et 3°, VIII 1° et 2°) : le numéro de la
+  prochaine écriture du fichier d'un exercice, qui suit le plus grand des
+  numéros déjà attribués (« séquence continue »), 1 pour la première ; et si
+  une écriture de reprise des soldes numérotée maintenant est encore parmi
+  les premiers numéros (aucune autre écriture n'en a reçu avant elle). Garder
+  un numéro libre pour une reprise à venir est un choix de l'appelant, non
+  écrit ici ; la doctrine admet des reprises enregistrées en cours
+  d'exercice (BOI-CF-IOR-60-40-20, § 110).
 - NomDuFichier (IX) : la date que porte le nom SirenFECAAAAMMJJ, celle de la
   clôture de l'exercice.
 
@@ -225,6 +233,19 @@ déclaration champ d'application Écritures:
   # Numéros des écritures de reprise qui ne sont pas parmi les premiers.
   résultat reprises_mal_numérotées contenu liste de entier
   résultat conforme contenu booléen
+
+déclaration champ d'application ProchainNuméro:
+  entrée date_appréciation contenu date
+  # Numéros déjà attribués aux écritures du fichier de l'exercice.
+  entrée numéros contenu liste de entier
+  # Parmi eux, ceux des écritures de reprise des soldes.
+  entrée numéros_de_reprise contenu liste de entier
+  # L'écriture à numéroter est une écriture de reprise des soldes.
+  entrée reprise_des_soldes contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat numéro contenu entier
+  résultat reprise_parmi_les_premiers contenu booléen
 
 déclaration champ d'application NomDuFichier:
   entrée date_appréciation contenu date
@@ -1353,6 +1374,25 @@ champ d'application Écritures:
     et nombre de ruptures_de_séquence = 0
     et nombre de reprises_mal_numérotées = 0
 
+champ d'application ProchainNuméro:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # Information 3 : « Le numéro sur une séquence continue » : le suivant du
+  # plus grand numéro attribué.
+  définition numéro égal à
+    si nombre de numéros = 0 alors 1
+    sinon (maximum de numéros) + 1
+
+  # VII 3° : « les premiers numéros d'écritures comptables du fichier
+  # correspondent aux écritures de reprise des soldes de l'exercice
+  # antérieur ».
+  définition reprise_parmi_les_premiers égal à
+    non reprise_des_soldes
+    ou non (existe n parmi numéros tel que non (numéros_de_reprise contient n))
+
 champ d'application NomDuFichier:
   définition texte égal à
     (résultat de TexteApplicable avec
@@ -1898,3 +1938,50 @@ champ d'application TestValeurNumérique:
     -- négatif: faux -- partie_entière: 1
     -- chiffres_décimaux: 0 -- nombre_de_décimales: 0 }
   assertion non veille.applicable
+
+```catala
+#[test]
+déclaration champ d'application TestProchainNuméro:
+  résultat premier contenu ProchainNuméro
+  résultat suivant contenu ProchainNuméro
+  résultat reprise_tardive contenu ProchainNuméro
+  résultat reprise_à_la_suite contenu ProchainNuméro
+  résultat avant contenu ProchainNuméro
+
+champ d'application TestProchainNuméro:
+  définition premier égal à résultat de ProchainNuméro avec {
+    -- date_appréciation: |2026-01-01|
+    -- numéros: []
+    -- numéros_de_reprise: []
+    -- reprise_des_soldes: vrai }
+  assertion premier.applicable
+  assertion premier.numéro = 1
+  assertion premier.reprise_parmi_les_premiers
+  définition suivant égal à résultat de ProchainNuméro avec {
+    -- date_appréciation: |2026-03-01|
+    -- numéros: [1; 2; 3]
+    -- numéros_de_reprise: [1]
+    -- reprise_des_soldes: faux }
+  assertion suivant.numéro = 4
+  assertion suivant.reprise_parmi_les_premiers
+  définition reprise_tardive égal à résultat de ProchainNuméro avec {
+    -- date_appréciation: |2026-03-01|
+    -- numéros: [1; 2; 3]
+    -- numéros_de_reprise: [1]
+    -- reprise_des_soldes: vrai }
+  assertion reprise_tardive.numéro = 4
+  assertion non reprise_tardive.reprise_parmi_les_premiers
+  définition reprise_à_la_suite égal à résultat de ProchainNuméro avec {
+    -- date_appréciation: |2026-01-01|
+    -- numéros: [1; 2]
+    -- numéros_de_reprise: [1; 2]
+    -- reprise_des_soldes: vrai }
+  assertion reprise_à_la_suite.numéro = 3
+  assertion reprise_à_la_suite.reprise_parmi_les_premiers
+  définition avant égal à résultat de ProchainNuméro avec {
+    -- date_appréciation: |2013-08-01|
+    -- numéros: []
+    -- numéros_de_reprise: []
+    -- reprise_des_soldes: faux }
+  assertion non avant.applicable
+```

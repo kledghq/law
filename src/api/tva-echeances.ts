@@ -61,6 +61,26 @@ export interface VatReturnDueDateInput {
 }
 
 /**
+ * Rank of the working day of May on which the annual return of the
+ * simplified regime (CA12) for an exercice closed on 31 December is due:
+ * « le deuxième jour ouvré suivant le 1er mai » (CIBS art. A161-28), 2.
+ */
+export function simplifiedReturnMayWorkingDayRank(input: { asOf: string }): Dated<{ rank: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Due.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Due.echeanceDeclarative({
+    dateAppreciationIn: asOf,
+    regimeIn: Due.Regime.Simplifie(null),
+    periodeIn: Due.Periode.AnneeCivile(null),
+    finPeriodeIn: asOf,
+    clotureExerciceIn: asOf,
+    jourA161_29In: 15n,
+  })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [DUE_SOURCES[texte.tag]], rank: Number(r.rangJourOuvreDeMai) }
+}
+
+/**
  * The échéance déclarative of a period: the filing day of the month after
  * it for a CA3 (of April for a calendar year), the second working day of
  * May or three months after the closing for the simplified regime, the 5th
