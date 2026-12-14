@@ -9,7 +9,11 @@
         "CGI art. 53 A",
         "CGI art. 302 septies A bis",
         "CGI ann. III art. 38",
-        "CGI art. 1649 quater B quater"
+        "CGI art. 1649 quater B quater",
+        "CGI art. 223, 2, 1° and 2°",
+        "CGI art. 1727",
+        "CGI art. 1728",
+        "CGI art. 1729"
       ],
       "applies": {
         "profitTax": [
@@ -19,6 +23,7 @@
       "when": null,
       "cases": [],
       "frequency": "each exercice, within three months of the closing; for an exercice closed on 31 December, by the second working day after 1 May",
+      "penalty": "Late filing: 10 %, 40 % after a formal notice, 80 % (CGI art. 1728); inaccuracies: 40 % or 80 % (CGI art. 1729); interest of 0,20 % a month (CGI art. 1727)",
       "kledg": {
         "status": "supported",
         "where": [
@@ -33,7 +38,7 @@
           "lib/deadlines/engine.ts",
           "docs/liasse-fiscale.md"
         ],
-        "note": "Simple case: every table is laid out box by box; cadre G is filled from the records (form2065BisDistributions, eligible part, loans to associés from 455), cadre E from the rents of the IS page, the 2033-E CVAE value added and headcount hinted (capital-and-cover.test.ts, simple-sasu.db.test.ts). The facts only the user knows stay typed: activity description, signatory, undisclosed distributions, cadres H, I and the DSN salaries of J, 2033-E exemptions and special headcounts."
+        "note": "Simple case: every table is laid out box by box; cadre G is filled from the records (form2065BisDistributions, eligible part, loans to associés from 455), cadre E from the rents of the IS page, the 2033-E CVAE value added and headcount hinted (capital-and-cover.test.ts, simple-sasu.db.test.ts). The facts only the user knows stay typed: activity description, signatory, undisclosed distributions, cadres H, I and the DSN salaries of J, 2033-E exemptions and special headcounts. Also required: the minutes or extracts of the associé's decisions approving the accounts and allocating the result, filed with the return beside the 2065 bis statement of distributions (CGI art. 223, 2, 1° and 2°); Kledg produces those decisions (CO-APPROVAL-SASU) and the 2065 bis."
       },
       "law": [
         "corporateTaxReturnDue",
@@ -57,7 +62,10 @@
         "CGI art. 1668, 1",
         "CGI ann. III art. 359",
         "CGI art. 1681 septies, 1",
-        "CGI art. 1649 quater B quater"
+        "CGI art. 1649 quater B quater",
+        "CGI art. 1668, 4 bis",
+        "CGI art. 1731",
+        "CGI art. 1731 A"
       ],
       "applies": {
         "profitTax": [
@@ -67,6 +75,7 @@
       "when": "from the second exercice, when the corporate tax of reference exceeds the exemption threshold of CGI art. 1668, 1",
       "cases": [],
       "frequency": "four instalments, by 15 March, 15 June, 15 September and 15 December, in an order set by the closing date",
+      "penalty": "5 % and interest on the shortfall when the instalments stopped turn out too low (CGI art. 1731 and 1727; CGI art. 1731 A for large companies)",
       "kledg": {
         "status": "supported",
         "where": [
@@ -77,7 +86,7 @@
           "components/features/corporate-tax/corporate-tax-page.tsx",
           "lib/deadlines/engine.ts"
         ],
-        "note": "Simple case: one 2571-SD relevé per instalment with isInstalment2571: the first on year N-2, the second recomputed on N-1 with the A05 correction, social contribution lines B03 to B05 on the same reference, B01 on the last, A17/A18 after credits; shown on the page, PDF, CSV and MCP (simple-sasu.test.ts, simple-sasu.db.test.ts)."
+        "note": "Simple case: one 2571-SD relevé per instalment with isInstalment2571: the first on year N-2, the second recomputed on N-1 with the A05 correction, social contribution lines B03 to B05 on the same reference, B01 on the last, A17/A18 after credits; shown on the page, PDF, CSV and MCP (simple-sasu.test.ts, simple-sasu.db.test.ts). Also required: when the company stops paying instalments because those paid already cover the expected tax, it uses the option of CGI art. 1668, 4 bis at its own risk."
       },
       "law": [
         "corporateTaxInstalment",
@@ -281,7 +290,11 @@
       "source": [
         "CGI art. 244 quater B",
         "CGI ann. III art. 49 septies M",
-        "CGI art. 238 bis"
+        "CGI art. 238 bis",
+        "CGI art. 238 bis, 6 (until 2026)",
+        "CGI art. 244 quater B, III bis",
+        "CGI art. 1729 B",
+        "CGI art. 1649 quater B quater, XI and XIII"
       ],
       "applies": {
         "profitTax": [
@@ -294,6 +307,7 @@
       ],
       "issue": "tax-credits",
       "frequency": "each exercice, with the balance of the tax",
+      "penalty": "1 500 € for the donations statement or the research credit statement not filed (CGI art. 1729 B)",
       "kledg": {
         "status": "partial",
         "where": [
@@ -302,7 +316,7 @@
           "lib/corporate-tax/compute.ts",
           "lib/corporate-tax/forms.ts"
         ],
-        "note": "patronageReduction computes the patronage reduction (adjustments.ts, checks.ts; tests law-rules.test.ts); other credits are typed as amounts on the worksheet and on the credit lines of the 2571. Missing: no 2069-RCI or 2069-A; no credit other than patronage is computed (overseasInvestmentCredit is never called; research, innovation and family credits have no base)."
+        "note": "patronageReduction computes the patronage reduction (adjustments.ts, checks.ts; tests law-rules.test.ts); other credits are typed as amounts on the worksheet and on the credit lines of the 2571. Missing: no 2069-RCI or 2069-A; no credit other than patronage is computed (overseasInvestmentCredit is never called; research, innovation and family credits have no base). Also required: the statement of donations above 10 000 € in an exercice (amount, date, beneficiaries, counterparts) filed with the return, owed for returns filed until 31 December 2026 (CGI art. 238 bis, 6, abrogated from 2027); the research credit statement (CGI art. 244 quater B, III bis); online filing of the 2069-RCI and 2069-A (CGI art. 1649 quater B quater, XI and XIII)."
       },
       "law": [
         "patronageReduction",
@@ -316,7 +330,9 @@
       "label": "Relevé détaillé des frais généraux (2067-SD): pay of the 5 or 10 best-paid persons, travel, vehicles and residences, gifts",
       "source": [
         "CGI art. 54 quater",
-        "CGI ann. IV art. 4 J"
+        "CGI ann. IV art. 4 J",
+        "CGI art. 238 A",
+        "CGI art. 1763, I, b"
       ],
       "applies": {
         "profitTax": [
@@ -328,12 +344,13 @@
         "president-paid"
       ],
       "frequency": "each exercice, with the return",
+      "penalty": "5 % of the sums omitted from the relevé (CGI art. 1763, I, b)",
       "kledg": {
-        "status": "supported",
+        "status": "partial",
         "where": [
           "lib/general-expenses/"
         ],
-        "note": "Simple case: the trigger, thresholds and number of persons come from generalExpensesStatement (CGI ann. IV 4 J); Kledg ranks the best-paid persons from the payslips, covers the five categories, produces the worksheet and the deadline with the liasse (no online extension, BOI-BIC-DECLA-30-20-10 § 230), with tests. The category accounts and the form frames stay LAW-MISSING (presentation)."
+        "note": "Simple case: the trigger, thresholds and number of persons come from generalExpensesStatement (CGI ann. IV 4 J); Kledg ranks the best-paid persons from the payslips, covers the five categories, produces the worksheet and the deadline with the liasse (no online extension, BOI-BIC-DECLA-30-20-10 § 230), with tests. The category accounts and the form frames stay LAW-MISSING (presentation). Also required: the second relevé of CGI 54 quater, of the expenses paid to persons established in a privileged tax regime (CGI art. 54 quater, 238 A, third paragraph). Partial: Kledg does not produce that second relevé (due only when the company pays such persons, outside the simple case)."
       },
       "law": [
         "generalExpensesStatement",
@@ -554,7 +571,9 @@
       "label": "Deduction cap on interest paid on associés' current accounts (average rate of variable-rate loans to companies, capital fully paid up) and the add-back of the excess on the liasse",
       "source": [
         "CGI art. 39, 1, 3°",
-        "CGI art. 212, I"
+        "CGI art. 212, I",
+        "CGI art. 212, II",
+        "CGI art. 212 bis"
       ],
       "applies": {
         "profitTax": [
@@ -567,13 +586,13 @@
       ],
       "frequency": "each exercice, in the return of results (2058-A line XZ, 2033-B line 330)",
       "kledg": {
-        "status": "supported",
+        "status": "partial",
         "where": [
           "lib/corporate-tax/partner-interest.ts",
           "lib/corporate-tax/checks.ts",
           "lib/corporate-tax/forms.ts"
         ],
-        "note": "Limit rate from partnerInterestLimitRate (TMP avis, CGI 39, 1, 3°), average of the sums left from the books, excess on line XZ or 330 (lib/corporate-tax/partner-interest.ts; vehicles-and-inputs.test.ts, simple-sasu.test.ts, simple-sasu.db.test.ts, corporate-tax.db.test.ts)."
+        "note": "Limit rate from partnerInterestLimitRate (TMP avis, CGI 39, 1, 3°), average of the sums left from the books, excess on line XZ or 330 (lib/corporate-tax/partner-interest.ts; vehicles-and-inputs.test.ts, simple-sasu.test.ts, simple-sasu.db.test.ts, corporate-tax.db.test.ts). Also required: the limit on interest paid to related enterprises (CGI art. 212, II) and the cap on net financial charges above 3 million euros (CGI art. 212 bis), each with its statement on the liasse. Partial: Kledg says it does not compute them (lib/corporate-tax/forms.ts, partner-interest.ts); they concern interest paid to related companies and net financial charges above 3 million euros, outside the simple case."
       },
       "law": [
         "partnerInterestLimit",
@@ -683,6 +702,115 @@
         "note": "Kledg holds no group data.computed at the level of the group from its consolidated accounts. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
       },
       "law": []
+    },
+    {
+      "id": "IS-117-BENEFICIARIES",
+      "domain": "corporate-tax",
+      "label": "Name, within thirty days of the administration's request, the beneficiaries of distributions it finds beyond those declared (hidden distributions, advances to the associé)",
+      "source": [
+        "CGI art. 117",
+        "CGI art. 116",
+        "CGI art. 111, a",
+        "CGI art. 1759"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
+      "when": "after a tax audit finds distributed income beyond the 2065 bis statement (for instance sums put at the associé's disposal, which CGI 111, a presumes distributed)",
+      "cases": [],
+      "frequency": "on request, within thirty days",
+      "penalty": "a fine of 100 % of the sums whose beneficiary is not named, 75 % if they appeared spontaneously in the return (CGI art. 1759)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg fills cadre G of the 2065 bis from the dividends and from the loans to associés on 455 (form2065BisDistributions). Missing: the warning that an associé's debit current account is presumed distributed (CGI 111, a), and help to answer an article 117 request."
+      },
+      "law": []
+    },
+    {
+      "id": "IS-VEHICLE-STATE",
+      "domain": "corporate-tax",
+      "label": "Attach to the return of results the statement of the allocation of each passenger car owned or whose costs the company bore, and record benefits in kind explicitly in the accounts",
+      "source": [
+        "CGI art. 54 bis",
+        "CGI art. 223, 3"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
+      "when": "if passenger cars (CIBS L421-2) were on the assets or their costs borne during the exercice",
+      "cases": [
+        "vehicles"
+      ],
+      "frequency": "each exercice, with the return",
+      "penalty": "150 € for the missing statement and 15 € per omission (CGI art. 1729 B)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg keeps a vehicle register for the CIBS taxes (OTH-VEHICLE-TAXES). Missing: the 54 bis statement attached to the liasse from that register."
+      },
+      "law": []
+    },
+    {
+      "id": "IS-TP-DOC",
+      "domain": "corporate-tax",
+      "label": "Transfer pricing documentation (master file and local file) kept at the disposal of the administration from the start of an audit, and the extra documentation for transactions with associated entities in a non-cooperative State",
+      "source": [
+        "LPF art. L13 AA",
+        "LPF art. L13 AB",
+        "CGI art. 57",
+        "CGI art. 1735 ter"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
+      "when": "turnover or gross assets of 150 million euros or more (or held by or holding such an entity, or in a tax group with one); L13 AB whatever the size when it deals with associated entities in a non-cooperative State",
+      "cases": [
+        "group",
+        "large-company"
+      ],
+      "frequency": "each exercice, produced at the start of an audit",
+      "penalty": "up to 0,5 % of the transactions not documented or 5 % of the reassessment, at least 50 000 € per exercice (CGI art. 1735 ter)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg (IS-2257 is the separate return)."
+      },
+      "law": []
+    },
+    {
+      "id": "IS-242-SEXIES",
+      "domain": "corporate-tax",
+      "label": "Declare overseas productive investments (Girardin, 217 undecies, 244 quater W) with the return of results: nature, place, financing, operating conditions, lessee",
+      "source": [
+        "CGI art. 242 sexies",
+        "CGI art. 1729 B"
+      ],
+      "applies": {
+        "profitTax": [
+          "IS"
+        ]
+      },
+      "when": "if it makes investments benefiting from these overseas regimes",
+      "cases": [
+        "tax-credits"
+      ],
+      "issue": "tax-credits",
+      "frequency": "the exercice of the investment, with the return",
+      "penalty": "1 500 € for the declaration not filed, 150 € per omission (CGI art. 1729 B)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/266"
     }
   ]
 }
