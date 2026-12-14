@@ -703,12 +703,12 @@
       "frequency": "event-driven, within one month",
       "penalty": "Six months' imprisonment and 7 500 € for not consulting the associés as the statutes require on a capital increase, reduction or amortisation, a merger, a dissolution or a transformation (C. com. art. L244-2)",
       "kledg": {
-        "status": "partial",
+        "status": "out-of-scope",
         "where": [
           "lib/company-changes/",
           "app/(company)/[companyId]/modifications/page.tsx"
         ],
-        "note": "Simple case: a change of président, seat, capital, name, purpose or statutes is recorded as a decision, with the legal notice text, the checklist of documents to file, the one-month deadline, the company data updated on the effective date, the formalities tracked, a PDF dossier, and the updated statutes rewritten for name, purpose, seat, capital, contributions and président, certified by the président (lib/company-changes, statutes.ts, tests). Free-form amendments are listed for the user to write. Filing values provisional in lib/company-changes/law-missing.ts. Kledg never files. Also required: a capital reduction not due to losses waits for the 20-day creditors' opposition period from the filing (C. com. art. L225-205, R225-152; Kledg applies it in lib/company-changes/rules.ts); opening a secondary establishment needs its own registration (C. com. art. R123-40). Partial: Kledg does not handle the registration of a secondary establishment."
+        "note": "Simple case: a change of président, seat, capital, name, purpose or statutes is recorded as a decision, with the legal notice text, the checklist of documents to file, the one-month deadline, the company data updated on the effective date, the formalities tracked, a PDF dossier, and the updated statutes rewritten for name, purpose, seat, capital, contributions and président, certified by the président (lib/company-changes, statutes.ts, tests). Free-form amendments are listed for the user to write. Filing values provisional in lib/company-changes/law-missing.ts. Kledg never files. Also required: a capital reduction not due to losses waits for the 20-day creditors' opposition period from the filing (C. com. art. L225-205, R225-152; Kledg applies it in lib/company-changes/rules.ts); opening a secondary establishment needs its own registration (C. com. art. R123-40). Partial: Kledg does not handle the registration of a secondary establishment. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": []
     },
@@ -794,9 +794,9 @@
       "issue": "rare-events",
       "frequency": "event-driven: publication of the liquidator within one month; accounts within three months of each closing of the liquidation; final accounts filed, then deregistration",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Kledg has no liquidation flow (dissolution appears only as an option of the equity-below-half decision in lib/approval). The tax side is IS-CESSATION."
+        "note": "Kledg has no liquidation flow (dissolution appears only as an option of the equity-below-half decision in lib/approval). The tax side is IS-CESSATION. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/263"
@@ -865,12 +865,12 @@
       "frequency": "permanent",
       "penalty": "5 years' imprisonment and 375 000 € (7 years and 500 000 € through foreign accounts or nominees) for abus de biens sociaux, fictitious dividends or untrue accounts published to the associés (L242-6, applied to the SAS président by L244-1)",
       "kledg": {
-        "status": "partial",
+        "status": "out-of-scope",
         "where": [
           "lib/registers/agreements.ts",
           "lib/accounting/result-allocation/compute.ts"
         ],
-        "note": "Kledg checks distributable profit and finds agreements with the président; it does not flag expenses booked without a business purpose (personal expenses, receipts in the président's name) as a risk. Needs a review list of expenses to reclassify to 455 or 108-like accounts."
+        "note": "Kledg checks distributable profit and finds agreements with the président; it does not flag expenses booked without a business purpose (personal expenses, receipts in the président's name) as a risk. Needs a review list of expenses to reclassify to 455 or 108-like accounts. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": []
     },
@@ -891,9 +891,9 @@
       "frequency": "event-driven, within 45 days of the cessation des paiements",
       "penalty": "interdiction de gérer if knowingly omitted (L653-8, third paragraph); the président may be made to bear the insufficiency of assets for mismanagement (L651-2)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Warn when overdue liabilities (tax, URSSAF, suppliers past due) exceed available cash and short-term receivables, with the 45-day deadline from a date the user confirms; links to the CO-EQUITY-HALF warning."
+        "note": "Warn when overdue liabilities (tax, URSSAF, suppliers past due) exceed available cash and short-term receivables, with the 45-day deadline from a date the user confirms; links to the CO-EQUITY-HALF warning. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": []
     },
@@ -912,9 +912,9 @@
       "frequency": "at registration; then before the end of the five years",
       "penalty": "radiation d'office from the RCS when the five years end without a new seat (L123-11-1, R123-171)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "lib/premises knows lease, sublease, domiciliation, owned and free premises; it should know 'seat at the président's home', its start date and the five-year deadline in the calendar."
+        "note": "lib/premises knows lease, sublease, domiciliation, owned and free premises; it should know 'seat at the président's home', its start date and the five-year deadline in the calendar. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": []
     },
@@ -935,9 +935,9 @@
       "frequency": "permanent; each change to report",
       "penalty": "the domiciliataire informs the greffe when the contract ends or when mail is unread for three months (R123-168), which can lead to an injunction or a radiation d'office",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Kledg records a domiciliation as an occupancy of the premises (lib/premises) for the CFE and DECLOYER, nothing of the contract itself. Missing: the contract dates and the approval number (agrément), and a reminder to inform the domiciliataire of the changes recorded in company-changes."
+        "note": "Kledg records a domiciliation as an occupancy of the premises (lib/premises) for the CFE and DECLOYER, nothing of the contract itself. Missing: the contract dates and the approval number (agrément), and a reminder to inform the domiciliataire of the changes recorded in company-changes. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": []
     },
@@ -984,9 +984,9 @@
       "frequency": "event-driven",
       "penalty": "without a commissaire aux apports, the associé is liable to third parties for five years for the value given to the contributions (L227-1)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "A capital increase by contribution in kind in company-changes: threshold check (30 000 €, half the capital), report, registration duty (OTH-REGISTRATION-ACTS) and the 54 septies follow-up."
+        "note": "A capital increase by contribution in kind in company-changes: threshold check (30 000 €, half the capital), report, registration duty (OTH-REGISTRATION-ACTS) and the 54 septies follow-up. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/263"
@@ -1008,9 +1008,9 @@
       "frequency": "event-driven, formalities within one month",
       "penalty": "six months and 7 500 € for not consulting the associés as the statutes require (L244-2); registration duty (OTH-REGISTRATION-ACTS)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Rare; would be a company change with a new legal form, ending the SASU rules from its date."
+        "note": "Rare; would be a company change with a new legal form, ending the SASU rules from its date. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/263"
@@ -1034,9 +1034,9 @@
       "frequency": "event-driven",
       "penalty": "six months and 7 500 € for the président who does not consult the associés as the statutes require (L244-2)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Rare; Kledg lists it in the rare-events issue (54 septies follow-up) only."
+        "note": "Rare; Kledg lists it in the rare-events issue (54 septies follow-up) only. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/263"
@@ -1086,9 +1086,9 @@
       "frequency": "event-driven, before the first payment and at each change",
       "penalty": "Pay without a valid decision: misuse of corporate assets (C. com. art. L242-6, 3°, applied to SAS by L244-1: 5 years and 375 000 €); pay not deductible for corporate tax if not justified (CGI art. 39, 1, 1°)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Kledg has decision templates for statutes changes (lib/company-changes) and the payroll for the président, but no decision fixing the pay linked to the payroll settings."
+        "note": "Kledg has decision templates for statutes changes (lib/company-changes) and the payroll for the président, but no decision fixing the pay linked to the payroll settings. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": []
     }

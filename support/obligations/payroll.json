@@ -197,9 +197,9 @@
       "frequency": "event-driven",
       "penalty": "Fine of the 5th class (C. trav. art. R1227-1); travail dissimulé: 3 years' imprisonment and 45 000 € (C. trav. art. L8221-5, L8224-1)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Not in Kledg. Supporting it would take an employee record (identity, contract, start date) and a filing on net-entreprises or by API. Does not bind a SASU whose only paid person is its président: a mandat social is not an employment contract (C. trav. L1221-10, L1221-13); binds it from its first employee."
+        "note": "Not in Kledg. Supporting it would take an employee record (identity, contract, start date) and a filing on net-entreprises or by API. Does not bind a SASU whose only paid person is its président: a mandat social is not an employment contract (C. trav. L1221-10, L1221-13); binds it from its first employee. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
@@ -227,9 +227,9 @@
       "frequency": "kept up to date at each hiring and departure",
       "penalty": "Fine of the 4th class per employee (C. trav. art. R1227-7)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Not in Kledg. Supporting it would take employee records (entry and exit dates, job, contract) exported in order of hiring. Does not bind a SASU whose only paid person is its président: a mandat social is not an employment contract (C. trav. L1221-10, L1221-13); binds it from its first employee. Also required: interns and service-civique volunteers in a separate part (C. trav. art. L1221-13, third paragraph), and the extra mentions per person: nationality, job, qualification, dates, work title of foreign workers (C. trav. art. D1221-23 and following)."
+        "note": "Not in Kledg. Supporting it would take employee records (entry and exit dates, job, contract) exported in order of hiring. Does not bind a SASU whose only paid person is its président: a mandat social is not an employment contract (C. trav. L1221-10, L1221-13); binds it from its first employee. Also required: interns and service-civique volunteers in a separate part (C. trav. art. L1221-13, third paragraph), and the extra mentions per person: nationality, job, qualification, dates, work title of foreign workers (C. trav. art. D1221-23 and following). Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
@@ -557,9 +557,9 @@
       "frequency": "continuous, yearly fee",
       "penalty": "Fine of the 5th class (C. trav. art. R4745-1); the individual visits are PAY-MEDICAL-FOLLOWUP",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Not in Kledg; a reminder at the first salary booked would cover what an accounting app can do."
+        "note": "Not in Kledg; a reminder at the first salary booked would cover what an accounting app can do. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
@@ -590,9 +590,9 @@
       "frequency": "event-driven, within 48 hours (Sundays and holidays excluded)",
       "penalty": "Fine of the 4th class, 5th on repeat (CSS art. R471-3), and recovery of all the benefits paid (CSS art. L471-1)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Not in Kledg; it needs records of the persons covered (the président, employees). Also required: declare within 48 hours, Sundays and holidays excluded (CSS art. R441-3), hand the feuille d'accident to the victim (CSS art. L441-5), keep the copies of the declarations five years (C. trav. art. D4711-3), and, optionally, a register of minor accidents kept five years (CSS art. L441-4, D441-2). It applies to the paid président too, covered for work accidents under the general scheme (CSS art. L311-3, 23°), so the case is president-paid."
+        "note": "Not in Kledg; it needs records of the persons covered (the président, employees). Also required: declare within 48 hours, Sundays and holidays excluded (CSS art. R441-3), hand the feuille d'accident to the victim (CSS art. L441-5), keep the copies of the declarations five years (C. trav. art. D4711-3), and, optionally, a register of minor accidents kept five years (CSS art. L441-4, D441-2). It applies to the paid président too, covered for work accidents under the general scheme (CSS art. L311-3, 23°), so the case is president-paid. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [
         "workAccidentPricingMode"
@@ -617,9 +617,9 @@
       "issue": "headcount-thresholds",
       "frequency": "each year",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Not in Kledg; it needs pay by employee and gender."
+        "note": "Not in Kledg; it needs pay by employee and gender. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/259"
@@ -1178,9 +1178,9 @@
       "frequency": "event-driven, before hiring (request to the préfecture at least two working days before, per the arrêté)",
       "penalty": "C. trav. art. L8256-2 (5 years' imprisonment and 30 000 € per foreign worker employed without title); administrative fine of C. trav. art. L8253-1 (contribution spéciale); the foreign-worker tax PAY-FOREIGN-WORKER-TAX is separate",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Not in Kledg. A hiring checklist on the employee record (nationality, title, date of the préfecture check) would cover it; the PAY-REGISTER entry already needs the nationality and the title (D1221-23)."
+        "note": "Not in Kledg. A hiring checklist on the employee record (nationality, title, date of the préfecture check) would cover it; the PAY-REGISTER entry already needs the nationality and the title (D1221-23). Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
@@ -1298,9 +1298,9 @@
       "frequency": "event-driven, at hiring",
       "penalty": "CDD without writing or reason: deemed open-ended (L1242-12) and fine of 3 750 € (C. trav. art. L1248-6); requalification indemnity of at least one month (L1245-2); part-time contract without its mentions presumed full-time (case law); clauses not in French unenforceable against the employee (L1221-3)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Kledg records the contract kind (permanent, fixed_term) and computes the CDD end indemnity and CPF-CDD, but generates no contract and does not check the mentions or the two-day transmission."
+        "note": "Kledg records the contract kind (permanent, fixed_term) and computes the CDD end indemnity and CPF-CDD, but generates no contract and does not check the mentions or the two-day transmission. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
@@ -1330,9 +1330,9 @@
       "frequency": "event-driven (hiring, return after leave, age 45) and at most every five years",
       "penalty": "Fine of the 5th class (C. trav. art. R4745-3); civil liability (breach of the safety obligation)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Not in Kledg. PAY-OCCUPATIONAL-HEALTH covers only the membership; due dates per employee (hiring date + 3 months, + 5 years, 45th birthday) could be computed from the employee records Kledg already has."
+        "note": "Not in Kledg. PAY-OCCUPATIONAL-HEALTH covers only the membership; due dates per employee (hiring date + 3 months, + 5 years, 45th birthday) could be computed from the employee records Kledg already has. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
@@ -1360,9 +1360,9 @@
       "frequency": "each year, and after each sick leave",
       "penalty": "Fine of the 5th class per employee (C. trav. art. R3143-1)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "None of these notices is in Kledg. compute-payslip.ts only pays the leave days taken with salary maintained and notes the dixième comparison; no leave balance, no accrual during sick leave, no L3141-19-3 notice (which may be printed on the payslip)."
+        "note": "None of these notices is in Kledg. compute-payslip.ts only pays the leave days taken with salary maintained and notes the dixième comparison; no leave balance, no accrual during sick leave, no L3141-19-3 notice (which may be printed on the payslip). Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
@@ -1390,9 +1390,9 @@
       "frequency": "daily and weekly; retention one year",
       "penalty": "Fine of the 4th class per employee (C. trav. art. R3173-2); not presenting the documents: 3rd class (R3173-3); overtime claims proven by the employee",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Kledg takes overtime hours as payslip inputs (compute-payslip.ts) but keeps no time records."
+        "note": "Kledg takes overtime hours as payslip inputs (compute-payslip.ts) but keeps no time records. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
@@ -1428,9 +1428,9 @@
       "frequency": "continuous, updated on each change",
       "penalty": "Collective agreements notice: fine of the 4th class (C. trav. art. R2263-1); working hours: fine of the 4th class per employee (C. trav. art. R3173-2); paid-leave rules: 5th class per employee (R3143-1)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Not in Kledg. A generated poster or intranet page filled with the company's data (IDCC, occupational health service, inspectorate, hours, leave period) would cover most items."
+        "note": "Not in Kledg. A generated poster or intranet page filled with the company's data (IDCC, occupational health service, inspectorate, hours, leave period) would cover most items. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
@@ -1484,9 +1484,9 @@
       "frequency": "event-driven, before each posting",
       "penalty": "Administrative fine up to 4 000 € per posted worker, 8 000 € on repeat within two years, total capped at 500 000 € (C. trav. art. L1264-2, L1264-3)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Not in Kledg; a supplier flag (foreign provider working on site) in the third-party file could trigger the check, like OTH-VIGILANCE."
+        "note": "Not in Kledg; a supplier flag (foreign provider working on site) in the third-party file could trigger the check, like OTH-VIGILANCE. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": []
     },
@@ -1507,9 +1507,9 @@
       "frequency": "event-driven; gratification monthly",
       "penalty": "Administrative fine up to 2 000 € per intern, 4 000 € on repeat (C. éduc. art. L124-17); requalification as an employment contract if the internship is a job",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Not in Kledg (no intern record or gratification computation)."
+        "note": "Not in Kledg (no intern record or gratification computation). Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": []
     },
@@ -1561,9 +1561,9 @@
       "frequency": "continuous, updated for the recurring consultations",
       "penalty": "Délit d'entrave (C. trav. art. L2317-1: fine of 7 500 €)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Kledg holds part of the economic data (accounts); not built."
+        "note": "Kledg holds part of the economic data (accounts); not built. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/259"
@@ -1616,9 +1616,9 @@
       "frequency": "event-driven",
       "penalty": "Irregular procedure: indemnity up to one month's pay (C. trav. art. L1235-2); unhomologated rupture conventionnelle is void (L1237-14)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Not in Kledg (only the indemnity amounts in the law package)."
+        "note": "Not in Kledg (only the indemnity amounts in the law package). Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": []
     },
@@ -1647,9 +1647,9 @@
       "frequency": "event-driven: 7 calendar days (items 1° to 5°, 7°, 11°, 12°) and one month (others) after hiring; on each change",
       "penalty": "No criminal fine; the employee may go to court after a formal notice (L1221-5-1, al. 2); damages",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Kledg has employee records (lib/payroll/manage-employees.service.ts) but produces no contract or information document. A generated information letter from the employee record (arrêté models of R1221-38) would cover it."
+        "note": "Kledg has employee records (lib/payroll/manage-employees.service.ts) but produces no contract or information document. A generated information letter from the employee record (arrêté models of R1221-38) would cover it. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
@@ -1676,9 +1676,9 @@
       "frequency": "continuous; interview at least yearly (L3121-65, I, 3°)",
       "penalty": "Agreement void or not followed: the forfait is ineffective and overtime is due (case law, Cass. soc.)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Not in Kledg."
+        "note": "Not in Kledg. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
@@ -1818,9 +1818,9 @@
       "frequency": "event-driven",
       "penalty": "Agreement not enforceable; the social exemptions of intéressement and participation are lost if not filed (L3313-3, L3323-4)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Not in Kledg."
+        "note": "Not in Kledg. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
@@ -1930,9 +1930,9 @@
       "frequency": "each year",
       "penalty": "None specific; the CSA contribution is due anyway (in PAY-DSN)",
       "kledg": {
-        "status": "missing",
+        "status": "out-of-scope",
         "where": [],
-        "note": "Kledg computes the contribution solidarité autonomie; the day itself is HR."
+        "note": "Kledg computes the contribution solidarité autonomie; the day itself is HR. Out of scope by the user's decision of 2026-12-14: Kledg covers accounting and what comes out of the accounts (books, tax and social returns, invoices, payslips); this duty is not one of them."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
