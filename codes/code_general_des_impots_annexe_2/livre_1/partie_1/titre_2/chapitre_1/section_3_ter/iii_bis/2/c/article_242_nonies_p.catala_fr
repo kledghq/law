@@ -1,0 +1,211 @@
+> Module Cgian2_242_nonies_p
+
+## Code général des impôts, annexe II, article 242 nonies P
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section III ter : Obligations des redevables ; III bis : Factures électroniques et obligations particulières de transmission d'informations à l'administration fiscale ; 2. Transmission des factures électroniques et des données à l'administration ; C : Transmission des données relatives au paiement_
+
+**Périodicité de la transmission des données de paiement.** Le champ
+Périodicité donne, selon le régime d'imposition de l'assujetti, la
+fréquence de transmission des données de paiement de l'article 290 A du
+code général des impôts (III) : une transmission par mois aux régimes du 2
+de l'article 287 (réel normal, mensuel ou trimestriel), du 1° du I de
+l'article 298 bis et de l'article 302 septies A (régimes simplifiés) (1°) ;
+une tous les bimestres civils en franchise en base ou au régime de
+remboursement forfaitaire (2°) ; avec le nombre de transmissions dans une
+année. Le champ DonnéesDePaiement donne les données du I, 1° à 5°, la date
+de la facture remplaçant la période pour une opération qui donne lieu à une
+facture électronique (2°) et le numéro de facture n'étant dû que pour une
+opération qui donne lieu à facture (5°). Les échéances et les modalités de
+transmission sont fixées par arrêté, non tenu ici. Le II (contrôles des
+plateformes) n'est pas écrit. Une rédaction tenue, en vigueur depuis le
+29 juillet 2026 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian2242noniesp_2026_07_29
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération RégimeDImposition:
+  # 2 de l'article 287, dépôt mensuel
+  -- RéelNormalMensuel
+  # 2 de l'article 287, dépôt trimestriel
+  -- RéelNormalTrimestriel
+  # 1° du I de l'article 298 bis et article 302 septies A
+  -- RégimeSimplifié
+  # article 293 B
+  -- FranchiseEnBase
+  # articles 298 quater et 298 quinquies
+  -- RemboursementForfaitaire
+
+déclaration énumération Fréquence:
+  -- UneParMois
+  -- UneParBimestreCivil
+
+déclaration champ d'application Périodicité:
+  entrée date_appréciation contenu date
+  entrée régime contenu RégimeDImposition
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat fréquence contenu Fréquence
+  résultat transmissions_par_an contenu entier
+
+# I, 1° à 5°.
+déclaration énumération DonnéeDePaiement:
+  -- NuméroDIdentification
+  -- Période
+  -- DateDeLaFacture
+  -- DateDEncaissementEffectif
+  -- MontantEncaisséEnEurosParTaux
+  -- NuméroDeFacture
+
+déclaration champ d'application DonnéesDePaiement:
+  entrée date_appréciation contenu date
+  entrée facture_électronique contenu booléen
+  entrée opération_donnant_lieu_à_facture contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat données contenu liste de DonnéeDePaiement
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2026-07-29|
+  conséquence égal à Cgian2242noniesp_2026_07_29
+```
+
+### Version à compter du 2026-07-29 | LEGIARTI000054552572
+
+I. - Pour l'application de l'article 290 A du code général des impôts, les
+données de paiement à transmettre sont :
+
+1° Le numéro d'identification mentionné au 1° du I de l'article 242 nonies A ;
+
+2° La période au titre de laquelle la transmission est effectuée ou, pour les
+opérations donnant lieu à une facture électronique, la date de la facture ;
+
+3° La date d'encaissement effectif ;
+
+4° Le montant encaissé en euros, par taux d'imposition de la taxe sur la
+valeur ajoutée ;
+
+5° Pour les opérations donnant lieu à facture, le numéro de facture.
+
+Un arrêté du ministre chargé du budget définit les modalités de transmission
+de ces données.
+
+II. - Lors de la transmission des données de paiement, les plateformes agréées
+procèdent aux contrôles permettant de s'assurer de la complétude des données
+attendues sous une forme structurée.
+
+III. - L'assujetti communique les données mentionnées au I :
+
+1° Lorsqu'il est soumis aux régimes d'imposition prévus au 2 de l'article 287,
+au 1° du I de l'article 298 bis ou à l'article 302 septies A du code général
+des impôts, à raison d'une transmission par mois ;
+
+2° Lorsqu'il bénéficie de la franchise en base prévue à l'article 293 B du
+même code ou du régime de remboursement forfaitaire prévu aux articles 298
+quater et 298 quinquies de ce code, à raison d'une transmission tous les
+bimestres civils.
+
+Le nombre et la fréquence des transmissions s'entendent pour chacune des
+plateformes agréées choisies par l'assujetti.
+
+Un arrêté du ministre chargé du budget fixe les échéances de ces
+transmissions.
+
+```catala
+champ d'application Périodicité:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition fréquence égal à
+    selon régime sous forme
+    # III, 2° « à raison d'une transmission tous les bimestres civils »
+    -- FranchiseEnBase: UneParBimestreCivil
+    -- RemboursementForfaitaire: UneParBimestreCivil
+    # III, 1° « à raison d'une transmission par mois »
+    -- n'importe quel: UneParMois
+  définition transmissions_par_an égal à
+    si non applicable alors 0 sinon
+    selon fréquence sous forme
+    -- UneParMois: 12
+    -- UneParBimestreCivil: 6
+
+champ d'application DonnéesDePaiement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition données égal à
+    si non applicable alors [] sinon
+    [NuméroDIdentification]
+    # 2° « ou, pour les opérations donnant lieu à une facture électronique, la
+    # date de la facture »
+    ++ (si facture_électronique alors [DateDeLaFacture] sinon [Période])
+    ++ [DateDEncaissementEffectif; MontantEncaisséEnEurosParTaux]
+    # 5° « Pour les opérations donnant lieu à facture »
+    ++ (si opération_donnant_lieu_à_facture ou facture_électronique
+        alors [NuméroDeFacture] sinon [])
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-07-28| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPaiements:
+  résultat avant contenu Périodicité
+  résultat mensuel contenu Périodicité
+  résultat simplifié contenu Périodicité
+  résultat franchise contenu Périodicité
+  résultat facture contenu DonnéesDePaiement
+  résultat sans_facture contenu DonnéesDePaiement
+
+champ d'application TestPaiements:
+  définition avant égal à résultat de Périodicité avec
+    { -- date_appréciation: |2026-07-28| -- régime: RégimeSimplifié }
+  définition mensuel égal à résultat de Périodicité avec
+    { -- date_appréciation: |2026-07-29| -- régime: RéelNormalMensuel }
+  définition simplifié égal à résultat de Périodicité avec
+    { -- date_appréciation: |2027-09-01| -- régime: RégimeSimplifié }
+  définition franchise égal à résultat de Périodicité avec
+    { -- date_appréciation: |2027-09-01| -- régime: FranchiseEnBase }
+  définition facture égal à résultat de DonnéesDePaiement avec
+    { -- date_appréciation: |2027-09-01| -- facture_électronique: vrai
+      -- opération_donnant_lieu_à_facture: vrai }
+  définition sans_facture égal à résultat de DonnéesDePaiement avec
+    { -- date_appréciation: |2027-09-01| -- facture_électronique: faux
+      -- opération_donnant_lieu_à_facture: faux }
+  assertion non avant.applicable et avant.transmissions_par_an = 0
+  assertion mensuel.transmissions_par_an = 12
+  assertion simplifié.fréquence sous forme UneParMois
+  assertion franchise.transmissions_par_an = 6
+  assertion facture.données = [NuméroDIdentification; DateDeLaFacture;
+    DateDEncaissementEffectif; MontantEncaisséEnEurosParTaux; NuméroDeFacture]
+  assertion sans_facture.données = [NuméroDIdentification; Période;
+    DateDEncaissementEffectif; MontantEncaisséEnEurosParTaux]
+```
