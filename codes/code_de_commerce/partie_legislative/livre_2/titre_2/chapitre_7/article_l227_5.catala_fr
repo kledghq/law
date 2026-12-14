@@ -1,0 +1,92 @@
+> Module Ccom_l227_5
+
+## Code de commerce, article L227-5
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre VII : Des sociétés par actions simplifiées._
+
+**Conditions de direction de la société par actions simplifiée fixées
+par les statuts.** Le champ DécisionDeDirection dit si une décision touchant
+à la direction de la société (nomination du président, fixation de sa
+rémunération, de ses avantages et du remboursement de ses frais) est prise
+dans les conditions que l'article renvoie aux statuts : par l'organe et dans
+les formes qu'ils désignent. L'appelant lit les statuts et dit si la
+décision a été prise par l'organe qu'ils désignent ; l'article ne fixe
+aucune autre condition. Rédaction en vigueur depuis le 21 septembre 2000.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml2275_2000_09_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DécisionDeDirection:
+  entrée date_appréciation contenu date
+  # Décision prise par l'organe et dans les formes que les statuts désignent.
+  entrée prise_par_l_organe_statutaire contenu booléen
+  interne texte contenu Texte
+  résultat conforme_aux_statuts contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2000-09-21|
+  conséquence égal à Ccoml2275_2000_09_21
+```
+
+### Version à compter du 2000-09-21 | LEGIARTI000006227032
+
+Les statuts fixent les conditions dans lesquelles la société est dirigée.
+
+```catala
+champ d'application DécisionDeDirection:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « Les statuts fixent les conditions dans lesquelles la société est
+  # dirigée. »
+  définition conforme_aux_statuts égal à
+    non (texte sous forme AucunTexte) et prise_par_l_organe_statutaire
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2000-09-20| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDécision:
+  résultat statutaire contenu DécisionDeDirection
+  résultat hors_statuts contenu DécisionDeDirection
+  résultat veille contenu DécisionDeDirection
+
+champ d'application TestDécision:
+  définition statutaire égal à résultat de DécisionDeDirection avec {
+    -- date_appréciation: |2000-09-21| -- prise_par_l_organe_statutaire: vrai }
+  définition hors_statuts égal à résultat de DécisionDeDirection avec {
+    -- date_appréciation: |2026-12-14| -- prise_par_l_organe_statutaire: faux }
+  définition veille égal à résultat de DécisionDeDirection avec {
+    -- date_appréciation: |2000-09-20| -- prise_par_l_organe_statutaire: vrai }
+  assertion statutaire.conforme_aux_statuts
+  assertion non hors_statuts.conforme_aux_statuts
+  assertion non veille.conforme_aux_statuts
+```
