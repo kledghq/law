@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique.](../../../../README.md) › [TITRE II : Dispositions particulières aux diverses sociétés commerciales.](../../../README.md) › [Chapitre V : Des sociétés anonymes.](../../README.md) › [Section 4 : Des modifications du capital social et de l'actionnariat des salariés.](../README.md)
 
-34 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+34 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -14,7 +14,7 @@
 - [Article L225-129-5](article_l225_129_5.md)
 - [Article L225-129-6](article_l225_129_6.md)
 - [Article L225-130](article_l225_130.md)
-- [Article L225-131](article_l225_131.md)
+- [Article L225-131](article_l225_131.catala_fr): in Catala, module Ccom_l225_131
 - [Article L225-132](article_l225_132.md)
 - [Article L225-133](article_l225_133.md)
 - [Article L225-134](article_l225_134.md)
@@ -28,7 +28,7 @@
 - [Article L225-141](article_l225_141.md)
 - [Article L225-142](article_l225_142.md)
 - [Article L225-143](article_l225_143.md)
-- [Article L225-144](article_l225_144.md)
+- [Article L225-144](article_l225_144.catala_fr): in Catala, module Ccom_l225_144
 - [Article L225-145](article_l225_145.md)
 - [Article L225-146](article_l225_146.md)
 - [Article L225-147](article_l225_147.md)
