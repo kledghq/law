@@ -1769,6 +1769,8 @@ export interface PayrollTax2502Input {
   /** Lines 26 and 27, when a first 2502 was filed for the period. */
   balanceAlreadyPaidCents?: number
   refundAlreadyRequestedCents?: number
+  /** Lines 22, 22 bis and 23: how the surplus of line 21 is used; when given, `surplus` is returned. */
+  surplus?: { refundCents?: number; imputationCents?: number; carryForwardCents?: number }
 }
 
 export interface PayrollTax2502 {
@@ -1799,6 +1801,8 @@ export interface PayrollTax2502 {
   lineQ: number
   /** Payments of the next year, from line 17: under 4 000 €, 4 000 € to 10 000 €, above. */
   nextYearPeriodicity: 'annual' | 'quarterly' | 'monthly'
+  /** Lines 22 (refund), 22 bis (imputation on a future due date) and 23 (carried to the 2501 of next year), whole euros; fullyAllocated: 22 and 22 bis not both, and with 23 they make line 21. */
+  surplus?: { line22: number; line22bis: number; line23: number; fullyAllocated: boolean }
 }
 
 const PERIODICITY = { Annuelle: 'annual', Trimestrielle: 'quarterly', Mensuelle: 'monthly' } as const
@@ -1843,7 +1847,16 @@ export function payrollTax2502(input: PayrollTax2502Input): ForMillesime<Payroll
     lineP: euros(r.ligneP),
     lineQ: euros(r.ligneQ),
     nextYearPeriodicity: PERIODICITY[r.periodiciteDeLAnneeSuivante.tag],
+    ...(input.surplus ? { surplus: surplus2502(input.millesime, r.ligneQ, input.surplus) } : {}),
   }
+}
+
+function surplus2502(millesime: number, lineQ: R.Money, s: NonNullable<PayrollTax2502Input['surplus']>): NonNullable<PayrollTax2502['surplus']> {
+  const e = (millesime === 2025 ? Ts2502_2025 : Ts2502).excedentDeVersement({
+    ligneQIn: lineQ, remboursementIn: m0(s.refundCents, 'surplus.refundCents'),
+    imputationIn: m0(s.imputationCents, 'surplus.imputationCents'), reportIn: m0(s.carryForwardCents, 'surplus.carryForwardCents'),
+  })
+  return { line22: euros(e.ligne22), line22bis: euros(e.ligne22Bis), line23: euros(e.ligne23), fullyAllocated: e.excedentReparti }
 }
 
 // --- Box codes and lines of the VAT returns ---------------------------------
