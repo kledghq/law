@@ -1,0 +1,144 @@
+> Module Cgi_1734
+
+## Code général des impôts, article 1734
+
+_Livre II : Recouvrement de l'impôt ; Chapitre II : Pénalités ; Section I : Dispositions communes ; B : Sanctions fiscales ; 4 : Opposition à fonction et obstacle au contrôle de l'impôt_
+
+**Amende pour refus de communication (premier alinéa).** Le champ
+AmendeRefusDeCommunication donne l'amende de 10 000 € due pour chaque
+demande de l'administration, dans l'exercice de son droit de communication,
+à laquelle tout ou partie des documents ou renseignements sollicités ne sont
+pas communiqués, ou à laquelle le contribuable fait obstacle ; et l'amende de
+même montant due en cas d'absence de tenue de ces documents ou de leur
+destruction avant les délais prescrits. L'appelant donne le nombre de
+demandes restées sans réponse complète et dit si des documents n'ont pas été
+tenus ou ont été détruits avant les délais. Lecture retenue : l'amende pour
+absence de tenue ou destruction est comptée une fois, quel que soit le
+nombre de documents. Non écrits ici : le deuxième alinéa (opposition à la
+prise de copie, dont le plafond a été déclaré non conforme à la Constitution)
+et le troisième (éditeurs de logiciels et de systèmes de caisse). Version en
+vigueur depuis le 1er janvier 2024 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1734_2024_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application AmendeRefusDeCommunication:
+  entrée date_appréciation contenu date
+  # Demandes auxquelles tout ou partie des documents ou renseignements n'ont
+  # pas été communiqués, ou auxquelles le contribuable a fait obstacle.
+  entrée demandes_non_satisfaites contenu entier
+  # Documents non tenus, ou détruits avant les délais prescrits.
+  entrée documents_non_tenus_ou_détruits contenu booléen
+  interne texte contenu Texte
+  résultat amende_par_demande contenu argent
+  résultat amende contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2024-01-01|
+  conséquence égal à Cgi1734_2024_01_01
+```
+
+### Version à compter du 2024-01-01 | LEGIARTI000048651374
+
+Le refus de communication des documents et renseignements demandés par
+l'administration dans l'exercice de son droit de communication ou tout
+comportement faisant obstacle à la communication entraîne l'application d'une
+amende de 10 000 €. Cette amende s'applique pour chaque demande, dès lors que
+tout ou partie des documents ou renseignements sollicités ne sont pas
+communiqués. Une amende de même montant est applicable en cas d'absence de
+tenue de ces documents ou de destruction de ceux-ci avant les délais
+prescrits.
+
+Une amende égale à 1 500 € est applicable, pour chaque document, sans que le
+total des amendes puisse être supérieur à 50 000 € [Dispositions déclarées non
+conformes à la Constitution par la décision du Conseil constitutionnel n°
+2013-679 DC du 4 décembre 2013], en cas d'opposition à la prise de copie
+mentionnée à l'article L. 13 F et au deuxième alinéa de l'article L. 16 H du
+livre des procédures fiscales.
+
+Les manquements aux obligations prévues aux articles L. 96 J et L. 102 D du
+livre des procédures fiscales entraînent l'application d'une amende égale à 10
+000 € par logiciel, application ou système de caisse vendu ou par client pour
+lequel une prestation a été réalisée dans l'année.
+
+```catala
+champ d'application AmendeRefusDeCommunication:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « entraîne l'application d'une amende de 10 000 € »
+  définition amende_par_demande égal à
+    si texte sous forme AucunTexte alors 0 € sinon 10 000 €
+  # « Cette amende s'applique pour chaque demande, dès lors que tout ou
+  # partie des documents ou renseignements sollicités ne sont pas
+  # communiqués. Une amende de même montant est applicable en cas d'absence
+  # de tenue de ces documents ou de destruction de ceux-ci avant les délais
+  # prescrits. »
+  définition amende égal à
+    (si demandes_non_satisfaites > 0
+     alors amende_par_demande * (décimal de demandes_non_satisfaites)
+     sinon 0 €)
+    + (si documents_non_tenus_ou_détruits alors amende_par_demande sinon 0 €)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2023-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAmende:
+  résultat une contenu AmendeRefusDeCommunication
+  résultat trois_et_destruction contenu AmendeRefusDeCommunication
+  résultat aucune contenu AmendeRefusDeCommunication
+  résultat veille contenu AmendeRefusDeCommunication
+  résultat grand contenu AmendeRefusDeCommunication
+
+champ d'application TestAmende:
+  définition une égal à résultat de AmendeRefusDeCommunication avec {
+    -- date_appréciation: |2024-01-01| -- demandes_non_satisfaites: 1
+    -- documents_non_tenus_ou_détruits: faux }
+  définition trois_et_destruction égal à résultat de AmendeRefusDeCommunication avec {
+    -- date_appréciation: |2026-12-14| -- demandes_non_satisfaites: 3
+    -- documents_non_tenus_ou_détruits: vrai }
+  définition aucune égal à résultat de AmendeRefusDeCommunication avec {
+    -- date_appréciation: |2026-12-14| -- demandes_non_satisfaites: 0
+    -- documents_non_tenus_ou_détruits: faux }
+  définition veille égal à résultat de AmendeRefusDeCommunication avec {
+    -- date_appréciation: |2023-12-31| -- demandes_non_satisfaites: 1
+    -- documents_non_tenus_ou_détruits: vrai }
+  # 2^31 centimes dépassés : 2 200 demandes, 22 000 000 €.
+  définition grand égal à résultat de AmendeRefusDeCommunication avec {
+    -- date_appréciation: |2026-12-14| -- demandes_non_satisfaites: 2200
+    -- documents_non_tenus_ou_détruits: faux }
+  assertion une.amende = 10 000 €
+  assertion trois_et_destruction.amende = 40 000 €
+  assertion aucune.amende = 0 €
+  assertion veille.amende = 0 €
+  assertion grand.amende = 22 000 000 €
+```
