@@ -1,6 +1,6 @@
 # Autorité des normes comptables
 
-3224 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+3226 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
 
 Regulations of the Autorité des normes comptables, consolidated by the ANC.
 Their text is not in LEGI: the source is the ANC's own consolidated version.
@@ -19,7 +19,7 @@ Their text is not in LEGI: the source is the ANC's own consolidated version.
 - [Règlement ANC n° 2026-04 du 4 mai 2026 modifiant le règlement ANC n° 2014-03 relatif au plan comptable général](reglement_2026_04/README.md): 2 articles
 - [Règlement ANC n° 2026-05 du 19 novembre 2026 modifiant le règlement ANC n° 2015-11 relatif aux comptes annuels des entreprises d'assurance](reglement_2026_05/README.md): 4 articles
 - [Règlement ANC n° 2015-04 du 4 juin 2015 relatif aux comptes annuels des organismes de logement social](reglement_2015_04/README.md): 30 articles
-- [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général, version consolidée du 1er janvier 2019 (articles tenus)](reglement_2014_03_2019/README.md): 1 articles
+- [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général, version consolidée du 1er janvier 2019 (articles tenus)](reglement_2014_03_2019/README.md): 3 articles
 - [Règlement ANC n° 2018-01 du 20 avril 2018 modifiant le règlement ANC N°2014-03 relatif au plan comptable général](reglement_2018_01/README.md): 23 articles
 - [Règlement ANC n° 2018-02 du 6 juillet 2018 modifiant le règlement ANC N°2014-03 relatif au plan comptable général](reglement_2018_02/README.md): 5 articles
 - [Règlement ANC n° 2018-03 du 12 octobre 2018 relatif aux comptes d’ensemble des partis ou groupements politiques](reglement_2018_03/README.md): 74 articles

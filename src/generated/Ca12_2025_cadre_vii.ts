@@ -17,38 +17,78 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as cgian2_242_0C from "./Cgian2_242_0_c.js"
 
-const $P0 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 33, 12, 33, 18, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P1 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 34, 12, 34, 18, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P2 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 35, 12, 35, 18, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P3 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 36, 12, 36, 18, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P4 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 37, 12, 37, 18, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P5 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 38, 12, 38, 35, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P6 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 93, 5, 94, 14, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P7 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 95, 45, 95, 62, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P8 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 98, 28, 98, 36, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P9 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 101, 28, 101, 43, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P10 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 105, 5, 106, 92, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P11 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 109, 28, 109, 43, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P12 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 117, 12, 117, 13, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P13 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 120, 23, 125, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P14 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 126, 3, 126, 36, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P15 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 127, 3, 127, 36, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P16 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 128, 3, 128, 36, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P17 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 132, 12, 132, 16, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P18 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 133, 12, 133, 20, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P19 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 134, 12, 134, 19, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P20 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 138, 26, 143, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P21 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 144, 3, 144, 30, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P22 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 145, 3, 145, 31, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P23 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 146, 3, 146, 31, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P24 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 147, 3, 147, 49, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P25 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 148, 30, 153, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P26 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 154, 3, 154, 36, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P27 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 155, 3, 155, 34, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P28 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 156, 29, 161, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P29 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 162, 3, 162, 35, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-const $P30 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 163, 3, 163, 35, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P0 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 45, 12, 45, 18, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P1 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 46, 12, 46, 18, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P2 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 47, 12, 47, 18, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P3 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 48, 12, 48, 18, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P4 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 49, 12, 49, 18, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P5 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 50, 12, 50, 35, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P6 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 61, 12, 61, 22, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P7 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 62, 12, 62, 27, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P8 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 63, 12, 63, 30, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P9 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 64, 12, 64, 27, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P10 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 65, 12, 65, 21, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P11 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 120, 5, 121, 14, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P12 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 122, 45, 122, 62, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P13 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 125, 28, 125, 36, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P14 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 128, 28, 128, 43, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P15 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 132, 5, 133, 92, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P16 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 136, 28, 136, 43, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P17 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 139, 27, 144, 4, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P18 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 151, 5, 153, 50, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P19 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 155, 5, 162, 14, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P20 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 164, 5, 164, 52, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P21 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 164, 40, 164, 45, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P22 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 166, 5, 167, 58, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P23 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 166, 54, 166, 59, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P24 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 169, 5, 170, 53, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P25 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 178, 12, 178, 13, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P26 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 181, 23, 186, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P27 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 187, 3, 187, 36, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P28 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 188, 3, 188, 36, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P29 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 189, 3, 189, 36, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P30 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 193, 12, 193, 16, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P31 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 194, 12, 194, 20, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P32 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 195, 12, 195, 19, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P33 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 199, 26, 204, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P34 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 205, 3, 205, 30, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P35 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 206, 3, 206, 31, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P36 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 207, 3, 207, 31, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P37 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 208, 3, 208, 49, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P38 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 209, 30, 214, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P39 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 215, 3, 215, 36, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P40 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 216, 3, 216, 34, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P41 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 217, 29, 222, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P42 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 223, 3, 223, 35, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P43 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 224, 3, 224, 35, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P44 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 228, 12, 228, 18, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P45 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 229, 12, 229, 26, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P46 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 230, 12, 230, 20, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P47 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 231, 12, 231, 16, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P48 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 232, 12, 232, 17, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P49 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 236, 28, 242, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P50 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 243, 3, 243, 30, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P51 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 244, 3, 244, 43, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P52 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 245, 3, 245, 29, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P53 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 246, 36, 252, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P54 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 253, 3, 253, 43, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P55 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 254, 3, 254, 41, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P56 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 256, 30, 262, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P57 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 263, 3, 263, 31, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P58 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 264, 26, 270, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P59 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 271, 3, 271, 36, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P60 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 272, 3, 272, 31, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P61 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 273, 27, 279, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P62 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 280, 3, 280, 28, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P63 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 284, 12, 284, 17, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P64 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 285, 12, 285, 24, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P65 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 289, 27, 295, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P66 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 296, 3, 296, 33, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P67 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 297, 3, 297, 32, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P68 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 298, 34, 304, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
+const $P69 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 305, 3, 305, 35, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
 
 export interface DemandeDeRemboursement {
   readonly caseA: R.Money;
@@ -57,6 +97,14 @@ export interface DemandeDeRemboursement {
   readonly caseD: R.Money;
   readonly caseE: R.Money;
   readonly creditNonRemboursable: R.Money;
+}
+
+export interface RecevabiliteDeLaDemande {
+  readonly applicable: boolean;
+  readonly montantMinimal: R.Money;
+  readonly auDelaDuMaximum: boolean;
+  readonly sousLeMinimum: boolean;
+  readonly recevable: boolean;
 }
 
 export interface TestRemboursement {
@@ -69,7 +117,28 @@ export interface TestSeuilDe150Euros {
   readonly cession: DemandeDeRemboursement;
 }
 
+export interface TestRecevabilite {
+  readonly credit: RecevabiliteDeLaDemande;
+  readonly petiteDemande: RecevabiliteDeLaDemande;
+  readonly excedent: RecevabiliteDeLaDemande;
+  readonly trop: RecevabiliteDeLaDemande;
+  readonly grand: RecevabiliteDeLaDemande;
+}
+
+export interface TestRecevabiliteDates {
+  readonly avant: RecevabiliteDeLaDemande;
+  readonly premierJour: RecevabiliteDeLaDemande;
+}
+
 export interface DemandeDeRemboursementIn {
+  readonly ligne29In: R.Money;
+  readonly ligne34In: R.Money;
+  readonly remboursementDemandeIn: R.Money;
+  readonly cessionDecesOuEntreeDansUnGroupeIn: boolean;
+}
+
+export interface RecevabiliteDeLaDemandeIn {
+  readonly dateAppreciationIn: R.CDate;
   readonly ligne29In: R.Money;
   readonly ligne34In: R.Money;
   readonly remboursementDemandeIn: R.Money;
@@ -82,7 +151,13 @@ export interface TestRemboursementIn {
 export interface TestSeuilDe150EurosIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30];
+export interface TestRecevabiliteIn {
+}
+
+export interface TestRecevabiliteDatesIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69];
 
 export function demandeDeRemboursement(demandeDeRemboursementIn: DemandeDeRemboursementIn): DemandeDeRemboursement {
   let ligne29!: R.Money;
@@ -113,7 +188,7 @@ export function demandeDeRemboursement(demandeDeRemboursementIn: DemandeDeRembou
   } else {
      caseA__1 = BigInt(0);
   }
-  caseA__2 = R.present([caseA__1, loc[6]] as const);
+  caseA__2 = R.present([caseA__1, loc[11]] as const);
   if (caseA__2.tag === "Absent") {
     R.error("NoValue", loc[0]);
   }
@@ -121,7 +196,7 @@ export function demandeDeRemboursement(demandeDeRemboursementIn: DemandeDeRembou
     arg = caseA__2.value;
     caseA = arg[0];
   }
-  caseB__1 = R.present([ligne34, loc[8]] as const);
+  caseB__1 = R.present([ligne34, loc[13]] as const);
   if (caseB__1.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -129,7 +204,7 @@ export function demandeDeRemboursement(demandeDeRemboursementIn: DemandeDeRembou
     arg = caseB__1.value;
     caseB = arg[0];
   }
-  caseC__1 = R.present([(caseA + caseB), loc[9]] as const);
+  caseC__1 = R.present([(caseA + caseB), loc[14]] as const);
   if (caseC__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -146,7 +221,7 @@ export function demandeDeRemboursement(demandeDeRemboursementIn: DemandeDeRembou
         caseD__1 = R.roundMoney(remboursementDemande);
      }
   }
-  caseD__2 = R.present([caseD__1, loc[10]] as const);
+  caseD__2 = R.present([caseD__1, loc[15]] as const);
   if (caseD__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -154,7 +229,7 @@ export function demandeDeRemboursement(demandeDeRemboursementIn: DemandeDeRembou
     arg = caseD__2.value;
     caseD = arg[0];
   }
-  caseE__1 = R.present([(caseC - caseD), loc[11]] as const);
+  caseE__1 = R.present([(caseC - caseD), loc[16]] as const);
   if (caseE__1.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -162,7 +237,7 @@ export function demandeDeRemboursement(demandeDeRemboursementIn: DemandeDeRembou
     arg = caseE__1.value;
     caseE = arg[0];
   }
-  creditNonRemboursable__1 = R.present([(ligne29 - caseA), loc[7]] as const);
+  creditNonRemboursable__1 = R.present([(ligne29 - caseA), loc[12]] as const);
   if (creditNonRemboursable__1.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -173,6 +248,119 @@ export function demandeDeRemboursement(demandeDeRemboursementIn: DemandeDeRembou
   return { caseA: caseA, caseB: caseB, caseC: caseC, caseD: caseD, caseE: caseE, creditNonRemboursable: creditNonRemboursable };
 }
 
+export function recevabiliteDeLaDemande(recevabiliteDeLaDemandeIn: RecevabiliteDeLaDemandeIn): RecevabiliteDeLaDemande {
+  let dateAppreciation!: R.CDate;
+  let ligne29!: R.Money;
+  let ligne34!: R.Money;
+  let remboursementDemande!: R.Money;
+  let cessionDecesOuEntreeDansUnGroupe!: boolean;
+  let cadre!: R.Option<readonly [DemandeDeRemboursement, R.SourcePosition]>;
+  let result!: DemandeDeRemboursement;
+  let result1!: DemandeDeRemboursement;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let result__1!: cgian2_242_0C.TexteApplicable;
+  let result1__1!: cgian2_242_0C.TexteApplicable;
+  let applicable1!: cgian2_242_0C.Texte;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let arg!: any;
+  let montantMinimal!: R.Money;
+  let montantMinimal__1!: R.Money;
+  let result__2!: cgian2_242_0C.MontantMinimal;
+  let result1__2!: cgian2_242_0C.MontantMinimal;
+  let montantMinimal__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let auDelaDuMaximum!: boolean;
+  let auDelaDuMaximum__1!: DemandeDeRemboursement;
+  let auDelaDuMaximum__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let sousLeMinimum!: boolean;
+  let sousLeMinimum__1!: DemandeDeRemboursement;
+  let sousLeMinimum__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let recevable!: boolean;
+  let recevable__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  dateAppreciation = recevabiliteDeLaDemandeIn.dateAppreciationIn;
+  ligne29 = recevabiliteDeLaDemandeIn.ligne29In;
+  ligne34 = recevabiliteDeLaDemandeIn.ligne34In;
+  remboursementDemande = recevabiliteDeLaDemandeIn.remboursementDemandeIn;
+  cessionDecesOuEntreeDansUnGroupe = recevabiliteDeLaDemandeIn.cessionDecesOuEntreeDansUnGroupeIn;
+  result = demandeDeRemboursement({ ligne29In: ligne29, ligne34In: ligne34, remboursementDemandeIn: remboursementDemande, cessionDecesOuEntreeDansUnGroupeIn: cessionDecesOuEntreeDansUnGroupe });
+  result1 = { caseA: result.caseA, caseB: result.caseB, caseC: result.caseC, caseD: result.caseD, caseE: result.caseE, creditNonRemboursable: result.creditNonRemboursable };
+  cadre = R.present([result1, loc[17]] as const);
+  result__1 = cgian2_242_0C.texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1__1 = { texte: result__1.texte };
+  applicable1 = result1__1.texte;
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Cgian22420c2013_06_07") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgian22420c2015_01_01") {
+    applicable__1 = false;
+  }
+  applicable__2 = R.present([(!applicable__1), loc[18]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if (applicable) {
+    result__2 = cgian2_242_0C.montantMinimal({ dateAppreciationIn: dateAppreciation, demandeIn: R.inj("RegimeSimplifie", R.UNIT, 1), membreDeGroupeIn: false, creditIn: R.roundMoney(remboursementDemande) });
+    result1__2 = { montantMinimal: result__2.montantMinimal, recevable: result__2.recevable };
+    montantMinimal__1 = result1__2.montantMinimal;
+  } else {
+     montantMinimal__1 = BigInt(0);
+  }
+  montantMinimal__2 = R.present([montantMinimal__1, loc[19]] as const);
+  if (montantMinimal__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (montantMinimal__2.tag === "Present") {
+    arg = montantMinimal__2.value;
+    montantMinimal = arg[0];
+  }
+  if (cadre.tag === "Absent") {
+    R.error("NoValue", loc[21]);
+  }
+  else if (cadre.tag === "Present") {
+    arg = cadre.value;
+    auDelaDuMaximum__1 = arg[0];
+  }
+  auDelaDuMaximum__2 = R.present([(R.roundMoney(remboursementDemande) > auDelaDuMaximum__1.caseC), loc[20]] as const);
+  if (auDelaDuMaximum__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (auDelaDuMaximum__2.tag === "Present") {
+    arg = auDelaDuMaximum__2.value;
+    auDelaDuMaximum = arg[0];
+  }
+  if (cadre.tag === "Absent") {
+    R.error("NoValue", loc[23]);
+  }
+  else if (cadre.tag === "Present") {
+    arg = cadre.value;
+    sousLeMinimum__1 = arg[0];
+  }
+  sousLeMinimum__2 = R.present([(applicable && ((R.roundMoney(remboursementDemande) > sousLeMinimum__1.caseB) && (R.roundMoney(remboursementDemande) < montantMinimal))), loc[22]] as const);
+  if (sousLeMinimum__2.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (sousLeMinimum__2.tag === "Present") {
+    arg = sousLeMinimum__2.value;
+    sousLeMinimum = arg[0];
+  }
+  recevable__1 = R.present([(applicable && ((R.roundMoney(remboursementDemande) > BigInt(0)) && ((!auDelaDuMaximum) && (!sousLeMinimum)))), loc[24]] as const);
+  if (recevable__1.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (recevable__1.tag === "Present") {
+    arg = recevable__1.value;
+    recevable = arg[0];
+  }
+  return { applicable: applicable, montantMinimal: montantMinimal, auDelaDuMaximum: auDelaDuMaximum, sousLeMinimum: sousLeMinimum, recevable: recevable };
+}
+
 export function testRemboursement(testRemboursementIn: TestRemboursementIn): TestRemboursement {
   let r!: DemandeDeRemboursement;
   let result!: DemandeDeRemboursement;
@@ -181,9 +369,9 @@ export function testRemboursement(testRemboursementIn: TestRemboursementIn): Tes
   let arg!: readonly [DemandeDeRemboursement, R.SourcePosition];
   result = demandeDeRemboursement({ ligne29In: BigInt(3000000000), ligne34In: BigInt(150000), remboursementDemandeIn: BigInt(2000000050), cessionDecesOuEntreeDansUnGroupeIn: false });
   result1 = { caseA: result.caseA, caseB: result.caseB, caseC: result.caseC, caseD: result.caseD, caseE: result.caseE, creditNonRemboursable: result.creditNonRemboursable };
-  r__1 = R.present([result1, loc[13]] as const);
+  r__1 = R.present([result1, loc[26]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[25]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -191,15 +379,15 @@ export function testRemboursement(testRemboursementIn: TestRemboursementIn): Tes
   }
   if ((!(r.caseC === BigInt(3000150000)))) {
     r;
-    R.error("AssertionFailed", loc[14]);
+    R.error("AssertionFailed", loc[27]);
   }
   if ((!(r.caseD === BigInt(2000000100)))) {
     r;
-    R.error("AssertionFailed", loc[15]);
+    R.error("AssertionFailed", loc[28]);
   }
   if ((!(r.caseE === BigInt(1000149900)))) {
     r;
-    R.error("AssertionFailed", loc[16]);
+    R.error("AssertionFailed", loc[29]);
   }
   return { r: r };
 }
@@ -220,9 +408,9 @@ export function testSeuilDe150Euros(testSeuilDe150EurosIn: TestSeuilDe150EurosIn
   let cession__1!: R.Option<readonly [DemandeDeRemboursement, R.SourcePosition]>;
   result = demandeDeRemboursement({ ligne29In: BigInt(14900), ligne34In: BigInt(6000), remboursementDemandeIn: BigInt(50000), cessionDecesOuEntreeDansUnGroupeIn: false });
   result1 = { caseA: result.caseA, caseB: result.caseB, caseC: result.caseC, caseD: result.caseD, caseE: result.caseE, creditNonRemboursable: result.creditNonRemboursable };
-  sous__1 = R.present([result1, loc[20]] as const);
+  sous__1 = R.present([result1, loc[33]] as const);
   if (sous__1.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[30]);
   }
   else if (sous__1.tag === "Present") {
     arg = sous__1.value;
@@ -230,9 +418,9 @@ export function testSeuilDe150Euros(testSeuilDe150EurosIn: TestSeuilDe150EurosIn
   }
   result__1 = demandeDeRemboursement({ ligne29In: BigInt(15000), ligne34In: BigInt(0), remboursementDemandeIn: BigInt(15000), cessionDecesOuEntreeDansUnGroupeIn: false });
   result1__1 = { caseA: result__1.caseA, caseB: result__1.caseB, caseC: result__1.caseC, caseD: result__1.caseD, caseE: result__1.caseE, creditNonRemboursable: result__1.creditNonRemboursable };
-  auSeuil__1 = R.present([result1__1, loc[25]] as const);
+  auSeuil__1 = R.present([result1__1, loc[38]] as const);
   if (auSeuil__1.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[31]);
   }
   else if (auSeuil__1.tag === "Present") {
     arg = auSeuil__1.value;
@@ -240,9 +428,9 @@ export function testSeuilDe150Euros(testSeuilDe150EurosIn: TestSeuilDe150EurosIn
   }
   result__2 = demandeDeRemboursement({ ligne29In: BigInt(14900), ligne34In: BigInt(0), remboursementDemandeIn: BigInt(14900), cessionDecesOuEntreeDansUnGroupeIn: true });
   result1__2 = { caseA: result__2.caseA, caseB: result__2.caseB, caseC: result__2.caseC, caseD: result__2.caseD, caseE: result__2.caseE, creditNonRemboursable: result__2.creditNonRemboursable };
-  cession__1 = R.present([result1__2, loc[28]] as const);
+  cession__1 = R.present([result1__2, loc[41]] as const);
   if (cession__1.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[32]);
   }
   else if (cession__1.tag === "Present") {
     arg = cession__1.value;
@@ -250,37 +438,193 @@ export function testSeuilDe150Euros(testSeuilDe150EurosIn: TestSeuilDe150EurosIn
   }
   if ((!(sous.caseA === BigInt(0)))) {
     sous;
-    R.error("AssertionFailed", loc[21]);
+    R.error("AssertionFailed", loc[34]);
   }
   if ((!(sous.caseC === BigInt(6000)))) {
     sous;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[35]);
   }
   if ((!(sous.caseD === BigInt(6000)))) {
     sous;
-    R.error("AssertionFailed", loc[23]);
+    R.error("AssertionFailed", loc[36]);
   }
   if ((!(sous.creditNonRemboursable === BigInt(14900)))) {
     sous;
-    R.error("AssertionFailed", loc[24]);
+    R.error("AssertionFailed", loc[37]);
   }
   if ((!(auSeuil.caseA === BigInt(15000)))) {
     auSeuil;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[39]);
   }
   if ((!(auSeuil.caseE === BigInt(0)))) {
     auSeuil;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[40]);
   }
   if ((!(cession.caseA === BigInt(14900)))) {
     cession;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[42]);
   }
   if ((!(cession.caseD === BigInt(14900)))) {
     cession;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[43]);
   }
   return { sous: sous, auSeuil: auSeuil, cession: cession };
+}
+
+export function testRecevabilite(testRecevabiliteIn: TestRecevabiliteIn): TestRecevabilite {
+  let credit!: RecevabiliteDeLaDemande;
+  let result!: RecevabiliteDeLaDemande;
+  let result1!: RecevabiliteDeLaDemande;
+  let credit__1!: R.Option<readonly [RecevabiliteDeLaDemande, R.SourcePosition]>;
+  let arg!: readonly [RecevabiliteDeLaDemande, R.SourcePosition];
+  let petiteDemande!: RecevabiliteDeLaDemande;
+  let result__1!: RecevabiliteDeLaDemande;
+  let result1__1!: RecevabiliteDeLaDemande;
+  let petiteDemande__1!: R.Option<readonly [RecevabiliteDeLaDemande, R.SourcePosition]>;
+  let excedent!: RecevabiliteDeLaDemande;
+  let result__2!: RecevabiliteDeLaDemande;
+  let result1__2!: RecevabiliteDeLaDemande;
+  let excedent__1!: R.Option<readonly [RecevabiliteDeLaDemande, R.SourcePosition]>;
+  let trop!: RecevabiliteDeLaDemande;
+  let result__3!: RecevabiliteDeLaDemande;
+  let result1__3!: RecevabiliteDeLaDemande;
+  let trop__1!: R.Option<readonly [RecevabiliteDeLaDemande, R.SourcePosition]>;
+  let grand!: RecevabiliteDeLaDemande;
+  let result__4!: RecevabiliteDeLaDemande;
+  let result1__4!: RecevabiliteDeLaDemande;
+  let grand__1!: R.Option<readonly [RecevabiliteDeLaDemande, R.SourcePosition]>;
+  result = recevabiliteDeLaDemande({ dateAppreciationIn: R.date(2026, 12, 13), ligne29In: BigInt(100000), ligne34In: BigInt(0), remboursementDemandeIn: BigInt(15000), cessionDecesOuEntreeDansUnGroupeIn: false });
+  result1 = { applicable: result.applicable, montantMinimal: result.montantMinimal, auDelaDuMaximum: result.auDelaDuMaximum, sousLeMinimum: result.sousLeMinimum, recevable: result.recevable };
+  credit__1 = R.present([result1, loc[49]] as const);
+  if (credit__1.tag === "Absent") {
+    R.error("NoValue", loc[44]);
+  }
+  else if (credit__1.tag === "Present") {
+    arg = credit__1.value;
+    credit = arg[0];
+  }
+  result__1 = recevabiliteDeLaDemande({ dateAppreciationIn: R.date(2026, 12, 13), ligne29In: BigInt(100000), ligne34In: BigInt(6000), remboursementDemandeIn: BigInt(14900), cessionDecesOuEntreeDansUnGroupeIn: false });
+  result1__1 = { applicable: result__1.applicable, montantMinimal: result__1.montantMinimal, auDelaDuMaximum: result__1.auDelaDuMaximum, sousLeMinimum: result__1.sousLeMinimum, recevable: result__1.recevable };
+  petiteDemande__1 = R.present([result1__1, loc[53]] as const);
+  if (petiteDemande__1.tag === "Absent") {
+    R.error("NoValue", loc[45]);
+  }
+  else if (petiteDemande__1.tag === "Present") {
+    arg = petiteDemande__1.value;
+    petiteDemande = arg[0];
+  }
+  result__2 = recevabiliteDeLaDemande({ dateAppreciationIn: R.date(2026, 12, 13), ligne29In: BigInt(14900), ligne34In: BigInt(6000), remboursementDemandeIn: BigInt(6000), cessionDecesOuEntreeDansUnGroupeIn: false });
+  result1__2 = { applicable: result__2.applicable, montantMinimal: result__2.montantMinimal, auDelaDuMaximum: result__2.auDelaDuMaximum, sousLeMinimum: result__2.sousLeMinimum, recevable: result__2.recevable };
+  excedent__1 = R.present([result1__2, loc[56]] as const);
+  if (excedent__1.tag === "Absent") {
+    R.error("NoValue", loc[46]);
+  }
+  else if (excedent__1.tag === "Present") {
+    arg = excedent__1.value;
+    excedent = arg[0];
+  }
+  result__3 = recevabiliteDeLaDemande({ dateAppreciationIn: R.date(2026, 12, 13), ligne29In: BigInt(14900), ligne34In: BigInt(6000), remboursementDemandeIn: BigInt(6100), cessionDecesOuEntreeDansUnGroupeIn: false });
+  result1__3 = { applicable: result__3.applicable, montantMinimal: result__3.montantMinimal, auDelaDuMaximum: result__3.auDelaDuMaximum, sousLeMinimum: result__3.sousLeMinimum, recevable: result__3.recevable };
+  trop__1 = R.present([result1__3, loc[58]] as const);
+  if (trop__1.tag === "Absent") {
+    R.error("NoValue", loc[47]);
+  }
+  else if (trop__1.tag === "Present") {
+    arg = trop__1.value;
+    trop = arg[0];
+  }
+  result__4 = recevabiliteDeLaDemande({ dateAppreciationIn: R.date(2026, 12, 13), ligne29In: BigInt(3000000000), ligne34In: BigInt(0), remboursementDemandeIn: BigInt(2500000000), cessionDecesOuEntreeDansUnGroupeIn: false });
+  result1__4 = { applicable: result__4.applicable, montantMinimal: result__4.montantMinimal, auDelaDuMaximum: result__4.auDelaDuMaximum, sousLeMinimum: result__4.sousLeMinimum, recevable: result__4.recevable };
+  grand__1 = R.present([result1__4, loc[61]] as const);
+  if (grand__1.tag === "Absent") {
+    R.error("NoValue", loc[48]);
+  }
+  else if (grand__1.tag === "Present") {
+    arg = grand__1.value;
+    grand = arg[0];
+  }
+  if ((!credit.applicable)) {
+    credit;
+    R.error("AssertionFailed", loc[50]);
+  }
+  if ((!(credit.montantMinimal === BigInt(15000)))) {
+    credit;
+    R.error("AssertionFailed", loc[51]);
+  }
+  if ((!credit.recevable)) {
+    credit;
+    R.error("AssertionFailed", loc[52]);
+  }
+  if ((!petiteDemande.sousLeMinimum)) {
+    petiteDemande;
+    R.error("AssertionFailed", loc[54]);
+  }
+  if ((!(!petiteDemande.recevable))) {
+    petiteDemande;
+    R.error("AssertionFailed", loc[55]);
+  }
+  if ((!excedent.recevable)) {
+    excedent;
+    R.error("AssertionFailed", loc[57]);
+  }
+  if ((!trop.auDelaDuMaximum)) {
+    trop;
+    R.error("AssertionFailed", loc[59]);
+  }
+  if ((!(!trop.recevable))) {
+    trop;
+    R.error("AssertionFailed", loc[60]);
+  }
+  if ((!grand.recevable)) {
+    grand;
+    R.error("AssertionFailed", loc[62]);
+  }
+  return { credit: credit, petiteDemande: petiteDemande, excedent: excedent, trop: trop, grand: grand };
+}
+
+export function testRecevabiliteDates(testRecevabiliteDatesIn: TestRecevabiliteDatesIn): TestRecevabiliteDates {
+  let avant!: RecevabiliteDeLaDemande;
+  let result!: RecevabiliteDeLaDemande;
+  let result1!: RecevabiliteDeLaDemande;
+  let avant__1!: R.Option<readonly [RecevabiliteDeLaDemande, R.SourcePosition]>;
+  let arg!: readonly [RecevabiliteDeLaDemande, R.SourcePosition];
+  let premierJour!: RecevabiliteDeLaDemande;
+  let result__1!: RecevabiliteDeLaDemande;
+  let result1__1!: RecevabiliteDeLaDemande;
+  let premierJour__1!: R.Option<readonly [RecevabiliteDeLaDemande, R.SourcePosition]>;
+  result = recevabiliteDeLaDemande({ dateAppreciationIn: R.date(2013, 6, 6), ligne29In: BigInt(100000), ligne34In: BigInt(0), remboursementDemandeIn: BigInt(50000), cessionDecesOuEntreeDansUnGroupeIn: false });
+  result1 = { applicable: result.applicable, montantMinimal: result.montantMinimal, auDelaDuMaximum: result.auDelaDuMaximum, sousLeMinimum: result.sousLeMinimum, recevable: result.recevable };
+  avant__1 = R.present([result1, loc[65]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[63]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  result__1 = recevabiliteDeLaDemande({ dateAppreciationIn: R.date(2013, 6, 7), ligne29In: BigInt(100000), ligne34In: BigInt(0), remboursementDemandeIn: BigInt(50000), cessionDecesOuEntreeDansUnGroupeIn: false });
+  result1__1 = { applicable: result__1.applicable, montantMinimal: result__1.montantMinimal, auDelaDuMaximum: result__1.auDelaDuMaximum, sousLeMinimum: result__1.sousLeMinimum, recevable: result__1.recevable };
+  premierJour__1 = R.present([result1__1, loc[68]] as const);
+  if (premierJour__1.tag === "Absent") {
+    R.error("NoValue", loc[64]);
+  }
+  else if (premierJour__1.tag === "Present") {
+    arg = premierJour__1.value;
+    premierJour = arg[0];
+  }
+  if ((!(!avant.applicable))) {
+    avant;
+    R.error("AssertionFailed", loc[66]);
+  }
+  if ((!(!avant.recevable))) {
+    avant;
+    R.error("AssertionFailed", loc[67]);
+  }
+  if ((!premierJour.recevable)) {
+    premierJour;
+    R.error("AssertionFailed", loc[69]);
+  }
+  return { avant: avant, premierJour: premierJour };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -394,6 +738,160 @@ export const __tests: Record<string, () => unknown> = {
     }
     testSeuilDe150EurosTest = testSeuilDe150Euros1;
     return testSeuilDe150EurosTest;
+  },
+  "TestRecevabilité": () => {
+    let testRecevabilite1!: TestRecevabilite;
+    let testRecevabiliteTest!: TestRecevabilite;
+    testRecevabilite1 = testRecevabilite({  });
+    if ((!(testRecevabilite1.credit.applicable === true))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.credit.montantMinimal === BigInt(15000)))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[7], "Automatic test for montant_minimal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.credit.auDelaDuMaximum === false))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[8], "Automatic test for au_delà_du_maximum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.credit.sousLeMinimum === false))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[9], "Automatic test for sous_le_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.credit.recevable === true))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[10], "Automatic test for recevable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.petiteDemande.applicable === true))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.petiteDemande.montantMinimal === BigInt(15000)))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[7], "Automatic test for montant_minimal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.petiteDemande.auDelaDuMaximum === false))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[8], "Automatic test for au_delà_du_maximum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.petiteDemande.sousLeMinimum === true))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[9], "Automatic test for sous_le_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.petiteDemande.recevable === false))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[10], "Automatic test for recevable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.excedent.applicable === true))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.excedent.montantMinimal === BigInt(15000)))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[7], "Automatic test for montant_minimal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.excedent.auDelaDuMaximum === false))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[8], "Automatic test for au_delà_du_maximum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.excedent.sousLeMinimum === false))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[9], "Automatic test for sous_le_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.excedent.recevable === true))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[10], "Automatic test for recevable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.trop.applicable === true))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.trop.montantMinimal === BigInt(15000)))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[7], "Automatic test for montant_minimal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.trop.auDelaDuMaximum === true))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[8], "Automatic test for au_delà_du_maximum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.trop.sousLeMinimum === true))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[9], "Automatic test for sous_le_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.trop.recevable === false))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[10], "Automatic test for recevable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.grand.applicable === true))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.grand.montantMinimal === BigInt(15000)))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[7], "Automatic test for montant_minimal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.grand.auDelaDuMaximum === false))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[8], "Automatic test for au_delà_du_maximum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.grand.sousLeMinimum === false))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[9], "Automatic test for sous_le_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabilite1.grand.recevable === true))) {
+      testRecevabilite1;
+      R.error("AssertionFailed", loc[10], "Automatic test for recevable: inconsistency between interpreter and runtime detected");
+    }
+    testRecevabiliteTest = testRecevabilite1;
+    return testRecevabiliteTest;
+  },
+  "TestRecevabilitéDates": () => {
+    let testRecevabiliteDates1!: TestRecevabiliteDates;
+    let testRecevabiliteDatesTest!: TestRecevabiliteDates;
+    testRecevabiliteDates1 = testRecevabiliteDates({  });
+    if ((!(testRecevabiliteDates1.avant.applicable === false))) {
+      testRecevabiliteDates1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabiliteDates1.avant.montantMinimal === BigInt(0)))) {
+      testRecevabiliteDates1;
+      R.error("AssertionFailed", loc[7], "Automatic test for montant_minimal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabiliteDates1.avant.auDelaDuMaximum === false))) {
+      testRecevabiliteDates1;
+      R.error("AssertionFailed", loc[8], "Automatic test for au_delà_du_maximum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabiliteDates1.avant.sousLeMinimum === false))) {
+      testRecevabiliteDates1;
+      R.error("AssertionFailed", loc[9], "Automatic test for sous_le_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabiliteDates1.avant.recevable === false))) {
+      testRecevabiliteDates1;
+      R.error("AssertionFailed", loc[10], "Automatic test for recevable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabiliteDates1.premierJour.applicable === true))) {
+      testRecevabiliteDates1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabiliteDates1.premierJour.montantMinimal === BigInt(15000)))) {
+      testRecevabiliteDates1;
+      R.error("AssertionFailed", loc[7], "Automatic test for montant_minimal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabiliteDates1.premierJour.auDelaDuMaximum === false))) {
+      testRecevabiliteDates1;
+      R.error("AssertionFailed", loc[8], "Automatic test for au_delà_du_maximum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabiliteDates1.premierJour.sousLeMinimum === false))) {
+      testRecevabiliteDates1;
+      R.error("AssertionFailed", loc[9], "Automatic test for sous_le_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRecevabiliteDates1.premierJour.recevable === true))) {
+      testRecevabiliteDates1;
+      R.error("AssertionFailed", loc[10], "Automatic test for recevable: inconsistency between interpreter and runtime detected");
+    }
+    testRecevabiliteDatesTest = testRecevabiliteDates1;
+    return testRecevabiliteDatesTest;
   },
 }
 

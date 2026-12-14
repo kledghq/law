@@ -28,6 +28,17 @@ avant le 1er janvier 2025, aucun texte tenu ici ne s'applique. Les
 règlements ANC n° 2026-01 (crypto-actifs : comptes 513 à 5133 et 52221) et
 2026-03 (intitulé du compte 6454) ne sont pas encore dans la consolidation.
 
+`NatureDesVentes` dit, d'après les intitulés du compte 70 et de ses
+subdivisions, si un compte de ventes enregistre des ventes de biens (701 à
+703 « Ventes de produits [...] », 707 « Ventes de marchandises ») ou des
+services (704 « Travaux », 705 « Études », 706 « Prestations de services »),
+ce que les seuils de la franchise en base et de la taxe sur les salaires
+distinguent. Lecture : 708 « Produits des activités annexes » et ses
+subdivisions (locations, commissions, ports, bonis sur emballages...) ne
+disent pas lequel, ni 70 seul : selon l'opération ; un compte de 709 suit
+les ventes que nomme sa subdivision (7091, 7092, 7097 : biens ; 7094 à 7096 :
+services ; 7098 : selon l'opération).
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -56,6 +67,30 @@ déclaration champ d'application CompteDuPlan:
   résultat dans_la_liste contenu booléen
   résultat facultatif contenu booléen
   résultat du_plan_minimal contenu booléen
+déclaration énumération NatureDesProduits:
+  # Ventes de biens : produits fabriqués ou marchandises.
+  -- VenteDeBiens
+  # Travaux, études, prestations de services.
+  -- PrestationDeServices
+  # L'intitulé ne dit pas si ce sont des biens ou des services (708, 7098,
+  # 709 sans subdivision, 70).
+  -- SelonLOpération
+  # Le numéro n'est pas du compte 70.
+  -- HorsDuCompte70
+
+déclaration champ d'application NatureDesVentes:
+  entrée date_appréciation contenu date
+  # Les trois premiers chiffres du compte (706 pour 706100).
+  entrée racine contenu entier
+  # Ses quatre premiers chiffres (7097 pour 70970), 0 pour un compte à trois
+  # chiffres.
+  entrée subdivision contenu entier
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat nature contenu NatureDesProduits
+  # Un rabais, une remise ou une ristourne accordé (709), qui vient en
+  # diminution des ventes.
+  résultat rabais_remises_ristournes contenu booléen
 
 déclaration énumération Rôle:
   # 207 « Fonds commercial »
@@ -1739,6 +1774,42 @@ champ d'application PlanDeComptes:
   ]
 ```
 
+```catala
+# Nature des ventes du compte 70, lue dans les intitulés de la liste.
+champ d'application NatureDesVentes:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # 701 « Ventes de produits finis », 702 « Ventes de produits
+  # intermédiaires », 703 « Ventes de produits résiduels », 707 « Ventes de
+  # marchandises » : des ventes de biens ; 704 « Travaux », 705 « Études »,
+  # 706 « Prestations de services » : des services ; 708 « Produits des
+  # activités annexes » : son intitulé ne le dit pas, ni celui de ses
+  # subdivisions, selon l'opération. 709 « Rabais, remises et ristournes
+  # accordés » suit les ventes que nomme sa subdivision (liste de l'article 1121-1).
+  étiquette hors_du_compte_70
+  définition nature égal à HorsDuCompte70
+
+  exception hors_du_compte_70
+  définition nature sous condition racine >= 700 et racine <= 709
+  conséquence égal à
+    si racine = 701 ou racine = 702 ou racine = 703 ou racine = 707
+    alors VenteDeBiens
+    sinon si racine = 704 ou racine = 705 ou racine = 706
+    alors PrestationDeServices
+    sinon si racine = 709 alors (
+      si subdivision = 7091 ou subdivision = 7092 ou subdivision = 7097
+      alors VenteDeBiens
+      sinon si subdivision = 7094 ou subdivision = 7095 ou subdivision = 7096
+      alors PrestationDeServices
+      sinon SelonLOpération)
+    sinon SelonLOpération
+
+  définition rabais_remises_ristournes égal à racine = 709
+```
+
 ### Tests
 
 ```catala
@@ -1894,6 +1965,62 @@ champ d'application TestPlanMinimalAvant2025:
     -- date_appréciation: |2024-12-31|
   }
   assertion nombre de p.plan_minimal = 0
+#[test]
+déclaration champ d'application TestNatureDesVentes:
+  résultat finis contenu NatureDesVentes
+  résultat marchandises contenu NatureDesVentes
+  résultat travaux contenu NatureDesVentes
+  résultat services contenu NatureDesVentes
+  résultat annexes contenu NatureDesVentes
+  résultat rabais_marchandises contenu NatureDesVentes
+  résultat rabais_études contenu NatureDesVentes
+  résultat rabais_annexes contenu NatureDesVentes
+  résultat banque contenu NatureDesVentes
+
+champ d'application TestNatureDesVentes:
+  définition finis égal à résultat de NatureDesVentes avec {
+    -- date_appréciation: |2025-01-01| -- racine: 701 -- subdivision: 0 }
+  assertion finis.applicable
+  assertion finis.nature = VenteDeBiens
+  définition marchandises égal à résultat de NatureDesVentes avec {
+    -- date_appréciation: |2025-01-01| -- racine: 707 -- subdivision: 7071 }
+  assertion marchandises.nature = VenteDeBiens
+  définition travaux égal à résultat de NatureDesVentes avec {
+    -- date_appréciation: |2025-01-01| -- racine: 704 -- subdivision: 0 }
+  assertion travaux.nature = PrestationDeServices
+  définition services égal à résultat de NatureDesVentes avec {
+    -- date_appréciation: |2025-01-01| -- racine: 706 -- subdivision: 7061 }
+  assertion services.nature = PrestationDeServices
+  assertion non services.rabais_remises_ristournes
+  définition annexes égal à résultat de NatureDesVentes avec {
+    -- date_appréciation: |2025-01-01| -- racine: 708 -- subdivision: 7083 }
+  assertion annexes.nature = SelonLOpération
+  définition rabais_marchandises égal à résultat de NatureDesVentes avec {
+    -- date_appréciation: |2025-01-01| -- racine: 709 -- subdivision: 7097 }
+  assertion rabais_marchandises.nature = VenteDeBiens
+  assertion rabais_marchandises.rabais_remises_ristournes
+  définition rabais_études égal à résultat de NatureDesVentes avec {
+    -- date_appréciation: |2025-01-01| -- racine: 709 -- subdivision: 7095 }
+  assertion rabais_études.nature = PrestationDeServices
+  définition rabais_annexes égal à résultat de NatureDesVentes avec {
+    -- date_appréciation: |2025-01-01| -- racine: 709 -- subdivision: 7098 }
+  assertion rabais_annexes.nature = SelonLOpération
+  définition banque égal à résultat de NatureDesVentes avec {
+    -- date_appréciation: |2025-01-01| -- racine: 512 -- subdivision: 5121 }
+  assertion banque.nature = HorsDuCompte70
+
+#[test]
+déclaration champ d'application TestNatureDesVentesDates:
+  résultat avant contenu NatureDesVentes
+  résultat aujourd_hui contenu NatureDesVentes
+
+champ d'application TestNatureDesVentesDates:
+  définition avant égal à résultat de NatureDesVentes avec {
+    -- date_appréciation: |2024-12-31| -- racine: 706 -- subdivision: 0 }
+  assertion non avant.applicable
+  définition aujourd_hui égal à résultat de NatureDesVentes avec {
+    -- date_appréciation: |2026-12-13| -- racine: 706 -- subdivision: 0 }
+  assertion aujourd_hui.applicable = vrai
 
 #[test]
 déclaration champ d'application TestComptesDesRôles:

@@ -196,7 +196,7 @@ SOURCES.append({
     "url": "https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/Reglements/Recueils/PCG_Janvier2019/PCG_2019.pdf",
     "first_page": 9,
     "footer": r"^PLAN COMPTABLE GENERAL VERSION CONSOLIDEE$|^Version du 1er janvier 2019$",
-    "only": ["932-1"],
+    "only": ["932-1", "944-40", "944-41"],
 })
 # The other regulations from 2018, as published (most amend a regulation
 # above, whose consolidated version already includes them): one entry each

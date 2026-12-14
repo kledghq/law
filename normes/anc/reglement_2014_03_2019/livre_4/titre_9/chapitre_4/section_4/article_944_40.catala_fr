@@ -1,0 +1,249 @@
+> Module Pcg2019_944_40
+
+## PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 944-40
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre IX : Tenue, structure et fonctionnement des comptes ; Chapitre IV : Fonctionnement des comptes ; Section 4 : Comptes de tiers (Classe 4)_
+
+**Comptes fournisseurs avant le règlement ANC n° 2022-06.** PCG, article
+944-40, dans la consolidation de l'ANC au 1er janvier 2019 (ancienne
+numérotation ; article 1214-40 depuis, module Pcg_1214_40). Le champ
+d'application `SensDesÉcritures` donne, pour une facture d'achat ou un avoir
+reçu, le compte fournisseur (401, ou 404 pour une immobilisation) et le sens
+dans lequel s'inscrivent ce compte, la contrepartie hors taxes (classe 6 ou
+comptes d'immobilisations) et les taxes récupérables (4456).
+
+Dates (lecture, comme pour l'article 932-1) : la date d'appréciation est le
+premier jour de l'exercice ; la consolidation de 2019 est tenue pour les
+exercices ouverts du 1er janvier 2019 au 31 décembre 2024. Avant 2019 aucun
+texte n'est tenu ici ; à compter de 2025, l'article 1214-40.
+
+Lecture retenue, comme pour l'article 1214-40 : l'article dit que 401 est
+« débité par le crédit [...] d'un compte de la classe 6 pour le montant des
+factures d'avoir reçues » ; il ne dit le sens ni du compte 404 et de son
+immobilisation pour un avoir, ni des taxes d'un avoir : `Absent`.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Consolidation2019
+
+déclaration champ d'application TexteApplicable:
+  # Premier jour de l'exercice.
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération NatureDeLAchat:
+  -- BiensOuServices
+  -- ImmobilisationIncorporelle
+  -- ImmobilisationCorporelle
+
+déclaration énumération Pièce:
+  -- Facture
+  -- Avoir
+
+déclaration énumération Sens:
+  -- Débit
+  -- Crédit
+
+déclaration champ d'application SensDesÉcritures:
+  entrée date_appréciation contenu date
+  entrée nature contenu NatureDeLAchat
+  entrée pièce contenu Pièce
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat compte_fournisseur contenu entier
+  résultat compte_des_taxes_récupérables contenu entier
+  résultat sens_du_compte_fournisseur contenu optionnel de Sens
+  # Comptes de la classe 6, ou comptes d'immobilisations, hors taxes
+  # récupérables.
+  résultat sens_de_la_contrepartie contenu optionnel de Sens
+  résultat sens_des_taxes_récupérables contenu optionnel de Sens
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_2019
+  définition texte égal à AucunTexte
+
+  étiquette consolidation_2019
+  exception avant_2019
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Consolidation2019
+
+  exception consolidation_2019
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version en vigueur au 2019-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG_2019.pdf, page 207
+
+40 : Fournisseurs et comptes rattachés
+
+Le compte 40 "Fournisseurs et comptes rattachés" enregistre les dettes et
+avances de fonds liées à l'acquisition de biens ou de services.
+
+Le compte 401 "Fournisseurs" est crédité du montant des factures d'achats de
+biens ou de prestations de services par le débit :  des comptes concernés de
+la classe 6 pour le montant hors taxes récupérables par l'entité ;  du compte
+4096 "Fournisseurs - Créances pour emballages et matériel à rendre" ;  du
+compte 4456 "Taxes sur le chiffre d'affaires déductibles" pour le montant des
+taxes récupérables par l'entité.
+
+Le compte 401 est débité par le crédit :  d'un compte de trésorerie lors des
+règlements effectués par l'entité à ses fournisseurs ;  d'un compte de la
+classe 6 pour le montant des factures d'avoir reçues à l'occasion de retour de
+marchandises au fournisseur ;  d'un compte 403 "Fournisseurs - Effets à
+payer" lors de l'acceptation d'une lettre de change ou de la remise d'un
+billet à ordre ;  du compte 609 "Rabais, remises et ristournes obtenus sur
+achats" pour le montant des rabais, remises et ristournes obtenus hors
+factures ;  du compte 409 "Fournisseurs débiteurs" pour le montant des
+avances et acomptes versés sur commandes d'exploitation, pour solde de ce
+dernier.
+
+Lors de l'acquisition d'immobilisations, le compte 404 "Fournisseurs
+d'immobilisations" est crédité par le débit :  des comptes d'immobilisations
+concernés pour leur montant hors taxes récupérables par l'entité ;  du compte
+4456 "Taxes sur le chiffre d'affaires déductibles" pour le montant des taxes
+récupérables.  Le compte 404 "Fournisseurs d'immobilisations" est débité par
+le crédit, notamment :  d'un compte de trésorerie lors des règlements
+effectués par l'entité à ses fournisseurs ;  du compte 405 "Fournisseurs
+d'immobilisations - Effets à payer" lors de l'acceptation d'une lettre de
+change ou de remise d'un billet à ordre.
+
+Le compte 408 "Fournisseurs - Factures non parvenues" est crédité, à la
+clôture de la période comptable, du montant, taxes comprises, des factures
+imputables à la période close mais non encore parvenues, dont le montant est
+suffisamment connu et évaluable, par le débit des comptes concernés des
+classes 4 et 6. À l'ouverture de la période suivante, ces écritures sont
+contre-passées. Les entités peuvent également débiter directement le compte
+408 par le crédit du compte 401 à réception de la facture, les ajustements
+nécessaires étant enregistrés aux comptes intéressés.
+
+Le compte 4091 "Fournisseurs - Avances et acomptes versés sur commandes" est
+crédité par le débit du compte 401 et éventuellement du compte 404 après
+réception de la facture par l'entité. Il est débité, lors du paiement par
+l'entité d'avances sur commandes passées auprès des fournisseurs, par le
+crédit d'un compte de trésorerie. Les avances et acomptes versés sur commandes
+d'immobilisations inscrites en cours d'exercice au compte 4091 sont virés en
+fin d'exercice aux comptes 237 ou 238.
+
+Le compte 4096 "Fournisseurs - Créances pour emballages et matériel à rendre"
+est débité par le crédit du compte 401 lors de la consignation par les
+fournisseurs à l'entité d'emballages ou de matériel, pour le montant de la
+consignation.
+
+Il est crédité :  par le débit du compte 401 lorsque l'entité rend les
+emballages ou le matériel au prix de la consignation ;  par le débit du
+compte 602 "Achats stockés - Autres approvisionnements" lorsque l'entité
+décide de conserver les emballages ou le matériel consignés ;  par le débit
+du compte 401 et de la subdivision du compte 613 intitulée "Malis sur
+emballages" si la reprise se fait pour un montant inférieur à celui de la
+consignation.
+
+Les soldes débiteurs des comptes fournisseurs d'exploitation et
+d'immobilisations autres que 4091, 4096 et 4098 sont virés au débit du compte
+4097 "Fournisseurs - Autres avoirs".
+
+```catala
+champ d'application SensDesÉcritures:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « Le compte 401 "Fournisseurs" est crédité du montant des factures
+  # d'achats [...] par le débit des comptes concernés de la classe 6 [...]
+  # du compte 4456 » ; « le compte 404 "Fournisseurs d'immobilisations" est
+  # crédité par le débit des comptes d'immobilisations concernés [...] du
+  # compte 4456 ».
+  définition compte_fournisseur égal à
+    selon nature sous forme
+    -- BiensOuServices: 401
+    -- n'importe quel: 404
+  définition compte_des_taxes_récupérables égal à 4456
+
+  # « Le compte 401 est débité par le crédit [...] d'un compte de la classe 6
+  # pour le montant des factures d'avoir reçues ».
+  # Le texte ne le dit ni pour un avoir sur immobilisation (404), ni pour les
+  # taxes d'un avoir : Absent.
+  définition sens_du_compte_fournisseur égal à
+    selon pièce sous forme
+    -- Facture: Présent contenu Crédit
+    -- Avoir: (selon nature sous forme
+      -- BiensOuServices: Présent contenu Débit
+      -- n'importe quel: Absent)
+  définition sens_de_la_contrepartie égal à
+    selon pièce sous forme
+    -- Facture: Présent contenu Débit
+    -- Avoir: (selon nature sous forme
+      -- BiensOuServices: Présent contenu Crédit
+      -- n'importe quel: Absent)
+  définition sens_des_taxes_récupérables égal à
+    selon pièce sous forme
+    -- Facture: Présent contenu Débit
+    -- Avoir: Absent
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestFacture:
+  résultat r contenu SensDesÉcritures
+
+champ d'application TestFacture:
+  définition r égal à résultat de SensDesÉcritures avec {
+    -- date_appréciation: |2019-01-01|
+    -- nature: BiensOuServices
+    -- pièce: Facture
+  }
+  assertion r.applicable
+  assertion r.compte_fournisseur = 401
+  assertion r.sens_du_compte_fournisseur = Présent contenu Crédit
+  assertion r.sens_de_la_contrepartie = Présent contenu Débit
+  assertion r.sens_des_taxes_récupérables = Présent contenu Débit
+
+#[test]
+déclaration champ d'application TestAvoirSurImmobilisation:
+  résultat r contenu SensDesÉcritures
+
+champ d'application TestAvoirSurImmobilisation:
+  définition r égal à résultat de SensDesÉcritures avec {
+    -- date_appréciation: |2024-12-31|
+    -- nature: ImmobilisationCorporelle
+    -- pièce: Avoir
+  }
+  assertion r.applicable
+  assertion r.compte_fournisseur = 404
+  assertion r.sens_du_compte_fournisseur = Absent
+  assertion r.sens_de_la_contrepartie = Absent
+  assertion r.sens_des_taxes_récupérables = Absent
+
+#[test]
+déclaration champ d'application TestDates:
+  résultat avant contenu SensDesÉcritures
+  résultat après contenu SensDesÉcritures
+  résultat aujourd_hui contenu SensDesÉcritures
+
+champ d'application TestDates:
+  définition avant égal à résultat de SensDesÉcritures avec {
+    -- date_appréciation: |2018-12-31|
+    -- nature: BiensOuServices
+    -- pièce: Facture
+  }
+  assertion non avant.applicable
+  définition après égal à résultat de SensDesÉcritures avec {
+    -- date_appréciation: |2025-01-01|
+    -- nature: BiensOuServices
+    -- pièce: Facture
+  }
+  assertion non après.applicable
+  définition aujourd_hui égal à résultat de SensDesÉcritures avec {
+    -- date_appréciation: |2026-12-13|
+    -- nature: BiensOuServices
+    -- pièce: Facture
+  }
+  assertion non aujourd_hui.applicable
+```

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
   ca12BoxCodes,
+  ca12Totals,
+  ca3Totals,
   ca12RateLine,
   ca12RegularisationLine,
   ca3BoxCodes,
@@ -77,5 +79,70 @@ describe('tourist vehicle taxes and 2571 credits', () => {
     expect(held(isInstalmentCreditLine({ millesime: 2026, credit: 'research' }))).toMatchObject({ line: 'A10', code: 23 })
     expect(held(isInstalmentCreditLine({ millesime: 2025, credit: 'previousYearSurplus' }))).toMatchObject({ line: 'A16', code: 25 })
     expect(isInstalmentCreditLine({ millesime: 2024, credit: 'cice' }).available).toBe(false)
+  })
+})
+
+describe('where the CA3 and the CA12 put the refund, the excise and the assimilated taxes (OùSeDéclarent)', () => {
+  it.each([2025, 2026])('CA3 %i: refund on line 26, form 3519, at most line 25, carried on 27 then 22, in euros', (m) => {
+    const r = held(ca3BoxCodes(m))
+    expect(r.refund).toEqual({ line: '26', form: '3519', cadre: null, creditLine: '25', statementLine: '25', carriedLine: '27', nextReturnLine: '22', unit: 'euro' })
+    expect(r.excise).toEqual({ creditTotalLine: 'X4', imputedLine: 'X5', remainderTotalLine: 'Y4', dueTotalLine: 'Z4', dueLine: 'Z5' })
+    expect(r.assimilatedTaxes).toEqual({ line: '29', annex: '3310 A' })
+    expect(r.instalmentBaseLine).toBeNull()
+    expect(r.labels['26']).toBe('Remboursement de crédit de TVA demandé sur formulaire n°3519')
+    expect(r.labels['29']).toBe('Taxes assimilées calculées sur l’annexe n° 3310 A')
+  })
+
+  it('CA3: the labels of X4 follow the millésime', () => {
+    expect(held(ca3BoxCodes(2025)).labels.X4).toBe('TOTAL (X1 + X2 + X3 + M1 + M2 + M3 + XA) à reporter ligne X5')
+    expect(held(ca3BoxCodes(2026)).labels.X4).toBe('TOTAL (X1 + X2 + X3 + XA + M1 + M2 + M3) à reporter ligne X5')
+  })
+
+  it.each([2025, 2026])('CA12 %i: refund on line 50 in cadre VII, at most line 49 (report of 35), carried on 51 then 24', (m) => {
+    const r = held(ca12BoxCodes(m))
+    expect(r.refund).toEqual({ line: '50', form: null, cadre: 'VII', creditLine: '49', statementLine: '35', carriedLine: '51', nextReturnLine: '24', unit: 'euro' })
+    expect(r.excise).toEqual({ creditTotalLine: 'X4', imputedLine: 'X5', remainderTotalLine: 'Y4', dueTotalLine: 'Z4', dueLine: 'Z5' })
+    expect(r.assimilatedTaxes).toEqual({ line: '55', annex: null })
+    expect(r.instalmentBaseLine).toBe('57')
+    expect(r.labels['50']).toBe('Remboursement de crédit de TVA demandé au cadre VII')
+  })
+
+  it('holds 2025 and 2026 only', () => {
+    expect(ca3BoxCodes(2024).available).toBe(false)
+    expect(ca12BoxCodes(2027).available).toBe(false)
+  })
+})
+
+describe('the request a CA3 makes (CGI ann. II art. 242-0 C, notice of line 26)', () => {
+  it.each([2025, 2026])('annual in December or the fourth quarter, periodic otherwise (%i)', (m) => {
+    const ca3 = (yearEnd: boolean) => held(ca3Totals({ millesime: m, grossVatCents: [], deductibleVatCents: [100_000], yearEnd }))
+    expect(ca3(true).refundRequest).toBe('annual')
+    expect(ca3(false).refundRequest).toBe('periodic')
+  })
+})
+
+describe('admissibility of a CA12 refund request (cadre VII and CGI ann. II art. 242-0 C)', () => {
+  const ca12 = (asOf: string | undefined, line29Cents: number, line34Cents: number, refundCents: number) =>
+    held(ca12Totals({
+      millesime: 2026,
+      taxDueCents: [],
+      invoiceDeductionsCents: line29Cents,
+      instalmentsPaidCents: line34Cents,
+      refundRequestedCents: refundCents,
+      asOf,
+    }))
+
+  it('needs 150 € beyond the overpayment, within box c', () => {
+    expect(ca12('2026-12-13', 100_000, 0, 15_000)).toMatchObject({ refundAdmissible: true, refundUnderMinimum: false, refundAboveMaximum: false, refundMinimum: 150 })
+    expect(ca12('2026-12-13', 100_000, 0, 14_900)).toMatchObject({ refundAdmissible: false, refundUnderMinimum: true })
+    expect(ca12('2026-12-13', 14_900, 6_000, 6_000)).toMatchObject({ boxB: 60, refundAdmissible: true })
+    expect(ca12('2026-12-13', 14_900, 6_000, 6_100)).toMatchObject({ refundAdmissible: false, refundAboveMaximum: true })
+    expect(ca12('2026-12-13', 3_000_000_000, 0, 2_500_000_000).refundAdmissible).toBe(true)
+  })
+
+  it('applies art. 242-0 C from 7 June 2013, and only with a date', () => {
+    expect(ca12('2013-06-07', 100_000, 0, 50_000).refundAdmissible).toBe(true)
+    expect(ca12('2013-06-06', 100_000, 0, 50_000)).toMatchObject({ refundAdmissible: null, refundMinimum: null, refundAboveMaximum: false })
+    expect(ca12(undefined, 100_000, 0, 50_000)).toMatchObject({ refundAdmissible: null, refundAboveMaximum: null })
   })
 })

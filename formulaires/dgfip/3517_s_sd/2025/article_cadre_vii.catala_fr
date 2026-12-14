@@ -1,5 +1,7 @@
 > Module Ca12_2025_cadre_vii
 
+> Usage de Cgian2_242_0_c
+
 ## Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement
 
 _Cerfa n° 11417*26, notice n° 51306#17, impots.gouv.fr, retrieved 2026-12-13: 3517-s-sd_4911.pdf, page 6; 3517-s-sd_4980.pdf, page 9._
@@ -15,6 +17,16 @@ des lignes 29 et 34 du cadre III (en euros entiers) :
 - c, le maximum remboursable (a + b) ;
 - d, le remboursement demandé, jamais plus que c ;
 - e, le crédit reportable (c − d).
+
+Le champ RecevabilitéDeLaDemande dit si un remboursement demandé est
+recevable : au plus le maximum remboursable (c), et, pour ce qui excède
+l'excédent de versement (b), le montant minimal de la demande du régime
+simplifié, 150 € (CGI, annexe II, article 242-0 C, I, 2 et 1, module
+Cgian2_242_0_c) à la date d'appréciation. Lecture retenue : le cadre ne
+soumet à aucun minimum l'excédent de versement, que la notice permet de
+demander « total ou partiel » ; une demande qui le dépasse porte sur le
+crédit de la ligne 29 et doit atteindre le minimum de l'article. Une demande
+nulle n'est pas une demande : elle n'est pas recevable.
 
 Le choix entre remboursement, imputation sur le prochain acompte et report
 ligne 24 de la prochaine déclaration est laissé au déclarant.
@@ -36,6 +48,21 @@ déclaration champ d'application DemandeDeRemboursement:
   résultat case_d contenu argent
   résultat case_e contenu argent
   résultat crédit_non_remboursable contenu argent
+
+déclaration champ d'application RecevabilitéDeLaDemande:
+  # Date du dépôt de la demande, avec la déclaration.
+  entrée date_appréciation contenu date
+  entrée ligne_29 contenu argent
+  entrée ligne_34 contenu argent
+  entrée remboursement_demandé contenu argent
+  entrée cession_décès_ou_entrée_dans_un_groupe contenu booléen
+  interne cadre contenu DemandeDeRemboursement
+  # L'article 242-0 C s'applique à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat montant_minimal contenu argent
+  résultat au_delà_du_maximum contenu booléen
+  résultat sous_le_minimum contenu booléen
+  résultat recevable contenu booléen
 ```
 
 ### Formulaire
@@ -107,6 +134,40 @@ champ d'application DemandeDeRemboursement:
 
   # « Crédit reportable (c – d) »
   définition case_e égal à case_c - case_d
+
+champ d'application RecevabilitéDeLaDemande:
+  définition cadre égal à résultat de DemandeDeRemboursement avec {
+    -- ligne_29: ligne_29
+    -- ligne_34: ligne_34
+    -- remboursement_demandé: remboursement_demandé
+    -- cession_décès_ou_entrée_dans_un_groupe: cession_décès_ou_entrée_dans_un_groupe
+  }
+  # « Vous avez également la possibilité de demander le remboursement total
+  # ou partiel des excédents de versement (ligne 34) et du crédit dégagé
+  # (ligne 29) s'il est supérieur ou égal à 150 euros » ; article 242-0 C,
+  # I, 1 : « porter sur un montant au moins égal à 150 € », I, 2 pour le
+  # régime simplifié.
+  définition applicable égal à
+    non ((résultat de Cgian2_242_0_c.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgian2_242_0_c.Texte.AucunTexte)
+  définition montant_minimal égal à
+    si applicable alors
+      (résultat de Cgian2_242_0_c.MontantMinimal avec {
+        -- date_appréciation: date_appréciation
+        -- demande: Cgian2_242_0_c.Demande.RégimeSimplifié
+        -- membre_de_groupe: faux
+        -- crédit: arrondi de remboursement_demandé
+      }).montant_minimal
+    sinon 0 €
+  définition au_delà_du_maximum égal à
+    arrondi de remboursement_demandé > cadre.case_c
+  définition sous_le_minimum égal à
+    applicable et arrondi de remboursement_demandé > cadre.case_b
+    et arrondi de remboursement_demandé < montant_minimal
+  définition recevable égal à
+    applicable et arrondi de remboursement_demandé > 0 €
+    et non au_delà_du_maximum et non sous_le_minimum
 ```
 
 ### Tests
@@ -161,4 +222,85 @@ champ d'application TestSeuilDe150Euros:
   }
   assertion cession.case_a = 149 €
   assertion cession.case_d = 149 €
+
+#[test]
+déclaration champ d'application TestRecevabilité:
+  résultat crédit contenu RecevabilitéDeLaDemande
+  résultat petite_demande contenu RecevabilitéDeLaDemande
+  résultat excédent contenu RecevabilitéDeLaDemande
+  résultat trop contenu RecevabilitéDeLaDemande
+  résultat grand contenu RecevabilitéDeLaDemande
+
+champ d'application TestRecevabilité:
+  # 1 000 € de crédit : une demande de 150 € est recevable, de 149 € non.
+  définition crédit égal à résultat de RecevabilitéDeLaDemande avec {
+    -- date_appréciation: |2026-12-13|
+    -- ligne_29: 1 000 €
+    -- ligne_34: 0 €
+    -- remboursement_demandé: 150 €
+    -- cession_décès_ou_entrée_dans_un_groupe: faux
+  }
+  assertion crédit.applicable
+  assertion crédit.montant_minimal = 150 €
+  assertion crédit.recevable
+  définition petite_demande égal à résultat de RecevabilitéDeLaDemande avec {
+    -- date_appréciation: |2026-12-13|
+    -- ligne_29: 1 000 €
+    -- ligne_34: 60 €
+    -- remboursement_demandé: 149 €
+    -- cession_décès_ou_entrée_dans_un_groupe: faux
+  }
+  assertion petite_demande.sous_le_minimum
+  assertion non petite_demande.recevable
+  # Excédent de versement de 60 € : sa demande seule n'a pas de minimum.
+  définition excédent égal à résultat de RecevabilitéDeLaDemande avec {
+    -- date_appréciation: |2026-12-13|
+    -- ligne_29: 149 €
+    -- ligne_34: 60 €
+    -- remboursement_demandé: 60 €
+    -- cession_décès_ou_entrée_dans_un_groupe: faux
+  }
+  assertion excédent.recevable
+  définition trop égal à résultat de RecevabilitéDeLaDemande avec {
+    -- date_appréciation: |2026-12-13|
+    -- ligne_29: 149 €
+    -- ligne_34: 60 €
+    -- remboursement_demandé: 61 €
+    -- cession_décès_ou_entrée_dans_un_groupe: faux
+  }
+  assertion trop.au_delà_du_maximum
+  assertion non trop.recevable
+  définition grand égal à résultat de RecevabilitéDeLaDemande avec {
+    -- date_appréciation: |2026-12-13|
+    -- ligne_29: 30 000 000 €
+    -- ligne_34: 0 €
+    -- remboursement_demandé: 25 000 000 €
+    -- cession_décès_ou_entrée_dans_un_groupe: faux
+  }
+  assertion grand.recevable
+
+#[test]
+déclaration champ d'application TestRecevabilitéDates:
+  résultat avant contenu RecevabilitéDeLaDemande
+  résultat premier_jour contenu RecevabilitéDeLaDemande
+
+champ d'application TestRecevabilitéDates:
+  # L'article 242-0 C est tenu à compter du 7 juin 2013.
+  définition avant égal à résultat de RecevabilitéDeLaDemande avec {
+    -- date_appréciation: |2013-06-06|
+    -- ligne_29: 1 000 €
+    -- ligne_34: 0 €
+    -- remboursement_demandé: 500 €
+    -- cession_décès_ou_entrée_dans_un_groupe: faux
+  }
+  assertion non avant.applicable
+  assertion non avant.recevable
+  définition premier_jour égal à résultat de RecevabilitéDeLaDemande avec {
+    -- date_appréciation: |2013-06-07|
+    -- ligne_29: 1 000 €
+    -- ligne_34: 0 €
+    -- remboursement_demandé: 500 €
+    -- cession_décès_ou_entrée_dans_un_groupe: faux
+  }
+  assertion premier_jour.recevable
 ```

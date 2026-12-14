@@ -73,6 +73,8 @@ déclaration champ d'application AssietteContribution:
   entrée plafond_abattement contenu argent
   interne texte contenu Texte
   résultat abattement_applicable contenu booléen
+  # III : le taux de l'abattement, 26 % quand il s'applique, 0 sinon.
+  résultat taux_abattement contenu décimal
   résultat abattement contenu argent
   résultat assiette contenu argent
 ```
@@ -289,6 +291,10 @@ champ d'application AssietteContribution:
      ou texte sous forme Securitesocialel1363_2025_02_28)
     et date_appréciation >= |2025-01-01|
 
+  # III : « un abattement de 26 % ».
+  définition taux_abattement égal à
+    si abattement_applicable alors 0,26 sinon 0,0
+
   définition abattement égal à 0 €
 
   # III : 26 %, ni inférieur au plancher ni supérieur au plafond.
@@ -296,9 +302,9 @@ champ d'application AssietteContribution:
   définition abattement sous condition
     abattement_applicable et montant > 0 €
   conséquence égal à
-    si montant * 0,26 < plancher alors plancher
-    sinon si montant * 0,26 > plafond_abattement alors plafond_abattement
-    sinon montant * 0,26
+    si montant * taux_abattement < plancher alors plancher
+    sinon si montant * taux_abattement > plafond_abattement alors plafond_abattement
+    sinon montant * taux_abattement
 
   définition assiette égal à
     si abattement_applicable et montant - abattement < 0 € alors 0 €
@@ -421,6 +427,7 @@ champ d'application TestAbattementPlafond:
     -- plafond_abattement: 62 478 €
   }
   assertion r.abattement = 62 478 €
+  assertion r.taux_abattement = 0,26
   assertion r.assiette = 29 937 522 €
 
 #[test]
@@ -437,6 +444,7 @@ champ d'application TestAvantLaRéforme:
     -- plafond_abattement: 60 278,40 €
   }
   assertion non r.abattement_applicable
+  assertion r.taux_abattement = 0,0
   assertion r.abattement = 0 €
   assertion r.assiette = 60 000 €
 
@@ -452,6 +460,7 @@ champ d'application TestPremierJanvier2025:
     -- plafond_abattement: 61 230 €
   }
   assertion r.abattement = 2 600 €
+  assertion r.taux_abattement = 0,26
 ```
 
 ```catala

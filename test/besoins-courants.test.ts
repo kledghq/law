@@ -48,7 +48,7 @@ describe('deficitRollForward', () => {
     const r = applied(deficitRollForward({ asOf: '2025-12-31', openingDeficitsCents: eur(50_000), transferredDeficitsCents: eur(10_000), imputedDeficitsCents: 0, taxResultCents: -eur(30_000), carriedBackCents: eur(12_000) }))
     expect(r).toMatchObject({ earlierDeficitsLeftCents: eur(60_000), deficitOfExerciceCents: eur(18_000), closingDeficitsCents: eur(78_000) })
     expect(applied(deficitRollForward({ asOf: '2026-12-31', openingDeficitsCents: eur(30_000_000), imputedDeficitsCents: eur(1_000_000), taxResultCents: eur(1_500_000) })).closingDeficitsCents).toBe(eur(29_000_000))
-    expect(deficitRollForward({ asOf: '2020-12-30', openingDeficitsCents: 0, imputedDeficitsCents: 0, taxResultCents: 0 }).applicable).toBe(false)
+    expect(deficitRollForward({ asOf: '2012-12-31', openingDeficitsCents: 0, imputedDeficitsCents: 0, taxResultCents: 0 }).applicable).toBe(false)
   })
 })
 
