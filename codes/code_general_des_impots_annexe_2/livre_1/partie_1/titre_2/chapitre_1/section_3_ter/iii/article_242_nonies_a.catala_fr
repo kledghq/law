@@ -41,6 +41,19 @@ d'une série et le choix des séries distinctes (« lorsque les conditions
 d'exercice de l'activité [...] le justifient ») ne sont pas calculés : une
 série est donnée en entrée.
 
+**Mentions ajoutées en 2022 (1°, 7° bis, 8° bis, 11° bis).** Le champ
+MentionsAjoutées donne, pour une facture émise depuis la rédaction du 10
+octobre 2022, les mentions que cette rédaction ajoute au I : le numéro
+d'identification du client (1°), l'adresse de livraison des biens quand elle
+diffère de celle du client (7° bis), la nature des opérations (8° bis :
+livraisons de biens, prestations de services ou les deux) et, après option
+pour les débits, la mention du 11° bis. Lecture : l'article 3 du décret n°
+2022-1299 du 7 octobre 2022 rend ces mentions (article 1er du décret)
+applicables aux factures émises à compter du 1er septembre 2026 ou 2027 ;
+cette date d'effet n'est pas calculée ici (article 3 du décret, champ
+DatesDApplication). Le libellé de la mention du 11° bis est celui que cite
+l'article.
+
 Lectures retenues. Le montant de la facture est son total hors taxe (« inférieur
 ou égal à 150 € hors taxe ») ; les natures d'opérations (5 du I de l'article
 289, a à c du II) sont des faits donnés en entrée. Les autres mentions du I
@@ -119,6 +132,36 @@ déclaration champ d'application MentionsDeLaFacture:
   résultat totaux_par_taux contenu liste de TotalParTaux
   résultat taxe_à_payer contenu argent
   résultat référence_exonération_due contenu booléen
+
+# 8° bis : nature des opérations donnant lieu à facture.
+déclaration énumération NatureDesOpérations:
+  -- ExclusivementDesLivraisonsDeBiens
+  -- ExclusivementDesPrestationsDeServices
+  -- LesDeuxCatégories
+
+# Mentions ajoutées au I depuis la rédaction du 10 octobre 2022.
+déclaration énumération MentionAjoutée:
+  # 1° : numéro d'identification (article R. 123-221 du code de commerce) de
+  # l'assujetti et de son client.
+  -- NuméroDIdentificationDuClient
+  # 7° bis
+  -- AdresseDeLivraison
+  # 8° bis
+  -- NatureDesOpérationsMentionnée
+  # 11° bis
+  -- OptionPourLesDébits
+
+déclaration champ d'application MentionsAjoutées:
+  # Date d'émission de la facture.
+  entrée date_appréciation contenu date
+  entrée livraisons_de_biens contenu booléen
+  entrée prestations_de_services contenu booléen
+  entrée adresse_de_livraison_différente contenu booléen
+  entrée option_pour_les_débits contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat nature contenu NatureDesOpérations
+  résultat mentions contenu liste de MentionAjoutée
 
 # Doctrine : BOI-TVA-DECLA-30-20-20-20, § 130 à 150.
 déclaration champ d'application ToléranceRestauration:
@@ -243,6 +286,10 @@ I. – Les mentions obligatoires qui doivent figurer sur les factures en
 application du II de l'article 289 du code général des impôts sont les
 suivantes :
 
+1° Le nom complet, le numéro d'identification mentionné au premier alinéa de
+l'article R. 123-221 du code de commerce et l'adresse de l'assujetti et de son
+client ;
+
 [...]
 
 6° Sa date d'émission ;
@@ -255,6 +302,13 @@ justification initiale ;
 
 7° bis L'adresse de livraison des biens si elle est différente de l'adresse du
 client ;
+
+[...]
+
+8° bis L'information selon laquelle les opérations donnant lieu à facture sont
+constituées exclusivement de livraisons de biens ou exclusivement de
+prestations de services ou sont constituées de ces deux catégories
+d'opérations ;
 
 [...]
 
@@ -302,6 +356,10 @@ I. – Les mentions obligatoires qui doivent figurer sur les factures en
 application du II de l'article 289 du code général des impôts sont les
 suivantes :
 
+1° Le nom complet, le numéro d'identification mentionné au premier alinéa de
+l'article R. 123-221 du code de commerce et l'adresse de l'assujetti et de son
+client ;
+
 [...]
 
 6° Sa date d'émission ;
@@ -314,6 +372,13 @@ justification initiale ;
 
 7° bis L'adresse de livraison des biens si elle est différente de l'adresse du
 client ;
+
+[...]
+
+8° bis L'information selon laquelle les opérations donnant lieu à facture sont
+constituées exclusivement de livraisons de biens ou exclusivement de
+prestations de services ou sont constituées de ces deux catégories
+d'opérations ;
 
 [...]
 
@@ -361,6 +426,10 @@ I. – Les mentions obligatoires qui doivent figurer sur les factures en
 application du II de l'article 289 du code général des impôts sont les
 suivantes :
 
+1° Le nom complet, le numéro d'identification mentionné au premier alinéa de
+l'article R. 123-221 du code de commerce et l'adresse de l'assujetti et de son
+client ;
+
 [...]
 
 6° Sa date d'émission ;
@@ -373,6 +442,13 @@ justification initiale ;
 
 7° bis L'adresse de livraison des biens si elle est différente de l'adresse du
 client ;
+
+[...]
+
+8° bis L'information selon laquelle les opérations donnant lieu à facture sont
+constituées exclusivement de livraisons de biens ou exclusivement de
+prestations de services ou sont constituées de ces deux catégories
+d'opérations ;
 
 [...]
 
@@ -485,6 +561,38 @@ champ d'application MentionsDeLaFacture:
   # 12° : « En cas d'exonération, la référence à la disposition pertinente »
   définition référence_exonération_due égal à
     applicable et existe l parmi lignes tel que l.exonérée
+```
+
+### Mentions ajoutées en 2022 (1°, 7° bis, 8° bis, 11° bis)
+
+```catala
+champ d'application MentionsAjoutées:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à
+    selon texte sous forme
+    -- AucunTexte: faux
+    -- Cgian2242noniesa_2013_04_26: faux
+    -- n'importe quel: vrai
+  # 8° bis : « exclusivement de livraisons de biens ou exclusivement de
+  # prestations de services ou [...] de ces deux catégories d'opérations »
+  définition nature égal à
+    si livraisons_de_biens et prestations_de_services alors LesDeuxCatégories
+    sinon si livraisons_de_biens alors ExclusivementDesLivraisonsDeBiens
+    sinon ExclusivementDesPrestationsDeServices
+  définition mentions égal à
+    si non applicable alors [] sinon
+    # 1° : « le numéro d'identification [...] de l'assujetti et de son client »
+    [NuméroDIdentificationDuClient]
+    # 7° bis : « L'adresse de livraison des biens si elle est différente de
+    # l'adresse du client »
+    ++ (si livraisons_de_biens et adresse_de_livraison_différente
+        alors [AdresseDeLivraison] sinon [])
+    ++ [NatureDesOpérationsMentionnée]
+    # 11° bis : « Lorsque le prestataire a opté pour le paiement de la taxe
+    # d'après les débits »
+    ++ (si option_pour_les_débits alors [OptionPourLesDébits] sinon [])
 ```
 
 ### Doctrine administrative : BOI-TVA-DECLA-30-20-20-20, § 130 à 150
@@ -669,6 +777,33 @@ champ d'application TestNumérotation:
   assertion suivie.séquence_continue et suivie.chronologique
   assertion non trou.séquence_continue et non trou.chronologique
   assertion non avant.applicable et non avant.séquence_continue
+
+#[test]
+déclaration champ d'application TestMentionsAjoutées:
+  résultat mixte contenu MentionsAjoutées
+  résultat services contenu MentionsAjoutées
+  résultat avant contenu MentionsAjoutées
+
+champ d'application TestMentionsAjoutées:
+  définition mixte égal à résultat de MentionsAjoutées avec {
+    -- date_appréciation: |2026-09-01|
+    -- livraisons_de_biens: vrai -- prestations_de_services: vrai
+    -- adresse_de_livraison_différente: vrai -- option_pour_les_débits: vrai }
+  définition services égal à résultat de MentionsAjoutées avec {
+    -- date_appréciation: |2022-10-10|
+    -- livraisons_de_biens: faux -- prestations_de_services: vrai
+    -- adresse_de_livraison_différente: vrai -- option_pour_les_débits: faux }
+  définition avant égal à résultat de MentionsAjoutées avec {
+    -- date_appréciation: |2022-10-09|
+    -- livraisons_de_biens: faux -- prestations_de_services: vrai
+    -- adresse_de_livraison_différente: faux -- option_pour_les_débits: faux }
+  assertion mixte.nature = LesDeuxCatégories
+  assertion mixte.mentions = [NuméroDIdentificationDuClient; AdresseDeLivraison;
+    NatureDesOpérationsMentionnée; OptionPourLesDébits]
+  assertion services.nature = ExclusivementDesPrestationsDeServices
+  assertion services.mentions = [NuméroDIdentificationDuClient;
+    NatureDesOpérationsMentionnée]
+  assertion non avant.applicable et avant.mentions = []
 
 #[test]
 déclaration champ d'application TestMentions:
