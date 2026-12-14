@@ -264,7 +264,8 @@
       "domain": "local-taxes",
       "label": "Taxe annuelle sur les locaux à usage de bureaux, commerciaux, de stockage et de stationnement in Île-de-France",
       "source": [
-        "CGI art. 231 ter"
+        "CGI art. 231 ter",
+        "CGI art. 1599 quater C"
       ],
       "when": "if the company owns or holds a real right on such premises in the zone of the article on 1 January, above its surface thresholds",
       "cases": [
@@ -275,7 +276,7 @@
       "kledg": {
         "status": "missing",
         "where": [],
-        "note": "Not in Kledg. Supporting it would take the premises owned with their surfaces and location."
+        "note": "Not in Kledg. Supporting it would take the premises owned with their surfaces and location. Also required: the taxe annuelle sur les surfaces de stationnement of Île-de-France, declared and paid with it (CGI art. 1599 quater C)."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/262"
@@ -386,6 +387,75 @@
         "status": "missing",
         "where": [],
         "note": "Not tracked; it follows the occupation declared on GMBI (LOC-GMBI)."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/262"
+    },
+    {
+      "id": "LOC-1406",
+      "domain": "local-taxes",
+      "label": "Declare to the tax office within ninety days new constructions, changes of consistency, of use or of allocation of its buildings and land (forms H1, H2, IL, 6660-REV), and the update of values on request",
+      "source": [
+        "CGI art. 1406, I and I bis",
+        "CGI art. 1729 C"
+      ],
+      "when": "if it owns buildings or land and builds, enlarges, demolishes or changes their use",
+      "cases": [
+        "real-estate-owned"
+      ],
+      "issue": "premises",
+      "frequency": "event-driven, within ninety days of completion",
+      "penalty": "150 € per declaration not filed, 15 € per omission (CGI art. 1729 C); loss of temporary exemptions",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/262"
+    },
+    {
+      "id": "LOC-TAXE-AMENAGEMENT",
+      "domain": "local-taxes",
+      "label": "Declare the elements of the taxe d'aménagement (and of the redevance d'archéologie préventive) within ninety days of the completion of works under a building permit, then pay it",
+      "source": [
+        "CGI art. 1635 quater A",
+        "CGI art. 1635 quater P",
+        "C. patrimoine art. L524-2"
+      ],
+      "when": "if the company is the holder of a building or development permit (construction, extension, change of use)",
+      "cases": [
+        "real-estate-owned"
+      ],
+      "issue": "premises",
+      "frequency": "event-driven",
+      "penalty": "10 % or 40 % for a late declaration, 80 % for works without authorisation (CGI art. 1728, 1)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/262"
+    },
+    {
+      "id": "LOC-FRICHES",
+      "domain": "local-taxes",
+      "label": "Taxe annuelle sur les friches commerciales on commercial premises it owns that have had no CFE activity for two years, where the commune voted it (10 %, 15 %, then 20 % of the rental value)",
+      "source": [
+        "CGI art. 1530"
+      ],
+      "when": "if it owns commercial premises left unused for at least two years on 1 January in a commune that voted the tax",
+      "cases": [
+        "real-estate-owned"
+      ],
+      "issue": "premises",
+      "frequency": "each year, on the avis",
+      "penalty": "late payment: 10 % (CGI art. 1730)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/262"
