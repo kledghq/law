@@ -1,0 +1,168 @@
+> Module Securite_sociale_r441_3
+> Usage de Travail_l3133_1
+
+## Code de la sécurité sociale, article R441-3
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre IV : Accidents du travail et maladies professionnelles (Dispositions propres et dispositions communes avec d'autres branches) ; Titre IV : Procédures - Révision - Rechute - Accidents survenus hors du territoire métropolitain ; Chapitre 1er : Déclarations et formalités ; Section 1 : Dispositions générales._
+
+**Délai de déclaration d'un accident du travail par l'employeur.**
+DélaiDéclarationAccident donne l'instant où expire le délai de « quarante-huit
+heures non compris les dimanches et jours fériés » dans lequel l'employeur
+déclare à la caisse primaire d'assurance maladie l'accident dont il a eu
+connaissance (article L. 441-2). Rédaction du 1er décembre 2019 : avant, pas
+de règle ici.
+
+Lectures retenues. Le délai se compte en heures : seules les heures des
+dimanches et des jours fériés de l'article L. 3133-1 du code du travail
+(module Travail_l3133_1) sont exclues. Il court de l'instant où l'employeur a
+connaissance de l'accident (L. 441-2 : « tout accident dont il a eu
+connaissance » ; le second alinéa le dit pour les personnes des 1°, 2°, 4°,
+6°, 8° et 13° de l'article L. 311-3 accidentées hors des locaux). Connu un
+jour décompté à la minute m, le délai expire à la minute m du deuxième jour
+décompté suivant ; connu un dimanche ou un jour férié, il court du début du
+jour décompté suivant et expire à la fin (minute 1440) du deuxième jour
+décompté. Un accident de trajet (article L. 411-2) a le même délai. Les jours
+fériés locaux (Alsace-Moselle) ne sont pas décomptés ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialer4413_2019_12_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DélaiDéclarationAccident:
+  # Jour où l'employeur ou l'un de ses préposés a connaissance de l'accident.
+  entrée date_connaissance contenu date
+  # Heure de la connaissance, en minutes depuis minuit (0 à 1439).
+  entrée minute_connaissance contenu entier
+  interne texte contenu Texte
+  interne décompté contenu booléen dépend de jour_examiné contenu date
+  résultat applicable contenu booléen
+  # Jour où le délai expire.
+  résultat jour_limite contenu optionnel de date
+  # Minute de ce jour où il expire (1440 : à la fin du jour) ; 0 sans texte.
+  résultat minute_limite contenu entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-12-01|
+  conséquence égal à Securitesocialer4413_2019_12_01
+```
+
+### Version à compter du 2019-12-01 | LEGIARTI000038423383
+
+La déclaration de l'employeur ou l'un de ses préposés prévue à l'article L.
+441-2 doit être faite, par tout moyen conférant date certaine à sa réception,
+dans les quarante-huit heures non compris les dimanches et jours fériés.
+
+Pour la déclaration des accidents dont sont victimes hors des locaux de
+l'établissement les personnes mentionnées aux 1°, 2°, 4°, 6°, 8° et 13° de
+l'article L. 311-3 auquel renvoie l'article L. 412-2, le délai imparti à
+l'employeur ne commence à courir que du jour où il a été informé de
+l'accident.
+
+### Règles
+
+```catala
+champ d'application DélaiDéclarationAccident:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_connaissance }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « non compris les dimanches et jours fériés ».
+  définition décompté de jour_examiné égal à
+    soit fériés égal à
+      (résultat de Travail_l3133_1.JoursFériés avec
+        { -- date_appréciation: jour_examiné }).jours dans
+    (selon (Date.jour_de_la_semaine de jour_examiné) sous forme
+     -- Date.Jour_de_la_semaine.Dimanche: faux
+     -- n'importe quel: vrai)
+    et non (existe férié parmi fériés tel que férié = jour_examiné)
+
+  # « dans les quarante-huit heures » : le deuxième jour décompté après le
+  # jour de la connaissance.
+  étiquette sans_texte
+  définition jour_limite égal à Absent
+  exception sans_texte
+  définition jour_limite sous condition applicable conséquence égal à
+    soit candidats égal à
+      transforme chaque n parmi [1; 2; 3; 4; 5; 6; 7; 8; 9; 10]
+      en date_connaissance + (n * 1 jour) dans
+    soit décomptés égal à
+      liste de j parmi candidats tel que décompté de j dans
+    selon (Liste.nième_élément de décomptés, 2) sous forme
+    -- Présent contenu j: Présent contenu j
+    -- Absent: impossible
+
+  étiquette minute_sans_texte
+  définition minute_limite égal à 0
+  exception minute_sans_texte
+  définition minute_limite sous condition applicable conséquence égal à
+    si décompté de date_connaissance alors minute_connaissance sinon 1440
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-11-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDélai:
+  résultat avant contenu DélaiDéclarationAccident
+  résultat vendredi contenu DélaiDéclarationAccident
+  résultat noël contenu DélaiDéclarationAccident
+  résultat dimanche contenu DélaiDéclarationAccident
+
+champ d'application TestDélai:
+  définition avant égal à résultat de DélaiDéclarationAccident avec {
+    -- date_connaissance: |2019-11-30|
+    -- minute_connaissance: 600
+  }
+  # Vendredi 11 décembre 2026 à 10 h : samedi 12 décompté, dimanche 13 non,
+  # lundi 14 à 10 h.
+  définition vendredi égal à résultat de DélaiDéclarationAccident avec {
+    -- date_connaissance: |2026-12-11|
+    -- minute_connaissance: 600
+  }
+  # Jeudi 24 décembre 2026 à 15 h : vendredi 25 férié, samedi 26 décompté,
+  # dimanche 27 non, lundi 28 à 15 h.
+  définition noël égal à résultat de DélaiDéclarationAccident avec {
+    -- date_connaissance: |2026-12-24|
+    -- minute_connaissance: 900
+  }
+  # Dimanche 13 décembre 2026 à 9 h : du lundi 14 à 0 h à la fin du mardi 15.
+  définition dimanche égal à résultat de DélaiDéclarationAccident avec {
+    -- date_connaissance: |2026-12-13|
+    -- minute_connaissance: 540
+  }
+  assertion non avant.applicable
+  assertion avant.jour_limite = Absent
+  assertion vendredi.jour_limite = Présent contenu |2026-12-14|
+  assertion vendredi.minute_limite = 600
+  assertion noël.jour_limite = Présent contenu |2026-12-28|
+  assertion noël.minute_limite = 900
+  assertion dimanche.jour_limite = Présent contenu |2026-12-15|
+  assertion dimanche.minute_limite = 1440
+```

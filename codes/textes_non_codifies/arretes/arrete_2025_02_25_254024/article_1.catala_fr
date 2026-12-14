@@ -1,0 +1,154 @@
+> Module Arrete_2025_02_25_254024_1
+> Usage de Arrete_2025_02_25_254024_8
+
+## Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 1
+
+__
+
+**Avantage nourriture.** ForfaitNourriture donne l'évaluation forfaitaire
+de la nourriture fournie par l'employeur, hors déplacement professionnel :
+10,90 euros par journée, la moitié pour un seul repas (premier alinéa),
+montants de 2025 revalorisés chaque 1er janvier par l'article 8 (module
+Arrete_2025_02_25_254024_8). Avant le 1er février 2025 (article 10), pas de
+règle ici.
+
+Ne sont pas calculés : l'évaluation des deuxième et troisième alinéas
+(hôtels, cafés, restaurants et autres conventions citées, par renvoi à
+l'article D. 3231-10 du code du travail ; régime agricole), la participation
+du salarié et le cas de la cantine d'entreprise, qui ne sont pas dans ce
+texte : l'appelant les applique.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Arrete202502252540241_2025_02_28
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ForfaitNourriture:
+  entrée date_appréciation contenu date
+  # Taux de revalorisation des années 2026 à celle de la date (article 8).
+  entrée taux_revalorisation contenu liste de décimal
+  interne texte contenu Texte
+  interne revalorisation contenu Arrete_2025_02_25_254024_8.Revalorisation
+  résultat applicable contenu booléen
+  résultat par_journée contenu argent
+  résultat par_repas contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  # Article 10 : « applicable aux cotisations et contributions dues au titre
+  # des périodes d'activité courant à compter du 1er février 2025 ».
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-02-01|
+  conséquence égal à Arrete202502252540241_2025_02_28
+```
+
+### Version à compter du 2025-02-28 | LEGIARTI000051257101
+
+Sauf en cas de déplacement professionnel, pour les travailleurs salariés et
+assimilés, y compris ceux mentionnés aux 11°, 12° et 23° de l'article L. 311-3
+du code de la sécurité sociale, auxquels l'employeur fournit la nourriture, la
+valeur de cet avantage est évaluée forfaitairement par journée à 10,90 euros
+ou, pour un seul repas, à la moitié de cette somme.
+
+Pour les personnes relevant des 11°, 12° et 23° de l'article L. 311-3 du code
+de la sécurité sociale et pour le personnel des entreprises compris dans le
+champ d'application de la convention collective nationale des hôtels, cafés,
+restaurants, de la convention collective nationale de restauration de
+collectivités, de la convention collective nationale de la restauration
+rapide, de la convention collective nationale des chaînes de cafétérias et
+assimilés et de la convention collective nationale des casinos, que les
+conditions particulières de travail, les accords collectifs ou les usages
+imposent à l'employeur de nourrir gratuitement, en totalité ou en partie, dans
+l'établissement, la valeur de cet avantage est fixée par les dispositions de
+l'article D. 3231-10 du code du travail.
+
+Pour les personnes relevant des 8° et 9° de l'article L. 722-20 du code rural
+et de la pêche maritime, et lorsqu'en vertu d'un accord collectif ou d'un
+usage, les personnes mentionnées à l'article L. 722-20 du code rural et de la
+pêche maritime mentionnées au premier alinéa qui exercent leur activité au
+sein d'une structure d'accueil touristique visée à l'article D. 722-4 du code
+rural et de la pêche maritime sont nourries gratuitement, en totalité ou en
+partie, sur leur lieu de travail, la valeur de cet avantage est évaluée par
+journée à deux fois le minimum garanti ou, pour un seul repas, à une fois ce
+minimum.
+
+### Règles
+
+```catala
+champ d'application ForfaitNourriture:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « évaluée forfaitairement par journée à 10,90 euros ».
+  définition revalorisation égal à
+    résultat de Arrete_2025_02_25_254024_8.Revalorisation avec {
+      -- date_appréciation: date_appréciation
+      -- montant: 10,90€
+      -- taux: taux_revalorisation
+    }
+  définition applicable égal à
+    non (texte sous forme AucunTexte) et revalorisation.applicable
+
+  étiquette sans_texte
+  définition par_journée égal à 0€
+  exception sans_texte
+  définition par_journée sous condition applicable
+  conséquence égal à revalorisation.montant_revalorisé
+
+  # « ou, pour un seul repas, à la moitié de cette somme ».
+  définition par_repas égal à par_journée * 0,5
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2025-01-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestNourriture:
+  résultat avant contenu ForfaitNourriture
+  résultat r2025 contenu ForfaitNourriture
+  résultat r2026 contenu ForfaitNourriture
+
+champ d'application TestNourriture:
+  définition avant égal à résultat de ForfaitNourriture avec {
+    -- date_appréciation: |2025-01-31|
+    -- taux_revalorisation: []
+  }
+  définition r2025 égal à résultat de ForfaitNourriture avec {
+    -- date_appréciation: |2025-02-01|
+    -- taux_revalorisation: []
+  }
+  # Taux fictif de 1,3 % : 11,0417 → 11,00 la journée, 5,50 le repas.
+  définition r2026 égal à résultat de ForfaitNourriture avec {
+    -- date_appréciation: |2026-12-31|
+    -- taux_revalorisation: [0,013]
+  }
+  assertion non avant.applicable
+  assertion avant.par_repas = 0€
+  assertion r2025.par_journée = 10,90€
+  assertion r2025.par_repas = 5,45€
+  assertion r2026.par_journée = 11,00€
+  assertion r2026.par_repas = 5,50€
+```
