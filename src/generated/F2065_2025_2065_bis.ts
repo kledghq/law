@@ -24,16 +24,74 @@ const $P2 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 4
 const $P3 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 51, 5, 52, 30, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
 const $P4 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 55, 42, 55, 87, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
 const $P5 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 58, 5, 58, 72, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P6 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 164, 12, 164, 13, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P7 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 169, 23, 171, 4, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P8 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 172, 3, 172, 41, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P9 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 176, 12, 176, 13, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P10 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 179, 23, 183, 4, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P11 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 184, 3, 184, 43, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P12 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 185, 3, 185, 39, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P13 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 189, 12, 189, 13, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P14 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 192, 23, 196, 4, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P15 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 197, 3, 197, 35, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P6 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 130, 12, 130, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P7 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 131, 12, 131, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P8 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 132, 12, 132, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P9 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 133, 12, 133, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P10 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 134, 12, 134, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P11 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 135, 12, 135, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P12 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 136, 12, 136, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P13 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 137, 12, 137, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P14 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 138, 12, 138, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P15 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 139, 12, 139, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P16 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 140, 12, 140, 23, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P17 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 141, 12, 141, 20, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P18 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 142, 12, 142, 27, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P19 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 143, 12, 143, 32, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P20 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 144, 12, 144, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P21 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 145, 12, 145, 19, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P22 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 146, 12, 146, 19, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P23 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 147, 12, 147, 21, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P24 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 148, 12, 148, 32, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P25 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 156, 28, 156, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P26 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 157, 28, 157, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P27 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 158, 28, 158, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P28 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 159, 28, 159, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P29 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 160, 28, 160, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P30 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 161, 28, 161, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P31 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 162, 28, 162, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P32 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 163, 28, 163, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P33 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 164, 28, 164, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P34 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 165, 28, 165, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P35 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 166, 33, 168, 43, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P36 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 169, 33, 169, 44, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P37 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 169, 33, 169, 56, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P38 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 172, 5, 183, 59, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P39 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 187, 37, 187, 56, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P40 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 188, 42, 188, 66, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P41 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 189, 28, 192, 43, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P42 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 193, 29, 196, 44, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P43 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 197, 29, 200, 44, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P44 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 202, 31, 202, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P45 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 203, 42, 203, 57, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P46 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 209, 12, 209, 13, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P47 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 212, 23, 229, 41, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P48 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 230, 3, 230, 58, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P49 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 231, 3, 231, 68, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P50 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 232, 3, 232, 41, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P51 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 233, 3, 233, 51, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P52 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 234, 3, 234, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P53 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 235, 3, 236, 76, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P54 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 342, 12, 342, 13, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P55 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 347, 23, 349, 4, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P56 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 350, 3, 350, 41, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P57 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 354, 12, 354, 13, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P58 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 357, 23, 361, 4, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P59 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 362, 3, 362, 43, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P60 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 363, 3, 363, 39, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P61 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 367, 12, 367, 13, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P62 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 370, 23, 374, 4, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P63 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 375, 3, 375, 35, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+
+export type MentionARecopier =
+  | R.Enum<"NomPrenomsDomicileEtQualite", R.Unit>
+  | R.Enum<"ProprietaireDuFonds", R.Unit>
+  | R.Enum<"AdressesDesAutresEtablissements", R.Unit>;
+export const MentionARecopier = {
+  NomPrenomsDomicileEtQualite: (v: R.Unit): MentionARecopier => R.inj("NomPrenomsDomicileEtQualite", v, 0),
+  ProprietaireDuFonds: (v: R.Unit): MentionARecopier => R.inj("ProprietaireDuFonds", v, 1),
+  AdressesDesAutresEtablissements: (v: R.Unit): MentionARecopier => R.inj("AdressesDesAutresEtablissements", v, 2),
+} as const
 
 export interface RepartitionDesDistributions {
   readonly totalAAH: R.Money;
@@ -42,6 +100,48 @@ export interface RepartitionDesDistributions {
 export interface MoinsValuesALongTerme {
   readonly imputationExcessive: boolean;
   readonly restantAReporter: R.Money;
+}
+
+export interface RemunerationDUnMembre {
+  readonly nombreDeParts: R.Integer;
+  readonly annee: R.Integer;
+  readonly traitements: R.Money;
+  readonly fraisDeRepresentationIndemnites: R.Money;
+  readonly fraisDeRepresentationRemboursements: R.Money;
+  readonly fraisProfessionnelsIndemnites: R.Money;
+  readonly fraisProfessionnelsRemboursements: R.Money;
+}
+
+export interface MoinsValuesDUnTaux {
+  readonly aLOuverture: R.Money;
+  readonly imputee: R.Money;
+  readonly realisee: R.Money;
+}
+
+export interface Annexe {
+  readonly caseA: R.Money;
+  readonly caseB: R.Money;
+  readonly caseC: R.Money;
+  readonly caseD: R.Money;
+  readonly caseE: R.Money;
+  readonly caseF: R.Money;
+  readonly caseG: R.Money;
+  readonly caseH: R.Money;
+  readonly caseI: R.Money;
+  readonly caseJ: R.Money;
+  readonly totalAAH: R.Money;
+  readonly lignesH: readonly (RemunerationDUnMembre)[];
+  readonly caseSalairesA: R.Money;
+  readonly caseRetrocessionsB: R.Money;
+  readonly mvlt0: MoinsValuesALongTerme;
+  readonly mvlt15: MoinsValuesALongTerme;
+  readonly mvlt19: MoinsValuesALongTerme;
+  readonly caseDons: R.Money;
+  readonly caseNombreDeRecus: R.Integer;
+}
+
+export interface TestAnnexe {
+  readonly r: Annexe;
 }
 
 export interface TestDistributions {
@@ -66,6 +166,30 @@ export interface MoinsValuesALongTermeIn {
   readonly realiseeIn: R.Money;
 }
 
+export interface AnnexeIn {
+  readonly ligneAIn: R.Money;
+  readonly ligneBIn: R.Money;
+  readonly ligneCIn: R.Money;
+  readonly ligneDIn: R.Money;
+  readonly ligneEIn: R.Money;
+  readonly ligneFIn: R.Money;
+  readonly ligneGIn: R.Money;
+  readonly ligneHIn: R.Money;
+  readonly ligneIIn: R.Money;
+  readonly ligneJIn: R.Money;
+  readonly remunerationsIn: readonly (RemunerationDUnMembre)[];
+  readonly salairesIn: R.Money;
+  readonly retrocessionsIn: R.Money;
+  readonly moinsValues0In: MoinsValuesDUnTaux;
+  readonly moinsValues15In: MoinsValuesDUnTaux;
+  readonly moinsValues19In: MoinsValuesDUnTaux;
+  readonly donsIn: R.Money;
+  readonly nombreDeRecusIn: R.Integer;
+}
+
+export interface TestAnnexeIn {
+}
+
 export interface TestDistributionsIn {
 }
 
@@ -75,7 +199,7 @@ export interface TestMoinsValuesIn {
 export interface TestMoinsValuesImputationExcessiveIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63];
 
 export function repartitionDesDistributions(repartitionDesDistributionsIn: RepartitionDesDistributionsIn): RepartitionDesDistributions {
   let distributions!: readonly (R.Money)[];
@@ -129,6 +253,314 @@ export function moinsValuesALongTerme(moinsValuesALongTermeIn: MoinsValuesALongT
   return { imputationExcessive: imputationExcessive, restantAReporter: restantAReporter };
 }
 
+export function annexe(annexeIn: AnnexeIn): Annexe {
+  let ligneA!: R.Money;
+  let ligneB!: R.Money;
+  let ligneC!: R.Money;
+  let ligneD!: R.Money;
+  let ligneE!: R.Money;
+  let ligneF!: R.Money;
+  let ligneG!: R.Money;
+  let ligneH!: R.Money;
+  let ligneI!: R.Money;
+  let ligneJ!: R.Money;
+  let remunerations!: readonly (RemunerationDUnMembre)[];
+  let salaires!: R.Money;
+  let retrocessions!: R.Money;
+  let moinsValues0!: MoinsValuesDUnTaux;
+  let moinsValues15!: MoinsValuesDUnTaux;
+  let moinsValues19!: MoinsValuesDUnTaux;
+  let dons!: R.Money;
+  let nombreDeRecus!: R.Integer;
+  let repartition!: R.Option<readonly [RepartitionDesDistributions, R.SourcePosition]>;
+  let result!: RepartitionDesDistributions;
+  let result1!: RepartitionDesDistributions;
+  let caseA!: R.Money;
+  let caseA__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let arg!: any;
+  let caseB!: R.Money;
+  let caseB__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let caseC!: R.Money;
+  let caseC__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let caseD!: R.Money;
+  let caseD__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let caseE!: R.Money;
+  let caseE__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let caseF!: R.Money;
+  let caseF__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let caseG!: R.Money;
+  let caseG__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let caseH!: R.Money;
+  let caseH__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let caseI!: R.Money;
+  let caseI__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let caseJ!: R.Money;
+  let caseJ__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let totalAAH!: R.Money;
+  let totalAAH__1!: RepartitionDesDistributions;
+  let totalAAH__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let lignesH!: readonly (RemunerationDUnMembre)[];
+  let lignesH__1!: ((a0: RemunerationDUnMembre) => RemunerationDUnMembre);
+  let lignesH__2!: R.Option<readonly [readonly (RemunerationDUnMembre)[], R.SourcePosition]>;
+  let caseSalairesA!: R.Money;
+  let caseSalairesA__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let caseRetrocessionsB!: R.Money;
+  let caseRetrocessionsB__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let mvlt0!: MoinsValuesALongTerme;
+  let result__1!: MoinsValuesALongTerme;
+  let result1__1!: MoinsValuesALongTerme;
+  let mvlt0__1!: R.Option<readonly [MoinsValuesALongTerme, R.SourcePosition]>;
+  let mvlt15!: MoinsValuesALongTerme;
+  let result__2!: MoinsValuesALongTerme;
+  let result1__2!: MoinsValuesALongTerme;
+  let mvlt15__1!: R.Option<readonly [MoinsValuesALongTerme, R.SourcePosition]>;
+  let mvlt19!: MoinsValuesALongTerme;
+  let result__3!: MoinsValuesALongTerme;
+  let result1__3!: MoinsValuesALongTerme;
+  let mvlt19__1!: R.Option<readonly [MoinsValuesALongTerme, R.SourcePosition]>;
+  let caseDons!: R.Money;
+  let caseDons__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let caseNombreDeRecus!: R.Integer;
+  let caseNombreDeRecus__1!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  ligneA = annexeIn.ligneAIn;
+  ligneB = annexeIn.ligneBIn;
+  ligneC = annexeIn.ligneCIn;
+  ligneD = annexeIn.ligneDIn;
+  ligneE = annexeIn.ligneEIn;
+  ligneF = annexeIn.ligneFIn;
+  ligneG = annexeIn.ligneGIn;
+  ligneH = annexeIn.ligneHIn;
+  ligneI = annexeIn.ligneIIn;
+  ligneJ = annexeIn.ligneJIn;
+  remunerations = annexeIn.remunerationsIn;
+  salaires = annexeIn.salairesIn;
+  retrocessions = annexeIn.retrocessionsIn;
+  moinsValues0 = annexeIn.moinsValues0In;
+  moinsValues15 = annexeIn.moinsValues15In;
+  moinsValues19 = annexeIn.moinsValues19In;
+  dons = annexeIn.donsIn;
+  nombreDeRecus = annexeIn.nombreDeRecusIn;
+  result = repartitionDesDistributions({ distributionsIn: [ligneA, ligneB, ligneC, ligneD, ligneE, ligneF, ligneG, ligneH] });
+  result1 = { totalAAH: result.totalAAH };
+  repartition = R.present([result1, loc[35]] as const);
+  caseA__1 = R.present([R.roundMoney(ligneA), loc[25]] as const);
+  if (caseA__1.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (caseA__1.tag === "Present") {
+    arg = caseA__1.value;
+    caseA = arg[0];
+  }
+  caseB__1 = R.present([R.roundMoney(ligneB), loc[26]] as const);
+  if (caseB__1.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (caseB__1.tag === "Present") {
+    arg = caseB__1.value;
+    caseB = arg[0];
+  }
+  caseC__1 = R.present([R.roundMoney(ligneC), loc[27]] as const);
+  if (caseC__1.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (caseC__1.tag === "Present") {
+    arg = caseC__1.value;
+    caseC = arg[0];
+  }
+  caseD__1 = R.present([R.roundMoney(ligneD), loc[28]] as const);
+  if (caseD__1.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (caseD__1.tag === "Present") {
+    arg = caseD__1.value;
+    caseD = arg[0];
+  }
+  caseE__1 = R.present([R.roundMoney(ligneE), loc[29]] as const);
+  if (caseE__1.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (caseE__1.tag === "Present") {
+    arg = caseE__1.value;
+    caseE = arg[0];
+  }
+  caseF__1 = R.present([R.roundMoney(ligneF), loc[30]] as const);
+  if (caseF__1.tag === "Absent") {
+    R.error("NoValue", loc[11]);
+  }
+  else if (caseF__1.tag === "Present") {
+    arg = caseF__1.value;
+    caseF = arg[0];
+  }
+  caseG__1 = R.present([R.roundMoney(ligneG), loc[31]] as const);
+  if (caseG__1.tag === "Absent") {
+    R.error("NoValue", loc[12]);
+  }
+  else if (caseG__1.tag === "Present") {
+    arg = caseG__1.value;
+    caseG = arg[0];
+  }
+  caseH__1 = R.present([R.roundMoney(ligneH), loc[32]] as const);
+  if (caseH__1.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (caseH__1.tag === "Present") {
+    arg = caseH__1.value;
+    caseH = arg[0];
+  }
+  caseI__1 = R.present([R.roundMoney(ligneI), loc[33]] as const);
+  if (caseI__1.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (caseI__1.tag === "Present") {
+    arg = caseI__1.value;
+    caseI = arg[0];
+  }
+  caseJ__1 = R.present([R.roundMoney(ligneJ), loc[34]] as const);
+  if (caseJ__1.tag === "Absent") {
+    R.error("NoValue", loc[15]);
+  }
+  else if (caseJ__1.tag === "Present") {
+    arg = caseJ__1.value;
+    caseJ = arg[0];
+  }
+  if (repartition.tag === "Absent") {
+    R.error("NoValue", loc[36]);
+  }
+  else if (repartition.tag === "Present") {
+    arg = repartition.value;
+    totalAAH__1 = arg[0];
+  }
+  totalAAH__2 = R.present([totalAAH__1.totalAAH, loc[37]] as const);
+  if (totalAAH__2.tag === "Absent") {
+    R.error("NoValue", loc[16]);
+  }
+  else if (totalAAH__2.tag === "Present") {
+    arg = totalAAH__2.value;
+    totalAAH = arg[0];
+  }
+  lignesH__1 = (r: RemunerationDUnMembre): RemunerationDUnMembre => {
+                 return { nombreDeParts: r.nombreDeParts, annee: r.annee, traitements: R.roundMoney(r.traitements), fraisDeRepresentationIndemnites: R.roundMoney(r.fraisDeRepresentationIndemnites), fraisDeRepresentationRemboursements: R.roundMoney(r.fraisDeRepresentationRemboursements), fraisProfessionnelsIndemnites: R.roundMoney(r.fraisProfessionnelsIndemnites), fraisProfessionnelsRemboursements: R.roundMoney(r.fraisProfessionnelsRemboursements) };
+  };
+  lignesH__2 = R.present([R.map(lignesH__1, remunerations), loc[38]] as const);
+  if (lignesH__2.tag === "Absent") {
+    R.error("NoValue", loc[17]);
+  }
+  else if (lignesH__2.tag === "Present") {
+    arg = lignesH__2.value;
+    lignesH = arg[0];
+  }
+  caseSalairesA__1 = R.present([R.roundMoney(salaires), loc[39]] as const);
+  if (caseSalairesA__1.tag === "Absent") {
+    R.error("NoValue", loc[18]);
+  }
+  else if (caseSalairesA__1.tag === "Present") {
+    arg = caseSalairesA__1.value;
+    caseSalairesA = arg[0];
+  }
+  caseRetrocessionsB__1 = R.present([R.roundMoney(retrocessions), loc[40]] as const);
+  if (caseRetrocessionsB__1.tag === "Absent") {
+    R.error("NoValue", loc[19]);
+  }
+  else if (caseRetrocessionsB__1.tag === "Present") {
+    arg = caseRetrocessionsB__1.value;
+    caseRetrocessionsB = arg[0];
+  }
+  result__1 = moinsValuesALongTerme({ aLOuvertureIn: moinsValues0.aLOuverture, imputeeIn: moinsValues0.imputee, realiseeIn: moinsValues0.realisee });
+  result1__1 = { imputationExcessive: result__1.imputationExcessive, restantAReporter: result__1.restantAReporter };
+  mvlt0__1 = R.present([result1__1, loc[41]] as const);
+  if (mvlt0__1.tag === "Absent") {
+    R.error("NoValue", loc[20]);
+  }
+  else if (mvlt0__1.tag === "Present") {
+    arg = mvlt0__1.value;
+    mvlt0 = arg[0];
+  }
+  result__2 = moinsValuesALongTerme({ aLOuvertureIn: moinsValues15.aLOuverture, imputeeIn: moinsValues15.imputee, realiseeIn: moinsValues15.realisee });
+  result1__2 = { imputationExcessive: result__2.imputationExcessive, restantAReporter: result__2.restantAReporter };
+  mvlt15__1 = R.present([result1__2, loc[42]] as const);
+  if (mvlt15__1.tag === "Absent") {
+    R.error("NoValue", loc[21]);
+  }
+  else if (mvlt15__1.tag === "Present") {
+    arg = mvlt15__1.value;
+    mvlt15 = arg[0];
+  }
+  result__3 = moinsValuesALongTerme({ aLOuvertureIn: moinsValues19.aLOuverture, imputeeIn: moinsValues19.imputee, realiseeIn: moinsValues19.realisee });
+  result1__3 = { imputationExcessive: result__3.imputationExcessive, restantAReporter: result__3.restantAReporter };
+  mvlt19__1 = R.present([result1__3, loc[43]] as const);
+  if (mvlt19__1.tag === "Absent") {
+    R.error("NoValue", loc[22]);
+  }
+  else if (mvlt19__1.tag === "Present") {
+    arg = mvlt19__1.value;
+    mvlt19 = arg[0];
+  }
+  caseDons__1 = R.present([R.roundMoney(dons), loc[44]] as const);
+  if (caseDons__1.tag === "Absent") {
+    R.error("NoValue", loc[23]);
+  }
+  else if (caseDons__1.tag === "Present") {
+    arg = caseDons__1.value;
+    caseDons = arg[0];
+  }
+  caseNombreDeRecus__1 = R.present([nombreDeRecus, loc[45]] as const);
+  if (caseNombreDeRecus__1.tag === "Absent") {
+    R.error("NoValue", loc[24]);
+  }
+  else if (caseNombreDeRecus__1.tag === "Present") {
+    arg = caseNombreDeRecus__1.value;
+    caseNombreDeRecus = arg[0];
+  }
+  return { caseA: caseA, caseB: caseB, caseC: caseC, caseD: caseD, caseE: caseE, caseF: caseF, caseG: caseG, caseH: caseH, caseI: caseI, caseJ: caseJ, totalAAH: totalAAH, lignesH: lignesH, caseSalairesA: caseSalairesA, caseRetrocessionsB: caseRetrocessionsB, mvlt0: mvlt0, mvlt15: mvlt15, mvlt19: mvlt19, caseDons: caseDons, caseNombreDeRecus: caseNombreDeRecus };
+}
+
+export function testAnnexe(testAnnexeIn: TestAnnexeIn): TestAnnexe {
+  let r!: Annexe;
+  let result!: Annexe;
+  let result1!: Annexe;
+  let r__1!: R.Option<readonly [Annexe, R.SourcePosition]>;
+  let arg!: readonly [Annexe, R.SourcePosition];
+  let testAnnexe__1!: ((a0: RemunerationDUnMembre) => R.Money);
+  result = annexe({ ligneAIn: BigInt(2500000000), ligneBIn: BigInt(0), ligneCIn: BigInt(0), ligneDIn: BigInt(100049), ligneEIn: BigInt(0), ligneFIn: BigInt(0), ligneGIn: BigInt(0), ligneHIn: BigInt(0), ligneIIn: BigInt(2500000000), ligneJIn: BigInt(0), remunerationsIn: [{ nombreDeParts: BigInt(100), annee: BigInt(2025), traitements: BigInt(4000050), fraisDeRepresentationIndemnites: BigInt(0), fraisDeRepresentationRemboursements: BigInt(12020), fraisProfessionnelsIndemnites: BigInt(0), fraisProfessionnelsRemboursements: BigInt(0) }], salairesIn: BigInt(1200060), retrocessionsIn: BigInt(0), moinsValues0In: { aLOuverture: BigInt(0), imputee: BigInt(0), realisee: BigInt(0) }, moinsValues15In: { aLOuverture: BigInt(1000000), imputee: BigInt(400000), realisee: BigInt(150000) }, moinsValues19In: { aLOuverture: BigInt(0), imputee: BigInt(0), realisee: BigInt(0) }, donsIn: BigInt(0), nombreDeRecusIn: BigInt(0) });
+  result1 = { caseA: result.caseA, caseB: result.caseB, caseC: result.caseC, caseD: result.caseD, caseE: result.caseE, caseF: result.caseF, caseG: result.caseG, caseH: result.caseH, caseI: result.caseI, caseJ: result.caseJ, totalAAH: result.totalAAH, lignesH: result.lignesH, caseSalairesA: result.caseSalairesA, caseRetrocessionsB: result.caseRetrocessionsB, mvlt0: result.mvlt0, mvlt15: result.mvlt15, mvlt19: result.mvlt19, caseDons: result.caseDons, caseNombreDeRecus: result.caseNombreDeRecus };
+  r__1 = R.present([result1, loc[47]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[46]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!((r.caseA === BigInt(2500000000)) && (r.caseD === BigInt(100000))))) {
+    r;
+    R.error("AssertionFailed", loc[48]);
+  }
+  if ((!((r.totalAAH === BigInt(2500100000)) && (r.caseI === BigInt(2500000000))))) {
+    r;
+    R.error("AssertionFailed", loc[49]);
+  }
+  if ((!(r.caseSalairesA === BigInt(1200100)))) {
+    r;
+    R.error("AssertionFailed", loc[50]);
+  }
+  if ((!(r.mvlt15.restantAReporter === BigInt(750000)))) {
+    r;
+    R.error("AssertionFailed", loc[51]);
+  }
+  if ((!(r.mvlt0.restantAReporter === BigInt(0)))) {
+    r;
+    R.error("AssertionFailed", loc[52]);
+  }
+  testAnnexe__1 = (l: RemunerationDUnMembre): R.Money => {
+                    return (l.traitements + l.fraisDeRepresentationRemboursements);
+  };
+  if ((!(moneyFr.somme(R.map(testAnnexe__1, r.lignesH)) === BigInt(4012100)))) {
+    r;
+    R.error("AssertionFailed", loc[53]);
+  }
+  return { r: r };
+}
+
 export function testDistributions(testDistributionsIn: TestDistributionsIn): TestDistributions {
   let r!: RepartitionDesDistributions;
   let result!: RepartitionDesDistributions;
@@ -137,9 +569,9 @@ export function testDistributions(testDistributionsIn: TestDistributionsIn): Tes
   let arg!: readonly [RepartitionDesDistributions, R.SourcePosition];
   result = repartitionDesDistributions({ distributionsIn: [BigInt(2500000000), BigInt(0), BigInt(0), BigInt(0), BigInt(120050), BigInt(0), BigInt(0), BigInt(0)] });
   result1 = { totalAAH: result.totalAAH };
-  r__1 = R.present([result1, loc[7]] as const);
+  r__1 = R.present([result1, loc[55]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[6]);
+    R.error("NoValue", loc[54]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -147,7 +579,7 @@ export function testDistributions(testDistributionsIn: TestDistributionsIn): Tes
   }
   if ((!(r.totalAAH === BigInt(2500120100)))) {
     r;
-    R.error("AssertionFailed", loc[8]);
+    R.error("AssertionFailed", loc[56]);
   }
   return { r: r };
 }
@@ -160,9 +592,9 @@ export function testMoinsValues(testMoinsValuesIn: TestMoinsValuesIn): TestMoins
   let arg!: readonly [MoinsValuesALongTerme, R.SourcePosition];
   result = moinsValuesALongTerme({ aLOuvertureIn: BigInt(1000000), imputeeIn: BigInt(400000), realiseeIn: BigInt(150000) });
   result1 = { imputationExcessive: result.imputationExcessive, restantAReporter: result.restantAReporter };
-  r__1 = R.present([result1, loc[10]] as const);
+  r__1 = R.present([result1, loc[58]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[9]);
+    R.error("NoValue", loc[57]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -170,11 +602,11 @@ export function testMoinsValues(testMoinsValuesIn: TestMoinsValuesIn): TestMoins
   }
   if ((!(r.restantAReporter === BigInt(750000)))) {
     r;
-    R.error("AssertionFailed", loc[11]);
+    R.error("AssertionFailed", loc[59]);
   }
   if ((!(!r.imputationExcessive))) {
     r;
-    R.error("AssertionFailed", loc[12]);
+    R.error("AssertionFailed", loc[60]);
   }
   return { r: r };
 }
@@ -187,9 +619,9 @@ export function testMoinsValuesImputationExcessive(testMoinsValuesImputationExce
   let arg!: readonly [MoinsValuesALongTerme, R.SourcePosition];
   result = moinsValuesALongTerme({ aLOuvertureIn: BigInt(100000), imputeeIn: BigInt(150000), realiseeIn: BigInt(0) });
   result1 = { imputationExcessive: result.imputationExcessive, restantAReporter: result.restantAReporter };
-  r__1 = R.present([result1, loc[14]] as const);
+  r__1 = R.present([result1, loc[62]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[61]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -197,13 +629,108 @@ export function testMoinsValuesImputationExcessive(testMoinsValuesImputationExce
   }
   if ((!r.imputationExcessive)) {
     r;
-    R.error("AssertionFailed", loc[15]);
+    R.error("AssertionFailed", loc[63]);
   }
   return { r: r };
 }
 
 /** Test scopes: each returns the scope's output. */
 export const __tests: Record<string, () => unknown> = {
+  "TestAnnexe": () => {
+    let testAnnexe1!: TestAnnexe;
+    let testAnnexeTest!: TestAnnexe;
+    testAnnexe1 = testAnnexe({  });
+    if ((!(testAnnexe1.r.caseA === BigInt(2500000000)))) {
+      testAnnexe1;
+      R.error("AssertionFailed", loc[6], "Automatic test for case_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAnnexe1.r.caseB === BigInt(0)))) {
+      testAnnexe1;
+      R.error("AssertionFailed", loc[7], "Automatic test for case_b: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAnnexe1.r.caseC === BigInt(0)))) {
+      testAnnexe1;
+      R.error("AssertionFailed", loc[8], "Automatic test for case_c: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAnnexe1.r.caseD === BigInt(100000)))) {
+      testAnnexe1;
+      R.error("AssertionFailed", loc[9], "Automatic test for case_d: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAnnexe1.r.caseE === BigInt(0)))) {
+      testAnnexe1;
+      R.error("AssertionFailed", loc[10], "Automatic test for case_e: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAnnexe1.r.caseF === BigInt(0)))) {
+      testAnnexe1;
+      R.error("AssertionFailed", loc[11], "Automatic test for case_f: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAnnexe1.r.caseG === BigInt(0)))) {
+      testAnnexe1;
+      R.error("AssertionFailed", loc[12], "Automatic test for case_g: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAnnexe1.r.caseH === BigInt(0)))) {
+      testAnnexe1;
+      R.error("AssertionFailed", loc[13], "Automatic test for case_h: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAnnexe1.r.caseI === BigInt(2500000000)))) {
+      testAnnexe1;
+      R.error("AssertionFailed", loc[14], "Automatic test for case_i: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAnnexe1.r.caseJ === BigInt(0)))) {
+      testAnnexe1;
+      R.error("AssertionFailed", loc[15], "Automatic test for case_j: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAnnexe1.r.totalAAH === BigInt(2500100000)))) {
+      testAnnexe1;
+      R.error("AssertionFailed", loc[16], "Automatic test for total_a_à_h: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[17], testAnnexe1.r.lignesH, [{ nombreDeParts: BigInt(100), annee: BigInt(2025), traitements: BigInt(4000100), fraisDeRepresentationIndemnites: BigInt(0), fraisDeRepresentationRemboursements: BigInt(12000), fraisProfessionnelsIndemnites: BigInt(0), fraisProfessionnelsRemboursements: BigInt(0) }]))) {
+      testAnnexe1;
+      R.error("AssertionFailed", loc[17], "Automatic test for lignes_h: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAnnexe1.r.caseSalairesA === BigInt(1200100)))) {
+      testAnnexe1;
+      R.error("AssertionFailed", loc[18], "Automatic test for case_salaires_a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAnnexe1.r.caseRetrocessionsB === BigInt(0)))) {
+      testAnnexe1;
+      R.error("AssertionFailed", loc[19], "Automatic test for case_rétrocessions_b: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAnnexe1.r.mvlt0.imputationExcessive === false))) {
+      testAnnexe1;
+      R.error("AssertionFailed", loc[1], "Automatic test for imputation_excessive: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAnnexe1.r.mvlt0.restantAReporter === BigInt(0)))) {
+      testAnnexe1;
+      R.error("AssertionFailed", loc[2], "Automatic test for restant_à_reporter: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAnnexe1.r.mvlt15.imputationExcessive === false))) {
+      testAnnexe1;
+      R.error("AssertionFailed", loc[1], "Automatic test for imputation_excessive: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAnnexe1.r.mvlt15.restantAReporter === BigInt(750000)))) {
+      testAnnexe1;
+      R.error("AssertionFailed", loc[2], "Automatic test for restant_à_reporter: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAnnexe1.r.mvlt19.imputationExcessive === false))) {
+      testAnnexe1;
+      R.error("AssertionFailed", loc[1], "Automatic test for imputation_excessive: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAnnexe1.r.mvlt19.restantAReporter === BigInt(0)))) {
+      testAnnexe1;
+      R.error("AssertionFailed", loc[2], "Automatic test for restant_à_reporter: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAnnexe1.r.caseDons === BigInt(0)))) {
+      testAnnexe1;
+      R.error("AssertionFailed", loc[23], "Automatic test for case_dons: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAnnexe1.r.caseNombreDeRecus === BigInt(0)))) {
+      testAnnexe1;
+      R.error("AssertionFailed", loc[24], "Automatic test for case_nombre_de_reçus: inconsistency between interpreter and runtime detected");
+    }
+    testAnnexeTest = testAnnexe1;
+    return testAnnexeTest;
+  },
   "TestDistributions": () => {
     let testDistributions1!: TestDistributions;
     let testDistributionsTest!: TestDistributions;
