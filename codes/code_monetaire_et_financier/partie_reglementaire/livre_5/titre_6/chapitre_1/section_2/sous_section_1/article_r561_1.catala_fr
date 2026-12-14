@@ -1,0 +1,236 @@
+> Module Monetaire_et_financier_r561_1
+
+## Code monétaire et financier, article R561-1
+
+_Partie réglementaire ; Livre V : Les prestataires de services ; Titre VI : Obligations relatives à la lutte contre le blanchiment des capitaux et le financement des activités terroristes. ; Chapitre Ier : Déclaration de certaines sommes ou opérations. ; Section 2 : Personnes assujetties aux obligations de lutte contre le blanchiment de capitaux et le financement du terrorisme ; Sous-section 1 : Bénéficiaire effectif_
+
+**Bénéficiaire effectif d'une société.** Le champ ParDétention dit si une
+personne physique est bénéficiaire effectif d'une société (premier alinéa) :
+elle détient, directement ou indirectement, « plus de 25 % » du capital ou
+des droits de vote (strictement : 25 % tout juste ne suffit pas), ou exerce
+par tout autre moyen un pouvoir de contrôle au sens des 3° et 4° du I de
+l'article L. 233-3 du code de commerce. Le champ ReprésentantsLégaux donne,
+lorsque aucune personne physique n'a pu être identifiée ainsi (deuxième
+alinéa), les représentants légaux qui sont le bénéficiaire effectif selon
+la forme de la société (a à d), et dit si, pour les représentants des a et
+d qui sont des personnes morales, ce sont les personnes physiques qui les
+représentent légalement (dernier alinéa). Les parts détenues et le contrôle
+sont donnés par l'appelant (la détention indirecte se calcule hors de cet
+article) ; l'absence de soupçon de blanchiment, condition du deuxième
+alinéa, aussi. Une rédaction tenue, en vigueur depuis le 21 avril 2018 ;
+avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Monetaireetfinancierr5611_2018_04_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ParDétention:
+  entrée date_appréciation contenu date
+  # Part du capital détenue directement ou indirectement (0,25 pour 25 %).
+  entrée part_du_capital contenu décimal
+  # Part des droits de vote détenue directement ou indirectement.
+  entrée part_des_droits_de_vote contenu décimal
+  # Pouvoir de contrôle par tout autre moyen (3° et 4° du I de l'article
+  # L. 233-3 du code de commerce).
+  entrée contrôle_par_tout_autre_moyen contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat seuil contenu décimal
+  résultat bénéficiaire_effectif contenu booléen
+
+déclaration énumération FormeDeSociété:
+  -- SociétéEnNomCollectif
+  -- SociétéEnCommanditeSimple
+  -- SociétéÀResponsabilitéLimitée
+  -- SociétéEnCommanditeParActions
+  -- SociétéCivile
+  -- SociétéAnonymeÀConseilDAdministration
+  -- SociétéAnonymeÀDirectoire
+  -- SociétéParActionsSimplifiée
+  # Forme que le deuxième alinéa ne vise pas.
+  -- AutreForme
+
+déclaration énumération Qualité:
+  -- Gérant
+  -- DirecteurGénéral
+  -- DirecteurGénéralUnique
+  -- PrésidentDuDirectoire
+  -- Président
+
+déclaration champ d'application ReprésentantsLégaux:
+  entrée date_appréciation contenu date
+  entrée forme contenu FormeDeSociété
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # « le cas échéant » pour le directeur général d'une société par actions
+  # simplifiée : la liste donne les qualités visées, l'appelant retient
+  # celles qui sont pourvues.
+  résultat qualités contenu liste de Qualité
+  # Dernier alinéa : un représentant légal personne morale (a et d) est
+  # remplacé par les personnes physiques qui le représentent légalement.
+  résultat personne_morale_remplacée_par_ses_représentants contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-04-21|
+  conséquence égal à Monetaireetfinancierr5611_2018_04_21
+```
+
+### Version à compter du 2018-04-21 | LEGIARTI000036824564
+
+Lorsque le client d'une des personnes mentionnées à l'article L. 561-2 est une
+société, on entend par bénéficiaire effectif, au sens du 1° de l'article L.
+561-2-2, la ou les personnes physiques qui soit détiennent, directement ou
+indirectement, plus de 25 % du capital ou des droits de vote de la société,
+soit exercent, par tout autre moyen, un pouvoir de contrôle sur la société au
+sens des 3° et 4° du I de l'article L. 233-3 du code de commerce.
+
+Lorsqu'aucune personne physique n'a pu être identifiée selon les critères
+prévus au précédent alinéa, et que la personne mentionnée à l'article L. 561-2
+n'a pas de soupçon de blanchiment de capitaux ou de financement du terrorisme
+à l'encontre du client mentionné au précédent alinéa, le bénéficiaire effectif
+est la ou les personnes physiques ci-après ou, si la société n'est pas
+immatriculée en France, leur équivalent en droit étranger qui représente
+légalement la société :
+
+a) Le ou les gérants des sociétés en nom collectif, des sociétés en commandite
+simple, des sociétés à responsabilité limitée, des sociétés en commandite par
+actions et des sociétés civiles ;
+
+b) Le directeur général des sociétés anonymes à conseil d'administration ;
+
+c) Le directeur général unique ou le président du directoire des sociétés
+anonymes à directoire et conseil de surveillance ;
+
+d) Le président et, le cas échéant, le directeur général des sociétés par
+actions simplifiées.
+
+Si les représentants légaux mentionnés au a ou au d sont des personnes
+morales, le bénéficiaire effectif est la ou les personnes physiques qui
+représentent légalement ces personnes morales.
+
+```catala
+champ d'application ParDétention:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « plus de 25 % du capital ou des droits de vote »
+  définition seuil égal à si applicable alors 0,25 sinon 0,0
+  définition bénéficiaire_effectif égal à
+    applicable et (part_du_capital > seuil ou part_des_droits_de_vote > seuil
+      ou contrôle_par_tout_autre_moyen)
+
+champ d'application ReprésentantsLégaux:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition qualités égal à
+    si non applicable alors [] sinon
+    selon forme sous forme
+    # a)
+    -- SociétéEnNomCollectif: [Gérant]
+    -- SociétéEnCommanditeSimple: [Gérant]
+    -- SociétéÀResponsabilitéLimitée: [Gérant]
+    -- SociétéEnCommanditeParActions: [Gérant]
+    -- SociétéCivile: [Gérant]
+    # b)
+    -- SociétéAnonymeÀConseilDAdministration: [DirecteurGénéral]
+    # c)
+    -- SociétéAnonymeÀDirectoire: [DirecteurGénéralUnique; PrésidentDuDirectoire]
+    # d)
+    -- SociétéParActionsSimplifiée: [Président; DirecteurGénéral]
+    -- AutreForme: []
+  # « Si les représentants légaux mentionnés au a ou au d sont des personnes
+  # morales »
+  définition personne_morale_remplacée_par_ses_représentants égal à
+    applicable et (selon forme sous forme
+    -- SociétéAnonymeÀConseilDAdministration: faux
+    -- SociétéAnonymeÀDirectoire: faux
+    -- AutreForme: faux
+    -- n'importe quel: vrai)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-04-20| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDétention:
+  résultat avant contenu ParDétention
+  résultat juste_25 contenu ParDétention
+  résultat au_dessus contenu ParDétention
+  résultat votes contenu ParDétention
+  résultat contrôle contenu ParDétention
+
+champ d'application TestDétention:
+  définition avant égal à résultat de ParDétention avec
+    { -- date_appréciation: |2018-04-20| -- part_du_capital: 1,0
+      -- part_des_droits_de_vote: 1,0 -- contrôle_par_tout_autre_moyen: faux }
+  définition juste_25 égal à résultat de ParDétention avec
+    { -- date_appréciation: |2018-04-21| -- part_du_capital: 0,25
+      -- part_des_droits_de_vote: 0,25 -- contrôle_par_tout_autre_moyen: faux }
+  définition au_dessus égal à résultat de ParDétention avec
+    { -- date_appréciation: |2026-12-14| -- part_du_capital: 0,2501
+      -- part_des_droits_de_vote: 0,0 -- contrôle_par_tout_autre_moyen: faux }
+  définition votes égal à résultat de ParDétention avec
+    { -- date_appréciation: |2026-12-14| -- part_du_capital: 0,1
+      -- part_des_droits_de_vote: 0,3 -- contrôle_par_tout_autre_moyen: faux }
+  définition contrôle égal à résultat de ParDétention avec
+    { -- date_appréciation: |2026-12-14| -- part_du_capital: 0,0
+      -- part_des_droits_de_vote: 0,0 -- contrôle_par_tout_autre_moyen: vrai }
+  assertion non avant.bénéficiaire_effectif
+  assertion non juste_25.bénéficiaire_effectif et juste_25.seuil = 0,25
+  assertion au_dessus.bénéficiaire_effectif
+  assertion votes.bénéficiaire_effectif
+  assertion contrôle.bénéficiaire_effectif
+
+#[test]
+déclaration champ d'application TestReprésentants:
+  résultat avant contenu ReprésentantsLégaux
+  résultat sas contenu ReprésentantsLégaux
+  résultat sarl contenu ReprésentantsLégaux
+  résultat sa contenu ReprésentantsLégaux
+
+champ d'application TestReprésentants:
+  définition avant égal à résultat de ReprésentantsLégaux avec
+    { -- date_appréciation: |2018-04-20| -- forme: SociétéParActionsSimplifiée }
+  définition sas égal à résultat de ReprésentantsLégaux avec
+    { -- date_appréciation: |2018-04-21| -- forme: SociétéParActionsSimplifiée }
+  définition sarl égal à résultat de ReprésentantsLégaux avec
+    { -- date_appréciation: |2026-12-14| -- forme: SociétéÀResponsabilitéLimitée }
+  définition sa égal à résultat de ReprésentantsLégaux avec
+    { -- date_appréciation: |2026-12-14|
+      -- forme: SociétéAnonymeÀConseilDAdministration }
+  assertion nombre de avant.qualités = 0
+  assertion sas.qualités = [Président; DirecteurGénéral]
+  assertion sas.personne_morale_remplacée_par_ses_représentants
+  assertion sarl.qualités = [Gérant]
+  assertion sa.qualités = [DirecteurGénéral]
+  assertion non sa.personne_morale_remplacée_par_ses_représentants
+```
