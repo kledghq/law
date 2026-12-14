@@ -2,7 +2,7 @@
 
 [LOI n° 2022-1157 du 16 août 2022 de finances rectificative pour 2022](../../../README.md) › [SECONDE PARTIE : MOYENS DES POLITIQUES PUBLIQUES ET DISPOSITIONS SPÉCIALES](../../README.md) › [Titre II : DISPOSITIONS PERMANENTES](../README.md)
 
-15 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+15 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -12,7 +12,7 @@
 - [Article 23](article_23.md)
 - [Article 24](article_24.md)
 - [Article 25](article_25.md)
-- [Article 26](article_26.md)
+- [Article 26](article_26.catala_fr): in Catala, module Loi_2022_1157_26
 - [Article 27](article_27.md)
 - [Article 28](article_28.md)
 - [Article 29](article_29.md)

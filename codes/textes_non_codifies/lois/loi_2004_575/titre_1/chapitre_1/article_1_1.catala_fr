@@ -1,0 +1,277 @@
+> Module Loi_2004_575_1_1
+
+## Loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (1)., article 1-1
+
+_TITRE Ier : DE LA LIBERTÉ DE COMMUNICATION EN LIGNE ; Chapitre Ier : La communication au public en ligne._
+
+**Identification de l'éditeur d'un service en ligne.** Le champ
+MentionsDeLÉditeur donne les informations que l'éditeur d'un service de
+communication au public en ligne (un site internet) met à la disposition du
+public, dans un standard ouvert (I) : pour une personne physique (1°) ou
+morale (2°), le numéro d'inscription au registre du commerce et des sociétés
+ou au registre national des entreprises (secteur des métiers et de
+l'artisanat) quand elle y est assujettie, et pour une personne morale ainsi
+inscrite le capital social ; le directeur de la publication (3°) et, le cas
+échéant, le responsable de la rédaction ; l'hébergeur (4°) ; le cas échéant,
+les personnes qui assurent le stockage de données traitées directement par
+elles pour l'édition du service (5°). Une personne qui édite à titre non
+professionnel peut ne donner que le nom et l'adresse de l'hébergeur, si
+elle lui a communiqué son identité (II).
+
+Lectures retenues : la personne morale donne « leur siège social » et
+« l'adresse de leur siège social » ; les deux sont une seule information,
+l'adresse du siège ; le droit de réponse (III et IV) et le V ne donnent
+lieu à aucune mention et ne sont pas écrits. Ce que recouvrent les mentions
+(le nom du directeur de la publication, au sens de l'article 93-2 de la loi
+n° 82-652) est donné par l'appelant. Une rédaction tenue, en vigueur depuis
+le 23 mai 2024 (auparavant, ces mentions étaient au III de l'article 6) ;
+avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Loi200457511_2024_05_23
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Mention:
+  -- Nom
+  -- Prénoms
+  -- Domicile
+  -- DénominationOuRaisonSociale
+  -- AdresseDuSiègeSocial
+  -- NuméroDeTéléphone
+  -- NuméroDInscription
+  -- CapitalSocial
+  -- DirecteurDeLaPublication
+  -- ResponsableDeLaRédaction
+  -- HébergeurNomOuDénomination
+  -- HébergeurAdresse
+  -- HébergeurTéléphone
+  -- StockageNomOuDénomination
+  -- StockageAdresse
+
+déclaration champ d'application MentionsDeLÉditeur:
+  entrée date_appréciation contenu date
+  entrée personne_morale contenu booléen
+  # Assujettie aux formalités d'inscription au registre du commerce et des
+  # sociétés ou au registre national des entreprises en tant qu'entreprise du
+  # secteur des métiers et de l'artisanat.
+  entrée inscription_au_registre contenu booléen
+  # Un responsable de la rédaction est désigné (3°, « le cas échéant »).
+  entrée responsable_de_la_rédaction contenu booléen
+  # Des personnes assurent le stockage de données traitées directement par
+  # elles dans le cadre de l'édition du service (5°).
+  entrée stockage_par_des_tiers contenu booléen
+  # L'éditeur édite à titre non professionnel et garde l'anonymat (II),
+  # après avoir communiqué son identité à l'hébergeur.
+  entrée anonymat_non_professionnel contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat standard_ouvert contenu booléen
+  résultat mentions contenu liste de Mention
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2024-05-23|
+  conséquence égal à Loi200457511_2024_05_23
+```
+
+### Version à compter du 2024-05-23 | LEGIARTI000049568614
+
+I.-Les personnes dont l'activité est d'éditer un service de communication au
+public en ligne mettent à la disposition du public, dans un standard ouvert :
+
+1° S'il s'agit de personnes physiques, leurs nom, prénoms, domicile et numéro
+de téléphone et, si elles sont assujetties aux formalités d'inscription au
+registre du commerce et des sociétés ou au registre national des entreprises
+en tant qu'entreprise du secteur des métiers et de l'artisanat, le numéro de
+leur inscription ;
+
+2° S'il s'agit de personnes morales, leur dénomination ou leur raison sociale
+et leur siège social, leur numéro de téléphone et, s'il s'agit d'entreprises
+assujetties aux formalités d'inscription au registre du commerce et des
+sociétés ou au registre national des entreprises en tant qu'entreprise du
+secteur des métiers et de l'artisanat, le numéro de leur inscription, leur
+capital social et l'adresse de leur siège social ;
+
+3° Le nom du directeur ou du codirecteur de la publication, au sens de
+l'article 93-2 de la loi n° 82-652 du 29 juillet 1982 sur la communication
+audiovisuelle et, le cas échéant, celui du responsable de la rédaction ;
+
+4° Le nom, la dénomination ou la raison sociale, l'adresse et le numéro de
+téléphone du fournisseur de services d'hébergement ;
+
+5° Le cas échéant, le nom, la dénomination ou la raison sociale et l'adresse
+des personnes physiques ou morales qui assurent, même à titre gratuit, le
+stockage de données traitées directement par elles dans le cadre de l'édition
+du service.
+
+II.-Les personnes éditant à titre non professionnel un service de
+communication au public en ligne peuvent ne tenir à la disposition du public,
+pour préserver leur anonymat, que le nom, la dénomination ou la raison sociale
+et l'adresse du fournisseur de services d'hébergement, sous réserve d'avoir
+communiqué à ce fournisseur les éléments d'identification personnelle
+mentionnés au I du présent article.
+
+Les fournisseurs de services d'hébergement sont assujettis au secret
+professionnel, dans les conditions prévues aux articles 226-13 et 226-14 du
+code pénal, pour tout ce qui concerne la divulgation de ces éléments
+d'identification personnelle ou de toute information permettant d'identifier
+la personne concernée. Ce secret professionnel n'est pas opposable à
+l'autorité judiciaire.
+
+III.-Toute personne nommée ou désignée dans un service de communication au
+public en ligne dispose d'un droit de réponse, sans préjudice des demandes de
+correction ou de suppression du message qu'elle peut adresser au service.
+
+La demande d'exercice du droit de réponse est adressée au directeur de la
+publication ou, lorsque la personne éditant à titre non professionnel a
+conservé l'anonymat, au fournisseur de services d'hébergement, qui la transmet
+sans délai au directeur de la publication. Elle est présentée dans un délai de
+trois mois à compter de la mise à la disposition du public du message
+justifiant cette demande.
+
+Le directeur de la publication est tenu d'insérer dans les trois jours de leur
+réception les réponses de toute personne nommée ou désignée dans le service de
+communication au public en ligne, sous peine d'une amende de 3 750 euros, sans
+préjudice des autres peines et dommages et intérêts auxquels le message
+pourrait donner lieu.
+
+Les conditions d'insertion de la réponse sont celles prévues à l'article 13 de
+la loi du 29 juillet 1881 sur la liberté de la presse. La réponse est
+gratuite.
+
+Un décret en Conseil d'Etat fixe les modalités d'application du présent III.
+
+IV.-Les associations mentionnées aux articles 48-1 à 48-6 de la loi du 29
+juillet 1881 sur la liberté de la presse peuvent également exercer le droit de
+réponse prévu au III du présent article dans le cas où des imputations
+susceptibles de porter atteinte à l'honneur ou à la réputation d'une personne
+ou d'un groupe de personnes en raison de leur sexe, de leur handicap, de leur
+orientation sexuelle ou identité de genre, vraie ou supposée, de leur
+appartenance ou de leur non-appartenance à une prétendue race, une ethnie, une
+nation ou une religion déterminée sont diffusées sur un service de
+communication au public en ligne.
+
+Si les imputations concernent des personnes considérées individuellement,
+l'association ne peut exercer le droit de réponse que si elle justifie avoir
+reçu leur accord.
+
+Aucune association ne peut requérir la diffusion d'une réponse en application
+du présent IV lorsqu'a été diffusée une réponse à la demande d'une des
+associations remplissant les conditions précitées.
+
+V.-Les chapitres IV et V de la loi du 29 juillet 1881 sur la liberté de la
+presse sont applicables aux services de communication au public en ligne et la
+prescription est acquise dans les conditions prévues à l'article 65 de la même
+loi.
+
+```catala
+champ d'application MentionsDeLÉditeur:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # I : « dans un standard ouvert ».
+  définition standard_ouvert égal à applicable
+  définition mentions égal à
+    si non applicable alors []
+    # II : « que le nom, la dénomination ou la raison sociale et l'adresse du
+    # fournisseur de services d'hébergement ».
+    sinon si anonymat_non_professionnel
+    alors [HébergeurNomOuDénomination; HébergeurAdresse]
+    sinon
+      # 1° et 2°
+      (si personne_morale
+       alors (si inscription_au_registre
+              alors [DénominationOuRaisonSociale; AdresseDuSiègeSocial;
+                     NuméroDeTéléphone; NuméroDInscription; CapitalSocial]
+              sinon [DénominationOuRaisonSociale; AdresseDuSiègeSocial;
+                     NuméroDeTéléphone])
+       sinon (si inscription_au_registre
+              alors [Nom; Prénoms; Domicile; NuméroDeTéléphone;
+                     NuméroDInscription]
+              sinon [Nom; Prénoms; Domicile; NuméroDeTéléphone]))
+      # 3°
+      ++ [DirecteurDeLaPublication]
+      ++ (si responsable_de_la_rédaction alors [ResponsableDeLaRédaction]
+          sinon [])
+      # 4°
+      ++ [HébergeurNomOuDénomination; HébergeurAdresse; HébergeurTéléphone]
+      # 5°
+      ++ (si stockage_par_des_tiers
+          alors [StockageNomOuDénomination; StockageAdresse]
+          sinon [])
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-05-22| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMentions:
+  résultat société contenu MentionsDeLÉditeur
+  résultat association contenu MentionsDeLÉditeur
+  résultat artisan contenu MentionsDeLÉditeur
+  résultat anonyme contenu MentionsDeLÉditeur
+  résultat avant contenu MentionsDeLÉditeur
+
+champ d'application TestMentions:
+  définition société égal à résultat de MentionsDeLÉditeur avec
+    { -- date_appréciation: |2024-05-23| -- personne_morale: vrai
+      -- inscription_au_registre: vrai -- responsable_de_la_rédaction: faux
+      -- stockage_par_des_tiers: faux -- anonymat_non_professionnel: faux }
+  définition association égal à résultat de MentionsDeLÉditeur avec
+    { -- date_appréciation: |2026-12-14| -- personne_morale: vrai
+      -- inscription_au_registre: faux -- responsable_de_la_rédaction: vrai
+      -- stockage_par_des_tiers: vrai -- anonymat_non_professionnel: faux }
+  définition artisan égal à résultat de MentionsDeLÉditeur avec
+    { -- date_appréciation: |2026-12-14| -- personne_morale: faux
+      -- inscription_au_registre: vrai -- responsable_de_la_rédaction: faux
+      -- stockage_par_des_tiers: faux -- anonymat_non_professionnel: faux }
+  définition anonyme égal à résultat de MentionsDeLÉditeur avec
+    { -- date_appréciation: |2026-12-14| -- personne_morale: faux
+      -- inscription_au_registre: faux -- responsable_de_la_rédaction: faux
+      -- stockage_par_des_tiers: faux -- anonymat_non_professionnel: vrai }
+  définition avant égal à résultat de MentionsDeLÉditeur avec
+    { -- date_appréciation: |2024-05-22| -- personne_morale: vrai
+      -- inscription_au_registre: vrai -- responsable_de_la_rédaction: faux
+      -- stockage_par_des_tiers: faux -- anonymat_non_professionnel: faux }
+  assertion société.standard_ouvert
+  assertion société.mentions = [DénominationOuRaisonSociale;
+    AdresseDuSiègeSocial; NuméroDeTéléphone; NuméroDInscription;
+    CapitalSocial; DirecteurDeLaPublication; HébergeurNomOuDénomination;
+    HébergeurAdresse; HébergeurTéléphone]
+  assertion association.mentions = [DénominationOuRaisonSociale;
+    AdresseDuSiègeSocial; NuméroDeTéléphone; DirecteurDeLaPublication;
+    ResponsableDeLaRédaction; HébergeurNomOuDénomination; HébergeurAdresse;
+    HébergeurTéléphone; StockageNomOuDénomination; StockageAdresse]
+  assertion artisan.mentions = [Nom; Prénoms; Domicile; NuméroDeTéléphone;
+    NuméroDInscription; DirecteurDeLaPublication; HébergeurNomOuDénomination;
+    HébergeurAdresse; HébergeurTéléphone]
+  assertion anonyme.mentions = [HébergeurNomOuDénomination; HébergeurAdresse]
+  assertion non avant.applicable
+  assertion avant.mentions = []
+```

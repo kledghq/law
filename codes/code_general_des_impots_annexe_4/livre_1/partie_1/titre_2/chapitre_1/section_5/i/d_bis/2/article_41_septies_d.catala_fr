@@ -1,0 +1,421 @@
+> Module Cgian4_41_septies_d
+
+## Code général des impôts, annexe IV, article 41 septies D
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section V : Obligations des redevables ; I : Obligations générales ; D bis : Factures électroniques et obligations particulières de transmission d'informations ; 2. Transmission des factures électroniques_
+
+**Données des factures électroniques.** Le champ DonnéesDeLaFacture
+donne, pour une facture électronique (article 242 nonies J de l'annexe II)
+émise un jour donné, la catégorie de l'opération qu'elle mentionne :
+livraison de biens (LB), prestation de services (PS) ou les deux (LBPS), et
+si les données du I et celles du II (données complémentaires sous format
+structuré : remises, dénomination, quantité, prix unitaire, adresse de
+livraison...) sont exigées à cette date : rédaction de 2022, factures émises
+à compter du 1er juillet 2024 (I) et du 1er janvier 2026 (II) ; rédaction de
+2026, à compter du 1er septembre 2026 (I) et du 1er septembre 2027 (II).
+
+Lectures retenues : la date d'appréciation est la date d'émission, qui
+choisit aussi la rédaction ; une facture sans livraison de biens se range
+parmi les prestations de services ; ces dates ne disent pas à partir de
+quand un assujetti émet des factures électroniques (loi n° 2022-1157,
+article 26 ; décret n° 2022-1299, article 3). La liste des autres données
+du I et du II n'est pas écrite en Catala : elle est citée ci-dessous. Avant
+le 10 octobre 2022, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian441septiesd_2022_10_10
+  -- Cgian441septiesd_2026_07_29
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération CatégorieDeLOpération:
+  # « livraison de biens (LB) »
+  -- LivraisonDeBiens
+  # « prestation de services (PS) »
+  -- PrestationDeServices
+  # « double (LBPS) »
+  -- Double
+
+déclaration champ d'application DonnéesDeLaFacture:
+  # Date d'émission de la facture.
+  entrée date_appréciation contenu date
+  entrée livraisons_de_biens contenu booléen
+  entrée prestations_de_services contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat catégorie contenu CatégorieDeLOpération
+  résultat données_du_i_à_compter_du contenu optionnel de date
+  résultat données_du_ii_à_compter_du contenu optionnel de date
+  résultat données_du_i_exigées contenu booléen
+  résultat données_du_ii_exigées contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-10-10|
+  conséquence égal à Cgian441septiesd_2022_10_10
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2026-07-29|
+  conséquence égal à Cgian441septiesd_2026_07_29
+```
+
+```catala
+champ d'application DonnéesDeLaFacture:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « Mention catégorie de l'opération : livraison de biens (LB)/ prestation
+  # de services (PS)/ double (LBPS) », dans les deux rédactions.
+  définition catégorie égal à
+    si livraisons_de_biens et prestations_de_services alors Double
+    sinon si livraisons_de_biens alors LivraisonDeBiens
+    sinon PrestationDeServices
+  étiquette aucune_i
+  définition données_du_i_à_compter_du égal à Absent
+  étiquette aucune_ii
+  définition données_du_ii_à_compter_du égal à Absent
+  définition données_du_i_exigées égal à
+    selon données_du_i_à_compter_du sous forme
+    -- Présent contenu d: date_appréciation >= d
+    -- Absent: faux
+  définition données_du_ii_exigées égal à
+    selon données_du_ii_à_compter_du sous forme
+    -- Présent contenu d: date_appréciation >= d
+    -- Absent: faux
+```
+
+### Version du 2022-10-10 au 2026-07-29 | LEGIARTI000046386247
+
+I.-Les factures électroniques mentionnées à l'article 242 nonies J de l'annexe
+II au code général des impôts émises à compter du 1er juillet 2024 comportent,
+selon des normes sémantiques précisées par des spécifications externes
+publiées sur le site internet de l'administration fiscale, les données
+suivantes :
+
+Numéro d'identification mentionné au premier alinéa de l'article R. 123-221 du
+code de commerce (SIREN)-assujetti
+
+Numéro individuel d'identification prévu à l'article 286 ter du code général
+des impôts (n° TVA intracommunautaire)-assujetti ou assujetti unique
+
+Numéro individuel d'identification prévu à l'article 286 ter du code général
+des impôts (n° TVA intracommunautaire)-attribué au membre de l'assujetti
+unique
+
+Numéro individuel d'identification prévu à l'article 286 ter du code général
+des impôts (n° TVA intracommunautaire)-représentant fiscal de l'assujetti
+
+Pays-assujetti
+
+Numéro d'identification mentionné au premier alinéa de l'article R. 123-221 du
+code de commerce (SIREN)-client
+
+Numéro individuel d'identification prévu à l'article 286 ter du code général
+des impôts (n° TVA intracommunautaire)-client
+
+Pays-client
+
+Mention catégorie de l'opération : livraison de biens (LB)/ prestation de
+services (PS)/ double (LBPS)
+
+Date d'émission de la facture
+
+Numéro unique de la facture
+
+Numéro de la facture rectifiée en cas d'émission d'une facture rectificative
+
+Option pour le paiement de la taxe d'après les débits
+
+Total hors taxe par taux d'imposition de la taxe
+
+Montant de la taxe correspondante par taux d'imposition
+
+Taux de TVA applicable (à différencier si multiples)
+
+Somme totale à payer HT
+
+Montant de la taxe à payer
+
+En cas d'exonération, la référence à la disposition légale
+
+Code/ désignation devise de la facture
+
+Mention " autofacturation "
+
+Référence à un régime particulier visé au 15° et 16° du I de l'article 242
+nonies A
+
+Mention " autoliquidation "
+
+Mention " Membre d'un assujetti unique "
+
+Date de la livraison du bien ou de la fin d'exécution de la prestation
+
+Date de l'acompte versé si elle est différente de la date d'émission de la
+facture
+
+En l'absence du numéro d'identification d'un assujetti prévu au 1° de
+l'article 242 nonies A de la même annexe, la facture comporte l'un des
+identifiants définis au 2° de l'article 41 septies K.
+
+II.-A compter du 1er janvier 2026, les factures électroniques mentionnées au I
+comportent également sous un format structuré les données suivantes :
+
+Minoration de prix (rabais, remises, ristournes)
+
+Dénomination précise du bien livré ou du service rendu
+
+Quantité de biens livrés ou de services rendus
+
+Prix hors taxe de chaque bien livré ou service rendu
+
+Adresse de livraison des biens, si différente de l'adresse du client
+
+Date d'émission de la facture rectifiée en cas d'émission de facture
+rectificative
+
+Mention d'escompte
+
+Eco-participation (art. L. 541-10 du code de l'environnement)
+
+III.-Pour les factures électroniques émises selon un format autre que
+structuré ou mixte visées au deuxième alinéa du II de l'article 41 septies C,
+les données à faire figurer sous format structuré sont les suivantes :
+
+Numéro d'identification mentionné au premier alinéa de l'article R. 123-221 du
+code de commerce (SIREN)-assujetti ou membre de l'assujetti unique
+
+Numéro individuel d'identification prévu à l'article 286 ter du code général
+des impôts (n° TVA intracommunautaire)-assujetti unique
+
+Numéro individuel d'identification prévu à l'article 286 ter du code général
+des impôts (n° TVA intracommunautaire) du représentant fiscal de l'assujetti
+
+Numéro d'identification mentionné au premier alinéa de l'article R. 123-221 du
+code de commerce (SIREN)-client
+
+Mention catégorie de l'opération : livraison de biens (LB)/ prestation de
+services (PS)/ double (LBPS)
+
+Date d'émission de la facture
+
+Numéro unique de la facture
+
+Numéro de la facture rectifiée en cas d'émission d'une facture rectificative
+
+Option pour le paiement de la taxe d'après les débits
+
+Total hors taxe par taux d'imposition de la taxe
+
+Montant de la taxe correspondante par taux d'imposition
+
+Taux de TVA applicable (à différencier si multiple)
+
+Somme totale à payer HT
+
+Montant total de la taxe à payer
+
+En cas d'exonération, la référence à la disposition légale
+
+Code/ désignation devise de la facture
+
+Mention " autofacturation "
+
+Référence à un régime particulier visé au 15° et 16° du I de l'article 242
+nonies A
+
+Mention " autoliquidation "
+
+Mention " Membre d'un assujetti unique "
+
+Date de l'acompte versé si elle est différente de la date d'émission de la
+facture
+
+```catala
+champ d'application DonnéesDeLaFacture:
+  # I : « émises à compter du 1er juillet 2024 ».
+  exception aucune_i
+  définition données_du_i_à_compter_du sous condition texte sous forme Cgian441septiesd_2022_10_10
+  conséquence égal à Présent contenu |2024-07-01|
+  # II : « A compter du 1er janvier 2026 ».
+  exception aucune_ii
+  définition données_du_ii_à_compter_du sous condition texte sous forme Cgian441septiesd_2022_10_10
+  conséquence égal à Présent contenu |2026-01-01|
+```
+
+### Version à compter du 2026-07-29 | LEGIARTI000054606114
+
+I. - Les factures électroniques mentionnées à l'article 242 nonies J de
+l'annexe II au code général des impôts émises à compter du 1er septembre 2026
+comportent, les données suivantes :
+
+Numéro d'identification mentionné au premier alinéa de l'article R. 123-221 du
+code de commerce (SIREN)-assujetti
+
+Numéro individuel d'identification prévu à l'article 286 ter du code général
+des impôts (n° TVA intracommunautaire)-assujetti ou assujetti unique
+
+Numéro individuel d'identification prévu à l'article 286 ter du code général
+des impôts (n° TVA intracommunautaire)-attribué au membre de l'assujetti
+unique
+
+Numéro individuel d'identification prévu à l'article 286 ter du code général
+des impôts (n° TVA intracommunautaire)-représentant fiscal de l'assujetti
+
+Pays-assujetti
+
+Numéro d'identification mentionné au premier alinéa de l'article R. 123-221 du
+code de commerce (SIREN)-client
+
+Numéro individuel d'identification prévu à l'article 286 ter du code général
+des impôts (n° TVA intracommunautaire)-client
+
+Pays-client
+
+Mention catégorie de l'opération : livraison de biens (LB)/ prestation de
+services (PS)/ double (LBPS)
+
+Date d'émission de la facture
+
+Numéro unique de la facture
+
+Numéro de la facture rectifiée en cas d'émission d'une facture rectificative
+
+Option pour le paiement de la taxe d'après les débits
+
+Total hors taxe par taux d'imposition de la taxe
+
+Montant de la taxe correspondante par taux d'imposition
+
+Taux de TVA applicable (à différencier si multiples)
+
+Somme totale à payer HT
+
+Montant de la taxe à payer
+
+En cas d'exonération, la référence à la disposition légale
+
+Code/ désignation devise de la facture
+
+Mention " autofacturation "
+
+Référence à un régime particulier visé au 15° et 16° du I de l'article 242
+nonies A
+
+Mention " autoliquidation "
+
+Mention " Membre d'un assujetti unique "
+
+Date de la livraison du bien ou de la fin d'exécution de la prestation
+
+Date de l'acompte versé si elle est différente de la date d'émission de la
+facture
+
+En l'absence du numéro d'identification d'un assujetti prévu au 1° de
+l'article 242 nonies A de la même annexe, la facture comporte l'un des
+identifiants définis au 2° de l'article 41 septies K.
+
+II. - A compter du 1er septembre 2027, les factures électroniques mentionnées
+au I comportent également sous un format structuré les données suivantes :
+
+Minoration de prix (rabais, remises, ristournes)
+
+Majoration de prix (frais et charges)
+
+Dénomination précise du bien livré ou du service rendu
+
+Quantité de biens livrés ou de services rendus
+
+Prix hors taxe de chaque bien livré ou service rendu
+
+Adresse de livraison des biens, si différente de l'adresse du client
+
+Date d'émission de la facture rectifiée en cas d'émission de facture
+rectificative
+
+Mention d'escompte
+
+Eco-participation (art. L. 541-10 du code de l'environnement)
+
+```catala
+champ d'application DonnéesDeLaFacture:
+  # I : « émises à compter du 1er septembre 2026 ».
+  exception aucune_i
+  définition données_du_i_à_compter_du sous condition texte sous forme Cgian441septiesd_2026_07_29
+  conséquence égal à Présent contenu |2026-09-01|
+  # II : « A compter du 1er septembre 2027 ».
+  exception aucune_ii
+  définition données_du_ii_à_compter_du sous condition texte sous forme Cgian441septiesd_2026_07_29
+  conséquence égal à Présent contenu |2027-09-01|
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2022-10-09| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDonnées:
+  résultat biens contenu DonnéesDeLaFacture
+  résultat services contenu DonnéesDeLaFacture
+  résultat double contenu DonnéesDeLaFacture
+  résultat v1 contenu DonnéesDeLaFacture
+  résultat veille contenu DonnéesDeLaFacture
+  résultat avant contenu DonnéesDeLaFacture
+
+champ d'application TestDonnées:
+  définition biens égal à résultat de DonnéesDeLaFacture avec
+    { -- date_appréciation: |2026-09-01| -- livraisons_de_biens: vrai
+      -- prestations_de_services: faux }
+  définition services égal à résultat de DonnéesDeLaFacture avec
+    { -- date_appréciation: |2027-09-01| -- livraisons_de_biens: faux
+      -- prestations_de_services: vrai }
+  définition double égal à résultat de DonnéesDeLaFacture avec
+    { -- date_appréciation: |2027-08-31| -- livraisons_de_biens: vrai
+      -- prestations_de_services: vrai }
+  définition v1 égal à résultat de DonnéesDeLaFacture avec
+    { -- date_appréciation: |2026-07-28| -- livraisons_de_biens: vrai
+      -- prestations_de_services: faux }
+  définition veille égal à résultat de DonnéesDeLaFacture avec
+    { -- date_appréciation: |2026-08-31| -- livraisons_de_biens: vrai
+      -- prestations_de_services: faux }
+  définition avant égal à résultat de DonnéesDeLaFacture avec
+    { -- date_appréciation: |2022-10-09| -- livraisons_de_biens: vrai
+      -- prestations_de_services: faux }
+  assertion biens.catégorie = LivraisonDeBiens
+  assertion biens.données_du_i_exigées
+  assertion non biens.données_du_ii_exigées
+  assertion services.catégorie = PrestationDeServices
+  assertion services.données_du_ii_exigées
+  assertion double.catégorie = Double
+  assertion non double.données_du_ii_exigées
+  assertion v1.données_du_i_à_compter_du = Présent contenu |2024-07-01|
+  assertion v1.données_du_i_exigées et v1.données_du_ii_exigées
+  assertion non veille.données_du_i_exigées
+  assertion non avant.applicable
+  assertion non avant.données_du_i_exigées
+```
