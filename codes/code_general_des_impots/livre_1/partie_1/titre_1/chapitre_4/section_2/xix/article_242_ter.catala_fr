@@ -1,0 +1,266 @@
+> Module Cgi_242_ter
+
+## Code général des impôts, article 242 ter
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre IV : Dispositions communes aux impôts et taxes, revenus et bénéfices visés aux chapitres I à III ; Section II : Impôt sur le revenu et impôt sur les sociétés ; XIX : Déclaration des revenus de capitaux mobiliers (IFU)_
+
+**Déclaration des revenus de capitaux mobiliers (IFU, n° 2561).** Le champ
+DéclarationIFU dit si la personne qui paie des revenus de capitaux
+mobiliers (articles 108 à 125 : dividendes, intérêts de comptes courants)
+doit les déclarer, par bénéficiaire, avec copie au bénéficiaire et par
+procédé informatique (1) ; sauf quand tous les revenus payés au
+bénéficiaire sont exonérés par l'article 157 (1°) ou sont des produits de
+participation distribués au sein d'un groupe fiscal (4°) ; et que les
+revenus distribués sont individualisés au regard de l'abattement de 40 %
+du 2° du 3 de l'article 158 (module Cgi_158). Le délai est celui de
+l'article 49 D de l'annexe III (module Cgian3_49_d) ; les cases de la
+déclaration, celles du formulaire n° 2561 (module Ifu2561_2026_feuillet).
+Les 1 bis (prêts de titres) et 3 (contrats de prêt) ne sont pas écrits.
+Trois versions depuis le 2018-01-01, qui ne diffèrent que par la liste des
+exonérations de l'article 157 visées au 1°, laissée à l'appelant. Avant
+2018, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi242ter_2018_01_01
+  -- Cgi242ter_2019_06_08
+  -- Cgi242ter_2023_06_03
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DéclarationIFU:
+  # Année des paiements : une date de l'année.
+  entrée date_appréciation contenu date
+  # La personne a payé des revenus des articles 108 à 125 au bénéficiaire.
+  entrée revenus_de_capitaux_mobiliers_payés contenu booléen
+  # Tous ces revenus sont des produits exonérés visés au 1° (article 157).
+  entrée uniquement_produits_exonérés_157 contenu booléen
+  # Tous sont des produits de participation distribués à une société du
+  # même groupe fiscal (articles 223 A ou 223 A bis), 4°.
+  entrée uniquement_distributions_intra_groupe contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat déclaration_requise contenu booléen
+  résultat copie_au_bénéficiaire contenu booléen
+  résultat procédé_informatique_obligatoire contenu booléen
+  résultat individualiser_abattement_40 contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi242ter_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-06-08|
+  conséquence égal à Cgi242ter_2019_06_08
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2023-06-03|
+  conséquence égal à Cgi242ter_2023_06_03
+```
+
+### Version du 2018-01-01 au 2019-06-08 | LEGIARTI000036427356
+
+1. Les personnes qui assurent le paiement des revenus de capitaux mobiliers
+visés aux articles 108 à 125 ainsi que des produits des bons ou contrats de
+capitalisation et placements de même nature sont tenues de déclarer l'identité
+et l'adresse des bénéficiaires ainsi que, par nature de revenus, le détail du
+montant imposable et du crédit d'impôt, le revenu brut soumis à un prélèvement
+et le montant dudit prélèvement et le montant des revenus exonérés.
+
+Cette déclaration ne concerne pas :
+
+1° Les produits et intérêts exonérés visés au 7°, 7° ter, 7° quater, 9° bis,
+9° ter, 9° quater et 9° sexies de l'article 157 ;
+
+[...]
+
+4° Les produits de participation distribués par une société membre d'un groupe
+fiscal au sens de l'article 223 A ou de l'article 223 A bis à une société
+membre de ce même groupe.
+
+Pour l'établissement de la déclaration mentionnée au premier alinéa, les
+personnes qui en assurent le paiement individualisent les revenus distribués
+par les sociétés mentionnées au 2° du 3 de l'article 158 et par les organismes
+ou sociétés mentionnés au 4° du 3 de ce même article au regard de leur
+éligibilité à l'abattement de 40 % mentionné au 2° du 3 de l'article 158.
+
+La déclaration mentionnée au premier alinéa doit être faite dans des
+conditions et délais fixés par décret. Une copie de cette déclaration doit
+être adressée aux bénéficiaires des revenus concernés.
+
+Elle est obligatoirement transmise à l'administration fiscale selon un procédé
+informatique.
+
+[...]
+
+### Version du 2019-06-08 au 2023-06-03 | LEGIARTI000038687167
+
+1. Les personnes qui assurent le paiement des revenus de capitaux mobiliers
+visés aux articles 108 à 125 ainsi que des produits des bons ou contrats de
+capitalisation et placements de même nature sont tenues de déclarer l'identité
+et l'adresse des bénéficiaires ainsi que, par nature de revenus, le détail du
+montant imposable et du crédit d'impôt, le revenu brut soumis à un prélèvement
+et le montant dudit prélèvement et le montant des revenus exonérés.
+
+Cette déclaration ne concerne pas :
+
+1° Les produits et intérêts exonérés visés au 7°, 7° ter, 7° quater, 9° bis,
+9° ter et 9° quater de l'article 157 ;
+
+[...]
+
+4° Les produits de participation distribués par une société membre d'un groupe
+fiscal au sens de l'article 223 A ou de l'article 223 A bis à une société
+membre de ce même groupe.
+
+Pour l'établissement de la déclaration mentionnée au premier alinéa, les
+personnes qui en assurent le paiement individualisent les revenus distribués
+par les sociétés mentionnées au 2° du 3 de l'article 158 et par les organismes
+ou sociétés mentionnés au 4° du 3 de ce même article au regard de leur
+éligibilité à l'abattement de 40 % mentionné au 2° du 3 de l'article 158.
+
+La déclaration mentionnée au premier alinéa doit être faite dans des
+conditions et délais fixés par décret. Une copie de cette déclaration doit
+être adressée aux bénéficiaires des revenus concernés.
+
+Elle est obligatoirement transmise à l'administration fiscale selon un procédé
+informatique.
+
+[...]
+
+### Version à compter du 2023-06-03 | LEGIARTI000047622843
+
+1. Les personnes qui assurent le paiement des revenus de capitaux mobiliers
+visés aux articles 108 à 125 ainsi que des produits des bons ou contrats de
+capitalisation et placements de même nature sont tenues de déclarer l'identité
+et l'adresse des bénéficiaires ainsi que, par nature de revenus, le détail du
+montant imposable et du crédit d'impôt, le revenu brut soumis à un prélèvement
+et le montant dudit prélèvement et le montant des revenus exonérés.
+
+Cette déclaration ne concerne pas :
+
+1° Les produits et intérêts exonérés visés au 7°, 7° ter, 7° quater, 9° bis et
+9° quater de l'article 157 ;
+
+[...]
+
+4° Les produits de participation distribués par une société membre d'un groupe
+fiscal au sens de l'article 223 A ou de l'article 223 A bis à une société
+membre de ce même groupe.
+
+Pour l'établissement de la déclaration mentionnée au premier alinéa, les
+personnes qui en assurent le paiement individualisent les revenus distribués
+par les sociétés mentionnées au 2° du 3 de l'article 158 et par les organismes
+ou sociétés mentionnés au 4° du 3 de ce même article au regard de leur
+éligibilité à l'abattement de 40 % mentionné au 2° du 3 de l'article 158.
+
+La déclaration mentionnée au premier alinéa doit être faite dans des
+conditions et délais fixés par décret. Une copie de cette déclaration doit
+être adressée aux bénéficiaires des revenus concernés.
+
+Elle est obligatoirement transmise à l'administration fiscale selon un procédé
+informatique.
+
+[...]
+
+```catala
+champ d'application DéclarationIFU:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # 1, premier alinéa ; « Cette déclaration ne concerne pas » 1° et 4°.
+  définition déclaration_requise égal à
+    applicable et revenus_de_capitaux_mobiliers_payés
+    et non uniquement_produits_exonérés_157
+    et non uniquement_distributions_intra_groupe
+  # « Une copie de cette déclaration doit être adressée aux bénéficiaires ».
+  définition copie_au_bénéficiaire égal à déclaration_requise
+  # « obligatoirement transmise à l'administration fiscale selon un procédé
+  # informatique ».
+  définition procédé_informatique_obligatoire égal à déclaration_requise
+  # « individualisent les revenus distribués [...] au regard de leur
+  # éligibilité à l'abattement de 40 % ».
+  définition individualiser_abattement_40 égal à déclaration_requise
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestIFU:
+  résultat avant contenu DéclarationIFU
+  résultat sasu contenu DéclarationIFU
+  résultat rien contenu DéclarationIFU
+  résultat livret contenu DéclarationIFU
+  résultat groupe contenu DéclarationIFU
+  résultat v2019 contenu Texte
+  résultat v2023 contenu Texte
+
+champ d'application TestIFU:
+  définition avant égal à résultat de DéclarationIFU avec {
+    -- date_appréciation: |2017-12-31|
+    -- revenus_de_capitaux_mobiliers_payés: vrai
+    -- uniquement_produits_exonérés_157: faux
+    -- uniquement_distributions_intra_groupe: faux }
+  définition sasu égal à résultat de DéclarationIFU avec {
+    -- date_appréciation: |2018-01-01|
+    -- revenus_de_capitaux_mobiliers_payés: vrai
+    -- uniquement_produits_exonérés_157: faux
+    -- uniquement_distributions_intra_groupe: faux }
+  définition rien égal à résultat de DéclarationIFU avec {
+    -- date_appréciation: |2026-12-31|
+    -- revenus_de_capitaux_mobiliers_payés: faux
+    -- uniquement_produits_exonérés_157: faux
+    -- uniquement_distributions_intra_groupe: faux }
+  définition livret égal à résultat de DéclarationIFU avec {
+    -- date_appréciation: |2026-12-31|
+    -- revenus_de_capitaux_mobiliers_payés: vrai
+    -- uniquement_produits_exonérés_157: vrai
+    -- uniquement_distributions_intra_groupe: faux }
+  définition groupe égal à résultat de DéclarationIFU avec {
+    -- date_appréciation: |2026-12-31|
+    -- revenus_de_capitaux_mobiliers_payés: vrai
+    -- uniquement_produits_exonérés_157: faux
+    -- uniquement_distributions_intra_groupe: vrai }
+  définition v2019 égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-06-08| }).texte
+  définition v2023 égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2023-06-03| }).texte
+  assertion non avant.applicable et non avant.déclaration_requise
+  assertion sasu.déclaration_requise et sasu.copie_au_bénéficiaire
+  assertion sasu.procédé_informatique_obligatoire
+  assertion sasu.individualiser_abattement_40
+  assertion non rien.déclaration_requise
+  assertion non livret.déclaration_requise et non groupe.déclaration_requise
+  assertion v2019 sous forme Cgi242ter_2019_06_08
+  assertion v2023 sous forme Cgi242ter_2023_06_03
+```

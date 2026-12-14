@@ -1,0 +1,135 @@
+> Module Procedure_civile_641
+
+## Code de procédure civile, article 641
+
+_Livre Ier : Dispositions communes à toutes les juridictions ; Titre XVII : Délais, actes d'huissier de justice et notifications. ; Chapitre Ier : La computation des délais._
+
+**Computation of a delay (procedure civile).** Le champ ExpirationDuDélai
+donne le jour où expire un délai exprimé en années, en mois et en jours, à
+compter du jour de l'acte, de l'événement, de la décision ou de la
+notification qui le fait courir : les années et les mois d'abord (le même
+quantième, à défaut le dernier jour du mois), puis les jours (le jour de
+départ ne compte pas). Une seule rédaction, à compter du 1er janvier 1976 ;
+avant, aucune règle (le jour d'expiration est alors le jour de départ et
+applicable est faux). La prorogation au premier jour ouvrable (article 642)
+n'est pas écrite ici.
+
+Lecture retenue : une année compte douze mois ; un mois de fin d'exercice
+(30 juin plus six mois) expire le 30 décembre, même quantième, et non le
+dernier jour du mois.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Procedurecivile641_1976_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ExpirationDuDélai:
+  # Jour de l'acte, de l'événement, de la décision ou de la notification.
+  entrée date_appréciation contenu date
+  entrée nombre_années contenu entier
+  entrée nombre_mois contenu entier
+  entrée nombre_jours contenu entier
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat date_expiration contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |1976-01-01|
+  conséquence égal à Procedurecivile641_1976_01_01
+```
+
+### Version à compter du 1976-01-01 | LEGIARTI000006411002
+
+Lorsqu'un délai est exprimé en jours, celui de l'acte, de l'événement, de la
+décision ou de la notification qui le fait courir ne compte pas.
+
+Lorsqu'un délai est exprimé en mois ou en années, ce délai expire le jour du
+dernier mois ou de la dernière année qui porte le même quantième que le jour
+de l'acte, de l'événement, de la décision ou de la notification qui fait
+courir le délai. A défaut d'un quantième identique, le délai expire le dernier
+jour du mois.
+
+Lorsqu'un délai est exprimé en mois et en jours, les mois sont d'abord
+décomptés, puis les jours.
+
+```catala
+champ d'application ExpirationDuDélai:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition date_expiration égal à date_appréciation
+  # « les mois sont d'abord décomptés, puis les jours » ; « le jour du
+  # dernier mois [...] qui porte le même quantième [...]. A défaut d'un
+  # quantième identique, le délai expire le dernier jour du mois » ; en
+  # jours, le jour de départ « ne compte pas ».
+  exception
+  définition date_expiration sous condition applicable
+  conséquence égal à
+    (Date.ajout_arrondi_inférieur de date_appréciation,
+      (1 mois * (nombre_années * 12 + nombre_mois)))
+    + (1 jour * nombre_jours)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |1975-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExpiration:
+  résultat fin_janvier contenu ExpirationDuDélai
+  résultat bissextile contenu ExpirationDuDélai
+  résultat fin_juin contenu ExpirationDuDélai
+  résultat jours contenu ExpirationDuDélai
+  résultat mois_et_jours contenu ExpirationDuDélai
+  résultat un_an contenu ExpirationDuDélai
+  résultat avant contenu ExpirationDuDélai
+
+champ d'application TestExpiration:
+  définition fin_janvier égal à résultat de ExpirationDuDélai avec {
+    -- date_appréciation: |2026-01-31| -- nombre_années: 0 -- nombre_mois: 1 -- nombre_jours: 0 }
+  définition bissextile égal à résultat de ExpirationDuDélai avec {
+    -- date_appréciation: |2024-01-31| -- nombre_années: 0 -- nombre_mois: 1 -- nombre_jours: 0 }
+  définition fin_juin égal à résultat de ExpirationDuDélai avec {
+    -- date_appréciation: |2026-06-30| -- nombre_années: 0 -- nombre_mois: 6 -- nombre_jours: 0 }
+  définition jours égal à résultat de ExpirationDuDélai avec {
+    -- date_appréciation: |2026-03-01| -- nombre_années: 0 -- nombre_mois: 0 -- nombre_jours: 15 }
+  définition mois_et_jours égal à résultat de ExpirationDuDélai avec {
+    -- date_appréciation: |2026-01-31| -- nombre_années: 0 -- nombre_mois: 1 -- nombre_jours: 1 }
+  définition un_an égal à résultat de ExpirationDuDélai avec {
+    -- date_appréciation: |2024-02-29| -- nombre_années: 1 -- nombre_mois: 0 -- nombre_jours: 0 }
+  définition avant égal à résultat de ExpirationDuDélai avec {
+    -- date_appréciation: |1975-12-31| -- nombre_années: 0 -- nombre_mois: 1 -- nombre_jours: 0 }
+  assertion fin_janvier.date_expiration = |2026-02-28|
+  assertion bissextile.date_expiration = |2024-02-29|
+  assertion fin_juin.date_expiration = |2026-12-30|
+  assertion jours.date_expiration = |2026-03-16|
+  assertion mois_et_jours.date_expiration = |2026-03-01|
+  assertion un_an.date_expiration = |2025-02-28|
+  assertion non avant.applicable
+  assertion avant.date_expiration = |1975-12-31|
+```

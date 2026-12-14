@@ -71,7 +71,13 @@
  *   L123-20, R123-173 to R123-179, PCG art. 112-2, 1031-1, 1031-3, 1131-1,
  *   1211-12;
  * - fecFieldSpec, fecHeaderErrors, fecLineErrors, fecEntryOrder,
- *   fecFileName: the fichier des écritures comptables (LPF art. A47 A-1).
+ *   fecFileName: the fichier des écritures comptables (LPF art. A47 A-1);
+ * - dividendWithholding, interestWithholding, withholdingExemptionDeadline,
+ *   investmentIncomeSocialLevies, form2777Lines, form2777DueDate,
+ *   ifuObligation, ifuBoxes, generalExpensesStatement (revenus-capitaux.ts):
+ *   dividends and interest paid to natural persons, CGI 117 quater, 125 A,
+ *   242 ter, 242 quater, 1671 C, 1678 quater, CSS L136-7, CGI ann. III 49 D
+ *   and 49 I, forms 2777-SD and 2561; the 2067 statement, CGI ann. IV 4 J.
  */
 
 export { CatalaError } from '@kledg/catala-runtime'
@@ -111,3 +117,4 @@ export * from './api/tenue-comptable.js'
 export * from './api/fec.js'
 export * from './api/salaire-minimum.js'
 export * from './api/seuils-effectif.js'
+export * from './api/revenus-capitaux.js'

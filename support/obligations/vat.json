@@ -21,7 +21,7 @@
       "cases": [],
       "frequency": "each month, or each quarter (until 2026 when the annual VAT is under 4 000 €; from 2027 when turnover stays within 1 000 000 € the year before and 1 100 000 € the current year), on a day between the 15th and the 24th of the following month",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/vat-returns/compute.ts",
           "lib/vat-returns/forms.ts",
@@ -33,7 +33,7 @@
           "lib/deadlines/engine.ts",
           "lib/deadlines/vat-filing-day.ts"
         ],
-        "note": "compute.ts calls ca3Totals, ca3CadreA and ca3RateLine, forms.ts ca3BoxCodes and ca3OperationLine; cadre A, the rate lines, lines 15 to 28 and 32 (credit carried on line 22 from 44567) come from the validated entries, the deadline from ca3Periodicity and vatFilingDay, and a worksheet PDF/CSV is produced (tests compute.test.ts, vat-returns.db.test.ts, credit-carried.db.test.ts, adjustments.db.test.ts). Missing: forms.ts lists no line for 43 of the box codes of ca3BoxCodes(2026) (10, 11, 13, 18, T1, TC, T3 to T5, T7, P1, P2, I3, I6, 2E, the energy excise lines X, Y, Z and M, among them the overseas and Corsica rates); the split of sales without VAT into E1 (exports) and F2 (intra-EU supplies) is left to the user although the invoices tell them apart; 5B, 2C and line 26 without a recorded refund are to fill by hand; line 29 is a typed total with no 3310-A annex; the PDF is a worksheet with lines 'À remplir', not the filled form. Simple case: a small SASU selling and buying in France uses line A1 (E2 for operations outside the scope), the mainland rate lines 08, 9B and 09, lines 15 to 23, 25 to 28 and 32, and line 29 when it owes vehicle taxes; not the overseas and Corsica rates (10, 11, 13, T1 to T7, TC), imports (A4, I1 to I6, 24), intra-EU trade (A3, B2, F1, F2, 17), exports (E1), petroleum (P1, P2, 2E) or excise lines (X, Y, Z, M). Services bought from suppliers in other member states (software subscriptions) would add A3 and 17: a frequent first step out of the simple case."
+        "note": "Simple case: every line a small domestic SASU uses is computed with ca3Totals, ca3CadreA, ca3RateLine, ca3BoxCodes and ca3OperationLine (A1, E2, 08, 9B, 09, 15 to 23, 25 to 28, 32) and line 29 now comes from the 3310-A annex (lib/vat-returns/annexes.ts, annexes.test.ts). Lines 5B and 2C (corrections of earlier returns) are typed by hand, zero in a normal period. Corsica, overseas, imports, intra-EU and excise are kledghq/kledg#257 and #267."
       },
       "law": [
         "ca3Periodicity",
@@ -67,7 +67,7 @@
       "cases": [],
       "frequency": "each year (or exercice), by the second working day after 1 May, or within three months of the closing of an exercice not ending on 31 December",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/vat-returns/compute.ts",
           "lib/vat-returns/forms.ts",
@@ -77,7 +77,7 @@
           "lib/pdf/templates/vat-return-pdf.tsx",
           "lib/deadlines/engine.ts"
         ],
-        "note": "compute.ts calls ca12Totals and ca12RateLine, forms.ts ca12BoxCodes and ca12DisposalLine; the first, last and additional periods (simplifiedRegimeFirstPeriod, simplifiedRegimeLastPeriod, simplifiedRegimeAdditionalPeriod, simplifiedVatRegimeEnd) and the deadline of a shifted exercice are in the engine; cadres I to VII, the credit carried (line 24), the instalments paid (line 30, from 44581) and the refund (cadre VII) are filled, with a worksheet PDF/CSV (tests compute.test.ts, periods-and-checks.test.ts, engine.test.ts). Missing: lines 02 and 04 are left to split from 03 by hand; 5B, 07, 08, 9A, 10, AA, 17, AD, 21, AE, 2E, 52 and Y5 are to fill by hand, 11 and 12 unless booked alone on 757/775/72; imports have no line; lines 36 to 94 are not listed (line 55 is a typed total) nor X1 to Z4; the PDF is a worksheet, not the filled form. Simple case: only a SASU still at the simplified regime, up to its CA12 of 2026 filed in 2027, with the domestic lines of cadres I to VII; not imports, intra-EU or overseas lines."
+        "note": "Simple case: the domestic lines of cadres I to VII with ca12Totals, ca12RateLine and ca12BoxCodes, plus lines 70B/70C/55 from the vehicle register. Non-simple lines unchanged."
       },
       "law": [
         "ca12Totals",
@@ -117,7 +117,7 @@
           "lib/vat-returns/compute.ts",
           "lib/vat-returns/vat-return-for-deadline.service.ts"
         ],
-        "note": "The engine gives the July and December instalments from simplifiedRegimeInstalments (vatInstalmentsOfShiftedExercice for a shifted exercice) and compute.ts the 55 % and 40 % of line 57 of the last CA12, shown on the deadline (tests engine.test.ts, compute.test.ts). Missing: the deadline is emitted with a condition in words ('Pas d'acompte si…'), not from the previous year's VAT against the 1 000 € threshold; vatInstalment3514 is never called and no 3514 is laid out; no amount when the previous CA12 is not in Kledg; the reduction or suspension of the instalments is not handled. Simple case: only a SASU still at the simplified regime, for the instalments of July and December 2026."
+        "note": "Kledg computes the July and December instalments from line 57 of the previous CA12 with simplifiedRegimeInstalments and produces the 3514 lines (01, 02, 03) with the 1 000 € exemption and the 5 % surcharge. Missing for the simple case: the deadline is emitted with a written condition, not checked against the previous VAT; no amount when the previous CA12 is not in Kledg; no reduction or suspension; line 02 omits the credit of CA12 line 52."
       },
       "law": [
         "simplifiedRegimeInstalments",
@@ -143,13 +143,13 @@
       "cases": [],
       "frequency": "event-driven, with the return",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/vat-returns/compute.ts",
           "lib/vat-returns/settlement.ts",
           "lib/vat-returns/record-vat-filing.service.ts"
         ],
-        "note": "The refund requested goes on CA3 line 26 or CA12 line 50, capped by ca3Totals and ca12Totals, checked against vatCreditRefundMinimum, and vatCreditAfterRefundRequest books it to 44583 (record-vat-filing.service.ts; tests compute.test.ts). Missing: vatRefund3519 is never called (LAW-MISSING comments only) and the 3519 is not laid out (docs/declarations-tva.md: Kledg does not prepare it); leasingVatCreditRefund is not called."
+        "note": "Simple case: a 3519 worksheet for any CA3 with a credit on line 25: amount requested, the 760 € or 150 € minimum, admissibility, credit left for line 27, notarised mandate above 5 300 €, timing; vatRefund3519 and vatCreditAfterRefundRequest are called (annexes.test.ts). The year-end filing rule and timing text are LAW-MISSING (CGI ann. II 242-0 A, 242-0 C)."
       },
       "law": [
         "vatRefund3519",
@@ -176,15 +176,15 @@
       "cases": [
         "vehicles"
       ],
-      "frequency": "with the CA3 of the period of the tax (April for the vehicle taxes of the previous year)",
+      "frequency": "each calendar year, declared in January of the following year: on the annex 3310-A of the December or fourth-quarter CA3 at the normal regime, on the CA12 at the simplified regime (CIBS A421-49)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/vat-returns/adjustments.ts",
           "lib/vat-returns/compute.ts",
           "lib/corporate-tax/vehicle-taxes.ts"
         ],
-        "note": "Line 29 of the CA3 (line 55 of the CA12) is a total typed by the user ('à remplir à la main'; tests adjustments.db.test.ts); vehicle-taxes.ts calls touristVehicleTaxLine only to name lines 117 and 118 on the vehicles page, and the vehicle taxes Kledg computes are not carried to the return. Missing: annex3310A is never called (comment only) and no annex is laid out; the vehicle taxes and the other taxes of the annex would have to fill its lines and line 29. Simple case: only the lines of the annual taxes on passenger vehicles; not the other levies of the annex."
+        "note": "Simple case: lines 117 and 118 from the vehicle register with touristVehicleTaxLine and annex3310A, rounded to the euro, carried to CA3 line 29 on the December or Q4 return (annexes.test.ts). The annex's other levies stay a typed total. Vehicle taxes of year N are declared in January N+1 (CIBS A421-49, overriding A161-28; BOI-AIS-MOB-10-30-10-20260225 § 360)."
       },
       "law": [
         "annex3310A",
@@ -391,15 +391,13 @@
       "cases": [],
       "frequency": "each sale",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/invoices/numbering/series.ts",
-          "lib/invoices/amounts.ts",
-          "lib/invoices/status.ts",
-          "lib/invoices/create-in-qonto.service.ts",
-          "lib/management-fees/bill-management-fees.service.ts"
+          "lib/e-invoicing/build-document.ts",
+          "lib/invoices/manage-invoices.service.ts"
         ],
-        "note": "series.ts numbers invoices in a continuous series with invoiceNumbering, amounts.ts calls invoiceVatTotals, status.ts paymentTerm and maxPaymentDueDate, and create-in-qonto.service.ts sends latePaymentMentions to Qonto, which issues the document (tests numbering.db.test.ts, create-in-qonto.db.test.ts). Missing: Kledg issues no invoice document itself, management-fee invoices included (they are invoice records without a PDF); an invoice PDF or Factur-X with every mention of CGI ann. II art. 242 nonies A and C. com. L441-9, and the reference of the invoice a credit note corrects. Simple case: invoices to French businesses at the mainland rates; not the mentions of intra-EU supplies, exports, reverse charge or margin schemes."
+        "note": "Simple case: continuous numbering through invoiceNumbering from @kledg/law, the mentions of CGI ann. II 242 nonies A and C. com. L441-9 on the Factur-X, the company identity, credit notes naming the invoice they correct (CGI 289, I, 5; credit-note-reference.db.test.ts), and a Facture PDF download for each sale numbered by Kledg. Invoices created in Qonto are Qonto's documents."
       },
       "law": [
         "invoiceNumbering",

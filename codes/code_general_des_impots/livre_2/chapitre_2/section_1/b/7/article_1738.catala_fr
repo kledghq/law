@@ -39,6 +39,12 @@ déclaration champ d'application MajorationTéléprocédure:
   interne texte contenu Texte
   résultat montant contenu argent
 
+# Amende par bénéficiaire du 2 ; AmendeDéclarationDeTiers la lit ici.
+déclaration champ d'application ParamètresDéclarationDeTiers:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat amende_par_bénéficiaire contenu argent
+
 déclaration champ d'application AmendeDéclarationDeTiers:
   entrée date_appréciation contenu date
   entrée bénéficiaires contenu entier
@@ -125,7 +131,18 @@ champ d'application AmendeDéclarationDeTiers:
 
   # 2.
   définition amende_par_bénéficiaire égal à
+    (résultat de ParamètresDéclarationDeTiers avec
+      { -- date_appréciation: date_appréciation }).amende_par_bénéficiaire
+
+champ d'application ParamètresDéclarationDeTiers:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # 2 : « une amende de 15 € par bénéficiaire de ces sommes »
+  définition amende_par_bénéficiaire égal à
     si texte sous forme AucunTexte alors 0 € sinon 15 €
+
+champ d'application AmendeDéclarationDeTiers:
   définition amende égal à
     si bénéficiaires <= 0 alors 0 €
     sinon amende_par_bénéficiaire * décimal de bénéficiaires
@@ -204,4 +221,15 @@ champ d'application TestDéclarationDeTiers:
   }
   assertion sept.amende = 105 €
   assertion aucun.amende = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r contenu ParamètresDéclarationDeTiers
+
+champ d'application TestParamètres:
+  définition r égal à résultat de ParamètresDéclarationDeTiers avec
+    { -- date_appréciation: |2018-08-12| }
+  assertion r.amende_par_bénéficiaire = 15 €
 ```

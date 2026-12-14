@@ -1,0 +1,245 @@
+> Module Cgi_125_a
+
+## Code général des impôts, article 125 A
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; VII : Revenus des capitaux mobiliers ; 4 ter : Prélèvement sur les produits de placements à revenu fixe_
+
+**Prélèvement sur les produits de placement à revenu fixe (intérêts),
+2018 et après.** Le champ PrélèvementIntérêts dit si une personne physique
+domiciliée en France qui reçoit des intérêts (notamment d'un compte courant
+d'associé) d'un payeur établi en France est assujettie au prélèvement du I,
+au taux de 12,8 % (III bis), sur le montant brut, opéré par le débiteur ou
+le payeur ; si elle peut demander à en être dispensée (revenu fiscal de
+référence de l'avant-dernière année inférieur à 25 000 €, ou 50 000 € en
+imposition commune ; délai : article 242 quater, module Cgi_242_quater) ;
+et le prélèvement. Les intérêts exonérés par l'article 157 (IV) en sont
+exclus. Non écrits : les prélèvements obligatoires du II (épargne
+solidaire, 5 %) et du III (États non coopératifs, 75 %). Le prélèvement est
+au centime le plus proche (la déclaration n° 2777 arrondit à l'euro). Deux
+versions, de même règle pour ce qui est écrit ici (2018-01-01 et
+2018-12-01). Avant 2018, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi125a_2018_01_01
+  -- Cgi125a_2018_12_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PrélèvementIntérêts:
+  # Date du paiement des intérêts.
+  entrée date_appréciation contenu date
+  # Domicile fiscal en France au sens de l'article 4 B.
+  entrée domicilié_en_france contenu booléen
+  # La personne qui assure le paiement est établie en France.
+  entrée payeur_établi_en_france contenu booléen
+  # Intérêts exonérés d'impôt sur le revenu par l'article 157 (IV).
+  entrée exonéré_article_157 contenu booléen
+  # Revenu fiscal de référence de l'avant-dernière année du foyer.
+  entrée revenu_fiscal_de_référence contenu argent
+  entrée imposition_commune contenu booléen
+  # Le bénéficiaire a demandé la dispense dans le délai de l'article 242 quater.
+  entrée dispense_demandée contenu booléen
+  entrée montant_brut contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat assujetti contenu booléen
+  résultat seuil_dispense contenu argent
+  résultat dispense_possible contenu booléen
+  résultat dispensé contenu booléen
+  résultat taux contenu décimal
+  résultat prélèvement contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi125a_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-12-01|
+  conséquence égal à Cgi125a_2018_12_01
+```
+
+### Version du 2018-01-01 au 2018-12-01 | LEGIARTI000036428060
+
+I.-Les personnes physiques fiscalement domiciliées en France au sens de
+l'article 4 B qui bénéficient d'intérêts, arrérages et produits de toute
+nature de fonds d'Etat, obligations, titres participatifs, bons et autres
+titres de créances, dépôts, cautionnements et comptes courants, ainsi que
+d'intérêts versés au titre des sommes mises à la disposition de la société
+dont elles sont associées ou actionnaires et portées sur un compte bloqué
+individuel, sont assujetties à un prélèvement lorsque la personne qui assure
+le paiement de ces revenus est établie en France, qu'il s'agisse ou non du
+débiteur, ce dernier étant établi en France ou hors de France.
+
+Pour le calcul de ce prélèvement, les revenus mentionnés au premier alinéa
+sont retenus pour leur montant brut.
+
+Le prélèvement est effectué par le débiteur ou par la personne qui assure le
+paiement des revenus.
+
+Toutefois, les personnes physiques appartenant à un foyer fiscal dont le
+revenu fiscal de référence de l'avant-dernière année, tel que défini au 1° du
+IV de l'article 1417, est inférieur à 25 000 € pour les contribuables
+célibataires, divorcés ou veufs et à 50 000 € pour les contribuables soumis à
+une imposition commune peuvent demander à être dispensées de ce prélèvement
+dans les conditions prévues à l'article 242 quater.
+
+[...]
+
+III bis.-Le taux du prélèvement est fixé à 12,8 %.
+
+[...]
+
+IV.-Les prélèvements prévus aux I et II ne s'appliquent pas aux intérêts et
+autres revenus exonérés d'impôt sur le revenu en application de l'article 157.
+
+[...]
+
+### Version à compter du 2018-12-01 | LEGIARTI000037526745
+
+I.-Les personnes physiques fiscalement domiciliées en France au sens de
+l'article 4 B qui bénéficient d'intérêts, arrérages et produits de toute
+nature de fonds d'Etat, obligations, titres participatifs, bons et autres
+titres de créances, dépôts, cautionnements et comptes courants, ainsi que
+d'intérêts versés au titre des sommes mises à la disposition de la société
+dont elles sont associées ou actionnaires et portées sur un compte bloqué
+individuel, sont assujetties à un prélèvement lorsque la personne qui assure
+le paiement de ces revenus est établie en France, qu'il s'agisse ou non du
+débiteur, ce dernier étant établi en France ou hors de France.
+
+Pour le calcul de ce prélèvement, les revenus mentionnés au premier alinéa
+sont retenus pour leur montant brut.
+
+Le prélèvement est effectué par le débiteur ou par la personne qui assure le
+paiement des revenus.
+
+Toutefois, les personnes physiques appartenant à un foyer fiscal dont le
+revenu fiscal de référence de l'avant-dernière année, tel que défini au 1° du
+IV de l'article 1417, est inférieur à 25 000 € pour les contribuables
+célibataires, divorcés ou veufs et à 50 000 € pour les contribuables soumis à
+une imposition commune peuvent demander à être dispensées de ce prélèvement
+dans les conditions prévues à l'article 242 quater.
+
+[...]
+
+III bis.-Le taux du prélèvement est fixé à 12,8 %.
+
+[...]
+
+IV.-Les prélèvements prévus aux I et II ne s'appliquent pas aux intérêts et
+autres revenus exonérés d'impôt sur le revenu en application de l'article 157.
+
+[...]
+
+```catala
+champ d'application PrélèvementIntérêts:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # I, premier alinéa : personnes physiques domiciliées en France, payeur
+  # établi en France ; IV : pas les revenus exonérés par l'article 157.
+  définition assujetti égal à
+    applicable et domicilié_en_france et payeur_établi_en_france
+    et non exonéré_article_157
+  # I, dernier alinéa : « inférieur à 25 000 € pour les contribuables
+  # célibataires, divorcés ou veufs et à 50 000 € pour les contribuables
+  # soumis à une imposition commune ».
+  définition seuil_dispense égal à
+    si non applicable alors 0 €
+    sinon si imposition_commune alors 50 000 € sinon 25 000 €
+  définition dispense_possible égal à
+    assujetti et revenu_fiscal_de_référence < seuil_dispense
+  définition dispensé égal à dispense_possible et dispense_demandée
+  # III bis : « Le taux du prélèvement est fixé à 12,8 % ».
+  définition taux égal à si applicable alors 0,128 sinon 0,0
+  # I, deuxième alinéa : « retenus pour leur montant brut ».
+  définition prélèvement égal à
+    si assujetti et non dispensé alors montant_brut * taux sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestIntérêts:
+  résultat avant contenu PrélèvementIntérêts
+  résultat courant contenu PrélèvementIntérêts
+  résultat dispensé contenu PrélèvementIntérêts
+  résultat au_seuil contenu PrélèvementIntérêts
+  résultat commune contenu PrélèvementIntérêts
+  résultat étranger contenu PrélèvementIntérêts
+  résultat gros contenu PrélèvementIntérêts
+
+champ d'application TestIntérêts:
+  définition avant égal à résultat de PrélèvementIntérêts avec {
+    -- date_appréciation: |2017-12-31| -- domicilié_en_france: vrai
+    -- payeur_établi_en_france: vrai -- exonéré_article_157: faux
+    -- revenu_fiscal_de_référence: 100 000 € -- imposition_commune: faux
+    -- dispense_demandée: faux -- montant_brut: 1 000 € }
+  # Intérêts de compte courant d'associé, 2018-01-01 (première version).
+  définition courant égal à résultat de PrélèvementIntérêts avec {
+    -- date_appréciation: |2018-01-01| -- domicilié_en_france: vrai
+    -- payeur_établi_en_france: vrai -- exonéré_article_157: faux
+    -- revenu_fiscal_de_référence: 100 000 € -- imposition_commune: faux
+    -- dispense_demandée: faux -- montant_brut: 1 234,56 € }
+  définition dispensé égal à résultat de PrélèvementIntérêts avec {
+    -- date_appréciation: |2026-03-31| -- domicilié_en_france: vrai
+    -- payeur_établi_en_france: vrai -- exonéré_article_157: faux
+    -- revenu_fiscal_de_référence: 24 999,99 € -- imposition_commune: faux
+    -- dispense_demandée: vrai -- montant_brut: 1 000 € }
+  # « inférieur à 25 000 € » : 25 000 € ne permet pas la dispense.
+  définition au_seuil égal à résultat de PrélèvementIntérêts avec {
+    -- date_appréciation: |2026-03-31| -- domicilié_en_france: vrai
+    -- payeur_établi_en_france: vrai -- exonéré_article_157: faux
+    -- revenu_fiscal_de_référence: 25 000 € -- imposition_commune: faux
+    -- dispense_demandée: vrai -- montant_brut: 1 000 € }
+  définition commune égal à résultat de PrélèvementIntérêts avec {
+    -- date_appréciation: |2018-12-01| -- domicilié_en_france: vrai
+    -- payeur_établi_en_france: vrai -- exonéré_article_157: faux
+    -- revenu_fiscal_de_référence: 49 999 € -- imposition_commune: vrai
+    -- dispense_demandée: vrai -- montant_brut: 1 000 € }
+  définition étranger égal à résultat de PrélèvementIntérêts avec {
+    -- date_appréciation: |2026-03-31| -- domicilié_en_france: faux
+    -- payeur_établi_en_france: vrai -- exonéré_article_157: faux
+    -- revenu_fiscal_de_référence: 0 € -- imposition_commune: faux
+    -- dispense_demandée: faux -- montant_brut: 1 000 € }
+  définition gros égal à résultat de PrélèvementIntérêts avec {
+    -- date_appréciation: |2026-03-31| -- domicilié_en_france: vrai
+    -- payeur_établi_en_france: vrai -- exonéré_article_157: faux
+    -- revenu_fiscal_de_référence: 1 000 000 € -- imposition_commune: faux
+    -- dispense_demandée: faux -- montant_brut: 30 000 000 € }
+  assertion non avant.applicable et avant.prélèvement = 0 €
+  assertion courant.assujetti et courant.prélèvement = 158,02 €
+  assertion dispensé.dispensé et dispensé.prélèvement = 0 €
+  assertion au_seuil.seuil_dispense = 25 000 €
+  assertion non au_seuil.dispense_possible et au_seuil.prélèvement = 128 €
+  assertion commune.seuil_dispense = 50 000 € et commune.dispensé
+  assertion non étranger.assujetti et étranger.prélèvement = 0 €
+  assertion gros.prélèvement = 3 840 000 €
+```

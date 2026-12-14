@@ -20,32 +20,43 @@ import * as stdlibFr from "./Stdlib_fr.js"
 
 const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 21, 12, 21, 17, ["Code des impositions sur les biens et services, article L421-111"])
 const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 29, 12, 29, 22, ["Code des impositions sur les biens et services, article L421-111"])
-const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 30, 12, 30, 22, ["Code des impositions sur les biens et services, article L421-111"])
-const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 31, 12, 31, 22, ["Code des impositions sur les biens et services, article L421-111"])
-const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 39, 27, 39, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L421-111"])
-const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 44, 22, 44, 44, ["Texte applicable", "Code des impositions sur les biens et services, article L421-111"])
-const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 56, 5, 57, 57, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-111"])
-const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 58, 32, 58, 65, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-111"])
-const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 58, 37, 58, 42, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-111"])
-const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 60, 32, 60, 35, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-111"])
-const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 62, 40, 62, 45, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-111"])
-const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 63, 22, 63, 30, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-111"])
-const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 65, 5, 65, 79, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-111"])
-const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 78, 12, 78, 17, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
-const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 82, 5, 83, 52, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
-const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 84, 3, 84, 40, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
-const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 90, 12, 90, 24, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
-const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 91, 12, 91, 18, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
-const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 92, 12, 92, 23, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
-const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 93, 12, 93, 17, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
-const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 96, 34, 97, 69, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
-const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 98, 28, 99, 69, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
-const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 100, 33, 101, 69, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
-const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 102, 27, 103, 73, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
-const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 104, 3, 104, 46, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
-const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 105, 3, 105, 66, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
-const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 106, 3, 106, 41, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
-const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 107, 3, 107, 44, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
+const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 31, 12, 31, 22, ["Code des impositions sur les biens et services, article L421-111"])
+const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 32, 12, 32, 22, ["Code des impositions sur les biens et services, article L421-111"])
+const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 38, 12, 38, 19, ["Code des impositions sur les biens et services, article L421-111"])
+const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 46, 27, 46, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L421-111"])
+const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 51, 22, 51, 44, ["Texte applicable", "Code des impositions sur les biens et services, article L421-111"])
+const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 63, 5, 64, 57, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-111"])
+const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 65, 32, 65, 65, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-111"])
+const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 65, 37, 65, 42, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-111"])
+const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 67, 5, 68, 50, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-111"])
+const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 69, 32, 69, 42, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-111"])
+const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 69, 32, 69, 50, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-111"])
+const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 71, 5, 71, 79, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-111"])
+const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 75, 5, 76, 57, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-111"])
+const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 78, 29, 78, 32, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-111"])
+const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 81, 37, 81, 42, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-111"])
+const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 82, 22, 82, 30, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-111"])
+const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 95, 12, 95, 17, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
+const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 99, 5, 100, 52, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
+const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 101, 3, 101, 40, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
+const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 107, 12, 107, 24, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
+const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 108, 12, 108, 18, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
+const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 109, 12, 109, 23, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
+const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 110, 12, 110, 17, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
+const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 113, 34, 114, 69, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
+const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 115, 28, 116, 69, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
+const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 117, 33, 118, 69, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
+const $P28 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 119, 27, 120, 73, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
+const $P29 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 121, 3, 121, 46, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
+const $P30 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 122, 3, 122, 66, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
+const $P31 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 123, 3, 123, 41, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
+const $P32 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 124, 3, 124, 44, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
+const $P33 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 130, 12, 130, 13, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
+const $P34 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 131, 12, 131, 17, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
+const $P35 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 134, 23, 135, 43, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
+const $P36 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 136, 27, 137, 43, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
+const $P37 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 138, 3, 138, 33, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
+const $P38 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_2/sous_paragraphe_1/article_l421_111.catala_fr", 139, 3, 139, 32, ["Tests", "Code des impositions sur les biens et services, article L421-111"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -65,6 +76,10 @@ export interface Minoration {
   readonly montantDu: R.Money;
 }
 
+export interface ParametresMinoration {
+  readonly montant: R.Money;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -76,6 +91,11 @@ export interface TestMinoration {
   readonly grand: Minoration;
 }
 
+export interface TestParametres {
+  readonly r: ParametresMinoration;
+  readonly avant: ParametresMinoration;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -85,13 +105,20 @@ export interface MinorationIn {
   readonly montantCumuleIn: R.Money;
 }
 
+export interface ParametresMinorationIn {
+  readonly dateAppreciationIn: R.CDate;
+}
+
 export interface TestAvantIn {
 }
 
 export interface TestMinorationIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27];
+export interface TestParametresIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -102,12 +129,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2022, 1, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Cibsl421111_2022_01_01", R.UNIT, 1), loc[5]] as const);
+    texte1 = R.present([R.inj("Cibsl421111_2022_01_01", R.UNIT, 1), loc[6]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[4]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[5]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -123,6 +150,57 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   return { texte: texte };
 }
 
+export function parametresMinoration(parametresMinorationIn: ParametresMinorationIn): ParametresMinoration {
+  let dateAppreciation!: R.CDate;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let montant!: R.Money;
+  let montant__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let montant1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let montant1__1!: boolean;
+  let montant11!: Texte;
+  let arg!: any;
+  let x!: readonly [R.Money, R.SourcePosition];
+  dateAppreciation = parametresMinorationIn.dateAppreciationIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[14]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[16]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    montant11 = arg[0];
+  }
+  if (montant11.tag === "AucunTexte") {
+    montant1__1 = false;
+  }
+  else if (montant11.tag === "Cibsl421111_2022_01_01") {
+    montant1__1 = true;
+  }
+  if (montant1__1) {
+    montant1 = R.present([BigInt(1500000), loc[17]] as const);
+  } else {
+     montant1 = R.absent;
+  }
+  if (montant1.tag === "Absent") {
+    montant__1 = R.present([BigInt(0), loc[15]] as const);
+  }
+  else if (montant1.tag === "Present") {
+    x = montant1.value;
+    montant__1 = R.present(x);
+  }
+  if (montant__1.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (montant__1.tag === "Present") {
+    arg = montant__1.value;
+    montant = arg[0];
+  }
+  return { montant: montant };
+}
+
 export function minoration(minorationIn: MinorationIn): Minoration {
   let dateAppreciation!: R.CDate;
   let montantCumule!: R.Money;
@@ -134,12 +212,12 @@ export function minoration(minorationIn: MinorationIn): Minoration {
   let applicable1!: Texte;
   let arg!: any;
   let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let parametres!: R.Option<readonly [ParametresMinoration, R.SourcePosition]>;
+  let result__1!: ParametresMinoration;
+  let result1__1!: ParametresMinoration;
   let minoration1!: R.Money;
-  let minoration1__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let minoration11!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let minoration11__1!: boolean;
-  let minoration111!: Texte;
-  let x!: readonly [R.Money, R.SourcePosition];
+  let minoration1__1!: ParametresMinoration;
+  let minoration1__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let montantDu!: R.Money;
   let montantDu__1!: R.Money;
   let montantDu__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
@@ -147,9 +225,9 @@ export function minoration(minorationIn: MinorationIn): Minoration {
   montantCumule = minorationIn.montantCumuleIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[6]] as const);
+  texte = R.present([result1.texte, loc[7]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[9]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -161,7 +239,7 @@ export function minoration(minorationIn: MinorationIn): Minoration {
   else if (applicable1.tag === "Cibsl421111_2022_01_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[7]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[8]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -169,36 +247,22 @@ export function minoration(minorationIn: MinorationIn): Minoration {
     arg = applicable__2.value;
     applicable = arg[0];
   }
-  if (texte.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+  result__1 = parametresMinoration({ dateAppreciationIn: dateAppreciation });
+  result1__1 = { montant: result__1.montant };
+  parametres = R.present([result1__1, loc[10]] as const);
+  if (parametres.tag === "Absent") {
+    R.error("NoValue", loc[11]);
   }
-  else if (texte.tag === "Present") {
-    arg = texte.value;
-    minoration111 = arg[0];
+  else if (parametres.tag === "Present") {
+    arg = parametres.value;
+    minoration1__1 = arg[0];
   }
-  if (minoration111.tag === "AucunTexte") {
-    minoration11__1 = false;
-  }
-  else if (minoration111.tag === "Cibsl421111_2022_01_01") {
-    minoration11__1 = true;
-  }
-  if (minoration11__1) {
-    minoration11 = R.present([BigInt(1500000), loc[11]] as const);
-  } else {
-     minoration11 = R.absent;
-  }
-  if (minoration11.tag === "Absent") {
-    minoration1__1 = R.present([BigInt(0), loc[9]] as const);
-  }
-  else if (minoration11.tag === "Present") {
-    x = minoration11.value;
-    minoration1__1 = R.present(x);
-  }
-  if (minoration1__1.tag === "Absent") {
+  minoration1__2 = R.present([minoration1__1.montant, loc[12]] as const);
+  if (minoration1__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
-  else if (minoration1__1.tag === "Present") {
-    arg = minoration1__1.value;
+  else if (minoration1__2.tag === "Present") {
+    arg = minoration1__2.value;
     minoration1 = arg[0];
   }
   if ((montantCumule > minoration1)) {
@@ -206,7 +270,7 @@ export function minoration(minorationIn: MinorationIn): Minoration {
   } else {
      montantDu__1 = BigInt(0);
   }
-  montantDu__2 = R.present([montantDu__1, loc[12]] as const);
+  montantDu__2 = R.present([montantDu__1, loc[13]] as const);
   if (montantDu__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -226,9 +290,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2021, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[14]] as const);
+  texte__1 = R.present([result1.texte, loc[19]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[18]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -242,7 +306,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[15]);
+    R.error("AssertionFailed", loc[20]);
   }
   return { texte: texte };
 }
@@ -267,9 +331,9 @@ export function testMinoration(testMinorationIn: TestMinorationIn): TestMinorati
   let grand__1!: R.Option<readonly [Minoration, R.SourcePosition]>;
   result = minoration({ dateAppreciationIn: R.date(2022, 1, 1), montantCumuleIn: BigInt(1800000) });
   result1 = { applicable: result.applicable, minoration: result.minoration, montantDu: result.montantDu };
-  premierJour__1 = R.present([result1, loc[20]] as const);
+  premierJour__1 = R.present([result1, loc[25]] as const);
   if (premierJour__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[21]);
   }
   else if (premierJour__1.tag === "Present") {
     arg = premierJour__1.value;
@@ -277,9 +341,9 @@ export function testMinoration(testMinorationIn: TestMinorationIn): TestMinorati
   }
   result__1 = minoration({ dateAppreciationIn: R.date(2021, 12, 31), montantCumuleIn: BigInt(1800000) });
   result1__1 = { applicable: result__1.applicable, minoration: result__1.minoration, montantDu: result__1.montantDu };
-  veille__1 = R.present([result1__1, loc[21]] as const);
+  veille__1 = R.present([result1__1, loc[26]] as const);
   if (veille__1.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[22]);
   }
   else if (veille__1.tag === "Present") {
     arg = veille__1.value;
@@ -287,9 +351,9 @@ export function testMinoration(testMinorationIn: TestMinorationIn): TestMinorati
   }
   result__2 = minoration({ dateAppreciationIn: R.date(2026, 12, 13), montantCumuleIn: BigInt(1200000) });
   result1__2 = { applicable: result__2.applicable, minoration: result__2.minoration, montantDu: result__2.montantDu };
-  aujourdHui__1 = R.present([result1__2, loc[22]] as const);
+  aujourdHui__1 = R.present([result1__2, loc[27]] as const);
   if (aujourdHui__1.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[23]);
   }
   else if (aujourdHui__1.tag === "Present") {
     arg = aujourdHui__1.value;
@@ -297,9 +361,9 @@ export function testMinoration(testMinorationIn: TestMinorationIn): TestMinorati
   }
   result__3 = minoration({ dateAppreciationIn: R.date(2026, 12, 13), montantCumuleIn: BigInt(3000000000) });
   result1__3 = { applicable: result__3.applicable, minoration: result__3.minoration, montantDu: result__3.montantDu };
-  grand__1 = R.present([result1__3, loc[23]] as const);
+  grand__1 = R.present([result1__3, loc[28]] as const);
   if (grand__1.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[24]);
   }
   else if (grand__1.tag === "Present") {
     arg = grand__1.value;
@@ -307,21 +371,62 @@ export function testMinoration(testMinorationIn: TestMinorationIn): TestMinorati
   }
   if ((!(premierJour.montantDu === BigInt(300000)))) {
     premierJour;
-    R.error("AssertionFailed", loc[24]);
+    R.error("AssertionFailed", loc[29]);
   }
   if ((!((!veille.applicable) && (veille.montantDu === BigInt(1800000))))) {
     veille;
-    R.error("AssertionFailed", loc[25]);
+    R.error("AssertionFailed", loc[30]);
   }
   if ((!(aujourdHui.montantDu === BigInt(0)))) {
     aujourdHui;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[31]);
   }
   if ((!(grand.montantDu === BigInt(2998500000)))) {
     grand;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[32]);
   }
   return { premierJour: premierJour, veille: veille, aujourdHui: aujourdHui, grand: grand };
+}
+
+export function testParametres(testParametresIn: TestParametresIn): TestParametres {
+  let r!: ParametresMinoration;
+  let result!: ParametresMinoration;
+  let result1!: ParametresMinoration;
+  let r__1!: R.Option<readonly [ParametresMinoration, R.SourcePosition]>;
+  let arg!: readonly [ParametresMinoration, R.SourcePosition];
+  let avant!: ParametresMinoration;
+  let result__1!: ParametresMinoration;
+  let result1__1!: ParametresMinoration;
+  let avant__1!: R.Option<readonly [ParametresMinoration, R.SourcePosition]>;
+  result = parametresMinoration({ dateAppreciationIn: R.date(2022, 1, 1) });
+  result1 = { montant: result.montant };
+  r__1 = R.present([result1, loc[35]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[33]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  result__1 = parametresMinoration({ dateAppreciationIn: R.date(2021, 12, 31) });
+  result1__1 = { montant: result__1.montant };
+  avant__1 = R.present([result1__1, loc[36]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[34]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!(r.montant === BigInt(1500000)))) {
+    r;
+    R.error("AssertionFailed", loc[37]);
+  }
+  if ((!(avant.montant === BigInt(0)))) {
+    avant;
+    R.error("AssertionFailed", loc[38]);
+  }
+  return { r: r, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -330,9 +435,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[13], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[18], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[13], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -391,6 +496,21 @@ export const __tests: Record<string, () => unknown> = {
     }
     testMinorationTest = testMinoration1;
     return testMinorationTest;
+  },
+  "TestParamètres": () => {
+    let testParametres1!: TestParametres;
+    let testParametresTest!: TestParametres;
+    testParametres1 = testParametres({  });
+    if ((!(testParametres1.r.montant === BigInt(1500000)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[4], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametres1.avant.montant === BigInt(0)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[4], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+    }
+    testParametresTest = testParametres1;
+    return testParametresTest;
   },
 }
 

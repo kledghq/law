@@ -18,48 +18,64 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 36, 12, 36, 17, ["Code général des impôts, article 1731 B"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 43, 12, 43, 22, ["Code général des impôts, article 1731 B"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 44, 12, 44, 44, ["Code général des impôts, article 1731 B"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 45, 12, 45, 25, ["Code général des impôts, article 1731 B"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 46, 12, 46, 25, ["Code général des impôts, article 1731 B"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 47, 12, 47, 24, ["Code général des impôts, article 1731 B"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 48, 12, 48, 29, ["Code général des impôts, article 1731 B"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 49, 12, 49, 32, ["Code général des impôts, article 1731 B"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 57, 27, 57, 37, ["Texte applicable", "Code général des impôts, article 1731 B"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 62, 22, 62, 41, ["Texte applicable", "Code général des impôts, article 1731 B"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 92, 5, 93, 65, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 94, 32, 94, 65, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 94, 37, 94, 42, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 100, 54, 100, 56, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 101, 35, 101, 37, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 102, 35, 102, 36, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 104, 5, 111, 31, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 105, 7, 105, 78, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 107, 7, 107, 34, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 107, 7, 108, 64, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 115, 34, 115, 36, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 117, 5, 117, 64, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 117, 5, 118, 36, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 126, 12, 126, 17, ["Tests", "Code général des impôts, article 1731 B"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 130, 5, 131, 52, ["Tests", "Code général des impôts, article 1731 B"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 132, 3, 132, 40, ["Tests", "Code général des impôts, article 1731 B"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 138, 12, 138, 19, ["Tests", "Code général des impôts, article 1731 B"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 139, 12, 139, 19, ["Tests", "Code général des impôts, article 1731 B"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 140, 12, 140, 28, ["Tests", "Code général des impôts, article 1731 B"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 141, 12, 141, 17, ["Tests", "Code général des impôts, article 1731 B"])
-const $P30 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 146, 29, 149, 43, ["Tests", "Code général des impôts, article 1731 B"])
-const $P31 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 152, 29, 155, 43, ["Tests", "Code général des impôts, article 1731 B"])
-const $P32 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 157, 38, 160, 43, ["Tests", "Code général des impôts, article 1731 B"])
-const $P33 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 161, 27, 164, 43, ["Tests", "Code général des impôts, article 1731 B"])
-const $P34 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 165, 3, 165, 31, ["Tests", "Code général des impôts, article 1731 B"])
-const $P35 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 166, 3, 166, 53, ["Tests", "Code général des impôts, article 1731 B"])
-const $P36 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 167, 3, 167, 56, ["Tests", "Code général des impôts, article 1731 B"])
-const $P37 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 168, 3, 168, 53, ["Tests", "Code général des impôts, article 1731 B"])
-const $P38 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 169, 3, 169, 62, ["Tests", "Code général des impôts, article 1731 B"])
-const $P39 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 170, 3, 170, 65, ["Tests", "Code général des impôts, article 1731 B"])
-const $P40 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 171, 3, 171, 33, ["Tests", "Code général des impôts, article 1731 B"])
-const $P41 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 172, 3, 172, 58, ["Tests", "Code général des impôts, article 1731 B"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 33, 12, 33, 17, ["Code général des impôts, article 1731 B"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 42, 12, 42, 22, ["Code général des impôts, article 1731 B"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 43, 12, 43, 40, ["Code général des impôts, article 1731 B"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 50, 12, 50, 22, ["Code général des impôts, article 1731 B"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 51, 12, 51, 40, ["Code général des impôts, article 1731 B"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 58, 12, 58, 23, ["Code général des impôts, article 1731 B"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 59, 12, 59, 25, ["Code général des impôts, article 1731 B"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 60, 12, 60, 25, ["Code général des impôts, article 1731 B"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 61, 12, 61, 24, ["Code général des impôts, article 1731 B"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 69, 27, 69, 37, ["Texte applicable", "Code général des impôts, article 1731 B"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 74, 22, 74, 41, ["Texte applicable", "Code général des impôts, article 1731 B"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 93, 5, 94, 57, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 98, 5, 98, 52, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 98, 8, 98, 13, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 102, 5, 102, 51, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 102, 8, 102, 13, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 104, 5, 104, 52, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 104, 8, 104, 13, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 108, 5, 108, 52, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 108, 8, 108, 13, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 112, 5, 113, 57, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 115, 5, 116, 50, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 117, 32, 117, 65, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 117, 37, 117, 42, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 120, 22, 120, 39, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 123, 5, 131, 16, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 124, 7, 124, 60, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 124, 37, 124, 47, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 126, 7, 126, 34, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 126, 7, 128, 15, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 127, 9, 127, 19, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 127, 35, 127, 45, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 135, 5, 136, 57, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 138, 5, 139, 50, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 140, 32, 140, 65, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 140, 37, 140, 42, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 143, 22, 143, 39, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 146, 5, 150, 60, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 150, 5, 150, 60, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 150, 31, 150, 41, ["Version à compter du 2011-01-01", "Code général des impôts, article 1731 B"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 169, 12, 169, 17, ["Tests", "Code général des impôts, article 1731 B"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 173, 5, 174, 52, ["Tests", "Code général des impôts, article 1731 B"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 175, 3, 175, 40, ["Tests", "Code général des impôts, article 1731 B"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 181, 12, 181, 19, ["Tests", "Code général des impôts, article 1731 B"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 182, 12, 182, 16, ["Tests", "Code général des impôts, article 1731 B"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 183, 12, 183, 29, ["Tests", "Code général des impôts, article 1731 B"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 184, 12, 184, 19, ["Tests", "Code général des impôts, article 1731 B"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 185, 12, 185, 17, ["Tests", "Code général des impôts, article 1731 B"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 189, 29, 190, 76, ["Tests", "Code général des impôts, article 1731 B"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 192, 26, 193, 76, ["Tests", "Code général des impôts, article 1731 B"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 194, 39, 195, 76, ["Tests", "Code général des impôts, article 1731 B"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 197, 29, 198, 41, ["Tests", "Code général des impôts, article 1731 B"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 199, 27, 200, 76, ["Tests", "Code général des impôts, article 1731 B"])
+const $P53 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 201, 3, 201, 64, ["Tests", "Code général des impôts, article 1731 B"])
+const $P54 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 202, 3, 202, 61, ["Tests", "Code général des impôts, article 1731 B"])
+const $P55 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 203, 3, 203, 74, ["Tests", "Code général des impôts, article 1731 B"])
+const $P56 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 204, 3, 204, 64, ["Tests", "Code général des impôts, article 1731 B"])
+const $P57 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/3/article_1731_b.catala_fr", 205, 3, 205, 33, ["Tests", "Code général des impôts, article 1731 B"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -73,44 +89,59 @@ export interface TexteApplicable {
   readonly texte: Texte;
 }
 
-export interface DatesDeMajoration {
+export interface Role {
   readonly applicable: boolean;
-  readonly joursApresMiseEnRecouvrement: R.Integer;
-  readonly jourPlancher: R.Integer;
+  readonly dernierJourSansMajoration: R.CDate;
+}
+
+export interface Acompte {
+  readonly applicable: boolean;
+  readonly dernierJourSansMajoration: R.CDate;
+}
+
+export interface ParametresMajoration {
+  readonly delaiJours: R.Integer;
   readonly moisPlancher: R.Integer;
+  readonly jourPlancher: R.Integer;
   readonly jourAcompte: R.Integer;
-  readonly dernierJourRole: R.CDate;
-  readonly dernierJourAcompte: R.CDate;
 }
 
 export interface TestAvant {
   readonly texte: Texte;
 }
 
-export interface TestDates {
-  readonly octobre: DatesDeMajoration;
-  readonly juillet: DatesDeMajoration;
-  readonly anneeAnterieure: DatesDeMajoration;
-  readonly avant: DatesDeMajoration;
+export interface TestRole {
+  readonly octobre: Role;
+  readonly juin: Role;
+  readonly juinAnneePassee: Role;
+  readonly acompte: Acompte;
+  readonly avant: Role;
 }
 
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
 
-export interface DatesDeMajorationIn {
-  readonly dateMiseEnRecouvrementIn: R.CDate;
-  readonly anneeImpositionIn: R.Integer;
-  readonly exigibiliteAcompteIn: R.CDate;
+export interface RoleIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly impotDeLAnneeEnCoursIn: boolean;
+}
+
+export interface AcompteIn {
+  readonly dateAppreciationIn: R.CDate;
+}
+
+export interface ParametresMajorationIn {
+  readonly dateAppreciationIn: R.CDate;
 }
 
 export interface TestAvantIn {
 }
 
-export interface TestDatesIn {
+export interface TestRoleIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -121,12 +152,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2011, 1, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Cgi1731b2011_01_01", R.UNIT, 1), loc[9]] as const);
+    texte1 = R.present([R.inj("Cgi1731b2011_01_01", R.UNIT, 1), loc[10]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[8]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[9]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -142,41 +173,177 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   return { texte: texte };
 }
 
-export function datesDeMajoration(datesDeMajorationIn: DatesDeMajorationIn): DatesDeMajoration {
-  let dateMiseEnRecouvrement!: R.CDate;
-  let anneeImposition!: R.Integer;
-  let exigibiliteAcompte!: R.CDate;
+export function parametresMajoration(parametresMajorationIn: ParametresMajorationIn): ParametresMajoration {
+  let dateAppreciation!: R.CDate;
   let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
   let result!: TexteApplicable;
   let result1!: TexteApplicable;
+  let delaiJours!: R.Integer;
+  let delaiJours__1!: R.Integer;
+  let delaiJours1!: boolean;
+  let delaiJours1__1!: Texte;
+  let arg!: any;
+  let delaiJours__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let moisPlancher!: R.Integer;
+  let moisPlancher__1!: R.Integer;
+  let moisPlancher1!: boolean;
+  let moisPlancher1__1!: Texte;
+  let moisPlancher__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let jourPlancher!: R.Integer;
+  let jourPlancher__1!: R.Integer;
+  let jourPlancher1!: boolean;
+  let jourPlancher1__1!: Texte;
+  let jourPlancher__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let jourAcompte!: R.Integer;
+  let jourAcompte__1!: R.Integer;
+  let jourAcompte1!: boolean;
+  let jourAcompte1__1!: Texte;
+  let jourAcompte__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  dateAppreciation = parametresMajorationIn.dateAppreciationIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[11]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    delaiJours1__1 = arg[0];
+  }
+  if (delaiJours1__1.tag === "AucunTexte") {
+    delaiJours1 = true;
+  }
+  else if (delaiJours1__1.tag === "Cgi1731b2011_01_01") {
+    delaiJours1 = false;
+  }
+  if (delaiJours1) {
+    delaiJours__1 = BigInt(0);
+  } else {
+     delaiJours__1 = BigInt(45);
+  }
+  delaiJours__2 = R.present([delaiJours__1, loc[12]] as const);
+  if (delaiJours__2.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (delaiJours__2.tag === "Present") {
+    arg = delaiJours__2.value;
+    delaiJours = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[15]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    moisPlancher1__1 = arg[0];
+  }
+  if (moisPlancher1__1.tag === "AucunTexte") {
+    moisPlancher1 = true;
+  }
+  else if (moisPlancher1__1.tag === "Cgi1731b2011_01_01") {
+    moisPlancher1 = false;
+  }
+  if (moisPlancher1) {
+    moisPlancher__1 = BigInt(0);
+  } else {
+     moisPlancher__1 = BigInt(9);
+  }
+  moisPlancher__2 = R.present([moisPlancher__1, loc[14]] as const);
+  if (moisPlancher__2.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (moisPlancher__2.tag === "Present") {
+    arg = moisPlancher__2.value;
+    moisPlancher = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[17]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    jourPlancher1__1 = arg[0];
+  }
+  if (jourPlancher1__1.tag === "AucunTexte") {
+    jourPlancher1 = true;
+  }
+  else if (jourPlancher1__1.tag === "Cgi1731b2011_01_01") {
+    jourPlancher1 = false;
+  }
+  if (jourPlancher1) {
+    jourPlancher__1 = BigInt(0);
+  } else {
+     jourPlancher__1 = BigInt(15);
+  }
+  jourPlancher__2 = R.present([jourPlancher__1, loc[16]] as const);
+  if (jourPlancher__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (jourPlancher__2.tag === "Present") {
+    arg = jourPlancher__2.value;
+    jourPlancher = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[19]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    jourAcompte1__1 = arg[0];
+  }
+  if (jourAcompte1__1.tag === "AucunTexte") {
+    jourAcompte1 = true;
+  }
+  else if (jourAcompte1__1.tag === "Cgi1731b2011_01_01") {
+    jourAcompte1 = false;
+  }
+  if (jourAcompte1) {
+    jourAcompte__1 = BigInt(0);
+  } else {
+     jourAcompte__1 = BigInt(15);
+  }
+  jourAcompte__2 = R.present([jourAcompte__1, loc[18]] as const);
+  if (jourAcompte__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (jourAcompte__2.tag === "Present") {
+    arg = jourAcompte__2.value;
+    jourAcompte = arg[0];
+  }
+  return { delaiJours: delaiJours, moisPlancher: moisPlancher, jourPlancher: jourPlancher, jourAcompte: jourAcompte };
+}
+
+export function role(roleIn: RoleIn): Role {
+  let dateAppreciation!: R.CDate;
+  let impotDeLAnneeEnCours!: boolean;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let parametres!: R.Option<readonly [ParametresMajoration, R.SourcePosition]>;
+  let result__1!: ParametresMajoration;
+  let result1__1!: ParametresMajoration;
   let applicable!: boolean;
   let applicable__1!: boolean;
   let applicable1!: Texte;
   let arg!: any;
   let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
-  let joursApresMiseEnRecouvrement!: R.Integer;
-  let joursApresMiseEnRecouvrement__1!: R.Option<readonly [R.Integer, R.SourcePosition]>;
-  let jourPlancher!: R.Integer;
-  let jourPlancher__1!: R.Option<readonly [R.Integer, R.SourcePosition]>;
-  let moisPlancher!: R.Integer;
-  let moisPlancher__1!: R.Option<readonly [R.Integer, R.SourcePosition]>;
-  let jourAcompte!: R.Integer;
-  let jourAcompte__1!: R.Option<readonly [R.Integer, R.SourcePosition]>;
-  let dernierJourRole!: R.CDate;
+  let dernierJourSansMajoration!: R.CDate;
+  let dernierJourSansMajoration__1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let dernierJourSansMajoration__2!: R.Option<readonly [R.CDate, R.SourcePosition]>;
   let delai!: R.CDate;
-  let plancher!: R.CDate;
-  let dernierJourRole__1!: R.CDate;
-  let dernierJourRole__2!: R.Option<readonly [R.CDate, R.SourcePosition]>;
-  let dernierJourAcompte!: R.CDate;
-  let dernierJourAcompte__1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
-  dateMiseEnRecouvrement = datesDeMajorationIn.dateMiseEnRecouvrementIn;
-  anneeImposition = datesDeMajorationIn.anneeImpositionIn;
-  exigibiliteAcompte = datesDeMajorationIn.exigibiliteAcompteIn;
-  result = texteApplicable({ dateAppreciationIn: dateMiseEnRecouvrement });
+  let delai__1!: ParametresMajoration;
+  let veilleDuPlancher!: R.CDate;
+  let veilleDuPlancher__1!: ParametresMajoration;
+  let veilleDuPlancher__2!: ParametresMajoration;
+  let dernierJourSansMajoration2!: R.CDate;
+  let dernierJourSansMajoration__3!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  dateAppreciation = roleIn.dateAppreciationIn;
+  impotDeLAnneeEnCours = roleIn.impotDeLAnneeEnCoursIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[10]] as const);
+  texte = R.present([result1.texte, loc[20]] as const);
+  result__1 = parametresMajoration({ dateAppreciationIn: dateAppreciation });
+  result1__1 = { delaiJours: result__1.delaiJours, moisPlancher: result__1.moisPlancher, jourPlancher: result__1.jourPlancher, jourAcompte: result__1.jourAcompte };
+  parametres = R.present([result1__1, loc[21]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[23]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -188,7 +355,7 @@ export function datesDeMajoration(datesDeMajorationIn: DatesDeMajorationIn): Dat
   else if (applicable1.tag === "Cgi1731b2011_01_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[11]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[22]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -196,62 +363,129 @@ export function datesDeMajoration(datesDeMajorationIn: DatesDeMajorationIn): Dat
     arg = applicable__2.value;
     applicable = arg[0];
   }
-  joursApresMiseEnRecouvrement__1 = R.present([BigInt(45), loc[13]] as const);
-  if (joursApresMiseEnRecouvrement__1.tag === "Absent") {
+  if ((!applicable)) {
+    dernierJourSansMajoration__1 = R.present([dateAppreciation, loc[24]] as const);
+  } else {
+     dernierJourSansMajoration__1 = R.absent;
+  }
+  if (applicable) {
+    if (parametres.tag === "Absent") {
+      R.error("NoValue", loc[27]);
+    }
+    else if (parametres.tag === "Present") {
+      arg = parametres.value;
+      delai__1 = arg[0];
+    }
+    delai = R.addDatDur(R.DateRounding.AbortOnRound, loc[26], dateAppreciation, R.multDurInt(R.duration(0, 0, 1), delai__1.delaiJours));
+    if (parametres.tag === "Absent") {
+      R.error("NoValue", loc[30]);
+    }
+    else if (parametres.tag === "Present") {
+      arg = parametres.value;
+      veilleDuPlancher__1 = arg[0];
+    }
+    if (parametres.tag === "Absent") {
+      R.error("NoValue", loc[31]);
+    }
+    else if (parametres.tag === "Present") {
+      arg = parametres.value;
+      veilleDuPlancher__2 = arg[0];
+    }
+    veilleDuPlancher = R.subDatDur(R.DateRounding.AbortOnRound, loc[29], dateFr.depuisAnneeMoisJour(loc[28], dateFr.accesAnnee(dateAppreciation), veilleDuPlancher__1.moisPlancher, veilleDuPlancher__2.jourPlancher), R.duration(0, 0, 1));
+    if ((impotDeLAnneeEnCours && (R.compareDate(delai, veilleDuPlancher) < 0))) {
+      dernierJourSansMajoration2 = veilleDuPlancher;
+    } else {
+       dernierJourSansMajoration2 = delai;
+    }
+    dernierJourSansMajoration__2 = R.present([dernierJourSansMajoration2, loc[25]] as const);
+  } else {
+     dernierJourSansMajoration__2 = R.absent;
+  }
+  dernierJourSansMajoration__3 = R.handleExceptions([dernierJourSansMajoration__1, dernierJourSansMajoration__2]);
+  if (dernierJourSansMajoration__3.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
-  else if (joursApresMiseEnRecouvrement__1.tag === "Present") {
-    arg = joursApresMiseEnRecouvrement__1.value;
-    joursApresMiseEnRecouvrement = arg[0];
+  else if (dernierJourSansMajoration__3.tag === "Present") {
+    arg = dernierJourSansMajoration__3.value;
+    dernierJourSansMajoration = arg[0];
   }
-  jourPlancher__1 = R.present([BigInt(15), loc[14]] as const);
-  if (jourPlancher__1.tag === "Absent") {
+  return { applicable: applicable, dernierJourSansMajoration: dernierJourSansMajoration };
+}
+
+export function acompte(acompteIn: AcompteIn): Acompte {
+  let dateAppreciation!: R.CDate;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let parametres!: R.Option<readonly [ParametresMajoration, R.SourcePosition]>;
+  let result__1!: ParametresMajoration;
+  let result1__1!: ParametresMajoration;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable1!: Texte;
+  let arg!: any;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let dernierJourSansMajoration!: R.CDate;
+  let dernierJourSansMajoration__1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let dernierJourSansMajoration__2!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let moisSuivant!: R.CDate;
+  let dernierJourSansMajoration2!: ParametresMajoration;
+  let dernierJourSansMajoration__3!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  dateAppreciation = acompteIn.dateAppreciationIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[32]] as const);
+  result__1 = parametresMajoration({ dateAppreciationIn: dateAppreciation });
+  result1__1 = { delaiJours: result__1.delaiJours, moisPlancher: result__1.moisPlancher, jourPlancher: result__1.jourPlancher, jourAcompte: result__1.jourAcompte };
+  parametres = R.present([result1__1, loc[33]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[35]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    applicable1 = arg[0];
+  }
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Cgi1731b2011_01_01") {
+    applicable__1 = false;
+  }
+  applicable__2 = R.present([(!applicable__1), loc[34]] as const);
+  if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
-  else if (jourPlancher__1.tag === "Present") {
-    arg = jourPlancher__1.value;
-    jourPlancher = arg[0];
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
   }
-  moisPlancher__1 = R.present([BigInt(9), loc[15]] as const);
-  if (moisPlancher__1.tag === "Absent") {
+  if ((!applicable)) {
+    dernierJourSansMajoration__1 = R.present([dateAppreciation, loc[36]] as const);
+  } else {
+     dernierJourSansMajoration__1 = R.absent;
+  }
+  if (applicable) {
+    moisSuivant = dateFr.premierJourDuMois(dateFr.ajoutArrondiInferieur(dateFr.premierJourDuMois(dateAppreciation), R.duration(0, 1, 0)));
+    if (parametres.tag === "Absent") {
+      R.error("NoValue", loc[39]);
+    }
+    else if (parametres.tag === "Present") {
+      arg = parametres.value;
+      dernierJourSansMajoration2 = arg[0];
+    }
+    dernierJourSansMajoration__2 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[38], moisSuivant, R.multDurInt(R.duration(0, 0, 1), (dernierJourSansMajoration2.jourAcompte - BigInt(1)))), loc[37]] as const);
+  } else {
+     dernierJourSansMajoration__2 = R.absent;
+  }
+  dernierJourSansMajoration__3 = R.handleExceptions([dernierJourSansMajoration__1, dernierJourSansMajoration__2]);
+  if (dernierJourSansMajoration__3.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
-  else if (moisPlancher__1.tag === "Present") {
-    arg = moisPlancher__1.value;
-    moisPlancher = arg[0];
+  else if (dernierJourSansMajoration__3.tag === "Present") {
+    arg = dernierJourSansMajoration__3.value;
+    dernierJourSansMajoration = arg[0];
   }
-  jourAcompte__1 = R.present([BigInt(15), loc[20]] as const);
-  if (jourAcompte__1.tag === "Absent") {
-    R.error("NoValue", loc[5]);
-  }
-  else if (jourAcompte__1.tag === "Present") {
-    arg = jourAcompte__1.value;
-    jourAcompte = arg[0];
-  }
-  delai = R.addDatDur(R.DateRounding.AbortOnRound, loc[17], dateMiseEnRecouvrement, R.multDurInt(R.duration(0, 0, 1), joursApresMiseEnRecouvrement));
-  plancher = R.subDatDur(R.DateRounding.AbortOnRound, loc[19], dateFr.depuisAnneeMoisJour(loc[18], anneeImposition, moisPlancher, jourPlancher), R.duration(0, 0, 1));
-  if (((anneeImposition === dateFr.accesAnnee(dateMiseEnRecouvrement)) && (R.compareDate(delai, plancher) < 0))) {
-    dernierJourRole__1 = plancher;
-  } else {
-     dernierJourRole__1 = delai;
-  }
-  dernierJourRole__2 = R.present([dernierJourRole__1, loc[16]] as const);
-  if (dernierJourRole__2.tag === "Absent") {
-    R.error("NoValue", loc[6]);
-  }
-  else if (dernierJourRole__2.tag === "Present") {
-    arg = dernierJourRole__2.value;
-    dernierJourRole = arg[0];
-  }
-  dernierJourAcompte__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[22], R.addDatDur(R.DateRounding.AbortOnRound, loc[21], dateFr.premierJourDuMois(exigibiliteAcompte), R.duration(0, 1, 0)), R.multDurInt(R.duration(0, 0, 1), (jourAcompte - BigInt(1)))), loc[22]] as const);
-  if (dernierJourAcompte__1.tag === "Absent") {
-    R.error("NoValue", loc[7]);
-  }
-  else if (dernierJourAcompte__1.tag === "Present") {
-    arg = dernierJourAcompte__1.value;
-    dernierJourAcompte = arg[0];
-  }
-  return { applicable: applicable, joursApresMiseEnRecouvrement: joursApresMiseEnRecouvrement, jourPlancher: jourPlancher, moisPlancher: moisPlancher, jourAcompte: jourAcompte, dernierJourRole: dernierJourRole, dernierJourAcompte: dernierJourAcompte };
+  return { applicable: applicable, dernierJourSansMajoration: dernierJourSansMajoration };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -263,9 +497,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2010, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[24]] as const);
+  texte__1 = R.present([result1.texte, loc[41]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[40]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -279,102 +513,104 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[25]);
+    R.error("AssertionFailed", loc[42]);
   }
   return { texte: texte };
 }
 
-export function testDates(testDatesIn: TestDatesIn): TestDates {
-  let octobre!: DatesDeMajoration;
-  let result!: DatesDeMajoration;
-  let result1!: DatesDeMajoration;
-  let octobre__1!: R.Option<readonly [DatesDeMajoration, R.SourcePosition]>;
-  let arg!: readonly [DatesDeMajoration, R.SourcePosition];
-  let juillet!: DatesDeMajoration;
-  let result__1!: DatesDeMajoration;
-  let result1__1!: DatesDeMajoration;
-  let juillet__1!: R.Option<readonly [DatesDeMajoration, R.SourcePosition]>;
-  let anneeAnterieure!: DatesDeMajoration;
-  let result__2!: DatesDeMajoration;
-  let result1__2!: DatesDeMajoration;
-  let anneeAnterieure__1!: R.Option<readonly [DatesDeMajoration, R.SourcePosition]>;
-  let avant!: DatesDeMajoration;
-  let result__3!: DatesDeMajoration;
-  let result1__3!: DatesDeMajoration;
-  let avant__1!: R.Option<readonly [DatesDeMajoration, R.SourcePosition]>;
-  result = datesDeMajoration({ dateMiseEnRecouvrementIn: R.date(2026, 10, 31), anneeImpositionIn: BigInt(2026), exigibiliteAcompteIn: R.date(2026, 5, 31) });
-  result1 = { applicable: result.applicable, joursApresMiseEnRecouvrement: result.joursApresMiseEnRecouvrement, jourPlancher: result.jourPlancher, moisPlancher: result.moisPlancher, jourAcompte: result.jourAcompte, dernierJourRole: result.dernierJourRole, dernierJourAcompte: result.dernierJourAcompte };
-  octobre__1 = R.present([result1, loc[30]] as const);
+export function testRole(testRoleIn: TestRoleIn): TestRole {
+  let octobre!: Role;
+  let result!: Role;
+  let result1!: Role;
+  let octobre__1!: R.Option<readonly [Role, R.SourcePosition]>;
+  let arg!: any;
+  let juin!: Role;
+  let result__1!: Role;
+  let result1__1!: Role;
+  let juin__1!: R.Option<readonly [Role, R.SourcePosition]>;
+  let juinAnneePassee!: Role;
+  let result__2!: Role;
+  let result1__2!: Role;
+  let juinAnneePassee__1!: R.Option<readonly [Role, R.SourcePosition]>;
+  let acompte1!: Acompte;
+  let result__3!: Acompte;
+  let result1__3!: Acompte;
+  let acompte1__1!: R.Option<readonly [Acompte, R.SourcePosition]>;
+  let avant!: Role;
+  let result__4!: Role;
+  let result1__4!: Role;
+  let avant__1!: R.Option<readonly [Role, R.SourcePosition]>;
+  result = role({ dateAppreciationIn: R.date(2026, 10, 31), impotDeLAnneeEnCoursIn: true });
+  result1 = { applicable: result.applicable, dernierJourSansMajoration: result.dernierJourSansMajoration };
+  octobre__1 = R.present([result1, loc[48]] as const);
   if (octobre__1.tag === "Absent") {
-    R.error("NoValue", loc[26]);
+    R.error("NoValue", loc[43]);
   }
   else if (octobre__1.tag === "Present") {
     arg = octobre__1.value;
     octobre = arg[0];
   }
-  result__1 = datesDeMajoration({ dateMiseEnRecouvrementIn: R.date(2026, 7, 1), anneeImpositionIn: BigInt(2026), exigibiliteAcompteIn: R.date(2026, 5, 31) });
-  result1__1 = { applicable: result__1.applicable, joursApresMiseEnRecouvrement: result__1.joursApresMiseEnRecouvrement, jourPlancher: result__1.jourPlancher, moisPlancher: result__1.moisPlancher, jourAcompte: result__1.jourAcompte, dernierJourRole: result__1.dernierJourRole, dernierJourAcompte: result__1.dernierJourAcompte };
-  juillet__1 = R.present([result1__1, loc[31]] as const);
-  if (juillet__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+  result__1 = role({ dateAppreciationIn: R.date(2026, 6, 1), impotDeLAnneeEnCoursIn: true });
+  result1__1 = { applicable: result__1.applicable, dernierJourSansMajoration: result__1.dernierJourSansMajoration };
+  juin__1 = R.present([result1__1, loc[49]] as const);
+  if (juin__1.tag === "Absent") {
+    R.error("NoValue", loc[44]);
   }
-  else if (juillet__1.tag === "Present") {
-    arg = juillet__1.value;
-    juillet = arg[0];
+  else if (juin__1.tag === "Present") {
+    arg = juin__1.value;
+    juin = arg[0];
   }
-  result__2 = datesDeMajoration({ dateMiseEnRecouvrementIn: R.date(2026, 7, 1), anneeImpositionIn: BigInt(2025), exigibiliteAcompteIn: R.date(2026, 12, 31) });
-  result1__2 = { applicable: result__2.applicable, joursApresMiseEnRecouvrement: result__2.joursApresMiseEnRecouvrement, jourPlancher: result__2.jourPlancher, moisPlancher: result__2.moisPlancher, jourAcompte: result__2.jourAcompte, dernierJourRole: result__2.dernierJourRole, dernierJourAcompte: result__2.dernierJourAcompte };
-  anneeAnterieure__1 = R.present([result1__2, loc[32]] as const);
-  if (anneeAnterieure__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+  result__2 = role({ dateAppreciationIn: R.date(2026, 6, 1), impotDeLAnneeEnCoursIn: false });
+  result1__2 = { applicable: result__2.applicable, dernierJourSansMajoration: result__2.dernierJourSansMajoration };
+  juinAnneePassee__1 = R.present([result1__2, loc[50]] as const);
+  if (juinAnneePassee__1.tag === "Absent") {
+    R.error("NoValue", loc[45]);
   }
-  else if (anneeAnterieure__1.tag === "Present") {
-    arg = anneeAnterieure__1.value;
-    anneeAnterieure = arg[0];
+  else if (juinAnneePassee__1.tag === "Present") {
+    arg = juinAnneePassee__1.value;
+    juinAnneePassee = arg[0];
   }
-  result__3 = datesDeMajoration({ dateMiseEnRecouvrementIn: R.date(2010, 12, 31), anneeImpositionIn: BigInt(2010), exigibiliteAcompteIn: R.date(2010, 5, 31) });
-  result1__3 = { applicable: result__3.applicable, joursApresMiseEnRecouvrement: result__3.joursApresMiseEnRecouvrement, jourPlancher: result__3.jourPlancher, moisPlancher: result__3.moisPlancher, jourAcompte: result__3.jourAcompte, dernierJourRole: result__3.dernierJourRole, dernierJourAcompte: result__3.dernierJourAcompte };
-  avant__1 = R.present([result1__3, loc[33]] as const);
+  result__3 = acompte({ dateAppreciationIn: R.date(2026, 5, 31) });
+  result1__3 = { applicable: result__3.applicable, dernierJourSansMajoration: result__3.dernierJourSansMajoration };
+  acompte1__1 = R.present([result1__3, loc[51]] as const);
+  if (acompte1__1.tag === "Absent") {
+    R.error("NoValue", loc[46]);
+  }
+  else if (acompte1__1.tag === "Present") {
+    arg = acompte1__1.value;
+    acompte1 = arg[0];
+  }
+  result__4 = role({ dateAppreciationIn: R.date(2010, 12, 31), impotDeLAnneeEnCoursIn: true });
+  result1__4 = { applicable: result__4.applicable, dernierJourSansMajoration: result__4.dernierJourSansMajoration };
+  avant__1 = R.present([result1__4, loc[52]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[47]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
     avant = arg[0];
   }
-  if ((!octobre.applicable)) {
+  if ((!(R.compareDate(octobre.dernierJourSansMajoration, R.date(2026, 12, 15)) === 0))) {
     octobre;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[53]);
   }
-  if ((!(R.compareDate(octobre.dernierJourRole, R.date(2026, 12, 15)) === 0))) {
-    octobre;
-    R.error("AssertionFailed", loc[35]);
+  if ((!(R.compareDate(juin.dernierJourSansMajoration, R.date(2026, 9, 14)) === 0))) {
+    juin;
+    R.error("AssertionFailed", loc[54]);
   }
-  if ((!(R.compareDate(octobre.dernierJourAcompte, R.date(2026, 6, 15)) === 0))) {
-    octobre;
-    R.error("AssertionFailed", loc[36]);
+  if ((!(R.compareDate(juinAnneePassee.dernierJourSansMajoration, R.date(2026, 7, 16)) === 0))) {
+    juinAnneePassee;
+    R.error("AssertionFailed", loc[55]);
   }
-  if ((!(R.compareDate(juillet.dernierJourRole, R.date(2026, 9, 14)) === 0))) {
-    juillet;
-    R.error("AssertionFailed", loc[37]);
-  }
-  if ((!(R.compareDate(anneeAnterieure.dernierJourRole, R.date(2026, 8, 15)) === 0))) {
-    anneeAnterieure;
-    R.error("AssertionFailed", loc[38]);
-  }
-  if ((!(R.compareDate(anneeAnterieure.dernierJourAcompte, R.date(2027, 1, 15)) === 0))) {
-    anneeAnterieure;
-    R.error("AssertionFailed", loc[39]);
+  if ((!(R.compareDate(acompte1.dernierJourSansMajoration, R.date(2026, 6, 15)) === 0))) {
+    acompte1;
+    R.error("AssertionFailed", loc[56]);
   }
   if ((!(!avant.applicable))) {
     avant;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[57]);
   }
-  if ((!(octobre.joursApresMiseEnRecouvrement === BigInt(45)))) {
-    octobre;
-    R.error("AssertionFailed", loc[41]);
-  }
-  return { octobre: octobre, juillet: juillet, anneeAnterieure: anneeAnterieure, avant: avant };
+  return { octobre: octobre, juin: juin, juinAnneePassee: juinAnneePassee, acompte: acompte1, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -383,131 +619,59 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[23], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[40], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[23], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[40], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
   },
-  "TestDates": () => {
-    let testDates1!: TestDates;
-    let testDatesTest!: TestDates;
-    testDates1 = testDates({  });
-    if ((!(testDates1.octobre.applicable === true))) {
-      testDates1;
+  "TestRôle": () => {
+    let testRole1!: TestRole;
+    let testRoleTest!: TestRole;
+    testRole1 = testRole({  });
+    if ((!(testRole1.octobre.applicable === true))) {
+      testRole1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testDates1.octobre.joursApresMiseEnRecouvrement === BigInt(45)))) {
-      testDates1;
-      R.error("AssertionFailed", loc[2], "Automatic test for jours_après_mise_en_recouvrement: inconsistency between interpreter and runtime detected");
+    if ((!(R.compareDate(testRole1.octobre.dernierJourSansMajoration, R.date(2026, 12, 15)) === 0))) {
+      testRole1;
+      R.error("AssertionFailed", loc[2], "Automatic test for dernier_jour_sans_majoration: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testDates1.octobre.jourPlancher === BigInt(15)))) {
-      testDates1;
-      R.error("AssertionFailed", loc[3], "Automatic test for jour_plancher: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testDates1.octobre.moisPlancher === BigInt(9)))) {
-      testDates1;
-      R.error("AssertionFailed", loc[4], "Automatic test for mois_plancher: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testDates1.octobre.jourAcompte === BigInt(15)))) {
-      testDates1;
-      R.error("AssertionFailed", loc[5], "Automatic test for jour_acompte: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(R.compareDate(testDates1.octobre.dernierJourRole, R.date(2026, 12, 15)) === 0))) {
-      testDates1;
-      R.error("AssertionFailed", loc[6], "Automatic test for dernier_jour_rôle: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(R.compareDate(testDates1.octobre.dernierJourAcompte, R.date(2026, 6, 15)) === 0))) {
-      testDates1;
-      R.error("AssertionFailed", loc[7], "Automatic test for dernier_jour_acompte: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testDates1.juillet.applicable === true))) {
-      testDates1;
+    if ((!(testRole1.juin.applicable === true))) {
+      testRole1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testDates1.juillet.joursApresMiseEnRecouvrement === BigInt(45)))) {
-      testDates1;
-      R.error("AssertionFailed", loc[2], "Automatic test for jours_après_mise_en_recouvrement: inconsistency between interpreter and runtime detected");
+    if ((!(R.compareDate(testRole1.juin.dernierJourSansMajoration, R.date(2026, 9, 14)) === 0))) {
+      testRole1;
+      R.error("AssertionFailed", loc[2], "Automatic test for dernier_jour_sans_majoration: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testDates1.juillet.jourPlancher === BigInt(15)))) {
-      testDates1;
-      R.error("AssertionFailed", loc[3], "Automatic test for jour_plancher: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testDates1.juillet.moisPlancher === BigInt(9)))) {
-      testDates1;
-      R.error("AssertionFailed", loc[4], "Automatic test for mois_plancher: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testDates1.juillet.jourAcompte === BigInt(15)))) {
-      testDates1;
-      R.error("AssertionFailed", loc[5], "Automatic test for jour_acompte: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(R.compareDate(testDates1.juillet.dernierJourRole, R.date(2026, 9, 14)) === 0))) {
-      testDates1;
-      R.error("AssertionFailed", loc[6], "Automatic test for dernier_jour_rôle: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(R.compareDate(testDates1.juillet.dernierJourAcompte, R.date(2026, 6, 15)) === 0))) {
-      testDates1;
-      R.error("AssertionFailed", loc[7], "Automatic test for dernier_jour_acompte: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testDates1.anneeAnterieure.applicable === true))) {
-      testDates1;
+    if ((!(testRole1.juinAnneePassee.applicable === true))) {
+      testRole1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testDates1.anneeAnterieure.joursApresMiseEnRecouvrement === BigInt(45)))) {
-      testDates1;
-      R.error("AssertionFailed", loc[2], "Automatic test for jours_après_mise_en_recouvrement: inconsistency between interpreter and runtime detected");
+    if ((!(R.compareDate(testRole1.juinAnneePassee.dernierJourSansMajoration, R.date(2026, 7, 16)) === 0))) {
+      testRole1;
+      R.error("AssertionFailed", loc[2], "Automatic test for dernier_jour_sans_majoration: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testDates1.anneeAnterieure.jourPlancher === BigInt(15)))) {
-      testDates1;
-      R.error("AssertionFailed", loc[3], "Automatic test for jour_plancher: inconsistency between interpreter and runtime detected");
+    if ((!(testRole1.acompte.applicable === true))) {
+      testRole1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testDates1.anneeAnterieure.moisPlancher === BigInt(9)))) {
-      testDates1;
-      R.error("AssertionFailed", loc[4], "Automatic test for mois_plancher: inconsistency between interpreter and runtime detected");
+    if ((!(R.compareDate(testRole1.acompte.dernierJourSansMajoration, R.date(2026, 6, 15)) === 0))) {
+      testRole1;
+      R.error("AssertionFailed", loc[4], "Automatic test for dernier_jour_sans_majoration: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testDates1.anneeAnterieure.jourAcompte === BigInt(15)))) {
-      testDates1;
-      R.error("AssertionFailed", loc[5], "Automatic test for jour_acompte: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(R.compareDate(testDates1.anneeAnterieure.dernierJourRole, R.date(2026, 8, 15)) === 0))) {
-      testDates1;
-      R.error("AssertionFailed", loc[6], "Automatic test for dernier_jour_rôle: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(R.compareDate(testDates1.anneeAnterieure.dernierJourAcompte, R.date(2027, 1, 15)) === 0))) {
-      testDates1;
-      R.error("AssertionFailed", loc[7], "Automatic test for dernier_jour_acompte: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testDates1.avant.applicable === false))) {
-      testDates1;
+    if ((!(testRole1.avant.applicable === false))) {
+      testRole1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testDates1.avant.joursApresMiseEnRecouvrement === BigInt(45)))) {
-      testDates1;
-      R.error("AssertionFailed", loc[2], "Automatic test for jours_après_mise_en_recouvrement: inconsistency between interpreter and runtime detected");
+    if ((!(R.compareDate(testRole1.avant.dernierJourSansMajoration, R.date(2010, 12, 31)) === 0))) {
+      testRole1;
+      R.error("AssertionFailed", loc[2], "Automatic test for dernier_jour_sans_majoration: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testDates1.avant.jourPlancher === BigInt(15)))) {
-      testDates1;
-      R.error("AssertionFailed", loc[3], "Automatic test for jour_plancher: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testDates1.avant.moisPlancher === BigInt(9)))) {
-      testDates1;
-      R.error("AssertionFailed", loc[4], "Automatic test for mois_plancher: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(testDates1.avant.jourAcompte === BigInt(15)))) {
-      testDates1;
-      R.error("AssertionFailed", loc[5], "Automatic test for jour_acompte: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(R.compareDate(testDates1.avant.dernierJourRole, R.date(2011, 2, 14)) === 0))) {
-      testDates1;
-      R.error("AssertionFailed", loc[6], "Automatic test for dernier_jour_rôle: inconsistency between interpreter and runtime detected");
-    }
-    if ((!(R.compareDate(testDates1.avant.dernierJourAcompte, R.date(2010, 6, 15)) === 0))) {
-      testDates1;
-      R.error("AssertionFailed", loc[7], "Automatic test for dernier_jour_acompte: inconsistency between interpreter and runtime detected");
-    }
-    testDatesTest = testDates1;
-    return testDatesTest;
+    testRoleTest = testRole1;
+    return testRoleTest;
   },
 }
 

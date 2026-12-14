@@ -13,7 +13,6 @@
 
 import * as R from '@kledg/catala-runtime'
 import { art, cents, day, money, type Dated, type LawSource } from './common.js'
-import { decimalOf, percentOf } from './decimals.js'
 import * as Ceiling from '../generated/Securite_sociale_r242_2.js'
 import * as CeilingValues from '../generated/Securite_sociale_d242_19.js'
 import * as DailyCeiling from '../generated/Securite_sociale_d242_17.js'
@@ -415,16 +414,6 @@ export function csgBase(input: { asOf: string; payCents: number; otherIncomeCent
       plafondIn: money(input.ceilingCents, 'ceilingCents'),
     })
     return { baseCents: cents(r.assiette), reductionCents: cents(r.reduction), reducedPartCents: cents(r.partReduite) }
-  })
-}
-
-/** Rate of the reduction for professional costs of the base of the CSG on pay (CSS art. L136-2, I: 1,75 %) and the number of ceilings of the period below which it applies (4), as csgBase applies them. */
-export function csgReductionRules(input: { asOf: string }): Dated<{ ratePercent: number; ceilingMultiple: number }> {
-  const asOf = day(input.asOf)
-  const { texte } = CsgBase.texteApplicable({ dateAppreciationIn: asOf })
-  return dated(input.asOf, texte, 'CSS, art. L136-2, I', { Securitesocialel1362_2018_09_01: 'LEGIARTI000037074485', Securitesocialel1362_2020_12_16: 'LEGIARTI000042683568' }, () => {
-    const r = CsgBase.assietteCsg({ dateAppreciationIn: asOf, revenusAvecReductionIn: 0n, revenusSansReductionIn: 0n, plafondIn: 0n })
-    return { ratePercent: percentOf(r.tauxReduction), ceilingMultiple: decimalOf(r.nombreDePlafonds) }
   })
 }
 

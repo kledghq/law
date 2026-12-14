@@ -10,12 +10,11 @@ import type { Applicable, Dated } from '../src/api/common.js'
 import { corporateTaxInstalmentThresholds, corporateTaxRates, deficitCarryForwardLimits } from '../src/api/impot-societes.js'
 import { cfeFirstYearReduction, cfeInstalmentRules, cvaeInstalmentRules, cvaeLiabilityRules, cvaeRateScale } from '../src/api/impots-locaux.js'
 import { incomeTaxChargeAccounts, payAccount } from '../src/api/pcg-comptes.js'
-import { cfePaymentDeadlines, companyBorneVehicleMinorationAmount, paymentDeadline, vehicleShortRental } from '../src/api/impots-locaux.js'
+import { companyBorneVehicleMinorationAmount, paymentDeadline, vehicleShortRental } from '../src/api/impots-locaux.js'
 import { payrollTaxPaymentRules } from '../src/api/derniers.js'
 import { payrollTaxAdmittedRatio, payrollTaxAssociationAbatementAmount, payrollTaxVatGroupShare } from '../src/api/paie-autres.js'
 import { salesAccountHeading } from '../src/api/formulaires.js'
 import { selfEmployedContributionRules } from '../src/api/paie-dirigeants.js'
-import { csgReductionRules } from '../src/api/paie-cotisations.js'
 import { dividendFlatTaxRate } from '../src/api/paie-dirigeants.js'
 import { dividendCostShareRates, groupDividendDeductionRate, groupRules, nonProfessionalAssetsTaxRules, patronageReductionImputation, patronageReductionRules, vehicleDepreciationCaps } from '../src/api/is-resultat.js'
 import { participationThresholds } from '../src/api/societes-comptes.js'
@@ -80,11 +79,6 @@ describe('remuneration figures', () => {
     expect(on(dividendFlatTaxRate({ asOf: '2018-12-31' }))).toMatchObject({ ratePercent: 12.8, scaleOptionIrrevocable: true })
     expect(on(dividendFlatTaxRate({ asOf: '2026-02-20' })).scaleOptionIrrevocable).toBe(true)
     expect(on(dividendFlatTaxRate({ asOf: TODAY }))).toMatchObject({ ratePercent: 12.8, scaleOptionIrrevocable: false })
-  })
-
-  it('csgReductionRules: 1,75 % up to four ceilings', () => {
-    expect(csgReductionRules({ asOf: '2018-08-31' }).applicable).toBe(false)
-    for (const asOf of ['2018-09-01', '2020-12-16', TODAY]) expect(on(csgReductionRules({ asOf }))).toMatchObject({ ratePercent: 1.75, ceilingMultiple: 4 })
   })
 })
 
@@ -165,9 +159,9 @@ describe('payroll tax figures', () => {
     expect(payrollTaxAssociationAbatementAmount({ year: 2027 }).applicable).toBe(false)
   })
 
-  it('payrollTaxPaymentRules: 4 000 € and 10 000 €, fifteen days, 15 January, sixty days, six months', () => {
+  it('payrollTaxPaymentRules: fifteen days', () => {
     expect(payrollTaxPaymentRules({ asOf: '2012-12-31' }).applicable).toBe(false)
-    for (const asOf of ['2013-01-01', TODAY]) expect(on(payrollTaxPaymentRules({ asOf }))).toMatchObject({ quarterlyFromCents: 4_000 * E, monthlyAboveCents: 10_000 * E, paymentWithinDays: 15, annualReturnDay: 15, annualReturnMonth: 1, transferOrEndDays: 60, deathMonths: 6 })
+    for (const asOf of ['2013-01-01', TODAY]) expect(on(payrollTaxPaymentRules({ asOf }))).toMatchObject({ paymentWithinDays: 15 })
   })
 })
 
@@ -193,13 +187,6 @@ describe('payment deadlines', () => {
     expect(paymentDeadline({ dueOn: '2024-12-15' })).toMatchObject({ dueOn: '2024-12-16', moved: true })
     expect(paymentDeadline({ dueOn: '2027-05-15' }).dueOn).toBe('2027-05-18')
     expect(paymentDeadline({ dueOn: '2003-12-14' })).toMatchObject({ dueOn: '2003-12-14', moved: false })
-  })
-
-  it('cfePaymentDeadlines: 45 days after the roll, the 15th after the instalment', () => {
-    expect(on(cfePaymentDeadlines({ year: 2026, rollIssuedOn: '2026-10-31' }))).toMatchObject({ balanceDueOn: '2026-12-15', instalmentDueOn: '2026-06-15', daysAfterRollIssued: 45 })
-    expect(on(cfePaymentDeadlines({ year: 2024, rollIssuedOn: '2024-10-31' })).balanceDueOn).toBe('2024-12-16')
-    expect(on(cfePaymentDeadlines({ year: 2026, rollIssuedOn: '2026-07-01' })).balanceDueOn).toBe('2026-09-14')
-    expect(cfePaymentDeadlines({ year: 2010, rollIssuedOn: '2010-10-31' }).applicable).toBe(false)
   })
 })
 

@@ -412,6 +412,20 @@ export function invoiceNumbering(input: { asOf: string; numbers: number[]; issue
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [MENTIONS_I_SOURCES[texte.tag]], continuous: r.sequenceContinue, chronological: r.chronologique }
 }
 
+/**
+ * The mention "Autoliquidation" an invoice carries when the acquirer or the
+ * customer is liable for the VAT (CGI ann. II art. 242 nonies A, I, 13°, the
+ * same in the four wordings held); who is liable is vatLiablePerson (CGI art.
+ * 283). `mention` is the wording of the text, null when not due.
+ */
+export function reverseChargeMention(input: { asOf: string; customerLiable: boolean }): Dated<{ required: boolean; mention: string | null }> {
+  const asOf = day(input.asOf)
+  const { texte } = Mentions.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Mentions.mentionAutoliquidation({ dateAppreciationIn: asOf, acquereurRedevableIn: input.customerLiable })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [MENTIONS_I_SOURCES[texte.tag]], required: r.mentionAutoliquidation, mention: r.mentionAutoliquidation ? 'Autoliquidation' : null }
+}
+
 export interface InvoiceLine {
   /** Amount of the line, cents HT, rebates deducted. */
   baseCents: number

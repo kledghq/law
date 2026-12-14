@@ -2,11 +2,11 @@
 
 [Code général des impôts](../README.md)
 
-257 articles, 13 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+257 articles, 15 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Chapitre premier : Paiement de l'impôt](chapitre_1/README.md): 95 articles, 10 in Catala
+- [Chapitre premier : Paiement de l'impôt](chapitre_1/README.md): 95 articles, 12 in Catala
 - [Chapitre II : Pénalités](chapitre_2/README.md): 138 articles, 3 in Catala
 - [Chapitre III : Procédures](chapitre_3/README.md): 8 articles
 - [Chapitre IV : Sûretés et privilèges](chapitre_4/README.md): 2 articles

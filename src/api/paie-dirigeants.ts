@@ -495,6 +495,16 @@ export function employeeCsgBase(input: EmployeeCsgBaseInput): Dated<EmployeeCsgB
   return { ...applicable(input.asOf, texte.tag, [src]), reducedPartCents: cents(r.partReduite), reductionCents: cents(r.reduction), baseCents: cents(r.assiette) }
 }
 
+/** Figures of the reduction of the CSG and CRDS base on pay (CSS L136-2, I): the rate (0.0175) and the number of social security ceilings it stops at (4). employeeCsgBase applies them. */
+export function employeeCsgReductionRules(input: { asOf: string }): Dated<{ rate: number; ceilings: number }> {
+  const asOf = day(input.asOf)
+  const texte = L1362.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const src = source('l136_2', texte)
+  if (src === null) return { applicable: false, asOf: input.asOf }
+  const r = L1362.parametresReduction({ dateAppreciationIn: asOf })
+  return { ...applicable(input.asOf, texte.tag, [src]), rate: fraction(r.taux), ceilings: fraction(r.nombreDePlafonds) }
+}
+
 // CSG rate (CSS L136-8)
 
 export type CsgIncomeKind =

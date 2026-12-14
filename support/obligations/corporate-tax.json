@@ -20,7 +20,7 @@
       "cases": [],
       "frequency": "each exercice, within three months of the closing; for an exercice closed on 31 December, by the second working day after 1 May",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/liasse/tables.ts",
           "lib/liasse/build-liasse.ts",
@@ -33,7 +33,7 @@
           "lib/deadlines/engine.ts",
           "docs/liasse-fiscale.md"
         ],
-        "note": "Every table of the regime is listed (LIASSE_TABLES) and laid out box by box: the 2065 and most tables on the liasse page, 2033-A/B and 2050 to 2053 on the statements (form2033ABalanceSheet, form2050Assets, form2051Liabilities, form2052IncomeStatement), 2058-A and 2033-B cadre B on the IS page (form2058ATaxResult, form2033BTaxResult), 2054, 2055 A, 2033-C and 2059-A on the fixed assets page; the deadline comes from corporateTaxReturnDue (tests lib/liasse/__tests__: forms-2050, form-2033d, typed-forms, capital-and-cover, whole-euros). Missing: 134 boxes are manual, among them on the 2065 the activity, group, exemptions, cadre D imputations and cadre E rents (held on the IS worksheet), and the whole 2065-bis (form2065BisDistributions is never called), and lines of 2033-C, 2033-D, 2033-E, 2056, 2057, 2058-B, 2058-C and 2059-E; the 2059-C is not prepared; the liasse PDF/CSV holds only the tables of the liasse page, not the statements and fixed-asset tables; no EDI-TDFC file. Simple case: the 2065 with the liasse of the simplified regime (2033-A to 2033-G), the 2065-bis when it pays dividends and the CVAE cadre of the 2033-E; not the group cadre, the exemptions (new companies, zones), the tax credits or the deferred-gain and foreign tables."
+        "note": "Simple case: every table is laid out box by box; cadre G is filled from the records (form2065BisDistributions, eligible part, loans to associés from 455), cadre E from the rents of the IS page, the 2033-E CVAE value added and headcount hinted (capital-and-cover.test.ts, simple-sasu.db.test.ts). The facts only the user knows stay typed: activity description, signatory, undisclosed distributions, cadres H, I and the DSN salaries of J, 2033-E exemptions and special headcounts."
       },
       "law": [
         "corporateTaxReturnDue",
@@ -68,7 +68,7 @@
       "cases": [],
       "frequency": "four instalments, by 15 March, 15 June, 15 September and 15 December, in an order set by the closing date",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/corporate-tax/acomptes.ts",
           "lib/corporate-tax/load-corporate-tax.service.ts",
@@ -77,7 +77,7 @@
           "components/features/corporate-tax/corporate-tax-page.tsx",
           "lib/deadlines/engine.ts"
         ],
-        "note": "scheduleAcomptes computes each instalment with corporateTaxInstalment, isInstalment2571, corporateTaxInstalmentReference, instalmentExemption, socialContributionInstalments and socialContributionAdvancePayment, and the deadline engine dates them from the closing (corporateTaxInstalmentDates) (tests law-rules.test.ts, vehicles-and-inputs.test.ts, engine.test.ts). Missing: no relevé per instalment with every line and its total to pay (the page and PDF give A06 per instalment and a single B03 for all four; A17, A18 and B01 are not exported); the first instalment of the social contribution rests on the current reference instead of the previous exercice; the rents of B01 are typed, not read from the books; A03, B07 to B11 and the last-instalment estimate of large companies are not covered. Simple case: the four corporate tax instalments only, none the first exercice or when the reference tax is under 3 000 €; no social contribution (its 763 000 € abatement is not reached) nor rental contribution."
+        "note": "Simple case: one 2571-SD relevé per instalment with isInstalment2571: the first on year N-2, the second recomputed on N-1 with the A05 correction, social contribution lines B03 to B05 on the same reference, B01 on the last, A17/A18 after credits; shown on the page, PDF, CSV and MCP (simple-sasu.test.ts, simple-sasu.db.test.ts)."
       },
       "law": [
         "corporateTaxInstalment",
@@ -110,7 +110,7 @@
       "cases": [],
       "frequency": "each exercice, by the 15th of the fourth month after the closing (15 May for a closing on 31 December)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/corporate-tax/form-2572.ts",
           "lib/corporate-tax/load-corporate-tax.service.ts",
@@ -118,7 +118,7 @@
           "lib/pdf/templates/corporate-tax-pdf.tsx",
           "lib/deadlines/engine.ts"
         ],
-        "note": "balance2572 calls isBalance2572 and isBalance2572LineCode with the bases of the IS worksheet, the patronage reduction and the credits entered, shown on the page, PDF and CSV; the deadline comes from corporateTaxBalanceDue (tests forms.test.ts, 'relevé de solde 2572-SD'). Missing: socialContributionPaidCents and rentalContributionPaidCents are never passed, so boxes 03 and 04 are the whole contributions without the instalments paid; the IS instalments paid are typed by the user (only compared with the debits of 444); credits other than patronage are typed and classified by hand; II-A, V, VI and box 13 are not fed."
+        "note": "Simple case: form2572 with the tax after credits; the instalments paid come from the account 444 debits (opening and closing entries excluded, last year's balance and the 699 carry-back subtracted) when none are typed; the view says which source was used (simple-sasu.db.test.ts). Non-simple: social and rental contributions paid on boxes 03/04."
       },
       "law": [
         "isBalance2572",
@@ -219,14 +219,14 @@
       "cases": [],
       "frequency": "event-driven, with the relevé de solde or within the claim period",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/corporate-tax/form-2572.ts",
           "lib/corporate-tax/checks.ts",
           "lib/corporate-tax/forms.ts",
           "components/features/corporate-tax/corporate-tax-page.tsx"
         ],
-        "note": "The excess shows on the 2572 (box 12) and checks.ts says when a carry-back claim becomes refundable (carryBackClaimRefund); the page tells the user to claim it on the 2573-SD. Missing: the 2573 itself (no layout or file), carryBackEarlyRefundInterest and corporateTaxSettlement are not called, and the refundable credits other than the carry-back claim are not listed."
+        "note": "Simple case: lib/corporate-tax/form-2573.ts prepares the claim for instalments paid above the tax after credits (corporateTaxSettlement) and the year's carry-back claim (carryBackClaimRefund, carryBackClaimUse) (simple-sasu.test.ts). Tax credits are kledghq/kledg#266."
       },
       "law": [
         "carryBackClaimRefund",
@@ -329,13 +329,14 @@
       ],
       "frequency": "each exercice, with the return",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/general-expenses/"
         ],
-        "note": "Kledg says per exercice whether the relevé is required and why, ranks the 5 or 10 best-paid persons from the payslips, covers the five categories of CGI ann. IV art. 4 J with the previous exercice, produces a PDF worksheet, puts the deadline on the 2065 date and links it from the liasse page (general-expenses.test.ts, general-expenses.db.test.ts). Missing: the thresholds, accounts per category and frames are provisional in lib/general-expenses/law-missing.ts, not from @kledg/law; travel costs per person and vehicle costs are entered by hand."
+        "note": "Simple case: the trigger, thresholds and number of persons come from generalExpensesStatement (CGI ann. IV 4 J); Kledg ranks the best-paid persons from the payslips, covers the five categories, produces the worksheet and the deadline with the liasse (no online extension, BOI-BIC-DECLA-30-20-10 § 230), with tests. The category accounts and the form frames stay LAW-MISSING (presentation)."
       },
       "law": [
+        "generalExpensesStatement",
         "highestPaidHeadcount"
       ]
     },
@@ -417,13 +418,13 @@
       "cases": [],
       "frequency": "each exercice, at the approval of the accounts",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/approval/documents/build.ts",
           "lib/approval/pack.ts",
           "components/features/approval/approval-form.tsx"
         ],
-        "note": "build.ts calls sumptuaryExpensesApproval and writes the CGI 223 quater paragraph in the decision and the management report (tests pack.test.ts). Missing: the amount is typed in the approval form, not taken from the CGI 39, 4 lines of the IS worksheet (the excess vehicle depreciation Kledg computes included); an empty field leaves the paragraph out without flagging it."
+        "note": "Simple case: a manual line kind to box 322 (2033-B) or WF (2058-A); its total plus vehicle depreciation above the cap gives the global amount the approval states (sumptuaryExpensesApproval, CGI 223 quater), prefilled, with a warning when unanswered (simple-sasu.db.test.ts). The add-back line code is LAW-MISSING (liasseAdjustmentLine lacks it)."
       },
       "law": [
         "sumptuaryExpensesApproval"
@@ -447,13 +448,13 @@
       ],
       "frequency": "each exercice, at the approval of the accounts",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/approval/pack.ts",
           "lib/approval/documents/build.ts",
           "components/features/approval/approval-form.tsx"
         ],
-        "note": "pack.ts and build.ts call priorDividendsRecall for the three exercices, the part eligible to the 40 % allowance and the split by category, and the pack lists the recall as a missing decision until it is answered (tests pack.test.ts). Missing: the dividends of the three previous exercices are always typed in the approval form, never prefilled from the allocations and distributions recorded in Kledg."
+        "note": "Simple case: priorDividendsRecall for the three exercices, prefilled from the distributions recorded in Kledg (eligible part: natural persons resident in France) when Kledg holds the three years and there is one share category (simple-sasu.db.test.ts)."
       },
       "law": [
         "priorDividendsRecall"
@@ -572,7 +573,7 @@
           "lib/corporate-tax/checks.ts",
           "lib/corporate-tax/forms.ts"
         ],
-        "note": "Kledg reads account 6615 and computes the non-deductible excess with partnerInterestLimit once the user types the average sums left by the associés and the rate limit of the exercice (published quarterly, not held by Kledg); the related-company limit of art. 212, I and the cap on net financial charges of art. 212 bis are not computed (lib/corporate-tax/forms.ts). The interest is also reported on the IFU (OTH-IFU) and withheld on the 2777 (OTH-2777)."
+        "note": "The average sums left by the associé are computed day by day from the 455 balances (averageSumsLeftCents) and the excess with partnerInterestLimit (simple-sasu.db.test.ts). Partial: the limit rate (BOI-BIC-CHG-50-50-30, CGI 39, 1, 3°) and the legal rate (C. mon. fin. L313-2) are typed by the user; they should come from @kledg/law."
       },
       "law": [
         "partnerInterestLimit"

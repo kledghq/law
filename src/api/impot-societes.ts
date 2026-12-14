@@ -762,6 +762,28 @@ export function corporateTaxReturnDue(closing: string): Dated<{ dueDate: string 
   }
 }
 
+/**
+ * Figures of the due date of the declaration of results (CGI art. 223, 1),
+ * by the wording in force on `asOf`: the months after the closing (three in
+ * every wording) and, from 2009, for an exercice closed on 31 December, the
+ * rank of the working day after 1 May (the second). Applying them to a
+ * closing is corporateTaxReturnDue.
+ */
+export function corporateTaxReturnDueRules(input: { asOf: string }): Dated<{ monthsAfterClosing: number; decemberClosingWorkingDayAfterFirstMay: number | null }> {
+  const asOf = day(input.asOf)
+  const { texte } = Decl.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Decl.parametresDelai({ dateAppreciationIn: asOf })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [CGI223_SOURCES[texte.tag]],
+    monthsAfterClosing: Number(r.delaiMois),
+    decemberClosingWorkingDayAfterFirstMay: r.regleDu1erMai ? Number(r.rangJourOuvre) : null,
+  }
+}
+
 // Figures of the rules above, read from the Catala that applies them
 
 export interface CorporateTaxRates {
