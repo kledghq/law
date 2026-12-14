@@ -202,5 +202,6 @@ Articles in force on 2026-12-14 or later. Written by `python3 -I scripts/law.py 
 - [LOI n° 2026-103 du 19 février 2026 de finances pour 2026](textes_non_codifies/lois/loi_2026_103/README.md): 209 articles, 1 in Catala
 - [LOI n° 2026-403 du 26 mai 2026 de simplification de la vie économique](textes_non_codifies/lois/loi_2026_403/README.md): 84 articles
 - [LOI n° 2026-534 du 25 juin 2026 relative à la lutte contre les fraudes sociales et fiscales](textes_non_codifies/lois/loi_2026_534/README.md): 115 articles
+- [Loi n° 51-711 du 7 juin 1951 sur l'obligation, la coordination et le secret en matière de statistiques.](textes_non_codifies/lois/loi_51_711/README.md): 13 articles
 - [Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services](textes_non_codifies/ordonnances/ordonnance_2025_1247/README.md): 1061 articles, 1 in Catala
 - [Ordonnance n° 96-50 du 24 janvier 1996 relative au remboursement de la dette sociale](textes_non_codifies/ordonnances/ordonnance_96_50/README.md): 21 articles, 1 in Catala

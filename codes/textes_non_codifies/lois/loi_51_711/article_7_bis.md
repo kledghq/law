@@ -1,0 +1,75 @@
+## Loi n° 51-711 du 7 juin 1951 sur l'obligation, la coordination et le secret en matière de statistiques., article 7 bis
+
+__
+
+### Version à compter du 2005-04-09 | LEGIARTI000006528427
+
+Sur demande du ministre chargé de l'économie, après avis du Conseil national
+de l'information statistique, et sauf disposition législative contraire, les
+informations relatives aux personnes physiques, à l'exclusion des données
+relatives à la vie sexuelle, et celles relatives aux personnes morales,
+recueillies dans le cadre de sa mission, par une administration, une personne
+morale de droit public, ou une personne morale de droit privé gérant un
+service public sont cédées, à des fins exclusives d'établissement de
+statistiques, à l'Institut national de la statistique et des études
+économiques ou aux services statistiques ministériels.
+
+Les données à caractère personnel relatives à la santé recueillies dans les
+conditions prévues à l'alinéa précédent ne peuvent être communiquées, sur
+demande du ministre chargé de la santé, à l'Institut national de la
+statistique et des études économiques ou aux services statistiques des
+ministères participant à la définition, à la conduite et à l'évaluation de la
+politique de santé publique que dans le cadre d'établissement de statistiques
+sur l'état de santé de la population, les politiques de santé publique ou les
+dispositifs de prise en charge par les systèmes de santé et de protection
+sociale en lien avec la morbidité des populations. Des enquêtes
+complémentaires, revêtues du visa préalable mentionné à l'article 2, peuvent
+être réalisées auprès d'échantillons de ces populations.
+
+Les modalités de communication des données à caractère personnel relatives à
+la santé recueillies dans les conditions prévues à l'alinéa précédent ne
+doivent pas permettre l'identification des personnes.
+
+Il ne peut être dérogé à cette dernière obligation que lorsque les conditions
+d'élaboration des statistiques prévues au deuxième alinéa nécessitent de
+disposer d'éléments d'identification directe ou indirecte des personnes,
+notamment aux fins d'établissement d'échantillons de personnes et
+d'appariement de données provenant de diverses sources, dans le respect des
+dispositions de la loi n° 78-17 du 6 janvier 1978 relative à l'informatique,
+aux fichiers et aux libertés.
+
+Seules les personnes responsables de l'opération, désignées à cet effet par la
+personne morale autorisée à mettre en oeuvre le traitement, peuvent recevoir
+les données à caractère personnel relatives à la santé transmises à l'Institut
+national de la statistique et des études économiques ou aux services
+statistiques des ministères participant à la définition, à la conduite et à
+l'évaluation de la politique de santé publique. Après utilisation de ces
+données, les éléments d'identification des personnes doivent être détruits.
+
+Sous réserve de l'article 777-3 du code de procédure pénale, les dispositions
+des l'alinéas précédents s'appliquent nonobstant toutes dispositions
+contraires relatives au secret professionnel.
+
+Les cessions portant sur des données à caractère personnel, telles qu'elles
+sont définies à l'article 2 de la loi n° 78-17 du 6 janvier 1978 relative à
+l'informatique, aux fichiers et aux libertés sont soumises aux dispositions de
+ladite loi ; l'acte réglementaire et, lorsque les cessions se font entre deux
+personnes morales distinctes, les conventions entre le cédant et le
+cessionnaire de ces informations prévoient les modalités de la transmission,
+la finalité du traitement envisagé et le sort des informations après leur
+utilisation aux fins de traitement statistique.
+
+Les cessions portant sur des informations concernant des personnes morales
+sont autorisées par décision conjointe du ministre chargé de l'économie et des
+ministres intéressés.
+
+Sous réserve des dispositions des articles 40, 56, 76, 97 et 99 du code de
+procédure pénale, les informations transmises en application du présent
+article et permettant l'identification des personnes physiques ou morales
+auxquelles elles s'appliquent ne peuvent faire l'objet d'aucune communication
+de la part du service bénéficiaire.
+
+Les agents de l'Institut national de la statistique et des études économiques
+et ceux des services statistiques ministériels sont astreints, pour les
+données dont ils ont à connaître en application du présent article, au secret
+professionnel sous les sanctions prévues aux articles 226-13 du code pénal.
