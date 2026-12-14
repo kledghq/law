@@ -360,6 +360,30 @@ export function latePaymentPenaltyRate(input: LatePaymentPenaltyRateInput): Date
   }
 }
 
+/**
+ * The margin C. com. L441-10, II adds to the ECB refinancing rate to make
+ * the default late payment rate: 10 percentage points, as a fraction (0.1).
+ * It depends neither on the legal interest rate of the semester (whose
+ * arrêté latePaymentPenaltyRate needs) nor on the ECB rate, so it is known
+ * on every day L441-10 applies (from 2019-04-26). For the mention "taux de
+ * la BCE majoré de 10 points" on an invoice to a professional.
+ */
+export function latePaymentDefaultMarginPoints(input: { asOf: string }): Dated<{ marginPoints: number; margin: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Payment.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Payment.majorationDuTauxSuppletif({ dateAppreciationIn: asOf })
+  const margin = decimalOf(r.majoration)
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: PAYMENT_PENALTY_SOURCES[texte.tag],
+    marginPoints: Math.round(margin * 10_000) / 100,
+    margin,
+  }
+}
+
 const PAYMENT_PENALTY_SOURCES: Record<Exclude<Payment.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
   Ccom2019: [art('Code de commerce, art. L441-10, II (version 2019-2026)', 'LEGIARTI000038414392')],
   Ccom2027: [art('Code de commerce, art. L441-10, II', 'LEGIARTI000054567689')],

@@ -54,6 +54,12 @@ jour de retard ; un taux convenu inférieur au plancher n'est pas une
 « disposition contraire » valable, le taux supplétif s'applique alors ; les
 taux sont des fractions (0,1215 pour 12,15 %).
 
+Le champ MajorationDuTauxSupplétif donne, seule, la majoration du taux
+supplétif : 10 points de pourcentage ajoutés au taux de la Banque centrale
+européenne, à la date d'appréciation. Elle ne dépend ni du taux d'intérêt
+légal ni du taux de la Banque centrale européenne, que l'appelant donne
+au champ TauxPénalitésRetard.
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -124,6 +130,15 @@ déclaration champ d'application TauxPénalitésRetard:
   résultat taux contenu décimal
   # Vrai quand le taux appliqué est le taux convenu.
   résultat taux_est_convenu contenu booléen
+
+déclaration champ d'application MajorationDuTauxSupplétif:
+  # Jour de retard pour lequel la pénalité court.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # Les points de pourcentage ajoutés au taux de la Banque centrale
+  # européenne, en fraction (0,10 pour 10 points).
+  résultat majoration contenu décimal
 ```
 
 ### Texte applicable
@@ -166,6 +181,11 @@ champ d'application TauxPénalitésRetard:
     alors (Date.premier_jour_de_l_année de date_appréciation)
     sinon (Date.premier_jour_de_l_année de date_appréciation) + 6 mois
   définition plancher égal à taux_intérêt_légal * 3,0
+  définition taux_supplétif sous condition applicable
+  conséquence égal à
+    taux_bce +
+    (résultat de MajorationDuTauxSupplétif avec
+      { -- date_appréciation: date_appréciation }).majoration
   définition taux_convenu_valable égal à
     selon taux_convenu sous forme
     -- Absent: faux
@@ -177,6 +197,14 @@ champ d'application TauxPénalitésRetard:
        -- Absent: taux_supplétif
        -- Présent contenu t: t)
     sinon taux_supplétif
+```
+
+```catala
+champ d'application MajorationDuTauxSupplétif:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
 ```
 
 ### Les délais, communs aux deux rédactions
@@ -295,9 +323,10 @@ soit nécessaire.
 [...]
 
 ```catala
-champ d'application TauxPénalitésRetard:
-  définition taux_supplétif sous condition texte sous forme Ccom2019
-  conséquence égal à taux_bce + 0,10
+champ d'application MajorationDuTauxSupplétif:
+  # « majoré de 10 points de pourcentage ».
+  définition majoration sous condition texte sous forme Ccom2019
+  conséquence égal à 0,10
 ```
 
 ### Version à compter du 2027-01-01 | LEGIARTI000054567689
@@ -347,9 +376,10 @@ soit nécessaire.
 [...]
 
 ```catala
-champ d'application TauxPénalitésRetard:
-  définition taux_supplétif sous condition texte sous forme Ccom2027
-  conséquence égal à taux_bce + 0,10
+champ d'application MajorationDuTauxSupplétif:
+  # « majoré de 10 points de pourcentage ».
+  définition majoration sous condition texte sous forme Ccom2027
+  conséquence égal à 0,10
 ```
 
 ### Tests
@@ -580,4 +610,24 @@ champ d'application TestPénalitésConvenues:
   assertion non sous_le_plancher.taux_convenu_valable
   assertion sous_le_plancher.taux = 0,1215
   assertion au_dessus.taux = 0,15
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMajorationDuTauxSupplétif:
+  résultat premier_jour contenu MajorationDuTauxSupplétif
+  résultat fin_2026 contenu MajorationDuTauxSupplétif
+  résultat début_2027 contenu MajorationDuTauxSupplétif
+
+champ d'application TestMajorationDuTauxSupplétif:
+  # Avant le 26 avril 2019 : aucun texte (TestAvant2019), pas de majoration.
+  définition premier_jour égal à résultat de MajorationDuTauxSupplétif avec {
+    -- date_appréciation: |2019-04-26| }
+  définition fin_2026 égal à résultat de MajorationDuTauxSupplétif avec {
+    -- date_appréciation: |2026-12-31| }
+  définition début_2027 égal à résultat de MajorationDuTauxSupplétif avec {
+    -- date_appréciation: |2027-01-01| }
+  assertion premier_jour.applicable et premier_jour.majoration = 0,10
+  assertion fin_2026.majoration = 0,10
+  assertion début_2027.applicable et début_2027.majoration = 0,10
 ```
