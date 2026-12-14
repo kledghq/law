@@ -541,9 +541,15 @@
       "frequency": "once, then at a cessation",
       "penalty": "no specific fine; operations before identification are still taxable (CGI art. 1728 for the returns not filed)",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Proposed out of scope: done at the creation formality, before the company uses Kledg. Kledg asks for the VAT number at onboarding."
+        "status": "supported",
+        "where": [
+          "lib/deadlines/engine.ts",
+          "lib/deadlines/load-deadlines.service.ts",
+          "lib/onboarding/checklist.ts",
+          "app/(company)/[companyId]/informations/page.tsx",
+          "lib/companies/manage-company.service.ts"
+        ],
+        "note": "Simple case: the creation formality at the guichet unique makes the déclaration d'existence. The company page records the day of the first taxable operation (else the creation date counts); the deadlines calendar shows the declaration fifteen days later (postponed past a weekend) and the Démarrer checklist has a step, done once the VAT number is recorded. Kledg files nothing. Tests: engine.test.ts, checklist.test.ts, onboarding.db.test.ts, companies.db.test.ts. LAW-MISSING: vatExistenceDeadline (lib/vat-returns/law-missing.ts)."
       },
       "law": []
     },

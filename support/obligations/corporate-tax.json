@@ -723,12 +723,18 @@
       "frequency": "on request, within thirty days",
       "penalty": "a fine of 100 % of the sums whose beneficiary is not named, 75 % if they appeared spontaneously in the return (CGI art. 1759)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
+          "lib/tax-audit/distribution-inquiry.ts",
+          "lib/tax-audit/manage-distribution-inquiries.service.ts",
+          "lib/tax-audit/export-article-117-answer.service.tsx",
+          "lib/pdf/templates/article-117-answer-pdf.tsx",
+          "app/api/tax-audit/distribution-inquiries/route.ts",
+          "components/features/tax-audit/article-117-card.tsx",
           "lib/company-checks/rules.ts",
-          "components/features/company-checks/company-checks-card.tsx"
+          "lib/deadlines/engine.ts"
         ],
-        "note": "Kledg fills cadre G of the 2065 bis (form2065BisDistributions). New: a standing dashboard check flags an associé current account (455, currentAccountAccounts of @kledg/law) in debit on the current exercice as presumed distributed (CGI 111, a), with the 30-day answer of CGI 117 and the 100 % penalty of CGI 1759. Tests: rules.test.ts 'flags an associé current account in debit...', tax-audit.db.test.ts. Partial: no help to draft the answer to an article 117 request (outside the simple case). Rule LAW-MISSING: partnerAdvancePresumedDistributed in lib/tax-audit/law-missing.ts."
+        "note": "Simple case: the associé's current account (455) in debit is flagged on the dashboard as presumed distributed (CGI 111, a). When the administration asks to name the beneficiaries (CGI 117), the user records the request on the Contrôle fiscal page (date received, reference, period, excess stated); Kledg lists the presumed distributed amounts per beneficiary (455 debit balances at each closing, mapped to the associé, rest 'à attribuer'), the 30-day deadline (also in the deadlines calendar until answered), the fine at stake (CGI 1759, 100 % or 75 %), and a printable answer draft (PDF) signed by the président. Kledg sends nothing. MCP get_distribution_inquiries, record_distribution_inquiry. Tests: distribution-inquiry.test.ts, distribution-inquiries.db.test.ts, distribution-inquiry-tools.test.ts, tax-audit-page.test.tsx, engine.test.ts. LAW-MISSING: excessDistributionBeneficiaries, undisclosedBeneficiaryFine (lib/tax-audit/law-missing.ts), partnerAdvancePresumedDistributed."
       },
       "law": []
     },
@@ -752,9 +758,18 @@
       "frequency": "each exercice, with the return",
       "penalty": "150 € for the missing statement and 15 € per omission (CGI art. 1729 B)",
       "kledg": {
-        "status": "missing",
-        "where": [],
-        "note": "Kledg keeps a vehicle register for the CIBS taxes (OTH-VEHICLE-TAXES). Missing: the 54 bis statement attached to the liasse from that register."
+        "status": "supported",
+        "where": [
+          "lib/corporate-tax/vehicle-allocation-statement.ts",
+          "lib/corporate-tax/export-vehicle-allocation-statement.service.tsx",
+          "lib/pdf/templates/vehicle-allocation-statement-pdf.tsx",
+          "app/api/companies/[id]/corporate-tax/vehicles/allocation-statement/route.ts",
+          "app/api/companies/[id]/corporate-tax/vehicles/allocation-statement/export/route.ts",
+          "components/features/corporate-tax/vehicles-page.tsx",
+          "lib/liasse/tables.ts",
+          "lib/liasse/get-liasse.service.ts"
+        ],
+        "note": "Simple case: the président's car (owned, leased or reimbursed by mileage allowances) is in the vehicle register. Kledg builds the statement of CGI 54 bis for each exercice: one row per passenger car used, with its affectation (typed on the vehicle), period of use, cost, depreciation of the exercice and its non-deductible part (CGI 39, 4, same figures as the IS worksheet) and the rents of a leased car; PDF and CSV export, MCP get_vehicle_allocation_statement. The liasse lists it among the documents (link to Véhicules de tourisme) and warns when it is due and incomplete (missing affectation or rents, fine of CGI 1729 B: 150 €, 15 € per omission) or when the books show transport equipment (2182) or car mileage allowances while the register is empty. Benefits in kind (al. 2) belong to payroll. Tests: vehicle-allocation-statement.test.ts, corporate-tax.db.test.ts, liasse tests, corporate-tax-tools.test.ts. LAW-MISSING: vehicleStatementRequired, lateDocumentFine in lib/corporate-tax/law-missing.ts."
       },
       "law": []
     },
