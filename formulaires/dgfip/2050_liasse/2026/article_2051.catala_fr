@@ -298,6 +298,139 @@ Cette rubrique correspond exclusivement à la réserve spéciale constituée au
 titre de la déduction des dépenses d'acquisition d'œuvres originales
 d'artistes vivants (art. 238 bis AB du CGI).
 
+### Cases du tableau
+
+Le champ d'application CasesDuTableau donne les cases du corps du tableau,
+dans l'ordre du formulaire ci-dessus, avec ce que chacune porte : un montant,
+un total, un résultat, le résultat de l'exercice, ou une part (« dont ») du
+montant d'une autre case ; et, pour chaque case « RÉSULTAT », les cases dont
+son libellé la fait. Les renvois en pied de tableau n'y sont pas.
+
+```catala-metadata
+# Les cases du corps du tableau, dans l'ordre du formulaire (les renvois en
+# pied de tableau n'y sont pas).
+déclaration énumération CaseDuFormulaire:
+  -- DA
+  -- DB
+  -- EK
+  -- DC
+  -- DD
+  -- DE
+  -- B1
+  -- DF
+  -- EJ
+  -- DG
+  -- DH
+  -- DI
+  -- DJ
+  -- DK
+  -- DL
+  -- DM
+  -- DN
+  -- DO
+  -- DP
+  -- DQ
+  -- DR
+  -- DS
+  -- DT
+  -- DU
+  -- EI
+  -- DV
+  -- D1
+  -- DW
+  -- DX
+  -- DY
+  -- DZ
+  -- EA
+  -- EB
+  -- EC
+  -- ED
+  -- EE
+
+déclaration énumération RôleDeLaCase:
+  # Un montant reporté par le déclarant.
+  -- Montant
+  # Un total imprimé, que le tableau fait.
+  -- Total
+  # Un résultat intermédiaire, qu'une ligne « RÉSULTAT » du tableau fait.
+  -- Résultat
+  # Le résultat de l'exercice (bénéfice ou perte).
+  -- RésultatDeLExercice
+  # Une case « dont » : une part du montant d'une autre case, qui n'entre
+  # dans aucun total.
+  -- Dont contenu CaseDuFormulaire
+
+déclaration énumération ColonneDeLaCase:
+  # Passif.
+  -- Passif
+
+déclaration structure CaseDuTableau:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée rôle contenu RôleDeLaCase
+  donnée colonne contenu ColonneDeLaCase
+
+# Un terme d'une formule : la case et son signe.
+déclaration structure Terme:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée retranché contenu booléen
+
+déclaration structure Formule:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée termes contenu liste de Terme
+
+déclaration champ d'application CasesDuTableau:
+  résultat cases contenu liste de CaseDuTableau
+  # Les cases « RÉSULTAT » du tableau et les cases dont elles se font,
+  # comme le libellé de la ligne les donne.
+  résultat formules contenu liste de Formule
+  # La case du résultat de l'exercice, quand le tableau en a une.
+  résultat résultat_de_l_exercice contenu optionnel de CaseDuFormulaire
+```
+
+```catala
+champ d'application CasesDuTableau:
+  définition cases égal à [
+    CaseDuTableau { -- case_du_tableau: DA -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DB -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: EK -- rôle: Dont contenu DC -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DC -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DD -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DE -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: B1 -- rôle: Dont contenu DF -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DF -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: EJ -- rôle: Dont contenu DG -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DG -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DH -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DI -- rôle: RésultatDeLExercice -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DJ -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DK -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DL -- rôle: Total -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DM -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DN -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DO -- rôle: Total -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DP -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DQ -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DR -- rôle: Total -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DS -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DT -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DU -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: EI -- rôle: Dont contenu DV -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DV -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: D1 -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DW -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DX -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DY -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: DZ -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: EA -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: EB -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: EC -- rôle: Total -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: ED -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: EE -- rôle: Total -- colonne: Passif }
+  ]
+  définition formules égal à []
+  définition résultat_de_l_exercice égal à Présent contenu DI
+```
+
 ### Tests
 
 ```catala
@@ -334,6 +467,19 @@ champ d'application TestPassifDéséquilibré:
     -- total_net_actif: 1 001 €
   }
   assertion non r.équilibré
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDuTableau:
+  résultat r contenu CasesDuTableau
+
+champ d'application TestCasesDuTableau:
+  définition r égal à résultat de CasesDuTableau
+  assertion nombre de r.cases = 36
+  assertion existe c parmi r.cases tel que c.case_du_tableau = DA
+  assertion r.résultat_de_l_exercice = Présent contenu DI
+  assertion nombre de r.formules = 0
 ```
 
 ```catala

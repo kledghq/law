@@ -251,32 +251,3 @@ export function worksSalesHeading(input: { millesime: number; suppliesLabourAndM
   }
 }
 
-/**
- * Heading of a sales account (PCG 701 to 708, and a 709x rebate account,
- * which follows the 70x it reduces) on the income statement, millésime 2026:
- * ventes de marchandises (707: 2052 FA/FB, 2033-B 210), production vendue de
- * biens (701, 702, 703, and 704 when the company supplies labour and
- * materials: FD/FE, 214) or de services (705, 706, 708, and the other 704:
- * FG/FH, 218), from the definitions of the notice 2032-NOT-SD and the labels
- * of the accounts. Null for another account (7098 follows 708). This is the
- * split of goods and services the ceilings of CGI art. 293 B, I need.
- */
-export function salesAccountHeading(input: { millesime: number; account: string; suppliesLabourAndMaterials?: boolean }): ForMillesime<{ heading: 'goods_resold' | 'goods' | 'services' | null; codes2052: readonly string[]; line2033B: string | null }> {
-  if (input.millesime !== 2026) return { available: false, millesime: input.millesime }
-  const m = /^70([1-8])\d*$/.exec(input.account) ?? /^709([1-8])\d*$/.exec(input.account)
-  const r = T2052Works.rubriqueDuCompteDeVentes({ compteIn: m ? BigInt(700 + Number(m[1])) : -1n, fournitMainDOeuvreEtMateriauxIn: input.suppliesLabourAndMaterials ?? false })
-  const tag = r.rubrique.tag === 'Present' ? r.rubrique.value.tag : null
-  const [heading, codes2052, line2033B] =
-    tag === 'VentesDeMarchandises' ? (['goods_resold', ['FA', 'FB'], '210'] as const)
-    : tag === 'ProduitsVendusBiens' ? (['goods', ['FD', 'FE'], '214'] as const)
-    : tag === 'ProduitsVendusServices' ? (['services', ['FG', 'FH'], '218'] as const)
-    : ([null, [], null] as const)
-  return {
-    available: true,
-    millesime: 2026,
-    sources: [{ label: 'Notice 2032-NOT-SD 2026, ventes de marchandises, production vendue de biens et de services', url: 'https://www.impots.gouv.fr/sites/default/files/formulaires/2032-not-sd/2026/2032-not-sd_5323.pdf' }],
-    heading,
-    codes2052,
-    line2033B,
-  }
-}

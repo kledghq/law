@@ -1,0 +1,138 @@
+> Module Monetaire_et_financier_r561_55
+
+## Code monétaire et financier, article R561-55
+
+_Partie réglementaire ; Livre V : Les prestataires de services ; Titre VI : Obligations relatives à la lutte contre le blanchiment des capitaux et le financement des activités terroristes. ; Chapitre Ier : Déclaration de certaines sommes ou opérations. ; Section 9 : Registre des bénéficiaires effectifs ; Sous-section 1 : Déclaration des informations relatives aux bénéficiaires effectifs_
+
+**Mise à jour des bénéficiaires effectifs déclarés.** Le champ
+InscriptionModificative donne le dernier jour pour demander l'inscription
+modificative des informations relatives aux bénéficiaires effectifs :
+« dans les trente jours suivant tout fait ou acte rendant nécessaire la
+rectification ou le complément des informations déclarées » (premier
+alinéa, même délai dans les deux rédactions tenues). Lectures retenues : le
+jour du fait ou de l'acte ne compte pas, le délai expire le trentième jour
+qui suit ; il n'est pas reporté au premier jour ouvré. La première
+déclaration accompagne la demande d'immatriculation (même alinéa). Le
+second alinéa (placements collectifs, 180 jours ouvrés) n'est pas écrit.
+Deux rédactions, depuis le 1er janvier 2023 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Monetaireetfinancierr56155_2023_01_01
+  -- Monetaireetfinancierr56155_2026_04_26
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application InscriptionModificative:
+  # Jour du fait ou de l'acte.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat jours contenu entier
+  résultat date_limite contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Monetaireetfinancierr56155_2023_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2026-04-26|
+  conséquence égal à Monetaireetfinancierr56155_2026_04_26
+```
+
+### Version du 2023-01-01 au 2026-04-26 | LEGIARTI000043314999
+
+Les informations relatives aux bénéficiaires effectifs mentionnées au deuxième
+alinéa de l'article L. 561-46 sont déclarées au greffe du tribunal de commerce
+lors de la demande d'immatriculation au registre du commerce et des sociétés
+présentée par la société ou l'entité immatriculée par l'intermédiaire de
+l'organisme unique mentionné à l’article R. 123-1 du code de commerce. La
+société ou l'entité immatriculée demande une inscription modificative dans les
+trente jours suivant tout fait ou acte rendant nécessaire la rectification ou
+le complément des informations déclarées.
+
+Toutefois lorsque la société ou l'entité pour laquelle sont déclarées les
+informations relatives aux bénéficiaires effectifs est un placement collectif,
+la dernière phrase du premier alinéa ne s'applique qu'à l'issue d'un délai de
+180 jours ouvrés suivant la date d'immatriculation de cette société au
+registre du commerce et des sociétés.
+
+### Version à compter du 2026-04-26 | LEGIARTI000053964090
+
+Les informations relatives aux bénéficiaires effectifs mentionnées au premier
+alinéa de l'article L. 561-46 sont déclarées au greffe du tribunal de commerce
+lors de la demande d'immatriculation au registre du commerce et des sociétés
+présentée par la société ou l'entité immatriculée par l'intermédiaire de
+l'organisme unique mentionné à l’article R. 123-1 du code de commerce. La
+société ou l'entité immatriculée demande une inscription modificative dans les
+trente jours suivant tout fait ou acte rendant nécessaire la rectification ou
+le complément des informations déclarées.
+
+Toutefois lorsque la société ou l'entité pour laquelle sont déclarées les
+informations relatives aux bénéficiaires effectifs est un placement collectif,
+la dernière phrase du premier alinéa ne s'applique qu'à l'issue d'un délai de
+180 jours ouvrés suivant la date d'immatriculation de cette société au
+registre du commerce et des sociétés.
+
+### Règle commune aux deux rédactions
+
+```catala
+champ d'application InscriptionModificative:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « dans les trente jours suivant tout fait ou acte »
+  définition jours égal à si applicable alors 30 sinon 0
+  définition date_limite égal à date_appréciation + 30 jour
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2022-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestInscription:
+  résultat avant contenu InscriptionModificative
+  résultat premier contenu InscriptionModificative
+  résultat veille contenu InscriptionModificative
+  résultat actuel contenu InscriptionModificative
+
+champ d'application TestInscription:
+  définition avant égal à résultat de InscriptionModificative avec
+    { -- date_appréciation: |2022-12-31| }
+  définition premier égal à résultat de InscriptionModificative avec
+    { -- date_appréciation: |2023-01-01| }
+  définition veille égal à résultat de InscriptionModificative avec
+    { -- date_appréciation: |2026-04-25| }
+  définition actuel égal à résultat de InscriptionModificative avec
+    { -- date_appréciation: |2026-04-26| }
+  assertion non avant.applicable et avant.jours = 0
+  assertion premier.date_limite = |2023-01-31|
+  assertion veille.date_limite = |2026-05-25|
+  assertion actuel.jours = 30 et actuel.date_limite = |2026-05-26|
+```

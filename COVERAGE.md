@@ -11,25 +11,48 @@ calls `@kledg/law` too, with named imports (one rule adds about 15 KB gzipped).
 The goal is no local module. A module that imports `@kledg/law` may still hold local
 constants: they are listed under it, and counted below.
 
-**122 of 124 rule modules covered (98 %).** 41 constants named like legal values remain in modules that call `@kledg/law`.
+**142 of 162 rule modules covered (87 %).** 50 constants named like legal values remain in modules that call `@kledg/law`.
 
 | Status | Modules |
 |---|---|
-| Calls @kledg/law | 78 |
+| Calls @kledg/law | 98 |
 | Not suited | 8 |
 | No rule | 36 |
-| Local | 2 |
+| Local, parity-tested (should call @kledg/law) | 7 |
+| Local | 13 |
 
 ## Local
 
 - `lib/annexe/schemas.ts`
+- `lib/companies/payment-terms.service.ts`
+- `lib/e-invoicing/load-document.service.ts`
+- `lib/general-expenses/load-general-expenses.service.ts`: `MAX_SHAREHOLDERS`
+- `lib/late-payments/documents.ts`
+- `lib/mcp/drafts/e-invoicing.ts`
 - `lib/mcp/group-tools.ts`
+- `lib/payroll/dsn/write-dsn.ts`
+- `lib/payroll/payslip-layout.ts`
+- `lib/payroll/schemas.ts`: `MONTH`
+- `lib/pdf/templates/payslip-pdf.tsx`
+- `lib/registers/record-decision.service.ts`
+- `lib/vigilance/rules.ts`: `EXPIRING_DAYS`
+
+## Local, parity-tested (should call @kledg/law)
+
+- `lib/e-invoicing/document.ts`
+- `lib/e-invoicing/e-reporting.ts`
+- `lib/e-invoicing/lifecycle.ts`
+- `lib/e-invoicing/validate.ts`
+- `lib/fees-return/rules.ts`
+- `lib/loans/rules.ts`
+- `lib/registers/share-ledger.ts`
 
 ## Calls @kledg/law
 
 - `lib/accounting/pcg-labels.ts`: `PARIS_DAY`
 - `lib/annexe/build-annexe.ts`
 - `lib/annexe/fixed-asset-report.ts`
+- `lib/annexe/headcount.ts`
 - `lib/approval/documents/build.ts`
 - `lib/approval/equity.ts`
 - `lib/approval/get-approval.service.ts`
@@ -42,25 +65,29 @@ constants: they are listed under it, and counted below.
 - `lib/companies/regime-turnover.ts`
 - `lib/companies/siren-lookup.ts`: `ISO_DAY`
 - `lib/corporate-tax/acomptes.ts`
-- `lib/corporate-tax/adjustments.ts`
+- `lib/corporate-tax/adjustments.ts`: `LIST_DAY`
 - `lib/corporate-tax/compute.ts`
 - `lib/corporate-tax/form-2572.ts`
 - `lib/corporate-tax/forms.ts`
 - `lib/corporate-tax/non-professional-assets.ts`
 - `lib/corporate-tax/partner-interest.ts`
-- `lib/corporate-tax/rules.ts`: `TWELVE_MONTHS`
+- `lib/corporate-tax/rules.ts`
 - `lib/corporate-tax/vehicle-depreciation.ts`
 - `lib/corporate-tax/vehicle-register.service.ts`
-- `lib/dashboard/ledger-summary.ts`: `PCG_LIST_DAY`
 - `lib/deadlines/engine.ts`: `INSTALMENT_SCHEDULE_PROBE_CENTS`
-- `lib/deadlines/rules.ts`: `CVAE_DECLARATION_CENTS`, `CVAE_INSTALMENT_CENTS`, `CFE_INSTALMENT_CENTS`, `CA3_VAT_THRESHOLD_CENTS`, `CA3_TURNOVER_THRESHOLDS`, `IS_INSTALMENT_EXEMPT_CENTS`, `SA_MINIMUM_CAPITAL_CENTS`, `IS_DAYS_DECEMBER`, `IS_DAYS_MARCH`
+- `lib/deadlines/rules.ts`: `CVAE_DECLARATION_CENTS`, `CVAE_INSTALMENT_CENTS`, `CFE_INSTALMENT_CENTS`, `CA3_VAT_THRESHOLD_CENTS`, `CA3_TURNOVER_THRESHOLDS`, `IS_INSTALMENT_EXEMPT_CENTS`, `SA_MINIMUM_CAPITAL_CENTS`, `APPROVAL_MONTHS`, `FILING_MONTHS`, `DAS2_PAPER_FINE_CENTS`, `IS_DAYS_DECEMBER`, `IS_DAYS_MARCH`
+- `lib/dividends/law-missing.ts`
+- `lib/dividends/load-dividends.service.ts`: `MAX_SHAREHOLDERS`
+- `lib/dividends/rules.ts`
 - `lib/expense-reports/amounts.ts`
 - `lib/expense-reports/categories.ts`: `PCG_LIST_DAY`
 - `lib/expense-reports/exploitant-meals.ts`
 - `lib/expense-reports/vat-recovery.ts`: `VAT_TOLERANCE_CENTS`
-- `lib/fixed-assets/depreciation-plan.ts`: `DECLINING_ALLOWED_FIRST_KNOWN_DAY`, `DECLINING_ANNUITY_FIRST_KNOWN_DAY`
+- `lib/fees-return/load-fees-return.service.ts`: `MAX_SHAREHOLDERS`
+- `lib/fixed-assets/depreciation-plan.ts`: `ART22_SCAN_DAYS`, `DECLINING_ANNUITY_FIRST_KNOWN_DAY`
 - `lib/fixed-assets/disposal.ts`
 - `lib/fixed-assets/manage-depreciation-records.service.ts`: `ALLOWANCE_DEBITS_FR`
+- `lib/general-expenses/rules.ts`
 - `lib/group/export-space.ts`
 - `lib/group/periods.ts`: `WHOLE_BP`
 - `lib/group/tax-integration.ts`
@@ -73,21 +100,32 @@ constants: they are listed under it, and counted below.
 - `lib/invoices/reverse-charge.ts`
 - `lib/invoices/vat-citations.ts`: `LAST_CGI_DAY`
 - `lib/invoices/vat-rates.ts`: `VAT_RATES_HELD_FROM`, `NO_VAT_BP`
+- `lib/late-payments/law-missing.ts`
+- `lib/late-payments/load-late-payments.service.ts`
+- `lib/late-payments/rules.ts`
 - `lib/liasse/form-2065.ts`
+- `lib/loans/load-loans.service.ts`: `MAX_SHAREHOLDERS`
+- `lib/local-taxes/cfe-check.ts`
 - `lib/local-taxes/cvae.ts`: `CVAE_INSTALMENT_DISPENSE_CENTS`
+- `lib/local-taxes/law-missing.ts`: `BOI_CFE_MINIMUM`, `CFE_MAX_RATE_OF_BASE`
 - `lib/mcp/drafts/expense-reports.ts`: `TICKET_CEILING`, `GIFT_CEILING`, `FUEL_SHARE`
 - `lib/mcp/drafts/simple-mode.ts`: `FUEL_SHARE`, `GIFT_CEILING`
+- `lib/mcp/drafts/vat-returns.ts`
 - `lib/mcp/expense-report-tools.ts`: `TICKET_CEILING`
 - `lib/mcp/full-control/settings.ts`
 - `lib/mcp/simple-mode-tools.ts`: `LOW_VALUE_CEILING`
 - `lib/mcp/tools.ts`
 - `lib/payroll-tax/rules.ts`
 - `lib/payroll-tax/sources.ts`
+- `lib/payroll/compute-payslip.ts`: `FIRST_PAYROLL_MONTH`, `MONTH`
 - `lib/pcg/assets/depreciation.ts`
 - `lib/pdf/templates/corporate-tax-pdf.tsx`
 - `lib/provisions/rules.ts`: `DEFAULT_ALLOWANCE_ACCOUNTS`
 - `lib/provisions/tax.ts`
 - `lib/reconciliation/validation.ts`
+- `lib/registers/beneficial-owners.ts`
+- `lib/registers/decision-text.ts`
+- `lib/registers/load-registers.service.ts`
 - `lib/remuneration/breakdown.ts`
 - `lib/remuneration/income-tax.ts`
 - `lib/remuneration/rules.ts`: `ASSIETTE_UNIQUE_FIRST_DAY`
@@ -101,9 +139,13 @@ constants: they are listed under it, and counted below.
 - `lib/simple/categories.ts`
 - `lib/vat-deduction/fixed-asset-regularisation.ts`
 - `lib/vat-deduction/share.ts`
+- `lib/vat-returns/annexes.ts`
 - `lib/vat-returns/compute.ts`
 - `lib/vat-returns/franchise.ts`
+- `lib/vat-returns/instalments.service.ts`
+- `lib/vat-returns/instalments.ts`
 - `lib/vat-returns/oss-return.ts`
+- `lib/year-end/accruals.ts`
 - `lib/year-end/foreign-currency.ts`: `CLOSING_RATE_PATTERN`
 
 ## Not suited

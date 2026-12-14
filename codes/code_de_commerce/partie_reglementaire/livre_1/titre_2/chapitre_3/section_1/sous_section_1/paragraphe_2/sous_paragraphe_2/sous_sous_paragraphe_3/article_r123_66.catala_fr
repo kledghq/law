@@ -1,0 +1,102 @@
+> Module Ccom_r123_66
+
+## Code de commerce, article R123-66
+
+_Partie réglementaire ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants ; Section 1 : Du registre du commerce et des sociétés ; Sous-section 1 : Des personnes tenues à l'immatriculation ; Paragraphe 2 : Des déclarations incombant aux personnes tenues à l'immatriculation ; Sous-paragraphe 2 : Des déclarations incombant aux personnes morales ; Sous-sous-paragraphe 3 : Des déclarations aux fins d'inscriptions modificatives et complémentaires._
+
+**Délai de l'inscription modificative.** Le champ InscriptionModificative
+donne, pour un fait ou un acte qui rend nécessaire la rectification ou le
+complément des énonciations du registre (articles R. 123-53 et suivants),
+le dernier jour pour demander l'inscription modificative au guichet unique
+(organisme de l'article R. 123-1) : « dans le mois » du fait ou de l'acte.
+Lecture retenue : le mois court de quantième à quantième à compter du jour
+du fait ou de l'acte, ramené au dernier jour du mois lorsque ce quantième
+n'existe pas (31 janvier : 28 ou 29 février) ; il n'est pas reporté au
+premier jour ouvré suivant, ce que le texte ne dit pas. Le fait ou l'acte
+et son effet sur les énonciations sont donnés par l'appelant. Une rédaction
+depuis le 1er janvier 2023 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr12366_2023_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application InscriptionModificative:
+  # Jour du fait ou de l'acte.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat date_limite contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Ccomr12366_2023_01_01
+```
+
+### Version à compter du 2023-01-01 | LEGIARTI000043292382
+
+Toute personne morale immatriculée demande, par l'intermédiaire de l'organisme
+unique mentionné à l'article R. 123-1, une inscription modificative dans le
+mois de tout fait ou acte rendant nécessaire la rectification ou le complément
+des énonciations prévues aux articles R. 123-53 et suivants.
+
+```catala
+champ d'application InscriptionModificative:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « dans le mois de tout fait ou acte »
+  définition date_limite égal à
+    Date.ajout_arrondi_inférieur de date_appréciation, 1 mois
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2022-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestInscriptionModificative:
+  résultat avant contenu InscriptionModificative
+  résultat premier contenu InscriptionModificative
+  résultat fin_janvier contenu InscriptionModificative
+  résultat décembre contenu InscriptionModificative
+
+champ d'application TestInscriptionModificative:
+  définition avant égal à résultat de InscriptionModificative avec
+    { -- date_appréciation: |2022-12-31| }
+  définition premier égal à résultat de InscriptionModificative avec
+    { -- date_appréciation: |2023-01-01| }
+  définition fin_janvier égal à résultat de InscriptionModificative avec
+    { -- date_appréciation: |2024-01-31| }
+  définition décembre égal à résultat de InscriptionModificative avec
+    { -- date_appréciation: |2026-12-14| }
+  assertion non avant.applicable
+  assertion premier.applicable et premier.date_limite = |2023-02-01|
+  assertion fin_janvier.date_limite = |2024-02-29|
+  assertion décembre.date_limite = |2027-01-14|
+```

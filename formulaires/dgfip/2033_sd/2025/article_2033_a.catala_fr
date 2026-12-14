@@ -393,6 +393,175 @@ l’exercice et du montant de la production immobilisée (compte 72).
 Il convient de porter ici le montant total de la colonne 4 du cadre III du
 tableau n° 2033-C-SD (rubrique 584).
 
+### Cases du tableau
+
+Le champ d'application CasesDuTableau donne les cases du corps du tableau,
+dans l'ordre du formulaire ci-dessus, avec ce que chacune porte : un montant,
+un total, un résultat, le résultat de l'exercice, ou une part (« dont ») du
+montant d'une autre case ; et, pour chaque case « RÉSULTAT », les cases dont
+son libellé la fait. Les renvois en pied de tableau n'y sont pas.
+
+```catala-metadata
+# Les cases du corps du tableau, dans l'ordre du formulaire (les renvois en
+# pied de tableau n'y sont pas).
+déclaration énumération CaseDuFormulaire:
+  -- Case010
+  -- Case012
+  -- Case014
+  -- Case016
+  -- Case028
+  -- Case030
+  -- Case040
+  -- Case042
+  -- Case044
+  -- Case048
+  -- Case050
+  -- Case052
+  -- Case060
+  -- Case062
+  -- Case064
+  -- Case066
+  -- Case068
+  -- Case070
+  -- Case072
+  -- Case074
+  -- Case080
+  -- Case082
+  -- Case084
+  -- Case086
+  -- Case092
+  -- Case094
+  -- Case096
+  -- Case098
+  -- Case110
+  -- Case112
+  -- Case120
+  -- Case124
+  -- Case126
+  -- Case130
+  -- Case131
+  -- Case132
+  -- Case134
+  -- Case136
+  -- Case137
+  -- Case140
+  -- Case142
+  -- Case154
+  -- Case156
+  -- Case164
+  -- Case166
+  -- Case169
+  -- Case172
+  -- Case173
+  -- Case175
+  -- Case174
+  -- Case176
+  -- Case180
+
+déclaration énumération RôleDeLaCase:
+  # Un montant reporté par le déclarant.
+  -- Montant
+  # Un total imprimé, que le tableau fait.
+  -- Total
+  # Un résultat intermédiaire, qu'une ligne « RÉSULTAT » du tableau fait.
+  -- Résultat
+  # Le résultat de l'exercice (bénéfice ou perte).
+  -- RésultatDeLExercice
+  # Une case « dont » : une part du montant d'une autre case, qui n'entre
+  # dans aucun total.
+  -- Dont contenu CaseDuFormulaire
+
+déclaration énumération ColonneDeLaCase:
+  # Colonne 1, brut.
+  -- Brut
+  # Colonne 2, amortissements, provisions (dépréciations).
+  -- AmortissementsEtDépréciations
+  # Passif.
+  -- Passif
+
+déclaration structure CaseDuTableau:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée rôle contenu RôleDeLaCase
+  donnée colonne contenu ColonneDeLaCase
+
+# Un terme d'une formule : la case et son signe.
+déclaration structure Terme:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée retranché contenu booléen
+
+déclaration structure Formule:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée termes contenu liste de Terme
+
+déclaration champ d'application CasesDuTableau:
+  résultat cases contenu liste de CaseDuTableau
+  # Les cases « RÉSULTAT » du tableau et les cases dont elles se font,
+  # comme le libellé de la ligne les donne.
+  résultat formules contenu liste de Formule
+  # La case du résultat de l'exercice, quand le tableau en a une.
+  résultat résultat_de_l_exercice contenu optionnel de CaseDuFormulaire
+```
+
+```catala
+champ d'application CasesDuTableau:
+  définition cases égal à [
+    CaseDuTableau { -- case_du_tableau: Case010 -- rôle: Montant -- colonne: Brut };
+    CaseDuTableau { -- case_du_tableau: Case012 -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    CaseDuTableau { -- case_du_tableau: Case014 -- rôle: Montant -- colonne: Brut };
+    CaseDuTableau { -- case_du_tableau: Case016 -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    CaseDuTableau { -- case_du_tableau: Case028 -- rôle: Montant -- colonne: Brut };
+    CaseDuTableau { -- case_du_tableau: Case030 -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    CaseDuTableau { -- case_du_tableau: Case040 -- rôle: Montant -- colonne: Brut };
+    CaseDuTableau { -- case_du_tableau: Case042 -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    CaseDuTableau { -- case_du_tableau: Case044 -- rôle: Total -- colonne: Brut };
+    CaseDuTableau { -- case_du_tableau: Case048 -- rôle: Total -- colonne: AmortissementsEtDépréciations };
+    CaseDuTableau { -- case_du_tableau: Case050 -- rôle: Montant -- colonne: Brut };
+    CaseDuTableau { -- case_du_tableau: Case052 -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    CaseDuTableau { -- case_du_tableau: Case060 -- rôle: Montant -- colonne: Brut };
+    CaseDuTableau { -- case_du_tableau: Case062 -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    CaseDuTableau { -- case_du_tableau: Case064 -- rôle: Montant -- colonne: Brut };
+    CaseDuTableau { -- case_du_tableau: Case066 -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    CaseDuTableau { -- case_du_tableau: Case068 -- rôle: Montant -- colonne: Brut };
+    CaseDuTableau { -- case_du_tableau: Case070 -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    CaseDuTableau { -- case_du_tableau: Case072 -- rôle: Montant -- colonne: Brut };
+    CaseDuTableau { -- case_du_tableau: Case074 -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    CaseDuTableau { -- case_du_tableau: Case080 -- rôle: Montant -- colonne: Brut };
+    CaseDuTableau { -- case_du_tableau: Case082 -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    CaseDuTableau { -- case_du_tableau: Case084 -- rôle: Montant -- colonne: Brut };
+    CaseDuTableau { -- case_du_tableau: Case086 -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    CaseDuTableau { -- case_du_tableau: Case092 -- rôle: Montant -- colonne: Brut };
+    CaseDuTableau { -- case_du_tableau: Case094 -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    CaseDuTableau { -- case_du_tableau: Case096 -- rôle: Total -- colonne: Brut };
+    CaseDuTableau { -- case_du_tableau: Case098 -- rôle: Total -- colonne: AmortissementsEtDépréciations };
+    CaseDuTableau { -- case_du_tableau: Case110 -- rôle: Total -- colonne: Brut };
+    CaseDuTableau { -- case_du_tableau: Case112 -- rôle: Total -- colonne: AmortissementsEtDépréciations };
+    CaseDuTableau { -- case_du_tableau: Case120 -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: Case124 -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: Case126 -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: Case130 -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: Case131 -- rôle: Dont contenu Case132 -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: Case132 -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: Case134 -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: Case136 -- rôle: RésultatDeLExercice -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: Case137 -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: Case140 -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: Case142 -- rôle: Total -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: Case154 -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: Case156 -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: Case164 -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: Case166 -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: Case169 -- rôle: Dont contenu Case172 -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: Case172 -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: Case173 -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: Case175 -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: Case174 -- rôle: Montant -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: Case176 -- rôle: Total -- colonne: Passif };
+    CaseDuTableau { -- case_du_tableau: Case180 -- rôle: Total -- colonne: Passif }
+  ]
+  définition formules égal à []
+  définition résultat_de_l_exercice égal à Présent contenu Case136
+```
+
 ### Tests
 
 ```catala
@@ -443,6 +612,19 @@ champ d'application TestBilanDéséquilibréGrandsMontants:
   assertion r.ligne_110 = 30 000 000 €
   assertion r.ligne_180 = 30 000 001 €
   assertion non r.équilibré
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDuTableau:
+  résultat r contenu CasesDuTableau
+
+champ d'application TestCasesDuTableau:
+  définition r égal à résultat de CasesDuTableau
+  assertion nombre de r.cases = 52
+  assertion existe c parmi r.cases tel que c.case_du_tableau = Case010
+  assertion r.résultat_de_l_exercice = Présent contenu Case136
+  assertion nombre de r.formules = 0
 ```
 
 ```catala

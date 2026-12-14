@@ -1,0 +1,170 @@
+> Module Ccom_r210_9
+
+## Code de commerce, article R210-9
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE Ier : Dispositions préliminaires. ; Section 1 : De la constitution de la société et de la modification de ses statuts. ; Sous-section 2 : De la modification des statuts._
+
+**Avis de modification des statuts.** Le champ AvisDeModification dit si la
+modification d'une mention de l'avis de constitution (article R. 210-3) est
+publiée, qui signe l'avis et les indications qu'il contient (1° à 6°, dans
+l'ordre du texte). La publication se fait « dans les conditions prévues à
+l'article R. 210-3 » : un support habilité à recevoir les annonces légales
+dans le département du siège social (R. 210-3, premier alinéa), ce que
+rend publié_dans_le_département_du_siège. Lectures retenues : le siège est
+celui qui résulte de la modification (le nouveau siège en cas de transfert) ;
+aucun texte du code ne demande un second avis dans le département de
+l'ancien siège, il n'est pas écrit. La caducité d'une mention et l'acte
+notarié sont des faits donnés par l'appelant ; le contenu de chaque
+indication (dénomination, capital...) aussi. Une rédaction depuis le 10 mai
+2007 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr2109_2007_05_10
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# Indications de l'avis, 1° à 6°.
+déclaration énumération Indication:
+  # 1° raison sociale ou dénomination sociale, suivie le cas échéant de son sigle
+  -- Dénomination
+  # 2°
+  -- Forme
+  # 3°
+  -- MontantDuCapital
+  # 4°
+  -- AdresseDuSiège
+  # 5° mentions des 1° et 2° de l'article R. 123-237 (numéro unique
+  # d'identification, RCS et ville du greffe) et numéro de l'Insee
+  -- ImmatriculationEtNuméroUnique
+  # 6° l'ancienne mention à côté de la nouvelle
+  -- Modifications
+
+déclaration énumération Signataire:
+  -- Notaire
+  -- ReprésentantsLégaux
+
+déclaration champ d'application AvisDeModification:
+  # Date de l'acte, de la délibération ou de la décision.
+  entrée date_appréciation contenu date
+  # Une mention de l'avis prévu à l'article R. 210-3 est frappée de caducité.
+  entrée mention_caduque contenu booléen
+  # L'acte a été reçu par un notaire ou déposé au rang de ses minutes.
+  entrée acte_notarié contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat publication_exigée contenu booléen
+  résultat publié_dans_le_département_du_siège contenu booléen
+  résultat signataire contenu Signataire
+  résultat indications contenu liste de Indication
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2007-05-10|
+  conséquence égal à Ccomr2109_2007_05_10
+```
+
+### Version à compter du 2007-05-10 | LEGIARTI000006260074
+
+Si l'une des mentions de l'avis prévu à l'article R. 210-3 est frappée de
+caducité par suite de la modification des statuts ou d'un autre acte,
+délibération ou décision, la modification intervenue est publiée dans les
+conditions prévues à l'article R. 210-3.
+
+L'avis est signé par le notaire qui a reçu l'acte ou au rang des minutes
+duquel il a été déposé ; dans les autres cas, il est signé par les
+représentants légaux de la société.
+
+Il contient les indications suivantes :
+
+1° La raison sociale ou la dénomination sociale suivie, le cas échéant, de son
+sigle ;
+
+2° La forme de la société ;
+
+3° Le montant du capital social ;
+
+4° L'adresse du siège social ;
+
+5° Les mentions prévues aux 1° et 2° de l'article R. 123-237 et le numéro
+unique d'identification de la société à l'Institut national de la statistique
+et des études économiques ;
+
+6° L'indication des modifications intervenues, reproduisant l'ancienne mention
+à côté de la nouvelle.
+
+```catala
+champ d'application AvisDeModification:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # Premier alinéa : « la modification intervenue est publiée dans les
+  # conditions prévues à l'article R. 210-3 ».
+  définition publication_exigée égal à applicable et mention_caduque
+  définition publié_dans_le_département_du_siège égal à publication_exigée
+  # Deuxième alinéa.
+  définition signataire égal à
+    si acte_notarié alors Notaire sinon ReprésentantsLégaux
+  # Troisième alinéa, 1° à 6°.
+  définition indications égal à
+    si publication_exigée alors
+      [Dénomination; Forme; MontantDuCapital; AdresseDuSiège;
+       ImmatriculationEtNuméroUnique; Modifications]
+    sinon []
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-05-09| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvis:
+  résultat avant contenu AvisDeModification
+  résultat siège contenu AvisDeModification
+  résultat notaire contenu AvisDeModification
+  résultat sans_caducité contenu AvisDeModification
+
+champ d'application TestAvis:
+  définition avant égal à résultat de AvisDeModification avec
+    { -- date_appréciation: |2007-05-09| -- mention_caduque: vrai
+      -- acte_notarié: faux }
+  définition siège égal à résultat de AvisDeModification avec
+    { -- date_appréciation: |2007-05-10| -- mention_caduque: vrai
+      -- acte_notarié: faux }
+  définition notaire égal à résultat de AvisDeModification avec
+    { -- date_appréciation: |2026-12-14| -- mention_caduque: vrai
+      -- acte_notarié: vrai }
+  définition sans_caducité égal à résultat de AvisDeModification avec
+    { -- date_appréciation: |2026-12-14| -- mention_caduque: faux
+      -- acte_notarié: faux }
+  assertion non avant.publication_exigée
+  assertion siège.publication_exigée et siège.publié_dans_le_département_du_siège
+  assertion siège.signataire sous forme ReprésentantsLégaux
+  assertion nombre de siège.indications = 6
+  assertion notaire.signataire sous forme Notaire
+  assertion non sans_caducité.publication_exigée
+  assertion nombre de sans_caducité.indications = 0
+```

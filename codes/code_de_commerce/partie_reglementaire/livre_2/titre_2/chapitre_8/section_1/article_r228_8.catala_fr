@@ -1,0 +1,113 @@
+> Module Ccom_r228_8
+
+## Code de commerce, article R228-8
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre VIII : Des valeurs mobilières émises par les sociétés par actions. ; Section 1 : Dispositions communes._
+
+**Registres des titres nominatifs.** Le champ Registres dit comment les
+registres de titres nominatifs émis par une société peuvent être tenus :
+établis par la société ou par une personne qu'elle habilite (premier
+alinéa) ; tenus de manière chronologique, sur papier ou sur tout autre
+support durable, dispositif d'enregistrement électronique partagé compris
+(deuxième alinéa : « peuvent ») ; les fichiers alphabétiques des titulaires
+qui s'y ajoutent ne peuvent faire preuve contre les registres (troisième
+alinéa). Lecture retenue : la tenue chronologique est une faculté que le
+texte ouvre, non une obligation ; que les titres d'une société soient
+nominatifs et inscrits en compte vient d'autres articles (code monétaire et
+financier, article L. 211-3, module Monetaire_et_financier_l211_3). Une
+rédaction tenue, en vigueur depuis le 27 décembre 2018 ; avant, pas de
+règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr2288_2018_12_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Registres:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat établis_par_la_société_ou_une_personne_habilitée contenu booléen
+  résultat tenue_chronologique_permise contenu booléen
+  résultat support_papier_ou_durable_permis contenu booléen
+  résultat fichiers_alphabétiques_font_preuve_contre_les_registres contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-12-27|
+  conséquence égal à Ccomr2288_2018_12_27
+```
+
+### Version à compter du 2018-12-27 | LEGIARTI000037926569
+
+Les registres de titres nominatifs émis par une société sont établis par cette
+société ou par une personne qu'elle habilite à cet effet.
+
+Ces registres peuvent être tenus de manière chronologique sur support papier
+ou sur tout autre support durable, notamment au moyen d'un dispositif
+d'enregistrement électronique partagé.
+
+En outre, il peut être tenu des fichiers contenant, par ordre alphabétique,
+les noms et adresses des titulaires de titres, ainsi que l'indication du
+nombre, de la catégorie et, le cas échéant, des numéros des titres de chaque
+titulaire. Les mentions de ces fichiers ne peuvent faire preuve contre celles
+contenues dans les registres.
+
+```catala
+champ d'application Registres:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition établis_par_la_société_ou_une_personne_habilitée égal à applicable
+  # « peuvent être tenus de manière chronologique sur support papier ou sur
+  # tout autre support durable »
+  définition tenue_chronologique_permise égal à applicable
+  définition support_papier_ou_durable_permis égal à applicable
+  # « Les mentions de ces fichiers ne peuvent faire preuve contre celles
+  # contenues dans les registres. »
+  définition fichiers_alphabétiques_font_preuve_contre_les_registres égal à faux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRegistres:
+  résultat avant contenu Registres
+  résultat premier contenu Registres
+
+champ d'application TestRegistres:
+  définition avant égal à résultat de Registres avec
+    { -- date_appréciation: |2018-12-26| }
+  définition premier égal à résultat de Registres avec
+    { -- date_appréciation: |2018-12-27| }
+  assertion non avant.applicable et non avant.tenue_chronologique_permise
+  assertion premier.tenue_chronologique_permise
+  assertion premier.support_papier_ou_durable_permis
+  assertion non premier.fichiers_alphabétiques_font_preuve_contre_les_registres
+```

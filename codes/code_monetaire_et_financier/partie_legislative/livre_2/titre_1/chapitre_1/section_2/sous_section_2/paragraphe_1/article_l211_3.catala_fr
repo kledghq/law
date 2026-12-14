@@ -1,0 +1,117 @@
+> Module Monetaire_et_financier_l211_3
+
+## Code monétaire et financier, article L211-3
+
+_Partie législative ; Livre II : Les produits ; Titre Ier : Les instruments financiers ; Chapitre Ier : Définition et règles générales ; Section 2 : Règles générales applicables aux valeurs mobilières. ; Sous-section 2 : Inscription en compte ; Paragraphe 1 : Dispositions générales_
+
+**Inscription en compte des titres financiers.** Le champ InscriptionEnCompte
+dit que des titres financiers émis en territoire français et soumis à la
+législation française sont inscrits en compte-titres, tenu par l'émetteur
+ou par un intermédiaire des 2° à 7° de l'article L. 542-1, ou, dans les cas
+de l'article L. 211-7, au moyen d'un dispositif d'enregistrement
+électronique partagé, qui tient lieu d'inscription en compte (premier et
+deuxième alinéas). Lectures retenues : les actions d'une société par
+actions sont des titres financiers (article L. 211-1) ; leur émission en
+France sous la loi française est donnée par l'appelant. Le décret du
+troisième alinéa n'est pas écrit. Une rédaction tenue, en vigueur depuis le
+30 décembre 2024 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Monetaireetfinancierl2113_2024_12_30
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application InscriptionEnCompte:
+  entrée date_appréciation contenu date
+  # Titres financiers émis en territoire français et soumis à la législation
+  # française.
+  entrée émis_en_france_sous_la_loi_française contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat inscription_en_compte contenu booléen
+  résultat compte_tenu_par_l_émetteur_permis contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2024-12-30|
+  conséquence égal à Monetaireetfinancierl2113_2024_12_30
+```
+
+### Version à compter du 2024-12-30 | LEGIARTI000050367135
+
+Les titres financiers, émis en territoire français et soumis à la législation
+française, sont inscrits soit dans un compte-titres tenu par l'émetteur ou par
+l'un des intermédiaires mentionnés aux 2° à 7° de l'article L. 542-1, soit,
+dans les cas prévus à l'article L. 211-7, au moyen d'une technologie des
+registres distribués.
+
+L'inscription au moyen d'une technologie des registres distribués tient lieu
+d'inscription en compte.
+
+Un décret en Conseil d'Etat fixe les conditions dans lesquelles les titres
+financiers peuvent être inscrits au moyen d'une technologie des registres
+distribués mentionnée ci-dessus, présentant des garanties, notamment en
+matière d'authentification, au moins équivalentes à celles présentées par une
+inscription en compte-titres.
+
+```catala
+champ d'application InscriptionEnCompte:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « sont inscrits soit dans un compte-titres tenu par l'émetteur ou par l'un
+  # des intermédiaires [...], soit [...] au moyen d'une technologie des
+  # registres distribués », laquelle « tient lieu d'inscription en compte ».
+  définition inscription_en_compte égal à
+    applicable et émis_en_france_sous_la_loi_française
+  définition compte_tenu_par_l_émetteur_permis égal à inscription_en_compte
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-12-29| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestInscriptionEnCompte:
+  résultat avant contenu InscriptionEnCompte
+  résultat premier contenu InscriptionEnCompte
+  résultat étranger contenu InscriptionEnCompte
+
+champ d'application TestInscriptionEnCompte:
+  définition avant égal à résultat de InscriptionEnCompte avec
+    { -- date_appréciation: |2024-12-29|
+      -- émis_en_france_sous_la_loi_française: vrai }
+  définition premier égal à résultat de InscriptionEnCompte avec
+    { -- date_appréciation: |2024-12-30|
+      -- émis_en_france_sous_la_loi_française: vrai }
+  définition étranger égal à résultat de InscriptionEnCompte avec
+    { -- date_appréciation: |2026-12-14|
+      -- émis_en_france_sous_la_loi_française: faux }
+  assertion non avant.inscription_en_compte
+  assertion premier.inscription_en_compte et premier.compte_tenu_par_l_émetteur_permis
+  assertion non étranger.inscription_en_compte
+```

@@ -18,6 +18,7 @@
  */
 
 import { cents, day, money, type Dated, type LawSource } from './common.js'
+import { PCG_ACCOUNT_LIST } from './pcg-plan-de-comptes.js'
 import * as Pcg8211 from '../generated/Pcg_821_1.js'
 import * as Pcg8212 from '../generated/Pcg_821_2.js'
 import * as Pcg8221 from '../generated/Pcg_822_1.js'
@@ -283,4 +284,32 @@ export function depreciationDecreases(input: { transferredToCurrentAssetsCents: 
     elementsMisHorsServiceIn: money(input.scrappedCents, 'scrappedCents'),
   })
   return { decreasesCents: cents(r.diminutionsDeLExercice), sources: [pcg('832-2', 107)] }
+}
+
+// Depreciation and impairment accounts of a fixed asset (art. 821-1, commentary IR4; list of art. 1121-1)
+
+const LIST_LABELS: ReadonlyMap<string, string> = new Map(PCG_ACCOUNT_LIST)
+const listed = (n: bigint) => ({ number: String(n), label: LIST_LABELS.get(String(n)) ?? '' })
+
+/**
+ * The depreciation (28) and impairment (29) accounts of a fixed asset
+ * account: those the IR4 table of art. 821-1 puts in the "Amortissements et
+ * dépréciations" column of the asset's poste and whose number repeats the
+ * asset's, 28 or 29 followed by its digits after the 2, as the list of art.
+ * 1121-1 numbers them (215 and 2154: 2815 and 2915; 207: 2907; 261: 2961;
+ * 211: no 28, 2911). An account outside the fixed assets of the table gets
+ * none. `asOf` is the first day of the fiscal year (from 2025).
+ */
+export function fixedAssetCorrectionAccounts(input: { asOf: string; account: string }): Dated<{ account: string; depreciation: { number: string; label: string }[]; impairment: { number: string; label: string }[] }> {
+  const r = Pcg8211.comptesDeCorrection({ dateAppreciationIn: day(input.asOf), debutsDuNumeroIn: starts(input.account) })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: VERSION,
+    sources: [pcg('821-1', 96), ir4('821-1', 439), pcg('1121-1', 133)],
+    account: input.account,
+    depreciation: r.amortissements.map(listed),
+    impairment: r.depreciations.map(listed),
+  }
 }

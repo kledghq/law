@@ -1,0 +1,176 @@
+> Module Cgian2_242_nonies_o
+
+## Code général des impôts, annexe II, article 242 nonies O
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section III ter : Obligations des redevables ; III bis : Factures électroniques et obligations particulières de transmission d'informations à l'administration fiscale ; 2. Transmission des factures électroniques et des données à l'administration ; B : Transmission des données de transaction_
+
+**Périodicité de la transmission des données de transaction.** Le champ
+Périodicité donne, selon le régime d'imposition de l'assujetti, la
+fréquence de transmission des données de l'article 242 nonies M (III de
+l'article 290 du code général des impôts) : trois transmissions par mois au
+régime réel normal mensuel (1°) ; une par mois au régime réel normal
+trimestriel (2°) et aux régimes simplifiés (3°) ; une tous les bimestres
+civils en franchise en base ou au régime de remboursement forfaitaire (4°),
+avec le nombre de transmissions dans une année ; et dit qu'aucune
+transmission n'est requise sans transaction (avant-dernier alinéa). Le
+nombre et la fréquence s'apprécient pour chaque plateforme agréée choisie.
+Les échéances sont fixées par arrêté (dernier alinéa), non tenu ici : elles
+ne sont pas écrites. Une rédaction tenue, en vigueur depuis le 29 juillet
+2026 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian2242nonieso_2026_07_29
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération RégimeDImposition:
+  # 2 de l'article 287, dépôt mensuel
+  -- RéelNormalMensuel
+  # 2 de l'article 287, dépôt trimestriel
+  -- RéelNormalTrimestriel
+  # 1° du I de l'article 298 bis et article 302 septies A
+  -- RégimeSimplifié
+  # article 293 B
+  -- FranchiseEnBase
+  # articles 298 quater et 298 quinquies
+  -- RemboursementForfaitaire
+
+déclaration énumération Fréquence:
+  -- TroisParMois
+  -- UneParMois
+  -- UneParBimestreCivil
+
+déclaration champ d'application Périodicité:
+  entrée date_appréciation contenu date
+  entrée régime contenu RégimeDImposition
+  # Des transactions des I et II de l'article 290 ont été réalisées dans la
+  # période.
+  entrée transactions_dans_la_période contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat fréquence contenu Fréquence
+  résultat transmissions_par_an contenu entier
+  résultat transmission_requise contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2026-07-29|
+  conséquence égal à Cgian2242nonieso_2026_07_29
+```
+
+### Version à compter du 2026-07-29 | LEGIARTI000054552567
+
+L'assujetti communique conformément au III de l'article 290 du code général
+des impôts les données mentionnées à l'article 242 nonies M :
+
+1° Lorsqu'il est soumis au régime réel normal mensuel d'imposition prévu au 2
+de l'article 287 du même code, à raison de trois transmissions par mois ;
+
+2° Lorsqu'il est soumis au régime réel normal trimestriel d'imposition prévu
+au 2 de l'article 287 du même code, à raison d'une transmission par mois ;
+
+3° Lorsqu'il est soumis aux régimes simplifiés d'imposition prévus au 1° du I
+de l'article 298 bis et à l'article 302 septies A du même code, à raison d'une
+transmission par mois ;
+
+4° Lorsqu'il bénéficie de la franchise en base prévue à l'article 293 B du
+même code ou du régime de remboursement forfaitaire prévu aux articles 298
+quater et 298 quinquies de ce code, à raison d'une transmission tous les
+bimestres civils.
+
+Le nombre et la fréquence des transmissions s'apprécient au niveau de chacune
+des plateformes agréées choisies par l'assujetti.
+
+En l'absence de transactions mentionnées aux I et II de l'article 290 du code
+général des impôts, aucune transmission n'est requise de la part de
+l'assujetti.
+
+Un arrêté du ministre chargé du budget fixe les échéances de ces
+transmissions.
+
+```catala
+champ d'application Périodicité:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition fréquence égal à
+    selon régime sous forme
+    # 1° « à raison de trois transmissions par mois »
+    -- RéelNormalMensuel: TroisParMois
+    # 2° et 3° « à raison d'une transmission par mois »
+    -- RéelNormalTrimestriel: UneParMois
+    -- RégimeSimplifié: UneParMois
+    # 4° « à raison d'une transmission tous les bimestres civils »
+    -- FranchiseEnBase: UneParBimestreCivil
+    -- RemboursementForfaitaire: UneParBimestreCivil
+  définition transmissions_par_an égal à
+    si non applicable alors 0 sinon
+    selon fréquence sous forme
+    -- TroisParMois: 36
+    -- UneParMois: 12
+    -- UneParBimestreCivil: 6
+  # « En l'absence de transactions [...] aucune transmission n'est requise »
+  définition transmission_requise égal à
+    applicable et transactions_dans_la_période
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-07-28| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPériodicité:
+  résultat avant contenu Périodicité
+  résultat mensuel contenu Périodicité
+  résultat trimestriel contenu Périodicité
+  résultat simplifié contenu Périodicité
+  résultat franchise contenu Périodicité
+
+champ d'application TestPériodicité:
+  définition avant égal à résultat de Périodicité avec
+    { -- date_appréciation: |2026-07-28| -- régime: RégimeSimplifié
+      -- transactions_dans_la_période: vrai }
+  définition mensuel égal à résultat de Périodicité avec
+    { -- date_appréciation: |2026-07-29| -- régime: RéelNormalMensuel
+      -- transactions_dans_la_période: vrai }
+  définition trimestriel égal à résultat de Périodicité avec
+    { -- date_appréciation: |2027-09-01| -- régime: RéelNormalTrimestriel
+      -- transactions_dans_la_période: vrai }
+  définition simplifié égal à résultat de Périodicité avec
+    { -- date_appréciation: |2027-09-01| -- régime: RégimeSimplifié
+      -- transactions_dans_la_période: faux }
+  définition franchise égal à résultat de Périodicité avec
+    { -- date_appréciation: |2027-09-01| -- régime: FranchiseEnBase
+      -- transactions_dans_la_période: vrai }
+  assertion non avant.applicable et avant.transmissions_par_an = 0
+  assertion mensuel.fréquence sous forme TroisParMois
+  assertion mensuel.transmissions_par_an = 36
+  assertion trimestriel.fréquence sous forme UneParMois
+  assertion simplifié.transmissions_par_an = 12
+  assertion non simplifié.transmission_requise
+  assertion franchise.transmissions_par_an = 6 et franchise.transmission_requise
+```

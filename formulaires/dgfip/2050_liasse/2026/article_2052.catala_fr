@@ -65,28 +65,6 @@ déclaration énumération RubriqueDesTravaux:
 déclaration champ d'application ClassementDesTravaux:
   entrée fournit_main_d_œuvre_et_matériaux contenu booléen
   résultat rubrique contenu RubriqueDesTravaux
-
-déclaration énumération RubriqueDesVentes:
-  -- VentesDeMarchandises
-  -- ProduitsVendusBiens
-  -- ProduitsVendusServices
-
-# Rubrique d'un compte de ventes du plan comptable (701 à 708 ; un compte
-# 709x de rabais, remises et ristournes suit le compte 70x qu'il réduit,
-# donné ici) : ventes de marchandises (707, FA), production vendue de biens
-# (701, 702, 703 ; 704 selon ClassementDesTravaux) ou de services (705, 706,
-# 708 ; 704 sinon). Lecture retenue : la notice définit les rubriques par la
-# nature des opérations ; le libellé des comptes (PCG, art. 1121-1) donne
-# cette nature : « Ventes de produits finis », « intermédiaires »,
-# « résiduels » sont des biens produits ou transformés et des produits
-# résiduels ; « Études », « Prestations de services » et « Produits des
-# activités annexes » sont les études, prestations et activités annexes de
-# la production vendue de services. Un autre compte n'a pas de rubrique de
-# ventes (Absent).
-déclaration champ d'application RubriqueDuCompteDeVentes:
-  entrée compte contenu entier
-  entrée fournit_main_d_œuvre_et_matériaux contenu booléen
-  résultat rubrique contenu optionnel de RubriqueDesVentes
 ```
 
 ```catala
@@ -330,28 +308,6 @@ exploités dans l'intérêt du personnel, commissions et courtages, locations
 diverses, mises à disposition de personnel facturées, ports et frais
 accessoires facturés, boni sur reprises d'emballages consignés...).
 
-```catala
-champ d'application RubriqueDuCompteDeVentes:
-  définition rubrique égal à
-    # « Ventes de marchandises » : « les produits provenant de reventes en
-    # l'état » (707).
-    si compte = 707 alors Présent contenu VentesDeMarchandises
-    # « les ventes de biens produits ou transformés par l'entreprise [...] les
-    # produits résiduels accessoires » (701, 702, 703).
-    sinon si compte = 701 ou compte = 702 ou compte = 703
-    alors Présent contenu ProduitsVendusBiens
-    # Les travaux (704) : selon ClassementDesTravaux.
-    sinon si compte = 704 alors
-      (si fournit_main_d_œuvre_et_matériaux
-       alors Présent contenu ProduitsVendusBiens
-       sinon Présent contenu ProduitsVendusServices)
-    # « travaux, études et prestations de services exécutés, comprenant le cas
-    # échéant les produits des activités annexes » (705, 706, 708).
-    sinon si compte = 705 ou compte = 706 ou compte = 708
-    alors Présent contenu ProduitsVendusServices
-    sinon Absent
-```
-
 **Chiffre d'affaires net**
 
 Il est égal au montant HT des affaires réalisées par l'entreprise avec les
@@ -484,6 +440,282 @@ quote-part de perte supportée (comptabilité des associés non gérants).
 
 Notamment, les dotations aux provisions pour dépréciation des titres.
 
+### Cases du tableau
+
+Le champ d'application CasesDuTableau donne les cases du corps du tableau,
+dans l'ordre du formulaire ci-dessus, avec ce que chacune porte : un montant,
+un total, un résultat, le résultat de l'exercice, ou une part (« dont ») du
+montant d'une autre case ; et, pour chaque case « RÉSULTAT », les cases dont
+son libellé la fait. Les renvois en pied de tableau n'y sont pas.
+
+```catala-metadata
+# Les cases du corps du tableau, dans l'ordre du formulaire (les renvois en
+# pied de tableau n'y sont pas).
+déclaration énumération CaseDuFormulaire:
+  -- FA
+  -- FB
+  -- FC
+  -- FD
+  -- FE
+  -- FF
+  -- FG
+  -- FH
+  -- FI
+  -- FJ
+  -- FK
+  -- FL
+  -- FM
+  -- FN
+  -- FO
+  -- FP
+  -- F1
+  -- FQ
+  -- FR
+  -- FS
+  -- FT
+  -- FU
+  -- FV
+  -- FW
+  -- FX
+  -- FY
+  -- FZ
+  -- GA
+  -- GB
+  -- GC
+  -- GD
+  -- G1
+  -- GE
+  -- GF
+  -- GG
+  -- GH
+  -- GI
+  -- GJ
+  -- GK
+  -- GL
+  -- GM
+  -- GN
+  -- GO
+  -- G2
+  -- GP
+  -- GQ
+  -- GR
+  -- GS
+  -- G3
+  -- GT
+  -- GU
+  -- GV
+  -- GW
+
+déclaration énumération RôleDeLaCase:
+  # Un montant reporté par le déclarant.
+  -- Montant
+  # Un total imprimé, que le tableau fait.
+  -- Total
+  # Un résultat intermédiaire, qu'une ligne « RÉSULTAT » du tableau fait.
+  -- Résultat
+  # Le résultat de l'exercice (bénéfice ou perte).
+  -- RésultatDeLExercice
+  # Une case « dont » : une part du montant d'une autre case, qui n'entre
+  # dans aucun total.
+  -- Dont contenu CaseDuFormulaire
+
+déclaration énumération ColonneDeLaCase:
+  # Colonne « France ».
+  -- France
+  # Colonne « Exportations et livraisons intracommunautaires ».
+  -- Exportations
+  # Colonne « TOTAL ».
+  -- TotalDesColonnes
+  # La seule colonne du tableau.
+  -- ColonneUnique
+
+déclaration structure CaseDuTableau:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée rôle contenu RôleDeLaCase
+  donnée colonne contenu ColonneDeLaCase
+
+# Un terme d'une formule : la case et son signe.
+déclaration structure Terme:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée retranché contenu booléen
+
+déclaration structure Formule:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée termes contenu liste de Terme
+
+déclaration champ d'application CasesDuTableau:
+  résultat cases contenu liste de CaseDuTableau
+  # Les cases « RÉSULTAT » du tableau et les cases dont elles se font,
+  # comme le libellé de la ligne les donne.
+  résultat formules contenu liste de Formule
+  # La case du résultat de l'exercice, quand le tableau en a une.
+  résultat résultat_de_l_exercice contenu optionnel de CaseDuFormulaire
+```
+
+```catala
+champ d'application CasesDuTableau:
+  définition cases égal à [
+    CaseDuTableau { -- case_du_tableau: FA -- rôle: Montant -- colonne: France };
+    CaseDuTableau { -- case_du_tableau: FB -- rôle: Montant -- colonne: Exportations };
+    CaseDuTableau { -- case_du_tableau: FC -- rôle: Total -- colonne: TotalDesColonnes };
+    CaseDuTableau { -- case_du_tableau: FD -- rôle: Montant -- colonne: France };
+    CaseDuTableau { -- case_du_tableau: FE -- rôle: Montant -- colonne: Exportations };
+    CaseDuTableau { -- case_du_tableau: FF -- rôle: Total -- colonne: TotalDesColonnes };
+    CaseDuTableau { -- case_du_tableau: FG -- rôle: Montant -- colonne: France };
+    CaseDuTableau { -- case_du_tableau: FH -- rôle: Montant -- colonne: Exportations };
+    CaseDuTableau { -- case_du_tableau: FI -- rôle: Total -- colonne: TotalDesColonnes };
+    CaseDuTableau { -- case_du_tableau: FJ -- rôle: Total -- colonne: France };
+    CaseDuTableau { -- case_du_tableau: FK -- rôle: Total -- colonne: Exportations };
+    CaseDuTableau { -- case_du_tableau: FL -- rôle: Total -- colonne: TotalDesColonnes };
+    CaseDuTableau { -- case_du_tableau: FM -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FN -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FO -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FP -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: F1 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FQ -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FR -- rôle: Total -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FS -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FT -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FU -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FV -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FW -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FX -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FY -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: FZ -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GA -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GB -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GC -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GD -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: G1 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GE -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GF -- rôle: Total -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GG -- rôle: Résultat -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GH -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GI -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GJ -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GK -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GL -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GM -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GN -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GO -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: G2 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GP -- rôle: Total -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GQ -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GR -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GS -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: G3 -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GT -- rôle: Montant -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GU -- rôle: Total -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GV -- rôle: Résultat -- colonne: ColonneUnique };
+    CaseDuTableau { -- case_du_tableau: GW -- rôle: Résultat -- colonne: ColonneUnique }
+  ]
+  définition formules égal à [
+    # « 1 – RÉSULTAT D'EXPLOITATION (I – II) | GG »
+    Formule { -- case_du_tableau: GG -- termes: [Terme { -- case_du_tableau: FR -- retranché: faux }; Terme { -- case_du_tableau: GF -- retranché: vrai }] };
+    # « 2 – RÉSULTAT FINANCIER (V – VI) | GV »
+    Formule { -- case_du_tableau: GV -- termes: [Terme { -- case_du_tableau: GP -- retranché: faux }; Terme { -- case_du_tableau: GU -- retranché: vrai }] };
+    # « 3 – RÉSULTAT COURANT AVANT IMPÔTS (I – II + III – IV + V – VI) | GW »
+    Formule { -- case_du_tableau: GW -- termes: [Terme { -- case_du_tableau: FR -- retranché: faux }; Terme { -- case_du_tableau: GF -- retranché: vrai }; Terme { -- case_du_tableau: GH -- retranché: faux }; Terme { -- case_du_tableau: GI -- retranché: vrai }; Terme { -- case_du_tableau: GP -- retranché: faux }; Terme { -- case_du_tableau: GU -- retranché: vrai }] }
+  ]
+  définition résultat_de_l_exercice égal à Absent
+```
+
+### Rubriques des ventes par compte
+
+Le champ d'application RubriquesDesVentes range un compte de ventes du plan
+de comptes du PCG (art. 1121-1, intitulés de la consolidation au 1er janvier
+2026) dans les rubriques « Ventes de marchandises », « Production vendue de
+biens » et « Production vendue de services » du tableau, d'après les
+définitions de la notice ci-dessus ; colonne « France » ou « Exportations et
+livraisons intracommunautaires » selon le client, ce que le compte ne dit pas.
+Un compte que la notice ne range pas (hors 70) n'a aucune rubrique.
+
+```catala-metadata
+déclaration énumération RubriqueDesVentes:
+  # « Ventes de marchandises » : FA, FB, FC.
+  -- Marchandises
+  # « Production vendue | Biens » : FD, FE, FF.
+  -- Biens
+  # « Production vendue | Services » : FG, FH, FI.
+  -- Services
+
+# Un rattachement : la rubrique, les comptes du plan de comptes (PCG, art.
+# 1121-1) que la notice y range, s'ils viennent en déduction (rabais,
+# remises et ristournes accordés), et si le classement dépend d'un fait que
+# le numéro du compte ne dit pas.
+déclaration structure RattachementDesVentes:
+  donnée rubrique contenu RubriqueDesVentes
+  donnée comptes contenu liste de entier
+  donnée en_déduction contenu booléen
+  donnée sous_condition contenu booléen
+
+déclaration structure RubriqueDuCompte:
+  donnée rubrique contenu RubriqueDesVentes
+  donnée en_déduction contenu booléen
+  donnée sous_condition contenu booléen
+
+déclaration champ d'application RubriquesDesVentes:
+  # Les nombres formés par les premiers chiffres du numéro, du premier
+  # chiffre au numéro entier (7061 : [7; 70; 706; 7061]).
+  entrée débuts_du_numéro contenu liste de entier
+  interne rattachements contenu liste de RattachementDesVentes
+  résultat rubriques contenu liste de RubriqueDuCompte
+```
+
+```catala
+champ d'application RubriquesDesVentes:
+  définition rattachements égal à [
+    # « Ventes de marchandises : Cette rubrique ne concerne que les produits
+    # provenant de reventes en l'état » : 707 « Ventes de marchandises ».
+    RattachementDesVentes { -- rubrique: Marchandises -- comptes: [707] -- en_déduction: faux -- sous_condition: faux };
+    # « Production vendue de biens : Il s'agit des ventes de biens produits ou
+    # transformés par l'entreprise, [...] les produits résiduels
+    # accessoires » : 701 « Ventes de produits finis », 702 « Ventes de
+    # produits intermédiaires », 703 « Ventes de produits résiduels ».
+    RattachementDesVentes { -- rubrique: Biens -- comptes: [701; 702; 703] -- en_déduction: faux -- sous_condition: faux };
+    # 704 « Travaux » : biens quand l'entreprise fournit « à la fois la
+    # main-d'œuvre, les matériaux ou matières premières entrant à titre
+    # principal dans les ouvrages exécutés », services sinon
+    # (ClassementDesTravaux).
+    RattachementDesVentes { -- rubrique: Biens -- comptes: [704] -- en_déduction: faux -- sous_condition: vrai };
+    RattachementDesVentes { -- rubrique: Services -- comptes: [704] -- en_déduction: faux -- sous_condition: vrai };
+    # « Production vendue de services : Il s'agit du montant des travaux,
+    # études et prestations de services exécutés » : 705 « Études », 706
+    # « Prestations de services » ; « comprenant le cas échéant les produits
+    # des activités annexes (services exploités dans l'intérêt du personnel,
+    # commissions et courtages, locations diverses, mises à disposition de
+    # personnel facturées, ports et frais accessoires facturés, boni sur
+    # reprises d'emballages consignés...) » : 7081 à 7086, que la liste
+    # intitule ainsi.
+    RattachementDesVentes { -- rubrique: Services -- comptes: [705; 706; 7081; 7082; 7083; 7084; 7085; 7086] -- en_déduction: faux -- sous_condition: faux };
+    # 708 hors 7081 à 7086 (7087 « Bonifications obtenues des clients et
+    # primes sur ventes », 7088 « Autres produits d'activités annexes
+    # (cessions d'approvisionnements) ») : la notice n'en nomme pas la
+    # nature ; services sous condition (« ... »), le déclarant classe.
+    RattachementDesVentes { -- rubrique: Services -- comptes: [7087; 7088] -- en_déduction: faux -- sous_condition: vrai };
+    # « Les produits hors taxe [...] sont présentés après déduction des
+    # rabais, remises et ristournes accordés aux clients » : chaque
+    # subdivision de 709 avec la vente qu'elle réduit.
+    RattachementDesVentes { -- rubrique: Marchandises -- comptes: [7097] -- en_déduction: vrai -- sous_condition: faux };
+    RattachementDesVentes { -- rubrique: Biens -- comptes: [7091; 7092] -- en_déduction: vrai -- sous_condition: faux };
+    RattachementDesVentes { -- rubrique: Biens -- comptes: [7094] -- en_déduction: vrai -- sous_condition: vrai };
+    RattachementDesVentes { -- rubrique: Services -- comptes: [7094] -- en_déduction: vrai -- sous_condition: vrai };
+    RattachementDesVentes { -- rubrique: Services -- comptes: [7095; 7096] -- en_déduction: vrai -- sous_condition: faux };
+    RattachementDesVentes { -- rubrique: Services -- comptes: [7098] -- en_déduction: vrai -- sous_condition: vrai }
+  ]
+  # Un rattachement retient le compte s'il commence par l'un des comptes
+  # qu'il cite.
+  définition rubriques égal à
+    transforme chaque r parmi
+      (liste de r parmi rattachements tel que
+        existe n parmi r.comptes tel que débuts_du_numéro contient n)
+    en RubriqueDuCompte {
+      -- rubrique: r.rubrique
+      -- en_déduction: r.en_déduction
+      -- sous_condition: r.sous_condition
+    }
+```
+
 ### Tests
 
 ```catala
@@ -534,35 +766,54 @@ champ d'application TestClassementDesTravaux:
 
 ```catala
 #[test]
-déclaration champ d'application TestRubriquesDesVentes:
-  résultat c701 contenu RubriqueDuCompteDeVentes
-  résultat c704_biens contenu RubriqueDuCompteDeVentes
-  résultat c704_services contenu RubriqueDuCompteDeVentes
-  résultat c706 contenu RubriqueDuCompteDeVentes
-  résultat c707 contenu RubriqueDuCompteDeVentes
-  résultat c708 contenu RubriqueDuCompteDeVentes
-  résultat c709 contenu RubriqueDuCompteDeVentes
+déclaration champ d'application TestCasesDuTableau:
+  résultat r contenu CasesDuTableau
 
-champ d'application TestRubriquesDesVentes:
-  définition c701 égal à résultat de RubriqueDuCompteDeVentes avec {
-    -- compte: 701 -- fournit_main_d_œuvre_et_matériaux: faux }
-  définition c704_biens égal à résultat de RubriqueDuCompteDeVentes avec {
-    -- compte: 704 -- fournit_main_d_œuvre_et_matériaux: vrai }
-  définition c704_services égal à résultat de RubriqueDuCompteDeVentes avec {
-    -- compte: 704 -- fournit_main_d_œuvre_et_matériaux: faux }
-  définition c706 égal à résultat de RubriqueDuCompteDeVentes avec {
-    -- compte: 706 -- fournit_main_d_œuvre_et_matériaux: vrai }
-  définition c707 égal à résultat de RubriqueDuCompteDeVentes avec {
-    -- compte: 707 -- fournit_main_d_œuvre_et_matériaux: faux }
-  définition c708 égal à résultat de RubriqueDuCompteDeVentes avec {
-    -- compte: 708 -- fournit_main_d_œuvre_et_matériaux: faux }
-  définition c709 égal à résultat de RubriqueDuCompteDeVentes avec {
-    -- compte: 709 -- fournit_main_d_œuvre_et_matériaux: faux }
-  assertion c701.rubrique = Présent contenu ProduitsVendusBiens
-  assertion c704_biens.rubrique = Présent contenu ProduitsVendusBiens
-  assertion c704_services.rubrique = Présent contenu ProduitsVendusServices
-  assertion c706.rubrique = Présent contenu ProduitsVendusServices
-  assertion c707.rubrique = Présent contenu VentesDeMarchandises
-  assertion c708.rubrique = Présent contenu ProduitsVendusServices
-  assertion c709.rubrique = Absent
+champ d'application TestCasesDuTableau:
+  définition r égal à résultat de CasesDuTableau
+  assertion nombre de r.cases = 53
+  assertion existe c parmi r.cases tel que c.case_du_tableau = FA
+  assertion r.résultat_de_l_exercice = Absent
+  assertion nombre de r.formules = 3
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRubriquesDesVentesServices:
+  résultat r contenu RubriquesDesVentes
+
+champ d'application TestRubriquesDesVentesServices:
+  définition r égal à résultat de RubriquesDesVentes avec { -- débuts_du_numéro: [7; 70; 706; 7061] }
+  assertion r.rubriques = [
+    RubriqueDuCompte { -- rubrique: Services -- en_déduction: faux -- sous_condition: faux }
+  ]
+
+#[test]
+déclaration champ d'application TestRubriquesDesVentesBiens:
+  résultat r contenu RubriquesDesVentes
+
+champ d'application TestRubriquesDesVentesBiens:
+  définition r égal à résultat de RubriquesDesVentes avec { -- débuts_du_numéro: [7; 70; 703] }
+  assertion r.rubriques = [
+    RubriqueDuCompte { -- rubrique: Biens -- en_déduction: faux -- sous_condition: faux }
+  ]
+
+#[test]
+déclaration champ d'application TestRubriquesDesVentesTravaux:
+  résultat r contenu RubriquesDesVentes
+
+champ d'application TestRubriquesDesVentesTravaux:
+  définition r égal à résultat de RubriquesDesVentes avec { -- débuts_du_numéro: [7; 70; 709; 7094] }
+  assertion r.rubriques = [
+    RubriqueDuCompte { -- rubrique: Biens -- en_déduction: vrai -- sous_condition: vrai };
+    RubriqueDuCompte { -- rubrique: Services -- en_déduction: vrai -- sous_condition: vrai }
+  ]
+
+#[test]
+déclaration champ d'application TestRubriquesDesVentesHorsVentes:
+  résultat r contenu RubriquesDesVentes
+
+champ d'application TestRubriquesDesVentesHorsVentes:
+  définition r égal à résultat de RubriquesDesVentes avec { -- débuts_du_numéro: [7; 75; 758] }
+  assertion r.rubriques = []
 ```

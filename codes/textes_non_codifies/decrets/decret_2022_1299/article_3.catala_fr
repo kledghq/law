@@ -1,0 +1,180 @@
+> Module Decret_2022_1299_3
+
+## Décret n° 2022-1299 du 7 octobre 2022 relatif à la généralisation de la facturation électronique dans les transactions entre assujettis à la taxe sur la valeur ajoutée et à la transmission des données de transaction, article 3
+
+__
+
+**Dates d'application de la facturation électronique.** Le champ
+DatesDApplication donne, pour un assujetti, le premier jour où s'appliquent
+les dispositions de l'article 1er du décret (les mentions et les
+obligations de l'annexe II du code général des impôts, articles 242 nonies
+A à 242 nonies P) : aux factures émises pour les opérations de l'article
+289 bis du code général des impôts (I) ; aux factures émises ou, à défaut,
+aux opérations réalisées pour les opérations des articles 290 et 290 A (II,
+transmission des données de transaction et de paiement) ; et l'entrée en
+vigueur de l'article 2 (III, code de la commande publique). Le 1er
+septembre 2026 en règle générale, le 1er septembre 2027 pour les
+microentreprises et les petites et moyennes entreprises qui ne sont pas
+membres d'un assujetti unique (article 256 C). Il dit aussi si ces
+dispositions s'appliquent à la date d'appréciation (date d'émission de la
+facture ou de l'opération). La catégorie de l'entreprise est donnée par
+l'appelant : ses critères sont à l'article 26 de la loi n° 2022-1157 et au
+décret n° 2008-1354, non tenus ici. L'obligation de recevoir des factures
+électroniques ne relève pas de cet article. Une rédaction tenue, en vigueur
+depuis le 28 mars 2024 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Decret202212993_2024_03_28
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# Catégories des deuxième et troisième alinéas du A du III de l'article 26
+# de la loi n° 2022-1157 du 16 août 2022.
+déclaration énumération CatégorieDEntreprise:
+  -- Microentreprise
+  -- PetiteEtMoyenneEntreprise
+  -- EntrepriseDeTailleIntermédiaire
+  -- GrandeEntreprise
+
+déclaration champ d'application DatesDApplication:
+  # Date d'émission de la facture ou, à défaut, de l'opération.
+  entrée date_appréciation contenu date
+  entrée catégorie contenu CatégorieDEntreprise
+  entrée membre_d_un_assujetti_unique contenu booléen
+  interne texte contenu Texte
+  interne report contenu booléen
+  résultat applicable contenu booléen
+  # I : factures des opérations de l'article 289 bis.
+  résultat factures_à_compter_du contenu date
+  # II : données des articles 290 et 290 A.
+  résultat données_à_compter_du contenu date
+  # III : article 2 du décret.
+  résultat article_2_à_compter_du contenu date
+  résultat factures_électroniques_applicables contenu booléen
+  résultat transmission_des_données_applicable contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2024-03-28|
+  conséquence égal à Decret202212993_2024_03_28
+```
+
+### Version à compter du 2024-03-28 | LEGIARTI000049330329
+
+I.-Pour les opérations mentionnées à l'article 289 bis du code général des
+impôts, les dispositions de l'article 1er du présent décret s'appliquent aux
+factures émises à compter du 1er septembre 2026.
+
+Toutefois, ces dispositions ne s'appliquent qu'à compter du 1er septembre 2027
+pour les factures émises par les assujettis relevant des catégories des
+microentreprises et des petites et moyennes entreprises mentionnées aux
+deuxième et troisième alinéas du A du III de l'article 26 de la loi n°
+2022-1157 du 16 août 2022 de finances rectificative pour 2022 qui ne sont pas
+membres d'un assujetti unique mentionné à l'article 256 C du code général des
+impôts.
+
+II.-Pour les opérations mentionnées aux articles 290 et 290 A du code général
+des impôts, les dispositions de l'article 1er du présent décret s'appliquent
+aux factures émises ou, à défaut, aux opérations réalisées à compter du 1er
+septembre 2026.
+
+Toutefois, cette date est portée au 1er septembre 2027 pour les assujettis
+relevant des catégories d'entreprises mentionnées au second alinéa du I.
+
+III.-Les dispositions de l'article 2 du présent décret entrent en vigueur le
+1er septembre 2026.
+
+Toutefois, cette date est portée au 1er septembre 2027 pour les assujettis
+relevant des catégories d'entreprises mentionnées au second alinéa du I.
+
+```catala
+champ d'application DatesDApplication:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # I, second alinéa : « assujettis relevant des catégories des
+  # microentreprises et des petites et moyennes entreprises [...] qui ne sont
+  # pas membres d'un assujetti unique ».
+  définition report égal à
+    (catégorie sous forme Microentreprise
+     ou catégorie sous forme PetiteEtMoyenneEntreprise)
+    et non membre_d_un_assujetti_unique
+  définition factures_à_compter_du égal à
+    si report alors |2027-09-01| sinon |2026-09-01|
+  # II : « cette date est portée au 1er septembre 2027 pour les assujettis
+  # relevant des catégories d'entreprises mentionnées au second alinéa du I ».
+  définition données_à_compter_du égal à
+    si report alors |2027-09-01| sinon |2026-09-01|
+  # III
+  définition article_2_à_compter_du égal à
+    si report alors |2027-09-01| sinon |2026-09-01|
+  définition factures_électroniques_applicables égal à
+    applicable et date_appréciation >= factures_à_compter_du
+  définition transmission_des_données_applicable égal à
+    applicable et date_appréciation >= données_à_compter_du
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-03-27| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDates:
+  résultat avant contenu DatesDApplication
+  résultat micro contenu DatesDApplication
+  résultat micro_2027 contenu DatesDApplication
+  résultat pme_groupe contenu DatesDApplication
+  résultat eti contenu DatesDApplication
+
+champ d'application TestDates:
+  définition avant égal à résultat de DatesDApplication avec
+    { -- date_appréciation: |2024-03-27| -- catégorie: GrandeEntreprise
+      -- membre_d_un_assujetti_unique: faux }
+  définition micro égal à résultat de DatesDApplication avec
+    { -- date_appréciation: |2027-08-31| -- catégorie: Microentreprise
+      -- membre_d_un_assujetti_unique: faux }
+  définition micro_2027 égal à résultat de DatesDApplication avec
+    { -- date_appréciation: |2027-09-01| -- catégorie: Microentreprise
+      -- membre_d_un_assujetti_unique: faux }
+  définition pme_groupe égal à résultat de DatesDApplication avec
+    { -- date_appréciation: |2026-09-01| -- catégorie: PetiteEtMoyenneEntreprise
+      -- membre_d_un_assujetti_unique: vrai }
+  définition eti égal à résultat de DatesDApplication avec
+    { -- date_appréciation: |2026-08-31|
+      -- catégorie: EntrepriseDeTailleIntermédiaire
+      -- membre_d_un_assujetti_unique: faux }
+  assertion non avant.applicable et non avant.factures_électroniques_applicables
+  assertion micro.factures_à_compter_du = |2027-09-01|
+  assertion micro.données_à_compter_du = |2027-09-01|
+  assertion non micro.factures_électroniques_applicables
+  assertion micro_2027.factures_électroniques_applicables
+  assertion micro_2027.transmission_des_données_applicable
+  assertion pme_groupe.factures_à_compter_du = |2026-09-01|
+  assertion pme_groupe.factures_électroniques_applicables
+  assertion eti.factures_à_compter_du = |2026-09-01|
+  assertion non eti.factures_électroniques_applicables
+```

@@ -13,7 +13,6 @@ import { incomeTaxChargeAccounts, payAccount } from '../src/api/pcg-comptes.js'
 import { companyBorneVehicleMinorationAmount, paymentDeadline, vehicleShortRental } from '../src/api/impots-locaux.js'
 import { payrollTaxPaymentRules } from '../src/api/derniers.js'
 import { payrollTaxAdmittedRatio, payrollTaxAssociationAbatementAmount, payrollTaxVatGroupShare } from '../src/api/paie-autres.js'
-import { salesAccountHeading } from '../src/api/formulaires.js'
 import { selfEmployedContributionRules } from '../src/api/paie-dirigeants.js'
 import { dividendFlatTaxRate } from '../src/api/paie-dirigeants.js'
 import { dividendCostShareRates, groupDividendDeductionRate, groupRules, nonProfessionalAssetsTaxRules, patronageReductionRules, vehicleDepreciationCaps } from '../src/api/is-resultat.js'
@@ -217,28 +216,6 @@ describe('vehicle figures', () => {
   it('companyBorneVehicleMinorationAmount: 15 000 € from 2022', () => {
     expect(on(companyBorneVehicleMinorationAmount({ asOf: TODAY })).minorationCents).toBe(15_000 * E)
     expect(companyBorneVehicleMinorationAmount({ asOf: '2021-12-31' }).applicable).toBe(false)
-  })
-})
-
-describe('sales headings', () => {
-  it('salesAccountHeading: goods, services and goods resold from the 70 accounts', () => {
-    const h = (account: string, suppliesLabourAndMaterials?: boolean) => {
-      const r = salesAccountHeading({ millesime: 2026, account, suppliesLabourAndMaterials })
-      if (!r.available) throw new Error('not held')
-      return r.heading
-    }
-    expect(h('7011')).toBe('goods')
-    expect(h('703')).toBe('goods')
-    expect(h('704', true)).toBe('goods')
-    expect(h('704')).toBe('services')
-    expect(h('706')).toBe('services')
-    expect(h('7085')).toBe('services')
-    expect(h('707')).toBe('goods_resold')
-    expect(h('7096')).toBe('services')
-    expect(h('7097')).toBe('goods_resold')
-    expect(h('709')).toBeNull()
-    expect(h('758')).toBeNull()
-    expect(salesAccountHeading({ millesime: 2025, account: '706' }).available).toBe(false)
   })
 })
 

@@ -13,6 +13,8 @@ import {
   isBalance2572,
   isInstalment2571,
   payrollTax2502,
+  VAT_INSTALMENT_3514_MILLESIME,
+  VAT_REFUND_3519_MILLESIME,
   vatInstalment3514,
   vatRefund3519,
 } from '../src/api/formulaires-tva-is.js'
@@ -92,6 +94,11 @@ describe('ca12Totals', () => {
 })
 
 describe('vatInstalment3514 and vatRefund3519', () => {
+  it('exports the millésimes held', () => {
+    expect(VAT_INSTALMENT_3514_MILLESIME).toBe(2015)
+    expect(VAT_REFUND_3519_MILLESIME).toBe(2017)
+    expect(vatInstalment3514({ millesime: VAT_INSTALMENT_3514_MILLESIME, previousYearVatCents: 0, instalmentCents: 0 }).available).toBe(true)
+  })
   it('holds the 2015 notice and the 2017 request', () => {
     expect(vatInstalment3514({ millesime: 2026, previousYearVatCents: 0, instalmentCents: 0 }).available).toBe(false)
     expect(vatRefund3519({ millesime: 2026, filing: 'interim', refundRequestedCents: 0, creditCents: 0 }).available).toBe(false)

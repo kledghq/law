@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../../../README.md) › [Première Partie : Impôts d'État](../../../../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../../../../README.md) › [Chapitre premier : Impôt sur le revenu](../../../../README.md) › [Section II : Revenus imposables](../../../README.md) › [1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus](../../README.md) › [II : Bénéfices industriels et commerciaux](../README.md)
 
-78 articles, 5 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+78 articles, 6 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -56,7 +56,7 @@
 - [Article 39 octies F](article_39_octies_f.md)
 - [Article 39 octodecies](article_39_octodecies.md)
 - [Article 39 quaterdecies](article_39_quaterdecies.md)
-- [Article 39 quindecies](article_39_quindecies.md)
+- [Article 39 quindecies](article_39_quindecies.catala_fr): in Catala, module Cgi_39_quindecies
 - [Article 39 quindecies A](article_39_quindecies_a.md)
 - [Article 39 quinquies](article_39_quinquies.md)
 - [Article 39 quinquies C](article_39_quinquies_c.md)

@@ -132,6 +132,13 @@ déclaration champ d'application TauxPlusValueLongTerme:
   résultat taux contenu décimal
   # a quinquies, deuxième alinéa : 12 % du montant brut des plus-values.
   résultat taux_quote_part contenu décimal
+  # a sexies-0 : prix de revient à partir duquel les titres qui remplissent
+  # les conditions du régime des sociétés mères autres que la détention de
+  # 5 % du capital sortent du régime (TitresPrixDeRevientÉlevé).
+  résultat prix_de_revient_titres contenu argent
+  # IV : taux des plus-values du 2 de l'article 221, de l'article 223 F, du
+  # IV de l'article 208 C et de l'article 208 C ter (immeubles des SIIC).
+  résultat taux_du_iv contenu décimal
 
 déclaration champ d'application ImpositionPlusValueLongTerme:
   entrée date_appréciation contenu date
@@ -904,6 +911,13 @@ champ d'application TauxPlusValueLongTerme:
     -- TitresÉtatNonCoopératif: taux_normal
     -- AutreÉlémentActif: taux_normal
 
+  # a sexies-0 : « dont le prix de revient est au moins égal à
+  # 22 800 000 € ».
+  définition prix_de_revient_titres égal à 22 800 000 €
+
+  # IV, dans les deux rédactions : « Le taux de l'impôt est fixé à 19 % ».
+  définition taux_du_iv égal à 19%
+
   # a quinquies, deuxième alinéa.
   définition taux_quote_part égal à
     selon nature sous forme
@@ -1141,6 +1155,23 @@ champ d'application TestImpositionLongTerme:
 ```
 
 ```catala
+#[test]
+déclaration champ d'application TestPrixDeRevientTitres:
+  résultat r2023 contenu TauxPlusValueLongTerme
+  résultat r2026 contenu TauxPlusValueLongTerme
+
+champ d'application TestPrixDeRevientTitres:
+  définition r2023 égal à résultat de TauxPlusValueLongTerme avec {
+    -- date_appréciation: |2023-01-01| -- nature: TitresPrixDeRevientÉlevé }
+  définition r2026 égal à résultat de TauxPlusValueLongTerme avec {
+    -- date_appréciation: |2026-02-21| -- nature: TitresPrixDeRevientÉlevé }
+  assertion r2023.applicable
+  assertion r2023.prix_de_revient_titres = 22 800 000 €
+  assertion r2023.taux_du_iv = 19%
+  assertion r2026.taux_du_iv = 19%
+  assertion r2026.prix_de_revient_titres = 22 800 000 €
+  assertion non r2026.régime_long_terme
+
 #[test]
 déclaration champ d'application TestParamètresPremierJour2023:
   résultat r contenu ImpôtSurLesSociétés
