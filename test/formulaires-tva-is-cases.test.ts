@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { FormHeld, ForMillesime } from '../src/api/formulaires.js'
-import { isInstalment2571, payrollTax2502 } from '../src/index.js'
+import { isBalance2572, isInstalment2571, payrollTax2502 } from '../src/index.js'
 
 const E = 100
 function held<T>(r: ForMillesime<T>): FormHeld & T {
@@ -41,4 +41,35 @@ describe('2571-SD: boxes 01 to 36 of page 1', () => {
       expect(r.boxes).toEqual({ '01': 0, '03': 25_000_000, '04': false, '07': 0, '08': 0, '09': false, '35': 0, '36': 117_600 })
     })
   }
+})
+
+describe('2572-SD: the lines beside the summary', () => {
+  const input = {
+    normalRateBaseCents: 400_000_000 * E, carriedCreditsCents: [1_000_000 * E], newCarriedCreditCents: 1_000_000 * E,
+    isPaidCents: 120_000_000 * E, socialContributionBaseCents: 100_000_000 * E, socialContributionForeignCreditsCents: 10_000_40,
+    rentalIncomeCents: 100_000 * E, rentalContributionPaidCents: 3_000 * E, excludedFromInstalmentsCents: 2_500_000_000_50,
+  }
+  const common = {
+    lineIIB21Required: true, newRefundableCreditNameRequired: false, lineIID02: -21_000_000, lineIIE01: 2_500_000_001,
+    line36: 3_300_000, line19: 10_000, lineIVA03: 3_000, lineIVA04: -500,
+  }
+  it('millésime 2025, amounts above 2^31 cents', () => {
+    expect(held(isBalance2572({ millesime: 2025, ...input })).lines).toEqual(common)
+  })
+  it('millésime 2026 with cadres V and VI', () => {
+    const r = held(isBalance2572({
+      millesime: 2026, ...input, exceptionalPaidCents: 5_000_000 * E, shippingBaseCents: 10_000_000 * E,
+      exceptionalTurnoverCents: 3_000_000_000 * E, shippingTurnoverCents: 1_500_000_000 * E,
+    }))
+    expect(r.lines).toEqual({
+      ...common, lineVA01: 3_000_000_000, lineA6: 0, lineA7: 0, lineVA07: 5_000_000, lineVA08: -5_000_000,
+      lineVIA01: 1_500_000_000, lineVIA05: 0, lineVIA06: 1_200_000,
+    })
+  })
+  it('a 2025 turnover is refused', () => {
+    expect(() => isBalance2572({ millesime: 2025, exceptionalTurnoverCents: 1 })).toThrow(RangeError)
+  })
+  it('the new refundable credit asks for its name', () => {
+    expect(held(isBalance2572({ millesime: 2026, refundableCreditsCents: [500 * E], newRefundableCreditCents: 500 * E })).lines.newRefundableCreditNameRequired).toBe(true)
+  })
 })

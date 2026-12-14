@@ -707,6 +707,39 @@ export interface IsBalance2572Input {
   /** Case 13 requested, and amount set against a future payment of another tax. */
   surplusOnFirstInstalmentCents?: number
   surplusOnOtherTaxCents?: number
+  /** II-B20 (code 50): the new carried credit, included in `carriedCreditsCents`. */
+  newCarriedCreditCents?: number
+  /** II-C22 in 2026, II-C23 in 2025 (code 49): the new refundable credit, included in `refundableCreditsCents`. */
+  newRefundableCreditCents?: number
+  /** II-E01 (code 38): tax excluded from the calculation of next year's instalments. */
+  excludedFromInstalmentsCents?: number
+  /** V-A01 and VI-A01 (2026 only): turnover for the exceptional contribution and for the shipping contribution. */
+  exceptionalTurnoverCents?: number
+  shippingTurnoverCents?: number
+}
+
+/** The lines of the 2572-SD that the summary does not give, whole euros; balances signed: positive to pay, negative a surplus. */
+export interface IsBalance2572Lines {
+  /** II-B21 and II-C23 (2026) / II-C24 (2025): the name of the new credit is to be written. */
+  lineIIB21Required: boolean
+  newRefundableCreditNameRequired: boolean
+  lineIID02: number
+  lineIIE01: number
+  /** III-A01 (code 36) and III-A02 (code 19). */
+  line36: number
+  line19: number
+  lineIVA03: number
+  lineIVA04: number
+  /** 2026 only. */
+  lineVA01?: number
+  /** V-A04 (code A6) and V-A05 (code A7). */
+  lineA6?: number
+  lineA7?: number
+  lineVA07?: number
+  lineVA08?: number
+  lineVIA01?: number
+  lineVIA05?: number
+  lineVIA06?: number
 }
 
 export interface IsBalance2572 {
@@ -745,6 +778,7 @@ export interface IsBalance2572 {
   box12: number
   box13: number
   box14: number
+  lines: IsBalance2572Lines
 }
 
 /** Relevé de solde 2572-SD: gross tax, credits set off in the order of the form, each contribution, and the summary (boxes 01 to 14). */
@@ -768,6 +802,25 @@ export function isBalance2572(input: IsBalance2572Input): ForMillesime<IsBalance
     excedentAImputerSurPremierAcompteIn: m0(input.surplusOnFirstInstalmentCents, 'surplusOnFirstInstalmentCents'),
     imputationSurEcheanceFutureIn: m0(input.surplusOnOtherTaxCents, 'surplusOnOtherTaxCents'),
   }
+  const extra = {
+    nouvelleCreanceReportableIn: m0(input.newCarriedCreditCents, 'newCarriedCreditCents'),
+    nouvelleCreanceRestituableIn: m0(input.newRefundableCreditCents, 'newRefundableCreditCents'),
+    montantExcluDesAcomptesIn: m0(input.excludedFromInstalmentsCents, 'excludedFromInstalmentsCents'),
+  }
+  const lines2572 = (l: Solde2572_2025.LignesComplementaires | Solde2572.LignesComplementaires): IsBalance2572Lines => ({
+    lineIIB21Required: l.iiB21,
+    newRefundableCreditNameRequired: 'iiC23' in l ? l.iiC23 : l.typeDeCreanceRestituableAIndiquer,
+    lineIID02: euros(l.iiD02),
+    lineIIE01: euros(l.iiE01),
+    line36: euros(l.ligne36),
+    line19: euros(l.ligne19),
+    lineIVA03: euros(l.ivA03),
+    lineIVA04: euros(l.ivA04),
+    ...('vA01' in l ? {
+      lineVA01: euros(l.vA01), lineA6: euros(l.ligneA6), lineA7: euros(l.ligneA7), lineVA07: euros(l.vA07),
+      lineVA08: euros(l.vA08), lineVIA01: euros(l.viA01), lineVIA05: euros(l.viA05), lineVIA06: euros(l.viA06),
+    } : {}),
+  })
   const summary = (r: Solde2572_2025.ReleveDeSolde | Solde2572.ReleveDeSolde) => ({
     available: true as const,
     millesime: input.millesime,
@@ -803,9 +856,11 @@ export function isBalance2572(input: IsBalance2572Input): ForMillesime<IsBalance
     for (const k of only2026) {
       if (input[k]) throw new RangeError(`the 2572-SD 2025 has no cadre V or VI: ${k} is for the millésime 2026`)
     }
-    return summary(Solde2572_2025.releveDeSolde(common))
+    if (input.exceptionalTurnoverCents || input.shippingTurnoverCents) throw new RangeError('the 2572-SD 2025 has no cadre V or VI: the turnovers are for the millésime 2026')
+    const l = Solde2572_2025.lignesComplementaires({ ...common, ...extra })
+    return { ...summary(Solde2572_2025.releveDeSolde(common)), lines: lines2572(l) }
   }
-  const r = Solde2572.releveDeSolde({
+  const args2026 = {
     ...common,
     assietteCesIn: m0(input.exceptionalBaseCents, 'exceptionalBaseCents'),
     tauxCesIn: share(input.exceptionalRatePercent ?? 0, 'exceptionalRatePercent'),
@@ -813,9 +868,16 @@ export function isBalance2572(input: IsBalance2572Input): ForMillesime<IsBalance
     versementAnticipeCesIn: m0(input.exceptionalPaidCents, 'exceptionalPaidCents'),
     assietteCtmIn: m0(input.shippingBaseCents, 'shippingBaseCents'),
     versementAnticipeCtmIn: m0(input.shippingPaidCents, 'shippingPaidCents'),
+  }
+  const r = Solde2572.releveDeSolde(args2026)
+  const l = Solde2572.lignesComplementaires({
+    ...args2026, ...extra,
+    chiffreDAffairesCesIn: m0(input.exceptionalTurnoverCents, 'exceptionalTurnoverCents'),
+    chiffreDAffairesCtmIn: m0(input.shippingTurnoverCents, 'shippingTurnoverCents'),
   })
   return {
     ...summary(r),
+    lines: lines2572(l),
     lineVA04: euros(r.vA04),
     lineVA06: euros(r.vA06),
     lineVIA04: euros(r.viA04),
