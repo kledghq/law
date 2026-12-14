@@ -646,7 +646,7 @@ export function recapitulatif(recapitulatifIn: RecapitulatifIn): Recapitulatif {
   dontPrefinance = recapitulatifIn.dontPrefinanceIn;
   dontDom = recapitulatifIn.dontDomIn;
   result = cgi238Bis.reductionMecenat({ dateAppreciationIn: dateCloture, versementsIn: donsEtVersements, versementsAideAuxPersonnesIn: versementsAideAuxPersonnes, chiffreAffairesIn: chiffreDAffaires });
-  result1 = { plafond: result.plafond, versementsRetenus: result.versementsRetenus, excedentReportable: result.excedentReportable, reductionAvantPlafond: result.reductionAvantPlafond, reduction: result.reduction, declarationRequise: result.declarationRequise };
+  result1 = { fractionChiffreAffaires: result.fractionChiffreAffaires, plancherDuPlafond: result.plancherDuPlafond, taux: result.taux, deuxTaux: result.deuxTaux, tauxAuDelaDuSeuil: result.tauxAuDelaDuSeuil, seuilSecondTaux: result.seuilSecondTaux, declarationPrevue: result.declarationPrevue, seuilDeclaration: result.seuilDeclaration, plafond: result.plafond, versementsRetenus: result.versementsRetenus, excedentReportable: result.excedentReportable, reductionAvantPlafond: result.reductionAvantPlafond, reduction: result.reduction, declarationRequise: result.declarationRequise };
   reductionMecenat = R.present([result1, loc[18]] as const);
   if (reductionMecenat.tag === "Absent") {
     R.error("NoValue", loc[20]);
