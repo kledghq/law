@@ -2,7 +2,7 @@
 
 [Code de la sécurité sociale](../README.md)
 
-3328 articles, 5 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3328 articles, 4 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -10,7 +10,7 @@
 - [Livre III : Dispositions relatives aux assurances sociales et à diverses catégories de personnes rattachées au régime général](livre_3/README.md): 369 articles
 - [Livre IX : Dispositions relatives à la protection sociale complémentaire des salariés et aux institutions à caractère paritaire](livre_9/README.md): 283 articles
 - [Livre II : Organisation du régime général - Action de prévention - Action sanitaire et sociale des caisses](livre_2/README.md): 320 articles, 2 in Catala
-- [Livre IV : Accidents du travail et maladies professionnelles (Dispositions propres et dispositions communes avec d'autres branches)](livre_4/README.md): 237 articles, 1 in Catala
+- [Livre IV : Accidents du travail et maladies professionnelles (Dispositions propres et dispositions communes avec d'autres branches)](livre_4/README.md): 237 articles
 - [Livre V : Prestations familiales et prestations assimilées](livre_5/README.md): 96 articles
 - [Livre 6 : Régimes des travailleurs non salariés](livre_6/README.md): 185 articles
 - [Livre VII : Régimes divers - Dispositions diverses](livre_7/README.md): 311 articles

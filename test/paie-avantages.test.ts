@@ -1,32 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import type { Applicable, Dated } from '../src/api/common.js'
-import { workAccidentDeclarationDeadline } from '../src/api/paie-accidents.js'
 import { housingBenefit, mealBenefit, nticBenefit, vehicleBenefit } from '../src/api/paie-avantages.js'
 
 function applied<T>(r: Dated<T>): Applicable & T {
   if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
   return r
 }
-
-describe('workAccidentDeclarationDeadline (CSS L441-2, R441-3)', () => {
-  it('counts 48 hours without Sundays and public holidays', () => {
-    expect(applied(workAccidentDeclarationDeadline({ knownAt: '2026-12-11T10:00' }))).toMatchObject({ deadline: '2026-12-14T10:00', deadlineDay: '2026-12-14', hourAssumed: false })
-    expect(applied(workAccidentDeclarationDeadline({ knownAt: '2026-12-24T15:30' })).deadline).toBe('2026-12-28T15:30')
-    // Learned on a Sunday: Monday and Tuesday count, to the end of Tuesday.
-    expect(applied(workAccidentDeclarationDeadline({ knownAt: '2026-12-13T09:00' }))).toMatchObject({ deadline: '2026-12-16T00:00', deadlineDay: '2026-12-15' })
-  })
-
-  it('reads a day alone as 00:00 and cites L411-2 for a commuting accident', () => {
-    const r = applied(workAccidentDeclarationDeadline({ knownAt: '2026-12-15', commuting: true }))
-    expect(r).toMatchObject({ deadline: '2026-12-17T00:00', hourAssumed: true })
-    expect(r.sources.map((s) => s.label)).toContain('CSS, art. L411-2')
-  })
-
-  it('has no rule before 2019-12-01 and rejects a bad time', () => {
-    expect(workAccidentDeclarationDeadline({ knownAt: '2019-11-30T10:00' }).applicable).toBe(false)
-    expect(() => workAccidentDeclarationDeadline({ knownAt: '2026-12-15T25:00' })).toThrow(RangeError)
-  })
-})
 
 describe('benefits in kind (arrêté du 25 février 2025)', () => {
   it('values meals, with the contribution and the canteen rule', () => {
