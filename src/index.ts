@@ -73,11 +73,12 @@
  * - fecFieldSpec, fecHeaderErrors, fecLineErrors, fecEntryOrder,
  *   fecFileName: the fichier des écritures comptables (LPF art. A47 A-1);
  * - dividendWithholding, interestWithholding, withholdingExemptionDeadline,
- *   investmentIncomeSocialLevies, form2777Lines, form2777DueDate,
- *   ifuObligation, ifuBoxes, generalExpensesStatement (revenus-capitaux.ts):
- *   dividends and interest paid to natural persons, CGI 117 quater, 125 A,
- *   242 ter, 242 quater, 1671 C, 1678 quater, CSS L136-7, CGI ann. III 49 D
- *   and 49 I, forms 2777-SD and 2561; the 2067 statement, CGI ann. IV 4 J.
+ *   investmentIncomeSocialLevies, nonResidentWithholdingRate, form2777Lines,
+ *   form2777DueDate, ifuObligation, ifuBoxes, generalExpensesStatement
+ *   (revenus-capitaux.ts): dividends and interest paid to natural persons,
+ *   CGI 117 quater, 125 A, 187, 242 ter, 242 quater, 1671 C, 1678 quater,
+ *   CSS L136-7, CGI ann. III 49 D and 49 I, every box of the forms 2777-SD
+ *   and 2561; the 2067 statement, CGI ann. IV 4 J.
  * - changeFilingDeadline, changeNoticeContents, seatTransferByPresident,
  *   seatTransferRegistration, cashSharesPayUp, cashIncreaseAllowed,
  *   capitalReductionOpposition, businessPapersMentions,
