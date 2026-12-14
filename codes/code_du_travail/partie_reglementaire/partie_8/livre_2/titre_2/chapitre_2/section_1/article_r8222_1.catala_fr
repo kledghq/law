@@ -1,0 +1,163 @@
+> Module Travail_r8222_1
+
+## Code du travail, article R8222-1
+
+_Partie réglementaire ; Huitième partie : Contrôle de l'application de la législation du travail ; Livre II : Lutte contre le travail illégal ; Titre II : Travail dissimulé ; Chapitre II : Obligations et solidarité financière des donneurs d'ordre et des maîtres d'ouvrage ; Section 1 : Dispositions communes_
+
+**Montant à partir duquel les vérifications de l'article L. 8222-1 sont
+obligatoires.** SeuilVérifications compare le montant d'une opération au
+seuil de la version en vigueur à la date de conclusion du contrat : 3 000
+euros du 1er mai 2008 au 30 avril 2015, 5 000 euros hors taxes à compter du
+1er mai 2015. Avant le 1er mai 2008, pas de règle.
+
+Le texte compte « toute opération », c'est-à-dire le montant du contrat
+conclu (L. 8222-1 : « un contrat dont l'objet porte sur une obligation d'un
+montant minimum »), quel que soit le nombre de factures qui le règlent ;
+l'appelant donne ce montant. Le texte ne retient pas un total de factures
+sur une période : additionner les factures d'un fournisseur sur douze mois
+n'est pas la mesure du texte, et des contrats distincts ne s'additionnent
+pas. La version de 2008 ne dit pas si le montant s'entend hors taxes ;
+l'appelant donne le montant tel qu'il le lit.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travailr82221_2008_05_01
+  -- Travailr82221_2015_05_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application SeuilVérifications:
+  # Date de conclusion du contrat.
+  entrée date_appréciation contenu date
+  # Montant de l'opération (du contrat), hors taxes à compter du 1er mai 2015.
+  entrée montant_opération contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat seuil contenu argent
+  # Le seuil s'entend hors taxes (version de 2015).
+  résultat hors_taxes contenu booléen
+  # Le montant de l'opération est au moins égal au seuil.
+  résultat vérifications_obligatoires contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2008-05-01|
+  conséquence égal à Travailr82221_2008_05_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2015-05-01|
+  conséquence égal à Travailr82221_2015_05_01
+
+champ d'application SeuilVérifications:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « au moins égal à » : le seuil lui-même déclenche les vérifications.
+  définition vérifications_obligatoires égal à
+    applicable et montant_opération >= seuil
+```
+
+### Version du 2008-05-01 au 2015-05-01 | LEGIARTI000018520712
+
+Les vérifications à la charge de la personne qui conclut un contrat, prévues à
+l'article L. 8222-1, sont obligatoires pour toute opération d'un montant au
+moins égal à 3 000 euros.
+
+```catala
+champ d'application SeuilVérifications:
+  définition seuil
+  sous condition texte sous forme Travailr82221_2008_05_01
+  conséquence égal à 3 000 €
+
+  définition hors_taxes
+  sous condition texte sous forme Travailr82221_2008_05_01
+  conséquence égal à faux
+```
+
+### Version à compter du 2015-05-01 | LEGIARTI000030422273
+
+Les vérifications à la charge de la personne qui conclut un contrat, prévues à
+l'article L. 8222-1, sont obligatoires pour toute opération d'un montant au
+moins égal à 5 000 euros hors taxes.
+
+```catala
+champ d'application SeuilVérifications:
+  définition seuil
+  sous condition texte sous forme Travailr82221_2015_05_01
+  conséquence égal à 5 000 €
+
+  définition hors_taxes
+  sous condition texte sous forme Travailr82221_2015_05_01
+  conséquence égal à vrai
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-04-30| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestVersion2008:
+  résultat veille contenu SeuilVérifications
+  résultat au_seuil contenu SeuilVérifications
+  résultat sous_le_seuil contenu SeuilVérifications
+
+champ d'application TestVersion2008:
+  définition veille égal à résultat de SeuilVérifications avec {
+    -- date_appréciation: |2015-04-30| -- montant_opération: 4 000 € }
+  définition au_seuil égal à résultat de SeuilVérifications avec {
+    -- date_appréciation: |2008-05-01| -- montant_opération: 3 000 € }
+  définition sous_le_seuil égal à résultat de SeuilVérifications avec {
+    -- date_appréciation: |2010-01-01| -- montant_opération: 2 999,99 € }
+  assertion veille.seuil = 3 000 €
+  assertion veille.vérifications_obligatoires
+  assertion non veille.hors_taxes
+  assertion au_seuil.vérifications_obligatoires
+  assertion non sous_le_seuil.vérifications_obligatoires
+
+#[test]
+déclaration champ d'application TestVersion2015:
+  résultat premier_jour contenu SeuilVérifications
+  résultat au_seuil contenu SeuilVérifications
+  résultat sous_le_seuil contenu SeuilVérifications
+  résultat gros_contrat contenu SeuilVérifications
+
+champ d'application TestVersion2015:
+  définition premier_jour égal à résultat de SeuilVérifications avec {
+    -- date_appréciation: |2015-05-01| -- montant_opération: 4 000 € }
+  définition au_seuil égal à résultat de SeuilVérifications avec {
+    -- date_appréciation: |2026-12-14| -- montant_opération: 5 000 € }
+  définition sous_le_seuil égal à résultat de SeuilVérifications avec {
+    -- date_appréciation: |2026-12-14| -- montant_opération: 4 999,99 € }
+  # Plus de 2^31 centimes.
+  définition gros_contrat égal à résultat de SeuilVérifications avec {
+    -- date_appréciation: |2026-12-14|
+    -- montant_opération: 30 000 000,00 € }
+  assertion premier_jour.seuil = 5 000 €
+  assertion premier_jour.hors_taxes
+  assertion non premier_jour.vérifications_obligatoires
+  assertion au_seuil.vérifications_obligatoires
+  assertion non sous_le_seuil.vérifications_obligatoires
+  assertion gros_contrat.vérifications_obligatoires
+```
