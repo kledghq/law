@@ -80,18 +80,22 @@
  *   and 49 I, forms 2777-SD and 2561; the 2067 statement, CGI ann. IV 4 J.
  * - changeFilingDeadline, changeNoticeContents, seatTransferByPresident,
  *   seatTransferRegistration, cashSharesPayUp, cashIncreaseAllowed,
- *   capitalReductionOpposition, businessPapersMentions
- *   (societes-formalites.ts): C. com. R123-66, R123-105, R123-72, R210-9,
- *   L227-1 with L225-3, L225-36, L225-131, L225-144, L225-205, R225-152,
- *   R123-237, R123-238;
+ *   capitalReductionOpposition, businessPapersMentions,
+ *   websitePublisherNotice (societes-formalites.ts): C. com. R123-66,
+ *   R123-105, R123-72, R210-9, L227-1 with L225-3, L225-36, L225-131,
+ *   L225-144, L225-205, R225-152, R123-237, R123-238; LCEN art. 1-1;
  * - shareRegister, sasRegulatedAgreements, sasDecisionRegisterForm,
  *   beneficialOwnerThreshold, beneficialOwnerFallback,
  *   beneficialOwnerUpdateDeadline, beneficialOwnerDeclarationContents
  *   (registres.ts): CMF L211-3, R561-1, R561-55, R561-56; C. com. R228-8,
  *   L227-10, R227-1-1;
- * - eInvoicingCalendar, reformMentions, eReportingTransactionData,
- *   eReportingSchedule, eReportingPaymentData (facturation-electronique.ts):
- *   décret n° 2022-1299 art. 3, CGI ann. II 242 nonies A, M, O and P;
+ * - eInvoicingCategory, eInvoicingReferenceFiscalYear, eInvoicingCalendar,
+ *   reformMentions, eReportingTransactionData, eReportingSchedule,
+ *   eReportingPaymentData, eReportingDueDates, eInvoiceFormats,
+ *   eInvoiceOperationCategory, eInvoiceStatuses
+ *   (facturation-electronique.ts): décret n° 2008-1354 art. 3, loi
+ *   n° 2022-1157 art. 26, décret n° 2022-1299 art. 3, CGI ann. II 242
+ *   nonies A, M, O and P, CGI ann. IV 41 septies C, D, G, M and P;
  * - feesReturnAmounts (ir-regimes.ts): CGI 240, 1 and 1 bis;
  *   apprenticeshipTax gives the rates of C. trav. L6241-2 (paie-autres.ts).
  */

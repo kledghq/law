@@ -1,24 +1,41 @@
 /**
- * The e-invoicing reform: the days its rules apply to a company (décret
- * n° 2022-1299, art. 3), the data of the transactions with non-taxable
- * persons and their categories (CGI ann. II art. 242 nonies M), and how
- * often the transaction and payment data are transmitted (242 nonies O and
- * P). The size category of the company (loi n° 2022-1157, art. 26, décret
- * n° 2008-1354) and the arrêtés of the formats and due days are not held:
- * the category is an input, the due days are not given.
+ * The e-invoicing reform: the size category of the company (décret
+ * n° 2008-1354, art. 3, for loi n° 2008-776, art. 51) and its reference
+ * fiscal year (loi n° 2022-1157, art. 26, III, A), the days its rules apply
+ * to a company (loi n° 2022-1157, art. 26, III; décret n° 2022-1299, art.
+ * 3), the data of the transactions with non-taxable persons and their
+ * categories (CGI ann. II art. 242 nonies M), how often the transaction and
+ * payment data are transmitted (242 nonies O and P) and when (CGI ann. IV
+ * art. 41 septies M and P), the formats, data and statuses of an e-invoice
+ * (ann. IV art. 41 septies C, D and G: the arrêtés of 7 October 2022 and 27
+ * July 2026, codified there).
  */
 
 import * as R from '@kledg/catala-runtime'
-import { art, day, iso, type Dated, type LawSource } from './common.js'
+import { art, day, iso, money, type Dated, type LawSource } from './common.js'
 import * as D3 from '../generated/Decret_2022_1299_3.js'
 import * as M from '../generated/Cgian2_242_nonies_m.js'
 import * as O from '../generated/Cgian2_242_nonies_o.js'
 import * as P from '../generated/Cgian2_242_nonies_p.js'
 import * as A from '../generated/Cgian2_242_nonies_a.js'
+import * as D2008 from '../generated/Decret_2008_1354_3.js'
+import * as L26 from '../generated/Loi_2022_1157_26.js'
+import * as C4 from '../generated/Cgian4_41_septies_c.js'
+import * as D4 from '../generated/Cgian4_41_septies_d.js'
+import * as G4 from '../generated/Cgian4_41_septies_g.js'
+import * as M4 from '../generated/Cgian4_41_septies_m.js'
+import * as P4 from '../generated/Cgian4_41_septies_p.js'
 
 const unit: R.Unit = null
 
 const VERSIONS = {
+  d2008: { label: 'Décret n° 2008-1354 du 18 décembre 2008, art. 3', ids: { '2008_12_21': 'LEGIARTI000019970722' } },
+  l26: { label: 'Loi n° 2022-1157 du 16 août 2022, art. 26, III', ids: { '2023_12_31': 'LEGIARTI000048827361', '2026_02_21': 'LEGIARTI000053546715' } },
+  c4: { label: 'CGI, annexe IV, art. 41 septies C', ids: { '2022_10_10': 'LEGIARTI000046386245', '2026_07_29': 'LEGIARTI000054606107' } },
+  d4: { label: 'CGI, annexe IV, art. 41 septies D', ids: { '2022_10_10': 'LEGIARTI000046386247', '2026_07_29': 'LEGIARTI000054606114' } },
+  g4: { label: 'CGI, annexe IV, art. 41 septies G', ids: { '2022_10_10': 'LEGIARTI000046386253', '2026_07_29': 'LEGIARTI000054606169' } },
+  m4: { label: 'CGI, annexe IV, art. 41 septies M', ids: { '2022_10_10': 'LEGIARTI000046386263', '2026_07_29': 'LEGIARTI000054606222' } },
+  p4: { label: 'CGI, annexe IV, art. 41 septies P', ids: { '2022_10_10': 'LEGIARTI000046386269', '2026_07_29': 'LEGIARTI000054606241' } },
   d3: { label: 'Décret n° 2022-1299 du 7 octobre 2022, art. 3', ids: { '2024_03_28': 'LEGIARTI000049330329' } },
   m: { label: 'CGI, annexe II, art. 242 nonies M', ids: { '2026_07_29': 'LEGIARTI000054552557' } },
   o: { label: 'CGI, annexe II, art. 242 nonies O', ids: { '2026_07_29': 'LEGIARTI000054552567' } },
@@ -41,44 +58,119 @@ function source(article: Article, tag: string): LawSource | null {
 
 const sources = (...s: (LawSource | null)[]): LawSource[] => s.filter((x): x is LawSource => x !== null)
 
-// --- Calendar (décret n° 2022-1299, art. 3) ----------------------------------
+// --- Category (décret n° 2008-1354, art. 3) and reference year (loi n° 2022-1157, art. 26) ---
 
-/** Categories of loi n° 2022-1157, art. 26, III, A (loi n° 2008-776, art. 51): given by the caller, their thresholds are not held. */
+/** Categories of loi n° 2008-776, art. 51, referred to by loi n° 2022-1157, art. 26, III, A. */
 export type EInvoicingCategory = 'micro' | 'pme' | 'eti' | 'ge'
 
+const CATEGORY_OF: Record<D2008.Categorie['tag'], EInvoicingCategory> = {
+  Microentreprise: 'micro',
+  PetiteEtMoyenneEntreprise: 'pme',
+  EntrepriseDeTailleIntermediaire: 'eti',
+  GrandeEntreprise: 'ge',
+}
+
+function catalaCategory(c: EInvoicingCategory): D2008.Categorie {
+  const C = D2008.Categorie
+  return { micro: C.Microentreprise, pme: C.PetiteEtMoyenneEntreprise, eti: C.EntrepriseDeTailleIntermediaire, ge: C.GrandeEntreprise }[c](unit)
+}
+
+/**
+ * The size category of a company (décret n° 2008-1354, art. 3): micro
+ * (fewer than 10 persons, and a turnover or a balance sheet total of 2 M€ at
+ * most), PME (fewer than 250, and 50 M€ of turnover or 43 M€ of balance
+ * sheet at most), ETI (not a PME, fewer than 5 000, and 1 500 M€ of turnover
+ * or 2 000 M€ of balance sheet at most), GE otherwise. Limits: "moins de"
+ * strict, "n'excédant pas" inclusive. The figures are those of the last
+ * fiscal year closed (art. 2: headcount in annual work units, turnover
+ * before VAT, balance sheet total) of the enterprise of art. 1, which may
+ * group several companies: the caller gives them, aggregated if need be.
+ * For the reform, the year is given by eInvoicingReferenceFiscalYear.
+ * Replaces Kledg's eInvoicingCategory (lib/e-invoicing/law-missing.ts).
+ */
+export function eInvoicingCategory(input: { asOf: string; employees: number; revenueCents: number; totalAssetsCents: number }): Dated<{ category: EInvoicingCategory }> {
+  const asOf = day(input.asOf)
+  if (!Number.isFinite(input.employees) || input.employees < 0) throw new RangeError(`employees must be a non-negative number, got ${input.employees}`)
+  const r = D2008.categorieDEntreprise({
+    dateAppreciationIn: asOf,
+    effectifIn: R.Decimal.of(String(input.employees)),
+    chiffreDAffairesIn: money(input.revenueCents, 'revenueCents'),
+    totalDeBilanIn: money(input.totalAssetsCents, 'totalAssetsCents'),
+  })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  const tag = D2008.texteApplicable({ dateAppreciationIn: asOf }).texte.tag
+  return { applicable: true, asOf: input.asOf, version: tag, sources: sources(source('d2008', tag), art('Loi n° 2008-776 du 4 août 2008, art. 51', 'LEGIARTI000019285059')), category: CATEGORY_OF[r.categorie.tag] }
+}
+
+/**
+ * The fiscal year the category is assessed on for the reform (loi
+ * n° 2022-1157, art. 26, III, A, third paragraph, from 2023-12-31): at 1
+ * January 2025, the last fiscal year closed before that day, else the first
+ * one closed from that day; per legal person. `closingDates` are the
+ * closing days of the company's fiscal years; `referenceClosing` is null
+ * while none is closed yet. Replaces Kledg's referenceFiscalYearRule.
+ */
+export function eInvoicingReferenceFiscalYear(input: { asOf: string; closingDates: string[] }): Dated<{ assessedOn: string; referenceClosing: string | null; firstClosedFromThatDay: boolean }> {
+  const asOf = day(input.asOf)
+  const r = L26.exerciceDeReference({ dateAppreciationIn: asOf, datesDeClotureIn: input.closingDates.map(day) })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  const tag = L26.texteApplicable({ dateAppreciationIn: asOf }).texte.tag
+  const ref = r.clotureDeLExerciceDeReference
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: tag,
+    sources: sources(source('l26', tag)),
+    assessedOn: iso(r.dateDAppreciationDeLaCategorie),
+    referenceClosing: ref.tag === 'Present' ? iso(ref.value) : null,
+    firstClosedFromThatDay: r.premierExerciceClosApres,
+  }
+}
+
+// --- Calendar (loi n° 2022-1157, art. 26, III; décret n° 2022-1299, art. 3) ---
+
 export interface EInvoicingCalendar {
+  /** The company receives e-invoices from this day, whatever its category (loi n° 2022-1157, art. 26, III, A). */
+  receptionFrom: string
   /** The company issues e-invoices for the operations of CGI art. 289 bis, with the mentions of ann. II art. 242 nonies A, from this day (I). */
   issuanceFrom: string
   /** It transmits the data of CGI art. 290 and 290 A from this day (II). */
   eReportingFrom: string
   /** On `asOf`, an invoice issued (or an operation made) falls under the reform. */
+  receptionApplies: boolean
   issuanceApplies: boolean
   eReportingApplies: boolean
 }
 
 /**
  * The days the reform applies to a company (décret n° 2022-1299, art. 3, in
- * its version of décret n° 2024-266): 1 September 2026, or 1 September 2027
- * for a micro company or a PME that is not a member of an assujetti unique
- * (CGI art. 256 C). The duty to receive e-invoices is not in this article
- * (loi n° 2022-1157, art. 26, not held). Replaces the issuance and
- * e-reporting days of Kledg's eInvoicingCalendar
- * (lib/e-invoicing/law-missing.ts); its `receptionFrom` has no text here.
+ * its version of décret n° 2024-266; loi n° 2022-1157, art. 26, III, from
+ * 2023-12-31): 1 September 2026, or 1 September 2027 for a micro company or
+ * a PME that is not a member of an assujetti unique (CGI art. 256 C).
+ * Reception: 1 September 2026 for every company; reading of the law: the
+ * postponement covers only "les factures émises par" micro companies and
+ * PME, so an invoice issued from that day by any other company reaches its
+ * customer as an e-invoice. Replaces Kledg's eInvoicingCalendar
+ * (lib/e-invoicing/law-missing.ts), its `receptionFrom` included.
  */
 export function eInvoicingCalendar(input: { asOf: string; category: EInvoicingCategory; singleTaxableMember?: boolean }): Dated<EInvoicingCalendar> {
   const asOf = day(input.asOf)
   const C = D3.CategorieDEntreprise
   const category = { micro: C.Microentreprise, pme: C.PetiteEtMoyenneEntreprise, eti: C.EntrepriseDeTailleIntermediaire, ge: C.GrandeEntreprise }[input.category](unit)
   const r = D3.datesDApplication({ dateAppreciationIn: asOf, categorieIn: category, membreDUnAssujettiUniqueIn: input.singleTaxableMember ?? false })
+  const l = L26.calendrierDeLaReforme({ dateAppreciationIn: asOf, categorieIn: catalaCategory(input.category), membreDUnAssujettiUniqueIn: input.singleTaxableMember ?? false })
   const tag = D3.texteApplicable({ dateAppreciationIn: asOf }).texte.tag
-  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  if (!r.applicable || !l.applicable) return { applicable: false, asOf: input.asOf }
+  const tagL = L26.texteApplicable({ dateAppreciationIn: asOf }).texte.tag
   return {
     applicable: true,
     asOf: input.asOf,
     version: tag,
-    sources: sources(source('d3', tag), art('CGI, art. 289 bis', 'LEGIARTI000053546660')),
+    sources: sources(source('d3', tag), source('l26', tagL), art('CGI, art. 289 bis', 'LEGIARTI000053546660')),
+    receptionFrom: iso(l.facturesRecuesACompterDu),
     issuanceFrom: iso(r.facturesACompterDu),
     eReportingFrom: iso(r.donneesACompterDu),
+    receptionApplies: l.receptionElectroniqueApplicable,
     issuanceApplies: r.facturesElectroniquesApplicables,
     eReportingApplies: r.transmissionDesDonneesApplicable,
   }
@@ -117,9 +209,10 @@ export interface ReformMentions {
 /**
  * The mentions décret n° 2022-1299 (art. 1) added to CGI ann. II art. 242
  * nonies A, I (1°, 7° bis, 8° bis, 11° bis), due on an invoice issued on
- * `issueDate` once the reform applies to the issuer (art. 3, I). Where the
- * mentions go in the e-invoice (business terms, BT-23 codes) is set by the
- * arrêté of the formats, not held. Replaces Kledg's reformMentions and
+ * `issueDate` once the reform applies to the issuer (art. 3, I). The code
+ * of the 8° bis category (LB, PS, LBPS) is eInvoiceOperationCategory (CGI
+ * ann. IV art. 41 septies D); the business terms of EN 16931 are not in a
+ * text. Replaces Kledg's reformMentions and
  * DEBITS_OPTION_MENTION (lib/e-invoicing/law-missing.ts), except their
  * business terms.
  */
@@ -187,10 +280,10 @@ const FIELDS: Record<M.Donnee['tag'], EReportingTransactionField> = {
 /**
  * The categories of the transactions with non-taxable persons and the data
  * transmitted for them (CGI ann. II art. 242 nonies M, I, from 2026-07-29),
- * in the order of the text. The codes of the categories in the flows are
- * set by the arrêté of the formats (III), not held. Replaces Kledg's
- * transactionCategories (lib/e-invoicing/law-missing.ts), except its codes
- * TLB1, TPS1, TNT1 and TMA1.
+ * in the order of the text. The codes of the categories in the flows
+ * (TLB1, TPS1, TNT1, TMA1) are in no text: CGI ann. IV art. 41 septies J
+ * sends to the DGFiP's external specifications. Replaces Kledg's
+ * transactionCategories (lib/e-invoicing/law-missing.ts), except its codes.
  */
 export function eReportingTransactionData(input: { asOf: string; debitsOption?: boolean }): Dated<{ categories: Array<{ id: EReportingTransactionCategory; label: string }>; fields: EReportingTransactionField[] }> {
   const asOf = day(input.asOf)
@@ -228,10 +321,9 @@ export interface EReportingSchedule {
 /**
  * How often a company transmits its transaction data (CGI ann. II art. 242
  * nonies O) and its payment data (242 nonies P, III), by VAT regime, from
- * 2026-07-29; per approved platform. The due days are set by arrêté, not
- * held: none is given. Replaces the periodicity of Kledg's
- * eReportingSchedule (lib/e-invoicing/law-missing.ts); its
- * `dueDaysAfterPeriod` has no text here.
+ * 2026-07-29; per approved platform. The due days of each period are
+ * eReportingDueDates (CGI ann. IV art. 41 septies M and P). Replaces the
+ * periodicity of Kledg's eReportingSchedule (lib/e-invoicing/law-missing.ts).
  */
 export function eReportingSchedule(input: { asOf: string; regime: EReportingRegime }): Dated<EReportingSchedule> {
   const asOf = day(input.asOf)
@@ -291,4 +383,169 @@ export function eReportingPaymentData(input: { asOf: string; eInvoice: boolean; 
   const tag = P.texteApplicable({ dateAppreciationIn: asOf }).texte.tag
   if (!r.applicable) return { applicable: false, asOf: input.asOf }
   return { applicable: true, asOf: input.asOf, version: tag, sources: sources(source('p', tag)), fields: r.donnees.map((x) => PAYMENT_FIELDS[x.tag]) }
+}
+
+// --- E-invoice formats, data and statuses (CGI ann. IV 41 septies C, D, G) ---
+
+export type EInvoiceFormat = 'cii' | 'ubl' | 'mixed-cii16b-pdfa3' | 'cii-en16931' | 'cii-extended-ctc-fr' | 'ubl-en16931' | 'ubl-extended-ctc-fr' | 'mixed-cii-pdfa3'
+
+const FORMATS: Record<C4.Format['tag'], { id: EInvoiceFormat; label: string }> = {
+  Cii: { id: 'cii', label: '« Cross Industry Invoice » CII (UN/CEFACT)' },
+  Ubl: { id: 'ubl', label: '« Universal Business Language » (UBL)' },
+  MixteCii16bEtPdfA3: { id: 'mixed-cii16b-pdfa3', label: 'Format mixte : XML CII16b et PDF/A3' },
+  CiiProfilEn16931: { id: 'cii-en16931', label: 'Profil EN16931 en CII (norme XP Z12-012)' },
+  CiiProfilExtendedCtcFr: { id: 'cii-extended-ctc-fr', label: 'Profil EXTENDED-CTC-FR en CII (norme XP Z12-012)' },
+  UblProfilEn16931: { id: 'ubl-en16931', label: 'Profil EN16931 en UBL (norme XP Z12-012)' },
+  UblProfilExtendedCtcFr: { id: 'ubl-extended-ctc-fr', label: 'Profil EXTENDED-CTC-FR en UBL (norme XP Z12-012)' },
+  MixteCiiEtPdfA3: { id: 'mixed-cii-pdfa3', label: 'Format mixte : XML CII au profil EN16931 ou EXTENDED-CTC-FR, et PDF/A3' },
+}
+
+/**
+ * The formats every platform transmits and receives e-invoices in (CGI ann.
+ * IV art. 41 septies C, I, 1° and 2°, the arrêté of the formats): CII, UBL
+ * and the mixed format until 2026-07-28; from 2026-07-29 the EN16931 and
+ * EXTENDED-CTC-FR profiles in CII and in UBL, and the mixed format (XML CII
+ * and PDF/A3). `otherFormatConversionAllowed`: the 2022 version let the
+ * platform convert an invoice filed in another format until 2028-01-01.
+ * Replaces Kledg's eInvoiceFormats (lib/e-invoicing/law-missing.ts); its
+ * `specificationId` (urn:cen.eu:en16931:2017) is from the standard, not the
+ * text.
+ */
+export function eInvoiceFormats(input: { asOf: string }): Dated<{ formats: Array<{ id: EInvoiceFormat; label: string }>; otherFormatConversionAllowed: boolean }> {
+  const asOf = day(input.asOf)
+  const r = C4.formatsDeFacture({ dateAppreciationIn: asOf })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  const tag = C4.texteApplicable({ dateAppreciationIn: asOf }).texte.tag
+  return { applicable: true, asOf: input.asOf, version: tag, sources: sources(source('c4', tag)), formats: r.formats.map((f) => FORMATS[f.tag]), otherFormatConversionAllowed: r.conversionDUnAutreFormatAdmise }
+}
+
+/** "Mention catégorie de l'opération" of an e-invoice (41 septies D): LB goods, PS services, LBPS both. */
+export type EInvoiceOperationCode = 'LB' | 'PS' | 'LBPS'
+
+const OPERATION_CODES: Record<D4.CategorieDeLOperation['tag'], EInvoiceOperationCode> = { LivraisonDeBiens: 'LB', PrestationDeServices: 'PS', Double: 'LBPS' }
+
+/**
+ * The code of the operation category an e-invoice issued on `issueDate`
+ * carries (CGI ann. IV art. 41 septies D, I: "livraison de biens (LB)/
+ * prestation de services (PS)/ double (LBPS)"), and whether the data of I
+ * and the structured data of II (price reductions and increases,
+ * designation, quantity, unit price, delivery address...) are due: from
+ * 2026-09-01 and 2027-09-01 in the version of 2026-07-29 (2024-07-01 and
+ * 2026-01-01 in the version of 2022). An invoice without goods counts as
+ * services. These days do not say when a company starts issuing e-invoices
+ * (eInvoicingCalendar). Kledg's BT-23 codes B1 / S1 / M1 and B4 / S4 / M4
+ * (billingFrameworkCode) are the DGFiP's external specifications, not this
+ * text.
+ */
+export function eInvoiceOperationCategory(input: { issueDate: string; goods: boolean; services: boolean }): Dated<{ code: EInvoiceOperationCode; baseDataFrom: string | null; additionalDataFrom: string | null; baseDataRequired: boolean; additionalDataRequired: boolean }> {
+  const asOf = day(input.issueDate)
+  const r = D4.donneesDeLaFacture({ dateAppreciationIn: asOf, livraisonsDeBiensIn: input.goods, prestationsDeServicesIn: input.services })
+  if (!r.applicable) return { applicable: false, asOf: input.issueDate }
+  const tag = D4.texteApplicable({ dateAppreciationIn: asOf }).texte.tag
+  const opt = (o: R.Option<R.CDate>): string | null => (o.tag === 'Present' ? iso(o.value) : null)
+  return {
+    applicable: true,
+    asOf: input.issueDate,
+    version: tag,
+    sources: sources(source('d4', tag)),
+    code: OPERATION_CODES[r.categorie.tag],
+    baseDataFrom: opt(r.donneesDuIACompterDu),
+    additionalDataFrom: opt(r.donneesDuIiACompterDu),
+    baseDataRequired: r.donneesDuIExigees,
+    additionalDataRequired: r.donneesDuIiExigees,
+  }
+}
+
+export type EInvoiceStatus = 'deposee' | 'rejetee' | 'refusee' | 'encaissee'
+
+const STATUSES: Record<G4.Statut['tag'], { status: EInvoiceStatus; label: string }> = {
+  Depot: { status: 'deposee', label: 'Dépôt' },
+  Rejet: { status: 'rejetee', label: 'Rejet' },
+  Refus: { status: 'refusee', label: 'Refus' },
+  Encaissee: { status: 'encaissee', label: 'Encaissée' },
+}
+
+const SET_BY: Record<G4.Auteur['tag'], 'platform' | 'buyer' | 'seller'> = { Plateforme: 'platform', Destinataire: 'buyer', Emetteur: 'seller' }
+
+/**
+ * The processing statuses of an e-invoice the platforms make available and
+ * transmit to the administration (CGI ann. IV art. 41 septies G, for ann.
+ * II art. 242 nonies E, 6°): dépôt and rejet (set by the platform), refus
+ * (by the recipient), and encaissée (by the issuer) for the operations of
+ * CGI art. 290 A (`cashBasisServices`: services whose VAT is due on
+ * receipt). The other statuses of Kledg's lifecycleStatuses and the codes
+ * 200 to 213 are the DGFiP's external specifications, not this text.
+ */
+export function eInvoiceStatuses(input: { asOf: string; cashBasisServices: boolean }): Dated<{ statuses: Array<{ status: EInvoiceStatus; label: string; setBy: 'platform' | 'buyer' | 'seller' }> }> {
+  const asOf = day(input.asOf)
+  const r = G4.statutsDeTraitement({ dateAppreciationIn: asOf, operationDeLArticle290AIn: input.cashBasisServices })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  const tag = G4.texteApplicable({ dateAppreciationIn: asOf }).texte.tag
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: tag,
+    sources: sources(source('g4', tag), art('CGI, art. 290 A', 'LEGIARTI000053546674')),
+    statuses: r.statuts.map((x) => ({ ...STATUSES[x.tag], setBy: SET_BY[G4.auteurDuStatut({ dateAppreciationIn: asOf, statutIn: x }).auteur.tag] })),
+  }
+}
+
+// --- Due days of the transmissions (CGI ann. IV 41 septies M and P) ---------
+
+export interface EReportingDueDates {
+  /** The transmission period the operation (or the payment) falls in. */
+  periodStart: string
+  periodEnd: string
+  /** First and last days the data may reach the administration. */
+  earliest: string
+  latest: string
+}
+
+/**
+ * When the data of an operation made (or a payment received) on `date` is
+ * transmitted (CGI ann. IV art. 41 septies M for the transaction data, 41
+ * septies P for the payment data; versions of 2022-10-10 and 2026-07-29,
+ * same calendar): réel normal mensuel, transactions per ten days (1-10,
+ * 11-20, 21-end) within the ten days after the period, payments per month
+ * within ten days; réel normal trimestriel, per month within ten days;
+ * simplified regime, per month between the 25th and the 30th of the next
+ * month; franchise and flat-rate refund, per calendar bimester between the
+ * 25th and the 30th of the next month. Readings: an operation of the 21st
+ * belongs to the third period (the text says "après le 21"); the 30th of
+ * February is its last day. Whether the company transmits at all on that
+ * day: eInvoicingCalendar. Replaces the `dueDaysAfterPeriod` of Kledg's
+ * eReportingSchedule.
+ */
+export function eReportingDueDates(input: { date: string; regime: EReportingRegime; data: 'transactions' | 'payments' }): Dated<EReportingDueDates> {
+  const asOf = day(input.date)
+  const regimeO: Record<EReportingRegime, O.RegimeDImposition> = {
+    'normal-monthly': O.RegimeDImposition.ReelNormalMensuel(unit),
+    'normal-quarterly': O.RegimeDImposition.ReelNormalTrimestriel(unit),
+    simplified: O.RegimeDImposition.RegimeSimplifie(unit),
+    franchise: O.RegimeDImposition.FranchiseEnBase(unit),
+    'flat-rate-refund': O.RegimeDImposition.RemboursementForfaitaire(unit),
+  }
+  const regimeP: Record<EReportingRegime, P.RegimeDImposition> = {
+    'normal-monthly': P.RegimeDImposition.ReelNormalMensuel(unit),
+    'normal-quarterly': P.RegimeDImposition.ReelNormalTrimestriel(unit),
+    simplified: P.RegimeDImposition.RegimeSimplifie(unit),
+    franchise: P.RegimeDImposition.FranchiseEnBase(unit),
+    'flat-rate-refund': P.RegimeDImposition.RemboursementForfaitaire(unit),
+  }
+  const transactions = input.data === 'transactions'
+  const r = transactions
+    ? M4.echeanceDeTransmission({ dateAppreciationIn: asOf, regimeIn: regimeO[input.regime] })
+    : P4.echeanceDeTransmission({ dateAppreciationIn: asOf, regimeIn: regimeP[input.regime] })
+  if (!r.applicable) return { applicable: false, asOf: input.date }
+  const tag = (transactions ? M4.texteApplicable({ dateAppreciationIn: asOf }) : P4.texteApplicable({ dateAppreciationIn: asOf })).texte.tag
+  return {
+    applicable: true,
+    asOf: input.date,
+    version: tag,
+    sources: sources(source(transactions ? 'm4' : 'p4', tag)),
+    periodStart: iso(r.debutDeLaPeriode),
+    periodEnd: iso(r.finDeLaPeriode),
+    earliest: iso(r.auPlusTot),
+    latest: iso(r.auPlusTard),
+  }
 }
