@@ -35,6 +35,8 @@ which obligations concern it and whether Kledg handles them.
   SASU needs when it differs from the whole.
 - `issue`: for an obligation left out of the simple case and not supported,
   the slug of its draft in `support/issues/` (later the GitHub issue number).
+- `penalty`: optional, the sanction for failing it and its article, in
+  words; not shown in SUPPORT.md.
 - `kledg.status`: `supported` (Kledg produces it or tracks it end to end),
   `partial` (Kledg computes part of it or only reminds the deadline: say
   what is missing in `note`), `missing` (nothing in Kledg), `out-of-scope`

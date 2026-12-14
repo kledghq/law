@@ -637,6 +637,100 @@
         "note": "Kledg shows the EI tag next to the name; it does not check that the name used on invoices (issued through Qonto or Stripe) and on the bank accounts it connects carries « EI ». A check of the company name and of the connected accounts' titles would cover it."
       },
       "law": []
+    },
+    {
+      "id": "IR-182A",
+      "domain": "income-tax",
+      "label": "Withhold at source on the salaries paid to a président or employee not tax-resident in France (12 % and 20 % brackets), declare and pay it by the 15th of the month after each quarter",
+      "source": [
+        "CGI art. 182 A",
+        "CGI art. 1671 A",
+        "CGI art. 197 A"
+      ],
+      "when": "if the president paid (or an employee) is not domiciled in France for tax purposes",
+      "cases": [
+        "president-paid",
+        "non-resident-payments"
+      ],
+      "issue": "non-residents",
+      "frequency": "each payment, paid quarterly",
+      "penalty": "late payment: 5 % and interest (CGI art. 1731, 4 and 1727); omission: 40 % or 80 % (CGI art. 1729)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg applies the prélèvement à la source of a resident. Missing: the non-resident president, the 182 A brackets and its quarterly payment and declaration."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/261"
+    },
+    {
+      "id": "IR-182A-TER",
+      "domain": "income-tax",
+      "label": "Withhold at source on the gains of stock options, free shares and BSPCE of beneficiaries not resident in France, at the sale of the shares or the exercise",
+      "source": [
+        "CGI art. 182 A ter",
+        "CGI art. 1671 A"
+      ],
+      "when": "if the company granted options, free shares or BSPCE to a person who is not tax-resident in France",
+      "cases": [
+        "events-rare",
+        "non-resident-payments"
+      ],
+      "frequency": "each sale or exercise",
+      "penalty": "interest and surcharges on the withholding not made (CGI art. 1727, 1729)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg (no grant of equity recorded, see PAY-EQUITY-GRANTS)."
+      },
+      "law": []
+    },
+    {
+      "id": "IR-EQUITY-STATES",
+      "domain": "income-tax",
+      "label": "Give each beneficiary of stock options, free shares or BSPCE, by 1 March, the individual statement of the gain of the year (lifting of options, final acquisition, exercise of BSPCE), with a copy to the tax office",
+      "source": [
+        "CGI ann. III art. 38 septdecies",
+        "CGI ann. III art. 41 V bis",
+        "CGI art. 80 bis",
+        "CGI art. 80 quaterdecies",
+        "CGI art. 163 bis G"
+      ],
+      "when": "the year after options are lifted, free shares acquired or BSPCE exercised",
+      "cases": [
+        "events-rare"
+      ],
+      "issue": "rare-events",
+      "frequency": "each year concerned, by 1 March",
+      "penalty": "150 € per missing document and 15 € per omission (CGI art. 1729 B)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/263"
+    },
+    {
+      "id": "IR-PME-STATE",
+      "domain": "income-tax",
+      "label": "Deliver to a natural person who subscribes in cash to its capital the individual statement (état individuel) that lets the subscriber claim the IR-PME reduction",
+      "source": [
+        "CGI ann. III art. 46 AI bis",
+        "CGI art. 199 terdecies-0 A"
+      ],
+      "when": "at the creation or a cash capital increase, if the subscriber claims the reduction and the company meets the conditions of CGI 199 terdecies-0 A (SME, not listed, operating activity)",
+      "cases": [
+        "common-events"
+      ],
+      "frequency": "each subscription concerned",
+      "penalty": "no specific fine; the subscriber loses the reduction without the statement",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg. Would need: the statement generated from the capital increase record."
+      },
+      "law": []
     }
   ]
 }

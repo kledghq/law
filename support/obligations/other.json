@@ -8,13 +8,15 @@
         "CGI art. 240",
         "CGI art. 241",
         "CGI ann. III art. 47",
-        "CGI art. 1736, I, 1"
+        "CGI art. 1736, I, 1",
+        "CGI art. 1759"
       ],
       "when": "if it paid a beneficiary fees, commissions, brokerage, rebates or royalties above the threshold admitted by the doctrine (2 400 € a year from the payments of 2024)",
       "cases": [
         "freelancers"
       ],
       "frequency": "each year; for a company at IS with the return of results, otherwise by the second working day after 1 May",
+      "penalty": "100 % of the sums whose beneficiary is not named, 75 % when they were reported spontaneously in the return (CGI art. 1759), beside the fine of CGI art. 1736, I, 1",
       "kledg": {
         "status": "supported",
         "where": [
@@ -146,20 +148,25 @@
       "label": "Receive the electronic invoices of French suppliers through an approved platform (plateforme agréée)",
       "source": [
         "CGI art. 289 bis",
-        "Décret n° 2022-1299 du 7 octobre 2022, art. 3"
+        "Décret n° 2022-1299 du 7 octobre 2022, art. 3",
+        "CGI art. 1737, IV bis"
       ],
       "when": "from 1 September 2026, every taxable person established in France, VAT franchise included",
       "cases": [],
       "frequency": "continuous",
+      "penalty": "After a formal notice of three months, 500 €, then 1 000 € every three months (CGI art. 1737, IV bis)",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/invoices/e-invoice/parse-e-invoice.ts",
           "lib/invoices/import-e-invoice.service.ts"
         ],
-        "note": "Kledg imports Factur-X, CII and UBL files received elsewhere, checks them against EN 16931 and keeps them as received (tests parse-e-invoice.test.ts, import-e-invoice.db.test.ts); no @kledg/law function exists for it. Missing: Kledg is not an approved platform and connects to none (docs/conformite.md), so received invoices are not fetched from the company's platform; that would take a connection to the API of one or more approved platforms."
+        "note": "Kledg imports received Factur-X, CII and UBL files and keeps them unchanged; the reception date (2026-09-01 for every company) from eInvoicingCalendar; statuses from eInvoiceStatuses (parse-e-invoice.test.ts, import-e-invoice.db.test.ts, e-invoicing.db.test.ts). Fetching invoices from an approved platform is out of scope by the user's decision of 2026-12-14 (files only)."
       },
-      "law": []
+      "law": [
+        "eInvoiceStatuses",
+        "eInvoicingCalendar"
+      ]
     },
     {
       "id": "OTH-E-INVOICE-ISSUE",
@@ -174,7 +181,7 @@
       "cases": [],
       "frequency": "each sale to a French taxable person",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/e-invoicing/build-document.ts",
           "lib/e-invoicing/cii.ts",
@@ -182,11 +189,18 @@
           "lib/e-invoicing/facturx-pdf.ts",
           "lib/e-invoicing/validate.ts"
         ],
-        "note": "Kledg builds each sale as Factur-X (PDF/A-3b with the EN 16931 XML), CII or UBL, with the four reform mentions, and checks the EN 16931 rules it can check locally (document.test.ts, e-invoicing.db.test.ts; merged in feat/catala-tax-rules fb40f362). Missing: sending through an approved platform (interface and test double only), validation by veraPDF and the official schematron, and the legal values (dates, size categories, mentions, frame codes) are provisional in lib/e-invoicing/law-missing.ts, not from @kledg/law. Simple case: a small domestic SASU issues from 1 September 2027."
+        "note": "Kledg builds each sale as Factur-X, CII or UBL at the EN 16931 profile, a format eInvoiceFormats lists for the day; the reform mentions (reformMentions), the operation category (eInvoiceOperationCategory) and the data list (eInvoiceData) come from the law, and so does the issue date from eInvoicingCalendar and the size category (eInvoicingCategory, eInvoicingReferenceFiscalYear); local EN 16931 checks (rules.test.ts, document.test.ts, e-invoicing.db.test.ts). Connecting to an approved platform (plateforme agréée) is out of scope by the user's decision of 2026-12-14 (files only); not included either: veraPDF and the official rule checks."
       },
       "law": [
+        "eInvoiceData",
+        "eInvoiceFormats",
+        "eInvoiceOperationCategory",
+        "eInvoicingCalendar",
+        "eInvoicingCategory",
+        "eInvoicingReferenceFiscalYear",
         "invoiceNumbering",
-        "invoiceVatTotals"
+        "invoiceVatTotals",
+        "reformMentions"
       ]
     },
     {
@@ -196,19 +210,25 @@
       "source": [
         "CGI art. 290",
         "CGI art. 290 A",
-        "Décret n° 2022-1299 du 7 octobre 2022, art. 3"
+        "Décret n° 2022-1299 du 7 octobre 2022, art. 3",
+        "CIBS art. L216-47 (from 2027)",
+        "CIBS art. L216-48 (from 2027)"
       ],
       "when": "same dates as the issue of electronic invoices; sales to consumers, intra-EU and export operations, purchases from abroad, payments of services",
       "cases": [],
       "frequency": "periodic, by the platform",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/e-invoicing/e-reporting.ts"
         ],
-        "note": "Kledg builds the transaction data (sales to consumers, international) and payment data by period following the VAT regime and exports them as JSON (kledg-e-reporting/1, laid out on the DGFiP flow 10 blocks) or CSV, with tests (merged fb40f362). Missing: transmission through a platform, the DGFiP XML, purchases from foreign suppliers, Stripe sales without an invoice; periodicity and category codes are provisional in lib/e-invoicing/law-missing.ts."
+        "note": "Kledg builds the transaction and payment data per period with categories, schedule, periods and first and last sending days from eReportingSchedule, eReportingDueDates and eReportingTransactionData; JSON or CSV exports, deadlines in the calendar (rules.test.ts: simplified January due on the last day of February; e-invoicing.db.test.ts). Sending to an approved platform and the DGFiP XML format are out of scope by the user's decision of 2026-12-14 (files only)."
       },
-      "law": []
+      "law": [
+        "eReportingDueDates",
+        "eReportingSchedule",
+        "eReportingTransactionData"
+      ]
     },
     {
       "id": "OTH-VEHICLE-TAXES",
@@ -302,13 +322,15 @@
       "domain": "other",
       "label": "Obligation of vigilance: obtain from subcontractors their attestation of registration and of payment of social contributions",
       "source": [
-        "C. trav. art. L8222-1"
+        "C. trav. art. L8222-1",
+        "CGI art. 1724 quater"
       ],
       "when": "for a contract of work or services above the amount set by decree, at the signature and every six months",
       "cases": [
         "freelancers"
       ],
       "frequency": "event-driven, then every six months",
+      "penalty": "The client that did not make the L8222-1 checks is jointly liable for the taxes of the subcontractor found in undeclared work (CGI art. 1724 quater)",
       "kledg": {
         "status": "supported",
         "where": [
@@ -369,11 +391,13 @@
       "source": [
         "C. com. art. L441-10, I",
         "C. com. art. L441-11",
-        "C. com. art. L441-16"
+        "C. com. art. L441-16",
+        "C. com. art. L442-1, I, 4° (version from 20 August 2026)"
       ],
       "when": "sales to and purchases from businesses",
       "cases": [],
       "frequency": "each invoice",
+      "penalty": "Administrative fine of L441-16 also for agreed terms that are abusive though within the cap (C. com. art. L441-16); obtaining discriminatory payment terms is a restrictive practice (C. com. art. L442-1, I, 4°, version from 20 August 2026)",
       "kledg": {
         "status": "supported",
         "where": [
@@ -713,6 +737,841 @@
         "status": "out-of-scope",
         "where": [],
         "note": "product and website design, outside the books. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-E-FILING",
+      "domain": "other",
+      "label": "File every professional tax return and its annexes electronically (IS and liasse, VAT, 2069-RCI, 2777, IFU, DAS2, CVAE, taxe sur les salaires, 2746...), nil returns included",
+      "source": [
+        "CGI art. 1649 quater B quater, I to XVI",
+        "CGI art. 1738, 1 and 2"
+      ],
+      "when": "every SASU at IS, from its first return; through the espace professionnel (EFI) or an approved EDI partner",
+      "cases": [],
+      "frequency": "each return",
+      "penalty": "0,2 % of the duties declared by another means, at least 60 €; without duties 15 € per document (60 € to 150 €); 15 € per beneficiary for a third-party return such as the DAS2 (CGI art. 1738)",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/liasse/tables.ts",
+          "lib/deadlines/rules.ts"
+        ],
+        "note": "Kledg prepares the liasse, VAT, 2777, IFU and DAS2 for the user to type into the espace professionnel (lib/liasse/tables.ts says so), and the DAS2 fine of CGI 1738, 2 is in lib/deadlines/rules.ts. Missing: one place that says every return must be filed online and the 1738 surcharge for the others; no EDI transmission. It goes through the company's espace professionnel on impots.gouv.fr (created once, services adhered to, bank accounts and users kept up to date), which Kledg names for filing but does not check: an onboarding checklist (espace created, services adhered to, B2B mandate of OTH-E-PAYMENT) would cover it."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-E-PAYMENT",
+      "domain": "other",
+      "label": "Pay the corporate tax, its social contribution, the CVAE, the taxe sur les salaires, the 2777 levies and VAT by télérèglement, and the CFE by direct debit or online, from a bank account with a SEPA B2B mandate given to the DGFiP",
+      "source": [
+        "CGI art. 1681 septies, 1, 3, 4, 5 and 7",
+        "CGI art. 1695 quater (until 2026)",
+        "CIBS art. L171-1 and L171-2 (VAT from 2027)",
+        "CGI art. 1681 sexies, 3 and 4",
+        "CGI art. 1738, 1 and 3"
+      ],
+      "when": "every payment of these taxes; the B2B mandate is signed with the bank before the first télérèglement and again at each change of account",
+      "cases": [],
+      "frequency": "each payment",
+      "penalty": "0,2 % of the sums paid by another means, at least 60 € (CGI art. 1738); a late payment adds interest of 0,20 % a month (CGI art. 1727) and 5 % (CGI art. 1731)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg computes the amounts and due dates (2571, 2572, CA3, 2777, CFE) but says nothing of how they must be paid: télérèglement from the espace professionnel, a SEPA B2B mandate registered with the bank, the CFE by direct debit. Would need: the payment mode on each deadline and a checklist item for the mandate."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-RIGHT-OF-COMMUNICATION",
+      "domain": "other",
+      "label": "Hand over to the tax administration, on its request, the books, registers, reports and any document relating to the activity (droit de communication), without obstruction",
+      "source": [
+        "LPF art. L81",
+        "LPF art. L85",
+        "CGI art. 1734"
+      ],
+      "when": "on any request of the administration, on site or by correspondence, during the retention period of LPF L102 B",
+      "cases": [],
+      "frequency": "on request",
+      "penalty": "10 000 € per request not or partly answered, and the same fine when the documents were not kept or destroyed before the end of the retention period (CGI art. 1734)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg keeps the books, receipts and registers and exports the FEC, ledgers and reports, which is the material of an answer. Missing: a way to answer a request (export of the documents of a period for a requested list) and the warning that refusal costs 10 000 €."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-3916-BIS",
+      "domain": "other",
+      "label": "Declare with the return of results the references of crypto-asset wallets opened, held, used or closed with providers established abroad (form 3916-bis)",
+      "source": [
+        "CGI art. 1649 bis C",
+        "CGI art. 1736, X"
+      ],
+      "when": "every legal entity established in France since the version of 31 December 2023 (no longer only non-commercial companies); with the 2065 of each exercice in which such a wallet existed",
+      "cases": [
+        "crypto-assets"
+      ],
+      "frequency": "each exercice, with the return of results",
+      "penalty": "750 € per wallet or non-fungible crypto-asset not declared, or 125 € per omission (1 500 € and 250 € above 50 000 € of value), capped at 10 000 € per return (CGI art. 1736, X)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg. Would need: a question at closing (wallets with foreign providers) and the 3916-bis data with the liasse."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-182A-BIS",
+      "domain": "other",
+      "label": "Withhold 15 % at source (75 % to a non-cooperative State) on sums paid for artistic or sports performances used in France to persons or companies without a permanent installation in France",
+      "source": [
+        "CGI art. 182 A bis",
+        "CGI art. 1671 A"
+      ],
+      "when": "if the company pays a performer or a company without a permanent installation in France for a performance given or used in France",
+      "cases": [
+        "non-resident-payments"
+      ],
+      "issue": "non-residents",
+      "frequency": "each payment, paid by the 15th of the month after the quarter",
+      "penalty": "the withholding not made is due by the payer with interest and 40 % or 80 % surcharges (CGI art. 1727 and 1729)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg (OTH-182B covers fees and royalties of CGI 182 B, not this one)."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/261"
+    },
+    {
+      "id": "OTH-REGISTRATION-BUSINESS",
+      "domain": "other",
+      "label": "Registration within one month and duties on the purchase of a business (fonds de commerce, clientèle) or of a lease right: 0 % to 23 000 €, then 3 % and 5 % (with the departmental and communal shares), with the detailed inventory of the goods",
+      "source": [
+        "CGI art. 635, 2, 5°",
+        "CGI art. 719",
+        "CGI art. 720",
+        "CGI art. 724",
+        "CGI art. 725"
+      ],
+      "when": "if the company buys a business, a clientèle or a right to a lease (the buyer owes the duties)",
+      "cases": [
+        "events-rare"
+      ],
+      "issue": "rare-events",
+      "frequency": "event-driven, within one month of the act",
+      "penalty": "10 % for late registration, 40 % after a formal notice (CGI art. 1728), and interest (CGI art. 1727)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg records the purchase as fixed assets. Missing: the registration and the duties computed from the price."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/263"
+    },
+    {
+      "id": "OTH-VEHICLE-REGISTRATION-TAXES",
+      "domain": "other",
+      "label": "Taxes on the registration of a vehicle (fixed and regional taxes, CO2 malus, weight malus) paid when the company registers a car it bought",
+      "source": [
+        "CIBS art. L421-29 to L421-92"
+      ],
+      "when": "at each first registration in France of a vehicle in the company's name",
+      "cases": [
+        "vehicles"
+      ],
+      "frequency": "each registration",
+      "penalty": "registration refused until paid",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg books the vehicle as a fixed asset; the malus is typed into its cost. Missing: the amount computed from CO2 and weight to check the registration certificate."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-PLATFORM-OPERATOR",
+      "domain": "other",
+      "label": "As operator of an online marketplace: inform users of their tax and social duties at each transaction and file the yearly DAC7 return on sellers by 31 January",
+      "source": [
+        "CGI art. 242 bis",
+        "CGI art. 1649 ter A",
+        "CGI art. 1736, XI"
+      ],
+      "when": "if the company runs a platform putting sellers or service providers in touch with buyers",
+      "cases": [
+        "platform-operator"
+      ],
+      "frequency": "each transaction (information) and each year by 31 January",
+      "penalty": "up to 50 000 € (CGI art. 1736, XI)",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "Proposed out of scope: the marketplace duties (information of users at each transaction, DAC7 return) are outside the books. Not in Kledg. Out of scope by the user's decision of 2026-12-14: large groups and marketplace operators are not Kledg's users."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-BUYBACK-TAX",
+      "domain": "other",
+      "label": "Taxe sur les réductions de capital par annulation de titres rachetés, of companies with a turnover above 1 billion euros",
+      "source": [
+        "CGI art. 235 ter XB"
+      ],
+      "when": "turnover above 1 billion euros",
+      "cases": [
+        "large-company"
+      ],
+      "issue": "large-companies",
+      "frequency": "each capital reduction",
+      "penalty": "interest and surcharges (CGI art. 1727, 1728)",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "Proposed out of scope: only companies with a turnover above 1 billion euros. Not in Kledg. Out of scope by the user's decision of 2026-12-14: large groups and marketplace operators are not Kledg's users."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/260"
+    },
+    {
+      "id": "OTH-GDPR-RECORD",
+      "domain": "other",
+      "label": "Keep a record of processing activities (registre des traitements) listing each processing of personal data (customers, prospects, suppliers' contacts, staff, président's payroll), its purpose, recipients, retention periods and security measures",
+      "source": [
+        "Règlement (UE) 2016/679, art. 30",
+        "Règlement (UE) 2016/679, art. 5, 1, e",
+        "Règlement (UE) 2016/679, art. 83, 4"
+      ],
+      "when": "every company processing personal data; the exemption below 250 employees does not apply to non-occasional processing such as customer management or payroll, so in practice every SASU",
+      "cases": [],
+      "frequency": "permanent, updated on each new processing",
+      "penalty": "administrative fine by the CNIL up to 10 M€ or 2 % of worldwide turnover (RGPD art. 83, 4)",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "A register prefilled with the processings Kledg itself carries out for the company (accounting, invoicing, payroll, third parties) and their retention periods (already computed for the books), editable and exportable. Kledg's own processor contract covers part of it (see OTH-GDPR-PROCESSORS). Out of scope by the user's decision of 2026-12-14: GDPR duties of the company are not an accounting matter."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-GDPR-INFORMATION-RIGHTS",
+      "domain": "other",
+      "label": "Inform people whose data it processes (privacy notice on the website and forms, notice to staff) and answer access, rectification, erasure, objection and portability requests within one month",
+      "source": [
+        "Règlement (UE) 2016/679, art. 12",
+        "Règlement (UE) 2016/679, art. 13",
+        "Règlement (UE) 2016/679, art. 14",
+        "Règlement (UE) 2016/679, art. 15 to 22",
+        "Règlement (UE) 2016/679, art. 83, 5"
+      ],
+      "when": "every company collecting personal data",
+      "cases": [],
+      "frequency": "at each collection; each request within one month (extendable by two months)",
+      "penalty": "administrative fine up to 20 M€ or 4 % of worldwide turnover (RGPD art. 83, 5)",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [
+          "lib/companies/manage-persons.service.ts"
+        ],
+        "note": "Kledg handles the rights of persons stored in Kledg (erasure limited by the 10-year retention of books, RGPD art. 17, 3, b). Missing: a privacy notice template for the company and a log of requests with the one-month deadline. Out of scope by the user's decision of 2026-12-14: GDPR duties of the company are not an accounting matter."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-GDPR-SECURITY-BREACH",
+      "domain": "other",
+      "label": "Secure personal data, document every personal data breach in an internal register, notify the CNIL within 72 hours of a breach that is a risk, and the people concerned when the risk is high",
+      "source": [
+        "Règlement (UE) 2016/679, art. 32",
+        "Règlement (UE) 2016/679, art. 33",
+        "Règlement (UE) 2016/679, art. 34",
+        "Règlement (UE) 2016/679, art. 83, 4"
+      ],
+      "when": "every company processing personal data; notification only for a breach likely to result in a risk",
+      "cases": [],
+      "frequency": "permanent; event-driven, 72 hours from awareness",
+      "penalty": "administrative fine up to 10 M€ or 2 % of worldwide turnover (RGPD art. 83, 4)",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "A breach register (date, nature, data, persons, measures, notified or not) with the 72-hour deadline; out of the books, out of scope. Out of scope by the user's decision of 2026-12-14: GDPR duties of the company are not an accounting matter."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-GDPR-PROCESSORS",
+      "domain": "other",
+      "label": "Sign with each processor of personal data (accounting firm or software, payroll, hosting, emailing, CRM) a contract with the clauses of art. 28, and check transfers outside the EU",
+      "source": [
+        "Règlement (UE) 2016/679, art. 28",
+        "Règlement (UE) 2016/679, art. 44 to 49",
+        "Règlement (UE) 2016/679, art. 83, 4"
+      ],
+      "when": "whenever a provider processes personal data on its behalf",
+      "cases": [],
+      "frequency": "each processor, before processing",
+      "penalty": "administrative fine up to 10 M€ or 2 % of worldwide turnover (art. 83, 4); 20 M€ or 4 % for unlawful transfers (art. 83, 5)",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "Kledg should publish its own art. 28 data processing agreement for its customers and list it in the register (OTH-GDPR-RECORD). Out of scope by the user's decision of 2026-12-14: GDPR duties of the company are not an accounting matter."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-CASH-PAYMENT-LIMIT",
+      "domain": "other",
+      "label": "Pay no debt above 1 000 € in cash (3 000 € in electronic money) when acting for business purposes, the président's pay included (employees' salaries: PAY-SALARY-PAYMENT)",
+      "source": [
+        "CMF art. L112-6",
+        "CMF art. D112-3, I, 1°",
+        "CMF art. L112-7"
+      ],
+      "when": "each payment by the company of a debt above the threshold (the whole debt counts, not each instalment); also bars receiving such cash from a business customer (solidary fine)",
+      "cases": [],
+      "frequency": "each payment",
+      "penalty": "administrative fine up to 5 % of the sums paid in violation, debtor and creditor jointly liable (CMF L112-7)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Flag in the cash journal (53) and in payments outside the bank any payment or receipt above 1 000 € in cash, the président's pay included; rule cashPaymentLimit in @kledg/law."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-CGV-COMMUNICATION",
+      "domain": "other",
+      "label": "Communicate its general terms of sale (with payment terms, price scale and reductions) on a durable medium to any business buyer that asks, and for a service whose price cannot be set in advance give the calculation method or a detailed quote",
+      "source": [
+        "C. com. art. L441-1, I to III",
+        "C. com. art. L441-1, IV"
+      ],
+      "when": "if it has established terms of sale (CGV) and sells to businesses",
+      "cases": [],
+      "frequency": "each request",
+      "penalty": "administrative fine up to 75 000 € for a legal person (L441-1, IV)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg prints payment terms and penalties on invoices (OTH-LATE-PENALTIES); a CGV template with the L441-1 and L441-10 mentions attached to quotes and invoices would cover it."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-COOKIES",
+      "domain": "other",
+      "label": "Ask the visitor's prior consent before placing non-essential cookies or trackers (audience measurement not exempted, advertising, social networks) on the company's website, with a refusal as easy as acceptance",
+      "source": [
+        "Loi n° 78-17 du 6 janvier 1978, art. 82",
+        "Loi n° 78-17 du 6 janvier 1978, art. 20"
+      ],
+      "when": "if it publishes a website or app that uses trackers other than strictly necessary ones",
+      "cases": [],
+      "frequency": "permanent",
+      "penalty": "CNIL sanctions (loi 78-17 art. 20), up to the RGPD ceilings; the CNIL fines cookie breaches regularly",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "Website design, outside the books; out of scope like OTH-WEBSITE-NOTICE. Out of scope by the user's decision of 2026-12-14: website and marketing duties are not an accounting matter."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-EMAIL-PROSPECTING",
+      "domain": "other",
+      "label": "Send commercial emails or SMS to individuals only with their prior consent (or to existing customers for similar products with an easy opt-out), identify the sender and give a working opt-out in every message",
+      "source": [
+        "CPCE art. L34-5",
+        "Loi n° 78-17 du 6 janvier 1978, art. 20"
+      ],
+      "when": "if it prospects by email, SMS or automated calls; B2B email to a professional address about the recipient's profession is admitted by the CNIL on an opt-out basis",
+      "cases": [],
+      "frequency": "each campaign",
+      "penalty": "administrative fine up to 375 000 € for a legal person (L34-5, eighth paragraph, declared unconstitutional by Cons. const. n° 2026-1210 QPC of 25 June 2026: check the date its repeal takes effect); CNIL sanctions remain",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "Marketing, outside the books; out of scope. Out of scope by the user's decision of 2026-12-14: website and marketing duties are not an accounting matter."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-MOTOR-INSURANCE",
+      "domain": "other",
+      "label": "Compulsory third-party liability insurance of each motor vehicle the company puts on the road",
+      "source": [
+        "C. assur. art. L211-1",
+        "C. route art. L324-2"
+      ],
+      "when": "for each vehicle owned or held by the company (a leased vehicle is usually insured by the lessee)",
+      "cases": [
+        "vehicles"
+      ],
+      "frequency": "permanent, yearly renewal",
+      "penalty": "3 750 € fine for driving or keeping on the road an uninsured vehicle, with additional penalties (C. route L324-2)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "The vehicles register (OTH-VEHICLE-TAXES) could hold the insurer and renewal date, and check that an insurance expense (616) exists for each vehicle."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-COMMERCIAL-TERMINATION-NOTICE",
+      "domain": "other",
+      "label": "Give a written notice proportionate to the length of the relationship before ending, even partly, an established commercial relationship with a customer or supplier (18 months always suffice)",
+      "source": [
+        "C. com. art. L442-1, II",
+        "C. com. art. L442-4"
+      ],
+      "when": "when it ends or substantially reduces an established relationship, except for the other party's breach or force majeure",
+      "cases": [],
+      "frequency": "event-driven",
+      "penalty": "liability for the damage caused; civil fine up to 5 M€ (L442-4) on the request of the minister or the public prosecutor",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Contract management, outside the books; Kledg could show the length of the relationship per third party from the invoices."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-STAT-SURVEYS",
+      "domain": "other",
+      "label": "Answer the compulsory statistical surveys of the INSEE and ministries (labelled 'obligatoire') when selected, e.g. annual business surveys",
+      "source": [
+        "Loi n° 51-711 du 7 juin 1951, art. 3",
+        "Loi n° 51-711 du 7 juin 1951, art. 7"
+      ],
+      "when": "when the company is drawn in the sample of a survey declared compulsory",
+      "cases": [],
+      "frequency": "on selection, by the date in the survey notice",
+      "penalty": "administrative fine after formal notice, higher on repeat (loi 51-711 art. 7)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Could hold the survey deadlines in the calendar; several surveys reuse accounting data Kledg has. OTH-EMEBI is one such survey."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-ONLINE-CONTRACTS",
+      "domain": "other",
+      "label": "When offering goods or services online, make the contract terms available so they can be stored and reproduced, state the steps to conclude, the means to correct input errors and the languages, and confirm the order (double click)",
+      "source": [
+        "C. civ. art. 1127-1",
+        "C. civ. art. 1127-2",
+        "C. civ. art. 1127-3"
+      ],
+      "when": "if it sells online; between professionals the parties may agree otherwise, and contracts concluded only by email are exempt",
+      "cases": [],
+      "frequency": "permanent",
+      "penalty": "the offer binds its author while accessible; contract may be challenged",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "Website design, outside the books; out of scope like OTH-WEBSITE-NOTICE. Out of scope by the user's decision of 2026-12-14: website and marketing duties are not an accounting matter."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-PHONE-CANVASSING",
+      "domain": "other",
+      "label": "Phone canvassing of consumers only with their prior consent (opt-in since 11 August 2026; Bloctel opposition list before)",
+      "source": [
+        "C. consom. art. L223-1",
+        "C. consom. art. L242-16"
+      ],
+      "when": "if it prospects consumers by phone",
+      "cases": [
+        "consumer-sales"
+      ],
+      "issue": "consumer-sales",
+      "frequency": "each campaign",
+      "penalty": "administrative fine up to 375 000 € for a legal person (L242-16)",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "Marketing, outside the books; out of scope. Out of scope by the user's decision of 2026-12-14: website and marketing duties are not an accounting matter."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/256"
+    },
+    {
+      "id": "OTH-ONLINE-REVIEWS",
+      "domain": "other",
+      "label": "If it collects or displays consumer reviews online, say whether and how they are checked, their dates and the criteria for ranking",
+      "source": [
+        "C. consom. art. L111-7-2",
+        "C. consom. art. L131-4"
+      ],
+      "when": "if it collects, moderates or publishes consumer reviews",
+      "cases": [
+        "consumer-sales"
+      ],
+      "issue": "consumer-sales",
+      "frequency": "permanent",
+      "penalty": "administrative fine up to 375 000 € for a legal person (L131-4)",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "Website, outside the books; out of scope. Out of scope by the user's decision of 2026-12-14: website and marketing duties are not an accounting matter."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/256"
+    },
+    {
+      "id": "OTH-DISTANCE-SELLING",
+      "domain": "other",
+      "label": "Distance and off-premises consumer contracts: pre-contractual information, 'commande avec obligation de paiement' button, confirmation on a durable medium, 14-day withdrawal right and refund within 14 days",
+      "source": [
+        "C. consom. art. L221-5",
+        "C. consom. art. L221-14",
+        "C. consom. art. L221-18",
+        "C. consom. art. L221-24",
+        "C. consom. art. L242-10",
+        "C. consom. art. L242-13"
+      ],
+      "when": "if it sells to consumers online, by phone or off premises",
+      "cases": [
+        "consumer-sales"
+      ],
+      "issue": "consumer-sales",
+      "frequency": "each sale",
+      "penalty": "administrative fine up to 75 000 € for a legal person (L242-10, L242-13); without the withdrawal information the period runs for 12 more months",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Commercial compliance; Kledg could account for refunds after withdrawal (credit notes), already possible."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/256"
+    },
+    {
+      "id": "OTH-SUBSCRIPTION-RENEWAL",
+      "domain": "other",
+      "label": "Consumer service contracts with tacit renewal: inform the consumer one to three months before the deadline that he may refuse it, and offer online termination in three clicks",
+      "source": [
+        "C. consom. art. L215-1",
+        "C. consom. art. L215-1-1",
+        "C. consom. art. L241-3-1"
+      ],
+      "when": "if it sells subscriptions or renewable services to consumers or non-professionals",
+      "cases": [
+        "consumer-sales"
+      ],
+      "issue": "consumer-sales",
+      "frequency": "each renewal",
+      "penalty": "the consumer may terminate at any time and be refunded; administrative fine up to 75 000 € for the termination function (L241-3-1)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Commercial compliance, outside the books."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/256"
+    },
+    {
+      "id": "OTH-CONSUMER-PRECONTRACT-INFO",
+      "domain": "other",
+      "label": "Before a consumer is bound, give the essential characteristics, the price, the delivery date, the identity and contact details, the legal guarantees, and the mediator",
+      "source": [
+        "C. consom. art. L111-1",
+        "C. consom. art. L131-1"
+      ],
+      "when": "every sale to consumers",
+      "cases": [
+        "consumer-sales"
+      ],
+      "issue": "consumer-sales",
+      "frequency": "each sale",
+      "penalty": "administrative fine up to 15 000 € for a legal person (L131-1)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Commercial compliance; out of the books like OTH-CONSUMER-MEDIATOR."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/256"
+    },
+    {
+      "id": "OTH-CONSUMER-PRICES",
+      "domain": "other",
+      "label": "Display prices to consumers (marking, labelling, display) as the arrêtés require, and announce any price reduction against the lowest price of the previous 30 days",
+      "source": [
+        "C. consom. art. L112-1",
+        "C. consom. art. L112-1-1",
+        "C. consom. art. L131-5"
+      ],
+      "when": "every sale of goods or services to consumers",
+      "cases": [
+        "consumer-sales"
+      ],
+      "issue": "consumer-sales",
+      "frequency": "permanent",
+      "penalty": "administrative fine up to 15 000 € for a legal person (L131-5); misleading reductions are deceptive practices",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Commercial compliance, outside the books."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/256"
+    },
+    {
+      "id": "OTH-LEGAL-GUARANTEE",
+      "domain": "other",
+      "label": "Deliver goods in conformity and answer for defects appearing within two years (legal conformity guarantee), and state the legal guarantees in the terms of sale",
+      "source": [
+        "C. consom. art. L217-3",
+        "C. consom. art. L217-5",
+        "C. consom. art. L111-1, 6°",
+        "C. consom. art. D211-2"
+      ],
+      "when": "sales of goods (and digital content or services) to consumers",
+      "cases": [
+        "consumer-sales"
+      ],
+      "issue": "consumer-sales",
+      "frequency": "each sale, two years",
+      "penalty": "repair, replacement, price reduction or rescission; information failure fined under L131-1",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Commercial compliance; Kledg could suggest a provision for warranty returns (PCG 1511)."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/256"
+    },
+    {
+      "id": "OTH-CONSUMER-CONTRACT-ARCHIVING",
+      "domain": "other",
+      "label": "Keep electronic consumer contracts of 120 € or more for ten years and give the consumer access on request",
+      "source": [
+        "C. consom. art. L213-1",
+        "C. consom. art. D213-1",
+        "C. consom. art. D213-2"
+      ],
+      "when": "electronic contracts with consumers of 120 € or more",
+      "cases": [
+        "consumer-sales"
+      ],
+      "issue": "consumer-sales",
+      "frequency": "each contract, ten years",
+      "penalty": "none specific",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg keeps invoices 10 years (ACC-RETENTION); contracts themselves are outside Kledg."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/256"
+    },
+    {
+      "id": "OTH-CASH-ACCEPTANCE",
+      "domain": "other",
+      "label": "Accept coins and banknotes that are legal tender from consumers at their face value",
+      "source": [
+        "C. pén. art. R642-3"
+      ],
+      "when": "sales to consumers paid on the spot (within the cash limit of OTH-CASH-PAYMENT-LIMIT)",
+      "cases": [
+        "consumer-sales"
+      ],
+      "issue": "consumer-sales",
+      "frequency": "each sale",
+      "penalty": "fine of the 2nd class (150 €)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Shop practice, outside the books."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/256"
+    },
+    {
+      "id": "OTH-PUBLIC-ACCESSIBILITY-REGISTER",
+      "domain": "other",
+      "label": "Public accessibility register of an establishment open to the public (ERP), kept available to visitors",
+      "source": [
+        "CCH art. L164-1",
+        "CCH art. R164-6"
+      ],
+      "when": "if it runs premises open to the public (shop, reception office)",
+      "cases": [
+        "consumer-sales"
+      ],
+      "issue": "consumer-sales",
+      "frequency": "permanent",
+      "penalty": "none specific for the register",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Premises compliance, outside the books."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/256"
+    },
+    {
+      "id": "OTH-DECENNIAL-INSURANCE",
+      "domain": "other",
+      "label": "Ten-year liability insurance (décennale) for construction work, and dommages-ouvrage insurance when the company has building work done as owner",
+      "source": [
+        "C. assur. art. L241-1",
+        "C. assur. art. L242-1",
+        "C. assur. art. L243-3"
+      ],
+      "when": "construction activity (décennale); owner commissioning building works (dommages-ouvrage)",
+      "cases": [
+        "regulated-activity"
+      ],
+      "issue": "regulated-activities",
+      "frequency": "permanent; each building project",
+      "penalty": "six months and 75 000 € (L243-3)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Regulated activity; outside the books."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/264"
+    },
+    {
+      "id": "OTH-TERTIARY-ENERGY",
+      "domain": "other",
+      "label": "Tertiary decree: declare each year on OPERAT the activities, surfaces and energy consumption of tertiary premises of 1 000 m² or more, and reach the reduction targets (-40 % in 2030)",
+      "source": [
+        "CCH art. L174-1",
+        "CCH art. R174-27"
+      ],
+      "when": "owner and tenant of buildings or parts of buildings used for tertiary activity totalling at least 1 000 m²",
+      "cases": [
+        "premises-rented-declaration"
+      ],
+      "issue": "premises",
+      "frequency": "each year (consumption of year N declared by 30 September N+1)",
+      "penalty": "formal notice, publication of failures (name and shame) and administrative fine (L174-1)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Large premises only; the premises module could hold the surface and trigger a reminder."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/262"
+    },
+    {
+      "id": "OTH-ANTI-CORRUPTION",
+      "domain": "other",
+      "label": "Anti-corruption programme (Sapin II): code of conduct, internal alert, risk mapping, third-party assessment, accounting controls, training, disciplinary regime, internal audit",
+      "source": [
+        "Loi n° 2016-1691 du 9 décembre 2016, art. 17"
+      ],
+      "when": "companies (or groups with a French parent) with at least 500 employees and a turnover above 100 M€",
+      "cases": [
+        "large-company"
+      ],
+      "issue": "large-companies",
+      "frequency": "permanent",
+      "penalty": "AFA sanctions commission: up to 200 000 € for the dirigeants and 1 M€ for the company (art. 17, V)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Large companies only, outside Kledg's target."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/260"
+    },
+    {
+      "id": "OTH-DUTY-OF-VIGILANCE",
+      "domain": "other",
+      "label": "Vigilance plan on human rights, health and safety and the environment for the group and its suppliers, published with its implementation report in the management report",
+      "source": [
+        "C. com. art. L225-102-1",
+        "C. com. art. L227-1"
+      ],
+      "when": "companies with at least 5 000 employees in France or 10 000 worldwide with their subsidiaries, at the closing of two consecutive exercices",
+      "cases": [
+        "large-company",
+        "group"
+      ],
+      "frequency": "each exercice",
+      "penalty": "court injunction under penalty payment and civil liability for the damage the plan would have prevented",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Very large groups only, outside Kledg's target. Note: since 1 January 2025 the duty is in L225-102-1 (formerly L225-102-4)."
+      },
+      "law": []
+    },
+    {
+      "id": "OTH-GHG-REPORT",
+      "domain": "other",
+      "label": "Greenhouse gas emissions report (BEGES) with a transition plan, published every four years",
+      "source": [
+        "C. env. art. L229-25"
+      ],
+      "when": "private legal persons employing more than 500 people (250 in overseas regions and departments)",
+      "cases": [
+        "large-company"
+      ],
+      "issue": "large-companies",
+      "frequency": "every four years",
+      "penalty": "administrative fine up to 50 000 €, 100 000 € on repeat (L229-25, III)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Large companies only."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/260"
+    },
+    {
+      "id": "OTH-ENERGY-AUDIT",
+      "domain": "other",
+      "label": "Energy audit every four years, or a certified energy management system, depending on the energy consumption",
+      "source": [
+        "C. énergie art. L233-1",
+        "C. énergie art. L233-4"
+      ],
+      "when": "companies registered at the RCS whose average annual final energy consumption is at least 2,75 GWh (audit) or 23,6 GWh (management system)",
+      "cases": [
+        "large-company"
+      ],
+      "issue": "large-companies",
+      "frequency": "every four years",
+      "penalty": "after formal notice, fine up to 2 % of turnover, 4 % on repeat (L233-4)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Large energy consumers only."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/260"
+    },
+    {
+      "id": "OTH-GDPR-DPO",
+      "domain": "other",
+      "label": "Appoint a data protection officer (DPO) and carry out a data protection impact assessment before any processing likely to result in a high risk",
+      "source": [
+        "Règlement (UE) 2016/679, art. 35",
+        "Règlement (UE) 2016/679, art. 37",
+        "Règlement (UE) 2016/679, art. 83, 4"
+      ],
+      "when": "DPO: when the core activities consist of regular and systematic monitoring of people on a large scale, or of sensitive data on a large scale; impact assessment: each processing likely to result in a high risk",
+      "cases": [
+        "large-scale-personal-data"
+      ],
+      "frequency": "permanent; each new high-risk processing",
+      "penalty": "administrative fine by the CNIL up to 10 M€ or 2 % of worldwide turnover (RGPD art. 83, 4)",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "Not in Kledg; outside the books. Out of scope by the user's decision of 2026-12-14: GDPR duties of the company are not an accounting matter."
       },
       "law": []
     }

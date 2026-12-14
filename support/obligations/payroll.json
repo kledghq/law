@@ -7,18 +7,23 @@
       "source": [
         "CSS art. L133-5-3",
         "CSS art. R133-14",
-        "CSS art. R243-6"
+        "CSS art. R243-6",
+        "CSS art. L133-5-4",
+        "CSS art. R243-16",
+        "CSS art. L921-1",
+        "CSS art. L311-3, 23°"
       ],
       "applies": {
         "employer": [
           "yes"
         ]
       },
-      "when": "pays employees, or a director affiliated to the general scheme (president of an SAS or SASU, managing directors of an SA, minority gérant of a SARL: CSS art. L311-3, 11°, 12° and 23°)",
+      "when": "pays employees, or a director affiliated to the general scheme (president of an SAS or SASU: CSS art. L311-3, 23°; managing directors of an SA: 12°; minority gérant of a SARL: 11°)",
       "cases": [
         "president-paid"
       ],
       "frequency": "each month, by the 5th (50 employees or more paid in the month worked) or the 15th of the following month",
+      "penalty": "DSN late or wrong: up to 1,5 % of the monthly social security ceiling per person (CSS art. L133-5-4, R133-14); late payment: 5 % plus 0,2 % a month (CSS art. R243-16)",
       "kledg": {
         "status": "supported",
         "where": [
@@ -36,7 +41,7 @@
           "lib/deadlines/rules.ts",
           "app/api/companies/[id]/payroll/periods/reopen/route.ts"
         ],
-        "note": "writeDsn writes the monthly file (norm P26V01, S10 to S90) from the payslips, with the payment blocks to the URSSAF, AGIRC-ARRCO and DGFiP, the président block (nature 80), the montant net social (S21.G00.58 type 03), the payment date (S21.G00.50.001), the versement mobilité (CTP 900 with its rate and the INSEE code of the commune of the establishment, base 57 and individual code 081, computed with mobilityPaymentLiability and mobilityPayment), the death cover of cadres (blocks 15 and 70, base 31, code 059) and in April the solde of the taxe d'apprentissage (CTP 995, cotisation établissement 076); what the file needs and Kledg lacks (INSEE code, death-cover contract, rate identifier, NIR...) is refused with the list to fill in. dsnDeadline gives the 5th or 15th deadline (headcount and payment date, moved past weekends and public holidays) on the month page and in the deadlines calendar (category Paie), for each month computed whose DSN is not exported and, estimated, for each month not computed while a contract runs; a month computed in Kledg closes only once its DSN is exported (CSS art. L133-5-3) (tests dsn.test.ts, payroll.db.test.ts, engine.test.ts). A monthly DSN exported again replaces the one sent (type 03 annule et remplace intégral, S20.G00.05.006 naming it), until the day before its deadline (cahier technique §1.4.3.3, the deadline from dsnDeadline); reopenPayPeriod reopens the last month closed by its DSN within that window, to compute it and replace its DSN, every exported file kept. The event DSNs are PAY-DSN-EVENT. Simple case (the président or a few employees, one establishment, a monthly DSN normal or replacing one); outside it: fractions, a versement mobilité of several communes or additional, the payment to the death-cover insurer (blocks 20 and 55), and the earlier sending of R133-14, I, second paragraph. Reviewed against the code on 2026-12-14 (Kledg branch claude/dsn-events)."
+        "note": "writeDsn writes the monthly file (norm P26V01, S10 to S90) from the payslips, with the payment blocks to the URSSAF, AGIRC-ARRCO and DGFiP, the président block (nature 80), the montant net social (S21.G00.58 type 03), the payment date (S21.G00.50.001), the versement mobilité (CTP 900 with its rate and the INSEE code of the commune of the establishment, base 57 and individual code 081, computed with mobilityPaymentLiability and mobilityPayment), the death cover of cadres (blocks 15 and 70, base 31, code 059) and in April the solde of the taxe d'apprentissage (CTP 995, cotisation établissement 076); what the file needs and Kledg lacks (INSEE code, death-cover contract, rate identifier, NIR...) is refused with the list to fill in. dsnDeadline gives the 5th or 15th deadline (headcount and payment date, moved past weekends and public holidays) on the month page and in the deadlines calendar (category Paie), for each month computed whose DSN is not exported and, estimated, for each month not computed while a contract runs; a month computed in Kledg closes only once its DSN is exported (CSS art. L133-5-3) (tests dsn.test.ts, payroll.db.test.ts, engine.test.ts). A monthly DSN exported again replaces the one sent (type 03 annule et remplace intégral, S20.G00.05.006 naming it), until the day before its deadline (cahier technique §1.4.3.3, the deadline from dsnDeadline); reopenPayPeriod reopens the last month closed by its DSN within that window, to compute it and replace its DSN, every exported file kept. The event DSNs are PAY-DSN-EVENT. Simple case (the président or a few employees, one establishment, a monthly DSN normal or replacing one); outside it: fractions, a versement mobilité of several communes or additional, the payment to the death-cover insurer (blocks 20 and 55), and the earlier sending of R133-14, I, second paragraph. Reviewed against the code on 2026-12-14 (Kledg branch claude/dsn-events). Also required: affiliation to an Agirc-Arrco institution at the first paid person, président included (CSS art. L921-1); Kledg's payroll settings take the AGIRC-ARRCO institution the DSN pays."
       },
       "law": [
         "oldAgeContributions",
@@ -135,7 +140,8 @@
       "domain": "payroll",
       "label": "Payslip (bulletin de paie) given at each payment of the salary",
       "source": [
-        "C. trav. art. L3243-2"
+        "C. trav. art. L3243-2",
+        "Arrêté du 10 décembre 2002 relatif à l'évaluation des avantages en nature"
       ],
       "applies": {
         "employer": [
@@ -148,7 +154,7 @@
       ],
       "frequency": "each pay",
       "kledg": {
-        "status": "supported",
+        "status": "partial",
         "where": [
           "lib/payroll/compute-payslip.ts",
           "lib/payroll/payslip-layout.ts",
@@ -157,7 +163,7 @@
           "components/features/payroll/payslip-view.tsx",
           "docs/paie.md"
         ],
-        "note": "computePayslip computes the gross pay and the contributions with the law package (minimumWage, overtimePremium, generalReduction, the contributions of each risk, defaultWithholding) and exportPayslip renders the PDF for employees and the président. The PDF carries the mentions of C. trav. R3243-1: employer, SIRET, APE code, collective agreement (IDCC or none), URSSAF, employee and job (cadre or not), contract and start date, period and hours, gross items, contributions laid out as the simplified model of R3243-2 (arrêté du 25 février 2016, art. 1, payslipLayout: Santé, AT/MP, Retraite, Famille, Assurance chômage, Apec, Autres charges dues par l'employeur, statutory contributions, CSG and CRDS, reductions), the reduction of contributions, net before tax, the PAS with its base, rate and amount, net paid, montant net social, total paid by the employer, the payment date, the year to date and the retention mention of R3243-5. Each payslip has its own page with its computed lines and sources (tests compute-payslip.test.ts, payslip-layout.test.ts, payroll.db.test.ts, payroll-page.test.tsx). Simple case: the président of a SASU and employees in CDI or CDD; outside it (docs/paie.md): sick leave, paid leave accrual (paidLeaveAccrual not called), mutuelle, expense allowances and meal vouchers, apprentices, the minimum-wage top-up (minimumWageTopUp not called), the position in the conventional classification. Beta lifted and status reviewed against the code on 2026-12-14 (user decision: supported once the payroll UX is done, with evidence)."
+        "note": "computePayslip computes the gross pay and the contributions with the law package (minimumWage, overtimePremium, generalReduction, the contributions of each risk, defaultWithholding) and exportPayslip renders the PDF for employees and the président. The PDF carries the mentions of C. trav. R3243-1: employer, SIRET, APE code, collective agreement (IDCC or none), URSSAF, employee and job (cadre or not), contract and start date, period and hours, gross items, contributions laid out as the simplified model of R3243-2 (arrêté du 25 février 2016, art. 1, payslipLayout: Santé, AT/MP, Retraite, Famille, Assurance chômage, Apec, Autres charges dues par l'employeur, statutory contributions, CSG and CRDS, reductions), the reduction of contributions, net before tax, the PAS with its base, rate and amount, net paid, montant net social, total paid by the employer, the payment date, the year to date and the retention mention of R3243-5. Each payslip has its own page with its computed lines and sources (tests compute-payslip.test.ts, payslip-layout.test.ts, payroll.db.test.ts, payroll-page.test.tsx). Simple case: the président of a SASU and employees in CDI or CDD; outside it (docs/paie.md): sick leave, paid leave accrual (paidLeaveAccrual not called), mutuelle, expense allowances and meal vouchers, apprentices, the minimum-wage top-up (minimumWageTopUp not called), the position in the conventional classification. Beta lifted and status reviewed against the code on 2026-12-14 (user decision: supported once the payroll UX is done, with evidence). Also required: the benefits in kind of the président or employees (company car, housing, phone) valued under the arrêté du 10 décembre 2002 and put on the payslip. Partial: Kledg puts on the payslip the benefit in kind the user types but does not value it under the arrêté."
       },
       "law": [
         "monthlyPay",
@@ -173,7 +179,10 @@
       "domain": "payroll",
       "label": "Déclaration préalable à l'embauche (DPAE)",
       "source": [
-        "C. trav. art. L1221-10"
+        "C. trav. art. L1221-10",
+        "C. trav. art. R1227-1",
+        "C. trav. art. L8221-5",
+        "C. trav. art. L8224-1"
       ],
       "applies": {
         "employer": [
@@ -186,6 +195,7 @@
       ],
       "issue": "salaries",
       "frequency": "event-driven",
+      "penalty": "Fine of the 5th class (C. trav. art. R1227-1); travail dissimulé: 3 years' imprisonment and 45 000 € (C. trav. art. L8221-5, L8224-1)",
       "kledg": {
         "status": "missing",
         "where": [],
@@ -199,7 +209,10 @@
       "domain": "payroll",
       "label": "Registre unique du personnel",
       "source": [
-        "C. trav. art. L1221-13"
+        "C. trav. art. L1221-13",
+        "C. trav. art. L1221-13, third paragraph",
+        "C. trav. art. D1221-23",
+        "C. trav. art. R1227-7"
       ],
       "applies": {
         "employer": [
@@ -212,10 +225,11 @@
       ],
       "issue": "salaries",
       "frequency": "kept up to date at each hiring and departure",
+      "penalty": "Fine of the 4th class per employee (C. trav. art. R1227-7)",
       "kledg": {
         "status": "missing",
         "where": [],
-        "note": "Not in Kledg. Supporting it would take employee records (entry and exit dates, job, contract) exported in order of hiring. Does not bind a SASU whose only paid person is its président: a mandat social is not an employment contract (C. trav. L1221-10, L1221-13); binds it from its first employee."
+        "note": "Not in Kledg. Supporting it would take employee records (entry and exit dates, job, contract) exported in order of hiring. Does not bind a SASU whose only paid person is its président: a mandat social is not an employment contract (C. trav. L1221-10, L1221-13); binds it from its first employee. Also required: interns and service-civique volunteers in a separate part (C. trav. art. L1221-13, third paragraph), and the extra mentions per person: nationality, job, qualification, dates, work title of foreign workers (C. trav. art. D1221-23 and following)."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
@@ -227,7 +241,8 @@
       "source": [
         "C. trav. art. L1234-19",
         "C. trav. art. L1234-20",
-        "C. trav. art. R1234-9"
+        "C. trav. art. R1234-9",
+        "CSS art. L911-8"
       ],
       "applies": {
         "employer": [
@@ -247,7 +262,7 @@
           "lib/payroll/dsn/dsn-events.service.ts",
           "docs/paie.md"
         ],
-        "note": "The attestation for France Travail goes through the DSN signalement de fin du contrat de travail unique (C. trav. art. R1234-9; nature 07, see PAY-DSN-EVENT), which Kledg writes from the pay of the month of the end. The certificat de travail and the reçu pour solde de tout compte are not in Kledg, nor the indemnities of the law package on the payslip. Reviewed against the code on 2026-12-14 (Kledg branch claude/dsn-events)."
+        "note": "The attestation for France Travail goes through the DSN signalement de fin du contrat de travail unique (C. trav. art. R1234-9; nature 07, see PAY-DSN-EVENT), which Kledg writes from the pay of the month of the end. The certificat de travail and the reçu pour solde de tout compte are not in Kledg, nor the indemnities of the law package on the payslip. Reviewed against the code on 2026-12-14 (Kledg branch claude/dsn-events). Also required: the mention of the portabilité of health and death cover on the certificat de travail (CSS art. L911-8)."
       },
       "law": [
         "dismissalIndemnity",
@@ -497,7 +512,10 @@
       "domain": "payroll",
       "label": "Collective health insurance for employees (mutuelle d'entreprise), partly paid by the employer",
       "source": [
-        "CSS art. L911-7"
+        "CSS art. L911-7",
+        "CSS art. L911-1",
+        "CSS art. R242-1-6",
+        "CSS art. L911-8"
       ],
       "applies": {
         "employer": [
@@ -513,7 +531,7 @@
       "kledg": {
         "status": "missing",
         "where": [],
-        "note": "Not in Kledg; the remuneration simulator leaves out the mutuelle. An accounting app can only check that a contribution is booked each month."
+        "note": "Not in Kledg; the remuneration simulator leaves out the mutuelle. An accounting app can only check that a contribution is booked each month. Also required: the act setting up the cover (unilateral decision given in writing to each employee, agreement or referendum, CSS art. L911-1), the membership waivers the employee may choose (CSS art. R242-1-6), and the free continuation of cover after the contract ends (portabilité, CSS art. L911-8), at least as good as the collective agreement requires."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/265"
@@ -523,7 +541,8 @@
       "domain": "payroll",
       "label": "Membership of an occupational health service (service de prévention et de santé au travail)",
       "source": [
-        "C. trav. art. L4622-1"
+        "C. trav. art. L4622-1",
+        "C. trav. art. R4745-1"
       ],
       "applies": {
         "employer": [
@@ -536,6 +555,7 @@
       ],
       "issue": "salaries",
       "frequency": "continuous, yearly fee",
+      "penalty": "Fine of the 5th class (C. trav. art. R4745-1); the individual visits are PAY-MEDICAL-FOLLOWUP",
       "kledg": {
         "status": "missing",
         "where": [],
@@ -549,7 +569,14 @@
       "domain": "payroll",
       "label": "Declaration of a work accident to the CPAM",
       "source": [
-        "CSS art. L441-2"
+        "CSS art. L441-2",
+        "CSS art. R441-3",
+        "CSS art. L441-5",
+        "CSS art. L441-4",
+        "CSS art. D441-2",
+        "CSS art. R471-3",
+        "CSS art. L471-1",
+        "C. trav. art. D4711-3"
       ],
       "applies": {
         "employer": [
@@ -558,19 +585,18 @@
       },
       "when": "on each work accident the employer learns of",
       "cases": [
-        "employees"
+        "president-paid"
       ],
-      "issue": "salaries",
-      "frequency": "event-driven, within the delay set by regulation",
+      "frequency": "event-driven, within 48 hours (Sundays and holidays excluded)",
+      "penalty": "Fine of the 4th class, 5th on repeat (CSS art. R471-3), and recovery of all the benefits paid (CSS art. L471-1)",
       "kledg": {
         "status": "missing",
         "where": [],
-        "note": "Not in Kledg; it needs employee records."
+        "note": "Not in Kledg; it needs records of the persons covered (the président, employees). Also required: declare within 48 hours, Sundays and holidays excluded (CSS art. R441-3), hand the feuille d'accident to the victim (CSS art. L441-5), keep the copies of the declarations five years (C. trav. art. D4711-3), and, optionally, a register of minor accidents kept five years (CSS art. L441-4, D441-2). It applies to the paid président too, covered for work accidents under the general scheme (CSS art. L311-3, 23°), so the case is president-paid."
       },
       "law": [
         "workAccidentPricingMode"
-      ],
-      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
+      ]
     },
     {
       "id": "PAY-EQUALITY-INDEX",
@@ -603,7 +629,11 @@
       "domain": "payroll",
       "label": "Document unique d'évaluation des risques professionnels",
       "source": [
-        "C. trav. art. R4121-1"
+        "C. trav. art. R4121-1",
+        "C. trav. art. L4121-3-1",
+        "C. trav. art. R4121-2",
+        "C. trav. art. R4121-4",
+        "C. trav. art. R4741-1"
       ],
       "applies": {
         "employer": [
@@ -615,10 +645,11 @@
         "employees"
       ],
       "frequency": "kept up to date",
+      "penalty": "Fine of the 5th class (C. trav. art. R4741-1)",
       "kledg": {
         "status": "out-of-scope",
         "where": [],
-        "note": "An assessment of the workplace risks, not accounting data: no software can write it for the employer. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
+        "note": "An assessment of the workplace risks, not accounting data: no software can write it for the employer. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies. Also required: a yearly update from 11 employees and at every important change (C. trav. art. R4121-2), every version kept 40 years (C. trav. art. L4121-3-1, R4121-4), and a prevention programme from 50 employees."
       },
       "law": []
     },
@@ -677,7 +708,9 @@
       "domain": "payroll",
       "label": "Entretien de parcours professionnel with each employee",
       "source": [
-        "C. trav. art. L6315-1"
+        "C. trav. art. L6315-1, I and II",
+        "C. trav. art. L6323-13",
+        "C. trav. art. R6323-3"
       ],
       "applies": {
         "employer": [
@@ -688,11 +721,12 @@
       "cases": [
         "employees"
       ],
-      "frequency": "periodic, as the article sets",
+      "frequency": "within one year of hiring, then every four years, with a review every eight years",
+      "penalty": "From 50 employees, an abondement of 3 000 € to the employee's CPF when the reviews and training are missing (C. trav. art. L6323-13, R6323-3; new L6323-13 from 1 January 2027)",
       "kledg": {
         "status": "out-of-scope",
         "where": [],
-        "note": "An HR interview, not an accounting matter. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies."
+        "note": "An HR interview, not an accounting matter. Out of scope, accepted by the user on 2026-12-14: Kledg is first an accounting app for small companies. Also required: since the 2025 reform (loi n° 2025-1403 and loi n° 2025-989, version of 31 December 2025): the employee is told at hiring, the first interview takes place within one year, then every four years (no longer two), with a written copy and a review every eight years (C. trav. art. L6315-1, I and II)."
       },
       "law": []
     },
@@ -1122,6 +1156,786 @@
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/263"
+    },
+    {
+      "id": "PAY-WORK-AUTHORISATION",
+      "domain": "payroll",
+      "label": "Before hiring a foreign national, check with the préfecture that the work authorisation exists (unless registered with France Travail)",
+      "source": [
+        "C. trav. art. L5221-8",
+        "C. trav. art. R5221-41"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "before each hiring of a foreign national who is not a citizen of the EU, EEA or Switzerland",
+      "cases": [
+        "employees"
+      ],
+      "issue": "salaries",
+      "frequency": "event-driven, before hiring (request to the préfecture at least two working days before, per the arrêté)",
+      "penalty": "C. trav. art. L8256-2 (5 years' imprisonment and 30 000 € per foreign worker employed without title); administrative fine of C. trav. art. L8253-1 (contribution spéciale); the foreign-worker tax PAY-FOREIGN-WORKER-TAX is separate",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg. A hiring checklist on the employee record (nationality, title, date of the préfecture check) would cover it; the PAY-REGISTER entry already needs the nationality and the title (D1221-23)."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
+    },
+    {
+      "id": "PAY-AT-RATE",
+      "domain": "payroll",
+      "label": "Open the online AT/MP account (net-entreprises) to receive the notified work-accident contribution rate, and apply that rate",
+      "source": [
+        "CSS art. L242-5",
+        "CSS art. D242-6-2"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "every employer, including one whose only paid person is the président (assimilé salarié, covered for work accidents)",
+      "cases": [
+        "president-paid"
+      ],
+      "frequency": "once, then each yearly rate notification",
+      "penalty": "Penalty up to 1,5 % of the monthly social security ceiling per person in the headcount, set by arrêté (CSS art. L242-5)",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/payroll/compute-payslip.ts",
+          "lib/payroll/payroll-settings.service.ts"
+        ],
+        "note": "Kledg takes the notified rate as a setting (employer.accidentRateBp) and shows the pricing mode with workAccidentPricingMode (compute-payslip.ts); it does not remind the company to open the AT/MP account or to update the rate each year."
+      },
+      "law": []
+    },
+    {
+      "id": "PAY-SAFETY-TRAINING",
+      "domain": "payroll",
+      "label": "Practical safety training and information on health risks for each new employee, on change of post, for temps and at the doctor's request after a work stoppage",
+      "source": [
+        "C. trav. art. L4141-2",
+        "C. trav. art. R4141-2"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "every hiring or change of post",
+      "cases": [
+        "employees"
+      ],
+      "issue": "salaries",
+      "frequency": "event-driven",
+      "penalty": "Fine of 10 000 € per employee concerned (C. trav. art. L4741-1)",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "Proposed out of scope for an accounting app; could be a hiring checklist item. Out of scope by the user's decision of 2026-12-14: HR safety and staff-management duties are outside an accounting and payroll tool."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
+    },
+    {
+      "id": "PAY-WORKPLACE-SAFETY",
+      "domain": "payroll",
+      "label": "Workplace safety equipment and checks: first-aid kit and first-aid arrangements in writing, fire extinguishers, fire instructions and drills every six months where required, periodic electrical checks, reports kept five years",
+      "source": [
+        "C. trav. art. R4224-14",
+        "C. trav. art. R4224-16",
+        "C. trav. art. R4227-28",
+        "C. trav. art. R4227-37",
+        "C. trav. art. R4227-39",
+        "C. trav. art. R4226-16",
+        "C. trav. art. D4711-3"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "workplaces with employees; fire instructions and drills in establishments of more than 50 persons or with flammable materials (R4227-34); new R4227-37 from 2027-01-01",
+      "cases": [
+        "employees"
+      ],
+      "issue": "salaries",
+      "frequency": "continuous; drills every six months; periodic checks",
+      "penalty": "Fine of 10 000 € per employee concerned (C. trav. art. L4741-1)",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "Proposed out of scope for an accounting app; at most a reminder. Out of scope by the user's decision of 2026-12-14: HR safety and staff-management duties are outside an accounting and payroll tool."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
+    },
+    {
+      "id": "PAY-CONTRACT-FORMS",
+      "domain": "payroll",
+      "label": "Written contracts where the law requires them, in French: fixed-term contract with its precise reason and mentions, given within two working days; part-time contract with hours and their distribution",
+      "source": [
+        "C. trav. art. L1242-12",
+        "C. trav. art. L1242-13",
+        "C. trav. art. L3123-6",
+        "C. trav. art. L1221-3"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "each fixed-term (CDD) or part-time hire; any written contract in French",
+      "cases": [
+        "employees"
+      ],
+      "issue": "salaries",
+      "frequency": "event-driven, at hiring",
+      "penalty": "CDD without writing or reason: deemed open-ended (L1242-12) and fine of 3 750 € (C. trav. art. L1248-6); requalification indemnity of at least one month (L1245-2); part-time contract without its mentions presumed full-time (case law); clauses not in French unenforceable against the employee (L1221-3)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg records the contract kind (permanent, fixed_term) and computes the CDD end indemnity and CPF-CDD, but generates no contract and does not check the mentions or the two-day transmission."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
+    },
+    {
+      "id": "PAY-MEDICAL-FOLLOWUP",
+      "domain": "payroll",
+      "label": "Individual health follow-up of each employee by the occupational health service: visite d'information et de prévention within three months of taking up the job, renewed at most every five years, reinforced follow-up for risky posts, return-to-work examination and mid-career visit",
+      "source": [
+        "C. trav. art. L4624-1",
+        "C. trav. art. R4624-10",
+        "C. trav. art. R4624-16",
+        "C. trav. art. R4624-22",
+        "C. trav. art. R4624-31",
+        "C. trav. art. L4624-2-2"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "every employee (not the président under a mandat social alone)",
+      "cases": [
+        "employees"
+      ],
+      "issue": "salaries",
+      "frequency": "event-driven (hiring, return after leave, age 45) and at most every five years",
+      "penalty": "Fine of the 5th class (C. trav. art. R4745-3); civil liability (breach of the safety obligation)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg. PAY-OCCUPATIONAL-HEALTH covers only the membership; due dates per employee (hiring date + 3 months, + 5 years, 45th birthday) could be computed from the employee records Kledg already has."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
+    },
+    {
+      "id": "PAY-PAID-LEAVE",
+      "domain": "payroll",
+      "label": "Paid leave: inform staff of the leave period two months ahead and of the order of departures one month ahead; after a sick leave, tell the employee within a month his remaining days and their deadline (paid leave now accrues during sick leave)",
+      "source": [
+        "C. trav. art. D3141-5",
+        "C. trav. art. D3141-6",
+        "C. trav. art. L3141-19-3",
+        "C. trav. art. L3141-5"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "every employee",
+      "cases": [
+        "employees"
+      ],
+      "issue": "salaries",
+      "frequency": "each year, and after each sick leave",
+      "penalty": "Fine of the 5th class per employee (C. trav. art. R3143-1)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "None of these notices is in Kledg. compute-payslip.ts only pays the leave days taken with salary maintained and notes the dixième comparison; no leave balance, no accrual during sick leave, no L3141-19-3 notice (which may be printed on the payslip)."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
+    },
+    {
+      "id": "PAY-WORKING-TIME-RECORDS",
+      "domain": "payroll",
+      "label": "Record the working time: posted collective hours, or for employees on individual hours daily recording and weekly totals, kept one year for the labour inspectorate",
+      "source": [
+        "C. trav. art. L3171-1",
+        "C. trav. art. L3171-2",
+        "C. trav. art. D3171-8",
+        "C. trav. art. D3171-16"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "every employee not on a forfait-jours",
+      "cases": [
+        "employees"
+      ],
+      "issue": "salaries",
+      "frequency": "daily and weekly; retention one year",
+      "penalty": "Fine of the 4th class per employee (C. trav. art. R3173-2); not presenting the documents: 3rd class (R3173-3); overtime claims proven by the employee",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg takes overtime hours as payslip inputs (compute-payslip.ts) but keeps no time records."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
+    },
+    {
+      "id": "PAY-DISPLAYS",
+      "domain": "payroll",
+      "label": "Mandatory information and notices to staff (by any means): anti-discrimination and equal-pay texts, moral and sexual harassment texts with contacts, addresses of occupational doctor, emergency services and labour inspectorate, working hours, collective agreements notice, paid-leave period, fire instructions, no-smoking sign, règlement intérieur where one exists",
+      "source": [
+        "C. trav. art. L1142-6",
+        "C. trav. art. R3221-2",
+        "C. trav. art. L1152-4",
+        "C. trav. art. L1153-5",
+        "C. trav. art. D1151-1",
+        "C. trav. art. D4711-1",
+        "C. trav. art. L3171-1",
+        "C. trav. art. R2262-3",
+        "C. trav. art. D3141-5",
+        "C. trav. art. R4227-37",
+        "C. trav. art. R1321-1",
+        "C. santé publ. art. R3512-7"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "from the first employee, in the workplace and where hiring takes place; R4227-37 is replaced by a new version on 2027-01-01",
+      "cases": [
+        "employees"
+      ],
+      "issue": "salaries",
+      "frequency": "continuous, updated on each change",
+      "penalty": "Collective agreements notice: fine of the 4th class (C. trav. art. R2263-1); working hours: fine of the 4th class per employee (C. trav. art. R3173-2); paid-leave rules: 5th class per employee (R3143-1)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg. A generated poster or intranet page filled with the company's data (IDCC, occupational health service, inspectorate, hours, leave period) would cover most items."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
+    },
+    {
+      "id": "PAY-COLLECTIVE-AGREEMENT",
+      "domain": "payroll",
+      "label": "Identify the collective agreement of the main activity, apply its minimum wages and clauses, keep an up-to-date copy available to staff and tell each employee which agreements apply",
+      "source": [
+        "C. trav. art. L2261-2",
+        "C. trav. art. R2262-1",
+        "C. trav. art. R2262-3",
+        "C. trav. art. R3243-1"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "from the first employee (the président's mandat social is outside the agreement)",
+      "cases": [
+        "employees"
+      ],
+      "issue": "salaries",
+      "frequency": "continuous; on each amendment of the agreement",
+      "penalty": "Paying below the minimum wages of an extended agreement: fine of the 4th class per employee (C. trav. art. R2263-3); notice missing: 4th class (R2263-1)",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/payroll/schemas.ts",
+          "lib/payroll/manage-employees.service.ts",
+          "lib/payroll/export-payslip.service.tsx"
+        ],
+        "note": "Kledg stores the IDCC (lib/payroll/schemas.ts, manage-employees.service.ts) and prints it on the payslip (export-payslip.service.tsx); it does not check the agreement's minimum wages or other clauses (prévoyance, seniority bonuses)."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
+    },
+    {
+      "id": "PAY-POSTED-WORKERS",
+      "domain": "payroll",
+      "label": "Client of a foreign provider that posts workers in France: check before the posting that the provider filed the SIPSI declaration and appointed a representative, or file a declaration itself",
+      "source": [
+        "C. trav. art. L1262-4-1",
+        "C. trav. art. L1264-2"
+      ],
+      "when": "if the company contracts with a foreign service provider posting workers in France",
+      "cases": [
+        "posted-workers"
+      ],
+      "frequency": "event-driven, before each posting",
+      "penalty": "Administrative fine up to 4 000 € per posted worker, 8 000 € on repeat within two years, total capped at 500 000 € (C. trav. art. L1264-2, L1264-3)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg; a supplier flag (foreign provider working on site) in the third-party file could trigger the check, like OTH-VIGILANCE."
+      },
+      "law": []
+    },
+    {
+      "id": "PAY-INTERNS",
+      "domain": "payroll",
+      "label": "Interns: tripartite internship agreement, monthly gratification beyond two months, entry in the personnel register and the cap on interns",
+      "source": [
+        "C. éduc. art. L124-1",
+        "C. éduc. art. L124-6",
+        "C. éduc. art. L124-8",
+        "C. trav. art. L1221-13"
+      ],
+      "when": "if the company hosts interns (stagiaires) under an internship agreement",
+      "cases": [
+        "interns"
+      ],
+      "frequency": "event-driven; gratification monthly",
+      "penalty": "Administrative fine up to 2 000 € per intern, 4 000 € on repeat (C. éduc. art. L124-17); requalification as an employment contract if the internship is a job",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg (no intern record or gratification computation)."
+      },
+      "law": []
+    },
+    {
+      "id": "PAY-WHISTLEBLOWING",
+      "domain": "payroll",
+      "label": "Internal whistleblowing procedure (collection and handling of reports), after consulting the staff representatives",
+      "source": [
+        "Loi n° 2016-1691 du 9 décembre 2016, art. 8, I, B",
+        "Décret n° 2022-1284 du 3 octobre 2022"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "50 employees or more",
+      "cases": [
+        "headcount-50"
+      ],
+      "issue": "headcount-thresholds",
+      "frequency": "once, kept up to date",
+      "penalty": "No direct fine for a missing procedure; obstructing a report: one year's imprisonment and 15 000 € (Loi n° 2016-1691, art. 13, I)",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "Proposed out of scope for an accounting app. Out of scope by the user's decision of 2026-12-14: HR safety and staff-management duties are outside an accounting and payroll tool."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/259"
+    },
+    {
+      "id": "PAY-BDESE",
+      "domain": "payroll",
+      "label": "Base de données économiques, sociales et environnementales made available to the CSE",
+      "source": [
+        "C. trav. art. L2312-18"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "50 employees or more (with a CSE)",
+      "cases": [
+        "headcount-50"
+      ],
+      "issue": "headcount-thresholds",
+      "frequency": "continuous, updated for the recurring consultations",
+      "penalty": "Délit d'entrave (C. trav. art. L2317-1: fine of 7 500 €)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg holds part of the economic data (accounts); not built."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/259"
+    },
+    {
+      "id": "PAY-TERMINATION-CONTRIBUTION",
+      "domain": "payroll",
+      "label": "Employer contribution of 30 % on the part of the indemnities of a rupture conventionnelle or a forced retirement that is exempt from social contributions, declared in the DSN",
+      "source": [
+        "CSS art. L137-12"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "on a rupture conventionnelle (individual) or a mise à la retraite",
+      "cases": [
+        "employees",
+        "events-rare"
+      ],
+      "frequency": "event-driven, with the DSN of the payment",
+      "penalty": "Late-payment surcharges of 5 % plus 0,2 % a month (CSS art. R243-16)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg's law package has conventionalTerminationFloor for the indemnity but the contribution is not computed on the payslip or the DSN."
+      },
+      "law": []
+    },
+    {
+      "id": "PAY-DISMISSAL-PROCEDURE",
+      "domain": "payroll",
+      "label": "Termination procedures: prior interview convened by registered letter at least five working days ahead and a reasoned dismissal letter; homologation request of a rupture conventionnelle after the withdrawal period",
+      "source": [
+        "C. trav. art. L1232-2",
+        "C. trav. art. L1232-6",
+        "C. trav. art. L1237-14"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "when ending an open-ended employment contract",
+      "cases": [
+        "employees",
+        "events-rare"
+      ],
+      "frequency": "event-driven",
+      "penalty": "Irregular procedure: indemnity up to one month's pay (C. trav. art. L1235-2); unhomologated rupture conventionnelle is void (L1237-14)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg (only the indemnity amounts in the law package)."
+      },
+      "law": []
+    },
+    {
+      "id": "PAY-WORK-INFO",
+      "domain": "payroll",
+      "label": "Give each employee written information on the main terms of the employment relationship (identity, place, job, start date, trial period, pay, working time, leave, notice, collective agreements, social protection bodies), part within 7 days and the rest within one month",
+      "source": [
+        "C. trav. art. L1221-5-1",
+        "C. trav. art. R1221-34",
+        "C. trav. art. R1221-35",
+        "C. trav. art. R1221-36",
+        "C. trav. art. R1221-39",
+        "C. trav. art. R2262-1, 1°"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "each hiring under an employment contract (Directive (UE) 2019/1152, in force since 2023-11-01); extra information for work abroad over four consecutive weeks (R1221-36)",
+      "cases": [
+        "employees"
+      ],
+      "issue": "salaries",
+      "frequency": "event-driven: 7 calendar days (items 1° to 5°, 7°, 11°, 12°) and one month (others) after hiring; on each change",
+      "penalty": "No criminal fine; the employee may go to court after a formal notice (L1221-5-1, al. 2); damages",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg has employee records (lib/payroll/manage-employees.service.ts) but produces no contract or information document. A generated information letter from the employee record (arrêté models of R1221-38) would cover it."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
+    },
+    {
+      "id": "PAY-FORFAIT-JOURS",
+      "domain": "payroll",
+      "label": "Forfait-jours employees: a collective agreement or the substitute rules, a control document of days worked, a regular check of the workload and a periodic interview",
+      "source": [
+        "C. trav. art. L3121-64",
+        "C. trav. art. L3121-65",
+        "C. trav. art. L3121-60"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "if an employee (cadre) is on an annual forfait in days",
+      "cases": [
+        "employees"
+      ],
+      "issue": "salaries",
+      "frequency": "continuous; interview at least yearly (L3121-65, I, 3°)",
+      "penalty": "Agreement void or not followed: the forfait is ineffective and overtime is due (case law, Cass. soc.)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
+    },
+    {
+      "id": "PAY-SICK-PAY",
+      "domain": "payroll",
+      "label": "Employer top-up of the daily sickness allowance (90 % then two thirds of pay) for employees with one year of service, after the waiting period",
+      "source": [
+        "C. trav. art. L1226-1",
+        "C. trav. art. D1226-1"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "employee with one year of service off sick or injured with a medical certificate (better terms in many collective agreements)",
+      "cases": [
+        "employees"
+      ],
+      "issue": "salaries",
+      "frequency": "event-driven, during each sick leave",
+      "penalty": "Civil: back pay claim before the conseil de prud'hommes",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg (no sickness absence or IJSS subrogation in the payslip; the event DSN for sick leave is handled in PAY-DSN by another session)."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
+    },
+    {
+      "id": "PAY-TRANSPORT",
+      "domain": "payroll",
+      "label": "Pay half of the employees' public transport or public bike-hire passes between home and work",
+      "source": [
+        "C. trav. art. L3261-2",
+        "C. trav. art. R3261-1"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "every employee who buys such a pass (the président under a mandat social is not covered)",
+      "cases": [
+        "employees"
+      ],
+      "issue": "salaries",
+      "frequency": "each month, on the payslip",
+      "penalty": "Civil: claim of the employee",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg's payslip (no transport reimbursement line)."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
+    },
+    {
+      "id": "PAY-SALARY-PAYMENT",
+      "domain": "payroll",
+      "label": "Pay salaries monthly, by bank transfer or crossed cheque above 1 500 € a month, to an account of the employee",
+      "source": [
+        "C. trav. art. L3242-1",
+        "C. trav. art. L3241-1"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "every employee",
+      "cases": [
+        "employees"
+      ],
+      "issue": "salaries",
+      "frequency": "each month",
+      "penalty": "Fine of the 3rd class (C. trav. art. R3246-1)",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/payroll/payroll-entry.ts"
+        ],
+        "note": "Kledg books the net pay payment (payroll-entry.ts) and records the payment date in the DSN; no check of the payment means."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
+    },
+    {
+      "id": "PAY-APPRENTICE-CONTRACT",
+      "domain": "payroll",
+      "label": "Send each apprenticeship contract, with the training convention, to the OPCO for filing within five working days of its start",
+      "source": [
+        "C. trav. art. L6224-1",
+        "C. trav. art. D6224-1"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "each apprenticeship contract",
+      "cases": [
+        "employees"
+      ],
+      "issue": "salaries",
+      "frequency": "event-driven, five working days",
+      "penalty": "OPCO refuses to file it: no funding of the training and no hiring aid",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg computes the payslip of an apprentice (compute-payslip.ts) but does not track the contract filing."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
+    },
+    {
+      "id": "PAY-AGREEMENTS-FILING",
+      "domain": "payroll",
+      "label": "File company agreements (intéressement, participation, working time, etc.) on the TéléAccords platform",
+      "source": [
+        "C. trav. art. D2231-2, II",
+        "C. trav. art. L3313-3"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "when the company signs a collective agreement or an intéressement/participation agreement",
+      "cases": [
+        "employees"
+      ],
+      "issue": "salaries",
+      "frequency": "event-driven",
+      "penalty": "Agreement not enforceable; the social exemptions of intéressement and participation are lost if not filed (L3313-3, L3323-4)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
+    },
+    {
+      "id": "PAY-VALUE-SHARING-11",
+      "domain": "payroll",
+      "label": "Value-sharing in companies of 11 to 49 employees with a net tax profit of at least 1 % of turnover three years in a row: participation, intéressement, a contribution to an employee savings plan or a prime de partage de la valeur",
+      "source": [
+        "Loi n° 2023-1107 du 29 novembre 2023, art. 5"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "11 employees or more, not bound to participation, profit ≥ 1 % of turnover for three consecutive exercices; exercices opened from 2025-01-01, experimental for five years from 2023-11-29",
+      "cases": [
+        "headcount-11"
+      ],
+      "issue": "headcount-thresholds",
+      "frequency": "each exercice",
+      "penalty": "No specific sanction in the text",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg has the tax profit and turnover (corporate tax module) so it could test the 1 % condition over three exercices and warn."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/259"
+    },
+    {
+      "id": "PAY-REFERENTS",
+      "domain": "payroll",
+      "label": "Referents: anti-sexual-harassment referent of the employer (250 employees) and of the CSE (any CSE), disability referent (250 employees)",
+      "source": [
+        "C. trav. art. L1153-5-1",
+        "C. trav. art. L2314-1",
+        "C. trav. art. L5213-6-1"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "CSE referent from 11 employees (with a CSE); employer referents from 250 employees",
+      "cases": [
+        "headcount-11"
+      ],
+      "issue": "headcount-thresholds",
+      "frequency": "once, kept designated",
+      "penalty": "No specific fine",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "Proposed out of scope; contacts belong in PAY-DISPLAYS. Out of scope by the user's decision of 2026-12-14: HR safety and staff-management duties are outside an accounting and payroll tool."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/259"
+    },
+    {
+      "id": "PAY-TRAINING-ADAPTATION",
+      "domain": "payroll",
+      "label": "Ensure the adaptation of employees to their job and maintain their employability (training)",
+      "source": [
+        "C. trav. art. L6321-1"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "every employer",
+      "cases": [
+        "employees"
+      ],
+      "issue": "salaries",
+      "frequency": "continuous",
+      "penalty": "Damages to the employee (case law)",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [],
+        "note": "Proposed out of scope; PAY-TRAINING-APPRENTICESHIP covers the contribution. Out of scope by the user's decision of 2026-12-14: HR safety and staff-management duties are outside an accounting and payroll tool."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
+    },
+    {
+      "id": "PAY-SOLIDARITY-DAY",
+      "domain": "payroll",
+      "label": "Set the arrangements of the journée de solidarité (one extra unpaid day) by agreement or, failing one, by employer decision",
+      "source": [
+        "C. trav. art. L3133-7",
+        "C. trav. art. L3133-11",
+        "C. trav. art. L3133-12"
+      ],
+      "applies": {
+        "employer": [
+          "yes"
+        ]
+      },
+      "when": "every employer of employees",
+      "cases": [
+        "employees"
+      ],
+      "issue": "salaries",
+      "frequency": "each year",
+      "penalty": "None specific; the CSA contribution is due anyway (in PAY-DSN)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg computes the contribution solidarité autonomie; the day itself is HR."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     }
   ]
 }

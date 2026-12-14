@@ -385,19 +385,25 @@
       "source": [
         "CGI art. 289",
         "CGI ann. II art. 242 nonies A",
-        "C. com. art. L441-9"
+        "C. com. art. L441-9",
+        "CGI art. 289, VII",
+        "CIBS art. L216-30 to L216-38 (from 2027)",
+        "CGI art. 1737",
+        "C. com. art. L441-9, I and II",
+        "C. com. art. L441-9 (version from 1 January 2027)"
       ],
       "when": null,
       "cases": [],
       "frequency": "each sale",
+      "penalty": "15 € per missing or wrong mention, capped at a quarter of the invoice (CGI art. 1737, II); 50 % of the amount, or 5 % when the operation is booked, for an invoice not issued (CGI art. 1737, I, 3); 50 € per invoice not issued electronically when required (CGI art. 1737, III); administrative fine up to 375 000 € for a legal person, 750 000 € on repeat (C. com. art. L441-9)",
       "kledg": {
-        "status": "supported",
+        "status": "partial",
         "where": [
           "lib/invoices/numbering/series.ts",
           "lib/e-invoicing/build-document.ts",
           "lib/invoices/manage-invoices.service.ts"
         ],
-        "note": "Simple case: continuous numbering through invoiceNumbering from @kledg/law, the mentions of CGI ann. II 242 nonies A and C. com. L441-9 on the Factur-X, the company identity, credit notes naming the invoice they correct (CGI 289, I, 5; credit-note-reference.db.test.ts), and a Facture PDF download for each sale numbered by Kledg. Invoices created in Qonto are Qonto's documents."
+        "note": "Simple case: continuous numbering through invoiceNumbering from @kledg/law, the mentions of CGI ann. II 242 nonies A and C. com. L441-9 on the Factur-X, the company identity, credit notes naming the invoice they correct (CGI 289, I, 5; credit-note-reference.db.test.ts), and a Facture PDF download for each sale numbered by Kledg. Invoices created in Qonto are Qonto's documents. Also required: a reliable audit trail between each invoice and the delivery or service when invoices are on paper or plain PDF (CGI art. 289, VII, 1°); the buyer must ask for the invoice and both keep a copy, the invoice carries the billing address when different and the buyer's purchase-order number, and is issued at the delivery or performance (C. com. art. L441-9, I and II); from 2027 the mentions are in CIBS art. L216-30 to L216-38, to which L441-9 then refers. Partial: Kledg keeps no audit trail between invoice and delivery, and its invoices have no purchase-order number nor separate billing address."
       },
       "law": [
         "invoiceNumbering",
@@ -415,7 +421,8 @@
       "source": [
         "CGI art. 289 B, I and II (until 2026)",
         "CIBS art. L216-46 (from 2027)",
-        "CIBS art. L216-8 (from 2027)"
+        "CIBS art. L216-8 (from 2027)",
+        "CGI art. 1788 A"
       ],
       "applies": {
         "vatRegime": [
@@ -429,10 +436,179 @@
       ],
       "issue": "eu-and-imports",
       "frequency": "each month in which such supplies were made, by the tenth working day of the following month",
+      "penalty": "750 € for the statement not filed, 1 500 € after a formal notice; 15 € per omission or inaccuracy, capped at 1 500 € (CGI art. 1788 A, 1 and 2)",
       "kledg": {
         "status": "missing",
         "where": [],
         "note": "Kledg books intra-EU sales on the CA3 (exempt supplies line) but produces no état récapitulatif per customer and VAT number, and no file for the customs online service (DEBWEB2). Without it the exemption can be refused from 2027 (CIBS L216-8)."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/257"
+    },
+    {
+      "id": "VAT-REVERSE-CHARGE",
+      "domain": "vat",
+      "label": "Self-assess (autoliquidation) the VAT on services bought from suppliers established abroad (SaaS, advertising, consulting) and on intra-EU acquisitions of goods, on the CA3 of the period, and deduct it",
+      "source": [
+        "CGI art. 283, 1, second paragraph, 2 and 2 bis (until 2026)",
+        "CGI art. 256 bis",
+        "CGI art. 259, 1°",
+        "CIBS art. L215-4 and L215-5 (from 2027)",
+        "CGI art. 1788 A, 4"
+      ],
+      "when": "each purchase from a supplier not established in France whose operation is taxed in France; from 2027 CIBS L215-5 makes the French customer liable for every operation supplied from abroad",
+      "cases": [
+        "eu-trade"
+      ],
+      "issue": "eu-and-imports",
+      "frequency": "each VAT return of the period of the operation",
+      "penalty": "5 % of the deductible VAT not declared (CGI art. 1788 A, 4); the full VAT plus 1727 interest and 1729 surcharges when it is not deductible",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/invoices/reverse-charge.ts",
+          "lib/invoices/posting-plan.ts",
+          "lib/vat-returns/classify.ts"
+        ],
+        "note": "Invoice.reverseCharge (INTRA_EU_ACQUISITION, FOREIGN_SERVICES, DOMESTIC) books the VAT due and deductible on posting, with the due day, and the CA3 carries it (lib/vat-returns/classify.ts, compute.ts). To check: the broadening of CIBS L215-5 from 2027 (operations supplied from outside the EU, goods located in France) and the 1788 A, 4 fine in the checks."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/257"
+    },
+    {
+      "id": "VAT-INVOICE-STORAGE-PLACE",
+      "domain": "vat",
+      "label": "Store invoices issued and received in France, or electronically with immediate online access in a country with mutual assistance, and declare with the return of results the place of storage when it is outside France, and any change of it",
+      "source": [
+        "LPF art. L102 C",
+        "CIBS art. L216-38 (from 2027)"
+      ],
+      "when": "every company storing its invoices; the declaration only when the storage place is outside France (for instance a cloud host abroad)",
+      "cases": [],
+      "frequency": "each exercice, with the return of results, and at each change",
+      "penalty": "no specific fine; the general fine for a document not produced, 150 €, can apply (CGI art. 1729 B, our reading)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Kledg stores the receipts and invoices. Missing: where the instance stores them (host country) and the box to tick on the 2065 when outside France; a self-hosted instance must say where it runs."
+      },
+      "law": []
+    },
+    {
+      "id": "VAT-CESSATION",
+      "domain": "vat",
+      "label": "On a sale or cessation of the activity: declare it, and file the last VAT return within thirty days (sixty at the simplified regime), with the regularisations of deductions",
+      "source": [
+        "CGI art. 286, I, 1°",
+        "CGI art. 287, 4",
+        "CGI ann. II art. 207, III and IV",
+        "CIBS art. L215-26 (from 2027)"
+      ],
+      "when": "on the sale of the business, a cessation or a dissolution",
+      "cases": [
+        "events-rare"
+      ],
+      "issue": "rare-events",
+      "frequency": "once, within thirty days of the cessation",
+      "penalty": "10 % to 80 % for late filing (CGI art. 1728), interest (CGI art. 1727)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg (CO-DISSOLUTION and IS-CESSATION are missing too)."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/263"
+    },
+    {
+      "id": "VAT-EXISTENCE",
+      "domain": "vat",
+      "label": "Declare to the tax office the start of the taxable activity within fifteen days (and its cessation), with the information on the activity, so as to get a VAT number",
+      "source": [
+        "CGI art. 286, I, 1° and 2°",
+        "CGI art. 286 ter",
+        "CIBS art. L215-26 (from 2027)"
+      ],
+      "when": "at the start of operations; done through the creation formality at the guichet unique; again at a cessation",
+      "cases": [],
+      "frequency": "once, then at a cessation",
+      "penalty": "no specific fine; operations before identification are still taxable (CGI art. 1728 for the returns not filed)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Proposed out of scope: done at the creation formality, before the company uses Kledg. Kledg asks for the VAT number at onboarding."
+      },
+      "law": []
+    },
+    {
+      "id": "VAT-EU-REGISTERS",
+      "domain": "vat",
+      "label": "Keep the registers of goods sent to another member state for temporary use or works, of call-off stock, and of goods received for works (façonnage, expertise)",
+      "source": [
+        "CGI art. 286 quater",
+        "CIBS art. L216-41 to L216-43 and L216-50 (from 2027)",
+        "CGI art. 1788 A, 1, b (from 2027)"
+      ],
+      "when": "if it moves its own goods to or from another member state without a sale (temporary use, works, call-off stock)",
+      "cases": [
+        "eu-trade"
+      ],
+      "issue": "eu-and-imports",
+      "frequency": "continuous",
+      "penalty": "750 € for registers not kept or shown, 15 € per omission (CGI art. 1788 A in its version from 2027)",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/257"
+    },
+    {
+      "id": "VAT-REVERSE-CHARGE-DOMESTIC",
+      "domain": "vat",
+      "label": "Self-assess the VAT as customer on domestic operations the law moves to the buyer: construction works by a subcontractor, waste and recovered materials, gas and electricity for resale, emission allowances",
+      "source": [
+        "CGI art. 283, 2 quinquies to 2 decies (until 2026)",
+        "CIBS art. L231-38 (from 2027)",
+        "CGI art. 1788 A, 4"
+      ],
+      "when": "if it buys construction subcontracting as main contractor or deals in the listed goods",
+      "cases": [
+        "regulated-activity"
+      ],
+      "issue": "regulated-activities",
+      "frequency": "each VAT return",
+      "penalty": "5 % of the deductible VAT not declared (CGI art. 1788 A, 4)",
+      "kledg": {
+        "status": "supported",
+        "where": [
+          "lib/invoices/reverse-charge.ts"
+        ],
+        "note": "Invoice.reverseCharge DOMESTIC books the VAT due and deductible, citing the article in force on the day."
+      },
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/264"
+    },
+    {
+      "id": "VAT-EU-REFUND",
+      "domain": "vat",
+      "label": "Claim the VAT paid in other member states (hotels, fairs, fuel) through the French portal by 30 September of the following year",
+      "source": [
+        "CGI art. 289 D (until 2026)",
+        "CIBS art. L226-14 (from 2027)",
+        "Directive 2008/9/CE, art. 15"
+      ],
+      "when": "if it paid VAT in another member state without being registered there and wants it back",
+      "cases": [
+        "eu-trade"
+      ],
+      "issue": "eu-and-imports",
+      "frequency": "each year, by 30 September of the following year",
+      "penalty": "none; the right lapses",
+      "kledg": {
+        "status": "missing",
+        "where": [],
+        "note": "Not in Kledg: foreign VAT is booked as a cost."
       },
       "law": [],
       "issueUrl": "https://github.com/kledghq/kledg/issues/257"

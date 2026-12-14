@@ -69,11 +69,16 @@
         "C. com. art. L123-12",
         "C. com. art. L123-13",
         "C. com. art. L123-14",
-        "C. com. art. L123-16-1"
+        "C. com. art. L123-16-1",
+        "C. com. art. L232-1, I",
+        "C. com. art. L242-8",
+        "C. com. art. L242-6, 2°",
+        "C. com. art. L244-1"
       ],
       "when": "a micro company may omit the notes (L123-16-1)",
       "cases": [],
       "frequency": "each exercice",
+      "penalty": "9 000 € for not drawing up the inventory and annual accounts each exercice (C. com. art. L242-8); 5 years' imprisonment and 375 000 € for presenting to the associés accounts that do not give a true view (C. com. art. L242-6, 2°); both applied to the SAS président by L244-1",
       "kledg": {
         "status": "supported",
         "where": [
@@ -85,7 +90,7 @@
           "lib/approval/size.ts",
           "docs/annexe-et-2054.md"
         ],
-        "note": "Simple case (micro or small company, abridged accounts): balance sheet and income statement; annexe notes computed from the books and records (maturities from the loan register and 455, tax credits from the IS return, average headcount from the contracts, valuation methods R123-178/179); micro companies get the statement of the annexe dispensation (L123-16-1, D123-200); confidentiality declaration (lib/annexe, 33 tests)."
+        "note": "Simple case (micro or small company, abridged accounts): balance sheet and income statement; annexe notes computed from the books and records (maturities from the loan register and 455, tax credits from the IS return, average headcount from the contracts, valuation methods R123-178/179); micro companies get the statement of the annexe dispensation (L123-16-1, D123-200); confidentiality declaration (lib/annexe, 33 tests). Also required: the notes state the guarantees (cautionnements, avals, garanties) given and the security interests granted by the company (C. com. art. L232-1, I); Kledg's annexe has that line (lib/annexe/schemas.ts, guarantee_given)."
       },
       "law": [
         "balanceSheetPlacement",
@@ -158,20 +163,26 @@
       "label": "Fichier des écritures comptables (FEC), given on request at a tax audit",
       "source": [
         "LPF art. L47 A",
-        "LPF art. A47 A-1"
+        "LPF art. A47 A-1",
+        "LPF art. L13 G",
+        "LPF art. L47 AA",
+        "LPF art. L47 A, II",
+        "LPF art. L13, IV",
+        "CGI art. 1729 D"
       ],
       "when": "at a tax audit (the file must be producible for each exercice)",
       "cases": [],
       "frequency": "each exercice, on request",
+      "penalty": "5 000 € for the FEC not sent within fifteen days at a remote audit (CGI art. 1729 D, II); 5 000 € or 10 % of the duties for a FEC that does not comply (CGI art. 1729 D, I)",
       "kledg": {
-        "status": "supported",
+        "status": "partial",
         "where": [
           "lib/fec/export.ts",
           "lib/fec/format.ts",
           "lib/fec/validator.ts",
           "lib/fec/export-fec.service.ts"
         ],
-        "note": "Fields and order from fecFieldSpec, separators from fecSeparators, entries and order from fecEntryOrder (opening entries first, closing entry left out), characters from fecCharacterSet and the file name SirenFECAAAAMMJJ.txt from fecFileName; lettering, currency and validation-date fields are filled; validator.ts checks the file with fecHeaderErrors, fecLineErrors, fecEntryOrder and recordingChronology (tests export.test.ts, validator.test.ts, round-trip.db.test.ts)."
+        "note": "Fields and order from fecFieldSpec, separators from fecSeparators, entries and order from fecEntryOrder (opening entries first, closing entry left out), characters from fecCharacterSet and the file name SirenFECAAAAMMJJ.txt from fecFileName; lettering, currency and validation-date fields are filled; validator.ts checks the file with fecHeaderErrors, fecLineErrors, fecEntryOrder and recordingChronology (tests export.test.ts, validator.test.ts, round-trip.db.test.ts). Also required: at a remote audit (examen de comptabilité), send the FEC within fifteen days of the notice (LPF art. L47 AA); at an audit of computerised accounts, choose in writing among the three options of LPF art. L47 A, II and hand over the copies within fifteen days; keep the documentation of the analysis, programming and processing of the computerised accounts (LPF art. L13, IV). Partial: Kledg exports the FEC at any time, which answers L47 AA, but provides neither the documentation of its own processing required by LPF L13, IV nor the copies of L47 A, II."
       },
       "law": [
         "fecFieldSpec",
@@ -190,19 +201,23 @@
       "source": [
         "C. com. art. L123-22",
         "LPF art. L102 B",
-        "LPF art. L102 B (version from 1 January 2027)"
+        "LPF art. L102 B (version from 1 January 2027)",
+        "LPF art. L102 B bis (from 2027)",
+        "CGI art. 1734",
+        "LPF art. L102 C"
       ],
       "when": null,
       "cases": [],
       "frequency": "continuous",
+      "penalty": "10 000 € for documents not kept or destroyed before the end of the retention period (CGI art. 1734)",
       "kledg": {
-        "status": "supported",
+        "status": "partial",
         "where": [
           "lib/accounting/errors.ts",
           "lib/accounting/database-guard.ts",
           "docs/conformite.md"
         ],
-        "note": "Retention per fiscal year computed with accountingRecordsRetention and taxRecordsRetention (with the loi 2026-534 transition, LAW-MISSING) and written into the procedures document; a company with validated entries cannot be deleted; stored receipts are kept while referenced. Partial: archiving paper documents and backups of a self-hosted instance stay with the company. Supported for what software can do, decided by the user on 2026-12-14: retention periods computed, deletion of a company with validated entries blocked. Archiving paper documents and backing up a self-hosted instance are the company's job."
+        "note": "Retention per fiscal year computed with accountingRecordsRetention and taxRecordsRetention (with the loi 2026-534 transition, LAW-MISSING) and written into the procedures document; a company with validated entries cannot be deleted; stored receipts are kept while referenced. Partial: archiving paper documents and backups of a self-hosted instance stay with the company. Supported for what software can do, decided by the user on 2026-12-14: retention periods computed, deletion of a company with validated entries blocked. Archiving paper documents and backing up a self-hosted instance are the company's job. Also required: from 1 January 2027, invoices kept with authenticity of origin, integrity of content and legibility until the end of the retention period (LPF art. L102 B bis); the place of storage is VAT-INVOICE-STORAGE-PLACE (LPF art. L102 C). Partial: Kledg keeps the invoices and receipts but shows no means of guaranteeing their origin and integrity (seal, hash or audit trail) for L102 B bis."
       },
       "law": [
         "accountingRecordsRetention",
@@ -214,7 +229,9 @@
       "domain": "accounting",
       "label": "Accounting or cash software meeting the conditions of inalterability, security, retention and archiving, with a certificate or attestation",
       "source": [
-        "CGI art. 286, I, 3° bis"
+        "CGI art. 286, I, 3° bis",
+        "CGI art. 1770 duodecies",
+        "CIBS art. L216-40 (from 2027)"
       ],
       "when": "if the company records in software sales or services to customers not invoiced (consumers)",
       "cases": [
@@ -222,6 +239,7 @@
       ],
       "issue": "consumer-sales",
       "frequency": "continuous",
+      "penalty": "7 500 € per software or cash system without the certificate or attestation, with sixty days to comply (CGI art. 1770 duodecies)",
       "kledg": {
         "status": "partial",
         "where": [
@@ -229,12 +247,59 @@
           "lib/accounting/entry-guards.ts",
           "docs/conformite.md"
         ],
-        "note": "Validated entries cannot change (entryCanChange, database triggers), are fingerprinted and sealed, and the FEC compliance report recomputes the seals (tests ledger-integrity.db.test.ts). Missing: the publisher's individual attestation or a certification (NF 203 or other, docs/conformite.md), and the archiving of period data that CGI 286, I, 3° bis requires."
+        "note": "Validated entries cannot change (entryCanChange, database triggers), are fingerprinted and sealed, and the FEC compliance report recomputes the seals (tests ledger-integrity.db.test.ts). Missing: the publisher's individual attestation or a certification (NF 203 or other, docs/conformite.md), and the archiving of period data that CGI 286, I, 3° bis requires. Also required: from 2027 the same conditions under CIBS art. L216-40."
       },
       "law": [
         "entryCanChange"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/256"
+    },
+    {
+      "id": "ACC-BANK-ACCOUNT",
+      "domain": "accounting",
+      "label": "Hold an account with a credit institution (or the postal cheque service)",
+      "source": [
+        "C. com. art. L123-24"
+      ],
+      "when": "every commerçant, so every commercial company",
+      "cases": [],
+      "frequency": "permanent",
+      "penalty": "none specific",
+      "kledg": {
+        "status": "partial",
+        "where": [
+          "lib/banking"
+        ],
+        "note": "Kledg records the company's bank accounts and reconciles their statements (lib/banking); it does not say the account is compulsory nor warn when none is recorded."
+      },
+      "law": []
+    },
+    {
+      "id": "ACC-CONSOLIDATION",
+      "domain": "accounting",
+      "label": "Consolidated accounts and group management report, filed at the registry, for the parent of a large group",
+      "source": [
+        "C. com. art. L233-16",
+        "C. com. art. L233-17",
+        "C. com. art. L230-2",
+        "C. com. art. D230-2",
+        "C. com. art. L247-1, II"
+      ],
+      "when": "if it controls other undertakings and the group exceeds two of: balance sheet 30 M€, net turnover 60 M€, 250 employees (on two consecutive closings), or a member is a public-interest entity; exempt if included in a parent's published consolidated accounts",
+      "cases": [
+        "group",
+        "large-company"
+      ],
+      "frequency": "each exercice",
+      "penalty": "9 000 € fine for the président (L247-1, II)",
+      "kledg": {
+        "status": "out-of-scope",
+        "where": [
+          "lib/group/combine.ts"
+        ],
+        "note": "Proposed out of scope: lib/group gives an indicative combined view and says it is not consolidation (ANC 2020-01). Large groups are outside Kledg's target. Out of scope by the user's decision of 2026-12-14: large groups and marketplace operators are not Kledg's users."
+      },
+      "law": []
     }
   ]
 }
