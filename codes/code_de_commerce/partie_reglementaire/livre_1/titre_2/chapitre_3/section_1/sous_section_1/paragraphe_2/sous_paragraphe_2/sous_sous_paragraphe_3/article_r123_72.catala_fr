@@ -1,0 +1,124 @@
+> Module Ccom_r123_72
+
+## Code de commerce, article R123-72
+
+_Partie réglementaire ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants ; Section 1 : Du registre du commerce et des sociétés ; Sous-section 1 : Des personnes tenues à l'immatriculation ; Paragraphe 2 : Des déclarations incombant aux personnes tenues à l'immatriculation ; Sous-paragraphe 2 : Des déclarations incombant aux personnes morales ; Sous-sous-paragraphe 3 : Des déclarations aux fins d'inscriptions modificatives et complémentaires._
+
+**Transfert du siège dans le ressort d'un autre tribunal.** Le champ
+TransfertDansUnAutreRessort donne, pour un transfert du siège (ou de
+l'établissement principal ou d'un établissement secondaire) dans le ressort
+d'un autre tribunal, le dernier jour de la demande au guichet unique (« dans
+le délai d'un mois à compter du transfert ») et ce qui est demandé : une
+nouvelle immatriculation si la personne n'était pas déjà immatriculée dans
+ce ressort (1°), la transformation de son immatriculation sinon (2°).
+Lecture retenue : le mois court de quantième à quantième à compter du jour
+du transfert, ramené au dernier jour du mois lorsque ce quantième n'existe
+pas, sans report au premier jour ouvré. Un transfert dans le ressort du
+même tribunal relève de l'inscription modificative (article R. 123-66).
+Une rédaction depuis le 1er janvier 2023 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr12372_2023_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TransfertDansUnAutreRessort:
+  # Jour du transfert.
+  entrée date_appréciation contenu date
+  # Déjà immatriculée dans le ressort du nouveau tribunal, à titre principal
+  # ou secondaire.
+  entrée déjà_immatriculée_dans_le_ressort contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat date_limite contenu date
+  résultat nouvelle_immatriculation contenu booléen
+  résultat transformation_de_l_immatriculation contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Ccomr12372_2023_01_01
+```
+
+### Version à compter du 2023-01-01 | LEGIARTI000043292292
+
+En cas de transfert de leur siège, de leur établissement principal ou d'un
+établissement secondaire dans le ressort d'un autre tribunal, les personnes
+morales immatriculées demandent, par l'intermédiaire de l'organisme unique
+mentionné à l'article R. 123-1 et, dans le délai d'un mois à compter du
+transfert :
+
+1° Une nouvelle immatriculation dans le ressort de ce tribunal si elles n'y
+étaient pas déjà immatriculées à titre principal ou secondaire ;
+
+2° Dans le cas contraire, la transformation de leur immatriculation, avec
+indication en tant que de besoin des renseignements prévus selon le cas aux
+articles R. 123-53 à R. 123-61.
+
+```catala
+champ d'application TransfertDansUnAutreRessort:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « dans le délai d'un mois à compter du transfert »
+  définition date_limite égal à
+    Date.ajout_arrondi_inférieur de date_appréciation, 1 mois
+  # 1° « si elles n'y étaient pas déjà immatriculées »
+  définition nouvelle_immatriculation égal à
+    applicable et non déjà_immatriculée_dans_le_ressort
+  # 2° « Dans le cas contraire, la transformation de leur immatriculation »
+  définition transformation_de_l_immatriculation égal à
+    applicable et déjà_immatriculée_dans_le_ressort
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2022-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTransfert:
+  résultat avant contenu TransfertDansUnAutreRessort
+  résultat nouveau contenu TransfertDansUnAutreRessort
+  résultat déjà contenu TransfertDansUnAutreRessort
+
+champ d'application TestTransfert:
+  définition avant égal à résultat de TransfertDansUnAutreRessort avec
+    { -- date_appréciation: |2022-12-31|
+      -- déjà_immatriculée_dans_le_ressort: faux }
+  définition nouveau égal à résultat de TransfertDansUnAutreRessort avec
+    { -- date_appréciation: |2023-01-01|
+      -- déjà_immatriculée_dans_le_ressort: faux }
+  définition déjà égal à résultat de TransfertDansUnAutreRessort avec
+    { -- date_appréciation: |2025-08-31|
+      -- déjà_immatriculée_dans_le_ressort: vrai }
+  assertion non avant.applicable et non avant.nouvelle_immatriculation
+  assertion nouveau.nouvelle_immatriculation
+  assertion non nouveau.transformation_de_l_immatriculation
+  assertion nouveau.date_limite = |2023-02-01|
+  assertion déjà.transformation_de_l_immatriculation
+  assertion déjà.date_limite = |2025-09-30|
+```
