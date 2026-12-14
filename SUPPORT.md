@@ -3393,19 +3393,19 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 
 ### SASU at IS, simple
 
-- corporate-tax: api-unused: IS-135, IS-136, IS-137
+- corporate-tax: api-unused: IS-139, IS-140, IS-141
 - other: partial: OTH-023
 
 ### SASU at IS
 
-- corporate-tax: partial: IS-008; api-unused: IS-135, IS-136, IS-137
+- corporate-tax: partial: IS-008; api-unused: IS-139, IS-140, IS-141
 - forms: partial: FRM-009, FRM-048, FRM-065; missing: FRM-006, FRM-007
 - other: partial: OTH-023
 - vat: missing: VAT-186
 
 ### SAS at IS
 
-- corporate-tax: partial: IS-008; api-unused: IS-135, IS-136, IS-137
+- corporate-tax: partial: IS-008; api-unused: IS-139, IS-140, IS-141
 - forms: partial: FRM-009, FRM-048, FRM-065; missing: FRM-006, FRM-007
 - other: partial: OTH-023
 - vat: missing: VAT-186
@@ -3413,14 +3413,14 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 ### SARL at IS
 
 - company-law: partial: CO-006, CO-058, CO-063
-- corporate-tax: partial: IS-008; api-unused: IS-135, IS-136, IS-137
+- corporate-tax: partial: IS-008; api-unused: IS-139, IS-140, IS-141
 - forms: partial: FRM-009, FRM-048, FRM-065; missing: FRM-006, FRM-007
 - other: partial: OTH-023
 - vat: missing: VAT-186
 
 ### EURL at IS (option, or a legal-person associé)
 
-- corporate-tax: partial: IS-008; api-unused: IS-135, IS-136, IS-137
+- corporate-tax: partial: IS-008; api-unused: IS-139, IS-140, IS-141
 - forms: partial: FRM-009, FRM-048, FRM-065; missing: FRM-006, FRM-007
 - other: partial: OTH-023
 - vat: missing: VAT-186
@@ -3434,7 +3434,7 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 ### SA at IS
 
 - company-law: partial: CO-058
-- corporate-tax: partial: IS-008; api-unused: IS-135, IS-136, IS-137
+- corporate-tax: partial: IS-008; api-unused: IS-139, IS-140, IS-141
 - forms: partial: FRM-009, FRM-048, FRM-065; missing: FRM-006, FRM-007
 - other: partial: OTH-023
 - vat: missing: VAT-186
@@ -3442,14 +3442,14 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 ### SELARL at IS
 
 - company-law: partial: CO-006, CO-058, CO-063
-- corporate-tax: partial: IS-008; api-unused: IS-135, IS-136, IS-137
+- corporate-tax: partial: IS-008; api-unused: IS-139, IS-140, IS-141
 - forms: partial: FRM-009, FRM-048, FRM-065; missing: FRM-006, FRM-007
 - other: partial: OTH-023
 - vat: missing: VAT-186
 
 ### SELAS at IS
 
-- corporate-tax: partial: IS-008; api-unused: IS-135, IS-136, IS-137
+- corporate-tax: partial: IS-008; api-unused: IS-139, IS-140, IS-141
 - forms: partial: FRM-009, FRM-048, FRM-065; missing: FRM-006, FRM-007
 - other: partial: OTH-023
 - vat: missing: VAT-186
@@ -3464,7 +3464,7 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 ### SCI at IS (option)
 
 - company-law: partial: CO-058
-- corporate-tax: partial: IS-008; api-unused: IS-135, IS-136, IS-137
+- corporate-tax: partial: IS-008; api-unused: IS-139, IS-140, IS-141
 - forms: partial: FRM-009, FRM-048, FRM-065; missing: FRM-006, FRM-007
 - other: partial: OTH-023
 - vat: missing: VAT-186
@@ -3484,7 +3484,7 @@ Cases: president-paid, dividends, loans, freelancers, vehicles, office-or-domici
 ### SCA at IS
 
 - company-law: partial: CO-058
-- corporate-tax: partial: IS-008; api-unused: IS-135, IS-136, IS-137
+- corporate-tax: partial: IS-008; api-unused: IS-139, IS-140, IS-141
 - forms: partial: FRM-009, FRM-048, FRM-065; missing: FRM-006, FRM-007
 - other: partial: OTH-023
 - vat: missing: VAT-186
