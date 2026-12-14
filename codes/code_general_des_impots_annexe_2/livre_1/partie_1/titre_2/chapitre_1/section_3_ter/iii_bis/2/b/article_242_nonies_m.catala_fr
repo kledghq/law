@@ -1,0 +1,186 @@
+> Module Cgian2_242_nonies_m
+
+## Code général des impôts, annexe II, article 242 nonies M
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section III ter : Obligations des redevables ; III bis : Factures électroniques et obligations particulières de transmission d'informations à l'administration fiscale ; 2. Transmission des factures électroniques et des données à l'administration ; B : Transmission des données de transaction_
+
+**Données de transaction avec des non-assujettis.** Le champ
+DonnéesAttendues donne, pour les transactions des I et II de l'article 290
+du code général des impôts réalisées avec des personnes non assujetties,
+les données que l'assujetti transmet (I, 1° à 8°, dans l'ordre du texte ;
+la mention de l'option pour les débits du 3° « lorsqu'il y a lieu ») ; pour
+les autres transactions, celles de l'article 242 nonies J (II), non écrites
+ici. Le champ CatégoriesDeTransaction donne les quatre catégories du 4°, a
+à d. La catégorie de chaque transaction, et les codes de format qui les
+représentent dans les flux (arrêté du III, non tenu ici), sont laissés à
+l'appelant. Une rédaction tenue, en vigueur depuis le 29 juillet 2026 ;
+avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian2242noniesm_2026_07_29
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# 4°, a à d.
+déclaration énumération CatégorieDeTransaction:
+  # a) Livraisons de biens soumises à la taxe sur la valeur ajoutée
+  -- LivraisonsDeBiensSoumises
+  # b) Prestations de services soumises à la taxe sur la valeur ajoutée
+  -- PrestationsDeServicesSoumises
+  # c) non situées en France (1° du I de l'article 258 A, article 259 B)
+  -- OpérationsNonSituéesEnFrance
+  # d) régimes du e du 1 de l'article 266, des articles 268 et 297 A
+  -- RégimesDeLaMarge
+
+# I, 1° à 8°.
+déclaration énumération Donnée:
+  -- NuméroDIdentification
+  -- Période
+  -- OptionPourLesDébits
+  -- CatégorieDeTransaction
+  -- BaseEtTaxeParTaux
+  -- TaxeDueEnFranceEnEuros
+  -- Devise
+  -- DateDesTransactions
+
+déclaration champ d'application CatégoriesDeTransaction:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat catégories contenu liste de CatégorieDeTransaction
+
+déclaration champ d'application DonnéesAttendues:
+  entrée date_appréciation contenu date
+  # L'assujetti a opté pour le paiement de la taxe d'après les débits.
+  entrée option_pour_les_débits contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat données contenu liste de Donnée
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2026-07-29|
+  conséquence égal à Cgian2242noniesm_2026_07_29
+```
+
+### Version à compter du 2026-07-29 | LEGIARTI000054552557
+
+I. - Pour les transactions mentionnées aux I et II de l'article 290 du code
+général des impôts réalisées avec des personnes non assujetties, les données
+attendues de l'assujetti sont :
+
+1° Son numéro d'identification mentionné au 1° du I de l'article 242 nonies A
+;
+
+2° La période au titre de laquelle la transmission est effectuée ;
+
+3° La mention “option pour le paiement de la taxe d'après les débits”
+lorsqu'il y a lieu ;
+
+4° La catégorie de transaction :
+
+a) Livraisons de biens soumises à la taxe sur la valeur ajoutée ;
+
+b) Prestations de services soumises à la taxe sur la valeur ajoutée ;
+
+c) Livraisons de biens et prestations de services réalisées par des assujettis
+établis en France et qui ne sont pas situées en France en application du 1° du
+I de l'article 258 A et de l'article 259 B du code général des impôts ;
+
+d) Opérations donnant lieu à l'application des régimes prévus au e du 1 de
+l'article 266 et aux articles 268 et 297 A du même code ;
+
+5° Par taux d'imposition, la base d'imposition totale hors taxe et le montant
+de la taxe correspondante ;
+
+6° Le montant total de la taxe due en France en application des articles 258 à
+259 D du même code. Celui-ci doit être exprimé en euros pour les transactions
+établies en devise étrangère ;
+
+7° La devise ;
+
+8° La date des transactions.
+
+II. - Pour les transactions mentionnées aux I et II de l'article 290 du code
+général des impôts autres que celles réalisées avec des personnes non
+assujetties, les données attendues de l'assujetti sont celles mentionnées à
+l'article 242 nonies J. En l'absence de numéro d'identification prévu au 1° du
+I de l'article 242 nonies A, la facture comporte un identifiant défini par
+arrêté du ministre chargé du budget.
+
+III. - Un arrêté du ministre chargé du budget définit le format et les
+modalités de transmission des données mentionnées aux I et II.
+
+```catala
+champ d'application CatégoriesDeTransaction:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition catégories égal à
+    si non applicable alors [] sinon
+    [LivraisonsDeBiensSoumises; PrestationsDeServicesSoumises;
+     OpérationsNonSituéesEnFrance; RégimesDeLaMarge]
+
+champ d'application DonnéesAttendues:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition données égal à
+    si non applicable alors [] sinon
+    [NuméroDIdentification; Période]
+    # 3° « lorsqu'il y a lieu »
+    ++ (si option_pour_les_débits alors [OptionPourLesDébits] sinon [])
+    ++ [CatégorieDeTransaction; BaseEtTaxeParTaux; TaxeDueEnFranceEnEuros;
+        Devise; DateDesTransactions]
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-07-28| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDonnées:
+  résultat avant contenu DonnéesAttendues
+  résultat débits contenu DonnéesAttendues
+  résultat encaissements contenu DonnéesAttendues
+  résultat catégories contenu CatégoriesDeTransaction
+
+champ d'application TestDonnées:
+  définition avant égal à résultat de DonnéesAttendues avec
+    { -- date_appréciation: |2026-07-28| -- option_pour_les_débits: vrai }
+  définition débits égal à résultat de DonnéesAttendues avec
+    { -- date_appréciation: |2026-07-29| -- option_pour_les_débits: vrai }
+  définition encaissements égal à résultat de DonnéesAttendues avec
+    { -- date_appréciation: |2027-09-01| -- option_pour_les_débits: faux }
+  définition catégories égal à résultat de CatégoriesDeTransaction avec
+    { -- date_appréciation: |2027-09-01| }
+  assertion non avant.applicable et nombre de avant.données = 0
+  assertion nombre de débits.données = 8
+  assertion nombre de encaissements.données = 7
+  assertion nombre de catégories.catégories = 4
+```
