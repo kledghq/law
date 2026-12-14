@@ -49,7 +49,20 @@ déclaration champ d'application DélaiDéclaration:
   entrée date_appréciation contenu date
   interne texte contenu Texte
   interne ouvré contenu booléen dépend de jour_examiné contenu date
+  interne paramètres contenu ParamètresDélai
   résultat date_limite contenu date
+
+# Paramètres du délai : les mois après la clôture (« dans les trois mois ») ;
+# depuis 2009, pour un exercice clos le 31 décembre, le rang du jour ouvré qui
+# suit le 1er mai (« le deuxième jour ouvré suivant le 1er mai »).
+# DélaiDéclaration les lit ici.
+déclaration champ d'application ParamètresDélai:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat délai_mois contenu entier
+  résultat règle_du_1er_mai contenu booléen
+  # Rang du jour ouvré suivant le 1er mai (0 sans cette règle).
+  résultat rang_jour_ouvré contenu entier
 ```
 
 ### Texte applicable
@@ -122,7 +135,9 @@ champ d'application DélaiDéclaration:
   définition date_limite sous condition
     texte sous forme Cgi223_1983_12_30 ou texte sous forme Cgi223_1999_03_31
   conséquence égal à
-    soit trois_mois égal à Date.ajout_arrondi_inférieur de date_appréciation, 3 mois dans
+    soit trois_mois égal à
+      Date.ajout_arrondi_inférieur de date_appréciation,
+        (1 mois * paramètres.délai_mois) dans
     si date_appréciation = Date.dernier_jour_du_mois de date_appréciation
     alors Date.dernier_jour_du_mois de trois_mois
     sinon trois_mois
@@ -183,7 +198,26 @@ champ d'application DélaiDéclaration:
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
+  définition paramètres égal à
+    résultat de ParamètresDélai avec
+      { -- date_appréciation: date_appréciation }
 
+champ d'application ParamètresDélai:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « dans les trois mois de la clôture de l'exercice » : les cinq rédactions.
+  définition délai_mois sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 3
+  # « au plus tard le deuxième jour ouvré suivant le 1er mai » : depuis 2009.
+  définition règle_du_1er_mai sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    non (texte sous forme Cgi223_1983_12_30)
+    et non (texte sous forme Cgi223_1999_03_31)
+  définition rang_jour_ouvré sous condition non (texte sous forme AucunTexte)
+  conséquence égal à si règle_du_1er_mai alors 2 sinon 0
+
+champ d'application DélaiDéclaration:
   définition ouvré de jour_examiné égal à
     soit fériés égal à
       (résultat de Travail_l3133_1.JoursFériés avec
@@ -197,7 +231,9 @@ champ d'application DélaiDéclaration:
   # « dans les trois mois de la clôture de l'exercice » : les trois rédactions.
   définition date_limite sous condition non (texte sous forme AucunTexte)
   conséquence égal à
-    soit trois_mois égal à Date.ajout_arrondi_inférieur de date_appréciation, 3 mois dans
+    soit trois_mois égal à
+      Date.ajout_arrondi_inférieur de date_appréciation,
+        (1 mois * paramètres.délai_mois) dans
     si date_appréciation = Date.dernier_jour_du_mois de date_appréciation
     alors Date.dernier_jour_du_mois de trois_mois
     sinon trois_mois
@@ -217,7 +253,7 @@ champ d'application DélaiDéclaration:
       transforme chaque n parmi [1; 2; 3; 4; 5; 6; 7; 8; 9; 10]
       en premier_mai + (n * 1 jour) dans
     soit ouvrés égal à liste de j parmi suivants tel que ouvré de j dans
-    selon (Liste.nième_élément de ouvrés, 2) sous forme
+    selon (Liste.nième_élément de ouvrés, paramètres.rang_jour_ouvré) sous forme
     -- Présent contenu j: j
     -- Absent: impossible
 ```
@@ -433,4 +469,23 @@ champ d'application TestClôtureEnCoursDeMois:
   définition d égal à (résultat de DélaiDéclaration avec
     { -- date_appréciation: |2026-02-15| }).date_limite
   assertion d = |2026-05-15|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r1999 contenu ParamètresDélai
+  résultat r2009 contenu ParamètresDélai
+
+champ d'application TestParamètres:
+  définition r1999 égal à résultat de ParamètresDélai avec
+    { -- date_appréciation: |2008-12-31| }
+  définition r2009 égal à résultat de ParamètresDélai avec
+    { -- date_appréciation: |2009-01-01| }
+  assertion r1999.délai_mois = 3
+  assertion non r1999.règle_du_1er_mai
+  assertion r1999.rang_jour_ouvré = 0
+  assertion r2009.délai_mois = 3
+  assertion r2009.règle_du_1er_mai
+  assertion r2009.rang_jour_ouvré = 2
 ```

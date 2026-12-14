@@ -39,6 +39,15 @@ déclaration champ d'application FormeDuNuméro:
   interne texte contenu Texte
   résultat siren_conforme contenu booléen
   résultat siret_conforme contenu booléen
+
+# Nombre de chiffres du numéro de l'unité légale et bornes du numéro
+# complémentaire de l'établissement (0 sans règle).
+déclaration champ d'application ParamètresNuméro:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat chiffres_siren contenu entier
+  résultat chiffres_complément_minimum contenu entier
+  résultat chiffres_complément_maximum contenu entier
 ```
 
 ### Texte applicable
@@ -85,6 +94,24 @@ champ d'application FormeDuNuméro:
   conséquence égal à
     siren_conforme et complément_seulement_des_chiffres
     et chiffres_du_complément >= 2 et chiffres_du_complément <= 5
+
+champ d'application ParamètresNuméro:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition chiffres_siren égal à
+    si texte sous forme AucunTexte alors 0 sinon 9
+  définition chiffres_complément_minimum égal à 0
+  définition chiffres_complément_maximum égal à 0
+  # « un numéro complémentaire de deux à cinq chiffres »
+  exception
+  définition chiffres_complément_minimum
+  sous condition texte sous forme Ccomr123221_2007_03_27
+  conséquence égal à 2
+  exception
+  définition chiffres_complément_maximum
+  sous condition texte sous forme Ccomr123221_2007_03_27
+  conséquence égal à 5
 ```
 
 ### Version à compter du 2023-01-01 | LEGIARTI000046073469
@@ -111,6 +138,17 @@ champ d'application FormeDuNuméro:
   conséquence égal à
     siren_conforme et complément_seulement_des_chiffres
     et chiffres_du_complément = 5
+
+champ d'application ParamètresNuméro:
+  # « un numéro d'identification complémentaire de cinq chiffres »
+  exception
+  définition chiffres_complément_minimum
+  sous condition texte sous forme Ccomr123221_2023_01_01
+  conséquence égal à 5
+  exception
+  définition chiffres_complément_maximum
+  sous condition texte sous forme Ccomr123221_2023_01_01
+  conséquence égal à 5
 ```
 
 ### Tests
@@ -167,4 +205,26 @@ champ d'application TestDepuis2023:
   assertion non siret_court.siret_conforme
   assertion siret.siret_conforme
   assertion non lettres.siren_conforme
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètresNuméro:
+  résultat r2022 contenu ParamètresNuméro
+  résultat r2023 contenu ParamètresNuméro
+  résultat avant contenu ParamètresNuméro
+
+champ d'application TestParamètresNuméro:
+  définition r2022 égal à résultat de ParamètresNuméro avec
+    { -- date_appréciation: |2022-12-31| }
+  définition r2023 égal à résultat de ParamètresNuméro avec
+    { -- date_appréciation: |2023-01-01| }
+  définition avant égal à résultat de ParamètresNuméro avec
+    { -- date_appréciation: |2007-03-26| }
+  assertion r2022.chiffres_siren = 9
+  assertion r2022.chiffres_complément_minimum = 2
+  assertion r2022.chiffres_complément_maximum = 5
+  assertion r2023.chiffres_complément_minimum = 5
+  assertion r2023.chiffres_complément_maximum = 5
+  assertion avant.chiffres_siren = 0
 ```

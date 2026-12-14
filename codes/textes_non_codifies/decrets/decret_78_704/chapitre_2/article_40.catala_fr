@@ -7,7 +7,9 @@ _Chapitre II : Dispositions applicables aux sociétés civiles._
 **Convocation de l'assemblée des associés de société civile.** Le champ
 Convocation donne le dernier jour d'envoi de la lettre recommandée (quinze
 jours au moins avant la réunion) et dit que les résolutions et documents
-sont tenus au siège dès la convocation. Lecture : jours calendaires.
+sont tenus au siège dès la convocation. Les résultats lettre_recommandée,
+ordre_du_jour et documents_au_siège donnent les modalités du texte, pour
+qu'un appelant les cite. Lecture : jours calendaires.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -25,6 +27,13 @@ déclaration champ d'application Convocation:
   résultat applicable contenu booléen
   résultat délai_jours contenu entier
   résultat dernier_jour_d_envoi contenu date
+  # Convocation par lettre recommandée.
+  résultat lettre_recommandée contenu booléen
+  # La lettre indique l'ordre du jour, lisible sans autre document.
+  résultat ordre_du_jour contenu booléen
+  # Résolutions et documents tenus au siège dès la convocation (consultation
+  # ou copie).
+  résultat documents_au_siège contenu booléen
 ```
 
 ### Texte applicable
@@ -64,6 +73,13 @@ champ d'application Convocation:
   # « quinze jours au moins avant la réunion de l'assemblée »
   définition délai_jours égal à si applicable alors 15 sinon 0
   définition dernier_jour_d_envoi égal à date_appréciation - (1 jour * délai_jours)
+  # « par lettre recommandée »
+  définition lettre_recommandée égal à applicable
+  # « Celle-ci indique l'ordre du jour »
+  définition ordre_du_jour égal à applicable
+  # « Dès la convocation, le texte des résolutions proposées et tout document
+  # [...] sont tenus à leur disposition au siège social »
+  définition documents_au_siège égal à applicable
 ```
 
 ### Tests
@@ -89,4 +105,19 @@ champ d'application TestConvocation:
   définition r égal à résultat de Convocation avec {
     -- date_appréciation: |2026-03-31| }
   assertion r.dernier_jour_d_envoi = |2026-03-16|
+  assertion r.lettre_recommandée
+  assertion r.ordre_du_jour
+  assertion r.documents_au_siège
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvant1978:
+  résultat r contenu Convocation
+
+champ d'application TestAvant1978:
+  définition r égal à résultat de Convocation avec {
+    -- date_appréciation: |1978-07-06| }
+  assertion non r.applicable
+  assertion non r.lettre_recommandée
 ```

@@ -56,6 +56,13 @@ déclaration champ d'application AmendeSommesNonDéclarées:
   résultat taux contenu décimal
   résultat amende_écartée contenu booléen
   résultat amende contenu argent
+
+# Taux de l'amende (I, 1, premier alinéa) ; AmendeSommesNonDéclarées le lit
+# ici.
+déclaration champ d'application ParamètresAmende:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat taux contenu décimal
 ```
 
 ### Texte applicable
@@ -2059,7 +2066,18 @@ champ d'application AmendeSommesNonDéclarées:
 
   # I, 1, premier alinéa, première phrase.
   définition taux égal à
+    (résultat de ParamètresAmende avec
+      { -- date_appréciation: date_appréciation }).taux
+
+champ d'application ParamètresAmende:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « une amende égale à 50 % des sommes non déclarées »
+  définition taux égal à
     si texte sous forme AucunTexte alors 0,0 sinon 50 %
+
+champ d'application AmendeSommesNonDéclarées:
 
   # I, 1, premier alinéa, seconde phrase, et second alinéa.
   définition amende_écartée égal à
@@ -2146,4 +2164,19 @@ champ d'application TestAmende:
   assertion régularisée.amende = 0 €
   assertion en_2019.amende = 1 200 €
   assertion en_2030.amende = 25 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r contenu ParamètresAmende
+  résultat avant contenu ParamètresAmende
+
+champ d'application TestParamètres:
+  définition r égal à résultat de ParamètresAmende avec
+    { -- date_appréciation: |2019-01-01| }
+  définition avant égal à résultat de ParamètresAmende avec
+    { -- date_appréciation: |2018-12-31| }
+  assertion r.taux = 0,5
+  assertion avant.taux = 0,0
 ```
