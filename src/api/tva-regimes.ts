@@ -318,6 +318,38 @@ export function vatCreditRefundMinimum(input: VatRefundMinimumInput): Dated<{ mi
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, ann. II, art. 242-0 C', REFUND_IDS[texte.tag])], minimumCents: cents(r.montantMinimal), admissible: r.recevable }
 }
 
+/**
+ * The request of CGI ann. II art. 242-0 C a VAT return makes: the annual
+ * return of the régime simplifié (CA12), the request of I, 2; a monthly or
+ * quarterly return of the régime normal (CA3), the request of II, except the
+ * one whose period ends in December (December, fourth quarter): it bears on
+ * the credit at the end of the calendar year (art. 242-0 A) and is filed in
+ * January, the annual request of I, 1. `asOf` is the day the text is read
+ * on, usually the end of the period. The quarterly request of III is made on
+ * an instalment statement, not on a return: ask vatCreditRefundMinimum
+ * with 'instalments_fixed_assets' directly.
+ */
+export function vatRefundRequestOfReturn(input: { asOf: string; form: 'ca3' | 'ca12'; periodEnd: string }): Dated<{ request: Exclude<VatRefundRequest, 'instalments_fixed_assets'> }> {
+  const d = day(input.asOf)
+  const { texte } = Refund.texteApplicable({ dateAppreciationIn: d })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const D = Refund.Declaration
+  const r = Refund.demandeDeLaDeclaration({
+    dateAppreciationIn: d,
+    declarationDeposeeIn: input.form === 'ca12' ? D.DeclarationAnnuelleDuRegimeSimplifie(null) : D.DeclarationDuRegimeNormal(null),
+    finDePeriodeIn: day(input.periodEnd),
+  })
+  const requests = { Annuelle: 'annual', RegimeSimplifie: 'simplified', RegimeNormal: 'periodic' } as const
+  if (r.demande.tag === 'AcomptesImmobilisations') throw new Error('a return never makes the request of III')
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, ann. II, art. 242-0 C', REFUND_IDS[texte.tag]), art('CGI, ann. II, art. 242-0 A', 'LEGIARTI000006294431')],
+    request: requests[r.demande.tag],
+  }
+}
+
 /** A VAT credit after a refund request: the part requested (capped at the credit) can no longer be imputed, the rest is carried forward (CGI ann. II art. 242-0 E). */
 export function vatCreditAfterRefundRequest(input: { asOf: string; creditCents: number; refundRequestedCents: number }): Dated<{ refundCents: number; carryForwardCents: number }> {
   const d = day(input.asOf)
