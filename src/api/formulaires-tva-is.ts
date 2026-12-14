@@ -323,6 +323,27 @@ export function annex3310A(input: Annex3310AInput): ForMillesime<Annex3310A> {
   }
 }
 
+export interface Annex3310APenaltiesInput {
+  millesime: number
+  /** The sum the penalties apply to. */
+  sumCents: number
+  /** The rates of boxes 9007 and 9006, in percent (the form leaves them blank). */
+  rate9007Percent?: number
+  rate9006Percent?: number
+}
+
+/** Boxes 9005 (5 %), 9007 and 9006 of the 3310-A-SD cadre « Pénalités », reserved to the administration (annex filed without a CA3), whole euros. */
+export function annex3310APenalties(input: Annex3310APenaltiesInput): ForMillesime<{ box9005: number; box9007: number; box9006: number }> {
+  const sources = sourcesOf('a3310', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const r = (input.millesime === 2025 ? A3310_2025 : A3310).penalitesDuCadreReserve({
+    sommeDueIn: money(input.sumCents, 'sumCents'),
+    taux9007In: share(input.rate9007Percent ?? 0, 'rate9007Percent'),
+    taux9006In: share(input.rate9006Percent ?? 0, 'rate9006Percent'),
+  })
+  return { available: true, millesime: input.millesime, sources, box9005: euros(r.case9005), box9007: euros(r.case9007), box9006: euros(r.case9006) }
+}
+
 // --- 3517-S-SD (CA12) -------------------------------------------------------
 
 export interface Ca12TotalsInput {
