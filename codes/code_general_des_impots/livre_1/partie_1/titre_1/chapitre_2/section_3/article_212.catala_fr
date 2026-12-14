@@ -1,0 +1,461 @@
+> Module Cgi_212
+
+## Code général des impôts, article 212
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre II : Impôt sur les bénéfices des sociétés et autres personnes morales ; Section III : Détermination du bénéfice imposable_
+
+**Limite des intérêts servis aux entreprises liées (I).** Les intérêts des
+sommes laissées ou mises à disposition par une entreprise liée au sens du 12
+de l'article 39 (et, à compter du 21 février 2026, par une entreprise
+associée) ne sont déductibles que dans la limite de ceux calculés au plus
+élevé de deux taux : le taux du premier alinéa du 3° du 1 de l'article 39 et
+le taux que l'emprunteuse aurait pu obtenir d'établissements ou
+d'organismes financiers indépendants dans des conditions analogues. Dans la
+version du 1er janvier 2019, le b ajoutait une condition : la prêteuse
+imposée sur ces intérêts au quart au moins de l'impôt de droit commun.
+Versions du 1er janvier 2019 (le II, limite de sous-capitalisation, est
+abrogé : la sous-capitalisation relève désormais du VII de l'article 212
+bis), du 1er janvier 2020 (b abrogé) et du 21 février 2026 (entreprise
+associée).
+
+- IntérêtsDUnPrêt : pour un prêt, les intérêts au taux retenu, la part
+  déductible et la part à réintégrer ;
+- IntérêtsDesPrêts : les mêmes montants pour l'ensemble des prêts de
+  l'exercice ; les intérêts non déductibles sont exclus des charges
+  financières nettes de l'article 212 bis (son III, 1).
+
+Lectures retenues. Le taux du 3° du 1 de l'article 39 est publié chaque
+trimestre : il est une entrée, comme le taux de marché que l'entreprise
+justifie (0 quand elle n'en justifie aucun). Les intérêts au taux retenu
+sont calculés sur le montant moyen des sommes, pour la part de l'année où
+elles ont été rémunérées, arrondis au centime. Un prêt d'une autre personne
+(une entreprise associée avant le 21 février 2026, un associé personne
+physique, une banque) n'est pas visé : l'article ne limite pas ses intérêts,
+qui relèvent du 3° du 1 de l'article 39 pour les associés. La preuve du b de
+la version du 1er janvier 2019 est une entrée : vrai tant que
+l'administration ne la demande pas ou quand elle est apportée. Hors du
+champ : le solde des intérêts différés sous l'ancien II (III bis), que
+l'appelant ajoute aux charges financières nettes en report de l'article 212
+bis, et les sociétés coopératives du IV.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi212_2019_01_01
+  -- Cgi212_2020_01_01
+  -- Cgi212_2026_02_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Prêteur:
+  # Entreprise liée, directement ou indirectement, au sens du 12 de
+  # l'article 39.
+  -- EntrepriseLiée
+  # Entreprise associée de l'emprunteuse sans être liée au sens du 12 de
+  # l'article 39 (visée à compter de la version du 21 février 2026).
+  -- EntrepriseAssociée
+  # Toute autre personne : associé personne physique, établissement de
+  # crédit, tiers.
+  -- AutrePrêteur
+
+déclaration structure Prêt:
+  donnée prêteur contenu Prêteur
+  donnée intérêts_servis contenu argent
+  # Montant moyen des sommes laissées ou mises à disposition sur la période
+  # rémunérée.
+  donnée sommes_mises_à_disposition contenu argent
+  # Part de l'année pendant laquelle les sommes ont été rémunérées (1,0 pour
+  # douze mois).
+  donnée fraction_année contenu décimal
+  # Taux que l'emprunteuse aurait pu obtenir d'établissements ou
+  # d'organismes financiers indépendants dans des conditions analogues,
+  # quand elle le justifie ; 0 sinon.
+  donnée taux_de_marché contenu décimal
+  # I, b de la version du 1er janvier 2019 : la prêteuse est imposée sur
+  # ces intérêts au quart au moins de l'impôt de droit commun (vrai tant
+  # que l'administration ne demande pas la preuve).
+  donnée imposition_minimale_démontrée contenu booléen
+
+déclaration champ d'application IntérêtsDUnPrêt:
+  entrée date_appréciation contenu date
+  entrée prêt contenu Prêt
+  # Taux du premier alinéa du 3° du 1 de l'article 39 pour l'exercice.
+  entrée taux_article_39 contenu décimal
+  interne texte contenu Texte
+  # Le prêt entre dans le champ du I.
+  résultat visé contenu booléen
+  résultat taux_retenu contenu décimal
+  résultat intérêts_au_taux_retenu contenu argent
+  résultat intérêts_déductibles contenu argent
+  résultat intérêts_non_déductibles contenu argent
+
+déclaration champ d'application IntérêtsDesPrêts:
+  entrée date_appréciation contenu date
+  entrée prêts contenu liste de Prêt
+  entrée taux_article_39 contenu décimal
+  interne texte contenu Texte
+  interne résultats contenu liste de IntérêtsDUnPrêt
+  résultat règle_applicable contenu booléen
+  # Au moins un prêt est visé par le I.
+  résultat prêt_visé contenu booléen
+  résultat intérêts_servis contenu argent
+  résultat intérêts_déductibles contenu argent
+  résultat intérêts_non_déductibles contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi212_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Cgi212_2020_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2026-02-21|
+  conséquence égal à Cgi212_2026_02_21
+```
+
+### Version du 2019-01-01 au 2020-01-01 | LEGIARTI000037987591
+
+I. – Les intérêts afférents aux sommes laissées ou mises à disposition d'une
+entreprise par une entreprise liée, directement ou indirectement, au sens du
+12 de l'article 39, sont déductibles :
+
+a) Dans la limite de ceux calculés d'après le taux prévu au premier alinéa du
+3° du 1 du même article 39 ou, s'ils sont supérieurs, d'après le taux que
+cette entreprise emprunteuse aurait pu obtenir d'établissements ou
+d'organismes financiers indépendants dans des conditions analogues ;
+
+b) Et, sous réserve que l'entreprise débitrice démontre, à la demande de
+l'administration, que l'entreprise qui a mis les sommes à sa disposition est,
+au titre de l'exercice en cours, assujettie à raison de ces mêmes intérêts à
+un impôt sur le revenu ou sur les bénéfices dont le montant est au moins égal
+au quart de l'impôt sur les bénéfices déterminé dans les conditions de droit
+commun et au taux normal prévu au deuxième alinéa du I de l'article 219.
+
+Dans l'hypothèse où l'entreprise prêteuse est domiciliée ou établie à
+l'étranger, l'impôt sur les bénéfices déterminé dans les conditions de droit
+commun et au taux normal prévu au deuxième alinéa du I de l'article 219
+s'entend de celui dont elle aurait été redevable en France sur les intérêts
+perçus si elle y avait été domiciliée ou établie.
+
+Lorsque l'entreprise prêteuse est une société ou un groupement soumis au
+régime d'imposition prévu à l'article 8 ou un organisme de placement collectif
+relevant des articles L. 214-1 à L. 214-191 du code monétaire et financier ou
+un organisme de même nature constitué sur le fondement d'un droit étranger et
+situé dans un Etat membre de l'Union européenne ou dans un autre Etat ou
+territoire ayant conclu avec la France une convention d'assistance
+administrative en vue de lutter contre la fraude et l'évasion fiscales et qui
+n'est pas un Etat non coopératif au sens de l'article 238-0 A, le présent b ne
+s'applique que s'il existe également des liens de dépendance, au sens du 12 de
+l'article 39, entre cette société, ce groupement ou cet organisme et un ou
+plusieurs détenteurs de parts de cette société, de ce groupement ou de cet
+organisme. Dans cette hypothèse, l'impôt sur ces intérêts est apprécié au
+niveau de ces détenteurs de parts.
+
+II. – (Abrogé).
+
+III. – (Abrogé).
+
+III bis. – Le solde de la fraction d'intérêts non déductible immédiatement,
+mentionné au sixième alinéa du II du présent article dans sa rédaction
+antérieure à l'entrée en vigueur de la loi n° 2018-1317 du 28 décembre 2018 de
+finances pour 2019, non imputé à la clôture du dernier exercice ouvert avant
+le 1er janvier 2019 est déductible dans les mêmes conditions que les charges
+financières nettes non déduites mentionnées au 1 du VI de l'article 212 bis.
+
+IV. – Les dispositions du deuxième alinéa du 3° du 1 de l'article 39 ne sont
+pas applicables aux sociétés régies par la loi n° 47-1775 du 10 septembre 1947
+portant statut de la coopération.
+
+### Version du 2020-01-01 au 2026-02-21 | LEGIARTI000041468071
+
+I. – Les intérêts afférents aux sommes laissées ou mises à disposition d'une
+entreprise par une entreprise liée, directement ou indirectement, au sens du
+12 de l'article 39, sont déductibles :
+
+a) Dans la limite de ceux calculés d'après le taux prévu au premier alinéa du
+3° du 1 du même article 39 ou, s'ils sont supérieurs, d'après le taux que
+cette entreprise emprunteuse aurait pu obtenir d'établissements ou
+d'organismes financiers indépendants dans des conditions analogues ;
+
+b) (Abrogé).
+
+II. – (Abrogé).
+
+III. – (Abrogé).
+
+III bis. – Le solde de la fraction d'intérêts non déductible immédiatement,
+mentionné au sixième alinéa du II du présent article dans sa rédaction
+antérieure à l'entrée en vigueur de la loi n° 2018-1317 du 28 décembre 2018 de
+finances pour 2019, non imputé à la clôture du dernier exercice ouvert avant
+le 1er janvier 2019 est déductible dans les mêmes conditions que les charges
+financières nettes non déduites mentionnées au 1 du VI de l'article 212 bis.
+
+IV. – Les dispositions du deuxième alinéa du 3° du 1 de l'article 39 ne sont
+pas applicables aux sociétés régies par la loi n° 47-1775 du 10 septembre 1947
+portant statut de la coopération.
+
+### Version à compter du 2026-02-21 | LEGIARTI000053542930
+
+I. – Les intérêts afférents aux sommes laissées ou mises à disposition d'une
+entreprise par une entreprise qui est son associée ou par une entreprise liée,
+directement ou indirectement, au sens du 12 de l'article 39, sont déductibles
+:
+
+a) Dans la limite de ceux calculés d'après le taux prévu au premier alinéa du
+3° du 1 du même article 39 ou, s'ils sont supérieurs, d'après le taux que
+cette entreprise emprunteuse aurait pu obtenir d'établissements ou
+d'organismes financiers indépendants dans des conditions analogues ;
+
+b) (Abrogé).
+
+II. – (Abrogé).
+
+III. – (Abrogé).
+
+III bis. – Le solde de la fraction d'intérêts non déductible immédiatement,
+mentionné au sixième alinéa du II du présent article dans sa rédaction
+antérieure à l'entrée en vigueur de la loi n° 2018-1317 du 28 décembre 2018 de
+finances pour 2019, non imputé à la clôture du dernier exercice ouvert avant
+le 1er janvier 2019 est déductible dans les mêmes conditions que les charges
+financières nettes non déduites mentionnées au 1 du VI de l'article 212 bis.
+
+IV. – Les dispositions du deuxième alinéa du 3° du 1 de l'article 39 ne sont
+pas applicables aux sociétés régies par la loi n° 47-1775 du 10 septembre 1947
+portant statut de la coopération.
+
+### Règles communes aux versions
+
+```catala
+champ d'application IntérêtsDUnPrêt:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I, premier alinéa : « par une entreprise liée, directement ou
+  # indirectement, au sens du 12 de l'article 39 », puis « par une
+  # entreprise qui est son associée ou par une entreprise liée » à compter du
+  # 21 février 2026.
+  définition visé égal à
+    si texte sous forme AucunTexte alors faux
+    sinon selon prêt.prêteur sous forme
+    -- EntrepriseLiée: vrai
+    -- EntrepriseAssociée: texte sous forme Cgi212_2026_02_21
+    -- AutrePrêteur: faux
+
+  # I, a : « d'après le taux prévu au premier alinéa du 3° du 1 du même
+  # article 39 ou, s'ils sont supérieurs, d'après le taux que cette
+  # entreprise emprunteuse aurait pu obtenir d'établissements ou
+  # d'organismes financiers indépendants dans des conditions analogues ».
+  définition taux_retenu égal à
+    si prêt.taux_de_marché > taux_article_39 alors prêt.taux_de_marché
+    sinon taux_article_39
+  définition intérêts_au_taux_retenu égal à
+    prêt.sommes_mises_à_disposition * (taux_retenu * prêt.fraction_année)
+
+  étiquette limite_a
+  définition intérêts_déductibles égal à
+    si non visé alors prêt.intérêts_servis
+    sinon si prêt.intérêts_servis < intérêts_au_taux_retenu
+    alors prêt.intérêts_servis
+    sinon intérêts_au_taux_retenu
+  # I, b de la version du 1er janvier 2019 : « Et, sous réserve que
+  # l'entreprise débitrice démontre [...] » ; sans cette preuve, aucun
+  # intérêt n'est déductible.
+  exception limite_a
+  définition intérêts_déductibles sous condition
+    visé et texte sous forme Cgi212_2019_01_01
+    et non prêt.imposition_minimale_démontrée
+  conséquence égal à 0 €
+
+  définition intérêts_non_déductibles égal à
+    prêt.intérêts_servis - intérêts_déductibles
+
+champ d'application IntérêtsDesPrêts:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition règle_applicable égal à non (texte sous forme AucunTexte)
+  définition résultats égal à
+    transforme chaque p parmi prêts en
+      (résultat de IntérêtsDUnPrêt avec {
+        -- date_appréciation: date_appréciation
+        -- prêt: p
+        -- taux_article_39: taux_article_39 })
+  définition prêt_visé égal à existe r parmi résultats tel que r.visé
+  définition intérêts_servis égal à
+    Argent.somme de (transforme chaque p parmi prêts en p.intérêts_servis)
+  définition intérêts_déductibles égal à
+    Argent.somme de (transforme chaque r parmi résultats en r.intérêts_déductibles)
+  définition intérêts_non_déductibles égal à
+    Argent.somme de (transforme chaque r parmi résultats en r.intérêts_non_déductibles)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+  résultat r contenu IntérêtsDesPrêts
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+  définition r égal à résultat de IntérêtsDesPrêts avec {
+    -- date_appréciation: |2018-12-31|
+    -- prêts: [Prêt { -- prêteur: EntrepriseLiée -- intérêts_servis: 6 000 €
+      -- sommes_mises_à_disposition: 100 000 € -- fraction_année: 1,0
+      -- taux_de_marché: 0,0 -- imposition_minimale_démontrée: vrai }]
+    -- taux_article_39: 4 %
+  }
+  assertion non r.règle_applicable
+  assertion non r.prêt_visé
+  assertion r.intérêts_non_déductibles = 0 €
+
+#[test]
+déclaration champ d'application TestTauxArticle39:
+  résultat r contenu IntérêtsDUnPrêt
+
+champ d'application TestTauxArticle39:
+  # 100 000 € prêtés par la société mère à 6 %, taux de l'article 39 de
+  # 4,5 %, aucun taux de marché justifié : 4 500 € déductibles.
+  définition r égal à résultat de IntérêtsDUnPrêt avec {
+    -- date_appréciation: |2025-12-31|
+    -- prêt: Prêt { -- prêteur: EntrepriseLiée -- intérêts_servis: 6 000 €
+      -- sommes_mises_à_disposition: 100 000 € -- fraction_année: 1,0
+      -- taux_de_marché: 0,0 -- imposition_minimale_démontrée: vrai }
+    -- taux_article_39: 4,5 %
+  }
+  assertion r.visé
+  assertion r.taux_retenu = 4,5 %
+  assertion r.intérêts_déductibles = 4 500 €
+  assertion r.intérêts_non_déductibles = 1 500 €
+
+#[test]
+déclaration champ d'application TestTauxDeMarché:
+  résultat r contenu IntérêtsDUnPrêt
+
+champ d'application TestTauxDeMarché:
+  # Taux de marché justifié de 5,5 %, supérieur : 5 500 € déductibles.
+  définition r égal à résultat de IntérêtsDUnPrêt avec {
+    -- date_appréciation: |2025-12-31|
+    -- prêt: Prêt { -- prêteur: EntrepriseLiée -- intérêts_servis: 6 000 €
+      -- sommes_mises_à_disposition: 100 000 € -- fraction_année: 1,0
+      -- taux_de_marché: 5,5 % -- imposition_minimale_démontrée: vrai }
+    -- taux_article_39: 4,5 %
+  }
+  assertion r.taux_retenu = 5,5 %
+  assertion r.intérêts_non_déductibles = 500 €
+
+#[test]
+déclaration champ d'application TestSousLaLimite:
+  résultat r contenu IntérêtsDUnPrêt
+
+champ d'application TestSousLaLimite:
+  définition r égal à résultat de IntérêtsDUnPrêt avec {
+    -- date_appréciation: |2025-12-31|
+    -- prêt: Prêt { -- prêteur: EntrepriseLiée -- intérêts_servis: 4 500 €
+      -- sommes_mises_à_disposition: 100 000 € -- fraction_année: 1,0
+      -- taux_de_marché: 0,0 -- imposition_minimale_démontrée: vrai }
+    -- taux_article_39: 4,5 %
+  }
+  assertion r.intérêts_non_déductibles = 0 €
+
+#[test]
+déclaration champ d'application TestAssociéeAvant2026:
+  résultat r contenu IntérêtsDUnPrêt
+
+champ d'application TestAssociéeAvant2026:
+  # Une entreprise associée non liée n'est visée qu'à compter du 21 février
+  # 2026.
+  définition r égal à résultat de IntérêtsDUnPrêt avec {
+    -- date_appréciation: |2026-02-20|
+    -- prêt: Prêt { -- prêteur: EntrepriseAssociée -- intérêts_servis: 6 000 €
+      -- sommes_mises_à_disposition: 100 000 € -- fraction_année: 1,0
+      -- taux_de_marché: 0,0 -- imposition_minimale_démontrée: vrai }
+    -- taux_article_39: 4,5 %
+  }
+  assertion non r.visé
+  assertion r.intérêts_déductibles = 6 000 €
+
+#[test]
+déclaration champ d'application TestAssociéeDepuis2026:
+  résultat r contenu IntérêtsDUnPrêt
+
+champ d'application TestAssociéeDepuis2026:
+  définition r égal à résultat de IntérêtsDUnPrêt avec {
+    -- date_appréciation: |2026-02-21|
+    -- prêt: Prêt { -- prêteur: EntrepriseAssociée -- intérêts_servis: 6 000 €
+      -- sommes_mises_à_disposition: 100 000 € -- fraction_année: 1,0
+      -- taux_de_marché: 0,0 -- imposition_minimale_démontrée: vrai }
+    -- taux_article_39: 4,5 %
+  }
+  assertion r.visé
+  assertion r.intérêts_non_déductibles = 1 500 €
+
+#[test]
+déclaration champ d'application TestConditionB2019:
+  résultat avant contenu IntérêtsDUnPrêt
+  résultat après contenu IntérêtsDUnPrêt
+
+champ d'application TestConditionB2019:
+  # Sans la preuve du b, rien n'est déductible jusqu'au 31 décembre 2019 ;
+  # le b est abrogé le 1er janvier 2020.
+  définition avant égal à résultat de IntérêtsDUnPrêt avec {
+    -- date_appréciation: |2019-12-31|
+    -- prêt: Prêt { -- prêteur: EntrepriseLiée -- intérêts_servis: 6 000 €
+      -- sommes_mises_à_disposition: 100 000 € -- fraction_année: 1,0
+      -- taux_de_marché: 0,0 -- imposition_minimale_démontrée: faux }
+    -- taux_article_39: 4,5 %
+  }
+  assertion avant.intérêts_déductibles = 0 €
+  définition après égal à résultat de IntérêtsDUnPrêt avec {
+    -- date_appréciation: |2020-01-01|
+    -- prêt: Prêt { -- prêteur: EntrepriseLiée -- intérêts_servis: 6 000 €
+      -- sommes_mises_à_disposition: 100 000 € -- fraction_année: 1,0
+      -- taux_de_marché: 0,0 -- imposition_minimale_démontrée: faux }
+    -- taux_article_39: 4,5 %
+  }
+  assertion après.intérêts_déductibles = 4 500 €
+
+#[test]
+déclaration champ d'application TestPrêtsGrandMontant:
+  résultat r contenu IntérêtsDesPrêts
+
+champ d'application TestPrêtsGrandMontant:
+  # 2^33 centimes prêtés six mois à 6 % par une entreprise liée, taux limite
+  # 4 % : 85 899 345,92 x 2 % = 1 717 986,92 € déductibles ; un prêt
+  # bancaire de 30 000 000 € d'intérêts n'est pas visé.
+  définition r égal à résultat de IntérêtsDesPrêts avec {
+    -- date_appréciation: |2026-12-31|
+    -- prêts: [
+      Prêt { -- prêteur: EntrepriseLiée -- intérêts_servis: 2 576 980,38 €
+        -- sommes_mises_à_disposition: 85 899 345,92 € -- fraction_année: 0,5
+        -- taux_de_marché: 0,0 -- imposition_minimale_démontrée: vrai };
+      Prêt { -- prêteur: AutrePrêteur -- intérêts_servis: 30 000 000 €
+        -- sommes_mises_à_disposition: 500 000 000 € -- fraction_année: 1,0
+        -- taux_de_marché: 0,0 -- imposition_minimale_démontrée: vrai }]
+    -- taux_article_39: 4 %
+  }
+  assertion r.prêt_visé
+  assertion r.intérêts_servis = 32 576 980,38 €
+  assertion r.intérêts_déductibles = 31 717 986,92 €
+  assertion r.intérêts_non_déductibles = 858 993,46 €
+```

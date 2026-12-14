@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../../../../../README.md) › [Première Partie : Impôts d'État](../../../../../../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../../../../../../README.md) › [Chapitre premier : Impôt sur le revenu](../../../../../../README.md) › [Section II : Revenus imposables](../../../../../README.md) › [1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus](../../../../README.md) › [II : Bénéfices industriels et commerciaux](../../../README.md) › [4 : Fixation du bénéfice imposable](../../README.md) › [A : Exploitants individuels](../README.md)
 
-11 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+11 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -10,7 +10,7 @@
 - [Article 54](article_54.md)
 - [Article 54 bis](article_54_bis.catala_fr): in Catala, module Cgi_54_bis
 - [Article 54 octies](article_54_octies.md)
-- [Article 54 quater](article_54_quater.md)
+- [Article 54 quater](article_54_quater.catala_fr): in Catala, module Cgi_54_quater
 - [Article 54 septies](article_54_septies.md)
 - [Article 54 sexies](article_54_sexies.md)
 - [Article 54 ter](article_54_ter.md)

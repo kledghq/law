@@ -18,20 +18,20 @@ fails when a `calls` row's file no longer imports the function named.
 - **not-suited**: doctrine that cannot be quoted, or a judgment call.
 - **no-rule**: a product choice or a UI limit that looks like a legal value.
 
-**997 rules: 777 call `@kledg/law`.**
+**1002 rules: 777 call `@kledg/law`.**
 
 | Domain | Calls @kledg/law | Partly calls | @kledg/law has it, unused | Missing in @kledg/law | Not suited | No rule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [Accounting (PCG)](#accounting-pcg) | 146 | 0 | 2 | 0 | 32 | 18 | 198 |
 | [Bookkeeping and FEC](#bookkeeping-and-fec) | 50 | 0 | 4 | 0 | 8 | 5 | 67 |
 | [VAT](#vat) | 159 | 0 | 6 | 1 | 24 | 11 | 201 |
-| [Corporate tax](#corporate-tax) | 113 | 1 | 9 | 0 | 17 | 3 | 143 |
+| [Corporate tax](#corporate-tax) | 113 | 1 | 14 | 0 | 17 | 3 | 148 |
 | [Local taxes](#local-taxes) | 37 | 0 | 4 | 0 | 5 | 1 | 47 |
 | [Forms](#forms) | 79 | 3 | 10 | 2 | 11 | 4 | 109 |
 | [Company law](#company-law) | 103 | 3 | 2 | 0 | 5 | 3 | 116 |
 | [Remuneration and payroll](#remuneration-and-payroll) | 74 | 0 | 0 | 0 | 5 | 3 | 82 |
 | [Other](#other) | 16 | 1 | 3 | 0 | 10 | 4 | 34 |
-| **Total** | **777** | **8** | **40** | **3** | **117** | **52** | **997** |
+| **Total** | **777** | **8** | **45** | **3** | **117** | **52** | **1002** |
 
 ## Differences from the text
 
@@ -676,6 +676,11 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | IS-139 | `lib/general-expenses/rules.ts:128` `bestPaidPersons / generalExpensesStatement` | 2067-SD lines: the 5 or 10 best-paid persons, columns 1 to 10, their totals and cadre C (expenses and taxable profit of this exercice and the previous one) | CGI art. 54 quater; CGI ann. IV art. 4 J; form 2067-SD and notice 50497#10 | api-unused | `form2067Lines` | Kledg ranks by direct pay + benefits in kind; the form ranks by column 5 (columns 1 to 4). Cadre C and the prorated previous exercice are in form2067Lines |
 | IS-140 | `lib/corporate-tax/form-2573.ts:59` `refundClaims` | 2573-SD: which claims are refundable (immediate refund of SMEs, new and innovative companies, companies in a collective procedure; period expired), legal interest of an early carry-back refund, refund requested, cadres II to IV | CGI art. 220 quinquies, 199 ter B; form 2573-SD | api-unused | `form2573Lines` | Kledg lists the instalment excess and the carry-back term; the form lines and legal interest come from form2573Lines |
 | IS-141 | `lib/corporate-tax/adjustments.ts:479` `manualAdjustments (credit lines)` | 2069-RCI-SD: each reduction or credit on its line, cadre and category, mécénat reduction, CICE formula, totals, annexe III above 10 000 EUR of gifts | CGI art. 238 bis, 244 quater C; form 2069-RCI-SD (not cited) | api-unused | `form2069RciLines` | Kledg takes tax credits as free manual lines; form2069RciLines places them on the 2069-RCI |
+| IS-143 | `lib/corporate-tax/partner-interest.ts:29` | Interest paid to a related enterprise (from 2026-02-21 also an associée enterprise) deductible up to the higher of the art. 39, 1, 3° rate and the market rate the borrower justifies | CGI art. 212, I | api-unused | `relatedLoanInterest`, `interestDeductionLimits` | Kledg says it does not compute the art. 212 limit; interestDeductionLimits runs art. 212, I then art. 212 bis and gives the add-back of line XZ / 330 |
+| IS-144 | `lib/corporate-tax/partner-interest.ts:31` | Net financial charges deductible up to the higher of 3 M€ (per twelve months) and 30 % of the tax EBITDA; 75 % of the excess for a stand-alone entity or a consolidated-group member; carry-forward of disallowed charges and of unused capacity (five exercices) | CGI art. 212 bis, I, II, III, VI, VI bis, VIII | api-unused | `netFinancialChargesCap`, `interestDeductionLimits` | for a small company interestDeductionLimits says nothingDisallowed (net charges within 3 M€, no related-enterprise loan) from its financial charges and income alone |
+| IS-145 | `lib/corporate-tax/partner-interest.ts:31` | Thin capitalisation: related-enterprise sums above 1.5 times equity; the excess share of net charges capped at the higher of 1 M€ and 10 % of the tax EBITDA, a third of its excess carried forward | CGI art. 212 bis, VII (not cited) | api-unused | `netFinancialChargesCap` | replaces the former art. 212, II (repealed for exercices from 2019); the consolidated-group debt-ratio proof (VII, 3) is an input |
+| IS-146 | `lib/general-expenses/rules.ts:7` | Second relevé with the return: the expenses of art. 238 A, third paragraph (payees in a non-cooperative State, payments to accounts there) that were deducted | CGI art. 54 quater; art. 238 A (not cited) | api-unused | `returnStatements` | Kledg produces only the relevé of general expenses (2067); the second relevé is due as soon as one such expense was deducted |
+| IS-142 | `lib/general-expenses/rules.ts:7` | Interest, royalties and service fees paid to a payee under a privileged tax regime (taxed 40 % or more below the French tax) deductible only with proof of real, normal operations; in a non-cooperative State, also proof that the main purpose is not to locate the expense there | CGI art. 238 A (not cited) | api-unused | `foreignExpenseDeductibility` | the list of non-cooperative States (art. 238-0 A) and the proofs are inputs |
 | IS-150 | `lib/corporate-tax/acomptes.ts:72` `2571-SD` | 2571-SD boxes, 04 and 09 ticked when the instalments paid reach the estimate | form 2571-SD; CGI art. 1668 | api-unused | `isInstalment2571` | option boxes of isInstalment2571 |
 | IS-151 | `lib/corporate-tax/forms.ts:9` `2572-SD` | 2572-SD remaining lines | form 2572-SD; CGI art. 1668 | api-unused | `isBalance2572` | option lines of isBalance2572 |
 | IS-135 | `lib/corporate-tax/rules.ts:29` `REDUCED_RATE_PROFIT_CEILING_CENTS` | Excess distribution: beneficiaries named within thirty days, otherwise a fine of 100 % (75 % if declared) | CGI art. 117, 1759 (not cited) | api-unused | `excessDistributionBeneficiaries`, `undisclosedBeneficiaryFine` | IS-117-BENEFICIARIES |

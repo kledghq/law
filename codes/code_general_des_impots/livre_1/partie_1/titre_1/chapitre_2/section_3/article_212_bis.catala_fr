@@ -1,0 +1,2394 @@
+> Module Cgi_212_bis
+
+## Code général des impôts, article 212 bis
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre II : Impôt sur les bénéfices des sociétés et autres personnes morales ; Section III : Détermination du bénéfice imposable_
+
+**Plafonnement des charges financières nettes.** Le champ
+ChargesFinancièresNettes fait, pour un exercice, les opérations de
+l'article :
+
+- charges financières nettes (III, 1) : l'excédent des charges financières
+  déductibles après le I de l'article 212 sur les produits financiers
+  imposables ;
+- résultat corrigé (II) : le résultat fiscal, avant imputation des déficits
+  et avant le présent article, majoré des charges financières nettes, des
+  amortissements et des provisions pour dépréciation nets déduits, et
+  diminué des plus-values nettes (ou majoré des moins-values nettes)
+  soumises aux taux du a du I et du IV de l'article 219 ;
+- plafond (I) : le plus élevé de trois millions d'euros, ramenés à douze
+  mois, et de 30 % du résultat corrigé ;
+- sous-capitalisation (VII) : quand les sommes mises à disposition par les
+  entreprises liées excèdent une fois et demie les fonds propres, une
+  fraction des charges (a) reste sous le plafond du I, à proportion, le
+  solde (b) sous le plus élevé d'un million d'euros et de 10 % du résultat
+  corrigé, à proportion ; un tiers de la part non admise du b est
+  reportable, le reste perdu ; sauf preuve que le groupe consolidé est au
+  moins aussi endetté (VII, 3) ;
+- entreprise membre d'un groupe consolidé (VI) : 75 % des charges non
+  admises sont déductibles en plus quand son ratio de fonds propres sur
+  actifs atteint celui du groupe, à deux points près ; jamais en
+  sous-capitalisation ;
+- entreprise autonome (VI bis, à compter de la version du 30 décembre
+  2019) : 75 % des charges non admises sont déductibles l'année même ; le
+  reste est perdu et le VIII ne s'applique pas à l'exercice ;
+- report (VIII, 1) : les charges non admises des exercices antérieurs sont
+  déductibles à hauteur de l'écart positif entre la limite et les charges
+  nettes de l'exercice (hors part du b) ; les charges non admises de
+  l'exercice s'y ajoutent ;
+- capacité inemployée (VIII, 2) : l'écart positif entre le plafond et les
+  charges admises, utilisable pendant cinq exercices contre les charges non
+  admises après le I et le VI.
+
+La réintégration (case XZ du tableau n° 2058-A-SD) est l'excédent des
+charges non déductibles de l'exercice sur les charges en report déduites ;
+l'inverse est une déduction.
+
+Lectures retenues. Les fonds propres retenus sont les plus élevés des fonds
+propres d'ouverture et de clôture (le choix de l'entreprise : le plus élevé
+lui est toujours favorable). Le VII ne s'applique que si des entreprises
+liées ont mis des sommes à disposition ; les fractions du a et du b sont
+bornées à 0 et 1 (fonds propres négatifs). Trois millions et un million
+d'euros sont multipliés par la durée de l'exercice en mois sur douze, au
+centime. La part soumise au b est le solde des charges nettes après la part
+du a. Le VI bis s'applique de lui-même dès que des charges ne sont pas
+admises en application du I ; il ne s'applique pas en sous-capitalisation
+(le VII déroge au I, et une entreprise autonome n'a pas d'entreprise liée).
+La capacité inemployée ne naît ni ne sert en sous-capitalisation (le VIII,
+2 ne vise que le I et le VI). L'appelant tient la capacité inemployée des
+cinq exercices précédents, la plus ancienne d'abord, et l'entre en un
+montant. Les preuves et qualifications (entreprise liée, groupe consolidé,
+entreprise associée au sens de la directive (UE) 2016/1164, ratio
+d'endettement du groupe) sont des entrées. Hors du champ : les groupes
+fiscaux des articles 223 A et 223 A bis (règle portée par l'article 223 B
+bis : règle_applicable est faux), les contrats d'infrastructure publique
+des III, 3, IV et V, sur option, et la date d'appréciation, qui est la
+clôture de l'exercice (la loi vise les exercices ouverts à compter d'une
+date ; l'appelant choisit la version).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi212bis_2019_01_01
+  -- Cgi212bis_2019_12_30
+  -- Cgi212bis_2020_07_25
+  -- Cgi212bis_2023_03_12
+  -- Cgi212bis_2024_06_02
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ChargesFinancièresNettes:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Membre d'un groupe au sens des articles 223 A ou 223 A bis.
+  entrée membre_groupe_fiscal contenu booléen
+  # III, 1 : charges financières déductibles après application du I de
+  # l'article 212.
+  entrée charges_financières contenu argent
+  # III, 1 : produits financiers imposables et autres revenus équivalents.
+  entrée produits_financiers contenu argent
+  # II, premier alinéa : résultat fiscal avant imputation des déficits et
+  # avant application du présent article (perte : négatif).
+  entrée résultat_fiscal contenu argent
+  # II, 2° : amortissements admis en déduction, nets des reprises imposables.
+  entrée amortissements_nets contenu argent
+  # II, 3° : provisions pour dépréciation admises en déduction, nettes des
+  # reprises imposables.
+  entrée provisions_nettes contenu argent
+  # II, 4° : gains nets (positif) ou pertes nettes (négatif) soumis aux taux
+  # du a du I et du IV de l'article 219.
+  entrée plus_values_taux_particuliers contenu argent
+  # Durée de l'exercice en mois.
+  entrée durée_exercice_mois contenu entier
+  # VII, 1 : montants moyens de l'exercice des sommes laissées ou mises à
+  # disposition par l'ensemble des entreprises liées (au sens du 12 de
+  # l'article 39, hors sommes du VII, 2), et de la totalité des sommes.
+  entrée sommes_entreprises_liées contenu argent
+  entrée sommes_totales contenu argent
+  entrée fonds_propres_ouverture contenu argent
+  entrée fonds_propres_clôture contenu argent
+  # VII, 3 : preuve que le ratio d'endettement du groupe consolidé est au
+  # moins égal à celui de l'entreprise, à deux points près.
+  entrée ratio_endettement_groupe_démontré contenu booléen
+  # VI : membre d'un groupe consolidé (VI, 2°), ratios des fonds propres sur
+  # l'ensemble des actifs de l'entreprise et du groupe.
+  entrée membre_groupe_consolidé contenu booléen
+  entrée ratio_fonds_propres_entreprise contenu décimal
+  entrée ratio_fonds_propres_groupe contenu décimal
+  # VI bis, 2 : établissement hors de France, entreprise associée au sens
+  # du 4 de l'article 2 de la directive (UE) 2016/1164.
+  entrée établissement_hors_de_france contenu booléen
+  entrée entreprise_associée contenu booléen
+  # VIII, 1 : charges financières nettes non admises des exercices
+  # antérieurs, encore à déduire (y compris le tiers reportable du VII, 1,
+  # b).
+  entrée charges_en_report contenu argent
+  # VIII, 2 : capacité de déduction inemployée des cinq exercices
+  # précédents, non encore utilisée.
+  entrée capacité_inemployée_disponible contenu argent
+  interne texte contenu Texte
+  interne fonds_propres contenu argent
+  interne trois_millions contenu argent
+  interne un_million contenu argent
+  interne fraction_b contenu décimal
+  interne fraction_a contenu décimal
+  interne part_a contenu argent
+  interne part_b contenu argent
+  interne admis_a contenu argent
+  interne admis_b contenu argent
+  interne non_admis_après_i contenu argent
+  interne non_admis_b contenu argent
+  interne report_b contenu argent
+  interne limite_du_report contenu argent
+  interne report_de_l_exercice contenu argent
+  résultat règle_applicable contenu booléen
+  résultat charges_financières_nettes contenu argent
+  résultat résultat_corrigé contenu argent
+  résultat plafond contenu argent
+  résultat sous_capitalisée contenu booléen
+  résultat plafond_a contenu argent
+  résultat plafond_b contenu argent
+  # Charges nettes de l'exercice admises sous le plafond du I (ou du a et du
+  # b du VII, 1).
+  résultat charges_admises_au_plafond contenu argent
+  résultat déduction_groupe_consolidé contenu argent
+  résultat entreprise_autonome contenu booléen
+  résultat déduction_entreprise_autonome contenu argent
+  résultat capacité_utilisée contenu argent
+  résultat charges_déductibles contenu argent
+  résultat charges_non_déductibles contenu argent
+  résultat report_déduit contenu argent
+  résultat charges_perdues contenu argent
+  résultat report_à_nouveau contenu argent
+  résultat capacité_inemployée contenu argent
+  résultat réintégration contenu argent
+  résultat déduction contenu argent
+  # Aucune charge financière nette n'est exclue des charges de l'exercice.
+  résultat aucune_limitation contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi212bis_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-12-30|
+  conséquence égal à Cgi212bis_2019_12_30
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2020-07-25|
+  conséquence égal à Cgi212bis_2020_07_25
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2023-03-12|
+  conséquence égal à Cgi212bis_2023_03_12
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2024-06-02|
+  conséquence égal à Cgi212bis_2024_06_02
+```
+
+### Version du 2019-01-01 au 2019-12-30 | LEGIARTI000037987568
+
+I. – Les charges financières nettes supportées par une entreprise non membre
+d'un groupe, au sens des articles 223 A ou 223 A bis, sont déductibles du
+résultat fiscal soumis à l'impôt sur les sociétés dans la limite du plus élevé
+des deux montants suivants :
+
+1° Trois millions d'euros ;
+
+2° 30 % de son résultat déterminé dans les conditions du II.
+
+Le montant mentionné au 1° du présent I s'entend par exercice, le cas échéant
+ramené à douze mois.
+
+II. – Le résultat mentionné au 2° du I est déterminé en corrigeant le résultat
+fiscal soumis à l'impôt sur les sociétés aux taux mentionnés au deuxième
+alinéa et aux b et c du I de l'article 219 des montants suivants :
+
+1° Les charges financières nettes déterminées conformément au III du présent
+article ;
+
+2° Les amortissements admis en déduction, nets des reprises imposables et des
+fractions de plus ou moins-values correspondant à des amortissements déduits,
+à des amortissements expressément exclus des charges déductibles, ou à des
+amortissements qui ont été différés en méconnaissance des dispositions de
+l'article 39 B ;
+
+3° Les provisions pour dépréciation admises en déduction, nettes des reprises
+de provision pour dépréciation imposables ;
+
+4° Les gains et pertes soumis aux taux mentionnés au a du I et au IV de
+l'article 219.
+
+Le résultat fiscal mentionné au premier alinéa du présent II s'entend de celui
+obtenu avant imputation des déficits. Il tient compte des déductions pour
+l'assiette de l'impôt et des abattements déduits pour cette même assiette.
+
+En cas d'exercice de l'option mentionnée au V, le résultat mentionné au 2° du
+I ne tient compte ni du résultat afférent aux contrats mentionnés au 3 du III
+déterminé dans les conditions du II, ni du résultat mentionné au b du 2 du IV.
+
+III. – 1. Pour l'application du I du présent article, les charges financières
+nettes s'entendent de l'excédent de charges financières déductibles après
+application du I de l'article 212, par rapport aux produits financiers
+imposables et aux autres revenus équivalents perçus par l'entreprise.
+
+2. Les charges et produits financiers mentionnés au 1 du présent III
+correspondent aux intérêts sur toutes les formes de dette, c'est-à-dire ceux
+afférents aux sommes laissées ou mises à disposition de l'entreprise ou par
+l'entreprise, y compris :
+
+a) Les paiements effectués dans le cadre de prêts participatifs ou d'emprunts
+obligataires ;
+
+b) Les montants déboursés au titre de financements alternatifs ;
+
+c) L'amortissement des intérêts capitalisés inclus dans le coût d'origine d'un
+actif et, le cas échéant, la part des intérêts inclus dans la valeur nette
+comptable des actifs sortis du bilan ;
+
+d) Les montants mesurés par référence à un rendement financier déterminés par
+comparaison avec des entreprises similaires exploitées normalement au sens de
+l'article 57 ;
+
+e) Les intérêts payés au titre d'instruments dérivés ou de contrats de
+couverture portant sur les emprunts de l'entreprise ;
+
+f) Les gains et pertes de change relatifs à des prêts, des emprunts et des
+instruments liés à des financements ;
+
+g) Les frais de garantie relatifs à des opérations de financement ;
+
+h) Les frais de dossier liés à la dette ;
+
+i) Le montant des loyers, déduction faite de l'amortissement, de
+l'amortissement financier pratiqué par le bailleur en application du I de
+l'article 39 C et des frais et prestations accessoires facturés au preneur en
+cas d'opération de crédit-bail, de location avec option d'achat ou de location
+de biens mobiliers conclue entre entreprises liées au sens du 12 de l'article
+39 ;
+
+j) Tous les autres coûts ou produits équivalents à des intérêts.
+
+Les charges et produits à retenir pour déterminer les charges financières
+nettes d'un exercice s'entendent des charges engagées et des produits acquis
+au cours de cet exercice.
+
+3. Les charges financières nettes mentionnées au 1 du présent III n'incluent
+pas les charges financières nettes supportées par le délégataire,
+concessionnaire et partenaire privé et afférentes aux biens acquis ou
+construits par lui dans le cadre :
+
+1° D'une délégation de service public mentionnée à l'article 38 de la loi n°
+93-122 du 29 janvier 1993 relative à la prévention de la corruption et à la
+transparence de la vie économique et des procédures publiques, dans sa
+rédaction antérieure à l'entrée en vigueur de l'ordonnance n° 2016-65 du 29
+janvier 2016 relative aux contrats de concession ;
+
+2° D'un contrat de concession de travaux publics, tel que défini par
+l'ordonnance n° 2009-864 du 15 juillet 2009 relative aux contrats de
+concession de travaux publics, dans sa rédaction antérieure à l'entrée en
+vigueur de l'ordonnance n° 2016-65 du 29 janvier 2016 précitée ;
+
+3° D'un contrat de concession mentionné à l'article L. 2224-31 du code général
+des collectivités territoriales ;
+
+4° D'un contrat de partenariat, tel que défini par l'ordonnance n° 2004-559 du
+17 juin 2004 sur les contrats de partenariat, dans sa rédaction antérieure à
+l'entrée en vigueur de l'ordonnance n° 2015-899 du 23 juillet 2015 relative
+aux marchés publics ;
+
+5° D'un bail emphytéotique prévu à l'article L. 1311-2 du code général des
+collectivités territoriales, dans sa rédaction antérieure à l'entrée en
+vigueur de l'ordonnance n° 2016-65 du 29 janvier 2016 précitée, ou à l'article
+L. 6148-2 du code de la santé publique, dans sa rédaction antérieure à
+l'entrée en vigueur de l'ordonnance n° 2015-899 du 23 juillet 2015 précitée ;
+
+6° D'un contrat ayant un objet équivalent aux contrats mentionnés aux 1° à 5°
+du présent 3, conclu avec un pouvoir adjudicateur ou une entité adjudicatrice
+d'un autre Etat membre de l'Union européenne.
+
+Les charges financières nettes mentionnées au premier alinéa du présent 3
+s'entendent également de celles supportées par la société dont l'objet unique
+est la détention de titres de sociétés agissant exclusivement en tant que
+délégataire, concessionnaire ou partenaire privé dans le cadre de contrats
+mentionnés aux 1° à 6°.
+
+Le présent 3 s'applique aux charges financières supportées dans le cadre des
+contrats mentionnés aux 1° à 6° signés avant le 29 décembre 2012.
+
+IV. – 1. Par exception aux I, VI et VII du présent article, sont déductibles,
+dans les conditions déterminées aux 2 et 3 du présent IV, les charges
+financières nettes mentionnées au 1 du III supportées par le cocontractant
+d'un pouvoir adjudicateur, d'une entité adjudicatrice ou d'une autorité
+concédante et afférentes aux biens acquis ou construits par lui dans le cadre
+:
+
+1° D'un marché de partenariat prévu à l'article 67 de l'ordonnance n° 2015-899
+du 23 juillet 2015 précitée ;
+
+2° D'un contrat de concession prévu aux I, II ou III de l'article 6 de
+l'ordonnance n° 2016-65 du 29 janvier 2016 précitée ;
+
+3° D'un bail emphytéotique mentionné au 5° du 3 du III du présent article ;
+
+4° D'un contrat en cours d'exécution conclu avant l'entrée en vigueur des
+dispositions mentionnées aux 1° à 3° du présent 1 et qui, eu égard à son
+objet, aurait relevé du champ d'application de ces dispositions ;
+
+5° D'un contrat ayant un objet équivalent aux contrats mentionnés aux mêmes 1°
+à 3°, conclu avec un pouvoir adjudicateur, une entité adjudicatrice ou une
+autorité concédante d'un autre Etat membre de l'Union européenne.
+
+Le présent 1 s'applique aux charges financières nettes supportées dans le
+cadre des contrats mentionnés aux 1° à 5° signés à compter du 29 décembre 2012
+et pour lesquels soit une consultation a été engagée, soit un avis d'appel à
+la concurrence ou un avis de concession a été envoyé à la publication, soit
+une procédure d'approbation par décret a été initiée avant la date de
+promulgation de la loi n° 2018-1317 du 28 décembre 2018 de finances pour 2019.
+
+2. Les charges financières nettes afférentes aux contrats mentionnés au 1 du
+présent IV sont déductibles dans la limite du plus élevé des deux montants
+suivants :
+
+a) Trois millions d'euros ;
+
+b) 30 % du résultat afférent à ces contrats et déterminé dans les conditions
+du II.
+
+3. Les charges financières nettes non admises en déduction au titre d'un
+exercice, en application du 2 du présent IV, sont déductibles, au titre de cet
+exercice, à hauteur de 75 % de leur montant.
+
+V. – Les charges financières nettes mentionnées au 3 du III et au 1 du IV sont
+celles afférentes à des emprunts utilisés exclusivement pour financer des
+projets d'infrastructures publiques à long terme lorsque l'opérateur du
+projet, les charges financières, les actifs et les revenus se situent tous
+dans l'Union européenne.
+
+Le 3 du III et le IV s'appliquent sur option de l'entreprise mentionnée au I.
+Cette option doit être notifiée au plus tard à la date limite de dépôt de la
+déclaration de résultat du premier exercice au titre duquel elle est demandée.
+Elle est irrévocable et formulée pour une période de dix années et est
+renouvelable au terme de cette période ;
+
+VI. – L'entreprise, membre d'un groupe consolidé, peut en outre déduire 75 %
+du montant des charges financières nettes non admises en déduction en
+application du I lorsque le ratio entre ses fonds propres et l'ensemble de ses
+actifs est égal ou supérieur à ce même ratio déterminé au niveau du groupe
+consolidé auquel elle appartient.
+
+Pour l'application du premier alinéa du présent VI :
+
+1° Les charges financières nettes s'entendent de celles déterminées
+conformément au III avant application du VIII ;
+
+2° Le groupe consolidé s'entend de l'ensemble des entreprises françaises et
+étrangères dont les comptes sont consolidés par intégration globale pour
+l'établissement des comptes consolidés au sens de l'article L. 233-18 du code
+de commerce ou au sens des normes comptables internationales mentionnées à
+l'article L. 233-24 du même code ;
+
+3° Le ratio entre les fonds propres et l'ensemble des actifs d'une entreprise
+est considéré comme égal au ratio équivalent du groupe consolidé auquel elle
+appartient lorsque le premier ratio est inférieur au second ratio de deux
+points de pourcentage au maximum ;
+
+4° Les fonds propres et l'ensemble des actifs de l'entreprise et du groupe
+consolidé auquel elle appartient sont évalués selon la même méthode que celle
+utilisée dans les comptes consolidés mentionnés au 2° du présent VI.
+
+VII. – 1. Par exception au I, lorsque le montant moyen des sommes laissées ou
+mises à disposition par l'ensemble des entreprises liées directement ou
+indirectement au sens du 12 de l'article 39, au cours d'un exercice, excède,
+au titre de cet exercice, une fois et demie le montant des fonds propres,
+apprécié au choix de l'entreprise, à l'ouverture ou à la clôture de
+l'exercice, les charges financières nettes déterminées conformément au III du
+présent article sont déductibles :
+
+a) Pour une fraction de leur montant, dans la limite du plus élevé des deux
+montants prévus au I retenue à hauteur de ce montant multiplié par la même
+fraction. Cette fraction est égale au rapport existant entre, au numérateur,
+le montant moyen des sommes laissées ou mises à disposition de l'entreprise au
+cours de l'exercice par des entreprises qui ne sont pas liées directement ou
+indirectement au sens du 12 de l'article 39 ajouté à une fois et demie le
+montant des fonds propres mentionnés au premier alinéa du présent 1 et, au
+dénominateur, le montant moyen de la totalité des sommes laissées ou mises à
+disposition de l'entreprise au cours de l'exercice ;
+
+b) Pour leur solde, dans la limite du plus élevé des deux montants, entre un
+million d'euros et 10 % du résultat déterminé dans les conditions du II,
+retenue à hauteur de ce montant multiplié par le rapport existant entre, au
+numérateur, le montant des sommes laissées ou mises à disposition de
+l'entreprise par des entreprises liées directement ou indirectement au sens du
+12 de l'article 39 excédant une fois et demie le montant des fonds propres
+mentionnés au premier alinéa du présent 1 et, au dénominateur, le montant
+moyen de la totalité des sommes laissées ou mises à disposition de
+l'entreprise au cours de l'exercice.
+
+Le montant d'un million d'euros mentionné au b s'entend par exercice, le cas
+échéant ramené à douze mois.
+
+Les charges financières nettes non admises en déduction en application du même
+b au titre d'un exercice peuvent être déduites au titre des exercices suivants
+conformément au 1 du VIII à hauteur d'un tiers de leur montant.
+
+Lorsque l'entreprise remplit les conditions prévues au premier alinéa du
+présent 1, elle ne peut bénéficier des dispositions du VI.
+
+2. Pour l'application du 1 du présent VII, sont considérées comme des sommes
+laissées ou mises à disposition de l'entreprise par des entreprises qui ne lui
+sont pas liées directement ou indirectement au sens du 12 de l'article 39 les
+sommes afférentes :
+
+a) A des opérations de financement réalisées, dans le cadre d'une convention
+de gestion centralisée de la trésorerie d'entreprises liées, au sens du même
+12 de l'article 39, par l'une de ces entreprises chargée de cette gestion
+centralisée au profit de laquelle les sommes sont mises à disposition ;
+
+b) A l'acquisition de biens donnés en location dans les conditions prévues aux
+1 et 2 de l'article L. 313-7 du code monétaire et financier.
+
+Sont également considérées comme des sommes laissées ou mises à disposition de
+l'entreprise par des entreprises qui ne lui sont pas liées directement ou
+indirectement au sens du 12 de l'article 39 du présent code les sommes
+laissées ou mises à disposition des établissements de crédit ou des sociétés
+de financement mentionnés à l'article L. 511-1 du code monétaire et financier.
+
+3. Le 1 du présent VII ne s'applique pas si l'entreprise apporte la preuve que
+le ratio d'endettement du groupe consolidé auquel elle appartient est
+supérieur ou égal à son propre ratio d'endettement au titre de l'exercice
+mentionné au même 1.
+
+Pour l'application du premier alinéa du présent 3 :
+
+a) Le groupe consolidé s'entend de celui défini au 2° du VI ;
+
+b) Le ratio d'endettement de l'entreprise correspond au rapport existant entre
+le montant total de ses dettes et le montant de ses fonds propres. Le ratio
+d'endettement du groupe consolidé est déterminé en tenant compte des dettes, à
+l'exception de celles envers des entreprises appartenant au groupe consolidé ;
+
+c) Le ratio d'endettement de l'entreprise est considéré comme égal au ratio
+d'endettement du groupe consolidé auquel elle appartient lorsque le premier
+ratio est supérieur au second ratio de deux points de pourcentage au maximum ;
+
+d) Les dettes et les fonds propres de l'entreprise et du groupe consolidé
+auquel elle appartient sont évalués selon la même méthode que celle utilisée
+dans les comptes consolidés mentionnés au même 2°.
+
+VIII. – 1. Les charges financières nettes non admises en déduction en
+application des I et VI ainsi que du a du 1 du VII et celles reportables au
+titre de l'avant-dernier alinéa du même 1 au titre des exercices antérieurs
+peuvent être déduites à hauteur d'un montant égal à la différence positive
+entre la limite mentionnée au I appliquée au titre de l'exercice ou, lorsque
+la condition mentionnée au premier alinéa du 1 du VII est remplie, la limite
+mentionnée au a du même 1 appliquée au titre de l'exercice et les charges
+financières nettes de l'exercice minorées, le cas échéant, de celles soumises
+au plafonnement du b dudit 1. Les charges financières nettes non admises en
+déduction après application du présent 1 peuvent être déduites dans les mêmes
+conditions au titre des exercices suivants.
+
+2. La capacité de déduction inemployée, entendue comme la différence positive
+entre la limite mentionnée au I appliquée au titre de l'exercice et les
+charges financières nettes admises en déduction au titre de l'exercice en
+application des I et VI ainsi que du 1 du présent VIII, peut être utilisée au
+titre des cinq exercices suivants pour déduire du résultat de ces exercices le
+montant de charges financières nettes non admises en déduction après
+application des I et VI. Cette capacité de déduction inemployée ne peut être
+utilisée pour déduire des charges financières en report conformément au 1 du
+présent VIII.
+
+IX. – Un décret fixe les obligations déclaratives incombant aux entreprises
+mentionnées au I.
+
+### Version du 2019-12-30 au 2020-07-25 | LEGIARTI000041468029
+
+I. – Les charges financières nettes supportées par une entreprise non membre
+d'un groupe, au sens des articles 223 A ou 223 A bis, sont déductibles du
+résultat fiscal soumis à l'impôt sur les sociétés dans la limite du plus élevé
+des deux montants suivants :
+
+1° Trois millions d'euros ;
+
+2° 30 % de son résultat déterminé dans les conditions du II.
+
+Le montant mentionné au 1° du présent I s'entend par exercice, le cas échéant
+ramené à douze mois.
+
+II. – Le résultat mentionné au 2° du I est déterminé en corrigeant le résultat
+fiscal soumis à l'impôt sur les sociétés aux taux mentionnés au deuxième
+alinéa et aux b et c du I de l'article 219 des montants suivants :
+
+1° Les charges financières nettes déterminées conformément au III du présent
+article ;
+
+2° Les amortissements admis en déduction, nets des reprises imposables et des
+fractions de plus ou moins-values correspondant à des amortissements déduits,
+à des amortissements expressément exclus des charges déductibles, ou à des
+amortissements qui ont été différés en méconnaissance des dispositions de
+l'article 39 B ;
+
+3° Les provisions pour dépréciation admises en déduction, nettes des reprises
+de provision pour dépréciation imposables ;
+
+4° Les gains et pertes soumis aux taux mentionnés au a du I et au IV de
+l'article 219.
+
+Le résultat fiscal mentionné au premier alinéa du présent II s'entend de celui
+obtenu avant imputation des déficits et avant application des dispositions du
+présent article. Il tient compte des déductions pour l'assiette de l'impôt et
+des abattements déduits pour cette même assiette.
+
+En cas d'exercice de l'option mentionnée au V, le résultat mentionné au 2° du
+I ne tient compte ni du résultat afférent aux contrats mentionnés au 3 du III
+déterminé dans les conditions du II, ni du résultat mentionné au b du 2 du IV.
+
+III. – 1. Pour l'application du I du présent article, les charges financières
+nettes s'entendent de l'excédent de charges financières déductibles après
+application du I de l'article 212, par rapport aux produits financiers
+imposables et aux autres revenus équivalents perçus par l'entreprise.
+
+2. Les charges et produits financiers mentionnés au 1 du présent III
+correspondent aux intérêts sur toutes les formes de dette, c'est-à-dire ceux
+afférents aux sommes laissées ou mises à disposition de l'entreprise ou par
+l'entreprise, y compris :
+
+a) Les paiements effectués dans le cadre de prêts participatifs ou d'emprunts
+obligataires ;
+
+b) Les montants déboursés au titre de financements alternatifs ;
+
+c) L'amortissement des intérêts capitalisés inclus dans le coût d'origine d'un
+actif et, le cas échéant, la part des intérêts inclus dans la valeur nette
+comptable des actifs sortis du bilan ;
+
+d) Les montants mesurés par référence à un rendement financier déterminés par
+comparaison avec des entreprises similaires exploitées normalement au sens de
+l'article 57 ;
+
+e) Les intérêts payés au titre d'instruments dérivés ou de contrats de
+couverture portant sur les emprunts de l'entreprise ;
+
+f) Les gains et pertes de change relatifs à des prêts, des emprunts et des
+instruments liés à des financements ;
+
+g) Les frais de garantie relatifs à des opérations de financement ;
+
+h) Les frais de dossier liés à la dette ;
+
+i) Le montant des loyers, déduction faite de l'amortissement, de
+l'amortissement financier pratiqué par le bailleur en application du I de
+l'article 39 C et des frais et prestations accessoires facturés au preneur en
+cas d'opération de crédit-bail, de location avec option d'achat ou de location
+de biens mobiliers conclue entre entreprises liées au sens du 12 de l'article
+39 ;
+
+j) Tous les autres coûts ou produits équivalents à des intérêts.
+
+Les charges et produits à retenir pour déterminer les charges financières
+nettes d'un exercice s'entendent des charges engagées et des produits acquis
+au cours de cet exercice.
+
+3. Les charges financières nettes mentionnées au 1 du présent III n'incluent
+pas les charges financières nettes supportées par le délégataire,
+concessionnaire et partenaire privé et afférentes aux biens acquis ou
+construits par lui dans le cadre :
+
+1° D'une délégation de service public mentionnée à l'article 38 de la loi n°
+93-122 du 29 janvier 1993 relative à la prévention de la corruption et à la
+transparence de la vie économique et des procédures publiques, dans sa
+rédaction antérieure à l'entrée en vigueur de l'ordonnance n° 2016-65 du 29
+janvier 2016 relative aux contrats de concession ;
+
+2° D'un contrat de concession de travaux publics, tel que défini par
+l'ordonnance n° 2009-864 du 15 juillet 2009 relative aux contrats de
+concession de travaux publics, dans sa rédaction antérieure à l'entrée en
+vigueur de l'ordonnance n° 2016-65 du 29 janvier 2016 précitée ;
+
+3° D'un contrat de concession mentionné à l'article L. 2224-31 du code général
+des collectivités territoriales ;
+
+4° D'un contrat de partenariat, tel que défini par l'ordonnance n° 2004-559 du
+17 juin 2004 sur les contrats de partenariat, dans sa rédaction antérieure à
+l'entrée en vigueur de l'ordonnance n° 2015-899 du 23 juillet 2015 relative
+aux marchés publics ;
+
+5° D'un bail emphytéotique prévu à l'article L. 1311-2 du code général des
+collectivités territoriales, dans sa rédaction antérieure à l'entrée en
+vigueur de l'ordonnance n° 2016-65 du 29 janvier 2016 précitée, ou à l'article
+L. 6148-2 du code de la santé publique, dans sa rédaction antérieure à
+l'entrée en vigueur de l'ordonnance n° 2015-899 du 23 juillet 2015 précitée ;
+
+6° D'un contrat ayant un objet équivalent aux contrats mentionnés aux 1° à 5°
+du présent 3, conclu avec un pouvoir adjudicateur ou une entité adjudicatrice
+d'un autre Etat membre de l'Union européenne.
+
+Les charges financières nettes mentionnées au premier alinéa du présent 3
+s'entendent également de celles supportées par la société dont l'objet unique
+est la détention de titres de sociétés agissant exclusivement en tant que
+délégataire, concessionnaire ou partenaire privé dans le cadre de contrats
+mentionnés aux 1° à 6°.
+
+Le présent 3 s'applique aux charges financières supportées dans le cadre des
+contrats mentionnés aux 1° à 6° signés avant le 29 décembre 2012.
+
+IV. – 1. Par exception aux I, VI et VII du présent article, sont déductibles,
+dans les conditions déterminées aux 2 et 3 du présent IV, les charges
+financières nettes mentionnées au 1 du III supportées par le cocontractant
+d'un pouvoir adjudicateur, d'une entité adjudicatrice ou d'une autorité
+concédante et afférentes aux biens acquis ou construits par lui dans le cadre
+:
+
+1° D'un marché de partenariat prévu à l'article 67 de l'ordonnance n° 2015-899
+du 23 juillet 2015 précitée ;
+
+2° D'un contrat de concession prévu aux I, II ou III de l'article 6 de
+l'ordonnance n° 2016-65 du 29 janvier 2016 précitée ;
+
+3° D'un bail emphytéotique mentionné au 5° du 3 du III du présent article ;
+
+4° D'un contrat en cours d'exécution conclu avant l'entrée en vigueur des
+dispositions mentionnées aux 1° à 3° du présent 1 et qui, eu égard à son
+objet, aurait relevé du champ d'application de ces dispositions ;
+
+5° D'un contrat ayant un objet équivalent aux contrats mentionnés aux mêmes 1°
+à 3°, conclu avec un pouvoir adjudicateur, une entité adjudicatrice ou une
+autorité concédante d'un autre Etat membre de l'Union européenne.
+
+Le présent 1 s'applique aux charges financières nettes supportées dans le
+cadre des contrats mentionnés aux 1° à 5° signés à compter du 29 décembre 2012
+et pour lesquels soit une consultation a été engagée, soit un avis d'appel à
+la concurrence ou un avis de concession a été envoyé à la publication, soit
+une procédure d'approbation par décret a été initiée avant la date de
+promulgation de la loi n° 2018-1317 du 28 décembre 2018 de finances pour 2019.
+
+2. Les charges financières nettes afférentes aux contrats mentionnés au 1 du
+présent IV sont déductibles dans la limite du plus élevé des deux montants
+suivants :
+
+a) Trois millions d'euros ;
+
+b) 30 % du résultat afférent à ces contrats et déterminé dans les conditions
+du II.
+
+3. Les charges financières nettes non admises en déduction au titre d'un
+exercice, en application du 2 du présent IV, sont déductibles, au titre de cet
+exercice, à hauteur de 75 % de leur montant.
+
+V. – Les charges financières nettes mentionnées au 3 du III et au 1 du IV sont
+celles afférentes à des emprunts utilisés exclusivement pour financer des
+projets d'infrastructures publiques à long terme lorsque l'opérateur du
+projet, les charges financières, les actifs et les revenus se situent tous
+dans l'Union européenne.
+
+Le 3 du III et le IV s'appliquent sur option de l'entreprise mentionnée au I.
+Cette option doit être notifiée au plus tard à la date limite de dépôt de la
+déclaration de résultat du premier exercice au titre duquel elle est demandée.
+Elle est irrévocable et formulée pour une période de dix années et est
+renouvelable au terme de cette période ;
+
+VI. – L'entreprise, membre d'un groupe consolidé, peut en outre déduire 75 %
+du montant des charges financières nettes non admises en déduction en
+application du I lorsque le ratio entre ses fonds propres et l'ensemble de ses
+actifs est égal ou supérieur à ce même ratio déterminé au niveau du groupe
+consolidé auquel elle appartient.
+
+Pour l'application du premier alinéa du présent VI :
+
+1° Les charges financières nettes s'entendent de celles déterminées
+conformément au III avant application du VIII ;
+
+2° Le groupe consolidé s'entend de l'ensemble des entreprises françaises et
+étrangères dont les comptes sont consolidés par intégration globale pour
+l'établissement des comptes consolidés au sens de l'article L. 233-18 du code
+de commerce ou au sens des normes comptables internationales mentionnées à
+l'article L. 233-24 du même code ;
+
+3° Le ratio entre les fonds propres et l'ensemble des actifs d'une entreprise
+est considéré comme égal au ratio équivalent du groupe consolidé auquel elle
+appartient lorsque le premier ratio est inférieur au second ratio de deux
+points de pourcentage au maximum ;
+
+4° Les fonds propres et l'ensemble des actifs de l'entreprise et du groupe
+consolidé auquel elle appartient sont évalués selon la même méthode que celle
+utilisée dans les comptes consolidés mentionnés au 2° du présent VI.
+
+VI bis. - 1. Les charges financières nettes mentionnées au 1 du III supportées
+par l'entreprise définie au 2 du présent VI bis, qui ne sont pas admises en
+déduction au titre d'un exercice en application du I, sont déductibles, au
+titre de ce même exercice, à hauteur de 75 % de leur montant.
+
+2. Le présent VI bis s'applique à l'entreprise qui, au titre de l'exercice
+mentionné au 1, n'est pas membre d'un groupe consolidé au sens du 2° du VI et
+ne dispose d'aucun établissement hors de France, ni d'aucune entreprise
+associée au sens des quatre premiers alinéas du 4 de l'article 2 de la
+directive (UE) 2016/1164 du Conseil du 12 juillet 2016 établissant des règles
+pour lutter contre les pratiques d'évasion fiscale qui ont une incidence
+directe sur le fonctionnement du marché intérieur.
+
+3. Les IV et VIII du présent article ne s'appliquent pas à l'entreprise
+définie au 2 du présent VI bis pour l'exercice au titre duquel elle a déduit
+ses charges financières dans les conditions prévues au 1.
+
+VII. – 1. Par exception au I, lorsque le montant moyen des sommes laissées ou
+mises à disposition par l'ensemble des entreprises liées directement ou
+indirectement au sens du 12 de l'article 39, au cours d'un exercice, excède,
+au titre de cet exercice, une fois et demie le montant des fonds propres,
+apprécié au choix de l'entreprise, à l'ouverture ou à la clôture de
+l'exercice, les charges financières nettes déterminées conformément au III du
+présent article sont déductibles :
+
+a) Pour une fraction de leur montant, dans la limite du plus élevé des deux
+montants prévus au I retenue à hauteur de ce montant multiplié par la même
+fraction. Cette fraction est égale au rapport existant entre, au numérateur,
+le montant moyen des sommes laissées ou mises à disposition de l'entreprise au
+cours de l'exercice par des entreprises qui ne sont pas liées directement ou
+indirectement au sens du 12 de l'article 39 ajouté à une fois et demie le
+montant des fonds propres mentionnés au premier alinéa du présent 1 et, au
+dénominateur, le montant moyen de la totalité des sommes laissées ou mises à
+disposition de l'entreprise au cours de l'exercice ;
+
+b) Pour leur solde, dans la limite du plus élevé des deux montants, entre un
+million d'euros et 10 % du résultat déterminé dans les conditions du II,
+retenue à hauteur de ce montant multiplié par le rapport existant entre, au
+numérateur, le montant des sommes laissées ou mises à disposition de
+l'entreprise par des entreprises liées directement ou indirectement au sens du
+12 de l'article 39 excédant une fois et demie le montant des fonds propres
+mentionnés au premier alinéa du présent 1 et, au dénominateur, le montant
+moyen de la totalité des sommes laissées ou mises à disposition de
+l'entreprise au cours de l'exercice.
+
+Le montant d'un million d'euros mentionné au b s'entend par exercice, le cas
+échéant ramené à douze mois.
+
+Les charges financières nettes non admises en déduction en application du même
+b au titre d'un exercice peuvent être déduites au titre des exercices suivants
+conformément au 1 du VIII à hauteur d'un tiers de leur montant.
+
+Lorsque l'entreprise remplit les conditions prévues au premier alinéa du
+présent 1, elle ne peut bénéficier des dispositions du VI.
+
+2. Pour l'application du 1 du présent VII, sont considérées comme des sommes
+laissées ou mises à disposition de l'entreprise par des entreprises qui ne lui
+sont pas liées directement ou indirectement au sens du 12 de l'article 39 les
+sommes afférentes :
+
+a) A des opérations de financement réalisées, dans le cadre d'une convention
+de gestion centralisée de la trésorerie d'entreprises liées, au sens du même
+12 de l'article 39, par l'une de ces entreprises chargée de cette gestion
+centralisée au profit de laquelle les sommes sont mises à disposition ;
+
+b) A l'acquisition de biens donnés en location dans les conditions prévues aux
+1 et 2 de l'article L. 313-7 du code monétaire et financier.
+
+Sont également considérées comme des sommes laissées ou mises à disposition de
+l'entreprise par des entreprises qui ne lui sont pas liées directement ou
+indirectement au sens du 12 de l'article 39 du présent code les sommes
+laissées ou mises à disposition des établissements de crédit ou des sociétés
+de financement mentionnés à l'article L. 511-1 du code monétaire et financier.
+
+3. Le 1 du présent VII ne s'applique pas si l'entreprise apporte la preuve que
+le ratio d'endettement du groupe consolidé auquel elle appartient est
+supérieur ou égal à son propre ratio d'endettement au titre de l'exercice
+mentionné au même 1.
+
+Pour l'application du premier alinéa du présent 3 :
+
+a) Le groupe consolidé s'entend de celui défini au 2° du VI ;
+
+b) Le ratio d'endettement de l'entreprise correspond au rapport existant entre
+le montant total de ses dettes et le montant de ses fonds propres. Le ratio
+d'endettement du groupe consolidé est déterminé en tenant compte des dettes, à
+l'exception de celles envers des entreprises appartenant au groupe consolidé ;
+
+c) Le ratio d'endettement de l'entreprise est considéré comme égal au ratio
+d'endettement du groupe consolidé auquel elle appartient lorsque le premier
+ratio est supérieur au second ratio de deux points de pourcentage au maximum ;
+
+d) Les dettes et les fonds propres de l'entreprise et du groupe consolidé
+auquel elle appartient sont évalués selon la même méthode que celle utilisée
+dans les comptes consolidés mentionnés au même 2°.
+
+VIII. – 1. Les charges financières nettes non admises en déduction en
+application des I et VI ainsi que du a du 1 du VII et celles reportables au
+titre de l'avant-dernier alinéa du même 1 au titre des exercices antérieurs
+peuvent être déduites à hauteur d'un montant égal à la différence positive
+entre la limite mentionnée au I appliquée au titre de l'exercice ou, lorsque
+la condition mentionnée au premier alinéa du 1 du VII est remplie, la limite
+mentionnée au a du même 1 appliquée au titre de l'exercice et les charges
+financières nettes de l'exercice minorées, le cas échéant, de celles soumises
+au plafonnement du b dudit 1. Les charges financières nettes non admises en
+déduction après application du présent 1 peuvent être déduites dans les mêmes
+conditions au titre des exercices suivants.
+
+2. La capacité de déduction inemployée, entendue comme la différence positive
+entre la limite mentionnée au I appliquée au titre de l'exercice et les
+charges financières nettes admises en déduction au titre de l'exercice en
+application des I et VI ainsi que du 1 du présent VIII, peut être utilisée au
+titre des cinq exercices suivants pour déduire du résultat de ces exercices le
+montant de charges financières nettes non admises en déduction après
+application des I et VI. Cette capacité de déduction inemployée ne peut être
+utilisée pour déduire des charges financières en report conformément au 1 du
+présent VIII.
+
+IX. – Un décret fixe les obligations déclaratives incombant aux entreprises
+mentionnées au I.
+
+### Version du 2020-07-25 au 2023-03-12 | LEGIARTI000042159307
+
+I. – Les charges financières nettes supportées par une entreprise non membre
+d'un groupe, au sens des articles 223 A ou 223 A bis, sont déductibles du
+résultat fiscal soumis à l'impôt sur les sociétés dans la limite du plus élevé
+des deux montants suivants :
+
+1° Trois millions d'euros ;
+
+2° 30 % de son résultat déterminé dans les conditions du II.
+
+Le montant mentionné au 1° du présent I s'entend par exercice, le cas échéant
+ramené à douze mois.
+
+II. – Le résultat mentionné au 2° du I est déterminé en corrigeant le résultat
+fiscal soumis à l'impôt sur les sociétés aux taux mentionnés au deuxième
+alinéa et au b du I de l'article 219 des montants suivants :
+
+1° Les charges financières nettes déterminées conformément au III du présent
+article ;
+
+2° Les amortissements admis en déduction, nets des reprises imposables et des
+fractions de plus ou moins-values correspondant à des amortissements déduits,
+à des amortissements expressément exclus des charges déductibles, ou à des
+amortissements qui ont été différés en méconnaissance des dispositions de
+l'article 39 B ;
+
+3° Les provisions pour dépréciation admises en déduction, nettes des reprises
+de provision pour dépréciation imposables ;
+
+4° Les gains et pertes soumis aux taux mentionnés au a du I et au IV de
+l'article 219.
+
+Le résultat fiscal mentionné au premier alinéa du présent II s'entend de celui
+obtenu avant imputation des déficits et avant application des dispositions du
+présent article. Il tient compte des déductions pour l'assiette de l'impôt et
+des abattements déduits pour cette même assiette.
+
+En cas d'exercice de l'option mentionnée au V, le résultat mentionné au 2° du
+I ne tient compte ni du résultat afférent aux contrats mentionnés au 3 du III
+déterminé dans les conditions du II, ni du résultat mentionné au b du 2 du IV.
+
+III. – 1. Pour l'application du I du présent article, les charges financières
+nettes s'entendent de l'excédent de charges financières déductibles après
+application du I de l'article 212, par rapport aux produits financiers
+imposables et aux autres revenus équivalents perçus par l'entreprise.
+
+2. Les charges et produits financiers mentionnés au 1 du présent III
+correspondent aux intérêts sur toutes les formes de dette, c'est-à-dire ceux
+afférents aux sommes laissées ou mises à disposition de l'entreprise ou par
+l'entreprise, y compris :
+
+a) Les paiements effectués dans le cadre de prêts participatifs ou d'emprunts
+obligataires ;
+
+b) Les montants déboursés au titre de financements alternatifs ;
+
+c) L'amortissement des intérêts capitalisés inclus dans le coût d'origine d'un
+actif et, le cas échéant, la part des intérêts inclus dans la valeur nette
+comptable des actifs sortis du bilan ;
+
+d) Les montants mesurés par référence à un rendement financier déterminés par
+comparaison avec des entreprises similaires exploitées normalement au sens de
+l'article 57 ;
+
+e) Les intérêts payés au titre d'instruments dérivés ou de contrats de
+couverture portant sur les emprunts de l'entreprise ;
+
+f) Les gains et pertes de change relatifs à des prêts, des emprunts et des
+instruments liés à des financements ;
+
+g) Les frais de garantie relatifs à des opérations de financement ;
+
+h) Les frais de dossier liés à la dette ;
+
+i) Le montant des loyers, déduction faite de l'amortissement, de
+l'amortissement financier pratiqué par le bailleur en application du I de
+l'article 39 C et des frais et prestations accessoires facturés au preneur en
+cas d'opération de crédit-bail, de location avec option d'achat ou de location
+de biens mobiliers conclue entre entreprises liées au sens du 12 de l'article
+39 ;
+
+j) Tous les autres coûts ou produits équivalents à des intérêts.
+
+Les charges et produits à retenir pour déterminer les charges financières
+nettes d'un exercice s'entendent des charges engagées et des produits acquis
+au cours de cet exercice.
+
+3. Les charges financières nettes mentionnées au 1 du présent III n'incluent
+pas les charges financières nettes supportées par le délégataire,
+concessionnaire et partenaire privé et afférentes aux biens acquis ou
+construits par lui dans le cadre :
+
+1° D'une délégation de service public mentionnée à l'article 38 de la loi n°
+93-122 du 29 janvier 1993 relative à la prévention de la corruption et à la
+transparence de la vie économique et des procédures publiques, dans sa
+rédaction antérieure à l'entrée en vigueur de l'ordonnance n° 2016-65 du 29
+janvier 2016 relative aux contrats de concession ;
+
+2° D'un contrat de concession de travaux publics, tel que défini par
+l'ordonnance n° 2009-864 du 15 juillet 2009 relative aux contrats de
+concession de travaux publics, dans sa rédaction antérieure à l'entrée en
+vigueur de l'ordonnance n° 2016-65 du 29 janvier 2016 précitée ;
+
+3° D'un contrat de concession mentionné à l'article L. 2224-31 du code général
+des collectivités territoriales ;
+
+4° D'un contrat de partenariat, tel que défini par l'ordonnance n° 2004-559 du
+17 juin 2004 sur les contrats de partenariat, dans sa rédaction antérieure à
+l'entrée en vigueur de l'ordonnance n° 2015-899 du 23 juillet 2015 relative
+aux marchés publics ;
+
+5° D'un bail emphytéotique prévu à l'article L. 1311-2 du code général des
+collectivités territoriales, dans sa rédaction antérieure à l'entrée en
+vigueur de l'ordonnance n° 2016-65 du 29 janvier 2016 précitée, ou à l'article
+L. 6148-2 du code de la santé publique, dans sa rédaction antérieure à
+l'entrée en vigueur de l'ordonnance n° 2015-899 du 23 juillet 2015 précitée ;
+
+6° D'un contrat ayant un objet équivalent aux contrats mentionnés aux 1° à 5°
+du présent 3, conclu avec un pouvoir adjudicateur ou une entité adjudicatrice
+d'un autre Etat membre de l'Union européenne.
+
+Les charges financières nettes mentionnées au premier alinéa du présent 3
+s'entendent également de celles supportées par la société dont l'objet unique
+est la détention de titres de sociétés agissant exclusivement en tant que
+délégataire, concessionnaire ou partenaire privé dans le cadre de contrats
+mentionnés aux 1° à 6°.
+
+Le présent 3 s'applique aux charges financières supportées dans le cadre des
+contrats mentionnés aux 1° à 6° signés avant le 29 décembre 2012.
+
+IV. – 1. Par exception aux I, VI et VII du présent article, sont déductibles,
+dans les conditions déterminées aux 2 et 3 du présent IV, les charges
+financières nettes mentionnées au 1 du III supportées par le cocontractant
+d'un pouvoir adjudicateur, d'une entité adjudicatrice ou d'une autorité
+concédante et afférentes aux biens acquis ou construits par lui dans le cadre
+:
+
+1° D'un marché de partenariat prévu à l'article 67 de l'ordonnance n° 2015-899
+du 23 juillet 2015 précitée ;
+
+2° D'un contrat de concession prévu aux I, II ou III de l'article 6 de
+l'ordonnance n° 2016-65 du 29 janvier 2016 précitée ;
+
+3° D'un bail emphytéotique mentionné au 5° du 3 du III du présent article ;
+
+4° D'un contrat en cours d'exécution conclu avant l'entrée en vigueur des
+dispositions mentionnées aux 1° à 3° du présent 1 et qui, eu égard à son
+objet, aurait relevé du champ d'application de ces dispositions ;
+
+5° D'un contrat ayant un objet équivalent aux contrats mentionnés aux mêmes 1°
+à 3°, conclu avec un pouvoir adjudicateur, une entité adjudicatrice ou une
+autorité concédante d'un autre Etat membre de l'Union européenne.
+
+Le présent 1 s'applique aux charges financières nettes supportées dans le
+cadre des contrats mentionnés aux 1° à 5° signés à compter du 29 décembre 2012
+et pour lesquels soit une consultation a été engagée, soit un avis d'appel à
+la concurrence ou un avis de concession a été envoyé à la publication, soit
+une procédure d'approbation par décret a été initiée avant la date de
+promulgation de la loi n° 2018-1317 du 28 décembre 2018 de finances pour 2019.
+
+2. Les charges financières nettes afférentes aux contrats mentionnés au 1 du
+présent IV sont déductibles dans la limite du plus élevé des deux montants
+suivants :
+
+a) Trois millions d'euros ;
+
+b) 30 % du résultat afférent à ces contrats et déterminé dans les conditions
+du II.
+
+3. Les charges financières nettes non admises en déduction au titre d'un
+exercice, en application du 2 du présent IV, sont déductibles, au titre de cet
+exercice, à hauteur de 75 % de leur montant.
+
+V. – Les charges financières nettes mentionnées au 3 du III et au 1 du IV sont
+celles afférentes à des emprunts utilisés exclusivement pour financer des
+projets d'infrastructures publiques à long terme lorsque l'opérateur du
+projet, les charges financières, les actifs et les revenus se situent tous
+dans l'Union européenne.
+
+Le 3 du III et le IV s'appliquent sur option de l'entreprise mentionnée au I.
+Cette option doit être notifiée au plus tard à la date limite de dépôt de la
+déclaration de résultat du premier exercice au titre duquel elle est demandée.
+Elle est irrévocable et formulée pour une période de dix années et est
+renouvelable au terme de cette période ;
+
+VI. – L'entreprise, membre d'un groupe consolidé, peut en outre déduire 75 %
+du montant des charges financières nettes non admises en déduction en
+application du I lorsque le ratio entre ses fonds propres et l'ensemble de ses
+actifs est égal ou supérieur à ce même ratio déterminé au niveau du groupe
+consolidé auquel elle appartient.
+
+Pour l'application du premier alinéa du présent VI :
+
+1° Les charges financières nettes s'entendent de celles déterminées
+conformément au III avant application du VIII ;
+
+2° Le groupe consolidé s'entend de l'ensemble des entreprises françaises et
+étrangères dont les comptes sont consolidés par intégration globale pour
+l'établissement des comptes consolidés au sens de l'article L. 233-18 du code
+de commerce ou au sens des normes comptables internationales mentionnées à
+l'article L. 233-24 du même code ;
+
+3° Le ratio entre les fonds propres et l'ensemble des actifs d'une entreprise
+est considéré comme égal au ratio équivalent du groupe consolidé auquel elle
+appartient lorsque le premier ratio est inférieur au second ratio de deux
+points de pourcentage au maximum ;
+
+4° Les fonds propres et l'ensemble des actifs de l'entreprise et du groupe
+consolidé auquel elle appartient sont évalués selon la même méthode que celle
+utilisée dans les comptes consolidés mentionnés au 2° du présent VI.
+
+VI bis. - 1. Les charges financières nettes mentionnées au 1 du III supportées
+par l'entreprise définie au 2 du présent VI bis, qui ne sont pas admises en
+déduction au titre d'un exercice en application du I, sont déductibles, au
+titre de ce même exercice, à hauteur de 75 % de leur montant.
+
+2. Le présent VI bis s'applique à l'entreprise qui, au titre de l'exercice
+mentionné au 1, n'est pas membre d'un groupe consolidé au sens du 2° du VI et
+ne dispose d'aucun établissement hors de France, ni d'aucune entreprise
+associée au sens des quatre premiers alinéas du 4 de l'article 2 de la
+directive (UE) 2016/1164 du Conseil du 12 juillet 2016 établissant des règles
+pour lutter contre les pratiques d'évasion fiscale qui ont une incidence
+directe sur le fonctionnement du marché intérieur.
+
+3. Les IV et VIII du présent article ne s'appliquent pas à l'entreprise
+définie au 2 du présent VI bis pour l'exercice au titre duquel elle a déduit
+ses charges financières dans les conditions prévues au 1.
+
+VII. – 1. Par exception au I, lorsque le montant moyen des sommes laissées ou
+mises à disposition par l'ensemble des entreprises liées directement ou
+indirectement au sens du 12 de l'article 39, au cours d'un exercice, excède,
+au titre de cet exercice, une fois et demie le montant des fonds propres,
+apprécié au choix de l'entreprise, à l'ouverture ou à la clôture de
+l'exercice, les charges financières nettes déterminées conformément au III du
+présent article sont déductibles :
+
+a) Pour une fraction de leur montant, dans la limite du plus élevé des deux
+montants prévus au I retenue à hauteur de ce montant multiplié par la même
+fraction. Cette fraction est égale au rapport existant entre, au numérateur,
+le montant moyen des sommes laissées ou mises à disposition de l'entreprise au
+cours de l'exercice par des entreprises qui ne sont pas liées directement ou
+indirectement au sens du 12 de l'article 39 ajouté à une fois et demie le
+montant des fonds propres mentionnés au premier alinéa du présent 1 et, au
+dénominateur, le montant moyen de la totalité des sommes laissées ou mises à
+disposition de l'entreprise au cours de l'exercice ;
+
+b) Pour leur solde, dans la limite du plus élevé des deux montants, entre un
+million d'euros et 10 % du résultat déterminé dans les conditions du II,
+retenue à hauteur de ce montant multiplié par le rapport existant entre, au
+numérateur, le montant des sommes laissées ou mises à disposition de
+l'entreprise par des entreprises liées directement ou indirectement au sens du
+12 de l'article 39 excédant une fois et demie le montant des fonds propres
+mentionnés au premier alinéa du présent 1 et, au dénominateur, le montant
+moyen de la totalité des sommes laissées ou mises à disposition de
+l'entreprise au cours de l'exercice.
+
+Le montant d'un million d'euros mentionné au b s'entend par exercice, le cas
+échéant ramené à douze mois.
+
+Les charges financières nettes non admises en déduction en application du même
+b au titre d'un exercice peuvent être déduites au titre des exercices suivants
+conformément au 1 du VIII à hauteur d'un tiers de leur montant.
+
+Lorsque l'entreprise remplit les conditions prévues au premier alinéa du
+présent 1, elle ne peut bénéficier des dispositions du VI.
+
+2. Pour l'application du 1 du présent VII, sont considérées comme des sommes
+laissées ou mises à disposition de l'entreprise par des entreprises qui ne lui
+sont pas liées directement ou indirectement au sens du 12 de l'article 39 les
+sommes afférentes :
+
+a) A des opérations de financement réalisées, dans le cadre d'une convention
+de gestion centralisée de la trésorerie d'entreprises liées, au sens du même
+12 de l'article 39, par l'une de ces entreprises chargée de cette gestion
+centralisée au profit de laquelle les sommes sont mises à disposition ;
+
+b) A l'acquisition de biens donnés en location dans les conditions prévues aux
+1 et 2 de l'article L. 313-7 du code monétaire et financier.
+
+Sont également considérées comme des sommes laissées ou mises à disposition de
+l'entreprise par des entreprises qui ne lui sont pas liées directement ou
+indirectement au sens du 12 de l'article 39 du présent code les sommes
+laissées ou mises à disposition des établissements de crédit ou des sociétés
+de financement mentionnés à l'article L. 511-1 du code monétaire et financier.
+
+3. Le 1 du présent VII ne s'applique pas si l'entreprise apporte la preuve que
+le ratio d'endettement du groupe consolidé auquel elle appartient est
+supérieur ou égal à son propre ratio d'endettement au titre de l'exercice
+mentionné au même 1.
+
+Pour l'application du premier alinéa du présent 3 :
+
+a) Le groupe consolidé s'entend de celui défini au 2° du VI ;
+
+b) Le ratio d'endettement de l'entreprise correspond au rapport existant entre
+le montant total de ses dettes et le montant de ses fonds propres. Le ratio
+d'endettement du groupe consolidé est déterminé en tenant compte des dettes, à
+l'exception de celles envers des entreprises appartenant au groupe consolidé ;
+
+c) Le ratio d'endettement de l'entreprise est considéré comme égal au ratio
+d'endettement du groupe consolidé auquel elle appartient lorsque le premier
+ratio est supérieur au second ratio de deux points de pourcentage au maximum ;
+
+d) Les dettes et les fonds propres de l'entreprise et du groupe consolidé
+auquel elle appartient sont évalués selon la même méthode que celle utilisée
+dans les comptes consolidés mentionnés au même 2°.
+
+VIII. – 1. Les charges financières nettes non admises en déduction en
+application des I et VI ainsi que du a du 1 du VII et celles reportables au
+titre de l'avant-dernier alinéa du même 1 au titre des exercices antérieurs
+peuvent être déduites à hauteur d'un montant égal à la différence positive
+entre la limite mentionnée au I appliquée au titre de l'exercice ou, lorsque
+la condition mentionnée au premier alinéa du 1 du VII est remplie, la limite
+mentionnée au a du même 1 appliquée au titre de l'exercice et les charges
+financières nettes de l'exercice minorées, le cas échéant, de celles soumises
+au plafonnement du b dudit 1. Les charges financières nettes non admises en
+déduction après application du présent 1 peuvent être déduites dans les mêmes
+conditions au titre des exercices suivants.
+
+2. La capacité de déduction inemployée, entendue comme la différence positive
+entre la limite mentionnée au I appliquée au titre de l'exercice et les
+charges financières nettes admises en déduction au titre de l'exercice en
+application des I et VI ainsi que du 1 du présent VIII, peut être utilisée au
+titre des cinq exercices suivants pour déduire du résultat de ces exercices le
+montant de charges financières nettes non admises en déduction après
+application des I et VI. Cette capacité de déduction inemployée ne peut être
+utilisée pour déduire des charges financières en report conformément au 1 du
+présent VIII.
+
+IX. – Un décret fixe les obligations déclaratives incombant aux entreprises
+mentionnées au I.
+
+### Version du 2023-03-12 au 2024-06-02 | LEGIARTI000047303756
+
+I. – Les charges financières nettes supportées par une entreprise non membre
+d'un groupe, au sens des articles 223 A ou 223 A bis, sont déductibles du
+résultat fiscal soumis à l'impôt sur les sociétés dans la limite du plus élevé
+des deux montants suivants :
+
+1° Trois millions d'euros ;
+
+2° 30 % de son résultat déterminé dans les conditions du II.
+
+Le montant mentionné au 1° du présent I s'entend par exercice, le cas échéant
+ramené à douze mois.
+
+II. – Le résultat mentionné au 2° du I est déterminé en corrigeant le résultat
+fiscal soumis à l'impôt sur les sociétés aux taux mentionnés au deuxième
+alinéa et au b du I de l'article 219 des montants suivants :
+
+1° Les charges financières nettes déterminées conformément au III du présent
+article ;
+
+2° Les amortissements admis en déduction, nets des reprises imposables et des
+fractions de plus ou moins-values correspondant à des amortissements déduits,
+à des amortissements expressément exclus des charges déductibles, ou à des
+amortissements qui ont été différés en méconnaissance des dispositions de
+l'article 39 B ;
+
+3° Les provisions pour dépréciation admises en déduction, nettes des reprises
+de provision pour dépréciation imposables ;
+
+4° Les gains et pertes soumis aux taux mentionnés au a du I et au IV de
+l'article 219.
+
+Le résultat fiscal mentionné au premier alinéa du présent II s'entend de celui
+obtenu avant imputation des déficits et avant application des dispositions du
+présent article. Il tient compte des déductions pour l'assiette de l'impôt et
+des abattements déduits pour cette même assiette.
+
+En cas d'exercice de l'option mentionnée au V, le résultat mentionné au 2° du
+I ne tient compte ni du résultat afférent aux contrats mentionnés au 3 du III
+déterminé dans les conditions du II, ni du résultat mentionné au b du 2 du IV.
+
+III. – 1. Pour l'application du I du présent article, les charges financières
+nettes s'entendent de l'excédent de charges financières déductibles après
+application du I de l'article 212, par rapport aux produits financiers
+imposables et aux autres revenus équivalents perçus par l'entreprise.
+
+2. Les charges et produits financiers mentionnés au 1 du présent III
+correspondent aux intérêts sur toutes les formes de dette, c'est-à-dire ceux
+afférents aux sommes laissées ou mises à disposition de l'entreprise ou par
+l'entreprise, y compris :
+
+a) Les paiements effectués dans le cadre de prêts participatifs ou d'emprunts
+obligataires ;
+
+b) Les montants déboursés au titre de financements alternatifs ;
+
+c) L'amortissement des intérêts capitalisés inclus dans le coût d'origine d'un
+actif et, le cas échéant, la part des intérêts inclus dans la valeur nette
+comptable des actifs sortis du bilan ;
+
+d) Les montants mesurés par référence à un rendement financier déterminés par
+comparaison avec des entreprises similaires exploitées normalement au sens de
+l'article 57 ;
+
+e) Les intérêts payés au titre d'instruments dérivés ou de contrats de
+couverture portant sur les emprunts de l'entreprise ;
+
+f) Les gains et pertes de change relatifs à des prêts, des emprunts et des
+instruments liés à des financements ;
+
+g) Les frais de garantie relatifs à des opérations de financement ;
+
+h) Les frais de dossier liés à la dette ;
+
+i) Le montant des loyers, déduction faite de l'amortissement, de
+l'amortissement financier pratiqué par le bailleur en application du I de
+l'article 39 C et des frais et prestations accessoires facturés au preneur en
+cas d'opération de crédit-bail, de location avec option d'achat ou de location
+de biens mobiliers conclue entre entreprises liées au sens du 12 de l'article
+39 ;
+
+j) Tous les autres coûts ou produits équivalents à des intérêts.
+
+Les charges et produits à retenir pour déterminer les charges financières
+nettes d'un exercice s'entendent des charges engagées et des produits acquis
+au cours de cet exercice.
+
+3. Les charges financières nettes mentionnées au 1 du présent III n'incluent
+pas les charges financières nettes supportées par le délégataire,
+concessionnaire et partenaire privé et afférentes aux biens acquis ou
+construits par lui dans le cadre :
+
+1° D'une délégation de service public mentionnée à l'article 38 de la loi n°
+93-122 du 29 janvier 1993 relative à la prévention de la corruption et à la
+transparence de la vie économique et des procédures publiques, dans sa
+rédaction antérieure à l'entrée en vigueur de l'ordonnance n° 2016-65 du 29
+janvier 2016 relative aux contrats de concession ;
+
+2° D'un contrat de concession de travaux publics, tel que défini par
+l'ordonnance n° 2009-864 du 15 juillet 2009 relative aux contrats de
+concession de travaux publics, dans sa rédaction antérieure à l'entrée en
+vigueur de l'ordonnance n° 2016-65 du 29 janvier 2016 précitée ;
+
+3° D'un contrat de concession mentionné à l'article L. 2224-31 du code général
+des collectivités territoriales ;
+
+4° D'un contrat de partenariat, tel que défini par l'ordonnance n° 2004-559 du
+17 juin 2004 sur les contrats de partenariat, dans sa rédaction antérieure à
+l'entrée en vigueur de l'ordonnance n° 2015-899 du 23 juillet 2015 relative
+aux marchés publics ;
+
+5° D'un bail emphytéotique prévu à l'article L. 1311-2 du code général des
+collectivités territoriales, dans sa rédaction antérieure à l'entrée en
+vigueur de l'ordonnance n° 2016-65 du 29 janvier 2016 précitée, ou à l'article
+L. 6148-2 du code de la santé publique, dans sa rédaction antérieure à
+l'entrée en vigueur de l'ordonnance n° 2015-899 du 23 juillet 2015 précitée ;
+
+6° D'un contrat ayant un objet équivalent aux contrats mentionnés aux 1° à 5°
+du présent 3, conclu avec un pouvoir adjudicateur ou une entité adjudicatrice
+d'un autre Etat membre de l'Union européenne.
+
+Les charges financières nettes mentionnées au premier alinéa du présent 3
+s'entendent également de celles supportées par la société dont l'objet unique
+est la détention de titres de sociétés agissant exclusivement en tant que
+délégataire, concessionnaire ou partenaire privé dans le cadre de contrats
+mentionnés aux 1° à 6°.
+
+Le présent 3 s'applique aux charges financières supportées dans le cadre des
+contrats mentionnés aux 1° à 6° signés avant le 29 décembre 2012.
+
+IV. – 1. Par exception aux I, VI et VII du présent article, sont déductibles,
+dans les conditions déterminées aux 2 et 3 du présent IV, les charges
+financières nettes mentionnées au 1 du III supportées par les sociétés
+définies à l'article 238 bis HW ou par le cocontractant d'un pouvoir
+adjudicateur, d'une entité adjudicatrice ou d'une autorité concédante et
+afférentes aux biens acquis ou construits par lui dans le cadre :
+
+1° D'un marché de partenariat prévu à l'article 67 de l'ordonnance n° 2015-899
+du 23 juillet 2015 précitée ;
+
+2° D'un contrat de concession prévu aux I, II ou III de l'article 6 de
+l'ordonnance n° 2016-65 du 29 janvier 2016 précitée ;
+
+3° D'un bail emphytéotique mentionné au 5° du 3 du III du présent article ;
+
+4° D'un contrat en cours d'exécution conclu avant l'entrée en vigueur des
+dispositions mentionnées aux 1° à 3° du présent 1 et qui, eu égard à son
+objet, aurait relevé du champ d'application de ces dispositions ;
+
+5° D'un contrat ayant un objet équivalent aux contrats mentionnés aux mêmes 1°
+à 3°, conclu avec un pouvoir adjudicateur, une entité adjudicatrice ou une
+autorité concédante d'un autre Etat membre de l'Union européenne.
+
+Le présent 1 s'applique aux charges financières nettes supportées dans le
+cadre des contrats mentionnés aux 1° à 5° signés à compter du 29 décembre 2012
+et pour lesquels soit une consultation a été engagée, soit un avis d'appel à
+la concurrence ou un avis de concession a été envoyé à la publication, soit
+une procédure d'approbation par décret a été initiée avant la date de
+promulgation de la loi n° 2018-1317 du 28 décembre 2018 de finances pour 2019,
+ainsi qu'aux charges financières nettes supportées par les sociétés définies à
+l'article 238 bis HW du présent code.
+
+2. Les charges financières nettes supportées par les sociétés mentionnées au
+premier alinéa du 1 du présent IV ou afférentes aux contrats mentionnés au
+même 1 sont déductibles dans la limite du plus élevé des deux montants
+suivants :
+
+a) Trois millions d'euros ;
+
+b) 30 % du résultat afférent à ces contrats et déterminé dans les conditions
+du II.
+
+3. Les charges financières nettes non admises en déduction au titre d'un
+exercice, en application du 2 du présent IV, sont déductibles, au titre de cet
+exercice, à hauteur de 75 % de leur montant.
+
+V. – Les charges financières nettes mentionnées au 3 du III et au 1 du IV sont
+celles afférentes à des emprunts utilisés exclusivement pour financer des
+projets d'infrastructures publiques à long terme lorsque l'opérateur du
+projet, les charges financières, les actifs et les revenus se situent tous
+dans l'Union européenne.
+
+Le 3 du III et le IV s'appliquent sur option de l'entreprise mentionnée au I.
+Cette option doit être notifiée au plus tard à la date limite de dépôt de la
+déclaration de résultat du premier exercice au titre duquel elle est demandée.
+Elle est irrévocable et formulée pour une période de dix années et est
+renouvelable au terme de cette période ;
+
+VI. – L'entreprise, membre d'un groupe consolidé, peut en outre déduire 75 %
+du montant des charges financières nettes non admises en déduction en
+application du I lorsque le ratio entre ses fonds propres et l'ensemble de ses
+actifs est égal ou supérieur à ce même ratio déterminé au niveau du groupe
+consolidé auquel elle appartient.
+
+Pour l'application du premier alinéa du présent VI :
+
+1° Les charges financières nettes s'entendent de celles déterminées
+conformément au III avant application du VIII ;
+
+2° Le groupe consolidé s'entend de l'ensemble des entreprises françaises et
+étrangères dont les comptes sont consolidés par intégration globale pour
+l'établissement des comptes consolidés au sens de l'article L. 233-18 du code
+de commerce ou au sens des normes comptables internationales mentionnées à
+l'article L. 233-24 du même code ;
+
+3° Le ratio entre les fonds propres et l'ensemble des actifs d'une entreprise
+est considéré comme égal au ratio équivalent du groupe consolidé auquel elle
+appartient lorsque le premier ratio est inférieur au second ratio de deux
+points de pourcentage au maximum ;
+
+4° Les fonds propres et l'ensemble des actifs de l'entreprise et du groupe
+consolidé auquel elle appartient sont évalués selon la même méthode que celle
+utilisée dans les comptes consolidés mentionnés au 2° du présent VI.
+
+VI bis. - 1. Les charges financières nettes mentionnées au 1 du III supportées
+par l'entreprise définie au 2 du présent VI bis, qui ne sont pas admises en
+déduction au titre d'un exercice en application du I, sont déductibles, au
+titre de ce même exercice, à hauteur de 75 % de leur montant.
+
+2. Le présent VI bis s'applique à l'entreprise qui, au titre de l'exercice
+mentionné au 1, n'est pas membre d'un groupe consolidé au sens du 2° du VI et
+ne dispose d'aucun établissement hors de France, ni d'aucune entreprise
+associée au sens des quatre premiers alinéas du 4 de l'article 2 de la
+directive (UE) 2016/1164 du Conseil du 12 juillet 2016 établissant des règles
+pour lutter contre les pratiques d'évasion fiscale qui ont une incidence
+directe sur le fonctionnement du marché intérieur.
+
+3. Les IV et VIII du présent article ne s'appliquent pas à l'entreprise
+définie au 2 du présent VI bis pour l'exercice au titre duquel elle a déduit
+ses charges financières dans les conditions prévues au 1.
+
+VII. – 1. Par exception au I, lorsque le montant moyen des sommes laissées ou
+mises à disposition par l'ensemble des entreprises liées directement ou
+indirectement au sens du 12 de l'article 39, au cours d'un exercice, excède,
+au titre de cet exercice, une fois et demie le montant des fonds propres,
+apprécié au choix de l'entreprise, à l'ouverture ou à la clôture de
+l'exercice, les charges financières nettes déterminées conformément au III du
+présent article sont déductibles :
+
+a) Pour une fraction de leur montant, dans la limite du plus élevé des deux
+montants prévus au I retenue à hauteur de ce montant multiplié par la même
+fraction. Cette fraction est égale au rapport existant entre, au numérateur,
+le montant moyen des sommes laissées ou mises à disposition de l'entreprise au
+cours de l'exercice par des entreprises qui ne sont pas liées directement ou
+indirectement au sens du 12 de l'article 39 ajouté à une fois et demie le
+montant des fonds propres mentionnés au premier alinéa du présent 1 et, au
+dénominateur, le montant moyen de la totalité des sommes laissées ou mises à
+disposition de l'entreprise au cours de l'exercice ;
+
+b) Pour leur solde, dans la limite du plus élevé des deux montants, entre un
+million d'euros et 10 % du résultat déterminé dans les conditions du II,
+retenue à hauteur de ce montant multiplié par le rapport existant entre, au
+numérateur, le montant des sommes laissées ou mises à disposition de
+l'entreprise par des entreprises liées directement ou indirectement au sens du
+12 de l'article 39 excédant une fois et demie le montant des fonds propres
+mentionnés au premier alinéa du présent 1 et, au dénominateur, le montant
+moyen de la totalité des sommes laissées ou mises à disposition de
+l'entreprise au cours de l'exercice.
+
+Le montant d'un million d'euros mentionné au b s'entend par exercice, le cas
+échéant ramené à douze mois.
+
+Les charges financières nettes non admises en déduction en application du même
+b au titre d'un exercice peuvent être déduites au titre des exercices suivants
+conformément au 1 du VIII à hauteur d'un tiers de leur montant.
+
+Lorsque l'entreprise remplit les conditions prévues au premier alinéa du
+présent 1, elle ne peut bénéficier des dispositions du VI.
+
+2. Pour l'application du 1 du présent VII, sont considérées comme des sommes
+laissées ou mises à disposition de l'entreprise par des entreprises qui ne lui
+sont pas liées directement ou indirectement au sens du 12 de l'article 39 les
+sommes afférentes :
+
+a) A des opérations de financement réalisées, dans le cadre d'une convention
+de gestion centralisée de la trésorerie d'entreprises liées, au sens du même
+12 de l'article 39, par l'une de ces entreprises chargée de cette gestion
+centralisée au profit de laquelle les sommes sont mises à disposition ;
+
+b) A l'acquisition de biens donnés en location dans les conditions prévues aux
+1 et 2 de l'article L. 313-7 du code monétaire et financier.
+
+Sont également considérées comme des sommes laissées ou mises à disposition de
+l'entreprise par des entreprises qui ne lui sont pas liées directement ou
+indirectement au sens du 12 de l'article 39 du présent code les sommes
+laissées ou mises à disposition des établissements de crédit ou des sociétés
+de financement mentionnés à l'article L. 511-1 du code monétaire et financier.
+
+3. Le 1 du présent VII ne s'applique pas si l'entreprise apporte la preuve que
+le ratio d'endettement du groupe consolidé auquel elle appartient est
+supérieur ou égal à son propre ratio d'endettement au titre de l'exercice
+mentionné au même 1.
+
+Pour l'application du premier alinéa du présent 3 :
+
+a) Le groupe consolidé s'entend de celui défini au 2° du VI ;
+
+b) Le ratio d'endettement de l'entreprise correspond au rapport existant entre
+le montant total de ses dettes et le montant de ses fonds propres. Le ratio
+d'endettement du groupe consolidé est déterminé en tenant compte des dettes, à
+l'exception de celles envers des entreprises appartenant au groupe consolidé ;
+
+c) Le ratio d'endettement de l'entreprise est considéré comme égal au ratio
+d'endettement du groupe consolidé auquel elle appartient lorsque le premier
+ratio est supérieur au second ratio de deux points de pourcentage au maximum ;
+
+d) Les dettes et les fonds propres de l'entreprise et du groupe consolidé
+auquel elle appartient sont évalués selon la même méthode que celle utilisée
+dans les comptes consolidés mentionnés au même 2°.
+
+VIII. – 1. Les charges financières nettes non admises en déduction en
+application des I et VI ainsi que du a du 1 du VII et celles reportables au
+titre de l'avant-dernier alinéa du même 1 au titre des exercices antérieurs
+peuvent être déduites à hauteur d'un montant égal à la différence positive
+entre la limite mentionnée au I appliquée au titre de l'exercice ou, lorsque
+la condition mentionnée au premier alinéa du 1 du VII est remplie, la limite
+mentionnée au a du même 1 appliquée au titre de l'exercice et les charges
+financières nettes de l'exercice minorées, le cas échéant, de celles soumises
+au plafonnement du b dudit 1. Les charges financières nettes non admises en
+déduction après application du présent 1 peuvent être déduites dans les mêmes
+conditions au titre des exercices suivants.
+
+2. La capacité de déduction inemployée, entendue comme la différence positive
+entre la limite mentionnée au I appliquée au titre de l'exercice et les
+charges financières nettes admises en déduction au titre de l'exercice en
+application des I et VI ainsi que du 1 du présent VIII, peut être utilisée au
+titre des cinq exercices suivants pour déduire du résultat de ces exercices le
+montant de charges financières nettes non admises en déduction après
+application des I et VI. Cette capacité de déduction inemployée ne peut être
+utilisée pour déduire des charges financières en report conformément au 1 du
+présent VIII.
+
+IX. – Un décret fixe les obligations déclaratives incombant aux entreprises
+mentionnées au I.
+
+### Version à compter du 2024-06-02 | LEGIARTI000049641637
+
+I. – Les charges financières nettes supportées par une entreprise non membre
+d'un groupe, au sens des articles 223 A ou 223 A bis, sont déductibles du
+résultat fiscal soumis à l'impôt sur les sociétés dans la limite du plus élevé
+des deux montants suivants :
+
+1° Trois millions d'euros ;
+
+2° 30 % de son résultat déterminé dans les conditions du II.
+
+Le montant mentionné au 1° du présent I s'entend par exercice, le cas échéant
+ramené à douze mois.
+
+II. – Le résultat mentionné au 2° du I est déterminé en corrigeant le résultat
+fiscal soumis à l'impôt sur les sociétés aux taux mentionnés au deuxième
+alinéa et au b du I de l'article 219 des montants suivants :
+
+1° Les charges financières nettes déterminées conformément au III du présent
+article ;
+
+2° Les amortissements admis en déduction, nets des reprises imposables et des
+fractions de plus ou moins-values correspondant à des amortissements déduits,
+à des amortissements expressément exclus des charges déductibles, ou à des
+amortissements qui ont été différés en méconnaissance des dispositions de
+l'article 39 B ;
+
+3° Les provisions pour dépréciation admises en déduction, nettes des reprises
+de provision pour dépréciation imposables ;
+
+4° Les gains et pertes soumis aux taux mentionnés au a du I et au IV de
+l'article 219.
+
+Le résultat fiscal mentionné au premier alinéa du présent II s'entend de celui
+obtenu avant imputation des déficits et avant application des dispositions du
+présent article. Il tient compte des déductions pour l'assiette de l'impôt et
+des abattements déduits pour cette même assiette.
+
+En cas d'exercice de l'option mentionnée au V, le résultat mentionné au 2° du
+I ne tient compte ni du résultat afférent aux contrats mentionnés au 3 du III
+déterminé dans les conditions du II, ni du résultat mentionné au b du 2 du IV.
+
+III. – 1. Pour l'application du I du présent article, les charges financières
+nettes s'entendent de l'excédent de charges financières déductibles après
+application du I de l'article 212, par rapport aux produits financiers
+imposables et aux autres revenus équivalents perçus par l'entreprise.
+
+2. Les charges et produits financiers mentionnés au 1 du présent III
+correspondent aux intérêts sur toutes les formes de dette, c'est-à-dire ceux
+afférents aux sommes laissées ou mises à disposition de l'entreprise ou par
+l'entreprise, y compris :
+
+a) Les paiements effectués dans le cadre de prêts participatifs ou d'emprunts
+obligataires ;
+
+b) Les montants déboursés au titre de financements alternatifs ;
+
+c) L'amortissement des intérêts capitalisés inclus dans le coût d'origine d'un
+actif et, le cas échéant, la part des intérêts inclus dans la valeur nette
+comptable des actifs sortis du bilan ;
+
+d) Les montants mesurés par référence à un rendement financier déterminés par
+comparaison avec des entreprises similaires exploitées normalement au sens de
+l'article 57 ;
+
+e) Les intérêts payés au titre d'instruments dérivés ou de contrats de
+couverture portant sur les emprunts de l'entreprise ;
+
+f) Les gains et pertes de change relatifs à des prêts, des emprunts et des
+instruments liés à des financements ;
+
+g) Les frais de garantie relatifs à des opérations de financement ;
+
+h) Les frais de dossier liés à la dette ;
+
+i) Le montant des loyers, déduction faite de l'amortissement, de
+l'amortissement financier pratiqué par le bailleur en application du I de
+l'article 39 C et des frais et prestations accessoires facturés au preneur en
+cas d'opération de crédit-bail, de location avec option d'achat ou de location
+de biens mobiliers conclue entre entreprises liées au sens du 12 de l'article
+39 ;
+
+j) Tous les autres coûts ou produits équivalents à des intérêts.
+
+Les charges et produits à retenir pour déterminer les charges financières
+nettes d'un exercice s'entendent des charges engagées et des produits acquis
+au cours de cet exercice.
+
+3. Les charges financières nettes mentionnées au 1 du présent III n'incluent
+pas les charges financières nettes supportées par le délégataire,
+concessionnaire et partenaire privé et afférentes aux biens acquis ou
+construits par lui dans le cadre :
+
+1° D'une délégation de service public mentionnée à l'article 38 de la loi n°
+93-122 du 29 janvier 1993 relative à la prévention de la corruption et à la
+transparence de la vie économique et des procédures publiques, dans sa
+rédaction antérieure à l'entrée en vigueur de l'ordonnance n° 2016-65 du 29
+janvier 2016 relative aux contrats de concession ;
+
+2° D'un contrat de concession de travaux publics, tel que défini par
+l'ordonnance n° 2009-864 du 15 juillet 2009 relative aux contrats de
+concession de travaux publics, dans sa rédaction antérieure à l'entrée en
+vigueur de l'ordonnance n° 2016-65 du 29 janvier 2016 précitée ;
+
+3° D'un contrat de concession mentionné à l'article L. 2224-31 du code général
+des collectivités territoriales ;
+
+4° D'un contrat de partenariat, tel que défini par l'ordonnance n° 2004-559 du
+17 juin 2004 sur les contrats de partenariat, dans sa rédaction antérieure à
+l'entrée en vigueur de l'ordonnance n° 2015-899 du 23 juillet 2015 relative
+aux marchés publics ;
+
+5° D'un bail emphytéotique prévu à l'article L. 1311-2 du code général des
+collectivités territoriales, dans sa rédaction antérieure à l'entrée en
+vigueur de l'ordonnance n° 2016-65 du 29 janvier 2016 précitée, ou à l'article
+L. 6148-2 du code de la santé publique, dans sa rédaction antérieure à
+l'entrée en vigueur de l'ordonnance n° 2015-899 du 23 juillet 2015 précitée ;
+
+6° D'un contrat ayant un objet équivalent aux contrats mentionnés aux 1° à 5°
+du présent 3, conclu avec un pouvoir adjudicateur ou une entité adjudicatrice
+d'un autre Etat membre de l'Union européenne.
+
+Les charges financières nettes mentionnées au premier alinéa du présent 3
+s'entendent également de celles supportées par la société dont l'objet unique
+est la détention de titres de sociétés agissant exclusivement en tant que
+délégataire, concessionnaire ou partenaire privé dans le cadre de contrats
+mentionnés aux 1° à 6°.
+
+Le présent 3 s'applique aux charges financières supportées dans le cadre des
+contrats mentionnés aux 1° à 6° signés avant le 29 décembre 2012.
+
+IV. – 1. Par exception aux I, VI et VII du présent article, sont déductibles,
+dans les conditions déterminées aux 2 et 3 du présent IV, les charges
+financières nettes mentionnées au 1 du III supportées par les sociétés
+définies à l'article 238 bis HW ou par le cocontractant d'un pouvoir
+adjudicateur, d'une entité adjudicatrice ou d'une autorité concédante et
+afférentes aux biens acquis ou construits par lui dans le cadre :
+
+1° D'un marché de partenariat prévu à l'article 67 de l'ordonnance n° 2015-899
+du 23 juillet 2015 précitée ;
+
+2° D'un contrat de concession prévu aux I, II ou III de l'article 6 de
+l'ordonnance n° 2016-65 du 29 janvier 2016 précitée ;
+
+3° D'un bail emphytéotique mentionné au 5° du 3 du III du présent article ;
+
+4° D'un contrat en cours d'exécution conclu avant l'entrée en vigueur des
+dispositions mentionnées aux 1° à 3° du présent 1 et qui, eu égard à son
+objet, aurait relevé du champ d'application de ces dispositions ;
+
+5° D'un contrat ayant un objet équivalent aux contrats mentionnés aux mêmes 1°
+à 3°, conclu avec un pouvoir adjudicateur, une entité adjudicatrice ou une
+autorité concédante d'un autre Etat membre de l'Union européenne.
+
+Le présent 1 s'applique aux charges financières nettes supportées dans le
+cadre des contrats mentionnés aux 1° à 5° signés à compter du 29 décembre 2012
+et pour lesquels soit une consultation a été engagée, soit un avis d'appel à
+la concurrence ou un avis de concession a été envoyé à la publication, soit
+une procédure d'approbation par décret a été initiée avant la date de
+promulgation de la loi n° 2018-1317 du 28 décembre 2018 de finances pour 2019,
+ainsi qu'aux charges financières nettes supportées par les sociétés définies à
+l'article 238 bis HW du présent code.
+
+2. Les charges financières nettes supportées par les sociétés mentionnées au
+premier alinéa du 1 du présent IV ou afférentes aux contrats mentionnés au
+même 1 sont déductibles dans la limite du plus élevé des deux montants
+suivants :
+
+a) Trois millions d'euros ;
+
+b) 30 % du résultat afférent à ces contrats et déterminé dans les conditions
+du II.
+
+3. Les charges financières nettes non admises en déduction au titre d'un
+exercice, en application du 2 du présent IV, sont déductibles, au titre de cet
+exercice, à hauteur de 75 % de leur montant.
+
+V. – Les charges financières nettes mentionnées au 3 du III et au 1 du IV sont
+celles afférentes à des emprunts utilisés exclusivement pour financer des
+projets d'infrastructures publiques à long terme lorsque l'opérateur du
+projet, les charges financières, les actifs et les revenus se situent tous
+dans l'Union européenne.
+
+Le 3 du III et le IV s'appliquent sur option de l'entreprise mentionnée au I.
+Cette option doit être notifiée au plus tard à la date limite de dépôt de la
+déclaration de résultat du premier exercice au titre duquel elle est demandée.
+Elle est irrévocable et formulée pour une période de dix années et est
+renouvelable au terme de cette période.
+
+VI. – L'entreprise, membre d'un groupe consolidé, peut en outre déduire 75 %
+du montant des charges financières nettes non admises en déduction en
+application du I lorsque le ratio entre ses fonds propres et l'ensemble de ses
+actifs est égal ou supérieur à ce même ratio déterminé au niveau du groupe
+consolidé auquel elle appartient.
+
+Pour l'application du premier alinéa du présent VI :
+
+1° Les charges financières nettes s'entendent de celles déterminées
+conformément au III avant application du VIII ;
+
+2° Le groupe consolidé s'entend de l'ensemble des entreprises françaises et
+étrangères dont les comptes sont consolidés par intégration globale pour
+l'établissement des comptes consolidés au sens de l'article L. 233-18 du code
+de commerce ou au sens des normes comptables internationales mentionnées à
+l'article L. 233-24 du même code ;
+
+3° Le ratio entre les fonds propres et l'ensemble des actifs d'une entreprise
+est considéré comme égal au ratio équivalent du groupe consolidé auquel elle
+appartient lorsque le premier ratio est inférieur au second ratio de deux
+points de pourcentage au maximum ;
+
+4° Les fonds propres et l'ensemble des actifs de l'entreprise et du groupe
+consolidé auquel elle appartient sont évalués selon la même méthode que celle
+utilisée dans les comptes consolidés mentionnés au 2° du présent VI.
+
+VI bis. - 1. Les charges financières nettes mentionnées au 1 du III supportées
+par l'entreprise définie au 2 du présent VI bis, qui ne sont pas admises en
+déduction au titre d'un exercice en application du I, sont déductibles, au
+titre de ce même exercice, à hauteur de 75 % de leur montant.
+
+2. Le présent VI bis s'applique à l'entreprise qui, au titre de l'exercice
+mentionné au 1, n'est pas membre d'un groupe consolidé au sens du 2° du VI et
+ne dispose d'aucun établissement hors de France, ni d'aucune entreprise
+associée au sens des quatre premiers alinéas du 4 de l'article 2 de la
+directive (UE) 2016/1164 du Conseil du 12 juillet 2016 établissant des règles
+pour lutter contre les pratiques d'évasion fiscale qui ont une incidence
+directe sur le fonctionnement du marché intérieur.
+
+3. Les IV et VIII du présent article ne s'appliquent pas à l'entreprise
+définie au 2 du présent VI bis pour l'exercice au titre duquel elle a déduit
+ses charges financières dans les conditions prévues au 1.
+
+VII. – 1. Par exception au I, lorsque le montant moyen des sommes laissées ou
+mises à disposition par l'ensemble des entreprises liées directement ou
+indirectement au sens du 12 de l'article 39, au cours d'un exercice, excède,
+au titre de cet exercice, une fois et demie le montant des fonds propres,
+apprécié au choix de l'entreprise, à l'ouverture ou à la clôture de
+l'exercice, les charges financières nettes déterminées conformément au III du
+présent article sont déductibles :
+
+a) Pour une fraction de leur montant, dans la limite du plus élevé des deux
+montants prévus au I retenue à hauteur de ce montant multiplié par la même
+fraction. Cette fraction est égale au rapport existant entre, au numérateur,
+le montant moyen des sommes laissées ou mises à disposition de l'entreprise au
+cours de l'exercice par des entreprises qui ne sont pas liées directement ou
+indirectement au sens du 12 de l'article 39 ajouté à une fois et demie le
+montant des fonds propres mentionnés au premier alinéa du présent 1 et, au
+dénominateur, le montant moyen de la totalité des sommes laissées ou mises à
+disposition de l'entreprise au cours de l'exercice ;
+
+b) Pour leur solde, dans la limite du plus élevé des deux montants, entre un
+million d'euros et 10 % du résultat déterminé dans les conditions du II,
+retenue à hauteur de ce montant multiplié par le rapport existant entre, au
+numérateur, le montant des sommes laissées ou mises à disposition de
+l'entreprise par des entreprises liées directement ou indirectement au sens du
+12 de l'article 39 excédant une fois et demie le montant des fonds propres
+mentionnés au premier alinéa du présent 1 et, au dénominateur, le montant
+moyen de la totalité des sommes laissées ou mises à disposition de
+l'entreprise au cours de l'exercice.
+
+Le montant d'un million d'euros mentionné au b s'entend par exercice, le cas
+échéant ramené à douze mois.
+
+Les charges financières nettes non admises en déduction en application du même
+b au titre d'un exercice peuvent être déduites au titre des exercices suivants
+conformément au 1 du VIII à hauteur d'un tiers de leur montant.
+
+Lorsque l'entreprise remplit les conditions prévues au premier alinéa du
+présent 1, elle ne peut bénéficier des dispositions du VI.
+
+2. Pour l'application du 1 du présent VII, sont considérées comme des sommes
+laissées ou mises à disposition de l'entreprise par des entreprises qui ne lui
+sont pas liées directement ou indirectement au sens du 12 de l'article 39 les
+sommes afférentes :
+
+a) A des opérations de financement réalisées, dans le cadre d'une convention
+de gestion centralisée de la trésorerie d'entreprises liées, au sens du même
+12 de l'article 39, par l'une de ces entreprises chargée de cette gestion
+centralisée au profit de laquelle les sommes sont mises à disposition ;
+
+b) A l'acquisition de biens donnés en location dans les conditions prévues aux
+1 et 2 de l'article L. 313-7 du code monétaire et financier.
+
+Sont également considérées comme des sommes laissées ou mises à disposition de
+l'entreprise par des entreprises qui ne lui sont pas liées directement ou
+indirectement au sens du 12 de l'article 39 du présent code les sommes
+laissées ou mises à disposition des établissements de crédit ou des sociétés
+de financement mentionnés à l'article L. 511-1 du code monétaire et financier.
+
+3. Le 1 du présent VII ne s'applique pas si l'entreprise apporte la preuve que
+le ratio d'endettement du groupe consolidé auquel elle appartient est
+supérieur ou égal à son propre ratio d'endettement au titre de l'exercice
+mentionné au même 1.
+
+Pour l'application du premier alinéa du présent 3 :
+
+a) Le groupe consolidé s'entend de celui défini au 2° du VI ;
+
+b) Le ratio d'endettement de l'entreprise correspond au rapport existant entre
+le montant total de ses dettes et le montant de ses fonds propres. Le ratio
+d'endettement du groupe consolidé est déterminé en tenant compte des dettes, à
+l'exception de celles envers des entreprises appartenant au groupe consolidé ;
+
+c) Le ratio d'endettement de l'entreprise est considéré comme égal au ratio
+d'endettement du groupe consolidé auquel elle appartient lorsque le premier
+ratio est supérieur au second ratio de deux points de pourcentage au maximum ;
+
+d) Les dettes et les fonds propres de l'entreprise et du groupe consolidé
+auquel elle appartient sont évalués selon la même méthode que celle utilisée
+dans les comptes consolidés mentionnés au même 2°.
+
+VIII. – 1. Les charges financières nettes non admises en déduction en
+application des I et VI ainsi que du a du 1 du VII et celles reportables au
+titre de l'avant-dernier alinéa du même 1 au titre des exercices antérieurs
+peuvent être déduites à hauteur d'un montant égal à la différence positive
+entre la limite mentionnée au I appliquée au titre de l'exercice ou, lorsque
+la condition mentionnée au premier alinéa du 1 du VII est remplie, la limite
+mentionnée au a du même 1 appliquée au titre de l'exercice et les charges
+financières nettes de l'exercice minorées, le cas échéant, de celles soumises
+au plafonnement du b dudit 1. Les charges financières nettes non admises en
+déduction après application du présent 1 peuvent être déduites dans les mêmes
+conditions au titre des exercices suivants.
+
+2. La capacité de déduction inemployée, entendue comme la différence positive
+entre la limite mentionnée au I appliquée au titre de l'exercice et les
+charges financières nettes admises en déduction au titre de l'exercice en
+application des I et VI ainsi que du 1 du présent VIII, peut être utilisée au
+titre des cinq exercices suivants pour déduire du résultat de ces exercices le
+montant de charges financières nettes non admises en déduction après
+application des I et VI. Cette capacité de déduction inemployée ne peut être
+utilisée pour déduire des charges financières en report conformément au 1 du
+présent VIII.
+
+IX. – Un décret fixe les obligations déclaratives incombant aux entreprises
+mentionnées au I.
+
+### Règles communes aux versions
+
+Les opérations sont les mêmes dans toutes les versions tenues, sauf le VI
+bis, absent de la version du 1er janvier 2019.
+
+```catala
+champ d'application ChargesFinancièresNettes:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I : « une entreprise non membre d'un groupe, au sens des articles 223 A
+  # ou 223 A bis ».
+  définition règle_applicable égal à
+    non (texte sous forme AucunTexte) et non membre_groupe_fiscal
+
+  # III, 1 : « l'excédent de charges financières déductibles après
+  # application du I de l'article 212, par rapport aux produits financiers
+  # imposables ».
+  définition charges_financières_nettes égal à
+    si charges_financières > produits_financiers
+    alors charges_financières - produits_financiers
+    sinon 0 €
+
+  # II, 1° à 4°.
+  définition résultat_corrigé égal à
+    résultat_fiscal + charges_financières_nettes + amortissements_nets
+    + provisions_nettes - plus_values_taux_particuliers
+
+  # I, 1° et dernier alinéa : « Trois millions d'euros », « par exercice,
+  # le cas échéant ramené à douze mois » ; VII, 1, b : « un million
+  # d'euros ».
+  définition trois_millions égal à
+    3 000 000 € * (décimal de durée_exercice_mois / 12,0)
+  définition un_million égal à
+    1 000 000 € * (décimal de durée_exercice_mois / 12,0)
+
+  # I : « dans la limite du plus élevé des deux montants suivants : 1° Trois
+  # millions d'euros ; 2° 30 % de son résultat déterminé dans les conditions
+  # du II ».
+  définition plafond égal à
+    si résultat_corrigé * 30 % > trois_millions alors résultat_corrigé * 30 %
+    sinon trois_millions
+
+  # VII, 1, premier alinéa : sommes des entreprises liées excédant « une
+  # fois et demie le montant des fonds propres, apprécié au choix de
+  # l'entreprise, à l'ouverture ou à la clôture de l'exercice » ; VII, 3.
+  définition fonds_propres égal à
+    si fonds_propres_ouverture > fonds_propres_clôture
+    alors fonds_propres_ouverture sinon fonds_propres_clôture
+  définition sous_capitalisée égal à
+    règle_applicable
+    et sommes_entreprises_liées > 0 €
+    et sommes_totales > 0 €
+    et sommes_entreprises_liées > fonds_propres * 1,5
+    et non ratio_endettement_groupe_démontré
+
+  # VII, 1, b : « le montant des sommes [...] par des entreprises liées [...]
+  # excédant une fois et demie le montant des fonds propres » sur « le
+  # montant moyen de la totalité des sommes » ; a : le complément.
+  définition fraction_b égal à
+    si non sous_capitalisée alors 0,0
+    sinon (
+      soit f égal à (sommes_entreprises_liées - fonds_propres * 1,5) / sommes_totales dans
+      si f > 1,0 alors 1,0 sinon si f < 0,0 alors 0,0 sinon f)
+  définition fraction_a égal à 1,0 - fraction_b
+
+  # VII, 1, a : « dans la limite du plus élevé des deux montants prévus au I
+  # retenue à hauteur de ce montant multiplié par la même fraction » ; b :
+  # « dans la limite du plus élevé des deux montants, entre un million
+  # d'euros et 10 % du résultat [...], retenue à hauteur de ce montant
+  # multiplié par le rapport ».
+  définition plafond_a égal à
+    si sous_capitalisée alors plafond * fraction_a sinon plafond
+  définition plafond_b égal à
+    si non sous_capitalisée alors 0 €
+    sinon (si résultat_corrigé * 10 % > un_million
+           alors résultat_corrigé * 10 % sinon un_million) * fraction_b
+  définition part_a égal à
+    si sous_capitalisée alors charges_financières_nettes * fraction_a
+    sinon charges_financières_nettes
+  définition part_b égal à charges_financières_nettes - part_a
+  définition admis_a égal à
+    si part_a < plafond_a alors part_a sinon plafond_a
+  définition admis_b égal à
+    si part_b < plafond_b alors part_b sinon plafond_b
+  définition non_admis_b égal à part_b - admis_b
+  # VII, 1, avant-dernier alinéa : « à hauteur d'un tiers de leur montant ».
+  définition report_b égal à non_admis_b * (1,0 / 3,0)
+
+  définition charges_admises_au_plafond égal à
+    si non règle_applicable alors charges_financières_nettes
+    sinon admis_a + admis_b
+  définition non_admis_après_i égal à part_a - admis_a
+
+  # VI : « 75 % du montant des charges financières nettes non admises en
+  # déduction en application du I lorsque le ratio entre ses fonds propres
+  # et l'ensemble de ses actifs est égal ou supérieur à ce même ratio
+  # déterminé au niveau du groupe consolidé » ; 3° : deux points de
+  # pourcentage ; VII, 1, dernier alinéa : pas en sous-capitalisation.
+  définition déduction_groupe_consolidé égal à
+    si règle_applicable et membre_groupe_consolidé et non sous_capitalisée
+       et ratio_fonds_propres_entreprise + 0,02 >= ratio_fonds_propres_groupe
+    alors non_admis_après_i * 75 %
+    sinon 0 €
+
+  # VI bis, 2 (à compter de la version du 30 décembre 2019).
+  définition entreprise_autonome égal à
+    règle_applicable
+    et non (texte sous forme Cgi212bis_2019_01_01)
+    et non membre_groupe_consolidé
+    et non établissement_hors_de_france
+    et non entreprise_associée
+  # VI bis, 1 : « déductibles, au titre de ce même exercice, à hauteur de
+  # 75 % de leur montant ».
+  définition déduction_entreprise_autonome égal à
+    si entreprise_autonome et non sous_capitalisée
+    alors non_admis_après_i * 75 %
+    sinon 0 €
+
+  # VIII, 2 : la capacité inemployée sert à « déduire du résultat de ces
+  # exercices le montant de charges financières nettes non admises en
+  # déduction après application des I et VI » ; VI bis, 3 : pas l'exercice
+  # où le VI bis a servi.
+  définition capacité_utilisée égal à
+    si non règle_applicable ou sous_capitalisée
+       ou déduction_entreprise_autonome > 0 €
+    alors 0 €
+    sinon (
+      soit restant égal à non_admis_après_i - déduction_groupe_consolidé dans
+      si capacité_inemployée_disponible < restant
+      alors capacité_inemployée_disponible sinon restant)
+
+  définition charges_déductibles égal à
+    charges_admises_au_plafond + déduction_groupe_consolidé
+    + déduction_entreprise_autonome + capacité_utilisée
+  définition charges_non_déductibles égal à
+    charges_financières_nettes - charges_déductibles
+
+  # VIII, 1 : « à hauteur d'un montant égal à la différence positive entre
+  # la limite mentionnée au I [...] ou [...] la limite mentionnée au a du
+  # même 1 [...] et les charges financières nettes de l'exercice minorées,
+  # le cas échéant, de celles soumises au plafonnement du b dudit 1 » ; VI
+  # bis, 3.
+  définition limite_du_report égal à
+    si plafond_a > part_a alors plafond_a - part_a sinon 0 €
+  définition report_déduit égal à
+    si non règle_applicable ou déduction_entreprise_autonome > 0 € alors 0 €
+    sinon si charges_en_report < limite_du_report alors charges_en_report
+    sinon limite_du_report
+
+  # VIII, 1 : les charges non admises après le I, le VI et le a du VII, 1
+  # « peuvent être déduites dans les mêmes conditions au titre des exercices
+  # suivants » ; le tiers du b ; rien après le VI bis.
+  définition report_de_l_exercice égal à
+    si non règle_applicable ou déduction_entreprise_autonome > 0 € alors 0 €
+    sinon si sous_capitalisée alors non_admis_après_i + report_b
+    sinon charges_non_déductibles
+  définition charges_perdues égal à
+    charges_non_déductibles - report_de_l_exercice
+  définition report_à_nouveau égal à
+    si non règle_applicable alors charges_en_report
+    sinon charges_en_report - report_déduit + report_de_l_exercice
+
+  # VIII, 2 : « la différence positive entre la limite mentionnée au I
+  # appliquée au titre de l'exercice et les charges financières nettes
+  # admises en déduction au titre de l'exercice en application des I et VI
+  # ainsi que du 1 du présent VIII ».
+  définition capacité_inemployée égal à
+    si non règle_applicable ou sous_capitalisée
+       ou déduction_entreprise_autonome > 0 €
+    alors 0 €
+    sinon (
+      soit admises égal à
+        charges_admises_au_plafond + déduction_groupe_consolidé + report_déduit
+      dans si plafond > admises alors plafond - admises sinon 0 €)
+
+  définition réintégration égal à
+    si charges_non_déductibles > report_déduit
+    alors charges_non_déductibles - report_déduit sinon 0 €
+  définition déduction égal à
+    si report_déduit > charges_non_déductibles
+    alors report_déduit - charges_non_déductibles sinon 0 €
+  définition aucune_limitation égal à charges_non_déductibles = 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+  résultat r contenu ChargesFinancièresNettes
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+  définition r égal à résultat de ChargesFinancièresNettes avec {
+    -- date_appréciation: |2018-12-31|
+    -- membre_groupe_fiscal: faux
+    -- charges_financières: 5 000 000 € -- produits_financiers: 0 €
+    -- résultat_fiscal: 0 € -- amortissements_nets: 0 € -- provisions_nettes: 0 €
+    -- plus_values_taux_particuliers: 0 € -- durée_exercice_mois: 12
+    -- sommes_entreprises_liées: 0 € -- sommes_totales: 0 €
+    -- fonds_propres_ouverture: 0 € -- fonds_propres_clôture: 0 €
+    -- ratio_endettement_groupe_démontré: faux
+    -- membre_groupe_consolidé: faux
+    -- ratio_fonds_propres_entreprise: 0,0 -- ratio_fonds_propres_groupe: 0,0
+    -- établissement_hors_de_france: faux -- entreprise_associée: faux
+    -- charges_en_report: 0 € -- capacité_inemployée_disponible: 0 €
+  }
+  assertion non r.règle_applicable
+  assertion r.charges_non_déductibles = 0 €
+  assertion r.aucune_limitation
+
+#[test]
+déclaration champ d'application TestPetiteEntreprise:
+  résultat r contenu ChargesFinancièresNettes
+
+champ d'application TestPetiteEntreprise:
+  # 40 000 € de charges, 1 000 € de produits : 39 000 € de charges nettes,
+  # sous trois millions d'euros ; rien n'est exclu ; 2 961 000 € de
+  # capacité inemployée.
+  définition r égal à résultat de ChargesFinancièresNettes avec {
+    -- date_appréciation: |2025-12-31|
+    -- membre_groupe_fiscal: faux
+    -- charges_financières: 40 000 € -- produits_financiers: 1 000 €
+    -- résultat_fiscal: 80 000 € -- amortissements_nets: 10 000 €
+    -- provisions_nettes: 0 € -- plus_values_taux_particuliers: 0 €
+    -- durée_exercice_mois: 12
+    -- sommes_entreprises_liées: 0 € -- sommes_totales: 500 000 €
+    -- fonds_propres_ouverture: 50 000 € -- fonds_propres_clôture: 60 000 €
+    -- ratio_endettement_groupe_démontré: faux
+    -- membre_groupe_consolidé: faux
+    -- ratio_fonds_propres_entreprise: 0,0 -- ratio_fonds_propres_groupe: 0,0
+    -- établissement_hors_de_france: faux -- entreprise_associée: faux
+    -- charges_en_report: 0 € -- capacité_inemployée_disponible: 0 €
+  }
+  assertion r.règle_applicable
+  assertion r.charges_financières_nettes = 39 000 €
+  assertion r.résultat_corrigé = 129 000 €
+  assertion r.plafond = 3 000 000 €
+  assertion non r.sous_capitalisée
+  assertion r.aucune_limitation
+  assertion r.réintégration = 0 €
+  assertion r.capacité_inemployée = 2 961 000 €
+
+#[test]
+déclaration champ d'application TestTrentePourCent:
+  résultat r contenu ChargesFinancièresNettes
+
+champ d'application TestTrentePourCent:
+  # Résultat corrigé de 20 000 000 € : plafond de 6 000 000 € ; 8 000 000 €
+  # de charges nettes : 2 000 000 € non admis, reportés ; filiale d'un
+  # groupe étranger, pas autonome.
+  définition r égal à résultat de ChargesFinancièresNettes avec {
+    -- date_appréciation: |2025-12-31|
+    -- membre_groupe_fiscal: faux
+    -- charges_financières: 9 000 000 € -- produits_financiers: 1 000 000 €
+    -- résultat_fiscal: 10 000 000 € -- amortissements_nets: 2 000 000 €
+    -- provisions_nettes: 500 000 € -- plus_values_taux_particuliers: 500 000 €
+    -- durée_exercice_mois: 12
+    -- sommes_entreprises_liées: 0 € -- sommes_totales: 100 000 000 €
+    -- fonds_propres_ouverture: 50 000 000 € -- fonds_propres_clôture: 50 000 000 €
+    -- ratio_endettement_groupe_démontré: faux
+    -- membre_groupe_consolidé: vrai
+    -- ratio_fonds_propres_entreprise: 0,20 -- ratio_fonds_propres_groupe: 0,30
+    -- établissement_hors_de_france: faux -- entreprise_associée: vrai
+    -- charges_en_report: 0 € -- capacité_inemployée_disponible: 0 €
+  }
+  assertion r.résultat_corrigé = 20 000 000 €
+  assertion r.plafond = 6 000 000 €
+  assertion r.déduction_groupe_consolidé = 0 €
+  assertion non r.entreprise_autonome
+  assertion r.charges_non_déductibles = 2 000 000 €
+  assertion r.réintégration = 2 000 000 €
+  assertion r.report_à_nouveau = 2 000 000 €
+  assertion r.capacité_inemployée = 0 €
+
+#[test]
+déclaration champ d'application TestGroupeConsolidé:
+  résultat r contenu ChargesFinancièresNettes
+
+champ d'application TestGroupeConsolidé:
+  # Ratio de 28,5 % contre 30 % : à moins de deux points ; 75 % des
+  # 2 000 000 € non admis sont déductibles ; 500 000 € reportés.
+  définition r égal à résultat de ChargesFinancièresNettes avec {
+    -- date_appréciation: |2025-12-31|
+    -- membre_groupe_fiscal: faux
+    -- charges_financières: 8 000 000 € -- produits_financiers: 0 €
+    -- résultat_fiscal: 12 000 000 € -- amortissements_nets: 0 €
+    -- provisions_nettes: 0 € -- plus_values_taux_particuliers: 0 €
+    -- durée_exercice_mois: 12
+    -- sommes_entreprises_liées: 0 € -- sommes_totales: 100 000 000 €
+    -- fonds_propres_ouverture: 50 000 000 € -- fonds_propres_clôture: 50 000 000 €
+    -- ratio_endettement_groupe_démontré: faux
+    -- membre_groupe_consolidé: vrai
+    -- ratio_fonds_propres_entreprise: 0,285 -- ratio_fonds_propres_groupe: 0,30
+    -- établissement_hors_de_france: faux -- entreprise_associée: vrai
+    -- charges_en_report: 0 € -- capacité_inemployée_disponible: 0 €
+  }
+  assertion r.plafond = 6 000 000 €
+  assertion r.déduction_groupe_consolidé = 1 500 000 €
+  assertion r.charges_non_déductibles = 500 000 €
+  assertion r.report_à_nouveau = 500 000 €
+
+#[test]
+déclaration champ d'application TestEntrepriseAutonome:
+  résultat r contenu ChargesFinancièresNettes
+
+champ d'application TestEntrepriseAutonome:
+  # Entreprise autonome : 4 000 000 € de charges nettes, résultat corrigé
+  # 4 000 000 €, plafond 3 000 000 € ; 750 000 € déductibles en plus
+  # (VI bis), 250 000 € perdus, aucun report, pas de report déduit.
+  définition r égal à résultat de ChargesFinancièresNettes avec {
+    -- date_appréciation: |2025-12-31|
+    -- membre_groupe_fiscal: faux
+    -- charges_financières: 4 000 000 € -- produits_financiers: 0 €
+    -- résultat_fiscal: 0 € -- amortissements_nets: 0 €
+    -- provisions_nettes: 0 € -- plus_values_taux_particuliers: 0 €
+    -- durée_exercice_mois: 12
+    -- sommes_entreprises_liées: 0 € -- sommes_totales: 40 000 000 €
+    -- fonds_propres_ouverture: 10 000 000 € -- fonds_propres_clôture: 10 000 000 €
+    -- ratio_endettement_groupe_démontré: faux
+    -- membre_groupe_consolidé: faux
+    -- ratio_fonds_propres_entreprise: 0,0 -- ratio_fonds_propres_groupe: 0,0
+    -- établissement_hors_de_france: faux -- entreprise_associée: faux
+    -- charges_en_report: 100 000 € -- capacité_inemployée_disponible: 500 000 €
+  }
+  assertion r.entreprise_autonome
+  assertion r.déduction_entreprise_autonome = 750 000 €
+  assertion r.capacité_utilisée = 0 €
+  assertion r.charges_non_déductibles = 250 000 €
+  assertion r.charges_perdues = 250 000 €
+  assertion r.report_déduit = 0 €
+  assertion r.report_à_nouveau = 100 000 €
+  assertion r.réintégration = 250 000 €
+
+#[test]
+déclaration champ d'application TestAutonomeAvantVIbis:
+  résultat r contenu ChargesFinancièresNettes
+
+champ d'application TestAutonomeAvantVIbis:
+  # Version du 1er janvier 2019 : pas de VI bis ; 1 000 000 € reportés ; la
+  # capacité inemployée de 500 000 € sert.
+  définition r égal à résultat de ChargesFinancièresNettes avec {
+    -- date_appréciation: |2019-12-29|
+    -- membre_groupe_fiscal: faux
+    -- charges_financières: 4 000 000 € -- produits_financiers: 0 €
+    -- résultat_fiscal: 0 € -- amortissements_nets: 0 €
+    -- provisions_nettes: 0 € -- plus_values_taux_particuliers: 0 €
+    -- durée_exercice_mois: 12
+    -- sommes_entreprises_liées: 0 € -- sommes_totales: 40 000 000 €
+    -- fonds_propres_ouverture: 10 000 000 € -- fonds_propres_clôture: 10 000 000 €
+    -- ratio_endettement_groupe_démontré: faux
+    -- membre_groupe_consolidé: faux
+    -- ratio_fonds_propres_entreprise: 0,0 -- ratio_fonds_propres_groupe: 0,0
+    -- établissement_hors_de_france: faux -- entreprise_associée: faux
+    -- charges_en_report: 0 € -- capacité_inemployée_disponible: 500 000 €
+  }
+  assertion non r.entreprise_autonome
+  assertion r.capacité_utilisée = 500 000 €
+  assertion r.charges_non_déductibles = 500 000 €
+  assertion r.report_à_nouveau = 500 000 €
+
+#[test]
+déclaration champ d'application TestAutonomeDepuisVIbis:
+  résultat r contenu ChargesFinancièresNettes
+
+champ d'application TestAutonomeDepuisVIbis:
+  définition r égal à résultat de ChargesFinancièresNettes avec {
+    -- date_appréciation: |2019-12-30|
+    -- membre_groupe_fiscal: faux
+    -- charges_financières: 4 000 000 € -- produits_financiers: 0 €
+    -- résultat_fiscal: 0 € -- amortissements_nets: 0 €
+    -- provisions_nettes: 0 € -- plus_values_taux_particuliers: 0 €
+    -- durée_exercice_mois: 12
+    -- sommes_entreprises_liées: 0 € -- sommes_totales: 40 000 000 €
+    -- fonds_propres_ouverture: 10 000 000 € -- fonds_propres_clôture: 10 000 000 €
+    -- ratio_endettement_groupe_démontré: faux
+    -- membre_groupe_consolidé: faux
+    -- ratio_fonds_propres_entreprise: 0,0 -- ratio_fonds_propres_groupe: 0,0
+    -- établissement_hors_de_france: faux -- entreprise_associée: faux
+    -- charges_en_report: 0 € -- capacité_inemployée_disponible: 500 000 €
+  }
+  assertion r.entreprise_autonome
+  assertion r.charges_non_déductibles = 250 000 €
+
+#[test]
+déclaration champ d'application TestReportDéduit:
+  résultat r contenu ChargesFinancièresNettes
+
+champ d'application TestReportDéduit:
+  # Exercice de six mois : plafond 1 500 000 € ; charges nettes 1 000 000
+  # € ; 700 000 € en report, 500 000 € déduits, 200 000 € restent ; pas de
+  # capacité inemployée (500 000 € + 1 000 000 € atteignent le plafond).
+  définition r égal à résultat de ChargesFinancièresNettes avec {
+    -- date_appréciation: |2025-06-30|
+    -- membre_groupe_fiscal: faux
+    -- charges_financières: 1 000 000 € -- produits_financiers: 0 €
+    -- résultat_fiscal: 1 000 000 € -- amortissements_nets: 0 €
+    -- provisions_nettes: 0 € -- plus_values_taux_particuliers: 0 €
+    -- durée_exercice_mois: 6
+    -- sommes_entreprises_liées: 0 € -- sommes_totales: 10 000 000 €
+    -- fonds_propres_ouverture: 10 000 000 € -- fonds_propres_clôture: 10 000 000 €
+    -- ratio_endettement_groupe_démontré: faux
+    -- membre_groupe_consolidé: faux
+    -- ratio_fonds_propres_entreprise: 0,0 -- ratio_fonds_propres_groupe: 0,0
+    -- établissement_hors_de_france: vrai -- entreprise_associée: faux
+    -- charges_en_report: 700 000 € -- capacité_inemployée_disponible: 0 €
+  }
+  assertion r.plafond = 1 500 000 €
+  assertion r.report_déduit = 500 000 €
+  assertion r.report_à_nouveau = 200 000 €
+  assertion r.déduction = 500 000 €
+  assertion r.réintégration = 0 €
+  assertion r.capacité_inemployée = 0 €
+  assertion r.aucune_limitation
+
+#[test]
+déclaration champ d'application TestSousCapitalisation:
+  résultat r contenu ChargesFinancièresNettes
+
+champ d'application TestSousCapitalisation:
+  # Fonds propres 10 000 000 € (clôture, plus élevés) ; sommes des
+  # entreprises liées 40 000 000 € sur 50 000 000 € : excédent 25 000 000
+  # € ; fraction b = 50 %, a = 50 %. Charges nettes 8 000 000 €, résultat
+  # corrigé 10 000 000 € : plafond a = 3 000 000 € x 50 % = 1 500 000 € pour
+  # 4 000 000 € ; plafond b = 1 000 000 € x 50 % = 500 000 € pour 4 000 000
+  # € ; non admis 2 500 000 € (a, reportés) et 3 500 000 € (b, un tiers
+  # reportable).
+  définition r égal à résultat de ChargesFinancièresNettes avec {
+    -- date_appréciation: |2025-12-31|
+    -- membre_groupe_fiscal: faux
+    -- charges_financières: 8 000 000 € -- produits_financiers: 0 €
+    -- résultat_fiscal: 2 000 000 € -- amortissements_nets: 0 €
+    -- provisions_nettes: 0 € -- plus_values_taux_particuliers: 0 €
+    -- durée_exercice_mois: 12
+    -- sommes_entreprises_liées: 40 000 000 € -- sommes_totales: 50 000 000 €
+    -- fonds_propres_ouverture: 8 000 000 € -- fonds_propres_clôture: 10 000 000 €
+    -- ratio_endettement_groupe_démontré: faux
+    -- membre_groupe_consolidé: vrai
+    -- ratio_fonds_propres_entreprise: 0,5 -- ratio_fonds_propres_groupe: 0,3
+    -- établissement_hors_de_france: faux -- entreprise_associée: vrai
+    -- charges_en_report: 1 000 000 € -- capacité_inemployée_disponible: 0 €
+  }
+  assertion r.sous_capitalisée
+  assertion r.plafond_a = 1 500 000 €
+  assertion r.plafond_b = 500 000 €
+  assertion r.charges_admises_au_plafond = 2 000 000 €
+  assertion r.déduction_groupe_consolidé = 0 €
+  assertion r.charges_non_déductibles = 6 000 000 €
+  assertion r.report_déduit = 0 €
+  assertion r.charges_perdues = 2 333 333,33 €
+  assertion r.report_à_nouveau = 4 666 666,67 €
+  assertion r.capacité_inemployée = 0 €
+  assertion r.réintégration = 6 000 000 €
+
+#[test]
+déclaration champ d'application TestRatioDEndettementDuGroupe:
+  résultat r contenu ChargesFinancièresNettes
+
+champ d'application TestRatioDEndettementDuGroupe:
+  # Même cas, preuve du VII, 3 : pas de sous-capitalisation ; le VI
+  # s'applique (ratio 50 % contre 30 %).
+  définition r égal à résultat de ChargesFinancièresNettes avec {
+    -- date_appréciation: |2025-12-31|
+    -- membre_groupe_fiscal: faux
+    -- charges_financières: 8 000 000 € -- produits_financiers: 0 €
+    -- résultat_fiscal: 2 000 000 € -- amortissements_nets: 0 €
+    -- provisions_nettes: 0 € -- plus_values_taux_particuliers: 0 €
+    -- durée_exercice_mois: 12
+    -- sommes_entreprises_liées: 40 000 000 € -- sommes_totales: 50 000 000 €
+    -- fonds_propres_ouverture: 8 000 000 € -- fonds_propres_clôture: 10 000 000 €
+    -- ratio_endettement_groupe_démontré: vrai
+    -- membre_groupe_consolidé: vrai
+    -- ratio_fonds_propres_entreprise: 0,5 -- ratio_fonds_propres_groupe: 0,3
+    -- établissement_hors_de_france: faux -- entreprise_associée: vrai
+    -- charges_en_report: 0 € -- capacité_inemployée_disponible: 0 €
+  }
+  assertion non r.sous_capitalisée
+  assertion r.déduction_groupe_consolidé = 3 750 000 €
+  assertion r.charges_non_déductibles = 1 250 000 €
+
+#[test]
+déclaration champ d'application TestGroupeFiscal:
+  résultat r contenu ChargesFinancièresNettes
+
+champ d'application TestGroupeFiscal:
+  définition r égal à résultat de ChargesFinancièresNettes avec {
+    -- date_appréciation: |2025-12-31|
+    -- membre_groupe_fiscal: vrai
+    -- charges_financières: 8 000 000 € -- produits_financiers: 0 €
+    -- résultat_fiscal: 0 € -- amortissements_nets: 0 €
+    -- provisions_nettes: 0 € -- plus_values_taux_particuliers: 0 €
+    -- durée_exercice_mois: 12
+    -- sommes_entreprises_liées: 0 € -- sommes_totales: 0 €
+    -- fonds_propres_ouverture: 0 € -- fonds_propres_clôture: 0 €
+    -- ratio_endettement_groupe_démontré: faux
+    -- membre_groupe_consolidé: faux
+    -- ratio_fonds_propres_entreprise: 0,0 -- ratio_fonds_propres_groupe: 0,0
+    -- établissement_hors_de_france: faux -- entreprise_associée: faux
+    -- charges_en_report: 0 € -- capacité_inemployée_disponible: 0 €
+  }
+  assertion non r.règle_applicable
+  assertion r.aucune_limitation
+
+#[test]
+déclaration champ d'application TestGrandMontant:
+  résultat r contenu ChargesFinancièresNettes
+
+champ d'application TestGrandMontant:
+  # Charges nettes 50 000 000,01 € (au-delà de 2^31 centimes), résultat
+  # corrigé 150 000 000,01 € : plafond 45 000 000 € ; 5 000 000,01 € non
+  # admis ; filiale d'un groupe hors du VI.
+  définition r égal à résultat de ChargesFinancièresNettes avec {
+    -- date_appréciation: |2026-12-31|
+    -- membre_groupe_fiscal: faux
+    -- charges_financières: 60 000 000,01 € -- produits_financiers: 10 000 000 €
+    -- résultat_fiscal: 100 000 000 € -- amortissements_nets: 0 €
+    -- provisions_nettes: 0 € -- plus_values_taux_particuliers: 0 €
+    -- durée_exercice_mois: 12
+    -- sommes_entreprises_liées: 0 € -- sommes_totales: 1 000 000 000 €
+    -- fonds_propres_ouverture: 500 000 000 € -- fonds_propres_clôture: 500 000 000 €
+    -- ratio_endettement_groupe_démontré: faux
+    -- membre_groupe_consolidé: faux
+    -- ratio_fonds_propres_entreprise: 0,0 -- ratio_fonds_propres_groupe: 0,0
+    -- établissement_hors_de_france: vrai -- entreprise_associée: vrai
+    -- charges_en_report: 0 € -- capacité_inemployée_disponible: 0 €
+  }
+  assertion r.charges_financières_nettes = 50 000 000,01 €
+  assertion r.plafond = 45 000 000 €
+  assertion r.charges_non_déductibles = 5 000 000,01 €
+  assertion r.réintégration = 5 000 000,01 €
+```

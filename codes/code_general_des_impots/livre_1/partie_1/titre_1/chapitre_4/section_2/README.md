@@ -2,11 +2,11 @@
 
 [Code général des impôts](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Première Partie : Impôts d'État](../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../README.md) › [Chapitre IV : Dispositions communes aux impôts et taxes, revenus et bénéfices visés aux chapitres I à III](../README.md)
 
-143 articles, 8 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+143 articles, 9 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [I : Bénéfices et revenus imposables](i/README.md): 45 articles, 1 in Catala
+- [I : Bénéfices et revenus imposables](i/README.md): 45 articles, 2 in Catala
 - [I bis : Réévaluation des immobilisations non amortissables](i_bis/README.md): 1 article
 - [I ter : Réévaluation des immobilisations amortissables](i_ter/README.md): 1 article
 - [0I quater A : Réévaluation des immobilisations corporelles et financières](0i_quater_a/README.md): 1 article

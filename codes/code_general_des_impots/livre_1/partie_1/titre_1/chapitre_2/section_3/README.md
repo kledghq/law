@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Première Partie : Impôts d'État](../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../README.md) › [Chapitre II : Impôt sur les bénéfices des sociétés et autres personnes morales](../README.md)
 
-36 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+36 articles, 5 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -25,8 +25,8 @@
 - [Article 211](article_211.md)
 - [Article 211 bis](article_211_bis.md)
 - [Article 211 ter](article_211_ter.md)
-- [Article 212](article_212.md)
-- [Article 212 bis](article_212_bis.md)
+- [Article 212](article_212.catala_fr): in Catala, module Cgi_212
+- [Article 212 bis](article_212_bis.catala_fr): in Catala, module Cgi_212_bis
 - [Article 213](article_213.md)
 - [Article 214](article_214.md)
 - [Article 216](article_216.catala_fr): in Catala, module Cgi_216

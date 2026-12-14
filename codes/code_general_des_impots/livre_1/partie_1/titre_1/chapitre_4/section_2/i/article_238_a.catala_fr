@@ -1,0 +1,385 @@
+> Module Cgi_238_a
+
+## Code général des impôts, article 238 A
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre IV : Dispositions communes aux impôts et taxes, revenus et bénéfices visés aux chapitres I à III ; Section II : Impôt sur le revenu et impôt sur les sociétés ; I : Bénéfices et revenus imposables_
+
+**Déductibilité des sommes versées à des personnes à régime fiscal
+privilégié ou établies dans un État ou territoire non coopératif.** Le
+champ DéductibilitéDépense dit, pour une dépense, si elle est visée par le
+premier alinéa (bénéficiaire soumis à un régime fiscal privilégié :
+déductible seulement si le débiteur prouve que les opérations sont réelles
+et ne présentent pas un caractère anormal ou exagéré), par le troisième
+(bénéficiaire établi dans un État ou territoire non coopératif au sens de
+l'article 238-0 A : déductible seulement si, en plus, le débiteur démontre
+que les opérations ont principalement un objet et un effet autres que la
+localisation des dépenses dans cet État), ou par aucun des deux, et si elle
+est déductible au regard de l'article. Un régime est privilégié quand le
+bénéficiaire n'est pas imposable, ou que son impôt est inférieur de plus de
+la moitié (version du 1er janvier 2011), puis de 40 % ou plus (version du
+1er janvier 2020), à l'impôt dont il aurait été redevable en France. Le
+quatrième alinéa étend les deux règles à tout versement sur un compte tenu
+dans un organisme financier établi dans ces États ou territoires.
+
+Lectures retenues. La liste des États et territoires non coopératifs
+(article 238-0 A et son arrêté), l'impôt acquitté par le bénéficiaire et
+celui qu'il aurait acquitté en France, et les preuves du débiteur sont des
+entrées. Les intérêts des emprunts conclus avant le 1er mars 2010, ou
+assimilables, que le troisième alinéa excepte, restent soumis au premier
+alinéa quand le bénéficiaire a un régime privilégié. Pour un versement sur
+un compte, le régime privilégié s'apprécie dans l'État de l'organisme
+financier. Une dépense d'une autre nature n'est pas visée. L'article ne
+dit rien d'une dépense qu'il ne vise pas : elle est déductible à son
+regard, sous les autres règles du bénéfice imposable.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi238a_2011_01_01
+  -- Cgi238a_2020_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération NatureDépense:
+  # « Les intérêts, arrérages et autres produits des obligations, créances,
+  # dépôts et cautionnements ».
+  -- IntérêtsEtProduitsDeCréances
+  # « les redevances de cession ou concession de licences d'exploitation,
+  # de brevets d'invention, de marques de fabrique, procédés ou formules de
+  # fabrication et autres droits analogues ».
+  -- Redevances
+  -- RémunérationsDeServices
+  # Quatrième alinéa : « tout versement effectué sur un compte tenu dans un
+  # organisme financier établi dans un des Etats ou territoires visés ».
+  -- VersementSurUnCompte
+  -- AutreDépense
+
+déclaration structure Dépense:
+  donnée nature contenu NatureDépense
+  donnée montant contenu argent
+  # Le bénéficiaire (ou l'organisme financier, pour un versement sur un
+  # compte) est domicilié ou établi dans un État ou territoire non
+  # coopératif au sens de l'article 238-0 A.
+  donnée état_non_coopératif contenu booléen
+  # Le bénéficiaire n'est pas imposable dans l'État ou le territoire.
+  donnée non_imposable contenu booléen
+  # Impôt sur les bénéfices ou les revenus acquitté par le bénéficiaire, et
+  # celui dont il aurait été redevable en France dans les conditions de
+  # droit commun.
+  donnée impôt_acquitté contenu argent
+  donnée impôt_en_france contenu argent
+  # Intérêts d'un emprunt conclu avant le 1er mars 2010, ou assimilable.
+  donnée emprunt_antérieur_au_1er_mars_2010 contenu booléen
+  # Premier alinéa : opérations réelles, sans caractère anormal ou exagéré.
+  donnée preuve_opérations_réelles contenu booléen
+  # Troisième alinéa : objet et effet principaux autres que la localisation
+  # des dépenses dans l'État ou le territoire non coopératif.
+  donnée preuve_objet_principal contenu booléen
+
+déclaration champ d'application DéductibilitéDépense:
+  entrée date_appréciation contenu date
+  entrée dépense contenu Dépense
+  interne texte contenu Texte
+  interne nature_du_premier_alinéa contenu booléen
+  résultat règle_applicable contenu booléen
+  résultat régime_privilégié contenu booléen
+  résultat visée_premier_alinéa contenu booléen
+  résultat visée_troisième_alinéa contenu booléen
+  résultat déductible contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2011-01-01|
+  conséquence égal à Cgi238a_2011_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Cgi238a_2020_01_01
+```
+
+### Version du 2011-01-01 au 2020-01-01 | LEGIARTI000021657945
+
+Les intérêts, arrérages et autres produits des obligations, créances, dépôts
+et cautionnements, les redevances de cession ou concession de licences
+d'exploitation, de brevets d'invention, de marques de fabrique, procédés ou
+formules de fabrication et autres droits analogues ou les rémunérations de
+services, payés ou dus par une personne physique ou morale domiciliée ou
+établie en France à des personnes physiques ou morales qui sont domiciliées ou
+établies dans un Etat étranger ou un territoire situé hors de France et y sont
+soumises à un régime fiscal privilégié, ne sont admis comme charges
+déductibles pour l'établissement de l'impôt que si le débiteur apporte la
+preuve que les dépenses correspondent à des opérations réelles et qu'elles ne
+présentent pas un caractère anormal ou exagéré.
+
+Pour l'application du premier alinéa, les personnes sont regardées comme
+soumises à un régime fiscal privilégié dans l'Etat ou le territoire considéré
+si elles n'y sont pas imposables ou si elles y sont assujetties à des impôts
+sur les bénéfices ou les revenus dont le montant est inférieur de plus de la
+moitié à celui de l'impôt sur les bénéfices ou sur les revenus dont elles
+auraient été redevables dans les conditions de droit commun en France, si
+elles y avaient été domiciliées ou établies.
+
+Toutefois, les intérêts, arrérages et autres produits des obligations,
+créances, dépôts et cautionnements, à l'exception de ceux dus au titre
+d'emprunts conclus avant le 1er mars 2010 ou conclus à compter de cette date
+mais assimilables à ces derniers, ainsi que les redevances de cession ou
+concession de licences d'exploitation, de brevets d'invention, de marques de
+fabrique, procédés ou formules de fabrication et autres droits analogues ou
+les rémunérations de services, payés ou dus par une personne physique ou
+morale domiciliée ou établie en France à des personnes physiques ou morales
+qui sont domiciliées ou établies dans un Etat ou territoire non coopératif au
+sens de l'article 238-0 A, ne sont pas admis comme charges déductibles pour
+l'établissement de l'impôt, sauf si le débiteur apporte la preuve mentionnée
+au premier alinéa et démontre que les opérations auxquelles correspondent les
+dépenses ont principalement un objet et un effet autres que de permettre la
+localisation de ces dépenses dans un Etat ou territoire non coopératif.
+
+Les premier et troisième alinéas s'appliquent également à tout versement
+effectué sur un compte tenu dans un organisme financier établi dans un des
+Etats ou territoires visés, respectivement, aux premier et troisième alinéas.
+
+### Version à compter du 2020-01-01 | LEGIARTI000037526846
+
+Les intérêts, arrérages et autres produits des obligations, créances, dépôts
+et cautionnements, les redevances de cession ou concession de licences
+d'exploitation, de brevets d'invention, de marques de fabrique, procédés ou
+formules de fabrication et autres droits analogues ou les rémunérations de
+services, payés ou dus par une personne physique ou morale domiciliée ou
+établie en France à des personnes physiques ou morales qui sont domiciliées ou
+établies dans un Etat étranger ou un territoire situé hors de France et y sont
+soumises à un régime fiscal privilégié, ne sont admis comme charges
+déductibles pour l'établissement de l'impôt que si le débiteur apporte la
+preuve que les dépenses correspondent à des opérations réelles et qu'elles ne
+présentent pas un caractère anormal ou exagéré.
+
+Pour l'application du premier alinéa, les personnes sont regardées comme
+soumises à un régime fiscal privilégié dans l'Etat ou le territoire considéré
+si elles n'y sont pas imposables ou si elles y sont assujetties à des impôts
+sur les bénéfices ou les revenus dont le montant est inférieur de 40 % ou plus
+à celui de l'impôt sur les bénéfices ou sur les revenus dont elles auraient
+été redevables dans les conditions de droit commun en France, si elles y
+avaient été domiciliées ou établies.
+
+Toutefois, les intérêts, arrérages et autres produits des obligations,
+créances, dépôts et cautionnements, à l'exception de ceux dus au titre
+d'emprunts conclus avant le 1er mars 2010 ou conclus à compter de cette date
+mais assimilables à ces derniers, ainsi que les redevances de cession ou
+concession de licences d'exploitation, de brevets d'invention, de marques de
+fabrique, procédés ou formules de fabrication et autres droits analogues ou
+les rémunérations de services, payés ou dus par une personne physique ou
+morale domiciliée ou établie en France à des personnes physiques ou morales
+qui sont domiciliées ou établies dans un Etat ou territoire non coopératif au
+sens de l'article 238-0 A, ne sont pas admis comme charges déductibles pour
+l'établissement de l'impôt, sauf si le débiteur apporte la preuve mentionnée
+au premier alinéa et démontre que les opérations auxquelles correspondent les
+dépenses ont principalement un objet et un effet autres que de permettre la
+localisation de ces dépenses dans un Etat ou territoire non coopératif.
+
+Les premier et troisième alinéas s'appliquent également à tout versement
+effectué sur un compte tenu dans un organisme financier établi dans un des
+Etats ou territoires visés, respectivement, aux premier et troisième alinéas.
+
+### Règles communes aux versions
+
+```catala
+champ d'application DéductibilitéDépense:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition règle_applicable égal à non (texte sous forme AucunTexte)
+
+  # Deuxième alinéa : « si elles n'y sont pas imposables ou si elles y sont
+  # assujetties à des impôts [...] dont le montant est inférieur de 40 % ou
+  # plus à celui de l'impôt [...] dont elles auraient été redevables dans
+  # les conditions de droit commun en France ».
+  étiquette quarante_pour_cent
+  définition régime_privilégié égal à
+    règle_applicable
+    et (dépense.non_imposable
+        ou dépense.impôt_acquitté <= dépense.impôt_en_france * 60 %)
+  # Version du 1er janvier 2011 : « inférieur de plus de la moitié ».
+  exception quarante_pour_cent
+  définition régime_privilégié sous condition texte sous forme Cgi238a_2011_01_01
+  conséquence égal à
+    dépense.non_imposable
+    ou dépense.impôt_acquitté < dépense.impôt_en_france * 50 %
+
+  définition nature_du_premier_alinéa égal à
+    selon dépense.nature sous forme
+    -- AutreDépense: faux
+    -- n'importe quel: vrai
+
+  # Troisième alinéa, et quatrième pour les versements sur un compte : les
+  # intérêts « à l'exception de ceux dus au titre d'emprunts conclus avant
+  # le 1er mars 2010 ou conclus à compter de cette date mais assimilables à
+  # ces derniers ».
+  définition visée_troisième_alinéa égal à
+    règle_applicable et dépense.état_non_coopératif
+    et (selon dépense.nature sous forme
+        -- IntérêtsEtProduitsDeCréances: non dépense.emprunt_antérieur_au_1er_mars_2010
+        -- AutreDépense: faux
+        -- n'importe quel: vrai)
+
+  définition visée_premier_alinéa égal à
+    règle_applicable et non visée_troisième_alinéa
+    et nature_du_premier_alinéa et régime_privilégié
+
+  # Premier alinéa : « ne sont admis comme charges déductibles [...] que si
+  # le débiteur apporte la preuve que les dépenses correspondent à des
+  # opérations réelles et qu'elles ne présentent pas un caractère anormal ou
+  # exagéré » ; troisième : « sauf si le débiteur apporte la preuve
+  # mentionnée au premier alinéa et démontre que les opérations [...] ont
+  # principalement un objet et un effet autres ».
+  définition déductible égal à
+    si visée_troisième_alinéa
+    alors dépense.preuve_opérations_réelles et dépense.preuve_objet_principal
+    sinon si visée_premier_alinéa alors dépense.preuve_opérations_réelles
+    sinon vrai
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2010-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestNonCoopératif:
+  résultat sans_preuve contenu DéductibilitéDépense
+  résultat avec_preuves contenu DéductibilitéDépense
+
+champ d'application TestNonCoopératif:
+  # Redevances de 2 500 000 000 € (au-delà de 2^31 centimes) versées dans un
+  # État non coopératif : déductibles seulement avec les deux preuves.
+  définition sans_preuve égal à résultat de DéductibilitéDépense avec {
+    -- date_appréciation: |2025-12-31|
+    -- dépense: Dépense { -- nature: Redevances -- montant: 2 500 000 000 €
+      -- état_non_coopératif: vrai -- non_imposable: vrai
+      -- impôt_acquitté: 0 € -- impôt_en_france: 0 €
+      -- emprunt_antérieur_au_1er_mars_2010: faux
+      -- preuve_opérations_réelles: vrai -- preuve_objet_principal: faux }
+  }
+  assertion sans_preuve.visée_troisième_alinéa
+  assertion non sans_preuve.visée_premier_alinéa
+  assertion non sans_preuve.déductible
+  définition avec_preuves égal à résultat de DéductibilitéDépense avec {
+    -- date_appréciation: |2025-12-31|
+    -- dépense: Dépense { -- nature: Redevances -- montant: 2 500 000 000 €
+      -- état_non_coopératif: vrai -- non_imposable: vrai
+      -- impôt_acquitté: 0 € -- impôt_en_france: 0 €
+      -- emprunt_antérieur_au_1er_mars_2010: faux
+      -- preuve_opérations_réelles: vrai -- preuve_objet_principal: vrai }
+  }
+  assertion avec_preuves.déductible
+
+#[test]
+déclaration champ d'application TestEmpruntAncien:
+  résultat r contenu DéductibilitéDépense
+
+champ d'application TestEmpruntAncien:
+  # Intérêts d'un emprunt de 2009 versés dans un État non coopératif où le
+  # prêteur n'est pas imposable : premier alinéa seulement.
+  définition r égal à résultat de DéductibilitéDépense avec {
+    -- date_appréciation: |2025-12-31|
+    -- dépense: Dépense { -- nature: IntérêtsEtProduitsDeCréances -- montant: 10 000 €
+      -- état_non_coopératif: vrai -- non_imposable: vrai
+      -- impôt_acquitté: 0 € -- impôt_en_france: 0 €
+      -- emprunt_antérieur_au_1er_mars_2010: vrai
+      -- preuve_opérations_réelles: vrai -- preuve_objet_principal: faux }
+  }
+  assertion non r.visée_troisième_alinéa
+  assertion r.visée_premier_alinéa
+  assertion r.déductible
+
+#[test]
+déclaration champ d'application TestQuarantePourCent:
+  résultat à_quarante contenu DéductibilitéDépense
+  résultat sous_quarante contenu DéductibilitéDépense
+  résultat ancienne_version contenu DéductibilitéDépense
+
+champ d'application TestQuarantePourCent:
+  # Impôt de 600 € contre 1 000 € en France : inférieur de 40 % exactement,
+  # régime privilégié depuis le 1er janvier 2020 ; pas à 601 € ; pas en
+  # 2019 (il fallait plus de la moitié).
+  définition à_quarante égal à résultat de DéductibilitéDépense avec {
+    -- date_appréciation: |2020-01-01|
+    -- dépense: Dépense { -- nature: RémunérationsDeServices -- montant: 10 000 €
+      -- état_non_coopératif: faux -- non_imposable: faux
+      -- impôt_acquitté: 600 € -- impôt_en_france: 1 000 €
+      -- emprunt_antérieur_au_1er_mars_2010: faux
+      -- preuve_opérations_réelles: faux -- preuve_objet_principal: faux }
+  }
+  assertion à_quarante.régime_privilégié
+  assertion à_quarante.visée_premier_alinéa
+  assertion non à_quarante.déductible
+  définition sous_quarante égal à résultat de DéductibilitéDépense avec {
+    -- date_appréciation: |2020-01-01|
+    -- dépense: Dépense { -- nature: RémunérationsDeServices -- montant: 10 000 €
+      -- état_non_coopératif: faux -- non_imposable: faux
+      -- impôt_acquitté: 601 € -- impôt_en_france: 1 000 €
+      -- emprunt_antérieur_au_1er_mars_2010: faux
+      -- preuve_opérations_réelles: faux -- preuve_objet_principal: faux }
+  }
+  assertion non sous_quarante.régime_privilégié
+  assertion sous_quarante.déductible
+  définition ancienne_version égal à résultat de DéductibilitéDépense avec {
+    -- date_appréciation: |2019-12-31|
+    -- dépense: Dépense { -- nature: RémunérationsDeServices -- montant: 10 000 €
+      -- état_non_coopératif: faux -- non_imposable: faux
+      -- impôt_acquitté: 600 € -- impôt_en_france: 1 000 €
+      -- emprunt_antérieur_au_1er_mars_2010: faux
+      -- preuve_opérations_réelles: faux -- preuve_objet_principal: faux }
+  }
+  assertion non ancienne_version.régime_privilégié
+
+#[test]
+déclaration champ d'application TestVersementSurUnCompte:
+  résultat r contenu DéductibilitéDépense
+
+champ d'application TestVersementSurUnCompte:
+  définition r égal à résultat de DéductibilitéDépense avec {
+    -- date_appréciation: |2025-12-31|
+    -- dépense: Dépense { -- nature: VersementSurUnCompte -- montant: 10 000 €
+      -- état_non_coopératif: vrai -- non_imposable: faux
+      -- impôt_acquitté: 0 € -- impôt_en_france: 0 €
+      -- emprunt_antérieur_au_1er_mars_2010: faux
+      -- preuve_opérations_réelles: faux -- preuve_objet_principal: faux }
+  }
+  assertion r.visée_troisième_alinéa
+  assertion non r.déductible
+
+#[test]
+déclaration champ d'application TestAutreDépense:
+  résultat r contenu DéductibilitéDépense
+
+champ d'application TestAutreDépense:
+  définition r égal à résultat de DéductibilitéDépense avec {
+    -- date_appréciation: |2025-12-31|
+    -- dépense: Dépense { -- nature: AutreDépense -- montant: 10 000 €
+      -- état_non_coopératif: vrai -- non_imposable: vrai
+      -- impôt_acquitté: 0 € -- impôt_en_france: 0 €
+      -- emprunt_antérieur_au_1er_mars_2010: faux
+      -- preuve_opérations_réelles: faux -- preuve_objet_principal: faux }
+  }
+  assertion non r.visée_premier_alinéa
+  assertion non r.visée_troisième_alinéa
+  assertion r.déductible
+```

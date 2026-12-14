@@ -354,7 +354,9 @@
       },
       "law": [
         "generalExpensesStatement",
-        "highestPaidHeadcount"
+        "highestPaidHeadcount",
+        "returnStatements",
+        "foreignExpenseDeductibility"
       ]
     },
     {
@@ -596,7 +598,10 @@
       },
       "law": [
         "partnerInterestLimit",
-        "partnerInterestLimitRate"
+        "partnerInterestLimitRate",
+        "relatedLoanInterest",
+        "netFinancialChargesCap",
+        "interestDeductionLimits"
       ]
     },
     {
