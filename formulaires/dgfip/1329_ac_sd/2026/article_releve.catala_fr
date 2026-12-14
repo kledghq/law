@@ -1468,6 +1468,111 @@ champ d'application RelevéDAcompte:
   définition ligne_19 égal à si dispensé_de_paiement alors 0 € sinon cadre_p
 ```
 
+### Lignes du relevé
+
+Le champ d'application LignesDuRelevé donne chaque ligne numérotée du relevé
+(01 à 18) avec le montant de son cadre, tel que le champ RelevéDAcompte le
+calcule ou que le déclarant le reporte arrondi à l'euro ; la ligne 19 est
+celle du champ RelevéDAcompte.
+
+```catala-metadata
+déclaration champ d'application LignesDuRelevé:
+  entrée chiffre_d_affaires_a1 contenu argent
+  entrée période_différente_de_douze_mois contenu booléen
+  entrée chiffre_d_affaires_réel_a2 contenu argent
+  entrée membre_d_un_groupe contenu booléen
+  entrée chiffre_d_affaires_groupe_a3 contenu argent
+  # C : la valeur ajoutée des imprimés 2059-E (ligne SA), 2033-E (ligne
+  # 117), 2035-E (ligne JU) et 2072-E (ligne D12).
+  entrée valeur_ajoutée contenu argent
+  entrée case_d0 contenu booléen
+  entrée exonérations contenu argent
+  entrée réduction_supplémentaire contenu argent
+  entrée augmentation contenu argent
+  entrée diminution contenu argent
+  entrée case_m0 contenu booléen
+  interne relevé contenu RelevéDAcompte
+  # 01 | A1 : Montant du CA de la période de référence.
+  résultat ligne_01 contenu argent
+  # 02 | A2 : Montant du CA réel si la période de référence est différente de
+  # 12 mois (0 € sinon).
+  résultat ligne_02 contenu argent
+  # 03 | A3 : Montant du CA de référence du groupe (0 € hors d'un groupe).
+  résultat ligne_03 contenu argent
+  # 04 | B : taux en pourcentage, arrondi au centième.
+  résultat ligne_04 contenu décimal
+  # 05 | C : valeur ajoutée produite.
+  résultat ligne_05 contenu argent
+  # 06 | D : limitation de la valeur ajoutée (0 € quand la case D0 est
+  # cochée).
+  résultat ligne_06 contenu argent
+  # 07 | E : CVAE brute.
+  résultat ligne_07 contenu argent
+  # 08 | F : Acompte avant réduction.
+  résultat ligne_08 contenu argent
+  # 09 | G : Exonérations.
+  résultat ligne_09 contenu argent
+  # 10 | H : Réduction supplémentaire.
+  résultat ligne_10 contenu argent
+  # 11 | I : Acompte dû (F - G - H).
+  résultat ligne_11 contenu argent
+  # 12 | J : Augmentation.
+  résultat ligne_12 contenu argent
+  # 13 | K : Diminution.
+  résultat ligne_13 contenu argent
+  # 14 | L : Acompte à verser (I + J - K).
+  résultat ligne_14 contenu argent
+  # 15 | M : Taxe additionnelle.
+  résultat ligne_15 contenu argent
+  # N0 et 16 | N : cadres réservés : « Ne saisir aucune donnée dans ces
+  # rubriques. »
+  résultat case_n0 contenu booléen
+  résultat ligne_16 contenu argent
+  # 17 | O : cadre réservé : « Aucun montant ne doit être mentionné. »
+  résultat ligne_17 contenu argent
+  # 18 | P : TOTAL À PAYER (L + M).
+  résultat ligne_18 contenu argent
+```
+
+```catala
+champ d'application LignesDuRelevé:
+  définition relevé égal à résultat de RelevéDAcompte avec {
+      -- chiffre_d_affaires_a1: chiffre_d_affaires_a1
+      -- période_différente_de_douze_mois: période_différente_de_douze_mois
+      -- chiffre_d_affaires_réel_a2: chiffre_d_affaires_réel_a2
+      -- membre_d_un_groupe: membre_d_un_groupe
+      -- chiffre_d_affaires_groupe_a3: chiffre_d_affaires_groupe_a3
+      -- valeur_ajoutée: valeur_ajoutée
+      -- case_d0: case_d0
+      -- exonérations: exonérations
+      -- réduction_supplémentaire: réduction_supplémentaire
+      -- augmentation: augmentation
+      -- diminution: diminution
+      -- case_m0: case_m0
+    }
+  définition ligne_01 égal à arrondi de chiffre_d_affaires_a1
+  définition ligne_02 égal à
+    si période_différente_de_douze_mois alors arrondi de chiffre_d_affaires_réel_a2 sinon 0 €
+  définition ligne_03 égal à
+    si membre_d_un_groupe alors arrondi de chiffre_d_affaires_groupe_a3 sinon 0 €
+  définition ligne_04 égal à relevé.cadre_b
+  définition ligne_05 égal à relevé.cadre_c
+  définition ligne_06 égal à relevé.cadre_d
+  définition ligne_07 égal à relevé.cadre_e
+  définition ligne_08 égal à relevé.cadre_f
+  définition ligne_09 égal à arrondi de exonérations
+  définition ligne_10 égal à arrondi de réduction_supplémentaire
+  définition ligne_11 égal à relevé.cadre_i
+  définition ligne_12 égal à arrondi de augmentation
+  définition ligne_13 égal à arrondi de diminution
+  définition ligne_14 égal à relevé.cadre_l
+  définition ligne_15 égal à relevé.cadre_m
+  définition case_n0 égal à faux
+  définition ligne_16 égal à 0 €
+  définition ligne_17 égal à 0 €
+  définition ligne_18 égal à relevé.cadre_p
+```
+
 ### Tests
 
 ```catala
@@ -1600,4 +1705,58 @@ champ d'application TestGroupeEtAjustement:
   assertion r.cadre_l = 1 400 €
   assertion r.cadre_m = 0 €
   assertion r.ligne_19 = 1 400 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLignesDuRelevé:
+  résultat r contenu LignesDuRelevé
+  résultat grand contenu LignesDuRelevé
+
+champ d'application TestLignesDuRelevé:
+  définition r égal à résultat de LignesDuRelevé avec {
+    -- chiffre_d_affaires_a1: 1 000 000,40 €
+    -- période_différente_de_douze_mois: vrai
+    -- chiffre_d_affaires_réel_a2: 750 000 €
+    -- membre_d_un_groupe: vrai
+    -- chiffre_d_affaires_groupe_a3: 8 000 000 €
+    -- valeur_ajoutée: 500 000 €
+    -- case_d0: faux
+    -- exonérations: 31 €
+    -- réduction_supplémentaire: 0 €
+    -- augmentation: 1 000 €
+    -- diminution: 0 €
+    -- case_m0: vrai
+  }
+  assertion r.ligne_01 = 1 000 000 €
+  assertion r.ligne_02 = 750 000 €
+  assertion r.ligne_03 = 8 000 000 €
+  assertion r.ligne_06 = 600 000 €
+  assertion r.ligne_09 = 31 €
+  assertion r.ligne_12 = 1 000 €
+  assertion r.ligne_14 = r.ligne_11 + 1 000 €
+  assertion r.ligne_15 = 0 €
+  assertion r.ligne_16 = 0 €
+  assertion non r.case_n0
+  assertion r.ligne_18 = r.ligne_14 + r.ligne_15 + r.ligne_17
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de LignesDuRelevé avec {
+    -- chiffre_d_affaires_a1: 60 000 000 €
+    -- période_différente_de_douze_mois: faux
+    -- chiffre_d_affaires_réel_a2: 0 €
+    -- membre_d_un_groupe: faux
+    -- chiffre_d_affaires_groupe_a3: 0 €
+    -- valeur_ajoutée: 30 000 000,60 €
+    -- case_d0: faux
+    -- exonérations: 0 €
+    -- réduction_supplémentaire: 0 €
+    -- augmentation: 0 €
+    -- diminution: 0 €
+    -- case_m0: faux
+  }
+  assertion grand.ligne_01 = 60 000 000 €
+  assertion grand.ligne_02 = 0 €
+  assertion grand.ligne_03 = 0 €
+  assertion grand.ligne_05 = 30 000 001 €
+  assertion grand.ligne_06 = 51 000 000 €
 ```

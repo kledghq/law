@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { FormHeld, ForMillesime } from '../src/api/formulaires.js'
-import { cvaeReference1330 } from '../src/index.js'
+import { cvaeInstalment1329Ac, cvaeReference1330 } from '../src/index.js'
 
 const E = 100
 function held<T>(r: ForMillesime<T>): FormHeld & T {
@@ -35,4 +35,28 @@ describe('1330-CVAE-SD: boxes WW, A2, B6, A4 to A8, B1 to B4', () => {
   it('no boxes without the input', () => {
     expect(held(cvaeReference1330({ millesime: 2026, turnoverCents: 0 })).boxes).toBeUndefined()
   })
+})
+
+describe('1329-AC-SD: numbered lines 01 to 18 and N0', () => {
+  const input = {
+    turnoverCents: 1_000_000_40, actualTurnoverCents: 750_000 * E, groupTurnoverCents: 8_000_000 * E, addedValueCents: 500_000 * E,
+    exemptionsCents: 31 * E, increaseCents: 1_000 * E, exemptFromAdditionalTax: true,
+  }
+  for (const millesime of [2025, 2026]) {
+    it(`millésime ${millesime}: lines are the boxes`, () => {
+      const r = held(cvaeInstalment1329Ac({ millesime, ...input, period: 'september' }))
+      expect(r.lines['01']).toBe(1_000_000)
+      expect(r.lines['02']).toBe(750_000)
+      expect(r.lines['03']).toBe(8_000_000)
+      expect(r.lines['04']).toBe(r.boxB)
+      expect([r.lines['05'], r.lines['06'], r.lines['07'], r.lines['08']]).toEqual([r.boxC, r.boxD, r.boxE, r.boxF])
+      expect([r.lines['09'], r.lines['10'], r.lines['11'], r.lines['12'], r.lines['13']]).toEqual([31, 0, r.boxI, 1_000, 0])
+      expect([r.lines['14'], r.lines['15'], r.lines['16'], r.lines['17'], r.lines['18']]).toEqual([r.boxL, r.boxM, 0, r.boxO, r.boxP])
+      expect(r.boxN0).toBe(false)
+    })
+    it(`millésime ${millesime}: above 2^31 cents`, () => {
+      const r = held(cvaeInstalment1329Ac({ millesime, turnoverCents: 60_000_000 * E, addedValueCents: 30_000_000_60 }))
+      expect([r.lines['01'], r.lines['02'], r.lines['03'], r.lines['05'], r.lines['06']]).toEqual([60_000_000, 0, 0, 30_000_001, 51_000_000])
+    })
+  }
 })

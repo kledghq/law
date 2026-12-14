@@ -1112,6 +1112,14 @@ export interface CvaeInstalment1329Ac {
   /** The total to pay (box P) does not exceed 750 €: no payment (printed on the 2025 and 2026 forms). */
   exempt: boolean
   line19: number
+  /**
+   * The numbered lines 01 to 18 of the relevé, whole euros (line 04 is box B, in percent): 01 A1, 02 A2 (0 when the period is
+   * twelve months), 03 A3 (0 outside a group), 05 C, 06 D, 07 E, 08 F, 09 G, 10 H, 11 I, 12 J, 13 K, 14 L, 15 M,
+   * 16 N (reserved, 0), 17 O (2025: complementary contribution; 2026: reserved, 0), 18 P.
+   */
+  lines: Record<'01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09' | '10' | '11' | '12' | '13' | '14' | '15' | '16' | '17' | '18', number>
+  /** N0: reserved box, never ticked. */
+  boxN0: boolean
 }
 
 /**
@@ -1140,6 +1148,10 @@ export function cvaeInstalment1329Ac(input: CvaeInstalment1329AcInput): ForMille
     input.millesime === 2025
       ? Cvae1329ac2025.releveDAcompte({ ...common, acompteDeSeptembreIn: input.period === 'september' })
       : { ...Cvae1329ac.releveDAcompte(common), cadreO: 0n }
+  const l =
+    input.millesime === 2025
+      ? Cvae1329ac2025.lignesDuReleve({ ...common, acompteDeSeptembreIn: input.period === 'september' })
+      : Cvae1329ac.lignesDuReleve(common)
   return {
     available: true,
     millesime: input.millesime,
@@ -1156,6 +1168,13 @@ export function cvaeInstalment1329Ac(input: CvaeInstalment1329AcInput): ForMille
     boxP: euros(r.cadreP),
     exempt: r.dispenseDePaiement,
     line19: euros(r.ligne19),
+    lines: {
+      '01': euros(l.ligne01), '02': euros(l.ligne02), '03': euros(l.ligne03), '04': hundredths(l.ligne04),
+      '05': euros(l.ligne05), '06': euros(l.ligne06), '07': euros(l.ligne07), '08': euros(l.ligne08), '09': euros(l.ligne09),
+      '10': euros(l.ligne10), '11': euros(l.ligne11), '12': euros(l.ligne12), '13': euros(l.ligne13), '14': euros(l.ligne14),
+      '15': euros(l.ligne15), '16': euros(l.ligne16), '17': euros(l.ligne17), '18': euros(l.ligne18),
+    },
+    boxN0: l.caseN0,
   }
 }
 
