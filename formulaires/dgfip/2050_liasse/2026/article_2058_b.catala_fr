@@ -24,8 +24,9 @@ tableau n° 2058-B-SD (millésime 2026).**
 
 Chaque montant est arrondi à l'euro le plus proche avant les totaux. Les
 déficits transférés de plein droit (K4 bis), le caractère non déductible
-d'une provision ou d'une charge à payer, le cadre II (ZT) et la ligne L1 sont
-laissés au déclarant.
+d'une provision ou d'une charge à payer sont laissés au déclarant. Le champ
+CadreIIEtComposants donne le cadre II (ZT) et la ligne L1 de la méthode par
+composants.
 
 ```catala-metadata
 déclaration champ d'application SuiviDesDéficits:
@@ -389,6 +390,54 @@ transfert, entre leur valeur comptable et leur valeur fiscale.
 
 **RENSEIGNEMENTS DIVERS**
 
+### Cadre II et méthode par composants
+
+Le champ d'application CadreIIEtComposants donne les deux cases que les
+autres champs ne font pas :
+
+- ZT, cadre II : le montant déductible correspondant aux droits à congés
+  payés acquis par les salariés, dotations de l'exercice, pour les
+  entreprises placées sous le régime de l'article 39, 1, 1° bis, premier
+  alinéa du code général des impôts ; le déclarant le donne, le champ
+  l'arrondit à l'euro ;
+- L1, conséquences de la méthode par composants (article 237 septies du
+  code général des impôts) : la ligne « Montant de la réintégration ou de la
+  déduction » a trois colonnes (montant au début de l'exercice, imputations,
+  montant net à la fin de l'exercice) et le formulaire n'imprime que la case
+  L1, lue comme la première colonne. Le champ fait le montant net à la fin
+  de l'exercice : le montant au début moins les imputations de l'exercice.
+  Une réintégration est un montant positif, une déduction un montant
+  négatif ; l'imputation a le signe du montant.
+
+```catala-metadata
+déclaration champ d'application CadreIIEtComposants:
+  # « Montant déductible correspondant aux droits acquis par les salariés
+  # pour les entreprises placées sous le régime de l'article 39-1. 1e bis al.
+  # 1er du CGI, dotations de l'exercice | ZT »
+  entrée dotations_congés_payés contenu argent
+  # « Montant de la réintégration ou de la déduction | L1 » : montant au
+  # début de l'exercice (réintégration positive, déduction négative).
+  entrée montant_au_début contenu argent
+  # Imputations de l'exercice (colonne 2), du signe du montant.
+  entrée imputations contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_zt contenu argent
+  résultat ligne_l1 contenu argent
+  # Montant net à la fin de l'exercice (colonne 3).
+  résultat montant_net_à_la_fin contenu argent
+```
+
+```catala
+champ d'application CadreIIEtComposants:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+  définition ligne_zt égal à arrondi_de de dotations_congés_payés
+  définition ligne_l1 égal à arrondi_de de montant_au_début
+  # « Montant net à la fin de l'exercice » : début moins imputations.
+  définition montant_net_à_la_fin égal à
+    ligne_l1 - arrondi_de de imputations
+```
+
 ### Tests
 
 ```catala
@@ -477,4 +526,20 @@ champ d'application TestCasesDesDéficits:
   définition r égal à résultat de CasesDesDéficits
   assertion nombre de r.cases = 7
   assertion r.cases contient CaseK4Ter
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCadreIIEtComposants:
+  résultat r contenu CadreIIEtComposants
+
+champ d'application TestCadreIIEtComposants:
+  définition r égal à résultat de CadreIIEtComposants avec {
+    -- dotations_congés_payés: 30 000 000,50 €
+    -- montant_au_début: -500 000 €
+    -- imputations: -100 000,40 €
+  }
+  assertion r.ligne_zt = 30 000 001 €
+  assertion r.ligne_l1 = -500 000 €
+  assertion r.montant_net_à_la_fin = -400 000 €
 ```

@@ -1284,6 +1284,242 @@ champ d'application AmendeOmissions:
                   sinon 15 € * décimal de omissions_ou_inexactitudes))
 ```
 
+### Cases de la déclaration
+
+Le champ d'application CasesDeLaDéclaration reprend les cadres A1 à D3 de la
+déclaration, ligne par ligne : ce que le déclarant écrit (les textes, noms,
+adresses et numéros ne sont pas écrits ici, chaque ligne de texte est nommée
+en commentaire), et ce que le formulaire en tire : les recettes de
+référence (lignes 6 et 13, 7 et 14 du cadre B1, par le champ
+RecettesDeRéférence), l'activité saisonnière (ligne 4 du cadre B2, par le
+champ ActivitéSaisonnière), le détail des surfaces du cadre C et
+l'exonération unique du cadre D.
+
+```catala-metadata
+# Cadre A1 Identification de l'entreprise : 1 dénomination ou nom et
+# prénom, 2 activités exercées, 3 adresse dans la commune, 4 adresse d'envoi
+# de l'avis, 5 numéro SIRET de l'établissement, 6 code de l'activité (NACE),
+# comptable de l'entreprise : des textes. 7 inscription au registre national
+# des entreprises en tant qu'entreprise du secteur des métiers et de
+# l'artisanat : OUI ou NON.
+# Cadre A4 Identification de l'ancien exploitant : dénomination, activité
+# exercée, des textes.
+déclaration énumération OrigineDeLÉtablissement:
+  # Cadre A3 Origine de l'établissement (case à cocher).
+  -- CréationDÉtablissement
+  -- DébutDActivité
+  -- TransfertDActivité
+  -- AcquisitionDÉtablissement
+  -- Apport
+  -- Scission
+  -- Fusion
+
+déclaration structure CadreB1:
+  # Vrai : colonne « Entreprise créée » (lignes 1 à 7) ; faux : colonne
+  # « Entreprise existante » l'année de référence (lignes 8 à 14).
+  donnée entreprise_créée contenu booléen
+  # 1 / 8 Date de création de l'entreprise.
+  donnée date_de_création contenu date
+  # 2 / 9 Salariés au cours de l'année civile ; dont 3 / 10 apprentis sous
+  # contrat, 4 / 11 handicapés physiques ; 5 / 12 dont affectés à une
+  # activité artisanale. Nombres à une décimale.
+  donnée salariés contenu décimal
+  donnée apprentis contenu décimal
+  donnée handicapés contenu décimal
+  donnée affectés_à_l_artisanat contenu décimal
+  # 6 / 13 Chiffre d'affaires HT ou recettes HT (estimés pour l'année de
+  # création, ou de l'année ou de l'exercice de 12 mois de référence).
+  donnée chiffre_d_affaires contenu argent
+  # 7 / 14 Recettes brutes HT ou chiffre d'affaires HT provenant de la
+  # location ou sous-location d'immeubles nus à usage autre que
+  # l'habitation.
+  donnée recettes_de_location_nue contenu argent
+
+déclaration structure CadreB2:
+  # 1 établissement où est exercée l'activité à titre principal (case).
+  donnée établissement_principal contenu booléen
+  # 2 Nombre de salariés employés par l'établissement.
+  donnée salariés contenu décimal
+  # 3 Durée d'exploitation pour le nouvel établissement (en semaines).
+  donnée durée_d_exploitation_en_semaines contenu entier
+  # 4 Activités à caractère saisonnier : durée d'exploitation normalement
+  # prévue l'année suivante (en semaines), quand la case est cochée.
+  donnée durée_saisonnière_en_semaines contenu optionnel de entier
+  # 5 Micro-entrepreneur au régime micro-social : date d'entrée dans le
+  # statut.
+  donnée entrée_micro_entrepreneur contenu optionnel de date
+  # 6 Activité exercée à temps partiel ou pendant moins de 9 mois (case).
+  donnée temps_partiel contenu booléen
+  # 7 Éolienne produisant de l'énergie électrique (case) ; 8 date de
+  # raccordement au réseau.
+  donnée éolienne contenu booléen
+  donnée date_de_raccordement contenu optionnel de date
+  # 9 Prorata hydraulique relatif à la commune d'imposition, en %, deux
+  # chiffres après la virgule.
+  donnée prorata_hydraulique contenu optionnel de décimal
+
+déclaration énumération Occupation:
+  # 16 Propriétaire
+  -- Propriétaire
+  # 17 Locataire (copie du bail, nom et adresse du propriétaire)
+  -- Locataire
+  # 18 Sous-locataire (propriétaire, titulaire du bail, contrat)
+  -- SousLocataire
+  # 19 En domiciliation commerciale (société hébergeante, contrat)
+  -- DomiciliationCommerciale
+  # 20 En domiciliation à titre gratuit (société hébergeante, convention)
+  -- DomiciliationGratuite
+
+déclaration énumération MeubléLoué:
+  # 24 local d'habitation personnelle classé « meublé de tourisme »
+  -- MeubléDeTourisme
+  # 25 local d'habitation personnelle loué meublé autre que ceux visés aux 1°
+  # et 2° de l'art. 1459 du CGI
+  -- HabitationPersonnelle
+  # 26 autre local loué meublé
+  -- AutreLocal
+
+# Cadre C, un bien passible d'une taxe foncière. 1 nature du bien, 2
+# adresse et n° de parcelle, 3 situation (bâtiment, étage, escalier), 4
+# numéro de lot, 5 identité de l'occupant précédent, 21 SIREN des autres
+# utilisateurs des locaux partagés et répartition : des textes.
+déclaration structure BienDuCadreC:
+  # 6 Date de début d'occupation du bien.
+  donnée début_d_occupation contenu date
+  # 7 Superficie totale des locaux en m².
+  donnée superficie_totale contenu décimal
+  # Affectation : 8 professionnel, 9 industriel, 10 commercial, 11
+  # habitation.
+  donnée professionnel contenu décimal
+  donnée industriel contenu décimal
+  donnée commercial contenu décimal
+  donnée habitation contenu décimal
+  # Utilisation des surfaces à usage professionnel : 12 magasin, 13
+  # entrepôt, 14 bureaux, 15 autres.
+  donnée magasin contenu décimal
+  donnée entrepôt contenu décimal
+  donnée bureaux contenu décimal
+  donnée autres contenu décimal
+  # 16 à 20 : la situation de l'occupant.
+  donnée occupation contenu Occupation
+  # 22 Nombre de places de parking réservées à l'activité.
+  donnée places_de_parking contenu entier
+  # 23 Membre d'une SCM, SCP ou SEL : surface occupée à titre privatif.
+  donnée surface_privative_scm contenu optionnel de décimal
+  # 24 à 26 : loueur en meublé.
+  donnée meublé contenu optionnel de MeubléLoué
+  # 27 Réduction de l'article 1518 A bis du CGI : pourcentage (100, 75, 50
+  # ou 25).
+  donnée pourcentage_de_réduction contenu optionnel de entier
+
+déclaration énumération ExonérationDuCadreD:
+  # Cadre D1 : 1 entreprises nouvelles (art. 1464 B du CGI) ; 2 création en
+  # zone France ruralités revitalisation (art. 1466 G du CGI) ; 3 créations
+  # d'établissement (art. 1478 bis du CGI).
+  -- EntreprisesNouvelles
+  -- FranceRuralitésRevitalisation
+  -- CréationsDÉtablissement
+  # Cadre D2 : 4 petites entreprises en quartier prioritaire de la
+  # politique de la ville (art. 1466 A-I septies du CGI), avec 5 le bien
+  # (texte) et 6 la proportion du local affectée, en % ; locations en
+  # meublé (art. 1459-3° du CGI) : 7 adresse et lot du bien (texte), 8 local
+  # classé compris dans l'habitation personnelle, 9 habitation personnelle
+  # louée par d'autres personnes.
+  -- QuartierPrioritaire contenu décimal
+  -- MeubléClassé
+  -- MeubléHabitationPersonnelle
+  # Cadre D3 (déclaration n° 1465-SD) : 10 zones d'aide à finalité
+  # régionale (art. 1465 du CGI), 11 zones d'aide à l'investissement des
+  # PME (art. 1465 B du CGI).
+  -- AideÀFinalitéRégionale
+  -- AideÀLInvestissementDesPME
+
+déclaration champ d'application CasesDeLaDéclaration:
+  # Cadre A1, ligne 7.
+  entrée inscrite_au_registre_de_l_artisanat contenu booléen
+  # Cadre A2 Activité exercée de mon domicile ou en clientèle, sans autre
+  # local (case) : la surface occupée pour l'activité, en m².
+  entrée surface_au_domicile contenu optionnel de décimal
+  entrée origine contenu OrigineDeLÉtablissement
+  entrée cadre_b1 contenu CadreB1
+  entrée cadre_b2 contenu CadreB2
+  entrée biens contenu liste de BienDuCadreC
+  # « une seule ligne de choix possible »
+  entrée exonération contenu optionnel de ExonérationDuCadreD
+  interne recettes contenu RecettesDeRéférence
+  interne location contenu RecettesDeRéférence
+  # Cadre B1 : chaque « dont » tient dans les salariés.
+  résultat b1_salariés_cohérents contenu booléen
+  # Cadre B1 : lignes 6 ou 13, et 7 ou 14, ajustées à douze mois.
+  résultat exonéré_de_cotisation_minimum contenu booléen
+  résultat location_nue_soumise contenu booléen
+  # Cadre B2, ligne 4.
+  résultat activité_saisonnière contenu booléen
+  # Cadre B2, ligne 9 : un pourcentage entre 0 et 100.
+  résultat prorata_hydraulique_valide contenu booléen
+  # Cadre A2 servi : le cadre B2 n'est pas à remplir (« Vous êtes dispensé
+  # de remplir ce cadre si vous avez coché la case A2 »).
+  résultat cadre_b2_dû contenu booléen
+  # Cadre C, pour chaque bien : 8 + 9 + 10 + 11 = 7, 12 + 13 + 14 + 15 = 8,
+  # et le pourcentage de la ligne 27 parmi 100, 75, 50 et 25.
+  résultat biens_cohérents contenu booléen
+  # Cadre D2, ligne 6 : une proportion entre 0 et 100 %.
+  résultat exonération_valide contenu booléen
+```
+
+```catala
+champ d'application CasesDeLaDéclaration:
+  définition b1_salariés_cohérents égal à
+    cadre_b1.apprentis <= cadre_b1.salariés et
+    cadre_b1.handicapés <= cadre_b1.salariés et
+    cadre_b1.affectés_à_l_artisanat <= cadre_b1.salariés
+
+  définition recettes égal à résultat de RecettesDeRéférence avec {
+    -- recettes: cadre_b1.chiffre_d_affaires -- durée_en_mois: 12 }
+  définition location égal à résultat de RecettesDeRéférence avec {
+    -- recettes: cadre_b1.recettes_de_location_nue -- durée_en_mois: 12 }
+  définition exonéré_de_cotisation_minimum égal à recettes.exonéré_de_cotisation_minimum
+  définition location_nue_soumise égal à location.location_nue_soumise
+
+  définition activité_saisonnière égal à
+    selon cadre_b2.durée_saisonnière_en_semaines sous forme
+    -- Présent contenu semaines:
+      (résultat de ActivitéSaisonnière avec { -- semaines_d_ouverture: semaines }).saisonnière
+    -- Absent: faux
+
+  définition prorata_hydraulique_valide égal à
+    selon cadre_b2.prorata_hydraulique sous forme
+    -- Présent contenu p: p >= 0,0 et p <= 100,0
+    -- Absent: vrai
+
+  définition cadre_b2_dû égal à
+    selon surface_au_domicile sous forme
+    -- Présent contenu s: faux
+    -- Absent: vrai
+
+  définition biens_cohérents égal à
+    non (existe b parmi biens tel que
+      non (b.professionnel + b.industriel + b.commercial + b.habitation = b.superficie_totale
+           et b.magasin + b.entrepôt + b.bureaux + b.autres = b.professionnel
+           et (selon b.pourcentage_de_réduction sous forme
+               -- Présent contenu p: p = 100 ou p = 75 ou p = 50 ou p = 25
+               -- Absent: vrai)))
+
+  définition exonération_valide égal à
+    selon exonération sous forme
+    -- Présent contenu e:
+      (selon e sous forme
+       -- QuartierPrioritaire contenu p: p >= 0,0 et p <= 100,0
+       -- EntreprisesNouvelles: vrai
+       -- FranceRuralitésRevitalisation: vrai
+       -- CréationsDÉtablissement: vrai
+       -- MeubléClassé: vrai
+       -- MeubléHabitationPersonnelle: vrai
+       -- AideÀFinalitéRégionale: vrai
+       -- AideÀLInvestissementDesPME: vrai)
+    -- Absent: vrai
+```
+
 ### Tests
 
 ```catala
@@ -1359,4 +1595,72 @@ champ d'application TestSaisonEtAmende:
   assertion dix.amende = 150 €
   assertion mille.amende = 10 000 €
   assertion aucune.amende = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDeLaDéclaration:
+  résultat r contenu CasesDeLaDéclaration
+  résultat incohérent contenu CasesDeLaDéclaration
+
+champ d'application TestCasesDeLaDéclaration:
+  définition r égal à résultat de CasesDeLaDéclaration avec {
+    -- inscrite_au_registre_de_l_artisanat: faux
+    -- surface_au_domicile: Absent
+    -- origine: CréationDÉtablissement
+    -- cadre_b1: CadreB1 {
+      -- entreprise_créée: vrai -- date_de_création: |2026-03-01|
+      -- salariés: 3,0 -- apprentis: 1,0 -- handicapés: 0,0 -- affectés_à_l_artisanat: 0,0
+      -- chiffre_d_affaires: 30 000 000,50 € -- recettes_de_location_nue: 100 000 € }
+    -- cadre_b2: CadreB2 {
+      -- établissement_principal: vrai -- salariés: 3,0 -- durée_d_exploitation_en_semaines: 40
+      -- durée_saisonnière_en_semaines: Présent contenu 20 -- entrée_micro_entrepreneur: Absent
+      -- temps_partiel: faux -- éolienne: faux -- date_de_raccordement: Absent
+      -- prorata_hydraulique: Présent contenu 12,34 }
+    -- biens: [BienDuCadreC {
+      -- début_d_occupation: |2026-03-01| -- superficie_totale: 120,0
+      -- professionnel: 100,0 -- industriel: 0,0 -- commercial: 0,0 -- habitation: 20,0
+      -- magasin: 60,0 -- entrepôt: 0,0 -- bureaux: 40,0 -- autres: 0,0
+      -- occupation: Locataire -- places_de_parking: 2 -- surface_privative_scm: Absent
+      -- meublé: Absent -- pourcentage_de_réduction: Présent contenu 75 }]
+    -- exonération: Présent contenu QuartierPrioritaire contenu 50,0
+  }
+  assertion r.b1_salariés_cohérents
+  assertion non r.exonéré_de_cotisation_minimum
+  assertion r.location_nue_soumise
+  assertion r.activité_saisonnière
+  assertion r.prorata_hydraulique_valide
+  assertion r.cadre_b2_dû
+  assertion r.biens_cohérents
+  assertion r.exonération_valide
+
+  définition incohérent égal à résultat de CasesDeLaDéclaration avec {
+    -- inscrite_au_registre_de_l_artisanat: vrai
+    -- surface_au_domicile: Présent contenu 15,0
+    -- origine: Fusion
+    -- cadre_b1: CadreB1 {
+      -- entreprise_créée: faux -- date_de_création: |2010-01-01|
+      -- salariés: 1,0 -- apprentis: 2,0 -- handicapés: 0,0 -- affectés_à_l_artisanat: 0,0
+      -- chiffre_d_affaires: 5 000 € -- recettes_de_location_nue: 99 999 € }
+    -- cadre_b2: CadreB2 {
+      -- établissement_principal: faux -- salariés: 0,0 -- durée_d_exploitation_en_semaines: 52
+      -- durée_saisonnière_en_semaines: Présent contenu 42 -- entrée_micro_entrepreneur: Absent
+      -- temps_partiel: vrai -- éolienne: faux -- date_de_raccordement: Absent
+      -- prorata_hydraulique: Présent contenu 100,01 }
+    -- biens: [BienDuCadreC {
+      -- début_d_occupation: |2026-03-01| -- superficie_totale: 120,0
+      -- professionnel: 100,0 -- industriel: 0,0 -- commercial: 0,0 -- habitation: 0,0
+      -- magasin: 60,0 -- entrepôt: 0,0 -- bureaux: 40,0 -- autres: 0,0
+      -- occupation: Propriétaire -- places_de_parking: 0 -- surface_privative_scm: Absent
+      -- meublé: Présent contenu AutreLocal -- pourcentage_de_réduction: Présent contenu 30 }]
+    -- exonération: Présent contenu QuartierPrioritaire contenu 120,0
+  }
+  assertion non incohérent.b1_salariés_cohérents
+  assertion incohérent.exonéré_de_cotisation_minimum
+  assertion non incohérent.location_nue_soumise
+  assertion non incohérent.activité_saisonnière
+  assertion non incohérent.prorata_hydraulique_valide
+  assertion non incohérent.cadre_b2_dû
+  assertion non incohérent.biens_cohérents
+  assertion non incohérent.exonération_valide
 ```

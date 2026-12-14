@@ -15,8 +15,8 @@ général net de l'actif du tableau n° 2050-SD.
 
 Chaque montant est arrondi à l'euro le plus proche avant les totaux. Les
 cases « dont » (EK, B1, EJ, EI) et les renvois (1B à 1E, EF, EG, EH) ne
-s'ajoutent à rien ; le classement d'un compte dans une rubrique est laissé au
-déclarant.
+s'ajoutent à rien ; le champ Renvois dit si chaque renvoi tient dans son
+poste. Le classement d'un compte dans une rubrique est laissé au déclarant.
 
 ```catala-metadata
 déclaration énumération CaseDesCapitauxPropres:
@@ -73,6 +73,7 @@ champ d'application BilanPassif:
     combine tout x parmi autres_fonds_propres dans total initialement 0 € avec total + arrondi_de de x
   définition ligne_dr égal à
     combine tout x parmi provisions dans total initialement 0 € avec total + arrondi_de de x
+  # « TOTAL (IV) | EC »
   définition ligne_ec égal à
     combine tout x parmi dettes dans total initialement 0 € avec total + arrondi_de de x
 
@@ -431,6 +432,111 @@ champ d'application CasesDuTableau:
   définition résultat_de_l_exercice égal à Présent contenu DI
 ```
 
+### Renvois
+
+Le champ d'application Renvois donne les cases des renvois (1) à (5) en
+pied de tableau : chacune est une part (« dont ») du montant du poste qui
+porte le renvoi. Le déclarant donne chaque montant ; le champ l'arrondit à
+l'euro et dit si la part tient dans le poste.
+
+```catala-metadata
+déclaration énumération CaseDeRenvoi:
+  # (1) Écart de réévaluation incorporé au capital | 1B
+  -- Ligne1B
+  # (2) dont réserve spéciale de réévaluation (1959) | 1C
+  -- Ligne1C
+  # (2) dont écart de réévaluation libre | 1D
+  -- Ligne1D
+  # (2) dont réserve de réévaluation (1976) | 1E
+  -- Ligne1E
+  # (3) Dont réserve spéciale des plus-values à long terme | EF
+  -- EF
+  # (4) Dettes et produits constatés d'avance à moins d'un an | EG
+  -- EG
+  # (5) Dont concours bancaires courants, et soldes créditeurs de banques
+  # et CCP | EH
+  -- EH
+
+déclaration structure PartDUneCase:
+  donnée case_du_renvoi contenu CaseDeRenvoi
+  # Le montant de la case, arrondi à l'euro.
+  donnée montant contenu argent
+  # Le montant de la case dont elle fait partie, arrondi à l'euro (la somme
+  # des cases quand le renvoi en appelle plusieurs).
+  donnée montant_de_la_case contenu argent
+  # La part tient dans la case : son montant ne dépasse pas celui de la case.
+  donnée comprise contenu booléen
+
+déclaration champ d'application Renvois:
+  # Les cases « dont », que le déclarant donne, et la case dont chacune fait
+  # partie.
+  # 1B : (1) Écart de réévaluation incorporé au capital ; part de DA.
+  entrée ligne_1b contenu argent
+  # 1C : (2) dont réserve spéciale de réévaluation (1959) ; part de DC.
+  entrée ligne_1c contenu argent
+  # 1D : (2) dont écart de réévaluation libre ; part de DC.
+  entrée ligne_1d contenu argent
+  # 1E : (2) dont réserve de réévaluation (1976) ; part de DC.
+  entrée ligne_1e contenu argent
+  # EF : (3) Dont réserve spéciale des plus-values à long terme ; part de
+  # DD + DF.
+  entrée ligne_ef contenu argent
+  # EG : (4) Dettes et produits constatés d'avance à moins d'un an ; part
+  # de EC.
+  entrée ligne_eg contenu argent
+  # EH : (5) Dont concours bancaires courants, et soldes créditeurs de
+  # banques et CCP ; part de DU.
+  entrée ligne_eh contenu argent
+  # Les cases dont elles font partie.
+  # DA : capital social ou individuel.
+  entrée ligne_da contenu argent
+  # DC : écarts de réévaluation.
+  entrée ligne_dc contenu argent
+  # DD : réserve légale.
+  entrée ligne_dd contenu argent
+  # DF : réserves réglementées.
+  entrée ligne_df contenu argent
+  # EC : TOTAL (IV), dettes, que BilanPassif fait.
+  entrée ligne_ec contenu argent
+  # DU : emprunts et dettes auprès des établissements de crédit.
+  entrée ligne_du contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  interne part contenu PartDUneCase
+    dépend de case_du_renvoi contenu CaseDeRenvoi,
+              montant contenu argent,
+              montant_de_la_case contenu argent
+  résultat renvois contenu liste de PartDUneCase
+  # Chaque part tient dans sa case.
+  résultat renvois_compris contenu booléen
+```
+
+```catala
+champ d'application Renvois:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  définition part de case_du_renvoi, montant, montant_de_la_case égal à
+    PartDUneCase {
+      -- case_du_renvoi: case_du_renvoi
+      -- montant: arrondi_de de montant
+      -- montant_de_la_case: montant_de_la_case
+      -- comprise: arrondi_de de montant <= montant_de_la_case
+    }
+
+  définition renvois égal à [
+    part de Ligne1B, ligne_1b, arrondi_de de ligne_da;
+    part de Ligne1C, ligne_1c, arrondi_de de ligne_dc;
+    part de Ligne1D, ligne_1d, arrondi_de de ligne_dc;
+    part de Ligne1E, ligne_1e, arrondi_de de ligne_dc;
+    part de EF, ligne_ef, (arrondi_de de ligne_dd + arrondi_de de ligne_df);
+    part de EG, ligne_eg, arrondi_de de ligne_ec;
+    part de EH, ligne_eh, arrondi_de de ligne_du
+  ]
+
+  définition renvois_compris égal à
+    non (existe r parmi renvois tel que non r.comprise)
+```
+
 ### Tests
 
 ```catala
@@ -490,4 +596,55 @@ déclaration champ d'application TestCaseDuRésultat:
 champ d'application TestCaseDuRésultat:
   définition r égal à résultat de RésultatDeLExercice
   assertion r.case = CaseDI
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRenvoisDépassement:
+  résultat r contenu Renvois
+
+champ d'application TestRenvoisDépassement:
+  définition r égal à résultat de Renvois avec {
+    -- ligne_1b: 0 €
+    -- ligne_1c: 0 €
+    -- ligne_1d: 0 €
+    -- ligne_1e: 0 €
+    -- ligne_ef: 0 €
+    -- ligne_eg: 0 €
+    -- ligne_eh: 1 000 €
+    -- ligne_da: 0 €
+    -- ligne_dc: 0 €
+    -- ligne_dd: 0 €
+    -- ligne_df: 0 €
+    -- ligne_ec: 0 €
+    -- ligne_du: 400 €
+  }
+  assertion nombre de r.renvois = 7
+  assertion existe p parmi r.renvois tel que
+    p.case_du_renvoi = EH et p.montant = 1 000 € et non p.comprise
+  assertion non r.renvois_compris
+
+#[test]
+déclaration champ d'application TestRenvoisAuDelàDe2Puissance31:
+  résultat r contenu Renvois
+
+champ d'application TestRenvoisAuDelàDe2Puissance31:
+  définition r égal à résultat de Renvois avec {
+    -- ligne_1b: 30 000 000,50 €
+    -- ligne_1c: 0 €
+    -- ligne_1d: 0 €
+    -- ligne_1e: 0 €
+    -- ligne_ef: 0 €
+    -- ligne_eg: 0 €
+    -- ligne_eh: 0 €
+    -- ligne_da: 30 000 001 €
+    -- ligne_dc: 0 €
+    -- ligne_dd: 0 €
+    -- ligne_df: 0 €
+    -- ligne_ec: 0 €
+    -- ligne_du: 0 €
+  }
+  assertion existe p parmi r.renvois tel que
+    p.case_du_renvoi = Ligne1B et p.montant = 30 000 001 € et p.comprise
+  assertion r.renvois_compris
 ```

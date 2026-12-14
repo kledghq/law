@@ -33,10 +33,10 @@ describe('corporate tax figures', () => {
   it('corporateTaxRates: 25 %, 15 % up to 42 500 €, turnover up to 10 M€', () => {
     expect(corporateTaxRates({ asOf: '2022-12-31' })).toEqual({ applicable: false, asOf: '2022-12-31' })
     const first = on(corporateTaxRates({ asOf: '2023-01-01' }))
-    expect(first).toMatchObject({ version: 'Cgi219_2023', normalRatePercent: 25, reducedRatePercent: 15, reducedRateCeilingCents: 42_500 * E, reducedRateTurnoverCeilingCents: 10_000_000 * E })
+    expect(first).toMatchObject({ version: 'Cgi219_2023', normalRatePercent: 25, reducedRatePercent: 15, reducedRateCeilingCents: 42_500 * E, reducedRateTurnoverCeilingCents: 10_000_000 * E, reducedRateNaturalPersonsShareMinPercent: 75 })
     expect(on(corporateTaxRates({ asOf: '2026-02-20' })).version).toBe('Cgi219_2023')
     const today = on(corporateTaxRates({ asOf: TODAY }))
-    expect(today).toMatchObject({ version: 'Cgi219_2026', normalRatePercent: 25, reducedRatePercent: 15, reducedRateCeilingCents: 42_500 * E })
+    expect(today).toMatchObject({ version: 'Cgi219_2026', normalRatePercent: 25, reducedRatePercent: 15, reducedRateCeilingCents: 42_500 * E, reducedRateNaturalPersonsShareMinPercent: 75 })
     expect(today.sources[0]!.url).toContain('LEGIARTI000053542939')
   })
 
@@ -168,9 +168,16 @@ describe('payroll and managers figures', () => {
     for (const year of [2019, 2026]) {
       const r = on(payrollTaxRates({ year }))
       const limits = on(payrollTaxThresholds({ year }))
-      expect(r).toMatchObject({ normalRatePercent: 4.25, firstHigherRatePercent: 8.5, secondHigherRatePercent: 13.6, lowerCents: limits.lowerCents, upperCents: limits.upperCents })
+      expect(r).toMatchObject({ normalRatePercent: 4.25, higherRatesApply: true, firstHigherRatePercent: 8.5, secondHigherRatePercent: 13.6, lowerCents: limits.lowerCents, upperCents: limits.upperCents })
     }
     expect(on(payrollTaxRates({ year: 2026, territory: 'guyane_mayotte' })).normalRatePercent).toBe(2.55)
+  })
+
+  it('payrollTaxRates: no higher rates overseas (art. 231, 2 bis, second alinéa)', () => {
+    for (const territory of ['guadeloupe_martinique_reunion', 'guyane_mayotte'] as const) {
+      for (const year of [2019, 2026]) expect(on(payrollTaxRates({ year, territory }))).toMatchObject({ higherRatesApply: false, firstHigherRatePercent: 0, secondHigherRatePercent: 0 })
+    }
+    expect(on(payrollTaxRates({ year: 2026, territory: 'guadeloupe_martinique_reunion' })).normalRatePercent).toBe(2.95)
   })
 
   it('payrollTaxLiabilityShare: 90 % deductible, liable above 10 %', () => {

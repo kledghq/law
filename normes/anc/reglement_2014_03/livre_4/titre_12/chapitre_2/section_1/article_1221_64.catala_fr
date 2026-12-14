@@ -1,0 +1,121 @@
+> Module Pcg_1221_64
+
+## PCG (règlement ANC n° 2014-03), article 1221-64
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre II : Comptes de gestion ; Section 1 : Comptes de charges (Classe 6)_
+
+**Charges de personnel.** PCG, article 1221-64, dans la consolidation de
+l'ANC au 1er janvier 2026, la seule version que ce dépôt tient.
+`Rémunération` donne le compte d'une rémunération : 641 « Rémunérations du
+personnel » pour toute rémunération du personnel, y compris celles des
+gérants majoritaires et des administrateurs ; une entreprise individuelle
+peut porter au compte 644 « Rémunération du travail de l'exploitant » la
+rémunération et les cotisations de l'exploitant et de sa famille, quand
+aucune autre rémunération ne paie le travail fourni (elle indique alors le
+mode de calcul et le bénéfice avant cette rémunération). `Remboursements`
+donne le compte crédité des remboursements reçus en compensation de charges
+de personnel (649), et celui des produits du personnel mis à disposition
+(7084), que la règle du 649 ne vise pas.
+
+Lectures retenues : « peuvent » est une faculté : le compte 644 est rendu
+quand l'entité choisit de l'utiliser (une entrée), sinon 641 ; pour une
+société, le compte est toujours 641.
+
+```catala-metadata
+déclaration champ d'application Rémunération:
+  # L'entité est une entreprise individuelle.
+  entrée entreprise_individuelle contenu booléen
+  # Rémunération de l'exploitant ou de sa famille, contrepartie du travail
+  # fourni quand aucune autre rémunération ne l'est.
+  entrée travail_de_l_exploitant contenu booléen
+  # L'entreprise use de la faculté de l'article (compte 644).
+  entrée choix_du_compte_644 contenu booléen
+  résultat compte contenu entier
+  # Mode de calcul et bénéfice avant rémunération à indiquer.
+  résultat informations_à_indiquer contenu booléen
+
+déclaration champ d'application Remboursements:
+  résultat compte_remboursements contenu entier
+  résultat compte_mise_à_disposition contenu entier
+```
+
+```catala
+champ d'application Rémunération:
+  définition informations_à_indiquer égal à
+    entreprise_individuelle et travail_de_l_exploitant et choix_du_compte_644
+  # « Sont inscrites au compte 641 [...] toutes les rémunérations du
+  # personnel, y compris les rémunérations allouées aux gérants majoritaires
+  # et aux administrateurs de société. »
+  # « Les entreprises individuelles peuvent enregistrer au compte 644 ».
+  définition compte égal à
+    si informations_à_indiquer alors 644 sinon 641
+
+champ d'application Remboursements:
+  définition compte_remboursements égal à 649
+  définition compte_mise_à_disposition égal à 7084
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 177
+
+64 : Charges de personnel
+
+Sont inscrites au compte 641 « Rémunérations du personnel » toutes les
+rémunérations du personnel, y compris les rémunérations allouées aux gérants
+majoritaires et aux administrateurs de société.
+
+Les entreprises individuelles peuvent enregistrer au compte 644 « Rémunération
+du travail de l'exploitant » les rémunérations et cotisations sociales de
+l'exploitant et de sa famille lorsqu’aucune autre rémunération ne constitue la
+contrepartie du travail fourni. Elles indiquent le mode de calcul retenu pour
+la fixation de cette rémunération et le montant du bénéfice comptable avant
+déduction de la rémunération de l'exploitant.
+
+Sont enregistrés au crédit du compte 649 « Remboursements de charges de
+personnel » tous les remboursements reçus directement en compensation de
+charges de personnel inscrites aux subdivisions du compte 64 « Charges de
+personnel ». Cette disposition ne concerne pas les produits liés aux
+personnels mis à disposition qui sont à inscrire au compte 7084 « Mise à
+disposition de personnel facturée ».
+
+### Tests
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestSociété:
+  résultat r contenu Rémunération
+
+champ d'application TestSociété:
+  # Président de SAS ou gérant majoritaire : 641.
+  définition r égal à résultat de Rémunération avec {
+    -- entreprise_individuelle: faux
+    -- travail_de_l_exploitant: vrai
+    -- choix_du_compte_644: vrai }
+  assertion r.compte = 641 et non r.informations_à_indiquer
+
+#[test]
+déclaration champ d'application TestExploitant:
+  résultat choisi contenu Rémunération
+  résultat non_choisi contenu Rémunération
+
+champ d'application TestExploitant:
+  définition choisi égal à résultat de Rémunération avec {
+    -- entreprise_individuelle: vrai
+    -- travail_de_l_exploitant: vrai
+    -- choix_du_compte_644: vrai }
+  définition non_choisi égal à résultat de Rémunération avec {
+    -- entreprise_individuelle: vrai
+    -- travail_de_l_exploitant: vrai
+    -- choix_du_compte_644: faux }
+  assertion choisi.compte = 644 et choisi.informations_à_indiquer
+  assertion non_choisi.compte = 641
+
+#[test]
+déclaration champ d'application TestRemboursements:
+  résultat r contenu Remboursements
+
+champ d'application TestRemboursements:
+  définition r égal à résultat de Remboursements
+  assertion r.compte_remboursements = 649 et r.compte_mise_à_disposition = 7084
+```

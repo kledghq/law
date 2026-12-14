@@ -98,6 +98,20 @@ export function payrollTaxPaymentDueDate(input: { asOf: string; periodEnd: strin
   return { applicable: true, asOf: input.asOf, version, sources: [PAYROLL_TAX_SOURCE('1')], dueDate: iso(r.dateLimite) }
 }
 
+export interface PayrollTaxPaymentRules {
+  /** Days after the year, quarter or month to pay (1: « dans les quinze premiers jours », 15). The thresholds are payrollTaxPaymentFrequency's, the return delays payrollTaxAnnualReturnRules'. */
+  paymentWithinDays: number
+}
+
+/** Days within which the taxe sur les salaires of a year, quarter or month is paid (CGI ann. III art. 369, 1) on `asOf`, as payrollTaxPaymentDueDate applies them. */
+export function payrollTaxPaymentRules(input: { asOf: string }): Dated<PayrollTaxPaymentRules> {
+  const version = payrollTaxVersion(input.asOf)
+  if (!version) return { applicable: false, asOf: input.asOf }
+  const asOf = day(input.asOf)
+  const p = PayrollTax.dateLimiteVersement({ dateAppreciationIn: asOf, finPeriodeIn: asOf })
+  return { applicable: true, asOf: input.asOf, version, sources: [PAYROLL_TAX_SOURCE('1')], paymentWithinDays: Number(p.joursDePaiement) }
+}
+
 /** A transfer or an end of business (369, 4, b) or the death of the employer (4, c), and its day. */
 export interface PayrollTaxEvent {
   kind: 'transfer_or_end' | 'death'

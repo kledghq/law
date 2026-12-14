@@ -818,12 +818,13 @@ champ d'application Liquidation:
   définition ligne_a2 égal à arrondi de base_a2
   définition ligne_b égal à arrondi de base_b
   définition ligne_c égal à arrondi de base_c
+  # Lignes 06 (D0), 07 (D1), 08 (D2), 09 (E) et 10 (F).
   définition ligne_d0 égal à arrondi de (ligne_a * 4,25 %)
   définition ligne_d1 égal à arrondi de (ligne_a1 * 4,25 %)
   définition ligne_d2 égal à arrondi de (ligne_a2 * 9,35 %)
   définition ligne_e égal à arrondi de (ligne_b * 2,95 %)
   définition ligne_f égal à arrondi de (ligne_c * 2,55 %)
-  # « Lignes D0+D1+D2+E+F »
+  # Ligne 11 (G) : « Lignes D0+D1+D2+E+F »
   définition ligne_g égal à ligne_d0 + ligne_d1 + ligne_d2 + ligne_e + ligne_f
   # « Total taxe brute G x H »
   définition ligne_i égal à arrondi de (ligne_g * (pourcentage_d_imposition / 100,0))
@@ -850,12 +851,12 @@ champ d'application Liquidation:
   définition ligne_m égal à ligne_i - ligne_j - ligne_k - ligne_l
 
   définition ligne_n égal à (arrondi de acomptes_versés)
-  # « Solde de la taxe à acquitter ( ligne 17 – ligne 18 – ligne 26 + ligne
+  # Ligne 20 (P) : « Solde de la taxe à acquitter ( ligne 17 – ligne 18 – ligne 26 + ligne
   # 27 si le résultat est > 0) »
   définition ligne_p égal à
     positif de (ligne_m - ligne_n - (arrondi de solde_déjà_versé)
                 + (arrondi de remboursement_déjà_demandé))
-  # « Excédent de versement (ligne 18 – ligne 17 + ligne 26 – ligne 27 si le
+  # Ligne 21 (Q) : « Excédent de versement (ligne 18 – ligne 17 + ligne 26 – ligne 27 si le
   # résultat est > ou = à 0 [...]) »
   définition ligne_q égal à
     positif de (ligne_n - ligne_m + (arrondi de solde_déjà_versé)
@@ -867,6 +868,45 @@ champ d'application Liquidation:
   définition périodicité_de_l_année_suivante égal à
     si ligne_m < 4 000 € alors Annuelle
     sinon (si ligne_m <= 10 000 € alors Trimestrielle sinon Mensuelle)
+```
+
+### Excédent de versement
+
+Le champ d'application ExcédentDeVersement répartit l'excédent de la ligne
+21 (Q) entre les lignes que le déclarant choisit : 22 (R, remboursement
+demandé), 22 bis (R, demande d'imputation sur échéance future) et 23 (S,
+report sur le versement provisionnel 2501 de l'année suivante), et dit si
+la répartition reprend tout l'excédent.
+
+```catala-metadata
+déclaration champ d'application ExcédentDeVersement:
+  # Ligne 21 (Q) : l'excédent, résultat du champ Liquidation.
+  entrée ligne_q contenu argent
+  # Ligne 22 (R) : Remboursement demandé (joignez un RIB).
+  entrée remboursement contenu argent
+  # Ligne 22 bis (R) : Ou demande d'imputation sur échéance future (document
+  # n° 3516).
+  entrée imputation contenu argent
+  # Ligne 23 (S) : Et/ou report année suivante sur versement provisionnel
+  # 2501.
+  entrée report contenu argent
+  résultat ligne_22 contenu argent
+  résultat ligne_22_bis contenu argent
+  résultat ligne_23 contenu argent
+  # « Excédent de versement [...] reporter en ligne 22 ou 22 bis et/ou la
+  # ligne 23 » : 22 et 22 bis ne vont pas ensemble, et leur total avec 23
+  # est l'excédent.
+  résultat excédent_réparti contenu booléen
+```
+
+```catala
+champ d'application ExcédentDeVersement:
+  définition ligne_22 égal à arrondi de remboursement
+  définition ligne_22_bis égal à arrondi de imputation
+  définition ligne_23 égal à arrondi de report
+  définition excédent_réparti égal à
+    (ligne_22 = 0 € ou ligne_22_bis = 0 €) et
+    ligne_22 + ligne_22_bis + ligne_23 = ligne_q
 ```
 
 ### Tests
@@ -1093,4 +1133,26 @@ champ d'application TestMillésime2025:
   assertion deux_établissements.ligne_d1 = 1 549 €
   assertion deux_établissements.ligne_d2 = 26 831 €
   assertion deux_établissements.ligne_i = 43 680 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExcédentDeVersement:
+  résultat réparti contenu ExcédentDeVersement
+  résultat deux_choix contenu ExcédentDeVersement
+  résultat grand contenu ExcédentDeVersement
+
+champ d'application TestExcédentDeVersement:
+  définition réparti égal à résultat de ExcédentDeVersement avec {
+    -- ligne_q: 1 000 € -- remboursement: 600,40 € -- imputation: 0 € -- report: 400 € }
+  assertion réparti.ligne_22 = 600 €
+  assertion réparti.excédent_réparti
+  définition deux_choix égal à résultat de ExcédentDeVersement avec {
+    -- ligne_q: 1 000 € -- remboursement: 500 € -- imputation: 500 € -- report: 0 € }
+  assertion non deux_choix.excédent_réparti
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de ExcédentDeVersement avec {
+    -- ligne_q: 30 000 001 € -- remboursement: 0 € -- imputation: 0 € -- report: 30 000 000,60 € }
+  assertion grand.ligne_23 = 30 000 001 €
+  assertion grand.excédent_réparti
 ```

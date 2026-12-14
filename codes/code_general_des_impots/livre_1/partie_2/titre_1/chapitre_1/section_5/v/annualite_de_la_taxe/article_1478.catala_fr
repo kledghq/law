@@ -56,6 +56,10 @@ déclaration champ d'application SituationAnnée:
   résultat année_imposition contenu entier
   résultat situation contenu Situation
   résultat cotisation_due contenu booléen
+  # Réduction de la base de la première année d'imposition (II, troisième
+  # alinéa, « réduite de moitié »), donnée en résultat pour que l'API
+  # l'expose.
+  résultat réduction_première_année contenu décimal
   # Part de la base retenue : 0, 0,5 ou 1.
   résultat part_de_la_base contenu décimal
   # La base est calculée d'après les biens dont le redevable a disposé au
@@ -330,8 +334,11 @@ champ d'application SituationAnnée:
     selon situation sous forme
     -- AvantCréation: 0,0
     -- AnnéeDeCréation: 0,0
-    -- PremièreAnnéeImposition: 0,5
+    -- PremièreAnnéeImposition: 1,0 - réduction_première_année
     -- AnnéeNormale: 1,0
+  définition réduction_première_année
+  sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 50 %
 
   # II, deuxième alinéa : « Pour les deux années suivant celle de la
   # création ».
@@ -379,6 +386,7 @@ champ d'application TestSituations:
   assertion première.situation sous forme PremièreAnnéeImposition
   assertion première.cotisation_due
   assertion première.part_de_la_base = 0,5
+  assertion première.réduction_première_année = 50 %
   assertion première.base_au_31_décembre_de_la_création
   définition deuxième égal à résultat de SituationAnnée avec
     { -- date_appréciation: |2028-01-01| -- année_création: 2026 }

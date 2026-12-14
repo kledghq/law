@@ -29,55 +29,161 @@ const $P7 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_f
 const $P8 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2008, 5, 2008, 48, ["Notice", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
 const $P9 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2014, 33, 2014, 89, ["Notice", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
 const $P10 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2021, 5, 2024, 71, ["Notice", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P11 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2032, 12, 2032, 17, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P12 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2033, 12, 2033, 20, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P13 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2034, 12, 2034, 17, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P14 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2037, 27, 2040, 4, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P15 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2041, 3, 2041, 59, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P16 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2042, 3, 2042, 48, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P17 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2043, 3, 2043, 43, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P18 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2045, 30, 2048, 4, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P19 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2049, 3, 2049, 62, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P20 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2050, 3, 2050, 55, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P21 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2052, 27, 2055, 4, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P22 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2056, 3, 2056, 64, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P23 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2057, 3, 2057, 39, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P24 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2061, 12, 2061, 16, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P25 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2062, 12, 2062, 20, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P26 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2065, 26, 2068, 4, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P27 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2069, 3, 2069, 42, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P28 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2070, 30, 2073, 4, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P29 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2074, 3, 2074, 42, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P30 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2078, 12, 2078, 16, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P31 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2079, 12, 2079, 17, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P32 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2080, 12, 2080, 25, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P33 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2081, 12, 2081, 15, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P34 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2082, 12, 2082, 15, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P35 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2083, 12, 2083, 17, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P36 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2084, 12, 2084, 18, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P37 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2087, 26, 2087, 94, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P38 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2088, 27, 2088, 95, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P39 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2090, 5, 2090, 73, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P40 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2091, 3, 2091, 33, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P41 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2092, 3, 2092, 30, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P42 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2093, 3, 2093, 42, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P43 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2094, 25, 2094, 94, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P44 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2095, 25, 2095, 95, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P45 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2096, 27, 2096, 99, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P46 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2097, 28, 2097, 97, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P47 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2098, 3, 2098, 30, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P48 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2099, 3, 2099, 31, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P49 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2100, 3, 2100, 36, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P50 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2101, 3, 2101, 32, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P51 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2110, 12, 2110, 21, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P52 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2111, 12, 2111, 21, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P53 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2115, 31, 2118, 4, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P54 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2119, 3, 2119, 63, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P55 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2120, 3, 2120, 56, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P56 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2121, 3, 2121, 47, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P57 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2123, 31, 2126, 4, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P58 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2127, 3, 2127, 68, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
-const $P59 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2128, 3, 2128, 43, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P11 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2193, 12, 2193, 33, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P12 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2195, 12, 2195, 41, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P13 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2196, 12, 2196, 32, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P14 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2199, 12, 2199, 44, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P15 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2201, 12, 2201, 32, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P16 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2203, 12, 2203, 38, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P17 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2206, 12, 2206, 22, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P18 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2209, 12, 2209, 27, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P19 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2211, 12, 2211, 30, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P20 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2217, 5, 2219, 57, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P21 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2221, 30, 2222, 68, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P22 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2223, 30, 2224, 74, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P23 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2225, 51, 2225, 59, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P24 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2225, 51, 2225, 89, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P25 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2226, 42, 2226, 50, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P26 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2226, 42, 2226, 71, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P27 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2228, 5, 2229, 32, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P28 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2228, 36, 2228, 74, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P29 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2232, 5, 2235, 20, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P30 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2238, 5, 2240, 20, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P31 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2243, 5, 2249, 20, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P32 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2252, 5, 2257, 34, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P33 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2260, 5, 2274, 20, ["Cases de la déclaration", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P34 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2282, 12, 2282, 17, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P35 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2283, 12, 2283, 20, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P36 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2284, 12, 2284, 17, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P37 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2287, 27, 2290, 4, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P38 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2291, 3, 2291, 59, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P39 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2292, 3, 2292, 48, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P40 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2293, 3, 2293, 43, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P41 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2295, 30, 2298, 4, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P42 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2299, 3, 2299, 62, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P43 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2300, 3, 2300, 55, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P44 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2302, 27, 2305, 4, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P45 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2306, 3, 2306, 64, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P46 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2307, 3, 2307, 39, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P47 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2311, 12, 2311, 16, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P48 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2312, 12, 2312, 20, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P49 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2315, 26, 2318, 4, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P50 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2319, 3, 2319, 42, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P51 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2320, 30, 2323, 4, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P52 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2324, 3, 2324, 42, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P53 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2328, 12, 2328, 16, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P54 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2329, 12, 2329, 17, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P55 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2330, 12, 2330, 25, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P56 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2331, 12, 2331, 15, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P57 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2332, 12, 2332, 15, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P58 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2333, 12, 2333, 17, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P59 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2334, 12, 2334, 18, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P60 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2337, 26, 2337, 94, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P61 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2338, 27, 2338, 95, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P62 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2340, 5, 2340, 73, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P63 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2341, 3, 2341, 33, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P64 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2342, 3, 2342, 30, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P65 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2343, 3, 2343, 42, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P66 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2344, 25, 2344, 94, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P67 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2345, 25, 2345, 95, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P68 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2346, 27, 2346, 99, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P69 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2347, 28, 2347, 97, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P70 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2348, 3, 2348, 30, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P71 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2349, 3, 2349, 31, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P72 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2350, 3, 2350, 36, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P73 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2351, 3, 2351, 32, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P74 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2360, 12, 2360, 21, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P75 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2361, 12, 2361, 21, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P76 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2365, 31, 2368, 4, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P77 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2369, 3, 2369, 63, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P78 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2370, 3, 2370, 56, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P79 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2371, 3, 2371, 47, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P80 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2373, 31, 2376, 4, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P81 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2377, 3, 2377, 68, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P82 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2378, 3, 2378, 43, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P83 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2384, 12, 2384, 13, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P84 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2385, 12, 2385, 22, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P85 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2388, 23, 2409, 4, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P86 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2410, 3, 2410, 36, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P87 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2411, 3, 2411, 48, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P88 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2412, 3, 2412, 35, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P89 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2413, 3, 2413, 51, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P90 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2414, 3, 2414, 35, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P91 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2415, 3, 2415, 41, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P92 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2416, 3, 2416, 25, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P93 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2417, 3, 2417, 30, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P94 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2418, 3, 2418, 33, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P95 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2420, 32, 2441, 4, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P96 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2442, 3, 2442, 49, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P97 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2443, 3, 2443, 53, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P98 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2444, 3, 2444, 56, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P99 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2445, 3, 2445, 48, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P100 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2446, 3, 2446, 54, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P101 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2447, 3, 2447, 38, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P102 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2448, 3, 2448, 43, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+const $P103 = R.pos("formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr", 2449, 3, 2449, 46, ["Tests", "Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative"])
+
+export type MotifDuDepot =
+  | R.Enum<"AugmentationDeLaSurface", R.Unit>
+  | R.Enum<"DiminutionDeLaSurface", R.Unit>
+  | R.Enum<"VariationDuNombreDeSalaries", R.Unit>
+  | R.Enum<"VariationDUnElementDImposition", R.Unit>
+  | R.Enum<"FranchissementDuSeuilDeLocationNue", R.Unit>
+  | R.Enum<"Cessation", R.CDate>
+  | R.Enum<"AutreMotif", R.Unit>;
+export const MotifDuDepot = {
+  AugmentationDeLaSurface: (v: R.Unit): MotifDuDepot => R.inj("AugmentationDeLaSurface", v, 0),
+  DiminutionDeLaSurface: (v: R.Unit): MotifDuDepot => R.inj("DiminutionDeLaSurface", v, 1),
+  VariationDuNombreDeSalaries: (v: R.Unit): MotifDuDepot => R.inj("VariationDuNombreDeSalaries", v, 2),
+  VariationDUnElementDImposition: (v: R.Unit): MotifDuDepot => R.inj("VariationDUnElementDImposition", v, 3),
+  FranchissementDuSeuilDeLocationNue: (v: R.Unit): MotifDuDepot => R.inj("FranchissementDuSeuilDeLocationNue", v, 4),
+  Cessation: (v: R.CDate): MotifDuDepot => R.inj("Cessation", v, 5),
+  AutreMotif: (v: R.Unit): MotifDuDepot => R.inj("AutreMotif", v, 6),
+} as const
+
+export type Occupation =
+  | R.Enum<"Proprietaire", R.Unit>
+  | R.Enum<"Locataire", R.Unit>
+  | R.Enum<"SousLocataire", R.Unit>
+  | R.Enum<"Domiciliation", R.Unit>;
+export const Occupation = {
+  Proprietaire: (v: R.Unit): Occupation => R.inj("Proprietaire", v, 0),
+  Locataire: (v: R.Unit): Occupation => R.inj("Locataire", v, 1),
+  SousLocataire: (v: R.Unit): Occupation => R.inj("SousLocataire", v, 2),
+  Domiciliation: (v: R.Unit): Occupation => R.inj("Domiciliation", v, 3),
+} as const
+
+export type MeubleLoue =
+  | R.Enum<"MeubleDeTourisme", R.Unit>
+  | R.Enum<"HabitationPersonnelle", R.Unit>
+  | R.Enum<"AutreLocal", R.Unit>;
+export const MeubleLoue = {
+  MeubleDeTourisme: (v: R.Unit): MeubleLoue => R.inj("MeubleDeTourisme", v, 0),
+  HabitationPersonnelle: (v: R.Unit): MeubleLoue => R.inj("HabitationPersonnelle", v, 1),
+  AutreLocal: (v: R.Unit): MeubleLoue => R.inj("AutreLocal", v, 2),
+} as const
+
+export type ExonerationDuCadreD =
+  | R.Enum<"CreationEtExtension", R.Decimal>
+  | R.Enum<"EntreprisesNouvelles44Sexies", R.Unit>
+  | R.Enum<"EntreprisesNouvelles44Quindecies", R.Unit>
+  | R.Enum<"FranceRuralitesRevitalisation", R.Unit>
+  | R.Enum<"QuartierPrioritaire", R.Decimal>
+  | R.Enum<"LocationsEnMeuble", R.Unit>
+  | R.Enum<"AideAFinaliteRegionale", R.Unit>
+  | R.Enum<"AideALInvestissementDesPME", R.Unit>
+  | R.Enum<"RevitalisationRurale", R.Unit>;
+export const ExonerationDuCadreD = {
+  CreationEtExtension: (v: R.Decimal): ExonerationDuCadreD => R.inj("CreationEtExtension", v, 0),
+  EntreprisesNouvelles44Sexies: (v: R.Unit): ExonerationDuCadreD => R.inj("EntreprisesNouvelles44Sexies", v, 1),
+  EntreprisesNouvelles44Quindecies: (v: R.Unit): ExonerationDuCadreD => R.inj("EntreprisesNouvelles44Quindecies", v, 2),
+  FranceRuralitesRevitalisation: (v: R.Unit): ExonerationDuCadreD => R.inj("FranceRuralitesRevitalisation", v, 3),
+  QuartierPrioritaire: (v: R.Decimal): ExonerationDuCadreD => R.inj("QuartierPrioritaire", v, 4),
+  LocationsEnMeuble: (v: R.Unit): ExonerationDuCadreD => R.inj("LocationsEnMeuble", v, 5),
+  AideAFinaliteRegionale: (v: R.Unit): ExonerationDuCadreD => R.inj("AideAFinaliteRegionale", v, 6),
+  AideALInvestissementDesPME: (v: R.Unit): ExonerationDuCadreD => R.inj("AideALInvestissementDesPME", v, 7),
+  RevitalisationRurale: (v: R.Unit): ExonerationDuCadreD => R.inj("RevitalisationRurale", v, 8),
+} as const
 
 export interface RecettesDeReference {
   readonly recettesAjusteesADouzeMois: R.Money;
@@ -91,6 +197,63 @@ export interface ActiviteSaisonniere {
 
 export interface AmendeOmissions {
   readonly amende: R.Money;
+}
+
+export interface CadreB1 {
+  readonly dateDeCreation: R.CDate;
+  readonly salaries: R.Decimal;
+  readonly apprentis: R.Decimal;
+  readonly handicapes: R.Decimal;
+  readonly affectesALArtisanat: R.Decimal;
+  readonly chiffreDAffaires: R.Money;
+  readonly recettesDeLocationNue: R.Money;
+}
+
+export interface CadreB2 {
+  readonly etablissementPrincipal: boolean;
+  readonly dureeSaisonniereEnSemaines: R.Option<R.Integer>;
+  readonly tempsPartiel: boolean;
+  readonly eolienne: boolean;
+  readonly dateDeRaccordement: R.Option<R.CDate>;
+  readonly prorataHydraulique: R.Option<R.Decimal>;
+}
+
+export interface BienDuCadreC {
+  readonly debutDOccupation: R.CDate;
+  readonly finDOccupation: R.Option<R.CDate>;
+  readonly superficieTotale: R.Decimal;
+  readonly professionnel: R.Decimal;
+  readonly industriel: R.Decimal;
+  readonly commercial: R.Decimal;
+  readonly habitation: R.Decimal;
+  readonly magasin: R.Decimal;
+  readonly entrepot: R.Decimal;
+  readonly bureaux: R.Decimal;
+  readonly autres: R.Decimal;
+  readonly occupation: Occupation;
+  readonly placesDeParking: R.Integer;
+  readonly surfacePrivativeScm: R.Option<R.Decimal>;
+  readonly meuble: R.Option<MeubleLoue>;
+  readonly pourcentageDeReduction: R.Option<R.Integer>;
+  readonly premiereAnnee: R.Option<R.Integer>;
+}
+
+export interface ExonerationDemandee {
+  readonly exoneration: ExonerationDuCadreD;
+  readonly cfe: boolean;
+  readonly cvae: boolean;
+}
+
+export interface CasesDeLaDeclaration {
+  readonly b1SalariesCoherents: boolean;
+  readonly exonereDeCotisationMinimum: boolean;
+  readonly locationNueSoumise: boolean;
+  readonly motifDeLocationNueIncoherent: boolean;
+  readonly activiteSaisonniere: boolean;
+  readonly prorataHydrauliqueValide: boolean;
+  readonly cadreCDu: boolean;
+  readonly biensCoherents: boolean;
+  readonly exonerationValide: boolean;
 }
 
 export interface TestRecettes {
@@ -119,6 +282,11 @@ export interface TestMillesime2025 {
   readonly neufMois: RecettesDeReference;
 }
 
+export interface TestCasesDeLaDeclaration {
+  readonly r: CasesDeLaDeclaration;
+  readonly incoherent: CasesDeLaDeclaration;
+}
+
 export interface RecettesDeReferenceIn {
   readonly recettesIn: R.Money;
   readonly dureeEnMoisIn: R.Integer;
@@ -130,6 +298,16 @@ export interface ActiviteSaisonniereIn {
 
 export interface AmendeOmissionsIn {
   readonly omissionsOuInexactitudesIn: R.Integer;
+}
+
+export interface CasesDeLaDeclarationIn {
+  readonly motifsIn: readonly (MotifDuDepot)[];
+  readonly inscriteAuRegistreDeLArtisanatIn: boolean;
+  readonly surfaceAuDomicileIn: R.Option<R.Decimal>;
+  readonly cadreB1In: CadreB1;
+  readonly cadreB2In: CadreB2;
+  readonly biensIn: readonly (BienDuCadreC)[];
+  readonly exonerationIn: R.Option<ExonerationDemandee>;
 }
 
 export interface TestRecettesIn {
@@ -144,7 +322,10 @@ export interface TestSaisonEtAmendeIn {
 export interface TestMillesime2025In {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59];
+export interface TestCasesDeLaDeclarationIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103];
 
 export function recettesDeReference(recettesDeReferenceIn: RecettesDeReferenceIn): RecettesDeReference {
   let recettes!: R.Money;
@@ -239,6 +420,251 @@ export function amendeOmissions(amendeOmissionsIn: AmendeOmissionsIn): AmendeOmi
   return { amende: amende };
 }
 
+export function casesDeLaDeclaration(casesDeLaDeclarationIn: CasesDeLaDeclarationIn): CasesDeLaDeclaration {
+  let motifs!: readonly (MotifDuDepot)[];
+  let inscriteAuRegistreDeLArtisanat!: boolean;
+  let surfaceAuDomicile!: R.Option<R.Decimal>;
+  let cadreB1!: CadreB1;
+  let cadreB2!: CadreB2;
+  let biens!: readonly (BienDuCadreC)[];
+  let exoneration!: R.Option<ExonerationDemandee>;
+  let recettes!: R.Option<readonly [RecettesDeReference, R.SourcePosition]>;
+  let result!: RecettesDeReference;
+  let result1!: RecettesDeReference;
+  let location!: R.Option<readonly [RecettesDeReference, R.SourcePosition]>;
+  let result__1!: RecettesDeReference;
+  let result1__1!: RecettesDeReference;
+  let b1SalariesCoherents!: boolean;
+  let b1SalariesCoherents__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let arg!: any;
+  let exonereDeCotisationMinimum!: boolean;
+  let exonereDeCotisationMinimum__1!: RecettesDeReference;
+  let exonereDeCotisationMinimum__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let locationNueSoumise!: boolean;
+  let locationNueSoumise__1!: RecettesDeReference;
+  let locationNueSoumise__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let motifDeLocationNueIncoherent!: boolean;
+  let motifDeLocationNueIncoherent__1!: ((a0: MotifDuDepot) => boolean);
+  let motifDeLocationNueIncoherent__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let activiteSaisonniere1!: boolean;
+  let activiteSaisonniere1__1!: boolean;
+  let activiteSaisonniere11!: R.Option<R.Integer>;
+  let semaines!: R.Integer;
+  let result__2!: ActiviteSaisonniere;
+  let result1__2!: ActiviteSaisonniere;
+  let activiteSaisonniere1__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let prorataHydrauliqueValide!: boolean;
+  let prorataHydrauliqueValide__1!: boolean;
+  let prorataHydrauliqueValide1!: R.Option<R.Decimal>;
+  let p!: R.Decimal;
+  let prorataHydrauliqueValide__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let cadreCDu!: boolean;
+  let cadreCDu__1!: boolean;
+  let s!: R.Decimal;
+  let cadreCDu1!: ((a0: BienDuCadreC) => boolean);
+  let cadreCDu__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let biensCoherents!: boolean;
+  let biensCoherents__1!: ((a0: BienDuCadreC) => boolean);
+  let biensCoherents__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let exonerationValide!: boolean;
+  let exonerationValide__1!: boolean;
+  let e!: ExonerationDemandee;
+  let exonerationValide1!: boolean;
+  let exonerationValide1__1!: ExonerationDuCadreD;
+  let exonerationValide__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  motifs = casesDeLaDeclarationIn.motifsIn;
+  inscriteAuRegistreDeLArtisanat = casesDeLaDeclarationIn.inscriteAuRegistreDeLArtisanatIn;
+  surfaceAuDomicile = casesDeLaDeclarationIn.surfaceAuDomicileIn;
+  cadreB1 = casesDeLaDeclarationIn.cadreB1In;
+  cadreB2 = casesDeLaDeclarationIn.cadreB2In;
+  biens = casesDeLaDeclarationIn.biensIn;
+  exoneration = casesDeLaDeclarationIn.exonerationIn;
+  result = recettesDeReference({ recettesIn: cadreB1.chiffreDAffaires, dureeEnMoisIn: BigInt(12) });
+  result1 = { recettesAjusteesADouzeMois: result.recettesAjusteesADouzeMois, exonereDeCotisationMinimum: result.exonereDeCotisationMinimum, locationNueSoumise: result.locationNueSoumise };
+  recettes = R.present([result1, loc[21]] as const);
+  result__1 = recettesDeReference({ recettesIn: cadreB1.recettesDeLocationNue, dureeEnMoisIn: BigInt(12) });
+  result1__1 = { recettesAjusteesADouzeMois: result__1.recettesAjusteesADouzeMois, exonereDeCotisationMinimum: result__1.exonereDeCotisationMinimum, locationNueSoumise: result__1.locationNueSoumise };
+  location = R.present([result1__1, loc[22]] as const);
+  b1SalariesCoherents__1 = R.present([((R.compareRat(cadreB1.apprentis, cadreB1.salaries) <= 0) && ((R.compareRat(cadreB1.handicapes, cadreB1.salaries) <= 0) && (R.compareRat(cadreB1.affectesALArtisanat, cadreB1.salaries) <= 0))), loc[20]] as const);
+  if (b1SalariesCoherents__1.tag === "Absent") {
+    R.error("NoValue", loc[11]);
+  }
+  else if (b1SalariesCoherents__1.tag === "Present") {
+    arg = b1SalariesCoherents__1.value;
+    b1SalariesCoherents = arg[0];
+  }
+  if (recettes.tag === "Absent") {
+    R.error("NoValue", loc[23]);
+  }
+  else if (recettes.tag === "Present") {
+    arg = recettes.value;
+    exonereDeCotisationMinimum__1 = arg[0];
+  }
+  exonereDeCotisationMinimum__2 = R.present([exonereDeCotisationMinimum__1.exonereDeCotisationMinimum, loc[24]] as const);
+  if (exonereDeCotisationMinimum__2.tag === "Absent") {
+    R.error("NoValue", loc[12]);
+  }
+  else if (exonereDeCotisationMinimum__2.tag === "Present") {
+    arg = exonereDeCotisationMinimum__2.value;
+    exonereDeCotisationMinimum = arg[0];
+  }
+  if (location.tag === "Absent") {
+    R.error("NoValue", loc[25]);
+  }
+  else if (location.tag === "Present") {
+    arg = location.value;
+    locationNueSoumise__1 = arg[0];
+  }
+  locationNueSoumise__2 = R.present([locationNueSoumise__1.locationNueSoumise, loc[26]] as const);
+  if (locationNueSoumise__2.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (locationNueSoumise__2.tag === "Present") {
+    arg = locationNueSoumise__2.value;
+    locationNueSoumise = arg[0];
+  }
+  motifDeLocationNueIncoherent__1 = (m: MotifDuDepot): boolean => {
+                                      return R.eq(loc[28], m, R.inj("FranchissementDuSeuilDeLocationNue", R.UNIT, 4));
+  };
+  motifDeLocationNueIncoherent__2 = R.present([((R.find(motifDeLocationNueIncoherent__1, motifs).tag === "Present") && (!locationNueSoumise)), loc[27]] as const);
+  if (motifDeLocationNueIncoherent__2.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (motifDeLocationNueIncoherent__2.tag === "Present") {
+    arg = motifDeLocationNueIncoherent__2.value;
+    motifDeLocationNueIncoherent = arg[0];
+  }
+  activiteSaisonniere11 = cadreB2.dureeSaisonniereEnSemaines;
+  if (activiteSaisonniere11.tag === "Absent") {
+    activiteSaisonniere1__1 = false;
+  }
+  else if (activiteSaisonniere11.tag === "Present") {
+    semaines = activiteSaisonniere11.value;
+    result__2 = activiteSaisonniere({ semainesDOuvertureIn: semaines });
+    result1__2 = { saisonniere: result__2.saisonniere };
+    activiteSaisonniere1__1 = result1__2.saisonniere;
+  }
+  activiteSaisonniere1__2 = R.present([activiteSaisonniere1__1, loc[29]] as const);
+  if (activiteSaisonniere1__2.tag === "Absent") {
+    R.error("NoValue", loc[15]);
+  }
+  else if (activiteSaisonniere1__2.tag === "Present") {
+    arg = activiteSaisonniere1__2.value;
+    activiteSaisonniere1 = arg[0];
+  }
+  prorataHydrauliqueValide1 = cadreB2.prorataHydraulique;
+  if (prorataHydrauliqueValide1.tag === "Absent") {
+    prorataHydrauliqueValide__1 = true;
+  }
+  else if (prorataHydrauliqueValide1.tag === "Present") {
+    p = prorataHydrauliqueValide1.value;
+    prorataHydrauliqueValide__1 = ((R.compareRat(p, R.Decimal.of("0")) >= 0) && (R.compareRat(p, R.Decimal.of("100")) <= 0));
+  }
+  prorataHydrauliqueValide__2 = R.present([prorataHydrauliqueValide__1, loc[30]] as const);
+  if (prorataHydrauliqueValide__2.tag === "Absent") {
+    R.error("NoValue", loc[16]);
+  }
+  else if (prorataHydrauliqueValide__2.tag === "Present") {
+    arg = prorataHydrauliqueValide__2.value;
+    prorataHydrauliqueValide = arg[0];
+  }
+  if (surfaceAuDomicile.tag === "Absent") {
+    cadreCDu__1 = true;
+  }
+  else if (surfaceAuDomicile.tag === "Present") {
+    s = surfaceAuDomicile.value;
+    cadreCDu1 = (b: BienDuCadreC): boolean => {
+                  let cadreCDu1__1!: R.Option<R.CDate>;
+                  let d!: R.CDate;
+                  cadreCDu1__1 = b.finDOccupation;
+                  if (cadreCDu1__1.tag === "Absent") {
+                    return false;
+                  }
+                  else if (cadreCDu1__1.tag === "Present") {
+                    d = cadreCDu1__1.value;
+                    return true;
+                  }
+    };
+    cadreCDu__1 = (R.find(cadreCDu1, biens).tag === "Present");
+  }
+  cadreCDu__2 = R.present([cadreCDu__1, loc[31]] as const);
+  if (cadreCDu__2.tag === "Absent") {
+    R.error("NoValue", loc[17]);
+  }
+  else if (cadreCDu__2.tag === "Present") {
+    arg = cadreCDu__2.value;
+    cadreCDu = arg[0];
+  }
+  biensCoherents__1 = (b: BienDuCadreC): boolean => {
+                        let biensCoherents1!: boolean;
+                        let biensCoherents1__1!: R.Option<R.Integer>;
+                        let p!: R.Integer;
+                        biensCoherents1__1 = b.pourcentageDeReduction;
+                        if (biensCoherents1__1.tag === "Absent") {
+                          biensCoherents1 = true;
+                        }
+                        else if (biensCoherents1__1.tag === "Present") {
+                          p = biensCoherents1__1.value;
+                          biensCoherents1 = ((p === BigInt(100)) || ((p === BigInt(75)) || ((p === BigInt(50)) || (p === BigInt(25)))));
+                        }
+                        return (!((R.compareRat(R.addRat(R.addRat(R.addRat(b.professionnel, b.industriel), b.commercial), b.habitation), b.superficieTotale) === 0) && ((R.compareRat(R.addRat(R.addRat(R.addRat(b.magasin, b.entrepot), b.bureaux), b.autres), b.professionnel) === 0) && biensCoherents1)));
+  };
+  biensCoherents__2 = R.present([(!(R.find(biensCoherents__1, biens).tag === "Present")), loc[32]] as const);
+  if (biensCoherents__2.tag === "Absent") {
+    R.error("NoValue", loc[18]);
+  }
+  else if (biensCoherents__2.tag === "Present") {
+    arg = biensCoherents__2.value;
+    biensCoherents = arg[0];
+  }
+  if (exoneration.tag === "Absent") {
+    exonerationValide__1 = true;
+  }
+  else if (exoneration.tag === "Present") {
+    e = exoneration.value;
+    exonerationValide1__1 = e.exoneration;
+    if (exonerationValide1__1.tag === "CreationEtExtension") {
+      p = exonerationValide1__1.value;
+      exonerationValide1 = ((R.compareRat(p, R.Decimal.of("0")) >= 0) && (R.compareRat(p, R.Decimal.of("100")) <= 0));
+    }
+    else if (exonerationValide1__1.tag === "EntreprisesNouvelles44Sexies") {
+      exonerationValide1 = true;
+    }
+    else if (exonerationValide1__1.tag === "EntreprisesNouvelles44Quindecies") {
+      exonerationValide1 = true;
+    }
+    else if (exonerationValide1__1.tag === "FranceRuralitesRevitalisation") {
+      exonerationValide1 = true;
+    }
+    else if (exonerationValide1__1.tag === "QuartierPrioritaire") {
+      p = exonerationValide1__1.value;
+      exonerationValide1 = ((R.compareRat(p, R.Decimal.of("0")) >= 0) && (R.compareRat(p, R.Decimal.of("100")) <= 0));
+    }
+    else if (exonerationValide1__1.tag === "LocationsEnMeuble") {
+      exonerationValide1 = true;
+    }
+    else if (exonerationValide1__1.tag === "AideAFinaliteRegionale") {
+      exonerationValide1 = true;
+    }
+    else if (exonerationValide1__1.tag === "AideALInvestissementDesPME") {
+      exonerationValide1 = true;
+    }
+    else if (exonerationValide1__1.tag === "RevitalisationRurale") {
+      exonerationValide1 = true;
+    }
+    exonerationValide__1 = ((e.cfe || e.cvae) && exonerationValide1);
+  }
+  exonerationValide__2 = R.present([exonerationValide__1, loc[33]] as const);
+  if (exonerationValide__2.tag === "Absent") {
+    R.error("NoValue", loc[19]);
+  }
+  else if (exonerationValide__2.tag === "Present") {
+    arg = exonerationValide__2.value;
+    exonerationValide = arg[0];
+  }
+  return { b1SalariesCoherents: b1SalariesCoherents, exonereDeCotisationMinimum: exonereDeCotisationMinimum, locationNueSoumise: locationNueSoumise, motifDeLocationNueIncoherent: motifDeLocationNueIncoherent, activiteSaisonniere: activiteSaisonniere1, prorataHydrauliqueValide: prorataHydrauliqueValide, cadreCDu: cadreCDu, biensCoherents: biensCoherents, exonerationValide: exonerationValide };
+}
+
 export function testRecettes(testRecettesIn: TestRecettesIn): TestRecettes {
   let petit!: RecettesDeReference;
   let result!: RecettesDeReference;
@@ -255,9 +681,9 @@ export function testRecettes(testRecettesIn: TestRecettesIn): TestRecettes {
   let grand__1!: R.Option<readonly [RecettesDeReference, R.SourcePosition]>;
   result = recettesDeReference({ recettesIn: BigInt(500040), dureeEnMoisIn: BigInt(12) });
   result1 = { recettesAjusteesADouzeMois: result.recettesAjusteesADouzeMois, exonereDeCotisationMinimum: result.exonereDeCotisationMinimum, locationNueSoumise: result.locationNueSoumise };
-  petit__1 = R.present([result1, loc[14]] as const);
+  petit__1 = R.present([result1, loc[37]] as const);
   if (petit__1.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[34]);
   }
   else if (petit__1.tag === "Present") {
     arg = petit__1.value;
@@ -265,9 +691,9 @@ export function testRecettes(testRecettesIn: TestRecettesIn): TestRecettes {
   }
   result__1 = recettesDeReference({ recettesIn: BigInt(250100), dureeEnMoisIn: BigInt(6) });
   result1__1 = { recettesAjusteesADouzeMois: result__1.recettesAjusteesADouzeMois, exonereDeCotisationMinimum: result__1.exonereDeCotisationMinimum, locationNueSoumise: result__1.locationNueSoumise };
-  sixMois__1 = R.present([result1__1, loc[18]] as const);
+  sixMois__1 = R.present([result1__1, loc[41]] as const);
   if (sixMois__1.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[35]);
   }
   else if (sixMois__1.tag === "Present") {
     arg = sixMois__1.value;
@@ -275,9 +701,9 @@ export function testRecettes(testRecettesIn: TestRecettesIn): TestRecettes {
   }
   result__2 = recettesDeReference({ recettesIn: BigInt(4500000000), dureeEnMoisIn: BigInt(18) });
   result1__2 = { recettesAjusteesADouzeMois: result__2.recettesAjusteesADouzeMois, exonereDeCotisationMinimum: result__2.exonereDeCotisationMinimum, locationNueSoumise: result__2.locationNueSoumise };
-  grand__1 = R.present([result1__2, loc[21]] as const);
+  grand__1 = R.present([result1__2, loc[44]] as const);
   if (grand__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[36]);
   }
   else if (grand__1.tag === "Present") {
     arg = grand__1.value;
@@ -285,31 +711,31 @@ export function testRecettes(testRecettesIn: TestRecettesIn): TestRecettes {
   }
   if ((!(petit.recettesAjusteesADouzeMois === BigInt(500000)))) {
     petit;
-    R.error("AssertionFailed", loc[15]);
+    R.error("AssertionFailed", loc[38]);
   }
   if ((!petit.exonereDeCotisationMinimum)) {
     petit;
-    R.error("AssertionFailed", loc[16]);
+    R.error("AssertionFailed", loc[39]);
   }
   if ((!(!petit.locationNueSoumise))) {
     petit;
-    R.error("AssertionFailed", loc[17]);
+    R.error("AssertionFailed", loc[40]);
   }
   if ((!(sixMois.recettesAjusteesADouzeMois === BigInt(500200)))) {
     sixMois;
-    R.error("AssertionFailed", loc[19]);
+    R.error("AssertionFailed", loc[42]);
   }
   if ((!(!sixMois.exonereDeCotisationMinimum))) {
     sixMois;
-    R.error("AssertionFailed", loc[20]);
+    R.error("AssertionFailed", loc[43]);
   }
   if ((!(grand.recettesAjusteesADouzeMois === BigInt(3000000000)))) {
     grand;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[45]);
   }
   if ((!grand.locationNueSoumise)) {
     grand;
-    R.error("AssertionFailed", loc[23]);
+    R.error("AssertionFailed", loc[46]);
   }
   return { petit: petit, sixMois: sixMois, grand: grand };
 }
@@ -326,9 +752,9 @@ export function testLocationNue(testLocationNueIn: TestLocationNueIn): TestLocat
   let auSeuil__1!: R.Option<readonly [RecettesDeReference, R.SourcePosition]>;
   result = recettesDeReference({ recettesIn: BigInt(9999900), dureeEnMoisIn: BigInt(12) });
   result1 = { recettesAjusteesADouzeMois: result.recettesAjusteesADouzeMois, exonereDeCotisationMinimum: result.exonereDeCotisationMinimum, locationNueSoumise: result.locationNueSoumise };
-  sous__1 = R.present([result1, loc[26]] as const);
+  sous__1 = R.present([result1, loc[49]] as const);
   if (sous__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[47]);
   }
   else if (sous__1.tag === "Present") {
     arg = sous__1.value;
@@ -336,9 +762,9 @@ export function testLocationNue(testLocationNueIn: TestLocationNueIn): TestLocat
   }
   result__1 = recettesDeReference({ recettesIn: BigInt(10000000), dureeEnMoisIn: BigInt(12) });
   result1__1 = { recettesAjusteesADouzeMois: result__1.recettesAjusteesADouzeMois, exonereDeCotisationMinimum: result__1.exonereDeCotisationMinimum, locationNueSoumise: result__1.locationNueSoumise };
-  auSeuil__1 = R.present([result1__1, loc[28]] as const);
+  auSeuil__1 = R.present([result1__1, loc[51]] as const);
   if (auSeuil__1.tag === "Absent") {
-    R.error("NoValue", loc[25]);
+    R.error("NoValue", loc[48]);
   }
   else if (auSeuil__1.tag === "Present") {
     arg = auSeuil__1.value;
@@ -346,11 +772,11 @@ export function testLocationNue(testLocationNueIn: TestLocationNueIn): TestLocat
   }
   if ((!(!sous.locationNueSoumise))) {
     sous;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[50]);
   }
   if ((!auSeuil.locationNueSoumise)) {
     auSeuil;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[52]);
   }
   return { sous: sous, auSeuil: auSeuil };
 }
@@ -387,9 +813,9 @@ export function testSaisonEtAmende(testSaisonEtAmendeIn: TestSaisonEtAmendeIn): 
   let aucune__1!: R.Option<readonly [AmendeOmissions, R.SourcePosition]>;
   result = activiteSaisonniere({ semainesDOuvertureIn: BigInt(11) });
   result1 = { saisonniere: result.saisonniere };
-  onze__1 = R.present([result1, loc[37]] as const);
+  onze__1 = R.present([result1, loc[60]] as const);
   if (onze__1.tag === "Absent") {
-    R.error("NoValue", loc[30]);
+    R.error("NoValue", loc[53]);
   }
   else if (onze__1.tag === "Present") {
     arg = onze__1.value;
@@ -397,9 +823,9 @@ export function testSaisonEtAmende(testSaisonEtAmendeIn: TestSaisonEtAmendeIn): 
   }
   result__1 = activiteSaisonniere({ semainesDOuvertureIn: BigInt(12) });
   result1__1 = { saisonniere: result__1.saisonniere };
-  douze__1 = R.present([result1__1, loc[38]] as const);
+  douze__1 = R.present([result1__1, loc[61]] as const);
   if (douze__1.tag === "Absent") {
-    R.error("NoValue", loc[31]);
+    R.error("NoValue", loc[54]);
   }
   else if (douze__1.tag === "Present") {
     arg = douze__1.value;
@@ -407,9 +833,9 @@ export function testSaisonEtAmende(testSaisonEtAmendeIn: TestSaisonEtAmendeIn): 
   }
   result__2 = activiteSaisonniere({ semainesDOuvertureIn: BigInt(42) });
   result1__2 = { saisonniere: result__2.saisonniere };
-  quaranteDeux__1 = R.present([result1__2, loc[39]] as const);
+  quaranteDeux__1 = R.present([result1__2, loc[62]] as const);
   if (quaranteDeux__1.tag === "Absent") {
-    R.error("NoValue", loc[32]);
+    R.error("NoValue", loc[55]);
   }
   else if (quaranteDeux__1.tag === "Present") {
     arg = quaranteDeux__1.value;
@@ -417,9 +843,9 @@ export function testSaisonEtAmende(testSaisonEtAmendeIn: TestSaisonEtAmendeIn): 
   }
   result__3 = amendeOmissions({ omissionsOuInexactitudesIn: BigInt(1) });
   result1__3 = { amende: result__3.amende };
-  une__1 = R.present([result1__3, loc[43]] as const);
+  une__1 = R.present([result1__3, loc[66]] as const);
   if (une__1.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[56]);
   }
   else if (une__1.tag === "Present") {
     arg = une__1.value;
@@ -427,9 +853,9 @@ export function testSaisonEtAmende(testSaisonEtAmendeIn: TestSaisonEtAmendeIn): 
   }
   result__4 = amendeOmissions({ omissionsOuInexactitudesIn: BigInt(10) });
   result1__4 = { amende: result__4.amende };
-  dix__1 = R.present([result1__4, loc[44]] as const);
+  dix__1 = R.present([result1__4, loc[67]] as const);
   if (dix__1.tag === "Absent") {
-    R.error("NoValue", loc[34]);
+    R.error("NoValue", loc[57]);
   }
   else if (dix__1.tag === "Present") {
     arg = dix__1.value;
@@ -437,9 +863,9 @@ export function testSaisonEtAmende(testSaisonEtAmendeIn: TestSaisonEtAmendeIn): 
   }
   result__5 = amendeOmissions({ omissionsOuInexactitudesIn: BigInt(1000) });
   result1__5 = { amende: result__5.amende };
-  mille__1 = R.present([result1__5, loc[45]] as const);
+  mille__1 = R.present([result1__5, loc[68]] as const);
   if (mille__1.tag === "Absent") {
-    R.error("NoValue", loc[35]);
+    R.error("NoValue", loc[58]);
   }
   else if (mille__1.tag === "Present") {
     arg = mille__1.value;
@@ -447,9 +873,9 @@ export function testSaisonEtAmende(testSaisonEtAmendeIn: TestSaisonEtAmendeIn): 
   }
   result__6 = amendeOmissions({ omissionsOuInexactitudesIn: BigInt(0) });
   result1__6 = { amende: result__6.amende };
-  aucune__1 = R.present([result1__6, loc[46]] as const);
+  aucune__1 = R.present([result1__6, loc[69]] as const);
   if (aucune__1.tag === "Absent") {
-    R.error("NoValue", loc[36]);
+    R.error("NoValue", loc[59]);
   }
   else if (aucune__1.tag === "Present") {
     arg = aucune__1.value;
@@ -457,31 +883,31 @@ export function testSaisonEtAmende(testSaisonEtAmendeIn: TestSaisonEtAmendeIn): 
   }
   if ((!(!onze.saisonniere))) {
     onze;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[63]);
   }
   if ((!douze.saisonniere)) {
     douze;
-    R.error("AssertionFailed", loc[41]);
+    R.error("AssertionFailed", loc[64]);
   }
   if ((!(!quaranteDeux.saisonniere))) {
     quaranteDeux;
-    R.error("AssertionFailed", loc[42]);
+    R.error("AssertionFailed", loc[65]);
   }
   if ((!(une.amende === BigInt(6000)))) {
     une;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[70]);
   }
   if ((!(dix.amende === BigInt(15000)))) {
     dix;
-    R.error("AssertionFailed", loc[48]);
+    R.error("AssertionFailed", loc[71]);
   }
   if ((!(mille.amende === BigInt(1000000)))) {
     mille;
-    R.error("AssertionFailed", loc[49]);
+    R.error("AssertionFailed", loc[72]);
   }
   if ((!(aucune.amende === BigInt(0)))) {
     aucune;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[73]);
   }
   return { onze: onze, douze: douze, quaranteDeux: quaranteDeux, une: une, dix: dix, mille: mille, aucune: aucune };
 }
@@ -498,9 +924,9 @@ export function testMillesime2025(testMillesime2025In: TestMillesime2025In): Tes
   let neufMois__1!: R.Option<readonly [RecettesDeReference, R.SourcePosition]>;
   result = recettesDeReference({ recettesIn: BigInt(333400), dureeEnMoisIn: BigInt(8) });
   result1 = { recettesAjusteesADouzeMois: result.recettesAjusteesADouzeMois, exonereDeCotisationMinimum: result.exonereDeCotisationMinimum, locationNueSoumise: result.locationNueSoumise };
-  huitMois__1 = R.present([result1, loc[53]] as const);
+  huitMois__1 = R.present([result1, loc[76]] as const);
   if (huitMois__1.tag === "Absent") {
-    R.error("NoValue", loc[51]);
+    R.error("NoValue", loc[74]);
   }
   else if (huitMois__1.tag === "Present") {
     arg = huitMois__1.value;
@@ -508,9 +934,9 @@ export function testMillesime2025(testMillesime2025In: TestMillesime2025In): Tes
   }
   result__1 = recettesDeReference({ recettesIn: BigInt(3000000000), dureeEnMoisIn: BigInt(9) });
   result1__1 = { recettesAjusteesADouzeMois: result__1.recettesAjusteesADouzeMois, exonereDeCotisationMinimum: result__1.exonereDeCotisationMinimum, locationNueSoumise: result__1.locationNueSoumise };
-  neufMois__1 = R.present([result1__1, loc[57]] as const);
+  neufMois__1 = R.present([result1__1, loc[80]] as const);
   if (neufMois__1.tag === "Absent") {
-    R.error("NoValue", loc[52]);
+    R.error("NoValue", loc[75]);
   }
   else if (neufMois__1.tag === "Present") {
     arg = neufMois__1.value;
@@ -518,25 +944,126 @@ export function testMillesime2025(testMillesime2025In: TestMillesime2025In): Tes
   }
   if ((!(huitMois.recettesAjusteesADouzeMois === BigInt(500100)))) {
     huitMois;
-    R.error("AssertionFailed", loc[54]);
+    R.error("AssertionFailed", loc[77]);
   }
   if ((!(!huitMois.exonereDeCotisationMinimum))) {
     huitMois;
-    R.error("AssertionFailed", loc[55]);
+    R.error("AssertionFailed", loc[78]);
   }
   if ((!(!huitMois.locationNueSoumise))) {
     huitMois;
-    R.error("AssertionFailed", loc[56]);
+    R.error("AssertionFailed", loc[79]);
   }
   if ((!(neufMois.recettesAjusteesADouzeMois === BigInt(4000000000)))) {
     neufMois;
-    R.error("AssertionFailed", loc[58]);
+    R.error("AssertionFailed", loc[81]);
   }
   if ((!neufMois.locationNueSoumise)) {
     neufMois;
-    R.error("AssertionFailed", loc[59]);
+    R.error("AssertionFailed", loc[82]);
   }
   return { huitMois: huitMois, neufMois: neufMois };
+}
+
+export function testCasesDeLaDeclaration(testCasesDeLaDeclarationIn: TestCasesDeLaDeclarationIn): TestCasesDeLaDeclaration {
+  let r!: CasesDeLaDeclaration;
+  let result!: CasesDeLaDeclaration;
+  let result1!: CasesDeLaDeclaration;
+  let r__1!: R.Option<readonly [CasesDeLaDeclaration, R.SourcePosition]>;
+  let arg!: readonly [CasesDeLaDeclaration, R.SourcePosition];
+  let incoherent!: CasesDeLaDeclaration;
+  let result__1!: CasesDeLaDeclaration;
+  let result1__1!: CasesDeLaDeclaration;
+  let incoherent__1!: R.Option<readonly [CasesDeLaDeclaration, R.SourcePosition]>;
+  result = casesDeLaDeclaration({ motifsIn: [R.inj("FranchissementDuSeuilDeLocationNue", R.UNIT, 4), R.inj("AugmentationDeLaSurface", R.UNIT, 0)], inscriteAuRegistreDeLArtisanatIn: false, surfaceAuDomicileIn: R.absent, cadreB1In: { dateDeCreation: R.date(2020, 3, 1), salaries: R.Decimal.of("3"), apprentis: R.Decimal.of("1"), handicapes: R.Decimal.of("0"), affectesALArtisanat: R.Decimal.of("0"), chiffreDAffaires: BigInt(3000000050), recettesDeLocationNue: BigInt(10000000) }, cadreB2In: { etablissementPrincipal: true, dureeSaisonniereEnSemaines: R.present(BigInt(20)), tempsPartiel: false, eolienne: false, dateDeRaccordement: R.absent, prorataHydraulique: R.present(R.Decimal.of("617/50")) }, biensIn: [{ debutDOccupation: R.date(2020, 3, 1), finDOccupation: R.absent, superficieTotale: R.Decimal.of("120"), professionnel: R.Decimal.of("100"), industriel: R.Decimal.of("0"), commercial: R.Decimal.of("0"), habitation: R.Decimal.of("20"), magasin: R.Decimal.of("60"), entrepot: R.Decimal.of("0"), bureaux: R.Decimal.of("40"), autres: R.Decimal.of("0"), occupation: R.inj("Locataire", R.UNIT, 1), placesDeParking: BigInt(2), surfacePrivativeScm: R.absent, meuble: R.absent, pourcentageDeReduction: R.present(BigInt(75)), premiereAnnee: R.present(BigInt(2024)) }], exonerationIn: R.present({ exoneration: R.inj("CreationEtExtension", R.Decimal.of("50"), 0), cfe: true, cvae: false }) });
+  result1 = { b1SalariesCoherents: result.b1SalariesCoherents, exonereDeCotisationMinimum: result.exonereDeCotisationMinimum, locationNueSoumise: result.locationNueSoumise, motifDeLocationNueIncoherent: result.motifDeLocationNueIncoherent, activiteSaisonniere: result.activiteSaisonniere, prorataHydrauliqueValide: result.prorataHydrauliqueValide, cadreCDu: result.cadreCDu, biensCoherents: result.biensCoherents, exonerationValide: result.exonerationValide };
+  r__1 = R.present([result1, loc[85]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[83]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  result__1 = casesDeLaDeclaration({ motifsIn: [R.inj("FranchissementDuSeuilDeLocationNue", R.UNIT, 4), R.inj("Cessation", R.date(2026, 6, 30), 5)], inscriteAuRegistreDeLArtisanatIn: true, surfaceAuDomicileIn: R.present(R.Decimal.of("15")), cadreB1In: { dateDeCreation: R.date(2010, 1, 1), salaries: R.Decimal.of("1"), apprentis: R.Decimal.of("2"), handicapes: R.Decimal.of("0"), affectesALArtisanat: R.Decimal.of("0"), chiffreDAffaires: BigInt(500000), recettesDeLocationNue: BigInt(9999900) }, cadreB2In: { etablissementPrincipal: false, dureeSaisonniereEnSemaines: R.present(BigInt(42)), tempsPartiel: true, eolienne: false, dateDeRaccordement: R.absent, prorataHydraulique: R.present(R.Decimal.of("10001/100")) }, biensIn: [{ debutDOccupation: R.date(2020, 3, 1), finDOccupation: R.absent, superficieTotale: R.Decimal.of("120"), professionnel: R.Decimal.of("100"), industriel: R.Decimal.of("0"), commercial: R.Decimal.of("0"), habitation: R.Decimal.of("0"), magasin: R.Decimal.of("60"), entrepot: R.Decimal.of("0"), bureaux: R.Decimal.of("40"), autres: R.Decimal.of("0"), occupation: R.inj("Proprietaire", R.UNIT, 0), placesDeParking: BigInt(0), surfacePrivativeScm: R.absent, meuble: R.present(R.inj("AutreLocal", R.UNIT, 2)), pourcentageDeReduction: R.present(BigInt(30)), premiereAnnee: R.absent }], exonerationIn: R.present({ exoneration: R.inj("EntreprisesNouvelles44Sexies", R.UNIT, 1), cfe: false, cvae: false }) });
+  result1__1 = { b1SalariesCoherents: result__1.b1SalariesCoherents, exonereDeCotisationMinimum: result__1.exonereDeCotisationMinimum, locationNueSoumise: result__1.locationNueSoumise, motifDeLocationNueIncoherent: result__1.motifDeLocationNueIncoherent, activiteSaisonniere: result__1.activiteSaisonniere, prorataHydrauliqueValide: result__1.prorataHydrauliqueValide, cadreCDu: result__1.cadreCDu, biensCoherents: result__1.biensCoherents, exonerationValide: result__1.exonerationValide };
+  incoherent__1 = R.present([result1__1, loc[95]] as const);
+  if (incoherent__1.tag === "Absent") {
+    R.error("NoValue", loc[84]);
+  }
+  else if (incoherent__1.tag === "Present") {
+    arg = incoherent__1.value;
+    incoherent = arg[0];
+  }
+  if ((!r.b1SalariesCoherents)) {
+    r;
+    R.error("AssertionFailed", loc[86]);
+  }
+  if ((!(!r.exonereDeCotisationMinimum))) {
+    r;
+    R.error("AssertionFailed", loc[87]);
+  }
+  if ((!r.locationNueSoumise)) {
+    r;
+    R.error("AssertionFailed", loc[88]);
+  }
+  if ((!(!r.motifDeLocationNueIncoherent))) {
+    r;
+    R.error("AssertionFailed", loc[89]);
+  }
+  if ((!r.activiteSaisonniere)) {
+    r;
+    R.error("AssertionFailed", loc[90]);
+  }
+  if ((!r.prorataHydrauliqueValide)) {
+    r;
+    R.error("AssertionFailed", loc[91]);
+  }
+  if ((!r.cadreCDu)) {
+    r;
+    R.error("AssertionFailed", loc[92]);
+  }
+  if ((!r.biensCoherents)) {
+    r;
+    R.error("AssertionFailed", loc[93]);
+  }
+  if ((!r.exonerationValide)) {
+    r;
+    R.error("AssertionFailed", loc[94]);
+  }
+  if ((!(!incoherent.b1SalariesCoherents))) {
+    incoherent;
+    R.error("AssertionFailed", loc[96]);
+  }
+  if ((!incoherent.exonereDeCotisationMinimum)) {
+    incoherent;
+    R.error("AssertionFailed", loc[97]);
+  }
+  if ((!incoherent.motifDeLocationNueIncoherent)) {
+    incoherent;
+    R.error("AssertionFailed", loc[98]);
+  }
+  if ((!(!incoherent.activiteSaisonniere))) {
+    incoherent;
+    R.error("AssertionFailed", loc[99]);
+  }
+  if ((!(!incoherent.prorataHydrauliqueValide))) {
+    incoherent;
+    R.error("AssertionFailed", loc[100]);
+  }
+  if ((!(!incoherent.cadreCDu))) {
+    incoherent;
+    R.error("AssertionFailed", loc[101]);
+  }
+  if ((!(!incoherent.biensCoherents))) {
+    incoherent;
+    R.error("AssertionFailed", loc[102]);
+  }
+  if ((!(!incoherent.exonerationValide))) {
+    incoherent;
+    R.error("AssertionFailed", loc[103]);
+  }
+  return { r: r, incoherent: incoherent };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -680,6 +1207,85 @@ export const __tests: Record<string, () => unknown> = {
     }
     testMillesime2025Test = testMillesime20251;
     return testMillesime2025Test;
+  },
+  "TestCasesDeLaDéclaration": () => {
+    let testCasesDeLaDeclaration1!: TestCasesDeLaDeclaration;
+    let testCasesDeLaDeclarationTest!: TestCasesDeLaDeclaration;
+    testCasesDeLaDeclaration1 = testCasesDeLaDeclaration({  });
+    if ((!(testCasesDeLaDeclaration1.r.b1SalariesCoherents === true))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[11], "Automatic test for b1_salariés_cohérents: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.r.exonereDeCotisationMinimum === false))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[12], "Automatic test for exonéré_de_cotisation_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.r.locationNueSoumise === true))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[13], "Automatic test for location_nue_soumise: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.r.motifDeLocationNueIncoherent === false))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[14], "Automatic test for motif_de_location_nue_incohérent: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.r.activiteSaisonniere === true))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[15], "Automatic test for activité_saisonnière: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.r.prorataHydrauliqueValide === true))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[16], "Automatic test for prorata_hydraulique_valide: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.r.cadreCDu === true))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[17], "Automatic test for cadre_c_dû: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.r.biensCoherents === true))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[18], "Automatic test for biens_cohérents: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.r.exonerationValide === true))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[19], "Automatic test for exonération_valide: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.incoherent.b1SalariesCoherents === false))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[11], "Automatic test for b1_salariés_cohérents: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.incoherent.exonereDeCotisationMinimum === true))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[12], "Automatic test for exonéré_de_cotisation_minimum: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.incoherent.locationNueSoumise === false))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[13], "Automatic test for location_nue_soumise: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.incoherent.motifDeLocationNueIncoherent === true))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[14], "Automatic test for motif_de_location_nue_incohérent: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.incoherent.activiteSaisonniere === false))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[15], "Automatic test for activité_saisonnière: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.incoherent.prorataHydrauliqueValide === false))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[16], "Automatic test for prorata_hydraulique_valide: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.incoherent.cadreCDu === false))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[17], "Automatic test for cadre_c_dû: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.incoherent.biensCoherents === false))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[18], "Automatic test for biens_cohérents: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCasesDeLaDeclaration1.incoherent.exonerationValide === false))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[19], "Automatic test for exonération_valide: inconsistency between interpreter and runtime detected");
+    }
+    testCasesDeLaDeclarationTest = testCasesDeLaDeclaration1;
+    return testCasesDeLaDeclarationTest;
   },
 }
 

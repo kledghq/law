@@ -13,7 +13,7 @@
  */
 
 import * as R from '@kledg/catala-runtime'
-import { cents, money, type LawSource } from './common.js'
+import { cents, count, day, iso, money, type LawSource } from './common.js'
 import { percentOf } from './decimals.js'
 import type { ForMillesime } from './formulaires.js'
 import * as A33 from '../generated/F2033_2026_2033_a.js'
@@ -144,6 +144,69 @@ function reader<K extends string>(table: string, boxes: Boxes<K> | undefined, ta
 
 const amounts = (values: readonly number[] | undefined, name: string) => (values ?? []).map((c, i) => money(c, `${name}[${i}]`))
 
+/**
+ * A "dont" box: a part of the amount of another box (a renvoi, a « dont »
+ * printed beside a line), as the declarant gives it, rounded to the euro.
+ */
+export interface PartOfBox<K extends string = string> {
+  box: K
+  /** Its amount, in whole euros. */
+  amount: number
+  /** The boxes it is part of: added, or subtracted when written '-CT'. */
+  partOf: readonly string[]
+  /** The amount of those boxes, in whole euros. */
+  partOfAmount: number
+  /** The part does not exceed the box it is part of. */
+  within: boolean
+}
+
+/** The "dont" boxes of a table: each rounded to the euro, and whether it fits in its box. */
+export interface PartsOfBoxes<K extends string> {
+  lines: Euros<K>
+  parts: PartOfBox<K>[]
+  /** Every part fits in its box. */
+  allWithin: boolean
+}
+
+interface CatalaPart {
+  caseDuRenvoi: { tag: string }
+  montant: R.Money
+  montantDeLaCase: R.Money
+  comprise: boolean
+}
+
+/** The input name the generated scope gives a box: 'HO' → 'ligneHoIn', '1G' → 'ligne1gIn', 'A10' → 'ligneA10In'. */
+const catalaInput = (code: string) => `ligne${code.charAt(0).toUpperCase()}${code.slice(1).toLowerCase()}In`
+
+/**
+ * Runs a Catala scope of "dont" boxes (Renvois, DontComposants, CasesDont):
+ * `spec` gives, for each box in the order of the form, the boxes it is part
+ * of; `value` the amount in cents of a box, the parts and their boxes alike.
+ */
+function partsOfBoxes<K extends string>(
+  spec: Readonly<Record<K, readonly string[]>>,
+  value: (code: string) => R.Money,
+  run: (input: never) => { renvois: readonly CatalaPart[]; renvoisCompris: boolean },
+): PartsOfBoxes<K> {
+  const codes = Object.keys(spec) as K[]
+  const parents = [...new Set(codes.flatMap((c) => spec[c].map((p) => p.replace(/^-/, ''))))].filter((p) => !(codes as string[]).includes(p))
+  const input = Object.fromEntries([...codes, ...parents].map((c) => [catalaInput(c), value(c)]))
+  const r = run(input as never)
+  const parts = r.renvois.map((p): PartOfBox<K> => {
+    const box = p.caseDuRenvoi.tag.replace(/^Ligne/, '') as K
+    return { box, amount: euros(p.montant), partOf: spec[box], partOfAmount: euros(p.montantDeLaCase), within: p.comprise }
+  })
+  return { lines: Object.fromEntries(parts.map((p) => [p.box, p.amount])) as Euros<K>, parts, allWithin: r.renvoisCompris }
+}
+
+/** A decimal from a number with at most two decimals (an average workforce, a rate in percent). */
+const hundredths = (n: number, name: string): R.Decimal => {
+  const h = Math.round(n * 100)
+  if (!Number.isFinite(n) || Math.abs(n * 100 - h) > 1e-6 || !Number.isSafeInteger(h)) throw new RangeError(`${name} must have at most two decimals, got ${n}`)
+  return new R.Decimal(BigInt(h), 100n)
+}
+const decimalNumber = (d: R.Decimal): number => Number(d.num) / Number(d.den)
+
 /** A holding in hundredths of a percent (10 % = 1000). */
 const holding = (hundredths: number, name: string): R.Decimal => {
   if (!Number.isSafeInteger(hundredths) || hundredths < 0) throw new RangeError(`${name} must be a whole number of hundredths of a percent, got ${hundredths}`)
@@ -178,10 +241,33 @@ export interface Form2033A {
   resultLine: (typeof A33_EQUITY)[number]
   /** Every box of the table on the millésime (taken and computed), in the order of the form; the "dont" boxes of the renvois are not listed. */
   boxes: string[]
+  /** The renvois 193, 195, 197, 199, when given. */
+  renvois?: PartsOfBoxes<keyof typeof A33_RENVOIS>
+  /** 182 and 184, when `fixedAssets` is given. */
+  fixedAssets?: Euros<'182' | '184'>
 }
 
-/** 2033-A-SD, bilan simplifié: totals 044, 048, 096, 098, 110, 112 (assets), 142, 176, 180 (liabilities); `resultLine`: the line of the poste « Résultat de l'exercice » (136). */
-export function form2033ABalanceSheet(input: { millesime: number; boxes: Boxes<A33In> }): ForMillesime<Form2033A> {
+/**
+ * Renvois (1) to (4) of the 2033-A-SD and the boxes each is part of: 193 in
+ * the net financial fixed assets (040 − 042), 197 in the net receivables
+ * (068 − 070 + 072 − 074), 199 in the net other receivables (072 − 074), 195
+ * in the debts (156 to 175, without the deferred income 174).
+ */
+export const A33_RENVOIS = {
+  '193': ['040', '-042'], '197': ['068', '-070', '072', '-074'], '199': ['072', '-074'], '195': ['156', '164', '166', '172', '173', '175'],
+} as const
+
+/**
+ * 2033-A-SD, bilan simplifié: totals 044, 048, 096, 098, 110, 112 (assets), 142, 176, 180 (liabilities); `resultLine`: the line of the poste « Résultat de l'exercice » (136).
+ * `renvois` (193, 195, 197, 199, in cents): each rounded and checked against the lines of `boxes` that carry it (A33_RENVOIS).
+ * `fixedAssets`: renvoi (5), 182 (cost of the fixed assets acquired or created in the exercice) and 184 (sale price of those disposed of, box 584 of the 2033-C-SD).
+ */
+export function form2033ABalanceSheet(input: {
+  millesime: number
+  boxes: Boxes<A33In>
+  renvois?: Boxes<keyof typeof A33_RENVOIS>
+  fixedAssets?: { acquisitionsCostCents: number; disposalsSalePriceCents: number }
+}): ForMillesime<Form2033A> {
   return held(input.millesime, SOURCES_2033, () => {
     const b = reader('2033-A-SD', input.boxes, [A33_FIXED_GROSS, A33_FIXED_DEPRECIATION, A33_CURRENT_GROSS, A33_CURRENT_DEPRECIATION, A33_EQUITY, A33_DEBTS, ['154']])
     const r = pick(input.millesime, A33_25, A33).bilanSimplifie({
@@ -204,6 +290,23 @@ export function form2033ABalanceSheet(input: { millesime: number; boxes: Boxes<A
       balanced: r.equilibre,
       resultLine: pick(input.millesime, A33_25, A33).resultatDeLExercice({}).ligne.tag.replace(/^Ligne/, '') as (typeof A33_EQUITY)[number],
       boxes: boxList(A33_FIXED_GROSS, ['044'], A33_FIXED_DEPRECIATION, ['048'], A33_CURRENT_GROSS, ['096'], A33_CURRENT_DEPRECIATION, ['098', '110', '112'], A33_EQUITY, ['142', '154', '156'], A33_DEBTS, ['176', '180']),
+      ...(input.renvois && {
+        renvois: (() => {
+          const codes = Object.keys(A33_RENVOIS) as (keyof typeof A33_RENVOIS)[]
+          const rv = reader('2033-A-SD (renvois)', input.renvois, [codes])
+          const value = (c: string) => ((codes as string[]).includes(c) ? rv.one(c as keyof typeof A33_RENVOIS) : b.one(c as A33In))
+          return partsOfBoxes(A33_RENVOIS, value, (i) => (input.millesime === 2025 ? A33_25.renvois(i) : A33.renvois(i)))
+        })(),
+      }),
+      ...(input.fixedAssets && {
+        fixedAssets: (() => {
+          const f = pick(input.millesime, A33_25, A33).immobilisationsAcquisesEtCedees({
+            coutDeRevientDesAcquisitionsIn: money(input.fixedAssets.acquisitionsCostCents, 'fixedAssets.acquisitionsCostCents'),
+            ligne584In: money(input.fixedAssets.disposalsSalePriceCents, 'fixedAssets.disposalsSalePriceCents'),
+          })
+          return { '182': euros(f.ligne182), '184': euros(f.ligne184) }
+        })(),
+      }),
     }
   })
 }
@@ -216,7 +319,14 @@ const B33_OTHER = ['280', '290', '294', '300', '306'] as const
 type B33AIn = (typeof B33_OPERATING_INCOME | typeof B33_OPERATING_CHARGES | typeof B33_OTHER)[number]
 
 /** 2033-B-SD, cadre A: totals 232, 264, operating result 270 and profit or loss 310 (signed). */
-export function form2033BAccountingResult(input: { millesime: number; boxes: Boxes<B33AIn> }): ForMillesime<{
+export function form2033BAccountingResult(input: {
+  millesime: number
+  boxes: Boxes<B33AIn>
+  /** Box 018: the form is filed for the income tax (impôt sur le revenu). */
+  incomeTaxReturn?: boolean
+}): ForMillesime<{
+  /** Box 018 ticked, when `incomeTaxReturn` is given. */
+  box018?: boolean
   lines: Euros<'232' | '264' | '270' | '310'>
   /** « 1 – RÉSULTAT D'EXPLOITATION (I – II) | 270 » and « 2 – BÉNÉFICES OU PERTES : Produits (I + III + IV) – Charges (II + V + VI + VII) | 310 ». */
   results: { operating: ResultBox<'270'>; profitOrLoss: ResultBox<'310'> }
@@ -241,6 +351,9 @@ export function form2033BAccountingResult(input: { millesime: number; boxes: Box
         profitOrLoss: { box: '310' as const, plus: ['232', '280', '290'], minus: ['264', '294', '300', '306'] },
       },
       boxes: boxList(B33_OPERATING_INCOME, ['232'], B33_OPERATING_CHARGES, ['264', '270', '280', '290', '294', '300', '306', '310']),
+      ...(input.incomeTaxReturn !== undefined && {
+        box018: pick(input.millesime, B33_25, B33).formulaireDeposeAuTitreDeLIR({ impotSurLeRevenuIn: input.incomeTaxReturn }).ligne018,
+      }),
     }
   })
 }
@@ -262,7 +375,18 @@ export interface TaxResultInput<K extends string> {
   earlierDeficitsCents?: number
 }
 
+/** The exemptions and allowances of the 2033-B-SD that make box 342 (CGI art. 44 sexies to 44 septdecies, 217 undecies and duodecies). */
+export const B33_EXEMPTIONS = ['987', '986', '989', '127', '138', '991', '181', '345', '344', '992', '993'] as const
+/** The « dont » boxes of the 2033-B-SD and the box each is part of: 248 in 330; the exceptional deductions of art. 39 decies to 39 decies G in 350. */
+export const B33_PARTS = {
+  '248': ['330'], '655': ['350'], '643': ['350'], '645': ['350'], '647': ['350'], '648': ['350'], '641': ['350'], '990': ['350'], '649': ['350'],
+} as const
+
 export interface Form2033BTaxResult {
+  /** Box 342 from its detail, when `exemptions` is given. */
+  exemptions?: Euros<'342'>
+  /** The « dont » boxes, when `parts` is given. */
+  parts?: PartsOfBoxes<keyof typeof B33_PARTS>
   lines: Euros<'312' | '314' | '352' | '354' | '356' | '360' | '370' | '372'>
   /** Most that can be carried back: the previous profit within 1 000 000 €. */
   carryBackCeiling: number
@@ -270,11 +394,26 @@ export interface Form2033BTaxResult {
   imputationCeilingCents: number
 }
 
-/** 2033-B-SD, cadre B: from the accounting result (312, 314) to the tax result before (352, 354) and after deficits (356, 360, 370, 372). */
-export function form2033BTaxResult(input: TaxResultInput<(typeof B33_REINTEGRATIONS | typeof B33_DEDUCTIONS)[number]>): ForMillesime<Form2033BTaxResult> {
+/**
+ * 2033-B-SD, cadre B: from the accounting result (312, 314) to the tax result before (352, 354) and after deficits (356, 360, 370, 372).
+ * `exemptions` (987 to 993, in cents): box 342 is their sum, each rounded; it is taken among the deductions when `boxes` has no 342.
+ * `parts` (248, 655 to 649): each rounded and checked against 330 or 350 of `boxes`.
+ */
+export function form2033BTaxResult(
+  input: TaxResultInput<(typeof B33_REINTEGRATIONS | typeof B33_DEDUCTIONS)[number]> & {
+    exemptions?: Boxes<(typeof B33_EXEMPTIONS)[number]>
+    parts?: Boxes<keyof typeof B33_PARTS>
+  },
+): ForMillesime<Form2033BTaxResult> {
   return held(input.millesime, SOURCES_2033, () => {
-    const b = reader('2033-B-SD (B)', input.boxes, [B33_REINTEGRATIONS, B33_DEDUCTIONS])
-    const r = pick(input.millesime, B33_25, B33).resultatFiscal({
+    const m = pick(input.millesime, B33_25, B33)
+    const exemptions = input.exemptions && (() => {
+      const e = reader('2033-B-SD (exonérations)', input.exemptions, [B33_EXEMPTIONS])
+      return m.exonerationsEtAbattements(Object.fromEntries(B33_EXEMPTIONS.map((c) => [catalaInput(c), e.one(c)])) as never).ligne342 as R.Money
+    })()
+    const boxes = exemptions !== undefined && input.boxes?.['342'] === undefined ? { ...input.boxes, '342': cents(exemptions) } : input.boxes
+    const b = reader('2033-B-SD (B)', boxes, [B33_REINTEGRATIONS, B33_DEDUCTIONS])
+    const r = m.resultatFiscal({
       ligne310In: money(input.accountingResultCents, 'accountingResultCents'),
       reintegrationsIn: b.list(B33_REINTEGRATIONS),
       deductionsIn: b.list(B33_DEDUCTIONS),
@@ -289,6 +428,15 @@ export function form2033BTaxResult(input: TaxResultInput<(typeof B33_REINTEGRATI
       },
       carryBackCeiling: euros(r.plafondReportEnArriere),
       imputationCeilingCents: cents(r.plafondImputation),
+      ...(exemptions !== undefined && { exemptions: { '342': euros(exemptions) } }),
+      ...(input.parts && {
+        parts: (() => {
+          const codes = Object.keys(B33_PARTS) as (keyof typeof B33_PARTS)[]
+          const pv = reader('2033-B-SD (dont)', input.parts, [codes])
+          const value = (c: string) => ((codes as string[]).includes(c) ? pv.one(c as keyof typeof B33_PARTS) : b.one(c as (typeof B33_REINTEGRATIONS | typeof B33_DEDUCTIONS)[number]))
+          return partsOfBoxes(B33_PARTS, value, (i) => (input.millesime === 2025 ? B33_25.casesDont(i) : B33.casesDont(i)))
+        })(),
+      }),
     }
   })
 }
@@ -340,6 +488,8 @@ export interface Form2033CGainsInput {
   }>
   /** Régularisations: boxes 590, 594 and 595. */
   boxes?: Boxes<'590' | '594' | '595'>
+  /** Box 579: the gains taxable at 19 % under CGI art. 210 F and 208 C, in cents. */
+  taxableAt19Cents?: number
 }
 
 export interface Form2033CGains {
@@ -348,6 +498,8 @@ export interface Form2033CGains {
   gainOrLoss: number
   /** Columns 5 to 8 add up to the gain or loss. */
   fullySplit: boolean
+  /** Box 579, rounded, when `taxableAt19Cents` is given. */
+  line579?: number
 }
 
 /** 2033-C-SD, cadre III, plus-values et moins-values: totals of the columns and totals after régularisations (585 is left to the declarant). */
@@ -375,6 +527,9 @@ export function form2033CGains(input: Form2033CGainsInput): ForMillesime<Form203
       },
       gainOrLoss: euros(r.plusOuMoinsValue),
       fullySplit: r.ventilationComplete,
+      ...(input.taxableAt19Cents !== undefined && {
+        line579: euros(pick(input.millesime, C33_25, C33).plusValuesTaxablesA19PourCent({ plusValuesIn: money(input.taxableAt19Cents, 'taxableAt19Cents') }).ligne579),
+      }),
     }
   })
 }
@@ -417,12 +572,17 @@ export interface Form2033DMiscellaneousInput {
   /** 398: aids of CGI art. 238 bis; 397: investment of art. 217 octies. */
   patronageAidsCents?: number
   investment217OctiesCents?: number
+  /** Millésime 2025 only: 380, the compulsory personal contributions of the operator, and 326, of which deductible (without CSG-CRDS). */
+  compulsoryContributionsCents?: number
+  compulsoryDeductibleCents?: number
 }
 
 export interface Form2033DMiscellaneous {
   lines: Euros<'381' | '325' | '327' | '374' | '378' | '399' | '398' | '397'>
   /** A « dont » (325 or 327) exceeds 381. */
   dontExceeds: boolean
+  /** Millésime 2025, when 380 or 326 is given: both rounded, and whether 326 fits in 380. */
+  compulsory?: { lines: Euros<'380' | '326'>; within: boolean }
 }
 
 /** 2033-D-SD, cadre III (divers): each amount rounded to the euro; 325 and 327 are part of 381. */
@@ -445,6 +605,16 @@ export function form2033DMiscellaneous(input: Form2033DMiscellaneousInput): ForM
         '378': euros(r.ligne378), '399': euros(r.ligne399), '398': euros(r.ligne398), '397': euros(r.ligne397),
       },
       dontExceeds: r.dontExcessif,
+      ...(input.millesime === 2025 &&
+        (input.compulsoryContributionsCents !== undefined || input.compulsoryDeductibleCents !== undefined) && {
+          compulsory: (() => {
+            const c = D33_25.cotisationsObligatoires({
+              cotisationsObligatoiresIn: m0(input.compulsoryContributionsCents, 'compulsoryContributionsCents'),
+              dontDeductiblesIn: m0(input.compulsoryDeductibleCents, 'compulsoryDeductibleCents'),
+            })
+            return { lines: { '380': euros(c.ligne380), '326': euros(c.ligne326) }, within: c.dontCompris }
+          })(),
+        }),
     }
   })
 }
@@ -508,22 +678,86 @@ const E33_TURNOVER_2025 = ['108', '118', '119', '105'] as const
 const E33_OTHER_INCOME_2025 = ['115', '143', '113', '111', '116', '153'] as const
 const E33_CHARGES = ['121', '145', '125', '310', '133', '148', '128', '135', '150'] as const
 
+export interface Form2033EWorkforce {
+  /** 376 the average workforce; 657, 651, 861 as given. */
+  workforce: { '376': number; '657': number; '651': number; '861': number }
+  /** 657, 651 and 861 each within 376. */
+  withinAverage: boolean
+  /** Box 020 ticked and every condition of the waiver met: form 1330-CVAE-SD need not be filed. */
+  cvae1330Waived: boolean
+  /** 022: 106 brought to twelve months (CGI art. 1586 quinquies), 026 rounded, in whole euros; 023 as given. */
+  lines: Euros<'022' | '026'> & { '023': number }
+  /** 024 and 016: the reference period, yyyy-mm-dd; `ordered` its end is not before its start. */
+  referencePeriod: { '024': string; '016': string; ordered: boolean }
+}
+
+/** The quarter-end workforce, checked. */
+const headcountList = (values: readonly number[]) =>
+  values.map((n, i) => {
+    if (!Number.isSafeInteger(n) || n < 0) throw new RangeError(`quarterEndHeadcounts[${i}] must be a whole number, got ${n}`)
+    return BigInt(n)
+  })
+
+/** The conditions of the waiver of form 1330-CVAE-SD, as the scopes of the 2033-E-SD and 2059-E-SD take them. */
+const waiverInputs = (v: Form2059EWorkforceInput['waiver']) => ({
+  unSeulEtablissementAuSensDeLaCfeIn: v?.singleCfeEstablishment ?? false,
+  salariesPlusDeTroisMoisHorsDeLEntrepriseIn: v?.employeesOffSiteOverThreeMonths ?? false,
+  societeCivileDeMoyensIn: v?.civilSocietyOfMeans ?? false,
+  plusieursActivitesDeNaturesDifferentesIn: v?.severalActivitiesOfDifferentKinds ?? false,
+  plusieursExercicesClosDansLaPeriodeIn: v?.severalExercicesClosed ?? false,
+  fusionDansLaPeriodeIn: v?.merger ?? false,
+  immeublesSansSalarieNiEtablissementEnFranceIn: v?.buildingsWithoutEmployeeNorEstablishment ?? false,
+  exerciceDePlusDe12MoisHorsCreationIn: v?.exerciceOverTwelveMonthsAfterCreation ?? false,
+  regimeDesMicroEntreprisesIn: v?.microEnterprise ?? false,
+})
+
 /**
  * 2033-E-SD: totals 106, 144, 152 and value added 137 (total 1 + total 2 − total 3). Box 310 is the rents line (146 in the notice).
  * Boxes 105 and 116 (transferts de charges) are on the millésime 2025 only.
+ * `workforce`: 376 (average of the quarter-end workforce), 657, 651, 861, the box 020 and the waiver of the 1330-CVAE-SD, 022 (106 of
+ * this call brought to twelve months), 023, 026 and the reference period 024 to 016 (yyyy-mm-dd).
  */
 export function form2033EValueAdded(input: {
   millesime: number
   boxes: Boxes<(typeof E33_TURNOVER_2025 | typeof E33_OTHER_INCOME_2025 | typeof E33_CHARGES)[number] | '117'>
-}): ForMillesime<ValueAdded<'106' | '144' | '152' | '137'>> {
+  workforce?: Form2059EWorkforceInput & { referencePeriod: { start: string; end: string } }
+}): ForMillesime<ValueAdded<'106' | '144' | '152' | '137'> & { workforce?: Form2033EWorkforce }> {
   return held(input.millesime, SOURCES_2033, () => {
     const [turnover, other] = input.millesime === 2025 ? [E33_TURNOVER_2025, E33_OTHER_INCOME_2025] : [E33_TURNOVER, E33_OTHER_INCOME]
     const b = reader('2033-E-SD', input.boxes, [turnover, other, E33_CHARGES, ['117']])
     const r = pick(input.millesime, E33_25, E33).valeurAjoutee({ chiffreDAffairesIn: b.list(turnover), autresProduitsIn: b.list(other), chargesIn: b.list(E33_CHARGES), ligne117In: b.one('117') })
+    const w = input.workforce
+    const workforce = (): Form2033EWorkforce | undefined => {
+      if (!w) return undefined
+      const e = pick(input.millesime, E33_25, E33).effectifsEtMonoEtablissement({
+        effectifsALaFinDesTrimestresIn: headcountList(w.quarterEndHeadcounts),
+        ligne657In: hundredths(w.apprentices ?? 0, 'apprentices'),
+        ligne651In: hundredths(w.disabled ?? 0, 'disabled'),
+        ligne861In: hundredths(w.craftWorkforce ?? 0, 'craftWorkforce'),
+        ligne020In: w.singleEstablishment,
+        ...waiverInputs(w.waiver),
+        ligne106In: r.ligne106,
+        dureeMoisIn: count(w.months, 'months'),
+        dateAppreciationIn: day(`${String(w.taxYear).padStart(4, '0')}-01-01`),
+        ligne023In: BigInt(w.cvaeWorkforce ?? 0),
+        chiffreAffairesDuGroupeIn: money(w.groupTurnoverCents ?? 0, 'groupTurnoverCents'),
+        debutDeLaPeriodeDeReferenceIn: day(w.referencePeriod.start),
+        finDeLaPeriodeDeReferenceIn: day(w.referencePeriod.end),
+      })
+      return {
+        workforce: { '376': decimalNumber(e.ligne376), '657': w.apprentices ?? 0, '651': w.disabled ?? 0, '861': w.craftWorkforce ?? 0 },
+        withinAverage: e.effectifsCompris,
+        cvae1330Waived: e.dispenseDu1330Cvae,
+        lines: { '022': euros(e.ligne022), '026': euros(e.ligne026), '023': w.cvaeWorkforce ?? 0 },
+        referencePeriod: { '024': w.referencePeriod.start, '016': iso(e.ligne016), ordered: e.periodeOrdonnee },
+      }
+    }
+    const wf = workforce()
     return {
       lines: { '106': euros(r.ligne106), '144': euros(r.ligne144), '152': euros(r.ligne152), '137': euros(r.ligne137) },
       carriedToCadreC: euros(r.reportCadreC),
       cvaeReturnDue: r.depot1330Cvae,
+      ...(wf && { workforce: wf }),
     }
   })
 }
@@ -535,19 +769,101 @@ const E59_TURNOVER_2025 = ['OA', 'OK', 'OL', 'OT'] as const
 const E59_OTHER_INCOME_2025 = ['OH', 'OE', 'OF', 'OD', 'OI', 'XT'] as const
 const E59_CHARGES = ['ON', 'OQ', 'OR', 'OS', 'OZ', 'OW', 'OU', 'O9', 'OY'] as const
 
-/** 2059-E-SD: totals OX, OM, OJ and value added OG (total 1 + total 2 − total 3). Boxes OT and OI are on the millésime 2025 only. */
+/** The declaration of the workforce and the cadre of the mono-établissement of the 2059-E-SD. */
+export interface Form2059EWorkforceInput {
+  /** The workforce at the end of each quarter of the exercice (YP is their average). */
+  quarterEndHeadcounts: number[]
+  /** YF (apprentices), YG (disabled workers), RL (workforce of the craft activity): at most two decimals. */
+  apprentices?: number
+  disabled?: number
+  craftWorkforce?: number
+  /** EV: the box « Mono-établissement au sens de la CVAE », ticked. */
+  singleEstablishment: boolean
+  /**
+   * The other conditions of the waiver of form 1330-CVAE-SD (notice): a
+   * single establishment for the CFE; no employee working more than three
+   * months outside the company; not an SCM; not several activities needing
+   * returns of different kinds; not several exercices closed in the
+   * reference period; no merger in it; not a company letting or selling
+   * buildings in France without employee nor establishment there; no
+   * exercice longer than 12 months other than the first; not under the
+   * micro-entreprise régime.
+   */
+  waiver?: {
+    singleCfeEstablishment: boolean
+    employeesOffSiteOverThreeMonths: boolean
+    civilSocietyOfMeans: boolean
+    severalActivitiesOfDifferentKinds: boolean
+    severalExercicesClosed: boolean
+    merger: boolean
+    buildingsWithoutEmployeeNorEstablishment: boolean
+    exerciceOverTwelveMonthsAfterCreation: boolean
+    microEnterprise: boolean
+  }
+  /** Length of the exercice in months, for GX (OX brought to twelve months). */
+  months: number
+  /** Year of imposition of the CVAE: CGI art. 1586 quinquies is read on its 1 January. */
+  taxYear: number
+  /** EY: workforce in the sense of the CVAE. */
+  cvaeWorkforce?: number
+  /** HX: turnover of the economic group (CGI art. 223 A), in cents. */
+  groupTurnoverCents?: number
+}
+
+export interface Form2059EWorkforce {
+  /** YP the average workforce; YF, YG, RL as given. */
+  workforce: { YP: number; YF: number; YG: number; RL: number }
+  /** YF, YG and RL each within YP. */
+  withinAverage: boolean
+  /** EV ticked and every condition of the waiver met: form 1330-CVAE-SD need not be filed. */
+  cvae1330Waived: boolean
+  /** GX: OX brought to twelve months (CGI art. 1586 quinquies), HX rounded, in whole euros; EY as given. */
+  lines: Euros<'GX' | 'HX'> & { EY: number }
+}
+
+/**
+ * 2059-E-SD: totals OX, OM, OJ and value added OG (total 1 + total 2 − total 3). Boxes OT and OI are on the millésime 2025 only.
+ * `workforce`: YP (average of the quarter-end workforce), YF, YG, RL, the box EV and the waiver of the 1330-CVAE-SD, GX (OX of this
+ * call brought to twelve months), EY and HX.
+ */
 export function form2059EValueAdded(input: {
   millesime: number
   boxes: Boxes<(typeof E59_TURNOVER_2025 | typeof E59_OTHER_INCOME_2025 | typeof E59_CHARGES)[number] | 'SA'>
-}): ForMillesime<ValueAdded<'OX' | 'OM' | 'OJ' | 'OG'>> {
+  workforce?: Form2059EWorkforceInput
+}): ForMillesime<ValueAdded<'OX' | 'OM' | 'OJ' | 'OG'> & { workforce?: Form2059EWorkforce }> {
   return held(input.millesime, SOURCES_2050, () => {
     const [turnover, other] = input.millesime === 2025 ? [E59_TURNOVER_2025, E59_OTHER_INCOME_2025] : [E59_TURNOVER, E59_OTHER_INCOME]
     const b = reader('2059-E-SD', input.boxes, [turnover, other, E59_CHARGES, ['SA']])
     const r = pick(input.millesime, E59_25, E59).valeurAjoutee({ chiffreDAffairesIn: b.list(turnover), autresProduitsIn: b.list(other), chargesIn: b.list(E59_CHARGES), ligneSaIn: b.one('SA') })
+    const w = input.workforce
+    const workforce = (): Form2059EWorkforce | undefined => {
+      if (!w) return undefined
+      const e = pick(input.millesime, E59_25, E59).effectifsEtMonoEtablissement({
+        effectifsALaFinDesTrimestresIn: headcountList(w.quarterEndHeadcounts),
+        ligneYfIn: hundredths(w.apprentices ?? 0, 'apprentices'),
+        ligneYgIn: hundredths(w.disabled ?? 0, 'disabled'),
+        ligneRlIn: hundredths(w.craftWorkforce ?? 0, 'craftWorkforce'),
+        ligneEvIn: w.singleEstablishment,
+        ...waiverInputs(w.waiver),
+        ligneOxIn: r.ligneOx,
+        dureeMoisIn: count(w.months, 'months'),
+        dateAppreciationIn: day(`${String(w.taxYear).padStart(4, '0')}-01-01`),
+        ligneEyIn: BigInt(w.cvaeWorkforce ?? 0),
+        chiffreAffairesDuGroupeIn: money(w.groupTurnoverCents ?? 0, 'groupTurnoverCents'),
+      })
+      return {
+        workforce: { YP: decimalNumber(e.ligneYp), YF: w.apprentices ?? 0, YG: w.disabled ?? 0, RL: w.craftWorkforce ?? 0 },
+        withinAverage: e.effectifsCompris,
+        cvae1330Waived: e.dispenseDu1330Cvae,
+        lines: { GX: euros(e.ligneGx), HX: euros(e.ligneHx), EY: w.cvaeWorkforce ?? 0 },
+      }
+    }
+    const wf = workforce()
     return {
       lines: { OX: euros(r.ligneOx), OM: euros(r.ligneOm), OJ: euros(r.ligneOj), OG: euros(r.ligneOg) },
       carriedToCadreC: euros(r.reportCadreC),
       cvaeReturnDue: r.depot1330Cvae,
+      ...(wf && { workforce: wf }),
     }
   })
 }
@@ -669,14 +985,30 @@ const T2050_FIXED_DEPRECIATION_2025 = ['AC', 'CQ', 'AG', 'AI', 'AK', 'AM', 'AO',
 type T2050In =
   | (typeof T2050_FIXED_GROSS_2025 | typeof T2050_FIXED_DEPRECIATION_2025 | typeof T2050_CURRENT_GROSS | typeof T2050_CURRENT_DEPRECIATION | typeof T2050_OTHER)[number]
 
-/** 2050-SD, bilan actif: totals BJ, BK (II), CJ, CK (III), CO and 1A (I to VI), and the net grand total. Boxes AX and AY are on the millésime 2025 only. */
-export function form2050Assets(input: { millesime: number; boxes: Boxes<T2050In> }): ForMillesime<{
+/**
+ * Renvois of the 2050-SD and the boxes each is part of: (2) CP, the part at
+ * less than one year of the net financial fixed assets (CS to BI, column 1
+ * minus column 2); (3) CR, the part at more than one year of the receivables
+ * (BX, BZ, CH net).
+ */
+export const T2050_RENVOIS = {
+  CP: ['CS', '-CT', 'CU', '-CV', 'BB', '-BC', 'BD', '-BE', 'BF', '-BG', 'BH', '-BI'],
+  CR: ['BX', '-BY', 'BZ', '-CA', 'CH', '-CI'],
+} as const
+
+/**
+ * 2050-SD, bilan actif: totals BJ, BK (II), CJ, CK (III), CO and 1A (I to VI), and the net grand total. Boxes AX and AY are on the millésime 2025 only.
+ * `renvois` (CP, CR, in cents): each rounded to the euro and checked against the net of the lines that carry the renvoi (T2050_RENVOIS).
+ */
+export function form2050Assets(input: { millesime: number; boxes: Boxes<T2050In>; renvois?: Boxes<keyof typeof T2050_RENVOIS> }): ForMillesime<{
   lines: Euros<'BJ' | 'BK' | 'CJ' | 'CK' | 'CO' | '1A'>
   netTotal: number
   /** Every box of column 1 (brut) on the millésime, taken and computed, in the order of the form. */
   grossBoxes: string[]
   /** Every box of column 2 (amortissements, dépréciations) on the millésime, in the order of the form. */
   depreciationBoxes: string[]
+  /** The renvois CP and CR, when given. */
+  renvois?: PartsOfBoxes<keyof typeof T2050_RENVOIS>
 }> {
   return held(input.millesime, SOURCES_2050, () => {
     const [gross, depreciation] = input.millesime === 2025 ? [T2050_FIXED_GROSS_2025, T2050_FIXED_DEPRECIATION_2025] : [T2050_FIXED_GROSS, T2050_FIXED_DEPRECIATION]
@@ -696,6 +1028,12 @@ export function form2050Assets(input: { millesime: number; boxes: Boxes<T2050In>
       netTotal: euros(r.netTotalGeneral),
       grossBoxes: boxList(['AA'], gross, ['BJ'], T2050_CURRENT_GROSS, ['CJ', 'CW', 'CM', 'CN', 'CO']),
       depreciationBoxes: boxList(depreciation, ['BK'], T2050_CURRENT_DEPRECIATION, ['CK', '1A']),
+      ...(input.renvois && {
+        renvois: (() => {
+          const rv = reader('2050-SD (renvois)', input.renvois, [['CP', 'CR'] as const])
+          return partsOfBoxes(T2050_RENVOIS, (c) => (c === 'CP' || c === 'CR' ? rv.one(c) : b.one(c as T2050In)), (i) => pick(input.millesime, T2050_25, T2050).renvois(i))
+        })(),
+      }),
     }
   })
 }
@@ -708,12 +1046,25 @@ const T2051_DEBTS = ['DS', 'DT', 'DU', 'DV', 'D1', 'DW', 'DX', 'DY', 'DZ', 'EA',
 const T2051_DEBTS_2025 = ['DS', 'DT', 'DU', 'DV', 'DW', 'DX', 'DY', 'DZ', 'EA', 'EB'] as const
 type T2051In = (typeof T2051_EQUITY | typeof T2051_OTHER_EQUITY | typeof T2051_PROVISIONS | typeof T2051_DEBTS)[number] | 'ED'
 
-/** 2051-SD, bilan passif: totals DL (I), DO (II), DR (III), EC (IV), EE (I to V), compared with the net total of the assets; `resultBox`: the box of the poste « RÉSULTAT DE L'EXERCICE » (DI). Box D1 is on the millésime 2026 only. */
+/**
+ * Renvois of the 2051-SD and the boxes each is part of: (1) 1B in DA; (2)
+ * 1C, 1D, 1E in DC; (3) EF in DD and DF; (4) EG, debts and deferred income
+ * within one year, in EC (total IV); (5) EH in DU.
+ */
+export const T2051_RENVOIS = {
+  '1B': ['DA'], '1C': ['DC'], '1D': ['DC'], '1E': ['DC'], EF: ['DD', 'DF'], EG: ['EC'], EH: ['DU'],
+} as const
+
+/**
+ * 2051-SD, bilan passif: totals DL (I), DO (II), DR (III), EC (IV), EE (I to V), compared with the net total of the assets; `resultBox`: the box of the poste « RÉSULTAT DE L'EXERCICE » (DI). Box D1 is on the millésime 2026 only.
+ * `renvois` (1B to EH, in cents): each rounded to the euro and checked against its poste (T2051_RENVOIS; EG against the total EC computed here).
+ */
 export function form2051Liabilities(input: {
   millesime: number
   boxes: Boxes<T2051In>
   /** Net grand total of the 2050-SD, in cents. */
   netAssetsCents: number
+  renvois?: Boxes<keyof typeof T2051_RENVOIS>
 }): ForMillesime<{
   lines: Euros<'DL' | 'DO' | 'DR' | 'EC' | 'EE'>
   balanced: boolean
@@ -721,6 +1072,8 @@ export function form2051Liabilities(input: {
   resultBox: (typeof T2051_EQUITY)[number]
   /** Every box of the table on the millésime (taken and computed), in the order of the form; the "dont" box EK is not one. */
   boxes: string[]
+  /** The renvois 1B to EH, when given. */
+  renvois?: PartsOfBoxes<keyof typeof T2051_RENVOIS>
 }> {
   return held(input.millesime, SOURCES_2050, () => {
     const debts = input.millesime === 2025 ? T2051_DEBTS_2025 : T2051_DEBTS
@@ -740,6 +1093,14 @@ export function form2051Liabilities(input: {
       balanced: r.equilibre,
       resultBox,
       boxes: boxList(T2051_EQUITY, ['DL'], T2051_OTHER_EQUITY, ['DO'], T2051_PROVISIONS, ['DR'], debts, ['EC', 'ED', 'EE']),
+      ...(input.renvois && {
+        renvois: (() => {
+          const codes = Object.keys(T2051_RENVOIS) as (keyof typeof T2051_RENVOIS)[]
+          const rv = reader('2051-SD (renvois)', input.renvois, [codes])
+          const value = (c: string) => (c === 'EC' ? r.ligneEc : (codes as string[]).includes(c) ? rv.one(c as keyof typeof T2051_RENVOIS) : b.one(c as T2051In))
+          return partsOfBoxes(T2051_RENVOIS, value, (i) => pick(input.millesime, T2051_25, T2051).renvois(i))
+        })(),
+      }),
     }
   })
 }
@@ -805,13 +1166,41 @@ export function form2052IncomeStatement(input: { millesime: number; boxes: Boxes
 }
 
 /**
+ * Renvois (1) to (14) of the 2053-SD, millésime 2026, and the boxes each is
+ * part of (2052-SD boxes, or HH, or another renvoi): HO in FQ, HY and 1G in
+ * FR, HP and HQ in FW, 1H in GF, 1J in GJ + GK + GL, 1K in GR, HX in FW +
+ * HH, RC and RD in HH, A2 in FZ, A5 in A2, A3 in FQ, A4 in GE, A8 in A2,
+ * A10 and A11 in A8, HS in GA.
+ */
+export const T2053_RENVOIS = {
+  HO: ['FQ'], HY: ['FR'], '1G': ['FR'], HP: ['FW'], HQ: ['FW'], '1H': ['GF'], '1J': ['GJ', 'GK', 'GL'], '1K': ['GR'],
+  HX: ['FW', 'HH'], RC: ['HH'], RD: ['HH'], A2: ['FZ'], A5: ['A2'], A3: ['FQ'], A4: ['GE'], A8: ['A2'], A10: ['A8'], A11: ['A8'], HS: ['GA'],
+} as const
+/**
+ * Renvois of the 2053-SD, millésime 2025: the dotations exceptionnelles HG
+ * instead of HH for HX, RC and RD; (9) A1 in FP; (13) A6 (facultatives) and
+ * A9 (obligatoires) in A2, A7 (Madelin) and A8 (plans d'épargne retraite) in
+ * A6.
+ */
+export const T2053_RENVOIS_2025 = {
+  HO: ['FQ'], HY: ['FR'], '1G': ['FR'], HP: ['FW'], HQ: ['FW'], '1H': ['GF'], '1J': ['GJ', 'GK', 'GL'], '1K': ['GR'],
+  HX: ['FW', 'HG'], RC: ['HG'], RD: ['HG'], A1: ['FP'], A2: ['FZ'], A5: ['A2'], A3: ['FQ'], A4: ['GE'], A6: ['A2'], A9: ['A2'], HS: ['GA'], A7: ['A6'], A8: ['A6'],
+} as const
+type T2053Renvoi = keyof typeof T2053_RENVOIS | keyof typeof T2053_RENVOIS_2025
+/** The boxes of the 2052-SD (and HH, HG of the 2053-SD) the renvois are part of. */
+type T2053RenvoiPartOf = 'FP' | 'FQ' | 'FR' | 'FW' | 'GF' | 'GJ' | 'GK' | 'GL' | 'GR' | 'HH' | 'HG' | 'FZ' | 'GE' | 'GA'
+
+/**
  * 2053-SD, compte de résultat (suite): exceptional result HI, total income HL, total charges HM, profit or loss HN (signed).
  * Millésime 2026: the exceptional income HD and charges HH are given. Millésime 2025: they are computed from their lines,
  * HD = HA + HB + HC and HH = HE + HF + HG, and returned.
+ * `renvois`: the renvoi boxes of the millésime (T2053_RENVOIS, T2053_RENVOIS_2025) and the boxes they are part of, in cents
+ * (FR, GF, HH, HG default to those of `boxes`); each rounded to the euro and checked against its box.
  */
 export function form2053Result(input: {
   millesime: number
   boxes: Boxes<'FR' | 'GH' | 'GP' | 'GF' | 'GI' | 'GU' | 'HD' | 'HH' | 'HA' | 'HB' | 'HC' | 'HE' | 'HF' | 'HG' | 'HJ' | 'HK'>
+  renvois?: Boxes<T2053Renvoi | T2053RenvoiPartOf>
 }): ForMillesime<{
   lines: Euros<'HI' | 'HL' | 'HM' | 'HN'> & Partial<Euros<'HD' | 'HH'>>
   /**
@@ -823,6 +1212,8 @@ export function form2053Result(input: {
   results: { exceptional: ResultBox<'HI'>; totalIncome: ResultBox<'HL'>; totalCharges: ResultBox<'HM'>; profitOrLoss: ResultBox<'HN'> }
   /** Every box of the table on the millésime (taken and computed), in the order of the form, without those of the 2052-SD it reads and the "dont" boxes of the renvois (HO, HY, ...). */
   boxes: string[]
+  /** The renvois, when given. */
+  renvois?: PartsOfBoxes<T2053Renvoi>
 }> {
   return held(input.millesime, SOURCES_2050, () => {
     const results = {
@@ -832,6 +1223,17 @@ export function form2053Result(input: {
       profitOrLoss: { box: 'HN' as const, plus: ['HL'], minus: ['HM'] },
     }
     const common = ['FR', 'GH', 'GP', 'GF', 'GI', 'GU', 'HJ', 'HK'] as const
+    const renvois = () => {
+      if (!input.renvois) return {}
+      const spec = input.millesime === 2025 ? T2053_RENVOIS_2025 : T2053_RENVOIS
+      const codes = Object.keys(spec) as T2053Renvoi[]
+      const partOf = [...new Set(Object.values<readonly string[]>(spec).flat())].filter((c) => !(codes as string[]).includes(c)) as T2053RenvoiPartOf[]
+      const rv = reader('2053-SD (renvois)', input.renvois, [codes, partOf])
+      const main = input.boxes as Record<string, number | undefined>
+      const value = (c: string) => (input.renvois?.[c as T2053Renvoi] === undefined && main[c] !== undefined ? money(main[c] as number, `2053-SD ${c}`) : rv.one(c as T2053Renvoi))
+      const run = (i: never) => (input.millesime === 2025 ? T2053_25.renvois(i) : T2053.renvois(i))
+      return { renvois: partsOfBoxes<T2053Renvoi>(spec as unknown as Record<T2053Renvoi, readonly string[]>, value, run) }
+    }
     if (input.millesime === 2025) {
       const b = reader('2053-SD', input.boxes, [common, ['HA', 'HB', 'HC', 'HE', 'HF', 'HG']])
       const r = T2053_25.beneficeOuPerte({
@@ -843,6 +1245,7 @@ export function form2053Result(input: {
         lines: { HD: euros(r.ligneHd), HH: euros(r.ligneHh), HI: euros(r.ligneHi), HL: euros(r.ligneHl), HM: euros(r.ligneHm), HN: euros(r.ligneHn) },
         results,
         boxes: ['HA', 'HB', 'HC', 'HD', 'HE', 'HF', 'HG', 'HH', 'HI', 'HJ', 'HK', 'HL', 'HM', 'HN'],
+        ...renvois(),
       }
     }
     const b = reader('2053-SD', input.boxes, [common, ['HD', 'HH']])
@@ -850,7 +1253,7 @@ export function form2053Result(input: {
       ligneFrIn: b.one('FR'), ligneGhIn: b.one('GH'), ligneGpIn: b.one('GP'), ligneGfIn: b.one('GF'), ligneGiIn: b.one('GI'),
       ligneGuIn: b.one('GU'), ligneHdIn: b.one('HD'), ligneHhIn: b.one('HH'), ligneHjIn: b.one('HJ'), ligneHkIn: b.one('HK'),
     })
-    return { lines: { HI: euros(r.ligneHi), HL: euros(r.ligneHl), HM: euros(r.ligneHm), HN: euros(r.ligneHn) }, results, boxes: ['HD', 'HH', 'HI', 'HJ', 'HK', 'HL', 'HM', 'HN'] }
+    return { lines: { HI: euros(r.ligneHi), HL: euros(r.ligneHl), HM: euros(r.ligneHm), HN: euros(r.ligneHn) }, results, boxes: ['HD', 'HH', 'HI', 'HJ', 'HK', 'HL', 'HM', 'HN'], ...renvois() }
   })
 }
 
@@ -895,7 +1298,21 @@ type T2054Out =
  * those of columns 1 to 3 of cadre A and 1, 2 and 4 of cadre B; the "dont
  * composants" boxes (L9, M1, M2, M3) are not taken.
  */
-export function form2054FixedAssets(input: { millesime: number; boxes: Boxes<T2054In> }): ForMillesime<{ lines: Euros<T2054Out>; negativeValue: boolean }> {
+/**
+ * The « dont composants » boxes of the 2054-SD and the box each is part of.
+ * The form prints them before column 1 of cadre A and the notice says
+ * nothing: read as the part of the components in the gross value at the
+ * opening of the line (KJ, KM, KP, KS).
+ */
+export const T2054_COMPONENTS = { L9: ['KJ'], M1: ['KM'], M2: ['KP'], M3: ['KS'] } as const
+
+/** `components` (L9, M1, M2, M3, in cents): each rounded to the euro and checked against the opening gross value of its line. */
+export function form2054FixedAssets(input: { millesime: number; boxes: Boxes<T2054In>; components?: Boxes<keyof typeof T2054_COMPONENTS> }): ForMillesime<{
+  lines: Euros<T2054Out>
+  negativeValue: boolean
+  /** The « dont composants » boxes, when given. */
+  components?: PartsOfBoxes<keyof typeof T2054_COMPONENTS>
+}> {
   return held(input.millesime, SOURCES_2050, () => {
     const taken: T2054Taken[] = ['opening', 'revaluation', 'increase', 'transferOut', 'disposal', 'origin']
     const groups = [T2054_INTANGIBLE, T2054_TANGIBLE, T2054_FINANCIAL] as const
@@ -935,6 +1352,15 @@ export function form2054FixedAssets(input: { millesime: number; boxes: Boxes<T20
         '0K': euros(r.ligne0k), '0L': euros(r.ligne0l), '0M': euros(r.ligne0m),
       },
       negativeValue: r.valeurNegative,
+      ...(input.components && {
+        components: (() => {
+          const codes = Object.keys(T2054_COMPONENTS) as (keyof typeof T2054_COMPONENTS)[]
+          const cv = reader('2054-SD (composants)', input.components, [codes])
+          const value = (c: string) => ((codes as string[]).includes(c) ? cv.one(c as keyof typeof T2054_COMPONENTS) : b.one(c as T2054In))
+          const run = (i: never) => (input.millesime === 2025 ? T2054_25.dontComposants(i) : T2054.dontComposants(i))
+          return partsOfBoxes(T2054_COMPONENTS, value, run)
+        })(),
+      }),
     }
   })
 }
@@ -1220,6 +1646,8 @@ export interface Form2056 {
   reprisesSplit: boolean
   /** A line ends below zero: more reprises than the provision. */
   negativeAmount: boolean
+  /** Box 10, when `equityMethodDepreciationCents` is given: the depreciation of the titres mis en équivalence at the closing, computed by the rules of CGI art. 39, 1, 5°, rounded to the euro. */
+  line10?: number
 }
 
 /**
@@ -1228,7 +1656,12 @@ export interface Form2056 {
  * not added to total I), total I (3Z, TS, TT, TU), total II (5Z, TV, TW, TX),
  * total III (7B, TY, TZ, UA) and the grand total (7C, UB, UC, UD).
  */
-export function form2056Provisions(input: { millesime: number; boxes: Boxes<T2056In> }): ForMillesime<Form2056> {
+export function form2056Provisions(input: {
+  millesime: number
+  boxes: Boxes<T2056In>
+  /** Box 10: depreciation of the titres mis en équivalence at the closing (CGI art. 39, 1, 5°), as the declarant computes it, in cents. */
+  equityMethodDepreciationCents?: number
+}): ForMillesime<Form2056> {
   return held(input.millesime, SOURCES_2050, () => {
     const [g1, g2, g3] = [T2056_REGULATED, input.millesime === 2025 ? T2056_RISKS_2025 : T2056_RISKS, T2056_IMPAIRMENT]
     const b = reader<T2056In>('2056-SD', input.boxes, [g1.opening, g1.dotations, g1.reprises, g2.opening, g2.dotations, g2.reprises, g3.opening, g3.dotations, g3.reprises, T2056_OTHER])
@@ -1267,6 +1700,13 @@ export function form2056Provisions(input: { millesime: number; boxes: Boxes<T205
       dotationsSplit: r.dotationsVentilees,
       reprisesSplit: r.reprisesVentilees,
       negativeAmount: r.montantNegatif,
+      ...(input.equityMethodDepreciationCents !== undefined && {
+        line10: euros(
+          pick(input.millesime, T2056_25, T2056).titresMisEnEquivalence({
+            montantDeLaDepreciationIn: money(input.equityMethodDepreciationCents, 'equityMethodDepreciationCents'),
+          }).ligne10,
+        ),
+      }),
     }
   })
 }
@@ -1628,7 +2068,20 @@ const A58_XF = ['HT', 'L2', 'L5', '0V', 'K3', 'PA', 'PP', '1F', 'XC', 'PC', 'PB'
 const A58_DEDUCTIONS = ['WT', 'WU', 'WV', 'WH', 'WP', 'WW', 'XB', 'I6', 'WZ', 'XA', 'ZX', 'ZY', 'XD', 'XS', 'XG', 'Y2'] as const
 type A58In = (typeof A58_XE | typeof A58_XW | typeof A58_K7 | typeof A58_REINTEGRATIONS | typeof A58_XF | typeof A58_DEDUCTIONS)[number] | 'WB'
 
+/**
+ * The « dont » boxes of the 2058-A-SD that the totals do not add, and the box
+ * each is part of: RB (rents exempt from reintegration, art. 239 sexies D) in
+ * RA; SW (zone d'entreprises) and SU (excess interest, art. 39-1-3° and 212)
+ * in WQ; the exceptional deductions of art. 39 decies to 39 decies G (X9, YH,
+ * YA, YC, YB, YD, YI, YL) in XG. M8 and ZI are placed by liasseAdjustmentLine.
+ */
+export const A58_PARTS = {
+  RB: ['RA'], SW: ['WQ'], SU: ['WQ'], X9: ['XG'], YH: ['XG'], YA: ['XG'], YC: ['XG'], YB: ['XG'], YD: ['XG'], YI: ['XG'], YL: ['XG'],
+} as const
+
 export interface Form2058A {
+  /** The « dont » boxes (A58_PARTS), when `parts` is given. */
+  parts?: PartsOfBoxes<keyof typeof A58_PARTS>
   lines: Euros<'WA' | 'XE' | 'XW' | 'K7' | 'WR' | 'WS' | 'XF' | 'XH' | 'XI' | 'XJ' | 'ZL' | 'XL' | 'XN' | 'XO'>
   /** Most that can be carried back: the previous profit within 1 000 000 €. */
   carryBackCeiling: number
@@ -1644,7 +2097,7 @@ export interface Form2058A {
  * result (XN or XO). XA is the net deduction of the régime des sociétés
  * mères (the quote-part 2A is not a box of its own here).
  */
-export function form2058ATaxResult(input: TaxResultInput<A58In>): ForMillesime<Form2058A> {
+export function form2058ATaxResult(input: TaxResultInput<A58In> & { parts?: Boxes<keyof typeof A58_PARTS> }): ForMillesime<Form2058A> {
   return held(input.millesime, SOURCES_2050, () => {
     const b = reader('2058-A-SD', input.boxes, [A58_XE, A58_XW, A58_K7, A58_REINTEGRATIONS, A58_XF, A58_DEDUCTIONS, ['WB']])
     const r = pick(input.millesime, A58_25, A58).resultatFiscal({
@@ -1667,6 +2120,15 @@ export function form2058ATaxResult(input: TaxResultInput<A58In>): ForMillesime<F
       },
       carryBackCeiling: euros(r.plafondReportEnArriere),
       imputationCeilingCents: cents(r.plafondImputation),
+      ...(input.parts && {
+        parts: (() => {
+          const codes = Object.keys(A58_PARTS) as (keyof typeof A58_PARTS)[]
+          const pv = reader('2058-A-SD (dont)', input.parts, [codes])
+          const value = (c: string) => ((codes as string[]).includes(c) ? pv.one(c as keyof typeof A58_PARTS) : b.one(c as A58In))
+          const run = (i: never) => (input.millesime === 2025 ? A58_25.casesDont(i) : A58.casesDont(i))
+          return partsOfBoxes(A58_PARTS, value, run)
+        })(),
+      }),
     }
   })
 }
@@ -1735,6 +2197,31 @@ export function form2058BNonDeductibleProvisions(input: {
   })
 }
 
+/**
+ * 2058-B-SD, cadre II and the consequences of the méthode par composants
+ * (CGI art. 237 septies): ZT, the deductible amount of the paid-leave rights
+ * acquired by the employees, dotations of the exercice (régime of CGI art.
+ * 39, 1, 1° bis, first paragraph), rounded to the euro; L1, the amount of
+ * the reintegration (positive) or deduction (negative) at the opening of the
+ * exercice (the form prints only this box of the three columns), and the
+ * net amount at the end (opening − imputations of the exercice).
+ */
+export function form2058BLeaveAndComponents(input: {
+  millesime: number
+  paidLeaveDotationsCents: number
+  componentsOpeningCents?: number
+  componentsImputationsCents?: number
+}): ForMillesime<{ lines: Euros<'ZT' | 'L1'>; componentsNetClosing: number }> {
+  return held(input.millesime, SOURCES_2050, () => {
+    const r = pick(input.millesime, B58_25, B58).cadreIIEtComposants({
+      dotationsCongesPayesIn: money(input.paidLeaveDotationsCents, 'paidLeaveDotationsCents'),
+      montantAuDebutIn: money(input.componentsOpeningCents ?? 0, 'componentsOpeningCents'),
+      imputationsIn: money(input.componentsImputationsCents ?? 0, 'componentsImputationsCents'),
+    })
+    return { lines: { ZT: euros(r.ligneZt), L1: euros(r.ligneL1) }, componentsNetClosing: euros(r.montantNetALaFin) }
+  })
+}
+
 const C58_ORIGINS = ['0C', '0D', '0E'] as const
 const C58_ALLOCATIONS = ['ZB', 'ZD', 'ZE', 'ZF', 'ZG'] as const
 
@@ -1770,6 +2257,89 @@ export function form2058CVat(input: { millesime: number; collectedVatCents: numb
       tvaDeductibleBiensEtServicesIn: money(input.deductibleVatCents, 'deductibleVatCents'),
     })
     return { lines: { YY: euros(r.ligneYy), YZ: euros(r.ligneYz) } }
+  })
+}
+
+const C58_GROUP = ['JA', 'JK', 'JL', 'JM', 'JC', 'JD', 'JN', 'JO', 'JP', 'JF'] as const
+
+/**
+ * 2058-C-SD, cadres « Divers » and « Régime de groupe »: ZK (the highest
+ * interest rate paid to the associés, in percent), ZR (1 when the company
+ * has subsidiaries and holdings to list on the 2059-G-SD, else 0), RG (aid
+ * received that gave the donor the reduction of CGI art. 238 bis, 4), RH
+ * (investment received that gave the investor the exceptional depreciation
+ * of art. 217 octies), the group boxes (the company as if it had never been
+ * a member: JA, JK, JL, JM, JC; the group: JD, JN, JO, JP, JF), rounded to
+ * the euro, and JH (1 the parent, 2 a subsidiary, 0 outside the group
+ * régime: the box stays empty). The SIRET of the parent (JJ) is text the
+ * caller writes.
+ */
+export function form2058CMiscellaneous(input: {
+  millesime: number
+  /** ZK, in percent, at most two decimals (3.5 for 3,50 %). */
+  highestInterestRatePercent?: number
+  subsidiariesAndHoldings: boolean
+  boxes?: Boxes<'RG' | 'RH' | (typeof C58_GROUP)[number]>
+  groupRole?: 'none' | 'parent' | 'subsidiary'
+}): ForMillesime<{ lines: Euros<'RG' | 'RH' | (typeof C58_GROUP)[number]>; ZK: number; ZR: 0 | 1; JH: 0 | 1 | 2 }> {
+  return held(input.millesime, SOURCES_2050, () => {
+    const b = reader('2058-C-SD (divers)', input.boxes, [['RG', 'RH'], C58_GROUP])
+    const m = pick(input.millesime, C58_25, C58)
+    const Q = m.QualiteDansLeGroupe
+    const role = { none: Q.HorsDuRegimeDeGroupe, parent: Q.SocieteMere, subsidiary: Q.SocieteFiliale }[input.groupRole ?? 'none'](null)
+    const zk = hundredths(input.highestInterestRatePercent ?? 0, 'highestInterestRatePercent')
+    const r = m.renseignementsDivers({
+      ligneZkIn: zk,
+      filialesEtParticipationsIn: input.subsidiariesAndHoldings,
+      aidesPercuesIn: b.one('RG'),
+      investissementRecuIn: b.one('RH'),
+      societeJaIn: b.one('JA'), societeJkIn: b.one('JK'), societeJlIn: b.one('JL'), societeJmIn: b.one('JM'), societeJcIn: b.one('JC'),
+      groupeJdIn: b.one('JD'), groupeJnIn: b.one('JN'), groupeJoIn: b.one('JO'), groupeJpIn: b.one('JP'), groupeJfIn: b.one('JF'),
+      qualiteDansLeGroupeIn: role,
+    })
+    return {
+      lines: {
+        RG: euros(r.ligneRg), RH: euros(r.ligneRh),
+        JA: euros(r.ligneJa), JK: euros(r.ligneJk), JL: euros(r.ligneJl), JM: euros(r.ligneJm), JC: euros(r.ligneJc),
+        JD: euros(r.ligneJd), JN: euros(r.ligneJn), JO: euros(r.ligneJo), JP: euros(r.ligneJp), JF: euros(r.ligneJf),
+      },
+      ZK: decimalNumber(zk),
+      ZR: Number(r.ligneZr) as 0 | 1,
+      JH: Number(r.ligneJh) as 0 | 1 | 2,
+    }
+  })
+}
+
+const C58_RBS_BOXES = ['WR', 'XH', 'RD', 'A2', 'SW', 'ZY', 'XD', 'XF', 'JQ', 'JR', 'WB', 'WD', 'SU'] as const
+const C58_RBS_EXCEPTIONAL = ['X9', 'YH', 'YA', 'YB', 'YC', 'YD', 'YI', 'YL'] as const
+
+/**
+ * 2058-C-SD, travailleurs indépendants (millésime 2026 only): the revenu
+ * brut social by the formula of notice 2032-NOT-SD, WR − XH + RD + A2 − SW
+ * + ZY + XD + XF + X9 + YH + YA + YB + YC + YD + YI + YL + JQ − JR (the « ou »
+ * between WR and XH read as the tax result WR − XH); for managers and
+ * partners of a company (not a sole trader nor an EURL) WB, WD and SU also
+ * deducted. Positive in JT, negative in JS. Boxes in cents, each rounded to
+ * the euro.
+ */
+export function form2058CSocialGrossIncome(input: {
+  millesime: number
+  boxes: Boxes<(typeof C58_RBS_BOXES)[number] | (typeof C58_RBS_EXCEPTIONAL)[number]>
+  companyManagerOrPartner: boolean
+}): ForMillesime<{ amountCents: number; lines: Euros<'JS' | 'JT'> }> {
+  // Lines JQ to JT first appear on the millésime 2026.
+  if (input.millesime !== 2026) return { available: false, millesime: input.millesime }
+  return held(input.millesime, SOURCES_2050, () => {
+    const b = reader('2058-C-SD (revenu brut social)', input.boxes, [C58_RBS_BOXES, C58_RBS_EXCEPTIONAL])
+    const r = C58.revenuBrutSocial({
+      ligneWrIn: b.one('WR'), ligneXhIn: b.one('XH'), ligneRdIn: b.one('RD'), ligneA2In: b.one('A2'), ligneSwIn: b.one('SW'),
+      ligneZyIn: b.one('ZY'), ligneXdIn: b.one('XD'), ligneXfIn: b.one('XF'),
+      deductionsExceptionnellesIn: b.list(C58_RBS_EXCEPTIONAL),
+      ligneJqIn: b.one('JQ'), ligneJrIn: b.one('JR'),
+      gerantOuAssocieDeSocieteIn: input.companyManagerOrPartner,
+      ligneWbIn: b.one('WB'), ligneWdIn: b.one('WD'), ligneSuIn: b.one('SU'),
+    })
+    return { amountCents: cents(r.montant), lines: { JS: euros(r.ligneJs), JT: euros(r.ligneJt) } }
   })
 }
 

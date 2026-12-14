@@ -73,6 +73,13 @@ déclaration champ d'application ParamètresImputationDéficits:
   interne texte contenu Texte
   résultat montant_fixe contenu argent
   résultat fraction_excédent contenu décimal
+  # Abandons de créances qui majorent la limite de 1 000 000 € : ceux d'un
+  # accord ou d'une procédure collective (quatrième alinéa du I) et ceux du
+  # 9° du 1 de l'article 39 (cinquième alinéa, version du 31 décembre 2020
+  # seulement).
+  résultat majoration_abandons_procédure contenu booléen
+  résultat majoration_abandons_article_39 contenu booléen
+
 déclaration champ d'application SuiviDesDéficits:
   # Date de clôture de l'exercice.
   entrée date_appréciation contenu date
@@ -245,6 +252,14 @@ champ d'application ParamètresImputationDéficits:
   conséquence égal à 1 000 000 €
   définition fraction_excédent sous condition texte sous forme Cgi209_2013_01_01
   conséquence égal à 50 %
+  # « est majorée du montant des abandons de créances » (accord ou procédure
+  # collective) ; pas d'alinéa sur le 9° du 1 de l'article 39.
+  définition majoration_abandons_procédure sous condition
+    texte sous forme Cgi209_2013_01_01
+  conséquence égal à vrai
+  définition majoration_abandons_article_39 sous condition
+    texte sous forme Cgi209_2013_01_01
+  conséquence égal à faux
 
 champ d'application ImputationDéficits:
   # « La limite de 1 000 000 € mentionnée au troisième alinéa est majorée du
@@ -306,6 +321,14 @@ champ d'application ParamètresImputationDéficits:
   conséquence égal à 1 000 000 €
   définition fraction_excédent sous condition texte sous forme Cgi209_2014_01_01
   conséquence égal à 50 %
+  # « est majorée du montant des abandons de créances » (accord ou procédure
+  # collective) ; pas d'alinéa sur le 9° du 1 de l'article 39.
+  définition majoration_abandons_procédure sous condition
+    texte sous forme Cgi209_2014_01_01
+  conséquence égal à vrai
+  définition majoration_abandons_article_39 sous condition
+    texte sous forme Cgi209_2014_01_01
+  conséquence égal à faux
 
 champ d'application ImputationDéficits:
   # « La limite de 1 000 000 € mentionnée au troisième alinéa est majorée du
@@ -367,6 +390,14 @@ champ d'application ParamètresImputationDéficits:
   conséquence égal à 1 000 000 €
   définition fraction_excédent sous condition texte sous forme Cgi209_2014_12_30
   conséquence égal à 50 %
+  # « est majorée du montant des abandons de créances » (accord ou procédure
+  # collective) ; pas d'alinéa sur le 9° du 1 de l'article 39.
+  définition majoration_abandons_procédure sous condition
+    texte sous forme Cgi209_2014_12_30
+  conséquence égal à vrai
+  définition majoration_abandons_article_39 sous condition
+    texte sous forme Cgi209_2014_12_30
+  conséquence égal à faux
 
 champ d'application ImputationDéficits:
   # « La limite de 1 000 000 € mentionnée au troisième alinéa est majorée du
@@ -429,6 +460,14 @@ champ d'application ParamètresImputationDéficits:
   conséquence égal à 1 000 000 €
   définition fraction_excédent sous condition texte sous forme Cgi209_2017_01_01
   conséquence égal à 50 %
+  # « est majorée du montant desdits abandons de créances » (accord ou
+  # procédure collective) ; pas d'alinéa sur le 9° du 1 de l'article 39.
+  définition majoration_abandons_procédure sous condition
+    texte sous forme Cgi209_2017_01_01
+  conséquence égal à vrai
+  définition majoration_abandons_article_39 sous condition
+    texte sous forme Cgi209_2017_01_01
+  conséquence égal à faux
 
 champ d'application ImputationDéficits:
   # « la limite de 1 000 000 € [...] est majorée du montant desdits abandons de
@@ -491,6 +530,14 @@ champ d'application ParamètresImputationDéficits:
   conséquence égal à 1 000 000 €
   définition fraction_excédent sous condition texte sous forme Cgi209_2018_01_01
   conséquence égal à 50 %
+  # « est majorée du montant desdits abandons de créances » (accord ou
+  # procédure collective) ; pas d'alinéa sur le 9° du 1 de l'article 39.
+  définition majoration_abandons_procédure sous condition
+    texte sous forme Cgi209_2018_01_01
+  conséquence égal à vrai
+  définition majoration_abandons_article_39 sous condition
+    texte sous forme Cgi209_2018_01_01
+  conséquence égal à faux
 
 champ d'application ImputationDéficits:
   # « la limite de 1 000 000 € [...] est majorée du montant desdits abandons de
@@ -553,6 +600,14 @@ champ d'application ParamètresImputationDéficits:
   conséquence égal à 1 000 000 €
   définition fraction_excédent sous condition texte sous forme Cgi209_2019_01_01
   conséquence égal à 50 %
+  # « est majorée du montant desdits abandons de créances » (accord ou
+  # procédure collective) ; pas d'alinéa sur le 9° du 1 de l'article 39.
+  définition majoration_abandons_procédure sous condition
+    texte sous forme Cgi209_2019_01_01
+  conséquence égal à vrai
+  définition majoration_abandons_article_39 sous condition
+    texte sous forme Cgi209_2019_01_01
+  conséquence égal à faux
 
 champ d'application ImputationDéficits:
   # « la limite de 1 000 000 € [...] est majorée du montant desdits abandons de
@@ -615,6 +670,14 @@ champ d'application ParamètresImputationDéficits:
   conséquence égal à 1 000 000 €
   définition fraction_excédent sous condition texte sous forme Cgi209_2020_01_01
   conséquence égal à 50 %
+  # « est majorée du montant desdits abandons de créances » (accord ou
+  # procédure collective) ; pas d'alinéa sur le 9° du 1 de l'article 39.
+  définition majoration_abandons_procédure sous condition
+    texte sous forme Cgi209_2020_01_01
+  conséquence égal à vrai
+  définition majoration_abandons_article_39 sous condition
+    texte sous forme Cgi209_2020_01_01
+  conséquence égal à faux
 
 champ d'application ImputationDéficits:
   # « la limite de 1 000 000 € [...] est majorée du montant desdits abandons de
@@ -682,6 +745,14 @@ champ d'application ParamètresImputationDéficits:
   conséquence égal à 1 000 000 €
   définition fraction_excédent sous condition texte sous forme Cgi209_2020_04_26
   conséquence égal à 50 %
+  # « est majorée du montant desdits abandons de créances » ; « mentionnés
+  # au 9° du 1 de l'article 39 ».
+  définition majoration_abandons_procédure sous condition
+    texte sous forme Cgi209_2020_04_26
+  conséquence égal à vrai
+  définition majoration_abandons_article_39 sous condition
+    texte sous forme Cgi209_2020_04_26
+  conséquence égal à vrai
 
 champ d'application ImputationDéficits:
   # « la limite de 1 000 000 € [...] est majorée du montant desdits abandons de
@@ -746,6 +817,12 @@ champ d'application ParamètresImputationDéficits:
   conséquence égal à 1 000 000 €
   définition fraction_excédent sous condition texte sous forme Cgi209_2020_12_31
   conséquence égal à 50 %
+  définition majoration_abandons_procédure sous condition
+    texte sous forme Cgi209_2020_12_31
+  conséquence égal à vrai
+  définition majoration_abandons_article_39 sous condition
+    texte sous forme Cgi209_2020_12_31
+  conséquence égal à vrai
 
 champ d'application ImputationDéficits:
   étiquette cgi_2020
@@ -983,6 +1060,14 @@ champ d'application ParamètresImputationDéficits:
   conséquence égal à 1 000 000 €
   définition fraction_excédent sous condition texte sous forme Cgi209_2023_12_31
   conséquence égal à 50 %
+  définition majoration_abandons_procédure sous condition
+    texte sous forme Cgi209_2023_12_31
+  conséquence égal à vrai
+  # Le cinquième alinéa (abandons du 9° du 1 de l'article 39) n'est plus
+  # dans cette rédaction.
+  définition majoration_abandons_article_39 sous condition
+    texte sous forme Cgi209_2023_12_31
+  conséquence égal à faux
 
 champ d'application ImputationDéficits:
   étiquette cgi_2024
@@ -1381,11 +1466,20 @@ champ d'application TestAuDelàDe2Puissance31:
 ```catala
 #[test]
 déclaration champ d'application TestParamètres:
+  résultat premier_jour_2013 contenu ParamètresImputationDéficits
+  résultat veille_avril_2020 contenu ParamètresImputationDéficits
+  résultat avril_2020 contenu ParamètresImputationDéficits
   résultat premier_jour_2020 contenu ParamètresImputationDéficits
   résultat premier_jour_2023 contenu ParamètresImputationDéficits
 
 champ d'application TestParamètres:
   # Paramètres du I au premier jour de chaque rédaction.
+  définition premier_jour_2013 égal à résultat de ParamètresImputationDéficits
+    avec { -- date_appréciation: |2013-01-01| }
+  définition veille_avril_2020 égal à résultat de ParamètresImputationDéficits
+    avec { -- date_appréciation: |2020-04-25| }
+  définition avril_2020 égal à résultat de ParamètresImputationDéficits
+    avec { -- date_appréciation: |2020-04-26| }
   définition premier_jour_2020 égal à résultat de ParamètresImputationDéficits
     avec { -- date_appréciation: |2020-12-31| }
   définition premier_jour_2023 égal à résultat de ParamètresImputationDéficits
@@ -1394,6 +1488,17 @@ champ d'application TestParamètres:
   assertion premier_jour_2020.fraction_excédent = 50 %
   assertion premier_jour_2023.montant_fixe = 1 000 000 €
   assertion premier_jour_2023.fraction_excédent = 50 %
+  assertion premier_jour_2020.majoration_abandons_procédure
+  assertion premier_jour_2020.majoration_abandons_article_39
+  assertion premier_jour_2023.majoration_abandons_procédure
+  assertion non premier_jour_2023.majoration_abandons_article_39
+  # Le 9° du 1 de l'article 39 entre dans la rédaction du 26 avril 2020.
+  assertion premier_jour_2013.majoration_abandons_procédure
+  assertion non premier_jour_2013.majoration_abandons_article_39
+  assertion veille_avril_2020.majoration_abandons_procédure
+  assertion non veille_avril_2020.majoration_abandons_article_39
+  assertion avril_2020.majoration_abandons_procédure
+  assertion avril_2020.majoration_abandons_article_39
 
 #[test]
 déclaration champ d'application TestPremièrePériode:

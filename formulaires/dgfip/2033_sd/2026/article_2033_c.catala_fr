@@ -55,7 +55,8 @@ déclaration champ d'application Amortissements:
   résultat total_fin contenu argent
 
 déclaration champ d'application PlusValues:
-  # Colonnes 1, 2 et 4, une valeur par immobilisation cédée.
+  # Colonnes 1, 2 et 4, une valeur par immobilisation cédée (lignes 1 à 10
+  # du cadre III, et un état du même modèle au-delà).
   entrée valeurs_d_actif contenu liste de argent
   entrée amortissements contenu liste de argent
   entrée prix_de_cession contenu liste de argent
@@ -523,6 +524,30 @@ champ d'application CaseDesAmortissements:
       -- Fin: 576)
 ```
 
+### Plus-values taxables à 19 %
+
+Le champ d'application PlusValuesTaxablesÀ19PourCent donne la case 579 : les
+plus-values imposables au taux de 19 % en application des articles 210 F et
+208 C du code général des impôts, que le formulaire fait porter sous le
+cadre III avec un état de calcul joint. Le déclarant donne le montant ; le
+champ l'arrondit à l'euro.
+
+```catala-metadata
+déclaration champ d'application PlusValuesTaxablesÀ19PourCent:
+  # « Plus-values taxables à 19 % (1) | 579 »
+  entrée plus_values contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_579 contenu argent
+```
+
+```catala
+champ d'application PlusValuesTaxablesÀ19PourCent:
+  définition arrondi_de de montant égal à
+    (résultat de F2033_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  définition ligne_579 égal à arrondi_de de plus_values
+```
+
 ### Tests
 
 ```catala
@@ -601,4 +626,14 @@ champ d'application TestCasesDesPostes:
     { -- poste: PosteDesAmortissements.MatérielDeTransport -- colonne: Fin }
   assertion terrains_début.code = 420
   assertion transport_fin.code = 556
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlusValuesTaxablesÀ19PourCent:
+  résultat r contenu PlusValuesTaxablesÀ19PourCent
+
+champ d'application TestPlusValuesTaxablesÀ19PourCent:
+  définition r égal à résultat de PlusValuesTaxablesÀ19PourCent avec { -- plus_values: 30 000 000,50 € }
+  assertion r.ligne_579 = 30 000 001 €
 ```

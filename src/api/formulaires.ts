@@ -284,3 +284,4 @@ export function worksSalesHeading(input: { millesime: number; suppliesLabourAndM
     line2033B: goods ? '214' : '218',
   }
 }
+
