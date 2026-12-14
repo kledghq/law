@@ -2105,7 +2105,16 @@ const LINE_LABELS: Record<LinesTable, Record<string, string>> = {
     "DepreciationSurStocks": "Provisions pour dépréciation sur stocks et en cours",
     "DepreciationSurComptesClients": "Provisions pour dépréciation sur comptes clients",
     "AutresProvisionsPourDepreciation": "Autres provisions pour dépréciation",
-    "TotalDuReleve": "TOTAL"
+    "TotalDuReleve": "TOTAL",
+    "FondsCommercial": "Fonds commercial",
+    "AutresImmobilisationsIncorporelles": "Autres immobilisations incorporelles",
+    "Terrains": "Terrains",
+    "Constructions": "Constructions",
+    "InstallationsTechniques": "Installations techniques, matériel et outillage",
+    "InstallationsGenerales": "Inst. générales, agencements et aménagements divers",
+    "MaterielDeTransport": "Matériel de transport",
+    "AutresImmobilisationsCorporelles": "Autres immobilisations corporelles",
+    "TotalDesAmortissementsDerogatoires": "TOTAL"
   },
   "2055": {
     "FraisDEmissionDEmprunt": "Frais d'émission d'emprunt à étaler",
@@ -2141,7 +2150,10 @@ const LINE_LABELS: Record<LinesTable, Record<string, string>> = {
     "DepreciationSurComptesClients": "Dépréciation sur comptes clients",
     "AutresProvisionsPourDepreciation": "Autres provisions pour dépréciation",
     "TotalIII": "TOTAL III",
-    "TotalGeneral": "TOTAL GÉNÉRAL (I + II + III)"
+    "TotalGeneral": "TOTAL GÉNÉRAL (I + II + III)",
+    "DontDExploitation": "Dont dotations et reprises - d'exploitation",
+    "DontFinancieres": "Dont dotations et reprises - financières",
+    "DontExceptionnelles": "Dont dotations et reprises - exceptionnelles"
   },
   "2057": {
     "CreancesRattacheesADesParticipations": "Créances rattachées à des participations",
@@ -2206,9 +2218,9 @@ export interface LiasseLine {
   line: string
   /** Its label on the form. */
   label: string
-  /** Cadre A or B (2057-SD: A the receivables, B the debts), C (2055-SD cadre C, 2058-C-SD renseignements divers), else A. */
+  /** Cadre A or B (2057-SD: A the receivables, B the debts; 2033-D-SD: A cadre I A, B cadre I B), C (2055-SD cadre C, 2058-C-SD renseignements divers), else A. */
   section: 'A' | 'B' | 'C'
-  /** The boxes of the line in the order of the columns (2033-D, 2056: opening, allowances, reversals, closing; 2057: gross, within one year, over one year; 2055 cadre C: allowances, closing). */
+  /** The boxes of the line in the order of the columns (2033-D cadre I A, 2056: opening, allowances, reversals, closing; 2033-D cadre I B and the three "Dont dotations et reprises" lines of the 2056 (UE to UK): allowances, reversals; 2057: gross, within one year, over one year; 2055 cadre C: allowances, closing). */
   boxes: string[]
   /** An amount, a total, or a "dont" part of the amount of another line (`of`). */
   role: 'amount' | 'total' | 'of'
@@ -2218,8 +2230,14 @@ export interface LiasseLine {
   excluded: string[]
   /** The sense of the balance the line takes. */
   balance: 'any' | 'debit' | 'credit'
-  /** The line depends on a fact the account does not tell (2057: the term of a bank loan at its origin). */
+  /** The line depends on a fact the account does not tell (2057: the term of a bank loan at its origin; 2033-D cadre I B: the asset a derogatory depreciation relates to; 2058-C ES: the part of 6281 paid to trade unions and professional bodies). */
   conditional: boolean
+  /**
+   * 2057-SD: the accounts this line cites with another one, each subdivision
+   * going to the line of the poste it relates to (PCG art. 821-1, note (c):
+   * 4088 on "Fournisseurs" and "Dettes sur immobilisations"); empty elsewhere.
+   */
+  byWhatItRelatesTo: string[]
 }
 
 type LinesScope = {
@@ -2231,6 +2249,7 @@ type LinesScope = {
   sauf: readonly bigint[]
   solde: { tag: string }
   sousCondition: boolean
+  selonCeQuIlsConcernent?: readonly bigint[]
 }
 
 const LINE_BALANCES: Record<string, LiasseLine['balance']> = { TousSoldes: 'any', SoldeDebiteur: 'debit', SoldeCrediteur: 'credit' }
@@ -2247,6 +2266,7 @@ function liasseLine(table: LinesTable, l: LinesScope): LiasseLine {
     excluded: l.sauf.map(String),
     balance: LINE_BALANCES[l.solde.tag],
     conditional: l.sousCondition,
+    byWhatItRelatesTo: (l.selonCeQuIlsConcernent ?? []).map(String),
   }
 }
 
@@ -2281,8 +2301,20 @@ function linesModule(table: LinesTable) {
  * 27684), or for an "autres" line the other accounts of its heading (2033-D
  * "Autres provisions réglementées": 14 without 145). A line no account
  * bears (2056 "Provisions pour reconstitution des gisements", 2057 "Créance
- * représentative de titres prêtés") has none. The renvois at the foot of
- * the tables are not listed.
+ * représentative de titres prêtés") has none. Read with PCG art. 821-1:
+ * an account the IR4 table cites without (D) or (C) goes to its poste
+ * whatever the sense of its balance (2057: 401 debit lowers "Fournisseurs",
+ * 411 credit lowers "Autres créances clients"); 4088 is on two lines
+ * (`byWhatItRelatesTo`); 167 (other equity), 4191 (advances received, a
+ * poste the 2057 lacks), 4091, 169 and 2768 itself (only its subdivisions
+ * are cited) go to no line of the 2057. The 2033-D cadre I B lines take 145
+ * as `conditional` (the asset it relates to); cadre I C has no line (no
+ * account tells whether a provision is deductible). The 2056 "Dont
+ * dotations et reprises" lines (UE to UK) take the 681/686/687 and
+ * 781/786/787 accounts of provisions and depreciation, allowances in the
+ * first box and reversals in the second. The 2058-C ES takes 6281 as
+ * `conditional`; its box ØB (gross wages) is read in the DSN, not in an
+ * account. The renvois at the foot of the 2057 are in `form2057Footnotes`.
  */
 export function liasseTableLines(input: { millesime: number; table: LinesTable }): ForMillesime<{ lines: LiasseLine[] }> {
   const [sources, m2025, m2026] = linesModule(input.table)
@@ -2297,6 +2329,43 @@ export function liasseLinesOfAccount(input: { millesime: number; table: LinesTab
     lines: pick(input.millesime, m2025, m2026)
       .lignesDuCompte({ debutsDuNumeroIn: accountStarts(input.account), soldeDebiteurIn: input.balance === 'debit' })
       .lignes.map((l) => liasseLine(input.table, l)),
+  }))
+}
+
+/** A renvoi at the foot of the 2057-SD. */
+export interface Form2057Footnote {
+  /** VD, VE, VF (cadre A) or VJ, VK, VL (cadre B). */
+  box: 'VD' | 'VE' | 'VF' | 'VJ' | 'VK' | 'VL'
+  /** The lines of `liasseTableLines` (table '2057') where the form calls the renvoi; the accounts are theirs. */
+  lines: string[]
+  /** Loans granted or borrowings taken out during the exercice, repayments during the exercice, or the amount at closing. */
+  amount: 'granted-or-taken' | 'repaid' | 'closing'
+  /** Only the part that concerns partners who are natural persons, a fact the account does not tell (VF, VL). */
+  partnersNaturalPersons: boolean
+}
+
+const FOOTNOTE_AMOUNTS: Record<string, Form2057Footnote['amount']> = { AccordesOuSouscrits: 'granted-or-taken', Rembourses: 'repaid', MontantALaCloture: 'closing' }
+
+/**
+ * The renvois at the foot of the 2057-SD and the lines each one covers, from
+ * the renvoi calls printed on the form: (1) of cadre A on "Prêts" (VD loans
+ * granted, VE repayments obtained during the exercice); (2) of cadre A on
+ * "Prêts" and "Groupe et associés" (VF loans and advances to partners who
+ * are natural persons); (1) of cadre B on the bond, bank and "divers" loan
+ * lines (VJ borrowings taken out, VK repaid during the exercice); (2) of
+ * cadre B on "Emprunts et dettes financières divers" and "Groupe et associés"
+ * (VL). The accounts are those of the lines (169 is on none of them). No
+ * text says whether accrued interest (1688, 27684) or bank overdrafts (51)
+ * count as loans granted, taken out or repaid: the caller decides.
+ */
+export function form2057Footnotes(input: { millesime: number }): ForMillesime<{ footnotes: Form2057Footnote[] }> {
+  return held(input.millesime, SOURCES_2050, () => ({
+    footnotes: pick(input.millesime, T2057_25, T2057).renvoisDuTableau({}).renvois.map((r) => ({
+      box: r.caseDuRenvoi.tag as Form2057Footnote['box'],
+      lines: r.lignes.map((l) => l.tag),
+      amount: FOOTNOTE_AMOUNTS[r.montant.tag],
+      partnersNaturalPersons: r.associesPersonnesPhysiques,
+    })),
   }))
 }
 
