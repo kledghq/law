@@ -576,7 +576,8 @@
         "note": "The average sums left by the associé are computed day by day from the 455 balances (averageSumsLeftCents) and the excess with partnerInterestLimit (simple-sasu.db.test.ts). Partial: the limit rate (BOI-BIC-CHG-50-50-30, CGI 39, 1, 3°) and the legal rate (C. mon. fin. L313-2) are typed by the user; they should come from @kledg/law."
       },
       "law": [
-        "partnerInterestLimit"
+        "partnerInterestLimit",
+        "partnerInterestLimitRate"
       ]
     },
     {
