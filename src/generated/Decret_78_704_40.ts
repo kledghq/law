@@ -18,23 +18,36 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 19, 12, 19, 17, ["Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
-const $P1 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 25, 12, 25, 22, ["Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
-const $P2 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 26, 12, 26, 23, ["Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
-const $P3 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 27, 12, 27, 32, ["Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
-const $P4 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 35, 27, 35, 37, ["Texte applicable", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
-const $P5 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 40, 22, 40, 46, ["Texte applicable", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
-const $P6 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 61, 5, 62, 57, ["Version à compter du 1978-07-07", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
-const $P7 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 63, 32, 63, 65, ["Version à compter du 1978-07-07", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
-const $P8 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 63, 37, 63, 42, ["Version à compter du 1978-07-07", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
-const $P9 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 65, 33, 65, 63, ["Version à compter du 1978-07-07", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
-const $P10 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 66, 42, 66, 84, ["Version à compter du 1978-07-07", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
-const $P11 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 74, 12, 74, 17, ["Tests", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
-const $P12 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 78, 5, 79, 52, ["Tests", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
-const $P13 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 80, 3, 80, 40, ["Tests", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
-const $P14 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 86, 12, 86, 13, ["Tests", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
-const $P15 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 89, 23, 90, 41, ["Tests", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
-const $P16 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 91, 3, 91, 50, ["Tests", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P0 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 21, 12, 21, 17, ["Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P1 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 27, 12, 27, 22, ["Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P2 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 28, 12, 28, 23, ["Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P3 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 29, 12, 29, 32, ["Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P4 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 31, 12, 31, 30, ["Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P5 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 33, 12, 33, 25, ["Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P6 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 36, 12, 36, 30, ["Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P7 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 44, 27, 44, 37, ["Texte applicable", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P8 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 49, 22, 49, 46, ["Texte applicable", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P9 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 70, 5, 71, 57, ["Version à compter du 1978-07-07", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P10 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 72, 32, 72, 65, ["Version à compter du 1978-07-07", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P11 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 72, 37, 72, 42, ["Version à compter du 1978-07-07", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P12 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 74, 33, 74, 63, ["Version à compter du 1978-07-07", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P13 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 75, 42, 75, 84, ["Version à compter du 1978-07-07", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P14 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 77, 40, 77, 50, ["Version à compter du 1978-07-07", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P15 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 79, 35, 79, 45, ["Version à compter du 1978-07-07", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P16 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 82, 40, 82, 50, ["Version à compter du 1978-07-07", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P17 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 90, 12, 90, 17, ["Tests", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P18 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 94, 5, 95, 52, ["Tests", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P19 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 96, 3, 96, 40, ["Tests", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P20 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 102, 12, 102, 13, ["Tests", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P21 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 105, 23, 106, 41, ["Tests", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P22 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 107, 3, 107, 50, ["Tests", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P23 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 108, 3, 108, 33, ["Tests", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P24 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 109, 3, 109, 28, ["Tests", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P25 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 110, 3, 110, 33, ["Tests", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P26 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 116, 12, 116, 13, ["Tests", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P27 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 119, 23, 120, 41, ["Tests", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P28 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 121, 3, 121, 29, ["Tests", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
+const $P29 = R.pos("codes/textes_non_codifies/decrets/decret_78_704/chapitre_2/article_40.catala_fr", 122, 3, 122, 37, ["Tests", "Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil, article 40"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -52,6 +65,9 @@ export interface Convocation {
   readonly applicable: boolean;
   readonly delaiJours: R.Integer;
   readonly dernierJourDEnvoi: R.CDate;
+  readonly lettreRecommandee: boolean;
+  readonly ordreDuJour: boolean;
+  readonly documentsAuSiege: boolean;
 }
 
 export interface TestAvant {
@@ -59,6 +75,10 @@ export interface TestAvant {
 }
 
 export interface TestConvocation {
+  readonly r: Convocation;
+}
+
+export interface TestAvant1978 {
   readonly r: Convocation;
 }
 
@@ -76,7 +96,10 @@ export interface TestAvantIn {
 export interface TestConvocationIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16];
+export interface TestAvant1978In {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -87,12 +110,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(1978, 7, 7)) >= 0)) {
-    texte1 = R.present([R.inj("Decret7870440_1978_07_07", R.UNIT, 1), loc[5]] as const);
+    texte1 = R.present([R.inj("Decret7870440_1978_07_07", R.UNIT, 1), loc[8]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[4]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[7]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -123,12 +146,18 @@ export function convocation(convocationIn: ConvocationIn): Convocation {
   let delaiJours__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
   let dernierJourDEnvoi!: R.CDate;
   let dernierJourDEnvoi__1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let lettreRecommandee!: boolean;
+  let lettreRecommandee__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let ordreDuJour!: boolean;
+  let ordreDuJour__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let documentsAuSiege!: boolean;
+  let documentsAuSiege__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   dateAppreciation = convocationIn.dateAppreciationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[6]] as const);
+  texte = R.present([result1.texte, loc[9]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[11]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -140,7 +169,7 @@ export function convocation(convocationIn: ConvocationIn): Convocation {
   else if (applicable1.tag === "Decret7870440_1978_07_07") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[7]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[10]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -153,7 +182,7 @@ export function convocation(convocationIn: ConvocationIn): Convocation {
   } else {
      delaiJours__1 = BigInt(0);
   }
-  delaiJours__2 = R.present([delaiJours__1, loc[9]] as const);
+  delaiJours__2 = R.present([delaiJours__1, loc[12]] as const);
   if (delaiJours__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -161,7 +190,7 @@ export function convocation(convocationIn: ConvocationIn): Convocation {
     arg = delaiJours__2.value;
     delaiJours = arg[0];
   }
-  dernierJourDEnvoi__1 = R.present([R.subDatDur(R.DateRounding.AbortOnRound, loc[10], dateAppreciation, R.multDurInt(R.duration(0, 0, 1), delaiJours)), loc[10]] as const);
+  dernierJourDEnvoi__1 = R.present([R.subDatDur(R.DateRounding.AbortOnRound, loc[13], dateAppreciation, R.multDurInt(R.duration(0, 0, 1), delaiJours)), loc[13]] as const);
   if (dernierJourDEnvoi__1.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -169,7 +198,31 @@ export function convocation(convocationIn: ConvocationIn): Convocation {
     arg = dernierJourDEnvoi__1.value;
     dernierJourDEnvoi = arg[0];
   }
-  return { applicable: applicable, delaiJours: delaiJours, dernierJourDEnvoi: dernierJourDEnvoi };
+  lettreRecommandee__1 = R.present([applicable, loc[14]] as const);
+  if (lettreRecommandee__1.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (lettreRecommandee__1.tag === "Present") {
+    arg = lettreRecommandee__1.value;
+    lettreRecommandee = arg[0];
+  }
+  ordreDuJour__1 = R.present([applicable, loc[15]] as const);
+  if (ordreDuJour__1.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (ordreDuJour__1.tag === "Present") {
+    arg = ordreDuJour__1.value;
+    ordreDuJour = arg[0];
+  }
+  documentsAuSiege__1 = R.present([applicable, loc[16]] as const);
+  if (documentsAuSiege__1.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (documentsAuSiege__1.tag === "Present") {
+    arg = documentsAuSiege__1.value;
+    documentsAuSiege = arg[0];
+  }
+  return { applicable: applicable, delaiJours: delaiJours, dernierJourDEnvoi: dernierJourDEnvoi, lettreRecommandee: lettreRecommandee, ordreDuJour: ordreDuJour, documentsAuSiege: documentsAuSiege };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -181,9 +234,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(1978, 7, 6) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[12]] as const);
+  texte__1 = R.present([result1.texte, loc[18]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[17]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -197,7 +250,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[13]);
+    R.error("AssertionFailed", loc[19]);
   }
   return { texte: texte };
 }
@@ -209,10 +262,10 @@ export function testConvocation(testConvocationIn: TestConvocationIn): TestConvo
   let r__1!: R.Option<readonly [Convocation, R.SourcePosition]>;
   let arg!: readonly [Convocation, R.SourcePosition];
   result = convocation({ dateAppreciationIn: R.date(2026, 3, 31) });
-  result1 = { applicable: result.applicable, delaiJours: result.delaiJours, dernierJourDEnvoi: result.dernierJourDEnvoi };
-  r__1 = R.present([result1, loc[15]] as const);
+  result1 = { applicable: result.applicable, delaiJours: result.delaiJours, dernierJourDEnvoi: result.dernierJourDEnvoi, lettreRecommandee: result.lettreRecommandee, ordreDuJour: result.ordreDuJour, documentsAuSiege: result.documentsAuSiege };
+  r__1 = R.present([result1, loc[21]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[20]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -220,7 +273,46 @@ export function testConvocation(testConvocationIn: TestConvocationIn): TestConvo
   }
   if ((!(R.compareDate(r.dernierJourDEnvoi, R.date(2026, 3, 16)) === 0))) {
     r;
-    R.error("AssertionFailed", loc[16]);
+    R.error("AssertionFailed", loc[22]);
+  }
+  if ((!r.lettreRecommandee)) {
+    r;
+    R.error("AssertionFailed", loc[23]);
+  }
+  if ((!r.ordreDuJour)) {
+    r;
+    R.error("AssertionFailed", loc[24]);
+  }
+  if ((!r.documentsAuSiege)) {
+    r;
+    R.error("AssertionFailed", loc[25]);
+  }
+  return { r: r };
+}
+
+export function testAvant1978(testAvant1978In: TestAvant1978In): TestAvant1978 {
+  let r!: Convocation;
+  let result!: Convocation;
+  let result1!: Convocation;
+  let r__1!: R.Option<readonly [Convocation, R.SourcePosition]>;
+  let arg!: readonly [Convocation, R.SourcePosition];
+  result = convocation({ dateAppreciationIn: R.date(1978, 7, 6) });
+  result1 = { applicable: result.applicable, delaiJours: result.delaiJours, dernierJourDEnvoi: result.dernierJourDEnvoi, lettreRecommandee: result.lettreRecommandee, ordreDuJour: result.ordreDuJour, documentsAuSiege: result.documentsAuSiege };
+  r__1 = R.present([result1, loc[27]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[26]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(!r.applicable))) {
+    r;
+    R.error("AssertionFailed", loc[28]);
+  }
+  if ((!(!r.lettreRecommandee))) {
+    r;
+    R.error("AssertionFailed", loc[29]);
   }
   return { r: r };
 }
@@ -231,9 +323,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[11], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[17], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[11], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -254,8 +346,51 @@ export const __tests: Record<string, () => unknown> = {
       testConvocation1;
       R.error("AssertionFailed", loc[3], "Automatic test for dernier_jour_d_envoi: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testConvocation1.r.lettreRecommandee === true))) {
+      testConvocation1;
+      R.error("AssertionFailed", loc[4], "Automatic test for lettre_recommandée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testConvocation1.r.ordreDuJour === true))) {
+      testConvocation1;
+      R.error("AssertionFailed", loc[5], "Automatic test for ordre_du_jour: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testConvocation1.r.documentsAuSiege === true))) {
+      testConvocation1;
+      R.error("AssertionFailed", loc[6], "Automatic test for documents_au_siège: inconsistency between interpreter and runtime detected");
+    }
     testConvocationTest = testConvocation1;
     return testConvocationTest;
+  },
+  "TestAvant1978": () => {
+    let testAvant19781!: TestAvant1978;
+    let testAvant1978Test!: TestAvant1978;
+    testAvant19781 = testAvant1978({  });
+    if ((!(testAvant19781.r.applicable === false))) {
+      testAvant19781;
+      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAvant19781.r.delaiJours === BigInt(0)))) {
+      testAvant19781;
+      R.error("AssertionFailed", loc[2], "Automatic test for délai_jours: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testAvant19781.r.dernierJourDEnvoi, R.date(1978, 7, 6)) === 0))) {
+      testAvant19781;
+      R.error("AssertionFailed", loc[3], "Automatic test for dernier_jour_d_envoi: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAvant19781.r.lettreRecommandee === false))) {
+      testAvant19781;
+      R.error("AssertionFailed", loc[4], "Automatic test for lettre_recommandée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAvant19781.r.ordreDuJour === false))) {
+      testAvant19781;
+      R.error("AssertionFailed", loc[5], "Automatic test for ordre_du_jour: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAvant19781.r.documentsAuSiege === false))) {
+      testAvant19781;
+      R.error("AssertionFailed", loc[6], "Automatic test for documents_au_siège: inconsistency between interpreter and runtime detected");
+    }
+    testAvant1978Test = testAvant19781;
+    return testAvant1978Test;
   },
 }
 

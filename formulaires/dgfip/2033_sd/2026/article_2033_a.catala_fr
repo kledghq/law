@@ -25,6 +25,20 @@ créances, dettes...) est laissé au déclarant : les rubriques sont des
 entrées.
 
 ```catala-metadata
+déclaration énumération LigneDesCapitauxPropres:
+  -- Ligne120
+  -- Ligne124
+  -- Ligne126
+  -- Ligne130
+  -- Ligne132
+  -- Ligne134
+  -- Ligne136
+  -- Ligne137
+  -- Ligne140
+
+# La ligne du poste « Résultat de l'exercice ».
+déclaration champ d'application RésultatDeLExercice:
+  résultat ligne contenu LigneDesCapitauxPropres
 déclaration champ d'application BilanSimplifié:
   # Colonne 1, brut : cases 010, 014, 028 et 040.
   entrée actif_immobilisé_brut contenu liste de argent
@@ -57,6 +71,10 @@ déclaration champ d'application BilanSimplifié:
 ```
 
 ```catala
+champ d'application RésultatDeLExercice:
+  # « Résultat de l'exercice | 136 »
+  définition ligne égal à Ligne136
+
 champ d'application BilanSimplifié:
   définition arrondi_de de montant égal à
     (résultat de F2033_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
@@ -600,4 +618,14 @@ champ d'application TestCasesDuTableau:
   assertion existe c parmi r.cases tel que c.case_du_tableau = Case010
   assertion r.résultat_de_l_exercice = Présent contenu Case136
   assertion nombre de r.formules = 0
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLigneDuRésultat:
+  résultat r contenu RésultatDeLExercice
+
+champ d'application TestLigneDuRésultat:
+  définition r égal à résultat de RésultatDeLExercice
+  assertion r.ligne = Ligne136
 ```

@@ -59,6 +59,17 @@ déclaration champ d'application EntrepriseFranchisée:
   résultat dépassement_année_précédente contenu booléen
   résultat dépassement_année_en_cours contenu booléen
   résultat franchisée contenu booléen
+  # « une franchise qui les dispense du paiement de la taxe » (I, I bis).
+  résultat dispense_du_paiement contenu booléen
+
+# I et I bis : la franchise « dispense du paiement de la taxe sur la valeur
+# ajoutée » l'assujetti qui en bénéficie (EntrepriseFranchisée.franchisée)
+# pour ses livraisons de biens et ses prestations de services.
+déclaration champ d'application DispensePaiement:
+  entrée date_appréciation contenu date
+  entrée franchisé contenu booléen
+  interne texte contenu Texte
+  résultat dispensé_du_paiement contenu booléen
 ```
 
 ### Texte applicable
@@ -83,6 +94,11 @@ champ d'application EntrepriseFranchisée:
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
+
+champ d'application DispensePaiement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
 ```
 
 ### Version du 2025-03-01 au 2027-01-01 | LEGIARTI000052488142
@@ -99,6 +115,13 @@ France un chiffre d'affaires, évalué dans les conditions prévues à l'article
 | Année en cours | 93 500 | 41 250 |
 
 ```catala
+champ d'application DispensePaiement:
+  # « bénéficient d'une franchise qui les dispense du paiement de la taxe sur
+  # la valeur ajoutée » (I ; mêmes mots au A du I bis).
+  définition dispensé_du_paiement
+  sous condition texte sous forme Cgi293B
+  conséquence égal à franchisé
+
 champ d'application EntrepriseFranchisée:
   étiquette cgi_293_b_principal
   définition plafond_principal
@@ -200,6 +223,12 @@ champ d'application EntrepriseFranchisée:
     et non dépassement_année_précédente
     et non dépassement_année_en_cours
     et non renonciation
+
+  # I et I bis : la franchise « dispense du paiement de la taxe sur la valeur
+  # ajoutée » les livraisons et prestations de l'assujetti franchisé.
+  définition dispense_du_paiement
+  sous condition texte sous forme Cgi293B
+  conséquence égal à franchisée
 ```
 
 ### Tests
@@ -244,6 +273,7 @@ champ d'application TestConsultant2026:
       -- opérations_métiers: 0 € -- autres_opérations: 0 € }
   }
   assertion non r.franchisée
+  assertion non r.dispense_du_paiement
 
 #[test]
 déclaration champ d'application TestAvocat2026:
@@ -264,4 +294,52 @@ champ d'application TestAvocat2026:
       -- opérations_métiers: 20 000 € -- autres_opérations: 0 € }
   }
   assertion r.franchisée
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDispensePaiement:
+  résultat franchisé contenu DispensePaiement
+  résultat redevable contenu DispensePaiement
+  résultat premier_jour contenu Texte
+
+champ d'application TestDispensePaiement:
+  définition franchisé égal à résultat de DispensePaiement avec {
+    -- date_appréciation: |2026-12-31| -- franchisé: vrai }
+  définition redevable égal à résultat de DispensePaiement avec {
+    -- date_appréciation: |2025-03-01| -- franchisé: faux }
+  définition premier_jour égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2025-03-01| }).texte
+  assertion franchisé.dispensé_du_paiement
+  assertion non redevable.dispensé_du_paiement
+  assertion premier_jour sous forme Cgi293B
+
+#[test]
+déclaration champ d'application TestDispense:
+  résultat premier_jour contenu EntrepriseFranchisée
+  résultat aujourd_hui contenu EntrepriseFranchisée
+
+champ d'application TestDispense:
+  définition premier_jour égal à résultat de EntrepriseFranchisée avec {
+    -- date_appréciation: |2025-03-01| -- activité: Générale
+    -- territoire: vrai -- renonciation: faux
+    -- chiffre_affaires_année_précédente: ChiffreAffaires {
+      -- toutes_opérations: 20 000 € -- prestations_de_services: 20 000 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: ChiffreAffaires {
+      -- toutes_opérations: 5 000 € -- prestations_de_services: 5 000 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € } }
+  définition aujourd_hui égal à résultat de EntrepriseFranchisée avec {
+    -- date_appréciation: |2026-12-13| -- activité: Générale
+    -- territoire: vrai -- renonciation: vrai
+    -- chiffre_affaires_année_précédente: ChiffreAffaires {
+      -- toutes_opérations: 20 000 € -- prestations_de_services: 20 000 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: ChiffreAffaires {
+      -- toutes_opérations: 5 000 € -- prestations_de_services: 5 000 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € } }
+  assertion premier_jour.dispense_du_paiement
+  # Option pour le paiement de la taxe (293 F) : plus de dispense.
+  assertion non aujourd_hui.dispense_du_paiement
 ```

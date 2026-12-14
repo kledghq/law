@@ -302,6 +302,37 @@ Kledg calls `@kledg/law` for it. `inventory.json` is the file to edit;
 `kledg.py inventory-check` fails when a row marked `calls` no longer
 imports the function it names from `@kledg/law`.
 
+## Support by company profile
+
+[SUPPORT.md](SUPPORT.md) answers "does Kledg cover this company?". A
+profile (`support/profiles.json`) fixes some facts about a company, such
+as its legal form and the tax on its profit, among the dimensions of
+`support/dimensions.json`. A row of `inventory.json` may say which
+profiles it concerns with `applies`, e.g. `{"form": ["@sarl-plural"]}`
+for a majority rule of the SARL; a row without it concerns every profile.
+For each profile and domain, SUPPORT.md counts the rules that apply and
+how many are settled. `python3 -I scripts/support.py build` writes
+SUPPORT.md and `support.json` (the same matrix, for Kledg to read);
+`support.py check` fails when a tag is unknown or either file is stale.
+Domains are tagged one at a time; `support/profiles.json` lists the
+domains done, and SUPPORT.md marks the others with *.
+
+The first target is the simplest case, "SASU at IS, simple"
+(`sasu-is-simple`): one associé who is the président (paid or not), no
+employees, a micro or small company, French customers and suppliers, no
+real estate owned. Every obligation of `support/obligations/` that applies
+to SASU at IS names in `cases` the situations it needs beyond that base
+(`employees`, `real-estate-owned`, `eu-trade`, `large-company`...), from
+the small vocabulary `cases` of `support/dimensions.json`; `[]` means every
+such company has it. A profile that lists `cases` gets only the obligations
+whose cases are all among its own: the simple SASU has `president-paid`,
+`dividends`, `loans`, `freelancers`, `vehicles`, `office-or-domiciliation`
+and `common-events`. The obligations it leaves out, when Kledg does not
+support them yet, carry `issue`: the draft in `support/issues/<slug>.md`
+(title, labels, text in French), to replace with the GitHub issue number
+once posted. `support.py check` fails when an obligation of SASU at IS has
+no `cases`, names an unknown case or a missing draft.
+
 ## The npm package
 
 The typed API and the generated code are published as

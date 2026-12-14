@@ -18,31 +18,28 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 22, 12, 22, 17, ["Code des impositions sur les biens et services, article L213-123"])
-const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 32, 12, 32, 22, ["Code des impositions sur les biens et services, article L213-123"])
-const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 33, 12, 33, 20, ["Code des impositions sur les biens et services, article L213-123"])
-const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 41, 27, 41, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L213-123"])
-const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 46, 22, 46, 44, ["Texte applicable", "Code des impositions sur les biens et services, article L213-123"])
-const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 50, 5, 51, 57, ["Texte applicable", "Code des impositions sur les biens et services, article L213-123"])
-const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 52, 32, 52, 65, ["Texte applicable", "Code des impositions sur les biens et services, article L213-123"])
-const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 52, 37, 52, 42, ["Texte applicable", "Code des impositions sur les biens et services, article L213-123"])
-const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 54, 30, 54, 34, ["Texte applicable", "Code des impositions sur les biens et services, article L213-123"])
-const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 80, 38, 80, 43, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L213-123"])
-const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 81, 22, 81, 59, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L213-123"])
-const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 89, 12, 89, 17, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
-const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 93, 5, 94, 52, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
-const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 95, 3, 95, 40, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
-const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 101, 12, 101, 29, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
-const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 102, 12, 102, 21, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
-const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 103, 12, 103, 17, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
-const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 106, 39, 107, 94, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
-const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 108, 31, 109, 94, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
-const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 110, 27, 111, 94, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
-const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 112, 3, 112, 41, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
-const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 113, 3, 113, 39, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
-const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 114, 3, 114, 35, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
-const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 115, 3, 115, 33, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
-const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 116, 3, 116, 31, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
+const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 25, 12, 25, 17, ["Code des impositions sur les biens et services, article L213-123"])
+const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 36, 12, 36, 22, ["Code des impositions sur les biens et services, article L213-123"])
+const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 37, 12, 37, 20, ["Code des impositions sur les biens et services, article L213-123"])
+const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 45, 27, 45, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L213-123"])
+const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 50, 22, 50, 44, ["Texte applicable", "Code des impositions sur les biens et services, article L213-123"])
+const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 65, 5, 66, 57, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L213-123"])
+const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 67, 32, 67, 65, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L213-123"])
+const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 67, 37, 67, 42, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L213-123"])
+const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 69, 5, 69, 10, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L213-123"])
+const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 69, 5, 69, 44, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L213-123"])
+const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 77, 12, 77, 17, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
+const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 81, 5, 82, 52, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
+const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 83, 3, 83, 40, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
+const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 89, 12, 89, 24, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
+const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 90, 12, 90, 21, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
+const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 91, 12, 91, 18, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
+const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 94, 34, 95, 89, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
+const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 96, 31, 97, 89, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
+const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 98, 28, 99, 89, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
+const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 100, 3, 100, 34, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
+const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 101, 3, 101, 35, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
+const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/sous_section_2/paragraphe_7/article_l213_123.catala_fr", 102, 3, 102, 57, ["Tests", "Code des impositions sur les biens et services, article L213-123"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -65,10 +62,10 @@ export interface TestAvant {
   readonly texte: Texte;
 }
 
-export interface TestExoneration {
-  readonly valeurOfficielle: Exoneration;
+export interface TestTimbres {
+  readonly premierJour: Exoneration;
   readonly auDessus: Exoneration;
-  readonly avant: Exoneration;
+  readonly veille: Exoneration;
 }
 
 export interface TexteApplicableIn {
@@ -78,16 +75,16 @@ export interface TexteApplicableIn {
 export interface ExonerationIn {
   readonly dateAppreciationIn: R.CDate;
   readonly timbreIn: boolean;
-  readonly cedeASaValeurOfficielleIn: boolean;
+  readonly aSaValeurOfficielleIn: boolean;
 }
 
 export interface TestAvantIn {
 }
 
-export interface TestExonerationIn {
+export interface TestTimbresIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -122,7 +119,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
 export function exoneration(exonerationIn: ExonerationIn): Exoneration {
   let dateAppreciation!: R.CDate;
   let timbre!: boolean;
-  let cedeASaValeurOfficielle!: boolean;
+  let aSaValeurOfficielle!: boolean;
   let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
   let result!: TexteApplicable;
   let result1!: TexteApplicable;
@@ -132,14 +129,12 @@ export function exoneration(exonerationIn: ExonerationIn): Exoneration {
   let arg!: any;
   let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
   let exoneree!: boolean;
-  let exoneree__1!: R.Option<readonly [boolean, R.SourcePosition]>;
-  let exoneree1!: R.Option<readonly [boolean, R.SourcePosition]>;
-  let exoneree1__1!: boolean;
-  let exoneree11!: Texte;
-  let x!: readonly [boolean, R.SourcePosition];
+  let exoneree__1!: boolean;
+  let exoneree1!: Texte;
+  let exoneree__2!: R.Option<readonly [boolean, R.SourcePosition]>;
   dateAppreciation = exonerationIn.dateAppreciationIn;
   timbre = exonerationIn.timbreIn;
-  cedeASaValeurOfficielle = exonerationIn.cedeASaValeurOfficielleIn;
+  aSaValeurOfficielle = exonerationIn.aSaValeurOfficielleIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
   texte = R.present([result1.texte, loc[5]] as const);
@@ -165,35 +160,24 @@ export function exoneration(exonerationIn: ExonerationIn): Exoneration {
     applicable = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[9]);
+    R.error("NoValue", loc[8]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
-    exoneree11 = arg[0];
+    exoneree1 = arg[0];
   }
-  if (exoneree11.tag === "AucunTexte") {
-    exoneree1__1 = false;
+  if (exoneree1.tag === "AucunTexte") {
+    exoneree__1 = false;
   }
-  else if (exoneree11.tag === "Cibsl213123_2027_01_01") {
-    exoneree1__1 = true;
+  else if (exoneree1.tag === "Cibsl213123_2027_01_01") {
+    exoneree__1 = (timbre && aSaValeurOfficielle);
   }
-  if (exoneree1__1) {
-    exoneree1 = R.present([(timbre && cedeASaValeurOfficielle), loc[10]] as const);
-  } else {
-     exoneree1 = R.absent;
-  }
-  if (exoneree1.tag === "Absent") {
-    exoneree__1 = R.present([false, loc[8]] as const);
-  }
-  else if (exoneree1.tag === "Present") {
-    x = exoneree1.value;
-    exoneree__1 = R.present(x);
-  }
-  if (exoneree__1.tag === "Absent") {
+  exoneree__2 = R.present([exoneree__1, loc[9]] as const);
+  if (exoneree__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
-  else if (exoneree__1.tag === "Present") {
-    arg = exoneree__1.value;
+  else if (exoneree__2.tag === "Present") {
+    arg = exoneree__2.value;
     exoneree = arg[0];
   }
   return { applicable: applicable, exoneree: exoneree };
@@ -206,11 +190,11 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let texte__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let arg!: readonly [Texte, R.SourcePosition];
   let testAvant__1!: boolean;
-  result = texteApplicable({ dateAppreciationIn: R.date(2026, 8, 31) });
+  result = texteApplicable({ dateAppreciationIn: R.date(2026, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[12]] as const);
+  texte__1 = R.present([result1.texte, loc[11]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[10]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -224,76 +208,68 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[13]);
+    R.error("AssertionFailed", loc[12]);
   }
   return { texte: texte };
 }
 
-export function testExoneration(testExonerationIn: TestExonerationIn): TestExoneration {
-  let valeurOfficielle!: Exoneration;
+export function testTimbres(testTimbresIn: TestTimbresIn): TestTimbres {
+  let premierJour!: Exoneration;
   let result!: Exoneration;
   let result1!: Exoneration;
-  let valeurOfficielle__1!: R.Option<readonly [Exoneration, R.SourcePosition]>;
+  let premierJour__1!: R.Option<readonly [Exoneration, R.SourcePosition]>;
   let arg!: readonly [Exoneration, R.SourcePosition];
   let auDessus!: Exoneration;
   let result__1!: Exoneration;
   let result1__1!: Exoneration;
   let auDessus__1!: R.Option<readonly [Exoneration, R.SourcePosition]>;
-  let avant!: Exoneration;
+  let veille!: Exoneration;
   let result__2!: Exoneration;
   let result1__2!: Exoneration;
-  let avant__1!: R.Option<readonly [Exoneration, R.SourcePosition]>;
-  result = exoneration({ dateAppreciationIn: R.date(2027, 1, 1), timbreIn: true, cedeASaValeurOfficielleIn: true });
+  let veille__1!: R.Option<readonly [Exoneration, R.SourcePosition]>;
+  result = exoneration({ dateAppreciationIn: R.date(2027, 1, 1), timbreIn: true, aSaValeurOfficielleIn: true });
   result1 = { applicable: result.applicable, exoneree: result.exoneree };
-  valeurOfficielle__1 = R.present([result1, loc[17]] as const);
-  if (valeurOfficielle__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+  premierJour__1 = R.present([result1, loc[16]] as const);
+  if (premierJour__1.tag === "Absent") {
+    R.error("NoValue", loc[13]);
   }
-  else if (valeurOfficielle__1.tag === "Present") {
-    arg = valeurOfficielle__1.value;
-    valeurOfficielle = arg[0];
+  else if (premierJour__1.tag === "Present") {
+    arg = premierJour__1.value;
+    premierJour = arg[0];
   }
-  result__1 = exoneration({ dateAppreciationIn: R.date(2027, 1, 1), timbreIn: true, cedeASaValeurOfficielleIn: false });
+  result__1 = exoneration({ dateAppreciationIn: R.date(2027, 1, 1), timbreIn: true, aSaValeurOfficielleIn: false });
   result1__1 = { applicable: result__1.applicable, exoneree: result__1.exoneree };
-  auDessus__1 = R.present([result1__1, loc[18]] as const);
+  auDessus__1 = R.present([result1__1, loc[17]] as const);
   if (auDessus__1.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[14]);
   }
   else if (auDessus__1.tag === "Present") {
     arg = auDessus__1.value;
     auDessus = arg[0];
   }
-  result__2 = exoneration({ dateAppreciationIn: R.date(2026, 12, 31), timbreIn: true, cedeASaValeurOfficielleIn: true });
+  result__2 = exoneration({ dateAppreciationIn: R.date(2026, 12, 31), timbreIn: true, aSaValeurOfficielleIn: true });
   result1__2 = { applicable: result__2.applicable, exoneree: result__2.exoneree };
-  avant__1 = R.present([result1__2, loc[19]] as const);
-  if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+  veille__1 = R.present([result1__2, loc[18]] as const);
+  if (veille__1.tag === "Absent") {
+    R.error("NoValue", loc[15]);
   }
-  else if (avant__1.tag === "Present") {
-    arg = avant__1.value;
-    avant = arg[0];
+  else if (veille__1.tag === "Present") {
+    arg = veille__1.value;
+    veille = arg[0];
   }
-  if ((!valeurOfficielle.applicable)) {
-    valeurOfficielle;
-    R.error("AssertionFailed", loc[20]);
-  }
-  if ((!valeurOfficielle.exoneree)) {
-    valeurOfficielle;
-    R.error("AssertionFailed", loc[21]);
+  if ((!premierJour.exoneree)) {
+    premierJour;
+    R.error("AssertionFailed", loc[19]);
   }
   if ((!(!auDessus.exoneree))) {
     auDessus;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[20]);
   }
-  if ((!(!avant.applicable))) {
-    avant;
-    R.error("AssertionFailed", loc[23]);
+  if ((!((!veille.applicable) && (!veille.exoneree)))) {
+    veille;
+    R.error("AssertionFailed", loc[21]);
   }
-  if ((!(!avant.exoneree))) {
-    avant;
-    R.error("AssertionFailed", loc[24]);
-  }
-  return { valeurOfficielle: valeurOfficielle, auDessus: auDessus, avant: avant };
+  return { premierJour: premierJour, auDessus: auDessus, veille: veille };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -302,43 +278,43 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[11], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[10], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[11], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
   },
-  "TestExonération": () => {
-    let testExoneration1!: TestExoneration;
-    let testExonerationTest!: TestExoneration;
-    testExoneration1 = testExoneration({  });
-    if ((!(testExoneration1.valeurOfficielle.applicable === true))) {
-      testExoneration1;
+  "TestTimbres": () => {
+    let testTimbres1!: TestTimbres;
+    let testTimbresTest!: TestTimbres;
+    testTimbres1 = testTimbres({  });
+    if ((!(testTimbres1.premierJour.applicable === true))) {
+      testTimbres1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testExoneration1.valeurOfficielle.exoneree === true))) {
-      testExoneration1;
+    if ((!(testTimbres1.premierJour.exoneree === true))) {
+      testTimbres1;
       R.error("AssertionFailed", loc[2], "Automatic test for exonérée: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testExoneration1.auDessus.applicable === true))) {
-      testExoneration1;
+    if ((!(testTimbres1.auDessus.applicable === true))) {
+      testTimbres1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testExoneration1.auDessus.exoneree === false))) {
-      testExoneration1;
+    if ((!(testTimbres1.auDessus.exoneree === false))) {
+      testTimbres1;
       R.error("AssertionFailed", loc[2], "Automatic test for exonérée: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testExoneration1.avant.applicable === false))) {
-      testExoneration1;
+    if ((!(testTimbres1.veille.applicable === false))) {
+      testTimbres1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testExoneration1.avant.exoneree === false))) {
-      testExoneration1;
+    if ((!(testTimbres1.veille.exoneree === false))) {
+      testTimbres1;
       R.error("AssertionFailed", loc[2], "Automatic test for exonérée: inconsistency between interpreter and runtime detected");
     }
-    testExonerationTest = testExoneration1;
-    return testExonerationTest;
+    testTimbresTest = testTimbres1;
+    return testTimbresTest;
   },
 }
 

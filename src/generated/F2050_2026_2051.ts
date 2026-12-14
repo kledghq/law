@@ -19,44 +19,76 @@ import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 import * as f2050_2026Arrondis from "./F2050_2026_arrondis.js"
 
-const $P0 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 35, 11, 35, 21, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P1 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 36, 12, 36, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P2 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 37, 12, 37, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P3 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 38, 12, 38, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P4 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 39, 12, 39, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P5 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 40, 12, 40, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P6 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 41, 12, 41, 21, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P7 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 47, 5, 47, 97, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P8 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 50, 5, 50, 99, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P9 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 52, 5, 52, 103, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P10 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 54, 5, 54, 93, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P11 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 56, 5, 56, 89, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P12 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 60, 5, 60, 71, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P13 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 61, 31, 61, 71, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P14 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 361, 12, 361, 17, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P15 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 364, 12, 364, 20, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P16 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 366, 12, 366, 34, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P17 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 371, 27, 408, 4, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P18 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 409, 30, 409, 32, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P19 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 410, 44, 410, 62, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P20 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 418, 12, 418, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P21 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 421, 23, 428, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P22 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 429, 3, 429, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P23 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 430, 3, 430, 35, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P24 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 431, 3, 431, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P25 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 432, 3, 432, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P26 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 433, 3, 433, 24, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P27 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 437, 12, 437, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P28 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 440, 23, 447, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P29 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 448, 3, 448, 28, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P30 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 454, 12, 454, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P31 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 457, 23, 457, 49, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P32 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 458, 3, 458, 35, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P33 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 459, 3, 459, 66, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P34 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 459, 44, 459, 66, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P35 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 460, 3, 460, 58, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P36 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 460, 13, 460, 58, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
-const $P37 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr", 461, 3, 461, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P0 = R.pos("modules/f2050_2026_2051.catala_fr", 37, 12, 37, 16, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P1 = R.pos("modules/f2050_2026_2051.catala_fr", 52, 11, 52, 21, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P2 = R.pos("modules/f2050_2026_2051.catala_fr", 53, 12, 53, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P3 = R.pos("modules/f2050_2026_2051.catala_fr", 54, 12, 54, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P4 = R.pos("modules/f2050_2026_2051.catala_fr", 55, 12, 55, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P5 = R.pos("modules/f2050_2026_2051.catala_fr", 56, 12, 56, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P6 = R.pos("modules/f2050_2026_2051.catala_fr", 57, 12, 57, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P7 = R.pos("modules/f2050_2026_2051.catala_fr", 58, 12, 58, 21, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P8 = R.pos("modules/f2050_2026_2051.catala_fr", 64, 26, 64, 32, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P9 = R.pos("modules/f2050_2026_2051.catala_fr", 68, 5, 68, 97, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P10 = R.pos("modules/f2050_2026_2051.catala_fr", 71, 5, 71, 99, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P11 = R.pos("modules/f2050_2026_2051.catala_fr", 73, 5, 73, 103, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P12 = R.pos("modules/f2050_2026_2051.catala_fr", 75, 5, 75, 93, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P13 = R.pos("modules/f2050_2026_2051.catala_fr", 77, 5, 77, 89, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P14 = R.pos("modules/f2050_2026_2051.catala_fr", 81, 5, 81, 71, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P15 = R.pos("modules/f2050_2026_2051.catala_fr", 82, 31, 82, 71, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P16 = R.pos("modules/f2050_2026_2051.catala_fr", 382, 12, 382, 17, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P17 = R.pos("modules/f2050_2026_2051.catala_fr", 385, 12, 385, 20, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P18 = R.pos("modules/f2050_2026_2051.catala_fr", 387, 12, 387, 34, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P19 = R.pos("modules/f2050_2026_2051.catala_fr", 392, 27, 429, 4, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P20 = R.pos("modules/f2050_2026_2051.catala_fr", 430, 30, 430, 32, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P21 = R.pos("modules/f2050_2026_2051.catala_fr", 431, 44, 431, 62, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P22 = R.pos("modules/f2050_2026_2051.catala_fr", 439, 12, 439, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P23 = R.pos("modules/f2050_2026_2051.catala_fr", 442, 23, 449, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P24 = R.pos("modules/f2050_2026_2051.catala_fr", 450, 3, 450, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P25 = R.pos("modules/f2050_2026_2051.catala_fr", 451, 3, 451, 35, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P26 = R.pos("modules/f2050_2026_2051.catala_fr", 452, 3, 452, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P27 = R.pos("modules/f2050_2026_2051.catala_fr", 453, 3, 453, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P28 = R.pos("modules/f2050_2026_2051.catala_fr", 454, 3, 454, 24, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P29 = R.pos("modules/f2050_2026_2051.catala_fr", 458, 12, 458, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P30 = R.pos("modules/f2050_2026_2051.catala_fr", 461, 23, 468, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P31 = R.pos("modules/f2050_2026_2051.catala_fr", 469, 3, 469, 28, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P32 = R.pos("modules/f2050_2026_2051.catala_fr", 475, 12, 475, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P33 = R.pos("modules/f2050_2026_2051.catala_fr", 478, 23, 478, 49, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P34 = R.pos("modules/f2050_2026_2051.catala_fr", 479, 3, 479, 35, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P35 = R.pos("modules/f2050_2026_2051.catala_fr", 480, 3, 480, 66, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P36 = R.pos("modules/f2050_2026_2051.catala_fr", 480, 44, 480, 66, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P37 = R.pos("modules/f2050_2026_2051.catala_fr", 481, 3, 481, 58, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P38 = R.pos("modules/f2050_2026_2051.catala_fr", 481, 13, 481, 58, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P39 = R.pos("modules/f2050_2026_2051.catala_fr", 482, 3, 482, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P40 = R.pos("modules/f2050_2026_2051.catala_fr", 488, 12, 488, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P41 = R.pos("modules/f2050_2026_2051.catala_fr", 491, 23, 491, 54, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P42 = R.pos("modules/f2050_2026_2051.catala_fr", 492, 3, 492, 28, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+const $P43 = R.pos("modules/f2050_2026_2051.catala_fr", 492, 13, 492, 28, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition"])
+
+export type CaseDesCapitauxPropres =
+  | R.Enum<"CaseDA", R.Unit>
+  | R.Enum<"CaseDB", R.Unit>
+  | R.Enum<"CaseDC", R.Unit>
+  | R.Enum<"CaseDD", R.Unit>
+  | R.Enum<"CaseDE", R.Unit>
+  | R.Enum<"CaseDF", R.Unit>
+  | R.Enum<"CaseDG", R.Unit>
+  | R.Enum<"CaseDH", R.Unit>
+  | R.Enum<"CaseDI", R.Unit>
+  | R.Enum<"CaseDJ", R.Unit>
+  | R.Enum<"CaseDK", R.Unit>;
+export const CaseDesCapitauxPropres = {
+  CaseDA: (v: R.Unit): CaseDesCapitauxPropres => R.inj("CaseDA", v, 0),
+  CaseDB: (v: R.Unit): CaseDesCapitauxPropres => R.inj("CaseDB", v, 1),
+  CaseDC: (v: R.Unit): CaseDesCapitauxPropres => R.inj("CaseDC", v, 2),
+  CaseDD: (v: R.Unit): CaseDesCapitauxPropres => R.inj("CaseDD", v, 3),
+  CaseDE: (v: R.Unit): CaseDesCapitauxPropres => R.inj("CaseDE", v, 4),
+  CaseDF: (v: R.Unit): CaseDesCapitauxPropres => R.inj("CaseDF", v, 5),
+  CaseDG: (v: R.Unit): CaseDesCapitauxPropres => R.inj("CaseDG", v, 6),
+  CaseDH: (v: R.Unit): CaseDesCapitauxPropres => R.inj("CaseDH", v, 7),
+  CaseDI: (v: R.Unit): CaseDesCapitauxPropres => R.inj("CaseDI", v, 8),
+  CaseDJ: (v: R.Unit): CaseDesCapitauxPropres => R.inj("CaseDJ", v, 9),
+  CaseDK: (v: R.Unit): CaseDesCapitauxPropres => R.inj("CaseDK", v, 10),
+} as const
 
 export type CaseDuFormulaire =
   | R.Enum<"DA", R.Unit>
@@ -154,6 +186,10 @@ export const ColonneDeLaCase = {
   Passif: (v: R.Unit): ColonneDeLaCase => R.inj("Passif", v, 0),
 } as const
 
+export interface ResultatDeLExercice {
+  readonly case__1: CaseDesCapitauxPropres;
+}
+
 export interface BilanPassif {
   readonly ligneDl: R.Money;
   readonly ligneDo: R.Money;
@@ -197,6 +233,13 @@ export interface TestCasesDuTableau {
   readonly r: CasesDuTableau;
 }
 
+export interface TestCaseDuResultat {
+  readonly r: ResultatDeLExercice;
+}
+
+export interface ResultatDeLExerciceIn {
+}
+
 export interface BilanPassifIn {
   readonly capitauxPropresIn: readonly (R.Money)[];
   readonly autresFondsPropresIn: readonly (R.Money)[];
@@ -218,7 +261,25 @@ export interface TestPassifDesequilibreIn {
 export interface TestCasesDuTableauIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37];
+export interface TestCaseDuResultatIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43];
+
+export function resultatDeLExercice(resultatDeLExerciceIn: ResultatDeLExerciceIn): ResultatDeLExercice {
+  let case1!: CaseDesCapitauxPropres;
+  let case1__1!: R.Option<readonly [CaseDesCapitauxPropres, R.SourcePosition]>;
+  let arg!: readonly [CaseDesCapitauxPropres, R.SourcePosition];
+  case1__1 = R.present([R.inj("CaseDI", R.UNIT, 8), loc[8]] as const);
+  if (case1__1.tag === "Absent") {
+    R.error("NoValue", loc[0]);
+  }
+  else if (case1__1.tag === "Present") {
+    arg = case1__1.value;
+    case1 = arg[0];
+  }
+  return { case__1: case1 };
+}
 
 export function bilanPassif(bilanPassifIn: BilanPassifIn): BilanPassif {
   let capitauxPropres!: readonly (R.Money)[];
@@ -258,9 +319,9 @@ export function bilanPassif(bilanPassifIn: BilanPassifIn): BilanPassif {
                 let arg!: readonly [R.Money, R.SourcePosition];
                 result = f2050_2026Arrondis.arrondiFiscal({ montantIn: montant });
                 result1 = { montantArrondi: result.montantArrondi };
-                arrondiDe__1 = R.present([result1.montantArrondi, loc[7]] as const);
+                arrondiDe__1 = R.present([result1.montantArrondi, loc[9]] as const);
                 if (arrondiDe__1.tag === "Absent") {
-                  R.error("NoValue", loc[0]);
+                  R.error("NoValue", loc[1]);
                 }
                 else if (arrondiDe__1.tag === "Present") {
                   arg = arrondiDe__1.value;
@@ -270,9 +331,9 @@ export function bilanPassif(bilanPassifIn: BilanPassifIn): BilanPassif {
   ligneDl__1 = (total: R.Money, x: R.Money): R.Money => {
                  return (total + arrondiDe(x));
   };
-  ligneDl__2 = R.present([R.fold(ligneDl__1, BigInt(0), capitauxPropres), loc[8]] as const);
+  ligneDl__2 = R.present([R.fold(ligneDl__1, BigInt(0), capitauxPropres), loc[10]] as const);
   if (ligneDl__2.tag === "Absent") {
-    R.error("NoValue", loc[1]);
+    R.error("NoValue", loc[2]);
   }
   else if (ligneDl__2.tag === "Present") {
     arg = ligneDl__2.value;
@@ -281,9 +342,9 @@ export function bilanPassif(bilanPassifIn: BilanPassifIn): BilanPassif {
   ligneDo__1 = (total__1: R.Money, x__1: R.Money): R.Money => {
                  return (total__1 + arrondiDe(x__1));
   };
-  ligneDo__2 = R.present([R.fold(ligneDo__1, BigInt(0), autresFondsPropres), loc[9]] as const);
+  ligneDo__2 = R.present([R.fold(ligneDo__1, BigInt(0), autresFondsPropres), loc[11]] as const);
   if (ligneDo__2.tag === "Absent") {
-    R.error("NoValue", loc[2]);
+    R.error("NoValue", loc[3]);
   }
   else if (ligneDo__2.tag === "Present") {
     arg = ligneDo__2.value;
@@ -292,9 +353,9 @@ export function bilanPassif(bilanPassifIn: BilanPassifIn): BilanPassif {
   ligneDr__1 = (total__2: R.Money, x__2: R.Money): R.Money => {
                  return (total__2 + arrondiDe(x__2));
   };
-  ligneDr__2 = R.present([R.fold(ligneDr__1, BigInt(0), provisions), loc[10]] as const);
+  ligneDr__2 = R.present([R.fold(ligneDr__1, BigInt(0), provisions), loc[12]] as const);
   if (ligneDr__2.tag === "Absent") {
-    R.error("NoValue", loc[3]);
+    R.error("NoValue", loc[4]);
   }
   else if (ligneDr__2.tag === "Present") {
     arg = ligneDr__2.value;
@@ -303,25 +364,25 @@ export function bilanPassif(bilanPassifIn: BilanPassifIn): BilanPassif {
   ligneEc__1 = (total__3: R.Money, x__3: R.Money): R.Money => {
                  return (total__3 + arrondiDe(x__3));
   };
-  ligneEc__2 = R.present([R.fold(ligneEc__1, BigInt(0), dettes), loc[11]] as const);
+  ligneEc__2 = R.present([R.fold(ligneEc__1, BigInt(0), dettes), loc[13]] as const);
   if (ligneEc__2.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[5]);
   }
   else if (ligneEc__2.tag === "Present") {
     arg = ligneEc__2.value;
     ligneEc = arg[0];
   }
-  ligneEe__1 = R.present([((((ligneDl + ligneDo) + ligneDr) + ligneEc) + arrondiDe(ligneEd)), loc[12]] as const);
+  ligneEe__1 = R.present([((((ligneDl + ligneDo) + ligneDr) + ligneEc) + arrondiDe(ligneEd)), loc[14]] as const);
   if (ligneEe__1.tag === "Absent") {
-    R.error("NoValue", loc[5]);
+    R.error("NoValue", loc[6]);
   }
   else if (ligneEe__1.tag === "Present") {
     arg = ligneEe__1.value;
     ligneEe = arg[0];
   }
-  equilibre__1 = R.present([(ligneEe === arrondiDe(totalNetActif)), loc[13]] as const);
+  equilibre__1 = R.present([(ligneEe === arrondiDe(totalNetActif)), loc[15]] as const);
   if (equilibre__1.tag === "Absent") {
-    R.error("NoValue", loc[6]);
+    R.error("NoValue", loc[7]);
   }
   else if (equilibre__1.tag === "Present") {
     arg = equilibre__1.value;
@@ -336,33 +397,33 @@ export function casesDuTableau(casesDuTableauIn: CasesDuTableauIn): CasesDuTable
   let arg!: any;
   let formules!: readonly (Formule)[];
   let formules__1!: R.Option<readonly [readonly (Formule)[], R.SourcePosition]>;
-  let resultatDeLExercice!: R.Option<CaseDuFormulaire>;
-  let resultatDeLExercice__1!: R.Option<readonly [R.Option<CaseDuFormulaire>, R.SourcePosition]>;
-  cases__1 = R.present([[{ caseDuTableau: R.inj("DA", R.UNIT, 0), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DB", R.UNIT, 1), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EK", R.UNIT, 2), role: R.inj("Dont", R.inj("DC", R.UNIT, 3), 4), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DC", R.UNIT, 3), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DD", R.UNIT, 4), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DE", R.UNIT, 5), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("B1", R.UNIT, 6), role: R.inj("Dont", R.inj("DF", R.UNIT, 7), 4), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DF", R.UNIT, 7), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EJ", R.UNIT, 8), role: R.inj("Dont", R.inj("DG", R.UNIT, 9), 4), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DG", R.UNIT, 9), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DH", R.UNIT, 10), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DI", R.UNIT, 11), role: R.inj("ResultatDeLExercice", R.UNIT, 3), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DJ", R.UNIT, 12), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DK", R.UNIT, 13), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DL", R.UNIT, 14), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DM", R.UNIT, 15), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DN", R.UNIT, 16), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DO", R.UNIT, 17), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DP", R.UNIT, 18), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DQ", R.UNIT, 19), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DR", R.UNIT, 20), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DS", R.UNIT, 21), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DT", R.UNIT, 22), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DU", R.UNIT, 23), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EI", R.UNIT, 24), role: R.inj("Dont", R.inj("DV", R.UNIT, 25), 4), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DV", R.UNIT, 25), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("D1", R.UNIT, 26), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DW", R.UNIT, 27), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DX", R.UNIT, 28), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DY", R.UNIT, 29), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DZ", R.UNIT, 30), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EA", R.UNIT, 31), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EB", R.UNIT, 32), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EC", R.UNIT, 33), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("ED", R.UNIT, 34), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EE", R.UNIT, 35), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Passif", R.UNIT, 0) }], loc[17]] as const);
+  let resultatDeLExercice1!: R.Option<CaseDuFormulaire>;
+  let resultatDeLExercice1__1!: R.Option<readonly [R.Option<CaseDuFormulaire>, R.SourcePosition]>;
+  cases__1 = R.present([[{ caseDuTableau: R.inj("DA", R.UNIT, 0), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DB", R.UNIT, 1), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EK", R.UNIT, 2), role: R.inj("Dont", R.inj("DC", R.UNIT, 3), 4), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DC", R.UNIT, 3), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DD", R.UNIT, 4), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DE", R.UNIT, 5), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("B1", R.UNIT, 6), role: R.inj("Dont", R.inj("DF", R.UNIT, 7), 4), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DF", R.UNIT, 7), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EJ", R.UNIT, 8), role: R.inj("Dont", R.inj("DG", R.UNIT, 9), 4), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DG", R.UNIT, 9), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DH", R.UNIT, 10), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DI", R.UNIT, 11), role: R.inj("ResultatDeLExercice", R.UNIT, 3), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DJ", R.UNIT, 12), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DK", R.UNIT, 13), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DL", R.UNIT, 14), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DM", R.UNIT, 15), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DN", R.UNIT, 16), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DO", R.UNIT, 17), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DP", R.UNIT, 18), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DQ", R.UNIT, 19), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DR", R.UNIT, 20), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DS", R.UNIT, 21), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DT", R.UNIT, 22), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DU", R.UNIT, 23), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EI", R.UNIT, 24), role: R.inj("Dont", R.inj("DV", R.UNIT, 25), 4), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DV", R.UNIT, 25), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("D1", R.UNIT, 26), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DW", R.UNIT, 27), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DX", R.UNIT, 28), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DY", R.UNIT, 29), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DZ", R.UNIT, 30), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EA", R.UNIT, 31), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EB", R.UNIT, 32), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EC", R.UNIT, 33), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("ED", R.UNIT, 34), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EE", R.UNIT, 35), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Passif", R.UNIT, 0) }], loc[19]] as const);
   if (cases__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[16]);
   }
   else if (cases__1.tag === "Present") {
     arg = cases__1.value;
     cases = arg[0];
   }
-  formules__1 = R.present([[], loc[18]] as const);
+  formules__1 = R.present([[], loc[20]] as const);
   if (formules__1.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[17]);
   }
   else if (formules__1.tag === "Present") {
     arg = formules__1.value;
     formules = arg[0];
   }
-  resultatDeLExercice__1 = R.present([R.present(R.inj("DI", R.UNIT, 11)), loc[19]] as const);
-  if (resultatDeLExercice__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+  resultatDeLExercice1__1 = R.present([R.present(R.inj("DI", R.UNIT, 11)), loc[21]] as const);
+  if (resultatDeLExercice1__1.tag === "Absent") {
+    R.error("NoValue", loc[18]);
   }
-  else if (resultatDeLExercice__1.tag === "Present") {
-    arg = resultatDeLExercice__1.value;
-    resultatDeLExercice = arg[0];
+  else if (resultatDeLExercice1__1.tag === "Present") {
+    arg = resultatDeLExercice1__1.value;
+    resultatDeLExercice1 = arg[0];
   }
-  return { cases: cases, formules: formules, resultatDeLExercice: resultatDeLExercice };
+  return { cases: cases, formules: formules, resultatDeLExercice: resultatDeLExercice1 };
 }
 
 export function testPassif(testPassifIn: TestPassifIn): TestPassif {
@@ -373,9 +434,9 @@ export function testPassif(testPassifIn: TestPassifIn): TestPassif {
   let arg!: readonly [BilanPassif, R.SourcePosition];
   result = bilanPassif({ capitauxPropresIn: [BigInt(2000000000), BigInt(0), BigInt(0), BigInt(200000000), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(102049900)], autresFondsPropresIn: [], provisionsIn: [BigInt(10000000), BigInt(0)], dettesIn: [BigInt(0), BigInt(0), BigInt(150000000), BigInt(0), BigInt(0), BigInt(0), BigInt(30000000), BigInt(10000000)], ligneEdIn: BigInt(0), totalNetActifIn: BigInt(2502049900) });
   result1 = { ligneDl: result.ligneDl, ligneDo: result.ligneDo, ligneDr: result.ligneDr, ligneEc: result.ligneEc, ligneEe: result.ligneEe, equilibre: result.equilibre };
-  r__1 = R.present([result1, loc[21]] as const);
+  r__1 = R.present([result1, loc[23]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[22]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -383,23 +444,23 @@ export function testPassif(testPassifIn: TestPassifIn): TestPassif {
   }
   if ((!(r.ligneDl === BigInt(2302049900)))) {
     r;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[24]);
   }
   if ((!(r.ligneDr === BigInt(10000000)))) {
     r;
-    R.error("AssertionFailed", loc[23]);
+    R.error("AssertionFailed", loc[25]);
   }
   if ((!(r.ligneEc === BigInt(190000000)))) {
     r;
-    R.error("AssertionFailed", loc[24]);
+    R.error("AssertionFailed", loc[26]);
   }
   if ((!(r.ligneEe === BigInt(2502049900)))) {
     r;
-    R.error("AssertionFailed", loc[25]);
+    R.error("AssertionFailed", loc[27]);
   }
   if ((!r.equilibre)) {
     r;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[28]);
   }
   return { r: r };
 }
@@ -412,9 +473,9 @@ export function testPassifDesequilibre(testPassifDesequilibreIn: TestPassifDeseq
   let arg!: readonly [BilanPassif, R.SourcePosition];
   result = bilanPassif({ capitauxPropresIn: [BigInt(100000)], autresFondsPropresIn: [], provisionsIn: [], dettesIn: [], ligneEdIn: BigInt(0), totalNetActifIn: BigInt(100100) });
   result1 = { ligneDl: result.ligneDl, ligneDo: result.ligneDo, ligneDr: result.ligneDr, ligneEc: result.ligneEc, ligneEe: result.ligneEe, equilibre: result.equilibre };
-  r__1 = R.present([result1, loc[28]] as const);
+  r__1 = R.present([result1, loc[30]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[29]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -422,7 +483,7 @@ export function testPassifDesequilibre(testPassifDesequilibreIn: TestPassifDeseq
   }
   if ((!(!r.equilibre))) {
     r;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[31]);
   }
   return { r: r };
 }
@@ -436,9 +497,9 @@ export function testCasesDuTableau(testCasesDuTableauIn: TestCasesDuTableauIn): 
   let testCasesDuTableau__1!: ((a0: CaseDuTableau) => boolean);
   result = casesDuTableau({  });
   result1 = { cases: result.cases, formules: result.formules, resultatDeLExercice: result.resultatDeLExercice };
-  r__1 = R.present([result1, loc[31]] as const);
+  r__1 = R.present([result1, loc[33]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[30]);
+    R.error("NoValue", loc[32]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -446,22 +507,45 @@ export function testCasesDuTableau(testCasesDuTableauIn: TestCasesDuTableauIn): 
   }
   if ((!(R.length(r.cases) === BigInt(36)))) {
     r;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[34]);
   }
   testCasesDuTableau__1 = (c: CaseDuTableau): boolean => {
-                            return R.eq(loc[34], c.caseDuTableau, R.inj("DA", R.UNIT, 0));
+                            return R.eq(loc[36], c.caseDuTableau, R.inj("DA", R.UNIT, 0));
   };
   if ((!(R.find(testCasesDuTableau__1, r.cases).tag === "Present"))) {
     r;
-    R.error("AssertionFailed", loc[33]);
-  }
-  if ((!R.eq(loc[36], r.resultatDeLExercice, R.present(R.inj("DI", R.UNIT, 11))))) {
-    r;
     R.error("AssertionFailed", loc[35]);
+  }
+  if ((!R.eq(loc[38], r.resultatDeLExercice, R.present(R.inj("DI", R.UNIT, 11))))) {
+    r;
+    R.error("AssertionFailed", loc[37]);
   }
   if ((!(R.length(r.formules) === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[39]);
+  }
+  return { r: r };
+}
+
+export function testCaseDuResultat(testCaseDuResultatIn: TestCaseDuResultatIn): TestCaseDuResultat {
+  let r!: ResultatDeLExercice;
+  let result!: ResultatDeLExercice;
+  let result1!: ResultatDeLExercice;
+  let r__1!: R.Option<readonly [ResultatDeLExercice, R.SourcePosition]>;
+  let arg!: readonly [ResultatDeLExercice, R.SourcePosition];
+  result = resultatDeLExercice({  });
+  result1 = { case__1: result.case__1 };
+  r__1 = R.present([result1, loc[41]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[40]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!R.eq(loc[43], r.case__1, R.inj("CaseDI", R.UNIT, 8)))) {
+    r;
+    R.error("AssertionFailed", loc[42]);
   }
   return { r: r };
 }
@@ -474,27 +558,27 @@ export const __tests: Record<string, () => unknown> = {
     testPassif1 = testPassif({  });
     if ((!(testPassif1.r.ligneDl === BigInt(2302049900)))) {
       testPassif1;
-      R.error("AssertionFailed", loc[1], "Automatic test for ligne_dl: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[2], "Automatic test for ligne_dl: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPassif1.r.ligneDo === BigInt(0)))) {
       testPassif1;
-      R.error("AssertionFailed", loc[2], "Automatic test for ligne_do: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for ligne_do: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPassif1.r.ligneDr === BigInt(10000000)))) {
       testPassif1;
-      R.error("AssertionFailed", loc[3], "Automatic test for ligne_dr: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for ligne_dr: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPassif1.r.ligneEc === BigInt(190000000)))) {
       testPassif1;
-      R.error("AssertionFailed", loc[4], "Automatic test for ligne_ec: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for ligne_ec: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPassif1.r.ligneEe === BigInt(2502049900)))) {
       testPassif1;
-      R.error("AssertionFailed", loc[5], "Automatic test for ligne_ee: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for ligne_ee: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPassif1.r.equilibre === true))) {
       testPassif1;
-      R.error("AssertionFailed", loc[6], "Automatic test for équilibré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for équilibré: inconsistency between interpreter and runtime detected");
     }
     testPassifTest = testPassif1;
     return testPassifTest;
@@ -505,27 +589,27 @@ export const __tests: Record<string, () => unknown> = {
     testPassifDesequilibre1 = testPassifDesequilibre({  });
     if ((!(testPassifDesequilibre1.r.ligneDl === BigInt(100000)))) {
       testPassifDesequilibre1;
-      R.error("AssertionFailed", loc[1], "Automatic test for ligne_dl: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[2], "Automatic test for ligne_dl: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPassifDesequilibre1.r.ligneDo === BigInt(0)))) {
       testPassifDesequilibre1;
-      R.error("AssertionFailed", loc[2], "Automatic test for ligne_do: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for ligne_do: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPassifDesequilibre1.r.ligneDr === BigInt(0)))) {
       testPassifDesequilibre1;
-      R.error("AssertionFailed", loc[3], "Automatic test for ligne_dr: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for ligne_dr: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPassifDesequilibre1.r.ligneEc === BigInt(0)))) {
       testPassifDesequilibre1;
-      R.error("AssertionFailed", loc[4], "Automatic test for ligne_ec: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for ligne_ec: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPassifDesequilibre1.r.ligneEe === BigInt(100000)))) {
       testPassifDesequilibre1;
-      R.error("AssertionFailed", loc[5], "Automatic test for ligne_ee: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for ligne_ee: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPassifDesequilibre1.r.equilibre === false))) {
       testPassifDesequilibre1;
-      R.error("AssertionFailed", loc[6], "Automatic test for équilibré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for équilibré: inconsistency between interpreter and runtime detected");
     }
     testPassifDesequilibreTest = testPassifDesequilibre1;
     return testPassifDesequilibreTest;
@@ -534,20 +618,31 @@ export const __tests: Record<string, () => unknown> = {
     let testCasesDuTableau1!: TestCasesDuTableau;
     let testCasesDuTableauTest!: TestCasesDuTableau;
     testCasesDuTableau1 = testCasesDuTableau({  });
-    if ((!R.eq(loc[14], testCasesDuTableau1.r.cases, [{ caseDuTableau: R.inj("DA", R.UNIT, 0), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DB", R.UNIT, 1), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EK", R.UNIT, 2), role: R.inj("Dont", R.inj("DC", R.UNIT, 3), 4), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DC", R.UNIT, 3), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DD", R.UNIT, 4), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DE", R.UNIT, 5), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("B1", R.UNIT, 6), role: R.inj("Dont", R.inj("DF", R.UNIT, 7), 4), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DF", R.UNIT, 7), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EJ", R.UNIT, 8), role: R.inj("Dont", R.inj("DG", R.UNIT, 9), 4), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DG", R.UNIT, 9), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DH", R.UNIT, 10), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DI", R.UNIT, 11), role: R.inj("ResultatDeLExercice", R.UNIT, 3), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DJ", R.UNIT, 12), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DK", R.UNIT, 13), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DL", R.UNIT, 14), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DM", R.UNIT, 15), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DN", R.UNIT, 16), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DO", R.UNIT, 17), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DP", R.UNIT, 18), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DQ", R.UNIT, 19), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DR", R.UNIT, 20), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DS", R.UNIT, 21), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DT", R.UNIT, 22), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DU", R.UNIT, 23), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EI", R.UNIT, 24), role: R.inj("Dont", R.inj("DV", R.UNIT, 25), 4), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DV", R.UNIT, 25), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("D1", R.UNIT, 26), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DW", R.UNIT, 27), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DX", R.UNIT, 28), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DY", R.UNIT, 29), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DZ", R.UNIT, 30), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EA", R.UNIT, 31), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EB", R.UNIT, 32), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EC", R.UNIT, 33), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("ED", R.UNIT, 34), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EE", R.UNIT, 35), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Passif", R.UNIT, 0) }]))) {
+    if ((!R.eq(loc[16], testCasesDuTableau1.r.cases, [{ caseDuTableau: R.inj("DA", R.UNIT, 0), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DB", R.UNIT, 1), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EK", R.UNIT, 2), role: R.inj("Dont", R.inj("DC", R.UNIT, 3), 4), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DC", R.UNIT, 3), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DD", R.UNIT, 4), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DE", R.UNIT, 5), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("B1", R.UNIT, 6), role: R.inj("Dont", R.inj("DF", R.UNIT, 7), 4), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DF", R.UNIT, 7), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EJ", R.UNIT, 8), role: R.inj("Dont", R.inj("DG", R.UNIT, 9), 4), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DG", R.UNIT, 9), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DH", R.UNIT, 10), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DI", R.UNIT, 11), role: R.inj("ResultatDeLExercice", R.UNIT, 3), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DJ", R.UNIT, 12), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DK", R.UNIT, 13), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DL", R.UNIT, 14), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DM", R.UNIT, 15), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DN", R.UNIT, 16), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DO", R.UNIT, 17), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DP", R.UNIT, 18), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DQ", R.UNIT, 19), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DR", R.UNIT, 20), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DS", R.UNIT, 21), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DT", R.UNIT, 22), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DU", R.UNIT, 23), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EI", R.UNIT, 24), role: R.inj("Dont", R.inj("DV", R.UNIT, 25), 4), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DV", R.UNIT, 25), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("D1", R.UNIT, 26), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DW", R.UNIT, 27), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DX", R.UNIT, 28), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DY", R.UNIT, 29), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("DZ", R.UNIT, 30), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EA", R.UNIT, 31), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EB", R.UNIT, 32), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EC", R.UNIT, 33), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("ED", R.UNIT, 34), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Passif", R.UNIT, 0) }, { caseDuTableau: R.inj("EE", R.UNIT, 35), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Passif", R.UNIT, 0) }]))) {
       testCasesDuTableau1;
-      R.error("AssertionFailed", loc[14], "Automatic test for cases: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for cases: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[15], testCasesDuTableau1.r.formules, []))) {
+    if ((!R.eq(loc[17], testCasesDuTableau1.r.formules, []))) {
       testCasesDuTableau1;
-      R.error("AssertionFailed", loc[15], "Automatic test for formules: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for formules: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[16], testCasesDuTableau1.r.resultatDeLExercice, R.present(R.inj("DI", R.UNIT, 11))))) {
+    if ((!R.eq(loc[18], testCasesDuTableau1.r.resultatDeLExercice, R.present(R.inj("DI", R.UNIT, 11))))) {
       testCasesDuTableau1;
-      R.error("AssertionFailed", loc[16], "Automatic test for résultat_de_l_exercice: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for résultat_de_l_exercice: inconsistency between interpreter and runtime detected");
     }
     testCasesDuTableauTest = testCasesDuTableau1;
     return testCasesDuTableauTest;
+  },
+  "TestCaseDuRésultat": () => {
+    let testCaseDuResultat1!: TestCaseDuResultat;
+    let testCaseDuResultatTest!: TestCaseDuResultat;
+    testCaseDuResultat1 = testCaseDuResultat({  });
+    if ((!R.eq(loc[0], testCaseDuResultat1.r.case__1, R.inj("CaseDI", R.UNIT, 8)))) {
+      testCaseDuResultat1;
+      R.error("AssertionFailed", loc[0], "Automatic test for case: inconsistency between interpreter and runtime detected");
+    }
+    testCaseDuResultatTest = testCaseDuResultat1;
+    return testCaseDuResultatTest;
   },
 }
 

@@ -390,6 +390,363 @@ celui qui a servi au calcul des amortissements avant cette réévaluation.
 
 **AMORTISSEMENTS**
 
+### Cases par poste
+
+Le champ CaseDuPoste donne, pour chaque poste du tableau et chaque colonne, la
+case imprimée sur la ligne du poste : cadre A, colonnes du début de
+l'exercice, des réévaluations et des acquisitions ; cadre B, colonnes des
+virements, des cessions, de la fin de l'exercice et de la valeur d'origine
+(les cases « Ø » du formulaire sont écrites 0). Le rattachement d'un compte à
+un poste reste au déclarant : ni le tableau ni la notice ne donnent de
+comptes.
+
+```catala-metadata
+déclaration énumération PosteDuTableau:
+  -- FraisDÉtablissement
+  -- AutresIncorporelles
+  -- Terrains
+  -- ConstructionsSurSolPropre
+  -- ConstructionsSurSolDAutrui
+  -- AménagementsDesConstructions
+  -- InstallationsTechniques
+  -- AménagementsDivers
+  -- MatérielDeTransport
+  -- MatérielDeBureau
+  -- AutresCorporelles
+  -- CorporellesEnCours
+  -- AvancesEtAcomptes
+  -- TotalCorporelles
+  -- MiseEnÉquivalence
+  -- AutresParticipations
+  -- AutresTitres
+  -- PrêtsEtAutres
+  -- TotalFinancières
+  -- TotalGénéral
+
+déclaration énumération ColonneDuTableau:
+  -- Début
+  -- Réévaluations
+  -- Augmentations
+  -- Virements
+  -- Cessions
+  -- Fin
+  -- ValeurDOrigine
+
+déclaration énumération CaseDuTableau:
+  -- CaseCZ
+  -- CaseD8
+  -- CaseD9
+  -- CaseIN
+  -- CaseC0
+  -- CaseD0
+  -- CaseD7
+  -- CaseKD
+  -- CaseKE
+  -- CaseKF
+  -- CaseIO
+  -- CaseLV
+  -- CaseLW
+  -- Case1X
+  -- CaseKG
+  -- CaseKH
+  -- CaseKI
+  -- CaseIP
+  -- CaseLX
+  -- CaseLY
+  -- CaseLZ
+  -- CaseKJ
+  -- CaseKK
+  -- CaseKL
+  -- CaseIQ
+  -- CaseMA
+  -- CaseMB
+  -- CaseMC
+  -- CaseKM
+  -- CaseKN
+  -- CaseKO
+  -- CaseIR
+  -- CaseMD
+  -- CaseME
+  -- CaseMF
+  -- CaseKP
+  -- CaseKQ
+  -- CaseKR
+  -- CaseIS
+  -- CaseMG
+  -- CaseMH
+  -- CaseMI
+  -- CaseKS
+  -- CaseKT
+  -- CaseKU
+  -- CaseIT
+  -- CaseMJ
+  -- CaseMK
+  -- CaseML
+  -- CaseKV
+  -- CaseKW
+  -- CaseKX
+  -- CaseIU
+  -- CaseMM
+  -- CaseMN
+  -- CaseMO
+  -- CaseKY
+  -- CaseKZ
+  -- CaseLA
+  -- CaseIV
+  -- CaseMP
+  -- CaseMQ
+  -- CaseMR
+  -- CaseLB
+  -- CaseLC
+  -- CaseLD
+  -- CaseIW
+  -- CaseMS
+  -- CaseMT
+  -- CaseMU
+  -- CaseLE
+  -- CaseLF
+  -- CaseLG
+  -- CaseIX
+  -- CaseMV
+  -- CaseMW
+  -- CaseMX
+  -- CaseLH
+  -- CaseLI
+  -- CaseLJ
+  -- CaseMY
+  -- CaseMZ
+  -- CaseNA
+  -- CaseNB
+  -- CaseLK
+  -- CaseLL
+  -- CaseLM
+  -- CaseNC
+  -- CaseND
+  -- CaseNE
+  -- CaseNF
+  -- CaseLN
+  -- CaseLO
+  -- CaseLP
+  -- CaseIY
+  -- CaseNG
+  -- CaseNH
+  -- CaseNI
+  -- Case8G
+  -- Case8M
+  -- Case8T
+  -- CaseIZ
+  -- Case0U
+  -- CaseM7
+  -- Case0W
+  -- Case8U
+  -- Case8V
+  -- Case8W
+  -- CaseI0
+  -- Case0X
+  -- Case0Y
+  -- Case0Z
+  -- Case1P
+  -- Case1R
+  -- Case1S
+  -- CaseI1
+  -- Case2B
+  -- Case2C
+  -- Case2D
+  -- Case1T
+  -- Case1U
+  -- Case1V
+  -- CaseI2
+  -- Case2E
+  -- Case2F
+  -- Case2G
+  -- CaseLQ
+  -- CaseLR
+  -- CaseLS
+  -- CaseI3
+  -- CaseNJ
+  -- CaseNK
+  -- Case2H
+  -- Case0G
+  -- Case0H
+  -- Case0J
+  -- CaseI4
+  -- Case0K
+  -- Case0L
+  -- Case0M
+
+déclaration champ d'application CaseDuPoste:
+  entrée poste contenu PosteDuTableau
+  entrée colonne contenu ColonneDuTableau
+  résultat case contenu CaseDuTableau
+```
+
+```catala
+champ d'application CaseDuPoste:
+  # Les cases imprimées sur la ligne de chaque poste, cadre A (début, réévaluations, acquisitions) et cadre B (virements, cessions, fin, valeur d'origine).
+  définition case égal à
+    selon poste sous forme
+    -- FraisDÉtablissement: (selon colonne sous forme
+      -- Début: CaseCZ
+      -- Réévaluations: CaseD8
+      -- Augmentations: CaseD9
+      -- Virements: CaseIN
+      -- Cessions: CaseC0
+      -- Fin: CaseD0
+      -- ValeurDOrigine: CaseD7)
+    -- AutresIncorporelles: (selon colonne sous forme
+      -- Début: CaseKD
+      -- Réévaluations: CaseKE
+      -- Augmentations: CaseKF
+      -- Virements: CaseIO
+      -- Cessions: CaseLV
+      -- Fin: CaseLW
+      -- ValeurDOrigine: Case1X)
+    -- Terrains: (selon colonne sous forme
+      -- Début: CaseKG
+      -- Réévaluations: CaseKH
+      -- Augmentations: CaseKI
+      -- Virements: CaseIP
+      -- Cessions: CaseLX
+      -- Fin: CaseLY
+      -- ValeurDOrigine: CaseLZ)
+    -- ConstructionsSurSolPropre: (selon colonne sous forme
+      -- Début: CaseKJ
+      -- Réévaluations: CaseKK
+      -- Augmentations: CaseKL
+      -- Virements: CaseIQ
+      -- Cessions: CaseMA
+      -- Fin: CaseMB
+      -- ValeurDOrigine: CaseMC)
+    -- ConstructionsSurSolDAutrui: (selon colonne sous forme
+      -- Début: CaseKM
+      -- Réévaluations: CaseKN
+      -- Augmentations: CaseKO
+      -- Virements: CaseIR
+      -- Cessions: CaseMD
+      -- Fin: CaseME
+      -- ValeurDOrigine: CaseMF)
+    -- AménagementsDesConstructions: (selon colonne sous forme
+      -- Début: CaseKP
+      -- Réévaluations: CaseKQ
+      -- Augmentations: CaseKR
+      -- Virements: CaseIS
+      -- Cessions: CaseMG
+      -- Fin: CaseMH
+      -- ValeurDOrigine: CaseMI)
+    -- InstallationsTechniques: (selon colonne sous forme
+      -- Début: CaseKS
+      -- Réévaluations: CaseKT
+      -- Augmentations: CaseKU
+      -- Virements: CaseIT
+      -- Cessions: CaseMJ
+      -- Fin: CaseMK
+      -- ValeurDOrigine: CaseML)
+    -- AménagementsDivers: (selon colonne sous forme
+      -- Début: CaseKV
+      -- Réévaluations: CaseKW
+      -- Augmentations: CaseKX
+      -- Virements: CaseIU
+      -- Cessions: CaseMM
+      -- Fin: CaseMN
+      -- ValeurDOrigine: CaseMO)
+    -- MatérielDeTransport: (selon colonne sous forme
+      -- Début: CaseKY
+      -- Réévaluations: CaseKZ
+      -- Augmentations: CaseLA
+      -- Virements: CaseIV
+      -- Cessions: CaseMP
+      -- Fin: CaseMQ
+      -- ValeurDOrigine: CaseMR)
+    -- MatérielDeBureau: (selon colonne sous forme
+      -- Début: CaseLB
+      -- Réévaluations: CaseLC
+      -- Augmentations: CaseLD
+      -- Virements: CaseIW
+      -- Cessions: CaseMS
+      -- Fin: CaseMT
+      -- ValeurDOrigine: CaseMU)
+    -- AutresCorporelles: (selon colonne sous forme
+      -- Début: CaseLE
+      -- Réévaluations: CaseLF
+      -- Augmentations: CaseLG
+      -- Virements: CaseIX
+      -- Cessions: CaseMV
+      -- Fin: CaseMW
+      -- ValeurDOrigine: CaseMX)
+    -- CorporellesEnCours: (selon colonne sous forme
+      -- Début: CaseLH
+      -- Réévaluations: CaseLI
+      -- Augmentations: CaseLJ
+      -- Virements: CaseMY
+      -- Cessions: CaseMZ
+      -- Fin: CaseNA
+      -- ValeurDOrigine: CaseNB)
+    -- AvancesEtAcomptes: (selon colonne sous forme
+      -- Début: CaseLK
+      -- Réévaluations: CaseLL
+      -- Augmentations: CaseLM
+      -- Virements: CaseNC
+      -- Cessions: CaseND
+      -- Fin: CaseNE
+      -- ValeurDOrigine: CaseNF)
+    -- TotalCorporelles: (selon colonne sous forme
+      -- Début: CaseLN
+      -- Réévaluations: CaseLO
+      -- Augmentations: CaseLP
+      -- Virements: CaseIY
+      -- Cessions: CaseNG
+      -- Fin: CaseNH
+      -- ValeurDOrigine: CaseNI)
+    -- MiseEnÉquivalence: (selon colonne sous forme
+      -- Début: Case8G
+      -- Réévaluations: Case8M
+      -- Augmentations: Case8T
+      -- Virements: CaseIZ
+      -- Cessions: Case0U
+      -- Fin: CaseM7
+      -- ValeurDOrigine: Case0W)
+    -- AutresParticipations: (selon colonne sous forme
+      -- Début: Case8U
+      -- Réévaluations: Case8V
+      -- Augmentations: Case8W
+      -- Virements: CaseI0
+      -- Cessions: Case0X
+      -- Fin: Case0Y
+      -- ValeurDOrigine: Case0Z)
+    -- AutresTitres: (selon colonne sous forme
+      -- Début: Case1P
+      -- Réévaluations: Case1R
+      -- Augmentations: Case1S
+      -- Virements: CaseI1
+      -- Cessions: Case2B
+      -- Fin: Case2C
+      -- ValeurDOrigine: Case2D)
+    -- PrêtsEtAutres: (selon colonne sous forme
+      -- Début: Case1T
+      -- Réévaluations: Case1U
+      -- Augmentations: Case1V
+      -- Virements: CaseI2
+      -- Cessions: Case2E
+      -- Fin: Case2F
+      -- ValeurDOrigine: Case2G)
+    -- TotalFinancières: (selon colonne sous forme
+      -- Début: CaseLQ
+      -- Réévaluations: CaseLR
+      -- Augmentations: CaseLS
+      -- Virements: CaseI3
+      -- Cessions: CaseNJ
+      -- Fin: CaseNK
+      -- ValeurDOrigine: Case2H)
+    -- TotalGénéral: (selon colonne sous forme
+      -- Début: Case0G
+      -- Réévaluations: Case0H
+      -- Augmentations: Case0J
+      -- Virements: CaseI4
+      -- Cessions: Case0K
+      -- Fin: Case0L
+      -- ValeurDOrigine: Case0M)
+```
+
 ### Tests
 
 ```catala
@@ -464,4 +821,23 @@ champ d'application TestTableau:
   assertion r.ligne_0l = 2 500 381 501 €
   assertion r.ligne_0m = 0 €
   assertion non r.valeur_négative
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDuTableau:
+  résultat terrains_début contenu CaseDuPoste
+  résultat frais_cessions contenu CaseDuPoste
+  résultat total_origine contenu CaseDuPoste
+
+champ d'application TestCasesDuTableau:
+  définition terrains_début égal à résultat de CaseDuPoste avec
+    { -- poste: Terrains -- colonne: Début }
+  définition frais_cessions égal à résultat de CaseDuPoste avec
+    { -- poste: FraisDÉtablissement -- colonne: Cessions }
+  définition total_origine égal à résultat de CaseDuPoste avec
+    { -- poste: TotalGénéral -- colonne: ValeurDOrigine }
+  assertion terrains_début.case = CaseKG
+  assertion frais_cessions.case = CaseC0
+  assertion total_origine.case = Case0M
 ```

@@ -10,7 +10,10 @@ peuvent approuver le rapport de gestion, l'inventaire et les comptes annuels :
 six mois après la clôture de l'exercice. Reste à l'appréciation : la
 prolongation du délai par décision de justice (elle déplace la date, que ce
 champ ne connaît pas). Le délai de communication des documents aux associés
-(deuxième alinéa) est fixé par décret (R223-18), pas par cet article.
+(deuxième alinéa) est fixé par décret (R223-18), pas par cet article. Le
+champ RégimeApprobation dit qui approuve et comment : les associés réunis en
+assemblée, sur des documents établis par les gérants, dans un délai de six
+mois (délai_mois) ; toutes les rédactions tenues portent ces mots.
 
 Rédactions tenues depuis celle en vigueur le 1er janvier 2014, vérifiées le
 13 décembre 2026 dans la base LEGI : du 24 mars 2012 au 2 août 2014
@@ -44,6 +47,18 @@ déclaration champ d'application DélaiApprobation:
   résultat date_limite contenu date
   # Le texte réserve la prolongation du délai par décision de justice.
   résultat prolongeable_par_justice contenu booléen
+
+déclaration champ d'application RégimeApprobation:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # « soumis à l'approbation des associés réunis en assemblée »
+  résultat en_assemblée contenu booléen
+  # « établis par les gérants »
+  résultat établis_par_les_gérants contenu booléen
+  # « dans le délai de six mois » ; 0 sans règle.
+  résultat délai_mois contenu entier
 ```
 
 ### Texte applicable
@@ -221,6 +236,16 @@ champ d'application DélaiApprobation:
   définition prolongeable_par_justice sous condition
     non (texte sous forme AucunTexte)
   conséquence égal à non (texte sous forme Ccoml22326_2012_03_24)
+
+# Les quatre rédactions tenues portent ces mots au premier alinéa.
+champ d'application RégimeApprobation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition en_assemblée égal à applicable
+  définition établis_par_les_gérants égal à applicable
+  définition délai_mois égal à si applicable alors 6 sinon 0
 ```
 
 ### Tests
@@ -389,4 +414,25 @@ champ d'application TestAvecProlongation:
   }
   assertion r.date_limite = |2015-06-30|
   assertion r.prolongeable_par_justice
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRégimeApprobation:
+  résultat r contenu RégimeApprobation
+  résultat ancien contenu RégimeApprobation
+  résultat avant contenu RégimeApprobation
+
+champ d'application TestRégimeApprobation:
+  définition r égal à résultat de RégimeApprobation avec
+    { -- date_appréciation: |2025-12-31| }
+  définition ancien égal à résultat de RégimeApprobation avec
+    { -- date_appréciation: |2013-12-31| }
+  définition avant égal à résultat de RégimeApprobation avec
+    { -- date_appréciation: |2012-03-23| }
+  assertion r.en_assemblée et r.établis_par_les_gérants
+  assertion r.délai_mois = 6
+  assertion ancien.délai_mois = 6
+  assertion non avant.applicable
+  assertion avant.délai_mois = 0
 ```

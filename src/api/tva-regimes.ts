@@ -2,6 +2,8 @@
 
 import { art, cents, count, day, money, type Dated, type LawSource } from './common.js'
 import * as Cgi302 from '../generated/Cgi_302_septies_a.js'
+import * as L1621 from '../generated/Cibs_l162_1.js'
+import * as Bic302 from '../generated/Cgi_302_septies_a_bis.js'
 import * as L1624 from '../generated/Cibs_l162_4.js'
 import * as L1625 from '../generated/Cibs_l162_5.js'
 import * as L1626 from '../generated/Cibs_l162_6.js'
@@ -11,7 +13,40 @@ import * as Carry from '../generated/Cgian2_242_0_e.js'
 import * as Leasing from '../generated/Cgian2_242_0_i.js'
 import * as Reference from '../generated/Cibs_l233_14.js'
 import * as Exemption from '../generated/Cibs_l233_21.js'
-import * as Franchise293E from '../generated/Cgi_293_e.js'
+
+// Régime simplifié de déclaration: application and renunciation (CIBS art. L162-1)
+
+const L162_1_IDS: Record<Exclude<L1621.Texte['tag'], 'AucunTexte'>, string> = {
+  Cibsl1621_2022_01_01: 'LEGIARTI000044604097',
+  Cibsl1621_2027_01_01: 'LEGIARTI000051193293',
+}
+
+/**
+ * Whether the régime simplifié de déclaration applies for an exercice (CIBS
+ * art. L162-1): by right when the conditions of its section 2 are met
+ * (`conditionsMet`, see simplifiedVatRegimeThresholds), unless the company
+ * renounced it, which the 2022 version allows (« Il peut y être renoncé »:
+ * the réel normal on option; its decree is not held) and the 2027 version
+ * no longer provides. `returnPerExercice`: the regime declares on one
+ * common date the taxes that become due during an exercice (2022 version;
+ * for VAT, the annual CA12 of CGI art. 287, 3, see simplifiedRegimeFiling).
+ * `asOf` is the first day of the exercice. No rule before 2022.
+ */
+export function simplifiedRegimeOption(input: { asOf: string; conditionsMet: boolean; renounced?: boolean }): Dated<{ simplifiedRegime: boolean; renunciationPossible: boolean; returnPerExercice: boolean }> {
+  const d = day(input.asOf)
+  const { texte } = L1621.texteApplicable({ dateAppreciationIn: d })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = L1621.regime({ dateAppreciationIn: d, conditionsRempliesIn: input.conditionsMet, renonciationIn: input.renounced ?? false })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CIBS, art. L162-1', L162_1_IDS[texte.tag])],
+    simplifiedRegime: r.regimeSimplifie,
+    renunciationPossible: r.renonciationPossible,
+    returnPerExercice: r.declarationParExercice,
+  }
+}
 
 // Régime simplifié of VAT: turnover thresholds (CGI art. 302 septies A until 2021; CIBS art. L162-4, L162-5 and A162-7 from 2022 to 2026)
 
@@ -223,22 +258,30 @@ export function simplifiedRegimeTurnoverBase(input: { asOf: string; operationsCe
 
 /**
  * A threshold of the régime simplifié in a year the activity started or ceased: in proportion of the days of
- * activity in the calendar year, first and last day included, rounded to the nearest cent (CIBS art. L162-6,
- * second alinéa; 2022 to 2026). Leave `start` or `end` out when the activity neither started nor ceased in the year.
+ * activity in the calendar year, first and last day included, rounded to the nearest cent. From 2022 to 2026,
+ * CIBS art. L162-6, second alinéa (thresholds of L162-4 and L162-5); from 2027, CGI art. 302 septies A bis,
+ * III, c, second alinéa (« ajustés s'il y a lieu au prorata du temps d'exploitation au cours de l'année de
+ * référence », counted in days as L162-6 did). Leave `start` or `end` out when the activity neither started nor
+ * ceased in the year. The turnover itself is not brought to twelve months: the texts adjust the threshold.
  */
 export function simplifiedRegimeProratedThreshold(input: { asOf: string; year: number; start?: string; end?: string; thresholdCents: number }): Dated<{ thresholdCents: number }> {
   const d = day(input.asOf)
-  const { texte } = L1626.texteApplicable({ dateAppreciationIn: d })
-  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
   const y = String(count(input.year, 'year')).padStart(4, '0')
-  const r = L1626.seuilCorrige({
+  const facts = {
     dateAppreciationIn: d,
     anneeIn: count(input.year, 'year'),
     debutExploitationIn: day(input.start ?? `${y}-01-01`),
     finExploitationIn: day(input.end ?? `${y}-12-31`),
     seuilIn: money(input.thresholdCents, 'thresholdCents'),
-  })
-  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: L162_6, thresholdCents: cents(r.seuilCorrige) }
+  }
+  const { texte } = L1626.texteApplicable({ dateAppreciationIn: d })
+  if (texte.tag !== 'AucunTexte') {
+    const r = L1626.seuilCorrige(facts)
+    return { applicable: true, asOf: input.asOf, version: texte.tag, sources: L162_6, thresholdCents: cents(r.seuilCorrige) }
+  }
+  const a = Bic302.seuilAjuste(facts)
+  if (!a.applicable) return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: 'Cgi302septiesabis_2027_01_01', sources: [art('CGI, art. 302 septies A bis, III, c', 'LEGIARTI000051221167')], thresholdCents: cents(a.seuilAjuste) }
 }
 
 // Refund of a VAT credit (CGI ann. II art. 242-0 C, 242-0 E, 242-0 I)
@@ -325,25 +368,4 @@ export function franchiseOperationExemption(input: { asOf: string; underFrenchFr
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
   const r = Exemption.operationFranchisee({ dateAppreciationIn: d, soumiseALaFranchiseFrancaiseIn: input.underFrenchFranchise })
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CIBS, art. L233-21', 'LEGIARTI000054524534')], derogatoryExemption: r.exonerationDerogatoire }
-}
-
-const FRANCHISE_293E_IDS: Record<Exclude<Franchise293E.Texte['tag'], 'AucunTexte'>, string> = {
-  Cgi293e1991_06_24: 'LEGIARTI000006304488',
-  Cgi293e1992_07_04: 'LEGIARTI000006304489',
-  Cgi293e1999_03_31: 'LEGIARTI000006304490',
-  Cgi293e2025_01_01: 'LEGIARTI000048826675',
-}
-
-/**
- * Whether a taxable person under the franchise en base of CGI art. 293 B may
- * deduct no VAT (CGI art. 293 E, I, and before 2025 its first paragraph or
- * II: « ne peuvent opérer aucune déduction de la taxe sur la valeur
- * ajoutée »). From 2027 see `franchiseOperationExemption`.
- */
-export function franchiseDeduction(input: { asOf: string }): Dated<{ noDeduction: boolean }> {
-  const d = day(input.asOf)
-  const { texte } = Franchise293E.texteApplicable({ dateAppreciationIn: d })
-  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
-  const r = Franchise293E.deductionSousFranchise({ dateAppreciationIn: d })
-  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 293 E', FRANCHISE_293E_IDS[texte.tag])], noDeduction: r.aucuneDeduction }
 }

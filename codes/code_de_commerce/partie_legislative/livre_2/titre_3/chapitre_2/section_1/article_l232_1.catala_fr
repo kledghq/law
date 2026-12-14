@@ -61,6 +61,16 @@ déclaration champ d'application RapportDeGestion:
   interne texte contenu Texte
   interne taille_dispensée contenu booléen
   résultat dispensée contenu booléen
+  # II (2018), II, 1° (depuis 2025) : situation de l'exercice écoulé et
+  # évolution prévisible.
+  résultat situation_et_évolution contenu booléen
+  # Même phrase : événements importants survenus entre la clôture et la date
+  # d'établissement du rapport.
+  résultat événements_postérieurs contenu booléen
+  # II (2018), II, 2° (depuis 2025) : recherche et développement.
+  résultat recherche_et_développement contenu booléen
+  # II (2018), II, 3° (depuis 2025) : succursales existantes.
+  résultat succursales contenu booléen
   # II, 1° : analyse de la situation d'endettement.
   résultat analyse_endettement contenu booléen
   # II, 4° : indicateurs clefs de performance.
@@ -391,6 +401,15 @@ champ d'application RapportDeGestion:
   conséquence égal à
     taille_dispensée et non société_l123_16_2 et non gestion_de_titres
 
+  # II : la situation, son évolution prévisible, les événements postérieurs
+  # à la clôture, la recherche et le développement et les succursales sont
+  # dans toutes les rédactions tenues.
+  définition situation_et_évolution égal à non (texte sous forme AucunTexte)
+  définition événements_postérieurs égal à non (texte sous forme AucunTexte)
+  définition recherche_et_développement égal à
+    non (texte sous forme AucunTexte)
+  définition succursales égal à non (texte sous forme AucunTexte)
+
   # II : les 1° (endettement), 4°, 5° et 6° datent de la rédaction du
   # 1er janvier 2025.
   définition analyse_endettement sous condition
@@ -452,6 +471,8 @@ champ d'application TestMicro2024:
   assertion r.dispensée
   assertion non r.risques_et_incertitudes
   assertion non r.mécénat
+  assertion r.événements_postérieurs et r.recherche_et_développement
+    et r.succursales et r.situation_et_évolution
 
 #[test]
 déclaration champ d'application TestMicroMars2025:
@@ -545,4 +566,32 @@ champ d'application TestMoyenne2027:
   assertion non r.dispensée
   assertion r.mécénat
   assertion non r.ressources_incorporelles
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRubriquesCommunes:
+  résultat premier_jour contenu RapportDeGestion
+  résultat aujourd_hui contenu RapportDeGestion
+  résultat en_2027 contenu RapportDeGestion
+
+champ d'application TestRubriquesCommunes:
+  définition premier_jour égal à résultat de RapportDeGestion avec {
+    -- date_appréciation: |2018-08-12|
+    -- catégorie: Ccom_l123_16.Catégorie.Moyenne
+    -- société_l123_16_2: faux -- gestion_de_titres: faux }
+  définition aujourd_hui égal à résultat de RapportDeGestion avec {
+    -- date_appréciation: |2026-12-13|
+    -- catégorie: Ccom_l123_16.Catégorie.Moyenne
+    -- société_l123_16_2: faux -- gestion_de_titres: faux }
+  définition en_2027 égal à résultat de RapportDeGestion avec {
+    -- date_appréciation: |2027-01-01|
+    -- catégorie: Ccom_l123_16.Catégorie.Grande
+    -- société_l123_16_2: faux -- gestion_de_titres: faux }
+  assertion premier_jour.événements_postérieurs
+    et premier_jour.recherche_et_développement et premier_jour.succursales
+  assertion aujourd_hui.événements_postérieurs
+    et aujourd_hui.recherche_et_développement et aujourd_hui.succursales
+  assertion en_2027.événements_postérieurs
+    et en_2027.recherche_et_développement et en_2027.succursales
 ```

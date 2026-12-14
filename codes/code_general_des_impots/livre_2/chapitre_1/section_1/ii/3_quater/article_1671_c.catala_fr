@@ -1,0 +1,112 @@
+> Module Cgi_1671_c
+
+## Code général des impôts, article 1671 C
+
+_Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section I : Impôts directs et taxes assimilées ; II : Exigibilité de l'impôt ; 3 quater : Prélèvement sur les dividendes_
+
+**Date limite de versement du prélèvement sur les dividendes.** Le champ
+Versement donne, pour des revenus distribués payés à la date
+d'appréciation, la date limite à laquelle le prélèvement de l'article 117
+quater (module Cgi_117_quater) est versé au Trésor : le quinzième jour du
+mois qui suit celui du paiement (« dans les quinze premiers jours »), avec
+la déclaration n° 2777. La contribution sociale généralisée sur ces mêmes
+revenus suit les mêmes règles (CSS L136-7, V, module
+Securite_sociale_l136_7). Le report au premier jour ouvré suivant n'est pas
+dans le texte et n'est pas appliqué. Le second alinéa (le prélèvement ne
+peut être pris en charge par le débiteur) est rendu par
+pris_en_charge_par_le_débiteur_interdit. Une version depuis le 2013-01-01 ;
+avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1671c_2013_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Versement:
+  # Date du paiement des revenus.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat date_limite contenu date
+  résultat pris_en_charge_par_le_débiteur_interdit contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2013-01-01|
+  conséquence égal à Cgi1671c_2013_01_01
+```
+
+### Version à compter du 2013-01-01 | LEGIARTI000026946708
+
+Le prélèvement visé à l'article 117 quater est versé au Trésor dans les quinze
+premiers jours du mois qui suit celui du paiement des revenus et sous les
+mêmes sanctions que la retenue à la source prévue au 2 de l'article 119 bis.
+Ces sanctions sont également applicables au prélèvement dû en application du
+III de l'article 117 quater, sauf si le contribuable justifie qu'il a donné
+mandat à la personne qui assure le paiement des revenus pour déclarer les
+revenus et acquitter le prélèvement dans les conditions prévues au b du 1 du
+même III.
+
+Le prélèvement ne peut être pris en charge par le débiteur.
+
+```catala
+champ d'application Versement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « dans les quinze premiers jours du mois qui suit celui du paiement des
+  # revenus » : le 15 de ce mois.
+  définition date_limite égal à
+    Date.premier_jour_du_mois de date_appréciation + 1 mois + 14 jour
+  définition pris_en_charge_par_le_débiteur_interdit égal à applicable
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2012-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersement:
+  résultat avant contenu Versement
+  résultat premier contenu Versement
+  résultat dernier contenu Versement
+  résultat décembre contenu Versement
+
+champ d'application TestVersement:
+  définition avant égal à résultat de Versement avec
+    { -- date_appréciation: |2012-12-31| }
+  définition premier égal à résultat de Versement avec
+    { -- date_appréciation: |2013-01-01| }
+  définition dernier égal à résultat de Versement avec
+    { -- date_appréciation: |2026-01-31| }
+  définition décembre égal à résultat de Versement avec
+    { -- date_appréciation: |2026-12-01| }
+  assertion non avant.applicable
+  assertion premier.applicable et premier.date_limite = |2013-02-15|
+  assertion dernier.date_limite = |2026-02-15|
+  assertion décembre.date_limite = |2027-01-15|
+```

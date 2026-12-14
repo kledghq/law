@@ -27,8 +27,8 @@ import * as Pcg122167 from '../generated/Pcg_1221_67.js'
 import * as Pcg123180 from '../generated/Pcg_1231_80.js'
 import * as Pcg123188 from '../generated/Pcg_1231_88.js'
 import * as Pcg123189 from '../generated/Pcg_1231_89.js'
-import * as Pcg11111 from '../generated/Pcg_1111_1.js'
 import * as Pcg11311 from '../generated/Pcg_1131_1.js'
+import * as Pcg11111 from '../generated/Pcg_1111_1.js'
 import * as Pcg121110 from '../generated/Pcg_1211_10.js'
 import * as Pcg121112 from '../generated/Pcg_1211_12.js'
 import * as Pcg121115 from '../generated/Pcg_1211_15.js'
@@ -45,6 +45,7 @@ import * as Pcg121446 from '../generated/Pcg_1214_46.js'
 import * as Pcg121551 from '../generated/Pcg_1215_51.js'
 import * as Pcg122165 from '../generated/Pcg_1221_65.js'
 import * as Pcg122168 from '../generated/Pcg_1221_68.js'
+import * as Pcg122169 from '../generated/Pcg_1221_69.js'
 import * as Pcg122275 from '../generated/Pcg_1222_75.js'
 import * as Pcg122278 from '../generated/Pcg_1222_78.js'
 import * as Pcg4208 from '../generated/Pcg_420_8.js'
@@ -403,8 +404,6 @@ export function listedAccountFor(role: ListedAccountRole, asOf: string): Dated<{
 
 /** Labels of the class 8 accounts, as art. 1231-80 to 1231-89 name them (the list of art. 1121-1 has no class 8). */
 const CLASS_8_LABELS: ReadonlyMap<string, string> = new Map([
-  // The title of chapter III of title XII ("Comptes spéciaux (Classe 8)"); art. 1111-1: "Cette classe de comptes regroupe les comptes spéciaux".
-  ['8', 'Comptes spéciaux'],
   ['80', 'Engagements'],
   ['801', "Engagements donnés par l'entité"],
   ['8011', 'Avals, cautions, garanties'],
@@ -424,7 +423,6 @@ const CLASS_8_LABELS: ReadonlyMap<string, string> = new Map([
   ['8091', 'Contrepartie 801'],
   ['8092', 'Contrepartie 802'],
   ['88', "Résultat en instance d'affectation"],
-  // Art. 1231-89: "89 : Bilan".
   ['89', 'Bilan'],
   ['890', "Bilan d'ouverture"],
   ['891', 'Bilan de clôture'],
@@ -440,8 +438,10 @@ function ref8(n: bigint | number | string): AccountRef {
 const optionalRef8 = (o: { tag: 'Present'; value: bigint } | { tag: 'Absent'; value?: unknown }): AccountRef | null => (o.tag === 'Present' ? ref8(o.value) : null)
 
 export interface SpecialAccounts {
-  /** Class 8, "Comptes spéciaux" (PCG art. 1111-1, title of chapter III of title XII). */
+  /** Class 8, « comptes spéciaux » that have no place in classes 1 to 7 (art. 1111-1), as a chart heading. */
   specialClass: AccountRef
+  /** 89 « Bilan » (art. 1231-89), the heading of 890 and 891. */
+  balanceSheet: AccountRef | null
   /** Account 80 and its subdivisions (801 given, 802 received, 809 counterpart), in the order of art. 1231-80. */
   commitments: AccountRef[]
   /** 88, which the entity may use for the allocation of the result of the previous year. */
@@ -449,8 +449,13 @@ export interface SpecialAccounts {
   /** 890 and 891, which the entity may use to reopen and close the accounts. */
   openingBalance: AccountRef | null
   closingBalance: AccountRef | null
-  /** 89, "Bilan", the account of 890 and 891 (art. 1231-89). */
-  balance: AccountRef
+}
+
+/** Class 8 of the cadre comptable (PCG art. 1111-1: « COMPTES SPECIAUX | Classe 8 »). */
+function specialClass(): AccountRef {
+  const c = Pcg11111.classeDeCompte({ classeIn: 8n })
+  if (c.comptes.tag !== 'Present' || c.comptes.value.tag !== 'Speciaux') throw new Error('class 8 is not the class of special accounts')
+  return { number: '8', label: 'Comptes spéciaux' }
 }
 
 /** The class 8 accounts on the first day of a fiscal year; not applicable before fiscal years opened on 1 January 2025 (old art. 948-80 to 948-89 not held). */
@@ -460,20 +465,17 @@ export function pcgSpecialAccounts(asOf: string): Dated<SpecialAccounts> {
   if (!c.applicable) return { applicable: false, asOf }
   const r = Pcg123188.compte({ dateAppreciationIn: date })
   const b = Pcg123189.comptes({ dateAppreciationIn: date })
-  const k = Pcg11111.classeDeCompte({ classeIn: 8n }).comptes
-  if (k.tag !== 'Present' || k.value.tag !== 'Speciaux') throw new Error('PCG art. 1111-1 no longer makes class 8 the special accounts')
-  if (b.bilan.tag !== 'Present') throw new Error('PCG art. 1231-89 gives no account 89')
   return {
     applicable: true,
     asOf,
     version: 'Consolidation2026',
     sources: [pcg('1111-1', 131), pcg('1231-80', 182), pcg('1231-88', 183), pcg('1231-89', 183)],
-    specialClass: ref8(8),
+    specialClass: specialClass(),
+    balanceSheet: optionalRef8(b.compteBilan),
     commitments: c.comptes.map(ref8),
     resultPendingAllocation: optionalRef8(r.compte),
     openingBalance: optionalRef8(b.bilanDOuverture),
     closingBalance: optionalRef8(b.bilanDeCloture),
-    balance: ref8(b.bilan.value),
   }
 }
 
@@ -741,11 +743,18 @@ export function exceptionalChargeAccount(input: { exceptional: boolean; distingu
 
 // Investment grants (PCG art. 1211-13)
 
-/** Accounts of an investment grant (PCG art. 1211-13): 131 credited when granted; each share taken into the result debits 139 and credits 747. */
-export function investmentGrantAccounts(input: { shareCents: number }): { granted: AccountRef; shareDebit: AccountRef; shareCredit: AccountRef; shareCents: number; sources: LawSource[] } {
+/**
+ * Accounts of an investment grant (PCG art. 1211-13): 131 credited when
+ * granted; each share taken into the result debits 139 and credits 747.
+ * `heading` is 13 « Subventions d'investissement », whose only accounts in
+ * the list of art. 1121-1 (fiscal years opened from 1 January 2025) are 131
+ * and 139: the grant goes to 131, never to 139, and 138 « Autres subventions
+ * d'investissement » of the former list is no longer an account of it.
+ */
+export function investmentGrantAccounts(input: { shareCents: number }): { heading: AccountRef; granted: AccountRef; shareDebit: AccountRef; shareCredit: AccountRef; shareCents: number; sources: LawSource[] } {
   const o = Pcg121113.octroi({})
   const r = Pcg121113.reprise({ quotePartIn: money(input.shareCents, 'shareCents') })
-  return { granted: ref(o.compteCredite), shareDebit: ref(r.compteDebite), shareCredit: ref(r.compteCredite), shareCents: cents(r.montant), sources: [pcg('1211-13', 154), LIST] }
+  return { heading: ref(o.rubrique), granted: ref(o.compteCredite), shareDebit: ref(r.compteDebite), shareCredit: ref(r.compteCredite), shareCents: cents(r.montant), sources: [pcg('1211-13', 154), LIST] }
 }
 
 /**
@@ -976,15 +985,25 @@ export function currentAccountAccounts(): { partners: AccountRef; group: Account
 
 // Taxes (PCG art. 1214-44)
 
-/** Impôt sur les bénéfices: charge 695 by the credit of 444, paid through a cash account; the carry-back claim is credited to 699 (PCG art. 1214-44). */
-export function corporateTaxAccounts(): { state: AccountRef; charge: AccountRef; paidThroughCash: boolean; carryBack: AccountRef; sources: LawSource[] } {
+/**
+ * Impôt sur les bénéfices: charge 695 by the credit of 444, paid through a
+ * cash account; the carry-back claim is credited to 699 (PCG art. 1214-44).
+ * The charges and income of the tax group regime (intégration fiscale) go
+ * to 698, charges to 6981 and income to 6989 (art. 1221-69).
+ */
+export function corporateTaxAccounts(): { state: AccountRef; charge: AccountRef; paidThroughCash: boolean; carryBack: AccountRef; taxGroup: AccountRef; taxGroupCharges: AccountRef; taxGroupIncome: AccountRef; sources: LawSource[] } {
   const r = Pcg121444.impotSurLesBenefices({})
+  const charges = Pcg122169.integrationFiscale({ natureIn: Pcg122169.Nature.Charge(null) })
+  const income = Pcg122169.integrationFiscale({ natureIn: Pcg122169.Nature.Produit(null) })
   return {
     state: ref(r.compteDeLEtat),
     charge: ref(r.compteDeCharge),
     paidThroughCash: r.reglementParUnCompteDeTresorerie,
     carryBack: ref(r.compteDuReportEnArriere),
-    sources: [pcg('1214-44', 167), LIST],
+    taxGroup: ref(charges.compte),
+    taxGroupCharges: ref(charges.subdivision),
+    taxGroupIncome: ref(income.subdivision),
+    sources: [pcg('1214-44', 167), pcg('1221-69', 178), LIST],
   }
 }
 

@@ -36,7 +36,16 @@ déclaration champ d'application DépôtDesComptes:
   entrée date_appréciation contenu date
   entrée dépôt_électronique contenu booléen
   interne texte contenu Texte
+  interne paramètres contenu ParamètresDépôt
   résultat date_limite contenu date
+
+# Délais du I, en mois après l'approbation : dépôt sur papier, dépôt par voie
+# électronique. DépôtDesComptes les lit ici.
+déclaration champ d'application ParamètresDépôt:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat délai_mois contenu entier
+  résultat délai_électronique_mois contenu entier
 ```
 
 ### Texte applicable
@@ -115,6 +124,9 @@ champ d'application DépôtDesComptes:
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
+  définition paramètres égal à
+    résultat de ParamètresDépôt avec
+      { -- date_appréciation: date_appréciation }
 
   # I : « dans le mois suivant l'approbation des comptes annuels [...] ou
   # dans les deux mois suivant cette approbation lorsque ce dépôt est
@@ -122,8 +134,24 @@ champ d'application DépôtDesComptes:
   définition date_limite sous condition non (texte sous forme AucunTexte)
   conséquence égal à
     si dépôt_électronique
-    alors Date.ajout_arrondi_inférieur de date_appréciation, 2 mois
-    sinon Date.ajout_arrondi_inférieur de date_appréciation, 1 mois
+    alors Date.ajout_arrondi_inférieur de date_appréciation,
+      (1 mois * paramètres.délai_électronique_mois)
+    sinon Date.ajout_arrondi_inférieur de date_appréciation,
+      (1 mois * paramètres.délai_mois)
+```
+
+```catala
+champ d'application ParamètresDépôt:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « dans le mois suivant l'approbation » : les deux rédactions.
+  définition délai_mois égal à
+    si texte sous forme AucunTexte alors 0 sinon 1
+  # « dans les deux mois suivant cette approbation lorsque ce dépôt est
+  # effectué par voie électronique »
+  définition délai_électronique_mois égal à
+    si texte sous forme AucunTexte alors 0 sinon 2
 ```
 
 ### Tests
@@ -187,4 +215,20 @@ champ d'application TestFinDécembre:
     -- dépôt_électronique: vrai
   }
   assertion r.date_limite = |2028-02-29|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r contenu ParamètresDépôt
+  résultat avant contenu ParamètresDépôt
+
+champ d'application TestParamètres:
+  définition r égal à résultat de ParamètresDépôt avec
+    { -- date_appréciation: |2012-03-24| }
+  définition avant égal à résultat de ParamètresDépôt avec
+    { -- date_appréciation: |2012-03-23| }
+  assertion r.délai_mois = 1
+  assertion r.délai_électronique_mois = 2
+  assertion avant.délai_mois = 0
 ```

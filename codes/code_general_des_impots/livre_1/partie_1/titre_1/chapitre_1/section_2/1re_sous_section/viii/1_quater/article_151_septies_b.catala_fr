@@ -1,0 +1,150 @@
+> Module Cgi_151_septies_b
+
+## Code général des impôts, article 151 septies B
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; VIII : Dispositions communes aux différentes catégories de revenus ; 1 quater : Plus-values réalisées dans le cadre d'une activité agricole, artisanale, commerciale ou libérale_
+
+**Abattement sur les plus-values à long terme immobilières professionnelles
+(I).** Le champ Abattement donne l'abattement de 10 % par année de détention
+échue au-delà de la cinquième sur une plus-value à long terme du régime des
+articles 39 duodecies à 39 quindecies, quand elle porte sur un bien
+immobilier affecté par l'entreprise à sa propre exploitation ou sur des parts
+de sociétés à prépondérance immobilière de même affectation (1° et 2°, fait
+donné en entrée, comme les années de détention échues au titre de
+l'exercice). Une rédaction tenue, à compter du 10 avril 2009 ; avant, aucune
+règle. Le III (plus-values réalisées depuis 2006) est couvert : la date
+d'appréciation est la date de réalisation.
+
+Lecture retenue : l'abattement ne dépasse pas 100 % (quinze ans et plus) ; le
+montant imposable est arrondi au centime.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi151septiesb_2009_04_10
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Abattement:
+  # Date de réalisation de la plus-value.
+  entrée date_appréciation contenu date
+  entrée plus_value_long_terme contenu argent
+  # I, 1° ou 2° : bien immobilier, ou parts de sociétés à prépondérance
+  # immobilière, affectés à l'exploitation de l'entreprise.
+  entrée bien_immobilier_d_exploitation contenu booléen
+  # Années de détention échues au titre de l'exercice de réalisation.
+  entrée années_détention contenu entier
+  interne texte contenu Texte
+  résultat taux_abattement contenu décimal
+  résultat montant_imposable contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2009-04-10|
+  conséquence égal à Cgi151septiesb_2009_04_10
+```
+
+### Version à compter du 2009-04-10 | LEGIARTI000020549390
+
+I. – Les plus-values à long terme soumises au régime des articles 39 duodecies
+à 39 quindecies réalisées dans le cadre d'une activité commerciale,
+industrielle, artisanale, libérale ou agricole, sont imposées après
+application d'un abattement de 10 % pour chaque année de détention échue au
+titre de l'exercice de réalisation de la plus-value au-delà de la cinquième
+lorsque ces plus-values portent sur :
+
+1° Des biens immobiliers bâtis ou non bâtis qui sont affectés par l'entreprise
+à sa propre exploitation ;
+
+2° Des droits ou parts de sociétés dont l'actif est principalement constitué
+de biens immobiliers bâtis ou non bâtis qui sont affectés par l'entreprise à
+sa propre exploitation ou de droits ou parts de sociétés dont l'actif est
+principalement constitué des mêmes biens, droits ou parts.
+
+```catala
+champ d'application Abattement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « un abattement de 10 % pour chaque année de détention échue [...] au-delà
+  # de la cinquième »
+  définition taux_abattement égal à
+    si texte sous forme AucunTexte ou non bien_immobilier_d_exploitation
+      ou années_détention <= 5
+    alors 0,0
+    sinon si années_détention >= 15 alors 1,0
+    sinon 10 % * décimal de (années_détention - 5)
+  définition montant_imposable égal à
+    si plus_value_long_terme > 0 €
+    alors plus_value_long_terme - plus_value_long_terme * taux_abattement
+    sinon plus_value_long_terme
+```
+
+II. – Pour l'application des dispositions du I :
+
+1° Les droits afférents à un contrat de crédit-bail conclu dans les conditions
+prévues au 2 de l'article L. 313-7 du code monétaire et financier sont
+assimilés à des éléments de l'actif ;
+
+2° Les biens mentionnés au I du A de l'article 1594-0 G ne sont pas considérés
+comme affectés à l'exploitation de l'activité.
+
+III. – Les dispositions du présent article s'appliquent aux plus-values
+réalisées à compter du 1er janvier 2006.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2009-04-09| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAbattement:
+  résultat cinq_ans contenu Abattement
+  résultat huit_ans contenu Abattement
+  résultat vingt_ans contenu Abattement
+  résultat autre_bien contenu Abattement
+  résultat grande contenu Abattement
+
+champ d'application TestAbattement:
+  définition cinq_ans égal à résultat de Abattement avec {
+    -- date_appréciation: |2009-04-10| -- plus_value_long_terme: 100 000 €
+    -- bien_immobilier_d_exploitation: vrai -- années_détention: 5 }
+  définition huit_ans égal à résultat de Abattement avec {
+    -- date_appréciation: |2026-06-30| -- plus_value_long_terme: 100 000 €
+    -- bien_immobilier_d_exploitation: vrai -- années_détention: 8 }
+  définition vingt_ans égal à résultat de Abattement avec {
+    -- date_appréciation: |2026-06-30| -- plus_value_long_terme: 100 000 €
+    -- bien_immobilier_d_exploitation: vrai -- années_détention: 20 }
+  définition autre_bien égal à résultat de Abattement avec {
+    -- date_appréciation: |2026-06-30| -- plus_value_long_terme: 100 000 €
+    -- bien_immobilier_d_exploitation: faux -- années_détention: 20 }
+  définition grande égal à résultat de Abattement avec {
+    -- date_appréciation: |2026-06-30| -- plus_value_long_terme: 21 474 836,48 €
+    -- bien_immobilier_d_exploitation: vrai -- années_détention: 6 }
+  assertion cinq_ans.montant_imposable = 100 000 €
+  assertion huit_ans.taux_abattement = 0,3
+  assertion huit_ans.montant_imposable = 70 000 €
+  assertion vingt_ans.montant_imposable = 0 €
+  assertion autre_bien.montant_imposable = 100 000 €
+  assertion grande.montant_imposable = 19 327 352,83 €
+```

@@ -337,6 +337,51 @@ export function equityBelowHalfCapital(input: EquityBelowHalfCapitalInput): Date
   return result(texte.tag, [...EQUITY_SOURCES_SA[texte.tag], ...sasSources], r, reduction)
 }
 
+export interface EquityBelowHalfCapitalRules {
+  /** Months after the approval of the accounts showing the losses to decide on an early dissolution (al. 1). */
+  decisionMonths: number
+  /** The equity is restored at the latest at the close of this exercice after the one the losses were noted in (al. 2). */
+  restoreByExercice: number
+  /** From 11 March 2023 (al. 4 and R223-37 / R225-166-1): the capital threshold and the exercice after the restore deadline by which the capital comes down to it; null before. */
+  capitalReduction: { totalAssetsSharePercent: number; reduceByExercice: number } | null
+}
+
+/**
+ * Figures of the equity-below-half-capital rule (C. com. L223-42 SARL,
+ * L225-248 SA and SAS by L227-1): four months to decide, the close of the
+ * second following exercice to restore the equity and, from 2023, 1 % of the
+ * balance sheet total for the capital threshold and the close of the second
+ * exercice after that deadline to reduce the capital. Applying them to a
+ * company's figures is equityBelowHalfCapital.
+ */
+export function equityBelowHalfCapitalRules(input: { asOf: string; form: 'SARL' | 'SA' | 'SAS' }): Dated<EquityBelowHalfCapitalRules> {
+  const asOf = day(input.asOf)
+  const shape = (version: string, sources: LawSource[], p: { delaiDecisionMois: bigint; exercicesRegularisation: bigint; exercicesReduction: bigint; partTotalBilan: R.Decimal }, from2023: boolean): Dated<EquityBelowHalfCapitalRules> => ({
+    applicable: true,
+    asOf: input.asOf,
+    version,
+    sources,
+    decisionMonths: Number(p.delaiDecisionMois),
+    restoreByExercice: Number(p.exercicesRegularisation),
+    capitalReduction: from2023 ? { totalAssetsSharePercent: percentOf(p.partTotalBilan), reduceByExercice: Number(p.exercicesReduction) } : null,
+  })
+  if (input.form === 'SARL') {
+    const { texte } = L22342.texteApplicable({ dateAppreciationIn: asOf })
+    if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+    return shape(texte.tag, EQUITY_SOURCES_SARL[texte.tag], L22342.parametresCapitauxPropres({ dateAppreciationIn: asOf }), texte.tag === 'Ccoml22342_2023_03_11')
+  }
+  const { texte } = L225248.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  let sasSources: LawSource[] = []
+  if (input.form === 'SAS') {
+    const sas = L2271.texteApplicable({ dateAppreciationIn: asOf }).texte
+    if (sas.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+    if (!L2271.regleDesSocietesAnonymes({ dateAppreciationIn: asOf, dispositionIn: L2271.RegleSocieteAnonyme.ArticleL225_248(null) }).applicable) return { applicable: false, asOf: input.asOf }
+    sasSources = SAS_RULES_SOURCES[sas.tag]
+  }
+  return shape(texte.tag, [...EQUITY_SOURCES_SA[texte.tag], ...sasSources], L225248.parametresCapitauxPropres({ dateAppreciationIn: asOf }), texte.tag === 'Ccoml225248_2023_03_11')
+}
+
 // Management report (Code de commerce art. L232-1, II and IV)
 
 export interface ManagementReportInput {
@@ -353,8 +398,16 @@ export interface ManagementReportInput {
 export interface ManagementReport {
   /** Exempt from drawing up the report (IV). */
   exempt: boolean
-  /** Items of II the version in force asks for, beyond the situation, outlook, post-closing events, R&D and branches every version asks. */
+  /** Items of II the version in force asks for. */
   items: {
+    /** II (2018), II 1° (from 2025): situation of the year ended and its foreseeable outlook; every version. */
+    situationAndOutlook: boolean
+    /** Same sentence: significant events between the closing and the day the report is drawn up; every version. */
+    postClosingEvents: boolean
+    /** II (2018), II 2° (from 2025): research and development activities; every version. */
+    researchAndDevelopment: boolean
+    /** II (2018), II 3° (from 2025): existing branches (succursales); every version. */
+    branches: boolean
     /** II 1°: analysis of the debt position. */
     debtAnalysis: boolean
     /** II 4°: key performance indicators, as far as needed. */
@@ -400,6 +453,10 @@ export function managementReport(input: ManagementReportInput): Dated<Management
     sources: REPORT_SOURCES[texte.tag],
     exempt: r.dispensee,
     items: {
+      situationAndOutlook: r.situationEtEvolution,
+      postClosingEvents: r.evenementsPosterieurs,
+      researchAndDevelopment: r.rechercheEtDeveloppement,
+      branches: r.succursales,
       debtAnalysis: r.analyseEndettement,
       keyIndicators: r.indicateursClefs,
       risks: r.risquesEtIncertitudes,
@@ -715,6 +772,37 @@ export function accountsFiling(input: AccountsFilingInput): Dated<AccountsFiling
     soumiseAuxInformationsDeDurabiliteIn: input.subjectToSustainabilityReporting ?? false,
   })
   return applied(texte.tag, FILING_SOURCES_SA[texte.tag], true, r.dateLimite, r.rapportDeGestionDepose)
+}
+
+/**
+ * Delays of the filing of the approved accounts with the greffe, in months
+ * after the approval: on paper, and online (C. com. L232-21 SNC, L232-22
+ * SARL, L232-23 sociétés par actions, SAS included): one and two months in
+ * every wording held. Applying them is accountsFiling.
+ */
+export function accountsFilingRules(input: { asOf: string; form: AccountsFilingInput['form'] }): Dated<{ monthsAfterApproval: number; onlineMonthsAfterApproval: number }> {
+  const asOf = day(input.asOf)
+  const shape = (version: string, sources: LawSource[], p: { delaiMois: bigint; delaiElectroniqueMois: bigint }) => ({
+    applicable: true as const,
+    asOf: input.asOf,
+    version,
+    sources,
+    monthsAfterApproval: Number(p.delaiMois),
+    onlineMonthsAfterApproval: Number(p.delaiElectroniqueMois),
+  })
+  if (input.form === 'SNC') {
+    const { texte } = L23221.texteApplicable({ dateAppreciationIn: asOf })
+    if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+    return shape(texte.tag, FILING_SOURCES_SNC[texte.tag], L23221.parametresDepot({ dateAppreciationIn: asOf }))
+  }
+  if (input.form === 'SARL') {
+    const { texte } = L23222.texteApplicable({ dateAppreciationIn: asOf })
+    if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+    return shape(texte.tag, FILING_SOURCES_SARL[texte.tag], L23222.parametresDepot({ dateAppreciationIn: asOf }))
+  }
+  const { texte } = L23223.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  return shape(texte.tag, FILING_SOURCES_SA[texte.tag], L23223.parametresDepot({ dateAppreciationIn: asOf }))
 }
 
 // Confidentiality of the filed accounts (Code de commerce art. L232-25)

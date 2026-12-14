@@ -385,6 +385,10 @@ export interface Ca12Totals {
   line50: number
   line51: number
   line52: number
+  /** Line X4: total of the energy excise credits found, carried to X5. */
+  lineX4: number
+  /** Line Z4: total of the energy excise due, carried to Z5. */
+  lineZ4: number
   lineX5: number
   lineY5: number
   line54: number
@@ -483,6 +487,8 @@ export function ca12Totals(input: Ca12TotalsInput): ForMillesime<Ca12Totals> {
     line50: euros(vi.ligne50),
     line51: euros(vi.ligne51),
     line52: euros(vi.ligne52),
+    lineX4: euros(vi.ligneX4),
+    lineZ4: euros(vi.ligneZ4),
     lineX5: euros(vi.ligneX5),
     lineY5: euros(vi.ligneY5),
     line54: euros(vi.ligne54),
@@ -1322,6 +1328,12 @@ export interface PayrollTax2502Input {
 }
 
 export interface PayrollTax2502 {
+  /** Bases of lines A, A1, A2 (mainland), B and C (overseas), rounded to the euro as the form takes them. */
+  lineA: number
+  lineA1: number
+  lineA2: number
+  lineB: number
+  lineC: number
   lineD0: number
   lineD1: number
   lineD2: number
@@ -1347,7 +1359,7 @@ export interface PayrollTax2502 {
 
 const PERIODICITY = { Annuelle: 'annual', Trimestrielle: 'quarterly', Mensuelle: 'monthly' } as const
 
-/** 2502-SD: the tax of each base at the printed rates, franchise (1 200 €), décote (2 040 €), allowance (24 256 € in 2026, 24 041 € in 2025), net tax, balance or surplus. */
+/** 2502-SD: the bases A to C rounded to the euro, the tax of each base at the printed rates, franchise (1 200 €), décote (2 040 €), allowance (24 256 € in 2026, 24 041 € in 2025), net tax, balance or surplus. */
 export function payrollTax2502(input: PayrollTax2502Input): ForMillesime<PayrollTax2502> {
   const sources = sourcesOf('ts2502', input.millesime)
   if (!sources) return { available: false, millesime: input.millesime }
@@ -1367,6 +1379,11 @@ export function payrollTax2502(input: PayrollTax2502Input): ForMillesime<Payroll
     available: true,
     millesime: input.millesime,
     sources,
+    lineA: euros(r.ligneA),
+    lineA1: euros(r.ligneA1),
+    lineA2: euros(r.ligneA2),
+    lineB: euros(r.ligneB),
+    lineC: euros(r.ligneC),
     lineD0: euros(r.ligneD0),
     lineD1: euros(r.ligneD1),
     lineD2: euros(r.ligneD2),

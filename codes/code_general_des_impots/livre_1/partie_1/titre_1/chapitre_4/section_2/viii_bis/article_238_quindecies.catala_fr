@@ -1,0 +1,409 @@
+> Module Cgi_238_quindecies
+
+## Code général des impôts, article 238 quindecies
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre IV : Dispositions communes aux impôts et taxes, revenus et bénéfices visés aux chapitres I à III ; Section II : Impôt sur le revenu et impôt sur les sociétés ; VIII bis : Exonération des plus-values réalisées lors de la cession d'une entreprise individuelle ou d'une branche complète d'activité_
+
+**Exonération des plus-values de transmission d'une entreprise individuelle
+ou d'une branche complète d'activité (I et II).** Le champ
+ExonérationTransmission donne la part exonérée d'une plus-value du régime des
+articles 39 duodecies à 39 quindecies réalisée à la transmission : toute la
+plus-value quand la valeur des éléments transmis (prix stipulé ou valeur
+vénale, charges en capital et indemnités stipulées au profit du cédant
+comprises) n'excède pas 500 000 € ; une part égale à (1 000 000 € − valeur) /
+500 000 € entre 500 000 € et 1 000 000 € ; rien au-delà (I). Les conditions
+du II : activité exercée depuis cinq ans au moins (1), cédant entreprise à
+l'impôt sur le revenu, organisme sans but lucratif, collectivité ou société à
+l'impôt sur les sociétés de moins de 250 salariés dont le chiffre d'affaires
+est inférieur à 50 millions d'euros ou le total du bilan inférieur à 43
+millions d'euros, détenue à moins de 25 % par des entreprises qui ne
+remplissent pas ces conditions (2, d), et, à titre onéreux, pas de direction
+ni de plus de 50 % des droits du cédant dans l'entreprise cessionnaire (3).
+Une rédaction tenue, à compter du 16 février 2025 ; avant, aucune règle.
+
+Restent des entrées : la nature de l'activité et des éléments (branche
+complète, régime des plus-values, exclusions du V : biens immobiliers et
+parts de sociétés à prépondérance immobilière), le respect des règlements de
+minimis (II, 2, d, dernier alinéa), les participations non prises en compte
+pour les 25 %, la condition du 3. Non écrits : le III (parts de sociétés de
+personnes), la remise en cause du IV, la location-gérance du VII et les
+alinéas suivants.
+
+Lecture retenue : le chiffre d'affaires et le total du bilan du d sont ceux de
+l'exercice de la transmission, donnés en entrée ; le montant exonéré est
+arrondi au centime.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi238quindecies_2025_02_16
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# II, 2 : la personne à l'origine de la transmission.
+déclaration énumération Cédant:
+  # a) Entreprise à l'impôt sur le revenu, ou associé d'une société des
+  # articles 8 et 8 ter.
+  -- EntrepriseImpôtSurLeRevenu
+  # b)
+  -- OrganismeSansButLucratif
+  # c)
+  -- CollectivitéTerritoriale
+  # d) Société à l'impôt sur les sociétés.
+  -- SociétéImpôtSurLesSociétés
+  -- AutreCédant
+
+déclaration champ d'application ExonérationTransmission:
+  # Date de la transmission.
+  entrée date_appréciation contenu date
+  # Plus-value du régime des articles 39 duodecies à 39 quindecies réalisée
+  # à la transmission d'une entreprise individuelle ou d'une branche
+  # complète d'activité, hors V.
+  entrée plus_value contenu argent
+  # Prix stipulé ou valeur vénale des éléments transmis, charges en capital
+  # et indemnités stipulées au profit du cédant comprises.
+  entrée valeur_éléments_transmis contenu argent
+  # II, 1 : activité exercée pendant au moins cinq ans.
+  entrée activité_cinq_ans contenu booléen
+  entrée cédant contenu Cédant
+  # II, 2, d, 1° (société à l'impôt sur les sociétés).
+  entrée salariés contenu entier
+  entrée chiffre_affaires contenu argent
+  entrée total_bilan contenu argent
+  # II, 2, d, 2° : capital ou droits de vote détenus à 25 % ou plus par des
+  # entreprises qui ne remplissent pas le 1°, de manière continue.
+  entrée détenue_par_grandes_entreprises contenu booléen
+  # II, 2, d, dernier alinéa : règlements de minimis respectés.
+  entrée de_minimis_respecté contenu booléen
+  # II, 3 : à titre onéreux, le cédant (ou son associé à 50 %) ne dirige pas
+  # le cessionnaire et n'y détient pas plus de 50 % des droits.
+  entrée condition_cessionnaire_remplie contenu booléen
+  interne texte contenu Texte
+  résultat conditions_remplies contenu booléen
+  résultat taux_exonération contenu décimal
+  résultat montant_exonéré contenu argent
+  résultat montant_imposable contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi238quindecies_2025_02_16
+```
+
+### Version à compter du 2025-02-16 | LEGIARTI000051216496
+
+I. – Les plus-values soumises au régime des articles 39 duodecies à 39
+quindecies et réalisées dans le cadre d'une activité commerciale,
+industrielle, artisanale, libérale ou agricole à l'occasion de la transmission
+d'une entreprise individuelle ou d'une branche complète d'activité autres que
+celles mentionnées au V sont exonérées pour :
+
+1° La totalité de leur montant lorsque le prix stipulé des éléments transmis
+ou leur valeur vénale, auxquels sont ajoutées les charges en capital et les
+indemnités stipulées au profit du cédant, à quelque titre et pour quelque
+cause que ce soit, est inférieur ou égal à 500 000 € ;
+
+2° Une partie de leur montant lorsque le prix stipulé des éléments transmis ou
+leur valeur vénale, auxquels sont ajoutées les charges en capital et les
+indemnités stipulées au profit du cédant, à quelque titre et pour quelque
+cause que ce soit, est supérieur à 500 000 € et inférieur à 1 000 000 €.
+
+Pour l'application du 2°, le montant exonéré des plus-values est déterminé en
+leur appliquant un taux égal au rapport entre, au numérateur, la différence
+entre le montant de 1 000 000 € et la valeur des éléments transmis et, au
+dénominateur, le montant de 500 000 €.
+
+```catala
+champ d'application ExonérationTransmission:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # II, 2, d, 1° et 2°, et dernier alinéa.
+  définition conditions_remplies égal à
+    non (texte sous forme AucunTexte)
+    et activité_cinq_ans
+    et condition_cessionnaire_remplie
+    et (selon cédant sous forme
+        -- EntrepriseImpôtSurLeRevenu: vrai
+        -- OrganismeSansButLucratif: vrai
+        -- CollectivitéTerritoriale: vrai
+        -- SociétéImpôtSurLesSociétés:
+          salariés < 250
+          et (chiffre_affaires < 50 000 000 € ou total_bilan < 43 000 000 €)
+          et non détenue_par_grandes_entreprises
+          et de_minimis_respecté
+        -- AutreCédant: faux)
+
+  # I, 1° : « inférieur ou égal à 500 000 € » ; 2° : « un taux égal au
+  # rapport entre [...] la différence entre le montant de 1 000 000 € et la
+  # valeur des éléments transmis et [...] le montant de 500 000 € ».
+  définition taux_exonération égal à
+    si non conditions_remplies alors 0,0
+    sinon si valeur_éléments_transmis <= 500 000 € alors 1,0
+    sinon si valeur_éléments_transmis < 1 000 000 €
+    alors (1 000 000 € - valeur_éléments_transmis) / 500 000 €
+    sinon 0,0
+
+  définition montant_exonéré égal à
+    si plus_value > 0 € alors plus_value * taux_exonération sinon 0 €
+  définition montant_imposable égal à plus_value - montant_exonéré
+```
+
+II. – L'exonération prévue au I est subordonnée aux conditions suivantes :
+
+1 L'activité doit avoir été exercée pendant au moins cinq ans ;
+
+2 La personne à l'origine de la transmission est :
+
+a) Une entreprise dont les résultats sont soumis à l'impôt sur le revenu ou un
+contribuable qui exerce son activité professionnelle dans le cadre d'une
+société dont les bénéfices sont, en application des articles 8 et 8 ter,
+soumis en son nom à l'impôt sur le revenu ;
+
+b) Un organisme sans but lucratif ;
+
+c) Une collectivité territoriale, un établissement public de coopération
+intercommunale ou l'un de leurs établissements publics ;
+
+d) Une société soumise à l'impôt sur les sociétés qui répond cumulativement
+aux conditions suivantes :
+
+1° elle emploie moins de deux cent cinquante salariés et soit a réalisé un
+chiffre d'affaires annuel inférieur à 50 millions d'euros au cours de
+l'exercice, soit a un total de bilan inférieur à 43 millions d'euros ;
+
+2° son capital ou ses droits de vote ne sont pas détenus à hauteur de 25 % ou
+plus par une entreprise ou par plusieurs entreprises ne répondant pas aux
+conditions du précédent alinéa de manière continue au cours de l'exercice.
+Pour la détermination de ce pourcentage, les participations de sociétés de
+capital-risque, des fonds communs de placement à risques, des fonds
+professionnels spécialisés relevant de l'article L. 214-37 du code monétaire
+et financier dans sa rédaction antérieure à l'ordonnance n° 2013-676 du 25
+juillet 2013 modifiant le cadre juridique de la gestion d'actifs, des fonds
+professionnels de capital investissement, des sociétés de libre partenariat,
+des sociétés de développement régional, des sociétés financières d'innovation
+et des sociétés unipersonnelles d'investissement à risque ne sont pas prises
+en compte à la condition qu'il n'existe pas de lien de dépendance au sens du
+12 de l'article 39 entre la société en cause et ces dernières sociétés ou ces
+fonds. Cette condition s'apprécie de manière continue au cours de l'exercice ;
+
+Pour l'application du présent d, le bénéfice des dispositions du I est
+subordonné au respect du règlement (UE) 2023/2831 de la Commission du 13
+décembre 2023 relatif à l'application des articles 107 et 108 du traité sur le
+fonctionnement de l'Union européenne aux aides de minimis, du règlement (UE)
+n° 1408/2013 de la Commission du 18 décembre 2013 relatif à l'application des
+articles 107 et 108 du traité sur le fonctionnement de l'Union européenne aux
+aides de minimis dans le secteur de l'agriculture ou du règlement (UE) n°
+717/2014 de la Commission du 27 juin 2014 concernant l'application des
+articles 107 et 108 du traité sur le fonctionnement de l'Union européenne aux
+aides de minimis dans le secteur de la pêche et de l'aquaculture ;
+
+3 En cas de transmission à titre onéreux, le cédant ou, s'il s'agit d'une
+société, l'un de ses associés qui détient directement ou indirectement au
+moins 50 % des droits de vote ou des droits dans les bénéfices sociaux ou y
+exerce la direction effective n'exerce pas, en droit ou en fait, la direction
+effective de l'entreprise cessionnaire ou ne détient pas, directement ou
+indirectement, plus de 50 % des droits de vote ou des droits dans les
+bénéfices sociaux de cette entreprise.
+
+III. – Est assimilée à une branche complète d'activité l'intégralité des
+droits ou parts détenus par un contribuable qui exerce son activité
+professionnelle dans le cadre d'une société dont les bénéfices sont, en
+application des articles 8 et 8 ter, soumis en son nom à l'impôt sur le revenu
+et qui sont considérés comme des éléments d'actif affectés à l'exercice de la
+profession au sens du I de l'article 151 nonies.
+
+Lorsqu'il est satisfait aux conditions prévues aux 1 à 3 du II, les
+plus-values réalisées à l'occasion de la transmission de droits ou parts
+mentionnés au premier alinéa du présent III sont exonérées pour :
+
+1° La totalité de leur montant lorsque la valeur vénale des droits ou parts
+transmis est inférieure ou égale à 500 000 € ;
+
+2° Une partie de leur montant lorsque la valeur vénale des droits ou parts
+transmis est supérieure à 500 000 € et inférieure à 1 000 000 €.
+
+Pour l'application du 2°, le montant exonéré des plus-values est déterminé en
+leur appliquant un taux égal au rapport entre, au numérateur, la différence
+entre le montant de 1 000 000 € et la valeur des titres transmis et, au
+dénominateur, le montant de 500 000 €.
+
+Pour la détermination des seuils mentionnés aux 1° et 2°, il est tenu compte
+de la transmission de l'intégralité des droits ou parts définis au premier
+alinéa ainsi que des transmissions réalisées au cours des cinq années
+précédentes.
+
+Par dérogation au V, les dispositions du présent III s'appliquent aux
+plus-values réalisées sur les droits ou parts de sociétés dont l'actif est
+principalement constitué de biens immobiliers bâtis ou non bâtis affectés par
+la société à sa propre exploitation ou de droits ou parts de sociétés dont
+l'actif est principalement constitué des mêmes biens, droits ou parts.
+
+En cas de transmission à titre onéreux de droits ou de parts ouvrant droit à
+l'exonération prévue au deuxième alinéa, le cédant ne doit pas détenir
+directement ou indirectement de droits de vote ou de droits dans les bénéfices
+sociaux de l'entreprise cessionnaire.
+
+IV. – L'exonération prévue aux I et III est remise en cause si le cédant
+relève de l'une des situations mentionnées au 3 du II et au dernier alinéa du
+III à un moment quelconque au cours des trois années qui suivent la
+réalisation de l'opération ayant bénéficié du régime prévu au présent article.
+
+V. – Sont imposées dans les conditions de droit commun les plus-values
+réalisées à l'occasion de la transmission de l'entreprise individuelle ou de
+la branche complète d'activité portant sur :
+
+1° Des biens immobiliers bâtis ou non bâtis ;
+
+2° Des droits ou parts de sociétés dont l'actif est principalement constitué
+de biens immobiliers bâtis ou non bâtis ou de droits ou parts de sociétés dont
+l'actif est principalement constitué des mêmes biens, droits ou parts.
+
+VI. – Pour l'application des dispositions prévues aux III et V, les droits
+afférents à un contrat de crédit-bail conclu dans les conditions prévues au 2
+de l'article L. 313-7 du code monétaire et financier sont assimilés à des
+éléments de l'actif.
+
+Pour l'application des dispositions prévues au III, les biens mentionnés au I
+du A de l'article 1594-0 G ne sont pas considérés comme affectés à
+l'exploitation de l'activité.
+
+VII. – La transmission d'une activité qui fait l'objet d'un contrat de
+location-gérance ou d'un contrat comparable peut bénéficier du régime défini
+au I si les conditions suivantes sont simultanément satisfaites :
+
+1° L'activité est exercée depuis au moins cinq ans au moment de la mise en
+location ;
+
+2° La transmission est réalisée au profit du locataire ou, dans le respect du
+contrat, de toute autre personne, sous réserve que cette transmission porte
+sur l'intégralité des éléments concourant à l'exploitation de l'activité qui a
+fait l'objet du contrat de location-gérance ou d'un contrat comparable.
+
+Pour l'appréciation des seuils mentionnés aux 1° et 2° du I, il est tenu
+compte du prix stipulé des éléments de l'activité donnée en location ou de
+leur valeur vénale, auxquels sont ajoutées les charges en capital et les
+indemnités stipulées au profit du cédant, à quelque titre et pour quelque
+cause que ce soit.
+
+VII bis.-Les montants de 500 000 € et de 1 000 000 € mentionnés aux I et III
+du présent article sont portés respectivement à 700 000 € et 1 200 000 €
+lorsque la transmission mentionnée aux mêmes I et III et respectant les
+conditions prévues aux 1 et 2 du II est réalisée au profit :
+
+1° D'une ou de plusieurs personnes physiques justifiant de l'octroi des aides
+à l'installation des jeunes agriculteurs mentionnées au I de l'article 73 B au
+titre de cette même transmission ;
+
+2° Ou d'une société ou d'un groupement dont chacun des associés ou des membres
+justifie de l'octroi des aides mentionnées au 1° du présent VII bis au titre
+de cette même transmission.
+
+L'exonération résultant de la majoration des seuils mentionnée au premier
+alinéa du présent VII bis est remise en cause au titre de l'année qui suit
+celle de la cession si le cédant n'est pas en mesure de justifier, au plus
+tard à la date du dépôt de la déclaration de revenus relative à cette année,
+de l'octroi, aux cessionnaires mentionnés aux 1° et 2°, des aides mentionnées
+au I de l'article 73 B.
+
+VIII. – L'option pour le bénéfice du régime défini au présent article est
+exclusive de celui des régimes prévus au I de l'article 41, au I ter de
+l'article 93 quater, aux articles 151 septies, 151 octies et 151 octies A, au
+II de l'article 151 nonies et aux articles 210 A à 210 C.
+
+VIII bis.-L'indemnité compensatrice versée à un agent général d'assurances
+exerçant à titre individuel par la compagnie d'assurances qu'il représente à
+l'occasion de la cessation du mandat bénéficie du régime mentionné au I du
+présent article si les conditions suivantes sont réunies :
+
+1° Le contrat dont la cessation est indemnisée a été conclu depuis au moins
+cinq ans au moment de la cessation ;
+
+2° L'agent général d'assurances cède son entreprise individuelle ou une
+branche complète d'activité.
+
+IX. – Les dispositions du présent article s'appliquent aux transmissions
+réalisées à compter du 1er janvier 2006.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2025-02-15| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTransmission:
+  résultat totale contenu ExonérationTransmission
+  résultat partielle contenu ExonérationTransmission
+  résultat au_delà contenu ExonérationTransmission
+  résultat grande_société contenu ExonérationTransmission
+  résultat grande_plus_value contenu ExonérationTransmission
+
+champ d'application TestTransmission:
+  # SASU à l'IS, branche transmise 500 000 € : exonération totale.
+  définition totale égal à résultat de ExonérationTransmission avec {
+    -- date_appréciation: |2025-02-16| -- plus_value: 120 000 €
+    -- valeur_éléments_transmis: 500 000 € -- activité_cinq_ans: vrai
+    -- cédant: SociétéImpôtSurLesSociétés -- salariés: 3
+    -- chiffre_affaires: 800 000 € -- total_bilan: 600 000 €
+    -- détenue_par_grandes_entreprises: faux -- de_minimis_respecté: vrai
+    -- condition_cessionnaire_remplie: vrai }
+  # 750 000 € : (1 000 000 − 750 000) / 500 000 = 50 %.
+  définition partielle égal à résultat de ExonérationTransmission avec {
+    -- date_appréciation: |2026-12-31| -- plus_value: 120 000 €
+    -- valeur_éléments_transmis: 750 000 € -- activité_cinq_ans: vrai
+    -- cédant: EntrepriseImpôtSurLeRevenu -- salariés: 0
+    -- chiffre_affaires: 0 € -- total_bilan: 0 €
+    -- détenue_par_grandes_entreprises: faux -- de_minimis_respecté: faux
+    -- condition_cessionnaire_remplie: vrai }
+  définition au_delà égal à résultat de ExonérationTransmission avec {
+    -- date_appréciation: |2026-12-31| -- plus_value: 120 000 €
+    -- valeur_éléments_transmis: 1 000 000 € -- activité_cinq_ans: vrai
+    -- cédant: EntrepriseImpôtSurLeRevenu -- salariés: 0
+    -- chiffre_affaires: 0 € -- total_bilan: 0 €
+    -- détenue_par_grandes_entreprises: faux -- de_minimis_respecté: faux
+    -- condition_cessionnaire_remplie: vrai }
+  # 250 salariés : pas une PME du d.
+  définition grande_société égal à résultat de ExonérationTransmission avec {
+    -- date_appréciation: |2026-12-31| -- plus_value: 120 000 €
+    -- valeur_éléments_transmis: 400 000 € -- activité_cinq_ans: vrai
+    -- cédant: SociétéImpôtSurLesSociétés -- salariés: 250
+    -- chiffre_affaires: 1 000 000 € -- total_bilan: 1 000 000 €
+    -- détenue_par_grandes_entreprises: faux -- de_minimis_respecté: vrai
+    -- condition_cessionnaire_remplie: vrai }
+  # Plus-value de 2^31 centimes.
+  définition grande_plus_value égal à résultat de ExonérationTransmission avec {
+    -- date_appréciation: |2026-12-31| -- plus_value: 21 474 836,48 €
+    -- valeur_éléments_transmis: 900 000 € -- activité_cinq_ans: vrai
+    -- cédant: EntrepriseImpôtSurLeRevenu -- salariés: 0
+    -- chiffre_affaires: 0 € -- total_bilan: 0 €
+    -- détenue_par_grandes_entreprises: faux -- de_minimis_respecté: faux
+    -- condition_cessionnaire_remplie: vrai }
+  assertion totale.montant_exonéré = 120 000 €
+  assertion partielle.taux_exonération = 0,5
+  assertion partielle.montant_exonéré = 60 000 €
+  assertion au_delà.montant_exonéré = 0 €
+  assertion non grande_société.conditions_remplies
+  assertion grande_société.montant_imposable = 120 000 €
+  assertion grande_plus_value.montant_exonéré = 4 294 967,30 €
+```

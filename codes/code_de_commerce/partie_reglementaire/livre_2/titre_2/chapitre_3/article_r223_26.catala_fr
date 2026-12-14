@@ -1,0 +1,119 @@
+> Module Ccom_r223_26
+
+## Code de commerce, article R223-26
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre III : Des sociétés à responsabilité limitée._
+
+**Registre de l'associé unique d'une EURL.** Le champ Registre dit que chaque
+décision prise par l'associé unique en lieu et place de l'assemblée est
+consignée par lui sur le registre de l'article L. 223-31, tenu au siège
+social, coté et paraphé (premier alinéa), que les conventions de l'article L.
+223-19 y sont portées (deuxième alinéa) et qu'il peut être tenu sous forme
+électronique (troisième alinéa). Rédaction en vigueur depuis le 1er janvier
+2020, vérifiée le 13 décembre 2026 dans la base LEGI de la DILA ; avant, pas
+de règle tenue.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr22326_2020_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Registre:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat décision_consignée contenu booléen
+  résultat coté_et_paraphé contenu booléen
+  résultat conventions_portées contenu booléen
+  résultat forme_électronique_permise contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Ccomr22326_2020_01_01
+```
+
+### Version à compter du 2020-01-01 | LEGIARTI000039412425
+
+Chaque décision prise par l'associé unique en lieu et place de l'assemblée est
+consignée par lui sur le registre prévu au troisième alinéa de l'article L.
+223-31. Le registre est tenu au siège social. Il est coté et paraphé, soit par
+un juge du tribunal de commerce, soit par un juge du tribunal judiciaire, soit
+par le maire de la commune du siège social ou un adjoint du maire, dans la
+forme ordinaire et sans frais. La certification des copies ou extraits du
+registre est faite conformément aux dispositions de l'article R. 221-4.
+
+Les conventions mentionnées à l'article L. 223-19 sont portées au registre
+dans les mêmes conditions.
+
+Le registre mentionné au premier alinéa peut être tenu et les décisions et
+conventions consignées sous forme électronique ; dans ce cas, les décisions
+sont signées au moyen d'une signature électronique qui respecte au moins les
+exigences relatives à une signature électronique avancée prévues par l'article
+26 du règlement (UE) n° 910/2014 du Parlement européen et du Conseil du 23
+juillet 2014 sur l'identification électronique et les services de confiance
+pour les transactions électroniques au sein du marché intérieur. Les décisions
+et les mentions des conventions sont datées de façon électronique par un moyen
+d'horodatage offrant toute garantie de preuve.
+
+```catala
+champ d'application Registre:
+  définition texte égal à
+    (résultat de TexteApplicable avec { -- date_appréciation: date_appréciation }).texte
+  # « Chaque décision prise par l'associé unique en lieu et place de
+  # l'assemblée est consignée par lui sur le registre [...] Il est coté et
+  # paraphé »
+  définition décision_consignée égal à non (texte sous forme AucunTexte)
+  définition coté_et_paraphé égal à non (texte sous forme AucunTexte)
+  # « Les conventions mentionnées à l'article L. 223-19 sont portées au
+  # registre dans les mêmes conditions. »
+  définition conventions_portées égal à non (texte sous forme AucunTexte)
+  # « Le registre [...] peut être tenu [...] sous forme électronique »
+  définition forme_électronique_permise égal à
+    non (texte sous forme AucunTexte)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRegistre:
+  résultat premier_jour contenu Registre
+  résultat aujourd_hui contenu Registre
+  résultat veille contenu Registre
+
+champ d'application TestRegistre:
+  définition premier_jour égal à
+    résultat de Registre avec { -- date_appréciation: |2020-01-01| }
+  définition aujourd_hui égal à
+    résultat de Registre avec { -- date_appréciation: |2026-12-13| }
+  définition veille égal à
+    résultat de Registre avec { -- date_appréciation: |2019-12-31| }
+  assertion premier_jour.décision_consignée et premier_jour.coté_et_paraphé
+  assertion aujourd_hui.conventions_portées
+    et aujourd_hui.forme_électronique_permise
+  assertion non veille.décision_consignée
+```

@@ -4,11 +4,11 @@
 
 _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre III : Comptes spéciaux (Classe 8)_
 
-**Bilan (comptes 890 et 891).** PCG, article 1231-89, dans la consolidation
-de l'ANC au 1er janvier 2026. `Comptes` donne les comptes 890 « Bilan
-d'ouverture » (réouverture des comptes) et 891 « Bilan de clôture » (clôture
-des comptes de l'exercice), que l'entité peut utiliser (« peuvent être
-utilisés »).
+**Bilan (comptes 89, 890 et 891).** PCG, article 1231-89, dans la
+consolidation de l'ANC au 1er janvier 2026. `Comptes` donne le compte 89
+« Bilan » que l'article intitule, et ses comptes 890 « Bilan d'ouverture »
+(réouverture des comptes) et 891 « Bilan de clôture » (clôture des comptes de
+l'exercice), que l'entité peut utiliser (« peuvent être utilisés »).
 
 Dates : la consolidation est celle du règlement ANC n° 2022-06, applicable
 aux exercices ouverts à compter du 1er janvier 2025 (son article 27) ; la date
@@ -31,7 +31,7 @@ déclaration champ d'application Comptes:
   interne texte contenu Texte
   résultat applicable contenu booléen
   # « 89 : Bilan », le compte dont 890 et 891 sont les subdivisions.
-  résultat bilan contenu optionnel de entier
+  résultat compte_bilan contenu optionnel de entier
   résultat bilan_d_ouverture contenu optionnel de entier
   résultat bilan_de_clôture contenu optionnel de entier
 ```
@@ -54,7 +54,7 @@ champ d'application Comptes:
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
   définition applicable égal à non (texte sous forme AucunTexte)
-  définition bilan égal à
+  définition compte_bilan égal à
     si texte sous forme AucunTexte alors Absent sinon Présent contenu 89
   définition bilan_d_ouverture égal à
     si texte sous forme AucunTexte alors Absent sinon Présent contenu 890
@@ -80,7 +80,7 @@ champ d'application TestComptes:
   définition r égal à résultat de Comptes avec {
     -- date_appréciation: |2025-01-01|
   }
-  assertion r.bilan = Présent contenu 89
+  assertion r.compte_bilan = Présent contenu 89
   assertion r.bilan_d_ouverture = Présent contenu 890
   assertion r.bilan_de_clôture = Présent contenu 891
 
@@ -94,7 +94,19 @@ champ d'application TestAvant2025:
     -- date_appréciation: |2024-12-31|
   }
   assertion non r.applicable
-  assertion r.bilan = Absent
+  assertion r.compte_bilan = Absent
   assertion r.bilan_d_ouverture = Absent
 
+```
+```catala
+#[test]
+déclaration champ d'application TestAujourdhui:
+  résultat r contenu Comptes
+
+champ d'application TestAujourdhui:
+  définition r égal à résultat de Comptes avec {
+    -- date_appréciation: |2026-12-13|
+  }
+  assertion r.applicable
+  assertion r.compte_bilan = Présent contenu 89
 ```

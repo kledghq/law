@@ -4,33 +4,56 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section VIII bis : Franchise en base_
 
-**What this article computes.** Versions held: one section per version
-below. Before 1991-06-24, no rule: TexteApplicable gives AucunTexte.
+**Conséquences de la franchise en base : pas de déduction, pas de taxe sur
+les factures, mention obligatoire.** Le champ ConséquencesFranchise dit, pour
+un assujetti qui bénéficie d'une franchise, selon sa base légale (article
+293 B, article 293 B bis, ou franchise d'un autre État membre) : qu'il ne
+déduit aucune taxe (I) ; qu'il ne fait pas apparaître la taxe sur ses
+factures (II, premier alinéa, franchises des articles 293 B et 293 B bis) ;
+la mention que ses factures portent (II, second alinéa) et si une référence
+à l'article 284 de la directive 2006/112/CE peut la remplacer. Le texte des
+mentions est donné par l'énumération Mention ; l'API le reproduit mot pour
+mot. Une rédaction tenue, à compter du 1er janvier 2025 ; avant, aucune
+règle. LEGI ne donne pas de fin à cette rédaction (date de fin 2222-02-22) ;
+à compter du 1er janvier 2027 la franchise relève du code des impositions sur
+les biens et services (articles L233-3 et L233-21) et l'article 293 B ne
+s'applique plus (module Cgi_293_b).
 
-DéductionSousFranchise says whether a taxable person under the franchise en
-base of article 293 B may deduct VAT: in every version, « ne peuvent opérer
-aucune déduction de la taxe sur la valeur ajoutée » (II until 1999-03-31,
-first paragraph until 2025-01-01, I since).
+Lecture retenue : la franchise d'un autre État membre n'est visée qu'au I ;
+le II ne s'applique qu'aux franchises des articles 293 B et 293 B bis, sans
+mention pour l'autre.
 
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
-  -- Cgi293e_1991_06_24
-  -- Cgi293e_1992_07_04
-  -- Cgi293e_1999_03_31
   -- Cgi293e_2025_01_01
 
 déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
 
-déclaration champ d'application DéductionSousFranchise:
+déclaration énumération BaseDeLaFranchise:
+  -- Article293B
+  -- Article293BBis
+  # Dispositions transposant, dans un autre État membre, la section 2 du
+  # chapitre 1 du titre XII de la directive 2006/112/CE.
+  -- AutreÉtatMembre
+
+déclaration énumération Mention:
+  -- AucuneMention
+  # « TVA non applicable, article 293 B du CGI »
+  -- TvaNonApplicableArticle293B
+  # « TVA non applicable, article 293 B bis du CGI »
+  -- TvaNonApplicableArticle293BBis
+
+déclaration champ d'application ConséquencesFranchise:
   entrée date_appréciation contenu date
+  entrée base contenu BaseDeLaFranchise
   interne texte contenu Texte
-  # Une rédaction de l'article est en vigueur à la date d'appréciation.
-  résultat applicable contenu booléen
-  # L'assujetti bénéficiant de la franchise ne peut opérer aucune déduction.
-  résultat aucune_déduction contenu booléen
+  résultat déduction_interdite contenu booléen
+  résultat taxe_sur_facture_interdite contenu booléen
+  résultat mention contenu Mention
+  résultat référence_article_284_directive_admise contenu booléen
 ```
 
 ### Texte applicable
@@ -42,109 +65,12 @@ champ d'application TexteApplicable:
 
   étiquette version_1
   exception avant_kledg
-  définition texte sous condition date_appréciation >= |1991-06-24|
-  conséquence égal à Cgi293e_1991_06_24
-
-  étiquette version_2
-  exception version_1
-  définition texte sous condition date_appréciation >= |1992-07-04|
-  conséquence égal à Cgi293e_1992_07_04
-
-  étiquette version_3
-  exception version_2
-  définition texte sous condition date_appréciation >= |1999-03-31|
-  conséquence égal à Cgi293e_1999_03_31
-
-  étiquette version_4
-  exception version_3
   définition texte sous condition date_appréciation >= |2025-01-01|
   conséquence égal à Cgi293e_2025_01_01
 
-  exception version_4
+  exception version_1
   définition texte sous condition date_appréciation >= |2222-02-22|
   conséquence égal à AucunTexte
-```
-
-### Déduction sous la franchise
-
-```catala
-champ d'application DéductionSousFranchise:
-  définition texte égal à
-    (résultat de TexteApplicable avec
-      { -- date_appréciation: date_appréciation }).texte
-  définition applicable égal à non (texte sous forme AucunTexte)
-  étiquette sans_texte
-  définition aucune_déduction égal à faux
-```
-
-### Version du 1991-06-24 au 1992-07-04 | LEGIARTI000006304488
-
-I. Les assujettis bénéficiant de la franchise de taxe mentionnée à l'article
-293 B sont soumis aux obligations mentionnées à l'article 286, sous réserve
-des allégements prévus par l'article 302 sexies.
-
-II. Ils ne peuvent opérer aucune déduction de la taxe sur la valeur ajoutée,
-ni faire apparaître la taxe sur leurs factures ou sur tout autre document en
-tenant lieu.
-
-En cas de délivrance d'une facture par ces assujettis pour leurs livraisons de
-biens et leurs prestations de services, la facture doit porter la mention : "
-TVA non applicable, art. 293 B du CGI ".
-
-```catala
-champ d'application DéductionSousFranchise:
-  # II : « ne peuvent opérer aucune déduction de la taxe sur la
-  # valeur ajoutée ».
-  exception sans_texte
-  définition aucune_déduction sous condition texte sous forme Cgi293e_1991_06_24
-  conséquence égal à vrai
-```
-
-### Version du 1992-07-04 au 1999-03-31 | LEGIARTI000006304489
-
-I. Les assujettis bénéficiant de la franchise de taxe (1) mentionnée à
-l'article 293 B sont soumis aux obligations mentionnées à l'article 286, sous
-réserve des allégements prévus par l'article 302 sexies.
-
-II. Ils ne peuvent opérer aucune déduction de la taxe sur la valeur ajoutée,
-ni faire apparaître la taxe sur leurs factures ou sur tout autre document en
-tenant lieu.
-
-En cas de délivrance d'une facture, d'une note d'honoraires ou de tout autre
-document en tenant lieu par ces assujettis pour leurs livraisons de biens et
-leurs prestations de services, la facture, la note d'honoraires ou le document
-doit porter la mention : "TVA non applicable, article 293 B du CGI."
-
-(1).
-
-```catala
-champ d'application DéductionSousFranchise:
-  # II : « ne peuvent opérer aucune déduction de la taxe sur la
-  # valeur ajoutée ».
-  exception sans_texte
-  définition aucune_déduction sous condition texte sous forme Cgi293e_1992_07_04
-  conséquence égal à vrai
-```
-
-### Version du 1999-03-31 au 2025-01-01 | LEGIARTI000006304490
-
-Les assujettis bénéficiant d'une franchise de taxe mentionnée à l'article 293
-B ne peuvent opérer aucune déduction de la taxe sur la valeur ajoutée, ni
-faire apparaître la taxe sur leurs factures, notes d'honoraires ou sur tout
-autre document en tenant lieu.
-
-En cas de délivrance d'une facture, d'une note d'honoraires ou de tout autre
-document en tenant lieu par ces assujettis pour leurs livraisons de biens et
-leurs prestations de services, la facture, la note d'honoraires ou le document
-doit comporter la mention : " TVA non applicable, article 293 B du CGI ".
-
-```catala
-champ d'application DéductionSousFranchise:
-  # premier alinéa : « ne peuvent opérer aucune déduction de la taxe sur la
-  # valeur ajoutée ».
-  exception sans_texte
-  définition aucune_déduction sous condition texte sous forme Cgi293e_1999_03_31
-  conséquence égal à vrai
 ```
 
 ### Version du 2025-01-01 au 2222-02-22 | LEGIARTI000048826675
@@ -156,6 +82,18 @@ CE du Conseil du 28 novembre 2006 relative au système commun de taxe sur la
 valeur ajoutée ne peuvent opérer aucune déduction de la taxe sur la valeur
 ajoutée sur les biens et les services utilisés pour les besoins de ces
 opérations.
+
+```catala
+champ d'application ConséquencesFranchise:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « ne peuvent opérer aucune déduction », pour les trois franchises.
+  définition déduction_interdite
+  sous condition texte sous forme Cgi293e_2025_01_01
+  conséquence égal à vrai
+```
 
 II.-Les assujettis bénéficiant d'une franchise de taxe mentionnée aux articles
 293 B ou 293 B bis ne peuvent faire apparaître la taxe sur leurs factures ou
@@ -170,12 +108,27 @@ TVA non applicable, article 293 B du CGI ” ou “ TVA non applicable, article
 CE du Conseil du 28 novembre 2006 précitée.
 
 ```catala
-champ d'application DéductionSousFranchise:
-  # I : « ne peuvent opérer aucune déduction de la taxe sur la
-  # valeur ajoutée ».
-  exception sans_texte
-  définition aucune_déduction sous condition texte sous forme Cgi293e_2025_01_01
-  conséquence égal à vrai
+champ d'application ConséquencesFranchise:
+  # « Les assujettis bénéficiant d'une franchise de taxe mentionnée aux
+  # articles 293 B ou 293 B bis ne peuvent faire apparaître la taxe sur leurs
+  # factures »
+  définition taxe_sur_facture_interdite
+  sous condition texte sous forme Cgi293e_2025_01_01
+  conséquence égal à non (base sous forme AutreÉtatMembre)
+
+  # « la mention correspondant à la base légale de la franchise »
+  définition mention
+  sous condition texte sous forme Cgi293e_2025_01_01
+  conséquence égal à
+    selon base sous forme
+    -- Article293B: TvaNonApplicableArticle293B
+    -- Article293BBis: TvaNonApplicableArticle293BBis
+    -- AutreÉtatMembre: AucuneMention
+
+  # « ou une référence à l'article 284 de la directive »
+  définition référence_article_284_directive_admise
+  sous condition texte sous forme Cgi293e_2025_01_01
+  conséquence égal à non (base sous forme AutreÉtatMembre)
 ```
 
 ### Tests
@@ -188,27 +141,30 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |1991-06-23| }).texte
+      { -- date_appréciation: |2024-12-31| }).texte
   assertion texte sous forme AucunTexte
 ```
 
 ```catala
 #[test]
-déclaration champ d'application TestDéduction:
-  résultat avant contenu DéductionSousFranchise
-  résultat premier contenu DéductionSousFranchise
-  résultat veille_2025 contenu DéductionSousFranchise
-  résultat r2026 contenu DéductionSousFranchise
+déclaration champ d'application TestFranchise293B:
+  résultat r contenu ConséquencesFranchise
+  résultat bis contenu ConséquencesFranchise
+  résultat autre contenu ConséquencesFranchise
 
-champ d'application TestDéduction:
-  définition avant égal à résultat de DéductionSousFranchise avec { -- date_appréciation: |1991-06-23| }
-  définition premier égal à résultat de DéductionSousFranchise avec { -- date_appréciation: |1991-06-24| }
-  définition veille_2025 égal à résultat de DéductionSousFranchise avec { -- date_appréciation: |2024-12-31| }
-  définition r2026 égal à résultat de DéductionSousFranchise avec { -- date_appréciation: |2026-12-31| }
-  assertion non avant.applicable
-  assertion non avant.aucune_déduction
-  assertion premier.aucune_déduction
-  assertion veille_2025.aucune_déduction
-  assertion r2026.applicable
-  assertion r2026.aucune_déduction
+champ d'application TestFranchise293B:
+  définition r égal à résultat de ConséquencesFranchise avec {
+    -- date_appréciation: |2025-01-01| -- base: Article293B }
+  définition bis égal à résultat de ConséquencesFranchise avec {
+    -- date_appréciation: |2026-12-31| -- base: Article293BBis }
+  définition autre égal à résultat de ConséquencesFranchise avec {
+    -- date_appréciation: |2026-06-30| -- base: AutreÉtatMembre }
+  assertion r.déduction_interdite
+  assertion r.taxe_sur_facture_interdite
+  assertion r.mention sous forme TvaNonApplicableArticle293B
+  assertion r.référence_article_284_directive_admise
+  assertion bis.mention sous forme TvaNonApplicableArticle293BBis
+  assertion autre.déduction_interdite
+  assertion non autre.taxe_sur_facture_interdite
+  assertion autre.mention sous forme AucuneMention
 ```

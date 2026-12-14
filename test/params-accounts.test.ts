@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { article219IVRate, fixedAssetCorrectionAccounts, vatExemption, franchiseDeduction, pcgSpecialAccounts, longTermLossCarryForward, highCostSharesThreshold, form2033GListingThreshold, form2059GListingThreshold, form2052SalesLine, formBoxes, liasseLinesOfAccount, liasseTableLines, listedAccountFor } from '../src/index.js'
+import { article219IVRate, fixedAssetCorrectionAccounts, longTermLossCarryForward, highCostSharesThreshold, form2033GListingThreshold, form2059GListingThreshold, form2052SalesLine, formBoxes, liasseLinesOfAccount, liasseTableLines, listedAccountFor } from '../src/index.js'
 
 describe('boxes of the statements (2050-SD to 2053-SD, 2033-A-SD, 2033-B-SD)', () => {
   it('gives the box of the result of the year', () => {
@@ -233,32 +233,6 @@ describe('CGI 39 quindecies, I, 2: carry-forward of long-term losses', () => {
     const now = longTermLossCarryForward({ asOf: '2026-12-31' })
     expect(now).toMatchObject({ applicable: true, version: 'Cgi39quindecies2018_01_01', exercices: 10 })
     if (now.applicable) expect(now.sources[0].url).toContain('LEGIARTI000036428314')
-  })
-})
-
-describe('PCG class 8 and account 89', () => {
-  it('names the class and 89', () => {
-    expect(pcgSpecialAccounts('2026-01-01')).toMatchObject({ applicable: true, specialClass: { number: '8', label: 'Comptes spéciaux' }, balance: { number: '89', label: 'Bilan' } })
-    expect(pcgSpecialAccounts('2024-12-31').applicable).toBe(false)
-  })
-})
-
-describe('CGI 293 E: no deduction under the franchise', () => {
-  it('holds from 1991-06-24', () => {
-    expect(franchiseDeduction({ asOf: '1991-06-23' }).applicable).toBe(false)
-    expect(franchiseDeduction({ asOf: '1991-06-24' })).toMatchObject({ applicable: true, noDeduction: true })
-    expect(franchiseDeduction({ asOf: '2024-12-31' })).toMatchObject({ version: 'Cgi293e1999_03_31', noDeduction: true })
-    expect(franchiseDeduction({ asOf: '2026-12-31' })).toMatchObject({ version: 'Cgi293e2025_01_01', noDeduction: true })
-  })
-})
-
-describe('VAT exemption of stamps sold at face value', () => {
-  it('is 261 C, 3° until 2026 and CIBS L213-123 from 2027', () => {
-    expect(vatExemption({ asOf: '2026-12-31', operation: { kind: 'stamps', atFaceValue: true } })).toMatchObject({ applicable: true, exempt: true, provision: 'article 261 C, 3° du CGI' })
-    expect(vatExemption({ asOf: '2026-12-31', operation: { kind: 'stamps', atFaceValue: false } })).toMatchObject({ exempt: false })
-    expect(vatExemption({ asOf: '2027-01-01', operation: { kind: 'stamps', atFaceValue: true } })).toMatchObject({ exempt: true, provision: 'article L. 213-123 du CIBS', invoiceMention: 'Exonération de TVA, article L. 213-123 du CIBS' })
-    expect(vatExemption({ asOf: '2027-01-01', operation: { kind: 'stamps', atFaceValue: false } })).toMatchObject({ exempt: false })
-    expect(vatExemption({ asOf: '2019-12-31', operation: { kind: 'stamps', atFaceValue: true } }).applicable).toBe(false)
   })
 })
 

@@ -4,13 +4,16 @@
 
 _PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 3 : Exonérations dérogatoires ; Sous-section 2 : Activités économiques d'intérêt général ; Paragraphe 7 : Services postaux et timbres_
 
-**Exonération des timbres.** Le champ Exonération dit si la cession d'un
-timbre fiscal, d'un timbre postal ayant valeur d'affranchissement en France,
-à Monaco ou en Andorre, ou d'un instrument du même type, est exonérée : elle
-l'est lorsqu'il est cédé à sa valeur officielle. La rédaction publiée pour le
-1er septembre 2026 n'est jamais entrée en vigueur ; avant le 1er janvier
-2027, la règle est à l'article 261 C, 3° du code général des impôts (module
-Cgi_261_c).
+**Exonération des timbres cédés à leur valeur officielle.** Code des
+impositions sur les biens et services, article L213-123, dans sa rédaction en
+vigueur à compter du 1er janvier 2027, vérifiée le 13 décembre 2026 dans la
+base LEGI de la DILA. Le champ Exonération dit si la cession d'un timbre
+fiscal, d'un timbre postal ayant valeur d'affranchissement en France, à
+Monaco ou en Andorre, ou d'un instrument du même type, est exonérée : elle
+l'est lorsqu'il est cédé à sa valeur officielle. Le second alinéa (L. 213-125
+non applicable) n'est pas calculé. Avant le 1er janvier 2027, l'exonération
+est à l'article 261 C, 3° du code général des impôts (module Cgi_261_c) : pas
+de règle ici.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -22,12 +25,13 @@ déclaration champ d'application TexteApplicable:
   résultat texte contenu Texte
 
 déclaration champ d'application Exonération:
-  # Date de l'opération.
+  # Jour de la cession.
   entrée date_appréciation contenu date
-  # Timbre fiscal, timbre postal ayant valeur d'affranchissement en France,
-  # à Monaco ou en Andorre, ou instrument du même type.
+  # Un timbre fiscal, un timbre postal ayant valeur d'affranchissement en
+  # France, à Monaco ou en Andorre, ou un instrument du même type.
   entrée timbre contenu booléen
-  entrée cédé_à_sa_valeur_officielle contenu booléen
+  # Cédé à sa valeur officielle.
+  entrée à_sa_valeur_officielle contenu booléen
   interne texte contenu Texte
   résultat applicable contenu booléen
   résultat exonérée contenu booléen
@@ -44,24 +48,7 @@ champ d'application TexteApplicable:
   exception avant_kledg
   définition texte sous condition date_appréciation >= |2027-01-01|
   conséquence égal à Cibsl213123_2027_01_01
-
-champ d'application Exonération:
-  définition texte égal à
-    (résultat de TexteApplicable avec
-      { -- date_appréciation: date_appréciation }).texte
-  définition applicable égal à non (texte sous forme AucunTexte)
-  étiquette sans_texte
-  définition exonérée égal à faux
 ```
-
-### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053105847
-
-Est exonéré, lorsqu'il est cédé à sa valeur officielle, le timbre fiscal, le
-timbre postal ayant valeur d'affranchissement en France, dans la Principauté
-de Monaco ou dans la Principauté d'Andorre, ou toute valeur similaire.
-
-L'article L. 213-125 n'est pas applicable aux opérations exonérées en
-application du présent article.
 
 ### Version à compter du 2027-01-01 | LEGIARTI000054526102
 
@@ -74,11 +61,12 @@ application du présent article.
 
 ```catala
 champ d'application Exonération:
-  # « Est exonéré, lorsqu'il est cédé à sa valeur officielle, le timbre
-  # fiscal, le timbre postal [...] ou tout instrument du même type. »
-  exception sans_texte
-  définition exonérée sous condition texte sous forme Cibsl213123_2027_01_01
-  conséquence égal à timbre et cédé_à_sa_valeur_officielle
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition exonérée égal à
+    texte sous forme Cibsl213123_2027_01_01 et timbre et à_sa_valeur_officielle
 ```
 
 ### Tests
@@ -91,27 +79,25 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2026-08-31| }).texte
+      { -- date_appréciation: |2026-12-31| }).texte
   assertion texte sous forme AucunTexte
 ```
 
 ```catala
 #[test]
-déclaration champ d'application TestExonération:
-  résultat valeur_officielle contenu Exonération
+déclaration champ d'application TestTimbres:
+  résultat premier_jour contenu Exonération
   résultat au_dessus contenu Exonération
-  résultat avant contenu Exonération
+  résultat veille contenu Exonération
 
-champ d'application TestExonération:
-  définition valeur_officielle égal à résultat de Exonération avec {
-    -- date_appréciation: |2027-01-01| -- timbre: vrai -- cédé_à_sa_valeur_officielle: vrai }
+champ d'application TestTimbres:
+  définition premier_jour égal à résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- timbre: vrai -- à_sa_valeur_officielle: vrai }
   définition au_dessus égal à résultat de Exonération avec {
-    -- date_appréciation: |2027-01-01| -- timbre: vrai -- cédé_à_sa_valeur_officielle: faux }
-  définition avant égal à résultat de Exonération avec {
-    -- date_appréciation: |2026-12-31| -- timbre: vrai -- cédé_à_sa_valeur_officielle: vrai }
-  assertion valeur_officielle.applicable
-  assertion valeur_officielle.exonérée
+    -- date_appréciation: |2027-01-01| -- timbre: vrai -- à_sa_valeur_officielle: faux }
+  définition veille égal à résultat de Exonération avec {
+    -- date_appréciation: |2026-12-31| -- timbre: vrai -- à_sa_valeur_officielle: vrai }
+  assertion premier_jour.exonérée
   assertion non au_dessus.exonérée
-  assertion non avant.applicable
-  assertion non avant.exonérée
+  assertion non veille.applicable et non veille.exonérée
 ```

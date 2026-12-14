@@ -24,6 +24,11 @@ import * as SarlDocs from '../generated/Ccom_r223_18.js'
 import * as SarlCall from '../generated/Ccom_r223_20.js'
 import * as SaCall from '../generated/Ccom_r225_69.js'
 import * as SaTellers from '../generated/Ccom_r225_101.js'
+import * as SncRegister from '../generated/Ccom_r221_3.js'
+import * as SarlMinutes from '../generated/Ccom_r223_24.js'
+import * as EurlRegister from '../generated/Ccom_r223_26.js'
+import * as SaMinutes from '../generated/Ccom_r225_106.js'
+import * as SaAttendance from '../generated/Ccom_r225_95.js'
 import * as CivilCall from '../generated/Decret_78_704_40.js'
 import * as CivilAccounts from '../generated/Decret_78_704_41.js'
 import * as CivilReport from '../generated/Civil_1856.js'
@@ -214,6 +219,125 @@ export function filingWorthApproval(input: FilingWorthApprovalInput): Dated<{ wo
     dateDepotIn: filed,
   })
   return { applicable: true, asOf: input.closing, version: texte.tag, sources: SAS_SOURCES[texte.tag], worthApproval: r.vautApprobation, deadline: iso(r.dateLimite) }
+}
+
+// Who approves the accounts and how (C. com. L223-26, L223-27, L223-31, L225-100, L227-9)
+
+/** Forms whose approval regime is written. */
+export type ApprovalRegimeForm = 'SARL' | 'EURL' | 'SA' | 'SAS' | 'SASU'
+
+/** sole_associate: the associé unique; associates_collectively: the associés in the forms of the statuts (SAS); associates_meeting: the associés réunis en assemblée (SARL); ordinary_general_meeting: the assemblée générale ordinaire (SA). */
+export type ApprovalBody = 'sole_associate' | 'associates_collectively' | 'associates_meeting' | 'ordinary_general_meeting'
+
+/** Who draws up (or, SA, presents) the annual accounts and the management report. */
+export type AccountsDrawnUpBy = 'president' | 'managers' | 'board'
+
+export interface ApprovalRegime {
+  /** Who approves the annual accounts. */
+  decidingBody: ApprovalBody
+  /** The forms and conditions of the decision are those of the statuts (SAS). */
+  statutoryForms: boolean
+  /** Whether the approval may be taken by written consultation when the statuts say so: SARL by L223-27 (from its wording of 14 September 2024; null before its first wording held, 6 May 2017), SAS by its statuts, never for a SA meeting nor for an associé unique (not a consultation). */
+  writtenApprovalIfStatutes: boolean | null
+  /** null when the article is silent (SAS with several associés: the organe of L232-1 draws them up). */
+  drawnUpBy: AccountsDrawnUpBy | null
+  /** The associé unique may not delegate his powers. */
+  delegationBarred: boolean
+  /** The decisions are recorded in a register (associé unique). */
+  decisionsRegister: boolean
+  /** Months after the closing within which the accounts are approved, null when the statuts set it (SAS). */
+  approvalDelayMonths: number | null
+}
+
+const SARL_APPROVAL_IDS = { Ccoml22326_2012_03_24: 'LEGIARTI000025576512', Ccoml22326_2014_08_03: 'LEGIARTI000029329309', Ccoml22326_2017_07_14: 'LEGIARTI000035181800', Ccoml22326_2025_01_01: 'LEGIARTI000048535091' } as const
+const SA_APPROVAL_IDS = { Ccoml225100_2012_03_24: 'LEGIARTI000025576520', Ccoml225100_2016_12_11: 'LEGIARTI000033614139', Ccoml225100_2017_07_14: 'LEGIARTI000035181737', Ccoml225100_2019_09_01: 'LEGIARTI000038610470', Ccoml225100_2019_11_29: 'LEGIARTI000039427445', Ccoml225100_2021_01_01: 'LEGIARTI000042339790', Ccoml225100_2025_01_01: 'LEGIARTI000048535138' } as const
+
+/**
+ * Who approves the annual accounts and how, by the wordings in force on the
+ * closing day:
+ * - SARL (L223-26, first paragraph): the associés réunis en assemblée,
+ *   within six months, on documents drawn up by the gérants; L223-27 says
+ *   whether the statuts may allow a written consultation for it.
+ * - EURL (L223-31): the associé unique, within six months, on documents drawn
+ *   up by the gérant, without delegation, his decisions in a register.
+ * - SA (L225-100, I): the assemblée générale ordinaire within six months, the
+ *   board (conseil d'administration or directoire) presenting the accounts.
+ * - SAS (L227-9, first and second paragraphs): the associés collectively, in
+ *   the forms of the statuts; SASU (third paragraph): the associé unique,
+ *   within six months, on accounts drawn up by the président, without
+ *   delegation, in a register.
+ * The deadline day is accountsApprovalDeadline; filing worth approval is
+ * filingWorthApproval; the SARL vote is sarlOrdinaryVote, the SA one
+ * saOrdinaryMeetingVote.
+ */
+export function accountsApprovalRegime(input: { form: ApprovalRegimeForm; closing: string }): Dated<ApprovalRegime> {
+  const asOf = day(input.closing)
+  const none: Dated<ApprovalRegime> = { applicable: false, asOf: input.closing }
+  if (input.form === 'SARL') {
+    const { texte } = Sarl.texteApplicable({ dateAppreciationIn: asOf })
+    if (texte.tag === 'AucunTexte') return none
+    const r = Sarl.regimeApprobation({ dateAppreciationIn: asOf })
+    const meetings = SarlMeetings.texteApplicable({ dateAppreciationIn: asOf }).texte
+    const written = meetings.tag === 'AucunTexte' ? null : SarlMeetings.consultationEcrite({ dateAppreciationIn: asOf, statutsLeStipulentIn: true, approbationDesComptesIn: true }).permise
+    const sources = [art('Code de commerce, art. L223-26, al. 1', SARL_APPROVAL_IDS[texte.tag])]
+    if (meetings.tag !== 'AucunTexte') sources.push(...SARL_MEETINGS_SOURCES[meetings.tag])
+    return { applicable: true, asOf: input.closing, version: texte.tag, sources, decidingBody: 'associates_meeting', statutoryForms: false, writtenApprovalIfStatutes: written, drawnUpBy: 'managers', delegationBarred: false, decisionsRegister: false, approvalDelayMonths: Number(r.delaiMois) }
+  }
+  if (input.form === 'EURL') {
+    const { texte } = Eurl.texteApplicable({ dateAppreciationIn: asOf })
+    if (texte.tag === 'AucunTexte') return none
+    const r = Eurl.regimeApprobation({ dateAppreciationIn: asOf })
+    return { applicable: true, asOf: input.closing, version: texte.tag, sources: [art('Code de commerce, art. L223-31, al. 2 et 3', 'LEGIARTI000019291719')], decidingBody: 'sole_associate', statutoryForms: false, writtenApprovalIfStatutes: false, drawnUpBy: 'managers', delegationBarred: r.delegationInterdite, decisionsRegister: r.registreDesDecisions, approvalDelayMonths: Number(r.delaiMois) }
+  }
+  if (input.form === 'SA') {
+    const { texte } = Sa.texteApplicable({ dateAppreciationIn: asOf })
+    if (texte.tag === 'AucunTexte') return none
+    const r = Sa.regimeApprobation({ dateAppreciationIn: asOf })
+    return { applicable: true, asOf: input.closing, version: texte.tag, sources: [art('Code de commerce, art. L225-100, I', SA_APPROVAL_IDS[texte.tag])], decidingBody: 'ordinary_general_meeting', statutoryForms: false, writtenApprovalIfStatutes: false, drawnUpBy: 'board', delegationBarred: false, decisionsRegister: false, approvalDelayMonths: Number(r.delaiMois) }
+  }
+  const { texte } = Sas.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return none
+  const sole = input.form === 'SASU'
+  const r = Sas.regimeApprobation({ dateAppreciationIn: asOf, associeUniqueIn: sole })
+  const p = Sas.parametresApprobation({ dateAppreciationIn: asOf })
+  const id = { Ccoml2279_2009_01_01: 'LEGIARTI000019291762', Ccoml2279_2025_10_01: 'LEGIARTI000051322706' }[texte.tag]
+  return {
+    applicable: true,
+    asOf: input.closing,
+    version: texte.tag,
+    sources: [art(sole ? 'Code de commerce, art. L227-9, al. 3' : 'Code de commerce, art. L227-9, al. 1 et 2', id)],
+    decidingBody: r.organe.tag === 'AssocieUnique' ? 'sole_associate' : 'associates_collectively',
+    statutoryForms: r.formesStatutaires,
+    writtenApprovalIfStatutes: !sole,
+    drawnUpBy: r.arretesParLePresident ? 'president' : null,
+    delegationBarred: r.delegationInterdite,
+    decisionsRegister: r.registreDesDecisions,
+    approvalDelayMonths: sole ? Number(p.delaiAssocieUniqueMois) : null,
+  }
+}
+
+// SAS: form of a decision of the associés (C. com. L227-9, al. 1 and 3)
+
+const SAS_FORM_SOURCES: Record<Exclude<Sas.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Ccoml2279_2009_01_01: [art('Code de commerce, art. L227-9, al. 1 et 3 (version 2009-2025)', 'LEGIARTI000019291762')],
+  Ccoml2279_2025_10_01: [art('Code de commerce, art. L227-9, al. 1 et 3', 'LEGIARTI000051322706')],
+}
+
+/**
+ * Whether the associés of an SAS may take a decision in a given form
+ * (written consultation, act signed by all, assembly, remote meeting): only
+ * when the statuts provide that form, since they decide « dans les formes et
+ * conditions qu'ils prévoient » (C. com. L227-9, al. 1). An associé unique
+ * decides alone, with no form of the statuts, and records the decision in a
+ * register (al. 3): `soleAssociateRegister`. Reading the statuts is the
+ * caller's.
+ */
+export function sasDecisionFormAllowed(input: { asOf: string; soleAssociate: boolean; statutesProvideForm: boolean }): Dated<{ allowed: boolean; soleAssociateRegister: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = Sas.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Sas.formeDeDecision({ dateAppreciationIn: asOf, associeUniqueIn: input.soleAssociate, formePrevueParLesStatutsIn: input.statutesProvideForm })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: SAS_FORM_SOURCES[texte.tag], allowed: r.formePermise, soleAssociateRegister: r.registreDeLAssocieUnique }
 }
 
 // SARL: written consultation, remote participation, requests of the associés (C. com. L223-27)
@@ -635,6 +759,19 @@ export function conveningDelay(input: ConveningInput): Dated<Convening> {
 }
 
 /**
+ * How the associés of a société civile (SCI) are called (décret 78-704, art.
+ * 40): by registered letter at least fifteen days before the meeting, the
+ * letter stating the agenda so that it reads without other documents, the
+ * resolutions and documents kept at the head office from the call. The last
+ * day of the call is conveningDelay with form 'civile'.
+ */
+export function civilCompanyConveningRules(input: { meetingDate: string }): Dated<{ minDays: number; registeredLetter: boolean; agendaInCall: boolean; documentsAtHeadOffice: boolean }> {
+  const r = CivilCall.convocation({ dateAppreciationIn: day(input.meetingDate) })
+  if (!r.applicable) return { applicable: false, asOf: input.meetingDate }
+  return { applicable: true, asOf: input.meetingDate, version: 'Decret7870440_1978_07_07', sources: [art('Décret n° 78-704 du 3 juillet 1978, art. 40', 'LEGIARTI000006569398')], minDays: Number(r.delaiJours), registeredLetter: r.lettreRecommandee, agendaInCall: r.ordreDuJour, documentsAtHeadOffice: r.documentsAuSiege }
+}
+
+/**
  * SARL annual meeting (C. com. R223-18): the accounts, management report,
  * resolutions and reports are sent 15 days before; the inventory is kept at
  * the head office during those 15 days, without copy; from 2025 the
@@ -704,4 +841,78 @@ export function soleAssociate(input: { asOf: string; form: 'SARL' | 'SAS'; assoc
   }
   const sources = sarl ? [art('Code de commerce, art. L223-1', 'LEGIARTI000019291708')] : [art('Code de commerce, art. L227-1', SAS_IDS[texte] ?? 'LEGIARTI000048535177')]
   return { applicable: true, asOf: input.asOf, version: texte, sources, soleAssociate: r.associeUnique, exercisesCollectivePowers: r.pouvoirsExercesParLAssocieUnique }
+}
+
+// Minutes, registers and attendance sheet of the approval (C. com. R221-3, R223-24, R223-26, R225-95, R225-106)
+
+export interface ApprovalRecords {
+  /** Where the decision is recorded: the special register of the minutes (SARL, SA) or the register of the associé unique (EURL). */
+  register: 'minutes' | 'soleAssociate'
+  /** The register is numbered and initialled (coté et paraphé): R221-3 al. 1 (SARL), R223-26 al. 1 (EURL); null for the SA, whose R225-22 is not held. */
+  numberedAndInitialled: boolean | null
+  /** Numbered loose leaves allowed instead of a bound register (R221-3 al. 2); null for the EURL and the SA. */
+  looseLeavesAllowed: boolean | null
+  /** The register may be kept in electronic form with an advanced electronic signature and time-stamping (R221-3 al. 3, R223-26 al. 3); null for the SA. */
+  electronicAllowed: boolean | null
+  /** Who signs: the gérants (R223-24 al. 3), the members of the bureau (R225-106 al. 1), the associé unique (R223-26). */
+  signedBy: 'managers' | 'bureau' | 'soleAssociate'
+  /** Written consultation of a SARL: each associé's answer is annexed to the minutes (R223-24 al. 2). */
+  writtenAnswersAnnexed: boolean
+  /** Agreements of L223-19 entered in the register of the associé unique (R223-26 al. 2). */
+  agreementsInRegister: boolean
+  /** Attendance sheet of an assembly of shareholders (R225-95): required for the SA, none otherwise. */
+  attendanceSheet: boolean
+  /** The shareholders present sign the sheet, unless the assembly is held only remotely (R225-95, last alinéa). */
+  attendanceSignatures: boolean
+}
+
+/**
+ * How the decision approving the accounts is recorded, by form: SARL, the
+ * minutes signed by the gérants on the special register of R221-3 (R223-24),
+ * the answers annexed after a written consultation; EURL, the register of the
+ * associé unique (R223-26); SA, the minutes signed by the bureau on a special
+ * register (R225-106) and an attendance sheet certified by the bureau
+ * (R225-95). Versions held from 2020-01-01 (R221-3, R223-26), 2009-02-28
+ * (R223-24), 2019-11-04 (R225-106), 2018-03-03 (R225-95): before, `applicable`
+ * is false.
+ */
+export function approvalRecords(input: { asOf: string; form: 'SARL' | 'EURL' | 'SA'; writtenConsultation?: boolean; remoteOnly?: boolean }): Dated<ApprovalRecords> {
+  const asOf = day(input.asOf)
+  const no = { applicable: false as const, asOf: input.asOf }
+  if (input.form === 'SARL') {
+    const t = SarlMinutes.texteApplicable({ dateAppreciationIn: asOf }).texte
+    const reg = SncRegister.texteApplicable({ dateAppreciationIn: asOf }).texte
+    if (t.tag === 'AucunTexte' || reg.tag === 'AucunTexte') return no
+    const pv = SarlMinutes.procesVerbal({ dateAppreciationIn: asOf, consultationEcriteIn: input.writtenConsultation ?? false })
+    const r = SncRegister.registre({ dateAppreciationIn: asOf })
+    return {
+      applicable: true, asOf: input.asOf, version: t.tag,
+      sources: [art('Code de commerce, art. R223-24', 'LEGIARTI000020316738'), art('Code de commerce, art. R221-3', 'LEGIARTI000039412365')],
+      register: 'minutes', numberedAndInitialled: pv.registreDeLArticleR221_3 && r.registreSpecialCoteEtParaphe,
+      looseLeavesAllowed: r.feuillesMobilesPermises, electronicAllowed: r.formeElectroniquePermise, signedBy: 'managers',
+      writtenAnswersAnnexed: pv.reponsesAnnexees, agreementsInRegister: false, attendanceSheet: false, attendanceSignatures: false,
+    }
+  }
+  if (input.form === 'EURL') {
+    const t = EurlRegister.texteApplicable({ dateAppreciationIn: asOf }).texte
+    if (t.tag === 'AucunTexte') return no
+    const r = EurlRegister.registre({ dateAppreciationIn: asOf })
+    return {
+      applicable: true, asOf: input.asOf, version: t.tag, sources: [art('Code de commerce, art. R223-26', 'LEGIARTI000039412425')],
+      register: 'soleAssociate', numberedAndInitialled: r.coteEtParaphe, looseLeavesAllowed: null, electronicAllowed: r.formeElectroniquePermise,
+      signedBy: 'soleAssociate', writtenAnswersAnnexed: false, agreementsInRegister: r.conventionsPortees, attendanceSheet: false, attendanceSignatures: false,
+    }
+  }
+  const t = SaMinutes.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const sheet = SaAttendance.texteApplicable({ dateAppreciationIn: asOf }).texte
+  if (t.tag === 'AucunTexte' || sheet.tag === 'AucunTexte') return no
+  const pv = SaMinutes.procesVerbal({ dateAppreciationIn: asOf })
+  const f = SaAttendance.feuilleDePresence({ dateAppreciationIn: asOf, exclusivementADistanceIn: input.remoteOnly ?? false })
+  return {
+    applicable: true, asOf: input.asOf, version: t.tag,
+    sources: [art('Code de commerce, art. R225-106', 'LEGIARTI000039371637'), art('Code de commerce, art. R225-95', 'LEGIARTI000036665438')],
+    register: 'minutes', numberedAndInitialled: null, looseLeavesAllowed: null, electronicAllowed: null,
+    signedBy: pv.signeParLeBureau ? 'bureau' : 'managers', writtenAnswersAnnexed: false, agreementsInRegister: false,
+    attendanceSheet: f.feuilleRequise, attendanceSignatures: f.emargementRequis,
+  }
 }

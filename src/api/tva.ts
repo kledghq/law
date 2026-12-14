@@ -3,7 +3,9 @@
 import * as R from '@kledg/catala-runtime'
 import { art, cents, count, day, iso, money, optionalCents, type CeilingPair, type Dated, type LawSource } from './common.js'
 import * as Cgi293B from '../generated/Cgi_293_b.js'
+import * as Cgi293E from '../generated/Cgi_293_e.js'
 import * as CibsL2333 from '../generated/Cibs_l233_3.js'
+import * as CibsL23321 from '../generated/Cibs_l233_21.js'
 import * as Ca3 from '../generated/Cgi_287.js'
 import * as Coef from '../generated/Cgian2_206.js'
 import * as Terr294 from '../generated/Cgi_294.js'
@@ -13,11 +15,15 @@ import * as Ex261C from '../generated/Cgi_261_c.js'
 import * as Ex261D from '../generated/Cgi_261_d.js'
 import * as ExL21393 from '../generated/Cibs_l213_93.js'
 import * as ExL213121 from '../generated/Cibs_l213_121.js'
-import * as ExL213123 from '../generated/Cibs_l213_123.js'
 import * as ExL213129 from '../generated/Cibs_l213_129.js'
 import * as ExL213137 from '../generated/Cibs_l213_137.js'
 import * as ExL213140 from '../generated/Cibs_l213_140.js'
 import * as ExL23128 from '../generated/Cibs_l231_28.js'
+import * as ExL213123 from '../generated/Cibs_l213_123.js'
+import * as Opt260 from '../generated/Cgi_260.js'
+import * as Opt260B from '../generated/Cgi_260_b.js'
+import * as OptL213134 from '../generated/Cibs_l213_134.js'
+import * as OptL23127 from '../generated/Cibs_l231_27.js'
 import * as Ded from '../generated/Cgian2_205.js'
 import * as FuelCgi from '../generated/Cgi_298.js'
 import * as Prorata from '../generated/Cgi_293_d.js'
@@ -80,6 +86,14 @@ export interface Franchise {
   mainCeiling: CeilingPair
   /** Services, or other operations. */
   secondaryCeiling: CeilingPair
+  /**
+   * The company pays no VAT on its sales and services, so collects none: the
+   * franchise « dispense du paiement de la taxe » (CGI art. 293 B, I and I
+   * bis) until 2026; from 2027 its operations fall under the exonération
+   * dérogatoire of CIBS art. L233-21. False when the company is not under
+   * the franchise (ceiling exceeded, option for payment, not established).
+   */
+  vatPaymentWaived: boolean
 }
 
 /** The text that applies: CGI 293 B until 2026, then CIBS L233-3, 9 and 10. */
@@ -128,12 +142,20 @@ export function franchiseEligibility(input: FranchiseInput): Dated<Franchise & {
   }
   let version: FranchiseVersion
   let r: { franchisee: boolean; depassementAnneePrecedente: boolean; depassementAnneeEnCours: boolean; plafondPrincipal: Ceiling; plafondSecondaire: Ceiling }
+  let waived: boolean
+  let sources: LawSource[]
   if (CibsL2333.texteApplicable({ dateAppreciationIn: asOf }).texte.tag === 'Cibs') {
     version = 'Cibs'
     r = CibsL2333.entrepriseFranchisee({ ...common, activiteIn: general ? CibsL2333.Activite.Generale(null) : CibsL2333.Activite.AvocatAuteurArtisteInterprete(null) })
+    const e = CibsL23321.operationFranchisee({ dateAppreciationIn: asOf, soumiseALaFranchiseFrancaiseIn: r.franchisee })
+    waived = e.exonerationDerogatoire
+    sources = [...FRANCHISE_SOURCES.Cibs, art('CIBS, art. L233-21', 'LEGIARTI000054524534')]
   } else if (Cgi293B.texteApplicable({ dateAppreciationIn: asOf }).texte.tag === 'Cgi293B') {
     version = 'Cgi293B'
-    r = Cgi293B.entrepriseFranchisee({ ...common, activiteIn: general ? Cgi293B.Activite.Generale(null) : Cgi293B.Activite.AvocatAuteurArtisteInterprete(null) })
+    const c = Cgi293B.entrepriseFranchisee({ ...common, activiteIn: general ? Cgi293B.Activite.Generale(null) : Cgi293B.Activite.AvocatAuteurArtisteInterprete(null) })
+    r = c
+    waived = c.dispenseDuPaiement
+    sources = FRANCHISE_SOURCES.Cgi293B
   } else {
     return { applicable: false, asOf: input.asOf }
   }
@@ -142,8 +164,9 @@ export function franchiseEligibility(input: FranchiseInput): Dated<Franchise & {
     applicable: true,
     asOf: input.asOf,
     version,
-    sources: FRANCHISE_SOURCES[version],
+    sources,
     eligible: r.franchisee,
+    vatPaymentWaived: waived,
     exceededPreviousYear: r.depassementAnneePrecedente,
     exceededCurrentYear: r.depassementAnneeEnCours,
     mainCeiling: pair(r.plafondPrincipal),
@@ -225,6 +248,16 @@ export function ca3Periodicity(input: Ca3PeriodicityInput): Dated<Ca3Periodicity
     annualVatThresholdCents: optionalCents(r.seuilTaxeAnnuelle),
     turnoverThresholds: previous !== null && current !== null ? { previousYearCents: previous, currentYearCents: current } : null,
   }
+}
+
+/** Minimum length of the option for monthly returns, in calendar quarters (CGI art. 287, 3 bis, wording of 2027: four); null under an earlier wording, which has no such option. */
+export function ca3MonthlyOptionRules(input: { asOf: string }): Dated<{ minimumQuarters: number | null }> {
+  const asOf = day(input.asOf)
+  const { texte } = Ca3.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Ca3.optionMensuelle({ dateAppreciationIn: asOf })
+  const quarters = r.dureeMinimaleTrimestres.tag === 'Present' ? Number(r.dureeMinimaleTrimestres.value) : null
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: CA3_SOURCES[texte.tag], minimumQuarters: quarters }
 }
 
 // Coefficient de déduction (CGI ann. II art. 205 and 206)
@@ -428,6 +461,117 @@ export function proratedFranchiseCeiling(input: { asOf: string; year: number; ac
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 293 D, III', id)], ceilingCents: cents(r.plafondAjuste) }
 }
 
+// Turnover compared with the franchise ceilings before 2027 (CGI art. 293 D, I and II)
+
+/** Amounts excluding VAT of a period, by category of CGI art. 293 D, I, B, cents. Each defaults to 0. */
+export interface FranchiseTurnoverOperations {
+  /** 1° Supplies that would be taxed without the franchise. */
+  taxableCents?: number
+  /** 2° Exempt with a right to deduct (art. 262, II, 8° to 10°; art. 298 undecies). */
+  exemptWithDeductionCents?: number
+  /** 3° Exempt under art. 262, I and II, 1° to 7°, 12° and 14°, art. 262-00 bis and 263. */
+  exempt262And263Cents?: number
+  /** 4° Exempt under art. 262 ter, I, 1° and 3°. */
+  exempt262TerCents?: number
+  /** 5° Real estate, financial, insurance and reinsurance operations (art. 261 C, 1° and 2°) that are not accessory. */
+  realEstateAndFinancialCents?: number
+  /** Disposals of tangible or intangible capital goods included in the amounts above: not taken into account. */
+  capitalGoodsDisposalsCents?: number
+}
+
+/**
+ * Turnover compared with the franchise ceilings from 1 January 2025 to 31
+ * December 2026 (CGI art. 293 D, I and II): the turnover realised in France,
+ * the sum of the five categories of I, B, without the disposals of capital
+ * goods; and the turnover in the Union, the same plus the turnover realised
+ * in the other member states (II). No rule under the 2008 wording (before
+ * 2025) nor from 2027 (franchiseReferenceAmounts, CIBS art. L233-14).
+ */
+export function franchiseTurnover293D(input: { asOf: string; operations: FranchiseTurnoverOperations; otherMemberStatesCents?: number }): Dated<{ franceCents: number; unionCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Prorata.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag !== 'Cgi293d2025_01_01' && texte.tag !== 'Cgi293d2025_03_01') return { applicable: false, asOf: input.asOf }
+  const o = input.operations
+  const r = Prorata.chiffreAffairesDeReference({
+    dateAppreciationIn: asOf,
+    operationsIn: {
+      taxables: money(o.taxableCents ?? 0, 'operations.taxableCents'),
+      exonereesAvecDeduction: money(o.exemptWithDeductionCents ?? 0, 'operations.exemptWithDeductionCents'),
+      exonerees262_263: money(o.exempt262And263Cents ?? 0, 'operations.exempt262And263Cents'),
+      exonerees262Ter: money(o.exempt262TerCents ?? 0, 'operations.exempt262TerCents'),
+      immobilieresFinancieres: money(o.realEstateAndFinancialCents ?? 0, 'operations.realEstateAndFinancialCents'),
+      cessionsBiensInvestissement: money(o.capitalGoodsDisposalsCents ?? 0, 'operations.capitalGoodsDisposalsCents'),
+    },
+    chiffreAffairesAutresEtatsMembresIn: money(input.otherMemberStatesCents ?? 0, 'otherMemberStatesCents'),
+  })
+  const id = texte.tag === 'Cgi293d2025_01_01' ? 'LEGIARTI000048826679' : 'LEGIARTI000052488147'
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 293 D, I et II', id)], franceCents: cents(r.chiffreAffairesFrance), unionCents: cents(r.chiffreAffairesUnion) }
+}
+
+// Dispense of payment of the franchise before 2027 (CGI art. 293 B, I and I bis)
+
+/**
+ * From 1 March 2025 to 31 December 2026, the franchise "dispense du paiement
+ * de la taxe sur la valeur ajoutée" the company under it, for its supplies of
+ * goods and services (CGI art. 293 B, I and I bis, A): it collects no VAT.
+ * Whether the company is under the franchise is franchiseEligibility. From
+ * 2027: franchiseOperationExemption (CIBS art. L233-21).
+ */
+export function franchisePaymentDispense(input: { asOf: string; underFranchise: boolean }): Dated<{ dispensed: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = Cgi293B.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Cgi293B.dispensePaiement({ dateAppreciationIn: asOf, franchiseIn: input.underFranchise })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 293 B, I et I bis', 'LEGIARTI000052488142')], dispensed: r.dispenseDuPaiement }
+}
+
+// Consequences of the franchise: no deduction, no VAT on invoices, mention (CGI art. 293 E)
+
+/** Legal basis of the franchise: CGI art. 293 B, 293 B bis, or the franchise of another member state (directive 2006/112/CE, title XII, chapter 1, section 2). */
+export type FranchiseBasis = '293B' | '293Bbis' | 'otherMemberState'
+
+const FRANCHISE_MENTIONS: Record<Cgi293E.Mention['tag'], string | null> = {
+  AucuneMention: null,
+  TvaNonApplicableArticle293B: 'TVA non applicable, article 293 B du CGI',
+  TvaNonApplicableArticle293BBis: 'TVA non applicable, article 293 B bis du CGI',
+}
+
+export interface FranchiseConsequences {
+  /** I: no deduction of the VAT on goods and services used for the operations under the franchise. */
+  deductionBarred: boolean
+  /** II: the VAT may not appear on invoices, fee notes or documents in their place (293 B and 293 B bis). */
+  vatOnInvoiceBarred: boolean
+  /** II: the mention the invoice carries, word for word; null for a franchise of another member state. */
+  invoiceMention: string | null
+  /** II: a reference to art. 284 of directive 2006/112/CE may take the mention's place. */
+  directiveArticle284ReferenceAllowed: boolean
+}
+
+/**
+ * What the franchise entails (CGI art. 293 E, wording from 1 January 2025):
+ * no deduction (I), no VAT on invoices and the mention of the legal basis
+ * (II). LEGI gives the wording no end; the franchise of art. 293 B ends on 31
+ * December 2026 (from 2027: franchiseOperationExemption, CIBS art. L233-21).
+ */
+export function franchiseConsequences(input: { asOf: string; basis: FranchiseBasis }): Dated<FranchiseConsequences> {
+  const asOf = day(input.asOf)
+  const { texte } = Cgi293E.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const B = Cgi293E.BaseDeLaFranchise
+  const base = { '293B': B.Article293B, '293Bbis': B.Article293BBis, otherMemberState: B.AutreEtatMembre }[input.basis](null)
+  const r = Cgi293E.consequencesFranchise({ dateAppreciationIn: asOf, baseIn: base })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 293 E', 'LEGIARTI000048826675')],
+    deductionBarred: r.deductionInterdite,
+    vatOnInvoiceBarred: r.taxeSurFactureInterdite,
+    invoiceMention: FRANCHISE_MENTIONS[r.mention.tag],
+    directiveArticle284ReferenceAllowed: r.referenceArticle284DirectiveAdmise,
+  }
+}
+
 // VAT rates (CGI art. 278, 279, 278-0 bis and 296; CIBS art. L213-151 from 2027)
 
 export type VatTerritory = 'mainland' | 'corsica' | 'overseas'
@@ -620,7 +764,60 @@ export function vatFilingDay(input: { asOf: string; place: VatFilingPlace; legal
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources, day: Number(r.jourLimite) }
 }
 
-// Exempt operations (CGI art. 261, 4, 4° a and 11°, 261 C, 261 D, 2° until 2026; CIBS art. L213-93, L213-121, L213-129, L213-137, L213-140, L231-28 from 2027)
+// Energy subscriptions (CGI art. 278-0 bis, B)
+
+/** A subscription to an energy distributed by networks; `powerKva` is the sum of the maximum powers subscribed by the subscriber on the site. */
+export type EnergySubscription = { energy: 'electricity'; powerKva: number } | { energy: 'natural_gas' } | { energy: 'heat' }
+
+const RATE_2780BIS_IDS: Record<Exclude<Rate2780bis.Texte['tag'], 'AucunTexte'>, string> = {
+  Cgi2780bis2014_01_01: 'LEGIARTI000028416983',
+  Cgi2780bis2015_01_01: 'LEGIARTI000030021929',
+  Cgi2780bis2016_01_01: 'LEGIARTI000031776596',
+  Cgi2780bis2017_01_01: 'LEGIARTI000033810485',
+  Cgi2780bis2017_12_30: 'LEGIARTI000036365728',
+  Cgi2780bis2018_01_01: 'LEGIARTI000036426482',
+  Cgi2780bis2019_01_01: 'LEGIARTI000037985965',
+  Cgi2780bis2020_01_01: 'LEGIARTI000041467632',
+  Cgi2780bis2020_04_26: 'LEGIARTI000041822855',
+  Cgi2780bis2021_01_01: 'LEGIARTI000038046954',
+  Cgi2780bis2021_05_01: 'LEGIARTI000043002420',
+  Cgi2780bis2022_01_01: 'LEGIARTI000044983686',
+  Cgi2780bis2023_01_01: 'LEGIARTI000046869157',
+  Cgi2780bis2023_06_03: 'LEGIARTI000047622738',
+  Cgi2780bis2024_01_01: 'LEGIARTI000048835271',
+  Cgi2780bis2025_01_01: 'LEGIARTI000048852420',
+  Cgi2780bis2025_03_01: 'LEGIARTI000051215148',
+  Cgi2780bis2025_08_01: 'LEGIARTI000051240906',
+  Cgi2780bis2025_10_01: 'LEGIARTI000051242372',
+  Cgi2780bis2026_02_21: 'LEGIARTI000053574645',
+  Cgi2780bis2026_03_01: 'LEGIARTI000053562844',
+}
+
+/**
+ * The VAT rate of a subscription to an energy distributed by networks, in
+ * mainland France: the reduced rate of CGI art. 278-0 bis, B for
+ * electricity of 36 kVA at most, natural gas and calorific energy until 31
+ * July 2025; from 1 August 2025 (loi n° 2025-127 du 14 février 2025, art.
+ * 20) for calorific energy only, electricity and gas subscriptions taking
+ * the normal rate of art. 278. Not applicable from 2027, when the rates are
+ * those of the CIBS (art. L213-192 for heat, not written), nor before 2014.
+ */
+export function energySubscriptionVatRate(input: { asOf: string; subscription: EnergySubscription }): Dated<{ reducedRate: boolean; rateBasisPoints: number }> {
+  const asOf = day(input.asOf)
+  if (RateCibs.texteApplicable({ dateAppreciationIn: asOf }).texte.tag !== 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const t = Rate2780bis.texteApplicable({ dateAppreciationIn: asOf }).texte
+  if (t.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const sub = input.subscription
+  if (sub.energy === 'electricity' && !(Number.isFinite(sub.powerKva) && sub.powerKva >= 0)) throw new RangeError(`powerKva must be a power in kVA, got ${sub.powerKva}`)
+  const E = Rate2780bis.Energie
+  const energie = sub.energy === 'electricity' ? E.Electricite(R.Decimal.of(String(sub.powerKva))) : sub.energy === 'natural_gas' ? E.GazNaturel(null) : E.EnergieCalorifique(null)
+  const r = Rate2780bis.abonnement({ dateAppreciationIn: asOf, energieIn: energie })
+  const sources = [art('CGI, art. 278-0 bis', RATE_2780BIS_IDS[t.tag])]
+  if (r.tauxReduit) return { applicable: true, asOf: input.asOf, version: t.tag, sources, reducedRate: true, rateBasisPoints: bp(Rate2780bis.taux({ dateAppreciationIn: asOf }).taux) }
+  return { applicable: true, asOf: input.asOf, version: t.tag, sources: [...sources, art('CGI, art. 278', 'LEGIARTI000026950057')], reducedRate: false, rateBasisPoints: bp(Rate278.taux({ dateAppreciationIn: asOf }).taux) }
+}
+
+// Exempt operations (CGI art. 261, 4, 4° a and 11°, 261 C, 261 D, 2° until 2026; CIBS art. L213-93, L213-121, L213-123, L213-129, L213-137, L213-140, L231-28 from 2027) and the options to tax them (CGI art. 260, 2° and 260 B; CIBS art. L213-134 and L231-27)
 
 /** An operation that may be exempt from VAT, with the facts the exemption turns on. */
 export type VatExemptOperation =
@@ -638,10 +835,17 @@ export type VatExemptOperation =
   | { kind: 'vocational_training'; publicBody?: boolean; certifiedPrivateBody?: boolean }
   /** Postal service of the universal service, supplied by the universal service provider (La Poste). */
   | { kind: 'universal_postal_service'; byUniversalProvider: boolean }
-  /** Sale of a tax stamp or postage stamp valid in France (from 2027 also Monaco, Andorra, or an instrument of the same type); exempt at its face value. */
-  | { kind: 'stamps'; atFaceValue: boolean }
-  /** Rental of bare land or of unfurnished premises. */
-  | { kind: 'bare_rental'; land?: boolean; parking?: boolean; lessorContinuesBusinessOrSharesProfits?: boolean; closelyAssociatedActivity?: boolean; agricultural?: boolean }
+  /** Tax or postage stamps (France, and from 2027 Monaco and Andorra); exempt when sold at their official (face) value, the default. */
+  | { kind: 'stamps'; atOfficialValue?: boolean }
+  /**
+   * Rental of bare land or of unfurnished premises. For the lessor's option
+   * (CGI art. 260, 2°, until 2026): the tenant is liable to VAT
+   * (`tenantLiable`, default true); for a tenant who is not, the lease is
+   * concluded from 1 January 1991 (`leaseFrom1991`, default true) and
+   * mentions the option (`leaseMentionsOption`, default false); no option
+   * for housing (`housing`) nor agricultural use, nor for land.
+   */
+  | { kind: 'bare_rental'; land?: boolean; parking?: boolean; lessorContinuesBusinessOrSharesProfits?: boolean; closelyAssociatedActivity?: boolean; agricultural?: boolean; housing?: boolean; tenantLiable?: boolean; leaseFrom1991?: boolean; leaseMentionsOption?: boolean }
 
 export interface VatExemption {
   exempt: boolean
@@ -649,18 +853,47 @@ export interface VatExemption {
   provision: string
   /** Mention for the invoice (CGI ann. II art. 242 nonies A, I, 12°): the exemption and its provision. */
   invoiceMention: string
-  /** Bare premises (not land, from 2027): the lessor may opt for VAT (CGI art. 260, 2°; CIBS art. L231-27). */
+  /**
+   * The supplier may tax the exempt operation on option: the lessor of bare
+   * premises (CGI art. 260, 2° until 2026; CIBS art. L231-27 from 2027), a
+   * bank or financial operation (CGI art. 260 B; CIBS art. L213-134 from
+   * 2027). Always false for an operation that is not exempt.
+   */
   optionPossible: boolean
+  /** The article of that option ('article 260 B du CGI', 'article 260, 2° du CGI', 'article L. 213-134 du CIBS', 'article L. 231-27 du CIBS'), null when there is none. */
+  optionProvision: string | null
 }
 
-const exemptionOf = (exempt: boolean, provision: string, optionPossible = false): VatExemption => ({ exempt, provision, invoiceMention: `Exonération de TVA, ${provision}`, optionPossible })
+const exemptionOf = (exempt: boolean, provision: string, optionPossible = false, optionProvision: string | null = null): VatExemption => ({
+  exempt,
+  provision,
+  invoiceMention: `Exonération de TVA, ${provision}`,
+  optionPossible,
+  optionProvision: optionPossible ? optionProvision : null,
+})
+
+const OPT_260B_IDS: Record<Exclude<Opt260B.Texte['tag'], 'AucunTexte'>, string> = { Cgi260b2010_03_11: 'LEGIARTI000021948727', Cgi260b2022_01_01: 'LEGIARTI000044983610' }
+
+/**
+ * The option to tax an exempt bank or financial operation: CIBS art.
+ * L213-134 when it applies (from 2027, operations exempt by its paragraph,
+ * L213-132 to L213-144), else CGI art. 260 B (operations of the banking and
+ * financial activities, which `credit`, `credit_management` and
+ * `money_transfer` are).
+ */
+function financialOption(asOf: R.CDate, exempt: boolean): { possible: boolean; provision: string; sources: LawSource[] } {
+  const c = OptL213134.option({ dateAppreciationIn: asOf, exonereeParLeParagrapheIn: exempt })
+  if (c.applicable) return { possible: c.optionPossible, provision: 'article L. 213-134 du CIBS', sources: c.optionPossible ? [art('CIBS, art. L213-134', 'LEGIARTI000054526062')] : [] }
+  const t = Opt260B.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const r = Opt260B.option({ dateAppreciationIn: asOf, operationBancaireOuFinanciereIn: true, exonereeIn: exempt })
+  return { possible: r.optionPossible, provision: 'article 260 B du CGI', sources: r.optionPossible && t.tag !== 'AucunTexte' ? [art('CGI, art. 260 B', OPT_260B_IDS[t.tag])] : [] }
+}
 
 /**
  * Whether an operation is exempt from VAT and under which provision, with
  * the mention the invoice carries. Until 31 December 2026 the CGI (art. 261,
- * 4, 4° a and 11°; 261 C, 1°, 2° and 3°; 261 D, 2°), from 1 January 2027 the
- * CIBS (art. L213-93, L213-121, L213-123, L213-129, L213-137, L213-140,
- * L231-28).
+ * 4, 4° a and 11°; 261 C, 1° and 2°; 261 D, 2°), from 1 January 2027 the CIBS
+ * (art. L213-93, L213-121, L213-129, L213-137, L213-140, L231-28).
  */
 export function vatExemption(input: { asOf: string; operation: VatExemptOperation }): Dated<VatExemption> {
   const asOf = day(input.asOf)
@@ -673,25 +906,29 @@ export function vatExemption(input: { asOf: string; operation: VatExemptOperatio
       const t = ExL213137.texteApplicable({ dateAppreciationIn: asOf }).texte
       if (t.tag !== 'AucunTexte') {
         const r = ExL213137.exoneration({ dateAppreciationIn: asOf, octroiDUnCreditIn: op.kind === 'credit', gestionDUnCreditIn: op.kind === 'credit_management', parLePreteurIn: op.kind === 'credit_management' && op.byLender })
-        return done(t.tag, cibs('L213-137', 'LEGIARTI000054526054'), exemptionOf(r.exoneree, `article L. 213-137, ${op.kind === 'credit' ? '1°' : '2°'} du CIBS`))
+        const o = financialOption(asOf, r.exoneree)
+        return done(t.tag, [...cibs('L213-137', 'LEGIARTI000054526054'), ...o.sources], exemptionOf(r.exoneree, `article L. 213-137, ${op.kind === 'credit' ? '1°' : '2°'} du CIBS`, o.possible, o.provision))
       }
       const c = Ex261C.texteApplicable({ dateAppreciationIn: asOf }).texte
       if (c.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
       const credit = op.kind === 'credit' || op.byLender
       const r = Ex261C.exoneration({ dateAppreciationIn: asOf, operationIn: credit ? Ex261C.OperationExonerable.Credit(null) : Ex261C.OperationExonerable.AutreOperation(null) })
-      return done(c.tag, [art('CGI, art. 261 C', 'LEGIARTI000041467574')], exemptionOf(r.exoneree, 'article 261 C, 1°, a du CGI'))
+      const o = financialOption(asOf, r.exoneree)
+      return done(c.tag, [art('CGI, art. 261 C', 'LEGIARTI000041467574'), ...o.sources], exemptionOf(r.exoneree, 'article 261 C, 1°, a du CGI', o.possible, o.provision))
     }
     case 'money_transfer': {
       const collection = op.debtCollection ?? false
       const t = ExL213140.texteApplicable({ dateAppreciationIn: asOf }).texte
       if (t.tag !== 'AucunTexte') {
         const r = ExL213140.exoneration({ dateAppreciationIn: asOf, transfertDArgentIn: true, recouvrementDeCreancesIn: collection })
-        return done(t.tag, cibs('L213-140', 'LEGIARTI000054526046'), exemptionOf(r.exoneree, 'article L. 213-140 du CIBS'))
+        const o = financialOption(asOf, r.exoneree)
+        return done(t.tag, [...cibs('L213-140', 'LEGIARTI000054526046'), ...o.sources], exemptionOf(r.exoneree, 'article L. 213-140 du CIBS', o.possible, o.provision))
       }
       const c = Ex261C.texteApplicable({ dateAppreciationIn: asOf }).texte
       if (c.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
       const r = Ex261C.exoneration({ dateAppreciationIn: asOf, operationIn: Ex261C.OperationExonerable.DepotsEtPaiements(collection) })
-      return done(c.tag, [art('CGI, art. 261 C', 'LEGIARTI000041467574')], exemptionOf(r.exoneree, 'article 261 C, 1°, c du CGI'))
+      const o = financialOption(asOf, r.exoneree)
+      return done(c.tag, [art('CGI, art. 261 C', 'LEGIARTI000041467574'), ...o.sources], exemptionOf(r.exoneree, 'article 261 C, 1°, c du CGI', o.possible, o.provision))
     }
     case 'insurance':
     case 'insurance_intermediation': {
@@ -704,6 +941,16 @@ export function vatExemption(input: { asOf: string; operation: VatExemptOperatio
       if (c.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
       const r = Ex261C.exoneration({ dateAppreciationIn: asOf, operationIn: Ex261C.OperationExonerable.Assurance(null) })
       return done(c.tag, [art('CGI, art. 261 C', 'LEGIARTI000041467574')], exemptionOf(r.exoneree, 'article 261 C, 2° du CGI'))
+    }
+    case 'stamps': {
+      const official = op.atOfficialValue ?? true
+      const t = ExL213123.exoneration({ dateAppreciationIn: asOf, timbreIn: true, aSaValeurOfficielleIn: official })
+      if (t.applicable) return done('Cibsl213123_2027_01_01', cibs('L213-123', 'LEGIARTI000054526102'), exemptionOf(t.exoneree, 'article L. 213-123 du CIBS'))
+      const c = Ex261C.texteApplicable({ dateAppreciationIn: asOf }).texte
+      if (c.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+      // 261 C, 3°: « Les livraisons à leur valeur officielle de timbres fiscaux et de timbres-poste »
+      const r = Ex261C.exoneration({ dateAppreciationIn: asOf, operationIn: official ? Ex261C.OperationExonerable.Timbres(null) : Ex261C.OperationExonerable.AutreOperation(null) })
+      return done(c.tag, [art('CGI, art. 261 C', 'LEGIARTI000041467574')], exemptionOf(r.exoneree, 'article 261 C, 3° du CGI'))
     }
     case 'vocational_training':
     case 'universal_postal_service': {
@@ -733,29 +980,28 @@ export function vatExemption(input: { asOf: string; operation: VatExemptOperatio
       })
       return done(c.tag, [art('CGI, art. 261', VAT_261_IDS[c.tag])], training ? exemptionOf(r.formationExoneree, 'article 261, 4, 4° a du CGI') : exemptionOf(r.servicePostalExonere, 'article 261, 4, 11° du CGI'))
     }
-    case 'stamps': {
-      const t = ExL213123.texteApplicable({ dateAppreciationIn: asOf }).texte
-      if (t.tag !== 'AucunTexte') {
-        const r = ExL213123.exoneration({ dateAppreciationIn: asOf, timbreIn: true, cedeASaValeurOfficielleIn: op.atFaceValue })
-        return done(t.tag, cibs('L213-123', 'LEGIARTI000054526102'), exemptionOf(r.exoneree, 'article L. 213-123 du CIBS'))
-      }
-      const c = Ex261C.texteApplicable({ dateAppreciationIn: asOf }).texte
-      if (c.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
-      // 3°: « Les livraisons à leur valeur officielle de timbres fiscaux et de timbres-poste »; a sale above it is not one.
-      const r = Ex261C.exoneration({ dateAppreciationIn: asOf, operationIn: op.atFaceValue ? Ex261C.OperationExonerable.Timbres(null) : Ex261C.OperationExonerable.AutreOperation(null) })
-      return done(c.tag, [art('CGI, art. 261 C', 'LEGIARTI000041467574')], exemptionOf(r.exoneree, 'article 261 C, 3° du CGI'))
-    }
     case 'bare_rental': {
       const t = ExL23128.texteApplicable({ dateAppreciationIn: asOf }).texte
       if (t.tag !== 'AucunTexte') {
         const r = ExL23128.exoneration({ dateAppreciationIn: asOf, terrainNonAmenageIn: op.land ?? false, activiteEtroitementAssocieeIn: op.closelyAssociatedActivity ?? false, usageAgricoleIn: op.agricultural ?? false })
-        return done(t.tag, cibs('L231-28', 'LEGIARTI000054524894'), exemptionOf(r.exoneree, 'article L. 231-28 du CIBS', r.optionPossible))
+        const o = OptL23127.option({ dateAppreciationIn: asOf, exonereeParLeParagrapheIn: r.exoneree })
+        const possible = r.optionPossible && o.optionPossible
+        return done(t.tag, [...cibs('L231-28', 'LEGIARTI000054524894'), ...(possible ? cibs('L231-27', 'LEGIARTI000054524896') : [])], exemptionOf(r.exoneree, 'article L. 231-28 du CIBS', possible, 'article L. 231-27 du CIBS'))
       }
       const c = Ex261D.texteApplicable({ dateAppreciationIn: asOf }).texte
       if (c.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
       const shared = op.lessorContinuesBusinessOrSharesProfits ?? false
       const r = Ex261D.locationNue({ dateAppreciationIn: asOf, stationnementIn: op.parking ?? false, poursuiteDExploitationIn: shared, bailleurParticipeAuxResultatsIn: shared })
-      return done(c.tag, [art('CGI, art. 261 D', c.tag === 'Cgi261d2023_12_31' ? 'LEGIARTI000048827285' : c.tag === 'Cgi261d2017_05_05' ? 'LEGIARTI000034596921' : 'LEGIARTI000021957393')], exemptionOf(r.exoneree, 'article 261 D, 2° du CGI', r.exoneree))
+      // CGI art. 260, 2°: the option of the lessor of bare premises (« locaux nus »), not of land.
+      const o = Opt260.locationDeLocauxNus({
+        dateAppreciationIn: asOf,
+        preneurAssujettiIn: op.tenantLiable ?? true,
+        bailConcluDepuis1991In: op.leaseFrom1991 ?? true,
+        bailMentionneLOptionIn: op.leaseMentionsOption ?? false,
+        habitationOuUsageAgricoleIn: (op.housing ?? false) || (op.agricultural ?? false),
+      })
+      const possible = r.exoneree && !(op.land ?? false) && o.optionPossible
+      return done(c.tag, [art('CGI, art. 261 D', c.tag === 'Cgi261d2023_12_31' ? 'LEGIARTI000048827285' : c.tag === 'Cgi261d2017_05_05' ? 'LEGIARTI000034596921' : 'LEGIARTI000021957393'), ...(possible ? [art('CGI, art. 260', 'LEGIARTI000025576729')] : [])], exemptionOf(r.exoneree, 'article 261 D, 2° du CGI', possible, 'article 260, 2° du CGI'))
     }
   }
 }
