@@ -1,0 +1,210 @@
+> Module Ccom_l232_12
+
+## Code de commerce, article L232-12
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre II : Des comptes sociaux ; Section 4 : Des bénéfices_
+
+**Acomptes sur dividendes (deuxième alinéa) et dividendes fictifs
+(troisième alinéa).** Le champ AcompteSurDividendes dit si un acompte sur
+dividendes peut être distribué avant l'approbation des comptes de
+l'exercice : il faut un bilan établi au cours ou à la fin de l'exercice et
+certifié par un commissaire aux comptes, faisant apparaître un bénéfice
+réalisé depuis la clôture de l'exercice précédent (après amortissements et
+provisions, déduction faite des pertes antérieures et des sommes à porter en
+réserve, compte tenu du report bénéficiaire, que l'appelant calcule), et le
+montant des acomptes ne peut excéder ce bénéfice. Il donne le plafond et dit
+si l'acompte est un dividende fictif. Le champ Dividende applique le premier
+alinéa : un dividende n'est déterminé qu'après approbation des comptes et
+constatation de sommes distribuables, dont l'appelant donne le montant
+(article L. 232-11) ; au-delà, ou sans approbation, il est fictif. Lecture
+retenue : les acomptes déjà distribués au titre du même bénéfice s'ajoutent
+à celui en cause. Non écrites ici : les conditions et modalités de
+répartition fixées par décret. Rédaction en vigueur depuis le 21 septembre
+2000.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml23212_2000_09_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application AcompteSurDividendes:
+  entrée date_appréciation contenu date
+  # Bilan établi au cours ou à la fin de l'exercice et certifié par un
+  # commissaire aux comptes.
+  entrée bilan_certifié contenu booléen
+  # Bénéfice défini au deuxième alinéa, tel que le bilan le fait apparaître.
+  entrée bénéfice contenu argent
+  # Acomptes déjà distribués sur ce bénéfice.
+  entrée acomptes_déjà_distribués contenu argent
+  # Acompte dont la distribution est envisagée.
+  entrée acompte contenu argent
+  interne texte contenu Texte
+  résultat plafond contenu argent
+  résultat permis contenu booléen
+  résultat dividende_fictif contenu booléen
+
+déclaration champ d'application Dividende:
+  entrée date_appréciation contenu date
+  entrée comptes_approuvés contenu booléen
+  # Sommes distribuables constatées (article L. 232-11).
+  entrée sommes_distribuables contenu argent
+  entrée dividende contenu argent
+  interne texte contenu Texte
+  résultat permis contenu booléen
+  résultat dividende_fictif contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2000-09-21|
+  conséquence égal à Ccoml23212_2000_09_21
+```
+
+### Version à compter du 2000-09-21 | LEGIARTI000006229031
+
+Après approbation des comptes annuels et constatation de l'existence de sommes
+distribuables, l'assemblée générale détermine la part attribuée aux associés
+sous forme de dividendes.
+
+Toutefois, lorsqu'un bilan établi au cours ou à la fin de l'exercice et
+certifié par un commissaire aux comptes fait apparaître que la société, depuis
+la clôture de l'exercice précédent, après constitution des amortissements et
+provisions nécessaires, déduction faite s'il y a lieu des pertes antérieures
+ainsi que des sommes à porter en réserve en application de la loi ou des
+statuts et compte tenu du report bénéficiaire, a réalisé un bénéfice, il peut
+être distribué des acomptes sur dividendes avant l'approbation des comptes de
+l'exercice. Le montant de ces acomptes ne peut excéder le montant du bénéfice
+défini au présent alinéa. Ils sont répartis aux conditions et suivant les
+modalités fixées par décret en Conseil d'Etat.
+
+Tout dividende distribué en violation des règles ci-dessus énoncées est un
+dividende fictif.
+
+```catala
+champ d'application AcompteSurDividendes:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « Le montant de ces acomptes ne peut excéder le montant du bénéfice
+  # défini au présent alinéa. »
+  définition plafond égal à
+    si texte sous forme AucunTexte ou non bilan_certifié alors 0 €
+    sinon Argent.positif de (bénéfice - acomptes_déjà_distribués)
+  # « lorsqu'un bilan établi au cours ou à la fin de l'exercice et certifié
+  # par un commissaire aux comptes fait apparaître que la société [...] a
+  # réalisé un bénéfice, il peut être distribué des acomptes sur dividendes
+  # avant l'approbation des comptes de l'exercice »
+  définition permis égal à
+    non (texte sous forme AucunTexte)
+    et bilan_certifié et bénéfice > 0 € et acompte > 0 €
+    et acompte <= plafond
+  # « Tout dividende distribué en violation des règles ci-dessus énoncées
+  # est un dividende fictif. »
+  définition dividende_fictif égal à
+    non (texte sous forme AucunTexte) et acompte > 0 € et non permis
+
+champ d'application Dividende:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « Après approbation des comptes annuels et constatation de l'existence
+  # de sommes distribuables, l'assemblée générale détermine la part
+  # attribuée aux associés sous forme de dividendes. »
+  définition permis égal à
+    non (texte sous forme AucunTexte)
+    et comptes_approuvés et dividende > 0 €
+    et dividende <= sommes_distribuables
+  définition dividende_fictif égal à
+    non (texte sous forme AucunTexte) et dividende > 0 € et non permis
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2000-09-20| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAcomptes:
+  résultat permis contenu AcompteSurDividendes
+  résultat limite contenu AcompteSurDividendes
+  résultat au_delà contenu AcompteSurDividendes
+  résultat non_certifié contenu AcompteSurDividendes
+  résultat cumul contenu AcompteSurDividendes
+  résultat grand contenu AcompteSurDividendes
+  résultat veille contenu AcompteSurDividendes
+
+champ d'application TestAcomptes:
+  définition permis égal à résultat de AcompteSurDividendes avec {
+    -- date_appréciation: |2000-09-21| -- bilan_certifié: vrai
+    -- bénéfice: 50 000 € -- acomptes_déjà_distribués: 0 € -- acompte: 20 000 € }
+  définition limite égal à résultat de AcompteSurDividendes avec {
+    -- date_appréciation: |2026-12-14| -- bilan_certifié: vrai
+    -- bénéfice: 50 000 € -- acomptes_déjà_distribués: 0 € -- acompte: 50 000 € }
+  définition au_delà égal à résultat de AcompteSurDividendes avec {
+    -- date_appréciation: |2026-12-14| -- bilan_certifié: vrai
+    -- bénéfice: 50 000 € -- acomptes_déjà_distribués: 0 € -- acompte: 50 000,01 € }
+  définition non_certifié égal à résultat de AcompteSurDividendes avec {
+    -- date_appréciation: |2026-12-14| -- bilan_certifié: faux
+    -- bénéfice: 50 000 € -- acomptes_déjà_distribués: 0 € -- acompte: 1 000 € }
+  définition cumul égal à résultat de AcompteSurDividendes avec {
+    -- date_appréciation: |2026-12-14| -- bilan_certifié: vrai
+    -- bénéfice: 50 000 € -- acomptes_déjà_distribués: 40 000 € -- acompte: 15 000 € }
+  # 2^31 centimes dépassés.
+  définition grand égal à résultat de AcompteSurDividendes avec {
+    -- date_appréciation: |2026-12-14| -- bilan_certifié: vrai
+    -- bénéfice: 30 000 000 € -- acomptes_déjà_distribués: 5 000 000 €
+    -- acompte: 25 000 000 € }
+  définition veille égal à résultat de AcompteSurDividendes avec {
+    -- date_appréciation: |2000-09-20| -- bilan_certifié: vrai
+    -- bénéfice: 50 000 € -- acomptes_déjà_distribués: 0 € -- acompte: 1 000 € }
+  assertion permis.permis et non permis.dividende_fictif
+  assertion permis.plafond = 50 000 €
+  assertion limite.permis
+  assertion non au_delà.permis et au_delà.dividende_fictif
+  assertion non non_certifié.permis et non_certifié.dividende_fictif
+  assertion non_certifié.plafond = 0 €
+  assertion cumul.plafond = 10 000 € et cumul.dividende_fictif
+  assertion grand.permis et grand.plafond = 25 000 000 €
+  assertion non veille.permis et non veille.dividende_fictif
+
+#[test]
+déclaration champ d'application TestDividende:
+  résultat permis contenu Dividende
+  résultat au_delà contenu Dividende
+  résultat sans_approbation contenu Dividende
+
+champ d'application TestDividende:
+  définition permis égal à résultat de Dividende avec {
+    -- date_appréciation: |2026-06-30| -- comptes_approuvés: vrai
+    -- sommes_distribuables: 80 000 € -- dividende: 80 000 € }
+  définition au_delà égal à résultat de Dividende avec {
+    -- date_appréciation: |2026-06-30| -- comptes_approuvés: vrai
+    -- sommes_distribuables: 80 000 € -- dividende: 80 001 € }
+  définition sans_approbation égal à résultat de Dividende avec {
+    -- date_appréciation: |2026-06-30| -- comptes_approuvés: faux
+    -- sommes_distribuables: 80 000 € -- dividende: 10 000 € }
+  assertion permis.permis
+  assertion au_delà.dividende_fictif
+  assertion sans_approbation.dividende_fictif
+```
