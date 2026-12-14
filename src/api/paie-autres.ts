@@ -497,6 +497,9 @@ export interface ApprenticeshipTax {
   /** Base and tax as declared: rounded to the nearest euro (CSS art. L133-10), the tax computed on the rounded base. */
   declaredBaseCents: number
   declaredTaxCents: number
+  /** Rates of the part principale (0,59) and of the solde (0,09) on the base, in percent (art. L6241-2, I and II, from 2022); null for an establishment of Alsace-Moselle, which art. L6241-2 does not split. */
+  mainPartRatePercent: number | null
+  balanceRatePercent: number | null
   /** Part principale (0,59 %) and solde (0,09 %), in cents; null for an establishment of Alsace-Moselle, which art. L6241-2 does not split. */
   mainPartCents: number | null
   balanceCents: number | null
@@ -535,6 +538,8 @@ export function apprenticeshipTax(input: { asOf: string; payCents: number; appre
     taxCents: cents(r.montant),
     declaredBaseCents: cents(r.assietteDeclaree),
     declaredTaxCents: cents(r.montantDeclare),
+    mainPartRatePercent: parts ? percent(parts.tauxPartPrincipale) : null,
+    balanceRatePercent: parts ? percent(parts.tauxSolde) : null,
     mainPartCents: parts ? cents(parts.partPrincipale) : null,
     balanceCents: parts ? cents(parts.solde) : null,
     declaredMainPartCents: parts ? cents(parts.partPrincipaleDeclaree) : null,

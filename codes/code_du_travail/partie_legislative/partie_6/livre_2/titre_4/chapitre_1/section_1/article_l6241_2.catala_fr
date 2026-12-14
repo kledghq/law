@@ -5,7 +5,8 @@
 _Partie législative ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre II : L'apprentissage ; Titre IV : Financement de l'apprentissage ; Chapitre Ier : Taxe d'apprentissage ; Section 1 : Principes._
 
 **What this article computes.** Les deux parts de la taxe d'apprentissage.
-Le champ Parts donne :
+Le champ Parts donne (avec, à compter de 2022, les taux de la part
+principale et du solde) :
 
 - à compter du 1er janvier 2022 : la part principale, au taux de 0,59 % de
   l'assiette (I), recouvrée avec les cotisations de chaque période, et le
@@ -44,6 +45,10 @@ déclaration champ d'application Parts:
   résultat solde contenu argent
   résultat part_principale_déclarée contenu argent
   résultat solde_déclaré contenu argent
+  # Taux de la part principale et du solde sur l'assiette, à compter de 2022
+  # (0 auparavant : les parts sont alors des fractions de la taxe).
+  résultat taux_part_principale contenu décimal
+  résultat taux_solde contenu décimal
 ```
 
 ### Texte applicable
@@ -179,6 +184,10 @@ champ d'application Parts:
 
   définition part_principale égal à 0 €
   définition solde égal à 0 €
+  définition taux_part_principale égal à
+    si texte sous forme Travaill62412_2022_01_01 alors 0,0059 sinon 0,0
+  définition taux_solde égal à
+    si texte sous forme Travaill62412_2022_01_01 alors 0,0009 sinon 0,0
 
   # Rédactions de 2019 : I, une part égale à 87 % du produit de la taxe ;
   # II, le solde, soit 13 %.
@@ -198,10 +207,10 @@ champ d'application Parts:
   exception
   définition part_principale sous condition
     texte sous forme Travaill62412_2022_01_01
-  conséquence égal à assiette * 0,0059
+  conséquence égal à assiette * taux_part_principale
   exception
   définition solde sous condition texte sous forme Travaill62412_2022_01_01
-  conséquence égal à assiette * 0,0009
+  conséquence égal à assiette * taux_solde
 
   # III (rédaction de 2022) : arrondi à l'euro le plus proche de l'assiette
   # et des parts déclarées.
@@ -257,6 +266,8 @@ champ d'application TestParts:
     -- taxe: 0 €
   }
   assertion r2026.part_principale = 1 475 € et r2026.solde = 225 €
+  assertion r2026.taux_part_principale = 0,0059 et r2026.taux_solde = 0,0009
+  assertion r2021.taux_part_principale = 0,0 et r2021.taux_solde = 0,0
   assertion r2021.part_principale = 1 479 € et r2021.solde = 221 €
   assertion grand.part_principale = 506 806,14 €
   assertion grand.solde = 77 309,41 €

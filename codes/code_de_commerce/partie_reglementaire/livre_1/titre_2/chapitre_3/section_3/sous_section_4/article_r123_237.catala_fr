@@ -1,0 +1,200 @@
+> Module Ccom_r123_237
+
+## Code de commerce, article R123-237
+
+_Partie réglementaire ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants ; Section 3 : Dispositions diverses ; Sous-section 4 : Des mentions sur les papiers d'affaires._
+
+**Mentions des documents commerciaux et du site internet.** Le champ
+Mentions donne, pour une personne immatriculée, les mentions de ses
+factures, notes de commande, tarifs, documents publicitaires,
+correspondances et récépissés (1° à 9°, celles qui la concernent, dans
+l'ordre du texte) et celles de son site internet (avant-dernier alinéa :
+« la mention RCS suivie du nom de la ville où se trouve le greffe », et les
+1°, 3°, 5°, 8° et 9°). Lectures retenues : la mention RCS et la ville du
+greffe (2°) ouvrent la liste du site internet, comme le texte les écrit ;
+les 4° à 9° ne valent que « le cas échéant » ou dans les cas qu'ils
+décrivent, que l'appelant dit. Le contenu de chaque mention (numéro, ville,
+adresse...) est donné par l'appelant ; la forme et le capital d'une société
+sont à l'article R. 123-238 (module Ccom_r123_238). L'amende (dernier
+alinéa) n'est pas calculée. Une rédaction tenue, en vigueur depuis le
+15 mai 2022 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr123237_2022_05_15
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Mention:
+  # 1° numéro unique d'identification (article D. 123-235)
+  -- NuméroUniqueDIdentification
+  # 2° mention RCS suivie du nom de la ville du greffe
+  -- RcsEtVilleDuGreffe
+  # 3°
+  -- LieuDuSiègeSocial
+  # 4°
+  -- EnLiquidation
+  # 5° dénomination, forme et numéro d'immatriculation à l'étranger
+  -- SociétéÉtrangère
+  # 6°
+  -- LocataireGérantOuGérantMandataire
+  # 7°
+  -- ContratDAppuiAuProjetDEntreprise
+  # 8°
+  -- PatrimoineAffecté
+  # 9°
+  -- EntrepreneurIndividuel
+
+déclaration champ d'application Mentions:
+  entrée date_appréciation contenu date
+  # 4° à 9° : la personne est dans le cas décrit.
+  entrée en_liquidation contenu booléen
+  entrée société_commerciale_siège_à_l_étranger contenu booléen
+  entrée locataire_gérant_ou_gérant_mandataire contenu booléen
+  entrée contrat_d_appui contenu booléen
+  entrée patrimoine_affecté contenu booléen
+  entrée entrepreneur_individuel contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat documents contenu liste de Mention
+  résultat site_internet contenu liste de Mention
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-05-15|
+  conséquence égal à Ccomr123237_2022_05_15
+```
+
+### Version à compter du 2022-05-15 | LEGIARTI000045710304
+
+Toute personne immatriculée indique sur ses factures, notes de commande,
+tarifs et documents publicitaires ainsi que sur toutes correspondances et tous
+récépissés concernant son activité et signés par elle ou en son nom :
+
+1° Le numéro unique d'identification de l'entreprise délivré conformément à
+l'article D. 123-235 ;
+
+2° La mention RCS suivie du nom de la ville où se trouve le greffe où elle est
+immatriculée ;
+
+3° Le lieu de son siège social ;
+
+4° Le cas échéant, qu'elle est en état de liquidation ;
+
+5° Si elle est une société commerciale dont le siège est à l'étranger, outre
+les renseignements mentionnés aux 3° et 4°, sa dénomination, sa forme
+juridique et le numéro d'immatriculation dans l'Etat où elle a son siège, s'il
+en existe un ;
+
+6° Le cas échéant, la qualité de locataire-gérant ou de gérant-mandataire ;
+
+7° Si elle est bénéficiaire d'un contrat d'appui au projet d'entreprise pour
+la création ou la reprise d'une activité économique au sens du chapitre VII du
+titre II du livre Ier du code de commerce, la dénomination sociale de la
+personne morale responsable de l'appui, le lieu de son siège social, ainsi que
+son numéro unique d'identification ;
+
+8° Si elle a constitué un patrimoine affecté en application de l'article L.
+526-6, l'objet de l'activité professionnelle à laquelle le patrimoine est
+affecté et la dénomination utilisée pour l'exercice de l'activité
+professionnelle incorporant son nom ou nom d'usage précédé ou suivi
+immédiatement des mots : " entrepreneur individuel à responsabilité limitée "
+ou des initiales : " EIRL " ;
+
+9° Si elle est un entrepreneur individuel relevant du statut défini à la
+section 3 du chapitre VI du titre II du livre V, la dénomination utilisée pour
+l'exercice de l'activité professionnelle incorporant son nom ou nom d'usage
+précédé ou suivi immédiatement des mots : “ entrepreneur individuel ” ou des
+initiales : “ EI ”.
+
+Toute personne immatriculée indique en outre sur son site internet la mention
+RCS suivie du nom de la ville où se trouve le greffe où elle est immatriculée,
+ainsi que des renseignements mentionnés aux 1°, 3°, 5°, 8° et 9°.
+
+Toute contravention aux dispositions des alinéas précédents est punie de
+l'amende prévue pour les contraventions de la 4e classe.
+
+```catala
+champ d'application Mentions:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition documents égal à
+    si non applicable alors [] sinon
+    [NuméroUniqueDIdentification; RcsEtVilleDuGreffe; LieuDuSiègeSocial]
+    ++ (si en_liquidation alors [EnLiquidation] sinon [])
+    ++ (si société_commerciale_siège_à_l_étranger alors [SociétéÉtrangère]
+        sinon [])
+    ++ (si locataire_gérant_ou_gérant_mandataire
+        alors [LocataireGérantOuGérantMandataire] sinon [])
+    ++ (si contrat_d_appui alors [ContratDAppuiAuProjetDEntreprise] sinon [])
+    ++ (si patrimoine_affecté alors [PatrimoineAffecté] sinon [])
+    ++ (si entrepreneur_individuel alors [EntrepreneurIndividuel] sinon [])
+  # Avant-dernier alinéa : « la mention RCS suivie du nom de la ville [...]
+  # ainsi que des renseignements mentionnés aux 1°, 3°, 5°, 8° et 9° ».
+  définition site_internet égal à
+    si non applicable alors [] sinon
+    [RcsEtVilleDuGreffe; NuméroUniqueDIdentification; LieuDuSiègeSocial]
+    ++ (si société_commerciale_siège_à_l_étranger alors [SociétéÉtrangère]
+        sinon [])
+    ++ (si patrimoine_affecté alors [PatrimoineAffecté] sinon [])
+    ++ (si entrepreneur_individuel alors [EntrepreneurIndividuel] sinon [])
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2022-05-14| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMentions:
+  résultat avant contenu Mentions
+  résultat société contenu Mentions
+  résultat liquidation contenu Mentions
+
+champ d'application TestMentions:
+  définition avant égal à résultat de Mentions avec
+    { -- date_appréciation: |2022-05-14| -- en_liquidation: faux
+      -- société_commerciale_siège_à_l_étranger: faux
+      -- locataire_gérant_ou_gérant_mandataire: faux -- contrat_d_appui: faux
+      -- patrimoine_affecté: faux -- entrepreneur_individuel: faux }
+  définition société égal à résultat de Mentions avec
+    { -- date_appréciation: |2022-05-15| -- en_liquidation: faux
+      -- société_commerciale_siège_à_l_étranger: faux
+      -- locataire_gérant_ou_gérant_mandataire: faux -- contrat_d_appui: faux
+      -- patrimoine_affecté: faux -- entrepreneur_individuel: faux }
+  définition liquidation égal à résultat de Mentions avec
+    { -- date_appréciation: |2026-12-14| -- en_liquidation: vrai
+      -- société_commerciale_siège_à_l_étranger: faux
+      -- locataire_gérant_ou_gérant_mandataire: faux -- contrat_d_appui: faux
+      -- patrimoine_affecté: faux -- entrepreneur_individuel: faux }
+  assertion non avant.applicable et nombre de avant.documents = 0
+  assertion société.documents =
+    [NuméroUniqueDIdentification; RcsEtVilleDuGreffe; LieuDuSiègeSocial]
+  assertion société.site_internet =
+    [RcsEtVilleDuGreffe; NuméroUniqueDIdentification; LieuDuSiègeSocial]
+  assertion nombre de liquidation.documents = 4
+  assertion nombre de liquidation.site_internet = 3
+```

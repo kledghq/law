@@ -149,6 +149,50 @@ déclaration énumération Rôle:
   -- GainsDeChangeFinanciers
   # 7865 « Reprises sur provisions financières »
   -- ReprisesSurProvisionsFinancières
+  # 14 « Provisions réglementées »
+  -- ProvisionsRéglementées
+  # 145 « Amortissements dérogatoires »
+  -- AmortissementsDérogatoires
+  # 444 « Etat - Impôts sur les bénéfices »
+  -- ÉtatImpôtsSurLesBénéfices
+  # 445 « Etat - Taxes sur le chiffre d'affaires »
+  -- ÉtatTaxesSurLeChiffreDAffaires
+  # 6815 « Dotations aux provisions d'exploitation »
+  -- DotationsAuxProvisionsDExploitation
+  # 6816 « Dotations pour dépréciations des immobilisations incorporelles et corporelles »
+  -- DotationsPourDépréciationsDesImmobilisations
+  # 6817 « Dotations pour dépréciations des actifs circulants »
+  -- DotationsPourDépréciationsDesActifsCirculants
+  # 6866 « Dotations pour dépréciations des éléments financiers »
+  -- DotationsPourDépréciationDesÉlémentsFinanciers
+  # 6872 « Dotations aux provisions réglementées (immobilisations) »
+  -- DotationsAuxProvisionsRéglementéesImmobilisations
+  # 6873 « Dotations aux provisions réglementées (stocks) »
+  -- DotationsAuxProvisionsRéglementéesStocks
+  # 6874 « Dotations aux autres provisions réglementées »
+  -- DotationsAuxAutresProvisionsRéglementées
+  # 6875 « Dotations aux provisions exceptionnelles »
+  -- DotationsAuxProvisionsExceptionnelles
+  # 6876 « Dotations pour dépréciations exceptionnelles »
+  -- DotationsPourDépréciationsExceptionnelles
+  # 7815 « Reprises sur provisions d'exploitation »
+  -- ReprisesSurProvisionsDExploitation
+  # 7816 « Reprises sur dépréciations des immobilisations incorporelles et corporelles »
+  -- ReprisesSurDépréciationsDesImmobilisations
+  # 7817 « Reprises sur dépréciations des actifs circulants »
+  -- ReprisesSurDépréciationsDesActifsCirculants
+  # 7866 « Reprises sur dépréciations des éléments financiers »
+  -- ReprisesSurDépréciationsDesÉlémentsFinanciers
+  # 7872 « Reprises sur provisions réglementées (immobilisations) »
+  -- ReprisesSurProvisionsRéglementéesImmobilisations
+  # 7873 « Reprises sur provisions réglementées (stocks) »
+  -- ReprisesSurProvisionsRéglementéesStocks
+  # 7874 « Reprises sur autres provisions réglementées »
+  -- ReprisesSurAutresProvisionsRéglementées
+  # 7875 « Reprises sur provisions exceptionnelles »
+  -- ReprisesSurProvisionsExceptionnelles
+  # 7876 « Reprises sur dépréciations exceptionnelles »
+  -- ReprisesSurDépréciationsExceptionnelles
 
 déclaration champ d'application CompteDuRôle:
   entrée date_appréciation contenu date
@@ -248,6 +292,28 @@ champ d'application CompteDuRôle:
     -- AutresProduitsDeGestion: 758
     -- GainsDeChangeFinanciers: 766
     -- ReprisesSurProvisionsFinancières: 7865
+    -- ProvisionsRéglementées: 14
+    -- AmortissementsDérogatoires: 145
+    -- ÉtatImpôtsSurLesBénéfices: 444
+    -- ÉtatTaxesSurLeChiffreDAffaires: 445
+    -- DotationsAuxProvisionsDExploitation: 6815
+    -- DotationsPourDépréciationsDesImmobilisations: 6816
+    -- DotationsPourDépréciationsDesActifsCirculants: 6817
+    -- DotationsPourDépréciationDesÉlémentsFinanciers: 6866
+    -- DotationsAuxProvisionsRéglementéesImmobilisations: 6872
+    -- DotationsAuxProvisionsRéglementéesStocks: 6873
+    -- DotationsAuxAutresProvisionsRéglementées: 6874
+    -- DotationsAuxProvisionsExceptionnelles: 6875
+    -- DotationsPourDépréciationsExceptionnelles: 6876
+    -- ReprisesSurProvisionsDExploitation: 7815
+    -- ReprisesSurDépréciationsDesImmobilisations: 7816
+    -- ReprisesSurDépréciationsDesActifsCirculants: 7817
+    -- ReprisesSurDépréciationsDesÉlémentsFinanciers: 7866
+    -- ReprisesSurProvisionsRéglementéesImmobilisations: 7872
+    -- ReprisesSurProvisionsRéglementéesStocks: 7873
+    -- ReprisesSurAutresProvisionsRéglementées: 7874
+    -- ReprisesSurProvisionsExceptionnelles: 7875
+    -- ReprisesSurDépréciationsExceptionnelles: 7876
   définition plan égal à résultat de CompteDuPlan avec {
     -- date_appréciation: date_appréciation
     -- numéro: numéro
@@ -2737,7 +2803,7 @@ champ d'application TestComptesDesRôles:
   # Chaque rôle nomme un compte de la liste.
   définition hors_liste égal à
     transforme chaque c parmi
-      (liste de r parmi [FondsCommercial; DépréciationDuFondsCommercial; ProvisionsPourPertesDeChange; TitresDeParticipation; DépréciationDesTitresDeParticipation; Fournisseurs; Clients; SécuritéSociale; AutresOrganismesSociaux; AutresOrganismesFinanciers; VirementsInternes; PrimesDAssurances; ServicesBancaires; AutresFraisEtCommissionsSurPrestations; TaxeSurLeChiffreDAffairesNonRécupérable; AutresChargesDeGestion; IntérêtsBancaires; PertesDeChangeFinancières; DotationsAuxProvisionsFinancières; PrestationsDeServices; AutresProduitsDeGestion; GainsDeChangeFinanciers; ReprisesSurProvisionsFinancières]
+      (liste de r parmi [FondsCommercial; DépréciationDuFondsCommercial; ProvisionsPourPertesDeChange; TitresDeParticipation; DépréciationDesTitresDeParticipation; Fournisseurs; Clients; SécuritéSociale; AutresOrganismesSociaux; AutresOrganismesFinanciers; VirementsInternes; PrimesDAssurances; ServicesBancaires; AutresFraisEtCommissionsSurPrestations; TaxeSurLeChiffreDAffairesNonRécupérable; AutresChargesDeGestion; IntérêtsBancaires; PertesDeChangeFinancières; DotationsAuxProvisionsFinancières; PrestationsDeServices; AutresProduitsDeGestion; GainsDeChangeFinanciers; ReprisesSurProvisionsFinancières; ProvisionsRéglementées; AmortissementsDérogatoires; ÉtatImpôtsSurLesBénéfices; ÉtatTaxesSurLeChiffreDAffaires; DotationsAuxProvisionsDExploitation; DotationsPourDépréciationsDesImmobilisations; DotationsPourDépréciationsDesActifsCirculants; DotationsPourDépréciationDesÉlémentsFinanciers; DotationsAuxProvisionsRéglementéesImmobilisations; DotationsAuxProvisionsRéglementéesStocks; DotationsAuxAutresProvisionsRéglementées; DotationsAuxProvisionsExceptionnelles; DotationsPourDépréciationsExceptionnelles; ReprisesSurProvisionsDExploitation; ReprisesSurDépréciationsDesImmobilisations; ReprisesSurDépréciationsDesActifsCirculants; ReprisesSurDépréciationsDesÉlémentsFinanciers; ReprisesSurProvisionsRéglementéesImmobilisations; ReprisesSurProvisionsRéglementéesStocks; ReprisesSurAutresProvisionsRéglementées; ReprisesSurProvisionsExceptionnelles; ReprisesSurDépréciationsExceptionnelles]
        tel que non (résultat de CompteDuRôle avec {
          -- date_appréciation: |2019-01-01| -- rôle: r }).dans_la_liste)
     en (résultat de CompteDuRôle avec {

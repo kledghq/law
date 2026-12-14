@@ -16,11 +16,11 @@
       ],
       "frequency": "each year; for a company at IS with the return of results, otherwise by the second working day after 1 May",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/fees-return/"
         ],
-        "note": "Kledg reads the amounts paid per supplier in the calendar year (VAT included, invoices matched to payments), splits them by category, shows SIRET, address and profession, lists fees paid without a supplier account, applies the threshold, due date and fines from @kledg/law, and produces a PDF and a CSV of the online form's fields (fees-return.test.ts, fees-return.db.test.ts). Missing: the categories and their accounts are provisional in lib/fees-return/law-missing.ts; no TD-bilatéral file (needed above 50 beneficiaries, not in the simple case); benefits in kind and allowances are not read. Simple case: a SASU paying a few freelancers files online from the CSV."
+        "note": "Simple case: amounts paid to freelancers on 6226, 625 and others, threshold, due date, fines and the kinds of sum of CGI 240, 1 from feesReturnAmounts and the fees-return functions; filed online from the CSV (lib/fees-return; fees-return.test.ts, fees-return.db.test.ts). Left provisional: form-only columns (jetons de présence, droits d'auteur and d'inventeur) and the TD-bilatéral file, outside the simple case."
       },
       "law": [
         "feesReturnDue",

@@ -2,13 +2,13 @@
 
 [Code des impositions sur les biens et services](../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../README.md) › [Livre IV : DISPOSITIFS SECTORIELS](../../README.md) › [Titre II : MOBILITÉS](../README.md)
 
-84 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+84 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [Section 1 : Dispositions générales](section_1/README.md): 25 articles
 - [Section 2 : Taxes sur l'immatriculation des véhicules](section_2/README.md): 20 articles
-- [Section 3 : Taxes sur l'affectation des véhicules à des fins économiques](section_3/README.md): 8 articles, 1 in Catala
+- [Section 3 : Taxes sur l'affectation des véhicules à des fins économiques](section_3/README.md): 8 articles, 2 in Catala
 - [Section 5 : Taxes sur les autoroutes concédées](section_5/README.md): 2 articles
 - [Section 6 : Taxe sur l'utilisation par les poids lourds de certaines voies du domaine public routier](section_6/README.md): 27 articles
 - [Section 4 : Taxe sur le renouvellement du permis de conduire](section_4/README.md): 2 articles

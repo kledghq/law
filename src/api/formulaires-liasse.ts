@@ -623,6 +623,16 @@ export function form2059FListingThreshold(input: { millesime: number }): ForMill
   })
 }
 
+/** Share of the capital held directly from which a company is listed on the 2033-G-SD (10 %, included). */
+export function form2033GListingThreshold(input: { millesime: number }): ForMillesime<{ thresholdPercent: number }> {
+  return held(input.millesime, SOURCES_2033, () => ({ thresholdPercent: percentOf(pick(input.millesime, G33_25, G33).filialesEtParticipations({ detentionsIn: [] }).seuilDetention) }))
+}
+
+/** Share of the capital held directly from which a company is listed on the 2059-G-SD (10 %, included). */
+export function form2059GListingThreshold(input: { millesime: number }): ForMillesime<{ thresholdPercent: number }> {
+  return held(input.millesime, SOURCES_2050, () => ({ thresholdPercent: percentOf(pick(input.millesime, G59_25, G59).filialesEtParticipations({ detentionsIn: [] }).seuilDetention) }))
+}
+
 export interface Subsidiaries {
   /** For each holding: 10 % of the capital at least, held directly, the company is listed. */
   listed: boolean[]
@@ -1945,6 +1955,349 @@ export function form2065BisLongTermLosses(input: {
     })
     return { carriedForward: euros(r.restantAReporter), excessImputation: r.imputationExcessive }
   })
+}
+
+// ---------------------------------------------------------------- Boxes of the statements: 2050-SD to 2053-SD, 2033-A-SD, 2033-B-SD
+
+/** A table of the liasse whose boxes `formBoxes` lists. */
+export type StatementTable = '2050' | '2051' | '2052' | '2053' | '2033-A' | '2033-B'
+
+/**
+ * What a box carries: an amount the preparer reports, a total the table
+ * prints, an intermediate result ("RÉSULTAT D'EXPLOITATION"...), the result
+ * of the year (bénéfice ou perte), or a "dont" box, a part of the amount of
+ * another box (`of`) that enters no total.
+ */
+export type BoxRole = 'amount' | 'total' | 'result' | 'resultOfTheYear' | 'of'
+
+/** The column of a box: brut and amortissements (2050-SD, 2033-A-SD assets), the liabilities, France, exports and total (sales of the 2052-SD), or the one column of the table. */
+export type BoxColumn = 'gross' | 'depreciation' | 'liabilities' | 'france' | 'exports' | 'total' | 'single'
+
+export interface StatementBox {
+  /** As printed on the form ('DI', '136'; '1A'). */
+  box: string
+  role: BoxRole
+  /** For a "dont" box, the box whose amount it is a part of. */
+  of: string | null
+  column: BoxColumn
+}
+
+/** A result box and the boxes its line names: `plus` added, `minus` subtracted ("1 – RÉSULTAT D'EXPLOITATION (I – II)": GG = FR − GF). */
+export interface ResultFormula {
+  box: string
+  plus: string[]
+  minus: string[]
+}
+
+const BOX_ROLES: Record<string, BoxRole> = { Montant: 'amount', Total: 'total', Resultat: 'result', ResultatDeLExercice: 'resultOfTheYear', Dont: 'of' }
+const BOX_COLUMNS: Record<string, BoxColumn> = {
+  Brut: 'gross',
+  AmortissementsEtDepreciations: 'depreciation',
+  Passif: 'liabilities',
+  France: 'france',
+  Exportations: 'exports',
+  TotalDesColonnes: 'total',
+  ColonneUnique: 'single',
+}
+
+type BoxesScope = () => {
+  cases: readonly { caseDuTableau: { tag: string }; role: { tag: string; value: unknown }; colonne: { tag: string } }[]
+  formules: readonly { caseDuTableau: { tag: string }; termes: readonly { caseDuTableau: { tag: string }; retranche: boolean }[] }[]
+  resultatDeLExercice: { tag: 'Present'; value: { tag: string } } | { tag: 'Absent'; value: unknown }
+}
+
+const boxCode = (c: { tag: string }) => c.tag.replace(/^Case/, '')
+
+/**
+ * The boxes of the body of a table, in the order of the form (the renvois
+ * printed at its foot are not listed), with what each carries and its
+ * column; the result boxes with the boxes their line names; and the box of
+ * the result of the year: DI (2051-SD), HN (2053-SD), 136 (2033-A-SD), 310
+ * (2033-B-SD), none for 2050-SD and 2052-SD. Read from the forms of the
+ * millésime (2050-LIASSE, cerfa 15949; 2033-SD, cerfa 15948): in 2026 the
+ * 2053-SD prints HD and HH alone (HA to HC and HE to HG are gone), the
+ * 2051-SD adds D1, the 2052-SD F1, G1, G2 and G3, the 2050-SD drops AX and
+ * AY, the 2033-B-SD adds the "dont" box 380.
+ */
+export function formBoxes(input: { millesime: number; table: StatementTable }): ForMillesime<{ boxes: StatementBox[]; results: ResultFormula[]; resultOfTheYear: string | null }> {
+  const scopes: Record<StatementTable, [Record<number, LawSource[]>, BoxesScope, BoxesScope]> = {
+    '2050': [SOURCES_2050, () => T2050_25.casesDuTableau({}), () => T2050.casesDuTableau({})],
+    '2051': [SOURCES_2050, () => T2051_25.casesDuTableau({}), () => T2051.casesDuTableau({})],
+    '2052': [SOURCES_2050, () => T2052_25.casesDuTableau({}), () => T2052.casesDuTableau({})],
+    '2053': [SOURCES_2050, () => T2053_25.casesDuTableau({}), () => T2053.casesDuTableau({})],
+    '2033-A': [SOURCES_2033, () => A33_25.casesDuTableau({}), () => A33.casesDuTableau({})],
+    '2033-B': [SOURCES_2033, () => B33_25.casesDuTableau({}), () => B33.casesDuTableau({})],
+  }
+  const s = scopes[input.table]
+  if (!s) throw new RangeError(`table must be one of ${Object.keys(scopes).join(', ')}, got ${String(input.table)}`)
+  return held(input.millesime, s[0], () => {
+    const r = pick(input.millesime, s[1], s[2])()
+    return {
+      boxes: r.cases.map((c) => ({
+        box: boxCode(c.caseDuTableau),
+        role: BOX_ROLES[c.role.tag],
+        of: c.role.tag === 'Dont' ? boxCode(c.role.value as { tag: string }) : null,
+        column: BOX_COLUMNS[c.colonne.tag],
+      })),
+      results: r.formules.map((f) => ({
+        box: boxCode(f.caseDuTableau),
+        plus: f.termes.filter((t) => !t.retranche).map((t) => boxCode(t.caseDuTableau)),
+        minus: f.termes.filter((t) => t.retranche).map((t) => boxCode(t.caseDuTableau)),
+      })),
+      resultOfTheYear: r.resultatDeLExercice.tag === 'Present' ? boxCode(r.resultatDeLExercice.value) : null,
+    }
+  })
+}
+
+// ---------------------------------------------------------------- 2052-SD: the sales line of an account
+
+/** The sales lines of the 2052-SD: ventes de marchandises (FA, FB, FC), production vendue de biens (FD, FE, FF), de services (FG, FH, FI). */
+export type SalesLine = 'goodsForResale' | 'producedGoods' | 'services'
+
+const SALES_LINES: Record<string, { line: SalesLine; boxes: { france: string; exports: string; total: string } }> = {
+  Marchandises: { line: 'goodsForResale', boxes: { france: 'FA', exports: 'FB', total: 'FC' } },
+  Biens: { line: 'producedGoods', boxes: { france: 'FD', exports: 'FE', total: 'FF' } },
+  Services: { line: 'services', boxes: { france: 'FG', exports: 'FH', total: 'FI' } },
+}
+
+export interface SalesLinePlacement {
+  line: SalesLine
+  /** The boxes of the line, by column: France, or exports and intra-EU deliveries (the customer decides, not the account), and the total. */
+  boxes: { france: string; exports: string; total: string }
+  /** A rebate, discount or refund granted (709x): subtracted from the line ("présentés après déduction des rabais, remises et ristournes accordés"). */
+  deducted: boolean
+  /** The line depends on a fact the account number does not tell (704 and 7094 works: goods when the company supplies both labour and the main materials, else services; 7087, 7088, 7098): the preparer decides. */
+  conditional: boolean
+}
+
+/**
+ * The sales line of the 2052-SD an account of the PCG (list of art. 1121-1)
+ * goes to, from the definitions of the notice 2032-NOT-SD: 707 (and its
+ * rebates 7097) on ventes de marchandises; 701, 702, 703 (7091, 7092) on
+ * production vendue de biens; 705, 706, 7081 to 7086 (7095, 7096) on
+ * services; 704 and 7094 on goods or services depending on the materials;
+ * 7087, 7088 and 7098 on services, conditional. An account outside these
+ * (not a sale) has no line. The PCG has no account 7093 since règlement ANC
+ * n° 2022-06; a 7093 kept from an older chart starts with 709 only and gets
+ * no line.
+ */
+export function form2052SalesLine(input: { millesime: number; account: string }): ForMillesime<{ placements: SalesLinePlacement[] }> {
+  return held(input.millesime, SOURCES_2050, () => {
+    const r = pick(input.millesime, T2052_25, T2052).rubriquesDesVentes({ debutsDuNumeroIn: accountStarts(input.account) })
+    return {
+      placements: r.rubriques.map((x) => ({ ...SALES_LINES[x.rubrique.tag], deducted: x.enDeduction, conditional: x.sousCondition })),
+    }
+  })
+}
+
+// ---------------------------------------------------------------- Lines and accounts: 2033-D-SD (cadre I), 2056-SD, 2057-SD
+
+/** A table whose lines `liasseTableLines` gives with their accounts. */
+export type LinesTable = '2033-D' | '2055' | '2056' | '2057' | '2058-C'
+
+const LINE_LABELS: Record<LinesTable, Record<string, string>> = {
+  "2033-D": {
+    "AmortissementsDerogatoires": "Amortissements dérogatoires",
+    "MajorationsExceptionnelles": "Dont majorations exceptionnelles de 30 %",
+    "AutresProvisionsReglementees": "Autres provisions réglementées",
+    "ProvisionsPourRisquesEtCharges": "Provisions pour risques et charges",
+    "DepreciationSurImmobilisations": "Provisions pour dépréciation sur immobilisations",
+    "DepreciationSurStocks": "Provisions pour dépréciation sur stocks et en cours",
+    "DepreciationSurComptesClients": "Provisions pour dépréciation sur comptes clients",
+    "AutresProvisionsPourDepreciation": "Autres provisions pour dépréciation",
+    "TotalDuReleve": "TOTAL"
+  },
+  "2055": {
+    "FraisDEmissionDEmprunt": "Frais d'émission d'emprunt à étaler",
+    "PrimesDeRemboursement": "Primes de remboursement des obligations"
+  },
+  "2056": {
+    "ReconstitutionDesGisements": "Provisions pour reconstitution des gisements miniers et pétroliers",
+    "ProvisionsPourInvestissement": "Provisions pour investissement (art. 237 bis A-II du CGI)",
+    "HausseDesPrix": "Provisions pour hausse des prix",
+    "AmortissementsDerogatoires": "Amortissements dérogatoires",
+    "MajorationsExceptionnelles": "Dont majorations exceptionnelles de 30 %",
+    "PretsDInstallation": "Provisions pour prêts d'installation (art. 39 quinquies H du CGI)",
+    "AutresProvisionsReglementees": "Autres provisions réglementées",
+    "TotalI": "TOTAL I",
+    "Litiges": "Provisions pour litiges",
+    "GarantiesDonneesAuxClients": "Provisions pour garanties données aux clients",
+    "PertesSurMarchesATerme": "Provisions pour pertes sur marchés à terme",
+    "AmendesEtPenalites": "Provisions pour amendes et pénalités",
+    "PertesDeChange": "Provisions pour pertes de change",
+    "Pensions": "Provisions pour pensions et obligations similaires",
+    "Impots": "Provisions pour impôts",
+    "RenouvellementDesImmobilisations": "Provisions pour renouvellement des immobilisations",
+    "GrosEntretien": "Provisions pour gros entretien et grandes révisions",
+    "CongesAPayer": "Provisions pour charges sociales et fiscales sur congés à payer",
+    "AutresRisquesEtCharges": "Autres provisions pour risques et charges",
+    "TotalII": "TOTAL II",
+    "DepreciationIncorporelles": "Dépréciation sur immobilisations incorporelles",
+    "DepreciationCorporelles": "Dépréciation sur immobilisations corporelles",
+    "TitresMisEnEquivalence": "Dépréciation des titres mis en équivalence",
+    "TitresDeParticipation": "Dépréciation des titres de participations",
+    "AutresImmobilisationsFinancieres": "Dépréciation des autres immobilisations financières",
+    "DepreciationSurStocks": "Dépréciation sur stocks et en cours",
+    "DepreciationSurComptesClients": "Dépréciation sur comptes clients",
+    "AutresProvisionsPourDepreciation": "Autres provisions pour dépréciation",
+    "TotalIII": "TOTAL III",
+    "TotalGeneral": "TOTAL GÉNÉRAL (I + II + III)"
+  },
+  "2057": {
+    "CreancesRattacheesADesParticipations": "Créances rattachées à des participations",
+    "Prets": "Prêts",
+    "AutresImmobilisationsFinancieres": "Autres immobilisations financières",
+    "ClientsDouteux": "Clients douteux ou litigieux",
+    "AutresCreancesClients": "Autres créances clients",
+    "CreanceRepresentativeDeTitresPretes": "Créance représentative de titres prêtés ou remis en garantie",
+    "ProvisionsSurTitresPretes": "Provisions pour dépréciation antérieurement constituée",
+    "Personnel": "Personnel et comptes rattachés",
+    "SecuriteSociale": "Sécurité sociale et autres organismes sociaux",
+    "ImpotsSurLesBenefices": "État et autres collectivités publiques : Impôts sur les bénéfices",
+    "TaxeSurLaValeurAjoutee": "État et autres collectivités publiques : Taxe sur la valeur ajoutée",
+    "AutresImpots": "État et autres collectivités publiques : Autres impôts, taxes et versements assimilés",
+    "EtatDivers": "État et autres collectivités publiques : Divers",
+    "GroupeEtAssocies": "Groupe et associés",
+    "DebiteursDivers": "Débiteurs divers",
+    "ChargesConstateesDAvance": "Charges constatées d'avance",
+    "TotalDesCreances": "TOTAUX",
+    "EmpruntsObligatairesConvertibles": "Emprunts obligataires convertibles",
+    "AutresEmpruntsObligataires": "Autres emprunts obligataires",
+    "EmpruntsAUnAnAuPlusALOrigine": "Emprunts et dettes auprès des établissements de crédit à 1 an maximum à l'origine",
+    "EmpruntsAPlusDUnAnALOrigine": "Emprunts et dettes auprès des établissements de crédit à plus d'1 an à l'origine",
+    "EmpruntsEtDettesFinancieresDivers": "Emprunts et dettes financières divers",
+    "Fournisseurs": "Fournisseurs et comptes rattachés",
+    "PersonnelDettes": "Personnel et comptes rattachés",
+    "SecuriteSocialeDettes": "Sécurité sociale et autres organismes sociaux",
+    "ImpotsSurLesBeneficesDettes": "Impôts sur les bénéfices",
+    "TaxeSurLaValeurAjouteeDettes": "Taxe sur la valeur ajoutée",
+    "ObligationsCautionnees": "Obligations cautionnées",
+    "AutresImpotsDettes": "Autres impôts, taxes et assimilés",
+    "DettesSurImmobilisations": "Dettes sur immobilisations et comptes rattachés",
+    "GroupeEtAssociesDettes": "Groupe et associés",
+    "AutresDettes": "Autres dettes",
+    "DetteRepresentativeDeTitresEmpruntes": "Dette représentative de titres empruntés ou remis en garantie",
+    "ProduitsConstatesDAvance": "Produits constatés d'avance",
+    "TotalDesDettes": "TOTAUX"
+  },
+  "2058-C": {
+    "CreditBailMobilier": "Engagements de crédit-bail mobilier",
+    "PrixDeRevientDesBiensEnCreditBail": "Précisez le prix de revient des biens pris en crédit-bail",
+    "CreditBailImmobilier": "Engagements de crédit-bail immobilier",
+    "EffetsEscomptesNonEchus": "Effets portés à l'escompte et non échus",
+    "SousTraitance": "Sous-traitance",
+    "Locations": "Locations, charges locatives et de copropriété",
+    "LoyersDePlusDeSixMois": "dont montant des loyers des biens pris en location pour une durée > 6 mois",
+    "PersonnelExterieur": "Personnel extérieur à l'entreprise",
+    "Honoraires": "Rémunérations d'intermédiaires et honoraires (hors rétrocessions)",
+    "Retrocessions": "Rétrocessions d'honoraires, commissions et courtage",
+    "AutresComptes": "Autres comptes",
+    "CotisationsSyndicales": "dont cotisations versées aux organisations syndicales et professionnelles",
+    "TotalDesChargesExternes": "Total du poste correspondant à la ligne FW du tableau n° 2052-SD",
+    "CfeEtCvae": "CFE et CVAE",
+    "AutresImpots": "Autres impôts, taxes et versements assimilés",
+    "TaxeInterieureDeConsommation": "dont taxe intérieure de consommation sur les produits énergétiques",
+    "TotalDesImpots": "Total du poste correspondant à la ligne FX du tableau n° 2052-SD"
+  }
+}
+
+export interface LiasseLine {
+  /** The line, as the Catala rule names it ('AmortissementsDerogatoires'; in the 2057-SD a line of cadre B named like one of cadre A ends with 'Dettes'). */
+  line: string
+  /** Its label on the form. */
+  label: string
+  /** Cadre A or B (2057-SD: A the receivables, B the debts), C (2055-SD cadre C, 2058-C-SD renseignements divers), else A. */
+  section: 'A' | 'B' | 'C'
+  /** The boxes of the line in the order of the columns (2033-D, 2056: opening, allowances, reversals, closing; 2057: gross, within one year, over one year; 2055 cadre C: allowances, closing). */
+  boxes: string[]
+  /** An amount, a total, or a "dont" part of the amount of another line (`of`). */
+  role: 'amount' | 'total' | 'of'
+  of: string | null
+  /** The accounts of the list of PCG art. 1121-1 whose balance goes to the line (with their subdivisions), and those excluded. */
+  accounts: string[]
+  excluded: string[]
+  /** The sense of the balance the line takes. */
+  balance: 'any' | 'debit' | 'credit'
+  /** The line depends on a fact the account does not tell (2057: the term of a bank loan at its origin). */
+  conditional: boolean
+}
+
+type LinesScope = {
+  ligne: { tag: string }
+  cadre: { tag: string }
+  cases: readonly { tag: string }[]
+  role: { tag: string; value: unknown }
+  comptes: readonly bigint[]
+  sauf: readonly bigint[]
+  solde: { tag: string }
+  sousCondition: boolean
+}
+
+const LINE_BALANCES: Record<string, LiasseLine['balance']> = { TousSoldes: 'any', SoldeDebiteur: 'debit', SoldeCrediteur: 'credit' }
+
+function liasseLine(table: LinesTable, l: LinesScope): LiasseLine {
+  return {
+    line: l.ligne.tag,
+    label: LINE_LABELS[table][l.ligne.tag] ?? '',
+    section: l.cadre.tag === 'CadreB' ? 'B' : l.cadre.tag === 'CadreC' ? 'C' : 'A',
+    boxes: l.cases.map(boxCode),
+    role: l.role.tag === 'Total' ? 'total' : l.role.tag === 'Dont' ? 'of' : 'amount',
+    of: l.role.tag === 'Dont' ? (l.role.value as { tag: string }).tag : null,
+    accounts: l.comptes.map(String),
+    excluded: l.sauf.map(String),
+    balance: LINE_BALANCES[l.solde.tag],
+    conditional: l.sousCondition,
+  }
+}
+
+const LINES_MODULES = {
+  '2033-D': [SOURCES_2033, D33_25, D33],
+  '2055': [SOURCES_2050, T2055_25, T2055],
+  '2056': [SOURCES_2050, T2056_25, T2056],
+  '2057': [SOURCES_2050, T2057_25, T2057],
+  '2058-C': [SOURCES_2050, C58_25, C58],
+} as const
+
+function linesModule(table: LinesTable) {
+  const m = LINES_MODULES[table]
+  if (!m) throw new RangeError(`table must be one of ${Object.keys(LINES_MODULES).join(', ')}, got ${String(table)}`)
+  return m
+}
+
+/**
+ * The lines of a table of the liasse, in the order of the form, with their
+ * boxes and the accounts whose balance goes to each: 2033-D-SD cadre I (the
+ * provisions and derogatory depreciation, boxes 600 to 686), 2056-SD (the
+ * provisions, 3T to UD; 4J to 4M in 2025 only) and 2057-SD (the receivables
+ * and debts by term, UL to VZ), 2055-SD cadre C (charges spread over several
+ * exercices: Z9, Z8 on 481; SP, SR on 169) and the renseignements divers of
+ * the 2058-C-SD (commitments YQ, YR, YS on the class 8 accounts of PCG art.
+ * 1231-80; detail of the external charges YT to ST and of the taxes YW, 9Z).
+ * Neither the forms nor their notices name
+ * the accounts: a line gets the account of the list of PCG art. 1121-1
+ * that bears its label (2056 "Provisions pour litiges": 1511; 2057
+ * "Personnel et comptes rattachés": 42), or the accounts the IR4 table of
+ * PCG art. 821-1 puts on the poste of the same name (2057 "Prêts": 274,
+ * 27684), or for an "autres" line the other accounts of its heading (2033-D
+ * "Autres provisions réglementées": 14 without 145). A line no account
+ * bears (2056 "Provisions pour reconstitution des gisements", 2057 "Créance
+ * représentative de titres prêtés") has none. The renvois at the foot of
+ * the tables are not listed.
+ */
+export function liasseTableLines(input: { millesime: number; table: LinesTable }): ForMillesime<{ lines: LiasseLine[] }> {
+  const [sources, m2025, m2026] = linesModule(input.table)
+  return held(input.millesime, sources, () => ({ lines: pick(input.millesime, m2025, m2026).lignesDuTableau({}).lignes.map((l) => liasseLine(input.table, l)) }))
+}
+
+/** The lines of `liasseTableLines` an account goes to, for the sense of its balance (2057-SD: receivables when debit, debts when credit). */
+export function liasseLinesOfAccount(input: { millesime: number; table: LinesTable; account: string; balance: 'debit' | 'credit' }): ForMillesime<{ lines: LiasseLine[] }> {
+  if (input.balance !== 'debit' && input.balance !== 'credit') throw new RangeError(`balance must be 'debit' or 'credit', got ${String(input.balance)}`)
+  const [sources, m2025, m2026] = linesModule(input.table)
+  return held(input.millesime, sources, () => ({
+    lines: pick(input.millesime, m2025, m2026)
+      .lignesDuCompte({ debutsDuNumeroIn: accountStarts(input.account), soldeDebiteurIn: input.balance === 'debit' })
+      .lignes.map((l) => liasseLine(input.table, l)),
+  }))
 }
 
 // ---------------------------------------------------------------- 2054-SD, 2055-SD, 2033-C-SD: the boxes of each line

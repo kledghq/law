@@ -330,6 +330,64 @@ champ d'application PosteDuCompte:
     }
 ```
 
+### Comptes d'amortissement et de dépréciation d'une immobilisation
+
+Le champ d'application ComptesDeCorrection donne, pour un compte
+d'immobilisation, les comptes d'amortissement (28) et de dépréciation (29)
+que le tableau de passage (commentaire IR4 ci-dessous) met dans la colonne «
+Amortissements et dépréciations (b) » de son poste et dont le numéro reprend
+le sien : 28 ou 29 suivi des chiffres du compte d'immobilisation après le 2,
+comme la liste des comptes (art. 1121-1) les numérote (2815 et 2915 pour 215,
+2907 pour 207, 2961 pour 261). Un compte que le tableau ne range dans aucun
+poste de l'actif immobilisé, ou dont le poste n'a pas de tel compte (211, 238,
+27682 pour l'amortissement), n'en a pas.
+
+```catala-metadata
+déclaration champ d'application ComptesDeCorrection:
+  # Premier jour de l'exercice.
+  entrée date_appréciation contenu date
+  # Les nombres formés par les premiers chiffres du numéro du compte
+  # d'immobilisation (2154 : [2; 21; 215; 2154]).
+  entrée débuts_du_numéro contenu liste de entier
+  interne tableau contenu TableauDePassage
+  interne postes contenu liste de Poste
+  interne comptes_de_la_colonne contenu liste de entier
+  résultat applicable contenu booléen
+  résultat amortissements contenu liste de entier
+  résultat dépréciations contenu liste de entier
+```
+
+```catala
+champ d'application ComptesDeCorrection:
+  définition tableau égal à
+    résultat de TableauDePassage avec { -- date_appréciation: date_appréciation }
+  définition applicable égal à
+    non ((résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte sous forme AucunTexte)
+  # Les postes où la colonne « Brut » reprend le compte.
+  définition postes égal à
+    transforme chaque c parmi
+      (liste de c parmi tableau.cellules tel que
+        c.colonne = Brut
+        et (existe n parmi c.comptes tel que débuts_du_numéro contient n)
+        et non (existe n parmi c.sauf tel que débuts_du_numéro contient n))
+    en c.poste
+  # Les comptes de la colonne « Amortissements et dépréciations » de ces
+  # postes (tous de quatre chiffres dans le tableau).
+  définition comptes_de_la_colonne égal à
+    combine tout c parmi
+      (liste de c parmi tableau.cellules tel que
+        c.colonne = AmortissementsEtDépréciations et postes contient c.poste)
+    dans acc initialement [] avec acc ++ c.comptes
+  # 28xy reprend 2xy (28xy - 2600) ; 29xy reprend 2xy (29xy - 2700).
+  définition amortissements égal à
+    liste de n parmi comptes_de_la_colonne tel que
+      n >= 2800 et n <= 2899 et débuts_du_numéro contient (n - 2600)
+  définition dépréciations égal à
+    liste de n parmi comptes_de_la_colonne tel que
+      n >= 2900 et n <= 2999 et débuts_du_numéro contient (n - 2700)
+```
+
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 96
 
 ACTIF
@@ -1096,4 +1154,66 @@ champ d'application TestAvantLeRèglement2022_06:
   }
   assertion non r.applicable
   assertion r.affectations = []
+```
+
+```catala
+#[test]
+déclaration champ d'application TestComptesDeCorrectionDuMatériel:
+  résultat r contenu ComptesDeCorrection
+
+champ d'application TestComptesDeCorrectionDuMatériel:
+  définition r égal à résultat de ComptesDeCorrection avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [2; 21; 215; 2154]
+  }
+  assertion r.applicable
+  assertion r.amortissements = [2815]
+  assertion r.dépréciations = [2915]
+
+#[test]
+déclaration champ d'application TestComptesDeCorrectionDesTerrains:
+  résultat r contenu ComptesDeCorrection
+
+champ d'application TestComptesDeCorrectionDesTerrains:
+  définition r égal à résultat de ComptesDeCorrection avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [2; 21; 211]
+  }
+  assertion r.amortissements = []
+  assertion r.dépréciations = [2911]
+
+#[test]
+déclaration champ d'application TestComptesDeCorrectionDesDépôts:
+  résultat r contenu ComptesDeCorrection
+
+champ d'application TestComptesDeCorrectionDesDépôts:
+  définition r égal à résultat de ComptesDeCorrection avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [2; 27; 275; 2751]
+  }
+  assertion r.amortissements = []
+  assertion r.dépréciations = [2975]
+
+#[test]
+déclaration champ d'application TestComptesDeCorrectionHorsImmobilisations:
+  résultat r contenu ComptesDeCorrection
+
+champ d'application TestComptesDeCorrectionHorsImmobilisations:
+  définition r égal à résultat de ComptesDeCorrection avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [4; 41; 411]
+  }
+  assertion r.dépréciations = []
+
+#[test]
+déclaration champ d'application TestComptesDeCorrectionAvant2025:
+  résultat r contenu ComptesDeCorrection
+
+champ d'application TestComptesDeCorrectionAvant2025:
+  définition r égal à résultat de ComptesDeCorrection avec {
+    -- date_appréciation: |2024-12-31|
+    -- débuts_du_numéro: [2; 21; 215]
+  }
+  assertion non r.applicable
+  assertion r.dépréciations = []
 ```

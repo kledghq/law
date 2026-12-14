@@ -2,12 +2,12 @@
 
 [Code de commerce](../../README.md) › [Partie réglementaire](../README.md)
 
-568 articles, 13 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+568 articles, 17 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [TITRE II : Dispositions particulières aux diverses sociétés commerciales.](titre_2/README.md): 410 articles, 12 in Catala
+- [TITRE II : Dispositions particulières aux diverses sociétés commerciales.](titre_2/README.md): 410 articles, 15 in Catala
 - [TITRE III : Dispositions communes aux diverses sociétés commerciales.](titre_3/README.md): 129 articles
-- [TITRE Ier : Dispositions préliminaires.](titre_1/README.md): 21 articles
+- [TITRE Ier : Dispositions préliminaires.](titre_1/README.md): 21 articles, 1 in Catala
 - [TITRE IV : Dispositions pénales.](titre_4/README.md): 4 articles, 1 in Catala
 - [TITRE V : Des groupements d'intérêt économique.](titre_5/README.md): 4 articles
