@@ -784,8 +784,6 @@ export function salesInvoiceAccounts(options: { fiscalYearStart?: string } = {})
   }
 }
 
-export type Side = 'debit' | 'credit'
-
 const side = (o: { tag: string }): Side => (o.tag === 'Debit' ? 'debit' : 'credit')
 const optionalSide = (o: { tag: 'Present'; value: { tag: string } } | { tag: 'Absent'; value?: unknown }): Side | null => (o.tag === 'Present' ? side(o.value) : null)
 
