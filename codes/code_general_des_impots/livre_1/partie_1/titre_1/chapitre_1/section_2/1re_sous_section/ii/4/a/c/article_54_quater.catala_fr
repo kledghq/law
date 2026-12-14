@@ -1,0 +1,171 @@
+> Module Cgi_54_quater
+
+> Usage de Cgi_238_a
+
+## Code général des impôts, article 54 quater
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; II : Bénéfices industriels et commerciaux ; 4 : Fixation du bénéfice imposable ; A : Exploitants individuels ; c : Régime de l'imposition d'après le bénéfice réel_
+
+**Les deux relevés joints à la déclaration de résultats.** Le champ
+RelevésÀFournir dit, pour un exercice, si l'entreprise fournit le relevé
+détaillé des frais généraux du 5 de l'article 39 (au-delà des montants fixés
+par arrêté : l'appelant le tire de l'article 4 J de l'annexe IV) et le
+second relevé, celui des dépenses mentionnées au troisième alinéa de
+l'article 238 A et déduites pour l'établissement de l'impôt, avec la liste
+et le total de ces dépenses.
+
+Lectures retenues. Le troisième alinéa de l'article 238 A vise les sommes
+versées à des personnes établies dans un État ou territoire non coopératif
+(article 238-0 A), et non celles du premier alinéa (régime fiscal
+privilégié) : le second relevé ne porte que sur elles, et sur les
+versements sur un compte tenu dans un organisme financier d'un tel État que
+le quatrième alinéa y assimile. Une dépense « déduite » est une dépense
+visée que l'article 238 A admet en déduction, le débiteur ayant apporté ses
+deux preuves ; une dépense non déduite n'y figure pas. Le relevé est dû dès
+qu'une telle dépense a été déduite, quel qu'en soit le montant : le texte
+ne fixe de montant que pour le premier relevé. Le contenu du relevé au-delà
+de la liste des dépenses (bénéficiaire, État, nature, montant) n'est pas
+fixé par l'article ; l'article 36 de l'annexe II (renseignements de
+l'exercice précédent) vise le relevé des frais généraux.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi54quater_2011_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application RelevésÀFournir:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Une catégorie de frais généraux du 5 de l'article 39 dépasse le montant
+  # fixé par arrêté (article 4 J de l'annexe IV).
+  entrée frais_généraux_au_delà_du_seuil contenu booléen
+  # Dépenses de l'exercice payées ou dues à des personnes domiciliées ou
+  # établies hors de France.
+  entrée dépenses contenu liste de Cgi_238_a.Dépense
+  interne texte contenu Texte
+  résultat règle_applicable contenu booléen
+  résultat relevé_des_frais_généraux contenu booléen
+  résultat dépenses_au_second_relevé contenu liste de Cgi_238_a.Dépense
+  résultat montant_au_second_relevé contenu argent
+  résultat second_relevé contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2011-01-01|
+  conséquence égal à Cgi54quater_2011_01_01
+```
+
+### Version à compter du 2011-01-01 | LEGIARTI000021657803
+
+Les entreprises sont tenues de fournir, à l'appui de la déclaration de leurs
+résultats de chaque exercice, le relevé détaillé des catégories de dépenses
+visées au 5 de l'article 39 (1), lorsqu'elles dépassent un certain montant
+fixé par arrêté du ministre chargé de l'économie et des finances, ainsi que le
+relevé détaillé des dépenses mentionnées au troisième alinéa de l'article 238
+A et déduites pour l'établissement de leur impôt.
+
+(1) Pour les renseignements que doit comporter ce relevé, voir Annexe II, art.
+36 et Annexe IV, art. 4 J à 4 L.
+
+```catala
+champ d'application RelevésÀFournir:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition règle_applicable égal à non (texte sous forme AucunTexte)
+
+  # « le relevé détaillé des catégories de dépenses visées au 5 de l'article
+  # 39, lorsqu'elles dépassent un certain montant fixé par arrêté ».
+  définition relevé_des_frais_généraux égal à
+    règle_applicable et frais_généraux_au_delà_du_seuil
+
+  # « ainsi que le relevé détaillé des dépenses mentionnées au troisième
+  # alinéa de l'article 238 A et déduites pour l'établissement de leur
+  # impôt ».
+  définition dépenses_au_second_relevé égal à
+    si non règle_applicable alors []
+    sinon liste de d parmi dépenses tel que (
+      soit r égal à résultat de Cgi_238_a.DéductibilitéDépense avec {
+        -- date_appréciation: date_appréciation
+        -- dépense: d }
+      dans r.visée_troisième_alinéa et r.déductible)
+  définition montant_au_second_relevé égal à
+    Argent.somme de (transforme chaque d parmi dépenses_au_second_relevé en d.montant)
+  définition second_relevé égal à
+    existe d parmi dépenses_au_second_relevé tel que vrai
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2010-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestSansDépense:
+  résultat r contenu RelevésÀFournir
+
+champ d'application TestSansDépense:
+  # Une SASU qui paie son président 60 000 € et rien à l'étranger : le
+  # relevé des frais généraux seul.
+  définition r égal à résultat de RelevésÀFournir avec {
+    -- date_appréciation: |2025-12-31|
+    -- frais_généraux_au_delà_du_seuil: vrai
+    -- dépenses: []
+  }
+  assertion r.relevé_des_frais_généraux
+  assertion non r.second_relevé
+  assertion r.montant_au_second_relevé = 0 €
+
+#[test]
+déclaration champ d'application TestSecondRelevé:
+  résultat r contenu RelevésÀFournir
+
+champ d'application TestSecondRelevé:
+  # Trois dépenses : des redevances de 2 500 000 000 € déduites (deux
+  # preuves) dans un État non coopératif, des services non déduits dans un
+  # tel État, des services à un bénéficiaire à régime privilégié (premier
+  # alinéa) : seules les redevances vont au second relevé.
+  définition r égal à résultat de RelevésÀFournir avec {
+    -- date_appréciation: |2025-12-31|
+    -- frais_généraux_au_delà_du_seuil: faux
+    -- dépenses: [
+      Cgi_238_a.Dépense { -- nature: Cgi_238_a.NatureDépense.Redevances -- montant: 2 500 000 000 €
+        -- état_non_coopératif: vrai -- non_imposable: vrai
+        -- impôt_acquitté: 0 € -- impôt_en_france: 0 €
+        -- emprunt_antérieur_au_1er_mars_2010: faux
+        -- preuve_opérations_réelles: vrai -- preuve_objet_principal: vrai };
+      Cgi_238_a.Dépense { -- nature: Cgi_238_a.NatureDépense.RémunérationsDeServices -- montant: 5 000 €
+        -- état_non_coopératif: vrai -- non_imposable: vrai
+        -- impôt_acquitté: 0 € -- impôt_en_france: 0 €
+        -- emprunt_antérieur_au_1er_mars_2010: faux
+        -- preuve_opérations_réelles: vrai -- preuve_objet_principal: faux };
+      Cgi_238_a.Dépense { -- nature: Cgi_238_a.NatureDépense.RémunérationsDeServices -- montant: 7 000 €
+        -- état_non_coopératif: faux -- non_imposable: vrai
+        -- impôt_acquitté: 0 € -- impôt_en_france: 0 €
+        -- emprunt_antérieur_au_1er_mars_2010: faux
+        -- preuve_opérations_réelles: vrai -- preuve_objet_principal: faux }]
+  }
+  assertion non r.relevé_des_frais_généraux
+  assertion r.second_relevé
+  assertion r.montant_au_second_relevé = 2 500 000 000 €
+```
