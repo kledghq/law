@@ -16,6 +16,13 @@ compte des taxes récupérables (4456), puis les comptes des effets à payer
 (408, taxes comprises, contre-passé à l'ouverture), des rabais hors factures
 (609) et des autres avoirs (4097).
 
+Le champ `SensDesLignes` donne le sens de chaque ligne : sur une facture, le
+compte fournisseur au crédit, la contrepartie et les taxes récupérables au
+débit ; sur une facture d'avoir reçue à l'occasion d'un retour de
+marchandises au fournisseur, le compte 401 au débit par le crédit d'un compte
+de la classe 6. Le texte ne dit pas le sens des taxes sur une facture d'avoir
+ni celui d'un avoir sur une immobilisation : `Absent`.
+
 ```catala-metadata
 déclaration énumération NatureDeLAchat:
   -- BiensOuServices
@@ -39,6 +46,18 @@ déclaration champ d'application FactureDAchat:
   résultat compte_des_factures_non_parvenues contenu entier
   résultat compte_des_rabais_hors_factures contenu entier
   résultat compte_des_autres_avoirs contenu entier
+
+déclaration énumération Sens:
+  -- Débit
+  -- Crédit
+
+déclaration champ d'application SensDesLignes:
+  entrée nature contenu NatureDeLAchat
+  # Facture d'avoir reçue du fournisseur.
+  entrée avoir contenu booléen
+  résultat sens_du_compte_fournisseur contenu optionnel de Sens
+  résultat sens_de_la_contrepartie contenu optionnel de Sens
+  résultat sens_des_taxes_récupérables contenu optionnel de Sens
 ```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 163
@@ -168,6 +187,26 @@ champ d'application FactureDAchat:
   définition compte_des_factures_non_parvenues égal à 408
   définition compte_des_rabais_hors_factures égal à 609
   définition compte_des_autres_avoirs égal à 4097
+
+champ d'application SensDesLignes:
+  # « Le compte 401 « Fournisseurs » est crédité du montant des factures
+  # [...] par le débit [...] » ; le compte 404 de même ; « Le compte 401 est
+  # débité par le crédit [...] d'un compte de la classe 6 pour le montant
+  # des factures d'avoir reçues à l'occasion de retour de marchandises ».
+  définition sens_du_compte_fournisseur égal à
+    si non avoir alors Présent contenu Crédit
+    sinon selon nature sous forme
+      -- BiensOuServices: Présent contenu Débit
+      -- n'importe quel: Absent
+  définition sens_de_la_contrepartie égal à
+    si non avoir alors Présent contenu Débit
+    sinon selon nature sous forme
+      -- BiensOuServices: Présent contenu Crédit
+      -- n'importe quel: Absent
+  # « du compte 4456 [...] pour le montant des taxes récupérables » ; rien
+  # pour un avoir.
+  définition sens_des_taxes_récupérables égal à
+    si non avoir alors Présent contenu Débit sinon Absent
 ```
 
 ### Tests
@@ -209,4 +248,27 @@ champ d'application TestImmobilisationIncorporelle:
     -- nature: ImmobilisationIncorporelle
   }
   assertion r.compte_des_avances_en_fin_d_exercice = Présent contenu 237
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSensDesLignes:
+  résultat facture contenu SensDesLignes
+  résultat avoir contenu SensDesLignes
+  résultat avoir_immobilisation contenu SensDesLignes
+
+champ d'application TestSensDesLignes:
+  définition facture égal à résultat de SensDesLignes avec {
+    -- nature: ImmobilisationCorporelle -- avoir: faux }
+  assertion facture.sens_du_compte_fournisseur = Présent contenu Crédit
+  assertion facture.sens_de_la_contrepartie = Présent contenu Débit
+  assertion facture.sens_des_taxes_récupérables = Présent contenu Débit
+  définition avoir égal à résultat de SensDesLignes avec {
+    -- nature: BiensOuServices -- avoir: vrai }
+  assertion avoir.sens_du_compte_fournisseur = Présent contenu Débit
+  assertion avoir.sens_de_la_contrepartie = Présent contenu Crédit
+  assertion avoir.sens_des_taxes_récupérables = Absent
+  définition avoir_immobilisation égal à résultat de SensDesLignes avec {
+    -- nature: ImmobilisationIncorporelle -- avoir: vrai }
+  assertion avoir_immobilisation.sens_du_compte_fournisseur = Absent
 ```
