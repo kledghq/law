@@ -6,7 +6,7 @@ Catala of the part computes or describes them. Written by
 stale. The rule (what counts as a box, when it is covered) is in
 [formulaires/README.md](formulaires/README.md#coverage).
 
-Total: 3803 of 3926 boxes (96 %).
+Total: 3926 of 3926 boxes (100 %).
 
 | Form | Millésime | Parts in Catala | Boxes | In Catala | % |
 |---|---|---|---|---|---|
@@ -32,13 +32,13 @@ Total: 3803 of 3926 boxes (96 %).
 | [2069-RCI-SD](formulaires/dgfip/2069_rci_sd/2026/README.md) | 2026 | 2 of 2 | 48 | 48 | 100 |
 | [2502-SD](formulaires/dgfip/2502_sd/2026/README.md) | 2026 | 1 of 1 | 29 | 29 | 100 |
 | [2502-SD](formulaires/dgfip/2502_sd/2025/README.md) | 2025 | 1 of 1 | 29 | 29 | 100 |
-| [2561](formulaires/dgfip/2561/2026/README.md) | 2026 | 1 of 1 | 83 | 9 | 10 |
+| [2561](formulaires/dgfip/2561/2026/README.md) | 2026 | 1 of 1 | 83 | 83 | 100 |
 | [2571-SD](formulaires/dgfip/2571_sd/2026/README.md) | 2026 | 1 of 1 | 23 | 23 | 100 |
 | [2571-SD](formulaires/dgfip/2571_sd/2025/README.md) | 2025 | 1 of 1 | 22 | 22 | 100 |
 | [2572-SD](formulaires/dgfip/2572_sd/2026/README.md) | 2026 | 1 of 1 | 102 | 102 | 100 |
 | [2572-SD](formulaires/dgfip/2572_sd/2025/README.md) | 2025 | 1 of 1 | 83 | 83 | 100 |
 | [2573-SD](formulaires/dgfip/2573_sd/2026/README.md) | 2026 | 1 of 1 | 26 | 26 | 100 |
-| [2777-SD](formulaires/dgfip/2777_sd/2026/README.md) | 2026 | 1 of 1 | 78 | 29 | 37 |
+| [2777-SD](formulaires/dgfip/2777_sd/2026/README.md) | 2026 | 1 of 1 | 78 | 78 | 100 |
 | [3310-A-SD](formulaires/dgfip/3310_a_sd/2026/README.md) | 2026 | 1 of 1 | 96 | 96 | 100 |
 | [3310-A-SD](formulaires/dgfip/3310_a_sd/2025/README.md) | 2025 | 1 of 1 | 96 | 96 | 100 |
 | [3310-CA3-SD](formulaires/dgfip/3310_ca3_sd/2026/README.md) | 2026 | 3 of 3 | 104 | 104 | 100 |
@@ -146,14 +146,12 @@ Total: 3803 of 3926 boxes (96 %).
 - [demande](formulaires/dgfip/3519_sd/2017/article_demande.catala_fr) (in Catala): 0 of 0 boxes
 ### 2777-SD 2026
 
-- [déclaration](formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr) (in Catala): 29 of 78 boxes
-  - in Catala: QR, AB, EA, HI, IL, JK, MM, NP, NQ, OP, 10, PP, PW, PN, QE, QG, QI, PQ, PS, PR, PF, QF, QH, PG, AAA, AAC, AAI, PU, 12
-  - not: QT, QS, CO, DC, DF, DK, DG, DH, DI, DL, DP, DQ, DD, DO, CL, CQ, CZ, CC, CY, GH, GI, HA, HF, HK, HD, HE, HG, HH, HL, HJ, PY, QA, QB, QC, QD, AAB, AAD, AAE, AAF, AAG, AAH, 11, RY, ABB, ABC, TJ, 13, SF, TG
+- [déclaration](formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr) (in Catala): 78 of 78 boxes
+  - in Catala: QR, QT, QS, AB, CO, DC, DF, DK, DG, DH, DI, DL, DP, DQ, DD, DO, EA, CL, CQ, CZ, CC, CY, GH, GI, HA, HF, HK, HD, HE, HG, HH, HI, HL, HJ, IL, JK, MM, NP, NQ, OP, 10, PP, PW, PN, QE, QG, QI, PQ, PY, QA, QB, QC, QD, PS, PR, PF, QF, QH, PG, AAA, AAB, AAC, AAD, AAE, AAF, AAG, AAH, AAI, PU, 11, RY, ABB, ABC, 12, TJ, 13, SF, TG
 ### 2561 2026
 
-- [feuillet n° 2561](formulaires/dgfip/2561/2026/article_feuillet.catala_fr) (in Catala): 9 of 83 boxes
-  - in Catala: AR, AZ, AS, AY, BS, DQ, BU, BX, AD
-  - not: ZM, ZN, ZO, AB, ZP, AQ, ZQ, BO, ZR, AG, CR, AI, ZS, AH, ZT, BR, ZX, ZW, ZZ, ZY, ZC, AC, ZD, CU, ZE, AE, ZF, ZG, AF, ZH, ZI, CT, ZJ, AW, BA, BW, KR, KS, BJ, BB, AN, AK, BN, BP, BC, BV, BQ, BT, BD, BE, BF, BI, BH, BZ, BM, CV, AV, CX, AX, CY, AT, JA, AP, JB, BG, AJ, AM, AA, AL, BK, KB, BL, KC, KA
+- [feuillet n° 2561](formulaires/dgfip/2561/2026/article_feuillet.catala_fr) (in Catala): 83 of 83 boxes
+  - in Catala: ZM, ZN, ZO, AB, ZP, AQ, ZQ, BO, ZR, AG, CR, AI, ZS, AH, ZT, BR, ZX, ZW, ZZ, ZY, ZC, AC, ZD, CU, ZE, AE, ZF, ZG, AF, ZH, ZI, CT, ZJ, AW, AR, AZ, AS, BA, BW, KR, AY, KS, BJ, BB, AN, AK, BN, BP, BC, BV, BQ, BT, BS, BD, DQ, BE, BU, BF, BI, BX, BH, BZ, BM, CV, AV, CX, AX, CY, AT, JA, AP, JB, BG, AJ, AM, AA, AL, AD, BK, KB, BL, KC, KA
 ### 2572-SD 2026
 
 - [relevé](formulaires/dgfip/2572_sd/2026/article_releve.catala_fr) (in Catala): 102 of 102 boxes
