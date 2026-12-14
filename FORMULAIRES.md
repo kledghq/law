@@ -6,46 +6,46 @@ Catala of the part computes or describes them. Written by
 stale. The rule (what counts as a box, when it is covered) is in
 [formulaires/README.md](formulaires/README.md#coverage).
 
-Total: 3157 of 3926 boxes (80 %).
+Total: 3803 of 3926 boxes (96 %).
 
 | Form | Millésime | Parts in Catala | Boxes | In Catala | % |
 |---|---|---|---|---|---|
 | [10443 (BPF)](formulaires/dgefp/10443/2026/README.md) | 2026 | 2 of 2 | 19 | 19 | 100 |
-| [1329-AC-SD](formulaires/dgfip/1329_ac_sd/2026/README.md) | 2026 | 1 of 1 | 25 | 9 | 36 |
-| [1329-AC-SD](formulaires/dgfip/1329_ac_sd/2025/README.md) | 2025 | 1 of 1 | 25 | 10 | 40 |
-| [1329-DEF](formulaires/dgfip/1329_def/2025/README.md) | 2025 | 1 of 1 | 45 | 25 | 55 |
-| [1329-DEF](formulaires/dgfip/1329_def/2024/README.md) | 2024 | 1 of 1 | 45 | 26 | 57 |
-| [1330-CVAE-SD](formulaires/dgfip/1330_cvae_sd/2026/README.md) | 2026 | 1 of 1 | 13 | 1 | 7 |
-| [1330-CVAE-SD](formulaires/dgfip/1330_cvae_sd/2025/README.md) | 2025 | 1 of 1 | 13 | 2 | 15 |
-| [1447-C-SD](formulaires/dgfip/1447_c_sd/2026/README.md) | 2026 | 1 of 1 | 26 | 3 | 11 |
-| [1447-C-SD](formulaires/dgfip/1447_c_sd/2025/README.md) | 2025 | 1 of 1 | 26 | 3 | 11 |
-| [1447-M-SD](formulaires/dgfip/1447_m_sd/2026/README.md) | 2026 | 1 of 1 | 30 | 3 | 10 |
-| [1447-M-SD](formulaires/dgfip/1447_m_sd/2025/README.md) | 2025 | 1 of 1 | 30 | 3 | 10 |
-| [2033-SD](formulaires/dgfip/2033_sd/2026/README.md) | 2026 | 8 of 8 | 334 | 296 | 88 |
-| [2033-SD](formulaires/dgfip/2033_sd/2025/README.md) | 2025 | 8 of 8 | 333 | 293 | 87 |
+| [1329-AC-SD](formulaires/dgfip/1329_ac_sd/2026/README.md) | 2026 | 1 of 1 | 25 | 25 | 100 |
+| [1329-AC-SD](formulaires/dgfip/1329_ac_sd/2025/README.md) | 2025 | 1 of 1 | 25 | 25 | 100 |
+| [1329-DEF](formulaires/dgfip/1329_def/2025/README.md) | 2025 | 1 of 1 | 45 | 45 | 100 |
+| [1329-DEF](formulaires/dgfip/1329_def/2024/README.md) | 2024 | 1 of 1 | 45 | 45 | 100 |
+| [1330-CVAE-SD](formulaires/dgfip/1330_cvae_sd/2026/README.md) | 2026 | 1 of 1 | 13 | 13 | 100 |
+| [1330-CVAE-SD](formulaires/dgfip/1330_cvae_sd/2025/README.md) | 2025 | 1 of 1 | 13 | 13 | 100 |
+| [1447-C-SD](formulaires/dgfip/1447_c_sd/2026/README.md) | 2026 | 1 of 1 | 26 | 26 | 100 |
+| [1447-C-SD](formulaires/dgfip/1447_c_sd/2025/README.md) | 2025 | 1 of 1 | 26 | 26 | 100 |
+| [1447-M-SD](formulaires/dgfip/1447_m_sd/2026/README.md) | 2026 | 1 of 1 | 30 | 30 | 100 |
+| [1447-M-SD](formulaires/dgfip/1447_m_sd/2025/README.md) | 2025 | 1 of 1 | 30 | 30 | 100 |
+| [2033-SD](formulaires/dgfip/2033_sd/2026/README.md) | 2026 | 8 of 8 | 334 | 334 | 100 |
+| [2033-SD](formulaires/dgfip/2033_sd/2025/README.md) | 2025 | 8 of 8 | 333 | 333 | 100 |
 | [2039-SD](formulaires/dgfip/2039_sd/2027/README.md) | 2027 | 1 of 1 | 20 | 20 | 100 |
-| [2050-LIASSE](formulaires/dgfip/2050_liasse/2026/README.md) | 2026 | 20 of 20 | 835 | 685 | 82 |
-| [2050-LIASSE](formulaires/dgfip/2050_liasse/2025/README.md) | 2025 | 20 of 20 | 843 | 694 | 82 |
+| [2050-LIASSE](formulaires/dgfip/2050_liasse/2026/README.md) | 2026 | 20 of 20 | 835 | 835 | 100 |
+| [2050-LIASSE](formulaires/dgfip/2050_liasse/2025/README.md) | 2025 | 20 of 20 | 843 | 843 | 100 |
 | [2065-SD](formulaires/dgfip/2065_sd/2026/README.md) | 2026 | 2 of 2 | 0 | 0 | – |
 | [2065-SD](formulaires/dgfip/2065_sd/2025/README.md) | 2025 | 2 of 2 | 0 | 0 | – |
 | [2067-SD](formulaires/dgfip/2067_sd/2026/README.md) | 2026 | 1 of 1 | 14 | 14 | 100 |
 | [2069-RCI-SD](formulaires/dgfip/2069_rci_sd/2026/README.md) | 2026 | 2 of 2 | 48 | 48 | 100 |
-| [2502-SD](formulaires/dgfip/2502_sd/2026/README.md) | 2026 | 1 of 1 | 29 | 20 | 68 |
-| [2502-SD](formulaires/dgfip/2502_sd/2025/README.md) | 2025 | 1 of 1 | 29 | 20 | 68 |
+| [2502-SD](formulaires/dgfip/2502_sd/2026/README.md) | 2026 | 1 of 1 | 29 | 29 | 100 |
+| [2502-SD](formulaires/dgfip/2502_sd/2025/README.md) | 2025 | 1 of 1 | 29 | 29 | 100 |
 | [2561](formulaires/dgfip/2561/2026/README.md) | 2026 | 1 of 1 | 83 | 9 | 10 |
-| [2571-SD](formulaires/dgfip/2571_sd/2026/README.md) | 2026 | 1 of 1 | 23 | 17 | 73 |
-| [2571-SD](formulaires/dgfip/2571_sd/2025/README.md) | 2025 | 1 of 1 | 22 | 16 | 72 |
-| [2572-SD](formulaires/dgfip/2572_sd/2026/README.md) | 2026 | 1 of 1 | 102 | 86 | 84 |
-| [2572-SD](formulaires/dgfip/2572_sd/2025/README.md) | 2025 | 1 of 1 | 83 | 76 | 91 |
+| [2571-SD](formulaires/dgfip/2571_sd/2026/README.md) | 2026 | 1 of 1 | 23 | 23 | 100 |
+| [2571-SD](formulaires/dgfip/2571_sd/2025/README.md) | 2025 | 1 of 1 | 22 | 22 | 100 |
+| [2572-SD](formulaires/dgfip/2572_sd/2026/README.md) | 2026 | 1 of 1 | 102 | 102 | 100 |
+| [2572-SD](formulaires/dgfip/2572_sd/2025/README.md) | 2025 | 1 of 1 | 83 | 83 | 100 |
 | [2573-SD](formulaires/dgfip/2573_sd/2026/README.md) | 2026 | 1 of 1 | 26 | 26 | 100 |
 | [2777-SD](formulaires/dgfip/2777_sd/2026/README.md) | 2026 | 1 of 1 | 78 | 29 | 37 |
-| [3310-A-SD](formulaires/dgfip/3310_a_sd/2026/README.md) | 2026 | 1 of 1 | 96 | 93 | 96 |
-| [3310-A-SD](formulaires/dgfip/3310_a_sd/2025/README.md) | 2025 | 1 of 1 | 96 | 93 | 96 |
-| [3310-CA3-SD](formulaires/dgfip/3310_ca3_sd/2026/README.md) | 2026 | 3 of 3 | 104 | 102 | 98 |
-| [3310-CA3-SD](formulaires/dgfip/3310_ca3_sd/2025/README.md) | 2025 | 3 of 3 | 104 | 102 | 98 |
-| [3514-SD](formulaires/dgfip/3514_sd/2015/README.md) | 2015 | 1 of 1 | 8 | 7 | 87 |
-| [3517-S-SD](formulaires/dgfip/3517_s_sd/2026/README.md) | 2026 | 8 of 8 | 155 | 150 | 96 |
-| [3517-S-SD](formulaires/dgfip/3517_s_sd/2025/README.md) | 2025 | 8 of 8 | 164 | 157 | 95 |
+| [3310-A-SD](formulaires/dgfip/3310_a_sd/2026/README.md) | 2026 | 1 of 1 | 96 | 96 | 100 |
+| [3310-A-SD](formulaires/dgfip/3310_a_sd/2025/README.md) | 2025 | 1 of 1 | 96 | 96 | 100 |
+| [3310-CA3-SD](formulaires/dgfip/3310_ca3_sd/2026/README.md) | 2026 | 3 of 3 | 104 | 104 | 100 |
+| [3310-CA3-SD](formulaires/dgfip/3310_ca3_sd/2025/README.md) | 2025 | 3 of 3 | 104 | 104 | 100 |
+| [3514-SD](formulaires/dgfip/3514_sd/2015/README.md) | 2015 | 1 of 1 | 8 | 8 | 100 |
+| [3517-S-SD](formulaires/dgfip/3517_s_sd/2026/README.md) | 2026 | 8 of 8 | 155 | 155 | 100 |
+| [3517-S-SD](formulaires/dgfip/3517_s_sd/2025/README.md) | 2025 | 8 of 8 | 164 | 164 | 100 |
 | [3519-SD](formulaires/dgfip/3519_sd/2017/README.md) | 2017 | 1 of 1 | 0 | 0 | – |
 
 ## By part
@@ -53,12 +53,10 @@ Total: 3157 of 3926 boxes (80 %).
 ### 3310-CA3-SD 2026
 
 - [arrondis](formulaires/dgfip/3310_ca3_sd/2026/article_arrondis.catala_fr) (in Catala): 0 of 0 boxes
-- [cadre A](formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr) (in Catala): 28 of 29 boxes
-  - in Catala: A1, E1, A2, E2, A3, E3, A4, E4, E5, A5, B1, E6, 0054, B2, F1, B3, F2, 0034, F3, B4, B5, F4, F5, 0050, F6, F7, F8, F9
-  - not: 0061
-- [cadre B](formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr) (in Catala): 74 of 75 boxes
-  - in Catala: 08, 09, 9B, 10, 11, T1, T2, TC, T3, T4, T5, T6, T7, 13, P1, P2, I1, I2, I3, I4, I5, I6, 15, 5B, 16, 17, 18, 19, 20, 21, 22, 2C, 23, 22A, 24, 2E, 25, TD, X1, Y1, Z1, X2, Y2, Z2, X3, Y3, Z3, XA, YA, ZB, M1, M4, M7, M2, M5, M8, M3, M6, M9, X4, Y4, Z4, 26, X5, AA, 28, 27, 29, Z5, Y5, Y6, AB, 32, 9992
-  - not: 0710
+- [cadre A](formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr) (in Catala): 29 of 29 boxes
+  - in Catala: A1, E1, A2, E2, A3, E3, A4, E4, E5, A5, B1, E6, 0054, B2, F1, B3, F2, 0034, F3, B4, B5, F4, F5, 0050, F6, F7, F8, F9, 0061
+- [cadre B](formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr) (in Catala): 75 of 75 boxes
+  - in Catala: 08, 09, 9B, 10, 11, T1, T2, TC, T3, T4, T5, T6, T7, 13, P1, P2, I1, I2, I3, I4, I5, I6, 15, 5B, 16, 17, 18, 19, 20, 21, 22, 2C, 23, 22A, 24, 0710, 2E, 25, TD, X1, Y1, Z1, X2, Y2, Z2, X3, Y3, Z3, XA, YA, ZB, M1, M4, M7, M2, M5, M8, M3, M6, M9, X4, Y4, Z4, 26, X5, AA, 28, 27, 29, Z5, Y5, Y6, AB, 32, 9992
 ### 2065-SD 2026
 
 - [formulaire n° 2065-SD](formulaires/dgfip/2065_sd/2026/article_2065.catala_fr) (in Catala): 0 of 0 boxes
@@ -66,21 +64,16 @@ Total: 3157 of 3926 boxes (80 %).
 ### 2033-SD 2026
 
 - [arrondis](formulaires/dgfip/2033_sd/2026/article_arrondis.catala_fr) (in Catala): 0 of 0 boxes
-- [tableau n° 2033-A-SD](formulaires/dgfip/2033_sd/2026/article_2033_a.catala_fr) (in Catala): 47 of 53 boxes
-  - in Catala: 010, 012, 014, 016, 028, 030, 040, 042, 044, 048, 050, 052, 060, 062, 064, 066, 068, 070, 072, 074, 092, 094, 080, 082, 084, 086, 098, 112, 120, 124, 126, 130, 131, 132, 134, 136, 137, 140, 154, 156, 164, 166, 169, 172, 173, 175, 174
-  - not: 193, 195, 197, 182, 199, 184
-- [tableau n° 2033-B-SD](formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr) (in Catala): 56 of 78 boxes
-  - in Catala: 209, 215, 210, 214, 217, 218, 222, 224, 226, 230, 232, 234, 236, 238, 240, 242, 243, 244, 250, 380, 252, 255, 254, 256, 259, 262, 260, 270, 280, 290, 347, 300, 348, 306, 310, 312, 314, 316, 318, 322, 324, 247, 330, 251, 998, 999, 997, 342, 346, 350, 352, 354, 356, 360, 370, 372
-  - not: 018, 248, 987, 986, 989, 127, 138, 991, 181, 345, 344, 992, 993, 44, 655, 643, 645, 647, 648, 641, 990, 649
-- [tableau n° 2033-C-SD](formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr) (in Catala): 91 of 93 boxes
-  - in Catala: 400, 402, 404, 406, 410, 412, 414, 416, 420, 422, 424, 426, 430, 432, 434, 436, 440, 442, 444, 446, 450, 452, 454, 456, 460, 462, 464, 466, 470, 472, 474, 476, 480, 482, 484, 486, 490, 492, 494, 496, 495, 497, 498, 499, 500, 502, 504, 506, 510, 512, 514, 516, 520, 522, 524, 526, 530, 532, 534, 536, 540, 542, 544, 546, 550, 552, 554, 556, 560, 562, 564, 566, 570, 572, 574, 576, 580, 582, 584, 586, 581, 587, 589, 590, 583, 594, 595, 596, 585, 597, 599
-  - not: 10, 579
-- [tableau n° 2033-D-SD](formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr) (in Catala): 71 of 72 boxes
-  - in Catala: 600, 602, 604, 606, 601, 603, 605, 607, 610, 612, 614, 616, 620, 622, 624, 626, 630, 632, 634, 636, 640, 642, 644, 646, 650, 652, 654, 656, 662, 664, 666, 680, 682, 684, 686, 681, 683, 700, 705, 710, 715, 720, 725, 730, 735, 740, 745, 750, 755, 760, 765, 770, 775, 780, 982, 983, 984, 860, 870, 325, 381, 327, 374, 378, 399, 398, 397, 690, 691, 692, 693
-  - not: IV
-- [tableau n° 2033-E-SD](formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr) (in Catala): 24 of 31 boxes
-  - in Catala: 657, 651, 108, 118, 119, 106, 115, 143, 113, 111, 153, 144, 121, 145, 125, 310, 133, 148, 128, 135, 150, 152, 137, 117
-  - not: 376, 861, 020, 022, 023, 026, 016
+- [tableau n° 2033-A-SD](formulaires/dgfip/2033_sd/2026/article_2033_a.catala_fr) (in Catala): 53 of 53 boxes
+  - in Catala: 010, 012, 014, 016, 028, 030, 040, 042, 044, 048, 050, 052, 060, 062, 064, 066, 068, 070, 072, 074, 092, 094, 080, 082, 084, 086, 098, 112, 120, 124, 126, 130, 131, 132, 134, 136, 137, 140, 154, 156, 164, 166, 169, 172, 173, 175, 174, 193, 195, 197, 182, 199, 184
+- [tableau n° 2033-B-SD](formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr) (in Catala): 78 of 78 boxes
+  - in Catala: 018, 209, 215, 210, 214, 217, 218, 222, 224, 226, 230, 232, 234, 236, 238, 240, 242, 243, 244, 250, 380, 252, 255, 254, 256, 259, 262, 260, 270, 280, 290, 347, 300, 348, 306, 310, 312, 314, 316, 318, 322, 324, 247, 248, 330, 251, 998, 999, 997, 987, 342, 986, 989, 127, 138, 991, 181, 345, 344, 992, 993, 44, 346, 350, 655, 643, 645, 647, 648, 641, 990, 649, 352, 354, 356, 360, 370, 372
+- [tableau n° 2033-C-SD](formulaires/dgfip/2033_sd/2026/article_2033_c.catala_fr) (in Catala): 93 of 93 boxes
+  - in Catala: 400, 402, 404, 406, 410, 412, 414, 416, 420, 422, 424, 426, 430, 432, 434, 436, 440, 442, 444, 446, 450, 452, 454, 456, 460, 462, 464, 466, 470, 472, 474, 476, 480, 482, 484, 486, 490, 492, 494, 496, 495, 497, 498, 499, 500, 502, 504, 506, 510, 512, 514, 516, 520, 522, 524, 526, 530, 532, 534, 536, 540, 542, 544, 546, 550, 552, 554, 556, 560, 562, 564, 566, 570, 572, 574, 576, 10, 580, 582, 584, 586, 581, 587, 589, 579, 590, 583, 594, 595, 596, 585, 597, 599
+- [tableau n° 2033-D-SD](formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr) (in Catala): 72 of 72 boxes
+  - in Catala: 600, 602, 604, 606, 601, 603, 605, 607, 610, 612, 614, 616, 620, 622, 624, 626, 630, 632, 634, 636, 640, 642, 644, 646, 650, 652, 654, 656, 662, 664, 666, 680, 682, 684, 686, 681, 683, 700, 705, 710, 715, 720, 725, 730, 735, 740, 745, 750, 755, 760, 765, 770, 775, 780, 982, 983, 984, 860, 870, 325, 381, 327, 374, 378, 399, 398, 397, IV, 690, 691, 692, 693
+- [tableau n° 2033-E-SD](formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr) (in Catala): 31 of 31 boxes
+  - in Catala: 376, 657, 651, 861, 108, 118, 119, 106, 115, 143, 113, 111, 153, 144, 121, 145, 125, 310, 133, 148, 128, 135, 150, 152, 137, 117, 020, 022, 023, 026, 016
 - [tableau n° 2033-F-SD](formulaires/dgfip/2033_sd/2026/article_2033_f.catala_fr) (in Catala): 6 of 6 boxes
   - in Catala: 901, 902, 903, 904, 905, 906
 - [tableau n° 2033-G-SD](formulaires/dgfip/2033_sd/2026/article_2033_g.catala_fr) (in Catala): 1 of 1 boxes
@@ -88,81 +81,64 @@ Total: 3157 of 3926 boxes (80 %).
 ### 2050-LIASSE 2026
 
 - [arrondis](formulaires/dgfip/2050_liasse/2026/article_arrondis.catala_fr) (in Catala): 0 of 0 boxes
-- [tableau n° 2050-SD](formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr) (in Catala): 64 of 66 boxes
-  - in Catala: AA, AB, AC, CX, CQ, AF, AG, AH, AI, AJ, AK, AL, AM, AN, AO, AP, AQ, AR, AS, AT, AV, AW, CS, CT, CU, CV, BB, BC, BD, BE, BF, BG, BH, BI, BJ, BK, BL, BM, BN, BO, BP, BQ, BR, BS, BT, BU, BV, BW, BX, BY, BZ, CB, CC, CF, CG, CH, CI, CJ, CK, CW, CM, CN, CO, 1A
-  - not: CP, CR
-- [tableau n° 2051-SD](formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr) (in Catala): 33 of 41 boxes
-  - in Catala: DA, DB, EK, DC, DD, DF, EJ, DG, DH, DI, DJ, DK, DL, DM, DN, DO, DP, DQ, DR, DS, DT, EI, DV, D1, DW, DX, DY, DZ, EA, EB, EC, ED, EE
-  - not: IV, 1B, 1C, 1D, 1E, EF, EG, EH
+- [tableau n° 2050-SD](formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr) (in Catala): 66 of 66 boxes
+  - in Catala: AA, AB, AC, CX, CQ, AF, AG, AH, AI, AJ, AK, AL, AM, AN, AO, AP, AQ, AR, AS, AT, AV, AW, CS, CT, CU, CV, BB, BC, BD, BE, BF, BG, BH, BI, BJ, BK, BL, BM, BN, BO, BP, BQ, BR, BS, BT, BU, BV, BW, BX, BY, BZ, CB, CC, CF, CG, CH, CI, CJ, CK, CW, CM, CN, CO, 1A, CP, CR
+- [tableau n° 2051-SD](formulaires/dgfip/2050_liasse/2026/article_2051.catala_fr) (in Catala): 41 of 41 boxes
+  - in Catala: DA, DB, EK, DC, DD, DF, EJ, DG, DH, DI, DJ, DK, DL, DM, DN, DO, DP, DQ, DR, DS, DT, EI, DV, D1, DW, DX, DY, DZ, EA, EB, IV, EC, ED, EE, 1B, 1C, 1D, 1E, EF, EG, EH
 - [tableau n° 2052-SD](formulaires/dgfip/2050_liasse/2026/article_2052.catala_fr) (in Catala): 53 of 53 boxes
   - in Catala: FA, FB, FC, FD, FE, FF, FG, FH, FI, FJ, FK, FL, FM, FN, FO, FP, F1, FQ, FR, FS, FT, FU, FV, FW, FX, FY, FZ, GA, GB, GC, GD, G1, GE, GF, GG, GH, GI, GJ, GK, GL, GM, GN, GO, G2, GP, GQ, GR, GS, G3, GT, GU, GV, GW
-- [tableau n° 2053-SD](formulaires/dgfip/2050_liasse/2026/article_2053.catala_fr) (in Catala): 8 of 32 boxes
-  - in Catala: HD, HH, HI, IX, HJ, HL, HM, HN
-  - not: HO, HY, 1G, HP, HQ, 1H, 1J, 1K, HX, RC, RD, 10, A5, A2, 11, A3, 12, A4, 13, A8, A10, A11, 14, HS
-- [tableau n° 2054-SD](formulaires/dgfip/2050_liasse/2026/article_2054.catala_fr) (in Catala): 119 of 123 boxes
-  - in Catala: CZ, D8, D9, KD, KE, KF, KG, KH, KI, KJ, KK, KL, KM, KN, KO, KP, KQ, KR, KS, KT, KU, KV, KW, KX, KY, KZ, LB, LC, LD, LF, LG, LH, LI, LJ, LK, LL, LM, LN, LO, LP, 8G, 8M, 8T, 8U, 8V, 8W, 1P, 1R, 1S, 1T, 1U, 1V, IV, LQ, LR, LS, IN, D7, IO, LV, LW, 1X, IP, LX, LY, LZ, IQ, MA, MB, MC, MD, ME, MF, MG, MH, MI, IT, MJ, MK, ML, IU, MM, MN, MP, MQ, MR, IW, MS, MT, MU, IX, MV, MW, MX, MY, MZ, NA, NC, ND, NF, IY, NG, NH, NI, IZ, M7, I1, 2B, 2C, 2D, I2, 2E, 2F, 2G, I3, NJ, NK, 2H, I4
-  - not: L9, M1, M2, M3
+- [tableau n° 2053-SD](formulaires/dgfip/2050_liasse/2026/article_2053.catala_fr) (in Catala): 32 of 32 boxes
+  - in Catala: HD, HH, HI, IX, HJ, HL, HM, HN, HO, HY, 1G, HP, HQ, 1H, 1J, 1K, HX, RC, RD, 10, A5, A2, 11, A3, 12, A4, 13, A8, A10, A11, 14, HS
+- [tableau n° 2054-SD](formulaires/dgfip/2050_liasse/2026/article_2054.catala_fr) (in Catala): 123 of 123 boxes
+  - in Catala: CZ, D8, D9, KD, KE, KF, KG, KH, KI, L9, KJ, KK, KL, M1, KM, KN, KO, M2, KP, KQ, KR, M3, KS, KT, KU, KV, KW, KX, KY, KZ, LB, LC, LD, LF, LG, LH, LI, LJ, LK, LL, LM, LN, LO, LP, 8G, 8M, 8T, 8U, 8V, 8W, 1P, 1R, 1S, 1T, 1U, 1V, IV, LQ, LR, LS, IN, D7, IO, LV, LW, 1X, IP, LX, LY, LZ, IQ, MA, MB, MC, MD, ME, MF, MG, MH, MI, IT, MJ, MK, ML, IU, MM, MN, MP, MQ, MR, IW, MS, MT, MU, IX, MV, MW, MX, MY, MZ, NA, NC, ND, NF, IY, NG, NH, NI, IZ, M7, I1, 2B, 2C, 2D, I2, 2E, 2F, 2G, I3, NJ, NK, 2H, I4
 - [tableau n° 2054 bis-SD](formulaires/dgfip/2050_liasse/2026/article_2054_bis.catala_fr) (in Catala): 0 of 0 boxes
-- [tableau n° 2055-SD](formulaires/dgfip/2050_liasse/2026/article_2055.catala_fr) (in Catala): 98 of 167 boxes
-  - in Catala: CY, EL, EM, RE, RF, RI, RJ, PE, PF, PG, PH, RK, RM, RN, RO, PI, PJ, PK, PL, PM, PN, PO, PQ, PR, PS, PT, PU, PW, PX, PY, PZ, QA, QB, QC, QD, QE, QF, QG, QH, QI, QJ, QK, QL, QM, QN, QO, QP, QR, QS, QT, QU, QV, QW, QX, M9, RP, N7, RW, RX, RY, RZ, SB, SC, Q2, Q9, R4, R5, R6, R7, S5, T3, U1, U8, V6, W4, X2, X3, X4, X5, X6, X7, X8, NL, NM, NP, NQ, NR, NS, NT, NU, NV, NW, NY, NZ, Z9, Z8, SP, SR
-  - not: N1, N2, N3, N4, N5, N6, RQ, RR, RS, RT, RU, RV, N8, P6, P7, P8, P9, Q1, Q3, Q4, Q5, Q6, Q7, Q8, R1, R2, R3, R8, R9, S1, S2, S3, S4, S6, S7, S8, S9, T1, T2, T4, T5, T6, T7, T8, T9, U2, U3, U4, U5, U6, U7, U9, V1, V2, V3, V4, V5, V7, V8, V9, W1, W2, W3, W5, W6, W7, W8, W9, X1
-- [tableau n° 2056-SD](formulaires/dgfip/2050_liasse/2026/article_2056.catala_fr) (in Catala): 112 of 113 boxes
-  - in Catala: 3T, TA, TB, TC, 3U, TD, TE, TF, 3V, TG, TH, TI, 3X, TM, TN, TO, D3, D4, D5, D6, IJ, IK, IL, IM, 3Y, TP, TQ, TR, 3Z, TS, TT, TU, 4A, 4B, 4C, 4D, 4E, 4F, 4G, 4H, 4N, 4P, 4R, 4S, 4T, 4U, 4V, 4W, 4X, 4Y, 4Z, 5A, 5B, 5C, 5D, 5E, 5F, 5H, 5J, 5K, EP, EQ, ER, 5R, 5S, 5T, 5U, 5V, 5W, 5X, 5Y, 5Z, TV, TW, TX, 6A, 6B, 6C, 6D, 6E, 6F, 6G, 6H, 9U, 9V, 9W, 9X, 6N, 6P, 6R, 6S, 6T, 6U, 6V, 6W, 6X, 6Y, 6Z, 7A, 7B, TY, TZ, UA, 7C, UB, UC, UD, UF, UG, UH, UJ, UK
-  - not: 10
+- [tableau n° 2055-SD](formulaires/dgfip/2050_liasse/2026/article_2055.catala_fr) (in Catala): 167 of 167 boxes
+  - in Catala: CY, EL, EM, RE, RF, RI, RJ, PE, PF, PG, PH, RK, RM, RN, RO, PI, PJ, PK, PL, PM, PN, PO, PQ, PR, PS, PT, PU, PW, PX, PY, PZ, QA, QB, QC, QD, QE, QF, QG, QH, QI, QJ, QK, QL, QM, QN, QO, QP, QR, QS, QT, QU, QV, QW, QX, M9, N1, N2, N3, N4, N5, N6, RP, RQ, RR, RS, RT, RU, RV, N7, N8, P6, P7, P8, P9, Q1, RW, RX, RY, RZ, SB, SC, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, R1, R2, R3, R4, R5, R6, R7, R8, R9, S1, S2, S3, S4, S5, S6, S7, S8, S9, T1, T2, T3, T4, T5, T6, T7, T8, T9, U1, U2, U3, U4, U5, U6, U7, U8, U9, V1, V2, V3, V4, V5, V6, V7, V8, V9, W1, W2, W3, W4, W5, W6, W7, W8, W9, X1, X2, X3, X4, X5, X6, X7, X8, NL, NM, NP, NQ, NR, NS, NT, NU, NV, NW, NY, NZ, Z9, Z8, SP, SR
+- [tableau n° 2056-SD](formulaires/dgfip/2050_liasse/2026/article_2056.catala_fr) (in Catala): 113 of 113 boxes
+  - in Catala: 3T, TA, TB, TC, 3U, TD, TE, TF, 3V, TG, TH, TI, 3X, TM, TN, TO, D3, D4, D5, D6, IJ, IK, IL, IM, 3Y, TP, TQ, TR, 3Z, TS, TT, TU, 4A, 4B, 4C, 4D, 4E, 4F, 4G, 4H, 4N, 4P, 4R, 4S, 4T, 4U, 4V, 4W, 4X, 4Y, 4Z, 5A, 5B, 5C, 5D, 5E, 5F, 5H, 5J, 5K, EP, EQ, ER, 5R, 5S, 5T, 5U, 5V, 5W, 5X, 5Y, 5Z, TV, TW, TX, 6A, 6B, 6C, 6D, 6E, 6F, 6G, 6H, 9U, 9V, 9W, 9X, 6N, 6P, 6R, 6S, 6T, 6U, 6V, 6W, 6X, 6Y, 6Z, 7A, 7B, TY, TZ, UA, 7C, UB, UC, UD, UF, UG, UH, UJ, UK, 10
 - [tableau n° 2057-SD](formulaires/dgfip/2050_liasse/2026/article_2057.catala_fr) (in Catala): 48 of 48 boxes
   - in Catala: UL, UM, UP, UR, US, UT, UV, UW, VA, UX, UO, Z1, UY, UZ, VM, VB, VN, VP, VC, VR, VS, VT, VU, VV, VD, VE, VF, 7Y, 7Z, VG, VH, 8A, 8B, 8C, 8D, 8E, VW, VX, VQ, 8J, 8K, Z2, 8L, VY, VZ, VJ, VL, VK
-- [tableau n° 2058-A-SD](formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr) (in Catala): 62 of 75 boxes
-  - in Catala: WB, WD, WE, XE, WF, WG, RA, WI, XX, XW, WJ, XZ, XY, I7, WL, L7, K7, I8, ZN, WN, WO, XR, WQ, M8, Y1, Y3, WR, WT, WU, WV, WH, WP, WW, XB, I6, WZ, 2A, XA, ZX, ZY, XD, XF, L2, L5, K3, PA, PP, 1F, XC, PC, PB, XS, XG, ZI, Y2, XH, XI, XJ, ZL, XL, XN, XO
-  - not: RB, SW, SU, 44, X9, YH, YA, YC, YB, YD, YI, YL, 39
-- [tableau n° 2058-B-SD](formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr) (in Catala): 29 of 31 boxes
-  - in Catala: K4, K5, K6, YJ, YK, ZV, ZW, 8X, 8Y, 8Z, 9A, 9B, 9C, 9D, 9E, 9F, 9G, 9H, 9J, 9K, 9L, 9M, 9N, 9P, 9R, 9S, 9T, YN, YO
-  - not: ZT, L1
-- [tableau n° 2058-C-SD](formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr) (in Catala): 25 of 44 boxes
-  - in Catala: ZB, ZD, ZE, ZF, ZG, ZH, J7, YQ, YR, YS, YT, J8, XQ, YU, SS, YV, ES, ST, ZJ, YW, ZS, 9Z, YX, YY, YZ
-  - not: ZK, ZR, RG, RH, JK, JL, JM, JC, JD, JN, JO, JP, JF, JH, JJ, JQ, JR, JS, JT
+- [tableau n° 2058-A-SD](formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr) (in Catala): 75 of 75 boxes
+  - in Catala: WB, WD, WE, XE, WF, WG, RA, RB, WI, XX, XW, WJ, XZ, XY, I7, WL, L7, K7, I8, ZN, WN, WO, XR, SW, WQ, SU, M8, Y1, Y3, WR, WT, WU, WV, WH, WP, WW, XB, I6, WZ, 2A, XA, ZX, ZY, XD, XF, L2, L5, K3, PA, PP, 1F, XC, 44, PC, PB, XS, XG, X9, YH, YA, YC, YB, YD, YI, ZI, YL, 39, Y2, XH, XI, XJ, ZL, XL, XN, XO
+- [tableau n° 2058-B-SD](formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr) (in Catala): 31 of 31 boxes
+  - in Catala: K4, K5, K6, YJ, YK, ZT, ZV, ZW, 8X, 8Y, 8Z, 9A, 9B, 9C, 9D, 9E, 9F, 9G, 9H, 9J, 9K, 9L, 9M, 9N, 9P, 9R, 9S, 9T, YN, YO, L1
+- [tableau n° 2058-C-SD](formulaires/dgfip/2050_liasse/2026/article_2058_c.catala_fr) (in Catala): 44 of 44 boxes
+  - in Catala: ZB, ZD, ZE, ZF, ZG, ZH, J7, YQ, YR, YS, YT, J8, XQ, YU, SS, YV, ES, ST, ZJ, YW, ZS, 9Z, YX, YY, YZ, ZK, ZR, RG, RH, JK, JL, JM, JC, JD, JN, JO, JP, JF, JH, JJ, JQ, JR, JS, JT
 - [tableau n° 2059-A-SD](formulaires/dgfip/2050_liasse/2026/article_2059_a.catala_fr) (in Catala): 8 of 8 boxes
   - in Catala: 13, 14, 15, 16, 17, 18, 19, 20
 - [tableau n° 2059-B-SD](formulaires/dgfip/2050_liasse/2026/article_2059_b.catala_fr) (in Catala): 0 of 0 boxes
 - [tableau n° 2059-C-SD](formulaires/dgfip/2050_liasse/2026/article_2059_c.catala_fr) (in Catala): 0 of 0 boxes
 - [tableau n° 2059-D-SD](formulaires/dgfip/2050_liasse/2026/article_2059_d.catala_fr) (in Catala): 0 of 0 boxes
-- [tableau n° 2059-E-SD](formulaires/dgfip/2050_liasse/2026/article_2059_e.catala_fr) (in Catala): 19 of 27 boxes
-  - in Catala: OA, OL, OX, OH, OE, OF, OD, XT, OM, ON, OQ, OR, OS, OZ, OW, O9, OY, OJ, OG
-  - not: YP, YF, YG, RL, EV, GX, EY, HX
+- [tableau n° 2059-E-SD](formulaires/dgfip/2050_liasse/2026/article_2059_e.catala_fr) (in Catala): 27 of 27 boxes
+  - in Catala: YP, YF, YG, RL, OA, OL, OX, OH, OE, OF, OD, XT, OM, ON, OQ, OR, OS, OZ, OW, O9, OY, OJ, OG, EV, GX, EY, HX
 - [tableau n° 2059-F-SD](formulaires/dgfip/2050_liasse/2026/article_2059_f.catala_fr) (in Catala): 6 of 6 boxes
   - in Catala: P1, P3, P2, P4, P5, P6
 - [tableau n° 2059-G-SD](formulaires/dgfip/2050_liasse/2026/article_2059_g.catala_fr) (in Catala): 1 of 1 boxes
   - in Catala: P5
 ### 3310-A-SD 2026
 
-- [taxes assimilées](formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr) (in Catala): 93 of 96 boxes
-  - in Catala: 47, 4213, 48, 4215, 49, 50, 4220, 51, 4334, 55, 4207, 56, 4328, 56A, 56B, 4330, 4331, 4332, 4333, 4229, 4228, 4298, 4299, 61, 64, 4206, 65, 65A, 67, 4325, 68, 69, 70, 4326, 76, 80, 81, 83, 4252, 84A, 84B, 85, 86, 4248, 87, 4249, 88, 4250, 4273, 4274, 90A, 4268, 4270, 4269, 4271, 95, 4256, 97, 98, 98A, 4336, 4266, 4267, 101, 4309, 4310, 4311, 4306, 4307, 4308, 4258, 4261, 107, 4312, 4290, 4304, 4337, 27, 39, 116, 4323, 4313, 4335, 121, 4294, 4296, 4295, 128, 4322, 4340, 131, 4300, 133
-  - not: 9005, 9007, 9006
+- [taxes assimilées](formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr) (in Catala): 96 of 96 boxes
+  - in Catala: 9005, 9007, 9006, 47, 4213, 48, 4215, 49, 50, 4220, 51, 4334, 55, 4207, 56, 4328, 56A, 56B, 4330, 4331, 4332, 4333, 4229, 4228, 4298, 4299, 61, 64, 4206, 65, 65A, 67, 4325, 68, 69, 70, 4326, 76, 80, 81, 83, 4252, 84A, 84B, 85, 86, 4248, 87, 4249, 88, 4250, 4273, 4274, 90A, 4268, 4270, 4269, 4271, 95, 4256, 97, 98, 98A, 4336, 4266, 4267, 101, 4309, 4310, 4311, 4306, 4307, 4308, 4258, 4261, 107, 4312, 4290, 4304, 4337, 27, 39, 116, 4323, 4313, 4335, 121, 4294, 4296, 4295, 128, 4322, 4340, 131, 4300, 133
 ### 3517-S-SD 2026
 
 - [arrondis](formulaires/dgfip/3517_s_sd/2026/article_arrondis.catala_fr) (in Catala): 0 of 0 boxes
-- [cadre I](formulaires/dgfip/3517_s_sd/2026/article_cadre_i.catala_fr) (in Catala): 27 of 28 boxes
-  - in Catala: 01, 04, 02, 03, 3A, 4B, 3B, 5A, 5B, 06, 6C, 07, 08, 09, 9A, 10, AA, AB, AC, 11, 12, 13, 16, 17, 18, AD, 19
-  - not: 0029
+- [cadre I](formulaires/dgfip/3517_s_sd/2026/article_cadre_i.catala_fr) (in Catala): 28 of 28 boxes
+  - in Catala: 01, 04, 02, 03, 3A, 4B, 3B, 0029, 5A, 5B, 06, 6C, 07, 08, 09, 9A, 10, AA, AB, AC, 11, 12, 13, 16, 17, 18, AD, 19
 - [cadre II](formulaires/dgfip/3517_s_sd/2026/article_cadre_ii.catala_fr) (in Catala): 9 of 9 boxes
   - in Catala: 20, 21, 22, 23, 24, 25, AE, 26, 2E
-- [cadre III](formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr) (in Catala): 6 of 7 boxes
-  - in Catala: 28, 29, 30, 33, 34, 35
-  - not: 0018
-- [cadre IV](formulaires/dgfip/3517_s_sd/2026/article_cadre_iv.catala_fr) (in Catala): 70 of 71 boxes
-  - in Catala: 36, 4215, 37, 4330, 4331, 4229, 4228, 4298, 4299, 44, 45, 45B, 46, 47, 4213, 4F, 4K, 4L, 4M, 4326, 4N, 4334, 60A, 60B, 61, 62, 63, 4249, 64, 4250, 4273, 4274, 66A, 4268, 68, 4269, 70, 70A, 4303, 70B, 4323, 70C, 4313, 70D, 4256, 72, 73, 73A, 4336, 4266, 4267, 4309, 77A, 78A, 4306, 77B, 78B, 4258, 80, 80A, 4337, 84, 4291, 88, 4294, 89, 90, 92, 93, 94
-  - not: 4322
-- [cadre V](formulaires/dgfip/3517_s_sd/2026/article_cadre_v.catala_fr) (in Catala): 26 of 27 boxes
-  - in Catala: X1, Y1, Z1, X2, Y2, Z2, X3, Y3, Z3, XA, YA, ZB, M1, M4, M7, M2, M5, M8, M3, M6, M9, X4, Y4, Z4, X5, Y5
-  - not: Z5
-- [cadre VI](formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr) (in Catala): 12 of 13 boxes
-  - in Catala: 49, X5, 50, 54, 51, 55, 52, Z5, 8123, Y5, 56, 57
-  - not: 58
+- [cadre III](formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr) (in Catala): 7 of 7 boxes
+  - in Catala: 28, 29, 30, 0018, 33, 34, 35
+- [cadre IV](formulaires/dgfip/3517_s_sd/2026/article_cadre_iv.catala_fr) (in Catala): 71 of 71 boxes
+  - in Catala: 36, 4215, 37, 4330, 4331, 4229, 4228, 4298, 4299, 44, 45, 45B, 46, 47, 4213, 4F, 4K, 4L, 4M, 4326, 4N, 4334, 60A, 60B, 61, 62, 63, 4249, 64, 4250, 4273, 4274, 66A, 4268, 68, 4269, 70, 70A, 4303, 70B, 4323, 70C, 4313, 70D, 4256, 72, 73, 73A, 4336, 4266, 4267, 4309, 77A, 78A, 4306, 77B, 78B, 4258, 80, 80A, 4337, 84, 4291, 88, 4294, 89, 90, 92, 93, 94, 4322
+- [cadre V](formulaires/dgfip/3517_s_sd/2026/article_cadre_v.catala_fr) (in Catala): 27 of 27 boxes
+  - in Catala: X1, Y1, Z1, X2, Y2, Z2, X3, Y3, Z3, XA, YA, ZB, M1, M4, M7, M2, M5, M8, M3, M6, M9, X4, Y4, Z4, X5, Y5, Z5
+- [cadre VI](formulaires/dgfip/3517_s_sd/2026/article_cadre_vi.catala_fr) (in Catala): 13 of 13 boxes
+  - in Catala: 49, X5, 50, 54, 51, 55, 52, Z5, 8123, Y5, 58, 56, 57
 - [cadre VII](formulaires/dgfip/3517_s_sd/2026/article_cadre_vii.catala_fr) (in Catala): 0 of 0 boxes
 ### 3514-SD 2015
 
-- [avis d'acompte](formulaires/dgfip/3514_sd/2015/article_avis.catala_fr) (in Catala): 7 of 8 boxes
-  - in Catala: 01, 02, 03, 05, 06, 07, 08
-  - not: 04
+- [avis d'acompte](formulaires/dgfip/3514_sd/2015/article_avis.catala_fr) (in Catala): 8 of 8 boxes
+  - in Catala: 01, 02, 03, 04, 05, 06, 07, 08
 ### 3519-SD 2017
 
 - [demande](formulaires/dgfip/3519_sd/2017/article_demande.catala_fr) (in Catala): 0 of 0 boxes
@@ -178,9 +154,8 @@ Total: 3157 of 3926 boxes (80 %).
   - not: ZM, ZN, ZO, AB, ZP, AQ, ZQ, BO, ZR, AG, CR, AI, ZS, AH, ZT, BR, ZX, ZW, ZZ, ZY, ZC, AC, ZD, CU, ZE, AE, ZF, ZG, AF, ZH, ZI, CT, ZJ, AW, BA, BW, KR, KS, BJ, BB, AN, AK, BN, BP, BC, BV, BQ, BT, BD, BE, BF, BI, BH, BZ, BM, CV, AV, CX, AX, CY, AT, JA, AP, JB, BG, AJ, AM, AA, AL, BK, KB, BL, KC, KA
 ### 2572-SD 2026
 
-- [relevé](formulaires/dgfip/2572_sd/2026/article_releve.catala_fr) (in Catala): 86 of 102 boxes
-  - in Catala: I-A01, I-A02, I-A03, I-A04, I-A05, II-A01, II-A02, II-A03, II-A04, II-A05, II-A06, II-B01, II-B02, II-B03, II-B04, II-B05, II-B06, II-B07, II-B08, II-B09, II-B10, II-B11, II-B12, II-B13, II-B14, II-B15, II-B16, II-B17, II-B18, II-B19, II-B20, II-B22, II-B23, II-C01, II-C02, II-C03, II-C04, II-C05, II-C06, II-C07, II-C08, II-C09, II-C10, II-C11, II-C12, II-C13, II-C14, II-C15, II-C16, II-C17, II-C18, II-C19, II-C20, A1, II-C21, A5, II-C22, II-C24, II-C25, II-D01, IV-A01, IV-A02, V-A02, V-A03, V-A04, V-A05, V-A06, VI-A02, VI-A03, VI-A04, 01, 06, 03, 08, 04, 09, A0, A3, A2, A4, 05, 10, 11, 12, 13, 14
-  - not: II-B21, II-C23, II-D02, II-E01, 36, 19, IV-A03, IV-A04, V-A01, A6, A7, V-A07, V-A08, VI-A01, VI-A05, VI-A06
+- [relevé](formulaires/dgfip/2572_sd/2026/article_releve.catala_fr) (in Catala): 102 of 102 boxes
+  - in Catala: I-A01, I-A02, I-A03, I-A04, I-A05, II-A01, II-A02, II-A03, II-A04, II-A05, II-A06, II-B01, II-B02, II-B03, II-B04, II-B05, II-B06, II-B07, II-B08, II-B09, II-B10, II-B11, II-B12, II-B13, II-B14, II-B15, II-B16, II-B17, II-B18, II-B19, II-B20, II-B21, II-B22, II-B23, II-C01, II-C02, II-C03, II-C04, II-C05, II-C06, II-C07, II-C08, II-C09, II-C10, II-C11, II-C12, II-C13, II-C14, II-C15, II-C16, II-C17, II-C18, II-C19, II-C20, A1, II-C21, A5, II-C22, II-C23, II-C24, II-C25, II-D01, II-D02, II-E01, 36, 19, IV-A01, IV-A02, IV-A03, IV-A04, V-A01, V-A02, V-A03, V-A04, A6, V-A05, A7, V-A06, V-A07, V-A08, VI-A01, VI-A02, VI-A03, VI-A04, VI-A05, VI-A06, 01, 06, 03, 08, 04, 09, A0, A3, A2, A4, 05, 10, 11, 12, 13, 14
 ### 10443 (BPF) 2026
 
 - [cadre C](formulaires/dgefp/10443/2026/article_cadre_c.catala_fr) (in Catala): 19 of 19 boxes
@@ -188,48 +163,40 @@ Total: 3157 of 3926 boxes (80 %).
 - [cadre D](formulaires/dgefp/10443/2026/article_cadre_d.catala_fr) (in Catala): 0 of 0 boxes
 ### 2571-SD 2026
 
-- [relevé](formulaires/dgfip/2571_sd/2026/article_releve.catala_fr) (in Catala): 17 of 23 boxes
-  - in Catala: 01, 03, 20, 21, 22, 23, 24, 26, 27, 28, 29, 25, 10, 13, 12, B08, B10
-  - not: 04, 07, 08, 09, 35, 36
+- [relevé](formulaires/dgfip/2571_sd/2026/article_releve.catala_fr) (in Catala): 23 of 23 boxes
+  - in Catala: 01, 03, 04, 20, 21, 22, 23, 24, 26, 27, 28, 29, 25, 07, 08, 09, 35, 36, 10, 13, 12, B08, B10
 ### 1330-CVAE-SD 2026
 
-- [déclaration](formulaires/dgfip/1330_cvae_sd/2026/article_declaration.catala_fr) (in Catala): 1 of 13 boxes
-  - in Catala: A3
-  - not: WW, A2, B6, A4, A5, A6, A7, A8, B1, B2, B3, B4
+- [déclaration](formulaires/dgfip/1330_cvae_sd/2026/article_declaration.catala_fr) (in Catala): 13 of 13 boxes
+  - in Catala: WW, A2, A3, B6, A4, A5, A6, A7, A8, B1, B2, B3, B4
 ### 1329-AC-SD 2026
 
-- [relevé](formulaires/dgfip/1329_ac_sd/2026/article_releve.catala_fr) (in Catala): 9 of 25 boxes
-  - in Catala: 19, A1, A2, A3, D0, 10, 12, M0, 18
-  - not: 01, 02, 03, 05, JU, 06, 07, 08, 09, 11, 13, 14, 15, N0, 16, 17
+- [relevé](formulaires/dgfip/1329_ac_sd/2026/article_releve.catala_fr) (in Catala): 25 of 25 boxes
+  - in Catala: 19, 01, A1, 02, A2, 03, A3, 05, JU, D0, 06, 07, 08, 09, 10, 11, 12, 13, 14, M0, 15, N0, 16, 17, 18
 ### 1329-AC-SD 2025
 
-- [relevé](formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr) (in Catala): 10 of 25 boxes
-  - in Catala: 19, A1, A2, A3, D0, 10, 12, 13, M0, 18
-  - not: 01, 02, 03, 05, JU, 06, 07, 08, 09, 11, 14, 15, N0, 16, 17
+- [relevé](formulaires/dgfip/1329_ac_sd/2025/article_releve.catala_fr) (in Catala): 25 of 25 boxes
+  - in Catala: 19, 01, A1, 02, A2, 03, A3, 05, JU, D0, 06, 07, 08, 09, 10, 11, 12, 13, 14, M0, 15, N0, 16, 17, 18
 ### 2039-SD 2027
 
 - [déclaration](formulaires/dgfip/2039_sd/2027/article_declaration.catala_fr) (in Catala): 20 of 20 boxes
   - in Catala: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20
 ### 1329-DEF 2025
 
-- [déclaration](formulaires/dgfip/1329_def/2025/article_declaration.catala_fr) (in Catala): 25 of 45 boxes
-  - in Catala: 27, 28, A1, A2, A3, D0, 10, I1, 12, I2, 13, I3, I4, J0, J1, J2, J3, J4, 19, L1, L2, L3, L4, 25, 26
-  - not: 01, 02, 03, 05, 06, 07, 08, 09, 11, 14, 15, 16, 17, 18, KO, 20, 21, 22, 23, 24
+- [déclaration](formulaires/dgfip/1329_def/2025/article_declaration.catala_fr) (in Catala): 45 of 45 boxes
+  - in Catala: 27, 28, 01, A1, 02, A2, 03, A3, 05, D0, 06, 07, 08, 09, 10, 11, I1, 12, I2, 13, I3, 14, I4, J0, 15, J1, 16, J2, 17, J3, 18, J4, KO, 19, 20, L1, 21, L2, 22, L3, 23, L4, 24, 25, 26
 ### 1447-C-SD 2026
 
-- [déclaration](formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr) (in Catala): 3 of 26 boxes
-  - in Catala: 10, 12, 15
-  - not: A1, A2, A3, A4, B1, 11, 13, 14, B2, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, D1, D2, D3
+- [déclaration](formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr) (in Catala): 26 of 26 boxes
+  - in Catala: A1, A2, A3, A4, B1, 10, 11, 12, 13, 14, B2, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, D1, D2, D3
 ### 1447-M-SD 2026
 
-- [déclaration](formulaires/dgfip/1447_m_sd/2026/article_declaration.catala_fr) (in Catala): 3 of 30 boxes
-  - in Catala: 15, 10, 12
-  - not: A1, A2, B1, 18, B2, 11, 13, 14, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, D1, D2, D3
+- [déclaration](formulaires/dgfip/1447_m_sd/2026/article_declaration.catala_fr) (in Catala): 30 of 30 boxes
+  - in Catala: A1, A2, B1, 15, 18, B2, 10, 11, 12, 13, 14, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, D1, D2, D3
 ### 2502-SD 2026
 
-- [déclaration](formulaires/dgfip/2502_sd/2026/article_declaration.catala_fr) (in Catala): 20 of 29 boxes
-  - in Catala: 01, 02, A1, 03, A2, 04, 05, D0, D1, D2, 10, 12, 13, 14, 15, 16, 17, 18, 26, 27
-  - not: 06, 07, 08, 09, 11, 20, 21, 22, 23
+- [déclaration](formulaires/dgfip/2502_sd/2026/article_declaration.catala_fr) (in Catala): 29 of 29 boxes
+  - in Catala: 01, 02, A1, 03, A2, 04, 05, 06, D0, 07, D1, 08, D2, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 26, 27, 20, 21, 22, 23
 ### 2067-SD 2026
 
 - [relevé](formulaires/dgfip/2067_sd/2026/article_releve.catala_fr) (in Catala): 14 of 14 boxes
@@ -247,36 +214,29 @@ Total: 3157 of 3926 boxes (80 %).
 ### 3310-CA3-SD 2025
 
 - [arrondis](formulaires/dgfip/3310_ca3_sd/2025/article_arrondis.catala_fr) (in Catala): 0 of 0 boxes
-- [cadre A](formulaires/dgfip/3310_ca3_sd/2025/article_cadre_a.catala_fr) (in Catala): 28 of 29 boxes
-  - in Catala: A1, E1, A2, E2, A3, E3, A4, E4, E5, A5, B1, E6, 0054, B2, F1, B3, F2, 0034, F3, B4, B5, F4, F5, 0050, F6, F7, F8, F9
-  - not: 0061
-- [cadre B](formulaires/dgfip/3310_ca3_sd/2025/article_cadre_b.catala_fr) (in Catala): 74 of 75 boxes
-  - in Catala: 08, 09, 9B, 10, 11, T1, T2, TC, T3, T4, T5, T6, T7, 13, P1, P2, I1, I2, I3, I4, I5, I6, 15, 5B, 16, 17, 18, 19, 20, 21, 22, 2C, 23, 22A, 24, 2E, 25, TD, X1, Y1, Z1, M1, M4, M7, X2, Y2, Z2, M2, M5, M8, X3, Y3, Z3, M3, M6, M9, XA, YA, ZB, X4, Y4, Z4, 26, X5, AA, 28, 27, 29, Z5, Y5, Y6, AB, 32, 9992
-  - not: 0710
+- [cadre A](formulaires/dgfip/3310_ca3_sd/2025/article_cadre_a.catala_fr) (in Catala): 29 of 29 boxes
+  - in Catala: A1, E1, A2, E2, A3, E3, A4, E4, E5, A5, B1, E6, 0054, B2, F1, B3, F2, 0034, F3, B4, B5, F4, F5, 0050, F6, F7, F8, F9, 0061
+- [cadre B](formulaires/dgfip/3310_ca3_sd/2025/article_cadre_b.catala_fr) (in Catala): 75 of 75 boxes
+  - in Catala: 08, 09, 9B, 10, 11, T1, T2, TC, T3, T4, T5, T6, T7, 13, P1, P2, I1, I2, I3, I4, I5, I6, 15, 5B, 16, 17, 18, 19, 20, 21, 22, 2C, 23, 22A, 24, 0710, 2E, 25, TD, X1, Y1, Z1, M1, M4, M7, X2, Y2, Z2, M2, M5, M8, X3, Y3, Z3, M3, M6, M9, XA, YA, ZB, X4, Y4, Z4, 26, X5, AA, 28, 27, 29, Z5, Y5, Y6, AB, 32, 9992
 ### 3310-A-SD 2025
 
-- [taxes assimilées](formulaires/dgfip/3310_a_sd/2025/article_taxes.catala_fr) (in Catala): 93 of 96 boxes
-  - in Catala: 47, 4213, 48, 4215, 49, 50, 4220, 51, 4334, 55, 4207, 56, 56A, 56B, 4329, 4330, 4331, 4332, 4333, 59, 60, 4298, 4299, 61, 62, 64, 4206, 65, 4324, 4325, 68, 69, 70, 4326, 76, 80, 81, 83, 84A, 84B, 85, 86, 4248, 87, 4249, 88, 4250, 4273, 4274, 90A, 4268, 92, 4269, 4271, 95, 4256, 97, 98, 98A, 4336, 4266, 4267, 101, 4309, 4310, 4311, 4306, 4307, 4308, 4258, 4261, 107, 4312, 4290, 4304, 4337, 111, 4284, 4285, 113, 4277, 4303, 4323, 4313, 4335, 121, 4294, 4296, 4295, 128, 4322, 131, 133
-  - not: 9005, 9007, 9006
+- [taxes assimilées](formulaires/dgfip/3310_a_sd/2025/article_taxes.catala_fr) (in Catala): 96 of 96 boxes
+  - in Catala: 9005, 9007, 9006, 47, 4213, 48, 4215, 49, 50, 4220, 51, 4334, 55, 4207, 56, 56A, 56B, 4329, 4330, 4331, 4332, 4333, 59, 60, 4298, 4299, 61, 62, 64, 4206, 65, 4324, 4325, 68, 69, 70, 4326, 76, 80, 81, 83, 84A, 84B, 85, 86, 4248, 87, 4249, 88, 4250, 4273, 4274, 90A, 4268, 92, 4269, 4271, 95, 4256, 97, 98, 98A, 4336, 4266, 4267, 101, 4309, 4310, 4311, 4306, 4307, 4308, 4258, 4261, 107, 4312, 4290, 4304, 4337, 111, 4284, 4285, 113, 4277, 4303, 4323, 4313, 4335, 121, 4294, 4296, 4295, 128, 4322, 131, 133
 ### 3517-S-SD 2025
 
 - [arrondis](formulaires/dgfip/3517_s_sd/2025/article_arrondis.catala_fr) (in Catala): 0 of 0 boxes
-- [cadre I](formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr) (in Catala): 28 of 29 boxes
-  - in Catala: 01, 04, 02, 03, 3A, 4B, 3B, 4D, 5A, 5B, 06, 6C, 07, 08, 09, 9A, 10, AA, AB, AC, 11, 12, 13, 16, 17, 18, AD, 19
-  - not: 0029
+- [cadre I](formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr) (in Catala): 29 of 29 boxes
+  - in Catala: 01, 04, 02, 03, 3A, 4B, 3B, 4D, 0029, 5A, 5B, 06, 6C, 07, 08, 09, 9A, 10, AA, AB, AC, 11, 12, 13, 16, 17, 18, AD, 19
 - [cadre II](formulaires/dgfip/3517_s_sd/2025/article_cadre_ii.catala_fr) (in Catala): 9 of 9 boxes
   - in Catala: 20, 21, 22, 23, 24, 25, AE, 26, 2E
 - [cadre III](formulaires/dgfip/3517_s_sd/2025/article_cadre_iii.catala_fr) (in Catala): 6 of 6 boxes
   - in Catala: 28, 29, 30, 33, 34, 35
-- [cadre IV](formulaires/dgfip/3517_s_sd/2025/article_cadre_iv.catala_fr) (in Catala): 76 of 80 boxes
-  - in Catala: 36, 4215, 37, 4330, 4331, 4229, 4228, 4298, 4299, 44, 4206, 44A, 45, 45A, 45B, 46, 47, 4213, 4F, 4K, 4L, 4M, 4326, 4N, 4334, 60A, 60B, 61, 62, 4248, 63, 4249, 64, 4250, 4273, 4274, 66A, 4268, 68, 4269, 70, 70A, 4303, 70B, 4323, 70C, 4313, 70D, 4256, 72, 73, 73A, 4336, 4266, 4267, 4309, 77A, 78A, 4306, 77B, 78B, 4258, 80, 80A, 4337, 84, 4291, 88, 4294, 89, 4296, 90, 4295, 92, 93, 94
-  - not: 8900, 0705, 0018, 0020
-- [cadre V](formulaires/dgfip/3517_s_sd/2025/article_cadre_v.catala_fr) (in Catala): 26 of 27 boxes
-  - in Catala: X1, Y1, Z1, M1, M4, M7, X2, Y2, Z2, M2, M5, M8, X3, Y3, Z3, M3, M6, M9, XA, YA, ZB, X4, Y4, Z4, X5, Y5
-  - not: Z5
-- [cadre VI](formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr) (in Catala): 12 of 13 boxes
-  - in Catala: 49, X5, 50, 54, 51, 55, 52, Z5, 8123, Y5, 56, 57
-  - not: 58
+- [cadre IV](formulaires/dgfip/3517_s_sd/2025/article_cadre_iv.catala_fr) (in Catala): 80 of 80 boxes
+  - in Catala: 8900, 0705, 0018, 0020, 36, 4215, 37, 4330, 4331, 4229, 4228, 4298, 4299, 44, 4206, 44A, 45, 45A, 45B, 46, 47, 4213, 4F, 4K, 4L, 4M, 4326, 4N, 4334, 60A, 60B, 61, 62, 4248, 63, 4249, 64, 4250, 4273, 4274, 66A, 4268, 68, 4269, 70, 70A, 4303, 70B, 4323, 70C, 4313, 70D, 4256, 72, 73, 73A, 4336, 4266, 4267, 4309, 77A, 78A, 4306, 77B, 78B, 4258, 80, 80A, 4337, 84, 4291, 88, 4294, 89, 4296, 90, 4295, 92, 93, 94
+- [cadre V](formulaires/dgfip/3517_s_sd/2025/article_cadre_v.catala_fr) (in Catala): 27 of 27 boxes
+  - in Catala: X1, Y1, Z1, M1, M4, M7, X2, Y2, Z2, M2, M5, M8, X3, Y3, Z3, M3, M6, M9, XA, YA, ZB, X4, Y4, Z4, X5, Y5, Z5
+- [cadre VI](formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr) (in Catala): 13 of 13 boxes
+  - in Catala: 49, X5, 50, 54, 51, 55, 52, Z5, 8123, Y5, 58, 56, 57
 - [cadre VII](formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr) (in Catala): 0 of 0 boxes
 ### 2065-SD 2025
 
@@ -284,57 +244,45 @@ Total: 3157 of 3926 boxes (80 %).
 - [annexe n° 2065 bis-SD](formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr) (in Catala): 0 of 0 boxes
 ### 2571-SD 2025
 
-- [relevé](formulaires/dgfip/2571_sd/2025/article_releve.catala_fr) (in Catala): 16 of 22 boxes
-  - in Catala: 01, 03, 20, 21, 22, 23, 24, 26, 27, 28, 29, 25, 10, 13, 12, B10
-  - not: 04, 07, 08, 09, 35, 36
+- [relevé](formulaires/dgfip/2571_sd/2025/article_releve.catala_fr) (in Catala): 22 of 22 boxes
+  - in Catala: 01, 03, 04, 20, 21, 22, 23, 24, 26, 27, 28, 29, 25, 07, 08, 09, 35, 36, 10, 13, 12, B10
 ### 2572-SD 2025
 
-- [relevé](formulaires/dgfip/2572_sd/2025/article_releve.catala_fr) (in Catala): 76 of 83 boxes
-  - in Catala: I-A01, I-A02, I-A03, I-A04, I-A05, II-A01, II-A02, II-A03, II-A04, II-A05, II-A06, II-A07, II-B01, II-B02, II-B03, II-B04, II-B05, II-B06, II-B07, II-B08, II-B09, II-B10, II-B11, II-B12, II-B13, II-B14, II-B15, II-B16, II-B17, II-B18, II-B19, II-B20, II-B22, II-B23, II-C01, II-C02, II-C03, II-C04, II-C05, II-C06, II-C07, II-C08, II-C09, II-C10, II-C11, II-C12, II-C13, II-C14, II-C15, II-C16, II-C17, II-C18, II-C19, II-C20, II-C21, II-C22, A1, II-C23, II-C24, II-C25, II-C26, II-D01, IV-A01, IV-A02, 01, 06, 03, 08, 04, 09, 05, 10, 11, 12, 13, 14
-  - not: II-B21, II-D02, II-E01, 36, 19, IV-A03, IV-A04
+- [relevé](formulaires/dgfip/2572_sd/2025/article_releve.catala_fr) (in Catala): 83 of 83 boxes
+  - in Catala: I-A01, I-A02, I-A03, I-A04, I-A05, II-A01, II-A02, II-A03, II-A04, II-A05, II-A06, II-A07, II-B01, II-B02, II-B03, II-B04, II-B05, II-B06, II-B07, II-B08, II-B09, II-B10, II-B11, II-B12, II-B13, II-B14, II-B15, II-B16, II-B17, II-B18, II-B19, II-B20, II-B21, II-B22, II-B23, II-C01, II-C02, II-C03, II-C04, II-C05, II-C06, II-C07, II-C08, II-C09, II-C10, II-C11, II-C12, II-C13, II-C14, II-C15, II-C16, II-C17, II-C18, II-C19, II-C20, II-C21, II-C22, A1, II-C23, II-C24, II-C25, II-C26, II-D01, II-D02, II-E01, 36, 19, IV-A01, IV-A02, IV-A03, IV-A04, 01, 06, 03, 08, 04, 09, 05, 10, 11, 12, 13, 14
 ### 2050-LIASSE 2025
 
 - [arrondis](formulaires/dgfip/2050_liasse/2025/article_arrondis.catala_fr) (in Catala): 0 of 0 boxes
-- [tableau n° 2050-SD](formulaires/dgfip/2050_liasse/2025/article_2050.catala_fr) (in Catala): 66 of 68 boxes
-  - in Catala: AA, AB, AC, CX, CQ, AF, AG, AH, AI, AJ, AK, AL, AM, AN, AO, AP, AQ, AR, AS, AT, AV, AW, AX, AY, CS, CT, CU, CV, BB, BC, BD, BE, BF, BG, BH, BI, BJ, BK, BL, BM, BN, BO, BP, BQ, BR, BS, BT, BU, BV, BW, BX, BY, BZ, CB, CC, CF, CG, CH, CI, CJ, CK, CW, CM, CN, CO, 1A
-  - not: CP, CR
-- [tableau n° 2051-SD](formulaires/dgfip/2050_liasse/2025/article_2051.catala_fr) (in Catala): 32 of 40 boxes
-  - in Catala: DA, DB, EK, DC, DD, DF, EJ, DG, DH, DI, DJ, DK, DL, DM, DN, DO, DP, DQ, DR, DS, DT, EI, DV, DW, DX, DY, DZ, EA, EB, EC, ED, EE
-  - not: IV, 1B, 1C, 1D, 1E, EF, EG, EH
+- [tableau n° 2050-SD](formulaires/dgfip/2050_liasse/2025/article_2050.catala_fr) (in Catala): 68 of 68 boxes
+  - in Catala: AA, AB, AC, CX, CQ, AF, AG, AH, AI, AJ, AK, AL, AM, AN, AO, AP, AQ, AR, AS, AT, AV, AW, AX, AY, CS, CT, CU, CV, BB, BC, BD, BE, BF, BG, BH, BI, BJ, BK, BL, BM, BN, BO, BP, BQ, BR, BS, BT, BU, BV, BW, BX, BY, BZ, CB, CC, CF, CG, CH, CI, CJ, CK, CW, CM, CN, CO, 1A, CP, CR
+- [tableau n° 2051-SD](formulaires/dgfip/2050_liasse/2025/article_2051.catala_fr) (in Catala): 40 of 40 boxes
+  - in Catala: DA, DB, EK, DC, DD, DF, EJ, DG, DH, DI, DJ, DK, DL, DM, DN, DO, DP, DQ, DR, DS, DT, EI, DV, DW, DX, DY, DZ, EA, EB, IV, EC, ED, EE, 1B, 1C, 1D, 1E, EF, EG, EH
 - [tableau n° 2052-SD](formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr) (in Catala): 49 of 49 boxes
   - in Catala: FA, FB, FC, FD, FE, FF, FG, FH, FI, FJ, FK, FL, FM, FN, FO, FP, FQ, FR, FS, FT, FU, FV, FW, FX, FY, FZ, GA, GB, GC, GD, GE, GF, GG, GH, GI, GJ, GK, GL, GM, GN, GO, GP, GQ, GR, GS, GT, GU, GV, GW
-- [tableau n° 2053-SD](formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr) (in Catala): 14 of 40 boxes
-  - in Catala: HA, HB, HC, HD, HE, HF, HG, HH, HI, HJ, HK, HL, HM, HN
-  - not: HO, HY, 1G, HP, HQ, 1H, 1J, 1K, HX, RC, RD, A1, 10, A5, A2, 11, A3, 12, A4, 13, A6, A9, 14, HS, A7, A8
-- [tableau n° 2054-SD](formulaires/dgfip/2050_liasse/2025/article_2054.catala_fr) (in Catala): 119 of 123 boxes
-  - in Catala: CZ, D8, D9, KD, KE, KF, KG, KH, KI, KJ, KK, KL, KM, KN, KO, KP, KQ, KR, KS, KT, KU, KV, KW, KX, KY, KZ, LB, LC, LD, LF, LG, LH, LI, LJ, LK, LL, LM, LN, LO, LP, 8G, 8M, 8T, 8U, 8V, 8W, 1P, 1R, 1S, 1T, 1U, 1V, IV, LQ, LR, LS, IN, D7, IO, LV, LW, 1X, IP, LX, LY, LZ, IQ, MA, MB, MC, MD, ME, MF, MG, MH, MI, IT, MJ, MK, ML, IU, MM, MN, MP, MQ, MR, IW, MS, MT, MU, IX, MV, MW, MX, MY, MZ, NA, NC, ND, NF, IY, NG, NH, NI, IZ, M7, I1, 2B, 2C, 2D, I2, 2E, 2F, 2G, I3, NJ, NK, 2H, I4
-  - not: L9, M1, M2, M3
+- [tableau n° 2053-SD](formulaires/dgfip/2050_liasse/2025/article_2053.catala_fr) (in Catala): 40 of 40 boxes
+  - in Catala: HA, HB, HC, HD, HE, HF, HG, HH, HI, HJ, HK, HL, HM, HN, HO, HY, 1G, HP, HQ, 1H, 1J, 1K, HX, RC, RD, A1, 10, A5, A2, 11, A3, 12, A4, 13, A6, A9, 14, HS, A7, A8
+- [tableau n° 2054-SD](formulaires/dgfip/2050_liasse/2025/article_2054.catala_fr) (in Catala): 123 of 123 boxes
+  - in Catala: CZ, D8, D9, KD, KE, KF, KG, KH, KI, L9, KJ, KK, KL, M1, KM, KN, KO, M2, KP, KQ, KR, M3, KS, KT, KU, KV, KW, KX, KY, KZ, LB, LC, LD, LF, LG, LH, LI, LJ, LK, LL, LM, LN, LO, LP, 8G, 8M, 8T, 8U, 8V, 8W, 1P, 1R, 1S, 1T, 1U, 1V, IV, LQ, LR, LS, IN, D7, IO, LV, LW, 1X, IP, LX, LY, LZ, IQ, MA, MB, MC, MD, ME, MF, MG, MH, MI, IT, MJ, MK, ML, IU, MM, MN, MP, MQ, MR, IW, MS, MT, MU, IX, MV, MW, MX, MY, MZ, NA, NC, ND, NF, IY, NG, NH, NI, IZ, M7, I1, 2B, 2C, 2D, I2, 2E, 2F, 2G, I3, NJ, NK, 2H, I4
 - [tableau n° 2054 bis-SD](formulaires/dgfip/2050_liasse/2025/article_2054_bis.catala_fr) (in Catala): 0 of 0 boxes
-- [tableau n° 2055-SD](formulaires/dgfip/2050_liasse/2025/article_2055.catala_fr) (in Catala): 98 of 167 boxes
-  - in Catala: CY, EL, EM, RE, RF, RI, RJ, PE, PF, PG, PH, RK, RM, RN, RO, PI, PJ, PK, PL, PM, PN, PO, PQ, PR, PS, PT, PU, PW, PX, PY, PZ, QA, QB, QC, QD, QE, QF, QG, QH, QI, QJ, QK, QL, QM, QN, QO, QP, QR, QS, QT, QU, QV, QW, QX, M9, RP, N7, RW, RX, RY, RZ, SB, SC, Q2, Q9, R4, R5, R6, R7, S5, T3, U1, U8, V6, W4, X2, X3, X4, X5, X6, X7, X8, NL, NM, NP, NQ, NR, NS, NT, NU, NV, NW, NY, NZ, Z9, Z8, SP, SR
-  - not: N1, N2, N3, N4, N5, N6, RQ, RR, RS, RT, RU, RV, N8, P6, P7, P8, P9, Q1, Q3, Q4, Q5, Q6, Q7, Q8, R1, R2, R3, R8, R9, S1, S2, S3, S4, S6, S7, S8, S9, T1, T2, T4, T5, T6, T7, T8, T9, U2, U3, U4, U5, U6, U7, U9, V1, V2, V3, V4, V5, V7, V8, V9, W1, W2, W3, W5, W6, W7, W8, W9, X1
-- [tableau n° 2056-SD](formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr) (in Catala): 116 of 117 boxes
-  - in Catala: 3T, TA, TB, TC, 3U, TD, TE, TF, 3V, TG, TH, TI, 3X, TM, TN, TO, D3, D4, D5, D6, IJ, IK, IL, IM, 3Y, TP, TQ, TR, 3Z, TS, TT, TU, 4A, 4B, 4C, 4D, 4E, 4F, 4G, 4H, 4J, 4K, 4L, 4M, 4N, 4P, 4R, 4S, 4T, 4U, 4V, 4W, 4X, 4Y, 4Z, 5A, 5B, 5C, 5D, 5E, 5F, 5H, 5J, 5K, EP, EQ, ER, 5R, 5S, 5T, 5U, 5V, 5W, 5X, 5Y, 5Z, TV, TW, TX, 6A, 6B, 6C, 6D, 6E, 6F, 6G, 6H, 9U, 9V, 9W, 9X, 6N, 6P, 6R, 6S, 6T, 6U, 6V, 6W, 6X, 6Y, 6Z, 7A, 7B, TY, TZ, UA, 7C, UB, UC, UD, UF, UG, UH, UJ, UK
-  - not: 10
+- [tableau n° 2055-SD](formulaires/dgfip/2050_liasse/2025/article_2055.catala_fr) (in Catala): 167 of 167 boxes
+  - in Catala: CY, EL, EM, RE, RF, RI, RJ, PE, PF, PG, PH, RK, RM, RN, RO, PI, PJ, PK, PL, PM, PN, PO, PQ, PR, PS, PT, PU, PW, PX, PY, PZ, QA, QB, QC, QD, QE, QF, QG, QH, QI, QJ, QK, QL, QM, QN, QO, QP, QR, QS, QT, QU, QV, QW, QX, M9, N1, N2, N3, N4, N5, N6, RP, RQ, RR, RS, RT, RU, RV, N7, N8, P6, P7, P8, P9, Q1, RW, RX, RY, RZ, SB, SC, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, R1, R2, R3, R4, R5, R6, R7, R8, R9, S1, S2, S3, S4, S5, S6, S7, S8, S9, T1, T2, T3, T4, T5, T6, T7, T8, T9, U1, U2, U3, U4, U5, U6, U7, U8, U9, V1, V2, V3, V4, V5, V6, V7, V8, V9, W1, W2, W3, W4, W5, W6, W7, W8, W9, X1, X2, X3, X4, X5, X6, X7, X8, NL, NM, NP, NQ, NR, NS, NT, NU, NV, NW, NY, NZ, Z9, Z8, SP, SR
+- [tableau n° 2056-SD](formulaires/dgfip/2050_liasse/2025/article_2056.catala_fr) (in Catala): 117 of 117 boxes
+  - in Catala: 3T, TA, TB, TC, 3U, TD, TE, TF, 3V, TG, TH, TI, 3X, TM, TN, TO, D3, D4, D5, D6, IJ, IK, IL, IM, 3Y, TP, TQ, TR, 3Z, TS, TT, TU, 4A, 4B, 4C, 4D, 4E, 4F, 4G, 4H, 4J, 4K, 4L, 4M, 4N, 4P, 4R, 4S, 4T, 4U, 4V, 4W, 4X, 4Y, 4Z, 5A, 5B, 5C, 5D, 5E, 5F, 5H, 5J, 5K, EP, EQ, ER, 5R, 5S, 5T, 5U, 5V, 5W, 5X, 5Y, 5Z, TV, TW, TX, 6A, 6B, 6C, 6D, 6E, 6F, 6G, 6H, 9U, 9V, 9W, 9X, 6N, 6P, 6R, 6S, 6T, 6U, 6V, 6W, 6X, 6Y, 6Z, 7A, 7B, TY, TZ, UA, 7C, UB, UC, UD, UF, UG, UH, UJ, UK, 10
 - [tableau n° 2057-SD](formulaires/dgfip/2050_liasse/2025/article_2057.catala_fr) (in Catala): 48 of 48 boxes
   - in Catala: UL, UM, UP, UR, US, UT, UV, UW, VA, UX, UO, Z1, UY, UZ, VM, VB, VN, VP, VC, VR, VS, VT, VU, VV, VD, VE, VF, 7Y, 7Z, VG, VH, 8A, 8B, 8C, 8D, 8E, VW, VX, VQ, 8J, 8K, Z2, 8L, VY, VZ, VJ, VL, VK
-- [tableau n° 2058-A-SD](formulaires/dgfip/2050_liasse/2025/article_2058_a.catala_fr) (in Catala): 62 of 75 boxes
-  - in Catala: WB, WD, WE, XE, WF, WG, RA, WI, XX, XW, WJ, XZ, XY, I7, WL, L7, K7, I8, ZN, WN, WO, XR, WQ, M8, Y1, Y3, WR, WT, WU, WV, WH, WP, WW, XB, I6, WZ, 2A, XA, ZX, ZY, XD, XF, L2, L5, K3, PA, PP, 1F, XC, PC, PB, XS, XG, ZI, Y2, XH, XI, XJ, ZL, XL, XN, XO
-  - not: RB, SW, SU, 44, X9, YH, YA, YC, YB, YD, YI, YL, 39
-- [tableau n° 2058-B-SD](formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr) (in Catala): 29 of 31 boxes
-  - in Catala: K4, K5, K6, YJ, YK, ZV, ZW, 8X, 8Y, 8Z, 9A, 9B, 9C, 9D, 9E, 9F, 9G, 9H, 9J, 9K, 9L, 9M, 9N, 9P, 9R, 9S, 9T, YN, YO
-  - not: ZT, L1
-- [tableau n° 2058-C-SD](formulaires/dgfip/2050_liasse/2025/article_2058_c.catala_fr) (in Catala): 25 of 41 boxes
-  - in Catala: ZB, ZD, ZE, ZF, ZG, ZH, J7, YQ, YR, YS, YT, J8, XQ, YU, SS, YV, ES, ST, ZJ, YW, ZS, 9Z, YX, YY, YZ
-  - not: ZK, XP, ZR, RG, RH, JK, JL, JM, JC, JD, JN, JO, JP, JF, JH, JJ
+- [tableau n° 2058-A-SD](formulaires/dgfip/2050_liasse/2025/article_2058_a.catala_fr) (in Catala): 75 of 75 boxes
+  - in Catala: WB, WD, WE, XE, WF, WG, RA, RB, WI, XX, XW, WJ, XZ, XY, I7, WL, L7, K7, I8, ZN, WN, WO, XR, SW, WQ, SU, M8, Y1, Y3, WR, WT, WU, WV, WH, WP, WW, XB, I6, WZ, 2A, XA, ZX, ZY, XD, XF, L2, L5, K3, PA, PP, 1F, XC, 44, PC, PB, XS, XG, X9, YH, YA, YC, YB, YD, YI, ZI, YL, 39, Y2, XH, XI, XJ, ZL, XL, XN, XO
+- [tableau n° 2058-B-SD](formulaires/dgfip/2050_liasse/2025/article_2058_b.catala_fr) (in Catala): 31 of 31 boxes
+  - in Catala: K4, K5, K6, YJ, YK, ZT, ZV, ZW, 8X, 8Y, 8Z, 9A, 9B, 9C, 9D, 9E, 9F, 9G, 9H, 9J, 9K, 9L, 9M, 9N, 9P, 9R, 9S, 9T, YN, YO, L1
+- [tableau n° 2058-C-SD](formulaires/dgfip/2050_liasse/2025/article_2058_c.catala_fr) (in Catala): 41 of 41 boxes
+  - in Catala: ZB, ZD, ZE, ZF, ZG, ZH, J7, YQ, YR, YS, YT, J8, XQ, YU, SS, YV, ES, ST, ZJ, YW, ZS, 9Z, YX, YY, YZ, ZK, XP, ZR, RG, RH, JK, JL, JM, JC, JD, JN, JO, JP, JF, JH, JJ
 - [tableau n° 2059-A-SD](formulaires/dgfip/2050_liasse/2025/article_2059_a.catala_fr) (in Catala): 8 of 8 boxes
   - in Catala: 13, 14, 15, 16, 17, 18, 19, 20
 - [tableau n° 2059-B-SD](formulaires/dgfip/2050_liasse/2025/article_2059_b.catala_fr) (in Catala): 0 of 0 boxes
 - [tableau n° 2059-C-SD](formulaires/dgfip/2050_liasse/2025/article_2059_c.catala_fr) (in Catala): 0 of 0 boxes
 - [tableau n° 2059-D-SD](formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr) (in Catala): 0 of 0 boxes
-- [tableau n° 2059-E-SD](formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr) (in Catala): 21 of 29 boxes
-  - in Catala: OA, OL, OT, OX, OH, OE, OF, OD, OI, XT, OM, ON, OQ, OR, OS, OZ, OW, O9, OY, OJ, OG
-  - not: YP, YF, YG, RL, EV, GX, EY, HX
+- [tableau n° 2059-E-SD](formulaires/dgfip/2050_liasse/2025/article_2059_e.catala_fr) (in Catala): 29 of 29 boxes
+  - in Catala: YP, YF, YG, RL, OA, OL, OT, OX, OH, OE, OF, OD, OI, XT, OM, ON, OQ, OR, OS, OZ, OW, O9, OY, OJ, OG, EV, GX, EY, HX
 - [tableau n° 2059-F-SD](formulaires/dgfip/2050_liasse/2025/article_2059_f.catala_fr) (in Catala): 6 of 6 boxes
   - in Catala: P1, P3, P2, P4, P5, P6
 - [tableau n° 2059-G-SD](formulaires/dgfip/2050_liasse/2025/article_2059_g.catala_fr) (in Catala): 1 of 1 boxes
@@ -342,47 +290,37 @@ Total: 3157 of 3926 boxes (80 %).
 ### 2033-SD 2025
 
 - [arrondis](formulaires/dgfip/2033_sd/2025/article_arrondis.catala_fr) (in Catala): 0 of 0 boxes
-- [tableau n° 2033-A-SD](formulaires/dgfip/2033_sd/2025/article_2033_a.catala_fr) (in Catala): 47 of 53 boxes
-  - in Catala: 010, 012, 014, 016, 028, 030, 040, 042, 044, 048, 050, 052, 060, 062, 064, 066, 068, 070, 072, 074, 080, 082, 084, 086, 092, 094, 098, 112, 120, 124, 126, 130, 131, 132, 134, 136, 137, 140, 154, 156, 164, 166, 169, 172, 173, 175, 174
-  - not: 193, 195, 197, 182, 199, 184
-- [tableau n° 2033-B-SD](formulaires/dgfip/2033_sd/2025/article_2033_b.catala_fr) (in Catala): 55 of 77 boxes
-  - in Catala: 209, 215, 210, 214, 217, 218, 222, 224, 226, 230, 232, 234, 236, 238, 240, 242, 243, 244, 250, 252, 255, 254, 256, 259, 262, 260, 270, 280, 290, 347, 300, 348, 306, 310, 312, 314, 316, 318, 322, 324, 247, 330, 251, 998, 999, 997, 342, 346, 350, 352, 354, 356, 360, 370, 372
-  - not: 018, 248, 987, 986, 989, 127, 138, 991, 181, 345, 344, 992, 993, 44, 655, 643, 645, 647, 648, 641, 990, 649
-- [tableau n° 2033-C-SD](formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr) (in Catala): 91 of 93 boxes
-  - in Catala: 400, 402, 404, 406, 410, 412, 414, 416, 420, 422, 424, 426, 430, 432, 434, 436, 440, 442, 444, 446, 450, 452, 454, 456, 460, 462, 464, 466, 470, 472, 474, 476, 480, 482, 484, 486, 490, 492, 494, 496, 495, 497, 498, 499, 500, 502, 504, 506, 510, 512, 514, 516, 520, 522, 524, 526, 530, 532, 534, 536, 540, 542, 544, 546, 550, 552, 554, 556, 560, 562, 564, 566, 570, 572, 574, 576, 580, 582, 584, 586, 581, 587, 589, 590, 583, 594, 595, 596, 585, 597, 599
-  - not: 10, 579
-- [tableau n° 2033-D-SD](formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr) (in Catala): 67 of 70 boxes
-  - in Catala: 600, 602, 604, 606, 601, 603, 605, 607, 610, 612, 614, 616, 620, 622, 624, 626, 630, 632, 634, 636, 640, 642, 644, 646, 650, 652, 654, 656, 662, 664, 666, 680, 682, 684, 686, 681, 683, 700, 705, 710, 715, 720, 725, 730, 735, 740, 745, 750, 755, 760, 765, 770, 775, 780, 982, 983, 984, 860, 870, 325, 381, 327, 374, 378, 399, 398, 397
-  - not: 326, 380, 388
-- [tableau n° 2033-E-SD](formulaires/dgfip/2033_sd/2025/article_2033_e.catala_fr) (in Catala): 26 of 33 boxes
-  - in Catala: 657, 651, 108, 118, 119, 105, 106, 115, 143, 113, 111, 116, 153, 144, 121, 145, 125, 310, 133, 148, 128, 135, 150, 152, 137, 117
-  - not: 376, 861, 020, 022, 023, 026, 016
+- [tableau n° 2033-A-SD](formulaires/dgfip/2033_sd/2025/article_2033_a.catala_fr) (in Catala): 53 of 53 boxes
+  - in Catala: 010, 012, 014, 016, 028, 030, 040, 042, 044, 048, 050, 052, 060, 062, 064, 066, 068, 070, 072, 074, 080, 082, 084, 086, 092, 094, 098, 112, 120, 124, 126, 130, 131, 132, 134, 136, 137, 140, 154, 156, 164, 166, 169, 172, 173, 175, 174, 193, 195, 197, 182, 199, 184
+- [tableau n° 2033-B-SD](formulaires/dgfip/2033_sd/2025/article_2033_b.catala_fr) (in Catala): 77 of 77 boxes
+  - in Catala: 018, 209, 215, 210, 214, 217, 218, 222, 224, 226, 230, 232, 234, 236, 238, 240, 242, 243, 244, 250, 252, 255, 254, 256, 259, 262, 260, 270, 280, 290, 347, 300, 348, 306, 310, 312, 314, 316, 318, 322, 324, 247, 248, 330, 251, 998, 999, 997, 987, 342, 986, 989, 127, 138, 991, 181, 345, 344, 992, 993, 44, 346, 350, 655, 643, 645, 647, 648, 641, 990, 649, 352, 354, 356, 360, 370, 372
+- [tableau n° 2033-C-SD](formulaires/dgfip/2033_sd/2025/article_2033_c.catala_fr) (in Catala): 93 of 93 boxes
+  - in Catala: 400, 402, 404, 406, 410, 412, 414, 416, 420, 422, 424, 426, 430, 432, 434, 436, 440, 442, 444, 446, 450, 452, 454, 456, 460, 462, 464, 466, 470, 472, 474, 476, 480, 482, 484, 486, 490, 492, 494, 496, 495, 497, 498, 499, 500, 502, 504, 506, 510, 512, 514, 516, 520, 522, 524, 526, 530, 532, 534, 536, 540, 542, 544, 546, 550, 552, 554, 556, 560, 562, 564, 566, 570, 572, 574, 576, 10, 580, 582, 584, 586, 581, 587, 589, 579, 590, 583, 594, 595, 596, 585, 597, 599
+- [tableau n° 2033-D-SD](formulaires/dgfip/2033_sd/2025/article_2033_d.catala_fr) (in Catala): 70 of 70 boxes
+  - in Catala: 600, 602, 604, 606, 601, 603, 605, 607, 610, 612, 614, 616, 620, 622, 624, 626, 630, 632, 634, 636, 640, 642, 644, 646, 650, 652, 654, 656, 662, 664, 666, 680, 682, 684, 686, 681, 683, 700, 705, 710, 715, 720, 725, 730, 735, 740, 745, 750, 755, 760, 765, 770, 775, 780, 982, 983, 984, 860, 870, 325, 381, 327, 326, 380, 388, 374, 378, 399, 398, 397
+- [tableau n° 2033-E-SD](formulaires/dgfip/2033_sd/2025/article_2033_e.catala_fr) (in Catala): 33 of 33 boxes
+  - in Catala: 376, 657, 651, 861, 108, 118, 119, 105, 106, 115, 143, 113, 111, 116, 153, 144, 121, 145, 125, 310, 133, 148, 128, 135, 150, 152, 137, 117, 020, 022, 023, 026, 016
 - [tableau n° 2033-F-SD](formulaires/dgfip/2033_sd/2025/article_2033_f.catala_fr) (in Catala): 6 of 6 boxes
   - in Catala: 901, 902, 903, 904, 905, 906
 - [tableau n° 2033-G-SD](formulaires/dgfip/2033_sd/2025/article_2033_g.catala_fr) (in Catala): 1 of 1 boxes
   - in Catala: 905
 ### 1447-C-SD 2025
 
-- [déclaration](formulaires/dgfip/1447_c_sd/2025/article_declaration.catala_fr) (in Catala): 3 of 26 boxes
-  - in Catala: 10, 12, 15
-  - not: A1, A2, A3, A4, B1, 11, 13, 14, B2, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, D1, D2, D3
+- [déclaration](formulaires/dgfip/1447_c_sd/2025/article_declaration.catala_fr) (in Catala): 26 of 26 boxes
+  - in Catala: A1, A2, A3, A4, B1, 10, 11, 12, 13, 14, B2, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, D1, D2, D3
 ### 1447-M-SD 2025
 
-- [déclaration](formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr) (in Catala): 3 of 30 boxes
-  - in Catala: 15, 10, 12
-  - not: A1, A2, B1, 18, B2, 11, 13, 14, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, D1, D2, D3
+- [déclaration](formulaires/dgfip/1447_m_sd/2025/article_declaration.catala_fr) (in Catala): 30 of 30 boxes
+  - in Catala: A1, A2, B1, 15, 18, B2, 10, 11, 12, 13, 14, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, D1, D2, D3
 ### 1330-CVAE-SD 2025
 
-- [déclaration](formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr) (in Catala): 2 of 13 boxes
-  - in Catala: A3, B6
-  - not: WW, A2, A4, A5, A6, A7, A8, B1, B2, B3, B4
+- [déclaration](formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr) (in Catala): 13 of 13 boxes
+  - in Catala: WW, A2, A3, B6, A4, A5, A6, A7, A8, B1, B2, B3, B4
 ### 2502-SD 2025
 
-- [déclaration](formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr) (in Catala): 20 of 29 boxes
-  - in Catala: 01, 02, A1, 03, A2, 04, 05, D0, D1, D2, 10, 12, 13, 14, 15, 16, 17, 18, 26, 27
-  - not: 06, 07, 08, 09, 11, 20, 21, 22, 23
+- [déclaration](formulaires/dgfip/2502_sd/2025/article_declaration.catala_fr) (in Catala): 29 of 29 boxes
+  - in Catala: 01, 02, A1, 03, A2, 04, 05, 06, D0, 07, D1, 08, D2, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 26, 27, 20, 21, 22, 23
 ### 1329-DEF 2024
 
-- [déclaration](formulaires/dgfip/1329_def/2024/article_declaration.catala_fr) (in Catala): 26 of 45 boxes
-  - in Catala: 27, 28, A1, A2, A3, D0, 10, I1, 12, I2, I3, I4, J0, J1, J2, J3, J4, L1, 21, L2, 22, L3, 23, L4, 25, 26
-  - not: 01, 02, 03, 05, 06, 07, 08, 09, 11, 13, 14, 15, 16, 17, 18, KO, 19, 20, 24
+- [déclaration](formulaires/dgfip/1329_def/2024/article_declaration.catala_fr) (in Catala): 45 of 45 boxes
+  - in Catala: 27, 28, 01, A1, 02, A2, 03, A3, 05, D0, 06, 07, 08, 09, 10, 11, I1, 12, I2, 13, I3, 14, I4, J0, 15, J1, 16, J2, 17, J3, 18, J4, KO, 19, 20, L1, 21, L2, 22, L3, 23, L4, 24, 25, 26
