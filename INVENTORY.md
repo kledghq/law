@@ -18,20 +18,20 @@ fails when a `calls` row's file no longer imports the function named.
 - **not-suited**: doctrine that cannot be quoted, or a judgment call.
 - **no-rule**: a product choice or a UI limit that looks like a legal value.
 
-**957 rules: 777 call `@kledg/law`.**
+**960 rules: 777 call `@kledg/law`.**
 
 | Domain | Calls @kledg/law | Partly calls | @kledg/law has it, unused | Missing in @kledg/law | Not suited | No rule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [Accounting (PCG)](#accounting-pcg) | 146 | 0 | 0 | 0 | 32 | 18 | 196 |
 | [Bookkeeping and FEC](#bookkeeping-and-fec) | 50 | 0 | 0 | 0 | 8 | 5 | 63 |
 | [VAT](#vat) | 159 | 0 | 0 | 1 | 24 | 11 | 195 |
-| [Corporate tax](#corporate-tax) | 113 | 1 | 0 | 0 | 17 | 3 | 134 |
+| [Corporate tax](#corporate-tax) | 113 | 1 | 3 | 0 | 17 | 3 | 137 |
 | [Local taxes](#local-taxes) | 37 | 0 | 0 | 0 | 5 | 1 | 43 |
 | [Forms](#forms) | 79 | 3 | 0 | 2 | 11 | 4 | 99 |
 | [Company law](#company-law) | 103 | 3 | 0 | 0 | 5 | 3 | 114 |
 | [Remuneration and payroll](#remuneration-and-payroll) | 74 | 0 | 0 | 0 | 5 | 3 | 82 |
 | [Other](#other) | 16 | 1 | 0 | 0 | 10 | 4 | 31 |
-| **Total** | **777** | **8** | **0** | **3** | **117** | **52** | **957** |
+| **Total** | **777** | **8** | **3** | **3** | **117** | **52** | **960** |
 
 ## Differences from the text
 
@@ -661,6 +661,9 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | IS-131 | `lib/provisions/tax.ts:104` `defaultTaxNature` | Default tax nature by account 1514/1521/1516 | none (not cited) | no-rule |  |  |
 | IS-132 | `lib/provisions/tax.ts:163` `nonDeductibleOf / provisionTaxOfYear notices` | Artwork depreciation deductible above 7 600 € only on approved expert finding | CGI art. 39, 1, 5° | calls | `provisionDeductibility` | 7 600 € no longer restated (notices cite the threshold of art. 39, 1, 5°); an artwork without known cost no longer passed as 0: Kledg adds the allowance back and says so (Kledg's choice for missing data) |
 | IS-133 | `lib/general-expenses/law-missing.ts:43` `generalExpensesAccounts / generalExpensesFrames` | PCG accounts and frames of the 2067 statement | CGI ann. IV art. 4 J, 4 K | not-suited |  | no text maps the categories to accounts; the frames are form presentation; thresholds from generalExpensesStatement |
+| IS-135 | `lib/general-expenses/rules.ts:128` `bestPaidPersons / generalExpensesStatement` | 2067-SD lines: the 5 or 10 best-paid persons, columns 1 to 10, their totals and cadre C (expenses and taxable profit of this exercice and the previous one) | CGI art. 54 quater; CGI ann. IV art. 4 J; form 2067-SD and notice 50497#10 | api-unused | `form2067Lines` | Kledg ranks by direct pay + benefits in kind; the form ranks by column 5 (columns 1 to 4). Cadre C and the prorated previous exercice are in form2067Lines |
+| IS-136 | `lib/corporate-tax/form-2573.ts:59` `refundClaims` | 2573-SD: which claims are refundable (immediate refund of SMEs, new and innovative companies, companies in a collective procedure; period expired), legal interest of an early carry-back refund, refund requested, cadres II to IV | CGI art. 220 quinquies, 199 ter B; form 2573-SD | api-unused | `form2573Lines` | Kledg lists the instalment excess and the carry-back term; the form lines and legal interest come from form2573Lines |
+| IS-137 | `lib/corporate-tax/adjustments.ts:479` `manualAdjustments (credit lines)` | 2069-RCI-SD: each reduction or credit on its line, cadre and category, mécénat reduction, CICE formula, totals, annexe III above 10 000 EUR of gifts | CGI art. 238 bis, 244 quater C; form 2069-RCI-SD (not cited) | api-unused | `form2069RciLines` | Kledg takes tax credits as free manual lines; form2069RciLines places them on the 2069-RCI |
 
 ## Local taxes
 
