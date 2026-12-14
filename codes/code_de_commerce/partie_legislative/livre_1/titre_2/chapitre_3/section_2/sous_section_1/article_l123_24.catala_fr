@@ -1,0 +1,89 @@
+> Module Ccom_l123_24
+
+## Code de commerce, article L123-24
+
+_Partie législative ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants. ; Section 2 : De la comptabilité des commerçants ; Sous-section 1 : Des obligations comptables applicables à tous les commerçants._
+
+**Compte bancaire du commerçant.** Le champ CompteBancaire dit qu'un
+commerçant, personne physique ou société commerciale, est tenu de se faire
+ouvrir un compte dans un établissement de crédit ou dans un bureau de
+chèques postaux. Rédaction en vigueur depuis le 4 janvier 2003 ; avant,
+aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml12324_2003_01_04
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application CompteBancaire:
+  entrée date_appréciation contenu date
+  entrée commerçant contenu booléen
+  interne texte contenu Texte
+  résultat compte_obligatoire contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2003-01-04|
+  conséquence égal à Ccoml12324_2003_01_04
+```
+
+### Version à compter du 2003-01-04 | LEGIARTI000006219343
+
+Tout commerçant est tenu de se faire ouvrir un compte dans un établissement de
+crédit ou dans un bureau de chèques postaux.
+
+```catala
+champ d'application CompteBancaire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « Tout commerçant est tenu de se faire ouvrir un compte dans un
+  # établissement de crédit ou dans un bureau de chèques postaux. »
+  définition compte_obligatoire égal à
+    non (texte sous forme AucunTexte) et commerçant
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2003-01-03| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCompte:
+  résultat commerçant contenu CompteBancaire
+  résultat autre contenu CompteBancaire
+  résultat veille contenu CompteBancaire
+
+champ d'application TestCompte:
+  définition commerçant égal à résultat de CompteBancaire avec {
+    -- date_appréciation: |2003-01-04| -- commerçant: vrai }
+  définition autre égal à résultat de CompteBancaire avec {
+    -- date_appréciation: |2026-12-14| -- commerçant: faux }
+  définition veille égal à résultat de CompteBancaire avec {
+    -- date_appréciation: |2003-01-03| -- commerçant: vrai }
+  assertion commerçant.compte_obligatoire
+  assertion non autre.compte_obligatoire
+  assertion non veille.compte_obligatoire
+```

@@ -2,11 +2,11 @@
 
 [Code général des impôts](../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../README.md) › [Première Partie : Impôts d'État](../../../../README.md) › [Titre II : Taxes sur le chiffre d'affaires et taxes assimilées](../../../README.md) › [Chapitre premier : Taxe sur la valeur ajoutée](../../README.md) › [Section VII : Obligations des redevables](../README.md)
 
-15 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+15 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [A : Déclarations d'existence et comptabilité](a/README.md): 1 article
+- [A : Déclarations d'existence et comptabilité](a/README.md): 1 article, 1 in Catala
 - [A bis : Identification des personnes ne remplissant plus les conditions pour bénéficier du régime dérogatoire prévu au 2° du I de l'article 256 bis](a_bis/README.md): 1 article
 - [A quater : Tenue des registres](a_quater/README.md): 3 articles
 - [A ter : Numéro individuel d'identification](a_ter/README.md): 2 articles

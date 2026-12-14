@@ -2,14 +2,14 @@
 
 [Code de commerce](../../../README.md) › [Partie législative](../../README.md) › [LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique.](../README.md)
 
-42 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+42 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [Chapitre Ier : Des infractions concernant les sociétés à responsabilité limitée](chapitre_1/README.md): 5 articles
-- [Chapitre II : Des infractions concernant les sociétés anonymes](chapitre_2/README.md): 14 articles
+- [Chapitre II : Des infractions concernant les sociétés anonymes](chapitre_2/README.md): 14 articles, 1 in Catala
 - [Chapitre III : Des infractions concernant les sociétés en commandite par actions](chapitre_3/README.md): 1 article
-- [Chapitre IV : Des infractions concernant les sociétés par actions simplifiées](chapitre_4/README.md): 3 articles
+- [Chapitre IV : Des infractions concernant les sociétés par actions simplifiées](chapitre_4/README.md): 3 articles, 1 in Catala
 - [Chapitre IV bis : Des infractions concernant les sociétés européennes](chapitre_4_bis/README.md): 1 article
 - [Chapitre V : Des infractions relatives aux valeurs mobilières émises par les sociétés par actions](chapitre_5/README.md): 8 articles
 - [Chapitre VI : Des infractions communes aux diverses formes de sociétés par actions](chapitre_6/README.md): 1 article

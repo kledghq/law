@@ -1,0 +1,129 @@
+> Module Cgi_54_bis
+
+## Code général des impôts, article 54 bis
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; II : Bénéfices industriels et commerciaux ; 4 : Fixation du bénéfice imposable ; A : Exploitants individuels ; c : Régime de l'imposition d'après le bénéfice réel_
+
+**État des véhicules de tourisme et avantages en nature.** Le champ
+ObligationsDéclaratives dit si un contribuable de l'article 53 A (régime
+réel) doit fournir avec la déclaration des résultats de l'exercice l'état de
+l'affectation de chacun des véhicules de tourisme (au sens de l'article
+L. 421-2 du code des impositions sur les biens et services) qui ont figuré à
+son actif ou dont il a assumé les frais au cours de l'exercice (premier
+alinéa), et s'il doit inscrire en comptabilité, sous une forme explicite,
+la nature et la valeur des avantages en nature accordés à son personnel
+(second alinéa). L'amende du défaut de production de l'état est celle de
+l'article 1729 B (150 €, et 15 € par omission ou inexactitude) : l'article
+1763 ne vise pas cet état. Rédaction en vigueur depuis le 1er janvier 2022 ;
+avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi54bis_2022_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ObligationsDéclaratives:
+  entrée date_appréciation contenu date
+  # Contribuable visé à l'article 53 A (bénéfice réel).
+  entrée contribuable_53_a contenu booléen
+  # Véhicules de tourisme à l'actif, ou dont l'entreprise a assumé les frais,
+  # au cours de l'exercice.
+  entrée véhicules_de_tourisme contenu booléen
+  entrée avantages_en_nature contenu booléen
+  interne texte contenu Texte
+  résultat état_des_véhicules contenu booléen
+  résultat inscription_explicite_des_avantages contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi54bis_2022_01_01
+```
+
+### Version à compter du 2022-01-01 | LEGIARTI000044873799
+
+Les contribuables visés à l'article 53 A sont tenus de fournir, en même temps
+que la déclaration des résultats de chaque exercice, un état comportant
+l'indication de l'affectation de chacun des véhicules de tourisme au sens de
+l'article L. 421-2 du code des impositions sur les biens et services ayant
+figuré à leur actif ou dont l'entreprise a assumé les frais au cours de cet
+exercice.
+
+Ces mêmes contribuables doivent obligatoirement inscrire en comptabilité, sous
+une forme explicite, la nature et la valeur des avantages en nature accordés à
+leur personnel.
+
+```catala
+champ d'application ObligationsDéclaratives:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « Les contribuables visés à l'article 53 A sont tenus de fournir, en même
+  # temps que la déclaration des résultats de chaque exercice, un état
+  # comportant l'indication de l'affectation de chacun des véhicules de
+  # tourisme [...] ayant figuré à leur actif ou dont l'entreprise a assumé
+  # les frais au cours de cet exercice. »
+  définition état_des_véhicules égal à
+    non (texte sous forme AucunTexte)
+    et contribuable_53_a et véhicules_de_tourisme
+  # « Ces mêmes contribuables doivent obligatoirement inscrire en
+  # comptabilité, sous une forme explicite, la nature et la valeur des
+  # avantages en nature accordés à leur personnel. »
+  définition inscription_explicite_des_avantages égal à
+    non (texte sous forme AucunTexte)
+    et contribuable_53_a et avantages_en_nature
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestÉtat:
+  résultat véhicules contenu ObligationsDéclaratives
+  résultat sans_véhicule contenu ObligationsDéclaratives
+  résultat micro contenu ObligationsDéclaratives
+  résultat veille contenu ObligationsDéclaratives
+
+champ d'application TestÉtat:
+  définition véhicules égal à résultat de ObligationsDéclaratives avec {
+    -- date_appréciation: |2022-01-01| -- contribuable_53_a: vrai
+    -- véhicules_de_tourisme: vrai -- avantages_en_nature: vrai }
+  définition sans_véhicule égal à résultat de ObligationsDéclaratives avec {
+    -- date_appréciation: |2026-12-31| -- contribuable_53_a: vrai
+    -- véhicules_de_tourisme: faux -- avantages_en_nature: faux }
+  définition micro égal à résultat de ObligationsDéclaratives avec {
+    -- date_appréciation: |2026-12-31| -- contribuable_53_a: faux
+    -- véhicules_de_tourisme: vrai -- avantages_en_nature: vrai }
+  définition veille égal à résultat de ObligationsDéclaratives avec {
+    -- date_appréciation: |2021-12-31| -- contribuable_53_a: vrai
+    -- véhicules_de_tourisme: vrai -- avantages_en_nature: vrai }
+  assertion véhicules.état_des_véhicules
+  assertion véhicules.inscription_explicite_des_avantages
+  assertion non sans_véhicule.état_des_véhicules
+  assertion non micro.état_des_véhicules
+  assertion non veille.état_des_véhicules
+```

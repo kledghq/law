@@ -1,0 +1,107 @@
+> Module Cgi_1695_quater
+
+## Code général des impôts, article 1695 quater
+
+_Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section II : Taxes sur le chiffre d'affaires et taxes assimilées ; IV ter : Paiement de la taxe sur la valeur ajoutée par virement ou par télérèglement_
+
+**Paiement de la taxe sur la valeur ajoutée par télérèglement.** Le
+champ Télérèglement dit si un paiement doit être fait par télérèglement :
+celui de la taxe sur la valeur ajoutée et des taxes assimilées aux taxes sur
+le chiffre d'affaires. Le non-respect est sanctionné par l'article 1738, 1
+(majoration de 0,2 %, 60 € au moins). Rédaction en vigueur du 1er octobre
+2014 au 31 décembre 2026 ; à compter du 1er janvier 2027, la taxe sur la
+valeur ajoutée relève du code des impositions sur les biens et services,
+non écrit ici ; hors de ces dates, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1695quater_2014_10_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Télérèglement:
+  entrée date_appréciation contenu date
+  # Taxe sur la valeur ajoutée ou taxe assimilée aux taxes sur le chiffre
+  # d'affaires.
+  entrée taxe_sur_le_chiffre_d_affaires contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat obligatoire contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2014-10-01|
+  conséquence égal à Cgi1695quater_2014_10_01
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2014-10-01 au 2027-01-01 | LEGIARTI000025170086
+
+Les redevables acquittent la taxe sur la valeur ajoutée ainsi que les taxes
+assimilées aux taxes sur le chiffre d'affaires par télérèglement.
+
+```catala
+champ d'application Télérèglement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « Les redevables acquittent la taxe sur la valeur ajoutée ainsi que les
+  # taxes assimilées aux taxes sur le chiffre d'affaires par
+  # télérèglement. »
+  définition obligatoire égal à applicable et taxe_sur_le_chiffre_d_affaires
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-09-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTélérèglement:
+  résultat tva contenu Télérèglement
+  résultat dernier_jour contenu Télérèglement
+  résultat r2027 contenu Télérèglement
+  résultat autre contenu Télérèglement
+  résultat veille contenu Télérèglement
+
+champ d'application TestTélérèglement:
+  définition tva égal à résultat de Télérèglement avec {
+    -- date_appréciation: |2014-10-01| -- taxe_sur_le_chiffre_d_affaires: vrai }
+  définition dernier_jour égal à résultat de Télérèglement avec {
+    -- date_appréciation: |2026-12-31| -- taxe_sur_le_chiffre_d_affaires: vrai }
+  définition r2027 égal à résultat de Télérèglement avec {
+    -- date_appréciation: |2027-01-01| -- taxe_sur_le_chiffre_d_affaires: vrai }
+  définition autre égal à résultat de Télérèglement avec {
+    -- date_appréciation: |2026-12-14| -- taxe_sur_le_chiffre_d_affaires: faux }
+  définition veille égal à résultat de Télérèglement avec {
+    -- date_appréciation: |2014-09-30| -- taxe_sur_le_chiffre_d_affaires: vrai }
+  assertion tva.obligatoire et dernier_jour.obligatoire
+  assertion non r2027.applicable et non r2027.obligatoire
+  assertion non autre.obligatoire
+  assertion non veille.obligatoire
+```

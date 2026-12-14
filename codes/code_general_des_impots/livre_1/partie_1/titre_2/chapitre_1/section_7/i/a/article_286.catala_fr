@@ -1,0 +1,625 @@
+> Module Cgi_286
+
+## Code général des impôts, article 286
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section VII : Obligations des redevables ; I : Obligations générales ; A : Déclarations d'existence et comptabilité_
+
+**Déclaration de commencement d'activité d'un assujetti à la taxe sur
+la valeur ajoutée (I, 1°).** Le champ DéclarationDExistence donne le dernier
+jour où toute personne assujettie souscrit au bureau désigné la déclaration
+de commencement de ses opérations : dans les quinze jours de leur
+commencement, et dit qu'une déclaration est également obligatoire en cas de
+cessation d'entreprise. Lecture retenue : « dans les quinze jours du
+commencement », le quinzième jour après le premier jour des opérations. Non
+écrits ici : les autres obligations du I (renseignements, livre, logiciels
+de caisse, communication), le II et les suivants. Rédactions en vigueur
+depuis le 1er janvier 2022, identiques sur le 1° du I ; la dernière est
+datée par LEGI jusqu'au 22 février 2222, date conventionnelle de fin ; à
+compter du 1er janvier 2027 l'information du début d'activité relève aussi
+de l'article L. 215-26 du code des impositions sur les biens et services,
+qui renvoie à un décret. Avant 2022, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi286_2022_01_01
+  -- Cgi286_2025_01_01
+  -- Cgi286_2025_02_16
+  -- Cgi286_2025_06_19
+  -- Cgi286_2026_02_21
+  -- Cgi286_2026_06_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DéclarationDExistence:
+  entrée date_appréciation contenu date
+  entrée commencement_des_opérations contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat date_limite contenu date
+  résultat déclaration_de_cessation contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi286_2022_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cgi286_2025_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi286_2025_02_16
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2025-06-19|
+  conséquence égal à Cgi286_2025_06_19
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2026-02-21|
+  conséquence égal à Cgi286_2026_02_21
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2026-06-27|
+  conséquence égal à Cgi286_2026_06_27
+
+  exception version_6
+  définition texte sous condition date_appréciation >= |2222-02-22|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2022-01-01 au 2025-01-01 | LEGIARTI000042914666
+
+I.-Toute personne assujettie à la taxe sur la valeur ajoutée doit :
+
+1° Dans les quinze jours du commencement de ses opérations, souscrire au
+bureau désigné par un arrêté une déclaration conforme au modèle fourni par
+l'administration. Une déclaration est également obligatoire en cas de
+cessation d'entreprise ;
+
+2° Fournir, sur un imprimé remis par l'administration, tous renseignements
+relatifs à son activité professionnelle ;
+
+3° Si elle ne tient pas habituellement une comptabilité permettant de
+déterminer son chiffre d'affaires tel qu'il est défini par le présent
+chapitre, avoir un livre aux pages numérotées sur lequel elle inscrit, jour
+par jour, sans blanc ni rature, le montant de chacune de ses opérations, en
+distinguant, au besoin, ses opérations taxables et celles qui ne le sont pas.
+
+Chaque inscription doit indiquer la date, la désignation sommaire des objets
+vendus, du service rendu ou de l'opération imposable, ainsi que le prix de la
+vente ou de l'achat, ou le montant des courtages, commissions, remises,
+salaires, prix de location, intérêts, escomptes, agios ou autres profits.
+Toutefois, les opérations au comptant peuvent être inscrites globalement en
+comptabilité à la fin de chaque journée lorsqu'elles sont inférieures à 76 €
+pour les ventes au détail et les services rendus à des particuliers. Le
+montant des opérations inscrites sur le livre est totalisé à la fin du mois.
+
+Le livre prescrit ci-dessus ou la comptabilité en tenant lieu, ainsi que les
+pièces justificatives des opérations effectuées par les redevables, notamment
+les factures d'achat, doivent être conservés selon les modalités prévues aux I
+et I bis de l'article L. 102 B du livre des procédures fiscales ;
+
+3° bis Si elle effectue des livraisons de biens et des prestations de services
+ne donnant pas lieu à facturation conformément à l'article 289 du présent code
+et enregistre ces opérations au moyen d'un logiciel ou d'un système de caisse,
+utiliser un logiciel ou un système satisfaisant à des conditions
+d'inaltérabilité, de sécurisation, de conservation et d'archivage des données
+en vue du contrôle de l'administration fiscale, attestées par un certificat
+délivré par un organisme accrédité dans les conditions prévues à l'article L.
+433-4 du code de la consommation ou par une attestation individuelle de
+l'éditeur, conforme à un modèle fixé par l'administration ;
+
+4° Fournir aux agents des impôts, ainsi qu'à ceux des autres services
+financiers désignés par décrets, pour chaque catégorie d'assujettis, tant au
+principal établissement que dans les succursales ou agences, toutes
+justifications nécessaires à la fixation des opérations imposables, sans
+préjudice des dispositions de l'article L. 85 du livre des procédures
+fiscales.
+
+II.-1. Les assujettis bénéficiant d'une franchise de taxe mentionnée à
+l'article 293 B sont dispensés des obligations mentionnées au 3° du I. Ils
+doivent toutefois tenir et, sur demande du service des impôts, présenter un
+registre récapitulé par année, présentant le détail de leurs achats, ainsi
+qu'un livre-journal servi au jour le jour et présentant le détail de leurs
+recettes professionnelles afférentes à ces opérations, appuyés des factures et
+de toutes autres pièces justificatives.
+
+2. Les assujettis bénéficiant d'une franchise de taxe mentionnée à l'article
+293 B, ceux placés sous le régime du remboursement forfaitaire prévu aux
+articles 298 quater et 298 quinquies et ceux effectuant exclusivement des
+opérations ou des prestations exonérées de taxe sur la valeur ajoutée sont
+dispensés de l'obligation mentionnée au 3° bis du I.
+
+III.-L'option formulée au titre du III de l'article 256 C vaut déclaration au
+sens des 1° et 2° du I du présent article pour l'assujetti unique constitué en
+application de l'article 256 C. Elle précise la dénomination, la domiciliation
+et le représentant de l'assujetti unique ainsi que la nature des activités de
+chacun de ses membres. La déclaration comporte la liste des membres ainsi que
+les numéros individuels d'identification à la taxe sur la valeur ajoutée qui
+leur ont été attribués avant leur entrée dans l'assujetti unique.
+
+Chaque membre de l'assujetti unique constitué en application du même article
+256 C est tenu de remplir les obligations mentionnées aux 3°, 3° bis et 4° du
+I du présent article.
+
+### Version du 2025-01-01 au 2025-02-16 | LEGIARTI000048826983
+
+I.-Toute personne assujettie à la taxe sur la valeur ajoutée doit :
+
+1° Dans les quinze jours du commencement de ses opérations, souscrire au
+bureau désigné par un arrêté une déclaration conforme au modèle fourni par
+l'administration. Une déclaration est également obligatoire en cas de
+cessation d'entreprise ;
+
+2° Fournir, sur un imprimé remis par l'administration, tous renseignements
+relatifs à son activité professionnelle ;
+
+3° Si elle ne tient pas habituellement une comptabilité permettant de
+déterminer son chiffre d'affaires tel qu'il est défini par le présent
+chapitre, avoir un livre aux pages numérotées sur lequel elle inscrit, jour
+par jour, sans blanc ni rature, le montant de chacune de ses opérations, en
+distinguant, au besoin, ses opérations taxables et celles qui ne le sont pas.
+
+Chaque inscription doit indiquer la date, la désignation sommaire des objets
+vendus, du service rendu ou de l'opération imposable, ainsi que le prix de la
+vente ou de l'achat, ou le montant des courtages, commissions, remises,
+salaires, prix de location, intérêts, escomptes, agios ou autres profits.
+Toutefois, les opérations au comptant peuvent être inscrites globalement en
+comptabilité à la fin de chaque journée lorsqu'elles sont inférieures à 76 €
+pour les ventes au détail et les services rendus à des particuliers. Le
+montant des opérations inscrites sur le livre est totalisé à la fin du mois.
+
+Le livre prescrit ci-dessus ou la comptabilité en tenant lieu, ainsi que les
+pièces justificatives des opérations effectuées par les redevables, notamment
+les factures d'achat, doivent être conservés selon les modalités prévues aux I
+et I bis de l'article L. 102 B du livre des procédures fiscales ;
+
+3° bis Si elle effectue des livraisons de biens et des prestations de services
+ne donnant pas lieu à facturation conformément à l'article 289 du présent code
+et enregistre ces opérations au moyen d'un logiciel ou d'un système de caisse,
+utiliser un logiciel ou un système satisfaisant à des conditions
+d'inaltérabilité, de sécurisation, de conservation et d'archivage des données
+en vue du contrôle de l'administration fiscale, attestées par un certificat
+délivré par un organisme accrédité dans les conditions prévues à l'article L.
+433-4 du code de la consommation ou par une attestation individuelle de
+l'éditeur, conforme à un modèle fixé par l'administration ;
+
+4° Fournir aux agents des impôts, ainsi qu'à ceux des autres services
+financiers désignés par décrets, pour chaque catégorie d'assujettis, tant au
+principal établissement que dans les succursales ou agences, toutes
+justifications nécessaires à la fixation des opérations imposables, sans
+préjudice des dispositions de l'article L. 85 du livre des procédures
+fiscales.
+
+II.-1 A. Les assujettis bénéficiant d'une franchise de taxe relevant de
+l'article 293 B bis sont dispensés des obligations mentionnées aux 1° et 2° du
+I du présent article lorsqu'ils remplissent, dans l'Etat membre
+d'établissement, les obligations prévues par les dispositions transposant,
+dans cet Etat membre, les 1 et 2 de l'article 284 ter de la directive
+2006/112/ CE du Conseil du 28 novembre 2006 relative au système commun de taxe
+sur la valeur ajoutée.
+
+1. Les assujettis bénéficiant d'une franchise de taxe mentionnée aux articles
+293 B et 293 B bis sont dispensés des obligations mentionnées au 3° du I. Ils
+doivent toutefois tenir et, sur demande du service des impôts, présenter un
+registre récapitulé par année, présentant le détail de leurs achats, ainsi
+qu'un livre-journal servi au jour le jour et présentant le détail de leurs
+recettes professionnelles afférentes à ces opérations, appuyés des factures et
+de toutes autres pièces justificatives.
+
+2. Les assujettis bénéficiant d'une franchise de taxe mentionnée aux articles
+293 B et 293 B bis, ceux placés sous le régime du remboursement forfaitaire
+prévu aux articles 298 quater et 298 quinquies et ceux effectuant
+exclusivement des opérations ou des prestations exonérées de taxe sur la
+valeur ajoutée sont dispensés de l'obligation mentionnée au 3° bis du I.
+
+III.-L'option formulée au titre du III de l'article 256 C vaut déclaration au
+sens des 1° et 2° du I du présent article pour l'assujetti unique constitué en
+application de l'article 256 C. Elle précise la dénomination, la domiciliation
+et le représentant de l'assujetti unique ainsi que la nature des activités de
+chacun de ses membres. La déclaration comporte la liste des membres ainsi que
+les numéros individuels d'identification à la taxe sur la valeur ajoutée qui
+leur ont été attribués avant leur entrée dans l'assujetti unique.
+
+Chaque membre de l'assujetti unique constitué en application du même article
+256 C est tenu de remplir les obligations mentionnées aux 3°, 3° bis et 4° du
+I du présent article.
+
+### Version du 2025-02-16 au 2025-06-19 | LEGIARTI000051203262
+
+I.-Toute personne assujettie à la taxe sur la valeur ajoutée doit :
+
+1° Dans les quinze jours du commencement de ses opérations, souscrire au
+bureau désigné par un arrêté une déclaration conforme au modèle fourni par
+l'administration. Une déclaration est également obligatoire en cas de
+cessation d'entreprise ;
+
+2° Fournir, sur un imprimé remis par l'administration, tous renseignements
+relatifs à son activité professionnelle ;
+
+3° Si elle ne tient pas habituellement une comptabilité permettant de
+déterminer son chiffre d'affaires tel qu'il est défini par le présent
+chapitre, avoir un livre aux pages numérotées sur lequel elle inscrit, jour
+par jour, sans blanc ni rature, le montant de chacune de ses opérations, en
+distinguant, au besoin, ses opérations taxables et celles qui ne le sont pas.
+
+Chaque inscription doit indiquer la date, la désignation sommaire des objets
+vendus, du service rendu ou de l'opération imposable, ainsi que le prix de la
+vente ou de l'achat, ou le montant des courtages, commissions, remises,
+salaires, prix de location, intérêts, escomptes, agios ou autres profits.
+Toutefois, les opérations au comptant peuvent être inscrites globalement en
+comptabilité à la fin de chaque journée lorsqu'elles sont inférieures à 76 €
+pour les ventes au détail et les services rendus à des particuliers. Le
+montant des opérations inscrites sur le livre est totalisé à la fin du mois.
+
+Le livre prescrit ci-dessus ou la comptabilité en tenant lieu, ainsi que les
+pièces justificatives des opérations effectuées par les redevables, notamment
+les factures d'achat, doivent être conservés selon les modalités prévues aux I
+et I bis de l'article L. 102 B du livre des procédures fiscales ;
+
+3° bis Si elle effectue des livraisons de biens et des prestations de services
+ne donnant pas lieu à facturation conformément à l'article 289 du présent code
+et enregistre ces opérations au moyen d'un logiciel ou d'un système de caisse,
+utiliser un logiciel ou un système satisfaisant à des conditions
+d'inaltérabilité, de sécurisation, de conservation et d'archivage des données
+en vue du contrôle de l'administration fiscale, attestées par un certificat
+délivré par un organisme accrédité dans les conditions prévues à l'article L.
+433-4 du code de la consommation ;
+
+4° Fournir aux agents des impôts, ainsi qu'à ceux des autres services
+financiers désignés par décrets, pour chaque catégorie d'assujettis, tant au
+principal établissement que dans les succursales ou agences, toutes
+justifications nécessaires à la fixation des opérations imposables, sans
+préjudice des dispositions de l'article L. 85 du livre des procédures
+fiscales.
+
+II.-1 A. Les assujettis bénéficiant d'une franchise de taxe relevant de
+l'article 293 B bis sont dispensés des obligations mentionnées aux 1° et 2° du
+I du présent article lorsqu'ils remplissent, dans l'Etat membre
+d'établissement, les obligations prévues par les dispositions transposant,
+dans cet Etat membre, les 1 et 2 de l'article 284 ter de la directive
+2006/112/ CE du Conseil du 28 novembre 2006 relative au système commun de taxe
+sur la valeur ajoutée.
+
+1. Les assujettis bénéficiant d'une franchise de taxe mentionnée aux articles
+293 B et 293 B bis sont dispensés des obligations mentionnées au 3° du I. Ils
+doivent toutefois tenir et, sur demande du service des impôts, présenter un
+registre récapitulé par année, présentant le détail de leurs achats, ainsi
+qu'un livre-journal servi au jour le jour et présentant le détail de leurs
+recettes professionnelles afférentes à ces opérations, appuyés des factures et
+de toutes autres pièces justificatives.
+
+2. Les assujettis bénéficiant d'une franchise de taxe mentionnée aux articles
+293 B et 293 B bis, ceux placés sous le régime du remboursement forfaitaire
+prévu aux articles 298 quater et 298 quinquies et ceux effectuant
+exclusivement des opérations ou des prestations exonérées de taxe sur la
+valeur ajoutée sont dispensés de l'obligation mentionnée au 3° bis du I.
+
+III.-L'option formulée au titre du III de l'article 256 C vaut déclaration au
+sens des 1° et 2° du I du présent article pour l'assujetti unique constitué en
+application de l'article 256 C. Elle précise la dénomination, la domiciliation
+et le représentant de l'assujetti unique ainsi que la nature des activités de
+chacun de ses membres. La déclaration comporte la liste des membres ainsi que
+les numéros individuels d'identification à la taxe sur la valeur ajoutée qui
+leur ont été attribués avant leur entrée dans l'assujetti unique.
+
+Chaque membre de l'assujetti unique constitué en application du même article
+256 C est tenu de remplir les obligations mentionnées aux 3°, 3° bis et 4° du
+I du présent article.
+
+### Version du 2025-06-19 au 2026-02-21 | LEGIARTI000051764897
+
+I.-Toute personne assujettie à la taxe sur la valeur ajoutée doit :
+
+1° Dans les quinze jours du commencement de ses opérations, souscrire au
+bureau désigné par un arrêté une déclaration conforme au modèle fourni par
+l'administration. Une déclaration est également obligatoire en cas de
+cessation d'entreprise ;
+
+2° Fournir, sur un imprimé remis par l'administration, tous renseignements
+relatifs à son activité professionnelle ;
+
+3° Si elle ne tient pas habituellement une comptabilité permettant de
+déterminer son chiffre d'affaires tel qu'il est défini par le présent
+chapitre, avoir un livre aux pages numérotées sur lequel elle inscrit, jour
+par jour, sans blanc ni rature, le montant de chacune de ses opérations, en
+distinguant, au besoin, ses opérations taxables et celles qui ne le sont pas.
+
+Chaque inscription doit indiquer la date, la désignation sommaire des objets
+vendus, du service rendu ou de l'opération imposable, ainsi que le prix de la
+vente ou de l'achat, ou le montant des courtages, commissions, remises,
+salaires, prix de location, intérêts, escomptes, agios ou autres profits.
+Toutefois, les opérations au comptant peuvent être inscrites globalement en
+comptabilité à la fin de chaque journée lorsqu'elles sont inférieures à 76 €
+pour les ventes au détail et les services rendus à des particuliers. Le
+montant des opérations inscrites sur le livre est totalisé à la fin du mois.
+
+Le livre prescrit ci-dessus ou la comptabilité en tenant lieu, ainsi que les
+pièces justificatives des opérations effectuées par les redevables, notamment
+les factures d'achat, doivent être conservés selon les modalités prévues aux I
+et I bis de l'article L. 102 B du livre des procédures fiscales ;
+
+3° bis Si elle effectue des livraisons de biens et des prestations de services
+ne donnant pas lieu à facturation conformément à l'article 289 du présent code
+et enregistre ces opérations au moyen d'un logiciel ou d'un système de caisse,
+utiliser un logiciel ou un système satisfaisant à des conditions
+d'inaltérabilité, de sécurisation, de conservation et d'archivage des données
+en vue du contrôle de l'administration fiscale, attestées par un certificat
+délivré par un organisme accrédité dans les conditions prévues à l'article L.
+433-4 du code de la consommation ;
+
+4° Fournir aux agents des impôts, ainsi qu'à ceux des autres services
+financiers désignés par décrets, pour chaque catégorie d'assujettis, tant au
+principal établissement que dans les succursales ou agences, toutes
+justifications nécessaires à la fixation des opérations imposables, sans
+préjudice des dispositions de l'article L. 85 du livre des procédures
+fiscales.
+
+II.-1-0. Les assujettis bénéficiant d'une franchise de taxe relevant de
+l'article 293 B bis sont dispensés des obligations mentionnées aux 1° et 2° du
+I du présent article lorsqu'ils remplissent, dans l'Etat membre
+d'établissement, les obligations prévues par les dispositions transposant,
+dans cet Etat membre, les 1 et 2 de l'article 284 ter de la directive
+2006/112/ CE du Conseil du 28 novembre 2006 relative au système commun de taxe
+sur la valeur ajoutée.
+
+1. Les assujettis bénéficiant d'une franchise de taxe mentionnée aux articles
+293 B et 293 B bis sont dispensés des obligations mentionnées au 3° du I. Ils
+doivent toutefois tenir et, sur demande du service des impôts, présenter un
+registre récapitulé par année, présentant le détail de leurs achats, ainsi
+qu'un livre-journal servi au jour le jour et présentant le détail de leurs
+recettes professionnelles afférentes à ces opérations, appuyés des factures et
+de toutes autres pièces justificatives.
+
+2. Les assujettis bénéficiant d'une franchise de taxe mentionnée aux articles
+293 B et 293 B bis, ceux placés sous le régime du remboursement forfaitaire
+prévu aux articles 298 quater et 298 quinquies et ceux effectuant
+exclusivement des opérations ou des prestations exonérées de taxe sur la
+valeur ajoutée sont dispensés de l'obligation mentionnée au 3° bis du I.
+
+III.-L'option formulée au titre du III de l'article 256 C vaut déclaration au
+sens des 1° et 2° du I du présent article pour l'assujetti unique constitué en
+application de l'article 256 C. Elle précise la dénomination, la domiciliation
+et le représentant de l'assujetti unique ainsi que la nature des activités de
+chacun de ses membres. La déclaration comporte la liste des membres ainsi que
+les numéros individuels d'identification à la taxe sur la valeur ajoutée qui
+leur ont été attribués avant leur entrée dans l'assujetti unique.
+
+Chaque membre de l'assujetti unique constitué en application du même article
+256 C est tenu de remplir les obligations mentionnées aux 3°, 3° bis et 4° du
+I du présent article.
+
+### Version du 2026-02-21 au 2026-06-27 | LEGIARTI000053546765
+
+I.-Toute personne assujettie à la taxe sur la valeur ajoutée doit :
+
+1° Dans les quinze jours du commencement de ses opérations, souscrire au
+bureau désigné par un arrêté une déclaration conforme au modèle fourni par
+l'administration. Une déclaration est également obligatoire en cas de
+cessation d'entreprise ;
+
+2° Fournir, sur un imprimé remis par l'administration, tous renseignements
+relatifs à son activité professionnelle ;
+
+3° Si elle ne tient pas habituellement une comptabilité permettant de
+déterminer son chiffre d'affaires tel qu'il est défini par le présent
+chapitre, avoir un livre aux pages numérotées sur lequel elle inscrit, jour
+par jour, sans blanc ni rature, le montant de chacune de ses opérations, en
+distinguant, au besoin, ses opérations taxables et celles qui ne le sont pas.
+
+Chaque inscription doit indiquer la date, la désignation sommaire des objets
+vendus, du service rendu ou de l'opération imposable, ainsi que le prix de la
+vente ou de l'achat, ou le montant des courtages, commissions, remises,
+salaires, prix de location, intérêts, escomptes, agios ou autres profits.
+Toutefois, les opérations au comptant peuvent être inscrites globalement en
+comptabilité à la fin de chaque journée lorsqu'elles sont inférieures à 76 €
+pour les ventes au détail et les services rendus à des particuliers. Le
+montant des opérations inscrites sur le livre est totalisé à la fin du mois.
+
+Le livre prescrit ci-dessus ou la comptabilité en tenant lieu, ainsi que les
+pièces justificatives des opérations effectuées par les redevables, notamment
+les factures d'achat, doivent être conservés selon les modalités prévues aux I
+et I bis de l'article L. 102 B du livre des procédures fiscales ;
+
+3° bis Si elle effectue des livraisons de biens et des prestations de services
+ne donnant pas lieu à facturation conformément à l'article 289 du présent code
+et enregistre ces opérations au moyen d'un logiciel ou d'un système de caisse,
+utiliser un logiciel ou un système satisfaisant à des conditions
+d'inaltérabilité, de sécurisation, de conservation et d'archivage des données
+en vue du contrôle de l'administration fiscale, attestées par un certificat
+délivré par un organisme accrédité dans les conditions prévues à l'article L.
+433-4 du code de la consommation ou par une attestation individuelle de
+l'éditeur, conforme à un modèle fixé par l'administration ;
+
+4° Fournir aux agents des impôts, ainsi qu'à ceux des autres services
+financiers désignés par décrets, pour chaque catégorie d'assujettis, tant au
+principal établissement que dans les succursales ou agences, toutes
+justifications nécessaires à la fixation des opérations imposables, sans
+préjudice des dispositions de l'article L. 85 du livre des procédures
+fiscales.
+
+II.-1-0. Les assujettis bénéficiant d'une franchise de taxe relevant de
+l'article 293 B bis sont dispensés des obligations mentionnées aux 1° et 2° du
+I du présent article lorsqu'ils remplissent, dans l'Etat membre
+d'établissement, les obligations prévues par les dispositions transposant,
+dans cet Etat membre, les 1 et 2 de l'article 284 ter de la directive
+2006/112/ CE du Conseil du 28 novembre 2006 relative au système commun de taxe
+sur la valeur ajoutée.
+
+1. Les assujettis bénéficiant d'une franchise de taxe mentionnée aux articles
+293 B et 293 B bis sont dispensés des obligations mentionnées au 3° du I. Ils
+doivent toutefois tenir et, sur demande du service des impôts, présenter un
+registre récapitulé par année, présentant le détail de leurs achats, ainsi
+qu'un livre-journal servi au jour le jour et présentant le détail de leurs
+recettes professionnelles afférentes à ces opérations, appuyés des factures et
+de toutes autres pièces justificatives.
+
+2. Les assujettis bénéficiant d'une franchise de taxe mentionnée aux articles
+293 B et 293 B bis, ceux placés sous le régime du remboursement forfaitaire
+prévu aux articles 298 quater et 298 quinquies et ceux effectuant
+exclusivement des opérations ou des prestations exonérées de taxe sur la
+valeur ajoutée sont dispensés de l'obligation mentionnée au 3° bis du I.
+
+III.-L'option formulée au titre du III de l'article 256 C vaut déclaration au
+sens des 1° et 2° du I du présent article pour l'assujetti unique constitué en
+application de l'article 256 C. Elle précise la dénomination, la domiciliation
+et le représentant de l'assujetti unique ainsi que la nature des activités de
+chacun de ses membres. La déclaration comporte la liste des membres ainsi que
+les numéros individuels d'identification à la taxe sur la valeur ajoutée qui
+leur ont été attribués avant leur entrée dans l'assujetti unique.
+
+Chaque membre de l'assujetti unique constitué en application du même article
+256 C est tenu de remplir les obligations mentionnées aux 3°, 3° bis et 4° du
+I du présent article.
+
+### Version du 2026-06-27 au 2222-02-22 | LEGIARTI000054337091
+
+I.-Toute personne assujettie à la taxe sur la valeur ajoutée doit :
+
+1° Dans les quinze jours du commencement de ses opérations, souscrire au
+bureau désigné par un arrêté une déclaration conforme au modèle fourni par
+l'administration. Une déclaration est également obligatoire en cas de
+cessation d'entreprise ;
+
+2° Fournir, sur un imprimé remis par l'administration, tous renseignements
+relatifs à son activité professionnelle ;
+
+3° Si elle ne tient pas habituellement une comptabilité permettant de
+déterminer son chiffre d'affaires tel qu'il est défini par le présent
+chapitre, avoir un livre aux pages numérotées sur lequel elle inscrit, jour
+par jour, sans blanc ni rature, le montant de chacune de ses opérations, en
+distinguant, au besoin, ses opérations taxables et celles qui ne le sont pas.
+
+Chaque inscription doit indiquer la date, la désignation sommaire des objets
+vendus, du service rendu ou de l'opération imposable, ainsi que le prix de la
+vente ou de l'achat, ou le montant des courtages, commissions, remises,
+salaires, prix de location, intérêts, escomptes, agios ou autres profits.
+Toutefois, les opérations au comptant peuvent être inscrites globalement en
+comptabilité à la fin de chaque journée lorsqu'elles sont inférieures à 76 €
+pour les ventes au détail et les services rendus à des particuliers. Le
+montant des opérations inscrites sur le livre est totalisé à la fin du mois.
+
+Le livre prescrit ci-dessus ou la comptabilité en tenant lieu, ainsi que les
+pièces justificatives des opérations effectuées par les redevables, notamment
+les factures d'achat, doivent être conservés selon les modalités prévues aux I
+et I bis de l'article L. 102 B du livre des procédures fiscales ;
+
+3° bis Si elle effectue des livraisons de biens et des prestations de services
+ne donnant pas lieu à facturation conformément à l'article 289 du présent code
+et enregistre ces opérations au moyen d'un logiciel ou d'un système de caisse,
+utiliser un logiciel ou un système satisfaisant à des conditions
+d'inaltérabilité, de sécurisation, de conservation et d'archivage des données
+en vue du contrôle de l'administration fiscale, attestées par un certificat
+délivré par un organisme accrédité dans les conditions prévues à l'article L.
+433-4 du code de la consommation ou par une attestation individuelle de
+l'éditeur, conforme à un modèle fixé par l'administration ;
+
+Les données archivées mentionnées au premier alinéa du présent 3° bis sont
+restituées dans un format répondant aux normes établies par l'administration.
+
+4° Fournir aux agents des impôts, ainsi qu'à ceux des autres services
+financiers désignés par décrets, pour chaque catégorie d'assujettis, tant au
+principal établissement que dans les succursales ou agences, toutes
+justifications nécessaires à la fixation des opérations imposables, sans
+préjudice des dispositions de l'article L. 85 du livre des procédures
+fiscales.
+
+II.-1-0. Les assujettis bénéficiant d'une franchise de taxe relevant de
+l'article 293 B bis sont dispensés des obligations mentionnées aux 1° et 2° du
+I du présent article lorsqu'ils remplissent, dans l'Etat membre
+d'établissement, les obligations prévues par les dispositions transposant,
+dans cet Etat membre, les 1 et 2 de l'article 284 ter de la directive
+2006/112/ CE du Conseil du 28 novembre 2006 relative au système commun de taxe
+sur la valeur ajoutée.
+
+1. Les assujettis bénéficiant d'une franchise de taxe mentionnée aux articles
+293 B et 293 B bis sont dispensés des obligations mentionnées au 3° du I. Ils
+doivent toutefois tenir et, sur demande du service des impôts, présenter un
+registre récapitulé par année, présentant le détail de leurs achats, ainsi
+qu'un livre-journal servi au jour le jour et présentant le détail de leurs
+recettes professionnelles afférentes à ces opérations, appuyés des factures et
+de toutes autres pièces justificatives.
+
+2. Les assujettis bénéficiant d'une franchise de taxe mentionnée aux articles
+293 B et 293 B bis, ceux placés sous le régime du remboursement forfaitaire
+prévu aux articles 298 quater et 298 quinquies et ceux effectuant
+exclusivement des opérations ou des prestations exonérées de taxe sur la
+valeur ajoutée sont dispensés de l'obligation mentionnée au 3° bis du I.
+
+III.-L'option formulée au titre du III de l'article 256 C vaut déclaration au
+sens des 1° et 2° du I du présent article pour l'assujetti unique constitué en
+application de l'article 256 C. Elle précise la dénomination, la domiciliation
+et le représentant de l'assujetti unique ainsi que la nature des activités de
+chacun de ses membres. La déclaration comporte la liste des membres ainsi que
+les numéros individuels d'identification à la taxe sur la valeur ajoutée qui
+leur ont été attribués avant leur entrée dans l'assujetti unique.
+
+Chaque membre de l'assujetti unique constitué en application du même article
+256 C est tenu de remplir les obligations mentionnées aux 3°, 3° bis et 4° du
+I du présent article.
+
+```catala
+champ d'application DéclarationDExistence:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # I, 1° « Dans les quinze jours du commencement de ses opérations,
+  # souscrire au bureau désigné par un arrêté une déclaration conforme au
+  # modèle fourni par l'administration. »
+  définition date_limite égal à commencement_des_opérations + 15 jour
+  # « Une déclaration est également obligatoire en cas de cessation
+  # d'entreprise »
+  définition déclaration_de_cessation égal à applicable
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExistence:
+  résultat r contenu DéclarationDExistence
+  résultat r2022 contenu DéclarationDExistence
+  résultat veille contenu DéclarationDExistence
+
+champ d'application TestExistence:
+  définition r égal à résultat de DéclarationDExistence avec {
+    -- date_appréciation: |2026-12-20| -- commencement_des_opérations: |2026-12-20| }
+  définition r2022 égal à résultat de DéclarationDExistence avec {
+    -- date_appréciation: |2022-01-01| -- commencement_des_opérations: |2022-01-01| }
+  définition veille égal à résultat de DéclarationDExistence avec {
+    -- date_appréciation: |2021-12-31| -- commencement_des_opérations: |2021-12-31| }
+  assertion r.applicable et r.date_limite = |2027-01-04|
+  assertion r.déclaration_de_cessation
+  assertion r2022.date_limite = |2022-01-16|
+  assertion non veille.applicable
+```

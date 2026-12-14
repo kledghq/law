@@ -1,0 +1,169 @@
+> Module Ccom_l441_1
+
+## Code de commerce, article L441-1
+
+_Partie législative ; LIVRE IV : De la liberté des prix et de la concurrence. ; TITRE IV : De la transparence, des pratiques restrictives de concurrence et d'autres pratiques prohibées. ; Chapitre Ier : De la transparence. ; Section 1 : Les conditions générales de vente_
+
+**Communication des conditions générales de vente (II, III) et amende
+(IV).** Le champ CommunicationDesCgv dit si une personne exerçant des
+activités de production, de distribution ou de services doit communiquer ses
+conditions générales de vente à un acheteur qui les demande : quand elle en a
+établi et que l'acheteur les demande pour une activité professionnelle, par
+tout moyen constituant un support durable (II) ; et si un prestataire de
+services doit communiquer la méthode de calcul du prix ou un devis
+suffisamment détaillé, quand le prix ne peut être déterminé a priori ou
+indiqué avec exactitude et que le destinataire le demande (III, troisième
+alinéa). Il donne le plafond de l'amende administrative d'un manquement au
+II : 15 000 € pour une personne physique, 75 000 € pour une personne morale
+(IV). Non écrits ici : le contenu des conditions générales (I) et leur
+différenciation par catégories d'acheteurs (II, second alinéa), que
+l'appelant applique. Rédaction en vigueur depuis le 26 avril 2019 ; avant,
+aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml4411_2019_04_26
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application CommunicationDesCgv:
+  entrée date_appréciation contenu date
+  entrée cgv_établies contenu booléen
+  # Un acheteur les demande pour une activité professionnelle.
+  entrée demande_d_un_acheteur_professionnel contenu booléen
+  # Prestation de services dont le prix ne peut être déterminé a priori ou
+  # indiqué avec exactitude, et le destinataire demande la méthode de calcul.
+  entrée prix_indéterminable_et_demande contenu booléen
+  entrée personne_morale contenu booléen
+  interne texte contenu Texte
+  résultat communication_due contenu booléen
+  résultat support_durable contenu booléen
+  résultat méthode_de_calcul_ou_devis_dû contenu booléen
+  résultat amende_maximale contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-04-26|
+  conséquence égal à Ccoml4411_2019_04_26
+```
+
+### Version à compter du 2019-04-26 | LEGIARTI000038414469
+
+I. - Les conditions générales de vente comprennent notamment les conditions de
+règlement, ainsi que les éléments de détermination du prix tels que le barème
+des prix unitaires et les éventuelles réductions de prix.
+
+II. - Toute personne exerçant des activités de production, de distribution ou
+de services qui établit des conditions générales de vente est tenue de les
+communiquer à tout acheteur qui en fait la demande pour une activité
+professionnelle. Cette communication s'effectue par tout moyen constituant un
+support durable.
+
+Ces conditions générales de vente peuvent être différenciées selon les
+catégories d'acheteurs de produits ou de prestations de services. Dans ce cas,
+l'obligation de communication prescrite au premier alinéa du présent II porte
+uniquement sur les conditions générales de vente applicables à une même
+catégorie d'acheteurs.
+
+III. - Dès lors que les conditions générales de vente sont établies, elles
+constituent le socle unique de la négociation commerciale.
+
+Dans le cadre de cette négociation, les parties peuvent convenir de conditions
+particulières de vente qui ne sont pas soumises à l'obligation de
+communication prescrite au II.
+
+Lorsque le prix d'un service ne peut être déterminé a priori ou indiqué avec
+exactitude, le prestataire de services est tenu de communiquer au destinataire
+qui en fait la demande la méthode de calcul du prix permettant de vérifier ce
+dernier, ou un devis suffisamment détaillé.
+
+IV. - Tout manquement au II est passible d'une amende administrative dont le
+montant ne peut excéder 15 000 € pour une personne physique et 75 000 € pour
+une personne morale.
+
+```catala
+champ d'application CommunicationDesCgv:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « Toute personne [...] qui établit des conditions générales de vente est
+  # tenue de les communiquer à tout acheteur qui en fait la demande pour une
+  # activité professionnelle. »
+  définition communication_due égal à
+    non (texte sous forme AucunTexte)
+    et cgv_établies et demande_d_un_acheteur_professionnel
+  # « Cette communication s'effectue par tout moyen constituant un support
+  # durable. »
+  définition support_durable égal à communication_due
+  # « le prestataire de services est tenu de communiquer au destinataire qui
+  # en fait la demande la méthode de calcul du prix permettant de vérifier
+  # ce dernier, ou un devis suffisamment détaillé »
+  définition méthode_de_calcul_ou_devis_dû égal à
+    non (texte sous forme AucunTexte) et prix_indéterminable_et_demande
+  # « Tout manquement au II est passible d'une amende administrative dont le
+  # montant ne peut excéder 15 000 € pour une personne physique et 75 000 €
+  # pour une personne morale. »
+  définition amende_maximale égal à
+    si texte sous forme AucunTexte alors 0 €
+    sinon si personne_morale alors 75 000 € sinon 15 000 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-04-25| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCgv:
+  résultat demande contenu CommunicationDesCgv
+  résultat sans_cgv contenu CommunicationDesCgv
+  résultat physique contenu CommunicationDesCgv
+  résultat veille contenu CommunicationDesCgv
+
+champ d'application TestCgv:
+  définition demande égal à résultat de CommunicationDesCgv avec {
+    -- date_appréciation: |2019-04-26| -- cgv_établies: vrai
+    -- demande_d_un_acheteur_professionnel: vrai
+    -- prix_indéterminable_et_demande: vrai -- personne_morale: vrai }
+  définition sans_cgv égal à résultat de CommunicationDesCgv avec {
+    -- date_appréciation: |2026-12-14| -- cgv_établies: faux
+    -- demande_d_un_acheteur_professionnel: vrai
+    -- prix_indéterminable_et_demande: faux -- personne_morale: vrai }
+  définition physique égal à résultat de CommunicationDesCgv avec {
+    -- date_appréciation: |2026-12-14| -- cgv_établies: vrai
+    -- demande_d_un_acheteur_professionnel: faux
+    -- prix_indéterminable_et_demande: faux -- personne_morale: faux }
+  définition veille égal à résultat de CommunicationDesCgv avec {
+    -- date_appréciation: |2019-04-25| -- cgv_établies: vrai
+    -- demande_d_un_acheteur_professionnel: vrai
+    -- prix_indéterminable_et_demande: vrai -- personne_morale: vrai }
+  assertion demande.communication_due et demande.support_durable
+  assertion demande.méthode_de_calcul_ou_devis_dû
+  assertion demande.amende_maximale = 75 000 €
+  assertion non sans_cgv.communication_due
+  assertion non physique.communication_due
+  assertion physique.amende_maximale = 15 000 €
+  assertion non veille.communication_due
+  assertion veille.amende_maximale = 0 €
+```

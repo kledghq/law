@@ -1,0 +1,127 @@
+> Module Ccom_l244_1
+
+## Code de commerce, article L244-1
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE IV : Dispositions pénales. ; Chapitre IV : Des infractions concernant les sociétés par actions simplifiées_
+
+**Infractions pénales des sociétés anonymes appliquées aux sociétés par
+actions simplifiées (premier et deuxième alinéas).** Le champ
+ApplicationAuxSas dit si un article du chapitre II du titre IV (infractions
+concernant les sociétés anonymes) s'applique aux sociétés par actions
+simplifiées : les articles L. 242-1 à L. 242-6, L. 242-8 et L. 242-17 à
+L. 242-24 ; et si les peines prévues pour le président, les administrateurs
+ou les directeurs généraux de sociétés anonymes sont applicables au président
+et aux dirigeants de la société par actions simplifiée. L'appelant donne le
+numéro de l'article L. 242-n visé (n). Non écrit ici : le troisième alinéa
+(commissaires aux comptes). Rédaction en vigueur depuis le 1er janvier 2024 ;
+avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml2441_2024_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ApplicationAuxSas:
+  entrée date_appréciation contenu date
+  # n de l'article L. 242-n du code de commerce.
+  entrée article_l242 contenu entier
+  interne texte contenu Texte
+  résultat article_applicable contenu booléen
+  # Peines des présidents, administrateurs et directeurs généraux de société
+  # anonyme applicables au président et aux dirigeants de la société.
+  résultat peines_des_dirigeants_applicables contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2024-01-01|
+  conséquence égal à Ccoml2441_2024_01_01
+```
+
+### Version à compter du 2024-01-01 | LEGIARTI000048539531
+
+Les articles L. 242-1 à L. 242-6, L. 242-8, L. 242-17 à L. 242-24 s'appliquent
+aux sociétés par actions simplifiées.
+
+Les peines prévues pour le président, les administrateurs ou les directeurs
+généraux des sociétés anonymes sont applicables au président et aux dirigeants
+des sociétés par actions simplifiées.
+
+Les articles L. 242-20, L. 821-8 et L. 821-9 s'appliquent aux commissaires aux
+comptes des sociétés par actions simplifiées.
+
+```catala
+champ d'application ApplicationAuxSas:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « Les articles L. 242-1 à L. 242-6, L. 242-8, L. 242-17 à L. 242-24
+  # s'appliquent aux sociétés par actions simplifiées. »
+  définition article_applicable égal à
+    non (texte sous forme AucunTexte)
+    et ((article_l242 >= 1 et article_l242 <= 6)
+        ou article_l242 = 8
+        ou (article_l242 >= 17 et article_l242 <= 24))
+  # « Les peines prévues pour le président, les administrateurs ou les
+  # directeurs généraux des sociétés anonymes sont applicables au président
+  # et aux dirigeants des sociétés par actions simplifiées. »
+  définition peines_des_dirigeants_applicables égal à
+    non (texte sous forme AucunTexte)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2023-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestApplication:
+  résultat l242_6 contenu ApplicationAuxSas
+  résultat l242_7 contenu ApplicationAuxSas
+  résultat l242_8 contenu ApplicationAuxSas
+  résultat l242_24 contenu ApplicationAuxSas
+  résultat l242_25 contenu ApplicationAuxSas
+  résultat veille contenu ApplicationAuxSas
+
+champ d'application TestApplication:
+  définition l242_6 égal à résultat de ApplicationAuxSas avec {
+    -- date_appréciation: |2024-01-01| -- article_l242: 6 }
+  définition l242_7 égal à résultat de ApplicationAuxSas avec {
+    -- date_appréciation: |2026-12-14| -- article_l242: 7 }
+  définition l242_8 égal à résultat de ApplicationAuxSas avec {
+    -- date_appréciation: |2026-12-14| -- article_l242: 8 }
+  définition l242_24 égal à résultat de ApplicationAuxSas avec {
+    -- date_appréciation: |2026-12-14| -- article_l242: 24 }
+  définition l242_25 égal à résultat de ApplicationAuxSas avec {
+    -- date_appréciation: |2026-12-14| -- article_l242: 25 }
+  définition veille égal à résultat de ApplicationAuxSas avec {
+    -- date_appréciation: |2023-12-31| -- article_l242: 6 }
+  assertion l242_6.article_applicable et l242_6.peines_des_dirigeants_applicables
+  assertion non l242_7.article_applicable
+  assertion l242_8.article_applicable
+  assertion l242_24.article_applicable
+  assertion non l242_25.article_applicable
+  assertion non veille.article_applicable
+  assertion non veille.peines_des_dirigeants_applicables
+```

@@ -1,0 +1,140 @@
+> Module Lpf_l47_aa
+
+## Livre des procédures fiscales, article L47 AA
+
+_Partie législative ; Première partie : Partie législative ; Titre II : Le contrôle de l'impôt ; Chapitre premier : Le droit de contrôle de l'administration ; Section III : Modalités d'exercice du droit de contrôle ; 1° : Garanties accordées au contribuable en matière de vérification_
+
+**Examen de comptabilité : envoi du fichier des écritures dans les
+quinze jours (1) et délai de six mois de l'administration (4).** Le champ
+DélaiExamen donne, à partir de la date de réception de l'avis d'examen de
+comptabilité, le dernier jour où le contribuable adresse à l'administration
+une copie des fichiers des écritures comptables (quinze jours), et, à partir
+de la date de réception de cette copie par l'administration, le dernier jour
+où elle envoie une proposition de rectification ou informe de l'absence de
+rectification (six mois). Lecture retenue : « dans un délai de quinze jours à
+compter de » une date, le quinzième jour après elle ; « six mois après », le
+même jour six mois plus tard, le dernier jour du mois quand il n'existe pas.
+L'amende du défaut de transmission est à l'article 1729 D, II du code
+général des impôts. Rédaction en vigueur depuis le 1er janvier 2017 ; avant,
+aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Lpfl47aa_2017_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DélaiExamen:
+  entrée date_appréciation contenu date
+  entrée réception_de_l_avis contenu date
+  # Réception de la copie des fichiers par l'administration.
+  entrée réception_de_la_copie contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat envoi_du_fichier_au_plus_tard contenu date
+  résultat réponse_de_l_administration_au_plus_tard contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2017-01-01|
+  conséquence égal à Lpfl47aa_2017_01_01
+```
+
+### Version à compter du 2017-01-01 | LEGIARTI000033786103
+
+1. Dans un délai de quinze jours à compter de la réception d'un avis d'examen
+de comptabilité, le contribuable adresse à l'administration, sous forme
+dématérialisée répondant aux normes fixées par arrêté du ministre chargé du
+budget, une copie des fichiers des écritures comptables.
+
+2. Si le contribuable ne respecte pas les obligations prévues au 1,
+l'administration peut l'informer que la procédure prévue à l'article L. 13 G
+est annulée.
+
+3. L'administration peut effectuer des tris, classements ainsi que tous
+calculs aux fins de s'assurer de la concordance entre la copie des fichiers
+des écritures comptables et les déclarations fiscales du contribuable. Elle
+peut effectuer des traitements informatiques sur les fichiers transmis par le
+contribuable autres que les fichiers des écritures comptables.
+
+4. Au plus tard six mois après la réception de la copie des fichiers des
+écritures comptables selon les modalités prévues au 1, l'administration envoie
+au contribuable une proposition de rectification ou l'informe de l'absence de
+rectification.
+
+5. Au plus tard lors de l'envoi de la proposition de rectification,
+l'administration informe le contribuable de la nature et du résultat des
+traitements informatiques qui donnent lieu à des rehaussements.
+
+6. Avant la mise en recouvrement ou avant d'informer le contribuable de
+l'absence de rectification, l'administration détruit les copies des fichiers
+transmis.
+
+```catala
+champ d'application DélaiExamen:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # 1. « Dans un délai de quinze jours à compter de la réception d'un avis
+  # d'examen de comptabilité, le contribuable adresse à l'administration
+  # [...] une copie des fichiers des écritures comptables. »
+  définition envoi_du_fichier_au_plus_tard égal à
+    réception_de_l_avis + 15 jour
+  # 4. « Au plus tard six mois après la réception de la copie des fichiers
+  # des écritures comptables [...] l'administration envoie au contribuable
+  # une proposition de rectification ou l'informe de l'absence de
+  # rectification. »
+  définition réponse_de_l_administration_au_plus_tard égal à
+    Date.ajout_arrondi_inférieur de réception_de_la_copie, 6 mois
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExamen:
+  résultat r contenu DélaiExamen
+  résultat fin_de_mois contenu DélaiExamen
+  résultat veille contenu DélaiExamen
+
+champ d'application TestExamen:
+  définition r égal à résultat de DélaiExamen avec {
+    -- date_appréciation: |2017-01-01| -- réception_de_l_avis: |2017-01-01|
+    -- réception_de_la_copie: |2017-01-10| }
+  définition fin_de_mois égal à résultat de DélaiExamen avec {
+    -- date_appréciation: |2026-12-14| -- réception_de_l_avis: |2026-12-20|
+    -- réception_de_la_copie: |2026-08-31| }
+  définition veille égal à résultat de DélaiExamen avec {
+    -- date_appréciation: |2016-12-31| -- réception_de_l_avis: |2016-12-31|
+    -- réception_de_la_copie: |2016-12-31| }
+  assertion r.applicable
+  assertion r.envoi_du_fichier_au_plus_tard = |2017-01-16|
+  assertion r.réponse_de_l_administration_au_plus_tard = |2017-07-10|
+  assertion fin_de_mois.envoi_du_fichier_au_plus_tard = |2027-01-04|
+  assertion fin_de_mois.réponse_de_l_administration_au_plus_tard = |2027-02-28|
+  assertion non veille.applicable
+```

@@ -2,11 +2,11 @@
 
 [Livre des procédures fiscales](../../../../../README.md) › [Partie législative](../../../../README.md) › [Première partie : Partie législative](../../../README.md) › [Titre II : Le contrôle de l'impôt](../../README.md) › [Chapitre premier : Le droit de contrôle de l'administration](../README.md)
 
-24 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+24 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [1° : Garanties accordées au contribuable en matière de vérification](1/README.md): 13 articles
+- [1° : Garanties accordées au contribuable en matière de vérification](1/README.md): 13 articles, 2 in Catala
 - [2° : Actes de procédure](2/README.md): 3 articles
 
 ## Articles

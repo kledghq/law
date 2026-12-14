@@ -1,0 +1,128 @@
+> Module Ccom_l227_12
+> Usage de Ccom_l225_43
+
+## Code de commerce, article L227-12
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre VII : Des sociétés par actions simplifiées._
+
+**Emprunts, découverts et cautions interdits au président et aux
+dirigeants d'une société par actions simplifiée.** Le champ
+OpérationInterdite applique au président et aux dirigeants de la société les
+interdictions de l'article L. 225-43 (module Ccom_l225_43), « dans les
+conditions déterminées par cet article » : emprunt auprès de la société,
+découvert en compte courant ou autrement, cautionnement ou aval de leurs
+engagements envers les tiers, étendus au conjoint, aux ascendants et
+descendants et à toute personne interposée, à peine de nullité du contrat.
+Lecture retenue : le président ou dirigeant personne morale est traité comme
+l'administrateur personne morale de l'article L. 225-43, que l'interdiction
+ne vise pas (« autres que les personnes morales ») ; un compte courant du
+président ou de l'associé dirigeant en débit est un découvert. Restent à
+l'appréciation : la qualité de dirigeant, la personne interposée, les
+conditions normales d'une opération bancaire courante. Rédaction en vigueur
+depuis le 21 septembre 2000.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml22712_2000_09_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application OpérationInterdite:
+  entrée date_appréciation contenu date
+  # Le président ou le dirigeant est une personne morale.
+  entrée personne_morale contenu booléen
+  entrée lien contenu Ccom_l225_43.Lien
+  entrée opération contenu Ccom_l225_43.Opération
+  entrée opération_courante_bancaire contenu booléen
+  interne texte contenu Texte
+  résultat interdite contenu booléen
+  résultat nullité_du_contrat contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2000-09-21|
+  conséquence égal à Ccoml22712_2000_09_21
+```
+
+### Version à compter du 2000-09-21 | LEGIARTI000006227093
+
+Les interdictions prévues à l'article L. 225-43 s'appliquent, dans les
+conditions déterminées par cet article, au président et aux dirigeants de la
+société.
+
+```catala
+champ d'application OpérationInterdite:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « Les interdictions prévues à l'article L. 225-43 s'appliquent, dans les
+  # conditions déterminées par cet article, au président et aux dirigeants
+  # de la société. »
+  définition interdite égal à
+    non (texte sous forme AucunTexte)
+    et (résultat de Ccom_l225_43.OpérationInterdite avec {
+      -- date_appréciation: date_appréciation
+      -- qualité: Ccom_l225_43.Qualité.Administrateur
+      -- personne_morale: personne_morale
+      -- lien: lien
+      -- opération: opération
+      -- opération_courante_bancaire: opération_courante_bancaire
+    }).interdite
+  définition nullité_du_contrat égal à interdite
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2000-09-20| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPrésident:
+  résultat compte_débiteur contenu OpérationInterdite
+  résultat caution_enfant contenu OpérationInterdite
+  résultat président_personne_morale contenu OpérationInterdite
+  résultat autre contenu OpérationInterdite
+
+champ d'application TestPrésident:
+  définition compte_débiteur égal à résultat de OpérationInterdite avec {
+    -- date_appréciation: |2026-12-14| -- personne_morale: faux
+    -- lien: Ccom_l225_43.Lien.LuiMême -- opération: Ccom_l225_43.Opération.Découvert
+    -- opération_courante_bancaire: faux }
+  définition caution_enfant égal à résultat de OpérationInterdite avec {
+    -- date_appréciation: |2026-12-14| -- personne_morale: faux
+    -- lien: Ccom_l225_43.Lien.Descendant -- opération: Ccom_l225_43.Opération.CautionOuAval
+    -- opération_courante_bancaire: faux }
+  définition président_personne_morale égal à résultat de OpérationInterdite avec {
+    -- date_appréciation: |2026-12-14| -- personne_morale: vrai
+    -- lien: Ccom_l225_43.Lien.LuiMême -- opération: Ccom_l225_43.Opération.Emprunt
+    -- opération_courante_bancaire: faux }
+  définition autre égal à résultat de OpérationInterdite avec {
+    -- date_appréciation: |2026-12-14| -- personne_morale: faux
+    -- lien: Ccom_l225_43.Lien.LuiMême -- opération: Ccom_l225_43.Opération.AutreOpération
+    -- opération_courante_bancaire: faux }
+  assertion compte_débiteur.interdite et compte_débiteur.nullité_du_contrat
+  assertion caution_enfant.interdite
+  assertion non président_personne_morale.interdite
+  assertion non autre.interdite
+```

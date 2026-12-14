@@ -2,11 +2,11 @@
 
 [Code général des impôts](../../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../../README.md) › [Première Partie : Impôts d'État](../../../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../../../README.md) › [Chapitre premier : Impôt sur le revenu](../../../README.md) › [Section II : Revenus imposables](../../README.md) › [1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus](../README.md)
 
-58 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+58 articles, 4 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [1 : Produits des actions et parts sociales - Revenus assimilés](1/README.md): 14 articles
+- [1 : Produits des actions et parts sociales - Revenus assimilés](1/README.md): 14 articles, 1 in Catala
 - [1 bis : Jetons de présence et autres rémunérations alloués aux membres du conseil d'administration ou du conseil de surveillance des sociétés anonymes](1_bis/README.md): 1 article
 - [1 quater : Prélèvement sur les dividendes](1_quater/README.md): 1 article, 1 in Catala
 - [2 : Revenus des obligations](2/README.md): 2 articles

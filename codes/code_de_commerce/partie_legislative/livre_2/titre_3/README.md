@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../README.md) › [Partie législative](../../README.md) › [LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique.](../README.md)
 
-205 articles, 13 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+205 articles, 14 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -11,7 +11,7 @@
 - [Chapitre XII : De la mixité dans les instances dirigeantes des sociétés commerciales](chapitre_12/README.md): 1 article
 - [Chapitre préliminaire : Des différentes tailles de sociétés et groupes de sociétés](chapitre_preliminaire/README.md): 2 articles
 - [Chapitre Ier : Du capital variable](chapitre_1/README.md): 8 articles
-- [Chapitre II : Des comptes sociaux](chapitre_2/README.md): 30 articles, 9 in Catala
+- [Chapitre II : Des comptes sociaux](chapitre_2/README.md): 30 articles, 10 in Catala
 - [Chapitre III : Des filiales, des participations et des sociétés contrôlées](chapitre_3/README.md): 50 articles, 4 in Catala
 - [Chapitre IV : De la procédure d'alerte](chapitre_4/README.md): 4 articles
 - [Chapitre VI : De la fusion et de la scission](chapitre_6/README.md): 55 articles

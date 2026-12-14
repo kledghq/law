@@ -1,0 +1,212 @@
+> Module Lpf_l102_c
+
+## Livre des procédures fiscales, article L102 C
+
+_Partie législative ; Première partie : Partie législative ; Titre II : Le contrôle de l'impôt ; Chapitre II bis : Obligation et délais de conservation des documents_
+
+**Lieu de stockage des factures.** Le champ LieuDeStockage dit si les
+factures émises et reçues d'un assujetti peuvent être stockées au lieu que
+l'appelant donne : en France toujours ; hors de France seulement par voie
+électronique garantissant un accès immédiat, complet et en ligne aux
+données (premier alinéa), et pas dans un pays non lié à la France par une
+convention d'assistance mutuelle ou n'offrant pas un droit d'accès en ligne
+immédiat, de téléchargement et d'utilisation des données (deuxième alinéa).
+Il dit aussi si l'assujetti doit déclarer le lieu de stockage, et toute
+modification, avec sa déclaration de résultats : quand le lieu est hors de
+France (troisième alinéa). Lecture retenue : un État membre de l'Union
+européenne est lié à la France par l'assistance mutuelle du droit de
+l'Union, que le quatrième alinéa met sur le même plan qu'une convention. Non
+écrits ici : l'accès en ligne que l'assujetti doit assurer à
+l'administration (quatrième alinéa) et le droit d'accès des autres États
+membres (cinquième). Rédactions en vigueur depuis le 31 mars 2017 et le 1er
+janvier 2027, identiques sur ces règles ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Lpfl102c_2017_03_31
+  -- Lpfl102c_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Lieu:
+  -- France
+  -- UnionEuropéenne
+  # Pays lié à la France par une convention d'assistance mutuelle.
+  -- PaysConventionné
+  -- AutrePays
+
+déclaration champ d'application LieuDeStockage:
+  entrée date_appréciation contenu date
+  entrée lieu contenu Lieu
+  # Stockage par voie électronique garantissant un accès immédiat, complet
+  # et en ligne aux données, avec droit de téléchargement et d'utilisation.
+  entrée électronique_avec_accès_en_ligne contenu booléen
+  interne texte contenu Texte
+  résultat stockage_permis contenu booléen
+  résultat déclaration_du_lieu_requise contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2017-03-31|
+  conséquence égal à Lpfl102c_2017_03_31
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Lpfl102c_2027_01_01
+```
+
+### Version du 2017-03-31 au 2027-01-01 | LEGIARTI000033815236
+
+Pour l'application des dispositions de l'article L. 102 B, les factures émises
+par les assujettis ou, en leur nom et pour leur compte, par leur client ou par
+un tiers, ainsi que toutes les factures qu'ils ont reçues, doivent être
+stockées sur le territoire français, lorsque ce stockage n'est pas effectué
+par voie électronique garantissant un accès immédiat, complet et en ligne aux
+données concernées.
+
+Les assujettis ne peuvent stocker les factures transmises par voie
+électronique dans un pays non lié à la France par une convention prévoyant une
+assistance mutuelle ou n'offrant pas un droit d'accès en ligne immédiat, de
+téléchargement et d'utilisation de l'ensemble des données concernées.
+
+Les assujettis sont tenus de déclarer, en même temps que leur déclaration de
+résultats ou de bénéfices, le lieu de stockage de leurs factures ainsi que
+toute modification de ce lieu lorsque celui-ci est situé hors de France.
+
+Tout assujetti stockant ses factures par voie électronique sur le territoire
+français ou sur le territoire d'un autre Etat membre de l'Union européenne ou
+d'un pays lié à la France par une convention prévoyant une assistance mutuelle
+s'assure que l'administration a, à des fins de contrôle, un accès en ligne
+permettant le téléchargement et l'utilisation des données stockées.
+
+A des fins de contrôle, les autorités compétentes des Etats membres de l'Union
+européenne ont un droit d'accès par voie électronique, de téléchargement et
+d'utilisation des factures émises ou reçues, stockées sur le territoire
+français par ou pour le compte d'un assujetti qui est redevable de la taxe sur
+le chiffre d'affaires dans ces Etats membres ou qui y est établi.
+
+Un décret en Conseil d'Etat détermine et fixe les conditions et modalités
+d'application du présent article.
+
+### Version à compter du 2027-01-01 | LEGIARTI000053189500
+
+Pour l'application des dispositions de l'article L. 102 B, les factures émises
+par les assujettis ou, en leur nom et pour leur compte, par leur client ou par
+un tiers, ainsi que toutes les factures qu'ils ont reçues, doivent être
+stockées sur le territoire français, lorsque ce stockage n'est pas effectué
+par voie électronique garantissant un accès immédiat, complet et en ligne aux
+données concernées.
+
+Les assujettis ne peuvent stocker les factures transmises par voie
+électronique dans un pays non lié à la France par une convention prévoyant une
+assistance mutuelle ou n'offrant pas un droit d'accès en ligne immédiat, de
+téléchargement et d'utilisation de l'ensemble des données concernées.
+
+Les assujettis sont tenus de déclarer, en même temps que leur déclaration de
+résultats ou de bénéfices, le lieu de stockage de leurs factures ainsi que
+toute modification de ce lieu lorsque celui-ci est situé hors de France.
+
+Tout assujetti stockant ses factures par voie électronique sur le territoire
+français ou sur le territoire d'un autre Etat membre de l'Union européenne ou
+d'un pays lié à la France par une convention prévoyant une assistance mutuelle
+s'assure que l'administration a, à des fins de contrôle, un accès en ligne
+permettant le téléchargement et l'utilisation des données stockées.
+
+A des fins de contrôle, les autorités compétentes des Etats membres de l'Union
+européenne ont un droit d'accès par voie électronique, de téléchargement et
+d'utilisation des factures émises ou reçues, stockées sur le territoire
+français par ou pour le compte d'un assujetti qui est redevable de la taxe sur
+la valeur ajoutée dans ces Etats membres ou qui y est établi.
+
+Un décret en Conseil d'Etat détermine et fixe les conditions et modalités
+d'application du présent article.
+
+```catala
+champ d'application LieuDeStockage:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « doivent être stockées sur le territoire français, lorsque ce stockage
+  # n'est pas effectué par voie électronique garantissant un accès immédiat,
+  # complet et en ligne aux données concernées » ; « Les assujettis ne
+  # peuvent stocker les factures transmises par voie électronique dans un
+  # pays non lié à la France par une convention prévoyant une assistance
+  # mutuelle ou n'offrant pas un droit d'accès en ligne immédiat, de
+  # téléchargement et d'utilisation de l'ensemble des données concernées. »
+  définition stockage_permis égal à
+    non (texte sous forme AucunTexte)
+    et (selon lieu sous forme
+        -- France: vrai
+        -- UnionEuropéenne: électronique_avec_accès_en_ligne
+        -- PaysConventionné: électronique_avec_accès_en_ligne
+        -- AutrePays: faux)
+  # « Les assujettis sont tenus de déclarer, en même temps que leur
+  # déclaration de résultats ou de bénéfices, le lieu de stockage de leurs
+  # factures ainsi que toute modification de ce lieu lorsque celui-ci est
+  # situé hors de France. »
+  définition déclaration_du_lieu_requise égal à
+    non (texte sous forme AucunTexte) et non (lieu sous forme France)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-03-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLieu:
+  résultat france contenu LieuDeStockage
+  résultat ue contenu LieuDeStockage
+  résultat ue_papier contenu LieuDeStockage
+  résultat autre contenu LieuDeStockage
+  résultat r2027 contenu LieuDeStockage
+  résultat veille contenu LieuDeStockage
+
+champ d'application TestLieu:
+  définition france égal à résultat de LieuDeStockage avec {
+    -- date_appréciation: |2017-03-31| -- lieu: France
+    -- électronique_avec_accès_en_ligne: faux }
+  définition ue égal à résultat de LieuDeStockage avec {
+    -- date_appréciation: |2026-12-14| -- lieu: UnionEuropéenne
+    -- électronique_avec_accès_en_ligne: vrai }
+  définition ue_papier égal à résultat de LieuDeStockage avec {
+    -- date_appréciation: |2026-12-14| -- lieu: UnionEuropéenne
+    -- électronique_avec_accès_en_ligne: faux }
+  définition autre égal à résultat de LieuDeStockage avec {
+    -- date_appréciation: |2026-12-14| -- lieu: AutrePays
+    -- électronique_avec_accès_en_ligne: vrai }
+  définition r2027 égal à résultat de LieuDeStockage avec {
+    -- date_appréciation: |2027-01-01| -- lieu: PaysConventionné
+    -- électronique_avec_accès_en_ligne: vrai }
+  définition veille égal à résultat de LieuDeStockage avec {
+    -- date_appréciation: |2017-03-30| -- lieu: France
+    -- électronique_avec_accès_en_ligne: vrai }
+  assertion france.stockage_permis et non france.déclaration_du_lieu_requise
+  assertion ue.stockage_permis et ue.déclaration_du_lieu_requise
+  assertion non ue_papier.stockage_permis
+  assertion non autre.stockage_permis
+  assertion r2027.stockage_permis et r2027.déclaration_du_lieu_requise
+  assertion non veille.stockage_permis
+```

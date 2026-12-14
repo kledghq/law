@@ -96,6 +96,16 @@
  *   (facturation-electronique.ts): décret n° 2008-1354 art. 3, loi
  *   n° 2022-1157 art. 26, décret n° 2022-1299 art. 3, CGI ann. II 242
  *   nonies A, M, O and P, CGI ann. IV 41 septies C, D, G, M and P;
+ * - communicationRefusalFine, fecAtAuditStart, auditCopiesDeadline,
+ *   remoteAuditDeadlines, fecFine, computerisedAccountsAudit,
+ *   invoiceStorageIntegrity, invoiceStoragePlace, undisclosedBeneficiaryFine,
+ *   excessDistributionBeneficiaries, electronicFilingRequired,
+ *   electronicPaymentRequired, vehicleStatementRequired, lateDocumentFine,
+ *   vatExistenceDeadline, isForbiddenDirectorLoan, interimDividendAllowed,
+ *   dividendAllowed, smeSubscriptionStatement, bankAccountRequired
+ *   (controle-fiscal.ts): CGI 54 bis, 117, 286, 1649 quater
+ *   B quater, 1681 septies, 1695 quater, 1729 B, 1729 D, 1734, 1759; LPF L13,
+ *   L47 A, L47 AA, L102 B bis, L102 C; C. com. L225-43, L227-12, L232-12; CGI ann. III 46 AI bis; C. com. L123-24;
  * - feesReturnAmounts (ir-regimes.ts): CGI 240, 1 and 1 bis;
  * - das2Columns, das2AmountToDeclare, das2BeneficiaryListed
  *   (formulaires-das2.ts): form DAS2-T-SD 2025 and 2026 and its remarks;
@@ -138,6 +148,7 @@ export * from './api/pcg-comptes.js'
 export * from './api/pcg-plan-de-comptes.js'
 export * from './api/pcg-etats.js'
 export * from './api/derniers.js'
+export * from './api/controle-fiscal.js'
 export * from './api/tenue-comptable.js'
 export * from './api/fec.js'
 export * from './api/salaire-minimum.js'

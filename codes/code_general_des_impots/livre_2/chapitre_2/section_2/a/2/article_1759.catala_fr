@@ -1,0 +1,113 @@
+> Module Cgi_1759
+
+## Code général des impôts, article 1759
+
+_Livre II : Recouvrement de l'impôt ; Chapitre II : Pénalités ; Section II : Dispositions particulières ; A : Impôts directs et taxes assimilées ; 2 : Amendes fiscales_
+
+**Amende pour distributions à des bénéficiaires non révélés.** Le champ
+Amende donne l'amende due par une société passible de l'impôt sur les
+sociétés qui verse ou distribue des revenus à des personnes dont elle ne
+révèle pas l'identité contrairement aux articles 117 et 240 : 100 % des
+sommes versées ou distribuées, 75 % quand l'entreprise a spontanément fait
+figurer leur montant dans sa déclaration de résultat. Lecture retenue :
+l'amende est arrondie au centime. Rédaction en vigueur depuis le 1er janvier
+2006 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1759_2006_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Amende:
+  entrée date_appréciation contenu date
+  # Sommes versées ou distribuées dont les bénéficiaires ne sont pas révélés.
+  entrée sommes contenu argent
+  # Montant figurant spontanément dans la déclaration de résultat.
+  entrée déclarées_spontanément contenu booléen
+  interne texte contenu Texte
+  résultat taux contenu décimal
+  résultat amende contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2006-01-01|
+  conséquence égal à Cgi1759_2006_01_01
+```
+
+### Version à compter du 2006-01-01 | LEGIARTI000035225961
+
+Les sociétés et les autres personnes morales passibles de l'impôt sur les
+sociétés qui versent ou distribuent, directement ou par l'intermédiaire de
+tiers, des revenus à des personnes dont, contrairement aux dispositions des
+articles 117 et 240, elles ne révèlent pas l'identité, sont soumises à une
+amende égale à 100 % des sommes versées ou distribuées. Lorsque l'entreprise a
+spontanément fait figurer dans sa déclaration de résultat le montant des
+sommes en cause, le taux de l'amende est ramené à 75 %.
+
+```catala
+champ d'application Amende:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « une amende égale à 100 % des sommes versées ou distribuées. Lorsque
+  # l'entreprise a spontanément fait figurer dans sa déclaration de résultat
+  # le montant des sommes en cause, le taux de l'amende est ramené à 75 %. »
+  définition taux égal à
+    si texte sous forme AucunTexte alors 0,0
+    sinon si déclarées_spontanément alors 75 % sinon 100 %
+  définition amende égal à sommes * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2005-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAmende:
+  résultat plein contenu Amende
+  résultat spontané contenu Amende
+  résultat grand contenu Amende
+  résultat veille contenu Amende
+
+champ d'application TestAmende:
+  définition plein égal à résultat de Amende avec {
+    -- date_appréciation: |2006-01-01| -- sommes: 12 345,67 €
+    -- déclarées_spontanément: faux }
+  définition spontané égal à résultat de Amende avec {
+    -- date_appréciation: |2026-12-14| -- sommes: 10 000 €
+    -- déclarées_spontanément: vrai }
+  # 2^31 centimes dépassés.
+  définition grand égal à résultat de Amende avec {
+    -- date_appréciation: |2026-12-14| -- sommes: 40 000 000 €
+    -- déclarées_spontanément: vrai }
+  définition veille égal à résultat de Amende avec {
+    -- date_appréciation: |2005-12-31| -- sommes: 10 000 €
+    -- déclarées_spontanément: faux }
+  assertion plein.amende = 12 345,67 €
+  assertion spontané.amende = 7 500 €
+  assertion grand.amende = 30 000 000 €
+  assertion veille.amende = 0 €
+```

@@ -2,13 +2,13 @@
 
 [Livre des procédures fiscales](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Première partie : Partie législative](../../../../README.md) › [Titre II : Le contrôle de l'impôt](../../../README.md) › [Chapitre premier : Le droit de contrôle de l'administration](../../README.md) › [Section III : Modalités d'exercice du droit de contrôle](../README.md)
 
-13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+13 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
 - [Article L47](article_l47.md)
-- [Article L47 A](article_l47_a.md)
-- [Article L47 AA](article_l47_aa.md)
+- [Article L47 A](article_l47_a.catala_fr): in Catala, module Lpf_l47_a
+- [Article L47 AA](article_l47_aa.catala_fr): in Catala, module Lpf_l47_aa
 - [Article L47 AB](article_l47_ab.md)
 - [Article L47 B](article_l47_b.md)
 - [Article L47 C](article_l47_c.md)
