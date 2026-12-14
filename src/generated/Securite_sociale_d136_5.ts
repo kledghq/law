@@ -20,35 +20,45 @@ import * as stdlibFr from "./Stdlib_fr.js"
 
 const $P0 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 27, 12, 27, 17, ["Code de la sécurité sociale, article D136-5"])
 const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 34, 12, 34, 22, ["Code de la sécurité sociale, article D136-5"])
-const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 35, 12, 35, 20, ["Code de la sécurité sociale, article D136-5"])
-const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 36, 12, 36, 30, ["Code de la sécurité sociale, article D136-5"])
-const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 44, 27, 44, 37, ["Texte applicable", "Code de la sécurité sociale, article D136-5"])
-const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 49, 22, 49, 53, ["Texte applicable", "Code de la sécurité sociale, article D136-5"])
-const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 65, 5, 66, 57, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D136-5"])
-const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 70, 5, 70, 10, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D136-5"])
-const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 70, 5, 70, 53, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D136-5"])
-const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 73, 30, 73, 76, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D136-5"])
-const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 76, 5, 76, 48, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D136-5"])
-const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 84, 12, 84, 17, ["Tests", "Code de la sécurité sociale, article D136-5"])
-const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 88, 5, 89, 52, ["Tests", "Code de la sécurité sociale, article D136-5"])
-const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 90, 3, 90, 40, ["Tests", "Code de la sécurité sociale, article D136-5"])
-const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 96, 12, 96, 13, ["Tests", "Code de la sécurité sociale, article D136-5"])
-const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 99, 23, 102, 4, ["Tests", "Code de la sécurité sociale, article D136-5"])
-const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 103, 3, 103, 25, ["Tests", "Code de la sécurité sociale, article D136-5"])
-const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 104, 3, 104, 34, ["Tests", "Code de la sécurité sociale, article D136-5"])
-const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 105, 3, 105, 44, ["Tests", "Code de la sécurité sociale, article D136-5"])
-const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 109, 12, 109, 13, ["Tests", "Code de la sécurité sociale, article D136-5"])
-const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 112, 23, 115, 4, ["Tests", "Code de la sécurité sociale, article D136-5"])
-const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 116, 3, 116, 34, ["Tests", "Code de la sécurité sociale, article D136-5"])
-const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 117, 3, 117, 44, ["Tests", "Code de la sécurité sociale, article D136-5"])
-const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 121, 12, 121, 13, ["Tests", "Code de la sécurité sociale, article D136-5"])
-const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 125, 23, 128, 4, ["Tests", "Code de la sécurité sociale, article D136-5"])
-const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 129, 3, 129, 29, ["Tests", "Code de la sécurité sociale, article D136-5"])
-const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 130, 3, 130, 29, ["Tests", "Code de la sécurité sociale, article D136-5"])
-const $P27 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 134, 12, 134, 13, ["Tests", "Code de la sécurité sociale, article D136-5"])
-const $P28 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 137, 23, 140, 4, ["Tests", "Code de la sécurité sociale, article D136-5"])
-const $P29 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 141, 3, 141, 35, ["Tests", "Code de la sécurité sociale, article D136-5"])
-const $P30 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 142, 3, 142, 48, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 37, 12, 37, 29, ["Code de la sécurité sociale, article D136-5"])
+const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 38, 12, 38, 28, ["Code de la sécurité sociale, article D136-5"])
+const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 39, 12, 39, 20, ["Code de la sécurité sociale, article D136-5"])
+const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 40, 12, 40, 30, ["Code de la sécurité sociale, article D136-5"])
+const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 48, 27, 48, 37, ["Texte applicable", "Code de la sécurité sociale, article D136-5"])
+const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 53, 22, 53, 53, ["Texte applicable", "Code de la sécurité sociale, article D136-5"])
+const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 69, 5, 70, 57, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D136-5"])
+const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 74, 5, 74, 10, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D136-5"])
+const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 74, 5, 74, 53, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D136-5"])
+const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 77, 39, 77, 75, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D136-5"])
+const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 78, 30, 78, 57, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D136-5"])
+const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 80, 38, 80, 71, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D136-5"])
+const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 81, 40, 81, 66, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D136-5"])
+const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 89, 12, 89, 17, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 93, 5, 94, 52, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 95, 3, 95, 40, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 101, 12, 101, 13, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 104, 23, 107, 4, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 108, 3, 108, 25, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 109, 3, 109, 34, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 110, 3, 110, 44, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 114, 12, 114, 13, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 117, 23, 120, 4, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 121, 3, 121, 34, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 122, 3, 122, 44, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P27 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 126, 12, 126, 13, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P28 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 130, 23, 133, 4, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P29 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 134, 3, 134, 29, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P30 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 135, 3, 135, 29, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P31 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 139, 12, 139, 13, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P32 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 142, 23, 145, 4, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P33 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 146, 3, 146, 35, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P34 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 147, 3, 147, 48, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P35 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 153, 12, 153, 13, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P36 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 154, 12, 154, 17, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P37 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 157, 23, 158, 57, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P38 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 160, 27, 161, 57, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P39 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 162, 3, 162, 71, ["Tests", "Code de la sécurité sociale, article D136-5"])
+const $P40 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr", 163, 3, 163, 74, ["Tests", "Code de la sécurité sociale, article D136-5"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -64,6 +74,8 @@ export interface TexteApplicable {
 
 export interface BornesAbattement {
   readonly applicable: boolean;
+  readonly fractionPlancher: R.Decimal;
+  readonly fractionPlafond: R.Decimal;
   readonly plancher: R.Money;
   readonly plafondAbattement: R.Money;
 }
@@ -86,6 +98,11 @@ export interface Test2024 {
 
 export interface TestAuDelaDe2Puissance31 {
   readonly r: BornesAbattement;
+}
+
+export interface TestFractions {
+  readonly r: BornesAbattement;
+  readonly avant: BornesAbattement;
 }
 
 export interface TexteApplicableIn {
@@ -112,7 +129,10 @@ export interface Test2024In {
 export interface TestAuDelaDe2Puissance31In {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30];
+export interface TestFractionsIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -123,12 +143,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2024, 7, 7)) >= 0)) {
-    texte1 = R.present([R.inj("Securitesocialed1365_2024_07_07", R.UNIT, 1), loc[5]] as const);
+    texte1 = R.present([R.inj("Securitesocialed1365_2024_07_07", R.UNIT, 1), loc[7]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[4]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[6]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -155,19 +175,23 @@ export function bornesAbattement(bornesAbattementIn: BornesAbattementIn): Bornes
   let applicable1!: Texte;
   let arg!: any;
   let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let fractionPlancher!: R.Decimal;
+  let fractionPlancher__1!: R.Decimal;
+  let fractionPlancher__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let fractionPlafond!: R.Decimal;
+  let fractionPlafond__1!: R.Decimal;
+  let fractionPlafond__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
   let plancher!: R.Money;
-  let plancher__1!: R.Money;
-  let plancher__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let plancher__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let plafondAbattement!: R.Money;
-  let plafondAbattement__1!: R.Money;
-  let plafondAbattement__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let plafondAbattement__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   dateAppreciation = bornesAbattementIn.dateAppreciationIn;
   plafond = bornesAbattementIn.plafondIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[6]] as const);
+  texte = R.present([result1.texte, loc[8]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[9]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -179,7 +203,7 @@ export function bornesAbattement(bornesAbattementIn: BornesAbattementIn): Bornes
   else if (applicable1.tag === "Securitesocialed1365_2024_07_07") {
     applicable__1 = (R.compareDate(dateAppreciation, R.date(2025, 1, 1)) >= 0);
   }
-  applicable__2 = R.present([applicable__1, loc[8]] as const);
+  applicable__2 = R.present([applicable__1, loc[10]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -188,32 +212,48 @@ export function bornesAbattement(bornesAbattementIn: BornesAbattementIn): Bornes
     applicable = arg[0];
   }
   if (applicable) {
-    plancher__1 = R.multMonRat(plafond, R.Decimal.of("11/625"));
+    fractionPlancher__1 = R.Decimal.of("11/625");
   } else {
-     plancher__1 = BigInt(0);
+     fractionPlancher__1 = R.Decimal.of("0");
   }
-  plancher__2 = R.present([plancher__1, loc[9]] as const);
-  if (plancher__2.tag === "Absent") {
+  fractionPlancher__2 = R.present([fractionPlancher__1, loc[11]] as const);
+  if (fractionPlancher__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
-  else if (plancher__2.tag === "Present") {
-    arg = plancher__2.value;
-    plancher = arg[0];
+  else if (fractionPlancher__2.tag === "Present") {
+    arg = fractionPlancher__2.value;
+    fractionPlancher = arg[0];
   }
   if (applicable) {
-    plafondAbattement__1 = R.multMonRat(plafond, R.Decimal.of("13/10"));
+    fractionPlafond__1 = R.Decimal.of("13/10");
   } else {
-     plafondAbattement__1 = BigInt(0);
+     fractionPlafond__1 = R.Decimal.of("0");
   }
-  plafondAbattement__2 = R.present([plafondAbattement__1, loc[10]] as const);
-  if (plafondAbattement__2.tag === "Absent") {
+  fractionPlafond__2 = R.present([fractionPlafond__1, loc[13]] as const);
+  if (fractionPlafond__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
-  else if (plafondAbattement__2.tag === "Present") {
-    arg = plafondAbattement__2.value;
+  else if (fractionPlafond__2.tag === "Present") {
+    arg = fractionPlafond__2.value;
+    fractionPlafond = arg[0];
+  }
+  plancher__1 = R.present([R.multMonRat(plafond, fractionPlancher), loc[12]] as const);
+  if (plancher__1.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (plancher__1.tag === "Present") {
+    arg = plancher__1.value;
+    plancher = arg[0];
+  }
+  plafondAbattement__1 = R.present([R.multMonRat(plafond, fractionPlafond), loc[14]] as const);
+  if (plafondAbattement__1.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (plafondAbattement__1.tag === "Present") {
+    arg = plafondAbattement__1.value;
     plafondAbattement = arg[0];
   }
-  return { applicable: applicable, plancher: plancher, plafondAbattement: plafondAbattement };
+  return { applicable: applicable, fractionPlancher: fractionPlancher, fractionPlafond: fractionPlafond, plancher: plancher, plafondAbattement: plafondAbattement };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -225,9 +265,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2024, 7, 6) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[12]] as const);
+  texte__1 = R.present([result1.texte, loc[16]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[15]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -241,7 +281,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[13]);
+    R.error("AssertionFailed", loc[17]);
   }
   return { texte: texte };
 }
@@ -253,10 +293,10 @@ export function test2026(test2026In: Test2026In): Test2026 {
   let r__1!: R.Option<readonly [BornesAbattement, R.SourcePosition]>;
   let arg!: readonly [BornesAbattement, R.SourcePosition];
   result = bornesAbattement({ dateAppreciationIn: R.date(2026, 6, 30), plafondIn: BigInt(4806000) });
-  result1 = { applicable: result.applicable, plancher: result.plancher, plafondAbattement: result.plafondAbattement };
-  r__1 = R.present([result1, loc[15]] as const);
+  result1 = { applicable: result.applicable, fractionPlancher: result.fractionPlancher, fractionPlafond: result.fractionPlafond, plancher: result.plancher, plafondAbattement: result.plafondAbattement };
+  r__1 = R.present([result1, loc[19]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[18]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -264,15 +304,15 @@ export function test2026(test2026In: Test2026In): Test2026 {
   }
   if ((!r.applicable)) {
     r;
-    R.error("AssertionFailed", loc[16]);
+    R.error("AssertionFailed", loc[20]);
   }
   if ((!(r.plancher === BigInt(84586)))) {
     r;
-    R.error("AssertionFailed", loc[17]);
+    R.error("AssertionFailed", loc[21]);
   }
   if ((!(r.plafondAbattement === BigInt(6247800)))) {
     r;
-    R.error("AssertionFailed", loc[18]);
+    R.error("AssertionFailed", loc[22]);
   }
   return { r: r };
 }
@@ -284,10 +324,10 @@ export function test2025(test2025In: Test2025In): Test2025 {
   let r__1!: R.Option<readonly [BornesAbattement, R.SourcePosition]>;
   let arg!: readonly [BornesAbattement, R.SourcePosition];
   result = bornesAbattement({ dateAppreciationIn: R.date(2025, 1, 1), plafondIn: BigInt(4710000) });
-  result1 = { applicable: result.applicable, plancher: result.plancher, plafondAbattement: result.plafondAbattement };
-  r__1 = R.present([result1, loc[20]] as const);
+  result1 = { applicable: result.applicable, fractionPlancher: result.fractionPlancher, fractionPlafond: result.fractionPlafond, plancher: result.plancher, plafondAbattement: result.plafondAbattement };
+  r__1 = R.present([result1, loc[24]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[23]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -295,11 +335,11 @@ export function test2025(test2025In: Test2025In): Test2025 {
   }
   if ((!(r.plancher === BigInt(82896)))) {
     r;
-    R.error("AssertionFailed", loc[21]);
+    R.error("AssertionFailed", loc[25]);
   }
   if ((!(r.plafondAbattement === BigInt(6123000)))) {
     r;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[26]);
   }
   return { r: r };
 }
@@ -311,10 +351,10 @@ export function test2024(test2024In: Test2024In): Test2024 {
   let r__1!: R.Option<readonly [BornesAbattement, R.SourcePosition]>;
   let arg!: readonly [BornesAbattement, R.SourcePosition];
   result = bornesAbattement({ dateAppreciationIn: R.date(2024, 12, 31), plafondIn: BigInt(4636800) });
-  result1 = { applicable: result.applicable, plancher: result.plancher, plafondAbattement: result.plafondAbattement };
-  r__1 = R.present([result1, loc[24]] as const);
+  result1 = { applicable: result.applicable, fractionPlancher: result.fractionPlancher, fractionPlafond: result.fractionPlafond, plancher: result.plancher, plafondAbattement: result.plafondAbattement };
+  r__1 = R.present([result1, loc[28]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[27]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -322,11 +362,11 @@ export function test2024(test2024In: Test2024In): Test2024 {
   }
   if ((!(!r.applicable))) {
     r;
-    R.error("AssertionFailed", loc[25]);
+    R.error("AssertionFailed", loc[29]);
   }
   if ((!(r.plancher === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[30]);
   }
   return { r: r };
 }
@@ -338,10 +378,10 @@ export function testAuDelaDe2Puissance31(testAuDelaDe2Puissance31In: TestAuDelaD
   let r__1!: R.Option<readonly [BornesAbattement, R.SourcePosition]>;
   let arg!: readonly [BornesAbattement, R.SourcePosition];
   result = bornesAbattement({ dateAppreciationIn: R.date(2026, 6, 30), plafondIn: BigInt(3000000000) });
-  result1 = { applicable: result.applicable, plancher: result.plancher, plafondAbattement: result.plafondAbattement };
-  r__1 = R.present([result1, loc[28]] as const);
+  result1 = { applicable: result.applicable, fractionPlancher: result.fractionPlancher, fractionPlafond: result.fractionPlafond, plancher: result.plancher, plafondAbattement: result.plafondAbattement };
+  r__1 = R.present([result1, loc[32]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[31]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -349,13 +389,54 @@ export function testAuDelaDe2Puissance31(testAuDelaDe2Puissance31In: TestAuDelaD
   }
   if ((!(r.plancher === BigInt(52800000)))) {
     r;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[33]);
   }
   if ((!(r.plafondAbattement === BigInt(3900000000)))) {
     r;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[34]);
   }
   return { r: r };
+}
+
+export function testFractions(testFractionsIn: TestFractionsIn): TestFractions {
+  let r!: BornesAbattement;
+  let result!: BornesAbattement;
+  let result1!: BornesAbattement;
+  let r__1!: R.Option<readonly [BornesAbattement, R.SourcePosition]>;
+  let arg!: readonly [BornesAbattement, R.SourcePosition];
+  let avant!: BornesAbattement;
+  let result__1!: BornesAbattement;
+  let result1__1!: BornesAbattement;
+  let avant__1!: R.Option<readonly [BornesAbattement, R.SourcePosition]>;
+  result = bornesAbattement({ dateAppreciationIn: R.date(2025, 1, 1), plafondIn: BigInt(0) });
+  result1 = { applicable: result.applicable, fractionPlancher: result.fractionPlancher, fractionPlafond: result.fractionPlafond, plancher: result.plancher, plafondAbattement: result.plafondAbattement };
+  r__1 = R.present([result1, loc[37]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[35]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  result__1 = bornesAbattement({ dateAppreciationIn: R.date(2024, 12, 31), plafondIn: BigInt(0) });
+  result1__1 = { applicable: result__1.applicable, fractionPlancher: result__1.fractionPlancher, fractionPlafond: result__1.fractionPlafond, plancher: result__1.plancher, plafondAbattement: result__1.plafondAbattement };
+  avant__1 = R.present([result1__1, loc[38]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[36]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!((R.compareRat(r.fractionPlancher, R.Decimal.of("11/625")) === 0) && (R.compareRat(r.fractionPlafond, R.Decimal.of("13/10")) === 0)))) {
+    r;
+    R.error("AssertionFailed", loc[39]);
+  }
+  if ((!((R.compareRat(avant.fractionPlancher, R.Decimal.of("0")) === 0) && (R.compareRat(avant.fractionPlafond, R.Decimal.of("0")) === 0)))) {
+    avant;
+    R.error("AssertionFailed", loc[40]);
+  }
+  return { r: r, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -364,9 +445,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[11], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[15], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[11], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -379,13 +460,21 @@ export const __tests: Record<string, () => unknown> = {
       test20261;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(test20261.r.fractionPlancher, R.Decimal.of("11/625")) === 0))) {
+      test20261;
+      R.error("AssertionFailed", loc[2], "Automatic test for fraction_plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(test20261.r.fractionPlafond, R.Decimal.of("13/10")) === 0))) {
+      test20261;
+      R.error("AssertionFailed", loc[3], "Automatic test for fraction_plafond: inconsistency between interpreter and runtime detected");
+    }
     if ((!(test20261.r.plancher === BigInt(84586)))) {
       test20261;
-      R.error("AssertionFailed", loc[2], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(test20261.r.plafondAbattement === BigInt(6247800)))) {
       test20261;
-      R.error("AssertionFailed", loc[3], "Automatic test for plafond_abattement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for plafond_abattement: inconsistency between interpreter and runtime detected");
     }
     test2026Test = test20261;
     return test2026Test;
@@ -398,13 +487,21 @@ export const __tests: Record<string, () => unknown> = {
       test20251;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(test20251.r.fractionPlancher, R.Decimal.of("11/625")) === 0))) {
+      test20251;
+      R.error("AssertionFailed", loc[2], "Automatic test for fraction_plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(test20251.r.fractionPlafond, R.Decimal.of("13/10")) === 0))) {
+      test20251;
+      R.error("AssertionFailed", loc[3], "Automatic test for fraction_plafond: inconsistency between interpreter and runtime detected");
+    }
     if ((!(test20251.r.plancher === BigInt(82896)))) {
       test20251;
-      R.error("AssertionFailed", loc[2], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(test20251.r.plafondAbattement === BigInt(6123000)))) {
       test20251;
-      R.error("AssertionFailed", loc[3], "Automatic test for plafond_abattement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for plafond_abattement: inconsistency between interpreter and runtime detected");
     }
     test2025Test = test20251;
     return test2025Test;
@@ -417,13 +514,21 @@ export const __tests: Record<string, () => unknown> = {
       test20241;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(test20241.r.fractionPlancher, R.Decimal.of("0")) === 0))) {
+      test20241;
+      R.error("AssertionFailed", loc[2], "Automatic test for fraction_plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(test20241.r.fractionPlafond, R.Decimal.of("0")) === 0))) {
+      test20241;
+      R.error("AssertionFailed", loc[3], "Automatic test for fraction_plafond: inconsistency between interpreter and runtime detected");
+    }
     if ((!(test20241.r.plancher === BigInt(0)))) {
       test20241;
-      R.error("AssertionFailed", loc[2], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(test20241.r.plafondAbattement === BigInt(0)))) {
       test20241;
-      R.error("AssertionFailed", loc[3], "Automatic test for plafond_abattement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for plafond_abattement: inconsistency between interpreter and runtime detected");
     }
     test2024Test = test20241;
     return test2024Test;
@@ -436,16 +541,71 @@ export const __tests: Record<string, () => unknown> = {
       testAuDelaDe2Puissance311;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testAuDelaDe2Puissance311.r.fractionPlancher, R.Decimal.of("11/625")) === 0))) {
+      testAuDelaDe2Puissance311;
+      R.error("AssertionFailed", loc[2], "Automatic test for fraction_plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testAuDelaDe2Puissance311.r.fractionPlafond, R.Decimal.of("13/10")) === 0))) {
+      testAuDelaDe2Puissance311;
+      R.error("AssertionFailed", loc[3], "Automatic test for fraction_plafond: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testAuDelaDe2Puissance311.r.plancher === BigInt(52800000)))) {
       testAuDelaDe2Puissance311;
-      R.error("AssertionFailed", loc[2], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAuDelaDe2Puissance311.r.plafondAbattement === BigInt(3900000000)))) {
       testAuDelaDe2Puissance311;
-      R.error("AssertionFailed", loc[3], "Automatic test for plafond_abattement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for plafond_abattement: inconsistency between interpreter and runtime detected");
     }
     testAuDelaDe2Puissance31Test = testAuDelaDe2Puissance311;
     return testAuDelaDe2Puissance31Test;
+  },
+  "TestFractions": () => {
+    let testFractions1!: TestFractions;
+    let testFractionsTest!: TestFractions;
+    testFractions1 = testFractions({  });
+    if ((!(testFractions1.r.applicable === true))) {
+      testFractions1;
+      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testFractions1.r.fractionPlancher, R.Decimal.of("11/625")) === 0))) {
+      testFractions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for fraction_plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testFractions1.r.fractionPlafond, R.Decimal.of("13/10")) === 0))) {
+      testFractions1;
+      R.error("AssertionFailed", loc[3], "Automatic test for fraction_plafond: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFractions1.r.plancher === BigInt(0)))) {
+      testFractions1;
+      R.error("AssertionFailed", loc[4], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFractions1.r.plafondAbattement === BigInt(0)))) {
+      testFractions1;
+      R.error("AssertionFailed", loc[5], "Automatic test for plafond_abattement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFractions1.avant.applicable === false))) {
+      testFractions1;
+      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testFractions1.avant.fractionPlancher, R.Decimal.of("0")) === 0))) {
+      testFractions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for fraction_plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testFractions1.avant.fractionPlafond, R.Decimal.of("0")) === 0))) {
+      testFractions1;
+      R.error("AssertionFailed", loc[3], "Automatic test for fraction_plafond: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFractions1.avant.plancher === BigInt(0)))) {
+      testFractions1;
+      R.error("AssertionFailed", loc[4], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFractions1.avant.plafondAbattement === BigInt(0)))) {
+      testFractions1;
+      R.error("AssertionFailed", loc[5], "Automatic test for plafond_abattement: inconsistency between interpreter and runtime detected");
+    }
+    testFractionsTest = testFractions1;
+    return testFractionsTest;
   },
 }
 

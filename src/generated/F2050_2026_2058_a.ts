@@ -36,104 +36,120 @@ const $P13 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr"
 const $P14 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 97, 12, 97, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
 const $P15 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 98, 12, 98, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
 const $P16 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 99, 12, 99, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P17 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 148, 12, 148, 17, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P18 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 150, 12, 150, 19, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P19 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 152, 12, 152, 19, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P20 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 153, 12, 153, 25, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P21 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 159, 5, 159, 97, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P22 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 163, 5, 164, 14, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P23 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 166, 5, 167, 14, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P24 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 172, 5, 172, 102, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P25 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 177, 5, 177, 121, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P26 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 182, 5, 182, 95, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P27 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 184, 5, 184, 104, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P28 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 188, 5, 189, 38, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P29 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 189, 7, 189, 38, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P30 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 193, 5, 193, 110, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P31 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 195, 5, 195, 100, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P32 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 198, 30, 198, 79, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P33 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 198, 52, 198, 79, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P34 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 202, 30, 202, 88, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P35 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 203, 30, 203, 88, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P36 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 208, 5, 210, 78, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P37 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 212, 5, 219, 39, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P38 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 224, 5, 225, 56, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P39 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 227, 5, 230, 51, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P40 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 234, 30, 234, 49, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P41 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 235, 30, 235, 49, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P42 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1068, 5, 1096, 50, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P43 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1097, 29, 1097, 77, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P44 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1098, 29, 1098, 78, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P45 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1100, 5, 1105, 28, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P46 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1113, 12, 1113, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P47 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1119, 23, 1131, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P48 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1132, 3, 1132, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P49 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1133, 3, 1133, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P50 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1134, 3, 1134, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P51 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1135, 3, 1135, 31, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P52 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1136, 3, 1136, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P53 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1137, 3, 1137, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P54 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1138, 3, 1138, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P55 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1139, 3, 1139, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P56 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1140, 3, 1140, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P57 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1141, 3, 1141, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P58 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1142, 3, 1142, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P59 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1143, 3, 1143, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P60 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1147, 12, 1147, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P61 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1152, 23, 1164, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P62 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1165, 3, 1165, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P63 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1166, 3, 1166, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P64 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1167, 3, 1167, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P65 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1171, 12, 1171, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P66 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1175, 23, 1187, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P67 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1188, 3, 1188, 50, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P68 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1189, 3, 1189, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P69 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1190, 3, 1190, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P70 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1194, 12, 1194, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P71 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1200, 23, 1212, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P72 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1213, 3, 1213, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P73 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1214, 3, 1214, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P74 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1215, 3, 1215, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P75 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1216, 3, 1216, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P76 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1217, 3, 1217, 51, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P77 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1218, 3, 1218, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P78 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1219, 3, 1219, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P79 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1220, 3, 1220, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P80 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1221, 3, 1221, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P81 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1225, 12, 1225, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P82 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1228, 23, 1240, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P83 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1241, 3, 1241, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P84 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1242, 3, 1242, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P85 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1246, 12, 1246, 19, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P86 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1247, 12, 1247, 19, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P87 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1250, 29, 1251, 42, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P88 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1252, 29, 1253, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P89 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1254, 3, 1254, 45, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P90 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1255, 3, 1255, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P91 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1256, 3, 1256, 32, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P92 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1257, 3, 1257, 45, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P93 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1258, 3, 1258, 28, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P94 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1259, 3, 1259, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P95 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1263, 12, 1263, 22, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P96 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1264, 12, 1264, 20, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P97 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1265, 12, 1265, 22, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P98 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1266, 12, 1266, 22, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P99 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1267, 12, 1267, 16, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P100 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1270, 32, 1271, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P101 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1272, 3, 1272, 67, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P102 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1272, 13, 1272, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P103 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1273, 30, 1274, 58, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P104 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1275, 3, 1275, 67, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P105 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1275, 13, 1275, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P106 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1276, 32, 1277, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P107 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1278, 3, 1278, 65, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P108 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1278, 13, 1278, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P109 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1279, 32, 1280, 49, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P110 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1281, 3, 1281, 61, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P111 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1281, 13, 1281, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P112 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1282, 26, 1283, 57, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P113 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1284, 3, 1284, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P114 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1284, 13, 1284, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P17 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 158, 12, 158, 17, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P18 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 160, 12, 160, 19, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P19 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 162, 12, 162, 19, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P20 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 165, 12, 165, 19, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P21 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 166, 12, 166, 25, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P22 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 172, 5, 172, 97, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P23 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 176, 5, 177, 14, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P24 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 179, 5, 180, 14, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P25 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 185, 5, 185, 102, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P26 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 190, 5, 190, 121, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P27 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 195, 5, 195, 95, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P28 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 197, 5, 197, 104, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P29 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 201, 5, 202, 38, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P30 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 202, 7, 202, 38, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P31 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 206, 5, 206, 110, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P32 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 208, 5, 208, 100, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P33 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 211, 30, 211, 79, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P34 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 211, 52, 211, 79, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P35 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 215, 30, 215, 88, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P36 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 216, 30, 216, 88, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P37 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 221, 5, 223, 78, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P38 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 225, 5, 232, 39, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P39 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 237, 5, 238, 56, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P40 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 240, 5, 243, 51, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P41 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 247, 30, 247, 49, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P42 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 248, 30, 248, 49, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P43 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1081, 5, 1118, 44, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P44 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1119, 29, 1119, 77, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P45 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1120, 29, 1120, 78, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P46 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1121, 29, 1121, 80, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P47 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1123, 5, 1129, 28, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P48 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1137, 12, 1137, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P49 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1143, 23, 1155, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P50 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1156, 3, 1156, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P51 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1157, 3, 1157, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P52 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1158, 3, 1158, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P53 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1159, 3, 1159, 31, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P54 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1160, 3, 1160, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P55 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1161, 3, 1161, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P56 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1162, 3, 1162, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P57 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1163, 3, 1163, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P58 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1164, 3, 1164, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P59 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1165, 3, 1165, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P60 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1166, 3, 1166, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P61 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1167, 3, 1167, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P62 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1171, 12, 1171, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P63 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1176, 23, 1188, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P64 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1189, 3, 1189, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P65 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1190, 3, 1190, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P66 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1191, 3, 1191, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P67 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1195, 12, 1195, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P68 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1199, 23, 1211, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P69 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1212, 3, 1212, 50, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P70 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1213, 3, 1213, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P71 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1214, 3, 1214, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P72 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1218, 12, 1218, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P73 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1224, 23, 1236, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P74 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1237, 3, 1237, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P75 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1238, 3, 1238, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P76 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1239, 3, 1239, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P77 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1240, 3, 1240, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P78 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1241, 3, 1241, 51, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P79 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1242, 3, 1242, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P80 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1243, 3, 1243, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P81 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1244, 3, 1244, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P82 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1245, 3, 1245, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P83 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1249, 12, 1249, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P84 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1252, 23, 1264, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P85 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1265, 3, 1265, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P86 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1266, 3, 1266, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P87 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1270, 12, 1270, 19, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P88 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1271, 12, 1271, 19, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P89 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1274, 29, 1275, 42, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P90 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1276, 29, 1277, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P91 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1278, 3, 1278, 45, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P92 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1279, 3, 1279, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P93 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1280, 3, 1280, 32, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P94 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1281, 3, 1281, 45, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P95 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1282, 3, 1282, 28, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P96 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1283, 3, 1283, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P97 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1287, 12, 1287, 22, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P98 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1288, 12, 1288, 20, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P99 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1289, 12, 1289, 22, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P100 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1290, 12, 1290, 22, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P101 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1291, 12, 1291, 16, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P102 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1294, 32, 1295, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P103 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1296, 3, 1296, 67, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P104 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1296, 13, 1296, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P105 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1297, 30, 1298, 58, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P106 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1299, 3, 1299, 67, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P107 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1299, 13, 1299, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P108 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1300, 32, 1301, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P109 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1302, 3, 1302, 65, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P110 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1302, 13, 1302, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P111 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1303, 32, 1304, 49, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P112 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1305, 3, 1305, 61, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P113 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1305, 13, 1305, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P114 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1306, 26, 1307, 57, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P115 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1308, 3, 1308, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P116 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1308, 13, 1308, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P117 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1314, 12, 1314, 22, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P118 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1315, 12, 1315, 23, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P119 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1316, 12, 1316, 22, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P120 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1319, 32, 1320, 55, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P121 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1321, 33, 1322, 56, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P122 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1323, 32, 1324, 51, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P123 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1325, 3, 1325, 71, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P124 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1325, 13, 1325, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P125 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1326, 3, 1326, 69, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P126 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1326, 13, 1326, 40, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P127 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1327, 3, 1327, 67, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P128 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1327, 13, 1327, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P129 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1328, 3, 1328, 57, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P130 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1329, 3, 1329, 35, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
 
 export type Retraitement =
   | R.Enum<"ImpotSurLesSocietes", R.Unit>
@@ -148,7 +164,10 @@ export type Retraitement =
   | R.Enum<"ProduitsDesSocietesMeres", R.Unit>
   | R.Enum<"QuotePartDeFraisEtCharges", R.Unit>
   | R.Enum<"DegrevementDImpotSurLesSocietes", R.Unit>
-  | R.Enum<"TaxeSurLesActifsNonProfessionnels", R.Unit>;
+  | R.Enum<"TaxeSurLesActifsNonProfessionnels", R.Unit>
+  | R.Enum<"PlusValueNetteLongTermeTauxZero", R.Unit>
+  | R.Enum<"MoinsValueNetteLongTermeTauxZero", R.Unit>
+  | R.Enum<"QuotePartPlusValuesTauxZero", R.Unit>;
 export const Retraitement = {
   ImpotSurLesSocietes: (v: R.Unit): Retraitement => R.inj("ImpotSurLesSocietes", v, 0),
   TaxeSurLesVehiculesDesSocietes: (v: R.Unit): Retraitement => R.inj("TaxeSurLesVehiculesDesSocietes", v, 1),
@@ -163,6 +182,9 @@ export const Retraitement = {
   QuotePartDeFraisEtCharges: (v: R.Unit): Retraitement => R.inj("QuotePartDeFraisEtCharges", v, 10),
   DegrevementDImpotSurLesSocietes: (v: R.Unit): Retraitement => R.inj("DegrevementDImpotSurLesSocietes", v, 11),
   TaxeSurLesActifsNonProfessionnels: (v: R.Unit): Retraitement => R.inj("TaxeSurLesActifsNonProfessionnels", v, 12),
+  PlusValueNetteLongTermeTauxZero: (v: R.Unit): Retraitement => R.inj("PlusValueNetteLongTermeTauxZero", v, 13),
+  MoinsValueNetteLongTermeTauxZero: (v: R.Unit): Retraitement => R.inj("MoinsValueNetteLongTermeTauxZero", v, 14),
+  QuotePartPlusValuesTauxZero: (v: R.Unit): Retraitement => R.inj("QuotePartPlusValuesTauxZero", v, 15),
 } as const
 
 export type LigneDuTableau =
@@ -176,7 +198,9 @@ export type LigneDuTableau =
   | R.Enum<"LigneWI", R.Unit>
   | R.Enum<"LigneWU", R.Unit>
   | R.Enum<"LigneXA", R.Unit>
-  | R.Enum<"LigneWQ", R.Unit>;
+  | R.Enum<"LigneWQ", R.Unit>
+  | R.Enum<"LigneWH", R.Unit>
+  | R.Enum<"LigneZN", R.Unit>;
 export const LigneDuTableau = {
   LigneI7: (v: R.Unit): LigneDuTableau => R.inj("LigneI7", v, 0),
   LigneWD: (v: R.Unit): LigneDuTableau => R.inj("LigneWD", v, 1),
@@ -189,6 +213,8 @@ export const LigneDuTableau = {
   LigneWU: (v: R.Unit): LigneDuTableau => R.inj("LigneWU", v, 8),
   LigneXA: (v: R.Unit): LigneDuTableau => R.inj("LigneXA", v, 9),
   LigneWQ: (v: R.Unit): LigneDuTableau => R.inj("LigneWQ", v, 10),
+  LigneWH: (v: R.Unit): LigneDuTableau => R.inj("LigneWH", v, 11),
+  LigneZN: (v: R.Unit): LigneDuTableau => R.inj("LigneZN", v, 12),
 } as const
 
 export interface ResultatFiscal {
@@ -214,6 +240,7 @@ export interface LigneDuRetraitement {
   readonly ligne: LigneDuTableau;
   readonly dontZi: boolean;
   readonly case2a: boolean;
+  readonly caseM8: boolean;
   readonly reintegration: boolean;
 }
 
@@ -248,6 +275,12 @@ export interface TestNouveauxRetraitements {
   readonly dividendes: LigneDuRetraitement;
   readonly quotePart: LigneDuRetraitement;
   readonly tanp: LigneDuRetraitement;
+}
+
+export interface TestPlusValuesLongTerme {
+  readonly plusValue: LigneDuRetraitement;
+  readonly moinsValue: LigneDuRetraitement;
+  readonly quotePart: LigneDuRetraitement;
 }
 
 export interface ResultatFiscalIn {
@@ -289,7 +322,10 @@ export interface TestLignesDesRetraitementsIn {
 export interface TestNouveauxRetraitementsIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114];
+export interface TestPlusValuesLongTermeIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130];
 
 export function resultatFiscal(resultatFiscalIn: ResultatFiscalIn): ResultatFiscal {
   let resultatComptable!: R.Money;
@@ -374,7 +410,7 @@ export function resultatFiscal(resultatFiscalIn: ResultatFiscalIn): ResultatFisc
                 let arg!: readonly [R.Money, R.SourcePosition];
                 result = f2050_2026Arrondis.arrondiFiscal({ montantIn: montant });
                 result1 = { montantArrondi: result.montantArrondi };
-                arrondiDe__1 = R.present([result1.montantArrondi, loc[21]] as const);
+                arrondiDe__1 = R.present([result1.montantArrondi, loc[22]] as const);
                 if (arrondiDe__1.tag === "Absent") {
                   R.error("NoValue", loc[0]);
                 }
@@ -386,17 +422,17 @@ export function resultatFiscal(resultatFiscalIn: ResultatFiscalIn): ResultatFisc
   autresReintegrationsArrondies__1 = (total: R.Money, x: R.Money): R.Money => {
                                        return (total + arrondiDe(x));
   };
-  autresReintegrationsArrondies = R.present([R.fold(autresReintegrationsArrondies__1, BigInt(0), autresReintegrations), loc[27]] as const);
+  autresReintegrationsArrondies = R.present([R.fold(autresReintegrationsArrondies__1, BigInt(0), autresReintegrations), loc[28]] as const);
   autresDeductionsArrondies__1 = (total__1: R.Money, x__1: R.Money): R.Money => {
                                    return (total__1 + arrondiDe(x__1));
   };
-  autresDeductionsArrondies = R.present([R.fold(autresDeductionsArrondies__1, BigInt(0), autresDeductions), loc[31]] as const);
+  autresDeductionsArrondies = R.present([R.fold(autresDeductionsArrondies__1, BigInt(0), autresDeductions), loc[32]] as const);
   if ((arrondiDe(resultatComptable) > BigInt(0))) {
     ligneWa__1 = arrondiDe(resultatComptable);
   } else {
      ligneWa__1 = BigInt(0);
   }
-  ligneWa__2 = R.present([ligneWa__1, loc[22]] as const);
+  ligneWa__2 = R.present([ligneWa__1, loc[23]] as const);
   if (ligneWa__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -407,7 +443,7 @@ export function resultatFiscal(resultatFiscalIn: ResultatFiscalIn): ResultatFisc
   ligneXe__1 = (total__2: R.Money, x__2: R.Money): R.Money => {
                  return (total__2 + arrondiDe(x__2));
   };
-  ligneXe__2 = R.present([R.fold(ligneXe__1, BigInt(0), chargesNonAdmises), loc[24]] as const);
+  ligneXe__2 = R.present([R.fold(ligneXe__1, BigInt(0), chargesNonAdmises), loc[25]] as const);
   if (ligneXe__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -418,7 +454,7 @@ export function resultatFiscal(resultatFiscalIn: ResultatFiscalIn): ResultatFisc
   ligneXw__1 = (total__3: R.Money, x__3: R.Money): R.Money => {
                  return (total__3 + arrondiDe(x__3));
   };
-  ligneXw__2 = R.present([R.fold(ligneXw__1, BigInt(0), provisionsAmendesChargesFinancieres), loc[25]] as const);
+  ligneXw__2 = R.present([R.fold(ligneXw__1, BigInt(0), provisionsAmendesChargesFinancieres), loc[26]] as const);
   if (ligneXw__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -429,7 +465,7 @@ export function resultatFiscal(resultatFiscalIn: ResultatFiscalIn): ResultatFisc
   ligneK7__1 = (total__4: R.Money, x__4: R.Money): R.Money => {
                  return (total__4 + arrondiDe(x__4));
   };
-  ligneK7__2 = R.present([R.fold(ligneK7__1, BigInt(0), quotesParts), loc[26]] as const);
+  ligneK7__2 = R.present([R.fold(ligneK7__1, BigInt(0), quotesParts), loc[27]] as const);
   if (ligneK7__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -438,13 +474,13 @@ export function resultatFiscal(resultatFiscalIn: ResultatFiscalIn): ResultatFisc
     ligneK7 = arg[0];
   }
   if (autresReintegrationsArrondies.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[30]);
   }
   else if (autresReintegrationsArrondies.tag === "Present") {
     arg = autresReintegrationsArrondies.value;
     ligneWr__1 = arg[0];
   }
-  ligneWr__2 = R.present([(((((ligneWa + arrondiDe(ligneWb)) + ligneXe) + ligneXw) + ligneK7) + ligneWr__1), loc[28]] as const);
+  ligneWr__2 = R.present([(((((ligneWa + arrondiDe(ligneWb)) + ligneXe) + ligneXw) + ligneK7) + ligneWr__1), loc[29]] as const);
   if (ligneWr__2.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -457,7 +493,7 @@ export function resultatFiscal(resultatFiscalIn: ResultatFiscalIn): ResultatFisc
   } else {
      ligneWs__1 = BigInt(0);
   }
-  ligneWs__2 = R.present([ligneWs__1, loc[23]] as const);
+  ligneWs__2 = R.present([ligneWs__1, loc[24]] as const);
   if (ligneWs__2.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -468,7 +504,7 @@ export function resultatFiscal(resultatFiscalIn: ResultatFiscalIn): ResultatFisc
   ligneXf__1 = (total__5: R.Money, x__5: R.Money): R.Money => {
                  return (total__5 + arrondiDe(x__5));
   };
-  ligneXf__2 = R.present([R.fold(ligneXf__1, BigInt(0), abattementsEtExonerations), loc[30]] as const);
+  ligneXf__2 = R.present([R.fold(ligneXf__1, BigInt(0), abattementsEtExonerations), loc[31]] as const);
   if (ligneXf__2.tag === "Absent") {
     R.error("NoValue", loc[7]);
   }
@@ -477,13 +513,13 @@ export function resultatFiscal(resultatFiscalIn: ResultatFiscalIn): ResultatFisc
     ligneXf = arg[0];
   }
   if (autresDeductionsArrondies.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[34]);
   }
   else if (autresDeductionsArrondies.tag === "Present") {
     arg = autresDeductionsArrondies.value;
     ligneXh__1 = arg[0];
   }
-  ligneXh__2 = R.present([((ligneWs + ligneXf) + ligneXh__1), loc[32]] as const);
+  ligneXh__2 = R.present([((ligneWs + ligneXf) + ligneXh__1), loc[33]] as const);
   if (ligneXh__2.tag === "Absent") {
     R.error("NoValue", loc[8]);
   }
@@ -496,7 +532,7 @@ export function resultatFiscal(resultatFiscalIn: ResultatFiscalIn): ResultatFisc
   } else {
      ligneXi__1 = BigInt(0);
   }
-  ligneXi__2 = R.present([ligneXi__1, loc[34]] as const);
+  ligneXi__2 = R.present([ligneXi__1, loc[35]] as const);
   if (ligneXi__2.tag === "Absent") {
     R.error("NoValue", loc[9]);
   }
@@ -509,7 +545,7 @@ export function resultatFiscal(resultatFiscalIn: ResultatFiscalIn): ResultatFisc
   } else {
      ligneXj__1 = BigInt(0);
   }
-  ligneXj__2 = R.present([ligneXj__1, loc[35]] as const);
+  ligneXj__2 = R.present([ligneXj__1, loc[36]] as const);
   if (ligneXj__2.tag === "Absent") {
     R.error("NoValue", loc[10]);
   }
@@ -526,7 +562,7 @@ export function resultatFiscal(resultatFiscalIn: ResultatFiscalIn): ResultatFisc
         plafondReportEnArriere__1 = BigInt(100000000);
      }
   }
-  plafondReportEnArriere__2 = R.present([plafondReportEnArriere__1, loc[36]] as const);
+  plafondReportEnArriere__2 = R.present([plafondReportEnArriere__1, loc[37]] as const);
   if (plafondReportEnArriere__2.tag === "Absent") {
     R.error("NoValue", loc[11]);
   }
@@ -548,7 +584,7 @@ export function resultatFiscal(resultatFiscalIn: ResultatFiscalIn): ResultatFisc
         ligneZl__1 = plafondReportEnArriere;
      }
   }
-  ligneZl__2 = R.present([ligneZl__1, loc[37]] as const);
+  ligneZl__2 = R.present([ligneZl__1, loc[38]] as const);
   if (ligneZl__2.tag === "Absent") {
     R.error("NoValue", loc[12]);
   }
@@ -561,7 +597,7 @@ export function resultatFiscal(resultatFiscalIn: ResultatFiscalIn): ResultatFisc
   } else {
      plafondImputation__1 = (BigInt(100000000) + R.multMonRat((ligneXi - BigInt(100000000)), R.Decimal.of("1/2")));
   }
-  plafondImputation__2 = R.present([plafondImputation__1, loc[38]] as const);
+  plafondImputation__2 = R.present([plafondImputation__1, loc[39]] as const);
   if (plafondImputation__2.tag === "Absent") {
     R.error("NoValue", loc[13]);
   }
@@ -578,7 +614,7 @@ export function resultatFiscal(resultatFiscalIn: ResultatFiscalIn): ResultatFisc
         ligneXl__1 = arrondiDe(plafondImputation);
      }
   }
-  ligneXl__2 = R.present([ligneXl__1, loc[39]] as const);
+  ligneXl__2 = R.present([ligneXl__1, loc[40]] as const);
   if (ligneXl__2.tag === "Absent") {
     R.error("NoValue", loc[14]);
   }
@@ -586,7 +622,7 @@ export function resultatFiscal(resultatFiscalIn: ResultatFiscalIn): ResultatFisc
     arg = ligneXl__2.value;
     ligneXl = arg[0];
   }
-  ligneXn__1 = R.present([(ligneXi - ligneXl), loc[40]] as const);
+  ligneXn__1 = R.present([(ligneXi - ligneXl), loc[41]] as const);
   if (ligneXn__1.tag === "Absent") {
     R.error("NoValue", loc[15]);
   }
@@ -594,7 +630,7 @@ export function resultatFiscal(resultatFiscalIn: ResultatFiscalIn): ResultatFisc
     arg = ligneXn__1.value;
     ligneXn = arg[0];
   }
-  ligneXo__1 = R.present([(ligneXj - ligneZl), loc[41]] as const);
+  ligneXo__1 = R.present([(ligneXj - ligneZl), loc[42]] as const);
   if (ligneXo__1.tag === "Absent") {
     R.error("NoValue", loc[16]);
   }
@@ -617,6 +653,9 @@ export function ligneDuRetraitement(ligneDuRetraitementIn: LigneDuRetraitementIn
   let case2a!: boolean;
   let case2a__1!: boolean;
   let case2a__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let caseM8!: boolean;
+  let caseM8__1!: boolean;
+  let caseM8__2!: R.Option<readonly [boolean, R.SourcePosition]>;
   let reintegration!: boolean;
   let reintegration__1!: boolean;
   let reintegration__2!: R.Option<readonly [boolean, R.SourcePosition]>;
@@ -660,7 +699,16 @@ export function ligneDuRetraitement(ligneDuRetraitementIn: LigneDuRetraitementIn
   else if (retraitement.tag === "TaxeSurLesActifsNonProfessionnels") {
     ligne__1 = R.inj("LigneWQ", R.UNIT, 10);
   }
-  ligne__2 = R.present([ligne__1, loc[42]] as const);
+  else if (retraitement.tag === "PlusValueNetteLongTermeTauxZero") {
+    ligne__1 = R.inj("LigneWH", R.UNIT, 11);
+  }
+  else if (retraitement.tag === "MoinsValueNetteLongTermeTauxZero") {
+    ligne__1 = R.inj("LigneZN", R.UNIT, 12);
+  }
+  else if (retraitement.tag === "QuotePartPlusValuesTauxZero") {
+    ligne__1 = R.inj("LigneWQ", R.UNIT, 10);
+  }
+  ligne__2 = R.present([ligne__1, loc[43]] as const);
   if (ligne__2.tag === "Absent") {
     R.error("NoValue", loc[17]);
   }
@@ -707,7 +755,16 @@ export function ligneDuRetraitement(ligneDuRetraitementIn: LigneDuRetraitementIn
   else if (retraitement.tag === "TaxeSurLesActifsNonProfessionnels") {
     dontZi__1 = false;
   }
-  dontZi__2 = R.present([dontZi__1, loc[43]] as const);
+  else if (retraitement.tag === "PlusValueNetteLongTermeTauxZero") {
+    dontZi__1 = false;
+  }
+  else if (retraitement.tag === "MoinsValueNetteLongTermeTauxZero") {
+    dontZi__1 = false;
+  }
+  else if (retraitement.tag === "QuotePartPlusValuesTauxZero") {
+    dontZi__1 = false;
+  }
+  dontZi__2 = R.present([dontZi__1, loc[44]] as const);
   if (dontZi__2.tag === "Absent") {
     R.error("NoValue", loc[18]);
   }
@@ -754,13 +811,78 @@ export function ligneDuRetraitement(ligneDuRetraitementIn: LigneDuRetraitementIn
   else if (retraitement.tag === "TaxeSurLesActifsNonProfessionnels") {
     case2a__1 = false;
   }
-  case2a__2 = R.present([case2a__1, loc[44]] as const);
+  else if (retraitement.tag === "PlusValueNetteLongTermeTauxZero") {
+    case2a__1 = false;
+  }
+  else if (retraitement.tag === "MoinsValueNetteLongTermeTauxZero") {
+    case2a__1 = false;
+  }
+  else if (retraitement.tag === "QuotePartPlusValuesTauxZero") {
+    case2a__1 = false;
+  }
+  case2a__2 = R.present([case2a__1, loc[45]] as const);
   if (case2a__2.tag === "Absent") {
     R.error("NoValue", loc[19]);
   }
   else if (case2a__2.tag === "Present") {
     arg = case2a__2.value;
     case2a = arg[0];
+  }
+  if (retraitement.tag === "ImpotSurLesSocietes") {
+    caseM8__1 = false;
+  }
+  else if (retraitement.tag === "TaxeSurLesVehiculesDesSocietes") {
+    caseM8__1 = false;
+  }
+  else if (retraitement.tag === "AmortissementsExcedentaires") {
+    caseM8__1 = false;
+  }
+  else if (retraitement.tag === "AvantagesPersonnelsNonDeductibles") {
+    caseM8__1 = false;
+  }
+  else if (retraitement.tag === "AmendesEtPenalites") {
+    caseM8__1 = false;
+  }
+  else if (retraitement.tag === "InteretsExcedentairesDesComptesCourants") {
+    caseM8__1 = false;
+  }
+  else if (retraitement.tag === "CreanceDeReportEnArriere") {
+    caseM8__1 = false;
+  }
+  else if (retraitement.tag === "ProvisionsNonDeductibles") {
+    caseM8__1 = false;
+  }
+  else if (retraitement.tag === "ReprisesDeProvisionsNonDeductibles") {
+    caseM8__1 = false;
+  }
+  else if (retraitement.tag === "ProduitsDesSocietesMeres") {
+    caseM8__1 = false;
+  }
+  else if (retraitement.tag === "QuotePartDeFraisEtCharges") {
+    caseM8__1 = false;
+  }
+  else if (retraitement.tag === "DegrevementDImpotSurLesSocietes") {
+    caseM8__1 = false;
+  }
+  else if (retraitement.tag === "TaxeSurLesActifsNonProfessionnels") {
+    caseM8__1 = false;
+  }
+  else if (retraitement.tag === "PlusValueNetteLongTermeTauxZero") {
+    caseM8__1 = false;
+  }
+  else if (retraitement.tag === "MoinsValueNetteLongTermeTauxZero") {
+    caseM8__1 = false;
+  }
+  else if (retraitement.tag === "QuotePartPlusValuesTauxZero") {
+    caseM8__1 = true;
+  }
+  caseM8__2 = R.present([caseM8__1, loc[46]] as const);
+  if (caseM8__2.tag === "Absent") {
+    R.error("NoValue", loc[20]);
+  }
+  else if (caseM8__2.tag === "Present") {
+    arg = caseM8__2.value;
+    caseM8 = arg[0];
   }
   if (retraitement.tag === "ImpotSurLesSocietes") {
     reintegration__1 = true;
@@ -801,15 +923,24 @@ export function ligneDuRetraitement(ligneDuRetraitementIn: LigneDuRetraitementIn
   else if (retraitement.tag === "TaxeSurLesActifsNonProfessionnels") {
     reintegration__1 = true;
   }
-  reintegration__2 = R.present([reintegration__1, loc[45]] as const);
+  else if (retraitement.tag === "PlusValueNetteLongTermeTauxZero") {
+    reintegration__1 = false;
+  }
+  else if (retraitement.tag === "MoinsValueNetteLongTermeTauxZero") {
+    reintegration__1 = true;
+  }
+  else if (retraitement.tag === "QuotePartPlusValuesTauxZero") {
+    reintegration__1 = true;
+  }
+  reintegration__2 = R.present([reintegration__1, loc[47]] as const);
   if (reintegration__2.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[21]);
   }
   else if (reintegration__2.tag === "Present") {
     arg = reintegration__2.value;
     reintegration = arg[0];
   }
-  return { ligne: ligne, dontZi: dontZi, case2a: case2a, reintegration: reintegration };
+  return { ligne: ligne, dontZi: dontZi, case2a: case2a, caseM8: caseM8, reintegration: reintegration };
 }
 
 export function testBenefice(testBeneficeIn: TestBeneficeIn): TestBenefice {
@@ -820,9 +951,9 @@ export function testBenefice(testBeneficeIn: TestBeneficeIn): TestBenefice {
   let arg!: readonly [ResultatFiscal, R.SourcePosition];
   result = resultatFiscal({ resultatComptableIn: BigInt(1850040), ligneWbIn: BigInt(0), chargesNonAdmisesIn: [BigInt(0), BigInt(120000), BigInt(0), BigInt(0), BigInt(0)], provisionsAmendesChargesFinancieresIn: [BigInt(0), BigInt(50050), BigInt(0), BigInt(0)], quotesPartsIn: [BigInt(0), BigInt(0)], autresReintegrationsIn: [BigInt(0), BigInt(300000), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0)], abattementsEtExonerationsIn: [], autresDeductionsIn: [BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(0), BigInt(100000), BigInt(0)], reportEnArriereDemandeIn: BigInt(0), beneficeExercicePrecedentIn: BigInt(0), deficitsAnterieursIn: BigInt(500000) });
   result1 = { ligneWa: result.ligneWa, ligneXe: result.ligneXe, ligneXw: result.ligneXw, ligneK7: result.ligneK7, ligneWr: result.ligneWr, ligneWs: result.ligneWs, ligneXf: result.ligneXf, ligneXh: result.ligneXh, ligneXi: result.ligneXi, ligneXj: result.ligneXj, plafondReportEnArriere: result.plafondReportEnArriere, ligneZl: result.ligneZl, plafondImputation: result.plafondImputation, ligneXl: result.ligneXl, ligneXn: result.ligneXn, ligneXo: result.ligneXo };
-  r__1 = R.present([result1, loc[47]] as const);
+  r__1 = R.present([result1, loc[49]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[46]);
+    R.error("NoValue", loc[48]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -830,51 +961,51 @@ export function testBenefice(testBeneficeIn: TestBeneficeIn): TestBenefice {
   }
   if ((!(r.ligneWa === BigInt(1850000)))) {
     r;
-    R.error("AssertionFailed", loc[48]);
+    R.error("AssertionFailed", loc[50]);
   }
   if ((!(r.ligneWs === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[49]);
+    R.error("AssertionFailed", loc[51]);
   }
   if ((!(r.ligneXe === BigInt(120000)))) {
     r;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[52]);
   }
   if ((!(r.ligneXw === BigInt(50100)))) {
     r;
-    R.error("AssertionFailed", loc[51]);
+    R.error("AssertionFailed", loc[53]);
   }
   if ((!(r.ligneK7 === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[52]);
+    R.error("AssertionFailed", loc[54]);
   }
   if ((!(r.ligneWr === BigInt(2320100)))) {
     r;
-    R.error("AssertionFailed", loc[53]);
+    R.error("AssertionFailed", loc[55]);
   }
   if ((!(r.ligneXh === BigInt(100000)))) {
     r;
-    R.error("AssertionFailed", loc[54]);
+    R.error("AssertionFailed", loc[56]);
   }
   if ((!(r.ligneXi === BigInt(2220100)))) {
     r;
-    R.error("AssertionFailed", loc[55]);
+    R.error("AssertionFailed", loc[57]);
   }
   if ((!(r.ligneXj === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[56]);
+    R.error("AssertionFailed", loc[58]);
   }
   if ((!(r.ligneXl === BigInt(500000)))) {
     r;
-    R.error("AssertionFailed", loc[57]);
+    R.error("AssertionFailed", loc[59]);
   }
   if ((!(r.ligneXn === BigInt(1720100)))) {
     r;
-    R.error("AssertionFailed", loc[58]);
+    R.error("AssertionFailed", loc[60]);
   }
   if ((!(r.ligneXo === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[59]);
+    R.error("AssertionFailed", loc[61]);
   }
   return { r: r };
 }
@@ -887,9 +1018,9 @@ export function testPlafondImputation(testPlafondImputationIn: TestPlafondImputa
   let arg!: readonly [ResultatFiscal, R.SourcePosition];
   result = resultatFiscal({ resultatComptableIn: BigInt(3100000000), ligneWbIn: BigInt(0), chargesNonAdmisesIn: [], provisionsAmendesChargesFinancieresIn: [], quotesPartsIn: [], autresReintegrationsIn: [], abattementsEtExonerationsIn: [], autresDeductionsIn: [], reportEnArriereDemandeIn: BigInt(0), beneficeExercicePrecedentIn: BigInt(0), deficitsAnterieursIn: BigInt(4000000000) });
   result1 = { ligneWa: result.ligneWa, ligneXe: result.ligneXe, ligneXw: result.ligneXw, ligneK7: result.ligneK7, ligneWr: result.ligneWr, ligneWs: result.ligneWs, ligneXf: result.ligneXf, ligneXh: result.ligneXh, ligneXi: result.ligneXi, ligneXj: result.ligneXj, plafondReportEnArriere: result.plafondReportEnArriere, ligneZl: result.ligneZl, plafondImputation: result.plafondImputation, ligneXl: result.ligneXl, ligneXn: result.ligneXn, ligneXo: result.ligneXo };
-  r__1 = R.present([result1, loc[61]] as const);
+  r__1 = R.present([result1, loc[63]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[60]);
+    R.error("NoValue", loc[62]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -897,15 +1028,15 @@ export function testPlafondImputation(testPlafondImputationIn: TestPlafondImputa
   }
   if ((!(r.plafondImputation === BigInt(1600000000)))) {
     r;
-    R.error("AssertionFailed", loc[62]);
+    R.error("AssertionFailed", loc[64]);
   }
   if ((!(r.ligneXl === BigInt(1600000000)))) {
     r;
-    R.error("AssertionFailed", loc[63]);
+    R.error("AssertionFailed", loc[65]);
   }
   if ((!(r.ligneXn === BigInt(1500000000)))) {
     r;
-    R.error("AssertionFailed", loc[64]);
+    R.error("AssertionFailed", loc[66]);
   }
   return { r: r };
 }
@@ -918,9 +1049,9 @@ export function testPlafondArrondi(testPlafondArrondiIn: TestPlafondArrondiIn): 
   let arg!: readonly [ResultatFiscal, R.SourcePosition];
   result = resultatFiscal({ resultatComptableIn: BigInt(100000100), ligneWbIn: BigInt(0), chargesNonAdmisesIn: [], provisionsAmendesChargesFinancieresIn: [], quotesPartsIn: [], autresReintegrationsIn: [], abattementsEtExonerationsIn: [], autresDeductionsIn: [], reportEnArriereDemandeIn: BigInt(0), beneficeExercicePrecedentIn: BigInt(0), deficitsAnterieursIn: BigInt(200000000) });
   result1 = { ligneWa: result.ligneWa, ligneXe: result.ligneXe, ligneXw: result.ligneXw, ligneK7: result.ligneK7, ligneWr: result.ligneWr, ligneWs: result.ligneWs, ligneXf: result.ligneXf, ligneXh: result.ligneXh, ligneXi: result.ligneXi, ligneXj: result.ligneXj, plafondReportEnArriere: result.plafondReportEnArriere, ligneZl: result.ligneZl, plafondImputation: result.plafondImputation, ligneXl: result.ligneXl, ligneXn: result.ligneXn, ligneXo: result.ligneXo };
-  r__1 = R.present([result1, loc[66]] as const);
+  r__1 = R.present([result1, loc[68]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[65]);
+    R.error("NoValue", loc[67]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -928,15 +1059,15 @@ export function testPlafondArrondi(testPlafondArrondiIn: TestPlafondArrondiIn): 
   }
   if ((!(r.plafondImputation === BigInt(100000050)))) {
     r;
-    R.error("AssertionFailed", loc[67]);
+    R.error("AssertionFailed", loc[69]);
   }
   if ((!(r.ligneXl === BigInt(100000100)))) {
     r;
-    R.error("AssertionFailed", loc[68]);
+    R.error("AssertionFailed", loc[70]);
   }
   if ((!(r.ligneXn === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[69]);
+    R.error("AssertionFailed", loc[71]);
   }
   return { r: r };
 }
@@ -949,9 +1080,9 @@ export function testDeficitEtReportEnArriere(testDeficitEtReportEnArriereIn: Tes
   let arg!: readonly [ResultatFiscal, R.SourcePosition];
   result = resultatFiscal({ resultatComptableIn: BigInt(-4000000), ligneWbIn: BigInt(0), chargesNonAdmisesIn: [], provisionsAmendesChargesFinancieresIn: [], quotesPartsIn: [], autresReintegrationsIn: [], abattementsEtExonerationsIn: [BigInt(0), BigInt(1000000)], autresDeductionsIn: [], reportEnArriereDemandeIn: BigInt(8000000), beneficeExercicePrecedentIn: BigInt(3000000), deficitsAnterieursIn: BigInt(1000000) });
   result1 = { ligneWa: result.ligneWa, ligneXe: result.ligneXe, ligneXw: result.ligneXw, ligneK7: result.ligneK7, ligneWr: result.ligneWr, ligneWs: result.ligneWs, ligneXf: result.ligneXf, ligneXh: result.ligneXh, ligneXi: result.ligneXi, ligneXj: result.ligneXj, plafondReportEnArriere: result.plafondReportEnArriere, ligneZl: result.ligneZl, plafondImputation: result.plafondImputation, ligneXl: result.ligneXl, ligneXn: result.ligneXn, ligneXo: result.ligneXo };
-  r__1 = R.present([result1, loc[71]] as const);
+  r__1 = R.present([result1, loc[73]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[70]);
+    R.error("NoValue", loc[72]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -959,39 +1090,39 @@ export function testDeficitEtReportEnArriere(testDeficitEtReportEnArriereIn: Tes
   }
   if ((!(r.ligneWs === BigInt(4000000)))) {
     r;
-    R.error("AssertionFailed", loc[72]);
+    R.error("AssertionFailed", loc[74]);
   }
   if ((!(r.ligneXf === BigInt(1000000)))) {
     r;
-    R.error("AssertionFailed", loc[73]);
+    R.error("AssertionFailed", loc[75]);
   }
   if ((!(r.ligneXh === BigInt(5000000)))) {
     r;
-    R.error("AssertionFailed", loc[74]);
+    R.error("AssertionFailed", loc[76]);
   }
   if ((!(r.ligneXj === BigInt(5000000)))) {
     r;
-    R.error("AssertionFailed", loc[75]);
+    R.error("AssertionFailed", loc[77]);
   }
   if ((!(r.plafondReportEnArriere === BigInt(3000000)))) {
     r;
-    R.error("AssertionFailed", loc[76]);
+    R.error("AssertionFailed", loc[78]);
   }
   if ((!(r.ligneZl === BigInt(3000000)))) {
     r;
-    R.error("AssertionFailed", loc[77]);
+    R.error("AssertionFailed", loc[79]);
   }
   if ((!(r.ligneXl === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[78]);
+    R.error("AssertionFailed", loc[80]);
   }
   if ((!(r.ligneXn === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[79]);
+    R.error("AssertionFailed", loc[81]);
   }
   if ((!(r.ligneXo === BigInt(2000000)))) {
     r;
-    R.error("AssertionFailed", loc[80]);
+    R.error("AssertionFailed", loc[82]);
   }
   return { r: r };
 }
@@ -1004,9 +1135,9 @@ export function testReportEnArriereUnMillion(testReportEnArriereUnMillionIn: Tes
   let arg!: readonly [ResultatFiscal, R.SourcePosition];
   result = resultatFiscal({ resultatComptableIn: BigInt(-300000000), ligneWbIn: BigInt(0), chargesNonAdmisesIn: [], provisionsAmendesChargesFinancieresIn: [], quotesPartsIn: [], autresReintegrationsIn: [], abattementsEtExonerationsIn: [], autresDeductionsIn: [], reportEnArriereDemandeIn: BigInt(300000000), beneficeExercicePrecedentIn: BigInt(500000000), deficitsAnterieursIn: BigInt(0) });
   result1 = { ligneWa: result.ligneWa, ligneXe: result.ligneXe, ligneXw: result.ligneXw, ligneK7: result.ligneK7, ligneWr: result.ligneWr, ligneWs: result.ligneWs, ligneXf: result.ligneXf, ligneXh: result.ligneXh, ligneXi: result.ligneXi, ligneXj: result.ligneXj, plafondReportEnArriere: result.plafondReportEnArriere, ligneZl: result.ligneZl, plafondImputation: result.plafondImputation, ligneXl: result.ligneXl, ligneXn: result.ligneXn, ligneXo: result.ligneXo };
-  r__1 = R.present([result1, loc[82]] as const);
+  r__1 = R.present([result1, loc[84]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[81]);
+    R.error("NoValue", loc[83]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1014,11 +1145,11 @@ export function testReportEnArriereUnMillion(testReportEnArriereUnMillionIn: Tes
   }
   if ((!(r.ligneZl === BigInt(100000000)))) {
     r;
-    R.error("AssertionFailed", loc[83]);
+    R.error("AssertionFailed", loc[85]);
   }
   if ((!(r.ligneXo === BigInt(200000000)))) {
     r;
-    R.error("AssertionFailed", loc[84]);
+    R.error("AssertionFailed", loc[86]);
   }
   return { r: r };
 }
@@ -1038,20 +1169,20 @@ export function testLignesDesRetraitements(testLignesDesRetraitementsIn: TestLig
   let testLignesDesRetraitements__2!: boolean;
   let testLignesDesRetraitements2!: LigneDuTableau;
   result = ligneDuRetraitement({ retraitementIn: R.inj("AmendesEtPenalites", R.UNIT, 4) });
-  result1 = { ligne: result.ligne, dontZi: result.dontZi, case2a: result.case2a, reintegration: result.reintegration };
-  amendes__1 = R.present([result1, loc[87]] as const);
+  result1 = { ligne: result.ligne, dontZi: result.dontZi, case2a: result.case2a, caseM8: result.caseM8, reintegration: result.reintegration };
+  amendes__1 = R.present([result1, loc[89]] as const);
   if (amendes__1.tag === "Absent") {
-    R.error("NoValue", loc[85]);
+    R.error("NoValue", loc[87]);
   }
   else if (amendes__1.tag === "Present") {
     arg = amendes__1.value;
     amendes = arg[0];
   }
   result__1 = ligneDuRetraitement({ retraitementIn: R.inj("CreanceDeReportEnArriere", R.UNIT, 6) });
-  result1__1 = { ligne: result__1.ligne, dontZi: result__1.dontZi, case2a: result__1.case2a, reintegration: result__1.reintegration };
-  creance__1 = R.present([result1__1, loc[88]] as const);
+  result1__1 = { ligne: result__1.ligne, dontZi: result__1.dontZi, case2a: result__1.case2a, caseM8: result__1.caseM8, reintegration: result__1.reintegration };
+  creance__1 = R.present([result1__1, loc[90]] as const);
   if (creance__1.tag === "Absent") {
-    R.error("NoValue", loc[86]);
+    R.error("NoValue", loc[88]);
   }
   else if (creance__1.tag === "Present") {
     arg = creance__1.value;
@@ -1091,17 +1222,23 @@ export function testLignesDesRetraitements(testLignesDesRetraitementsIn: TestLig
   else if (testLignesDesRetraitements1.tag === "LigneWQ") {
     testLignesDesRetraitements__1 = false;
   }
+  else if (testLignesDesRetraitements1.tag === "LigneWH") {
+    testLignesDesRetraitements__1 = false;
+  }
+  else if (testLignesDesRetraitements1.tag === "LigneZN") {
+    testLignesDesRetraitements__1 = false;
+  }
   if ((!testLignesDesRetraitements__1)) {
     amendes;
-    R.error("AssertionFailed", loc[89]);
+    R.error("AssertionFailed", loc[91]);
   }
   if ((!amendes.reintegration)) {
     amendes;
-    R.error("AssertionFailed", loc[90]);
+    R.error("AssertionFailed", loc[92]);
   }
   if ((!(!amendes.dontZi))) {
     amendes;
-    R.error("AssertionFailed", loc[91]);
+    R.error("AssertionFailed", loc[93]);
   }
   testLignesDesRetraitements2 = creance.ligne;
   if (testLignesDesRetraitements2.tag === "LigneI7") {
@@ -1137,17 +1274,23 @@ export function testLignesDesRetraitements(testLignesDesRetraitementsIn: TestLig
   else if (testLignesDesRetraitements2.tag === "LigneWQ") {
     testLignesDesRetraitements__2 = false;
   }
+  else if (testLignesDesRetraitements2.tag === "LigneWH") {
+    testLignesDesRetraitements__2 = false;
+  }
+  else if (testLignesDesRetraitements2.tag === "LigneZN") {
+    testLignesDesRetraitements__2 = false;
+  }
   if ((!testLignesDesRetraitements__2)) {
     creance;
-    R.error("AssertionFailed", loc[92]);
+    R.error("AssertionFailed", loc[94]);
   }
   if ((!creance.dontZi)) {
     creance;
-    R.error("AssertionFailed", loc[93]);
+    R.error("AssertionFailed", loc[95]);
   }
   if ((!(!creance.reintegration))) {
     creance;
-    R.error("AssertionFailed", loc[94]);
+    R.error("AssertionFailed", loc[96]);
   }
   return { amendes: amendes, creance: creance };
 }
@@ -1175,76 +1318,143 @@ export function testNouveauxRetraitements(testNouveauxRetraitementsIn: TestNouve
   let result1__4!: LigneDuRetraitement;
   let tanp__1!: R.Option<readonly [LigneDuRetraitement, R.SourcePosition]>;
   result = ligneDuRetraitement({ retraitementIn: R.inj("ProvisionsNonDeductibles", R.UNIT, 7) });
-  result1 = { ligne: result.ligne, dontZi: result.dontZi, case2a: result.case2a, reintegration: result.reintegration };
-  provisions__1 = R.present([result1, loc[100]] as const);
+  result1 = { ligne: result.ligne, dontZi: result.dontZi, case2a: result.case2a, caseM8: result.caseM8, reintegration: result.reintegration };
+  provisions__1 = R.present([result1, loc[102]] as const);
   if (provisions__1.tag === "Absent") {
-    R.error("NoValue", loc[95]);
+    R.error("NoValue", loc[97]);
   }
   else if (provisions__1.tag === "Present") {
     arg = provisions__1.value;
     provisions = arg[0];
   }
   result__1 = ligneDuRetraitement({ retraitementIn: R.inj("ReprisesDeProvisionsNonDeductibles", R.UNIT, 8) });
-  result1__1 = { ligne: result__1.ligne, dontZi: result__1.dontZi, case2a: result__1.case2a, reintegration: result__1.reintegration };
-  reprises__1 = R.present([result1__1, loc[103]] as const);
+  result1__1 = { ligne: result__1.ligne, dontZi: result__1.dontZi, case2a: result__1.case2a, caseM8: result__1.caseM8, reintegration: result__1.reintegration };
+  reprises__1 = R.present([result1__1, loc[105]] as const);
   if (reprises__1.tag === "Absent") {
-    R.error("NoValue", loc[96]);
+    R.error("NoValue", loc[98]);
   }
   else if (reprises__1.tag === "Present") {
     arg = reprises__1.value;
     reprises = arg[0];
   }
   result__2 = ligneDuRetraitement({ retraitementIn: R.inj("ProduitsDesSocietesMeres", R.UNIT, 9) });
-  result1__2 = { ligne: result__2.ligne, dontZi: result__2.dontZi, case2a: result__2.case2a, reintegration: result__2.reintegration };
-  dividendes__1 = R.present([result1__2, loc[106]] as const);
+  result1__2 = { ligne: result__2.ligne, dontZi: result__2.dontZi, case2a: result__2.case2a, caseM8: result__2.caseM8, reintegration: result__2.reintegration };
+  dividendes__1 = R.present([result1__2, loc[108]] as const);
   if (dividendes__1.tag === "Absent") {
-    R.error("NoValue", loc[97]);
+    R.error("NoValue", loc[99]);
   }
   else if (dividendes__1.tag === "Present") {
     arg = dividendes__1.value;
     dividendes = arg[0];
   }
   result__3 = ligneDuRetraitement({ retraitementIn: R.inj("QuotePartDeFraisEtCharges", R.UNIT, 10) });
-  result1__3 = { ligne: result__3.ligne, dontZi: result__3.dontZi, case2a: result__3.case2a, reintegration: result__3.reintegration };
-  quotePart__1 = R.present([result1__3, loc[109]] as const);
+  result1__3 = { ligne: result__3.ligne, dontZi: result__3.dontZi, case2a: result__3.case2a, caseM8: result__3.caseM8, reintegration: result__3.reintegration };
+  quotePart__1 = R.present([result1__3, loc[111]] as const);
   if (quotePart__1.tag === "Absent") {
-    R.error("NoValue", loc[98]);
+    R.error("NoValue", loc[100]);
   }
   else if (quotePart__1.tag === "Present") {
     arg = quotePart__1.value;
     quotePart = arg[0];
   }
   result__4 = ligneDuRetraitement({ retraitementIn: R.inj("TaxeSurLesActifsNonProfessionnels", R.UNIT, 12) });
-  result1__4 = { ligne: result__4.ligne, dontZi: result__4.dontZi, case2a: result__4.case2a, reintegration: result__4.reintegration };
-  tanp__1 = R.present([result1__4, loc[112]] as const);
+  result1__4 = { ligne: result__4.ligne, dontZi: result__4.dontZi, case2a: result__4.case2a, caseM8: result__4.caseM8, reintegration: result__4.reintegration };
+  tanp__1 = R.present([result1__4, loc[114]] as const);
   if (tanp__1.tag === "Absent") {
-    R.error("NoValue", loc[99]);
+    R.error("NoValue", loc[101]);
   }
   else if (tanp__1.tag === "Present") {
     arg = tanp__1.value;
     tanp = arg[0];
   }
-  if ((!(R.eq(loc[102], provisions.ligne, R.inj("LigneWI", R.UNIT, 7)) && provisions.reintegration))) {
+  if ((!(R.eq(loc[104], provisions.ligne, R.inj("LigneWI", R.UNIT, 7)) && provisions.reintegration))) {
     provisions;
-    R.error("AssertionFailed", loc[101]);
+    R.error("AssertionFailed", loc[103]);
   }
-  if ((!(R.eq(loc[105], reprises.ligne, R.inj("LigneWU", R.UNIT, 8)) && (!reprises.reintegration)))) {
+  if ((!(R.eq(loc[107], reprises.ligne, R.inj("LigneWU", R.UNIT, 8)) && (!reprises.reintegration)))) {
     reprises;
-    R.error("AssertionFailed", loc[104]);
+    R.error("AssertionFailed", loc[106]);
   }
-  if ((!(R.eq(loc[108], dividendes.ligne, R.inj("LigneXA", R.UNIT, 9)) && (!dividendes.case2a)))) {
+  if ((!(R.eq(loc[110], dividendes.ligne, R.inj("LigneXA", R.UNIT, 9)) && (!dividendes.case2a)))) {
     dividendes;
-    R.error("AssertionFailed", loc[107]);
+    R.error("AssertionFailed", loc[109]);
   }
-  if ((!(R.eq(loc[111], quotePart.ligne, R.inj("LigneXA", R.UNIT, 9)) && quotePart.case2a))) {
+  if ((!(R.eq(loc[113], quotePart.ligne, R.inj("LigneXA", R.UNIT, 9)) && quotePart.case2a))) {
     quotePart;
-    R.error("AssertionFailed", loc[110]);
+    R.error("AssertionFailed", loc[112]);
   }
-  if ((!R.eq(loc[114], tanp.ligne, R.inj("LigneWQ", R.UNIT, 10)))) {
+  if ((!R.eq(loc[116], tanp.ligne, R.inj("LigneWQ", R.UNIT, 10)))) {
     tanp;
-    R.error("AssertionFailed", loc[113]);
+    R.error("AssertionFailed", loc[115]);
   }
   return { provisions: provisions, reprises: reprises, dividendes: dividendes, quotePart: quotePart, tanp: tanp };
+}
+
+export function testPlusValuesLongTerme(testPlusValuesLongTermeIn: TestPlusValuesLongTermeIn): TestPlusValuesLongTerme {
+  let plusValue!: LigneDuRetraitement;
+  let result!: LigneDuRetraitement;
+  let result1!: LigneDuRetraitement;
+  let plusValue__1!: R.Option<readonly [LigneDuRetraitement, R.SourcePosition]>;
+  let arg!: readonly [LigneDuRetraitement, R.SourcePosition];
+  let moinsValue!: LigneDuRetraitement;
+  let result__1!: LigneDuRetraitement;
+  let result1__1!: LigneDuRetraitement;
+  let moinsValue__1!: R.Option<readonly [LigneDuRetraitement, R.SourcePosition]>;
+  let quotePart!: LigneDuRetraitement;
+  let result__2!: LigneDuRetraitement;
+  let result1__2!: LigneDuRetraitement;
+  let quotePart__1!: R.Option<readonly [LigneDuRetraitement, R.SourcePosition]>;
+  result = ligneDuRetraitement({ retraitementIn: R.inj("PlusValueNetteLongTermeTauxZero", R.UNIT, 13) });
+  result1 = { ligne: result.ligne, dontZi: result.dontZi, case2a: result.case2a, caseM8: result.caseM8, reintegration: result.reintegration };
+  plusValue__1 = R.present([result1, loc[120]] as const);
+  if (plusValue__1.tag === "Absent") {
+    R.error("NoValue", loc[117]);
+  }
+  else if (plusValue__1.tag === "Present") {
+    arg = plusValue__1.value;
+    plusValue = arg[0];
+  }
+  result__1 = ligneDuRetraitement({ retraitementIn: R.inj("MoinsValueNetteLongTermeTauxZero", R.UNIT, 14) });
+  result1__1 = { ligne: result__1.ligne, dontZi: result__1.dontZi, case2a: result__1.case2a, caseM8: result__1.caseM8, reintegration: result__1.reintegration };
+  moinsValue__1 = R.present([result1__1, loc[121]] as const);
+  if (moinsValue__1.tag === "Absent") {
+    R.error("NoValue", loc[118]);
+  }
+  else if (moinsValue__1.tag === "Present") {
+    arg = moinsValue__1.value;
+    moinsValue = arg[0];
+  }
+  result__2 = ligneDuRetraitement({ retraitementIn: R.inj("QuotePartPlusValuesTauxZero", R.UNIT, 15) });
+  result1__2 = { ligne: result__2.ligne, dontZi: result__2.dontZi, case2a: result__2.case2a, caseM8: result__2.caseM8, reintegration: result__2.reintegration };
+  quotePart__1 = R.present([result1__2, loc[122]] as const);
+  if (quotePart__1.tag === "Absent") {
+    R.error("NoValue", loc[119]);
+  }
+  else if (quotePart__1.tag === "Present") {
+    arg = quotePart__1.value;
+    quotePart = arg[0];
+  }
+  if ((!(R.eq(loc[124], plusValue.ligne, R.inj("LigneWH", R.UNIT, 11)) && (!plusValue.reintegration)))) {
+    plusValue;
+    R.error("AssertionFailed", loc[123]);
+  }
+  if ((!(R.eq(loc[126], moinsValue.ligne, R.inj("LigneZN", R.UNIT, 12)) && moinsValue.reintegration))) {
+    moinsValue;
+    R.error("AssertionFailed", loc[125]);
+  }
+  if ((!(R.eq(loc[128], quotePart.ligne, R.inj("LigneWQ", R.UNIT, 10)) && quotePart.reintegration))) {
+    quotePart;
+    R.error("AssertionFailed", loc[127]);
+  }
+  if ((!(quotePart.caseM8 && (!quotePart.case2a)))) {
+    quotePart;
+    R.error("AssertionFailed", loc[129]);
+  }
+  if ((!(!plusValue.caseM8))) {
+    plusValue;
+    R.error("AssertionFailed", loc[130]);
+  }
+  return { plusValue: plusValue, moinsValue: moinsValue, quotePart: quotePart };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -1620,9 +1830,13 @@ export const __tests: Record<string, () => unknown> = {
       testLignesDesRetraitements1;
       R.error("AssertionFailed", loc[19], "Automatic test for case_2a: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testLignesDesRetraitements1.amendes.caseM8 === false))) {
+      testLignesDesRetraitements1;
+      R.error("AssertionFailed", loc[20], "Automatic test for case_m8: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testLignesDesRetraitements1.amendes.reintegration === true))) {
       testLignesDesRetraitements1;
-      R.error("AssertionFailed", loc[20], "Automatic test for réintégration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for réintégration: inconsistency between interpreter and runtime detected");
     }
     if ((!R.eq(loc[17], testLignesDesRetraitements1.creance.ligne, R.inj("LigneXG", R.UNIT, 6)))) {
       testLignesDesRetraitements1;
@@ -1636,9 +1850,13 @@ export const __tests: Record<string, () => unknown> = {
       testLignesDesRetraitements1;
       R.error("AssertionFailed", loc[19], "Automatic test for case_2a: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testLignesDesRetraitements1.creance.caseM8 === false))) {
+      testLignesDesRetraitements1;
+      R.error("AssertionFailed", loc[20], "Automatic test for case_m8: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testLignesDesRetraitements1.creance.reintegration === false))) {
       testLignesDesRetraitements1;
-      R.error("AssertionFailed", loc[20], "Automatic test for réintégration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for réintégration: inconsistency between interpreter and runtime detected");
     }
     testLignesDesRetraitementsTest = testLignesDesRetraitements1;
     return testLignesDesRetraitementsTest;
@@ -1659,9 +1877,13 @@ export const __tests: Record<string, () => unknown> = {
       testNouveauxRetraitements1;
       R.error("AssertionFailed", loc[19], "Automatic test for case_2a: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testNouveauxRetraitements1.provisions.caseM8 === false))) {
+      testNouveauxRetraitements1;
+      R.error("AssertionFailed", loc[20], "Automatic test for case_m8: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testNouveauxRetraitements1.provisions.reintegration === true))) {
       testNouveauxRetraitements1;
-      R.error("AssertionFailed", loc[20], "Automatic test for réintégration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for réintégration: inconsistency between interpreter and runtime detected");
     }
     if ((!R.eq(loc[17], testNouveauxRetraitements1.reprises.ligne, R.inj("LigneWU", R.UNIT, 8)))) {
       testNouveauxRetraitements1;
@@ -1675,9 +1897,13 @@ export const __tests: Record<string, () => unknown> = {
       testNouveauxRetraitements1;
       R.error("AssertionFailed", loc[19], "Automatic test for case_2a: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testNouveauxRetraitements1.reprises.caseM8 === false))) {
+      testNouveauxRetraitements1;
+      R.error("AssertionFailed", loc[20], "Automatic test for case_m8: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testNouveauxRetraitements1.reprises.reintegration === false))) {
       testNouveauxRetraitements1;
-      R.error("AssertionFailed", loc[20], "Automatic test for réintégration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for réintégration: inconsistency between interpreter and runtime detected");
     }
     if ((!R.eq(loc[17], testNouveauxRetraitements1.dividendes.ligne, R.inj("LigneXA", R.UNIT, 9)))) {
       testNouveauxRetraitements1;
@@ -1691,9 +1917,13 @@ export const __tests: Record<string, () => unknown> = {
       testNouveauxRetraitements1;
       R.error("AssertionFailed", loc[19], "Automatic test for case_2a: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testNouveauxRetraitements1.dividendes.caseM8 === false))) {
+      testNouveauxRetraitements1;
+      R.error("AssertionFailed", loc[20], "Automatic test for case_m8: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testNouveauxRetraitements1.dividendes.reintegration === false))) {
       testNouveauxRetraitements1;
-      R.error("AssertionFailed", loc[20], "Automatic test for réintégration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for réintégration: inconsistency between interpreter and runtime detected");
     }
     if ((!R.eq(loc[17], testNouveauxRetraitements1.quotePart.ligne, R.inj("LigneXA", R.UNIT, 9)))) {
       testNouveauxRetraitements1;
@@ -1707,9 +1937,13 @@ export const __tests: Record<string, () => unknown> = {
       testNouveauxRetraitements1;
       R.error("AssertionFailed", loc[19], "Automatic test for case_2a: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testNouveauxRetraitements1.quotePart.caseM8 === false))) {
+      testNouveauxRetraitements1;
+      R.error("AssertionFailed", loc[20], "Automatic test for case_m8: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testNouveauxRetraitements1.quotePart.reintegration === true))) {
       testNouveauxRetraitements1;
-      R.error("AssertionFailed", loc[20], "Automatic test for réintégration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for réintégration: inconsistency between interpreter and runtime detected");
     }
     if ((!R.eq(loc[17], testNouveauxRetraitements1.tanp.ligne, R.inj("LigneWQ", R.UNIT, 10)))) {
       testNouveauxRetraitements1;
@@ -1723,12 +1957,83 @@ export const __tests: Record<string, () => unknown> = {
       testNouveauxRetraitements1;
       R.error("AssertionFailed", loc[19], "Automatic test for case_2a: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testNouveauxRetraitements1.tanp.caseM8 === false))) {
+      testNouveauxRetraitements1;
+      R.error("AssertionFailed", loc[20], "Automatic test for case_m8: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testNouveauxRetraitements1.tanp.reintegration === true))) {
       testNouveauxRetraitements1;
-      R.error("AssertionFailed", loc[20], "Automatic test for réintégration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for réintégration: inconsistency between interpreter and runtime detected");
     }
     testNouveauxRetraitementsTest = testNouveauxRetraitements1;
     return testNouveauxRetraitementsTest;
+  },
+  "TestPlusValuesLongTerme": () => {
+    let testPlusValuesLongTerme1!: TestPlusValuesLongTerme;
+    let testPlusValuesLongTermeTest!: TestPlusValuesLongTerme;
+    testPlusValuesLongTerme1 = testPlusValuesLongTerme({  });
+    if ((!R.eq(loc[17], testPlusValuesLongTerme1.plusValue.ligne, R.inj("LigneWH", R.UNIT, 11)))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[17], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlusValuesLongTerme1.plusValue.dontZi === false))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[18], "Automatic test for dont_zi: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlusValuesLongTerme1.plusValue.case2a === false))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[19], "Automatic test for case_2a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlusValuesLongTerme1.plusValue.caseM8 === false))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[20], "Automatic test for case_m8: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlusValuesLongTerme1.plusValue.reintegration === false))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[21], "Automatic test for réintégration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[17], testPlusValuesLongTerme1.moinsValue.ligne, R.inj("LigneZN", R.UNIT, 12)))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[17], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlusValuesLongTerme1.moinsValue.dontZi === false))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[18], "Automatic test for dont_zi: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlusValuesLongTerme1.moinsValue.case2a === false))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[19], "Automatic test for case_2a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlusValuesLongTerme1.moinsValue.caseM8 === false))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[20], "Automatic test for case_m8: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlusValuesLongTerme1.moinsValue.reintegration === true))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[21], "Automatic test for réintégration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[17], testPlusValuesLongTerme1.quotePart.ligne, R.inj("LigneWQ", R.UNIT, 10)))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[17], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlusValuesLongTerme1.quotePart.dontZi === false))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[18], "Automatic test for dont_zi: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlusValuesLongTerme1.quotePart.case2a === false))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[19], "Automatic test for case_2a: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlusValuesLongTerme1.quotePart.caseM8 === true))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[20], "Automatic test for case_m8: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlusValuesLongTerme1.quotePart.reintegration === true))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[21], "Automatic test for réintégration: inconsistency between interpreter and runtime detected");
+    }
+    testPlusValuesLongTermeTest = testPlusValuesLongTerme1;
+    return testPlusValuesLongTermeTest;
   },
 }
 

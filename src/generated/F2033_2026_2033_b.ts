@@ -35,112 +35,126 @@ const $P12 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 10
 const $P13 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 101, 12, 101, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
 const $P14 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 102, 12, 102, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
 const $P15 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 103, 12, 103, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P16 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 151, 12, 151, 17, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P17 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 153, 12, 153, 16, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P18 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 155, 12, 155, 25, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P19 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 161, 5, 161, 97, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P20 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 165, 5, 165, 106, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P21 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 169, 5, 169, 105, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P22 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 172, 31, 172, 52, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P23 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 177, 5, 179, 34, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P24 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 183, 5, 183, 97, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P25 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 188, 5, 188, 77, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P26 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 190, 5, 190, 83, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P27 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 193, 5, 193, 97, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P28 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 195, 5, 195, 93, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P29 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 200, 5, 200, 68, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P30 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 200, 17, 200, 37, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P31 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 200, 52, 200, 68, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P32 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 202, 5, 202, 77, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P33 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 202, 8, 202, 31, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P34 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 202, 44, 202, 67, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P35 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 204, 5, 204, 83, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P36 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 204, 8, 204, 31, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P37 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 204, 50, 204, 73, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P38 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 209, 5, 211, 78, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P39 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 213, 5, 220, 39, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P40 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 225, 5, 226, 57, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P41 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 228, 5, 231, 51, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P42 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 235, 31, 235, 52, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P43 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 236, 31, 236, 52, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P44 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1074, 5, 1097, 51, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P45 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1099, 5, 1102, 30, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P46 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1104, 5, 1109, 28, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P47 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1117, 12, 1117, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P48 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1120, 23, 1128, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P49 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1129, 3, 1129, 36, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P50 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1130, 3, 1130, 36, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P51 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1131, 3, 1131, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P52 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1132, 3, 1132, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P53 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1136, 12, 1136, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P54 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1141, 23, 1148, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P55 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1149, 3, 1149, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P56 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1150, 3, 1150, 30, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P57 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1151, 3, 1151, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P58 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1152, 3, 1152, 30, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P59 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1153, 3, 1153, 34, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P60 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1154, 3, 1154, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P61 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1155, 3, 1155, 30, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P62 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1159, 12, 1159, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P63 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1164, 23, 1171, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P64 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1172, 3, 1172, 48, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P65 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1173, 3, 1173, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P66 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1174, 3, 1174, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P67 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1178, 12, 1178, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P68 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1182, 23, 1189, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P69 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1190, 3, 1190, 47, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P70 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1191, 3, 1191, 38, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P71 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1192, 3, 1192, 30, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P72 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1196, 12, 1196, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P73 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1201, 23, 1208, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P74 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1209, 3, 1209, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P75 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1210, 3, 1210, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P76 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1211, 3, 1211, 51, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P77 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1212, 3, 1212, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P78 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1213, 3, 1213, 30, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P79 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1214, 3, 1214, 30, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P80 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1215, 3, 1215, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P81 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1219, 12, 1219, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P82 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1223, 23, 1230, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P83 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1231, 3, 1231, 38, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P84 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1232, 3, 1232, 38, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P85 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1236, 12, 1236, 14, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P86 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1237, 12, 1237, 20, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P87 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1238, 12, 1238, 19, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P88 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1241, 24, 1242, 43, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P89 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1243, 30, 1244, 63, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P90 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1245, 29, 1246, 48, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P91 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1247, 3, 1247, 41, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P92 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1248, 3, 1248, 29, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P93 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1248, 13, 1248, 29, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P94 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1249, 3, 1249, 29, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P95 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1250, 3, 1250, 47, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P96 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1251, 3, 1251, 53, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P97 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1251, 13, 1251, 53, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P98 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1252, 3, 1252, 46, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P99 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1253, 3, 1253, 52, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P100 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1253, 13, 1253, 52, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P101 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1254, 3, 1254, 38, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P102 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1258, 12, 1258, 22, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P103 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1259, 12, 1259, 20, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P104 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1260, 12, 1260, 22, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P105 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1261, 12, 1261, 22, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P106 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1262, 12, 1262, 16, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P107 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1265, 32, 1266, 48, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P108 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1267, 3, 1267, 68, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P109 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1267, 13, 1267, 40, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P110 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1268, 30, 1269, 58, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P111 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1270, 3, 1270, 68, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P112 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1270, 13, 1270, 38, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P113 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1271, 32, 1272, 48, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P114 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1273, 3, 1273, 72, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P115 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1273, 13, 1273, 40, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P116 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1274, 32, 1275, 49, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P117 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1276, 3, 1276, 68, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P118 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1276, 13, 1276, 40, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P119 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1277, 26, 1278, 57, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P120 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1279, 3, 1279, 34, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
-const $P121 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1279, 13, 1279, 34, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P16 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 159, 12, 159, 17, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P17 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 161, 12, 161, 16, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P18 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 163, 12, 163, 25, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P19 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 169, 5, 169, 97, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P20 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 173, 5, 173, 106, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P21 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 177, 5, 177, 105, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P22 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 180, 31, 180, 52, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P23 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 185, 5, 187, 34, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P24 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 191, 5, 191, 97, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P25 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 196, 5, 196, 77, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P26 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 198, 5, 198, 83, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P27 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 201, 5, 201, 97, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P28 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 203, 5, 203, 93, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P29 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 208, 5, 208, 68, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P30 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 208, 17, 208, 37, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P31 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 208, 52, 208, 68, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P32 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 210, 5, 210, 77, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P33 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 210, 8, 210, 31, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P34 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 210, 44, 210, 67, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P35 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 212, 5, 212, 83, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P36 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 212, 8, 212, 31, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P37 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 212, 50, 212, 73, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P38 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 217, 5, 219, 78, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P39 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 221, 5, 228, 39, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P40 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 233, 5, 234, 57, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P41 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 236, 5, 239, 51, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P42 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 243, 31, 243, 52, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P43 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 244, 31, 244, 52, ["Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P44 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1082, 5, 1112, 45, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P45 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1114, 5, 1117, 30, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P46 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1119, 5, 1125, 28, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P47 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1133, 12, 1133, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P48 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1136, 23, 1144, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P49 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1145, 3, 1145, 36, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P50 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1146, 3, 1146, 36, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P51 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1147, 3, 1147, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P52 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1148, 3, 1148, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P53 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1152, 12, 1152, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P54 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1157, 23, 1164, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P55 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1165, 3, 1165, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P56 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1166, 3, 1166, 30, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P57 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1167, 3, 1167, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P58 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1168, 3, 1168, 30, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P59 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1169, 3, 1169, 34, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P60 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1170, 3, 1170, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P61 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1171, 3, 1171, 30, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P62 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1175, 12, 1175, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P63 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1180, 23, 1187, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P64 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1188, 3, 1188, 48, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P65 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1189, 3, 1189, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P66 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1190, 3, 1190, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P67 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1194, 12, 1194, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P68 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1198, 23, 1205, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P69 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1206, 3, 1206, 47, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P70 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1207, 3, 1207, 38, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P71 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1208, 3, 1208, 30, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P72 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1212, 12, 1212, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P73 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1217, 23, 1224, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P74 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1225, 3, 1225, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P75 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1226, 3, 1226, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P76 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1227, 3, 1227, 51, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P77 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1228, 3, 1228, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P78 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1229, 3, 1229, 30, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P79 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1230, 3, 1230, 30, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P80 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1231, 3, 1231, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P81 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1235, 12, 1235, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P82 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1239, 23, 1246, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P83 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1247, 3, 1247, 38, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P84 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1248, 3, 1248, 38, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P85 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1252, 12, 1252, 14, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P86 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1253, 12, 1253, 20, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P87 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1254, 12, 1254, 19, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P88 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1257, 24, 1258, 43, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P89 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1259, 30, 1260, 63, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P90 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1261, 29, 1262, 48, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P91 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1263, 3, 1263, 41, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P92 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1264, 3, 1264, 29, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P93 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1264, 13, 1264, 29, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P94 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1265, 3, 1265, 29, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P95 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1266, 3, 1266, 47, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P96 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1267, 3, 1267, 53, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P97 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1267, 13, 1267, 53, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P98 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1268, 3, 1268, 46, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P99 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1269, 3, 1269, 52, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P100 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1269, 13, 1269, 52, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P101 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1270, 3, 1270, 38, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P102 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1274, 12, 1274, 22, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P103 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1275, 12, 1275, 20, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P104 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1276, 12, 1276, 22, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P105 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1277, 12, 1277, 22, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P106 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1278, 12, 1278, 16, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P107 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1281, 32, 1282, 48, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P108 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1283, 3, 1283, 68, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P109 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1283, 13, 1283, 40, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P110 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1284, 30, 1285, 58, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P111 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1286, 3, 1286, 68, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P112 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1286, 13, 1286, 38, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P113 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1287, 32, 1288, 48, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P114 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1289, 3, 1289, 72, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P115 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1289, 13, 1289, 40, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P116 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1290, 32, 1291, 49, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P117 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1292, 3, 1292, 68, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P118 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1292, 13, 1292, 40, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P119 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1293, 26, 1294, 57, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P120 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1295, 3, 1295, 34, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P121 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1295, 13, 1295, 34, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P122 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1301, 12, 1301, 22, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P123 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1302, 12, 1302, 23, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P124 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1303, 12, 1303, 22, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P125 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1306, 32, 1307, 55, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P126 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1308, 33, 1309, 56, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P127 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1310, 32, 1311, 51, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P128 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1312, 3, 1312, 72, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P129 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1312, 13, 1312, 40, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P130 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1313, 3, 1313, 70, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P131 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1313, 13, 1313, 41, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P132 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1314, 3, 1314, 68, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P133 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1314, 13, 1314, 40, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P134 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1315, 3, 1315, 37, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
+const $P135 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_b.catala_fr", 1315, 13, 1315, 37, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)"])
 
 export type Retraitement =
   | R.Enum<"ImpotSurLesSocietes", R.Unit>
@@ -155,7 +169,10 @@ export type Retraitement =
   | R.Enum<"ProduitsDesSocietesMeres", R.Unit>
   | R.Enum<"QuotePartDeFraisEtCharges", R.Unit>
   | R.Enum<"DegrevementDImpotSurLesSocietes", R.Unit>
-  | R.Enum<"TaxeSurLesActifsNonProfessionnels", R.Unit>;
+  | R.Enum<"TaxeSurLesActifsNonProfessionnels", R.Unit>
+  | R.Enum<"PlusValueNetteLongTermeTauxZero", R.Unit>
+  | R.Enum<"MoinsValueNetteLongTermeTauxZero", R.Unit>
+  | R.Enum<"QuotePartPlusValuesTauxZero", R.Unit>;
 export const Retraitement = {
   ImpotSurLesSocietes: (v: R.Unit): Retraitement => R.inj("ImpotSurLesSocietes", v, 0),
   TaxeSurLesVehiculesDesSocietes: (v: R.Unit): Retraitement => R.inj("TaxeSurLesVehiculesDesSocietes", v, 1),
@@ -170,6 +187,9 @@ export const Retraitement = {
   QuotePartDeFraisEtCharges: (v: R.Unit): Retraitement => R.inj("QuotePartDeFraisEtCharges", v, 10),
   DegrevementDImpotSurLesSocietes: (v: R.Unit): Retraitement => R.inj("DegrevementDImpotSurLesSocietes", v, 11),
   TaxeSurLesActifsNonProfessionnels: (v: R.Unit): Retraitement => R.inj("TaxeSurLesActifsNonProfessionnels", v, 12),
+  PlusValueNetteLongTermeTauxZero: (v: R.Unit): Retraitement => R.inj("PlusValueNetteLongTermeTauxZero", v, 13),
+  MoinsValueNetteLongTermeTauxZero: (v: R.Unit): Retraitement => R.inj("MoinsValueNetteLongTermeTauxZero", v, 14),
+  QuotePartPlusValuesTauxZero: (v: R.Unit): Retraitement => R.inj("QuotePartPlusValuesTauxZero", v, 15),
 } as const
 
 export type LigneDuTableau =
@@ -260,6 +280,12 @@ export interface TestNouveauxRetraitements {
   readonly tanp: LigneDuRetraitement;
 }
 
+export interface TestPlusValuesLongTerme {
+  readonly plusValue: LigneDuRetraitement;
+  readonly moinsValue: LigneDuRetraitement;
+  readonly quotePart: LigneDuRetraitement;
+}
+
 export interface ResultatComptableIn {
   readonly produitsDExploitationIn: readonly (R.Money)[];
   readonly chargesDExploitationIn: readonly (R.Money)[];
@@ -307,7 +333,10 @@ export interface TestLignesDesRetraitementsIn {
 export interface TestNouveauxRetraitementsIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121];
+export interface TestPlusValuesLongTermeIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135];
 
 export function resultatComptable(resultatComptableIn: ResultatComptableIn): ResultatComptable {
   let produitsDExploitation!: readonly (R.Money)[];
@@ -705,6 +734,15 @@ export function ligneDuRetraitement(ligneDuRetraitementIn: LigneDuRetraitementIn
   else if (retraitement.tag === "TaxeSurLesActifsNonProfessionnels") {
     ligne__1 = R.inj("Ligne324", R.UNIT, 3);
   }
+  else if (retraitement.tag === "PlusValueNetteLongTermeTauxZero") {
+    ligne__1 = R.inj("Ligne350", R.UNIT, 5);
+  }
+  else if (retraitement.tag === "MoinsValueNetteLongTermeTauxZero") {
+    ligne__1 = R.inj("Ligne330", R.UNIT, 4);
+  }
+  else if (retraitement.tag === "QuotePartPlusValuesTauxZero") {
+    ligne__1 = R.inj("Ligne330", R.UNIT, 4);
+  }
   ligne__2 = R.present([ligne__1, loc[44]] as const);
   if (ligne__2.tag === "Absent") {
     R.error("NoValue", loc[16]);
@@ -752,6 +790,15 @@ export function ligneDuRetraitement(ligneDuRetraitementIn: LigneDuRetraitementIn
   else if (retraitement.tag === "TaxeSurLesActifsNonProfessionnels") {
     dont__1 = R.absent;
   }
+  else if (retraitement.tag === "PlusValueNetteLongTermeTauxZero") {
+    dont__1 = R.absent;
+  }
+  else if (retraitement.tag === "MoinsValueNetteLongTermeTauxZero") {
+    dont__1 = R.absent;
+  }
+  else if (retraitement.tag === "QuotePartPlusValuesTauxZero") {
+    dont__1 = R.absent;
+  }
   dont__2 = R.present([dont__1, loc[45]] as const);
   if (dont__2.tag === "Absent") {
     R.error("NoValue", loc[17]);
@@ -797,6 +844,15 @@ export function ligneDuRetraitement(ligneDuRetraitementIn: LigneDuRetraitementIn
     reintegration__1 = false;
   }
   else if (retraitement.tag === "TaxeSurLesActifsNonProfessionnels") {
+    reintegration__1 = true;
+  }
+  else if (retraitement.tag === "PlusValueNetteLongTermeTauxZero") {
+    reintegration__1 = false;
+  }
+  else if (retraitement.tag === "MoinsValueNetteLongTermeTauxZero") {
+    reintegration__1 = true;
+  }
+  else if (retraitement.tag === "QuotePartPlusValuesTauxZero") {
     reintegration__1 = true;
   }
   reintegration__2 = R.present([reintegration__1, loc[46]] as const);
@@ -1265,6 +1321,69 @@ export function testNouveauxRetraitements(testNouveauxRetraitementsIn: TestNouve
   return { provisions: provisions, reprises: reprises, dividendes: dividendes, quotePart: quotePart, tanp: tanp };
 }
 
+export function testPlusValuesLongTerme(testPlusValuesLongTermeIn: TestPlusValuesLongTermeIn): TestPlusValuesLongTerme {
+  let plusValue!: LigneDuRetraitement;
+  let result!: LigneDuRetraitement;
+  let result1!: LigneDuRetraitement;
+  let plusValue__1!: R.Option<readonly [LigneDuRetraitement, R.SourcePosition]>;
+  let arg!: readonly [LigneDuRetraitement, R.SourcePosition];
+  let moinsValue!: LigneDuRetraitement;
+  let result__1!: LigneDuRetraitement;
+  let result1__1!: LigneDuRetraitement;
+  let moinsValue__1!: R.Option<readonly [LigneDuRetraitement, R.SourcePosition]>;
+  let quotePart!: LigneDuRetraitement;
+  let result__2!: LigneDuRetraitement;
+  let result1__2!: LigneDuRetraitement;
+  let quotePart__1!: R.Option<readonly [LigneDuRetraitement, R.SourcePosition]>;
+  result = ligneDuRetraitement({ retraitementIn: R.inj("PlusValueNetteLongTermeTauxZero", R.UNIT, 13) });
+  result1 = { ligne: result.ligne, dont: result.dont, reintegration: result.reintegration };
+  plusValue__1 = R.present([result1, loc[125]] as const);
+  if (plusValue__1.tag === "Absent") {
+    R.error("NoValue", loc[122]);
+  }
+  else if (plusValue__1.tag === "Present") {
+    arg = plusValue__1.value;
+    plusValue = arg[0];
+  }
+  result__1 = ligneDuRetraitement({ retraitementIn: R.inj("MoinsValueNetteLongTermeTauxZero", R.UNIT, 14) });
+  result1__1 = { ligne: result__1.ligne, dont: result__1.dont, reintegration: result__1.reintegration };
+  moinsValue__1 = R.present([result1__1, loc[126]] as const);
+  if (moinsValue__1.tag === "Absent") {
+    R.error("NoValue", loc[123]);
+  }
+  else if (moinsValue__1.tag === "Present") {
+    arg = moinsValue__1.value;
+    moinsValue = arg[0];
+  }
+  result__2 = ligneDuRetraitement({ retraitementIn: R.inj("QuotePartPlusValuesTauxZero", R.UNIT, 15) });
+  result1__2 = { ligne: result__2.ligne, dont: result__2.dont, reintegration: result__2.reintegration };
+  quotePart__1 = R.present([result1__2, loc[127]] as const);
+  if (quotePart__1.tag === "Absent") {
+    R.error("NoValue", loc[124]);
+  }
+  else if (quotePart__1.tag === "Present") {
+    arg = quotePart__1.value;
+    quotePart = arg[0];
+  }
+  if ((!(R.eq(loc[129], plusValue.ligne, R.inj("Ligne350", R.UNIT, 5)) && (!plusValue.reintegration)))) {
+    plusValue;
+    R.error("AssertionFailed", loc[128]);
+  }
+  if ((!(R.eq(loc[131], moinsValue.ligne, R.inj("Ligne330", R.UNIT, 4)) && moinsValue.reintegration))) {
+    moinsValue;
+    R.error("AssertionFailed", loc[130]);
+  }
+  if ((!(R.eq(loc[133], quotePart.ligne, R.inj("Ligne330", R.UNIT, 4)) && quotePart.reintegration))) {
+    quotePart;
+    R.error("AssertionFailed", loc[132]);
+  }
+  if ((!R.eq(loc[135], quotePart.dont, R.absent))) {
+    quotePart;
+    R.error("AssertionFailed", loc[134]);
+  }
+  return { plusValue: plusValue, moinsValue: moinsValue, quotePart: quotePart };
+}
+
 /** Test scopes: each returns the scope's output. */
 export const __tests: Record<string, () => unknown> = {
   "TestRésultatComptable": () => {
@@ -1634,6 +1753,49 @@ export const __tests: Record<string, () => unknown> = {
     }
     testNouveauxRetraitementsTest = testNouveauxRetraitements1;
     return testNouveauxRetraitementsTest;
+  },
+  "TestPlusValuesLongTerme": () => {
+    let testPlusValuesLongTerme1!: TestPlusValuesLongTerme;
+    let testPlusValuesLongTermeTest!: TestPlusValuesLongTerme;
+    testPlusValuesLongTerme1 = testPlusValuesLongTerme({  });
+    if ((!R.eq(loc[16], testPlusValuesLongTerme1.plusValue.ligne, R.inj("Ligne350", R.UNIT, 5)))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[16], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[17], testPlusValuesLongTerme1.plusValue.dont, R.absent))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[17], "Automatic test for dont: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlusValuesLongTerme1.plusValue.reintegration === false))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[18], "Automatic test for réintégration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[16], testPlusValuesLongTerme1.moinsValue.ligne, R.inj("Ligne330", R.UNIT, 4)))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[16], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[17], testPlusValuesLongTerme1.moinsValue.dont, R.absent))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[17], "Automatic test for dont: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlusValuesLongTerme1.moinsValue.reintegration === true))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[18], "Automatic test for réintégration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[16], testPlusValuesLongTerme1.quotePart.ligne, R.inj("Ligne330", R.UNIT, 4)))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[16], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[17], testPlusValuesLongTerme1.quotePart.dont, R.absent))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[17], "Automatic test for dont: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlusValuesLongTerme1.quotePart.reintegration === true))) {
+      testPlusValuesLongTerme1;
+      R.error("AssertionFailed", loc[18], "Automatic test for réintégration: inconsistency between interpreter and runtime detected");
+    }
+    testPlusValuesLongTermeTest = testPlusValuesLongTerme1;
+    return testPlusValuesLongTermeTest;
   },
 }
 

@@ -19,30 +19,37 @@ import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
 const $P0 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 29, 12, 29, 17, ["Code de commerce, article L233-2"])
-const $P1 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 36, 12, 36, 25, ["Code de commerce, article L233-2"])
-const $P2 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 44, 27, 44, 37, ["Texte applicable", "Code de commerce, article L233-2"])
-const $P3 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 49, 22, 49, 42, ["Texte applicable", "Code de commerce, article L233-2"])
-const $P4 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 62, 5, 63, 57, ["Version à compter du 2016-01-01", "Code de commerce, article L233-2"])
-const $P5 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 66, 43, 66, 48, ["Version à compter du 2016-01-01", "Code de commerce, article L233-2"])
-const $P6 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 68, 5, 68, 63, ["Version à compter du 2016-01-01", "Code de commerce, article L233-2"])
-const $P7 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 76, 12, 76, 17, ["Tests", "Code de commerce, article L233-2"])
-const $P8 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 80, 5, 81, 52, ["Tests", "Code de commerce, article L233-2"])
-const $P9 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 82, 3, 82, 40, ["Tests", "Code de commerce, article L233-2"])
-const $P10 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 86, 12, 86, 13, ["Tests", "Code de commerce, article L233-2"])
-const $P11 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 89, 23, 92, 4, ["Tests", "Code de commerce, article L233-2"])
-const $P12 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 93, 3, 93, 28, ["Tests", "Code de commerce, article L233-2"])
-const $P13 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 97, 12, 97, 13, ["Tests", "Code de commerce, article L233-2"])
-const $P14 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 101, 23, 104, 4, ["Tests", "Code de commerce, article L233-2"])
-const $P15 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 105, 3, 105, 28, ["Tests", "Code de commerce, article L233-2"])
-const $P16 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 109, 12, 109, 13, ["Tests", "Code de commerce, article L233-2"])
-const $P17 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 112, 23, 115, 4, ["Tests", "Code de commerce, article L233-2"])
-const $P18 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 116, 3, 116, 32, ["Tests", "Code de commerce, article L233-2"])
-const $P19 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 120, 12, 120, 13, ["Tests", "Code de commerce, article L233-2"])
-const $P20 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 124, 23, 127, 4, ["Tests", "Code de commerce, article L233-2"])
-const $P21 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 128, 3, 128, 28, ["Tests", "Code de commerce, article L233-2"])
-const $P22 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 132, 12, 132, 13, ["Tests", "Code de commerce, article L233-2"])
-const $P23 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 135, 23, 138, 4, ["Tests", "Code de commerce, article L233-2"])
-const $P24 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 139, 3, 139, 32, ["Tests", "Code de commerce, article L233-2"])
+const $P1 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 38, 12, 38, 21, ["Code de commerce, article L233-2"])
+const $P2 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 39, 12, 39, 22, ["Code de commerce, article L233-2"])
+const $P3 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 40, 12, 40, 25, ["Code de commerce, article L233-2"])
+const $P4 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 48, 27, 48, 37, ["Texte applicable", "Code de commerce, article L233-2"])
+const $P5 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 53, 22, 53, 42, ["Texte applicable", "Code de commerce, article L233-2"])
+const $P6 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 66, 5, 67, 57, ["Version à compter du 2016-01-01", "Code de commerce, article L233-2"])
+const $P7 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 70, 39, 70, 44, ["Version à compter du 2016-01-01", "Code de commerce, article L233-2"])
+const $P8 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 71, 22, 71, 26, ["Version à compter du 2016-01-01", "Code de commerce, article L233-2"])
+const $P9 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 72, 40, 72, 45, ["Version à compter du 2016-01-01", "Code de commerce, article L233-2"])
+const $P10 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 73, 22, 73, 26, ["Version à compter du 2016-01-01", "Code de commerce, article L233-2"])
+const $P11 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 74, 43, 74, 48, ["Version à compter du 2016-01-01", "Code de commerce, article L233-2"])
+const $P12 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 76, 5, 76, 74, ["Version à compter du 2016-01-01", "Code de commerce, article L233-2"])
+const $P13 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 84, 12, 84, 17, ["Tests", "Code de commerce, article L233-2"])
+const $P14 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 88, 5, 89, 52, ["Tests", "Code de commerce, article L233-2"])
+const $P15 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 90, 3, 90, 40, ["Tests", "Code de commerce, article L233-2"])
+const $P16 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 94, 12, 94, 13, ["Tests", "Code de commerce, article L233-2"])
+const $P17 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 97, 23, 100, 4, ["Tests", "Code de commerce, article L233-2"])
+const $P18 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 101, 3, 101, 28, ["Tests", "Code de commerce, article L233-2"])
+const $P19 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 105, 12, 105, 13, ["Tests", "Code de commerce, article L233-2"])
+const $P20 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 109, 23, 112, 4, ["Tests", "Code de commerce, article L233-2"])
+const $P21 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 113, 3, 113, 28, ["Tests", "Code de commerce, article L233-2"])
+const $P22 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 114, 3, 114, 54, ["Tests", "Code de commerce, article L233-2"])
+const $P23 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 118, 12, 118, 13, ["Tests", "Code de commerce, article L233-2"])
+const $P24 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 121, 23, 124, 4, ["Tests", "Code de commerce, article L233-2"])
+const $P25 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 125, 3, 125, 32, ["Tests", "Code de commerce, article L233-2"])
+const $P26 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 129, 12, 129, 13, ["Tests", "Code de commerce, article L233-2"])
+const $P27 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 133, 23, 136, 4, ["Tests", "Code de commerce, article L233-2"])
+const $P28 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 137, 3, 137, 28, ["Tests", "Code de commerce, article L233-2"])
+const $P29 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 141, 12, 141, 13, ["Tests", "Code de commerce, article L233-2"])
+const $P30 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 144, 23, 147, 4, ["Tests", "Code de commerce, article L233-2"])
+const $P31 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_3/chapitre_3/section_1/article_l233_2.catala_fr", 148, 3, 148, 32, ["Tests", "Code de commerce, article L233-2"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -57,6 +64,8 @@ export interface TexteApplicable {
 }
 
 export interface Participation {
+  readonly seuilBas: R.Decimal;
+  readonly seuilHaut: R.Decimal;
   readonly participation: boolean;
 }
 
@@ -111,7 +120,7 @@ export interface TestMoitieIn {
 export interface TestPlusDeLaMoitieIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -122,12 +131,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2016, 1, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Ccoml2332_2016_01_01", R.UNIT, 1), loc[3]] as const);
+    texte1 = R.present([R.inj("Ccoml2332_2016_01_01", R.UNIT, 1), loc[5]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[2]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[4]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -149,18 +158,76 @@ export function participation(participationIn: ParticipationIn): Participation {
   let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
   let result!: TexteApplicable;
   let result1!: TexteApplicable;
+  let seuilBas!: R.Decimal;
+  let seuilBas__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let seuilBas1!: boolean;
+  let seuilBas1__1!: Texte;
+  let arg!: any;
+  let seuilHaut!: R.Decimal;
+  let seuilHaut__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let seuilHaut1!: boolean;
+  let seuilHaut1__1!: Texte;
   let participation1!: boolean;
   let participation1__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   let participation11!: boolean;
   let participation11__1!: Texte;
-  let arg!: any;
   dateAppreciation = participationIn.dateAppreciationIn;
   fractionDuCapital = participationIn.fractionDuCapitalIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[4]] as const);
+  texte = R.present([result1.texte, loc[6]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[5]);
+    R.error("NoValue", loc[7]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    seuilBas1__1 = arg[0];
+  }
+  if (seuilBas1__1.tag === "AucunTexte") {
+    seuilBas1 = false;
+  }
+  else if (seuilBas1__1.tag === "Ccoml2332_2016_01_01") {
+    seuilBas1 = true;
+  }
+  if (seuilBas1) {
+    seuilBas__1 = R.present([R.Decimal.of("1/10"), loc[8]] as const);
+  } else {
+     seuilBas__1 = R.absent;
+  }
+  if (seuilBas__1.tag === "Absent") {
+    R.error("NoValue", loc[1]);
+  }
+  else if (seuilBas__1.tag === "Present") {
+    arg = seuilBas__1.value;
+    seuilBas = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    seuilHaut1__1 = arg[0];
+  }
+  if (seuilHaut1__1.tag === "AucunTexte") {
+    seuilHaut1 = false;
+  }
+  else if (seuilHaut1__1.tag === "Ccoml2332_2016_01_01") {
+    seuilHaut1 = true;
+  }
+  if (seuilHaut1) {
+    seuilHaut__1 = R.present([R.Decimal.of("1/2"), loc[10]] as const);
+  } else {
+     seuilHaut__1 = R.absent;
+  }
+  if (seuilHaut__1.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (seuilHaut__1.tag === "Present") {
+    arg = seuilHaut__1.value;
+    seuilHaut = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[11]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -173,18 +240,18 @@ export function participation(participationIn: ParticipationIn): Participation {
     participation11 = true;
   }
   if (participation11) {
-    participation1__1 = R.present([((R.compareRat(fractionDuCapital, R.Decimal.of("1/10")) >= 0) && (R.compareRat(fractionDuCapital, R.Decimal.of("1/2")) <= 0)), loc[6]] as const);
+    participation1__1 = R.present([((R.compareRat(fractionDuCapital, seuilBas) >= 0) && (R.compareRat(fractionDuCapital, seuilHaut) <= 0)), loc[12]] as const);
   } else {
      participation1__1 = R.absent;
   }
   if (participation1__1.tag === "Absent") {
-    R.error("NoValue", loc[1]);
+    R.error("NoValue", loc[3]);
   }
   else if (participation1__1.tag === "Present") {
     arg = participation1__1.value;
     participation1 = arg[0];
   }
-  return { participation: participation1 };
+  return { seuilBas: seuilBas, seuilHaut: seuilHaut, participation: participation1 };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -196,9 +263,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2015, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[8]] as const);
+  texte__1 = R.present([result1.texte, loc[14]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[13]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -212,7 +279,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[9]);
+    R.error("AssertionFailed", loc[15]);
   }
   return { texte: texte };
 }
@@ -224,10 +291,10 @@ export function testPremierJour(testPremierJourIn: TestPremierJourIn): TestPremi
   let r__1!: R.Option<readonly [Participation, R.SourcePosition]>;
   let arg!: readonly [Participation, R.SourcePosition];
   result = participation({ dateAppreciationIn: R.date(2016, 1, 1), fractionDuCapitalIn: R.Decimal.of("1/4") });
-  result1 = { participation: result.participation };
-  r__1 = R.present([result1, loc[11]] as const);
+  result1 = { seuilBas: result.seuilBas, seuilHaut: result.seuilHaut, participation: result.participation };
+  r__1 = R.present([result1, loc[17]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[16]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -235,7 +302,7 @@ export function testPremierJour(testPremierJourIn: TestPremierJourIn): TestPremi
   }
   if ((!r.participation)) {
     r;
-    R.error("AssertionFailed", loc[12]);
+    R.error("AssertionFailed", loc[18]);
   }
   return { r: r };
 }
@@ -247,53 +314,7 @@ export function testDixPourCent(testDixPourCentIn: TestDixPourCentIn): TestDixPo
   let r__1!: R.Option<readonly [Participation, R.SourcePosition]>;
   let arg!: readonly [Participation, R.SourcePosition];
   result = participation({ dateAppreciationIn: R.date(2026, 12, 31), fractionDuCapitalIn: R.Decimal.of("1/10") });
-  result1 = { participation: result.participation };
-  r__1 = R.present([result1, loc[14]] as const);
-  if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
-  }
-  else if (r__1.tag === "Present") {
-    arg = r__1.value;
-    r = arg[0];
-  }
-  if ((!r.participation)) {
-    r;
-    R.error("AssertionFailed", loc[15]);
-  }
-  return { r: r };
-}
-
-export function testSousDixPourCent(testSousDixPourCentIn: TestSousDixPourCentIn): TestSousDixPourCent {
-  let r!: Participation;
-  let result!: Participation;
-  let result1!: Participation;
-  let r__1!: R.Option<readonly [Participation, R.SourcePosition]>;
-  let arg!: readonly [Participation, R.SourcePosition];
-  result = participation({ dateAppreciationIn: R.date(2026, 12, 31), fractionDuCapitalIn: R.Decimal.of("999/10000") });
-  result1 = { participation: result.participation };
-  r__1 = R.present([result1, loc[17]] as const);
-  if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
-  }
-  else if (r__1.tag === "Present") {
-    arg = r__1.value;
-    r = arg[0];
-  }
-  if ((!(!r.participation))) {
-    r;
-    R.error("AssertionFailed", loc[18]);
-  }
-  return { r: r };
-}
-
-export function testMoitie(testMoitieIn: TestMoitieIn): TestMoitie {
-  let r!: Participation;
-  let result!: Participation;
-  let result1!: Participation;
-  let r__1!: R.Option<readonly [Participation, R.SourcePosition]>;
-  let arg!: readonly [Participation, R.SourcePosition];
-  result = participation({ dateAppreciationIn: R.date(2026, 12, 31), fractionDuCapitalIn: R.Decimal.of("1/2") });
-  result1 = { participation: result.participation };
+  result1 = { seuilBas: result.seuilBas, seuilHaut: result.seuilHaut, participation: result.participation };
   r__1 = R.present([result1, loc[20]] as const);
   if (r__1.tag === "Absent") {
     R.error("NoValue", loc[19]);
@@ -306,6 +327,56 @@ export function testMoitie(testMoitieIn: TestMoitieIn): TestMoitie {
     r;
     R.error("AssertionFailed", loc[21]);
   }
+  if ((!((R.compareRat(r.seuilBas, R.Decimal.of("1/10")) === 0) && (R.compareRat(r.seuilHaut, R.Decimal.of("1/2")) === 0)))) {
+    r;
+    R.error("AssertionFailed", loc[22]);
+  }
+  return { r: r };
+}
+
+export function testSousDixPourCent(testSousDixPourCentIn: TestSousDixPourCentIn): TestSousDixPourCent {
+  let r!: Participation;
+  let result!: Participation;
+  let result1!: Participation;
+  let r__1!: R.Option<readonly [Participation, R.SourcePosition]>;
+  let arg!: readonly [Participation, R.SourcePosition];
+  result = participation({ dateAppreciationIn: R.date(2026, 12, 31), fractionDuCapitalIn: R.Decimal.of("999/10000") });
+  result1 = { seuilBas: result.seuilBas, seuilHaut: result.seuilHaut, participation: result.participation };
+  r__1 = R.present([result1, loc[24]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[23]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(!r.participation))) {
+    r;
+    R.error("AssertionFailed", loc[25]);
+  }
+  return { r: r };
+}
+
+export function testMoitie(testMoitieIn: TestMoitieIn): TestMoitie {
+  let r!: Participation;
+  let result!: Participation;
+  let result1!: Participation;
+  let r__1!: R.Option<readonly [Participation, R.SourcePosition]>;
+  let arg!: readonly [Participation, R.SourcePosition];
+  result = participation({ dateAppreciationIn: R.date(2026, 12, 31), fractionDuCapitalIn: R.Decimal.of("1/2") });
+  result1 = { seuilBas: result.seuilBas, seuilHaut: result.seuilHaut, participation: result.participation };
+  r__1 = R.present([result1, loc[27]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[26]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!r.participation)) {
+    r;
+    R.error("AssertionFailed", loc[28]);
+  }
   return { r: r };
 }
 
@@ -316,10 +387,10 @@ export function testPlusDeLaMoitie(testPlusDeLaMoitieIn: TestPlusDeLaMoitieIn): 
   let r__1!: R.Option<readonly [Participation, R.SourcePosition]>;
   let arg!: readonly [Participation, R.SourcePosition];
   result = participation({ dateAppreciationIn: R.date(2026, 12, 31), fractionDuCapitalIn: R.Decimal.of("5001/10000") });
-  result1 = { participation: result.participation };
-  r__1 = R.present([result1, loc[23]] as const);
+  result1 = { seuilBas: result.seuilBas, seuilHaut: result.seuilHaut, participation: result.participation };
+  r__1 = R.present([result1, loc[30]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[29]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -327,7 +398,7 @@ export function testPlusDeLaMoitie(testPlusDeLaMoitieIn: TestPlusDeLaMoitieIn): 
   }
   if ((!(!r.participation))) {
     r;
-    R.error("AssertionFailed", loc[24]);
+    R.error("AssertionFailed", loc[31]);
   }
   return { r: r };
 }
@@ -338,9 +409,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[7], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[13], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[7], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -349,9 +420,17 @@ export const __tests: Record<string, () => unknown> = {
     let testPremierJour1!: TestPremierJour;
     let testPremierJourTest!: TestPremierJour;
     testPremierJour1 = testPremierJour({  });
+    if ((!(R.compareRat(testPremierJour1.r.seuilBas, R.Decimal.of("1/10")) === 0))) {
+      testPremierJour1;
+      R.error("AssertionFailed", loc[1], "Automatic test for seuil_bas: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPremierJour1.r.seuilHaut, R.Decimal.of("1/2")) === 0))) {
+      testPremierJour1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_haut: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testPremierJour1.r.participation === true))) {
       testPremierJour1;
-      R.error("AssertionFailed", loc[1], "Automatic test for participation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for participation: inconsistency between interpreter and runtime detected");
     }
     testPremierJourTest = testPremierJour1;
     return testPremierJourTest;
@@ -360,9 +439,17 @@ export const __tests: Record<string, () => unknown> = {
     let testDixPourCent1!: TestDixPourCent;
     let testDixPourCentTest!: TestDixPourCent;
     testDixPourCent1 = testDixPourCent({  });
+    if ((!(R.compareRat(testDixPourCent1.r.seuilBas, R.Decimal.of("1/10")) === 0))) {
+      testDixPourCent1;
+      R.error("AssertionFailed", loc[1], "Automatic test for seuil_bas: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDixPourCent1.r.seuilHaut, R.Decimal.of("1/2")) === 0))) {
+      testDixPourCent1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_haut: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testDixPourCent1.r.participation === true))) {
       testDixPourCent1;
-      R.error("AssertionFailed", loc[1], "Automatic test for participation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for participation: inconsistency between interpreter and runtime detected");
     }
     testDixPourCentTest = testDixPourCent1;
     return testDixPourCentTest;
@@ -371,9 +458,17 @@ export const __tests: Record<string, () => unknown> = {
     let testSousDixPourCent1!: TestSousDixPourCent;
     let testSousDixPourCentTest!: TestSousDixPourCent;
     testSousDixPourCent1 = testSousDixPourCent({  });
+    if ((!(R.compareRat(testSousDixPourCent1.r.seuilBas, R.Decimal.of("1/10")) === 0))) {
+      testSousDixPourCent1;
+      R.error("AssertionFailed", loc[1], "Automatic test for seuil_bas: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testSousDixPourCent1.r.seuilHaut, R.Decimal.of("1/2")) === 0))) {
+      testSousDixPourCent1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_haut: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testSousDixPourCent1.r.participation === false))) {
       testSousDixPourCent1;
-      R.error("AssertionFailed", loc[1], "Automatic test for participation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for participation: inconsistency between interpreter and runtime detected");
     }
     testSousDixPourCentTest = testSousDixPourCent1;
     return testSousDixPourCentTest;
@@ -382,9 +477,17 @@ export const __tests: Record<string, () => unknown> = {
     let testMoitie1!: TestMoitie;
     let testMoitieTest!: TestMoitie;
     testMoitie1 = testMoitie({  });
+    if ((!(R.compareRat(testMoitie1.r.seuilBas, R.Decimal.of("1/10")) === 0))) {
+      testMoitie1;
+      R.error("AssertionFailed", loc[1], "Automatic test for seuil_bas: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMoitie1.r.seuilHaut, R.Decimal.of("1/2")) === 0))) {
+      testMoitie1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_haut: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testMoitie1.r.participation === true))) {
       testMoitie1;
-      R.error("AssertionFailed", loc[1], "Automatic test for participation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for participation: inconsistency between interpreter and runtime detected");
     }
     testMoitieTest = testMoitie1;
     return testMoitieTest;
@@ -393,9 +496,17 @@ export const __tests: Record<string, () => unknown> = {
     let testPlusDeLaMoitie1!: TestPlusDeLaMoitie;
     let testPlusDeLaMoitieTest!: TestPlusDeLaMoitie;
     testPlusDeLaMoitie1 = testPlusDeLaMoitie({  });
+    if ((!(R.compareRat(testPlusDeLaMoitie1.r.seuilBas, R.Decimal.of("1/10")) === 0))) {
+      testPlusDeLaMoitie1;
+      R.error("AssertionFailed", loc[1], "Automatic test for seuil_bas: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPlusDeLaMoitie1.r.seuilHaut, R.Decimal.of("1/2")) === 0))) {
+      testPlusDeLaMoitie1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil_haut: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testPlusDeLaMoitie1.r.participation === false))) {
       testPlusDeLaMoitie1;
-      R.error("AssertionFailed", loc[1], "Automatic test for participation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for participation: inconsistency between interpreter and runtime detected");
     }
     testPlusDeLaMoitieTest = testPlusDeLaMoitie1;
     return testPlusDeLaMoitieTest;
