@@ -20,7 +20,7 @@
       ],
       "frequency": "each month, by the 5th (50 employees or more paid in the month worked) or the 15th of the following month",
       "kledg": {
-        "status": "partial",
+        "status": "supported",
         "where": [
           "lib/payroll/dsn/write-dsn.ts",
           "lib/payroll/dsn/codes.ts",
@@ -29,9 +29,13 @@
           "lib/payroll/pay-period.service.ts",
           "lib/payroll/compute-payslip.ts",
           "docs/paie.md",
-          "lib/payroll/payroll-settings.service.ts"
+          "lib/payroll/payroll-settings.service.ts",
+          "lib/payroll/dsn/deadline.ts",
+          "lib/payroll/dsn/deadline-facts.service.ts",
+          "lib/deadlines/engine.ts",
+          "lib/deadlines/rules.ts"
         ],
-        "note": "writeDsn writes the monthly file (norm P26V01, S10 to S90) from the payslips, with the payment blocks to the URSSAF, AGIRC-ARRCO and DGFiP, the président block (nature 80), the montant net social (S21.G00.58 type 03), the payment date (S21.G00.50.001), the versement mobilité (CTP 900 with its rate and the INSEE code of the commune of the establishment, base 57 and individual code 081, computed with mobilityPaymentLiability and mobilityPayment), the death cover of cadres (blocks 15 and 70, base 31, code 059) and in April the solde of the taxe d'apprentissage (CTP 995, cotisation établissement 076); what the file needs and Kledg lacks (INSEE code, death-cover contract, rate identifier, NIR...) is refused with the list to fill in; dsnDeadline gives the 5th or 15th deadline on the month page; a month computed in Kledg closes only once its DSN is exported (CSS art. L133-5-3) (tests dsn.test.ts, payroll.db.test.ts). Still missing: the DSN deadline in the deadlines calendar (it shows only on the month page), annule-et-remplace, and event DSNs (sick leave, end of contract), which the simple case does not need. Reviewed against the code on 2026-12-14 (Kledg branch claude/payroll-dsn-gaps)."
+        "note": "writeDsn writes the monthly file (norm P26V01, S10 to S90) from the payslips, with the payment blocks to the URSSAF, AGIRC-ARRCO and DGFiP, the président block (nature 80), the montant net social (S21.G00.58 type 03), the payment date (S21.G00.50.001), the versement mobilité (CTP 900 with its rate and the INSEE code of the commune of the establishment, base 57 and individual code 081, computed with mobilityPaymentLiability and mobilityPayment), the death cover of cadres (blocks 15 and 70, base 31, code 059) and in April the solde of the taxe d'apprentissage (CTP 995, cotisation établissement 076); what the file needs and Kledg lacks (INSEE code, death-cover contract, rate identifier, NIR...) is refused with the list to fill in. dsnDeadline gives the 5th or 15th deadline (headcount and payment date, moved past weekends and public holidays) on the month page and in the deadlines calendar (category Paie), for each month computed whose DSN is not exported and, estimated, for each month not computed while a contract runs; a month computed in Kledg closes only once its DSN is exported (CSS art. L133-5-3) (tests dsn.test.ts, payroll.db.test.ts, engine.test.ts). Simple case (the président or a few employees, one establishment, a normal monthly DSN); outside it: annule-et-remplace, event DSNs (sick leave, end of contract), fractions, a versement mobilité of several communes or additional, the payment to the death-cover insurer (blocks 20 and 55), and the earlier sending of R133-14, I, second paragraph. Reviewed against the code on 2026-12-14 (Kledg branch claude/payroll-dsn-deadline)."
       },
       "law": [
         "oldAgeContributions",
@@ -49,7 +53,8 @@
         "mobilityPayment",
         "mobilityPaymentLiability",
         "apprenticeshipTax",
-        "executiveDeathCover"
+        "executiveDeathCover",
+        "dsnDeadline"
       ]
     },
     {
