@@ -30,19 +30,21 @@
    ],
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
      "rules": 196,
      "counts": {
-      "calls": 147,
-      "partial": 0,
+      "calls": 146,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "ACC-197"
+      ],
       "api-unused": [],
       "missing": []
      }
@@ -310,19 +312,21 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
      "rules": 196,
      "counts": {
-      "calls": 147,
-      "partial": 0,
+      "calls": 146,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "ACC-197"
+      ],
       "api-unused": [],
       "missing": []
      }
@@ -761,19 +765,21 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
      "rules": 196,
      "counts": {
-      "calls": 147,
-      "partial": 0,
+      "calls": 146,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "ACC-197"
+      ],
       "api-unused": [],
       "missing": []
      }
@@ -1213,19 +1219,21 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
      "rules": 196,
      "counts": {
-      "calls": 147,
-      "partial": 0,
+      "calls": 146,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "ACC-197"
+      ],
       "api-unused": [],
       "missing": []
      }
@@ -1672,19 +1680,21 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
      "rules": 196,
      "counts": {
-      "calls": 147,
-      "partial": 0,
+      "calls": 146,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "ACC-197"
+      ],
       "api-unused": [],
       "missing": []
      }
@@ -2127,19 +2137,21 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
      "rules": 194,
      "counts": {
-      "calls": 145,
-      "partial": 0,
+      "calls": 144,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "ACC-197"
+      ],
       "api-unused": [],
       "missing": []
      }
@@ -2163,21 +2175,19 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 52,
+     "rules": 51,
      "counts": {
       "calls": 37,
-      "partial": 1,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 12,
       "no-rule": 2
      },
      "open": {
-      "partial": [
-       "IS-138"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
@@ -2551,19 +2561,21 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
      "rules": 196,
      "counts": {
-      "calls": 147,
-      "partial": 0,
+      "calls": 146,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "ACC-197"
+      ],
       "api-unused": [],
       "missing": []
      }
@@ -3005,19 +3017,21 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
      "rules": 196,
      "counts": {
-      "calls": 147,
-      "partial": 0,
+      "calls": 146,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "ACC-197"
+      ],
       "api-unused": [],
       "missing": []
      }
@@ -3464,19 +3478,21 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
      "rules": 196,
      "counts": {
-      "calls": 147,
-      "partial": 0,
+      "calls": 146,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "ACC-197"
+      ],
       "api-unused": [],
       "missing": []
      }
@@ -3917,19 +3933,21 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
      "rules": 194,
      "counts": {
-      "calls": 145,
-      "partial": 0,
+      "calls": 144,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "ACC-197"
+      ],
       "api-unused": [],
       "missing": []
      }
@@ -3955,21 +3973,19 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 52,
+     "rules": 51,
      "counts": {
       "calls": 37,
-      "partial": 1,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 12,
       "no-rule": 2
      },
      "open": {
-      "partial": [
-       "IS-138"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
@@ -4324,19 +4340,21 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
      "rules": 196,
      "counts": {
-      "calls": 147,
-      "partial": 0,
+      "calls": 146,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "ACC-197"
+      ],
       "api-unused": [],
       "missing": []
      }
@@ -4767,19 +4785,21 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
      "rules": 194,
      "counts": {
-      "calls": 145,
-      "partial": 0,
+      "calls": 144,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "ACC-197"
+      ],
       "api-unused": [],
       "missing": []
      }
@@ -4803,21 +4823,19 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 52,
+     "rules": 51,
      "counts": {
       "calls": 37,
-      "partial": 1,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 12,
       "no-rule": 2
      },
      "open": {
-      "partial": [
-       "IS-138"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
@@ -5179,19 +5197,21 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
      "rules": 194,
      "counts": {
-      "calls": 145,
-      "partial": 0,
+      "calls": 144,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "ACC-197"
+      ],
       "api-unused": [],
       "missing": []
      }
@@ -5215,21 +5235,19 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 52,
+     "rules": 51,
      "counts": {
       "calls": 37,
-      "partial": 1,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 12,
       "no-rule": 2
      },
      "open": {
-      "partial": [
-       "IS-138"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }
@@ -5591,19 +5609,21 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
      "rules": 196,
      "counts": {
-      "calls": 147,
-      "partial": 0,
+      "calls": 146,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "ACC-197"
+      ],
       "api-unused": [],
       "missing": []
      }
@@ -6048,19 +6068,21 @@
    },
    "domains": {
     "accounting": {
-     "state": "supported",
+     "state": "partial",
      "tagged": true,
      "rules": 194,
      "counts": {
-      "calls": 145,
-      "partial": 0,
+      "calls": 144,
+      "partial": 1,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 32,
       "no-rule": 17
      },
      "open": {
-      "partial": [],
+      "partial": [
+       "ACC-197"
+      ],
       "api-unused": [],
       "missing": []
      }
@@ -6084,21 +6106,19 @@
      }
     },
     "corporate-tax": {
-     "state": "partial",
+     "state": "supported",
      "tagged": true,
-     "rules": 52,
+     "rules": 51,
      "counts": {
       "calls": 37,
-      "partial": 1,
+      "partial": 0,
       "api-unused": 0,
       "missing": 0,
       "not-suited": 12,
       "no-rule": 2
      },
      "open": {
-      "partial": [
-       "IS-138"
-      ],
+      "partial": [],
       "api-unused": [],
       "missing": []
      }

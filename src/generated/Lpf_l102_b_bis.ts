@@ -18,27 +18,39 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 23, 12, 23, 17, ["Livre des procédures fiscales, article L102 B bis"])
-const $P1 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 31, 12, 31, 22, ["Livre des procédures fiscales, article L102 B bis"])
-const $P2 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 32, 12, 32, 20, ["Livre des procédures fiscales, article L102 B bis"])
-const $P3 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 40, 27, 40, 37, ["Texte applicable", "Livre des procédures fiscales, article L102 B bis"])
-const $P4 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 45, 22, 45, 44, ["Texte applicable", "Livre des procédures fiscales, article L102 B bis"])
-const $P5 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 61, 5, 62, 57, ["Version à compter du 2027-01-01", "Livre des procédures fiscales, article L102 B bis"])
-const $P6 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 63, 32, 63, 65, ["Version à compter du 2027-01-01", "Livre des procédures fiscales, article L102 B bis"])
-const $P7 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 63, 37, 63, 42, ["Version à compter du 2027-01-01", "Livre des procédures fiscales, article L102 B bis"])
-const $P8 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 69, 5, 70, 18, ["Version à compter du 2027-01-01", "Livre des procédures fiscales, article L102 B bis"])
-const $P9 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 78, 12, 78, 17, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
-const $P10 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 82, 5, 83, 52, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
-const $P11 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 84, 3, 84, 40, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
-const $P12 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 90, 12, 90, 20, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
-const $P13 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 91, 12, 91, 26, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
-const $P14 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 92, 12, 92, 18, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
-const $P15 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 95, 30, 97, 56, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
-const $P16 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 98, 36, 100, 56, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
-const $P17 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 101, 28, 103, 56, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
-const $P18 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 104, 3, 104, 30, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
-const $P19 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 105, 3, 105, 69, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
-const $P20 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 106, 3, 106, 57, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
+const $P0 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 25, 12, 25, 17, ["Livre des procédures fiscales, article L102 B bis"])
+const $P1 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 33, 12, 33, 22, ["Livre des procédures fiscales, article L102 B bis"])
+const $P2 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 34, 12, 34, 20, ["Livre des procédures fiscales, article L102 B bis"])
+const $P3 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 38, 12, 38, 24, ["Livre des procédures fiscales, article L102 B bis"])
+const $P4 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 46, 27, 46, 37, ["Texte applicable", "Livre des procédures fiscales, article L102 B bis"])
+const $P5 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 51, 22, 51, 44, ["Texte applicable", "Livre des procédures fiscales, article L102 B bis"])
+const $P6 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 55, 34, 55, 46, ["Texte applicable", "Livre des procédures fiscales, article L102 B bis"])
+const $P7 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 71, 5, 72, 57, ["Version à compter du 2027-01-01", "Livre des procédures fiscales, article L102 B bis"])
+const $P8 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 73, 32, 73, 65, ["Version à compter du 2027-01-01", "Livre des procédures fiscales, article L102 B bis"])
+const $P9 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 73, 37, 73, 42, ["Version à compter du 2027-01-01", "Livre des procédures fiscales, article L102 B bis"])
+const $P10 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 79, 5, 80, 18, ["Version à compter du 2027-01-01", "Livre des procédures fiscales, article L102 B bis"])
+const $P11 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 88, 12, 88, 17, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
+const $P12 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 92, 5, 93, 52, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
+const $P13 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 94, 3, 94, 40, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
+const $P14 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 100, 12, 100, 20, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
+const $P15 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 101, 12, 101, 26, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
+const $P16 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 102, 12, 102, 18, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
+const $P17 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 105, 30, 107, 56, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
+const $P18 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 108, 36, 110, 56, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
+const $P19 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 111, 28, 113, 56, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
+const $P20 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 114, 3, 114, 30, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
+const $P21 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 115, 3, 115, 69, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
+const $P22 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 116, 3, 116, 57, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
+const $P23 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 122, 12, 122, 24, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
+const $P24 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 123, 12, 123, 21, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
+const $P25 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 124, 12, 124, 19, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
+const $P26 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 127, 34, 127, 72, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
+const $P27 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 129, 5, 130, 61, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
+const $P28 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 130, 31, 130, 52, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
+const $P29 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 132, 5, 133, 52, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
+const $P30 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 134, 3, 134, 40, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
+const $P31 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 135, 3, 135, 44, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
+const $P32 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b_bis.catala_fr", 136, 3, 136, 54, ["Tests", "Livre des procédures fiscales, article L102 B bis"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -57,6 +69,10 @@ export interface ConservationDesFactures {
   readonly conforme: boolean;
 }
 
+export interface PremierJour {
+  readonly premierJour: R.CDate;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -65,6 +81,12 @@ export interface TestConservation {
   readonly conforme: ConservationDesFactures;
   readonly sansIntegrite: ConservationDesFactures;
   readonly veille: ConservationDesFactures;
+}
+
+export interface TestPremierJour {
+  readonly premierJour: R.CDate;
+  readonly laVeille: Texte;
+  readonly ceJour: Texte;
 }
 
 export interface TexteApplicableIn {
@@ -78,13 +100,19 @@ export interface ConservationDesFacturesIn {
   readonly lisibiliteIn: boolean;
 }
 
+export interface PremierJourIn {
+}
+
 export interface TestAvantIn {
 }
 
 export interface TestConservationIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20];
+export interface TestPremierJourIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -95,12 +123,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2027, 1, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Lpfl102bbis2027_01_01", R.UNIT, 1), loc[4]] as const);
+    texte1 = R.present([R.inj("Lpfl102bbis2027_01_01", R.UNIT, 1), loc[5]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[3]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[4]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -137,9 +165,9 @@ export function conservationDesFactures(conservationDesFacturesIn: ConservationD
   lisibilite = conservationDesFacturesIn.lisibiliteIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[5]] as const);
+  texte = R.present([result1.texte, loc[7]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[9]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -151,7 +179,7 @@ export function conservationDesFactures(conservationDesFacturesIn: ConservationD
   else if (applicable1.tag === "Lpfl102bbis2027_01_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[6]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[8]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -159,7 +187,7 @@ export function conservationDesFactures(conservationDesFacturesIn: ConservationD
     arg = applicable__2.value;
     applicable = arg[0];
   }
-  conforme__1 = R.present([(applicable && (authenticiteDeLOrigine && (integriteDuContenu && lisibilite))), loc[8]] as const);
+  conforme__1 = R.present([(applicable && (authenticiteDeLOrigine && (integriteDuContenu && lisibilite))), loc[10]] as const);
   if (conforme__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -168,6 +196,21 @@ export function conservationDesFactures(conservationDesFacturesIn: ConservationD
     conforme = arg[0];
   }
   return { applicable: applicable, conforme: conforme };
+}
+
+export function premierJour(premierJourIn: PremierJourIn): PremierJour {
+  let premierJour1!: R.CDate;
+  let premierJour1__1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let arg!: readonly [R.CDate, R.SourcePosition];
+  premierJour1__1 = R.present([R.date(2027, 1, 1), loc[6]] as const);
+  if (premierJour1__1.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (premierJour1__1.tag === "Present") {
+    arg = premierJour1__1.value;
+    premierJour1 = arg[0];
+  }
+  return { premierJour: premierJour1 };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -179,9 +222,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2026, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[10]] as const);
+  texte__1 = R.present([result1.texte, loc[12]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[9]);
+    R.error("NoValue", loc[11]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -195,7 +238,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[11]);
+    R.error("AssertionFailed", loc[13]);
   }
   return { texte: texte };
 }
@@ -216,9 +259,9 @@ export function testConservation(testConservationIn: TestConservationIn): TestCo
   let veille__1!: R.Option<readonly [ConservationDesFactures, R.SourcePosition]>;
   result = conservationDesFactures({ dateAppreciationIn: R.date(2027, 1, 1), authenticiteDeLOrigineIn: true, integriteDuContenuIn: true, lisibiliteIn: true });
   result1 = { applicable: result.applicable, conforme: result.conforme };
-  conforme__1 = R.present([result1, loc[15]] as const);
+  conforme__1 = R.present([result1, loc[17]] as const);
   if (conforme__1.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[14]);
   }
   else if (conforme__1.tag === "Present") {
     arg = conforme__1.value;
@@ -226,9 +269,9 @@ export function testConservation(testConservationIn: TestConservationIn): TestCo
   }
   result__1 = conservationDesFactures({ dateAppreciationIn: R.date(2027, 6, 1), authenticiteDeLOrigineIn: true, integriteDuContenuIn: false, lisibiliteIn: true });
   result1__1 = { applicable: result__1.applicable, conforme: result__1.conforme };
-  sansIntegrite__1 = R.present([result1__1, loc[16]] as const);
+  sansIntegrite__1 = R.present([result1__1, loc[18]] as const);
   if (sansIntegrite__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[15]);
   }
   else if (sansIntegrite__1.tag === "Present") {
     arg = sansIntegrite__1.value;
@@ -236,9 +279,9 @@ export function testConservation(testConservationIn: TestConservationIn): TestCo
   }
   result__2 = conservationDesFactures({ dateAppreciationIn: R.date(2026, 12, 31), authenticiteDeLOrigineIn: true, integriteDuContenuIn: true, lisibiliteIn: true });
   result1__2 = { applicable: result__2.applicable, conforme: result__2.conforme };
-  veille__1 = R.present([result1__2, loc[17]] as const);
+  veille__1 = R.present([result1__2, loc[19]] as const);
   if (veille__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[16]);
   }
   else if (veille__1.tag === "Present") {
     arg = veille__1.value;
@@ -246,17 +289,90 @@ export function testConservation(testConservationIn: TestConservationIn): TestCo
   }
   if ((!conforme.conforme)) {
     conforme;
-    R.error("AssertionFailed", loc[18]);
+    R.error("AssertionFailed", loc[20]);
   }
   if ((!(sansIntegrite.applicable && (!sansIntegrite.conforme)))) {
     sansIntegrite;
-    R.error("AssertionFailed", loc[19]);
+    R.error("AssertionFailed", loc[21]);
   }
   if ((!((!veille.applicable) && (!veille.conforme)))) {
     veille;
-    R.error("AssertionFailed", loc[20]);
+    R.error("AssertionFailed", loc[22]);
   }
   return { conforme: conforme, sansIntegrite: sansIntegrite, veille: veille };
+}
+
+export function testPremierJour(testPremierJourIn: TestPremierJourIn): TestPremierJour {
+  let premierJour1!: R.CDate;
+  let result!: PremierJour;
+  let result1!: PremierJour;
+  let premierJour1__1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let arg!: any;
+  let laVeille!: Texte;
+  let result__1!: TexteApplicable;
+  let result1__1!: TexteApplicable;
+  let laVeille__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let ceJour!: Texte;
+  let result__2!: TexteApplicable;
+  let result1__2!: TexteApplicable;
+  let ceJour__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let testPremierJour__1!: boolean;
+  let testPremierJour__2!: boolean;
+  result = premierJour({  });
+  result1 = { premierJour: result.premierJour };
+  premierJour1__1 = R.present([result1.premierJour, loc[26]] as const);
+  if (premierJour1__1.tag === "Absent") {
+    R.error("NoValue", loc[23]);
+  }
+  else if (premierJour1__1.tag === "Present") {
+    arg = premierJour1__1.value;
+    premierJour1 = arg[0];
+  }
+  result__1 = texteApplicable({ dateAppreciationIn: R.subDatDur(R.DateRounding.AbortOnRound, loc[28], premierJour1, R.duration(0, 0, 1)) });
+  result1__1 = { texte: result__1.texte };
+  laVeille__1 = R.present([result1__1.texte, loc[27]] as const);
+  if (laVeille__1.tag === "Absent") {
+    R.error("NoValue", loc[24]);
+  }
+  else if (laVeille__1.tag === "Present") {
+    arg = laVeille__1.value;
+    laVeille = arg[0];
+  }
+  result__2 = texteApplicable({ dateAppreciationIn: premierJour1 });
+  result1__2 = { texte: result__2.texte };
+  ceJour__1 = R.present([result1__2.texte, loc[29]] as const);
+  if (ceJour__1.tag === "Absent") {
+    R.error("NoValue", loc[25]);
+  }
+  else if (ceJour__1.tag === "Present") {
+    arg = ceJour__1.value;
+    ceJour = arg[0];
+  }
+  if ((!(R.compareDate(premierJour1, R.date(2027, 1, 1)) === 0))) {
+    premierJour1;
+    R.error("AssertionFailed", loc[30]);
+  }
+  if (laVeille.tag === "AucunTexte") {
+    testPremierJour__1 = true;
+  }
+  else if (laVeille.tag === "Lpfl102bbis2027_01_01") {
+    testPremierJour__1 = false;
+  }
+  if ((!testPremierJour__1)) {
+    laVeille;
+    R.error("AssertionFailed", loc[31]);
+  }
+  if (ceJour.tag === "AucunTexte") {
+    testPremierJour__2 = false;
+  }
+  else if (ceJour.tag === "Lpfl102bbis2027_01_01") {
+    testPremierJour__2 = true;
+  }
+  if ((!testPremierJour__2)) {
+    ceJour;
+    R.error("AssertionFailed", loc[32]);
+  }
+  return { premierJour: premierJour1, laVeille: laVeille, ceJour: ceJour };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -265,9 +381,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[9], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[11], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[9], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -302,6 +418,25 @@ export const __tests: Record<string, () => unknown> = {
     }
     testConservationTest = testConservation1;
     return testConservationTest;
+  },
+  "TestPremierJour": () => {
+    let testPremierJour1!: TestPremierJour;
+    let testPremierJourTest!: TestPremierJour;
+    testPremierJour1 = testPremierJour({  });
+    if ((!(R.compareDate(testPremierJour1.premierJour, R.date(2027, 1, 1)) === 0))) {
+      testPremierJour1;
+      R.error("AssertionFailed", loc[23], "Automatic test for premier_jour: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[24], testPremierJour1.laVeille, R.inj("AucunTexte", R.UNIT, 0)))) {
+      testPremierJour1;
+      R.error("AssertionFailed", loc[24], "Automatic test for la_veille: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[25], testPremierJour1.ceJour, R.inj("Lpfl102bbis2027_01_01", R.UNIT, 1)))) {
+      testPremierJour1;
+      R.error("AssertionFailed", loc[25], "Automatic test for ce_jour: inconsistency between interpreter and runtime detected");
+    }
+    testPremierJourTest = testPremierJour1;
+    return testPremierJourTest;
   },
 }
 

@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../README.md) › [Première Partie : Impôts d'État](../../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../../README.md) › [Chapitre premier : Impôt sur le revenu](../../README.md) › [Section V : Calcul de l'impôt](../README.md)
 
-72 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+72 articles, 4 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -17,7 +17,7 @@
 - [16° : Réduction d'impôt accordée au titre des dépenses afférentes à la dépendance](16/README.md): 1 article
 - [9° : Réduction d'impôt accordée au titre de certaines primes d'assurances](9/README.md): 1 article
 - [17° : Réduction ou crédit d'impôt accordé au titre des sommes versées pour l'emploi d'un salarié à domicile, à une association agréée ou à un organisme habilité ou conventionné ayant le même objet](17/README.md): 1 article
-- [14° : Réduction d'impôt accordée au titre des souscriptions en numéraire au capital des sociétés ainsi qu'au titre des souscriptions de parts de fonds communs de placement dans l'innovation](14/README.md): 5 articles
+- [14° : Réduction d'impôt accordée au titre des souscriptions en numéraire au capital des sociétés ainsi qu'au titre des souscriptions de parts de fonds communs de placement dans l'innovation](14/README.md): 5 articles, 1 in Catala
 - [15° bis : Réduction d'impôt accordée au titre d'emprunts souscrits pour la reprise d'une entreprise](15_bis/README.md): 1 article
 - [15° ter : Réduction d'impôt accordée au titre de l'aide à domicile et de l'hébergement en établissement de long séjour.](15_ter/README.md): 1 article
 - [19° septies : Réduction d'impôt accordée au titre des dépenses de restauration immobilière dans les secteurs sauvegardés, les quartiers anciens dégradés et les zones protégées](19_septies/README.md): 2 articles

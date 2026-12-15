@@ -11,7 +11,9 @@ l'article : elles assurent, depuis l'émission jusqu'à l'expiration de la
 période de conservation, l'authenticité de leur origine, l'intégrité de leur
 contenu et leur lisibilité. L'appelant dit si chacune est assurée ; les
 procédés réputés les remplir sont fixés par décret, non écrit ici. Avant le
-1er janvier 2027, aucune règle (l'article n'existe pas).
+1er janvier 2027, aucune règle (l'article n'existe pas). Le champ
+PremierJour donne le premier jour où l'article s'applique, celui de sa
+première version (LEGI : 1er janvier 2027).
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -30,6 +32,10 @@ déclaration champ d'application ConservationDesFactures:
   interne texte contenu Texte
   résultat applicable contenu booléen
   résultat conforme contenu booléen
+
+déclaration champ d'application PremierJour:
+  # Le premier jour où une version de l'article s'applique.
+  résultat premier_jour contenu date
 ```
 
 ### Texte applicable
@@ -43,6 +49,10 @@ champ d'application TexteApplicable:
   exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2027-01-01|
   conséquence égal à Lpfl102bbis_2027_01_01
+
+# Le jour où commence la première version, celui de l'étiquette version_1.
+champ d'application PremierJour:
+  définition premier_jour égal à |2027-01-01|
 ```
 
 ### Version à compter du 2027-01-01 | LEGIARTI000054566884
@@ -104,4 +114,24 @@ champ d'application TestConservation:
   assertion conforme.conforme
   assertion sans_intégrité.applicable et non sans_intégrité.conforme
   assertion non veille.applicable et non veille.conforme
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPremierJour:
+  résultat premier_jour contenu date
+  résultat la_veille contenu Texte
+  résultat ce_jour contenu Texte
+
+champ d'application TestPremierJour:
+  définition premier_jour égal à (résultat de PremierJour).premier_jour
+  définition la_veille égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: premier_jour - 1 jour }).texte
+  définition ce_jour égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: premier_jour }).texte
+  assertion premier_jour = |2027-01-01|
+  assertion la_veille sous forme AucunTexte
+  assertion ce_jour sous forme Lpfl102bbis_2027_01_01
 ```

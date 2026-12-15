@@ -1259,6 +1259,51 @@ export function form2053Result(input: {
   })
 }
 
+/** The PCG accounts of a renvoi of the 2053-SD. */
+export interface Form2053RenvoiAccounts {
+  box: T2053Renvoi
+  /** The accounts of the list of PCG art. 1121-1 whose balance goes to the box (with their subdivisions); none when no account bears its label. */
+  accounts: string[]
+  /** Only part of the balance goes there, by a fact the number does not tell. */
+  conditional: boolean
+}
+
+const renvoiBox = (tag: string): T2053Renvoi => (tag.startsWith('Ligne') ? tag.slice(5) : tag) as T2053Renvoi
+const renvoiAccounts = (r: { caseDuRenvoi: { tag: string }; comptes: readonly bigint[]; sousCondition: boolean }): Form2053RenvoiAccounts => ({
+  box: renvoiBox(r.caseDuRenvoi.tag),
+  accounts: r.comptes.map(String),
+  conditional: r.sousCondition,
+})
+
+/**
+ * The PCG accounts (art. 1121-1 list, consolidation of 2026-01-01) of each
+ * renvoi of the 2053-SD, in the order of the form. Neither the form nor
+ * notice 2032-NOT-SD names them: a renvoi gets the account of the list that
+ * bears its label, conditional when the account's label is wider. HP 6122
+ * and HQ 6125 (crédit-bail), A2 646 (cotisations personnelles de
+ * l'exploitant); conditional: HY (7083, 752), HX (6238), RC and RD (6871),
+ * A3 (751), A4 (651), HS (68111, the part of the fonds commercial) and the
+ * parts of A2 (A5, A8, A10, A11; 2025: A5, A6, A7, A8, A9 on 646). None: HO,
+ * 1G and 1H (672 and 772 hold prior-exercice items only during the
+ * exercice), 1J and 1K (no account names the entreprises liées), 2025 A1
+ * (the list has no transferts de charges any more). Sum the balances of the
+ * unconditional ones into the `renvois` of form2053Result; the conditional
+ * ones need the part the caller knows.
+ */
+export function form2053RenvoiAccounts(input: { millesime: number }): ForMillesime<{ renvois: Form2053RenvoiAccounts[] }> {
+  return held(input.millesime, SOURCES_2050, () => ({
+    renvois: pick(input.millesime, T2053_25, T2053).comptesDesRenvois({}).renvois.map(renvoiAccounts),
+  }))
+}
+
+/** The renvois of form2053RenvoiAccounts an account goes to. */
+export function form2053RenvoisOfAccount(input: { millesime: number; account: string }): ForMillesime<{ renvois: Form2053RenvoiAccounts[] }> {
+  const starts = accountStarts(input.account)
+  return held(input.millesime, SOURCES_2050, () => ({
+    renvois: pick(input.millesime, T2053_25, T2053).renvoisDuCompte({ debutsDuNumeroIn: starts }).renvois.map(renvoiAccounts),
+  }))
+}
+
 // ---------------------------------------------------------------- 2054-SD
 
 /** Writes the values of a list under the codes of a column of the form. */
@@ -2266,7 +2311,8 @@ const C58_GROUP = ['JA', 'JK', 'JL', 'JM', 'JC', 'JD', 'JN', 'JO', 'JP', 'JF'] a
 
 /**
  * 2058-C-SD, cadres « Divers » and « Régime de groupe »: ZK (the highest
- * interest rate paid to the associés, in percent), ZR (1 when the company
+ * interest rate paid to the associés, in percent; given, or computed from
+ * `partnerSums`), ZR (1 when the company
  * has subsidiaries and holdings to list on the 2059-G-SD, else 0), RG (aid
  * received that gave the donor the reduction of CGI art. 238 bis, 4), RH
  * (investment received that gave the investor the exceptional depreciation
@@ -2280,6 +2326,15 @@ export function form2058CMiscellaneous(input: {
   millesime: number
   /** ZK, in percent, at most two decimals (3.5 for 3,50 %). */
   highestInterestRatePercent?: number
+  /**
+   * Instead of `highestInterestRatePercent`: the sums the associés put at
+   * the company's disposal (current accounts, loans, advances...), each with
+   * its remuneration rate and its indexation rate, in percent with at most
+   * two decimals; ZK is the highest of their sums (notice 2032-NOT-SD: « Le
+   * taux d'intérêt comprend, le cas échéant, le taux d'indexation et le taux
+   * de rémunération proprement dit »), 0 with none.
+   */
+  partnerSums?: { remunerationRatePercent: number; indexationRatePercent?: number }[]
   subsidiariesAndHoldings: boolean
   boxes?: Boxes<'RG' | 'RH' | (typeof C58_GROUP)[number]>
   groupRole?: 'none' | 'parent' | 'subsidiary'
@@ -2289,7 +2344,15 @@ export function form2058CMiscellaneous(input: {
     const m = pick(input.millesime, C58_25, C58)
     const Q = m.QualiteDansLeGroupe
     const role = { none: Q.HorsDuRegimeDeGroupe, parent: Q.SocieteMere, subsidiary: Q.SocieteFiliale }[input.groupRole ?? 'none'](null)
-    const zk = hundredths(input.highestInterestRatePercent ?? 0, 'highestInterestRatePercent')
+    if (input.partnerSums && input.highestInterestRatePercent !== undefined) throw new RangeError('give highestInterestRatePercent or partnerSums, not both')
+    const zk = input.partnerSums
+      ? m.tauxServiAuxAssocies({
+          sommesIn: input.partnerSums.map((x, i) => ({
+            tauxDeRemuneration: hundredths(x.remunerationRatePercent, `partnerSums[${i}].remunerationRatePercent`),
+            tauxDIndexation: hundredths(x.indexationRatePercent ?? 0, `partnerSums[${i}].indexationRatePercent`),
+          })),
+        }).ligneZk
+      : hundredths(input.highestInterestRatePercent ?? 0, 'highestInterestRatePercent')
     const r = m.renseignementsDivers({
       ligneZkIn: zk,
       filialesEtParticipationsIn: input.subsidiariesAndHoldings,

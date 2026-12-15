@@ -40,6 +40,15 @@ l'article :
   charges admises, utilisable pendant cinq exercices contre les charges non
   admises après le I et le VI.
 
+Le champ RésultatCorrigé fait le seul résultat du II à partir de ses
+montants : les charges financières nettes du III, 1, les amortissements
+admis en déduction et leurs reprises imposables, les provisions pour
+dépréciation admises en déduction et leurs reprises imposables, et les gains
+et pertes soumis aux taux du a du I et du IV de l'article 219. Le champ
+ComptesFinanciers donne les comptes du plan de comptes du PCG (art. 1121-1,
+consolidation au 1er janvier 2026) dont les soldes font les charges et
+produits du III, 2 ; ComptesFinanciersDuCompte, les lignes d'un compte.
+
 La réintégration (case XZ du tableau n° 2058-A-SD) est l'excédent des
 charges non déductibles de l'exercice sur les charges en report déduites ;
 l'inverse est une déduction.
@@ -167,6 +176,66 @@ déclaration champ d'application ChargesFinancièresNettes:
   résultat déduction contenu argent
   # Aucune charge financière nette n'est exclue des charges de l'exercice.
   résultat aucune_limitation contenu booléen
+déclaration champ d'application RésultatCorrigé:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # III, 1 : charges financières déductibles après application du I de
+  # l'article 212 ; produits financiers imposables et autres revenus
+  # équivalents.
+  entrée charges_financières contenu argent
+  entrée produits_financiers contenu argent
+  # II, premier alinéa : résultat fiscal avant imputation des déficits et
+  # avant application du présent article (perte : négatif).
+  entrée résultat_fiscal contenu argent
+  # II, 2° : amortissements admis en déduction ; reprises imposables (et
+  # fractions de plus ou moins-values correspondant à des amortissements
+  # déduits [...]).
+  entrée amortissements_déduits contenu argent
+  entrée reprises_d_amortissements contenu argent
+  # II, 3° : provisions pour dépréciation admises en déduction ; reprises de
+  # provision pour dépréciation imposables.
+  entrée provisions_déduites contenu argent
+  entrée reprises_de_provisions contenu argent
+  # II, 4° : gains nets (positif) ou pertes nettes (négatif) soumis aux taux
+  # du a du I et du IV de l'article 219.
+  entrée plus_values_taux_particuliers contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat charges_financières_nettes contenu argent
+  résultat amortissements_nets contenu argent
+  résultat provisions_nettes contenu argent
+  résultat résultat_corrigé contenu argent
+
+déclaration énumération SensDuCompte:
+  # Une charge financière (III, 1 : « charges financières déductibles »).
+  -- ChargeFinancière
+  # Un produit financier (« produits financiers imposables et [...] autres
+  # revenus équivalents »).
+  -- ProduitFinancier
+
+déclaration structure CompteFinancier:
+  donnée sens contenu SensDuCompte
+  # Les comptes du plan de comptes (PCG, art. 1121-1) dont le solde y va,
+  # avec leurs subdivisions, et ceux qui en sont exclus.
+  donnée comptes contenu liste de entier
+  donnée sauf contenu liste de entier
+  # Seule une part du solde y va, selon un fait que le numéro du compte ne
+  # dit pas.
+  donnée sous_condition contenu booléen
+
+déclaration champ d'application ComptesFinanciers:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat comptes contenu liste de CompteFinancier
+
+déclaration champ d'application ComptesFinanciersDuCompte:
+  entrée date_appréciation contenu date
+  # Les nombres formés par les premiers chiffres du numéro (66116 : [6; 66;
+  # 661; 6611; 66116]).
+  entrée débuts_du_numéro contenu liste de entier
+  interne tableau contenu ComptesFinanciers
+  résultat comptes contenu liste de CompteFinancier
 ```
 
 ### Texte applicable
@@ -2041,6 +2110,110 @@ champ d'application ChargesFinancièresNettes:
   définition aucune_limitation égal à charges_non_déductibles = 0 €
 ```
 
+### Résultat corrigé et comptes des charges et produits financiers
+
+Le résultat corrigé du II, seul : le résultat fiscal, majoré des charges
+financières nettes (III, 1), des amortissements admis en déduction nets des
+reprises imposables (2°) et des provisions pour dépréciation admises en
+déduction nettes des reprises imposables (3°), et corrigé des gains et
+pertes soumis aux taux du a du I et du IV de l'article 219 (4°) : les gains
+nets sont retranchés, les pertes nettes ajoutées, comme dans le champ
+ChargesFinancièresNettes.
+
+Les comptes du III, 2. Le texte vise « les intérêts sur toutes les formes
+de dette » et les éléments des a à j ; il ne nomme aucun compte. Lecture
+retenue : une charge ou un produit reçoit le compte de la liste du PCG (art.
+1121-1, consolidation au 1er janvier 2026) dont l'intitulé nomme des
+intérêts ou un élément des a à j ; sous condition quand l'intitulé couvre
+aussi autre chose, que le numéro ne dit pas.
+
+- Charges : 661 « Charges d'intérêts », sauf 6612 « Charges de la fiducie,
+  résultat de la période », qui n'est pas un intérêt ; sous condition : 612
+  « Redevances de crédit-bail » (i : les loyers déduction faite de
+  l'amortissement et des frais et prestations accessoires), 6272
+  « Commissions et frais sur émission d'emprunts » (g et h), 665
+  « Escomptes accordés » (j), 666 « Pertes de change financières » (f : sur
+  des prêts, emprunts et instruments liés à des financements), 6861
+  « Dotations aux amortissements des primes de remboursement des emprunts »
+  (a et j) et 6862 « Dotations aux amortissements des frais d'émission des
+  emprunts » (h).
+- Produits : 7617 « Revenus des créances rattachées à des participations »,
+  7626 « Revenus des prêts », 7627 « Revenus des créances immobilisées »,
+  763 « Revenus des autres créances » ; sous condition : 7621 « Revenus des
+  titres immobilisés » et 764 « Revenus des valeurs mobilières de
+  placement » (les seuls revenus de titres de créance, non les
+  dividendes), 765 « Escomptes obtenus » (j), 766 « Gains de change
+  financiers » (f) et 768 « Autres produits financiers » (j).
+
+Les charges retenues sont celles qui restent déductibles après le I de
+l'article 212 : l'appelant retranche des comptes la part des intérêts que
+cet article exclut. Les dividendes (761, hors 7617) et les produits de
+cession (767) ne sont pas des produits de cette liste.
+
+```catala
+champ d'application RésultatCorrigé:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # III, 1.
+  définition charges_financières_nettes égal à
+    si charges_financières > produits_financiers
+    alors charges_financières - produits_financiers
+    sinon 0 €
+  # II, 2° : « Les amortissements admis en déduction, nets des reprises
+  # imposables » ; 3° : « Les provisions pour dépréciation admises en
+  # déduction, nettes des reprises de provision pour dépréciation
+  # imposables ».
+  définition amortissements_nets égal à
+    amortissements_déduits - reprises_d_amortissements
+  définition provisions_nettes égal à
+    provisions_déduites - reprises_de_provisions
+  # II, 1° à 4°.
+  définition résultat_corrigé égal à
+    résultat_fiscal + charges_financières_nettes + amortissements_nets
+    + provisions_nettes - plus_values_taux_particuliers
+
+champ d'application ComptesFinanciers:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition comptes égal à
+    si non applicable alors []
+    sinon [
+      # III, 2 : « les intérêts sur toutes les formes de dette ».
+      CompteFinancier { -- sens: ChargeFinancière -- comptes: [661] -- sauf: [6612] -- sous_condition: faux };
+      # i) loyers de crédit-bail, déduction faite de l'amortissement [...].
+      CompteFinancier { -- sens: ChargeFinancière -- comptes: [612] -- sauf: [] -- sous_condition: vrai };
+      # g) frais de garantie, h) frais de dossier liés à la dette.
+      CompteFinancier { -- sens: ChargeFinancière -- comptes: [6272] -- sauf: [] -- sous_condition: vrai };
+      # j) autres coûts équivalents à des intérêts.
+      CompteFinancier { -- sens: ChargeFinancière -- comptes: [665] -- sauf: [] -- sous_condition: vrai };
+      # f) pertes de change relatives à des financements.
+      CompteFinancier { -- sens: ChargeFinancière -- comptes: [666] -- sauf: [] -- sous_condition: vrai };
+      # a), h), j) : primes de remboursement et frais d'émission des emprunts.
+      CompteFinancier { -- sens: ChargeFinancière -- comptes: [6861; 6862] -- sauf: [] -- sous_condition: vrai };
+      # Intérêts perçus.
+      CompteFinancier { -- sens: ProduitFinancier -- comptes: [7617; 7626; 7627; 763] -- sauf: [] -- sous_condition: faux };
+      # Revenus de titres : les seuls intérêts de titres de créance.
+      CompteFinancier { -- sens: ProduitFinancier -- comptes: [7621; 764] -- sauf: [] -- sous_condition: vrai };
+      # j) escomptes, f) gains de change, j) autres produits équivalents.
+      CompteFinancier { -- sens: ProduitFinancier -- comptes: [765; 766; 768] -- sauf: [] -- sous_condition: vrai }
+    ]
+
+champ d'application ComptesFinanciersDuCompte:
+  définition tableau égal à
+    résultat de ComptesFinanciers avec
+      { -- date_appréciation: date_appréciation }
+  # Une ligne retient le compte s'il commence par l'un des comptes qu'elle
+  # cite et par aucun de ceux qu'elle exclut.
+  définition comptes égal à
+    liste de l parmi tableau.comptes tel que
+      (existe n parmi l.comptes tel que débuts_du_numéro contient n)
+      et non (existe n parmi l.sauf tel que débuts_du_numéro contient n)
+```
+
 ### Tests
 
 ```catala
@@ -2391,4 +2564,86 @@ champ d'application TestGrandMontant:
   assertion r.plafond = 45 000 000 €
   assertion r.charges_non_déductibles = 5 000 000,01 €
   assertion r.réintégration = 5 000 000,01 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRésultatCorrigé:
+  résultat avant contenu RésultatCorrigé
+  résultat r contenu RésultatCorrigé
+  résultat grand contenu RésultatCorrigé
+
+champ d'application TestRésultatCorrigé:
+  définition avant égal à résultat de RésultatCorrigé avec {
+    -- date_appréciation: |2018-12-31|
+    -- charges_financières: 100 000 € -- produits_financiers: 0 €
+    -- résultat_fiscal: 0 € -- amortissements_déduits: 0 €
+    -- reprises_d_amortissements: 0 € -- provisions_déduites: 0 €
+    -- reprises_de_provisions: 0 € -- plus_values_taux_particuliers: 0 €
+  }
+  # 200 000 + (150 000 - 30 000) + (80 000 - 5 000) + (10 000 - 4 000)
+  # - 20 000 = 381 000.
+  définition r égal à résultat de RésultatCorrigé avec {
+    -- date_appréciation: |2025-12-31|
+    -- charges_financières: 150 000 € -- produits_financiers: 30 000 €
+    -- résultat_fiscal: 200 000 € -- amortissements_déduits: 80 000 €
+    -- reprises_d_amortissements: 5 000 € -- provisions_déduites: 10 000 €
+    -- reprises_de_provisions: 4 000 € -- plus_values_taux_particuliers: 20 000 €
+  }
+  # Au-delà de 2^31 centimes ; produits supérieurs aux charges : aucune
+  # charge nette.
+  définition grand égal à résultat de RésultatCorrigé avec {
+    -- date_appréciation: |2019-01-01|
+    -- charges_financières: 1 000 000 € -- produits_financiers: 3 000 000 €
+    -- résultat_fiscal: 40 000 000 € -- amortissements_déduits: 25 000 000 €
+    -- reprises_d_amortissements: 0 € -- provisions_déduites: 0 €
+    -- reprises_de_provisions: 0 € -- plus_values_taux_particuliers: -2 000 000 €
+  }
+  assertion non avant.applicable
+  assertion r.applicable
+  assertion r.charges_financières_nettes = 120 000 €
+  assertion r.amortissements_nets = 75 000 €
+  assertion r.provisions_nettes = 6 000 €
+  assertion r.résultat_corrigé = 381 000 €
+  assertion grand.charges_financières_nettes = 0 €
+  assertion grand.résultat_corrigé = 67 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestComptesFinanciers:
+  résultat avant contenu ComptesFinanciers
+  résultat tableau contenu ComptesFinanciers
+  résultat intérêts contenu ComptesFinanciersDuCompte
+  résultat fiducie contenu ComptesFinanciersDuCompte
+  résultat prêts contenu ComptesFinanciersDuCompte
+  résultat dividendes contenu ComptesFinanciersDuCompte
+  résultat vmp contenu ComptesFinanciersDuCompte
+
+champ d'application TestComptesFinanciers:
+  définition avant égal à résultat de ComptesFinanciers avec
+    { -- date_appréciation: |2018-12-31| }
+  définition tableau égal à résultat de ComptesFinanciers avec
+    { -- date_appréciation: |2026-12-31| }
+  définition intérêts égal à résultat de ComptesFinanciersDuCompte avec
+    { -- date_appréciation: |2026-12-31| -- débuts_du_numéro: [6; 66; 661; 6615] }
+  définition fiducie égal à résultat de ComptesFinanciersDuCompte avec
+    { -- date_appréciation: |2026-12-31| -- débuts_du_numéro: [6; 66; 661; 6612] }
+  définition prêts égal à résultat de ComptesFinanciersDuCompte avec
+    { -- date_appréciation: |2026-12-31| -- débuts_du_numéro: [7; 76; 762; 7626] }
+  définition dividendes égal à résultat de ComptesFinanciersDuCompte avec
+    { -- date_appréciation: |2026-12-31| -- débuts_du_numéro: [7; 76; 761; 7611] }
+  définition vmp égal à résultat de ComptesFinanciersDuCompte avec
+    { -- date_appréciation: |2026-12-31| -- débuts_du_numéro: [7; 76; 764] }
+  assertion non avant.applicable
+  assertion nombre de avant.comptes = 0
+  assertion nombre de tableau.comptes = 9
+  assertion nombre de intérêts.comptes = 1
+  assertion existe c parmi intérêts.comptes tel que
+    c.sens = ChargeFinancière et non c.sous_condition
+  assertion nombre de fiducie.comptes = 0
+  assertion existe c parmi prêts.comptes tel que
+    c.sens = ProduitFinancier et non c.sous_condition
+  assertion nombre de dividendes.comptes = 0
+  assertion existe c parmi vmp.comptes tel que c.sous_condition
 ```
