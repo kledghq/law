@@ -2349,25 +2349,63 @@ export function isInstalmentCreditLine(input: { millesime: number; credit: Insta
   return { available: true, millesime: input.millesime, sources, line: lineName(r.ligne.tag), code: Number(r.code), firstInstalmentOnly: r.premierAcompteSeulement }
 }
 
-/** An operation whose line the notices of the CA3 and the CA12 name. */
-export type VatReturnOperation = 'fixedAssetDisposal' | 'import'
+/**
+ * An operation whose line the notices of the CA3 and the CA12 name:
+ * - `fixedAssetDisposal` (A2), `import` other than petroleum products (A4);
+ * - `serviceFromNonEstablished`: services bought from a supplier not
+ *   established in France and taxable in France (CGI 259, 1° and 283, 2), A3;
+ * - `intraEuAcquisition`: taxable intra-EU acquisitions, B2, their VAT line 17;
+ * - `purchaseFromNonEstablished283_1`: goods or services of CGI 259 A bought
+ *   from a taxable person not established in France, the buyer liable
+ *   (283, 1, second paragraph), B4;
+ * - `serviceToForeignCustomer`: services to a customer established abroad,
+ *   even taxed there (E2);
+ * - `distanceSaleTaxedElsewhere`: distance sales taxable in the member
+ *   state of arrival (E3);
+ * - `intraEuSupply`: exempt intra-EU supplies of goods to taxable persons (F2).
+ */
+export type VatReturnOperation =
+  | 'fixedAssetDisposal'
+  | 'import'
+  | 'serviceFromNonEstablished'
+  | 'intraEuAcquisition'
+  | 'purchaseFromNonEstablished283_1'
+  | 'serviceToForeignCustomer'
+  | 'distanceSaleTaxedElsewhere'
+  | 'intraEuSupply'
 
 /**
- * Where the CA3 places an operation: the base of a disposal of a fixed asset
- * on A2 (« opérations taxables particulières qui ne constituent pas votre
- * chiffre d'affaires courant, notamment : les cessions d'immobilisations »),
- * the base of an import (other than petroleum products) on A4, whose
- * deductible VAT goes to line 24 (`deductibleVatLine`, null for a disposal).
+ * Where the CA3 places an operation (cadre A), as its notice says: the base
+ * of a disposal of a fixed asset on A2 (« opérations taxables particulières
+ * qui ne constituent pas votre chiffre d'affaires courant, notamment : les
+ * cessions d'immobilisations »), the base of an import (other than petroleum
+ * products) on A4, whose deductible VAT goes to line 24 (`deductibleVatLine`,
+ * null otherwise), services bought from a supplier not established in
+ * France on A3, intra-EU acquisitions on B2 with their VAT on line 17
+ * (`dueVatLine`, null otherwise), purchases of CGI 283, 1 on B4, services to
+ * a customer established abroad on E2, distance sales taxable in another
+ * member state on E3, intra-EU supplies on F2.
  */
-export function ca3OperationLine(input: { millesime: number; operation: VatReturnOperation }): ForMillesime<{ baseLine: string; deductibleVatLine: string | null }> {
+export function ca3OperationLine(input: { millesime: number; operation: VatReturnOperation }): ForMillesime<{ baseLine: string; deductibleVatLine: string | null; dueVatLine: string | null }> {
   const sources = sourcesOf('ca3', input.millesime)
   if (!sources) return { available: false, millesime: input.millesime }
   const a = input.millesime === 2025 ? Ca3A_2025 : Ca3A
   const b = input.millesime === 2025 ? Ca3B_2025 : Ca3B
   const O = a.OperationParticuliere
-  const r = a.ligneDeLOperation({ operationIn: (input.operation === 'import' ? O.Importation : O.CessionDImmobilisation)(null) })
+  const operation = {
+    fixedAssetDisposal: O.CessionDImmobilisation,
+    import: O.Importation,
+    serviceFromNonEstablished: O.AchatDePrestationsAUnNonEtabli,
+    intraEuAcquisition: O.AcquisitionIntracommunautaire,
+    purchaseFromNonEstablished283_1: O.AchatAUnNonEtabliArticle283_1,
+    serviceToForeignCustomer: O.PrestationAUnPreneurEtabliALEtranger,
+    distanceSaleTaxedElsewhere: O.VenteADistanceTaxableDansUnAutreEtat,
+    intraEuSupply: O.LivraisonIntracommunautaire,
+  }[input.operation](null)
+  const r = a.ligneDeLOperation({ operationIn: operation })
   const deductible = input.operation === 'import' ? lineName(b.ligneDeLaTvaDeductibleSurImportations({}).ligne.tag) : null
-  return { available: true, millesime: input.millesime, sources, baseLine: lineName(r.ligne.tag), deductibleVatLine: deductible }
+  const due = input.operation === 'intraEuAcquisition' ? lineName(b.ligneDeLaTvaDesAcquisitionsIntracommunautaires({}).ligne.tag) : null
+  return { available: true, millesime: input.millesime, sources, baseLine: lineName(r.ligne.tag), deductibleVatLine: deductible, dueVatLine: due }
 }
 
 /**
