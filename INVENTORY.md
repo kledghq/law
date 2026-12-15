@@ -18,7 +18,7 @@ fails when a `calls` row's file no longer imports the function named.
 - **not-suited**: doctrine that cannot be quoted, or a judgment call.
 - **no-rule**: a product choice or a UI limit that looks like a legal value.
 
-**1029 rules: 812 call `@kledg/law`.**
+**1029 rules: 813 call `@kledg/law`.**
 
 | Domain | Calls @kledg/law | Partly calls | @kledg/law has it, unused | Missing in @kledg/law | Not suited | No rule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -30,8 +30,8 @@ fails when a `calls` row's file no longer imports the function named.
 | [Forms](#forms) | 91 | 5 | 1 | 2 | 10 | 4 | 113 |
 | [Company law](#company-law) | 105 | 3 | 0 | 0 | 5 | 3 | 116 |
 | [Remuneration and payroll](#remuneration-and-payroll) | 74 | 0 | 0 | 0 | 5 | 3 | 82 |
-| [Other](#other) | 17 | 0 | 8 | 0 | 10 | 4 | 39 |
-| **Total** | **812** | **18** | **27** | **3** | **117** | **52** | **1029** |
+| [Other](#other) | 18 | 0 | 7 | 0 | 10 | 4 | 39 |
+| **Total** | **813** | **18** | **26** | **3** | **117** | **52** | **1029** |
 
 ## Differences from the text
 
@@ -1119,7 +1119,7 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | OTH-029 | `lib/late-payments/law-missing.ts:36` `ECB_REFINANCING_BP` | ECB main refinancing rate by semester for L441-10, II | C. com. L441-10, II | not-suited | `latePaymentPenaltyRate` | the rate is published by the ECB (OJEU C series), not in the JORF: no source here; latePaymentPenaltyRate takes it as input and gives the reference day (1 January or 1 July) |
 | OTH-030 | `lib/late-payments/rules.ts:52` `legalInterestRateBp` | Legal interest rate by semester, professional creditor | CMF L313-2; semester arrêtés | calls | `legalInterestRate` | legalInterestRate gives the legal interest rate of the semester (otherCasesRate, professional creditor) shown with the penalty rate; latePaymentPenaltyRate uses it for the floor; the local table is gone |
 | OTH-031 | `lib/late-payments/rules.ts:52` `latePenaltyRate` | Late payment penalty rate: agreed rate floored at three times the legal rate, else ECB + 10 points | C. com. L441-10, II | calls | `latePaymentPenaltyRate` | L441-10, II from the law: an agreed rate below three times the legal interest rate is not valid, the default ECB + 10 points applies (Kledg applied the floor before); the ECB rate is the input of OTH-029. Client: components/features/late-payments/late-payments-page.tsx checks a typed rate with latePaymentPenaltyRate |
-| OTH-32 | `lib/accounting/database-guard.ts:11` `parseDatabaseGuard` | Droit de communication: 10 000 € per request unanswered, and for documents not kept or destroyed early | CGI art. 1734 (not cited) | api-unused | `communicationRefusalFine` | OTH-RIGHT-OF-COMMUNICATION and ACC-RETENTION; LPF L81 and L85 give the right itself, with no value to compute (not-suited) |
+| OTH-32 | `lib/tax-audit/audit-rules.ts:11` `parseDatabaseGuard` | Droit de communication: 10 000 € per request unanswered, and for documents not kept or destroyed early | CGI art. 1734 (not cited) | calls | `communicationRefusalFine` | also in lib/tax-audit/export-audit-pack.service.ts; OTH-RIGHT-OF-COMMUNICATION |
 | OTH-33 | `lib/deadlines/rules.ts:104` `RULES` | Returns filed electronically: IS, VAT until 2026, DEB, CVAE, 2777, 2069-RCI, taxe sur les salaires | CGI art. 1649 quater B quater (not cited) | api-unused | `electronicFilingRequired` | OTH-E-FILING; the surcharge for another means is electronicFilingSurcharge (CGI 1738) |
 | OTH-34 | `lib/corporate-tax/acomptes.ts:30` `AcompteReference` | Taxes paid by télérèglement: IS, taxe sur les salaires, CVAE, 2777 levies, CFE of large companies, VAT until 2026 | CGI art. 1681 septies, 1695 quater (not cited) | api-unused | `electronicPaymentRequired` | OTH-E-PAYMENT; VAT from 2027 is in the CIBS (L171-1), not written: the function says not applicable for VAT then |
 | OTH-035 | `lib/invoices/post-invoice.service.ts:230` `postInvoice (supplier of a reverse-charge purchase)` | Withholding at source on fees, royalties and services used in France paid to a supplier without a permanent establishment in France: the IS normal rate (25 %), 15 % for sports, 75 % in a non-cooperative State; base less 10 % for an EU/EEA company; 8 € monthly threshold; due the 15th of the month after the quarter on the 2494-SD | CGI art. 182 B; 1671 A (not cited) | api-unused | `nonResidentFeeWithholding` | Kledg books the purchase of a supplier established abroad (country, reverseCharge FOREIGN_SERVICES) but never withholds; nonResidentFeeWithholding (modules Cgi_182_b, Cgi_1671_a) gives scope, base, rate, amount, threshold and due date; the treaty exemption stays with the caller (OTH-182B) |
