@@ -471,11 +471,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 34,
+     "rules": 39,
      "counts": {
       "calls": 17,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -485,7 +485,12 @@
       "api-unused": [
        "OTH-32",
        "OTH-33",
-       "OTH-34"
+       "OTH-34",
+       "OTH-035",
+       "OTH-036",
+       "OTH-037",
+       "OTH-038",
+       "OTH-039"
       ],
       "missing": []
      }
@@ -943,11 +948,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 34,
+     "rules": 39,
      "counts": {
       "calls": 17,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -957,7 +962,12 @@
       "api-unused": [
        "OTH-32",
        "OTH-33",
-       "OTH-34"
+       "OTH-34",
+       "OTH-035",
+       "OTH-036",
+       "OTH-037",
+       "OTH-038",
+       "OTH-039"
       ],
       "missing": []
      }
@@ -1420,11 +1430,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 34,
+     "rules": 39,
      "counts": {
       "calls": 17,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -1434,7 +1444,12 @@
       "api-unused": [
        "OTH-32",
        "OTH-33",
-       "OTH-34"
+       "OTH-34",
+       "OTH-035",
+       "OTH-036",
+       "OTH-037",
+       "OTH-038",
+       "OTH-039"
       ],
       "missing": []
      }
@@ -1896,11 +1911,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 34,
+     "rules": 39,
      "counts": {
       "calls": 17,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -1910,7 +1925,12 @@
       "api-unused": [
        "OTH-32",
        "OTH-33",
-       "OTH-34"
+       "OTH-34",
+       "OTH-035",
+       "OTH-036",
+       "OTH-037",
+       "OTH-038",
+       "OTH-039"
       ],
       "missing": []
      }
@@ -2816,11 +2836,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 34,
+     "rules": 39,
      "counts": {
       "calls": 17,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -2830,7 +2850,12 @@
       "api-unused": [
        "OTH-32",
        "OTH-33",
-       "OTH-34"
+       "OTH-34",
+       "OTH-035",
+       "OTH-036",
+       "OTH-037",
+       "OTH-038",
+       "OTH-039"
       ],
       "missing": []
      }
@@ -3293,11 +3318,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 34,
+     "rules": 39,
      "counts": {
       "calls": 17,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -3307,7 +3332,12 @@
       "api-unused": [
        "OTH-32",
        "OTH-33",
-       "OTH-34"
+       "OTH-34",
+       "OTH-035",
+       "OTH-036",
+       "OTH-037",
+       "OTH-038",
+       "OTH-039"
       ],
       "missing": []
      }
@@ -3769,11 +3799,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 34,
+     "rules": 39,
      "counts": {
       "calls": 17,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -3783,7 +3813,12 @@
       "api-unused": [
        "OTH-32",
        "OTH-33",
-       "OTH-34"
+       "OTH-34",
+       "OTH-035",
+       "OTH-036",
+       "OTH-037",
+       "OTH-038",
+       "OTH-039"
       ],
       "missing": []
      }
@@ -4662,11 +4697,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 34,
+     "rules": 39,
      "counts": {
       "calls": 17,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -4676,7 +4711,12 @@
       "api-unused": [
        "OTH-32",
        "OTH-33",
-       "OTH-34"
+       "OTH-34",
+       "OTH-035",
+       "OTH-036",
+       "OTH-037",
+       "OTH-038",
+       "OTH-039"
       ],
       "missing": []
      }
@@ -5978,11 +6018,11 @@
     "other": {
      "state": "partial",
      "tagged": true,
-     "rules": 34,
+     "rules": 39,
      "counts": {
       "calls": 17,
       "partial": 0,
-      "api-unused": 3,
+      "api-unused": 8,
       "missing": 0,
       "not-suited": 10,
       "no-rule": 4
@@ -5992,7 +6032,12 @@
       "api-unused": [
        "OTH-32",
        "OTH-33",
-       "OTH-34"
+       "OTH-34",
+       "OTH-035",
+       "OTH-036",
+       "OTH-037",
+       "OTH-038",
+       "OTH-039"
       ],
       "missing": []
      }

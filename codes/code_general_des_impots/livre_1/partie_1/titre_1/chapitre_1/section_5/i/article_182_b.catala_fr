@@ -1,0 +1,419 @@
+> Module Cgi_182_b
+
+> Usage de Cgi_219
+
+## Code général des impôts, article 182 B
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section V : Calcul de l'impôt ; I : Retenue à la source de l'impôt sur le revenu_
+
+**Ce que l'article calcule.** Le champ Retenue donne, pour une somme payée
+par un débiteur qui exerce une activité en France à une personne ou une
+société sans installation professionnelle permanente en France, si elle
+entre dans le champ de la retenue à la source (I, a à d), sa base (le
+montant brut, sous déduction de l'abattement de 10 % du I bis pour une
+personne morale ou un organisme de l'Union européenne ou de l'Espace
+économique européen), son taux (II : le taux normal de l'impôt sur les
+sociétés du deuxième alinéa du I de l'article 219, module Cgi_219 ; 15 %
+pour les prestations sportives du d ; III : 75 % dans un État ou territoire
+non coopératif, sauf preuve du débiteur), son montant et si elle est
+libératoire (III).
+
+Le taux de l'article 219 n'est écrit qu'à compter du 1er janvier 2023 :
+du 7 mai au 31 décembre 2022, la retenue au taux du II, premier alinéa,
+n'a pas de taux ici (`applicable` faux). Les faits sont des entrées : la
+nature de la somme (I), l'activité du débiteur en France, l'absence
+d'installation professionnelle permanente du bénéficiaire, la forme et le
+siège du bénéficiaire (I bis), l'État ou territoire non coopératif au sens
+de l'article 238-0 A et la preuve du débiteur (III). Non écrit ici :
+l'imputation de la retenue sur l'impôt de l'article 197 A et son
+remboursement (II, troisième alinéa) ; l'écartement de la retenue par une
+convention fiscale, que l'appelant applique. Lecture retenue : la date
+d'appréciation est celle du paiement ; la base et la retenue sont
+arrondies au centime. Avant le 7 mai 2022, aucune règle : TexteApplicable
+donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi182b_2022_05_07
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Nature:
+  # I, a : rémunération d'une activité déployée en France dans l'exercice
+  # d'une profession de l'article 92 (activité non commerciale).
+  -- ActivitéNonCommerciale
+  # I, b : produits de l'article 92 des inventeurs, droits d'auteur, des
+  # obtenteurs de variétés végétales, produits de la propriété industrielle
+  # ou commerciale et droits assimilés.
+  -- ProduitsDeLaPropriété
+  # I, c : prestations de toute nature fournies ou utilisées en France.
+  -- Prestations
+  # I, d : prestations sportives fournies ou utilisées en France, salaires
+  # compris.
+  -- PrestationsSportives
+  # Une autre somme, hors du I.
+  -- AutreSomme
+
+déclaration énumération Territoire:
+  # État ou territoire qui n'est pas non coopératif au sens de l'article
+  # 238-0 A.
+  -- Coopératif
+  # Non coopératif au seul titre du 2° du 2 bis de l'article 238-0 A : pas
+  # d'abattement (I bis), mais pas de taux de 75 % (III).
+  -- NonCoopératifDu2DuDeuxBis
+  # Autre État ou territoire non coopératif au sens de l'article 238-0 A.
+  -- NonCoopératif
+
+déclaration champ d'application Retenue:
+  # Date du paiement.
+  entrée date_appréciation contenu date
+  entrée nature contenu Nature
+  # « payés par un débiteur qui exerce une activité en France ».
+  entrée débiteur_exerçant_en_france contenu booléen
+  # « qui n'ont pas dans ce pays d'installation professionnelle permanente ».
+  entrée sans_installation_permanente_en_france contenu booléen
+  # « le montant brut des sommes ou produits versés ».
+  entrée montant_brut contenu argent
+  # La somme est un salaire (d du I) : pas de taux de 75 % (III).
+  entrée salaire contenu booléen
+  # I bis : personne morale ou organisme dont les résultats ne sont pas
+  # imposés à l'impôt sur le revenu entre les mains d'un associé.
+  entrée personne_morale_non_transparente contenu booléen
+  # I bis : siège ou établissement stable dans un État de l'Union européenne
+  # ou partie à l'accord sur l'Espace économique européen ayant conclu avec
+  # la France une convention d'assistance administrative.
+  entrée siège_dans_l_union_avec_convention contenu booléen
+  # État ou territoire où le bénéficiaire est domicilié ou établi.
+  entrée territoire contenu Territoire
+  # III : « sauf si le débiteur apporte la preuve [...] ».
+  entrée preuve_du_débiteur contenu booléen
+  interne texte contenu Texte
+  interne taux_is_écrit contenu booléen
+  interne taux_normal contenu décimal
+  interne taux_sportif contenu décimal
+  interne taux_majoré contenu décimal
+  interne taux_abattement contenu décimal
+  interne majoré contenu booléen
+  interne abattement contenu booléen
+  résultat dans_le_champ contenu booléen
+  résultat applicable contenu booléen
+  résultat base contenu argent
+  résultat taux contenu décimal
+  résultat retenue contenu argent
+  résultat libératoire contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-05-07|
+  conséquence égal à Cgi182b_2022_05_07
+```
+
+### Calcul commun aux rédactions
+
+```catala
+champ d'application Retenue:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Le taux normal de l'article 219 n'est écrit (module Cgi_219) qu'à
+  # compter de sa rédaction du 1er janvier 2023.
+  définition taux_is_écrit égal à
+    non ((résultat de Cgi_219.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte sous forme
+      Cgi_219.Texte.AucunTexte)
+
+  définition taux_normal égal à
+    si taux_is_écrit alors
+      (résultat de Cgi_219.ImpôtAuPlafond avec {
+        -- date_appréciation: date_appréciation
+        -- bénéfice_imposable: 0 €
+        -- taux_réduit_applicable: faux
+        -- plafond_taux_réduit: 0 € }).taux_normal
+    sinon 0 %
+
+  définition dans_le_champ égal à
+    non (texte sous forme AucunTexte)
+    et débiteur_exerçant_en_france
+    et sans_installation_permanente_en_france
+    et non (nature sous forme AutreSomme)
+
+  définition majoré égal à
+    (territoire sous forme NonCoopératif) et non salaire et non preuve_du_débiteur
+
+  définition abattement égal à
+    personne_morale_non_transparente et siège_dans_l_union_avec_convention
+    et (territoire sous forme Coopératif)
+
+  définition applicable égal à
+    si texte sous forme AucunTexte alors faux
+    sinon (si non dans_le_champ alors vrai
+      sinon (si majoré alors vrai
+        sinon (si nature sous forme PrestationsSportives alors vrai
+          sinon taux_is_écrit)))
+
+  définition base égal à
+    si non dans_le_champ ou non applicable alors 0 €
+    sinon (si abattement alors montant_brut - montant_brut * taux_abattement
+      sinon montant_brut)
+
+  définition taux égal à
+    si non dans_le_champ ou non applicable alors 0 %
+    sinon (si majoré alors taux_majoré
+      sinon (si nature sous forme PrestationsSportives alors taux_sportif
+        sinon taux_normal))
+
+  définition retenue égal à base * taux
+
+  définition libératoire égal à dans_le_champ et applicable et majoré
+```
+
+### Version à compter du 2022-05-07 | LEGIARTI000045765660
+
+I. – Donnent lieu à l'application d'une retenue à la source lorsqu'ils sont
+payés par un débiteur qui exerce une activité en France à des personnes ou des
+sociétés, relevant de l'impôt sur le revenu ou de l'impôt sur les sociétés,
+qui n'ont pas dans ce pays d'installation professionnelle permanente :
+
+a. Les sommes versées en rémunération d'une activité déployée en France dans
+l'exercice de l'une des professions mentionnées à l'article 92 ;
+
+b. Les produits définis à l'article 92 et perçus par les inventeurs ou au
+titre de droits d'auteur, ceux perçus par les obtenteurs de nouvelles variétés
+végétales au sens des articles L. 623-1 à L. 623-35 du code de la propriété
+intellectuelle ainsi que tous produits tirés de la propriété industrielle ou
+commerciale et de droits assimilés ;
+
+c. Les sommes payées en rémunération des prestations de toute nature fournies
+ou utilisées en France.
+
+d. Les sommes, y compris les salaires, correspondant à des prestations
+sportives fournies ou utilisées en France, nonobstant les dispositions de
+l'article 182 A.
+
+I bis. – La base de la retenue est constituée par le montant brut des sommes
+ou produits versés. Lorsque le bénéficiaire de ces sommes ou produits est une
+personne morale ou un organisme dont les résultats ne sont pas imposés à
+l'impôt sur le revenu entre les mains d'un associé et dont le siège ou
+l'établissement stable dans le résultat duquel les sommes ou produits sont
+inclus est situé dans un Etat membre de l'Union européenne ou dans un autre
+Etat partie à l'accord sur l'Espace économique européen ayant conclu avec la
+France une convention d'assistance administrative en vue de lutter contre la
+fraude et l'évasion fiscales et n'étant pas non coopératif au sens de
+l'article 238-0 A, la base de cette retenue est déterminée sous déduction d'un
+abattement représentatif de charges égal à 10 % de ces sommes ou produits.
+
+II. – Le taux de la retenue est celui prévu au deuxième alinéa du I de
+l'article 219.
+
+Il est ramené à 15 % pour les rémunérations visées au d du I.
+
+La retenue s'impute sur le montant de l'impôt sur le revenu établi dans les
+conditions prévues à l'article 197 A. Lorsqu’elle excède ce montant, le
+contribuable peut demander le remboursement de l’excédent de retenue opéré.
+
+III. – Le taux de la retenue est porté à 75 % lorsque les sommes et produits,
+autres que les salaires, mentionnés au I sont payés à des personnes
+domiciliées ou établies dans un Etat ou territoire non coopératif au sens de
+l'article 238-0 A autre que ceux mentionnés au 2° du 2 bis du même article
+238-0 A, sauf si le débiteur apporte la preuve que ces sommes correspondent à
+des opérations réelles qui ont principalement un objet et un effet autres que
+de permettre leur localisation dans un Etat ou territoire non coopératif.
+Cette retenue est libératoire de l'impôt sur le revenu et n'est pas
+remboursable.
+
+```catala
+champ d'application Retenue:
+  # I bis : « un abattement représentatif de charges égal à 10 % de ces
+  # sommes ou produits ».
+  définition taux_abattement sous condition texte sous forme Cgi182b_2022_05_07
+  conséquence égal à 10 %
+
+  # II : « Il est ramené à 15 % pour les rémunérations visées au d du I. »
+  définition taux_sportif sous condition texte sous forme Cgi182b_2022_05_07
+  conséquence égal à 15 %
+
+  # III : « Le taux de la retenue est porté à 75 % ».
+  définition taux_majoré sous condition texte sous forme Cgi182b_2022_05_07
+  conséquence égal à 75 %
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2022-05-06| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRetenue:
+  résultat avant contenu Retenue
+  résultat premier_jour contenu Retenue
+  résultat fin_2022 contenu Retenue
+  résultat sport_2022 contenu Retenue
+  résultat prestation contenu Retenue
+  résultat redevance_ue contenu Retenue
+  résultat redevance_2_bis contenu Retenue
+  résultat etnc contenu Retenue
+  résultat etnc_preuve contenu Retenue
+  résultat etnc_salaire contenu Retenue
+  résultat installation contenu Retenue
+  résultat autre contenu Retenue
+  résultat grand contenu Retenue
+  résultat grand_ue contenu Retenue
+
+champ d'application TestRetenue:
+  définition avant égal à résultat de Retenue avec {
+    -- date_appréciation: |2022-05-06| -- nature: Prestations
+    -- débiteur_exerçant_en_france: vrai
+    -- sans_installation_permanente_en_france: vrai
+    -- montant_brut: 1 000 € -- salaire: faux
+    -- personne_morale_non_transparente: vrai
+    -- siège_dans_l_union_avec_convention: vrai -- territoire: Coopératif
+    -- preuve_du_débiteur: faux }
+  définition premier_jour égal à résultat de Retenue avec {
+    -- date_appréciation: |2022-05-07| -- nature: Prestations
+    -- débiteur_exerçant_en_france: vrai
+    -- sans_installation_permanente_en_france: vrai
+    -- montant_brut: 1 000 € -- salaire: faux
+    -- personne_morale_non_transparente: vrai
+    -- siège_dans_l_union_avec_convention: faux -- territoire: Coopératif
+    -- preuve_du_débiteur: faux }
+  définition fin_2022 égal à résultat de Retenue avec {
+    -- date_appréciation: |2022-12-31| -- nature: Prestations
+    -- débiteur_exerçant_en_france: vrai
+    -- sans_installation_permanente_en_france: vrai
+    -- montant_brut: 1 000 € -- salaire: faux
+    -- personne_morale_non_transparente: vrai
+    -- siège_dans_l_union_avec_convention: faux -- territoire: Coopératif
+    -- preuve_du_débiteur: faux }
+  définition sport_2022 égal à résultat de Retenue avec {
+    -- date_appréciation: |2022-12-31| -- nature: PrestationsSportives
+    -- débiteur_exerçant_en_france: vrai
+    -- sans_installation_permanente_en_france: vrai
+    -- montant_brut: 1 000 € -- salaire: vrai
+    -- personne_morale_non_transparente: faux
+    -- siège_dans_l_union_avec_convention: faux -- territoire: Coopératif
+    -- preuve_du_débiteur: faux }
+  définition prestation égal à résultat de Retenue avec {
+    -- date_appréciation: |2023-01-01| -- nature: Prestations
+    -- débiteur_exerçant_en_france: vrai
+    -- sans_installation_permanente_en_france: vrai
+    -- montant_brut: 1 000 € -- salaire: faux
+    -- personne_morale_non_transparente: vrai
+    -- siège_dans_l_union_avec_convention: faux -- territoire: Coopératif
+    -- preuve_du_débiteur: faux }
+  définition redevance_ue égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-06-15| -- nature: ProduitsDeLaPropriété
+    -- débiteur_exerçant_en_france: vrai
+    -- sans_installation_permanente_en_france: vrai
+    -- montant_brut: 1 000 € -- salaire: faux
+    -- personne_morale_non_transparente: vrai
+    -- siège_dans_l_union_avec_convention: vrai -- territoire: Coopératif
+    -- preuve_du_débiteur: faux }
+  définition redevance_2_bis égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-06-15| -- nature: ProduitsDeLaPropriété
+    -- débiteur_exerçant_en_france: vrai
+    -- sans_installation_permanente_en_france: vrai
+    -- montant_brut: 1 000 € -- salaire: faux
+    -- personne_morale_non_transparente: vrai
+    -- siège_dans_l_union_avec_convention: vrai
+    -- territoire: NonCoopératifDu2DuDeuxBis -- preuve_du_débiteur: faux }
+  définition etnc égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-06-15| -- nature: ActivitéNonCommerciale
+    -- débiteur_exerçant_en_france: vrai
+    -- sans_installation_permanente_en_france: vrai
+    -- montant_brut: 1 000 € -- salaire: faux
+    -- personne_morale_non_transparente: faux
+    -- siège_dans_l_union_avec_convention: faux -- territoire: NonCoopératif
+    -- preuve_du_débiteur: faux }
+  définition etnc_preuve égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-06-15| -- nature: ActivitéNonCommerciale
+    -- débiteur_exerçant_en_france: vrai
+    -- sans_installation_permanente_en_france: vrai
+    -- montant_brut: 1 000 € -- salaire: faux
+    -- personne_morale_non_transparente: faux
+    -- siège_dans_l_union_avec_convention: faux -- territoire: NonCoopératif
+    -- preuve_du_débiteur: vrai }
+  définition etnc_salaire égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-06-15| -- nature: PrestationsSportives
+    -- débiteur_exerçant_en_france: vrai
+    -- sans_installation_permanente_en_france: vrai
+    -- montant_brut: 1 000 € -- salaire: vrai
+    -- personne_morale_non_transparente: faux
+    -- siège_dans_l_union_avec_convention: faux -- territoire: NonCoopératif
+    -- preuve_du_débiteur: faux }
+  définition installation égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-06-15| -- nature: Prestations
+    -- débiteur_exerçant_en_france: vrai
+    -- sans_installation_permanente_en_france: faux
+    -- montant_brut: 1 000 € -- salaire: faux
+    -- personne_morale_non_transparente: vrai
+    -- siège_dans_l_union_avec_convention: faux -- territoire: Coopératif
+    -- preuve_du_débiteur: faux }
+  définition autre égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-06-15| -- nature: AutreSomme
+    -- débiteur_exerçant_en_france: vrai
+    -- sans_installation_permanente_en_france: vrai
+    -- montant_brut: 1 000 € -- salaire: faux
+    -- personne_morale_non_transparente: vrai
+    -- siège_dans_l_union_avec_convention: faux -- territoire: Coopératif
+    -- preuve_du_débiteur: faux }
+  définition grand égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-06-15| -- nature: Prestations
+    -- débiteur_exerçant_en_france: vrai
+    -- sans_installation_permanente_en_france: vrai
+    -- montant_brut: 30 000 000,01 € -- salaire: faux
+    -- personne_morale_non_transparente: vrai
+    -- siège_dans_l_union_avec_convention: faux -- territoire: Coopératif
+    -- preuve_du_débiteur: faux }
+  définition grand_ue égal à résultat de Retenue avec {
+    -- date_appréciation: |2026-06-15| -- nature: Prestations
+    -- débiteur_exerçant_en_france: vrai
+    -- sans_installation_permanente_en_france: vrai
+    -- montant_brut: 30 000 000 € -- salaire: faux
+    -- personne_morale_non_transparente: vrai
+    -- siège_dans_l_union_avec_convention: vrai -- territoire: Coopératif
+    -- preuve_du_débiteur: faux }
+  assertion non avant.applicable et non avant.dans_le_champ
+  assertion avant.base = 0 € et avant.retenue = 0 €
+  # Premier jour de la rédaction : le taux de l'article 219 n'est pas écrit.
+  assertion premier_jour.dans_le_champ et non premier_jour.applicable
+  assertion premier_jour.retenue = 0 €
+  assertion non fin_2022.applicable et fin_2022.taux = 0 %
+  assertion sport_2022.applicable et sport_2022.taux = 15 %
+  assertion sport_2022.retenue = 150 €
+  assertion prestation.applicable et prestation.taux = 25 %
+  assertion prestation.base = 1 000 € et prestation.retenue = 250 €
+  assertion non prestation.libératoire
+  assertion redevance_ue.base = 900 € et redevance_ue.retenue = 225 €
+  assertion redevance_2_bis.base = 1 000 € et redevance_2_bis.taux = 25 %
+  assertion etnc.taux = 75 % et etnc.retenue = 750 € et etnc.libératoire
+  assertion etnc_preuve.taux = 25 % et non etnc_preuve.libératoire
+  assertion etnc_salaire.taux = 15 % et non etnc_salaire.libératoire
+  assertion non installation.dans_le_champ et installation.applicable
+  assertion installation.retenue = 0 €
+  assertion non autre.dans_le_champ et autre.retenue = 0 €
+  # Montants au-delà de 2^31 centimes.
+  assertion grand.base = 30 000 000,01 € et grand.retenue = 7 500 000 €
+  assertion grand_ue.base = 27 000 000 € et grand_ue.retenue = 6 750 000 €
+```
