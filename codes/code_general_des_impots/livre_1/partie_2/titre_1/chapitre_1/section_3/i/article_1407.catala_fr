@@ -1,0 +1,439 @@
+> Module Cgi_1407
+
+## Code général des impôts, article 1407
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre premier : Impositions communales ; Chapitre premier : Impôts directs et taxes assimilées ; Section III : Taxe d'habitation ; I : Locaux imposables_
+
+**Champ de la taxe d'habitation sur les résidences secondaires.** Le champ
+Assujettissement dit si un local est dans le champ de la taxe une année
+donnée. Jusqu'au 15 février 2025 : les locaux meublés affectés à
+l'habitation autres que l'habitation principale (I, 1°), et les locaux
+meublés occupés à titre privatif par les sociétés, associations et
+organismes privés et non retenus pour la cotisation foncière des
+entreprises (I, 2°), sauf les locaux passibles de cette cotisation qui ne
+font pas partie de l'habitation personnelle (II, 1°) et les autres locaux du
+II. Depuis le 16 février 2025 : tous les locaux meublés conformément à leur
+destination d'habitation autre qu'à titre principal, y compris lorsqu'ils
+sont imposables à la cotisation foncière des entreprises, sauf ceux
+affectés à un usage exclusivement professionnel (I) et ceux du II
+(hébergement de personnes en difficulté, logement des élèves et des
+étudiants, et depuis le 21 février 2026 les locaux de l'article L. 324-6 du
+code du tourisme).
+
+La date d'appréciation est un jour de l'année d'imposition ; les faits sont
+ceux du 1er janvier (art. 1415).
+
+Lectures retenues. Une société n'a pas d'habitation personnelle : jusqu'en
+février 2025, le local qu'elle occupe et qui est passible de la cotisation
+foncière des entreprises est hors du champ (II, 1°). Les exclusions des II
+et les exonérations décidées par les communes (III jusqu'en 2025) sont
+données par l'appelant, comme le redevable (art. 1408) et le montant. Le
+local meublé d'habitation tenu à la disposition de son dirigeant ou de ses
+hôtes, sans être l'habitation principale d'un occupant, relève du I, 1° puis
+du I. Rédactions en vigueur depuis le 1er janvier 2023, le 1er janvier
+2025, le 16 février 2025 et le 21 février 2026 ; avant 2023, aucune règle
+tenue.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1407_2023_01_01
+  -- Cgi1407_2025_01_01
+  -- Cgi1407_2025_02_16
+  -- Cgi1407_2026_02_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+
+# --- déclarations ajoutées ---
+déclaration champ d'application Assujettissement:
+  # Un jour de l'année d'imposition.
+  entrée date_appréciation contenu date
+  # Local meublé conformément à sa destination d'habitation, qui n'est
+  # l'habitation principale de personne.
+  entrée meublé_d_habitation_non_principale contenu booléen
+  # Jusqu'au 15 février 2025, I, 2° : local meublé occupé à titre privatif
+  # par la société et non retenu pour la cotisation foncière des
+  # entreprises.
+  entrée meublé_occupé_à_titre_privatif contenu booléen
+  # Le local est passible de la cotisation foncière des entreprises.
+  entrée passible_cfe contenu booléen
+  # Depuis le 16 février 2025, I, second alinéa.
+  entrée usage_exclusivement_professionnel contenu booléen
+  # Un autre local exclu par le II, ou exonéré par la commune (III jusqu'au
+  # 15 février 2025).
+  entrée exclu_ou_exonéré contenu booléen
+  interne texte contenu Texte
+  résultat dans_le_champ contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgi1407_2023_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cgi1407_2025_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi1407_2025_02_16
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2026-02-21|
+  conséquence égal à Cgi1407_2026_02_21
+```
+
+### Version du 2023-01-01 au 2025-01-01 | LEGIARTI000041464837
+
+I. – La taxe d'habitation sur les résidences secondaires et autres locaux
+meublés non affectés à l'habitation principale est due :
+
+1° Pour tous les locaux meublés affectés à l'habitation autres que ceux
+affectés à l'habitation principale ;
+
+2° Pour les locaux meublés conformément à leur destination et occupés à titre
+privatif par les sociétés, associations et organismes privés et qui ne sont
+pas retenus pour l'établissement de la cotisation foncière des entreprises ;
+
+3° Pour les locaux meublés sans caractère industriel ou commercial occupés par
+les organismes de l'Etat, des départements et des communes, ainsi que par les
+établissements publics autres que ceux visés au 1° du II de l'article 1408.
+
+II. – Ne sont pas imposables à la taxe :
+
+1° Les locaux passibles de la cotisation foncière des entreprises lorsqu'ils
+ne font pas partie de l'habitation personnelle des contribuables ;
+
+2° Les bâtiments servant aux exploitations rurales ;
+
+3° Les locaux destinés au logement des élèves dans les écoles et pensionnats ;
+
+4° Les bureaux des fonctionnaires publics ;
+
+5° Les locaux affectés au logement des étudiants dans les résidences
+universitaires lorsque la gestion de ces locaux est assurée par un centre
+régional des œuvres universitaires et scolaires ou par un organisme en
+subordonnant la disposition à des conditions financières et d'occupation
+analogues. Un décret fixe les justifications à produire par ces organismes.
+
+III. – Dans les zones de revitalisation rurale mentionnées à l'article 1465 A,
+les communes peuvent, par une délibération de portée générale prise dans les
+conditions prévues au I de l'article 1639 A bis, exonérer :
+
+1° (abrogé) ;
+
+2° Les locaux classés meublés de tourisme dans les conditions prévues à
+l'article L. 324-1 du code du tourisme ;
+
+3° Les chambres d'hôtes au sens de l'article L. 324-3 du code du tourisme.
+
+La délibération prise par la commune produit ses effets pour la détermination
+de la part de la taxe d'habitation sur les résidences secondaires et autres
+locaux meublés non affectés à l'habitation principale afférente à ces locaux
+revenant à la commune et, le cas échéant, à l'établissement public de
+coopération intercommunale doté d'une fiscalité propre dont elle est membre.
+Elle peut concerner une ou plusieurs catégories de locaux.
+
+Pour bénéficier de cette exonération, le redevable de la taxe d'habitation sur
+les résidences secondaires et autres locaux meublés non affectés à
+l'habitation principale adresse au service des impôts du lieu de situation du
+bien, avant le 1er janvier de chaque année au titre de laquelle l'exonération
+est applicable, une déclaration accompagnée de tous les éléments justifiant de
+l'affectation des locaux.
+
+### Version du 2025-01-01 au 2025-02-16 | LEGIARTI000048846523
+
+I. – La taxe d'habitation sur les résidences secondaires et autres locaux
+meublés non affectés à l'habitation principale est due :
+
+1° Pour tous les locaux meublés affectés à l'habitation autres que ceux
+affectés à l'habitation principale ;
+
+2° Pour les locaux meublés conformément à leur destination et occupés à titre
+privatif par les sociétés, associations et organismes privés et qui ne sont
+pas retenus pour l'établissement de la cotisation foncière des entreprises ;
+
+3° Pour les locaux meublés sans caractère industriel ou commercial occupés par
+les organismes de l'Etat, des départements et des communes, ainsi que par les
+établissements publics autres que ceux visés au 1° du II de l'article 1408.
+
+II. – Ne sont pas imposables à la taxe :
+
+1° Les locaux passibles de la cotisation foncière des entreprises lorsqu'ils
+ne font pas partie de l'habitation personnelle des contribuables ;
+
+2° Les bâtiments servant aux exploitations rurales ;
+
+3° Les locaux destinés au logement des élèves dans les écoles et pensionnats ;
+
+4° Les bureaux des fonctionnaires publics ;
+
+5° Les locaux affectés au logement des étudiants dans les résidences
+universitaires lorsque la gestion de ces locaux est assurée par un centre
+régional des œuvres universitaires et scolaires ou par un organisme en
+subordonnant la disposition à des conditions financières et d'occupation
+analogues. Un décret fixe les justifications à produire par ces organismes.
+
+III. – Dans les zones France ruralités revitalisation mentionnées aux II et
+III de l'article 44 quindecies A, les communes peuvent, par une délibération
+de portée générale prise dans les conditions prévues au I de l'article 1639 A
+bis, exonérer :
+
+1° (abrogé) ;
+
+2° Les locaux classés meublés de tourisme dans les conditions prévues à
+l'article L. 324-1 du code du tourisme ;
+
+3° Les chambres d'hôtes au sens de l'article L. 324-3 du code du tourisme.
+
+La délibération prise par la commune produit ses effets pour la détermination
+de la part de la taxe d'habitation sur les résidences secondaires et autres
+locaux meublés non affectés à l'habitation principale afférente à ces locaux
+revenant à la commune et, le cas échéant, à l'établissement public de
+coopération intercommunale doté d'une fiscalité propre dont elle est membre.
+Elle peut concerner une ou plusieurs catégories de locaux.
+
+Pour bénéficier de cette exonération, le redevable de la taxe d'habitation sur
+les résidences secondaires et autres locaux meublés non affectés à
+l'habitation principale adresse au service des impôts du lieu de situation du
+bien, avant le 1er janvier de chaque année au titre de laquelle l'exonération
+est applicable, une déclaration accompagnée de tous les éléments justifiant de
+l'affectation des locaux.
+
+### Version du 2025-02-16 au 2026-02-21 | LEGIARTI000051219620
+
+I. - La taxe d'habitation sur les résidences secondaires est due pour tous les
+locaux meublés conformément à leur destination d'habitation autre qu'à titre
+principal, y compris lorsqu'ils sont imposables à la cotisation foncière des
+entreprises.
+
+Toutefois, les locaux mentionnés au premier alinéa ne sont pas soumis à cette
+taxe lorsqu'ils font l'objet d'un usage exclusivement professionnel.
+
+II. - Sont exclus du champ de la taxe prévue au I :
+
+1° Les locaux destinés à l'hébergement ou au logement à titre temporaire des
+personnes en difficulté gérés par des personnes publiques ;
+
+2° Les locaux destinés à l'hébergement ou au logement à titre temporaire des
+personnes en difficulté gérés par des organismes privés qui bénéficient à ce
+titre d'un conventionnement, d'un agrément, d'une autorisation ou d'un
+récépissé de déclaration de l'Etat ;
+
+3° Les locaux destinés au logement des élèves dans les écoles et les
+pensionnats ;
+
+4° Les locaux destinés au logement des étudiants dans les résidences
+universitaires lorsque la gestion de ces locaux est assurée par un centre
+régional des œuvres universitaires et scolaires ou par un organisme en
+subordonnant la disposition à des conditions financières et d'occupation
+analogues.
+
+III. - Un décret définit les obligations déclaratives et les justificatifs à
+produire par les personnes publiques et les organismes mentionnés aux 1° et 2°
+du II et par les organismes, autres que les centres régionaux des œuvres
+universitaires et scolaires, mentionnés au 4° du même II.
+
+### Version à compter du 2026-02-21 | LEGIARTI000053544986
+
+I. - La taxe d'habitation sur les résidences secondaires est due pour tous les
+locaux meublés conformément à leur destination d'habitation autre qu'à titre
+principal, y compris lorsqu'ils sont imposables à la cotisation foncière des
+entreprises.
+
+Toutefois, les locaux mentionnés au premier alinéa ne sont pas soumis à cette
+taxe lorsqu'ils font l'objet d'un usage exclusivement professionnel.
+
+II. - Sont exclus du champ de la taxe prévue au I :
+
+1° Les locaux destinés à l'hébergement ou au logement à titre temporaire des
+personnes en difficulté gérés par des personnes publiques ;
+
+2° Les locaux destinés à l'hébergement ou au logement à titre temporaire des
+personnes en difficulté gérés par des organismes privés qui bénéficient à ce
+titre d'un conventionnement, d'un agrément, d'une autorisation ou d'un
+récépissé de déclaration de l'Etat ;
+
+3° Les locaux destinés au logement des élèves dans les écoles et les
+pensionnats ;
+
+4° Les locaux destinés au logement des étudiants dans les résidences
+universitaires lorsque la gestion de ces locaux est assurée par un centre
+régional des œuvres universitaires et scolaires ou par un organisme en
+subordonnant la disposition à des conditions financières et d'occupation
+analogues ;
+
+5° Les locaux définis à l'article L. 324-6 du code du tourisme.
+
+III. - Un décret définit les obligations déclaratives et les justificatifs à
+produire par les personnes publiques et les organismes mentionnés aux 1° et 2°
+du II et par les organismes, autres que les centres régionaux des œuvres
+universitaires et scolaires, mentionnés au 4° du même II.
+
+### Règles calculées
+
+```catala
+champ d'application Assujettissement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Jusqu'au 15 février 2025 : I, 1° « Pour tous les locaux meublés
+  # affectés à l'habitation autres que ceux affectés à l'habitation
+  # principale » ; I, 2° « Pour les locaux meublés conformément à leur
+  # destination et occupés à titre privatif par les sociétés [...] et qui ne
+  # sont pas retenus pour l'établissement de la cotisation foncière des
+  # entreprises » ; II, 1° « Les locaux passibles de la cotisation foncière
+  # des entreprises lorsqu'ils ne font pas partie de l'habitation
+  # personnelle des contribuables ».
+  # Depuis le 16 février 2025 : I « pour tous les locaux meublés
+  # conformément à leur destination d'habitation autre qu'à titre principal,
+  # y compris lorsqu'ils sont imposables à la cotisation foncière des
+  # entreprises. Toutefois, [ils] ne sont pas soumis à cette taxe lorsqu'ils
+  # font l'objet d'un usage exclusivement professionnel. »
+  définition dans_le_champ égal à
+    selon texte sous forme
+    -- AucunTexte: faux
+    -- Cgi1407_2023_01_01:
+      (meublé_d_habitation_non_principale ou meublé_occupé_à_titre_privatif)
+      et non passible_cfe et non exclu_ou_exonéré
+    -- Cgi1407_2025_01_01:
+      (meublé_d_habitation_non_principale ou meublé_occupé_à_titre_privatif)
+      et non passible_cfe et non exclu_ou_exonéré
+    -- Cgi1407_2025_02_16:
+      meublé_d_habitation_non_principale
+      et non usage_exclusivement_professionnel et non exclu_ou_exonéré
+    -- Cgi1407_2026_02_21:
+      meublé_d_habitation_non_principale
+      et non usage_exclusivement_professionnel et non exclu_ou_exonéré
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2022-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestChamp:
+  résultat appartement_2024 contenu Assujettissement
+  résultat appartement_2026 contenu Assujettissement
+  résultat privatif_2024 contenu Assujettissement
+  résultat privatif_2026 contenu Assujettissement
+  résultat cfe_2025_veille contenu Assujettissement
+  résultat cfe_2025 contenu Assujettissement
+  résultat professionnel contenu Assujettissement
+  résultat principale contenu Assujettissement
+  résultat exclu contenu Assujettissement
+  résultat avant contenu Assujettissement
+
+champ d'application TestChamp:
+  définition appartement_2024 égal à résultat de Assujettissement avec
+    { -- date_appréciation: |2024-01-01|
+      -- meublé_d_habitation_non_principale: vrai
+      -- meublé_occupé_à_titre_privatif: faux -- passible_cfe: faux
+      -- usage_exclusivement_professionnel: faux -- exclu_ou_exonéré: faux }
+  assertion appartement_2024.dans_le_champ
+  définition appartement_2026 égal à résultat de Assujettissement avec
+    { -- date_appréciation: |2026-02-21|
+      -- meublé_d_habitation_non_principale: vrai
+      -- meublé_occupé_à_titre_privatif: faux -- passible_cfe: faux
+      -- usage_exclusivement_professionnel: faux -- exclu_ou_exonéré: faux }
+  assertion appartement_2026.dans_le_champ
+  définition privatif_2024 égal à résultat de Assujettissement avec
+    { -- date_appréciation: |2025-01-01|
+      -- meublé_d_habitation_non_principale: faux
+      -- meublé_occupé_à_titre_privatif: vrai -- passible_cfe: faux
+      -- usage_exclusivement_professionnel: faux -- exclu_ou_exonéré: faux }
+  assertion privatif_2024.dans_le_champ
+  définition privatif_2026 égal à résultat de Assujettissement avec
+    { -- date_appréciation: |2026-01-01|
+      -- meublé_d_habitation_non_principale: faux
+      -- meublé_occupé_à_titre_privatif: vrai -- passible_cfe: faux
+      -- usage_exclusivement_professionnel: faux -- exclu_ou_exonéré: faux }
+  assertion non privatif_2026.dans_le_champ
+  # Passible de la CFE : hors du champ jusqu'au 15 février 2025, dedans
+  # ensuite.
+  définition cfe_2025_veille égal à résultat de Assujettissement avec
+    { -- date_appréciation: |2025-02-15|
+      -- meublé_d_habitation_non_principale: vrai
+      -- meublé_occupé_à_titre_privatif: faux -- passible_cfe: vrai
+      -- usage_exclusivement_professionnel: faux -- exclu_ou_exonéré: faux }
+  assertion non cfe_2025_veille.dans_le_champ
+  définition cfe_2025 égal à résultat de Assujettissement avec
+    { -- date_appréciation: |2025-02-16|
+      -- meublé_d_habitation_non_principale: vrai
+      -- meublé_occupé_à_titre_privatif: faux -- passible_cfe: vrai
+      -- usage_exclusivement_professionnel: faux -- exclu_ou_exonéré: faux }
+  assertion cfe_2025.dans_le_champ
+  définition professionnel égal à résultat de Assujettissement avec
+    { -- date_appréciation: |2026-01-01|
+      -- meublé_d_habitation_non_principale: vrai
+      -- meublé_occupé_à_titre_privatif: faux -- passible_cfe: vrai
+      -- usage_exclusivement_professionnel: vrai -- exclu_ou_exonéré: faux }
+  assertion non professionnel.dans_le_champ
+  définition principale égal à résultat de Assujettissement avec
+    { -- date_appréciation: |2026-01-01|
+      -- meublé_d_habitation_non_principale: faux
+      -- meublé_occupé_à_titre_privatif: faux -- passible_cfe: faux
+      -- usage_exclusivement_professionnel: faux -- exclu_ou_exonéré: faux }
+  assertion non principale.dans_le_champ
+  définition exclu égal à résultat de Assujettissement avec
+    { -- date_appréciation: |2026-01-01|
+      -- meublé_d_habitation_non_principale: vrai
+      -- meublé_occupé_à_titre_privatif: faux -- passible_cfe: faux
+      -- usage_exclusivement_professionnel: faux -- exclu_ou_exonéré: vrai }
+  assertion non exclu.dans_le_champ
+  définition avant égal à résultat de Assujettissement avec
+    { -- date_appréciation: |2022-12-31|
+      -- meublé_d_habitation_non_principale: vrai
+      -- meublé_occupé_à_titre_privatif: faux -- passible_cfe: faux
+      -- usage_exclusivement_professionnel: faux -- exclu_ou_exonéré: faux }
+  assertion non avant.dans_le_champ
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat v2 contenu Texte
+  résultat v3 contenu Texte
+  résultat v4_veille contenu Texte
+  résultat v4 contenu Texte
+
+champ d'application TestVersions:
+  définition v2 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2025-01-01| }).texte
+  assertion v2 sous forme Cgi1407_2025_01_01
+  définition v3 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2025-02-16| }).texte
+  assertion v3 sous forme Cgi1407_2025_02_16
+  définition v4_veille égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-02-20| }).texte
+  assertion v4_veille sous forme Cgi1407_2025_02_16
+  définition v4 égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2026-02-21| }).texte
+  assertion v4 sous forme Cgi1407_2026_02_21
+```
