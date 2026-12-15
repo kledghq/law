@@ -1,0 +1,519 @@
+> Module Cgi_1788_a
+
+## Code général des impôts, article 1788 A
+
+_Livre II : Recouvrement de l'impôt ; Chapitre II : Pénalités ; Section II : Dispositions particulières ; B : Taxes sur le chiffre d'affaires et taxes assimilées ; 1 : Sanctions fiscales_
+
+**Amendes des taxes sur le chiffre d'affaires : états récapitulatifs,
+registres et taxe autoliquidée non déclarée.** Le champ Amende donne, pour
+un manquement, l'amende que l'article prévoit :
+
+- 1, a : état récapitulatif (article 289 B ; à compter de 2027, article
+  L. 216-46 du code des impositions sur les biens et services) non produit
+  dans les délais, 750 €, portée à 1 500 € à défaut de production dans les
+  trente jours d'une mise en demeure ; abrogé à compter du 1er juillet 2030 ;
+- 1, b : registres non tenus ou non présentés, 750 € ;
+- 2, a : 15 € par omission ou inexactitude dans les états, plafonnée à
+  1 500 € ; abrogé à compter du 1er juillet 2030 ;
+- 2, b : 15 € par omission ou inexactitude dans les registres ;
+- 2, c (à compter du 1er juillet 2030) : 15 € par manquement à l'obligation
+  d'information de l'article L. 216-12 du même code ;
+- 3 : manquants ou excédents, 80 % de la taxe calculée sur la valeur
+  d'achat de biens ou services similaires ;
+- 4 : taxe exigible et déductible non mentionnée sur la déclaration, 5 % de
+  la somme déductible ; pour une livraison à soi-même (article 257 ; à
+  compter de 2027, opération assimilée des articles L. 211-40 et L. 211-42
+  du même code), multipliée par le rapport entre les coûts non grevés de
+  taxe compris dans la base et cette base.
+
+Lectures retenues. La date d'appréciation est celle du manquement (la
+période au titre de laquelle l'état ou la déclaration est dû). Chaque
+omission ou manquement est compté par l'appelant (`nombre_de_manquements`). La taxe du 3
+est calculée par l'appelant. Les montants sont arrondis au centime. Une
+base d'imposition nulle donne un rapport nul. Le 5 (administration qui
+constate et prononce) reste hors du champ.
+
+La rédaction LEGIARTI000053189026 (2027-01-01, jamais entrée en vigueur)
+n'a pas d'étiquette.
+
+Versions tenues : du 1er janvier 2022 (aucune règle avant : TexteApplicable
+donne AucunTexte).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1788a_2022_01_01
+  -- Cgi1788a_2027_01_01
+  -- Cgi1788a_2030_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Manquement:
+  # 1, a : défaut de production dans les délais des états récapitulatifs.
+  -- ÉtatNonProduit
+  # 1, b : défaut de présentation ou de tenue des registres.
+  -- RegistresNonTenus
+  # 2, a : omission ou inexactitude dans les états.
+  -- OmissionDansLesÉtats
+  # 2, b : omission ou inexactitude dans les registres.
+  -- OmissionDansLesRegistres
+  # 2, c : manquement à l'obligation d'information de l'article L. 216-12.
+  -- ManquementÀLInformation
+  # 3 : manquants ou excédents.
+  -- ManquantsOuExcédents
+  # 4 : taxe exigible et déductible non mentionnée sur la déclaration.
+  -- TaxeNonMentionnée
+
+déclaration champ d'application Amende:
+  # Date du manquement.
+  entrée date_appréciation contenu date
+  entrée manquement contenu Manquement
+  # 1, a : l'état n'a pas été produit dans les trente jours d'une mise en
+  # demeure.
+  entrée mise_en_demeure_sans_effet contenu booléen
+  # 2 : nombre d'omissions, d'inexactitudes ou de manquements.
+  entrée nombre_de_manquements contenu entier
+  # 3 : taxe calculée sur la valeur d'achat de biens ou services similaires.
+  entrée taxe_calculée contenu argent
+  # 4 : somme déductible ; livraison à soi-même ou opération assimilée,
+  # coûts non grevés de taxe compris dans sa base, et cette base.
+  entrée somme_déductible contenu argent
+  entrée livraison_à_soi_même contenu booléen
+  entrée coûts_non_grevés contenu argent
+  entrée base_d_imposition contenu argent
+  interne texte contenu Texte
+  résultat prévue contenu booléen
+  résultat amende contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi1788a_2022_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cgi1788a_2027_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2030-07-01|
+  conséquence égal à Cgi1788a_2030_07_01
+```
+
+### Version du 2022-01-01 au 2027-01-01 | LEGIARTI000044983701
+
+1. Entraîne l'application d'une amende de 750 € :
+
+a. Le défaut de production dans les délais des états prévus à l'article 289 B.
+
+L'amende est portée à 1 500 € à défaut de production de la déclaration dans
+les trente jours d'une mise en demeure ;
+
+b. Le défaut de présentation ou de tenue des registres, du double des factures
+ou des documents en tenant lieu et des différentes pièces justificatives
+prévus au III de l'article 277 A.
+
+2. Entraîne l'application d'une amende de 15 € :
+
+a. Chaque omission ou inexactitude relevée dans les états prévus à l'article
+289 B ; cette amende est plafonnée à 1 500 € ;
+
+b. Chaque omission ou inexactitude relevée dans les renseignements devant
+figurer sur les registres prévus au 1° du III de l'article 277 A.
+
+3. Les manquants ou excédents constatés, dans le cadre de la mise en œuvre de
+la procédure prévue aux articles L. 80 K et L. 80 L du livre des procédures
+fiscales, par rapport aux documents prévus au III de l'article 277 A, donnent
+lieu à des amendes d'un montant égal à 80 % de la taxe sur la valeur ajoutée
+calculée sur la valeur d'achat sur le marché intérieur, à la date de
+constatation de l'infraction, de biens ou services similaires.
+
+4. Lorsqu'au titre d'une opération donnée le redevable de la taxe sur la
+valeur ajoutée est autorisé à la déduire, le défaut de mention de la taxe
+exigible sur la déclaration prévue au 1 de l'article 287, qui doit être
+déposée au titre de la période concernée, entraîne l'application d'une amende
+égale à 5 % de la somme déductible.
+
+Toutefois, lorsque l'opération mentionnée au premier alinéa est une livraison
+à soi-même de biens prévue par l'article 257, le montant de l'amende est
+multiplié par le rapport entre les coûts ou les dépenses non grevés de taxe
+sur la valeur ajoutée figurant dans la base d'imposition de la livraison à
+soi-même telle qu'elle résulte de l'article 266 et la totalité de cette base
+d'imposition.
+
+5. Les infractions prévues aux 1 à 3 peuvent être constatées par la direction
+générale des finances publiques ou la direction générale des douanes et droits
+indirects.
+
+Les amendes prévues au présent article sont prononcées, dans le même délai de
+reprise qu'en matière de taxe sur la valeur ajoutée, par l'administration qui
+constate l'infraction. Le recouvrement et le contentieux sont assurés et
+suivis par l'administration qui prononce l'amende suivant les mêmes
+procédures, et sous les mêmes garanties, sûretés et privilèges que ceux prévus
+pour cette taxe.
+
+Lorsqu'une infraction a fait l'objet d'une amende prononcée par l'une des deux
+administrations, elle ne peut plus être sanctionnée par l'autre.
+
+```catala
+champ d'application Amende:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Le 1, a et le 2, a sont abrogés au 1er juillet 2030 ; le 2, c n'existe
+  # qu'à compter de cette date.
+  définition prévue égal à
+    si texte sous forme AucunTexte alors faux
+    sinon
+      selon manquement sous forme
+      -- ÉtatNonProduit: non (texte sous forme Cgi1788a_2030_07_01)
+      -- OmissionDansLesÉtats: non (texte sous forme Cgi1788a_2030_07_01)
+      -- ManquementÀLInformation: texte sous forme Cgi1788a_2030_07_01
+      -- n'importe quel: vrai
+
+  # 1 : « une amende de 750 € » ; « portée à 1 500 € à défaut de production
+  # de la déclaration dans les trente jours d'une mise en demeure ».
+  # 2 : « une amende de 15 € : a. Chaque omission ou inexactitude [...] ;
+  # cette amende est plafonnée à 1 500 € ».
+  # 3 : « 80 % de la taxe sur la valeur ajoutée calculée sur la valeur
+  # d'achat ».
+  # 4 : « une amende égale à 5 % de la somme déductible » ; « multiplié par
+  # le rapport entre les coûts ou les dépenses non grevés de taxe sur la
+  # valeur ajoutée figurant dans la base d'imposition [...] et la totalité
+  # de cette base d'imposition ».
+  définition amende égal à
+    si non prévue alors 0 €
+    sinon
+      selon manquement sous forme
+      -- ÉtatNonProduit:
+        si mise_en_demeure_sans_effet alors 1 500 € sinon 750 €
+      -- RegistresNonTenus: 750 €
+      -- OmissionDansLesÉtats: Argent.min de (15 € * décimal de nombre_de_manquements), 1 500 €
+      -- OmissionDansLesRegistres: 15 € * décimal de nombre_de_manquements
+      -- ManquementÀLInformation: 15 € * décimal de nombre_de_manquements
+      -- ManquantsOuExcédents: taxe_calculée * 80 %
+      -- TaxeNonMentionnée:
+        soit cinq_pour_cent égal à somme_déductible * 5 % dans
+        si non livraison_à_soi_même alors cinq_pour_cent
+        sinon si base_d_imposition = 0 € alors 0 €
+        sinon cinq_pour_cent * (coûts_non_grevés / base_d_imposition)
+```
+
+### Version du 2027-01-01 au 2026-07-29 | LEGIARTI000053189026
+
+1. Entraîne l'application d'une amende de 750 € :
+
+a. Le défaut de production dans les délais des états prévus à l'article L.
+216-54 du code des impositions sur les biens et services.
+
+L'amende est portée à 1 500 € à défaut de production de la déclaration dans
+les trente jours d'une mise en demeure ;
+
+b. Le défaut de présentation ou de tenue des registres mentionnés à l'article
+L. 216-49 du même code et des documents justifiant de l'exactitude des
+informations devant y figurer .
+
+2. Entraîne l'application d'une amende de 15 € :
+
+a. Chaque omission ou inexactitude relevée dans les états prévus à l'article
+L. 216-54 du même code ; cette amende est plafonnée à 1 500 € ;
+
+b. Chaque omission ou inexactitude relevée dans les renseignements devant
+figurer sur les registres mentionnés à l'article L. 216-53 du même code.
+
+3. Les manquants ou excédents constatés, dans le cadre de la mise en œuvre de
+la procédure prévue aux articles L. 80 K et L. 80 L du livre des procédures
+fiscales, par rapport aux registres et documents justificatifs prévus au 1° de
+l'article L. 216-53 du même code, donnent lieu à des amendes d'un montant égal
+à 80 % de la taxe sur la valeur ajoutée calculée sur la valeur d'achat sur le
+marché intérieur, à la date de constatation de l'infraction, de biens ou
+services similaires.
+
+4. Lorsqu'au titre d'une opération donnée le redevable de la taxe sur la
+valeur ajoutée est autorisé à la déduire, le défaut de mention de la taxe
+exigible sur la déclaration prévue à l'article L. 161-1 du même code, qui doit
+être déposée au titre de la période concernée, entraîne l'application d'une
+amende égale à 5 % de la somme déductible.
+
+Toutefois, lorsque l'opération mentionnée au premier alinéa est une opération
+assimilée mentionnée à l'article L. 211-42 ou à l'article L. 211-40 du même
+code, le montant de l'amende est multiplié par le rapport entre les coûts ou
+les dépenses non grevés de taxe sur la valeur ajoutée figurant dans la base
+d'imposition de l'opération telle qu'elle résulte des articles L. 213-59 à L.
+213-61 du même code et la totalité de cette base d'imposition.
+
+5. Les infractions prévues aux 1 à 3 peuvent être constatées par la direction
+générale des finances publiques ou la direction générale des douanes et droits
+indirects.
+
+Les amendes prévues au présent article sont prononcées, dans le même délai de
+reprise qu'en matière de taxe sur la valeur ajoutée, par l'administration qui
+constate l'infraction. Le recouvrement et le contentieux sont assurés et
+suivis par l'administration qui prononce l'amende suivant les mêmes
+procédures, et sous les mêmes garanties, sûretés et privilèges que ceux prévus
+pour cette taxe.
+
+Lorsqu'une infraction a fait l'objet d'une amende prononcée par l'une des deux
+administrations, elle ne peut plus être sanctionnée par l'autre.
+
+### Version du 2027-01-01 au 2030-07-01 | LEGIARTI000054566837
+
+1. Entraîne l'application d'une amende de 750 € :
+
+a. Le défaut de production dans les délais des états prévus à l'article L.
+216-46 du code des impositions sur les biens et services.
+
+L'amende est portée à 1 500 € à défaut de production de la déclaration dans
+les trente jours d'une mise en demeure ;
+
+b. Le défaut de présentation ou de tenue des registres mentionnés à l'article
+L. 216-41 du même code et des documents justifiant de l'exactitude des
+informations devant y figurer .
+
+2. Entraîne l'application d'une amende de 15 € :
+
+a. Chaque omission ou inexactitude relevée dans les états prévus à l'article
+L. 216-46 du même code ; cette amende est plafonnée à 1 500 € ;
+
+b. Chaque omission ou inexactitude relevée dans les renseignements devant
+figurer sur les registres mentionnés à l'article L. 216-49 du même code.
+
+3. Les manquants ou excédents constatés, dans le cadre de la mise en œuvre de
+la procédure prévue aux articles L. 80 K et L. 80 L du livre des procédures
+fiscales, par rapport aux registres et documents justificatifs prévus au 1° de
+l'article L. 216-45 du même code, donnent lieu à des amendes d'un montant égal
+à 80 % de la taxe sur la valeur ajoutée calculée sur la valeur d'achat sur le
+marché intérieur, à la date de constatation de l'infraction, de biens ou
+services similaires.
+
+4. Lorsqu'au titre d'une opération donnée le redevable de la taxe sur la
+valeur ajoutée est autorisé à la déduire, le défaut de mention de la taxe
+exigible sur la déclaration prévue à l'article L. 161-1 du même code, qui doit
+être déposée au titre de la période concernée, entraîne l'application d'une
+amende égale à 5 % de la somme déductible.
+
+Toutefois, lorsque l'opération mentionnée au premier alinéa est une opération
+assimilée mentionnée à l'article L. 211-42 ou à l'article L. 211-40 du même
+code, le montant de l'amende est multiplié par le rapport entre les coûts ou
+les dépenses non grevés de taxe sur la valeur ajoutée figurant dans la base
+d'imposition de l'opération telle qu'elle résulte des articles L. 213-59 à L.
+213-61 du même code et la totalité de cette base d'imposition.
+
+5. Les infractions prévues aux 1 à 3 peuvent être constatées par la direction
+générale des finances publiques ou la direction générale des douanes et droits
+indirects.
+
+Les amendes prévues au présent article sont prononcées, dans le même délai de
+reprise qu'en matière de taxe sur la valeur ajoutée, par l'administration qui
+constate l'infraction. Le recouvrement et le contentieux sont assurés et
+suivis par l'administration qui prononce l'amende suivant les mêmes
+procédures, et sous les mêmes garanties, sûretés et privilèges que ceux prévus
+pour cette taxe.
+
+Lorsqu'une infraction a fait l'objet d'une amende prononcée par l'une des deux
+administrations, elle ne peut plus être sanctionnée par l'autre.
+
+### Version à compter du 2030-07-01 | LEGIARTI000053294012
+
+1. Entraîne l'application d'une amende de 750 € :
+
+a. (Abrogé) ;
+
+b. Le défaut de présentation ou de tenue des registres mentionnés à l'article
+L. 216-49 du même code et des documents justifiant de l'exactitude des
+informations devant y figurer .
+
+2. Entraîne l'application d'une amende de 15 € :
+
+a. (Abrogé) ;
+
+b. Chaque omission ou inexactitude relevée dans les renseignements devant
+figurer sur les registres mentionnés à l'article L. 216-49 du même code ;
+
+c. Le manquement à l'obligation d'information prévue à l'article L. 216-12 du
+code des impositions sur les biens et services.
+
+3. Les manquants ou excédents constatés, dans le cadre de la mise en œuvre de
+la procédure prévue aux articles L. 80 K et L. 80 L du livre des procédures
+fiscales, par rapport aux registres et documents justificatifs prévus au 1° de
+l'article L. 216-45 du même code, donnent lieu à des amendes d'un montant égal
+à 80 % de la taxe sur la valeur ajoutée calculée sur la valeur d'achat sur le
+marché intérieur, à la date de constatation de l'infraction, de biens ou
+services similaires.
+
+4. Lorsqu'au titre d'une opération donnée le redevable de la taxe sur la
+valeur ajoutée est autorisé à la déduire, le défaut de mention de la taxe
+exigible sur la déclaration prévue à l'article L. 161-1 du même code, qui doit
+être déposée au titre de la période concernée, entraîne l'application d'une
+amende égale à 5 % de la somme déductible.
+
+Toutefois, lorsque l'opération mentionnée au premier alinéa est une opération
+assimilée mentionnée à l'article L. 211-42 ou à l'article L. 211-40 du même
+code, le montant de l'amende est multiplié par le rapport entre les coûts ou
+les dépenses non grevés de taxe sur la valeur ajoutée figurant dans la base
+d'imposition de l'opération telle qu'elle résulte des articles L. 213-59 à L.
+213-61 du même code et la totalité de cette base d'imposition.
+
+5. Les infractions prévues aux 1 à 3 peuvent être constatées par la direction
+générale des finances publiques ou la direction générale des douanes et droits
+indirects.
+
+Les amendes prévues au présent article sont prononcées, dans le même délai de
+reprise qu'en matière de taxe sur la valeur ajoutée, par l'administration qui
+constate l'infraction. Le recouvrement et le contentieux sont assurés et
+suivis par l'administration qui prononce l'amende suivant les mêmes
+procédures, et sous les mêmes garanties, sûretés et privilèges que ceux prévus
+pour cette taxe.
+
+Lorsqu'une infraction a fait l'objet d'une amende prononcée par l'une des deux
+administrations, elle ne peut plus être sanctionnée par l'autre.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestAmendes:
+  résultat avant contenu Amende
+  résultat état_2022 contenu Amende
+  résultat état_mise_en_demeure contenu Amende
+  résultat état_2030 contenu Amende
+  résultat omissions contenu Amende
+  résultat omissions_plafond contenu Amende
+  résultat omissions_2030 contenu Amende
+  résultat registres contenu Amende
+  résultat omissions_registres contenu Amende
+  résultat information_2029 contenu Amende
+  résultat information_2030 contenu Amende
+  résultat manquants contenu Amende
+
+champ d'application TestAmendes:
+  définition avant égal à résultat de Amende avec {
+    -- date_appréciation: |2021-12-31| -- manquement: ÉtatNonProduit
+    -- mise_en_demeure_sans_effet: faux -- nombre_de_manquements: 0 -- taxe_calculée: 0 €
+    -- somme_déductible: 0 € -- livraison_à_soi_même: faux
+    -- coûts_non_grevés: 0 € -- base_d_imposition: 0 € }
+  définition état_2022 égal à résultat de Amende avec {
+    -- date_appréciation: |2022-01-01| -- manquement: ÉtatNonProduit
+    -- mise_en_demeure_sans_effet: faux -- nombre_de_manquements: 0 -- taxe_calculée: 0 €
+    -- somme_déductible: 0 € -- livraison_à_soi_même: faux
+    -- coûts_non_grevés: 0 € -- base_d_imposition: 0 € }
+  définition état_mise_en_demeure égal à résultat de Amende avec {
+    -- date_appréciation: |2027-01-01| -- manquement: ÉtatNonProduit
+    -- mise_en_demeure_sans_effet: vrai -- nombre_de_manquements: 0 -- taxe_calculée: 0 €
+    -- somme_déductible: 0 € -- livraison_à_soi_même: faux
+    -- coûts_non_grevés: 0 € -- base_d_imposition: 0 € }
+  définition état_2030 égal à résultat de Amende avec {
+    -- date_appréciation: |2030-07-01| -- manquement: ÉtatNonProduit
+    -- mise_en_demeure_sans_effet: vrai -- nombre_de_manquements: 0 -- taxe_calculée: 0 €
+    -- somme_déductible: 0 € -- livraison_à_soi_même: faux
+    -- coûts_non_grevés: 0 € -- base_d_imposition: 0 € }
+  définition omissions égal à résultat de Amende avec {
+    -- date_appréciation: |2025-05-01| -- manquement: OmissionDansLesÉtats
+    -- mise_en_demeure_sans_effet: faux -- nombre_de_manquements: 100 -- taxe_calculée: 0 €
+    -- somme_déductible: 0 € -- livraison_à_soi_même: faux
+    -- coûts_non_grevés: 0 € -- base_d_imposition: 0 € }
+  définition omissions_plafond égal à résultat de Amende avec {
+    -- date_appréciation: |2025-05-01| -- manquement: OmissionDansLesÉtats
+    -- mise_en_demeure_sans_effet: faux -- nombre_de_manquements: 101 -- taxe_calculée: 0 €
+    -- somme_déductible: 0 € -- livraison_à_soi_même: faux
+    -- coûts_non_grevés: 0 € -- base_d_imposition: 0 € }
+  définition omissions_2030 égal à résultat de Amende avec {
+    -- date_appréciation: |2030-06-30| -- manquement: OmissionDansLesÉtats
+    -- mise_en_demeure_sans_effet: faux -- nombre_de_manquements: 3 -- taxe_calculée: 0 €
+    -- somme_déductible: 0 € -- livraison_à_soi_même: faux
+    -- coûts_non_grevés: 0 € -- base_d_imposition: 0 € }
+  définition registres égal à résultat de Amende avec {
+    -- date_appréciation: |2031-01-01| -- manquement: RegistresNonTenus
+    -- mise_en_demeure_sans_effet: faux -- nombre_de_manquements: 0 -- taxe_calculée: 0 €
+    -- somme_déductible: 0 € -- livraison_à_soi_même: faux
+    -- coûts_non_grevés: 0 € -- base_d_imposition: 0 € }
+  définition omissions_registres égal à résultat de Amende avec {
+    -- date_appréciation: |2024-01-01| -- manquement: OmissionDansLesRegistres
+    -- mise_en_demeure_sans_effet: faux -- nombre_de_manquements: 200 -- taxe_calculée: 0 €
+    -- somme_déductible: 0 € -- livraison_à_soi_même: faux
+    -- coûts_non_grevés: 0 € -- base_d_imposition: 0 € }
+  définition information_2029 égal à résultat de Amende avec {
+    -- date_appréciation: |2029-12-31| -- manquement: ManquementÀLInformation
+    -- mise_en_demeure_sans_effet: faux -- nombre_de_manquements: 2 -- taxe_calculée: 0 €
+    -- somme_déductible: 0 € -- livraison_à_soi_même: faux
+    -- coûts_non_grevés: 0 € -- base_d_imposition: 0 € }
+  définition information_2030 égal à résultat de Amende avec {
+    -- date_appréciation: |2030-07-01| -- manquement: ManquementÀLInformation
+    -- mise_en_demeure_sans_effet: faux -- nombre_de_manquements: 2 -- taxe_calculée: 0 €
+    -- somme_déductible: 0 € -- livraison_à_soi_même: faux
+    -- coûts_non_grevés: 0 € -- base_d_imposition: 0 € }
+  définition manquants égal à résultat de Amende avec {
+    -- date_appréciation: |2026-06-01| -- manquement: ManquantsOuExcédents
+    -- mise_en_demeure_sans_effet: faux -- nombre_de_manquements: 0 -- taxe_calculée: 1 000 €
+    -- somme_déductible: 0 € -- livraison_à_soi_même: faux
+    -- coûts_non_grevés: 0 € -- base_d_imposition: 0 € }
+  assertion non avant.prévue
+  assertion avant.amende = 0 €
+  assertion état_2022.amende = 750 €
+  assertion état_mise_en_demeure.amende = 1 500 €
+  assertion non état_2030.prévue
+  assertion état_2030.amende = 0 €
+  assertion omissions.amende = 1 500 €
+  assertion omissions_plafond.amende = 1 500 €
+  assertion omissions_2030.amende = 45 €
+  assertion registres.amende = 750 €
+  assertion omissions_registres.amende = 3 000 €
+  assertion non information_2029.prévue
+  assertion information_2030.amende = 30 €
+  assertion manquants.amende = 800 €
+
+#[test]
+déclaration champ d'application TestTaxeNonMentionnée:
+  résultat simple contenu Amende
+  résultat livraison_à_soi_même contenu Amende
+  résultat base_nulle contenu Amende
+  résultat au_delà_de_2_puissance_31 contenu Amende
+
+champ d'application TestTaxeNonMentionnée:
+  définition simple égal à résultat de Amende avec {
+    -- date_appréciation: |2026-12-31| -- manquement: TaxeNonMentionnée
+    -- mise_en_demeure_sans_effet: faux -- nombre_de_manquements: 0 -- taxe_calculée: 0 €
+    -- somme_déductible: 2 000 € -- livraison_à_soi_même: faux
+    -- coûts_non_grevés: 0 € -- base_d_imposition: 0 € }
+  définition livraison_à_soi_même égal à résultat de Amende avec {
+    -- date_appréciation: |2027-01-01| -- manquement: TaxeNonMentionnée
+    -- mise_en_demeure_sans_effet: faux -- nombre_de_manquements: 0 -- taxe_calculée: 0 €
+    -- somme_déductible: 2 000 € -- livraison_à_soi_même: vrai
+    -- coûts_non_grevés: 25 000 € -- base_d_imposition: 100 000 € }
+  définition base_nulle égal à résultat de Amende avec {
+    -- date_appréciation: |2027-01-01| -- manquement: TaxeNonMentionnée
+    -- mise_en_demeure_sans_effet: faux -- nombre_de_manquements: 0 -- taxe_calculée: 0 €
+    -- somme_déductible: 2 000 € -- livraison_à_soi_même: vrai
+    -- coûts_non_grevés: 0 € -- base_d_imposition: 0 € }
+  définition au_delà_de_2_puissance_31 égal à résultat de Amende avec {
+    -- date_appréciation: |2031-01-01| -- manquement: TaxeNonMentionnée
+    -- mise_en_demeure_sans_effet: faux -- nombre_de_manquements: 0 -- taxe_calculée: 0 €
+    -- somme_déductible: 50 000 000 € -- livraison_à_soi_même: faux
+    -- coûts_non_grevés: 0 € -- base_d_imposition: 0 € }
+  assertion simple.amende = 100 €
+  assertion livraison_à_soi_même.amende = 25 €
+  assertion base_nulle.amende = 0 €
+  assertion au_delà_de_2_puissance_31.amende = 2 500 000 €
+```
