@@ -36,6 +36,7 @@ import * as L22543 from '../generated/Ccom_l225_43.js'
 import * as L22712 from '../generated/Ccom_l227_12.js'
 import * as L23212 from '../generated/Ccom_l232_12.js'
 import * as A46AIBis from '../generated/Cgian3_46_ai_bis.js'
+import * as A199T0A from '../generated/Cgi_199_terdecies_0_a.js'
 import * as L12324 from '../generated/Ccom_l123_24.js'
 
 type Versions<T extends { tag: string }> = Record<Exclude<T['tag'], 'AucunTexte'>, LawSource[]>
@@ -640,6 +641,145 @@ export function smeSubscriptionStatement(input: {
     certifiesEachCondition: r.conditionsPrecisees,
     holdingSubscriptions: r.souscriptionsDeLaSocieteDuD,
     deadlineSetByLaw: r.delaiFixeParLeTexte,
+  }
+}
+
+// Conditions of the IR-PME reduction (CGI art. 199 terdecies-0 A, I, A and C)
+
+const A199T0A_SOURCES: Versions<A199T0A.Texte> = {
+  Cgi199terdecies0a2024_01_01: [art('CGI, art. 199 terdecies-0 A (version 2024-2025)', 'LEGIARTI000048844140')],
+  Cgi199terdecies0a2025_02_16: [art('CGI, art. 199 terdecies-0 A (version 2025-2026)', 'LEGIARTI000051213428')],
+  Cgi199terdecies0a2026_02_21: [art('CGI, art. 199 terdecies-0 A', 'LEGIARTI000053543691')],
+}
+
+/** The conditions of CGI 199 terdecies-0 A, I, A, 1° (a to c) and C (1° to 10°), as the état individuel lists them. */
+export type SmeSubscriptionCondition = 'A1a' | 'A1b' | 'A1c' | 'C1' | 'C2' | 'C3' | 'C4' | 'C5' | 'C6' | 'C7' | 'C8' | 'C9' | 'C10'
+
+/** A short French label of each condition, after the text of the article (CGI 199 terdecies-0 A, I). */
+export const SME_SUBSCRIPTION_CONDITION_LABELS: Record<SmeSubscriptionCondition, string> = {
+  A1a: 'Souscription en numéraire au capital initial de la société (A, 1°, a)',
+  A1b: 'Souscription à une augmentation de capital d’une société dont le souscripteur n’est ni associé ni actionnaire (A, 1°, b)',
+  A1c: 'Investissement de suivi d’un associé ou actionnaire, dans les conditions cumulatives du A, 1°, c',
+  C1: 'Petite ou moyenne entreprise au sens de l’annexe I du règlement (UE) n° 651/2014 (C, 1°)',
+  C2: 'Pas qualifiable d’entreprise en difficulté (C, 2°)',
+  C3: 'Activité industrielle, commerciale, artisanale, agricole ou libérale, hors activités exclues (C, 3°)',
+  C4: 'Au moment de l’investissement initial : aucun marché, ou moins de dix ans depuis l’enregistrement ou sept ans depuis la première vente commerciale, ou investissement initial supérieur à 50 % du chiffre d’affaires annuel moyen (C, 4°)',
+  C5: 'Actifs non constitués de façon prépondérante de métaux précieux, œuvres d’art, objets de collection, antiquités, chevaux de course ou de concours, vins ou alcools (C, 5°)',
+  C6: 'Siège de direction effective dans l’Union européenne ou l’Espace économique européen (C, 6°)',
+  C7: 'Titres non admis aux négociations sur un marché réglementé ou un système multilatéral de négociation, sauf système multilatéral de PME (C, 7°)',
+  C8: 'Soumise à l’impôt sur les bénéfices dans les conditions de droit commun (C, 8°)',
+  C9: 'Au moins deux salariés à la clôture de l’exercice qui suit la souscription, un si inscrite à la chambre des métiers et de l’artisanat (C, 9°)',
+  C10: 'Versements reçus au titre des souscriptions et aides au financement des risques n’excédant pas le plafond du C, 10°',
+}
+
+/**
+ * The conditions of the IR-PME reduction (CGI 199 terdecies-0 A, I, A, 1°,
+ * a to c, and C, 1° to 10°) in force on the day of the payment, in the order
+ * of the text: those the état individuel of CGI ann. III art. 46 AI bis, I,
+ * 1 says, for each one, are met or not. `paymentsCeilingCents`: the ceiling
+ * of C, 10° (15 M€, 16.5 M€ from 2026-02-21). `deliveryDaySetByLaw`: no text
+ * sets the day the company delivers the état (46 AI bis); a day Kledg shows
+ * (15 April) is its own proposal. Versions from 2024-01-01.
+ */
+export function smeSubscriptionConditions(input: { asOf: string }): Dated<{
+  conditions: { id: SmeSubscriptionCondition; label: string }[]
+  paymentsCeilingCents: number
+  deliveryDaySetByLaw: boolean
+}> {
+  const asOf = day(input.asOf)
+  const { texte } = A199T0A.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = A199T0A.conditionsCertifiees({ dateAppreciationIn: asOf })
+  const statement = A46AIBis.texteApplicable({ dateAppreciationIn: asOf }).texte.tag === 'AucunTexte'
+    ? null
+    : A46AIBis.etatIndividuel({ dateAppreciationIn: asOf, admissionIn: ADMISSION.unlisted, souscriptionEligibleIn: true, societeDuDIn: false, prospectusAvecEngagementIn: false, souscripteurAInformeIn: false })
+  return {
+    applicable: true, asOf: input.asOf, version: texte.tag,
+    sources: [...A199T0A_SOURCES[texte.tag], ...(statement ? [art('CGI, annexe III, art. 46 AI bis, I', 'LEGIARTI000051762587')] : [])],
+    conditions: r.conditions.map((c) => ({ id: c.tag as SmeSubscriptionCondition, label: SME_SUBSCRIPTION_CONDITION_LABELS[c.tag as SmeSubscriptionCondition] })),
+    paymentsCeilingCents: cents(r.plafondDesVersements),
+    deliveryDaySetByLaw: statement ? statement.delaiFixeParLeTexte : false,
+  }
+}
+
+export interface SmeSubscriptionAnswers {
+  /** Day of the payment. */
+  asOf: string
+  /** Subscription to the initial capital, or to a capital increase. */
+  origin: 'incorporation' | 'increase'
+  /** The subscriber was already an associé or shareholder before the increase (A, 1°, b and c). */
+  subscriberAlreadyAssociate: boolean
+  /** A, 1°, c: the three cumulative conditions of a follow-on investment. Default false. */
+  followOn?: { firstInvestmentReduced: boolean; plannedInBusinessPlan: boolean; notBecomeLinked: boolean }
+  /** C, 1° to 3°, 5° to 8°: what the company states. */
+  sme: boolean
+  notInDifficulty: boolean
+  eligibleActivity: boolean
+  /** C, 4°, a to c, at the time of the initial investment. */
+  market: { noMarket: boolean; lessThanTenOrSevenYears: boolean; initialInvestmentOverHalfTurnover: boolean }
+  assetsNotMainlyExcluded: boolean
+  seatInEuOrEea: boolean
+  sharesNotListed: boolean
+  ordinaryProfitTax: boolean
+  /** C, 9°: employees at the closing of the exercice after the subscription; registered with the chambre des métiers. */
+  employeesAtClosing: number
+  craftsChamberRegistered: boolean
+  /** C, 10°: total payments received for the subscriptions of I and VI and risk-finance aid. */
+  paymentsAndAidReceivedCents: number
+}
+
+/**
+ * Whether each condition of CGI 199 terdecies-0 A, I, A, 1° and C is met for
+ * one subscription, from the company's answers: A1a for the initial
+ * capital, A1b for an increase by a subscriber who was not an associé, A1c
+ * for a follow-on investment (the three cumulative conditions); C4 when one
+ * of a to c holds; C9 two employees (one when registered with the chambre
+ * des métiers); C10 payments and aid within the ceiling. `reductionOpen`:
+ * one condition of the A and all those of the C met (the rate and ceiling
+ * of the reduction, the holding companies of the D and the holding period
+ * are not written).
+ */
+export function smeSubscriptionEligibility(input: SmeSubscriptionAnswers): Dated<{
+  conditions: { id: SmeSubscriptionCondition; label: string; met: boolean }[]
+  conditionsOfA: boolean
+  conditionsOfC: boolean
+  reductionOpen: boolean
+}> {
+  const asOf = day(input.asOf)
+  const { texte } = A199T0A.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  if (!Number.isSafeInteger(input.employeesAtClosing) || input.employeesAtClosing < 0) throw new RangeError(`employeesAtClosing must be a whole number, got ${input.employeesAtClosing}`)
+  const S = A199T0A.Souscription
+  const r = A199T0A.conditionsDeLaSouscription({
+    dateAppreciationIn: asOf,
+    souscriptionIn: input.origin === 'incorporation' ? S.CapitalInitial(null) : S.AugmentationDeCapital(null),
+    souscripteurDejaAssocieIn: input.subscriberAlreadyAssociate,
+    premierInvestissementAvecReductionIn: input.followOn?.firstInvestmentReduced ?? false,
+    suiviPrevuAuPlanDEntrepriseIn: input.followOn?.plannedInBusinessPlan ?? false,
+    societeNonDevenueLieeIn: input.followOn?.notBecomeLinked ?? false,
+    petiteOuMoyenneEntrepriseIn: input.sme,
+    pasEnDifficulteIn: input.notInDifficulty,
+    activiteEligibleIn: input.eligibleActivity,
+    aucunMarcheIn: input.market.noMarket,
+    marcheDepuisMoinsDeDixOuSeptAnsIn: input.market.lessThanTenOrSevenYears,
+    investissementInitialSuperieurALaMoitieDuChiffreDAffairesIn: input.market.initialInvestmentOverHalfTurnover,
+    actifsNonPreponderantsIn: input.assetsNotMainlyExcluded,
+    siegeDansLUnionOuLEeeIn: input.seatInEuOrEea,
+    titresNonAdmisIn: input.sharesNotListed,
+    impotSurLesBeneficesDeDroitCommunIn: input.ordinaryProfitTax,
+    salariesALaClotureIn: BigInt(input.employeesAtClosing),
+    inscriteALaChambreDesMetiersIn: input.craftsChamberRegistered,
+    versementsEtAidesRecusIn: money(input.paymentsAndAidReceivedCents, 'paymentsAndAidReceivedCents'),
+  })
+  return {
+    applicable: true, asOf: input.asOf, version: texte.tag, sources: A199T0A_SOURCES[texte.tag],
+    conditions: r.conditions.map((c) => {
+      const id = c.conditionDuTexte.tag as SmeSubscriptionCondition
+      return { id, label: SME_SUBSCRIPTION_CONDITION_LABELS[id], met: c.remplie }
+    }),
+    conditionsOfA: r.conditionsDuA,
+    conditionsOfC: r.conditionsDuC,
+    reductionOpen: r.reductionOuverte,
   }
 }
 
