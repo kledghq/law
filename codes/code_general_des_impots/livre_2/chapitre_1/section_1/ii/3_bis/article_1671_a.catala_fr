@@ -1,0 +1,202 @@
+> Module Cgi_1671_a
+
+## Code général des impôts, article 1671 A
+
+_Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section I : Impôts directs et taxes assimilées ; II : Exigibilité de l'impôt ; 3 bis : Retenues à la source sur les salaires, rémunérations, pensions, rentes, produits, et gains versés à des personnes non-domiciliés fiscalement en France_
+
+**Ce que l'article calcule.** Le champ Versement donne, pour les retenues
+à la source des articles 182 A, 182 A bis et 182 B opérées par le débiteur
+des sommes, la date limite de leur versement et du dépôt de la déclaration
+(le 15 du mois suivant le trimestre civil du paiement), leur mode de
+versement depuis le 21 février 2026 (virement sur le compte du Trésor à la
+Banque de France), et si la retenue est opérée : elle ne l'est pas quand
+son montant n'excède pas 8 € par mois pour un même bénéficiaire (second
+alinéa).
+
+Les entrées sont la date du paiement et le montant des retenues dues pour
+le mois sur les versements à un même bénéficiaire. Lectures retenues : la
+rédaction est celle du jour du paiement ; le seuil de 8 € s'apprécie sur
+l'ensemble des retenues du mois pour un même bénéficiaire (BOI-IR-DOMIC-10-
+20-20-10, § 240). Non écrits ici : la retenue de l'article 182 A ter
+opérée par une autre personne, le modèle de la déclaration (fixé par
+l'administration) et les articles 1771 et 1920. Avant le 1er janvier 2022,
+aucune règle : TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1671a_2022_01_01
+  -- Cgi1671a_2026_02_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Versement:
+  # Date du paiement des sommes.
+  entrée date_appréciation contenu date
+  # Retenues dues sur les versements du mois à un même bénéficiaire.
+  entrée retenues_du_mois contenu argent
+  interne texte contenu Texte
+  interne seuil contenu argent
+  interne premier_mois_du_trimestre contenu entier
+  résultat applicable contenu booléen
+  # « au plus tard le 15 du mois suivant le trimestre civil au cours duquel
+  # a eu lieu le paiement ».
+  résultat date_limite contenu date
+  # « La retenue à la source n'est ni opérée, ni versée au Trésor » sous le
+  # seuil.
+  résultat opérée contenu booléen
+  # Depuis le 21 février 2026 : « acquittées par virement directement opéré
+  # sur le compte du Trésor ».
+  résultat par_virement contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi1671a_2022_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2026-02-21|
+  conséquence égal à Cgi1671a_2026_02_21
+```
+
+### Calcul commun aux rédactions
+
+```catala
+champ d'application Versement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition premier_mois_du_trimestre égal à
+    soit m égal à Date.accès_mois de date_appréciation dans
+    si m <= 3 alors 1
+    sinon (si m <= 6 alors 4 sinon (si m <= 9 alors 7 sinon 10))
+
+  # Le 15 du mois qui suit les trois mois du trimestre civil.
+  définition date_limite égal à
+    Date.depuis_année_mois_jour de
+      (Date.accès_année de date_appréciation), premier_mois_du_trimestre, 15
+    + 3 mois
+
+  définition opérée égal à
+    si applicable alors retenues_du_mois > seuil sinon faux
+
+  définition par_virement égal à texte sous forme Cgi1671a_2026_02_21
+```
+
+### Version du 2022-01-01 au 2026-02-21 | LEGIARTI000044981619
+
+Les retenues prévues aux articles 182 A, 182 A bis et 182 B sont opérées par
+le débiteur des sommes versées et celle prévue à l'article 182 A ter est
+opérée par la personne mentionnée au IV dudit article. Les retenues sont
+remises au service des impôts accompagnées d'une déclaration conforme au
+modèle fixé par l'administration, au plus tard le 15 du mois suivant le
+trimestre civil au cours duquel a eu lieu le paiement.. Les dispositions des
+articles 1771 et 1920 sont applicables à ces retenues.
+
+La retenue à la source n'est ni opérée, ni versée au Trésor lorsque son
+montant n'excède pas 8 € par mois pour un même salarié, pensionné,
+crédirentier ou bénéficiaire des versements donnant lieu à l'une de ces
+retenues.
+
+```catala
+champ d'application Versement:
+  # « lorsque son montant n'excède pas 8 € par mois pour un même [...]
+  # bénéficiaire ».
+  définition seuil sous condition texte sous forme Cgi1671a_2022_01_01
+  conséquence égal à 8 €
+```
+
+### Version à compter du 2026-02-21 | LEGIARTI000053546848
+
+Les retenues prévues aux articles 182 A, 182 A bis et 182 B sont opérées par
+le débiteur des sommes versées et celle prévue à l'article 182 A ter est
+opérée par la personne mentionnée au IV dudit article. Les retenues sont
+acquittées par virement directement opéré sur le compte du Trésor ouvert dans
+les écritures de la Banque de France au plus tard le 15 du mois suivant le
+trimestre civil au cours duquel a eu lieu le paiement. Une déclaration
+conforme au modèle fixé par l'administration est déposée auprès du service des
+impôts dans les mêmes délais. Les dispositions des articles 1771 et 1920 sont
+applicables à ces retenues.
+
+La retenue à la source n'est ni opérée, ni versée au Trésor lorsque son
+montant n'excède pas 8 € par mois pour un même salarié, pensionné,
+crédirentier ou bénéficiaire des versements donnant lieu à l'une de ces
+retenues.
+
+```catala
+champ d'application Versement:
+  # « lorsque son montant n'excède pas 8 € par mois pour un même [...]
+  # bénéficiaire ».
+  définition seuil sous condition texte sous forme Cgi1671a_2026_02_21
+  conséquence égal à 8 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersement:
+  résultat avant contenu Versement
+  résultat premier contenu Versement
+  résultat mars contenu Versement
+  résultat veille contenu Versement
+  résultat le_21_fevrier contenu Versement
+  résultat avril contenu Versement
+  résultat septembre contenu Versement
+  résultat decembre contenu Versement
+
+champ d'application TestVersement:
+  définition avant égal à résultat de Versement avec {
+    -- date_appréciation: |2021-12-31| -- retenues_du_mois: 100 € }
+  définition premier égal à résultat de Versement avec {
+    -- date_appréciation: |2022-01-01| -- retenues_du_mois: 100 € }
+  définition mars égal à résultat de Versement avec {
+    -- date_appréciation: |2026-03-31| -- retenues_du_mois: 100 € }
+  définition veille égal à résultat de Versement avec {
+    -- date_appréciation: |2026-02-20| -- retenues_du_mois: 100 € }
+  définition le_21_fevrier égal à résultat de Versement avec {
+    -- date_appréciation: |2026-02-21| -- retenues_du_mois: 100 € }
+  définition avril égal à résultat de Versement avec {
+    -- date_appréciation: |2026-04-01| -- retenues_du_mois: 8 € }
+  définition septembre égal à résultat de Versement avec {
+    -- date_appréciation: |2026-09-30| -- retenues_du_mois: 8,01 € }
+  définition decembre égal à résultat de Versement avec {
+    -- date_appréciation: |2026-12-31| -- retenues_du_mois: 30 000 000 € }
+  assertion non avant.applicable et non avant.opérée
+  assertion premier.applicable et premier.date_limite = |2022-04-15|
+  assertion premier.opérée et non premier.par_virement
+  assertion non veille.par_virement et veille.date_limite = |2026-04-15|
+  assertion le_21_fevrier.par_virement et le_21_fevrier.date_limite = |2026-04-15|
+  assertion mars.date_limite = |2026-04-15|
+  # 8 € n'excède pas 8 € : la retenue n'est pas opérée.
+  assertion avril.date_limite = |2026-07-15| et non avril.opérée
+  assertion septembre.date_limite = |2026-10-15| et septembre.opérée
+  # Montant au-delà de 2^31 centimes ; trimestre suivant sur l'année d'après.
+  assertion decembre.date_limite = |2027-01-15| et decembre.opérée
+```
