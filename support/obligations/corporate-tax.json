@@ -166,7 +166,8 @@
           "lib/corporate-tax/acomptes.ts",
           "lib/corporate-tax/form-2572.ts"
         ],
-        "note": "socialContribution computes the contribution (rules.ts, compute.ts), socialContributionInstalments and socialContributionAdvancePayment its instalments (line B03) (tests law-rules.test.ts). Missing: the 2572 box 03 does not deduct the instalments paid (socialContributionPaidCents is not passed); a single B03 amount serves the four instalments, so the first one, due on the previous exercice, is wrong when the base changes."
+        "note": "socialContribution computes the contribution (rules.ts, compute.ts), socialContributionInstalments and socialContributionAdvancePayment its instalments (line B03) (tests law-rules.test.ts). Missing: the 2572 box 03 does not deduct the instalments paid (socialContributionPaidCents is not passed); a single B03 amount serves the four instalments, so the first one, due on the previous exercice, is wrong when the base changes.",
+        "evidence": "socialContributionBalance in lib/corporate-tax/form-2572.ts nets the instalments in box 03 with the law date. Missing: instalments paid recorded on their own (inferred), first-instalment B03 split."
       },
       "law": [
         "socialContribution",
@@ -319,7 +320,8 @@
           "lib/corporate-tax/compute.ts",
           "lib/corporate-tax/forms.ts"
         ],
-        "note": "patronageReduction computes the patronage reduction (adjustments.ts, checks.ts; tests law-rules.test.ts); other credits are typed as amounts on the worksheet and on the credit lines of the 2571. Missing: no 2069-RCI or 2069-A; no credit other than patronage is computed (overseasInvestmentCredit is never called; research, innovation and family credits have no base). Also required: the statement of donations above 10 000 € in an exercice (amount, date, beneficiaries, counterparts) filed with the return, owed for returns filed until 31 December 2026 (CGI art. 238 bis, 6, abrogated from 2027); the research credit statement (CGI art. 244 quater B, III bis); online filing of the 2069-RCI and 2069-A (CGI art. 1649 quater B quater, XI and XIII)."
+        "note": "patronageReduction computes the patronage reduction (adjustments.ts, checks.ts; tests law-rules.test.ts); other credits are typed as amounts on the worksheet and on the credit lines of the 2571. Missing: no 2069-RCI or 2069-A; no credit other than patronage is computed (overseasInvestmentCredit is never called; research, innovation and family credits have no base). Also required: the statement of donations above 10 000 € in an exercice (amount, date, beneficiaries, counterparts) filed with the return, owed for returns filed until 31 December 2026 (CGI art. 238 bis, 6, abrogated from 2027); the research credit statement (CGI art. 244 quater B, III bis); online filing of the 2069-RCI and 2069-A (CGI art. 1649 quater B quater, XI and XIII).",
+        "evidence": "researchTaxCredit and the 199 ter B claim functions in lib/corporate-tax/adjustments.ts and compute.ts from five research/innovation line types; excess shown as a claim. Missing: 2069-RCI/2069-A for the other categories, earlier claims, overseasInvestmentCredit."
       },
       "law": [
         "patronageReduction",
@@ -419,9 +421,10 @@
       "issue": "large-companies",
       "frequency": "each exercice concerned, with the balance of the tax",
       "kledg": {
-        "status": "missing",
+        "status": "partial",
         "where": [],
-        "note": "docs/conformite.md says Kledg does not compute it; no small company reaches the threshold. The law package has exceptionalContributionTurnover and form2065ExceptionalContribution."
+        "note": "docs/conformite.md says Kledg does not compute it; no small company reaches the threshold. The law package has exceptionalContributionTurnover and form2065ExceptionalContribution.",
+        "evidence": "exceptionalContribution in lib/corporate-tax/compute.ts adds the contribution to the total tax and to cadre V of the 2572 with the 98 % advance and balance date. Missing: turnover made in France and group sum, record of the advance payment, 2571 B07 to B11, form2065ExceptionalContribution."
       },
       "law": [
         "exceptionalContributionTurnover",
@@ -511,9 +514,10 @@
       "issue": "rare-events",
       "frequency": "event-driven, within sixty days",
       "kledg": {
-        "status": "missing",
+        "status": "partial",
         "where": [],
-        "note": "Kledg has no cessation event. Supporting it would take a cessation date on the company, a short last exercice closed at that date (the liasse and IS worksheet already work on any exercice) and the sixty-day deadline."
+        "note": "Kledg has no cessation event. Supporting it would take a cessation date on the company, a short last exercice closed at that date (the liasse and IS worksheet already work on any exercice) and the sixty-day deadline.",
+        "evidence": "cessationDeadlines and cessationTaxation in lib/corporate-tax/checks.ts and an is-cessation deadline (lib/deadlines) for a dissolution (liquidationStartedOn); activityChange as a reminder. Missing: sale, closure, death, EU transfer by fifths."
       },
       "law": [
         "cessationDeadlines",
@@ -667,9 +671,10 @@
       "issue": "rare-events",
       "frequency": "the statement each exercice of the operation, with the return; the register kept until the assets leave the company",
       "kledg": {
-        "status": "missing",
+        "status": "partial",
         "where": [],
-        "note": "Kledg records no restructuring operation and no deferred gain."
+        "note": "Kledg records no restructuring operation and no deferred gain.",
+        "evidence": "deferredGainsStatements and missingStatementFine in lib/corporate-tax/checks.ts warn when merger/contribution gains or transferred deficits are known. Missing: the statement and the register themselves."
       },
       "law": [
         "deferredGainsStatements",
