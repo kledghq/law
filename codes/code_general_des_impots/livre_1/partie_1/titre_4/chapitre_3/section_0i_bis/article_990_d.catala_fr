@@ -1,0 +1,138 @@
+> Module Cgi_990_d
+
+## Code général des impôts, article 990 D
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre ; Chapitre III : Autres droits et taxes ; Section 0I bis : Taxe sur la valeur vénale des immeubles possédés en France par des entités juridiques_
+
+**Taxe annuelle de 3 % sur la valeur vénale des immeubles possédés en
+France par les entités juridiques.** Le champ Taxe dit si une entité
+juridique (personne morale, organisme, fiducie ou institution comparable)
+qui possède, directement ou par entité interposée, des immeubles situés en
+France ou des droits réels sur ces biens est dans le champ de la taxe, et en
+donne le taux, 3 %, et le montant : 3 % de la valeur vénale de ces
+immeubles ou droits.
+
+Lectures retenues. La valeur vénale est celle des immeubles possédés au 1er
+janvier de l'année d'imposition (art. 990 F), donnée par l'appelant ; les
+exonérations sont celles de l'article 990 E (module Cgi_990_e), que
+l'appelant applique avant ce champ. Le montant est au centime. Rédaction en
+vigueur depuis le 1er janvier 2008 ; avant, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi990d_2008_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+
+# --- déclarations ajoutées ---
+déclaration champ d'application Taxe:
+  entrée date_appréciation contenu date
+  # L'entité possède, directement ou par entité interposée, des immeubles
+  # situés en France ou des droits réels portant sur ces biens.
+  entrée possède_des_immeubles_en_france contenu booléen
+  entrée valeur_vénale contenu argent
+  interne texte contenu Texte
+  résultat dans_le_champ contenu booléen
+  résultat taux contenu décimal
+  résultat montant contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2008-01-01|
+  conséquence égal à Cgi990d_2008_01_01
+```
+
+### Version à compter du 2008-01-01 | LEGIARTI000018014411
+
+Les entités juridiques : personnes morales, organismes, fiducies ou
+institutions comparables qui, directement ou par entité interposée, possèdent
+un ou plusieurs immeubles situés en France ou sont titulaires de droits réels
+portant sur ces biens sont redevables d'une taxe annuelle égale à 3 % de la
+valeur vénale de ces immeubles ou droits.
+
+Aux fins d'application du présent article, est réputée posséder des biens ou
+droits immobiliers en France par entité interposée toute entité juridique qui
+détient une participation, quelles qu'en soient la forme et la quotité, dans
+une personne morale, un organisme, une fiducie ou une institution comparable,
+autre qu'une entité juridique visée aux 1°, a et b du 2° et a, b et c du 3° de
+l'article 990 E, qui est propriétaire de ces biens ou droits ou détenteur
+d'une participation dans une troisième personne morale, organisme, fiducie ou
+institution comparable lui-même propriétaire des biens ou droits ou interposé
+dans la chaîne des participations. Cette disposition s'applique quel que soit
+le nombre de ces entités juridiques interposées.
+
+### Règles calculées
+
+```catala
+champ d'application Taxe:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition dans_le_champ égal à
+    non (texte sous forme AucunTexte) et possède_des_immeubles_en_france
+
+  # « une taxe annuelle égale à 3 % de la valeur vénale de ces immeubles ou
+  # droits »
+  définition taux égal à si dans_le_champ alors 3 % sinon 0 %
+  définition montant égal à valeur_vénale * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxe:
+  résultat simple contenu Taxe
+  résultat sans contenu Taxe
+  résultat grosse contenu Taxe
+  résultat avant contenu Taxe
+
+champ d'application TestTaxe:
+  définition simple égal à résultat de Taxe avec
+    { -- date_appréciation: |2008-01-01|
+      -- possède_des_immeubles_en_france: vrai
+      -- valeur_vénale: 500 000 € }
+  assertion simple.taux = 3 %
+  assertion simple.montant = 15 000 €
+  définition sans égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-01-01|
+      -- possède_des_immeubles_en_france: faux
+      -- valeur_vénale: 500 000 € }
+  assertion sans.montant = 0 €
+  # Au-delà de 2^31 centimes.
+  définition grosse égal à résultat de Taxe avec
+    { -- date_appréciation: |2026-01-01|
+      -- possède_des_immeubles_en_france: vrai
+      -- valeur_vénale: 1 234 567 890,10 € }
+  assertion grosse.montant = 37 037 036,70 €
+  définition avant égal à résultat de Taxe avec
+    { -- date_appréciation: |2007-12-31|
+      -- possède_des_immeubles_en_france: vrai
+      -- valeur_vénale: 500 000 € }
+  assertion avant.montant = 0 €
+```
