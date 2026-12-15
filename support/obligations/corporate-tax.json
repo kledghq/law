@@ -144,7 +144,8 @@
       "domain": "corporate-tax",
       "label": "Contribution sociale sur l'impôt sur les sociétés (3,3 % of the tax above an abatement of 763 000 €)",
       "source": [
-        "CGI art. 235 ter ZC"
+        "CGI art. 235 ter ZC",
+        "CGI art. 1668 D"
       ],
       "applies": {
         "profitTax": [
@@ -172,7 +173,8 @@
         "socialContributionRates",
         "socialContributionInstalments",
         "socialContributionInstalmentRates",
-        "socialContributionAdvancePayment"
+        "socialContributionAdvancePayment",
+        "socialContributionBalance"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/260"
     },
@@ -294,7 +296,8 @@
         "CGI art. 238 bis, 6 (until 2026)",
         "CGI art. 244 quater B, III bis",
         "CGI art. 1729 B",
-        "CGI art. 1649 quater B quater, XI and XIII"
+        "CGI art. 1649 quater B quater, XI and XIII",
+        "CGI art. 199 ter B"
       ],
       "applies": {
         "profitTax": [
@@ -320,7 +323,11 @@
       },
       "law": [
         "patronageReduction",
-        "overseasInvestmentCredit"
+        "overseasInvestmentCredit",
+        "researchTaxCredit",
+        "researchCreditImputation",
+        "researchCreditClaimUse",
+        "researchCreditClaimRefund"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/266"
     },
@@ -417,7 +424,9 @@
       },
       "law": [
         "exceptionalContributionTurnover",
-        "form2065ExceptionalContribution"
+        "form2065ExceptionalContribution",
+        "exceptionalContribution",
+        "exceptionalContributionPayment"
       ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/260"
     },
@@ -485,7 +494,9 @@
       "label": "Return of the profit within sixty days of a cessation, dissolution or transfer of the business",
       "source": [
         "CGI art. 201, 3",
-        "CGI art. 221, 2"
+        "CGI art. 221, 2",
+        "CGI art. 201, 1 and 4",
+        "CGI art. 221, 5"
       ],
       "applies": {
         "profitTax": [
@@ -503,7 +514,11 @@
         "where": [],
         "note": "Kledg has no cessation event. Supporting it would take a cessation date on the company, a short last exercice closed at that date (the liasse and IS worksheet already work on any exercice) and the sixty-day deadline."
       },
-      "law": [],
+      "law": [
+        "cessationDeadlines",
+        "cessationTaxation",
+        "activityChange"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/263"
     },
     {
@@ -635,7 +650,8 @@
       "domain": "corporate-tax",
       "label": "Statement of the gains in deferral (état de suivi des plus-values en sursis) and register of the deferred gains after a merger, partial contribution of assets, split or contribution of shares",
       "source": [
-        "CGI art. 54 septies"
+        "CGI art. 54 septies",
+        "CGI art. 1763, I"
       ],
       "applies": {
         "profitTax": [
@@ -653,7 +669,10 @@
         "where": [],
         "note": "Kledg records no restructuring operation and no deferred gain."
       },
-      "law": [],
+      "law": [
+        "deferredGainsStatements",
+        "missingStatementFine"
+      ],
       "issueUrl": "https://github.com/kledghq/kledg/issues/263"
     },
     {

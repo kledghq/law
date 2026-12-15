@@ -18,20 +18,20 @@ fails when a `calls` row's file no longer imports the function named.
 - **not-suited**: doctrine that cannot be quoted, or a judgment call.
 - **no-rule**: a product choice or a UI limit that looks like a legal value.
 
-**1005 rules: 777 call `@kledg/law`.**
+**1014 rules: 777 call `@kledg/law`.**
 
 | Domain | Calls @kledg/law | Partly calls | @kledg/law has it, unused | Missing in @kledg/law | Not suited | No rule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | [Accounting (PCG)](#accounting-pcg) | 146 | 0 | 2 | 0 | 32 | 18 | 198 |
 | [Bookkeeping and FEC](#bookkeeping-and-fec) | 50 | 0 | 4 | 0 | 8 | 5 | 67 |
 | [VAT](#vat) | 159 | 0 | 6 | 1 | 24 | 11 | 201 |
-| [Corporate tax](#corporate-tax) | 113 | 1 | 14 | 0 | 17 | 3 | 148 |
+| [Corporate tax](#corporate-tax) | 113 | 1 | 23 | 0 | 17 | 3 | 157 |
 | [Local taxes](#local-taxes) | 37 | 0 | 4 | 0 | 5 | 1 | 47 |
 | [Forms](#forms) | 79 | 4 | 13 | 2 | 10 | 4 | 112 |
 | [Company law](#company-law) | 103 | 3 | 2 | 0 | 5 | 3 | 116 |
 | [Remuneration and payroll](#remuneration-and-payroll) | 74 | 0 | 0 | 0 | 5 | 3 | 82 |
 | [Other](#other) | 16 | 1 | 3 | 0 | 10 | 4 | 34 |
-| **Total** | **777** | **9** | **48** | **3** | **116** | **52** | **1005** |
+| **Total** | **777** | **9** | **57** | **3** | **116** | **52** | **1014** |
 
 ## Differences from the text
 
@@ -687,6 +687,15 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | IS-136 | `lib/corporate-tax/forms.ts:15` `FORM_TITLES` | Statement of the allocation of passenger cars with the return of results; benefits in kind recorded explicitly | CGI art. 54 bis (not cited) | api-unused | `vehicleStatementRequired` | IS-VEHICLE-STATE |
 | IS-137 | `lib/corporate-tax/forms.ts:15` `FORM_TITLES` | Fine for a document not filed (150 €) and for omissions (15 € each, 60 € to 10 000 €) | CGI art. 1729 B (not cited) | api-unused | `lateDocumentFine` | IS-VEHICLE-STATE: the fine of the 54 bis statement is in 1729 B, not 1763 |
 | IS-138 | `lib/corporate-tax/rules.ts:29` `REDUCED_RATE_PROFIT_CEILING_CENTS` | Individual IR-PME statement to a natural-person subscriber: when due, its mentions, each condition of 199 terdecies-0 A, I, A and C met or not; no delivery date in the text | CGI art. 199 terdecies-0 A; CGI ann. III art. 46 AI bis (not cited) | api-unused | `smeSubscriptionStatement` | IR-PME-STATE; the list of conditions (A1a to C10 on the forms) is not in 46 AI bis |
+| IS-161 | `lib/corporate-tax/compute.ts:355` `computeCorporateTax` | Contribution exceptionnelle sur les bénéfices des grandes entreprises: concerned exercice (first closed from 2025-12-31, second from the version of 2026-02-21), threshold, smoothed rate (20,6 % / 41,2 %) and amount on the average IS of the two exercices | Loi n° 2025-127 du 14 février 2025, art. 48, I to IV (as amended by loi n° 2026-103, art. 12); CGI art. 1657 | api-unused | `exceptionalContribution` | Kledg does not compute it; the turnover brought to twelve months is exceptionalContributionTurnover |
+| IS-162 | `lib/corporate-tax/acomptes.ts:264` `socialContributionAcompte` | Contribution exceptionnelle: advance payment of 98 % of the estimate with the last IS instalment, balance with the IS balance, excess refunded within thirty days, interest and surcharge on a shortfall above 20 % and 1,2 M€ | Loi n° 2025-127 du 14 février 2025, art. 48, VIII; CGI art. 1668, 2 | api-unused | `exceptionalContributionPayment` | the schedule has no line for it |
+| IS-163 | `lib/corporate-tax/forms.ts:9` `2572-SD` | Contribution sociale balance: the contribution less the advance payments made, due with the IS balance (2572-SD box 03) | CGI art. 1668 D, I; CGI art. 1668, 2 | api-unused | `socialContributionBalance` | box 03 does not deduct the instalments paid |
+| IS-164 | `lib/corporate-tax/adjustments.ts:530` `manualAdjustments` | Crédit d'impôt recherche and crédit d'impôt innovation: bases a to k of II (flat operating costs, young doctors, entrusted operations within the caps, standardisation, collections, innovation within 400 000 €), grants and consulting fees taken off, rates by version and overseas or Corsica, statements of III bis | CGI art. 244 quater B (versions of 2023, 2025-02-16 and 2026-01-01) | api-unused | `researchTaxCredit` | research and innovation credits are typed as amounts on the worksheet |
+| IS-165 | `lib/corporate-tax/compute.ts:357` `computeCorporateTax` | Research credit set off against the IS, excess as a claim used over the three following years, refunded at the term or at once for new companies, collective procedures, JEI and SMEs | CGI art. 199 ter B, I and II; CGI art. 220 B | api-unused | `researchCreditImputation`, `researchCreditClaimUse`, `researchCreditClaimRefund` | only the patronage reduction is imputed (patronageReductionImputation); the other credits are typed |
+| IS-166 | `lib/corporate-tax/checks.ts:179` `corporateTaxChecks` | Cessation: notice within 45 days, return within 60 days of the sale, taking over or closure, six months for the heirs; events of CGI art. 221 taxed as a cessation, IS on the gains of a transfer within the EU paid within two months or by fifths | CGI art. 201, 1, 3, 3 bis and 4; CGI art. 221, 2 to 5 | api-unused | `cessationDeadlines`, `cessationTaxation` | Kledg has no cessation event |
+| IS-167 | `lib/corporate-tax/checks.ts:179` `corporateTaxChecks` | Change of real activity: added activity or activity given up changing by more than 50 % the turnover, or both the headcount and the gross fixed assets | CGI art. 221, 5, b | api-unused | `activityChange` | no check |
+| IS-168 | `lib/corporate-tax/checks.ts:179` `corporateTaxChecks` | Statement of the gains in deferral filed with each return under a deferral regime, and register of deferred gains on non-depreciable assets kept until the end of the third year after the last asset left | CGI art. 54 septies, I and II | api-unused | `deferredGainsStatements` | Kledg records no restructuring operation |
+| IS-169 | `lib/corporate-tax/checks.ts:179` `corporateTaxChecks` | Fine of 5 % of the sums omitted from the documents of CGI art. 1763, I (1 % for really deductible sums of a, b, c; none for a first offence repaired by 31 December of the next year) | CGI art. 1763, I (versions of 2022, 2025-02-16 and 2026-02-21) | api-unused | `missingStatementFine` | no penalty warning |
 
 ## Local taxes
 
