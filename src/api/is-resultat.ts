@@ -597,6 +597,108 @@ export function netFinancialChargesCap(input: NetFinancialChargesInput): Dated<N
   })
 }
 
+export interface TaxEbitdaInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  /** Financial charges deductible after art. 212, I and income of III (financialChargeAccounts). */
+  financialChargesCents: number
+  financialIncomeCents: number
+  /** Tax result before deficits and before art. 212 bis (a loss is negative). */
+  taxResultCents: number
+  /** II, 2°: depreciation deducted, and its taxable reversals. Default 0. */
+  depreciationDeductedCents?: number
+  depreciationReversalsCents?: number
+  /** II, 3°: impairment provisions deducted, and their taxable reversals. Default 0. */
+  impairmentProvisionsDeductedCents?: number
+  impairmentProvisionReversalsCents?: number
+  /** II, 4°: net gains (positive) or net losses (negative) taxed at the rates of art. 219, I, a and IV. Default 0. */
+  reducedRateGainsCents?: number
+}
+
+/**
+ * The tax EBITDA of CGI art. 212 bis, II alone (the "résultat" of I, 2°):
+ * the tax result before deficits and before the article, plus the net
+ * financial charges (III, 1: charges less income, zero when income is
+ * higher), plus depreciation deducted net of taxable reversals (2°), plus
+ * impairment provisions deducted net of taxable reversals (3°), less the
+ * net gains (plus the net losses) taxed at the rates of art. 219, I, a and
+ * IV (4°). The cap of 212 bis is 30 % of it when that exceeds 3 M€ per
+ * twelve months (netFinancialChargesCap). Versions from 2019-01-01.
+ */
+export function taxEbitda(input: TaxEbitdaInput): Dated<{ netFinancialChargesCents: number; netDepreciationCents: number; netImpairmentProvisionsCents: number; taxEbitdaCents: number }> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A212Bis.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, versions('CGI, art. 212 bis', A212_BIS_IDS), () => {
+    const r = A212Bis.resultatCorrige({
+      dateAppreciationIn: asOf,
+      chargesFinancieresIn: positive(input.financialChargesCents, 'financialChargesCents'),
+      produitsFinanciersIn: positive(input.financialIncomeCents, 'financialIncomeCents'),
+      resultatFiscalIn: money(input.taxResultCents, 'taxResultCents'),
+      amortissementsDeduitsIn: positive(input.depreciationDeductedCents ?? 0, 'depreciationDeductedCents'),
+      reprisesDAmortissementsIn: positive(input.depreciationReversalsCents ?? 0, 'depreciationReversalsCents'),
+      provisionsDeduitesIn: positive(input.impairmentProvisionsDeductedCents ?? 0, 'impairmentProvisionsDeductedCents'),
+      reprisesDeProvisionsIn: positive(input.impairmentProvisionReversalsCents ?? 0, 'impairmentProvisionReversalsCents'),
+      plusValuesTauxParticuliersIn: money(input.reducedRateGainsCents ?? 0, 'reducedRateGainsCents'),
+    })
+    return {
+      netFinancialChargesCents: cents(r.chargesFinancieresNettes),
+      netDepreciationCents: cents(r.amortissementsNets),
+      netImpairmentProvisionsCents: cents(r.provisionsNettes),
+      taxEbitdaCents: cents(r.resultatCorrige),
+    }
+  })
+}
+
+export interface FinancialChargeAccount {
+  /** A financial charge or a financial income of art. 212 bis, III. */
+  side: 'charge' | 'income'
+  /** The accounts of the list of PCG art. 1121-1 whose balance goes there (with their subdivisions), and those excluded. */
+  accounts: string[]
+  excluded: string[]
+  /** Only part of the balance goes there, by a fact the number does not tell (a lease rent net of depreciation, an exchange loss on a financing, interest rather than dividends on securities). */
+  conditional: boolean
+}
+
+const accountDigits = (account: string): bigint[] => {
+  if (!/^[1-9]\d{0,17}$/.test(account)) throw new RangeError(`account must be an account number (digits, not starting with 0), got ${account}`)
+  return Array.from({ length: account.length }, (_, k) => BigInt(account.slice(0, k + 1)))
+}
+
+const financialAccount = (c: A212Bis.CompteFinancier): FinancialChargeAccount => ({
+  side: c.sens.tag === 'ChargeFinanciere' ? 'charge' : 'income',
+  accounts: c.comptes.map(String),
+  excluded: c.sauf.map(String),
+  conditional: c.sousCondition,
+})
+
+/**
+ * The PCG accounts (art. 1121-1 list, consolidation of 2026-01-01) of the
+ * financial charges and income of CGI art. 212 bis, III, 2 ("intérêts sur
+ * toutes les formes de dette" and its a to j), as the Catala reads them, the
+ * text naming no account: charges 661 except 6612 (fiducie); conditional 612
+ * (lease rents, i), 6272 (loan fees, g and h), 665 (discounts granted, j),
+ * 666 (exchange losses on financings, f), 6861 and 6862 (redemption
+ * premiums and issue costs of loans). Income 7617, 7626, 7627, 763;
+ * conditional 7621 and 764 (only interest on debt securities), 765, 766,
+ * 768. The charges are those left after art. 212, I: the caller deducts the
+ * interest that article disallows. Dividends (761 but 7617) and disposal
+ * gains (767) are not financial income here.
+ */
+export function financialChargeAccounts(input: { asOf: string }): Dated<{ accounts: FinancialChargeAccount[] }> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A212Bis.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, versions('CGI, art. 212 bis', A212_BIS_IDS), () => ({
+    accounts: A212Bis.comptesFinanciers({ dateAppreciationIn: asOf }).comptes.map(financialAccount),
+  }))
+}
+
+/** The lines of financialChargeAccounts an account goes to (none: neither a financial charge nor an income of art. 212 bis, III). */
+export function financialChargeAccountsOf(input: { asOf: string; account: string }): Dated<{ accounts: FinancialChargeAccount[] }> {
+  const asOf = day(input.asOf)
+  const starts = accountDigits(input.account)
+  return rule(input.asOf, A212Bis.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, versions('CGI, art. 212 bis', A212_BIS_IDS), () => ({
+    accounts: A212Bis.comptesFinanciersDuCompte({ dateAppreciationIn: asOf, debutsDuNumeroIn: starts }).comptes.map(financialAccount),
+  }))
+}
+
 export interface InterestDeductionLimitsInput extends Omit<NetFinancialChargesInput, 'financialChargesCents'> {
   /** Financial charges of the exercice, before art. 212, I (after art. 39, 1, 3° for natural-person associés). */
   financialChargesCents: number
