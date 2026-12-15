@@ -1,0 +1,143 @@
+> Module Cgi_259_0
+
+## Code général des impôts, article 259-0
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section I : Champ d'application ; I bis : Territorialité_
+
+**Preneur considéré comme assujetti pour le lieu des prestations de
+services.** Le champ PreneurAssujetti dit si le preneur d'un service est
+considéré comme assujetti pour les règles de lieu des articles 259 à 259 D :
+un assujetti, pour tous les services qui lui sont fournis, même s'il exerce
+aussi des activités non imposables (1°), ou une personne morale non
+assujettie identifiée à la TVA (2°). Le lieu lui-même est décidé par ces
+articles.
+
+Lectures retenues. La date d'appréciation est la date de la prestation.
+L'article est abrogé au 1er janvier 2027 (ordonnance n° 2025-1247 du
+17 décembre 2025) : le code des impositions sur les biens et services règle
+alors le lieu des prestations fournies aux personnes morales non assujetties
+(articles L. 211-72 à L. 211-74), non écrits ici ; TexteApplicable donne
+AucunTexte à compter de cette date.
+
+Versions tenues : du 1er janvier 2010 au 31 décembre 2026 (aucune règle
+avant ni après : TexteApplicable donne AucunTexte).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi2590_2010_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Preneur:
+  -- Assujetti
+  -- PersonneMoraleNonAssujettie
+  # Personne physique non assujettie.
+  -- Particulier
+
+déclaration champ d'application PreneurAssujetti:
+  # Date de la prestation.
+  entrée date_appréciation contenu date
+  entrée preneur contenu Preneur
+  # Personne morale non assujettie : elle est identifiée à la TVA.
+  entrée identifié contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat considéré_comme_assujetti contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2010-01-01|
+  conséquence égal à Cgi2590_2010_01_01
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2010-01-01 au 2027-01-01 | LEGIARTI000021642730
+
+Pour l'application des règles relatives au lieu des prestations de services
+prévues aux articles 259 à 259 D, est considéré comme assujetti :
+
+1° Pour tous les services qui lui sont fournis, un assujetti, même s'il exerce
+également des activités ou réalise des opérations qui ne sont pas considérées
+comme des livraisons de biens ou des prestations de services imposables ;
+
+2° Une personne morale non assujettie qui est identifiée à la taxe sur la
+valeur ajoutée. ;
+
+```catala
+champ d'application PreneurAssujetti:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # 1° « un assujetti, même s'il exerce également des activités [...] qui ne
+  # sont pas considérées comme des livraisons de biens ou des prestations de
+  # services imposables » ; 2° « Une personne morale non assujettie qui est
+  # identifiée à la taxe sur la valeur ajoutée ».
+  définition considéré_comme_assujetti égal à
+    applicable et
+    (selon preneur sous forme
+     -- Assujetti: vrai
+     -- PersonneMoraleNonAssujettie: identifié
+     -- Particulier: faux)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2009-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestPreneur:
+  résultat assujetti contenu PreneurAssujetti
+  résultat personne_morale_identifiée contenu PreneurAssujetti
+  résultat personne_morale_non_identifiée contenu PreneurAssujetti
+  résultat particulier contenu PreneurAssujetti
+  résultat dernier_jour contenu PreneurAssujetti
+  résultat abrogé contenu PreneurAssujetti
+
+champ d'application TestPreneur:
+  définition assujetti égal à résultat de PreneurAssujetti avec {
+    -- date_appréciation: |2010-01-01| -- preneur: Assujetti -- identifié: faux }
+  définition personne_morale_identifiée égal à résultat de PreneurAssujetti avec {
+    -- date_appréciation: |2024-06-01| -- preneur: PersonneMoraleNonAssujettie
+    -- identifié: vrai }
+  définition personne_morale_non_identifiée égal à résultat de PreneurAssujetti avec {
+    -- date_appréciation: |2024-06-01| -- preneur: PersonneMoraleNonAssujettie
+    -- identifié: faux }
+  définition particulier égal à résultat de PreneurAssujetti avec {
+    -- date_appréciation: |2024-06-01| -- preneur: Particulier -- identifié: vrai }
+  définition dernier_jour égal à résultat de PreneurAssujetti avec {
+    -- date_appréciation: |2026-12-31| -- preneur: Assujetti -- identifié: vrai }
+  définition abrogé égal à résultat de PreneurAssujetti avec {
+    -- date_appréciation: |2027-01-01| -- preneur: Assujetti -- identifié: vrai }
+  assertion assujetti.considéré_comme_assujetti
+  assertion personne_morale_identifiée.considéré_comme_assujetti
+  assertion non personne_morale_non_identifiée.considéré_comme_assujetti
+  assertion non particulier.considéré_comme_assujetti
+  assertion dernier_jour.considéré_comme_assujetti
+  assertion non abrogé.applicable
+  assertion non abrogé.considéré_comme_assujetti
+```
