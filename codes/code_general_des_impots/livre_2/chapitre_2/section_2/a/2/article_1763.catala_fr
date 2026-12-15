@@ -1,0 +1,469 @@
+> Module Cgi_1763
+
+## Code général des impôts, article 1763
+
+_Livre II : Recouvrement de l'impôt ; Chapitre II : Pénalités ; Section II : Dispositions particulières ; A : Impôts directs et taxes assimilées ; 2 : Amendes fiscales_
+
+**Amende des documents omis, inexacts ou incomplets (I).** Le champ
+AmendeDocument donne l'amende de 5 % des sommes omises lorsqu'un document du
+I n'est pas produit ou est inexact ou incomplet (tableau des provisions,
+relevé de certaines dépenses, état de l'article 223 Q, registre et état de
+suivi de l'article 54 septies, états des articles 38, 41, 151 octies, 151
+nonies, 219, 221, et, selon la rédaction, 151 septies A, 238 bis JB, 151
+octies D et 210 E bis) ; le taux ramené à 1 % pour les documents des a, b et
+c lorsque les sommes sont réellement déductibles ; et l'absence d'amende pour
+une première infraction réparée à temps.
+
+La date d'appréciation est le jour où le document devait être produit.
+Rédactions tenues depuis le 1er janvier 2022 : celle du 16 février 2025 ajoute
+les i et j, celle du 21 février 2026 les k et l. Avant le 1er janvier 2022,
+pas de règle.
+
+Lectures retenues. Une première infraction « commise au cours de l'année
+civile en cours et des trois années précédentes » est attestée par
+l'appelant (aucune autre infraction au I dans ces quatre années) ; elle est
+« réparée » à temps lorsque le document est produit au plus tard le 31
+décembre de l'année qui suit celle où il devait l'être. Un document qu'une
+rédaction ne vise pas encore n'entraîne pas d'amende. Les rédactions
+s'appliquent selon les dates de leurs notes (exercices clos à compter du 31
+décembre 2025 pour celle de 2025, du 1er janvier 2026 pour celle de 2026) :
+l'appelant choisit la date d'appréciation en conséquence. Restent à
+l'appréciation : les amendes des III et IV.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1763_2022_01_01
+  -- Cgi1763_2025_02_16
+  -- Cgi1763_2026_02_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# Documents du I.
+déclaration énumération Document:
+  # a. Tableau des provisions (article 53 A).
+  -- TableauDesProvisions
+  # b. Relevé détaillé de certaines catégories de dépenses (article 54
+  # quater).
+  -- RelevéDesDépenses
+  # c. État du premier alinéa de l'article 223 Q.
+  -- État223Q
+  # d. Registre du II de l'article 54 septies.
+  -- Registre54Septies
+  # e. État du 7 quinquies de l'article 38, du IV de l'article 41, du I de
+  # l'article 54 septies, du II de l'article 151 octies, du 2 du II et du VI
+  # de l'article 151 nonies.
+  -- ÉtatDeSuivi
+  # f. État du onzième alinéa du a ter du I de l'article 219.
+  -- État219ATer
+  # g. État de suivi du dernier alinéa du a septies du I de l'article 219.
+  -- État219ASepties
+  # h. État du dernier alinéa du 2 de l'article 221.
+  -- État221
+  # i. État du B du I quater de l'article 151 septies A.
+  -- État151SeptiesA
+  # j. État du dernier alinéa de l'article 238 bis JB.
+  -- État238BisJB
+  # k. États des 1° à 3° du IV de l'article 151 octies D.
+  -- États151OctiesD
+  # l. États du second alinéa du II et du IV de l'article 210 E bis.
+  -- États210EBis
+
+déclaration énumération Réparation:
+  -- NonRéparée
+  # Document produit ce jour, spontanément ou à la première demande.
+  -- RéparéeLe contenu date
+
+déclaration champ d'application AmendeDocument:
+  # Jour où le document devait être produit.
+  entrée date_appréciation contenu date
+  entrée document contenu Document
+  entrée sommes_omises contenu argent
+  # Les sommes correspondantes sont réellement déductibles (a, b et c).
+  entrée sommes_réellement_déductibles contenu booléen
+  # Aucune autre infraction au cours de l'année civile et des trois années
+  # précédentes.
+  entrée première_infraction contenu booléen
+  entrée réparation contenu Réparation
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat document_visé contenu booléen
+  résultat taux contenu décimal
+  résultat réparée_à_temps contenu booléen
+  résultat amende contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi1763_2022_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi1763_2025_02_16
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2026-02-21|
+  conséquence égal à Cgi1763_2026_02_21
+```
+
+### Version du 2022-01-01 au 2025-02-16 | LEGIARTI000044988292
+
+I. – Entraîne l'application d'une amende égale à 5 % des sommes omises le
+défaut de production ou le caractère inexact ou incomplet des documents
+suivants :
+
+a. Tableau des provisions prévu en application des dispositions de l'article
+53 A ;
+
+b. Relevé détaillé de certaines catégories de dépenses prévu à l'article 54
+quater ;
+
+c. Etat prévu au premier alinéa de l'article 223 Q ;
+
+d. Registre mentionné au II de l'article 54 septies ;
+
+e. Etat prévu au 7 quinquies de l'article 38, au IV de l'article 41, au I de
+l'article 54 septies, au II de l'article 151 octies ou au 2 du II et au VI de
+l'article 151 nonies au titre de l'exercice au cours duquel est réalisée
+l'opération visée par ces dispositions ou au titre des exercices ultérieurs ;
+
+f. Etat mentionné au onzième alinéa du a ter du I de l'article 219 ;
+
+g. Etat de suivi mentionné au dernier alinéa du a septies du I de l'article
+219 ;
+
+h. L'état mentionné au dernier alinéa du 2 de l'article 221.
+
+```catala
+champ d'application AmendeDocument:
+  définition document_visé sous condition texte sous forme Cgi1763_2022_01_01
+  conséquence égal à
+    selon document sous forme
+    -- État151SeptiesA: faux
+    -- État238BisJB: faux
+    -- États151OctiesD: faux
+    -- États210EBis: faux
+    -- n'importe quel: vrai
+```
+
+Pour les documents mentionnés aux a, b et c, l'amende s'applique au seul
+exercice au titre duquel l'infraction est mise en évidence et le taux est
+ramené à 1 % lorsque les sommes correspondantes sont réellement déductibles.
+
+L'amende n'est pas applicable, en cas de première infraction commise au cours
+de l'année civile en cours et des trois années précédentes, lorsque les
+intéressés ont réparé leur omission soit spontanément, soit à la première
+demande de l'administration avant la fin de l'année qui suit celle au cours de
+laquelle le document devait être présenté. (1)
+
+II. – (Abrogé).
+
+III. – Entraîne l'application d'une amende égale à 5 % du prix de revient du
+bien donné en location ou mis à disposition sous toute autre forme le défaut
+de production de la déclaration prévue à l'article 54 octies.
+
+IV. – Entraîne l'application d'une amende de 1 500 €, ou 10 % des droits
+rappelés si ce dernier montant est plus élevé, pour chaque manquement constaté
+par personne ou groupement de personnes au titre d'un exercice, le défaut de
+réponse ou la réponse partielle à une mise en demeure de produire les listes
+des personnes ou groupements de personnes de droit ou de fait prévues en
+application des articles 53 A, 172,
+
+172 bis et 223. La majoration de 10 % est calculée sur le montant des droits
+rappelés, à raison des éléments retenus pour l'assiette ou la liquidation de
+l'impôt relatifs à ces personnes ou groupements de personnes.
+
+### Version du 2025-02-16 au 2026-02-21 | LEGIARTI000051213468
+
+I. – Entraîne l'application d'une amende égale à 5 % des sommes omises le
+défaut de production ou le caractère inexact ou incomplet des documents
+suivants :
+
+a. Tableau des provisions prévu en application des dispositions de l'article
+53 A ;
+
+b. Relevé détaillé de certaines catégories de dépenses prévu à l'article 54
+quater ;
+
+c. Etat prévu au premier alinéa de l'article 223 Q ;
+
+d. Registre mentionné au II de l'article 54 septies ;
+
+e. Etat prévu au 7 quinquies de l'article 38, au IV de l'article 41, au I de
+l'article 54 septies, au II de l'article 151 octies ou au 2 du II et au VI de
+l'article 151 nonies au titre de l'exercice au cours duquel est réalisée
+l'opération visée par ces dispositions ou au titre des exercices ultérieurs ;
+
+f. Etat mentionné au onzième alinéa du a ter du I de l'article 219 ;
+
+g. Etat de suivi mentionné au dernier alinéa du a septies du I de l'article
+219 ;
+
+h. L'état mentionné au dernier alinéa du 2 de l'article 221 ;
+
+i) L'état mentionné au B du I quater de l'article 151 septies A ;
+
+j. L'état mentionné au dernier alinéa de l'article 238 bis JB pour le montant
+de l'écart de réévaluation des immobilisations non encore réintégré au
+bénéfice à la clôture de l'exercice.
+
+```catala
+champ d'application AmendeDocument:
+  définition document_visé sous condition texte sous forme Cgi1763_2025_02_16
+  conséquence égal à
+    selon document sous forme
+    -- États151OctiesD: faux
+    -- États210EBis: faux
+    -- n'importe quel: vrai
+```
+
+Pour les documents mentionnés aux a, b et c, l'amende s'applique au seul
+exercice au titre duquel l'infraction est mise en évidence et le taux est
+ramené à 1 % lorsque les sommes correspondantes sont réellement déductibles.
+
+L'amende n'est pas applicable, en cas de première infraction commise au cours
+de l'année civile en cours et des trois années précédentes, lorsque les
+intéressés ont réparé leur omission soit spontanément, soit à la première
+demande de l'administration avant la fin de l'année qui suit celle au cours de
+laquelle le document devait être présenté. (1)
+
+II. – (Abrogé).
+
+III. – Entraîne l'application d'une amende égale à 5 % du prix de revient du
+bien donné en location ou mis à disposition sous toute autre forme le défaut
+de production de la déclaration prévue à l'article 54 octies.
+
+IV. – Entraîne l'application d'une amende de 1 500 €, ou 10 % des droits
+rappelés si ce dernier montant est plus élevé, pour chaque manquement constaté
+par personne ou groupement de personnes au titre d'un exercice, le défaut de
+réponse ou la réponse partielle à une mise en demeure de produire les listes
+des personnes ou groupements de personnes de droit ou de fait prévues en
+application des articles 53 A, 172,
+
+172 bis et 223. La majoration de 10 % est calculée sur le montant des droits
+rappelés, à raison des éléments retenus pour l'assiette ou la liquidation de
+l'impôt relatifs à ces personnes ou groupements de personnes.
+
+### Version à compter du 2026-02-21 | LEGIARTI000053543089
+
+I. – Entraîne l'application d'une amende égale à 5 % des sommes omises le
+défaut de production ou le caractère inexact ou incomplet des documents
+suivants :
+
+a. Tableau des provisions prévu en application des dispositions de l'article
+53 A ;
+
+b. Relevé détaillé de certaines catégories de dépenses prévu à l'article 54
+quater ;
+
+c. Etat prévu au premier alinéa de l'article 223 Q ;
+
+d. Registre mentionné au II de l'article 54 septies ;
+
+e. Etat prévu au 7 quinquies de l'article 38, au IV de l'article 41, au I de
+l'article 54 septies, au II de l'article 151 octies ou au 2 du II et au VI de
+l'article 151 nonies au titre de l'exercice au cours duquel est réalisée
+l'opération visée par ces dispositions ou au titre des exercices ultérieurs ;
+
+f. Etat mentionné au onzième alinéa du a ter du I de l'article 219 ;
+
+g. Etat de suivi mentionné au dernier alinéa du a septies du I de l'article
+219 ;
+
+h. L'état mentionné au dernier alinéa du 2 de l'article 221 ;
+
+i) L'état mentionné au B du I quater de l'article 151 septies A ;
+
+j. L'état mentionné au dernier alinéa de l'article 238 bis JB pour le montant
+de l'écart de réévaluation des immobilisations non encore réintégré au
+bénéfice à la clôture de l'exercice ;
+
+k. Les états mentionnés aux 1° à 3° du IV de l'article 151 octies D ;
+
+l. Les états mentionnés au second alinéa du II et au IV de l'article 210 E
+bis.
+
+```catala
+champ d'application AmendeDocument:
+  définition document_visé sous condition texte sous forme Cgi1763_2026_02_21
+  conséquence égal à vrai
+```
+
+Pour les documents mentionnés aux a, b et c, l'amende s'applique au seul
+exercice au titre duquel l'infraction est mise en évidence et le taux est
+ramené à 1 % lorsque les sommes correspondantes sont réellement déductibles.
+
+```catala
+# Les trois rédactions tenues ont les mêmes taux et la même exception : le
+# code est écrit une fois, sous la dernière.
+champ d'application AmendeDocument:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition document_visé sous condition texte sous forme AucunTexte
+  conséquence égal à faux
+
+  # « une amende égale à 5 % des sommes omises » ; « le taux est ramené à
+  # 1 % lorsque les sommes correspondantes sont réellement déductibles »
+  # pour les documents des a, b et c.
+  définition taux égal à
+    si sommes_réellement_déductibles et
+      (selon document sous forme
+       -- TableauDesProvisions: vrai
+       -- RelevéDesDépenses: vrai
+       -- État223Q: vrai
+       -- n'importe quel: faux)
+    alors 1 %
+    sinon 5 %
+```
+
+L'amende n'est pas applicable, en cas de première infraction commise au cours
+de l'année civile en cours et des trois années précédentes, lorsque les
+intéressés ont réparé leur omission soit spontanément, soit à la première
+demande de l'administration avant la fin de l'année qui suit celle au cours de
+laquelle le document devait être présenté. (1)
+
+```catala
+champ d'application AmendeDocument:
+  # « avant la fin de l'année qui suit celle au cours de laquelle le document
+  # devait être présenté »
+  définition réparée_à_temps égal à
+    selon réparation sous forme
+    -- NonRéparée: faux
+    -- RéparéeLe contenu jour_réparation:
+      jour_réparation <= Date.dernier_jour_de_l_année de
+        ((Date.premier_jour_de_l_année de date_appréciation) + 1 an)
+
+  définition amende égal à
+    si non applicable ou non document_visé
+      ou (première_infraction et réparée_à_temps)
+    alors 0 €
+    sinon sommes_omises * taux
+```
+
+II. – (Abrogé).
+
+III. – Entraîne l'application d'une amende égale à 5 % du prix de revient du
+bien donné en location ou mis à disposition sous toute autre forme le défaut
+de production de la déclaration prévue à l'article 54 octies.
+
+IV. – Entraîne l'application d'une amende de 1 500 €, ou 10 % des droits
+rappelés si ce dernier montant est plus élevé, pour chaque manquement constaté
+par personne ou groupement de personnes au titre d'un exercice, le défaut de
+réponse ou la réponse partielle à une mise en demeure de produire les listes
+des personnes ou groupements de personnes de droit ou de fait prévues en
+application des articles 53 A, 172,
+
+172 bis et 223. La majoration de 10 % est calculée sur le montant des droits
+rappelés, à raison des éléments retenus pour l'assiette ou la liquidation de
+l'impôt relatifs à ces personnes ou groupements de personnes.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAmende:
+  résultat registre contenu AmendeDocument
+  résultat provisions_déductibles contenu AmendeDocument
+  résultat état_déductible contenu AmendeDocument
+  résultat réparée contenu AmendeDocument
+  résultat réparée_trop_tard contenu AmendeDocument
+  résultat récidive contenu AmendeDocument
+  résultat k_veille contenu AmendeDocument
+  résultat k_premier_jour contenu AmendeDocument
+  résultat i_veille contenu AmendeDocument
+  résultat i_premier_jour contenu AmendeDocument
+  résultat avant contenu AmendeDocument
+  résultat grands_montants contenu AmendeDocument
+
+champ d'application TestAmende:
+  définition registre égal à résultat de AmendeDocument avec {
+    -- date_appréciation: |2026-05-05| -- document: Registre54Septies
+    -- sommes_omises: 200 000 € -- sommes_réellement_déductibles: faux
+    -- première_infraction: faux -- réparation: NonRéparée }
+  définition provisions_déductibles égal à résultat de AmendeDocument avec {
+    -- date_appréciation: |2026-05-05| -- document: TableauDesProvisions
+    -- sommes_omises: 200 000 € -- sommes_réellement_déductibles: vrai
+    -- première_infraction: faux -- réparation: NonRéparée }
+  # Le taux de 1 % ne vaut pas pour l'état de suivi (e).
+  définition état_déductible égal à résultat de AmendeDocument avec {
+    -- date_appréciation: |2026-05-05| -- document: ÉtatDeSuivi
+    -- sommes_omises: 200 000 € -- sommes_réellement_déductibles: vrai
+    -- première_infraction: faux -- réparation: NonRéparée }
+  définition réparée égal à résultat de AmendeDocument avec {
+    -- date_appréciation: |2026-05-05| -- document: ÉtatDeSuivi
+    -- sommes_omises: 200 000 € -- sommes_réellement_déductibles: faux
+    -- première_infraction: vrai -- réparation: RéparéeLe contenu |2027-12-31| }
+  définition réparée_trop_tard égal à résultat de AmendeDocument avec {
+    -- date_appréciation: |2026-05-05| -- document: ÉtatDeSuivi
+    -- sommes_omises: 200 000 € -- sommes_réellement_déductibles: faux
+    -- première_infraction: vrai -- réparation: RéparéeLe contenu |2028-01-01| }
+  définition récidive égal à résultat de AmendeDocument avec {
+    -- date_appréciation: |2026-05-05| -- document: ÉtatDeSuivi
+    -- sommes_omises: 200 000 € -- sommes_réellement_déductibles: faux
+    -- première_infraction: faux -- réparation: RéparéeLe contenu |2026-06-01| }
+  définition k_veille égal à résultat de AmendeDocument avec {
+    -- date_appréciation: |2026-02-20| -- document: États151OctiesD
+    -- sommes_omises: 200 000 € -- sommes_réellement_déductibles: faux
+    -- première_infraction: faux -- réparation: NonRéparée }
+  définition k_premier_jour égal à résultat de AmendeDocument avec {
+    -- date_appréciation: |2026-02-21| -- document: États151OctiesD
+    -- sommes_omises: 200 000 € -- sommes_réellement_déductibles: faux
+    -- première_infraction: faux -- réparation: NonRéparée }
+  définition i_veille égal à résultat de AmendeDocument avec {
+    -- date_appréciation: |2025-02-15| -- document: État151SeptiesA
+    -- sommes_omises: 200 000 € -- sommes_réellement_déductibles: faux
+    -- première_infraction: faux -- réparation: NonRéparée }
+  définition i_premier_jour égal à résultat de AmendeDocument avec {
+    -- date_appréciation: |2025-02-16| -- document: État151SeptiesA
+    -- sommes_omises: 200 000 € -- sommes_réellement_déductibles: faux
+    -- première_infraction: faux -- réparation: NonRéparée }
+  définition avant égal à résultat de AmendeDocument avec {
+    -- date_appréciation: |2021-12-31| -- document: Registre54Septies
+    -- sommes_omises: 200 000 € -- sommes_réellement_déductibles: faux
+    -- première_infraction: faux -- réparation: NonRéparée }
+  # Au-delà de 2^31 centimes.
+  définition grands_montants égal à résultat de AmendeDocument avec {
+    -- date_appréciation: |2022-01-01| -- document: ÉtatDeSuivi
+    -- sommes_omises: 50 000 000,10 € -- sommes_réellement_déductibles: faux
+    -- première_infraction: faux -- réparation: NonRéparée }
+  assertion registre.amende = 10 000 €
+  assertion provisions_déductibles.taux = 1 %
+  assertion provisions_déductibles.amende = 2 000 €
+  assertion état_déductible.amende = 10 000 €
+  assertion réparée.amende = 0 €
+  assertion réparée_trop_tard.amende = 10 000 €
+  assertion récidive.amende = 10 000 €
+  assertion non k_veille.document_visé
+  assertion k_veille.amende = 0 €
+  assertion k_premier_jour.amende = 10 000 €
+  assertion i_veille.amende = 0 €
+  assertion i_premier_jour.amende = 10 000 €
+  assertion avant.amende = 0 €
+  assertion grands_montants.amende = 2 500 000,01 €
+```

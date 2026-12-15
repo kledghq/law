@@ -1,0 +1,217 @@
+> Module Cgi_201
+
+## Code général des impôts, article 201
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section VI : Dispositions spéciales applicables en cas de cession, de cessation ou de décès_
+
+**Délais de déclaration en cas de cession, de cessation ou de décès (1, 3,
+3 bis et 4).** Le champ DélaisDeCessation donne, pour une cession ou une
+cessation, le point de départ des délais (publication de la vente du fonds
+de commerce, prise de direction par le cessionnaire, fermeture définitive
+des établissements), le jour limite pour aviser l'administration (quarante-
+cinq jours) et celui de la déclaration du bénéfice (soixante jours, 3 et 3
+bis), et, en cas de décès de l'exploitant, le jour limite des
+renseignements à produire par les ayants droit (six mois, 4). L'article 221
+(2) y renvoie pour l'impôt sur les sociétés.
+
+La date d'appréciation est le jour de l'événement qui fait courir les
+délais. Rédaction tenue : celle en vigueur depuis le 24 mai 2019. Avant, pas
+de règle.
+
+Lectures retenues. Un délai de quarante-cinq ou soixante jours « commence à
+courir » le jour de l'événement, qui n'est pas compté : il expire le
+quarante-cinquième ou le soixantième jour qui suit. Le délai de six mois
+court de la date du décès au même quantième du sixième mois suivant (au
+dernier jour de ce mois s'il n'a pas ce quantième). Restent à l'appréciation
+: l'imposition immédiate elle-même (bénéfices non encore imposés), le taux
+de l'acompte mentionné au 1 pour l'impôt sur le revenu, l'imposition
+d'office du troisième alinéa du 3.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi201_2019_05_24
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# Événement qui fait courir les délais du 1, avec son jour.
+déclaration énumération Événement:
+  # Vente ou cession d'un fonds de commerce : jour de sa publication sur un
+  # support habilité à recevoir des annonces judiciaires et légales.
+  -- VenteDeFondsDeCommerce contenu date
+  # Vente ou cession d'une autre entreprise : jour où l'acquéreur ou le
+  # cessionnaire a pris effectivement la direction des exploitations.
+  -- CessionDAutreEntreprise contenu date
+  # Cessation : jour de la fermeture définitive des établissements.
+  -- CessationDEntreprise contenu date
+  # Décès de l'exploitant (4).
+  -- DécèsDeLExploitant contenu date
+
+déclaration champ d'application DélaisDeCessation:
+  # Jour de l'événement.
+  entrée date_appréciation contenu date
+  entrée événement contenu Événement
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat point_de_départ contenu date
+  résultat date_limite_avis contenu date
+  résultat date_limite_déclaration contenu date
+  # Décès : jour limite des renseignements des ayants droit (4) ; sinon
+  # égal au jour limite de la déclaration.
+  résultat date_limite_ayants_droit contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-05-24|
+  conséquence égal à Cgi201_2019_05_24
+```
+
+### Version à compter du 2019-05-24 | LEGIARTI000038584307
+
+1. Dans le cas de cession ou de cessation, en totalité ou en partie, d'une
+entreprise industrielle, commerciale, artisanale, minière ou agricole, l'impôt
+sur le revenu dû en raison des bénéfices réalisés dans cette entreprise ou
+exploitation et qui n'ont pas encore été imposés est immédiatement établi, y
+compris, dans le cas d'une exploitation agricole dont le résultat est soumis à
+l'article 64 bis, en raison des bénéfices qui proviennent de créances acquises
+et non encore recouvrées. Il est calculé au dernier taux retenu pour le calcul
+de l'acompte mentionné au 2° du 2 de l'article 204 A.
+
+Les contribuables doivent, dans un délai de quarante-cinq jours déterminé
+comme il est indiqué ci-après, aviser l'administration de la cession ou de la
+cessation et lui faire connaître la date à laquelle elle a été ou sera
+effective, ainsi que, s'il y a lieu, les nom, prénoms, et adresse du
+cessionnaire.
+
+Le délai de quarante-cinq jours commence à courir :
+
+-lorsqu'il s'agit de la vente ou de la cession d'un fonds de commerce, du jour
+où la vente ou la cession a été publiée sur un support habilité à recevoir des
+annonces judiciaires et légales, conformément aux prescriptions de l'article
+L. 141-12 du code de commerce ;
+
+-lorsqu'il s'agit de la vente ou de la cession d'autres entreprises, du jour
+où l'acquéreur ou le cessionnaire a pris effectivement la direction des
+exploitations ;
+
+-lorsqu'il s'agit de la cessation d'entreprises, du jour de la fermeture
+définitive des établissements.
+
+```catala
+champ d'application DélaisDeCessation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition point_de_départ égal à
+    selon événement sous forme
+    -- VenteDeFondsDeCommerce contenu publication: publication
+    -- CessionDAutreEntreprise contenu prise_de_direction: prise_de_direction
+    -- CessationDEntreprise contenu fermeture: fermeture
+    -- DécèsDeLExploitant contenu décès: décès
+
+  # « dans un délai de quarante-cinq jours »
+  définition date_limite_avis égal à point_de_départ + 45 jour
+```
+
+2. (abrogé).
+
+3. Les contribuables assujettis à un régime réel d'imposition sont tenus de
+faire parvenir à l'administration, dans un délai de soixante jours déterminé
+comme indiqué au 1, la déclaration de leur bénéfice réel accompagnée d'un
+résumé de leur compte de résultat.
+
+```catala
+champ d'application DélaisDeCessation:
+  # 3 et 3 bis : « dans un délai de soixante jours déterminé comme indiqué au
+  # 1 »
+  définition date_limite_déclaration égal à point_de_départ + 60 jour
+```
+
+Pour la détermination du bénéfice réel, il est fait application du régime
+défini aux articles 39 duodecies et suivants.
+
+Si les contribuables imposés d'après leur bénéfice réel ne produisent pas les
+déclarations ou renseignements visés au 1 et au premier alinéa du présent
+paragraphe, ou, si invités à fournir à l'appui de la déclaration de leur
+bénéfice réel les justifications nécessaires, ils s'abstiennent de les donner
+dans les trente jours qui suivent la réception de l'avis qui leur est adressé
+à cet effet, les bases d'imposition sont arrêtées d'office.
+
+3 bis. Les contribuables soumis aux régimes définis aux articles 50-0 et 64
+bis qui cessent leur activité en cours d'année sont tenus de faire parvenir à
+l'administration, dans un délai de soixante jours déterminé comme indiqué au
+1, la déclaration prévue au 3 de l'article 50-0 ou au III de l'article 64 bis.
+
+4. Les dispositions du présent article sont applicables dans le cas de décès
+de l'exploitant. Dans ce cas, les ayants droit du défunt doivent produire les
+renseignements nécessaires pour l'établissement de l'impôt dans les six mois
+de la date du décès.
+
+```catala
+champ d'application DélaisDeCessation:
+  définition date_limite_ayants_droit égal à
+    selon événement sous forme
+    -- DécèsDeLExploitant contenu décès:
+      Date.ajout_arrondi_inférieur de décès, 6 mois
+    -- n'importe quel: date_limite_déclaration
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-05-23| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDélais:
+  résultat fonds contenu DélaisDeCessation
+  résultat cessation contenu DélaisDeCessation
+  résultat premier_jour contenu DélaisDeCessation
+  résultat décès contenu DélaisDeCessation
+  résultat avant contenu DélaisDeCessation
+
+champ d'application TestDélais:
+  définition fonds égal à résultat de DélaisDeCessation avec {
+    -- date_appréciation: |2026-03-02|
+    -- événement: VenteDeFondsDeCommerce contenu |2026-03-02| }
+  définition cessation égal à résultat de DélaisDeCessation avec {
+    -- date_appréciation: |2026-11-30|
+    -- événement: CessationDEntreprise contenu |2026-11-30| }
+  définition premier_jour égal à résultat de DélaisDeCessation avec {
+    -- date_appréciation: |2019-05-24|
+    -- événement: CessionDAutreEntreprise contenu |2019-05-24| }
+  définition décès égal à résultat de DélaisDeCessation avec {
+    -- date_appréciation: |2026-08-31|
+    -- événement: DécèsDeLExploitant contenu |2026-08-31| }
+  définition avant égal à résultat de DélaisDeCessation avec {
+    -- date_appréciation: |2019-05-23|
+    -- événement: CessationDEntreprise contenu |2019-05-23| }
+  assertion fonds.date_limite_avis = |2026-04-16|
+  assertion fonds.date_limite_déclaration = |2026-05-01|
+  assertion cessation.date_limite_déclaration = |2027-01-29|
+  assertion premier_jour.applicable
+  assertion premier_jour.date_limite_déclaration = |2019-07-23|
+  assertion décès.date_limite_ayants_droit = |2027-02-28|
+  assertion non avant.applicable
+```

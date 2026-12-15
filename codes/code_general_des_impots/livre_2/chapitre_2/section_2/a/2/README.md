@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../README.md) › [Livre II : Recouvrement de l'impôt](../../../../README.md) › [Chapitre II : Pénalités](../../../README.md) › [Section II : Dispositions particulières](../../README.md) › [A : Impôts directs et taxes assimilées](../README.md)
 
-22 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+22 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -14,7 +14,7 @@
 - [Article 1761 bis](article_1761_bis.md)
 - [Article 1762](article_1762.md)
 - [Article 1762 decies](article_1762_decies.md)
-- [Article 1763](article_1763.md)
+- [Article 1763](article_1763.catala_fr): in Catala, module Cgi_1763
 - [Article 1763 A](article_1763_a.md)
 - [Article 1763 B](article_1763_b.md)
 - [Article 1763 C](article_1763_c.md)

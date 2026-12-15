@@ -1,25 +1,53 @@
 > Module Loi_2025_127_48
 
+> Usage de Cgi_1657
+
+> Usage de Cgi_1668
+
 ## LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48
 
 _PREMIÈRE PARTIE : CONDITIONS GÉNÉRALES DE L'ÉQUILIBRE FINANCIER ; Titre IER : DISPOSITIONS RELATIVES AUX RESSOURCES ; I. - IMPÔTS ET RESSOURCES AUTORISÉS ; B. - Mesures fiscales_
 
-**Contribution exceptionnelle sur les bénéfices des grandes entreprises :
-chiffre d'affaires ramené à douze mois (II, second alinéa).** Loi n° 2025-127
-du 14 février 2025 de finances pour 2025, article 48, dans ses rédactions en
-vigueur depuis le 16 février 2025, vérifiées le 13 décembre 2026 dans la base
-LEGI de la DILA. Le champ ChiffreDAffaires ramène à douze mois le chiffre
-d'affaires réalisé en France au cours d'un exercice qui n'en compte pas douze
-(« ramené le cas échéant à douze mois »). Le taux, l'assiette et la
-contribution sont calculés par le formulaire n° 2065-SD, cadre F (module
-F2065_2026_2065) sur les chiffres ainsi ramenés.
+**Contribution exceptionnelle sur les bénéfices des grandes entreprises.**
+Loi n° 2025-127 du 14 février 2025 de finances pour 2025, article 48, dans
+ses rédactions en vigueur depuis le 16 février 2025 (la seconde, du 21
+février 2026, résulte de l'article 12 de la loi n° 2026-103 du 19 février
+2026 de finances pour 2026, qui proroge la contribution d'un exercice),
+vérifiées le 15 décembre 2026 dans la base LEGI de la DILA. Le champ
+ChiffreDAffaires ramène à douze mois le chiffre d'affaires réalisé en France
+au cours d'un exercice qui n'en compte pas douze (« ramené le cas échéant à
+douze mois »). Le champ ContributionExceptionnelle dit si la contribution est
+due au titre d'un exercice (premier exercice clos à compter du 31 décembre
+2025, et second exercice dans la rédaction de 2026), si l'entreprise en est
+redevable (seuils de 1 milliard d'euros, et de 1,5 milliard d'euros pour le
+second exercice), son taux (20,6 % ou 41,2 %, lissés entre 1 et 1,1, 1,5 et
+1,6, et 3 et 3,1 milliards d'euros), son assiette (moyenne de l'impôt des
+deux exercices) et son montant. Le champ VersementAnticipé donne le
+versement anticipé (98 % de la contribution estimée), le solde, l'excédent
+restitué et son délai, et dit si l'intérêt de retard et la majoration du C
+du VIII s'appliquent. Le formulaire n° 2065-SD, cadre F (module
+F2065_2026_2065), fait le même calcul selon sa notice.
 
-Lecture retenue, comme pour l'article 219 du code général des impôts (module
-Cgi_219) : un exercice fait de mois entiers est ramené par douzièmes, un autre
-par jours sur 365 ; le résultat est arrondi au centime. La somme des
-chiffres d'affaires des membres d'un groupe est faite par l'appelant. Avant le
-16 février 2025, pas de règle.
-
+Lectures retenues, comme pour l'article 219 du code général des impôts
+(module Cgi_219) : un exercice fait de mois entiers est ramené par
+douzièmes, un autre par jours sur 365 ; le résultat est arrondi au centime.
+La somme des chiffres d'affaires des membres d'un groupe est faite par
+l'appelant. La date d'appréciation est la date de clôture de l'exercice ;
+l'appelant donne le nombre d'exercices clos à compter du 31 décembre 2025
+avant celui-ci (0 pour le premier, 1 pour le second). Pour le second
+exercice, le seuil de 1,5 milliard d'euros et le lissage entre 1,5 et 1,6
+milliard d'euros s'apprécient sur le chiffre d'affaires de cet exercice seul,
+sans tenir compte de l'exercice précédent (BOI-IS-AUT-60, § 70 et 275) ; le
+taux de 41,2 % reste dû si l'un des deux chiffres d'affaires atteint 3
+milliards d'euros, sauf dans ce lissage. Les lissages entre 1 et 1,1 et entre
+3 et 3,1 milliards d'euros s'appliquent lorsque le plus élevé des deux
+chiffres d'affaires est dans l'intervalle (BOI-IS-AUT-60, § 255 et 265). Le
+taux est arrondi à deux décimales du pourcentage, la moitié vers le haut ;
+l'assiette (la moyenne, y compris au second exercice, contrairement à
+l'exemple du § 275 qui retient le seul impôt de l'exercice) et la
+contribution sont arrondies à l'euro (article 1657, module Cgi_1657). Le
+délai de restitution de trente jours court du lendemain de la date du solde
+(module Cgi_1668). Avant le 16 février 2025, pas de règle.
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -44,6 +72,63 @@ déclaration champ d'application ChiffreDAffaires:
   interne prorata contenu décimal
   résultat applicable contenu booléen
   résultat chiffre_affaires_douze_mois contenu argent
+
+déclaration champ d'application ContributionExceptionnelle:
+  # Jour de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Exercices clos à compter du 31 décembre 2025 avant celui-ci.
+  entrée exercices_clos_auparavant contenu entier
+  # Chiffres d'affaires de l'exercice et de l'exercice précédent, ramenés à
+  # douze mois (champ ChiffreDAffaires).
+  entrée chiffre_affaires contenu argent
+  entrée chiffre_affaires_précédent contenu argent
+  # Impôt sur les sociétés aux taux de l'article 219 de l'exercice et de
+  # l'exercice précédent, avant réductions, crédits et créances.
+  entrée impôt contenu argent
+  entrée impôt_précédent contenu argent
+  interne texte contenu Texte
+  interne plus_élevé contenu argent
+  interne arrondi_taux contenu décimal dépend de t contenu décimal
+  interne nombre_d_exercices contenu entier
+  interne taux_a contenu décimal
+  interne taux_b contenu décimal
+  interne seuil_premier contenu argent
+  interne seuil_second contenu argent
+  interne seuil_lissage_premier contenu argent
+  interne seuil_lissage_second contenu argent
+  interne seuil_b contenu argent
+  interne seuil_lissage_b contenu argent
+  interne écart_lissage contenu argent
+  résultat applicable contenu booléen
+  résultat exercice_concerné contenu booléen
+  résultat second_exercice contenu booléen
+  résultat redevable contenu booléen
+  résultat taux contenu décimal
+  résultat assiette contenu argent
+  résultat contribution contenu argent
+
+déclaration champ d'application VersementAnticipé:
+  # Jour de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Contribution estimée servant de base au versement anticipé.
+  entrée contribution_estimée contenu argent
+  # Contribution due au titre de l'exercice (champ
+  # ContributionExceptionnelle).
+  entrée contribution_due contenu argent
+  entrée versement_payé contenu argent
+  # Contribution estimée à partir du compte de résultat prévisionnel révisé
+  # (article L. 232-2 du code de commerce), avant impôt sur les sociétés.
+  entrée estimation_par_compte_prévisionnel contenu booléen
+  interne texte contenu Texte
+  interne fraction contenu décimal
+  résultat applicable contenu booléen
+  résultat versement_anticipé contenu argent
+  résultat date_limite_solde contenu date
+  résultat solde contenu argent
+  résultat excédent_restitué contenu argent
+  résultat date_limite_restitution contenu date
+  résultat insuffisance contenu argent
+  résultat intérêt_et_majoration contenu booléen
 ```
 
 ### Texte applicable
@@ -69,6 +154,12 @@ champ d'application TexteApplicable:
 I. - Il est institué, au titre du premier exercice clos à compter du 31
 décembre 2025, une contribution exceptionnelle sur les bénéfices des grandes
 entreprises.
+
+```catala
+champ d'application ContributionExceptionnelle:
+  définition nombre_d_exercices sous condition texte sous forme Loi202512748_2025_02_16
+  conséquence égal à 1
+```
 
 II. - Sont redevables de la contribution exceptionnelle les redevables de
 l'impôt sur les sociétés prévu à l'article 205 du code général des impôts qui
@@ -105,6 +196,14 @@ champ d'application ChiffreDAffaires:
     si applicable alors chiffre_affaires / prorata sinon chiffre_affaires
 ```
 
+```catala
+champ d'application ContributionExceptionnelle:
+  définition seuil_premier sous condition texte sous forme Loi202512748_2025_02_16
+  conséquence égal à 1 000 000 000 €
+  définition seuil_second sous condition texte sous forme Loi202512748_2025_02_16
+  conséquence égal à 0 €
+```
+
 III. - L'assiette de la contribution exceptionnelle est égale à la moyenne de
 l'impôt sur les sociétés dû au titre de l'exercice au cours duquel la
 contribution est due et au titre de l'exercice précédent, calculé sur
@@ -138,6 +237,18 @@ présent A est exprimé avec deux décimales après la virgule. Le deuxième
 chiffre après la virgule est augmenté d'une unité si le chiffre suivant est
 supérieur ou égal à 5.
 
+```catala
+champ d'application ContributionExceptionnelle:
+  définition taux_a sous condition texte sous forme Loi202512748_2025_02_16
+  conséquence égal à 20,6 %
+  définition seuil_lissage_premier sous condition texte sous forme Loi202512748_2025_02_16
+  conséquence égal à 1 100 000 000 €
+  définition seuil_lissage_second sous condition texte sous forme Loi202512748_2025_02_16
+  conséquence égal à 0 €
+  définition écart_lissage sous condition texte sous forme Loi202512748_2025_02_16
+  conséquence égal à 100 000 000 €
+```
+
 B. - Pour les redevables dont le chiffre d'affaires au titre de l'exercice au
 cours duquel la contribution est due ou au titre de l'exercice précédent est
 supérieur ou égal à 3 milliards d'euros, le taux de la contribution
@@ -157,6 +268,16 @@ Le taux déterminé en application de la formule prévue au troisième alinéa d
 présent B est exprimé avec deux décimales après la virgule. Le deuxième
 chiffre après la virgule est augmenté d'une unité si le chiffre suivant est
 supérieur ou égal à 5.
+
+```catala
+champ d'application ContributionExceptionnelle:
+  définition taux_b sous condition texte sous forme Loi202512748_2025_02_16
+  conséquence égal à 41,2 %
+  définition seuil_b sous condition texte sous forme Loi202512748_2025_02_16
+  conséquence égal à 3 000 000 000 €
+  définition seuil_lissage_b sous condition texte sous forme Loi202512748_2025_02_16
+  conséquence égal à 3 100 000 000 €
+```
 
 V. - Les réductions et crédits d'impôt ainsi que les créances fiscales de
 toute nature ne sont pas imputables sur la contribution exceptionnelle.
@@ -185,6 +306,12 @@ Si le montant du versement anticipé est supérieur à la contribution
 exceptionnelle due au titre de l'exercice ou de la période d'imposition,
 l'excédent est restitué dans un délai de trente jours à compter de la date
 mentionnée au A du présent VIII.
+
+```catala
+champ d'application VersementAnticipé:
+  définition fraction sous condition texte sous forme Loi202512748_2025_02_16
+  conséquence égal à 98 %
+```
 
 C. - L'intérêt de retard prévu à l'article 1727 du code général des impôts et
 la majoration prévue à l'article 1731 du même code sont appliqués à la
@@ -217,6 +344,12 @@ I. - Il est institué, au titre des deux premiers exercices clos à compter du
 31 décembre 2025, une contribution exceptionnelle sur les bénéfices des
 grandes entreprises.
 
+```catala
+champ d'application ContributionExceptionnelle:
+  définition nombre_d_exercices sous condition texte sous forme Loi202512748_2026_02_21
+  conséquence égal à 2
+```
+
 II. - Sont redevables de la contribution exceptionnelle les redevables de
 l'impôt sur les sociétés prévu à l'article 205 du code général des impôts qui
 réalisent un chiffre d'affaires supérieur ou égal à 1 milliard d'euros au
@@ -233,6 +366,14 @@ sociétés membres de ce groupe.
 Pour les redevables qui sont placés sous le régime prévu aux mêmes articles
 223 A ou 223 A bis, la contribution exceptionnelle est due par la société
 mère.
+
+```catala
+champ d'application ContributionExceptionnelle:
+  définition seuil_premier sous condition texte sous forme Loi202512748_2026_02_21
+  conséquence égal à 1 000 000 000 €
+  définition seuil_second sous condition texte sous forme Loi202512748_2026_02_21
+  conséquence égal à 1 500 000 000 €
+```
 
 III. - L'assiette de la contribution exceptionnelle est égale à la moyenne de
 l'impôt sur les sociétés dû au titre de l'exercice au cours duquel la
@@ -273,6 +414,18 @@ présent A est exprimé avec deux décimales après la virgule. Le deuxième
 chiffre après la virgule est augmenté d'une unité si le chiffre suivant est
 supérieur ou égal à 5.
 
+```catala
+champ d'application ContributionExceptionnelle:
+  définition taux_a sous condition texte sous forme Loi202512748_2026_02_21
+  conséquence égal à 20,6 %
+  définition seuil_lissage_premier sous condition texte sous forme Loi202512748_2026_02_21
+  conséquence égal à 1 100 000 000 €
+  définition seuil_lissage_second sous condition texte sous forme Loi202512748_2026_02_21
+  conséquence égal à 1 600 000 000 €
+  définition écart_lissage sous condition texte sous forme Loi202512748_2026_02_21
+  conséquence égal à 100 000 000 €
+```
+
 B. - Pour les redevables dont le chiffre d'affaires au titre de l'exercice au
 cours duquel la contribution est due ou au titre de l'exercice précédent est
 supérieur ou égal à 3 milliards d'euros, le taux de la contribution
@@ -292,6 +445,16 @@ Le taux déterminé en application de la formule prévue au troisième alinéa d
 présent B est exprimé avec deux décimales après la virgule. Le deuxième
 chiffre après la virgule est augmenté d'une unité si le chiffre suivant est
 supérieur ou égal à 5.
+
+```catala
+champ d'application ContributionExceptionnelle:
+  définition taux_b sous condition texte sous forme Loi202512748_2026_02_21
+  conséquence égal à 41,2 %
+  définition seuil_b sous condition texte sous forme Loi202512748_2026_02_21
+  conséquence égal à 3 000 000 000 €
+  définition seuil_lissage_b sous condition texte sous forme Loi202512748_2026_02_21
+  conséquence égal à 3 100 000 000 €
+```
 
 V. - Les réductions et crédits d'impôt ainsi que les créances fiscales de
 toute nature ne sont pas imputables sur la contribution exceptionnelle.
@@ -321,6 +484,12 @@ exceptionnelle due au titre de l'exercice ou de la période d'imposition,
 l'excédent est restitué dans un délai de trente jours à compter de la date
 mentionnée au A du présent VIII.
 
+```catala
+champ d'application VersementAnticipé:
+  définition fraction sous condition texte sous forme Loi202512748_2026_02_21
+  conséquence égal à 98 %
+```
+
 C. - L'intérêt de retard prévu à l'article 1727 du code général des impôts et
 la majoration prévue à l'article 1731 du même code sont appliqués à la
 différence entre, d'une part, 98 % du montant de la contribution
@@ -339,6 +508,141 @@ déduction de l'impôt sur les sociétés. Pour la société mère d'un groupe
 mentionné aux articles 223 A ou 223 A bis du code général des impôts, le
 compte de résultat prévisionnel s'entend de la somme des comptes de résultat
 prévisionnels des sociétés membres du groupe.
+
+```catala
+# Calcul commun aux deux rédactions tenues : leurs différences (nombre
+# d'exercices, seuil et lissage du second exercice) sont définies sous
+# chacune.
+champ d'application ContributionExceptionnelle:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # Avant la première rédaction : pas de contribution.
+  définition nombre_d_exercices sous condition texte sous forme AucunTexte
+  conséquence égal à 0
+  définition seuil_premier sous condition texte sous forme AucunTexte
+  conséquence égal à 0 €
+  définition seuil_second sous condition texte sous forme AucunTexte
+  conséquence égal à 0 €
+  définition taux_a sous condition texte sous forme AucunTexte
+  conséquence égal à 0 %
+  définition seuil_lissage_premier sous condition texte sous forme AucunTexte
+  conséquence égal à 0 €
+  définition seuil_lissage_second sous condition texte sous forme AucunTexte
+  conséquence égal à 0 €
+  définition écart_lissage sous condition texte sous forme AucunTexte
+  conséquence égal à 1 €
+  définition taux_b sous condition texte sous forme AucunTexte
+  conséquence égal à 0 %
+  définition seuil_b sous condition texte sous forme AucunTexte
+  conséquence égal à 0 €
+  définition seuil_lissage_b sous condition texte sous forme AucunTexte
+  conséquence égal à 0 €
+
+  définition plus_élevé égal à
+    si chiffre_affaires > chiffre_affaires_précédent
+    alors chiffre_affaires
+    sinon chiffre_affaires_précédent
+
+  # I : « au titre du premier exercice » ou « des deux premiers exercices
+  # clos à compter du 31 décembre 2025 ».
+  définition exercice_concerné égal à
+    applicable
+    et date_appréciation >= |2025-12-31|
+    et exercices_clos_auparavant >= 0
+    et exercices_clos_auparavant < nombre_d_exercices
+  définition second_exercice égal à
+    exercice_concerné et exercices_clos_auparavant = 1
+
+  # II : 1 milliard d'euros au titre du premier exercice ou de l'exercice
+  # précédent ; 1,5 milliard d'euros au titre du second exercice.
+  définition redevable égal à
+    exercice_concerné et
+    (si second_exercice
+     alors chiffre_affaires >= seuil_second
+     sinon plus_élevé >= seuil_premier)
+
+  # « exprimé avec deux décimales après la virgule » ; « augmenté d'une
+  # unité si le chiffre suivant est supérieur ou égal à 5 ».
+  définition arrondi_taux de t égal à (arrondi de (t * 10000,0)) / 10000,0
+
+  # IV.
+  définition taux égal à
+    si non redevable alors 0,0
+    # A, troisième alinéa : second exercice, entre 1,5 et 1,6 milliard.
+    sinon si second_exercice et chiffre_affaires < seuil_lissage_second
+    alors arrondi_taux de
+      (taux_a * ((chiffre_affaires - seuil_second) / écart_lissage))
+    # B : 3 milliards d'euros ou plus au titre de l'un des exercices.
+    sinon si plus_élevé >= seuil_b
+    alors
+      (si plus_élevé < seuil_lissage_b
+       alors arrondi_taux de
+         (taux_a + (taux_b - taux_a) * ((plus_élevé - seuil_b) / écart_lissage))
+       sinon taux_b)
+    # A, deuxième alinéa : premier exercice, entre 1 et 1,1 milliard.
+    sinon si non second_exercice et plus_élevé < seuil_lissage_premier
+    alors arrondi_taux de
+      (taux_a * ((plus_élevé - seuil_premier) / écart_lissage))
+    sinon taux_a
+
+  # III : moyenne de l'impôt des deux exercices ; VII : établie comme
+  # l'impôt sur les sociétés, arrondie à l'euro (article 1657).
+  définition assiette égal à
+    si non redevable alors 0 €
+    sinon (résultat de Cgi_1657.ArrondiCotisation avec {
+      -- date_appréciation: date_appréciation
+      -- montant: (impôt + impôt_précédent) / 2,0 }).montant_arrondi
+  définition contribution égal à
+    si non redevable alors 0 €
+    sinon (résultat de Cgi_1657.ArrondiCotisation avec {
+      -- date_appréciation: date_appréciation
+      -- montant: assiette * taux }).montant_arrondi
+
+champ d'application VersementAnticipé:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition fraction sous condition texte sous forme AucunTexte
+  conséquence égal à 0 %
+
+  # VIII, B : « 98 % du montant de la contribution exceptionnelle estimé »
+  définition versement_anticipé égal à contribution_estimée * fraction
+
+  # VIII, A : « au plus tard à la date prévue au deuxième alinéa du 2 de
+  # l'article 1668 »
+  définition date_limite_solde égal à
+    (résultat de Cgi_1668.DateSolde avec
+      { -- date_appréciation: date_appréciation }).date_limite
+  définition solde égal à
+    si applicable et contribution_due > versement_payé
+    alors contribution_due - versement_payé
+    sinon 0 €
+  # VIII, B, second alinéa : « l'excédent est restitué dans un délai de
+  # trente jours à compter de la date mentionnée au A »
+  définition excédent_restitué égal à
+    si applicable et versement_payé > contribution_due
+    alors versement_payé - contribution_due
+    sinon 0 €
+  définition date_limite_restitution égal à date_limite_solde + 30 jour
+
+  # VIII, C : différence entre 98 % de la contribution due et 98 % de la
+  # contribution estimée, « supérieure à 20 % du montant de la contribution
+  # et à 1,2 million d'euros » ; pas d'intérêt ni de majoration si
+  # l'estimation vient du compte de résultat prévisionnel révisé.
+  définition insuffisance égal à
+    si contribution_due * fraction > contribution_estimée * fraction
+    alors contribution_due * fraction - contribution_estimée * fraction
+    sinon 0 €
+  définition intérêt_et_majoration égal à
+    applicable
+    et insuffisance > contribution_due * 20 %
+    et insuffisance > 1 200 000 €
+    et non estimation_par_compte_prévisionnel
+```
 
 IX. - A modifié les dispositions suivantes :
 
@@ -390,4 +694,168 @@ champ d'application TestDouzeMois:
   assertion dix_huit_mois.chiffre_affaires_douze_mois = 1 200 000 000 €
   assertion jours.chiffre_affaires_douze_mois = 1 332 250 000 €
   assertion non veille.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestContribution:
+  résultat premier_exercice contenu ContributionExceptionnelle
+  résultat second_exercice contenu ContributionExceptionnelle
+  résultat second_sous_le_seuil contenu ContributionExceptionnelle
+  résultat second_en_2025 contenu ContributionExceptionnelle
+  résultat second_veille contenu ContributionExceptionnelle
+  résultat second_premier_jour contenu ContributionExceptionnelle
+  résultat troisième contenu ContributionExceptionnelle
+  résultat lissage_b contenu ContributionExceptionnelle
+  résultat taux_b contenu ContributionExceptionnelle
+  résultat second_lissage_a_malgré_b contenu ContributionExceptionnelle
+  résultat sous_le_seuil contenu ContributionExceptionnelle
+  résultat au_seuil contenu ContributionExceptionnelle
+  résultat arrondi_du_taux contenu ContributionExceptionnelle
+  résultat clôture_veille contenu ContributionExceptionnelle
+  résultat avant contenu ContributionExceptionnelle
+
+champ d'application TestContribution:
+  # BOI-IS-AUT-60, § 270 : 20,6 % x 0,45 = 9,27 % ; 5 125 000 € x 9,27 %.
+  définition premier_exercice égal à résultat de ContributionExceptionnelle avec {
+    -- date_appréciation: |2025-12-31| -- exercices_clos_auparavant: 0
+    -- chiffre_affaires: 1 045 000 000 € -- chiffre_affaires_précédent: 1 020 000 000 €
+    -- impôt: 5 250 000 € -- impôt_précédent: 5 000 000 € }
+  # BOI-IS-AUT-60, § 275 : taux de 10,3 % ; assiette moyenne des deux
+  # exercices.
+  définition second_exercice égal à résultat de ContributionExceptionnelle avec {
+    -- date_appréciation: |2026-12-31| -- exercices_clos_auparavant: 1
+    -- chiffre_affaires: 1 550 000 000 € -- chiffre_affaires_précédent: 1 930 000 000 €
+    -- impôt: 5 250 000 € -- impôt_précédent: 9 000 000 € }
+  définition second_sous_le_seuil égal à résultat de ContributionExceptionnelle avec {
+    -- date_appréciation: |2026-12-31| -- exercices_clos_auparavant: 1
+    -- chiffre_affaires: 1 499 999 999,99 € -- chiffre_affaires_précédent: 2 000 000 000 €
+    -- impôt: 5 250 000 € -- impôt_précédent: 9 000 000 € }
+  # Rédaction de 2025 : un seul exercice.
+  définition second_en_2025 égal à résultat de ContributionExceptionnelle avec {
+    -- date_appréciation: |2025-12-31| -- exercices_clos_auparavant: 1
+    -- chiffre_affaires: 2 000 000 000 € -- chiffre_affaires_précédent: 2 000 000 000 €
+    -- impôt: 5 250 000 € -- impôt_précédent: 9 000 000 € }
+  définition second_veille égal à résultat de ContributionExceptionnelle avec {
+    -- date_appréciation: |2026-02-20| -- exercices_clos_auparavant: 1
+    -- chiffre_affaires: 2 000 000 000 € -- chiffre_affaires_précédent: 2 000 000 000 €
+    -- impôt: 5 250 000 € -- impôt_précédent: 9 000 000 € }
+  définition second_premier_jour égal à résultat de ContributionExceptionnelle avec {
+    -- date_appréciation: |2026-02-21| -- exercices_clos_auparavant: 1
+    -- chiffre_affaires: 2 000 000 000 € -- chiffre_affaires_précédent: 2 000 000 000 €
+    -- impôt: 5 250 000 € -- impôt_précédent: 9 000 000 € }
+  définition troisième égal à résultat de ContributionExceptionnelle avec {
+    -- date_appréciation: |2027-12-31| -- exercices_clos_auparavant: 2
+    -- chiffre_affaires: 2 000 000 000 € -- chiffre_affaires_précédent: 2 000 000 000 €
+    -- impôt: 5 250 000 € -- impôt_précédent: 9 000 000 € }
+  # 20,6 % + 20,6 % x 0,5 = 30,9 % ; au-delà de 2^31 centimes.
+  définition lissage_b égal à résultat de ContributionExceptionnelle avec {
+    -- date_appréciation: |2025-12-31| -- exercices_clos_auparavant: 0
+    -- chiffre_affaires: 3 050 000 000 € -- chiffre_affaires_précédent: 2 000 000 000 €
+    -- impôt: 400 000 000 € -- impôt_précédent: 300 000 000 € }
+  définition taux_b égal à résultat de ContributionExceptionnelle avec {
+    -- date_appréciation: |2025-12-31| -- exercices_clos_auparavant: 0
+    -- chiffre_affaires: 900 000 000 € -- chiffre_affaires_précédent: 3 100 000 000 €
+    -- impôt: 400 000 000 € -- impôt_précédent: 300 000 000 € }
+  # Second exercice entre 1,5 et 1,6 milliard : lissage du A même si
+  # l'exercice précédent dépasse 3 milliards.
+  définition second_lissage_a_malgré_b égal à résultat de ContributionExceptionnelle avec {
+    -- date_appréciation: |2026-12-31| -- exercices_clos_auparavant: 1
+    -- chiffre_affaires: 1 525 000 000 € -- chiffre_affaires_précédent: 3 500 000 000 €
+    -- impôt: 5 250 000 € -- impôt_précédent: 9 000 000 € }
+  définition sous_le_seuil égal à résultat de ContributionExceptionnelle avec {
+    -- date_appréciation: |2025-12-31| -- exercices_clos_auparavant: 0
+    -- chiffre_affaires: 999 999 999,99 € -- chiffre_affaires_précédent: 800 000 000 €
+    -- impôt: 5 250 000 € -- impôt_précédent: 5 000 000 € }
+  définition au_seuil égal à résultat de ContributionExceptionnelle avec {
+    -- date_appréciation: |2025-12-31| -- exercices_clos_auparavant: 0
+    -- chiffre_affaires: 800 000 000 € -- chiffre_affaires_précédent: 1 000 000 000 €
+    -- impôt: 5 250 000 € -- impôt_précédent: 5 000 000 € }
+  # 20,6 % x 0,12345678 = 2,5432 % : 2,54 %.
+  définition arrondi_du_taux égal à résultat de ContributionExceptionnelle avec {
+    -- date_appréciation: |2026-03-31| -- exercices_clos_auparavant: 0
+    -- chiffre_affaires: 1 012 345 678 € -- chiffre_affaires_précédent: 900 000 000 €
+    -- impôt: 1 000 001 € -- impôt_précédent: 0 € }
+  définition clôture_veille égal à résultat de ContributionExceptionnelle avec {
+    -- date_appréciation: |2025-12-30| -- exercices_clos_auparavant: 0
+    -- chiffre_affaires: 2 000 000 000 € -- chiffre_affaires_précédent: 2 000 000 000 €
+    -- impôt: 5 250 000 € -- impôt_précédent: 5 000 000 € }
+  définition avant égal à résultat de ContributionExceptionnelle avec {
+    -- date_appréciation: |2025-02-15| -- exercices_clos_auparavant: 0
+    -- chiffre_affaires: 2 000 000 000 € -- chiffre_affaires_précédent: 2 000 000 000 €
+    -- impôt: 5 250 000 € -- impôt_précédent: 5 000 000 € }
+  assertion premier_exercice.redevable
+  assertion premier_exercice.taux = 0,0927
+  assertion premier_exercice.assiette = 5 125 000 €
+  assertion premier_exercice.contribution = 475 088 €
+  assertion second_exercice.second_exercice
+  assertion second_exercice.taux = 0,103
+  assertion second_exercice.assiette = 7 125 000 €
+  assertion second_exercice.contribution = 733 875 €
+  assertion non second_sous_le_seuil.redevable
+  assertion second_sous_le_seuil.contribution = 0 €
+  assertion non second_en_2025.exercice_concerné
+  assertion non second_veille.exercice_concerné
+  assertion second_premier_jour.redevable
+  assertion second_premier_jour.taux = 0,206
+  assertion non troisième.exercice_concerné
+  assertion lissage_b.taux = 0,309
+  assertion lissage_b.contribution = 108 150 000 €
+  assertion taux_b.taux = 0,412
+  assertion second_lissage_a_malgré_b.taux = 0,0515
+  assertion non sous_le_seuil.redevable
+  assertion au_seuil.redevable
+  assertion au_seuil.taux = 0,0
+  assertion arrondi_du_taux.taux = 0,0254
+  assertion arrondi_du_taux.assiette = 500 001 €
+  assertion arrondi_du_taux.contribution = 12 700 €
+  assertion non clôture_veille.exercice_concerné
+  assertion non avant.applicable
+  assertion avant.contribution = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersementAnticipé:
+  résultat excédent contenu VersementAnticipé
+  résultat insuffisant contenu VersementAnticipé
+  résultat prévisionnel contenu VersementAnticipé
+  résultat sous_le_million contenu VersementAnticipé
+  résultat avant contenu VersementAnticipé
+
+champ d'application TestVersementAnticipé:
+  définition excédent égal à résultat de VersementAnticipé avec {
+    -- date_appréciation: |2026-12-31| -- contribution_estimée: 10 000 000 €
+    -- contribution_due: 9 000 000 € -- versement_payé: 9 800 000 €
+    -- estimation_par_compte_prévisionnel: faux }
+  définition insuffisant égal à résultat de VersementAnticipé avec {
+    -- date_appréciation: |2025-12-31| -- contribution_estimée: 2 000 000 €
+    -- contribution_due: 10 000 000 € -- versement_payé: 1 960 000 €
+    -- estimation_par_compte_prévisionnel: faux }
+  définition prévisionnel égal à résultat de VersementAnticipé avec {
+    -- date_appréciation: |2025-12-31| -- contribution_estimée: 2 000 000 €
+    -- contribution_due: 10 000 000 € -- versement_payé: 1 960 000 €
+    -- estimation_par_compte_prévisionnel: vrai }
+  # Différence de 1 078 000 € : plus de 20 % mais pas plus de 1,2 M€.
+  définition sous_le_million égal à résultat de VersementAnticipé avec {
+    -- date_appréciation: |2026-06-30| -- contribution_estimée: 3 900 000 €
+    -- contribution_due: 5 000 000 € -- versement_payé: 3 822 000 €
+    -- estimation_par_compte_prévisionnel: faux }
+  définition avant égal à résultat de VersementAnticipé avec {
+    -- date_appréciation: |2025-02-15| -- contribution_estimée: 3 900 000 €
+    -- contribution_due: 5 000 000 € -- versement_payé: 3 822 000 €
+    -- estimation_par_compte_prévisionnel: faux }
+  assertion excédent.versement_anticipé = 9 800 000 €
+  assertion excédent.date_limite_solde = |2027-05-15|
+  assertion excédent.excédent_restitué = 800 000 €
+  assertion excédent.date_limite_restitution = |2027-06-14|
+  assertion excédent.solde = 0 €
+  assertion insuffisant.solde = 8 040 000 €
+  assertion insuffisant.insuffisance = 7 840 000 €
+  assertion insuffisant.intérêt_et_majoration
+  assertion non prévisionnel.intérêt_et_majoration
+  assertion sous_le_million.insuffisance = 1 078 000 €
+  assertion non sous_le_million.intérêt_et_majoration
+  assertion non avant.applicable
+  assertion avant.solde = 0 €
 ```

@@ -1,5 +1,7 @@
 > Module Cgi_1668_d
 
+> Usage de Cgi_1668
+
 ## Code général des impôts, article 1668 D
 
 _Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section I : Impôts directs et taxes assimilées ; II : Exigibilité de l'impôt ; 1 quater : Contribution sociale sur l'impôt sur les sociétés. Droits et pénalités_
@@ -13,11 +15,19 @@ dit aussi si l'entreprise peut se dispenser de nouveaux versements : ceux
 déjà payés atteignent la contribution qu'elle prévoit de devoir (I,
 quatrième alinéa).
 
+**Paiement avec le solde (I, deuxième alinéa).** Le champ
+SoldeDeLaContribution donne le jour limite de paiement de la contribution, la
+date prévue au 2 de l'article 1668 pour le solde de l'impôt sur les sociétés
+(module Cgi_1668, le 15 du quatrième mois qui suit la clôture), et le solde à
+payer : la contribution moins les versements anticipés payés.
+
 Lectures retenues. Le texte fixe le total des quatre versements, payés aux
 dates des acomptes d'impôt sur les sociétés, sans dire la part de chacun : le
 champ rend le total. L'abattement (763 000 € par période de douze mois, voir
 Cgi_235_ter_zc) est une entrée. Le texte ne dit pas comment arrondir : le
-produit est arrondi au centime le plus proche.
+produit est arrondi au centime le plus proche. Les versements anticipés qui
+dépassent la contribution forment un excédent ; le texte ne dit pas comment
+il est restitué : il est rendu en résultat, sans date.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -53,6 +63,18 @@ déclaration champ d'application VersementsAnticipés:
   résultat montant_des_versements contenu argent
   résultat nombre_de_versements contenu entier
   résultat dispense_de_nouveaux_versements contenu booléen
+
+déclaration champ d'application SoldeDeLaContribution:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Contribution due au titre de l'exercice (article 235 ter ZC).
+  entrée contribution contenu argent
+  entrée versements_anticipés_payés contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat date_limite contenu date
+  résultat solde contenu argent
+  résultat excédent contenu argent
 ```
 
 ### Texte applicable
@@ -76,6 +98,27 @@ comme l'impôt sur les sociétés et sous les mêmes garanties et sanctions.
 Elle est payée spontanément au comptable public compétent, au plus tard à la
 date prévue au 2 de l'article 1668 pour le versement du solde de liquidation
 de l'impôt sur les sociétés.
+
+```catala
+champ d'application SoldeDeLaContribution:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « au plus tard à la date prévue au 2 de l'article 1668 pour le versement
+  # du solde de liquidation de l'impôt sur les sociétés »
+  définition date_limite égal à
+    (résultat de Cgi_1668.DateSolde avec
+      { -- date_appréciation: date_appréciation }).date_limite
+  définition solde égal à
+    si applicable et contribution > versements_anticipés_payés
+    alors contribution - versements_anticipés_payés
+    sinon 0 €
+  définition excédent égal à
+    si applicable et versements_anticipés_payés > contribution
+    alors versements_anticipés_payés - contribution
+    sinon 0 €
+```
 
 Elle donne lieu au préalable à quatre versements anticipés aux dates prévues
 pour le paiement des acomptes d'impôt sur les sociétés de l'exercice ou de la
@@ -128,6 +171,42 @@ champ d'application VersementsAnticipés:
 ```
 
 ### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestSolde:
+  résultat décembre contenu SoldeDeLaContribution
+  résultat excédent contenu SoldeDeLaContribution
+  résultat premier_jour contenu SoldeDeLaContribution
+  résultat avant contenu SoldeDeLaContribution
+  résultat grands_montants contenu SoldeDeLaContribution
+
+champ d'application TestSolde:
+  définition décembre égal à résultat de SoldeDeLaContribution avec {
+    -- date_appréciation: |2026-12-31| -- contribution: 30 000 €
+    -- versements_anticipés_payés: 22 000 € }
+  définition excédent égal à résultat de SoldeDeLaContribution avec {
+    -- date_appréciation: |2026-06-30| -- contribution: 20 000 €
+    -- versements_anticipés_payés: 22 000 € }
+  définition premier_jour égal à résultat de SoldeDeLaContribution avec {
+    -- date_appréciation: |2020-01-01| -- contribution: 20 000 €
+    -- versements_anticipés_payés: 0 € }
+  définition avant égal à résultat de SoldeDeLaContribution avec {
+    -- date_appréciation: |2010-04-30| -- contribution: 20 000 €
+    -- versements_anticipés_payés: 0 € }
+  définition grands_montants égal à résultat de SoldeDeLaContribution avec {
+    -- date_appréciation: |2026-12-31| -- contribution: 40 000 000,01 €
+    -- versements_anticipés_payés: 10 000 000 € }
+  assertion décembre.date_limite = |2027-05-15|
+  assertion décembre.solde = 8 000 €
+  assertion excédent.date_limite = |2026-10-15|
+  assertion excédent.solde = 0 €
+  assertion excédent.excédent = 2 000 €
+  assertion premier_jour.solde = 20 000 €
+  assertion non avant.applicable
+  assertion avant.solde = 0 €
+  assertion grands_montants.solde = 30 000 000,01 €
+```
 
 ```catala
 #[test]

@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../README.md) › [Première Partie : Impôts d'État](../../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../../README.md) › [Chapitre premier : Impôt sur le revenu](../../README.md) › [Section V : Calcul de l'impôt](../README.md)
 
-72 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+72 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -11,7 +11,7 @@
 - [19° sexies : Réduction d'impôt accordée au titre des dépenses relatives aux travaux de conservation ou de restauration d'objets mobiliers classés monuments historiques](19_sexies/README.md): 1 article
 - [19° decies : Réduction d'impôt accordée au titre des investissements locatifs](19_decies/README.md): 4 articles
 - [19° : Réduction d'impôt accordée au titre des prestations compensatoires réglées en capital ou par attribution d'un bien ou d'un droit](19/README.md): 1 article
-- [1° : Imputation des retenues à la source et crédits d'impôt](1/README.md): 17 articles
+- [1° : Imputation des retenues à la source et crédits d'impôt](1/README.md): 17 articles, 1 in Catala
 - [3° : Réduction d'impôt accordée au titre des cotisations versées aux organisations syndicales](3/README.md): 1 article
 - [6° : Réduction d'impôt accordée au titre des frais de scolarité des enfants poursuivant des études secondaires ou supérieures](6/README.md): 1 article
 - [16° : Réduction d'impôt accordée au titre des dépenses afférentes à la dépendance](16/README.md): 1 article

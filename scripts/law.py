@@ -649,7 +649,9 @@ def held_articles(db, errors):
         d, name = place(code, last[4], num, ".catala_fr")
         if os.path.join(d, name) != f:
             errors.append(f"{rel(f)}: {code} {num} belongs at {rel(os.path.join(d, name))}")
-        for art_id, debut in db.execute("SELECT id, debut FROM art WHERE code=? AND num=? AND debut>? ORDER BY debut", (code, num, last[2])):
+        # A version that ends before it starts (MODIFIE_MORT_NE, stillborn)
+        # never applies: it is not asked for.
+        for art_id, debut in db.execute("SELECT id, debut FROM art WHERE code=? AND num=? AND debut>? AND fin>debut ORDER BY debut", (code, num, last[2])):
             errors.append(f"{rel(f)}: version {art_id} from {debut} is not held (the law changed: add it to the rule)")
         held[f] = (code, num, versions)
     return held

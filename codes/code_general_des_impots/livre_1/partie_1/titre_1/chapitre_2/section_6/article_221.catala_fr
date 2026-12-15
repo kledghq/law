@@ -1,0 +1,546 @@
+> Module Cgi_221
+
+> Usage de Cgi_201
+
+## Code général des impôts, article 221
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre II : Impôt sur les bénéfices des sociétés et autres personnes morales ; Section VI : Etablissement de l'impôt_
+
+**What this article computes.** Versions held: one section per version
+below. Before 2020-01-01, no rule: TexteApplicable gives AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi221_2020_01_01
+  -- Cgi221_2025_06_19
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Événement:
+  # 2, premier alinéa.
+  -- Dissolution
+  -- TransformationEnPersonneMoraleNouvelle
+  -- ApportEnSociété
+  -- Fusion
+  # Transfert du siège ou d'un établissement dans un État autre qu'un État
+  # de l'Union européenne ou de l'Espace économique européen ayant conclu la
+  # convention d'assistance au recouvrement.
+  -- TransfertHorsUnion
+  # 2, deuxième alinéa : la société cesse totalement ou partiellement d'être
+  # soumise à l'impôt au taux normal.
+  -- SortieDuTauxNormal
+  # 2, troisième alinéa : transfert d'un actif, du siège ou d'un
+  # établissement dans un État de l'Union ou de l'Espace économique européen
+  # ayant conclu la convention.
+  -- TransfertDansLUnion
+  # 2 bis : objet conforme à l'article 1655 ter.
+  -- ObjetDeLArticle1655Ter
+  # 2 ter : transformation en groupement d'intérêt économique.
+  -- TransformationEnGroupementDIntérêtÉconomique
+  # 2 quater : transformation en société d'investissement à capital
+  # variable d'une société non exonérée.
+  -- TransformationEnSicav
+  # 3 : changement de nationalité et transfert du siège décidés par
+  # l'assemblée générale selon l'article L. 225-97 du code de commerce.
+  -- TransfertDécidéSelonL225_97
+  # 5 : changement de l'objet social ou de l'activité réelle, ou disparition
+  # des moyens de production pendant plus de douze mois.
+  -- ChangementDObjetOuDActivité
+
+déclaration champ d'application ImpositionImmédiate:
+  # Jour de l'événement, devenu définitif.
+  entrée date_appréciation contenu date
+  entrée événement contenu Événement
+  # Impôt sur les sociétés afférent aux plus-values du transfert dans
+  # l'Union (2, troisième alinéa).
+  entrée impôt_sur_les_plus_values contenu argent
+  # Demande expresse de paiement fractionné (b).
+  entrée paiement_fractionné contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # Imposition dans les conditions des 1 et 3 de l'article 201.
+  résultat cessation contenu booléen
+  résultat date_limite_déclaration contenu date
+  résultat paiement_dans_les_deux_mois contenu booléen
+  résultat date_limite_paiement contenu date
+  résultat premier_paiement contenu argent
+  # Chacune des quatre fractions suivantes, sauf la dernière.
+  résultat fraction_annuelle contenu argent
+  résultat dernière_fraction contenu argent
+  résultat nombre_de_fractions contenu entier
+
+déclaration énumération Opération:
+  -- AdjonctionDActivité
+  -- AbandonOuTransfertDActivité
+
+déclaration champ d'application ChangementDActivitéRéelle:
+  entrée date_appréciation contenu date
+  entrée opération contenu Opération
+  # Exercice précédant celui de l'opération.
+  entrée chiffre_affaires_avant contenu argent
+  entrée effectif_avant contenu décimal
+  entrée actif_immobilisé_brut_avant contenu argent
+  # Exercice de la survenance ou exercice suivant.
+  entrée chiffre_affaires_après contenu argent
+  entrée effectif_après contenu décimal
+  entrée actif_immobilisé_brut_après contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat critère_chiffre_affaires contenu booléen
+  résultat critère_effectif_et_actif contenu booléen
+  résultat changement contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Cgi221_2020_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-06-19|
+  conséquence égal à Cgi221_2025_06_19
+```
+
+### Version du 2020-01-01 au 2025-06-19 | LEGIARTI000041468005
+
+1 L'impôt sur les sociétés est établi dans les mêmes conditions et sous les
+mêmes sanctions que l'impôt sur le revenu (bénéfices industriels et
+commerciaux, régime d'imposition d'après le bénéfice réel ou d'après le régime
+simplifié).
+
+2 En cas de dissolution, de transformation entraînant la création d'une
+personne morale nouvelle, d'apport en société, de fusion, de transfert du
+siège ou d'un établissement dans un Etat étranger autre qu'un Etat membre de
+l'Union européenne ou qu'un Etat partie à l'accord sur l'Espace économique
+européen ayant conclu avec la France une convention d'assistance mutuelle en
+matière de recouvrement ayant une portée similaire à celle prévue par la
+directive 2010/24/UE du Conseil du 16 mars 2010 concernant l'assistance
+mutuelle en matière de recouvrement des créances relatives aux taxes, impôts,
+droits et autres mesures, l'impôt sur les sociétés est établi dans les
+conditions prévues aux 1 et 3 de l'article 201.
+
+Il en est de même, sous réserve des dispositions de l'article 221 bis, lorsque
+les sociétés ou organismes mentionnés aux articles 206 à 208 quinquies, 239,
+239 bis AA et 239 bis AB cessent totalement ou partiellement d'être soumis à
+l'impôt sur les sociétés au taux prévu au deuxième alinéa du I de l'article
+219.
+
+Lorsque le transfert d'un actif, du siège ou d'un établissement s'effectue
+dans un autre Etat membre de l'Union européenne ou dans un Etat partie à
+l'accord sur l'Espace économique européen ayant conclu avec la France une
+convention d'assistance mutuelle en matière de recouvrement ayant une portée
+similaire à celle prévue par la directive 2010/24/UE du Conseil du 16 mars
+2010 précitée, l'impôt sur les sociétés calculé à raison des plus-values
+latentes constatées sur les éléments de l'actif immobilisé transférés et des
+plus-values en report ou en sursis d'imposition est acquitté dans les deux
+mois suivant le transfert des actifs :
+
+a) Soit pour la totalité de son montant ;
+
+b) Soit, sur demande expresse de la société, pour le cinquième de son montant.
+Le solde est acquitté par fractions égales au plus tard à la date anniversaire
+du premier paiement au cours des quatre années suivantes. Le solde des
+fractions dues en application de la première phrase du présent b peut être
+versé à tout moment, en une seule fois, avant chaque date anniversaire du
+premier paiement.
+
+L'impôt devient immédiatement exigible lorsque intervient, dans le délai de
+cinq ans, la cession des actifs ou leur transfert dans un autre Etat que ceux
+mentionnés au troisième alinéa du présent 2 ou la dissolution de la société.
+L'impôt devient également exigible en cas de non-respect de l'une des
+échéances de paiement.
+
+La société adresse chaque année au service des impôts des non-résidents un
+état conforme au modèle fourni par l'administration faisant apparaître les
+renseignements nécessaires au suivi des plus-values latentes sur les éléments
+de l'actif immobilisé transférés, mentionnées au troisième alinéa.
+
+2 bis Qu'elle s'accompagne ou non d'un changement de forme juridique, la
+modification des statuts tendant à assigner à une société quelconque un objet
+conforme aux prévisions de l'article 1655 ter est assimilée, du point de vue
+fiscal, à une cessation d'entreprise.
+
+2 ter La transformation d'une société de capitaux ou d'une association
+constituée conformément à la loi du 1er juillet 1901 en groupement d'intérêt
+économique est considérée comme une cessation d'entreprise et entraîne
+l'établissement de l'impôt sur les sociétés dans les conditions prévues aux 1
+et 3 l'article 201.
+
+2 quater La transformation en société d'investissement à capital variable
+d'une société non exonérée de l'impôt sur les sociétés entraîne les mêmes
+conséquences fiscales que la liquidation de la société transformée.
+
+3 Le changement de nationalité d'une société par actions et le transfert de
+son siège social à l'étranger n'entraînent pas l'application des dispositions
+du premier alinéa du 2, lorsqu'ils sont décidés par l'assemblée générale dans
+les conditions prévues à l'article L. 225-97 du code de commerce.
+
+4 (Disposition périmée).
+
+5. a) Le changement de l'objet social ou de l'activité réelle d'une société
+emporte cessation d'entreprise. Il en est de même en cas de disparition des
+moyens de production nécessaires à la poursuite de l'exploitation pendant une
+durée de plus de douze mois, sauf en cas de force majeure, ou lorsque cette
+disparition est suivie d'une cession de la majorité des droits sociaux.
+
+Toutefois, dans les situations mentionnées au premier alinéa du présent a,
+l'article 221 bis est applicable, sauf en ce qui concerne les provisions dont
+la déduction est prévue par des dispositions légales particulières.
+
+b) Le changement d'activité réelle d'une société s'entend notamment :
+
+1°) De l'adjonction d'une activité entraînant, au titre de l'exercice de sa
+survenance ou de l'exercice suivant, une augmentation de plus de 50 % par
+rapport à l'exercice précédant celui de l'adjonction :
+
+soit du chiffre d'affaires de la société ;
+
+soit de l'effectif moyen du personnel et du montant brut des éléments de
+l'actif immobilisé de la société ;
+
+2°) De l'abandon ou du transfert, même partiel, d'une ou de plusieurs
+activités entraînant, au titre de l'exercice de sa survenance ou de l'exercice
+suivant, une diminution de plus de 50 % par rapport à l'exercice précédant
+celui de l'abandon ou du transfert :
+
+soit du chiffre d'affaires de la société ;
+
+soit de l'effectif moyen du personnel et du montant brut des éléments de
+l'actif immobilisé de la société.
+
+c) Sur agrément délivré par le ministre chargé du budget selon les modalités
+prévues à l'article 1649 nonies, ne sont pas considérées comme emportant
+cessation d'entreprise :
+
+1°) La disparition temporaire des moyens de production pendant une durée de
+plus de douze mois mentionnée au a lorsque l'interruption et la reprise sont
+justifiées par des motivations principales autres que fiscales ;
+
+2°) Les opérations mentionnées au b lorsqu'elles sont indispensables à la
+poursuite de l'activité à l'origine des déficits et à la pérennité des
+emplois.
+
+6 Lorsqu'une société d'intérêt collectif agricole renonce au statut défini aux
+articles L. 531-1 à L. 535-4 du code rural et de la pêche maritime, les
+dispositions du premier alinéa du 2 ne s'appliquent pas si cette renonciation
+ne s'accompagne pas d'un changement de régime fiscal.
+
+### Version à compter du 2025-06-19 | LEGIARTI000051765018
+
+1 L'impôt sur les sociétés est établi dans les mêmes conditions et sous les
+mêmes sanctions que l'impôt sur le revenu (bénéfices industriels et
+commerciaux, régime d'imposition d'après le bénéfice réel ou d'après le régime
+simplifié).
+
+2 En cas de dissolution, de transformation entraînant la création d'une
+personne morale nouvelle, d'apport en société, de fusion, de transfert du
+siège ou d'un établissement dans un Etat étranger autre qu'un Etat membre de
+l'Union européenne ou qu'un Etat partie à l'accord sur l'Espace économique
+européen ayant conclu avec la France une convention d'assistance mutuelle en
+matière de recouvrement ayant une portée similaire à celle prévue par la
+directive 2010/24/UE du Conseil du 16 mars 2010 concernant l'assistance
+mutuelle en matière de recouvrement des créances relatives aux taxes, impôts,
+droits et autres mesures, l'impôt sur les sociétés est établi dans les
+conditions prévues aux 1 et 3 de l'article 201.
+
+```catala
+# Les deux rédactions tenues ont les mêmes règles pour ces calculs : le code
+# est écrit une fois, sous la dernière.
+champ d'application ImpositionImmédiate:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition cessation égal à
+    applicable et
+    (selon événement sous forme
+    -- Dissolution: vrai
+    -- TransformationEnPersonneMoraleNouvelle: vrai
+    -- ApportEnSociété: vrai
+    -- Fusion: vrai
+    -- TransfertHorsUnion: vrai
+    -- SortieDuTauxNormal: vrai
+    -- ObjetDeLArticle1655Ter: vrai
+    -- TransformationEnGroupementDIntérêtÉconomique: vrai
+    -- TransformationEnSicav: vrai
+    -- ChangementDObjetOuDActivité: vrai
+    -- TransfertDansLUnion: faux
+    -- TransfertDécidéSelonL225_97: faux)
+
+  # Article 201, 1 et 3 : soixante jours à compter de l'événement, compté
+  # comme une cessation.
+  définition date_limite_déclaration égal à
+    (résultat de Cgi_201.DélaisDeCessation avec {
+      -- date_appréciation: date_appréciation
+      -- événement: Cgi_201.Événement.CessationDEntreprise
+           contenu date_appréciation }).date_limite_déclaration
+```
+
+Il en est de même, sous réserve des dispositions de l'article 221 bis, lorsque
+les sociétés ou organismes mentionnés aux articles 206 à 208 ter B, 239, 239
+bis AA et 239 bis AB cessent totalement ou partiellement d'être soumis à
+l'impôt sur les sociétés au taux prévu au deuxième alinéa du I de l'article
+219.
+
+Lorsque le transfert d'un actif, du siège ou d'un établissement s'effectue
+dans un autre Etat membre de l'Union européenne ou dans un Etat partie à
+l'accord sur l'Espace économique européen ayant conclu avec la France une
+convention d'assistance mutuelle en matière de recouvrement ayant une portée
+similaire à celle prévue par la directive 2010/24/UE du Conseil du 16 mars
+2010 précitée, l'impôt sur les sociétés calculé à raison des plus-values
+latentes constatées sur les éléments de l'actif immobilisé transférés et des
+plus-values en report ou en sursis d'imposition est acquitté dans les deux
+mois suivant le transfert des actifs :
+
+```catala
+champ d'application ImpositionImmédiate:
+  définition paiement_dans_les_deux_mois égal à
+    applicable et événement sous forme TransfertDansLUnion
+  définition date_limite_paiement égal à
+    Date.ajout_arrondi_inférieur de date_appréciation, 2 mois
+```
+
+a) Soit pour la totalité de son montant ;
+
+b) Soit, sur demande expresse de la société, pour le cinquième de son montant.
+Le solde est acquitté par fractions égales au plus tard à la date anniversaire
+du premier paiement au cours des quatre années suivantes. Le solde des
+fractions dues en application de la première phrase du présent b peut être
+versé à tout moment, en une seule fois, avant chaque date anniversaire du
+premier paiement.
+
+```catala
+champ d'application ImpositionImmédiate:
+  définition nombre_de_fractions égal à
+    si paiement_dans_les_deux_mois et paiement_fractionné alors 4 sinon 0
+  # a) « pour la totalité de son montant » ; b) « pour le cinquième de son
+  # montant »
+  définition premier_paiement égal à
+    si non paiement_dans_les_deux_mois alors 0 €
+    sinon si paiement_fractionné alors impôt_sur_les_plus_values / 5,0
+    sinon impôt_sur_les_plus_values
+  # « Le solde est acquitté par fractions égales »
+  définition fraction_annuelle égal à
+    si nombre_de_fractions = 0 alors 0 €
+    sinon (impôt_sur_les_plus_values - premier_paiement) / 4,0
+  définition dernière_fraction égal à
+    si nombre_de_fractions = 0 alors 0 €
+    sinon impôt_sur_les_plus_values - premier_paiement
+      - fraction_annuelle * 3,0
+```
+
+L'impôt devient immédiatement exigible lorsque intervient, dans le délai de
+cinq ans, la cession des actifs ou leur transfert dans un autre Etat que ceux
+mentionnés au troisième alinéa du présent 2 ou la dissolution de la société.
+L'impôt devient également exigible en cas de non-respect de l'une des
+échéances de paiement.
+
+La société adresse chaque année au service des impôts des non-résidents un
+état conforme au modèle fourni par l'administration faisant apparaître les
+renseignements nécessaires au suivi des plus-values latentes sur les éléments
+de l'actif immobilisé transférés, mentionnées au troisième alinéa.
+
+2 bis Qu'elle s'accompagne ou non d'un changement de forme juridique, la
+modification des statuts tendant à assigner à une société quelconque un objet
+conforme aux prévisions de l'article 1655 ter est assimilée, du point de vue
+fiscal, à une cessation d'entreprise.
+
+2 ter La transformation d'une société de capitaux ou d'une association
+constituée conformément à la loi du 1er juillet 1901 en groupement d'intérêt
+économique est considérée comme une cessation d'entreprise et entraîne
+l'établissement de l'impôt sur les sociétés dans les conditions prévues aux 1
+et 3 de l'article 201.
+
+2 quater La transformation en société d'investissement à capital variable
+d'une société non exonérée de l'impôt sur les sociétés entraîne les mêmes
+conséquences fiscales que la liquidation de la société transformée.
+
+3 Le changement de nationalité d'une société par actions et le transfert de
+son siège social à l'étranger n'entraînent pas l'application des dispositions
+du premier alinéa du 2, lorsqu'ils sont décidés par l'assemblée générale dans
+les conditions prévues à l'article L. 225-97 du code de commerce.
+
+4 (Disposition périmée).
+
+5. a) Le changement de l'objet social ou de l'activité réelle d'une société
+emporte cessation d'entreprise. Il en est de même en cas de disparition des
+moyens de production nécessaires à la poursuite de l'exploitation pendant une
+durée de plus de douze mois, sauf en cas de force majeure, ou lorsque cette
+disparition est suivie d'une cession de la majorité des droits sociaux.
+
+Toutefois, dans les situations mentionnées au premier alinéa du présent a,
+l'article 221 bis est applicable, sauf en ce qui concerne les provisions dont
+la déduction est prévue par des dispositions légales particulières.
+
+b) Le changement d'activité réelle d'une société s'entend notamment :
+
+1°) De l'adjonction d'une activité entraînant, au titre de l'exercice de sa
+survenance ou de l'exercice suivant, une augmentation de plus de 50 % par
+rapport à l'exercice précédant celui de l'adjonction :
+
+soit du chiffre d'affaires de la société ;
+
+soit de l'effectif moyen du personnel et du montant brut des éléments de
+l'actif immobilisé de la société ;
+
+2°) De l'abandon ou du transfert, même partiel, d'une ou de plusieurs
+activités entraînant, au titre de l'exercice de sa survenance ou de l'exercice
+suivant, une diminution de plus de 50 % par rapport à l'exercice précédant
+celui de l'abandon ou du transfert :
+
+soit du chiffre d'affaires de la société ;
+
+soit de l'effectif moyen du personnel et du montant brut des éléments de
+l'actif immobilisé de la société.
+
+```catala
+champ d'application ChangementDActivitéRéelle:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition critère_chiffre_affaires égal à
+    selon opération sous forme
+    -- AdjonctionDActivité:
+      chiffre_affaires_après > chiffre_affaires_avant * 1,5
+    -- AbandonOuTransfertDActivité:
+      chiffre_affaires_après < chiffre_affaires_avant * 0,5
+  définition critère_effectif_et_actif égal à
+    selon opération sous forme
+    -- AdjonctionDActivité:
+      effectif_après > effectif_avant * 1,5
+      et actif_immobilisé_brut_après > actif_immobilisé_brut_avant * 1,5
+    -- AbandonOuTransfertDActivité:
+      effectif_après < effectif_avant * 0,5
+      et actif_immobilisé_brut_après < actif_immobilisé_brut_avant * 0,5
+  définition changement égal à
+    applicable et (critère_chiffre_affaires ou critère_effectif_et_actif)
+```
+
+c) Sur agrément délivré par le ministre chargé du budget selon les modalités
+prévues à l'article 1649 nonies, ne sont pas considérées comme emportant
+cessation d'entreprise :
+
+1°) La disparition temporaire des moyens de production pendant une durée de
+plus de douze mois mentionnée au a lorsque l'interruption et la reprise sont
+justifiées par des motivations principales autres que fiscales ;
+
+2°) Les opérations mentionnées au b lorsqu'elles sont indispensables à la
+poursuite de l'activité à l'origine des déficits et à la pérennité des
+emplois.
+
+6 Lorsqu'une société d'intérêt collectif agricole renonce au statut défini aux
+articles L. 531-1 à L. 535-4 du code rural et de la pêche maritime, les
+dispositions du premier alinéa du 2 ne s'appliquent pas si cette renonciation
+ne s'accompagne pas d'un changement de régime fiscal.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestImposition:
+  résultat dissolution contenu ImpositionImmédiate
+  résultat premier_jour contenu ImpositionImmédiate
+  résultat avant contenu ImpositionImmédiate
+  résultat l225_97 contenu ImpositionImmédiate
+  résultat union_totalité contenu ImpositionImmédiate
+  résultat union_fractionné contenu ImpositionImmédiate
+
+champ d'application TestImposition:
+  définition dissolution égal à résultat de ImpositionImmédiate avec {
+    -- date_appréciation: |2026-06-30| -- événement: Dissolution
+    -- impôt_sur_les_plus_values: 0 € -- paiement_fractionné: faux }
+  # Premier jour de la première rédaction tenue, et sa veille.
+  définition premier_jour égal à résultat de ImpositionImmédiate avec {
+    -- date_appréciation: |2020-01-01| -- événement: TransformationEnGroupementDIntérêtÉconomique
+    -- impôt_sur_les_plus_values: 0 € -- paiement_fractionné: faux }
+  définition avant égal à résultat de ImpositionImmédiate avec {
+    -- date_appréciation: |2019-12-31| -- événement: Dissolution
+    -- impôt_sur_les_plus_values: 0 € -- paiement_fractionné: faux }
+  définition l225_97 égal à résultat de ImpositionImmédiate avec {
+    -- date_appréciation: |2025-06-19| -- événement: TransfertDécidéSelonL225_97
+    -- impôt_sur_les_plus_values: 0 € -- paiement_fractionné: faux }
+  définition union_totalité égal à résultat de ImpositionImmédiate avec {
+    -- date_appréciation: |2025-06-18| -- événement: TransfertDansLUnion
+    -- impôt_sur_les_plus_values: 100 000 € -- paiement_fractionné: faux }
+  # Au-delà de 2^31 centimes, cinquièmes arrondis au centime.
+  définition union_fractionné égal à résultat de ImpositionImmédiate avec {
+    -- date_appréciation: |2026-12-31| -- événement: TransfertDansLUnion
+    -- impôt_sur_les_plus_values: 30 000 000,03 € -- paiement_fractionné: vrai }
+  assertion dissolution.cessation
+  assertion dissolution.date_limite_déclaration = |2026-08-29|
+  assertion premier_jour.cessation
+  assertion non avant.applicable
+  assertion non avant.cessation
+  assertion non l225_97.cessation
+  assertion non union_totalité.cessation
+  assertion union_totalité.date_limite_paiement = |2025-08-18|
+  assertion union_totalité.premier_paiement = 100 000 €
+  assertion union_totalité.nombre_de_fractions = 0
+  assertion union_fractionné.date_limite_paiement = |2027-02-28|
+  assertion union_fractionné.premier_paiement = 6 000 000,01 €
+  assertion union_fractionné.fraction_annuelle = 6 000 000,01 €
+  assertion union_fractionné.dernière_fraction = 5 999 999,99 €
+  assertion union_fractionné.nombre_de_fractions = 4
+```
+
+```catala
+#[test]
+déclaration champ d'application TestChangementDActivité:
+  résultat adjonction contenu ChangementDActivitéRéelle
+  résultat adjonction_limite contenu ChangementDActivitéRéelle
+  résultat abandon_effectif contenu ChangementDActivitéRéelle
+  résultat abandon_effectif_seul contenu ChangementDActivitéRéelle
+
+champ d'application TestChangementDActivité:
+  définition adjonction égal à résultat de ChangementDActivitéRéelle avec {
+    -- date_appréciation: |2026-12-31| -- opération: AdjonctionDActivité
+    -- chiffre_affaires_avant: 1 000 000 € -- chiffre_affaires_après: 1 500 000,01 €
+    -- effectif_avant: 10,0 -- effectif_après: 10,0
+    -- actif_immobilisé_brut_avant: 500 000 € -- actif_immobilisé_brut_après: 500 000 € }
+  # « plus de 50 % » : 50 % tout juste ne suffit pas.
+  définition adjonction_limite égal à résultat de ChangementDActivitéRéelle avec {
+    -- date_appréciation: |2026-12-31| -- opération: AdjonctionDActivité
+    -- chiffre_affaires_avant: 1 000 000 € -- chiffre_affaires_après: 1 500 000 €
+    -- effectif_avant: 10,0 -- effectif_après: 15,0
+    -- actif_immobilisé_brut_avant: 500 000 € -- actif_immobilisé_brut_après: 750 000 € }
+  définition abandon_effectif égal à résultat de ChangementDActivitéRéelle avec {
+    -- date_appréciation: |2026-12-31| -- opération: AbandonOuTransfertDActivité
+    -- chiffre_affaires_avant: 30 000 000 € -- chiffre_affaires_après: 25 000 000 €
+    -- effectif_avant: 10,0 -- effectif_après: 4,0
+    -- actif_immobilisé_brut_avant: 500 000 € -- actif_immobilisé_brut_après: 200 000 € }
+  définition abandon_effectif_seul égal à résultat de ChangementDActivitéRéelle avec {
+    -- date_appréciation: |2026-12-31| -- opération: AbandonOuTransfertDActivité
+    -- chiffre_affaires_avant: 30 000 000 € -- chiffre_affaires_après: 25 000 000 €
+    -- effectif_avant: 10,0 -- effectif_après: 4,0
+    -- actif_immobilisé_brut_avant: 500 000 € -- actif_immobilisé_brut_après: 400 000 € }
+  assertion adjonction.changement
+  assertion non adjonction_limite.changement
+  assertion abandon_effectif.changement
+  assertion non abandon_effectif_seul.changement
+```

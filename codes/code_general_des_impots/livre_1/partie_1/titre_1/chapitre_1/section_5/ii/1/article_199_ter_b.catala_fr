@@ -1,0 +1,412 @@
+> Module Cgi_199_ter_b
+
+## Code général des impôts, article 199 ter B
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section V : Calcul de l'impôt ; II : Impôt sur le revenu ; 1° : Imputation des retenues à la source et crédits d'impôt_
+
+**Imputation, utilisation et remboursement du crédit d'impôt recherche
+(I, premier alinéa ; II).** Le champ ImputationDuCrédit impute le crédit
+défini à l'article 244 quater B sur l'impôt dû au titre de l'année des
+dépenses et donne l'excédent, créance sur l'État. Le champ
+UtilisationDeLaCréance dit si la créance peut payer l'impôt d'un exercice
+(clos au cours des trois années suivant celle où elle est constatée) et pour
+quel montant. Le champ RemboursementDeLaCréance donne le terme de ces trois
+années, et dit si la fraction non utilisée est remboursable : à ce terme, ou
+immédiatement pour les entreprises du II (entreprises nouvelles, au titre de
+l'année de création et des quatre suivantes ; procédures de conciliation, de
+sauvegarde, de redressement ou de liquidation judiciaires, à compter de la
+décision ou du jugement ; jeunes entreprises innovantes ; micro, petites et
+moyennes entreprises au sens de l'annexe I du règlement (UE) n° 651/2014).
+
+L'article vise l'impôt sur le revenu ; l'article 220 B l'applique à l'impôt
+sur les sociétés « dans les conditions prévues à l'article 199 ter B ». La
+date d'appréciation est la date de clôture de l'exercice au titre duquel les
+dépenses ont été exposées et la créance constatée. Rédaction tenue : celle
+en vigueur depuis le 1er janvier 2019. Avant, pas de règle.
+
+Lectures retenues. Pour l'impôt sur les sociétés, « l'année au cours de
+laquelle les dépenses [...] ont été exposées » est l'exercice de ces
+dépenses, et les « trois années suivant celle au titre de laquelle elle est
+constatée » sont les trois années civiles qui suivent l'année de la clôture
+de cet exercice : la créance paie l'impôt des exercices clos du 1er janvier
+de la première au 31 décembre de la troisième, puis est remboursée à compter
+du lendemain du 31 décembre de la troisième. Les conditions de chaque
+entreprise du II (capital, création, statut, procédure, taille) sont
+attestées par l'appelant, qui donne le motif du remboursement immédiat ; pour
+une entreprise nouvelle, la créance est remboursable immédiatement lorsque
+l'année de la clôture ne dépasse pas de plus de quatre l'année de création.
+Restent à l'appréciation : la fraction non imputable des personnes physiques
+autres que celles du I de l'article 151 nonies (quatrième alinéa du I), la
+cession de la créance et son transfert en cas de fusion, les pièces
+justificatives des entreprises de moins de deux ans.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi199terb_2019_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# Entreprise dont la créance est immédiatement remboursable (II).
+déclaration énumération MotifDeRemboursementImmédiat:
+  -- AucunMotif
+  # 1° : entreprise nouvelle remplissant les conditions du 1°, avec sa date
+  # de création.
+  -- EntrepriseNouvelle contenu date
+  # 2° : conciliation, sauvegarde, redressement ou liquidation judiciaires,
+  # avec la date de la décision ou du jugement d'ouverture.
+  -- ProcédureCollective contenu date
+  # 3° : jeune entreprise innovante (article 44 sexies-0 A).
+  -- JeuneEntrepriseInnovante
+  # 4° : micro, petite ou moyenne entreprise (annexe I du règlement (UE)
+  # n° 651/2014).
+  -- PetiteOuMoyenneEntreprise
+
+déclaration champ d'application ImputationDuCrédit:
+  # Date de clôture de l'exercice au titre duquel les dépenses de recherche
+  # ont été exposées.
+  entrée date_appréciation contenu date
+  # Crédit d'impôt calculé selon l'article 244 quater B.
+  entrée crédit contenu argent
+  # Impôt dû au titre de cet exercice, avant imputation du crédit.
+  entrée impôt_dû contenu argent
+  interne texte contenu Texte
+  interne positif contenu argent dépend de montant contenu argent
+  résultat applicable contenu booléen
+  résultat crédit_imputé contenu argent
+  résultat impôt_restant contenu argent
+  résultat créance contenu argent
+
+déclaration champ d'application UtilisationDeLaCréance:
+  # Date de clôture de l'exercice au titre duquel la créance est constatée.
+  entrée date_appréciation contenu date
+  # Créance non encore utilisée ni remboursée.
+  entrée créance_disponible contenu argent
+  # Date de clôture de l'exercice dont l'impôt est payé.
+  entrée date_clôture_exercice contenu date
+  # Impôt dû au titre de cet exercice.
+  entrée impôt_dû contenu argent
+  interne texte contenu Texte
+  interne positif contenu argent dépend de montant contenu argent
+  résultat première_clôture contenu date
+  résultat dernière_clôture contenu date
+  résultat utilisable contenu booléen
+  résultat créance_utilisée contenu argent
+  résultat créance_restante contenu argent
+
+déclaration champ d'application RemboursementDeLaCréance:
+  # Date de clôture de l'exercice au titre duquel la créance est constatée.
+  entrée date_appréciation contenu date
+  # Fraction de la créance non utilisée.
+  entrée créance_non_utilisée contenu argent
+  # Jour où le remboursement est demandé ou examiné.
+  entrée date_demande contenu date
+  entrée motif contenu MotifDeRemboursementImmédiat
+  interne texte contenu Texte
+  résultat date_terme contenu date
+  résultat remboursable_au_terme contenu booléen
+  résultat remboursable_immédiatement contenu booléen
+  résultat montant_remboursable contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi199terb_2019_01_01
+```
+
+### Version à compter du 2019-01-01 | LEGIARTI000037988080
+
+I. – Le crédit d'impôt pour dépenses de recherche défini à l'article 244
+quater B est imputé sur l'impôt sur le revenu dû par le contribuable au titre
+de l'année au cours de laquelle les dépenses de recherche prises en compte
+pour le calcul du crédit d'impôt ont été exposées. L'excédent de crédit
+d'impôt constitue au profit de l'entreprise une créance sur l'Etat d'égal
+montant. Cette créance est utilisée pour le paiement de l'impôt sur le revenu
+dû au titre des trois années suivant celle au titre de laquelle elle est
+constatée puis, s'il y a lieu, la fraction non utilisée est remboursée à
+l'expiration de cette période.
+
+La créance est inaliénable et incessible, sauf dans les cas et conditions
+prévus par les articles L. 214-169 à L. 214-190 et L. 313-23 à L. 313-35 du
+code monétaire et financier.
+
+```catala
+champ d'application ImputationDuCrédit:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition positif de montant égal à si montant > 0 € alors montant sinon 0 €
+
+  # « est imputé sur l'impôt [...] dû [...] au titre de l'année au cours de
+  # laquelle les dépenses [...] ont été exposées »
+  définition crédit_imputé égal à
+    si non applicable alors 0 €
+    sinon si positif de crédit < positif de impôt_dû
+    alors positif de crédit
+    sinon positif de impôt_dû
+  définition impôt_restant égal à positif de impôt_dû - crédit_imputé
+  # « L'excédent de crédit d'impôt constitue [...] une créance sur l'Etat
+  # d'égal montant. »
+  définition créance égal à
+    si applicable alors positif de crédit - crédit_imputé sinon 0 €
+
+champ d'application UtilisationDeLaCréance:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition positif de montant égal à si montant > 0 € alors montant sinon 0 €
+
+  # « utilisée pour le paiement de l'impôt [...] dû au titre des trois
+  # années suivant celle au titre de laquelle elle est constatée »
+  définition première_clôture égal à
+    (Date.premier_jour_de_l_année de date_appréciation) + 1 an
+  définition dernière_clôture égal à
+    Date.dernier_jour_de_l_année de
+      ((Date.premier_jour_de_l_année de date_appréciation) + 3 an)
+  définition utilisable égal à
+    non (texte sous forme AucunTexte)
+    et date_clôture_exercice >= première_clôture
+    et date_clôture_exercice <= dernière_clôture
+  définition créance_utilisée égal à
+    si non utilisable alors 0 €
+    sinon si positif de impôt_dû < positif de créance_disponible
+    alors positif de impôt_dû
+    sinon positif de créance_disponible
+  définition créance_restante égal à
+    positif de créance_disponible - créance_utilisée
+
+champ d'application RemboursementDeLaCréance:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « la fraction non utilisée est remboursée à l'expiration de cette
+  # période »
+  définition date_terme égal à
+    Date.dernier_jour_de_l_année de
+      ((Date.premier_jour_de_l_année de date_appréciation) + 3 an)
+  définition remboursable_au_terme égal à
+    non (texte sous forme AucunTexte) et date_demande > date_terme
+```
+
+En cas de fusion ou d'opération assimilée intervenant au cours de la période
+mentionnée à la dernière phrase du premier alinéa, la fraction de la créance
+qui n'a pas encore été imputée par la société apporteuse est transférée à la
+société bénéficiaire de l'apport.
+
+La fraction du crédit d'impôt recherche correspondant aux parts des personnes
+physiques autres que celles mentionnées au I de l'article 151 nonies n'est ni
+imputable ni restituable.
+
+II. – La créance mentionnée au premier alinéa du I est immédiatement
+remboursable lorsqu'elle est constatée par l'une des entreprises suivantes :
+
+1° Les entreprises, autres que celles mentionnées au III de l'article 44
+sexies, créées à compter du 1er janvier 2004 et dont le capital est
+entièrement libéré et détenu de manière continue à 50 % au moins :
+
+a) Par des personnes physiques ;
+
+b) Ou par une société dont le capital est détenu pour 50 % au moins par des
+personnes physiques ;
+
+c) Ou par des sociétés de capital-risque, des fonds communs de placement à
+risques, des fonds professionnels spécialisés relevant de l'article L. 214-37
+du code monétaire et financier dans sa rédaction antérieure à l'ordonnance n°
+2013-676 du 25 juillet 2013 modifiant le cadre juridique de la gestion
+d'actifs, des fonds professionnels de capital investissement, des sociétés de
+libre partenariat, des sociétés de développement régional, des sociétés
+financières d'innovation ou des sociétés unipersonnelles d'investissement à
+risque à la condition qu'il n'existe pas de lien de dépendance au sens du 12
+de l'article 39 entre les entreprises et ces dernières sociétés ou ces fonds.
+
+Ces entreprises peuvent demander le remboursement immédiat de la créance
+constatée au titre de l'année de création. Il en est de même pour les créances
+constatées au titre des quatre années suivantes ;
+
+2° Les entreprises ayant fait l'objet d'une procédure de conciliation ou de
+sauvegarde, d'un redressement ou d'une liquidation judiciaires. Ces
+entreprises peuvent demander le remboursement de leur créance non utilisée à
+compter de la date de la décision ou du jugement qui a ouvert ces procédures ;
+
+3° Les jeunes entreprises innovantes mentionnées à l'article 44 sexies-0 A ;
+
+4° Les entreprises qui satisfont à la définition des micro, petites et
+moyennes entreprises donnée à l'annexe I au règlement (UE) n° 651/2014 de la
+Commission du 17 juin 2014 déclarant certaines catégories d'aides compatibles
+avec le marché intérieur en application des articles 107 et 108 du traité.
+
+Les entreprises créées depuis moins de deux ans qui sollicitent le
+remboursement immédiat de la créance de crédit d'impôt pour dépenses de
+recherche doivent présenter à l'appui de leur demande les pièces
+justificatives attestant de la réalité des dépenses de recherche.
+
+```catala
+champ d'application RemboursementDeLaCréance:
+  définition remboursable_immédiatement égal à
+    si texte sous forme AucunTexte alors faux
+    sinon selon motif sous forme
+    -- AucunMotif: faux
+    # 1° : « la créance constatée au titre de l'année de création [...] [et]
+    # des quatre années suivantes »
+    -- EntrepriseNouvelle contenu création:
+      Date.accès_année de date_appréciation >= Date.accès_année de création
+      et Date.accès_année de date_appréciation
+        <= Date.accès_année de création + 4
+    # 2° : « à compter de la date de la décision ou du jugement »
+    -- ProcédureCollective contenu décision: date_demande >= décision
+    -- JeuneEntrepriseInnovante: vrai
+    -- PetiteOuMoyenneEntreprise: vrai
+
+  définition montant_remboursable égal à
+    si (remboursable_au_terme ou remboursable_immédiatement)
+      et créance_non_utilisée > 0 €
+    alors créance_non_utilisée
+    sinon 0 €
+```
+
+III. – (Périmé).
+
+IV. – (Abrogé).
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestImputation:
+  résultat partielle contenu ImputationDuCrédit
+  résultat totale contenu ImputationDuCrédit
+  résultat avant contenu ImputationDuCrédit
+  résultat grands_montants contenu ImputationDuCrédit
+
+champ d'application TestImputation:
+  # Crédit de 120 000 € sur un impôt de 50 000 € : créance de 70 000 €.
+  définition partielle égal à résultat de ImputationDuCrédit avec {
+    -- date_appréciation: |2019-01-01| -- crédit: 120 000 € -- impôt_dû: 50 000 € }
+  définition totale égal à résultat de ImputationDuCrédit avec {
+    -- date_appréciation: |2026-12-31| -- crédit: 30 000 € -- impôt_dû: 50 000 € }
+  définition avant égal à résultat de ImputationDuCrédit avec {
+    -- date_appréciation: |2018-12-31| -- crédit: 30 000 € -- impôt_dû: 50 000 € }
+  # Au-delà de 2^31 centimes.
+  définition grands_montants égal à résultat de ImputationDuCrédit avec {
+    -- date_appréciation: |2026-12-31| -- crédit: 45 000 000 €
+    -- impôt_dû: 30 000 000,01 € }
+  assertion partielle.crédit_imputé = 50 000 €
+  assertion partielle.impôt_restant = 0 €
+  assertion partielle.créance = 70 000 €
+  assertion totale.crédit_imputé = 30 000 €
+  assertion totale.impôt_restant = 20 000 €
+  assertion totale.créance = 0 €
+  assertion non avant.applicable
+  assertion avant.créance = 0 €
+  assertion grands_montants.créance = 14 999 999,99 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestUtilisation:
+  résultat première contenu UtilisationDeLaCréance
+  résultat troisième contenu UtilisationDeLaCréance
+  résultat trop_tard contenu UtilisationDeLaCréance
+  résultat même_année contenu UtilisationDeLaCréance
+
+champ d'application TestUtilisation:
+  # Créance constatée à la clôture du 31 décembre 2025.
+  définition première égal à résultat de UtilisationDeLaCréance avec {
+    -- date_appréciation: |2025-12-31| -- créance_disponible: 70 000 €
+    -- date_clôture_exercice: |2026-01-01| -- impôt_dû: 40 000 € }
+  définition troisième égal à résultat de UtilisationDeLaCréance avec {
+    -- date_appréciation: |2025-12-31| -- créance_disponible: 30 000 €
+    -- date_clôture_exercice: |2028-12-31| -- impôt_dû: 40 000 € }
+  définition trop_tard égal à résultat de UtilisationDeLaCréance avec {
+    -- date_appréciation: |2025-12-31| -- créance_disponible: 30 000 €
+    -- date_clôture_exercice: |2029-01-01| -- impôt_dû: 40 000 € }
+  définition même_année égal à résultat de UtilisationDeLaCréance avec {
+    -- date_appréciation: |2025-06-30| -- créance_disponible: 30 000 €
+    -- date_clôture_exercice: |2025-12-31| -- impôt_dû: 40 000 € }
+  assertion première.créance_utilisée = 40 000 €
+  assertion première.créance_restante = 30 000 €
+  assertion troisième.dernière_clôture = |2028-12-31|
+  assertion troisième.créance_utilisée = 30 000 €
+  assertion non trop_tard.utilisable
+  assertion trop_tard.créance_restante = 30 000 €
+  assertion non même_année.utilisable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRemboursement:
+  résultat au_terme contenu RemboursementDeLaCréance
+  résultat veille_du_terme contenu RemboursementDeLaCréance
+  résultat pme contenu RemboursementDeLaCréance
+  résultat nouvelle_quatrième contenu RemboursementDeLaCréance
+  résultat nouvelle_cinquième contenu RemboursementDeLaCréance
+  résultat procédure_avant contenu RemboursementDeLaCréance
+  résultat procédure_jour contenu RemboursementDeLaCréance
+  résultat avant contenu RemboursementDeLaCréance
+  résultat grands_montants contenu RemboursementDeLaCréance
+
+champ d'application TestRemboursement:
+  définition au_terme égal à résultat de RemboursementDeLaCréance avec {
+    -- date_appréciation: |2025-12-31| -- créance_non_utilisée: 10 000 €
+    -- date_demande: |2029-01-01| -- motif: AucunMotif }
+  définition veille_du_terme égal à résultat de RemboursementDeLaCréance avec {
+    -- date_appréciation: |2025-12-31| -- créance_non_utilisée: 10 000 €
+    -- date_demande: |2028-12-31| -- motif: AucunMotif }
+  définition pme égal à résultat de RemboursementDeLaCréance avec {
+    -- date_appréciation: |2025-12-31| -- créance_non_utilisée: 10 000 €
+    -- date_demande: |2026-05-15| -- motif: PetiteOuMoyenneEntreprise }
+  # Créée en 2021 : la créance de 2025 est de la quatrième année suivante.
+  définition nouvelle_quatrième égal à résultat de RemboursementDeLaCréance avec {
+    -- date_appréciation: |2025-12-31| -- créance_non_utilisée: 10 000 €
+    -- date_demande: |2026-05-15| -- motif: EntrepriseNouvelle contenu |2021-03-01| }
+  définition nouvelle_cinquième égal à résultat de RemboursementDeLaCréance avec {
+    -- date_appréciation: |2026-12-31| -- créance_non_utilisée: 10 000 €
+    -- date_demande: |2027-05-15| -- motif: EntrepriseNouvelle contenu |2021-03-01| }
+  définition procédure_avant égal à résultat de RemboursementDeLaCréance avec {
+    -- date_appréciation: |2025-12-31| -- créance_non_utilisée: 10 000 €
+    -- date_demande: |2026-03-09| -- motif: ProcédureCollective contenu |2026-03-10| }
+  définition procédure_jour égal à résultat de RemboursementDeLaCréance avec {
+    -- date_appréciation: |2025-12-31| -- créance_non_utilisée: 10 000 €
+    -- date_demande: |2026-03-10| -- motif: ProcédureCollective contenu |2026-03-10| }
+  définition avant égal à résultat de RemboursementDeLaCréance avec {
+    -- date_appréciation: |2018-12-31| -- créance_non_utilisée: 10 000 €
+    -- date_demande: |2026-03-10| -- motif: PetiteOuMoyenneEntreprise }
+  définition grands_montants égal à résultat de RemboursementDeLaCréance avec {
+    -- date_appréciation: |2025-12-31| -- créance_non_utilisée: 25 000 000 €
+    -- date_demande: |2026-05-15| -- motif: JeuneEntrepriseInnovante }
+  assertion au_terme.date_terme = |2028-12-31|
+  assertion au_terme.montant_remboursable = 10 000 €
+  assertion veille_du_terme.montant_remboursable = 0 €
+  assertion pme.remboursable_immédiatement
+  assertion pme.montant_remboursable = 10 000 €
+  assertion nouvelle_quatrième.remboursable_immédiatement
+  assertion non nouvelle_cinquième.remboursable_immédiatement
+  assertion procédure_avant.montant_remboursable = 0 €
+  assertion procédure_jour.montant_remboursable = 10 000 €
+  assertion avant.montant_remboursable = 0 €
+  assertion grands_montants.montant_remboursable = 25 000 000 €
+```
