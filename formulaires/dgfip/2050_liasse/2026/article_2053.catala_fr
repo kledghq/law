@@ -477,6 +477,101 @@ champ d'application Renvois:
     non (existe r parmi renvois tel que non r.comprise)
 ```
 
+### Renvois et comptes
+
+Le champ d'application ComptesDesRenvois donne, pour chaque case des
+renvois, les comptes du plan de comptes du PCG (art. 1121-1, consolidation au
+1er janvier 2026) dont le solde y va ; RenvoisDuCompte, les renvois d'un
+compte. Ni le formulaire ni la notice ne nomment ces comptes : comme pour
+les autres tableaux, un renvoi reçoit le compte de la liste qui porte son
+intitulé, sous condition quand l'intitulé du compte couvre aussi autre chose
+(seule une part du solde y va, selon un fait que le numéro ne dit pas) ; un
+renvoi sans tel compte n'en a pas.
+
+Lectures retenues : HP et HQ reçoivent 6122 et 6125 ; A2 reçoit 646
+« Cotisations sociales personnelles de l'exploitant » ; A5 et A8, A10 et A11,
+parts de A2, reçoivent 646 sous condition. Sous condition aussi : HY (7083
+« Locations diverses » et 752 « Revenus des immeubles non affectés à des
+activités professionnelles »), HX (6238 « Divers (pourboires, dons
+courants) »), RC et RD (6871 « Dotations aux amortissements exceptionnels
+des immobilisations »), A3 et A4 (751 et 651 « Redevances pour concessions,
+brevets, licences, marques, procédés, solutions informatiques, droits et
+valeurs similaires », plus larges que les brevets et licences) et HS (68111
+« Immobilisations incorporelles et frais d'établissement », pour
+l'amortissement du fonds commercial). Aucun compte pour HO (produits nets
+partiels sur opérations à long terme), 1J et 1K (aucun compte ne nomme les
+entreprises liées), 1G et 1H : 672 et 772 n'enregistrent les charges et
+produits sur exercices antérieurs qu'« en cours d'exercice ». La
+liste est celle des exercices ouverts à compter du 1er janvier 2025.
+
+```catala-metadata
+déclaration structure ComptesDuRenvoi:
+  donnée case_du_renvoi contenu CaseDeRenvoi
+  # Les comptes du plan de comptes (PCG, art. 1121-1) dont le solde va à la
+  # case, avec leurs subdivisions.
+  donnée comptes contenu liste de entier
+  # Seule une part du solde va à la case, selon un fait que le numéro du
+  # compte ne dit pas.
+  donnée sous_condition contenu booléen
+
+déclaration champ d'application ComptesDesRenvois:
+  résultat renvois contenu liste de ComptesDuRenvoi
+
+déclaration champ d'application RenvoisDuCompte:
+  # Les nombres formés par les premiers chiffres du numéro (6122 : [6; 61;
+  # 612; 6122]).
+  entrée débuts_du_numéro contenu liste de entier
+  interne tableau contenu ComptesDesRenvois
+  résultat renvois contenu liste de ComptesDuRenvoi
+```
+
+```catala
+champ d'application ComptesDesRenvois:
+  définition renvois égal à [
+    # aucun compte de la liste ne porte les produits nets partiels sur opérations à long terme.
+    ComptesDuRenvoi { -- case_du_renvoi: HO -- comptes: [] -- sous_condition: faux };
+    # 7083 « Locations diverses », 752 « Revenus des immeubles non affectés à des activités professionnelles » : la part des locations immobilières.
+    ComptesDuRenvoi { -- case_du_renvoi: HY -- comptes: [7083; 752] -- sous_condition: vrai };
+    # 772 n'enregistre les produits sur exercices antérieurs qu'« en cours d'exercice ».
+    ComptesDuRenvoi { -- case_du_renvoi: Ligne1G -- comptes: [] -- sous_condition: faux };
+    # 6122 « Crédit-bail mobilier ».
+    ComptesDuRenvoi { -- case_du_renvoi: HP -- comptes: [6122] -- sous_condition: faux };
+    # 6125 « Crédit-bail immobilier ».
+    ComptesDuRenvoi { -- case_du_renvoi: HQ -- comptes: [6125] -- sous_condition: faux };
+    # 672 n'enregistre les charges sur exercices antérieurs qu'« en cours d'exercice ».
+    ComptesDuRenvoi { -- case_du_renvoi: Ligne1H -- comptes: [] -- sous_condition: faux };
+    # aucun compte de la liste ne nomme les entreprises liées.
+    ComptesDuRenvoi { -- case_du_renvoi: Ligne1J -- comptes: [] -- sous_condition: faux };
+    ComptesDuRenvoi { -- case_du_renvoi: Ligne1K -- comptes: [] -- sous_condition: faux };
+    # 6238 « Divers (pourboires, dons courants) » : les dons aux organismes de l'article 238 bis.
+    ComptesDuRenvoi { -- case_du_renvoi: HX -- comptes: [6238] -- sous_condition: vrai };
+    # 6871 « Dotations aux amortissements exceptionnels des immobilisations » : selon l'article qui les permet.
+    ComptesDuRenvoi { -- case_du_renvoi: RC -- comptes: [6871] -- sous_condition: vrai };
+    ComptesDuRenvoi { -- case_du_renvoi: RD -- comptes: [6871] -- sous_condition: vrai };
+    # 646 « Cotisations sociales personnelles de l'exploitant ».
+    ComptesDuRenvoi { -- case_du_renvoi: A2 -- comptes: [646] -- sous_condition: faux };
+    # les parts de 646 que les renvois distinguent (obligatoires, facultatives, Madelin, plans d'épargne retraite).
+    ComptesDuRenvoi { -- case_du_renvoi: A5 -- comptes: [646] -- sous_condition: vrai };
+    # 751 « Redevances pour concessions, brevets, licences, marques, procédés, solutions informatiques, droits et valeurs similaires » : la part des brevets et licences.
+    ComptesDuRenvoi { -- case_du_renvoi: A3 -- comptes: [751] -- sous_condition: vrai };
+    # 651, de même intitulé, en charges.
+    ComptesDuRenvoi { -- case_du_renvoi: A4 -- comptes: [651] -- sous_condition: vrai };
+    ComptesDuRenvoi { -- case_du_renvoi: A8 -- comptes: [646] -- sous_condition: vrai };
+    ComptesDuRenvoi { -- case_du_renvoi: A10 -- comptes: [646] -- sous_condition: vrai };
+    ComptesDuRenvoi { -- case_du_renvoi: A11 -- comptes: [646] -- sous_condition: vrai };
+    # 68111 « Immobilisations incorporelles et frais d'établissement » : la part du fonds commercial (2807).
+    ComptesDuRenvoi { -- case_du_renvoi: HS -- comptes: [68111] -- sous_condition: vrai }
+  ]
+
+champ d'application RenvoisDuCompte:
+  définition tableau égal à résultat de ComptesDesRenvois
+  # Un renvoi retient le compte s'il commence par l'un des comptes qu'il
+  # cite.
+  définition renvois égal à
+    liste de r parmi tableau.renvois tel que
+      existe n parmi r.comptes tel que débuts_du_numéro contient n
+```
+
 ### Tests
 
 ```catala
@@ -581,4 +676,31 @@ champ d'application TestRenvoisAuDelàDe2Puissance31:
   assertion existe p parmi r.renvois tel que
     p.case_du_renvoi = HY et p.montant = 30 000 001 €
   assertion r.renvois_compris
+```
+
+```catala
+#[test]
+déclaration champ d'application TestComptesDesRenvois:
+  résultat tableau contenu ComptesDesRenvois
+  résultat crédit_bail contenu RenvoisDuCompte
+  résultat cotisations contenu RenvoisDuCompte
+  résultat intérêts contenu RenvoisDuCompte
+
+champ d'application TestComptesDesRenvois:
+  définition tableau égal à résultat de ComptesDesRenvois
+  définition crédit_bail égal à résultat de RenvoisDuCompte avec
+    { -- débuts_du_numéro: [6; 61; 612; 6122] }
+  définition cotisations égal à résultat de RenvoisDuCompte avec
+    { -- débuts_du_numéro: [6; 64; 646] }
+  définition intérêts égal à résultat de RenvoisDuCompte avec
+    { -- débuts_du_numéro: [6; 66; 661; 6611] }
+  assertion nombre de tableau.renvois = 19
+  assertion nombre de crédit_bail.renvois = 1
+  assertion existe r parmi crédit_bail.renvois tel que
+    r.case_du_renvoi = HP et non r.sous_condition
+  assertion existe r parmi cotisations.renvois tel que
+    r.case_du_renvoi = A2 et non r.sous_condition
+  assertion existe r parmi cotisations.renvois tel que
+    r.case_du_renvoi = A5 et r.sous_condition
+  assertion nombre de intérêts.renvois = 0
 ```
