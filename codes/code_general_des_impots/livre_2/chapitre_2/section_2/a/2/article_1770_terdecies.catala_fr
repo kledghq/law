@@ -1,0 +1,157 @@
+> Module Cgi_1770_terdecies
+
+## Code général des impôts, article 1770 terdecies
+
+_Livre II : Recouvrement de l'impôt ; Chapitre II : Pénalités ; Section II : Dispositions particulières ; A : Impôts directs et taxes assimilées ; 2 : Amendes fiscales_
+
+**Amende pour manquement à la déclaration d'occupation des locaux
+d'habitation (art. 1418).** Le champ Amende donne l'amende de 150 € par
+local pour lequel les informations requises n'ont pas été communiquées, et
+par local dont la déclaration comporte une omission ou une inexactitude ;
+aucune lorsque les mêmes faits sont sanctionnés par une autre amende ou
+majoration plus élevée.
+
+Lectures retenues. Un local compte une fois : non déclaré, ou déclaré avec
+omission ou inexactitude ; l'appelant donne les deux nombres sans compter
+deux fois le même local. Savoir si une autre sanction plus élevée s'applique
+aux mêmes faits est laissé à l'appelant. Rédactions en vigueur depuis le
+1er janvier 2023 (renvoi à l'article 1418) et le 16 février 2025 (renvoi au
+I de l'article 1418), de même montant ; avant 2023, aucune règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1770terdecies_2023_01_01
+  -- Cgi1770terdecies_2025_02_16
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+
+# --- déclarations ajoutées ---
+déclaration champ d'application Amende:
+  entrée date_appréciation contenu date
+  # Locaux pour lesquels les informations requises n'ont pas été
+  # communiquées.
+  entrée locaux_non_déclarés contenu entier
+  # Locaux déclarés avec une omission ou une inexactitude.
+  entrée locaux_avec_omission contenu entier
+  # Les mêmes faits sont sanctionnés par une autre amende ou majoration plus
+  # élevée.
+  entrée autre_sanction_plus_élevée contenu booléen
+  interne texte contenu Texte
+  résultat amende_par_local contenu argent
+  résultat amende contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgi1770terdecies_2023_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi1770terdecies_2025_02_16
+```
+
+### Version du 2023-01-01 au 2025-02-16 | LEGIARTI000041414600
+
+La méconnaissance de l'obligation prévue à l'article 1418 entraîne
+l'application d'une amende de 150 € par local pour lequel les informations
+requises n'ont pas été communiquées à l'administration. La même amende est due
+en cas d'omission ou d'inexactitude. Cette amende n'est pas applicable
+lorsqu'il est fait application à raison des mêmes faits d'une autre amende ou
+majoration plus élevée.
+
+### Version à compter du 2025-02-16 | LEGIARTI000051219806
+
+La méconnaissance de l'obligation prévue au I de l'article 1418 entraîne
+l'application d'une amende de 150 € par local pour lequel les informations
+requises n'ont pas été communiquées à l'administration. La même amende est due
+en cas d'omission ou d'inexactitude. Cette amende n'est pas applicable
+lorsqu'il est fait application à raison des mêmes faits d'une autre amende ou
+majoration plus élevée.
+
+### Règles calculées
+
+```catala
+champ d'application Amende:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « une amende de 150 € par local pour lequel les informations requises
+  # n'ont pas été communiquées à l'administration. La même amende est due en
+  # cas d'omission ou d'inexactitude. »
+  définition amende_par_local égal à
+    si texte sous forme AucunTexte alors 0 € sinon 150 €
+
+  # « Cette amende n'est pas applicable lorsqu'il est fait application à
+  # raison des mêmes faits d'une autre amende ou majoration plus élevée. »
+  définition amende égal à
+    si autre_sanction_plus_élevée alors 0 €
+    sinon amende_par_local *
+      (décimal de (Entier.max de 0, locaux_non_déclarés
+                   + Entier.max de 0, locaux_avec_omission))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2022-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAmende:
+  résultat un contenu Amende
+  résultat trois contenu Amende
+  résultat autre contenu Amende
+  résultat v2025 contenu Amende
+  résultat beaucoup contenu Amende
+  résultat avant contenu Amende
+
+champ d'application TestAmende:
+  définition un égal à résultat de Amende avec
+    { -- date_appréciation: |2023-01-01| -- locaux_non_déclarés: 1
+      -- locaux_avec_omission: 0 -- autre_sanction_plus_élevée: faux }
+  assertion un.amende = 150 €
+  définition trois égal à résultat de Amende avec
+    { -- date_appréciation: |2025-02-15| -- locaux_non_déclarés: 2
+      -- locaux_avec_omission: 1 -- autre_sanction_plus_élevée: faux }
+  assertion trois.amende = 450 €
+  définition autre égal à résultat de Amende avec
+    { -- date_appréciation: |2026-07-01| -- locaux_non_déclarés: 2
+      -- locaux_avec_omission: 0 -- autre_sanction_plus_élevée: vrai }
+  assertion autre.amende = 0 €
+  définition v2025 égal à résultat de Amende avec
+    { -- date_appréciation: |2025-02-16| -- locaux_non_déclarés: 0
+      -- locaux_avec_omission: 1 -- autre_sanction_plus_élevée: faux }
+  assertion v2025.amende = 150 €
+  # Au-delà de 2^31 centimes : 20 000 000 locaux.
+  définition beaucoup égal à résultat de Amende avec
+    { -- date_appréciation: |2026-07-01| -- locaux_non_déclarés: 20000000
+      -- locaux_avec_omission: 0 -- autre_sanction_plus_élevée: faux }
+  assertion beaucoup.amende = 3 000 000 000 €
+  définition avant égal à résultat de Amende avec
+    { -- date_appréciation: |2022-12-31| -- locaux_non_déclarés: 1
+      -- locaux_avec_omission: 0 -- autre_sanction_plus_élevée: faux }
+  assertion avant.amende = 0 €
+```
